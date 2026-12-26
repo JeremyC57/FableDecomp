@@ -1,0 +1,56 @@
+address	head_leaf	new_leaf	map_old	map_new
+0053d970	?OnUnhovered@CMenuEntry@NUISystem@@MAEXXZ	?OnUnhovered@CMenuEntry@NUISystem@@MAEXXZ	?HoveredComponents_013b8ad4@NUISystem@@3UCHoveredList@1@A	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A
+0055bb40	?GIsAnyAlreadyHovered@CHoverable@NUISystem@@SI_NAAVC2DBoxI@2@PAVCComponent@2@@Z	?GIsAnyAlreadyHovered@CHoverable@NUISystem@@SI_NAAVC2DBoxI@2@PAVCComponent@2@@Z	?GAlreadyHovered@CHoverable@NUISystem@@2V?$CRetailList@PAVCHoverable@NUISystem@@@2@A	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A
+0055bbf0	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ	?GHoveredComponents@CHoverable@NUISystem@@2V?$list@PAVCComponent@NUISystem@@@std@@A	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A
+0067f810	?SetPPrimitiveFromType@CPhysicalPrimitiveInit@@QAE_NJ@Z	?SetPPrimitiveFromType@CPhysicalPrimitiveInit@@QAE_NJ@Z	?g_PrimitivePrototypes@@3UCPrototypeVector@@A	?RegisteredPrimitives@CPhysicalPrimitiveInit@@2V?$vector@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@V?$allocator@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@@std@@@std@@A
+00b81d60	?ClearParticleSims@CEngineClothSimulationMeshBase@@QAEXXZ	?ClearParticleSims@CEngineClothSimulationMeshBase@@QAEXXZ	?InsertOverflow@?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXPAV?$CCountedPointer@VCParticleSimulation@@@@ABV2@ABU__false_type@@K_N@Z	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCParticleSimulation@@@@ABV3@ABU__false_type@2@I_N@Z
+00b81d60	?ClearParticleSims@CEngineClothSimulationMeshBase@@QAEXXZ	?ClearParticleSims@CEngineClothSimulationMeshBase@@QAEXXZ	?clear@?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXXZ	?DeallocateMemory@?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXXZ
+00b81d60	?ClearParticleSims@CEngineClothSimulationMeshBase@@QAEXXZ	?ClearParticleSims@CEngineClothSimulationMeshBase@@QAEXXZ	?g_PendingReleaseParticleSims@@3U?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@A	?StaticParticleSims@CEngineClothSimulationMeshBase@@1V?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@A
+0121a040	_$E1	_$E1
+0121a110	_$E1	_$E1
+0121a430	_$E1	_$E1
+0121a6d0	_$E1	_$E1	?g_list_013b8ad4@@3UCRetailList_node0xc@@A	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A
+0121ae40	_$E1	_$E1	?g_tree_013b8c1c@@3UCRetailTree_node0x18@@A	?RegisteredComponentsByToken@CAnimationEntry@@2V?$map@VCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@4@@std@@A
+0121ae80	_$E1	_$E1
+0121dfb0	_$E1	_$E1
+0121e070	_$E1	_$E1	?g_tree_013ba8c8@@3UCRetailTree_node0x1c@@A	?RegisteredActions@CCreatureActionBase@@1V?$map@W4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@U?$less@W4EActionRegisteredType@@@std@@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@4@@std@@A
+0121e0b0	_$E1	_$E1
+0121e180	_$E1	_$E1
+0121e440	_$E1	_$E1
+0121e450	_$E1	_$E1
+0121ed80	_$E1	_$E1
+0121f1a0	_$E1	_$E1	?g_tree_013bae50@@3UCRetailTree_node0x20@@A	?GossipVillages@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A
+0121f1e0	_$E1	_$E1	?g_tree_013bae5c@@3UCRetailTree_node0x20@@A	?GossipFactions@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A
+01224290	_$E1	_$E1
+012244e0	_$E1	_$E1
+012248d0	_$E1	_$E1
+012289b0	_$E2	_$E2	?GForcedStaticMapUpdateList@@3V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	?GForcedStaticMapUpdateList@@3V?$CArray@VCCharString@@@@A
+01228a50	?M@C01228a50@@QAEXXZ	_$E2
+01228eec	?GlobalMethodTailThunk_01228eec@@YIXXZ	_$E2	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
+01228eec	?GlobalMethodTailThunk_01228eec@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013b8b4c@@3UAutoTinyThunkTarget@@A	?TITLE_NAME@?A0x8f345a31@@3VCCharString@@A
+01228f4d	?GlobalMethodTailThunk_01228f4d@@YIXXZ	_$E2	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
+01228f4d	?GlobalMethodTailThunk_01228f4d@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013b8b70@@3UAutoTinyThunkTarget@@A	?WEAPONS_SUBTITLE@?A0x37b68202@@3VCCharString@@A
+01228f57	?GlobalMethodTailThunk_01228f57@@YIXXZ	_$E2	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
+01228f57	?GlobalMethodTailThunk_01228f57@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013b8b74@@3UAutoTinyThunkTarget@@A	?CLOTHES_SUBTITLE@?A0x2a57ec35@@3VCCharString@@A
+01228f61	?GlobalMethodTailThunk_01228f61@@YIXXZ	_$E2	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
+01228f61	?GlobalMethodTailThunk_01228f61@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013b8b78@@3UAutoTinyThunkTarget@@A	?ITEMS_SUBTITLE@?A0xc6d475b5@@3VCCharString@@A
+012290c0	_$E2	_$E2	?Erase_005e1f30@CRetailTree@@QAEXPAUSNode@@@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@Z
+012290c0	_$E2	_$E2	_g_BinaryTree_RefcountedNode_Deleter_012290c0	?RegisteredComponentsByToken@CAnimationEntry@@2V?$map@VCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@4@@std@@A
+01229250	?GlobalMethodTailThunk_01229250@@YIXXZ	_$E2	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
+01229250	?GlobalMethodTailThunk_01229250@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013ba898@@3UAutoTinyThunkTarget@@A	?UNKNOWN_THREAT_OPINION_SOURCE@?A0xbc09574f@@3VCCharString@@A
+012292e0	_$E2	_$E2	?Erase_00696970@CRetailTree@@QAEXPAUSNode@@@Z	?_M_erase@?$_Rb_tree@W4EActionRegisteredType@@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@U?$_Select1st@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@3@U?$less@W4EActionRegisteredType@@@3@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@2@@Z
+012292e0	_$E2	_$E2	_g_CSoundPair_Tree_Deleter_012292e0	?RegisteredActions@CCreatureActionBase@@1V?$map@W4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@U?$less@W4EActionRegisteredType@@@std@@V?$allocator@U?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@4@@std@@A
+01229560	?Release_013babb4@@YAXXZ	_$E2	?g_pointer_013babb4@@3UCCountedPointerStatic@@A	?PGameEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A
+012295a0	?Release_013babbc@@YAXXZ	_$E2	?g_pointer_013babbc@@3UCCountedPointerStatic@@A	?PSoundEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A
+01229d00	_$E2	_$E2	?Erase@CRetailTree@@QAEXPAUSNode@@@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@2@@Z
+01229d00	_$E2	_$E2	_g_List_RecursiveDestroy_Deleter2_01229d00	?GossipVillages@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A
+01229d60	_$E2	_$E2	?Erase@CRetailTree@@QAEXPAUSNode@@@Z	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@2@@Z
+01229d60	_$E2	_$E2	_g_List_RecursiveDestroy_Deleter3_01229d60	?GossipFactions@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A
+0122a680	?GlobalMethodTailThunk_0122a680@@YIXXZ	_$E2	?Invoke_009a5800@AutoTinyThunkTarget@@QAEXXZ	??1CSystemManager@@UAE@XZ
+0122a680	?GlobalMethodTailThunk_0122a680@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013ca618@@3UAutoTinyThunkTarget@@A	?GSystemManager@@3VCSystemManager@@A
+0122aa00	?Release_013cb4fc@@YAXXZ	_$E2	?g_pointer_013cb4fc@@3UCCountedPointerStatic@@A	?BlankTexture@CTexture@@0V?$CCountedPointer@VCTexture@@@@A
+0122ac30	?Release_013d2e2c@@YAXXZ	_$E2	?g_pointer_013d2e2c@@3UCCountedPointerStatic@@A	?PEnvironmentInteraction@NParticleEngine@@3V?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@A
+0122add0	?GlobalMethodTailThunk_0122add0@@YIXXZ	_$E2	?g_AutoTinyThunkObject_0143bafc@@3UAutoTinyThunkTarget@@A	?g_soundLock@@3VPKCCriticalSection@@A
+0122ade0	?GlobalMethodTailThunk_0122ade0@@YIXXZ	_$E2	?g_AutoTinyThunkObject_0143bb14@@3UAutoTinyThunkTarget@@A	?g_lock_0143bb14@@3VPKCCriticalSection@@A
+0122adf0	?GlobalMethodTailThunk_0122adf0@@YIXXZ	_$E2
+0122ae30	?GlobalMethodTailThunk_0122ae30@@YIXXZ	_$E2

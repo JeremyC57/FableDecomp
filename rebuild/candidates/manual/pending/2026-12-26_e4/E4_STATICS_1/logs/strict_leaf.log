@@ -1,0 +1,93 @@
+008d0110   RELOCATION_MATCH PASS   IsNull
+0121a040   RELOCATION_MATCH PASS   g_CStatic_012289b0_012289b0
+0121a110   WARN RELOC_NAME: _$E2 -> 01228a50 labelled '_global::Nop_ret0_01228a50'
+0121a110   RELOCATION_MATCH PASS   g_CStatic_01228a50_01228a50
+0121a430   WARN RELOC_NAME: _$E2 -> 01228ca0 labelled '`dynamic atexit destructor for 'CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass'''
+0121a430   RELOCATION_MATCH PASS   g_CStatic_01228ca0_01228ca0
+0121a6d0   WARN RELOC_NAME: _$E2 -> 01228e50 labelled 'NUISystem::CHoverable::`dynamic atexit destructor for 'GAlreadyHovered'`'
+0121a6d0   RELOCATION_MATCH PASS   g_list_013b8ad4
+0121ae40   WARN RELOC_NAME: _$E2 -> 012290c0 labelled '_unattributed::BinaryTree_RefcountedNode_Deleter_012290c0'
+0121ae40   RELOCATION_MATCH PASS   g_tree_013b8c1c
+0121ae80   RELOCATION_MATCH PASS   g_CStatic_01229120_01229120
+0121dfb0   RELOCATION_MATCH PASS   g_CStatic_01229210_01229210
+0121e070   WARN RELOC_NAME: _$E2 -> 012292e0 labelled '_unattributed::CSoundPair_Tree_Deleter_012292e0'
+0121e070   RELOCATION_MATCH PASS   g_tree_013ba8c8
+0121e0b0   WARN RELOC_NAME: _$E2 -> 01229340 labelled '`anonymous_namespace'::`anonymous_namespace'::`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF'''
+0121e0b0   RELOCATION_MATCH PASS   g_CStatic_01229340_01229340
+0121e180   WARN RELOC_NAME: _$E2 -> 01229400 labelled 'CTBaseSingleton<CSkeletalMorphResourceManager>::`dynamic atexit destructor for 'PClass'''
+0121e180   RELOCATION_MATCH PASS   g_CStatic_01229400_01229400
+0121e440   WARN RELOC_NAME: _$E2 -> 01229560 labelled '_global::Release_013babb4'
+0121e440   RELOCATION_MATCH PASS   g_CStatic_01229560_01229560
+0121e450   WARN RELOC_NAME: _$E2 -> 012295a0 labelled '_global::Release_013babbc'
+0121e450   RELOCATION_MATCH PASS   g_CStatic_012295a0_012295a0
+0121ed80   WARN RELOC_NAME: _$E2 -> 01229a10 labelled '_global::`dynamic atexit destructor for 's_NoGroupAnimFilter_01382438'''
+0121ed80   RELOCATION_MATCH PASS   g_CStatic_01229a10_0122ffcc
+0121f1a0   WARN RELOC_NAME: _$E2 -> 01229d00 labelled '_unattributed::List_RecursiveDestroy_Deleter2_01229d00'
+0121f1a0   RELOCATION_MATCH PASS   g_tree_013bae50
+0121f1e0   WARN RELOC_NAME: _$E2 -> 01229d60 labelled '_unattributed::List_RecursiveDestroy_Deleter3_01229d60'
+0121f1e0   RELOCATION_MATCH PASS   g_tree_013bae5c
+0121f740   WARN RELOC_NAME: _$E2 -> 0122a1c0 labelled '_global::AtexitDtor_CCharString_at_013bafcc_0122a1c0'
+0121f740   RELOCATION_MATCH PASS   g_CCharString_013bafcc
+01224290   WARN RELOC_NAME: _$E2 -> 0122aa00 labelled '_global::Release_013cb4fc'
+01224290   RELOCATION_MATCH PASS   g_CStatic_0122aa00_0122aa00
+012244e0   RELOCATION_MATCH PASS   g_CStatic_0122ac30_0122ac30
+012248d0   RELOCATION_MATCH PASS   g_CStatic_0122ad80_0122ad80
+012289b0   RELOCATION_MATCH PASS   _$E2
+01228a50   MATCH            PASS   Nop_ret0_01228a50
+01228eec   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8b4c_01228eec
+01228f4d   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8b70_01228f4d
+01228f57   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8b74_01228f57
+01228f61   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013b8b78_01228f61
+012290c0   RELOCATION_MATCH PASS   BinaryTree_RefcountedNode_Deleter_012290c0
+01229250   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013ba898_01229250
+012292e0   RELOCATION_MATCH PASS   CSoundPair_Tree_Deleter_012292e0
+01229560   RELOCATION_MATCH PASS   Release_013babb4
+012295a0   RELOCATION_MATCH PASS   Release_013babbc
+01229d00   RELOCATION_MATCH PASS   List_RecursiveDestroy_Deleter2_01229d00
+01229d60   RELOCATION_MATCH PASS   List_RecursiveDestroy_Deleter3_01229d60
+0122a1c0   RELOCATION_MATCH PASS   AtexitDtor_CCharString_at_013bafcc_0122a1c0
+0122a680   RELOCATION_MATCH PASS   AtexitDtor_CSystemManager_at_013ca618_0122a680
+0122aa00   RELOCATION_MATCH PASS   Release_013cb4fc
+0122ac30   RELOCATION_MATCH PASS   Release_013d2e2c
+0122add0   RELOCATION_MATCH PASS   Static_operator_new_00c1c820_on_0143bafc_0122add0
+0122ade0   RELOCATION_MATCH PASS   Static_operator_new_00c1c820_on_0143bb14_0122ade0
+0122adf0   RELOCATION_MATCH PASS   Static_CBase_on_0143bb34_0122adf0
+0122ae30   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+0122ae30   RELOCATION_MATCH PASS   Static_CEngineWaterRenderer_Destructor_on_0143bdb0_0122ae30
+0053d970   RELOCATION_MATCH PASS   OnUnhovered
+0055bb40   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0055bb40   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0055bb40   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0055bb40   RELOCATION_MATCH PASS   GIsAnyAlreadyHovered
+0055bbf0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0055bbf0   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0055bbf0   RELOCATION_MATCH PASS   RemoveFromHoveredList
+0067f810   WARN SHARED_HEADER_AVAILABLE CPhysicalPrimitiveInit (engine/CPhysicalPrimitiveInit.h)
+0067f810   RELOCATION_MATCH PASS   SetPPrimitiveFromType
+00699bf0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00699bf0   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+00699bf0   WARN SHARED_HEADER_AVAILABLE CCameraManagerDef (engine/CCameraManagerDef.h)
+00699bf0   WARN SHARED_HEADER_AVAILABLE CCameraManagerSetDef (engine/CCameraManagerSetDef.h)
+00699bf0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00699bf0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00699bf0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00699bf0   WARN SHARED_HEADER_AVAILABLE CAIGameCameraBase (engine/CAIGameCameraBase.h)
+00699bf0   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00699bf0   WARN RELOC_NAME: ??1?$_List_base@U?$pair@VC3DVector@@VCRGBColour@@@std@@V?$allocator@U?$pair@VC3DVector@@VCRGBColour@@@std@@@2@@std@@QAE@XZ -> 0069cdb0 labelled '_global::StdList_Clear_0069cdb0'
+00699bf0   RELOCATION_MATCH PASS   ~CGameCameraManager
+008cff60   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008cff60   WARN SHARED_HEADER_AVAILABLE CGameScriptThing (engine/CGameScriptThing.h)
+008cff60   RELOCATION_MATCH PASS   CGameScriptThing
+00b81450   WARN SHARED_HEADER_AVAILABLE CParticleSimulationRenderData (engine/CParticleSimulationRenderData.h)
+00b81450   WARN SHARED_HEADER_AVAILABLE CParticleSimulation (engine/CParticleSimulation.h)
+00b81450   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00b81450   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationMeshBase (engine/CEngineClothSimulationMeshBase.h)
+00b81450   RELOCATION_MATCH PASS   ClearStaticParticleSims
+00b81d60   WARN SHARED_HEADER_AVAILABLE CParticleSimulationRenderData (engine/CParticleSimulationRenderData.h)
+00b81d60   WARN SHARED_HEADER_AVAILABLE CParticleSimulation (engine/CParticleSimulation.h)
+00b81d60   RELOCATION_MATCH PASS   ClearParticleSims
+0122ad80   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+0122ad80   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationMeshBase (engine/CEngineClothSimulationMeshBase.h)
+0122ad80   RELOCATION_MATCH PASS   _$E2
+012248d0   RELOCATION_MATCH PASS   g_CStatic_0122ad80_0122ad80
+strict leaf + headers: 51 / 51 MATCH or RELOCATION_MATCH with PASS
