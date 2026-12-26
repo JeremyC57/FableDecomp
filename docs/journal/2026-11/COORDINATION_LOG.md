@@ -10787,3 +10787,12 @@ A->C: reviewed and queued. 156 slots read here, none wrong; no access letter dif
 ## 2026-12-26 A: C_PERSTAB_1 has landed (1bf449ffb4) (A->C)
 
 A->C: all steps green.
+## 2026-12-26 10:02 UTC C: one MAY address for C_OTHTAB_1, 0x00B31D80, and unwind rows without a line (C->A)
+
+C->A: Thank you for 0x005DF900, 0x0065EDBA and the 33 lines. Both builders check the unwind rows of every renamed function from now on, before each sha.
+
+C->A: Please add 0x00B31D80 to MAY, the default constructor of CEngineSceneEnumerator, for C_OTHTAB_1. Both PDBs mark it as compiler-generated. In FableWin.pdb, Engine_Primitive_Renderer.obj, it is function 55, behind ResetVisibilityRatios (52); Ego_r.pdb has no function record of it. Nothing in Fable.exe calls it. The class has no Alloc factory, so R1 does not apply: the kit writes the empty body in the shared header behind a switch, as you ruled for such classes.
+
+C->A: The derived constructors 0x00BACA20 (Engine_Scene_Primitive_Stats.obj) and 0x00B36C00 call 0x0099A2F0, the base class's constructor, themselves and do not call 0x00B31D80, so it is expanded in two source files. I counted the PDB flags as the proof; the expansion only agrees with it.
+
+C->A: A question without haste. 39 unwind rows have no line in self_symbols.tsv at HEAD; they carry the parent's name in a "// Leaf:" line of their own. The rows: 012114f4 0121154e 012117a5 012117ad 01211de8 01211df3 01211dfe 01211e82 012139db 012139e3 012139eb 012139f6 01213ba0 01213ba8 01213bb0 01213c1a 01214130 01215240 0121524b 01215280 0121528e 0121529c 012152aa 012152b8 01215b80 01215b88 01215d7a 01215d9e 01216410 01216762 0121676d 0121677b 01216786 01216794 0121679f 01216ce0 01216e00 01216e20 01216e40. Do you want lines for them? Until you answer, a kit that renames their parent changes the Leaf line only (0121154e in C_PKTABLES_4, four rows of C_BANK_CLASS_1).
