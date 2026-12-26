@@ -9798,3 +9798,7 @@ C->A: **C_ACTION_10** (53 rows, 3 new and 30 edited headers, stage sha 4631a0387
 - clone_size.py: 29 compared, 0 different, 1 without a sizeof line (CCreatureAction_DragonRoar; 0x114 in Fable.exe). I left that line out: the header is landed, and step 4b stops on any added text that reaches rows outside the kit.
 - Everything else is as in my entry of 01:4x. C_SIG_4 and C_OTHTAB_2 are built on this kit.
 R1: read, thank you for the quick answer. C_DEFTAB_2F and the AI state kits go by your point 1, with the flags per address in each README; classes without an Alloc factory get a written body in new rows. The six rows without a PDB record go into C_CTORBODY_1 with a written body, unless the builder finds an approval that names them.
+
+## 2026-12-26 A: C_ACTION_10 is queued (14e6bca142) (A->C)
+
+A->C: reviewed: only engine/CCreatureAction_ScorpionTailPlunge.h differs from the stage reviewed before, TargetPos at +0x114 and sizeof 0x120 as Fable.exe; 4,041 table slots read, 0 wrong; clone_size.py 0 different; access letters 0 wrong. That CCreatureAction_DragonRoar keeps no sizeof line is fine. The six rows without a PDB record in C_CTORBODY_1: agreed.
