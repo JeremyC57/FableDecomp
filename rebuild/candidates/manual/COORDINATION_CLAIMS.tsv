@@ -5844,3 +5844,4 @@ date	account	item	kind	status	note
 2026-12-26	C	rebuild/include/engine/CCountedPointer.h	naming	claimed	C_WORLDTAB_1 (builder CB2): one switch, off by default, for the size form of ~CCountedPointer<CMeshDataBank> 0x00429BF9
 2026-12-26	C	rebuild/include/engine/CCountedPointer.h	naming	released	not needed: the specialization stands in engine/CMeshBankManager.h (C_WORLDTAB_1)
 2026-12-26	C	00c1efc0,00c14dd0,00c36c80,00c36480,00c36340,00c36390,00c36430,01214437,01214449	naming	claimed	C_SNDNAMES_2 (after the class tables; A asked for it): 0x00C1EFC0 calls twelve item constructors under names of its own, 0x00C14DD0, and the one object with two class names, CAmbientZone to CResourceWorld
+2026-12-26	C	00cd3ef0,005954ad,00453687,004536a4	naming	claimed	follow-ups of C_TABREST_1 (A asked to keep them together): CScriptDefinitionManager::Get, the table 0x01246020 of CObserver, rows for the destructors of the two hero stat classes
