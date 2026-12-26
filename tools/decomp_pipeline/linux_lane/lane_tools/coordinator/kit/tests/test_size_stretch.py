@@ -51,6 +51,18 @@ CASES = [('all three conditions hold', case(True, 'LEAFEQ_R1D SIZE_STRETCH_ACCEP
  ('16 -> 4 at a multiple of 16', case(False, GOOD, new=4)),
  ('1 -> 16 stays refused', case(False, GOOD, head=1, new=16)),
  ('R1c as before: the address is no multiple of 16', case(True, 'LEAFEQ_R1C ALIGN_ACCEPT', row=17))]
+def gate():   # land_check.sh: the line that keeps the list the coordinator's, run in a git tree; and step 7d's grade condition knows both verdict words
+    s = open(os.path.join(KIT, 'land_check.sh'), encoding='utf-8').read(); l = [x for x in s.split('\n') if x.startswith('git diff --quiet HEAD -- rebuild/oracles/size_stretch.tsv')]
+    if len(l) != 1 or s.index(l[0]) > s.index('\nstep 7d\n') or s.index(l[0]) < s.index('\nstep 3b\n'): return False, 'no stop for a changed list'
+    out = []
+    with tempfile.TemporaryDirectory() as t:
+        T = os.path.join(t, 'rebuild/oracles/size_stretch.tsv'); os.makedirs(os.path.dirname(T)); open(T, 'w').write('a\n'); git = ['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-C', t]
+        for c in (['init', '-q'], ['add', '.'], ['commit', '-qm', 'x', '--no-gpg-sign']): subprocess.run(git + c, check=True)
+        go = lambda: subprocess.run(['bash', '-c', 'stop() { echo "CHAIN_STOP $*"; exit 1; }\n' + l[0]], cwd=t, capture_output=True).returncode
+        out.append(go()); open(T, 'a').write('b\n'); out.append(go()); os.remove(T); out.append(go())
+    g = [x for x in s.split('\n') if 'if grep -q' in x and 'R1D SIZE_STRETCH_ACCEPT' in x and 'R1C ALIGN_ACCEPT' in x]; j = s.index(g[0]) if len(g) == 1 else -1
+    return out == [0, 1, 1] and j > 0 and 'needs the step-4 grade unchanged' in s[j:j + 700], str(out)
+CASES.append(('land_check.sh: a kit cannot change the list, and the grade condition covers the new verdict', gate()))
 bad = 0
 for n, (ok, out) in CASES: bad += not ok; print('ok  ' if ok else 'FAIL', n, '' if ok else '\n     ' + out.strip()[-400:])
 print(f'{len(CASES)} cases, {bad} failed'); sys.exit(1 if bad else 0)
