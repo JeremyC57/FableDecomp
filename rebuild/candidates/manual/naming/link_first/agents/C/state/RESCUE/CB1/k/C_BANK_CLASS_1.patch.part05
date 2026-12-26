@@ -2075,12 +2075,20 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01210d20_01210d20.cpp b/reb
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01210d40_01210d40.cpp b/rebuild/src/compiled/01/21/global_Unwind01210d40_01210d40.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind01210d40_01210d40.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01210d40_01210d40.cpp
-@@ -1,4 +1,4 @@
+@@ -1,10 +1,10 @@
 -// EH unwind funclet @ 0x01210D40 of _unattributed::unattributed_Call00c0a3b0_00c0a3b0 (parent @ 0x00C0A3B0): VC7.1 emits the
 +// EH unwind funclet @ 0x01210D40 of PKCTRList<CStreamSoundBank>::ForEach (parent @ 0x00C0A3B0): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01210D40, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ?ForEach@?$PKCTRList@VCScriptHost@@@@UAEXPAX@Z
++// Leaf: ?ForEach@?$PKCTRList@VCStreamSoundBank@@@@UAEXPAX@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c0/unattributed_Call00c0a3b0_00c0a3b0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01210da0_01210da0.cpp b/rebuild/src/compiled/01/21/global_Unwind01210da0_01210da0.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind01210da0_01210da0.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01210da0_01210da0.cpp
@@ -2111,12 +2119,20 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01210ff2_01210ff2.cpp b/reb
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01211007_01211007.cpp b/rebuild/src/compiled/01/21/global_Unwind01211007_01211007.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind01211007_01211007.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01211007_01211007.cpp
-@@ -1,4 +1,4 @@
+@@ -1,10 +1,10 @@
 -// EH unwind funclet @ 0x01211007 of _unattributed::unattributed_Create00c0e770_00c0e770 (parent @ 0x00C0E770): VC7.1 emits the
 +// EH unwind funclet @ 0x01211007 of CStreamSoundBank::CreateMemorySample (parent @ 0x00C0E770): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211007, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ?CreateMemorySample@CScriptHost@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z
++// Leaf: ?CreateMemorySample@CStreamSoundBank@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c0/unattributed_Create00c0e770_00c0e770.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind0121101c_0121101c.cpp b/rebuild/src/compiled/01/21/global_Unwind0121101c_0121101c.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind0121101c_0121101c.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind0121101c_0121101c.cpp
@@ -2138,12 +2154,20 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01211031_01211031.cpp b/reb
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01211046_01211046.cpp b/rebuild/src/compiled/01/21/global_Unwind01211046_01211046.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind01211046_01211046.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01211046_01211046.cpp
-@@ -1,4 +1,4 @@
+@@ -1,10 +1,10 @@
 -// EH unwind funclet @ 0x01211046 of _unattributed::unattributed_Create00c0e8e0_00c0e8e0 (parent @ 0x00C0E8E0): VC7.1 emits the
 +// EH unwind funclet @ 0x01211046 of CStreamSoundBank::CreateGroup (parent @ 0x00C0E8E0): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01211046, oracle length 11 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ?CreateGroup@CScriptHost@@QAEPAUCDriverGroup@@K@Z
++// Leaf: ?CreateGroup@CStreamSoundBank@@QAEPAUCDriverGroup@@K@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c0/CScriptHost_CreateGroup_00c0e8e0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind0121105b_0121105b.cpp b/rebuild/src/compiled/01/21/global_Unwind0121105b_0121105b.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind0121105b_0121105b.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind0121105b_0121105b.cpp
@@ -2444,19 +2468,3 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01211de8_01211de8.cpp b/reb
 -// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
 -// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
 +// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It destroys the local CSegmentFile (0x00C2DBE0).
-+// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
- // Flags: /EHsc
- // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x0 of the parent's 43-byte `$L` block. Proof
- //        (pass 33 kit g12 tools/funclet_proof.py): the whole compiled block equals retail [0x01211DE8, +43) under a relocation mask, the block
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01211df3_01211df3.cpp b/rebuild/src/compiled/01/21/global_Unwind01211df3_01211df3.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01211df3_01211df3.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01211df3_01211df3.cpp
-@@ -1,7 +1,7 @@
- // EH funclet @ 0x01211DF3 of ReadDeferredBank (parent @ 0x00C16F00): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
- // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
--// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
--// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z
-+// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It destroys the CString of a segment name (0x00C0BA40).
-+// Leaf: ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
- // Flags: /EHsc
- // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0xb of the parent's 43-byte `$L` block. Proof

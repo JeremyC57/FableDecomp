@@ -47,12 +47,7 @@ Slots:
 - `CSoundAtmosChannel` 0x012B53B0: 0 0x00C38410, 1 0x00C38600, 2 0x00C38400, 3 0x00C38680
 - `CCoda3DSource` 0x012B5AB0: 0 0x00C3D910, 1 0x00C3D990, 2 0x00C3CFB0, 3 0x00C41060, 4 0x00C44170, 5 0x00C412D0, 6 0x00C41880, 7 0x00C418A0, 8 0x00C418C0
 
-**Rows outside the kit that hold one of these tables and are still wrong:**
-
-- 0x012B1AB0: 0x00C473F0
-- 0x012B2828: 0x00C2C6B0 0x00C2CC60
-- 0x012B28D8: 0x00C154F0 0x00C159A0
-- 0x012B29B0: 0x00C15900 0x00C15950
+**Rows outside the kit that hold one of these tables:** none is wrong once C_EVENT_LISTS_1 has landed, which goes before this kit. 0x00C473F0 (0x012B1AB0) writes all five slots at HEAD; 0x00C2C6B0 and 0x00C2CC60 (0x012B2828), 0x00C154F0 and 0x00C159A0 (0x012B28D8) and 0x00C15900 and 0x00C15950 (0x012B29B0) are rows of C_EVENT_LISTS_1.
 
 The destructor of the sound system, 0x00C09380, also writes tables of this library with too few slots. It belongs to the group of `CSoundSystem` and `CItemDispatcher` and is cured in C_BANK_CLASS_1.
 

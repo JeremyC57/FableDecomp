@@ -1,3 +1,568 @@
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V&) { return 0; }
++struct __declspec(novtable) SBare : public PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank> { SBare() : PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>(0) { } };      // keeps the table its base stored
++static int Check()
+ {
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c15170(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
++    static unsigned long raw[4]; CTypedListBase* list = new (raw) SBare; unsigned long own = raw[0]; raw[2] = 0x2222UL; g_nFreed = 0;
++    list->~CTypedListBase(); if (raw[0] == own || raw[2] != 0x2222UL || g_nFreed) return 1;
++    list = new (raw) SBare; g_nFreed = 0; delete list; if (g_nFreed != 1 || g_freed != raw) return 2;
++    return 0;
+ }
+-
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    int step = Check();
++    if (step) { std::printf("00c158e0 FAIL step %d\n", step); return 1; }
+     std::printf("CLandscapeBackgroundPatch_00c158e0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c159f0_test.cpp b/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c159f0_test.cpp
+index 9d2a38cfa6..bc359fce57 100644
+--- a/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c159f0_test.cpp
++++ b/rebuild/tests/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c159f0_test.cpp
+@@ -1,55 +1,62 @@
++// Behaviour test for 0x00C159F0: through slot 4 the list is destroyed, and it is freed only when it is deleted. It runs the row's own code.
+ #include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
+-};
+-
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c15950(CLandscapeBackgroundPatch* self)
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c159f0.cpp"
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++struct SBox { void* items[8]; long count; };
++#define BOX (reinterpret_cast<SBox*>(PAllocator))
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
++PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
++void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
+ {
+-    g_last_dtor = self;
+-    self->destroyed = 1;
++    for (long i = 0; i < BOX->count; ++i)
++        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
+ }
+-
+-void operator delete(void* p)
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
++void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
++void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V&) { return 0; }
++static int Check()
+ {
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c15950(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
++    static unsigned long raw[12]; CTypedListBase* list = new (raw) CSoundAtmosList(0); g_nFreed = 0;
++    list->~CTypedListBase(); if (g_nTrees != 0 || g_treeDead != &raw[2] || g_nFreed) return 1;
++    list = new (raw) CSoundAtmosList(0); g_nFreed = 0; delete list; if (g_nTrees != 0 || g_nFreed != 1 || g_freed != raw) return 2;
++    return 0;
+ }
+-
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
++    int step = Check();
++    if (step) { std::printf("00c159f0 FAIL step %d\n", step); return 1; }
+     std::printf("CLandscapeBackgroundPatch_00c159f0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151c0_test.cpp b/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151c0_test.cpp
+index 1a1641b815..3503a2c7da 100644
+--- a/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151c0_test.cpp
++++ b/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151c0_test.cpp
+@@ -1,2 +1,46 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c151c0\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C151C0: PKCTRList<CSoundAtmosChannel>::Find makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back. It runs the row's own code.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151c0.cpp"
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++class CSoundAtmosChannel { public: long w[3]; };
++static int g_nBase = 0; template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++struct CRecorder : public PKCContainer_00c17b70 {       // a container that writes down which slot is called and with what
++    long slot; const void* a; const void* b; long n; void* give; CRecorder() : slot(-1), a(0), b(0), n(0), give(0) { }
++    int Hit(long s, const void* x, const void* y, long k) { slot = slot == -1 ? s : 99; a = x; b = y; n = k; return 0; }
++    virtual int IsArray() { return Hit(0, 0, 0, 0); }  virtual int IsTree() { return Hit(1, 0, 0, 0); }  virtual void MorphToArray(void* c) { Hit(2, c, 0, 0); }  virtual void MorphToTree(void* c) { Hit(3, c, 0, 0); }
++    virtual void Reserve(long k) { Hit(4, 0, 0, k); }  virtual void Add(void* c, void* i) { Hit(5, c, i, 0); }  virtual void Remove(void* c, void* i) { Hit(6, c, i, 0); }  virtual void* Find(void* c, const void* i) { Hit(7, c, i, 0); return give; }
++    virtual void* FindByKey(void* c, const void* i) { Hit(8, c, i, 0); return give; }  virtual void* GetItemByIndex(long k) { Hit(9, 0, 0, k); return give; }  virtual long GetCount() { Hit(10, 0, 0, 0); return 31; }
++    virtual void* GetFirst() { Hit(11, 0, 0, 0); return give; }  virtual void* GetLast() { Hit(12, 0, 0, 0); return give; }  virtual void ForEach(void* v) { Hit(13, v, 0, 0); }
++};
++typedef PKCTRList<CSoundAtmosChannel> TList;
++struct SList : public TList { explicit SList(PKCContainer_00c17b70* impl) : TList(impl) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
++static int Check()
++{
++    static CRecorder box; static CSoundAtmosChannel item, other; box.give = &other; static SList front(&box); TList* list = &front;
++    CSoundAtmosChannel* answer = list->TList::Find(&item);
++    if (box.slot != 7 || box.a != list || box.b != &item || answer != &other) return 1;
++    box.give = 0; if (list->TList::Find(&item) != 0) return 2;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c151c0 FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c151c0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151e0_test.cpp b/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151e0_test.cpp
+index 37decfadb9..568a966c94 100644
+--- a/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151e0_test.cpp
++++ b/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151e0_test.cpp
+@@ -1,2 +1,45 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c151e0\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C151E0: PKCTRList<CSoundAtmosChannel>::Remove makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back. It runs the row's own code.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151e0.cpp"
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++class CSoundAtmosChannel { public: long w[3]; };
++static int g_nBase = 0; template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++struct CRecorder : public PKCContainer_00c17b70 {       // a container that writes down which slot is called and with what
++    long slot; const void* a; const void* b; long n; void* give; CRecorder() : slot(-1), a(0), b(0), n(0), give(0) { }
++    int Hit(long s, const void* x, const void* y, long k) { slot = slot == -1 ? s : 99; a = x; b = y; n = k; return 0; }
++    virtual int IsArray() { return Hit(0, 0, 0, 0); }  virtual int IsTree() { return Hit(1, 0, 0, 0); }  virtual void MorphToArray(void* c) { Hit(2, c, 0, 0); }  virtual void MorphToTree(void* c) { Hit(3, c, 0, 0); }
++    virtual void Reserve(long k) { Hit(4, 0, 0, k); }  virtual void Add(void* c, void* i) { Hit(5, c, i, 0); }  virtual void Remove(void* c, void* i) { Hit(6, c, i, 0); }  virtual void* Find(void* c, const void* i) { Hit(7, c, i, 0); return give; }
++    virtual void* FindByKey(void* c, const void* i) { Hit(8, c, i, 0); return give; }  virtual void* GetItemByIndex(long k) { Hit(9, 0, 0, k); return give; }  virtual long GetCount() { Hit(10, 0, 0, 0); return 31; }
++    virtual void* GetFirst() { Hit(11, 0, 0, 0); return give; }  virtual void* GetLast() { Hit(12, 0, 0, 0); return give; }  virtual void ForEach(void* v) { Hit(13, v, 0, 0); }
++};
++typedef PKCTRList<CSoundAtmosChannel> TList;
++struct SList : public TList { explicit SList(PKCContainer_00c17b70* impl) : TList(impl) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
++static int Check()
++{
++    static CRecorder box; static CSoundAtmosChannel item, other; box.give = &other; static SList front(&box); TList* list = &front;
++    list->TList::Remove(&item);
++    if (box.slot != 6 || box.a != list || box.b != &item) return 1;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c151e0 FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c151e0\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c15200_test.cpp b/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c15200_test.cpp
+index b500445bc8..0df8c4b541 100644
+--- a/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c15200_test.cpp
++++ b/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c15200_test.cpp
+@@ -1,2 +1,45 @@
+-#include <stdio.h>
+-int main(void){ printf("PASS_00c15200\n"); return 0; }
+\ No newline at end of file
++// Behaviour test for 0x00C15200: PKCTRList<CSoundAtmosChannel>::Add makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back. It runs the row's own code.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c15200.cpp"
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++class CSoundAtmosChannel { public: long w[3]; };
++static int g_nBase = 0; template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++struct CRecorder : public PKCContainer_00c17b70 {       // a container that writes down which slot is called and with what
++    long slot; const void* a; const void* b; long n; void* give; CRecorder() : slot(-1), a(0), b(0), n(0), give(0) { }
++    int Hit(long s, const void* x, const void* y, long k) { slot = slot == -1 ? s : 99; a = x; b = y; n = k; return 0; }
++    virtual int IsArray() { return Hit(0, 0, 0, 0); }  virtual int IsTree() { return Hit(1, 0, 0, 0); }  virtual void MorphToArray(void* c) { Hit(2, c, 0, 0); }  virtual void MorphToTree(void* c) { Hit(3, c, 0, 0); }
++    virtual void Reserve(long k) { Hit(4, 0, 0, k); }  virtual void Add(void* c, void* i) { Hit(5, c, i, 0); }  virtual void Remove(void* c, void* i) { Hit(6, c, i, 0); }  virtual void* Find(void* c, const void* i) { Hit(7, c, i, 0); return give; }
++    virtual void* FindByKey(void* c, const void* i) { Hit(8, c, i, 0); return give; }  virtual void* GetItemByIndex(long k) { Hit(9, 0, 0, k); return give; }  virtual long GetCount() { Hit(10, 0, 0, 0); return 31; }
++    virtual void* GetFirst() { Hit(11, 0, 0, 0); return give; }  virtual void* GetLast() { Hit(12, 0, 0, 0); return give; }  virtual void ForEach(void* v) { Hit(13, v, 0, 0); }
++};
++typedef PKCTRList<CSoundAtmosChannel> TList;
++struct SList : public TList { explicit SList(PKCContainer_00c17b70* impl) : TList(impl) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
++static int Check()
++{
++    static CRecorder box; static CSoundAtmosChannel item, other; box.give = &other; static SList front(&box); TList* list = &front;
++    list->TList::Add(&item);
++    if (box.slot != 5 || box.a != list || box.b != &item) return 1;
++    return 0;
++}
++int main()
++{
++    int step = Check();
++    if (step) { std::printf("00c15200 FAIL step %d\n", step); return 1; }
++    std::printf("PASS_00c15200\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152d0_test.cpp b/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152d0_test.cpp
+index 5f52712b54..408e812bb7 100644
+--- a/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152d0_test.cpp
++++ b/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152d0_test.cpp
+@@ -1,72 +1,46 @@
+-// Behaviour test for 0x00C152D0 PKCTRList<CEventScript>::Find (list vtable 0x012B2888 slot 7): links the row object and checks that the
+-// list forwards to its container implementation (+4), container slot 7, passing the list itself as the first argument.
+-// The libpk/PKCTRList.h members other than Find get stub bodies here (the list's vtable names them); Find comes from the row.
++// Behaviour test for 0x00C152D0: PKCTRList<CSoundAtmos>::Find makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back. It runs the row's own code.
+ #include <cstdio>
+-#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
+-#include "libpk/PKCTRList.h"
+-class CEventScript;               // the item type, opaque here (libpk/CEventScript.h models it under an opt-in); the list stores pointers only
+-static int g_slot = -1;
+-static const void* g_a = 0;
+-static const void* g_b = 0;
+-static long g_found = 7;           // storage standing for a CEventScript item
+-int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
+-int PKCContainer_00c17b70::IsTree() { return 0; }
+-void PKCContainer_00c17b70::MorphToArray(void*) { }
+-void PKCContainer_00c17b70::MorphToTree(void*) { }
+-void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }
+-void PKCContainer_00c17b70::Remove(void*, void*) { }
+-void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
+-long PKCContainer_00c17b70::GetCount() { return 0; }
+-void* PKCContainer_00c17b70::GetFirst() { return 0; }
+-void* PKCContainer_00c17b70::GetLast() { return 0; }
+-void PKCContainer_00c17b70::ForEach(void*) { }
+-struct CRecordingContainer : PKCContainer_00c17b70 {
+-    virtual int IsArray() { return 0; }
+-    virtual int IsTree() { return 0; }
+-    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
+-    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
+-    virtual void Reserve(long) { g_slot = 4; }
+-    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
+-    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
+-    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &g_found; }
+-    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
+-    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
+-    virtual long GetCount() { g_slot = 10; return 0; }
+-    virtual void* GetFirst() { g_slot = 11; return 0; }
+-    virtual void* GetLast() { g_slot = 12; return 0; }
+-    virtual void ForEach(void*) { g_slot = 13; }
+-};
+-template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
+-template <class T> void PKCTRList<T>::MorphToTree() { std::printf("FAIL stub MorphToTree\n"); }
+-template <class T> void PKCTRList<T>::Remove(T*) { std::printf("FAIL stub Remove\n"); }
+-template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
+-template <class T> void PKCTRList<T>::ForEach(void*) { }
+-template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
+-template <class T> T* PKCTRList<T>::GetLast() { return 0; }
+-template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
+-template <class T> void PKCTRList<T>::Reserve(long) { }
+-template <class T> long PKCTRList<T>::GetCount() { return 0; }
+-struct CTestList : PKCTRList<CEventScript> {
+-    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CEventScript>(impl) { }
+-    virtual int IsEqual(const void*, const void*) const { return 0; }
+-    virtual int IsLess(const void*, const void*) const { return 0; }
+-    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
+-    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152d0.cpp"
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++class CSoundAtmos { public: long w[3]; };
++static int g_nBase = 0; template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++struct CRecorder : public PKCContainer_00c17b70 {       // a container that writes down which slot is called and with what
++    long slot; const void* a; const void* b; long n; void* give; CRecorder() : slot(-1), a(0), b(0), n(0), give(0) { }
++    int Hit(long s, const void* x, const void* y, long k) { slot = slot == -1 ? s : 99; a = x; b = y; n = k; return 0; }
++    virtual int IsArray() { return Hit(0, 0, 0, 0); }  virtual int IsTree() { return Hit(1, 0, 0, 0); }  virtual void MorphToArray(void* c) { Hit(2, c, 0, 0); }  virtual void MorphToTree(void* c) { Hit(3, c, 0, 0); }
++    virtual void Reserve(long k) { Hit(4, 0, 0, k); }  virtual void Add(void* c, void* i) { Hit(5, c, i, 0); }  virtual void Remove(void* c, void* i) { Hit(6, c, i, 0); }  virtual void* Find(void* c, const void* i) { Hit(7, c, i, 0); return give; }
++    virtual void* FindByKey(void* c, const void* i) { Hit(8, c, i, 0); return give; }  virtual void* GetItemByIndex(long k) { Hit(9, 0, 0, k); return give; }  virtual long GetCount() { Hit(10, 0, 0, 0); return 31; }
++    virtual void* GetFirst() { Hit(11, 0, 0, 0); return give; }  virtual void* GetLast() { Hit(12, 0, 0, 0); return give; }  virtual void ForEach(void* v) { Hit(13, v, 0, 0); }
+ };
++typedef PKCTRList<CSoundAtmos> TList;
++struct SList : public TList { explicit SList(PKCContainer_00c17b70* impl) : TList(impl) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
++static int Check()
++{
++    static CRecorder box; static CSoundAtmos item, other; box.give = &other; static SList front(&box); TList* list = &front;
++    CSoundAtmos* answer = list->TList::Find(&item);
++    if (box.slot != 7 || box.a != list || box.b != &item || answer != &other) return 1;
++    box.give = 0; if (list->TList::Find(&item) != 0) return 2;
++    return 0;
++}
+ int main()
+ {
+-    CRecordingContainer impl;
+-    CTestList obj(&impl);
+-    PKCTRList<CEventScript>* list = &obj;
+-    const void* base = static_cast<const void*>(list);
+-    long itemStorage = 3;
+-    CEventScript& item = *reinterpret_cast<CEventScript*>(&itemStorage);
+-    (void)itemStorage;
+-    CEventScript* r = list->Find(&item);
+-    if (!(g_slot == 7 && g_a == base && g_b == &item && r == (void*)&g_found)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c152d0 FAIL step %d\n", step); return 1; }
+     std::printf("PASS_00c152d0\n");
+     return 0;
+ }
+diff --git a/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152f0_test.cpp b/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152f0_test.cpp
+index 6d0d69cd58..c7fd16748f 100644
+--- a/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152f0_test.cpp
++++ b/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152f0_test.cpp
+@@ -1,72 +1,45 @@
+-// Behaviour test for 0x00C152F0 PKCTRList<CEventScript>::Remove (list vtable 0x012B2888 slot 8): links the row object and checks that the
+-// list forwards to its container implementation (+4), container slot 6, passing the list itself as the first argument.
+-// The libpk/PKCTRList.h members other than Remove get stub bodies here (the list's vtable names them); Remove comes from the row.
++// Behaviour test for 0x00C152F0: PKCTRList<CSoundAtmos>::Remove makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back. It runs the row's own code.
+ #include <cstdio>
+-#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
+-#include "libpk/PKCTRList.h"
+-class CEventScript;               // the item type, opaque here (libpk/CEventScript.h models it under an opt-in); the list stores pointers only
+-static int g_slot = -1;
+-static const void* g_a = 0;
+-static const void* g_b = 0;
+-static long g_found = 7;           // storage standing for a CEventScript item
+-int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
+-int PKCContainer_00c17b70::IsTree() { return 0; }
+-void PKCContainer_00c17b70::MorphToArray(void*) { }
+-void PKCContainer_00c17b70::MorphToTree(void*) { }
+-void PKCContainer_00c17b70::Reserve(long) { }
+-void PKCContainer_00c17b70::Add(void*, void*) { }
+-void PKCContainer_00c17b70::Remove(void*, void*) { }
+-void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
+-void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
+-long PKCContainer_00c17b70::GetCount() { return 0; }
+-void* PKCContainer_00c17b70::GetFirst() { return 0; }
+-void* PKCContainer_00c17b70::GetLast() { return 0; }
+-void PKCContainer_00c17b70::ForEach(void*) { }
+-struct CRecordingContainer : PKCContainer_00c17b70 {
+-    virtual int IsArray() { return 0; }
+-    virtual int IsTree() { return 0; }
+-    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
+-    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
+-    virtual void Reserve(long) { g_slot = 4; }
+-    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
+-    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
+-    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &g_found; }
+-    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
+-    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
+-    virtual long GetCount() { g_slot = 10; return 0; }
+-    virtual void* GetFirst() { g_slot = 11; return 0; }
+-    virtual void* GetLast() { g_slot = 12; return 0; }
+-    virtual void ForEach(void*) { g_slot = 13; }
+-};
+-template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
+-template <class T> void PKCTRList<T>::MorphToTree() { std::printf("FAIL stub MorphToTree\n"); }
+-template <class T> T* PKCTRList<T>::Find(const T*) { std::printf("FAIL stub Find\n"); return 0; }
+-template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
+-template <class T> void PKCTRList<T>::ForEach(void*) { }
+-template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
+-template <class T> T* PKCTRList<T>::GetLast() { return 0; }
+-template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
+-template <class T> void PKCTRList<T>::Reserve(long) { }
+-template <class T> long PKCTRList<T>::GetCount() { return 0; }
+-struct CTestList : PKCTRList<CEventScript> {
+-    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CEventScript>(impl) { }
+-    virtual int IsEqual(const void*, const void*) const { return 0; }
+-    virtual int IsLess(const void*, const void*) const { return 0; }
+-    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
+-    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152f0.cpp"
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++class CSoundAtmos { public: long w[3]; };
++static int g_nBase = 0; template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++struct CRecorder : public PKCContainer_00c17b70 {       // a container that writes down which slot is called and with what
++    long slot; const void* a; const void* b; long n; void* give; CRecorder() : slot(-1), a(0), b(0), n(0), give(0) { }
++    int Hit(long s, const void* x, const void* y, long k) { slot = slot == -1 ? s : 99; a = x; b = y; n = k; return 0; }
++    virtual int IsArray() { return Hit(0, 0, 0, 0); }  virtual int IsTree() { return Hit(1, 0, 0, 0); }  virtual void MorphToArray(void* c) { Hit(2, c, 0, 0); }  virtual void MorphToTree(void* c) { Hit(3, c, 0, 0); }
++    virtual void Reserve(long k) { Hit(4, 0, 0, k); }  virtual void Add(void* c, void* i) { Hit(5, c, i, 0); }  virtual void Remove(void* c, void* i) { Hit(6, c, i, 0); }  virtual void* Find(void* c, const void* i) { Hit(7, c, i, 0); return give; }
++    virtual void* FindByKey(void* c, const void* i) { Hit(8, c, i, 0); return give; }  virtual void* GetItemByIndex(long k) { Hit(9, 0, 0, k); return give; }  virtual long GetCount() { Hit(10, 0, 0, 0); return 31; }
++    virtual void* GetFirst() { Hit(11, 0, 0, 0); return give; }  virtual void* GetLast() { Hit(12, 0, 0, 0); return give; }  virtual void ForEach(void* v) { Hit(13, v, 0, 0); }
+ };
++typedef PKCTRList<CSoundAtmos> TList;
++struct SList : public TList { explicit SList(PKCContainer_00c17b70* impl) : TList(impl) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
++static int Check()
++{
++    static CRecorder box; static CSoundAtmos item, other; box.give = &other; static SList front(&box); TList* list = &front;
++    list->TList::Remove(&item);
++    if (box.slot != 6 || box.a != list || box.b != &item) return 1;
++    return 0;
++}
+ int main()
+ {
+-    CRecordingContainer impl;
+-    CTestList obj(&impl);
+-    PKCTRList<CEventScript>* list = &obj;
+-    const void* base = static_cast<const void*>(list);
+-    long itemStorage = 3;
+-    CEventScript& item = *reinterpret_cast<CEventScript*>(&itemStorage);
+-    (void)itemStorage;
+-    list->Remove(&item);
+-    if (!(g_slot == 6 && g_a == base && g_b == &item)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c152f0 FAIL step %d\n", step); return 1; }
+     std::printf("OK_00c152f0\n");
+     return 0;
+ }
+diff --git a/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c15310_test.cpp b/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c15310_test.cpp
+index ba89645914..a1d482f73d 100644
+--- a/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c15310_test.cpp
++++ b/rebuild/tests/00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c15310_test.cpp
+@@ -1,72 +1,45 @@
+-// Behaviour test for 0x00C15310 PKCTRList<CEventScript>::Add (list vtable 0x012B2888 slot 9): links the row object and checks that the
+-// list forwards to its container implementation (+4), container slot 5, passing the list itself as the first argument.
+-// The libpk/PKCTRList.h members other than Add get stub bodies here (the list's vtable names them); Add comes from the row.
 +// Behaviour test for 0x00C15310: PKCTRList<CSoundAtmos>::Add makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back. It runs the row's own code.
  #include <cstdio>
 -#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
@@ -1899,556 +2464,3 @@ index c75f90a6dc..f00e6b37fc 100644
 +PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
 +class CSoundAtmosChannel { public: long w[3]; };
 +static int g_nBase = 0; template <class T> void PKCTRList<T>::MorphToTree() { }
-+template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
-+template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
-+template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
-+template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
-+template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
-+template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
-+template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
-+template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
-+template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
-+struct CRecorder : public PKCContainer_00c17b70 {       // a container that writes down which slot is called and with what
-+    long slot; const void* a; const void* b; long n; void* give; CRecorder() : slot(-1), a(0), b(0), n(0), give(0) { }
-+    int Hit(long s, const void* x, const void* y, long k) { slot = slot == -1 ? s : 99; a = x; b = y; n = k; return 0; }
-+    virtual int IsArray() { return Hit(0, 0, 0, 0); }  virtual int IsTree() { return Hit(1, 0, 0, 0); }  virtual void MorphToArray(void* c) { Hit(2, c, 0, 0); }  virtual void MorphToTree(void* c) { Hit(3, c, 0, 0); }
-+    virtual void Reserve(long k) { Hit(4, 0, 0, k); }  virtual void Add(void* c, void* i) { Hit(5, c, i, 0); }  virtual void Remove(void* c, void* i) { Hit(6, c, i, 0); }  virtual void* Find(void* c, const void* i) { Hit(7, c, i, 0); return give; }
-+    virtual void* FindByKey(void* c, const void* i) { Hit(8, c, i, 0); return give; }  virtual void* GetItemByIndex(long k) { Hit(9, 0, 0, k); return give; }  virtual long GetCount() { Hit(10, 0, 0, 0); return 31; }
-+    virtual void* GetFirst() { Hit(11, 0, 0, 0); return give; }  virtual void* GetLast() { Hit(12, 0, 0, 0); return give; }  virtual void ForEach(void* v) { Hit(13, v, 0, 0); }
-+};
-+typedef PKCTRList<CSoundAtmosChannel> TList;
-+struct SList : public TList { explicit SList(PKCContainer_00c17b70* impl) : TList(impl) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
-+static int Check()
-+{
-+    static CRecorder box; static CSoundAtmosChannel item, other; box.give = &other; static SList front(&box); TList* list = &front;
-+    list->TList::MorphToArray();
-+    if (box.slot != 2 || box.a != list) return 1;
-+    return 0;
-+}
-+int main()
-+{
-+    int step = Check();
-+    if (step) { std::printf("00c151a0 FAIL step %d\n", step); return 1; }
-+    std::printf("PASS_00c151a0\n");
-+    return 0;
-+}
-diff --git a/rebuild/tests/00/c1/gapscan_sub00c151b0_00c151b0_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c151b0_00c151b0_test.cpp
-index ebd0385b5c..203bc87ecb 100644
---- a/rebuild/tests/00/c1/gapscan_sub00c151b0_00c151b0_test.cpp
-+++ b/rebuild/tests/00/c1/gapscan_sub00c151b0_00c151b0_test.cpp
-@@ -1,2 +1,45 @@
--#include <stdio.h>
--int main(void){ printf("PASS_00c151b0\n"); return 0; }
-\ No newline at end of file
-+// Behaviour test for 0x00C151B0: PKCTRList<CSoundAtmosChannel>::MorphToTree makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back. It runs the row's own code.
-+#include <cstdio>
-+#include <cstdlib>
-+#include <cstring>
-+#include <new>
-+#include "../src/compiled/00/c1/gapscan_sub00c151b0_00c151b0.cpp"
-+int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
-+void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
-+void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
-+PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
-+class CSoundAtmosChannel { public: long w[3]; };
-+static int g_nBase = 0; template <class T> void PKCTRList<T>::MorphToArray() { }
-+template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
-+template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
-+template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
-+template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
-+template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
-+template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
-+template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
-+template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
-+template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
-+struct CRecorder : public PKCContainer_00c17b70 {       // a container that writes down which slot is called and with what
-+    long slot; const void* a; const void* b; long n; void* give; CRecorder() : slot(-1), a(0), b(0), n(0), give(0) { }
-+    int Hit(long s, const void* x, const void* y, long k) { slot = slot == -1 ? s : 99; a = x; b = y; n = k; return 0; }
-+    virtual int IsArray() { return Hit(0, 0, 0, 0); }  virtual int IsTree() { return Hit(1, 0, 0, 0); }  virtual void MorphToArray(void* c) { Hit(2, c, 0, 0); }  virtual void MorphToTree(void* c) { Hit(3, c, 0, 0); }
-+    virtual void Reserve(long k) { Hit(4, 0, 0, k); }  virtual void Add(void* c, void* i) { Hit(5, c, i, 0); }  virtual void Remove(void* c, void* i) { Hit(6, c, i, 0); }  virtual void* Find(void* c, const void* i) { Hit(7, c, i, 0); return give; }
-+    virtual void* FindByKey(void* c, const void* i) { Hit(8, c, i, 0); return give; }  virtual void* GetItemByIndex(long k) { Hit(9, 0, 0, k); return give; }  virtual long GetCount() { Hit(10, 0, 0, 0); return 31; }
-+    virtual void* GetFirst() { Hit(11, 0, 0, 0); return give; }  virtual void* GetLast() { Hit(12, 0, 0, 0); return give; }  virtual void ForEach(void* v) { Hit(13, v, 0, 0); }
-+};
-+typedef PKCTRList<CSoundAtmosChannel> TList;
-+struct SList : public TList { explicit SList(PKCContainer_00c17b70* impl) : TList(impl) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
-+static int Check()
-+{
-+    static CRecorder box; static CSoundAtmosChannel item, other; box.give = &other; static SList front(&box); TList* list = &front;
-+    list->TList::MorphToTree();
-+    if (box.slot != 3 || box.a != list) return 1;
-+    return 0;
-+}
-+int main()
-+{
-+    int step = Check();
-+    if (step) { std::printf("00c151b0 FAIL step %d\n", step); return 1; }
-+    std::printf("PASS_00c151b0\n");
-+    return 0;
-+}
-diff --git a/rebuild/tests/00/c1/gapscan_sub00c152b0_00c152b0_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c152b0_00c152b0_test.cpp
-index 7d73cf1e4c..5f891ba0ed 100644
---- a/rebuild/tests/00/c1/gapscan_sub00c152b0_00c152b0_test.cpp
-+++ b/rebuild/tests/00/c1/gapscan_sub00c152b0_00c152b0_test.cpp
-@@ -1,72 +1,45 @@
--// Behaviour test for 0x00C152B0 PKCTRList<CEventScript>::MorphToArray (list vtable 0x012B2888 slot 5): links the row object and checks that the
--// list forwards to its container implementation (+4), container slot 2, passing the list itself as the first argument.
--// The libpk/PKCTRList.h members other than MorphToArray get stub bodies here (the list's vtable names them); MorphToArray comes from the row.
-+// Behaviour test for 0x00C152B0: PKCTRList<CSoundAtmos>::MorphToArray makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back. It runs the row's own code.
- #include <cstdio>
--#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
--#include "libpk/PKCTRList.h"
--class CEventScript;               // the item type, opaque here (libpk/CEventScript.h models it under an opt-in); the list stores pointers only
--static int g_slot = -1;
--static const void* g_a = 0;
--static const void* g_b = 0;
--static long g_found = 7;           // storage standing for a CEventScript item
--int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
--int PKCContainer_00c17b70::IsTree() { return 0; }
--void PKCContainer_00c17b70::MorphToArray(void*) { }
--void PKCContainer_00c17b70::MorphToTree(void*) { }
--void PKCContainer_00c17b70::Reserve(long) { }
--void PKCContainer_00c17b70::Add(void*, void*) { }
--void PKCContainer_00c17b70::Remove(void*, void*) { }
--void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
--void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
--void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
--long PKCContainer_00c17b70::GetCount() { return 0; }
--void* PKCContainer_00c17b70::GetFirst() { return 0; }
--void* PKCContainer_00c17b70::GetLast() { return 0; }
--void PKCContainer_00c17b70::ForEach(void*) { }
--struct CRecordingContainer : PKCContainer_00c17b70 {
--    virtual int IsArray() { return 0; }
--    virtual int IsTree() { return 0; }
--    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
--    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
--    virtual void Reserve(long) { g_slot = 4; }
--    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
--    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
--    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &g_found; }
--    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
--    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
--    virtual long GetCount() { g_slot = 10; return 0; }
--    virtual void* GetFirst() { g_slot = 11; return 0; }
--    virtual void* GetLast() { g_slot = 12; return 0; }
--    virtual void ForEach(void*) { g_slot = 13; }
--};
--template <class T> void PKCTRList<T>::MorphToTree() { std::printf("FAIL stub MorphToTree\n"); }
--template <class T> T* PKCTRList<T>::Find(const T*) { std::printf("FAIL stub Find\n"); return 0; }
--template <class T> void PKCTRList<T>::Remove(T*) { std::printf("FAIL stub Remove\n"); }
--template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
--template <class T> void PKCTRList<T>::ForEach(void*) { }
--template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
--template <class T> T* PKCTRList<T>::GetLast() { return 0; }
--template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
--template <class T> void PKCTRList<T>::Reserve(long) { }
--template <class T> long PKCTRList<T>::GetCount() { return 0; }
--struct CTestList : PKCTRList<CEventScript> {
--    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CEventScript>(impl) { }
--    virtual int IsEqual(const void*, const void*) const { return 0; }
--    virtual int IsLess(const void*, const void*) const { return 0; }
--    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
--    virtual int IsKeyLess(const void*, const void*) const { return 0; }
-+#include <cstdlib>
-+#include <cstring>
-+#include <new>
-+#include "../src/compiled/00/c1/gapscan_sub00c152b0_00c152b0.cpp"
-+int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
-+void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
-+void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
-+PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
-+class CSoundAtmos { public: long w[3]; };
-+static int g_nBase = 0; template <class T> void PKCTRList<T>::MorphToTree() { }
-+template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
-+template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
-+template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
-+template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
-+template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
-+template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
-+template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
-+template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
-+template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
-+struct CRecorder : public PKCContainer_00c17b70 {       // a container that writes down which slot is called and with what
-+    long slot; const void* a; const void* b; long n; void* give; CRecorder() : slot(-1), a(0), b(0), n(0), give(0) { }
-+    int Hit(long s, const void* x, const void* y, long k) { slot = slot == -1 ? s : 99; a = x; b = y; n = k; return 0; }
-+    virtual int IsArray() { return Hit(0, 0, 0, 0); }  virtual int IsTree() { return Hit(1, 0, 0, 0); }  virtual void MorphToArray(void* c) { Hit(2, c, 0, 0); }  virtual void MorphToTree(void* c) { Hit(3, c, 0, 0); }
-+    virtual void Reserve(long k) { Hit(4, 0, 0, k); }  virtual void Add(void* c, void* i) { Hit(5, c, i, 0); }  virtual void Remove(void* c, void* i) { Hit(6, c, i, 0); }  virtual void* Find(void* c, const void* i) { Hit(7, c, i, 0); return give; }
-+    virtual void* FindByKey(void* c, const void* i) { Hit(8, c, i, 0); return give; }  virtual void* GetItemByIndex(long k) { Hit(9, 0, 0, k); return give; }  virtual long GetCount() { Hit(10, 0, 0, 0); return 31; }
-+    virtual void* GetFirst() { Hit(11, 0, 0, 0); return give; }  virtual void* GetLast() { Hit(12, 0, 0, 0); return give; }  virtual void ForEach(void* v) { Hit(13, v, 0, 0); }
- };
-+typedef PKCTRList<CSoundAtmos> TList;
-+struct SList : public TList { explicit SList(PKCContainer_00c17b70* impl) : TList(impl) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
-+static int Check()
-+{
-+    static CRecorder box; static CSoundAtmos item, other; box.give = &other; static SList front(&box); TList* list = &front;
-+    list->TList::MorphToArray();
-+    if (box.slot != 2 || box.a != list) return 1;
-+    return 0;
-+}
- int main()
- {
--    CRecordingContainer impl;
--    CTestList obj(&impl);
--    PKCTRList<CEventScript>* list = &obj;
--    const void* base = static_cast<const void*>(list);
--    long itemStorage = 3;
--    CEventScript& item = *reinterpret_cast<CEventScript*>(&itemStorage);
--    (void)itemStorage;
--    list->MorphToArray();
--    if (!(g_slot == 2 && g_a == base && g_b == 0)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
-+    int step = Check();
-+    if (step) { std::printf("00c152b0 FAIL step %d\n", step); return 1; }
-     std::printf("PASS_00c152b0\n");
-     return 0;
- }
-diff --git a/rebuild/tests/00/c1/gapscan_sub00c152c0_00c152c0_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c152c0_00c152c0_test.cpp
-index 8d60b6ea48..e2f67b53f7 100644
---- a/rebuild/tests/00/c1/gapscan_sub00c152c0_00c152c0_test.cpp
-+++ b/rebuild/tests/00/c1/gapscan_sub00c152c0_00c152c0_test.cpp
-@@ -1,72 +1,45 @@
--// Behaviour test for 0x00C152C0 PKCTRList<CEventScript>::MorphToTree (list vtable 0x012B2888 slot 6): links the row object and checks that the
--// list forwards to its container implementation (+4), container slot 3, passing the list itself as the first argument.
--// The libpk/PKCTRList.h members other than MorphToTree get stub bodies here (the list's vtable names them); MorphToTree comes from the row.
-+// Behaviour test for 0x00C152C0: PKCTRList<CSoundAtmos>::MorphToTree makes one call, of the slot of the same name of the container at +4, with the arguments in order, and hands its answer back. It runs the row's own code.
- #include <cstdio>
--#define FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
--#include "libpk/PKCTRList.h"
--class CEventScript;               // the item type, opaque here (libpk/CEventScript.h models it under an opt-in); the list stores pointers only
--static int g_slot = -1;
--static const void* g_a = 0;
--static const void* g_b = 0;
--static long g_found = 7;           // storage standing for a CEventScript item
--int PKCContainer_00c17b70::IsArray() { return 0; }          // the interface's own bodies (the list test needs only the overrides)
--int PKCContainer_00c17b70::IsTree() { return 0; }
--void PKCContainer_00c17b70::MorphToArray(void*) { }
--void PKCContainer_00c17b70::MorphToTree(void*) { }
--void PKCContainer_00c17b70::Reserve(long) { }
--void PKCContainer_00c17b70::Add(void*, void*) { }
--void PKCContainer_00c17b70::Remove(void*, void*) { }
--void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }
--void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
--void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }
--long PKCContainer_00c17b70::GetCount() { return 0; }
--void* PKCContainer_00c17b70::GetFirst() { return 0; }
--void* PKCContainer_00c17b70::GetLast() { return 0; }
--void PKCContainer_00c17b70::ForEach(void*) { }
--struct CRecordingContainer : PKCContainer_00c17b70 {
--    virtual int IsArray() { return 0; }
--    virtual int IsTree() { return 0; }
--    virtual void MorphToArray(void* c) { g_slot = 2; g_a = c; g_b = 0; }
--    virtual void MorphToTree(void* c) { g_slot = 3; g_a = c; g_b = 0; }
--    virtual void Reserve(long) { g_slot = 4; }
--    virtual void Add(void* o, void* i) { g_slot = 5; g_a = o; g_b = i; }
--    virtual void Remove(void* o, void* i) { g_slot = 6; g_a = o; g_b = i; }
--    virtual void* Find(void* c, const void* i) { g_slot = 7; g_a = c; g_b = i; return &g_found; }
--    virtual void* FindByKey(void*, const void*) { g_slot = 8; return 0; }
--    virtual void* GetItemByIndex(long) { g_slot = 9; return 0; }
--    virtual long GetCount() { g_slot = 10; return 0; }
--    virtual void* GetFirst() { g_slot = 11; return 0; }
--    virtual void* GetLast() { g_slot = 12; return 0; }
--    virtual void ForEach(void*) { g_slot = 13; }
--};
--template <class T> void PKCTRList<T>::MorphToArray() { std::printf("FAIL stub MorphToArray\n"); }
--template <class T> T* PKCTRList<T>::Find(const T*) { std::printf("FAIL stub Find\n"); return 0; }
--template <class T> void PKCTRList<T>::Remove(T*) { std::printf("FAIL stub Remove\n"); }
--template <class T> void PKCTRList<T>::Add(T*) { std::printf("FAIL stub Add\n"); }
--template <class T> void PKCTRList<T>::ForEach(void*) { }
--template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
--template <class T> T* PKCTRList<T>::GetLast() { return 0; }
--template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
--template <class T> void PKCTRList<T>::Reserve(long) { }
--template <class T> long PKCTRList<T>::GetCount() { return 0; }
--struct CTestList : PKCTRList<CEventScript> {
--    explicit CTestList(PKCContainer_00c17b70* impl) : PKCTRList<CEventScript>(impl) { }
--    virtual int IsEqual(const void*, const void*) const { return 0; }
--    virtual int IsLess(const void*, const void*) const { return 0; }
--    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
--    virtual int IsKeyLess(const void*, const void*) const { return 0; }
-+#include <cstdlib>
-+#include <cstring>
-+#include <new>
-+#include "../src/compiled/00/c1/gapscan_sub00c152c0_00c152c0.cpp"
-+int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
-+void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
-+void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
-+PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
-+class CSoundAtmos { public: long w[3]; };
-+static int g_nBase = 0; template <class T> void PKCTRList<T>::MorphToArray() { }
-+template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
-+template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
-+template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
-+template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
-+template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
-+template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
-+template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
-+template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
-+template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
-+struct CRecorder : public PKCContainer_00c17b70 {       // a container that writes down which slot is called and with what
-+    long slot; const void* a; const void* b; long n; void* give; CRecorder() : slot(-1), a(0), b(0), n(0), give(0) { }
-+    int Hit(long s, const void* x, const void* y, long k) { slot = slot == -1 ? s : 99; a = x; b = y; n = k; return 0; }
-+    virtual int IsArray() { return Hit(0, 0, 0, 0); }  virtual int IsTree() { return Hit(1, 0, 0, 0); }  virtual void MorphToArray(void* c) { Hit(2, c, 0, 0); }  virtual void MorphToTree(void* c) { Hit(3, c, 0, 0); }
-+    virtual void Reserve(long k) { Hit(4, 0, 0, k); }  virtual void Add(void* c, void* i) { Hit(5, c, i, 0); }  virtual void Remove(void* c, void* i) { Hit(6, c, i, 0); }  virtual void* Find(void* c, const void* i) { Hit(7, c, i, 0); return give; }
-+    virtual void* FindByKey(void* c, const void* i) { Hit(8, c, i, 0); return give; }  virtual void* GetItemByIndex(long k) { Hit(9, 0, 0, k); return give; }  virtual long GetCount() { Hit(10, 0, 0, 0); return 31; }
-+    virtual void* GetFirst() { Hit(11, 0, 0, 0); return give; }  virtual void* GetLast() { Hit(12, 0, 0, 0); return give; }  virtual void ForEach(void* v) { Hit(13, v, 0, 0); }
- };
-+typedef PKCTRList<CSoundAtmos> TList;
-+struct SList : public TList { explicit SList(PKCContainer_00c17b70* impl) : TList(impl) { }  virtual int IsEqual(const void*, const void*) const { return 0; }  virtual int IsLess(const void*, const void*) const { return 0; }  virtual int IsKeyEqual(const void*, const void*) const { return 0; }  virtual int IsKeyLess(const void*, const void*) const { return 0; } };
-+static int Check()
-+{
-+    static CRecorder box; static CSoundAtmos item, other; box.give = &other; static SList front(&box); TList* list = &front;
-+    list->TList::MorphToTree();
-+    if (box.slot != 3 || box.a != list) return 1;
-+    return 0;
-+}
- int main()
- {
--    CRecordingContainer impl;
--    CTestList obj(&impl);
--    PKCTRList<CEventScript>* list = &obj;
--    const void* base = static_cast<const void*>(list);
--    long itemStorage = 3;
--    CEventScript& item = *reinterpret_cast<CEventScript*>(&itemStorage);
--    (void)itemStorage;
--    list->MorphToTree();
--    if (!(g_slot == 3 && g_a == base && g_b == 0)) { std::printf("FAIL slot %d\n", g_slot); return 1; }
-+    int step = Check();
-+    if (step) { std::printf("00c152c0 FAIL step %d\n", step); return 1; }
-     std::printf("PASS_00c152c0\n");
-     return 0;
- }
-diff --git a/rebuild/tests/00/c1/gapscan_sub00c15400_00c15400_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c15400_00c15400_test.cpp
-index 90d1abc1cb..9044d9b33b 100644
---- a/rebuild/tests/00/c1/gapscan_sub00c15400_00c15400_test.cpp
-+++ b/rebuild/tests/00/c1/gapscan_sub00c15400_00c15400_test.cpp
-@@ -1,27 +1,26 @@
--// Behaviour test for 0x00C15400 (PKCTRItemAdapter<CEvent>, the adapter of PKCTRList<CEvent>::ForEach): the visitor gets the item, not the entry
-+// Behaviour test for 0x00C15400: PKCTRList<CSoundAtmosChannel>: the adapter hands the visitor the item, not the container's entry. It runs the row's own code.
- #include <cstdio>
- #include <cstdlib>
-+#include <cstring>
- #include <new>
--static int g_base = 0, g_freed = 0;
--void operator delete(void* p) { ++g_freed; std::free(p); }
--struct CTestItem { int m_visits; };
--struct CTestVisitor { virtual void Visit(CTestItem* item) { ++item->m_visits; } };
--struct CAdapterBase { virtual void Visit(void*) { } virtual ~CAdapterBase() { ++g_base; } };
--struct CAdapter : public CAdapterBase {
--    CTestVisitor* m_value;
--    CAdapter(CTestVisitor* visitor) : m_value(visitor) { }
--    virtual void Visit(void* item) { m_value->Visit(*static_cast<CTestItem**>(item)); }      // the list passes a reference to its entry
--};
-+#include "../src/compiled/00/c1/gapscan_sub00c15400_00c15400.cpp"
-+static int g_nVisits = 0; static void* g_seen = 0; static void* g_freed = 0; static int g_nFreed = 0;
-+void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
-+class CSoundAtmosChannel { public: long w[3]; };
-+typedef PKCTRItemAdapter<CSoundAtmosChannel> TAdapter;
-+struct SVisitor : public PKCTRItemVisitor<CSoundAtmosChannel> { virtual void Visit(CSoundAtmosChannel* item) { ++g_nVisits; g_seen = item; } };
-+static int Check()
-+{
-+    static CSoundAtmosChannel items[2]; static CSoundAtmosChannel* entries[2] = { &items[0], &items[1] }; static SVisitor visitor; static void* raw[3]; raw[2] = raw;
-+    TAdapter* adapter = new (raw) TAdapter(static_cast<PKCTRItemVisitor<CSoundAtmosChannel>*>(&visitor));
-+    adapter->TAdapter::Visit(&entries[1]); if (g_nVisits != 1 || g_seen != &items[1]) return 1;
-+    adapter->TAdapter::Visit(&entries[0]); if (g_nVisits != 2 || g_seen != &items[0] || g_nFreed) return 2;
-+    return 0;
-+}
- int main()
- {
--    CTestItem items[2] = { { 0 }, { 0 } }; CTestItem* entries[2] = { &items[0], &items[1] }; CTestVisitor visitor;
--    void* block = std::malloc(sizeof(CAdapter)); CAdapter* adapter = new (block) CAdapter(&visitor); CAdapterBase* base = adapter;
--    base->Visit(&entries[1]); base->Visit(&entries[1]); base->Visit(&entries[0]);
--    bool ok = items[0].m_visits == 1 && items[1].m_visits == 2;
--    adapter->~CAdapter();
--    ok = ok && g_base == 1 && g_freed == 0;
--    std::free(block);
--    if (!ok) { std::printf("00c15400_TEST FAIL\n"); return 1; }
-+    int step = Check();
-+    if (step) { std::printf("00c15400 FAIL step %d\n", step); return 1; }
-     std::printf("PASS_00c15400\n");
-     return 0;
- }
-diff --git a/rebuild/tests/00/c1/gapscan_sub00c154b0_00c154b0_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c154b0_00c154b0_test.cpp
-index 581812f055..66939c6748 100644
---- a/rebuild/tests/00/c1/gapscan_sub00c154b0_00c154b0_test.cpp
-+++ b/rebuild/tests/00/c1/gapscan_sub00c154b0_00c154b0_test.cpp
-@@ -1,27 +1,26 @@
--// Behaviour test for 0x00C154B0 (PKCTRItemAdapter<CEventScript>, the adapter of PKCTRList<CEventScript>::ForEach): the visitor gets the item, not the entry
-+// Behaviour test for 0x00C154B0: PKCTRList<CSoundAtmos>: the adapter hands the visitor the item, not the container's entry. It runs the row's own code.
- #include <cstdio>
- #include <cstdlib>
-+#include <cstring>
- #include <new>
--static int g_base = 0, g_freed = 0;
--void operator delete(void* p) { ++g_freed; std::free(p); }
--struct CTestItem { int m_visits; };
--struct CTestVisitor { virtual void Visit(CTestItem* item) { ++item->m_visits; } };
--struct CAdapterBase { virtual void Visit(void*) { } virtual ~CAdapterBase() { ++g_base; } };
--struct CAdapter : public CAdapterBase {
--    CTestVisitor* m_value;
--    CAdapter(CTestVisitor* visitor) : m_value(visitor) { }
--    virtual void Visit(void* item) { m_value->Visit(*static_cast<CTestItem**>(item)); }      // the list passes a reference to its entry
--};
-+#include "../src/compiled/00/c1/gapscan_sub00c154b0_00c154b0.cpp"
-+static int g_nVisits = 0; static void* g_seen = 0; static void* g_freed = 0; static int g_nFreed = 0;
-+void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
-+class CSoundAtmos { public: long w[3]; };
-+typedef PKCTRItemAdapter<CSoundAtmos> TAdapter;
-+struct SVisitor : public PKCTRItemVisitor<CSoundAtmos> { virtual void Visit(CSoundAtmos* item) { ++g_nVisits; g_seen = item; } };
-+static int Check()
-+{
-+    static CSoundAtmos items[2]; static CSoundAtmos* entries[2] = { &items[0], &items[1] }; static SVisitor visitor; static void* raw[3]; raw[2] = raw;
-+    TAdapter* adapter = new (raw) TAdapter(static_cast<PKCTRItemVisitor<CSoundAtmos>*>(&visitor));
-+    adapter->TAdapter::Visit(&entries[1]); if (g_nVisits != 1 || g_seen != &items[1]) return 1;
-+    adapter->TAdapter::Visit(&entries[0]); if (g_nVisits != 2 || g_seen != &items[0] || g_nFreed) return 2;
-+    return 0;
-+}
- int main()
- {
--    CTestItem items[2] = { { 0 }, { 0 } }; CTestItem* entries[2] = { &items[0], &items[1] }; CTestVisitor visitor;
--    void* block = std::malloc(sizeof(CAdapter)); CAdapter* adapter = new (block) CAdapter(&visitor); CAdapterBase* base = adapter;
--    base->Visit(&entries[1]); base->Visit(&entries[1]); base->Visit(&entries[0]);
--    bool ok = items[0].m_visits == 1 && items[1].m_visits == 2;
--    adapter->~CAdapter();
--    ok = ok && g_base == 1 && g_freed == 0;
--    std::free(block);
--    if (!ok) { std::printf("00c154b0_TEST FAIL\n"); return 1; }
-+    int step = Check();
-+    if (step) { std::printf("00c154b0 FAIL step %d\n", step); return 1; }
-     std::printf("PASS_00c154b0\n");
-     return 0;
- }
-diff --git a/rebuild/tests/00/c1/gapscan_sub00c155d0_00c155d0_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c155d0_00c155d0_test.cpp
-index d6d8e41557..f0da79ce72 100644
---- a/rebuild/tests/00/c1/gapscan_sub00c155d0_00c155d0_test.cpp
-+++ b/rebuild/tests/00/c1/gapscan_sub00c155d0_00c155d0_test.cpp
-@@ -1,2 +1,64 @@
--#include <stdio.h>
--int main(void){ printf("PASS_00c155d0\n"); return 0; }
-\ No newline at end of file
-+// Behaviour test for 0x00C155D0: two channels are equal only when they are one object, also when they play one bank. It runs the row's own code.
-+#include <cstdio>
-+#include <cstdlib>
-+#include <cstring>
-+#include <new>
-+#include "../src/compiled/00/c1/gapscan_sub00c155d0_00c155d0.cpp"
-+int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
-+void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
-+void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
-+PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
-+static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
-+void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
-+struct SBox { void* items[8]; long count; };
-+#define BOX (reinterpret_cast<SBox*>(PAllocator))
-+PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
-+PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
-+int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
-+void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
-+void PKCTRRedblackTree::Remove(void*, void* item)
-+{
-+    for (long i = 0; i < BOX->count; ++i)
-+        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
-+}
-+void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
-+void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
-+void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
-+template <class T> void PKCTRList<T>::MorphToArray() { }
-+template <class T> void PKCTRList<T>::MorphToTree() { }
-+template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
-+template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
-+template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
-+template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
-+template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
-+template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
-+template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
-+template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
-+template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
-+template <class T> int PKCTRUnkeyedList<T>::IsEqual(const void*, const void*) const { return 0; }
-+template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
-+template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
-+template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
-+template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
-+template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
-+template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
-+template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
-+template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
-+template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V&) { return 0; }
-+static int Check()
-+{
-+    typedef PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank> TBase; static CSoundAtmosBankChannelList& list = *new CSoundAtmosBankChannelList(0);
-+    static unsigned long banks[4] = { 7, 7, 9, 0x80000001UL };      // the first word of a group is its bank: channels 0 and 1 share one
-+    static unsigned long groups[4][8]; static CSoundAtmosChannel* c[4]; static char room[4][sizeof(CSoundAtmosChannel)];
-+    for (int i = 0; i < 4; ++i) { groups[i][0] = banks[i]; c[i] = reinterpret_cast<CSoundAtmosChannel*>(room[i]); c[i]->m_pGroup = reinterpret_cast<CDriverGroup*>(groups[i]); }
-+    LHA::CBank* seven = reinterpret_cast<LHA::CBank*>(7); LHA::CBank* nine = reinterpret_cast<LHA::CBank*>(9); LHA::CBank* high = reinterpret_cast<LHA::CBank*>(0x80000001UL);
-+    if (list.TBase::IsEqual(c[0], c[0]) != 1 || list.TBase::IsEqual(c[0], c[1]) != 0 || list.TBase::IsEqual(c[1], c[2]) != 0) return 1;
-+    return 0;
-+}
-+int main()
-+{
-+    int step = Check();
-+    if (step) { std::printf("00c155d0 FAIL step %d\n", step); return 1; }
-+    std::printf("PASS_00c155d0\n");
-+    return 0;
-+}
-diff --git a/rebuild/tests/00/c1/gapscan_sub00c15710_00c15710_test.cpp b/rebuild/tests/00/c1/gapscan_sub00c15710_00c15710_test.cpp
-index b9a4e73e28..7d6dce7544 100644
---- a/rebuild/tests/00/c1/gapscan_sub00c15710_00c15710_test.cpp
-+++ b/rebuild/tests/00/c1/gapscan_sub00c15710_00c15710_test.cpp
-@@ -1,2 +1,61 @@
--#include <stdio.h>
--int main(void){ printf("PASS_00c15710\n"); return 0; }
-\ No newline at end of file
-+// Behaviour test for 0x00C15710: two entries are equal only when they are one object. It runs the row's own code.
-+#include <cstdio>
-+#include <cstdlib>
-+#include <cstring>
-+#include <new>
-+#include "../src/compiled/00/c1/gapscan_sub00c15710_00c15710.cpp"
-+int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
-+void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
-+void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
-+PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
-+static void* g_freed = 0; static int g_nFreed = 0; static int g_nTrees = 0; static void* g_treeDead = 0; static void* g_allocator = 0; static long g_nRoom = -1;
-+void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
-+struct SBox { void* items[8]; long count; };
-+#define BOX (reinterpret_cast<SBox*>(PAllocator))
-+PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, sizeof(SBox))); ++g_nTrees; }
-+PKCTRRedblackTree::~PKCTRRedblackTree() { g_treeDead = this; --g_nTrees; }
-+int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 1; }  void PKCTRRedblackTree::MorphToArray(void*) { }  void PKCTRRedblackTree::MorphToTree(void*) { }
-+void PKCTRRedblackTree::Reserve(long count) { g_nRoom = count; }  void PKCTRRedblackTree::Add(void*, void* item) { BOX->items[BOX->count++] = item; }
-+void PKCTRRedblackTree::Remove(void*, void* item)
-+{
-+    for (long i = 0; i < BOX->count; ++i)
-+        if (BOX->items[i] == item) { for (long j = i + 1; j < BOX->count; ++j) BOX->items[j - 1] = BOX->items[j]; --BOX->count; return; }
-+}
-+void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }
-+void* PKCTRRedblackTree::GetItemByIndex(long index) { return index >= 0 && index < BOX->count ? BOX->items[index] : 0; }  long PKCTRRedblackTree::GetCount() { return BOX->count; }
-+void* PKCTRRedblackTree::GetFirst() { return BOX->count ? BOX->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }  void PKCTRRedblackTree::ForEach(void*) { }
-+template <class T> void PKCTRList<T>::MorphToArray() { }
-+template <class T> void PKCTRList<T>::MorphToTree() { }
-+template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
-+template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
-+template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
-+template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
-+template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
-+template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
-+template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
-+template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
-+template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
-+template <class T> int PKCTRUnkeyedList<T>::IsLess(const void*, const void*) const { return 0; }
-+template <class T> int PKCTRUnkeyedList<T>::IsKeyEqual(const void*, const void*) const { return 0; }
-+template <class T> int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const { return 0; }
-+template <class T> void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { }
-+template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
-+template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
-+template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
-+template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
-+template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
-+template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V&) { return 0; }
-+static int Check()
-+{
-+    typedef PKCTRUnkeyedList<CSoundAtmos> TBase; static CSoundAtmosList& list = *new CSoundAtmosList(0);
-+    static unsigned long raw[2] = { 5, 5 }; const void* low = &raw[0]; const void* high = &raw[1];
-+    if (list.TBase::IsEqual(low, low) != 1 || list.TBase::IsEqual(low, high) != 0 || list.TBase::IsEqual(high, low) != 0) return 1;
-+    return 0;
-+}
-+int main()
-+{
-+    int step = Check();

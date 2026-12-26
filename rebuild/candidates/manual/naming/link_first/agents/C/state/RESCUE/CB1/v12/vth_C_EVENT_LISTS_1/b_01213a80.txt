@@ -1,0 +1,7 @@
+  NEW_OK ??_7CSoundAtmosChannelList@@6B@ 012b46b8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CVtable_012b46b8@@6B@ -> ??_7CSoundAtmosChannelList@@6B@ 012b46b8 in 00c2cfe0
+  STOP NEW_WRONG ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@: ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail 012b2848 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2848: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2848 from the landed bindings; stored by the instruction at 00c15186 | BAD the address 012b2848 is no landed class table:
+  STOP NEW_WRONG ??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@: ??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail 012b4670 slots 17 BAD notes 0 | BINDING_BY_KIT 012b4670: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b4670 from the landed bindings; stored by the instruction at 00c2cda9 | BAD the address 012b4670 is no landed class
+  STOP GONE ??_7CVtable_012b46b8_Base@@6B@: ??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ is BAD in 01213a80
+VTBETTER 01213a80 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 2, stopping 3

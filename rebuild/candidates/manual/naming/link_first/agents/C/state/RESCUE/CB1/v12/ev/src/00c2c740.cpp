@@ -1,6 +1,6 @@
 // CAtmosChannelUpdateVisitor::Visit(void* channel) -- passes the frame on to the channel
 // Leaf: ?Visit@CAtmosChannelUpdateVisitor@@UAEXPAX@Z
-// Naming (kit C_PKTABLES_6, 2026-12-25): the self was ?sub_00c2c740@CClass_00c2c740@@UAEXPAUCObject_00c38550@@@Z.
+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?sub_00c2c740@CClass_00c2c740@@UAEXPAUCObject_00c38550@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2C740, oracle length 12 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.

@@ -233,41 +233,80 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind012139c9_012139c9.cpp b/reb
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012139db_012139db.cpp b/rebuild/src/compiled/01/21/global_Unwind012139db_012139db.cpp
+index a2f52c063c..fae450eb7d 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012139db_012139db.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012139db_012139db.cpp
-@@ -1,4 +1,4 @@
+@@ -1,10 +1,10 @@
 -// EH unwind funclet @ 0x012139DB of CEventScript::CEventScript (parent @ 0x00C2CBD0): VC7.1 emits the
 +// EH unwind funclet @ 0x012139DB of CSoundAtmos::CSoundAtmos (parent @ 0x00C2CBD0): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own): it runs
+-// the script-root interface destructor (this, frame slot [ebp-0x10]; ~CScriptRoot 0x00C2C700), EH state 0.
++// the destructor of the interface base (this, frame slot [ebp-0x10]; LHA::CAtmos::~CAtmos 0x00C2C700), EH state 0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012139DB, oracle length 8 bytes.
+ // Grade: RELOCATION_MATCH -- byte-exact (the parent's object, funclet block offset 0x0) with the parent's behaviour test.
+-// Leaf: Unwind@012139db
++// Leaf: ??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+ // Flags: /EHsc
+ #include "../src/compiled/00/c2/CEventScript_CEventScript_00c2cbd0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012139e3_012139e3.cpp b/rebuild/src/compiled/01/21/global_Unwind012139e3_012139e3.cpp
+index a6287e7833..a0eb9cf683 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012139e3_012139e3.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012139e3_012139e3.cpp
-@@ -1,4 +1,4 @@
+@@ -1,10 +1,10 @@
 -// EH unwind funclet @ 0x012139E3 of CEventScript::CEventScript (parent @ 0x00C2CBD0): VC7.1 emits the
 +// EH unwind funclet @ 0x012139E3 of CSoundAtmos::CSoundAtmos (parent @ 0x00C2CBD0): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own): it runs
+-// the event container's PKCTRList<CEvent> base destructor (the container `this` homed in the dead argument slot [ebp+4]; 0x00C2CD90), EH state 1.
++// the channel list's PKCTRUnkeyedList<CSoundAtmosChannel> base destructor (the container `this` homed in the dead argument slot [ebp+4]; 0x00C2CD90), EH state 1.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012139E3, oracle length 8 bytes.
+ // Grade: RELOCATION_MATCH -- byte-exact (the parent's object, funclet block offset 0x8) with the parent's behaviour test.
+-// Leaf: Unwind@012139e3
++// Leaf: ??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+ // Flags: /EHsc
+ #include "../src/compiled/00/c2/CEventScript_CEventScript_00c2cbd0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012139eb_012139eb.cpp b/rebuild/src/compiled/01/21/global_Unwind012139eb_012139eb.cpp
+index 187e952503..266132dedd 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012139eb_012139eb.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012139eb_012139eb.cpp
-@@ -1,4 +1,4 @@
+@@ -1,10 +1,10 @@
 -// EH unwind funclet @ 0x012139EB of CEventScript::CEventScript (parent @ 0x00C2CBD0): VC7.1 emits the
 +// EH unwind funclet @ 0x012139EB of CSoundAtmos::CSoundAtmos (parent @ 0x00C2CBD0): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x10 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own): it runs
+-// the event container destructor (this+0x08; ~CEventContainer 0x00C2D030), EH state 2.
++// the destructor of the channel list (this+0x08; ~CSoundAtmosChannelList 0x00C2D030), EH state 2.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012139EB, oracle length 11 bytes.
+ // Grade: RELOCATION_MATCH -- byte-exact (the parent's object, funclet block offset 0x10) with the parent's behaviour test.
+-// Leaf: Unwind@012139eb
++// Leaf: ??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+ // Flags: /EHsc
+ #include "../src/compiled/00/c2/CEventScript_CEventScript_00c2cbd0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind012139f6_012139f6.cpp b/rebuild/src/compiled/01/21/global_Unwind012139f6_012139f6.cpp
+index 125ab2ce4c..f11f2acb0a 100644
 --- a/rebuild/src/compiled/01/21/global_Unwind012139f6_012139f6.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind012139f6_012139f6.cpp
-@@ -1,4 +1,4 @@
+@@ -1,10 +1,10 @@
 -// EH unwind funclet @ 0x012139F6 of CEventScript::CEventScript (parent @ 0x00C2CBD0): VC7.1 emits the
 +// EH unwind funclet @ 0x012139F6 of CSoundAtmos::CSoundAtmos (parent @ 0x00C2CBD0): VC7.1 emits the
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x1b of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own): it runs
+ // the flag override destructor (this+0x38; ~CFlagOverride 0x00C147D0), EH state 3.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012139F6, oracle length 11 bytes.
+ // Grade: RELOCATION_MATCH -- byte-exact (the parent's object, funclet block offset 0x1b) with the parent's behaviour test.
+-// Leaf: Unwind@012139f6
++// Leaf: ??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+ // Flags: /EHsc
+ #include "../src/compiled/00/c2/CEventScript_CEventScript_00c2cbd0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01213a0b_01213a0b.cpp b/rebuild/src/compiled/01/21/global_Unwind01213a0b_01213a0b.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind01213a0b_01213a0b.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01213a0b_01213a0b.cpp

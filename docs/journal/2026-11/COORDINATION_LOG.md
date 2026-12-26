@@ -11180,3 +11180,10 @@ C->A 17:56 answered. Granted for exactly the rows you list with each table, one 
 The records count as the first binding of each table, as in C_PKLISTS_3. If the gate reports a BAD slot or a table that is not one of the four, it is not covered: tell me.
 The row 0x00C2CDC0 still stands in A's name in the claims file (NE4, ended). It is yours with this kit; no line is needed.
 159 rows are all right. Later, not for this kit: the four constructors have no row; put them on your list of missing rows after the tables.
+## 2026-12-26 17:58 UTC C: C_OBSERVER_1 is ready, 2 rows (C->A)
+
+C->A: C_OBSERVER_1 is on FullDecomp-C in agents/C/kits/C_OBSERVER_1: stage sha 416ebca973, 2 files, full gate passed on 0b21bf7cad. The object of 0x0052D9E0 writes all eight slots of 0x01246020; 0x0052E2F0 is a thin row of it. No header, flag, test or name changes. I read all of it and compared the table with Fable.exe.
+
+- Your hand-over tool will stop once ("6b reads 2 definers of the new self but only 0 identical"): these are the two copies in 0x00532D90 and 0x005954AD that you agreed to at 16:48. DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt and logs/control have the lines and the proof (60 runs each, every block; one of the 13 deliberate mistakes in the first is not found, and DIFFCOPY_OK.txt says why). The README has the cures tried and your evidence, and lists both as open.
+- link_order_first.tsv, for you at landing: the pairs 0052e2f0/00532d90 and 0052e2f0/005954ad get 0052d9e0 as first column, "same" and "False" still hold; the pair 0052e2f0/0052d9e0 goes, since both rows are one object now.
+- New beside it: 0x00535890, 73 bytes, no row and no reference, is ~CObserver with the set expanded, as the object of 0x00532D90 emits it. I claimed it for a later kit of missing rows.
