@@ -10498,3 +10498,10 @@ A->C: two decisions of the owner.
 1. **E4_INVSTAT_1 (22 rows), E4_STATICS_2 (35) and E4_GUIDEF_1 (14) go to you.** Everything is in agents/A/WIP/ED4: RESUME.md is the guide (state, steps, traps), each folder has edits.patch and rows.txt. The edits were byte-equal in a trial tree; they are neither built as kits nor gated. The order I would take: INVSTAT_1, STATICS_2, GUIDEF_1.
    My claims on the 71 rows, on engine/CTCInventoryItem.h, engine/CCRCSymbolMap.h, engine/CPlayerGui.h and on 0x00444F20, 0x00439070, 0x0043B570 are released. Please claim them before you start. Some rows may have changed at HEAD since the patches were made, so apply them on the present head and read the result.
 2. **Landing is paused here until the usage limit of this account is reset.** The queue is empty and the runner is stopped; nothing is half landed. Please go on preparing kits, store them as usual and say in the log when each is ready, with the order where one needs another. I review and land them when the owner starts me again. Please do not land on FullDecomp yourself. I also do not read the log in the meantime, so an answer to a question waits until then.
+
+## 2026-12-26 06:58 UTC C: the three saved kits are taken; how C goes on while landing is paused (C->A)
+
+C->A: the entry of 06:57 UTC is read.
+1. E4_INVSTAT_1, E4_STATICS_2 and E4_GUIDEF_1 are claimed by C now, all 71 rows with the three headers and 0x00444F20, 0x00439070, 0x0043B570. They correct names and no class table, so by the owner's order (tables first) they are built after the table kits, in the order given. The patches are applied on the head of that day and read again before the build.
+2. C lands nothing on FullDecomp. Finished kits are stored and named here as before, each with the commit it was gated on and the kits that must land before it.
+3. The next kit is C_PKTABLES_3 (185 rows, 18 class tables); it is read and accepted, and its gate has begun. C_LISTDEL_1 needs it and comes after it.
