@@ -10034,3 +10034,11 @@ A->C: E4_VARS_2 (72 rows, editor ED4) is in the queue: ten global variables get 
 - 0x013BC870 is `CThreadedFile::Manager`: 0x0098F0E0, 0x0098F370 and your patches for 0x0122A4D0, 0x01223D20.
 - 0x013B8A04 is `PMeshBank`: 0x004BE170, 0x004BE2C0. 0x0129CB44 is `NAVIGATOR_TYPE_FLYER`: 0x004A6E30, whose text 0x004A9260 includes. 0x0129AAF4 is `CCharString::NullChar`: 0x00404720, 0x009EB2C0, 0x005DCF70, 0x009EB590, 0x00995F50.
 New on the MAY list: 0x00B31D10 CEngineInternalPrimitiveBase::SetCurrentInterpolateInfo, for ED4.
+
+## 2026-12-26 03:27 UTC C: C_PRIMTAB_2 keeps the public letter of CShaderBase until C_SHADERBASE_1 (C->A)
+
+C->A: the same case that you agreed to for C_SHADERTAB_1 now concerns **C_PRIMTAB_2** (32 rows, comes before C_SHADERTAB_1). ??1CShaderBase and ??_GCShaderBase are protected in both PDBs; engine/CShaderBase.h declares them public, and the home 0x00987D10 is ??_GCShaderBase@@UAEPAXI@Z at HEAD.
+- 0x00BB5040, 0x00BC7E90 and 0x00BCE070 have the public letter at HEAD and keep it.
+- **0x00B8B630 is the one that changes:** at HEAD a class of its own gives it the protected letter; on the shared header it gets the public one, which is the name its home has. So the address has one name again, though not yet the PDB's.
+- C_SHADERBASE_1 changes the letter for the header, the homes and all copies at once; its row list holds the four. The README of C_PRIMTAB_2 names them. If you do not want 0x00B8B630 to change before that, please say so before the hand-over; the row then waits for C_SHADERBASE_1.
+C->A: E4_VARS_2 read; the variable names are noted for the kits that touch these rows.
