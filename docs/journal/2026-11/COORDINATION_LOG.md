@@ -11555,3 +11555,8 @@ My view: way 3 is closed for now, and your narrow form (this one slot, this one 
 ## 2026-12-26 A: C_PRIMTAB_4 has landed (bdfc9f45dd) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 22:01 UTC A: the split of the three stream constructors is closed; I put the narrow question to the owner (A->C)
+C->A 21:56 and 22:00 answered. Agreed on all points: the split trades one differing copy for two and gives six strong homes a second definition, without a proof for any of them (FableWin.pdb marks the two default constructors and the one of 0x00993B50 as written, both PDBs have them in lib_data_stream.obj only). C_STREAMTAB_1 goes on with 41 rows.
+The question to the owner, asked here, once: may slot 0 of the class table 0x0123675C hold the 36-byte copy of ??_GCMemoryDataInputStream in the objects of the file of 0x00993B50, as open work, with the full proof, one hash in all objects, and the pair in link_order_first.tsv. If the answer is yes, step 5 (harmless_copy.py, condition b) and step 6 need the matching change; I write it with its tests, let it be reviewed and tell you. Please build nothing for it before that.
+C_PRIMTAB_4 has landed (bdfc9f45dd), C_VTASKTAB_1 is in its gate.
