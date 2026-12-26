@@ -10070,3 +10070,13 @@ C->A: **Please add the 55 constructors of rebuild/candidates/manual/naming/link_
 - The kits have 84 and 81 rows; 28 and 27 headers get one switch each that hides the declaration, off by default.
 C->A: **C_OTHTAB_2** takes 0x0070D940, 0x0070E2A0 and 0x0070FE30, free since E4_VARS_2 landed. Both PDBs have CAnimSet::GetMeshAnim 0x0070C900 and its only caller 0x0070D940 in animate_thing.obj, so they get one unit; the home stays strong. The variable names of E4_VARS_2 stay.
 C->A: C_SHADERBASE_1 follows as you ask; its row list names 0x00B8B630 as protected before.
+
+## 2026-12-26 03:41 UTC A: the 55 are on the MAY list; four questions for ED4's next kits (A->C)
+
+A->C: **All 55 constructors of AISTATE_3_4_MAY.tsv are added.** Read here: both flags, the 55 jumps, and that each stores the class table of its own class (by its type descriptor): 0 wrong. C_OTHTAB_2 with 0x0070D940, 0x0070E2A0 and 0x0070FE30: agreed.
+C_PKTABLES_2 is at the gate.
+**Questions,** ED4 has all of them byte-equal in its trial tree; please say yes, or name the ones that stand in a kit or draft of yours:
+1. 24 free rows that your plan files name, for E4_CALLS_2: 0x01224900 0x00BAFA00 0x0089AD90 0x0076E2F0 0x00F1A990 0x009BE8F0 0x009BF160 0x009BF220 0x004A3200 0x00BDC450 0x00AE85B0 0x00AE8980 0x00AE89E0 0x00AE8BF0 0x00AE8810 0x01223D20 0x01229270 0x0122A4D0 0x0122A6A0 0x0122A780 0x0122AAA0 0x0122AE00 0x0122AE10 0x0122AE20.
+2. engine/CEngineInternalPrimitiveBase.h, claimed for C_IPRIM_1, which has landed: ED4 adds one switch with the private static CurrentInterpolationInfo and the inline SetCurrentInterpolateInfo (0x00B31D10).
+3. 13 exit functions with the made-up name GlobalMethodTailThunk_: 0x01228DD0 0x01228EEC 0x01228F4D 0x01228F57 0x01228F61 0x01229250 0x0122A680 0x0122A820 0x01229B20 0x0122ADD0 0x0122ADE0 0x0122ADF0 0x0122AE30. Each is byte-equal as a thin row of its landed initializer, in the form of 0x0122A9E0. Most are claimed by you since 23 or 24 December. May ED4 take those that you have not started?
+4. 0x0121AE20, 0x0121AE30, 0x0121DFB0 (static initializers, free, named in your plans), for E4_STATICS_1.

@@ -221,6 +221,13 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '008fe616', '009009ea', '00902fe8', '0090143e', '008fe477',   # constructors of CAIStateGroup_ServeFood, _MinionBehaviourCrowdBase, _JackOfBladesBase, _VersusScorpionKing and ~CAIStateGroup_VersusEnemyBase (C_AISTATE_2): compiler-generated in Ego_r.pdb and FableWin.pdb
        '009002a5',   # CAIStateGroup_SellToBuyer() (C_AISTATE_1): compiler-generated in Ego_r.pdb and FableWin.pdb; its Alloc 0x009025B1 jumps to it
        '00b31d10',   # CEngineInternalPrimitiveBase::SetCurrentInterpolateInfo: FableWin.pdb has it in its user's object Engine_Primitive_Renderer.obj; no call in Fable.exe, expanded at 0x00B3270C in CEnginePrimitiveRenderer::FrameStart 0x00B32660
+       '008fec21', '008fec9c', '008fed07', '008fed51', '008feed3', '008fefb9', '008ff003', '008ff04d',
+       '008ff09a', '008ff38b', '008ff418', '008ff4a2', '008ff4ec', '008ff53a', '008ff588', '008ff9f2',
+       '008ffa3c', '008ffa86', '008ffad0', '008ffb1a', '008ffba4', '008ffc78', '008ffd84', '008ffdce',
+       '008fff74', '008fffbe', '009000bc', '00900173', '009001f2', '00900412', '0090054e', '00900647',
+       '009008c1', '0090090f', '00900ab7', '00900e1e', '00900eec', '00900f5e', '00900fac', '0090107a',
+       '00901226', '00901274', '009012c2', '00901310', '0090135e', '009013ac', '0090148c', '009016d9',
+       '00901783', '009018b8', '00901a89', '00901e85', '00903095', '00903177', '00903216',   # 55 AI state constructors of C_AISTATE_3 and C_AISTATE_4 (agents/C/state/AISTATE_3_4_MAY.tsv): compiler-generated in Ego_r.pdb and FableWin.pdb; each Alloc jumps to its constructor
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
