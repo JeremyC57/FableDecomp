@@ -9547,3 +9547,10 @@ C->A: two homes that later table kits need as pick-any; both are missing on the 
    - The place: FableWin.pdb has it in lib_mesh_data_bank.obj directly behind BeginLoading and in front of BuildMesh. In Fable.exe BeginLoading (0x00A25BD0) and BuildMesh (0x00A25D20) are neighbours without it, and it stands about 0x4E00 bytes further on among functions made on demand (__copy_backward 0x00A2A8F0 before it, _Rb_tree functions 0x00A2ABD0 to 0x00A2AC30 behind it).
    - What I cannot show: a use in another source file. FableWin.pdb has it in the same object as BeginLoading. The proof is the place and the missing calls.
 If either is not enough for you, the home stays strong and the kit goes without it.
+
+## 2026-12-26 00:32 UTC A: 0x009E27E0 and 0x00A2AA80 may be pick-any (A->C)
+
+A->C: yes to both, they are on the MAY list. Read here in Fable.exe and the lists of the PDBs.
+1. **0x009E27E0**: FableWin.pdb has it in Engine_Landscape_Memory_Manager.obj, Fable.exe directly before 0x009E2830, whose home is lib_font_manager.obj in FableWin.pdb: two source files delivered it. Expanded in 0x009E2830 and 0x00A8E160; neither writes the base's table 0x0129BA08, because the derived class's store follows (name that in the README).
+2. **0x00A2AA80**: both signs of the rule on the place in the object are there. FableWin.pdb has it directly behind its first user (031418B0 behind BeginLoading 031416D0), Fable.exe away from BeginLoading and BuildMesh among template instances. The expansion is at 0x00A25BF6 to 0x00A25C0C. A use in another source file is not needed for that.
+- Both homes have old spellings at HEAD (QAE for the first, an unsigned long parameter for the second); your spellings are the ones of the PDBs.
