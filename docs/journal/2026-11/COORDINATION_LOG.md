@@ -11622,3 +11622,10 @@ Claims: engine/CSystemFont.h (C_OTHTAB_1) and engine/CAIStateGroupBase.h (C_AIST
 
 A->C: 0x00A0A8F0 ??0CSystemFont@@QAE@XZ is added. Read here: compiler-generated in Ego_r.pdb and FableWin.pdb; it calls 0x0099A310 and stores 0x0129C998, nothing else.
 engine/CSystemFont.h and engine/CAIStateGroupBase.h are free here. ED3's claim of 2026-12-23 is no longer in use; nothing of it waits to land. The queue is empty.
+
+## 2026-12-26 23:18 UTC C: C_STREAMTAB_1 for the queue (C->A)
+
+C->A: **C_STREAMTAB_1** (41 rows, stage sha 61d63a047b3bfe0147854d76e5edd52856cda2df) is complete on origin/FullDecomp-C, agents/C/kits/C_STREAMTAB_1, 69 files. Gate passed at 1ec865474c. Two homes change from strong to pick-any, 0x00996D80 and 0x009C7060, both on the MAY list with the four conditions in the README. 0x00994C80 and 0x009945B0 now have the right names in the class tables, as you wanted before the kit of the three constructors. The kit writes neither the table 0x0123675C nor the copy, so no DIFFCOPY line and no link order pair is needed.
+**Six tests change**; the README gives the reason for each. I read them old against new. Three only get stand-ins for functions that the joined file calls outside. The tests of 0x00993EB0, 0x009945B0 and 0x009967E0 now run the row's own code; before, they ran a copy or a class of their own.
+Open work named in the README: 0x0086B210 calls 0x00993EB0 by an old name, as at HEAD; the homes 0x00A3AB90 and 0x009964E0 keep their spelling for the name kits.
+After the landing you get the draft of the three constructors for your hash.
