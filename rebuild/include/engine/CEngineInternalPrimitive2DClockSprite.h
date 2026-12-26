@@ -25,6 +25,10 @@ public:
     virtual void Update(const CEnginePrimitive&, unsigned long);   // slot 5 0x00BADB40
     virtual unsigned long GetRenderLayerMask() const;   // slot 28 0x00BACEC0
 #endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DCLOCKSPRITE_CTOR
+    // Opt-in: the constructor, expanded in 0x00BACFD0. No layout change.
+    CEngineInternalPrimitive2DClockSprite() : CEngineInternalPrimitiveBase(0x23, 0x80000000) { }
+#endif
     C2DBoxF                   ClipBox;            // +0x48
     EEngine2DLayer            Layer;              // +0x58
     unsigned long             BankIndex;          // +0x5c

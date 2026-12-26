@@ -21,10 +21,21 @@ class CShadowClipVolume;
 class CEngineSceneMap;
 class C2DVector;
 #endif
+#ifdef FABLE_RETAIL_CENGINESCENE_UPDATESTATS
+// Opt-in (row 0x00B94D30): Ego_r.pdb record, 12 bytes, public members; the member UpdateStats below with its type. No layout change.
+class CEngineSceneUpdateStats {
+public:
+    unsigned long StaticPrimitivesAdded, MovingPrimitivesAdded, NonPersistentPrimitives;   // +00,+04,+08
+};
+#endif
 class CEngineScene : public CBaseClassNonCopyable {
 public:
     void RenderEntireScene(EEngineRenderLayer layer);
     void InvalidateBoundingBoxesAndDrawDistances(); // Ego_r00A46C40/FableWin02E21B80; native00B93500
+#ifdef FABLE_RETAIL_CENGINESCENE_ADDPRIMITIVE
+    // Opt-in (rows 0x00B94D30, 0x00BACDD0, 0x00B9AB30): Ego_r.pdb / FableWin.pdb ?AddPrimitive@CEngineScene@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z. Declaration only.
+    void AddPrimitive(CEngineInternalPrimitiveBase& primitive, unsigned long flags);   // 0x00B94D30
+#endif
 #ifdef FABLE_RETAIL_CENGINESCENE_FRAMEEND
     // Opt-in (LF3 link-first, 2026-12-19, row 0x00B94A30): Ego_r.pdb + FableWin.pdb ?FrameEnd@CEngineScene@@QAEXXZ (public) and the private
     // ?ClearNonPersistent@CEngineScene@@AAEXXZ (retail 0x00B91980) it tail-calls; the per-frame update it calls first (retail 0x00B948E0) is
@@ -72,7 +83,11 @@ private:
     CEngineInternalPrimitiveBase* FirstNonPersistentPrimitive; // +24
     CCharString Name; // +28
     unsigned char RenderStats[12]; // +2C map<EEngineRenderLayer,CEngineSceneRenderStats>
+#ifdef FABLE_RETAIL_CENGINESCENE_UPDATESTATS
+    CEngineSceneUpdateStats UpdateStats; // +38
+#else
     unsigned char UpdateStats[12]; // +38 CEngineSceneUpdateStats
+#endif
     unsigned long CurrentOcclusionMask, OcclusionGroupDelay, OcclusionMinGroupSize; // +44,+48,+4C
     float MaxPrimitiveCellSizeRatio, MaxAveragePrimitivesPerCell; // +50,+54
     unsigned long PreloadFramesMoving; // +58

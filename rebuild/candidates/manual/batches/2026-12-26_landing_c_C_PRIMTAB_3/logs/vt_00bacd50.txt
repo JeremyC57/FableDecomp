@@ -1,0 +1,5 @@
+00bacd50.obj ??_7CEngineInternalPrimitiveOcclusionBase@@6B@ retail 012a3ed4 slots 29 OK notes 0
+  0 OK 00b9c6f0 ??_ECEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00bacd50.obj ??_7CEngineInternalPrimitiveOcclusionGroup@@6B@ retail 012a5364 slots 29 OK notes 0
+  0 OK 00bacd50 ??_ECEngineInternalPrimitiveOcclusionGroup@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

@@ -1,0 +1,10 @@
+# leaf ??_GCEngineInternalPrimitiveOcclusionGroup@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??0CEngineInternalPrimitiveOcclusionBase@@QAE@JK@Z
+EQ	EQ	00b9c6f0	b,c	pickany	30	30	n	n	??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z
+EQ	EQ	00bacc00	b,c	strong	63	63	n	n	??0CEngineInternalPrimitiveOcclusionGroup@@QAE@PAVCEngineSceneGridCell@@PAVCEngineSceneGrid@@KK@Z

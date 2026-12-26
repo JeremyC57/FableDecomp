@@ -96,7 +96,7 @@ public:
 #endif
  void InitialiseSimulation(const C3DMeshInfo*,const C3DMesh2&);
  CMatrix3x4 ObjectTransform;
-#ifndef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_CTORS
+#if !defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_CTORS) && !defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH_IMPLICIT_DTOR)   // _IMPLICIT_DTOR: row 0x00BA0FC0, off by default
  virtual ~CEngineInternalPrimitiveStaticMesh();
 #endif
  CEngineInternalPrimitiveStaticMesh& operator=(const CEngineInternalPrimitiveStaticMesh&);

@@ -7,6 +7,10 @@
 // `unsigned char X[N]` members carry their real (composite/template) type in a comment.
 #include <stddef.h>
 #include "rebuild_abi.h"
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
+class CEnginePrimitiveHandle;
+namespace NEnginePrimitiveManagerRepeatedStaticMeshes { struct CAddMeshDesc; }
+#endif
 #if defined(FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES) || defined(FABLE_RETAIL_PASS22_REPEATED_MESH_CLIP_SIMD)
 // Retail opt-in (chunk 2028, row 0x00B9A4A0 CEnginePrimitiveManagerRepeatedStaticMeshes::RenderPrimitive): RTTI .?AVCEnginePrimitiveManagerRepeatedStaticMeshes@@
 // : CEnginePrimitiveManagerMeshBase : CEnginePrimitiveManagerOcclusionBase : CEnginePrimitiveManager : CEnginePrimitiveRenderUtil (vtable
@@ -58,6 +62,11 @@ public:
     virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& sub_primitive, ERenderPassType pass);            // slot 5  0x00B9AC30
 #endif
     virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase& primitive, const C3DVector& pos, unsigned long flags);   // slot 9  0x00B9BCC0
+#endif
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
+    // Opt-in (rows 0x00B9AB30, 0x00B991D0): Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change.
+    CEnginePrimitiveHandle AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B9AB30
+    void UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle, const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B991D0
 #endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_OVERRIDES
     // Nested opt-in (wfE7, row 0x00B33B50 `new`s the class): the two other CEnginePrimitiveManager pure-virtual overrides (Ego_r.pdb names).
@@ -157,6 +166,11 @@ class CVertexShader;
 #pragma pack(push, 1)
 class CEnginePrimitiveManagerRepeatedStaticMeshes {
 public:
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
+    // Opt-in (rows 0x00B9AB30, 0x00B991D0): Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change.
+    CEnginePrimitiveHandle AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B9AB30
+    void UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle, const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);   // 0x00B991D0
+#endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_VIRTUAL_DTOR
     // Retail opt-in (agentFAM10, 2026-11-12, row 0x00B36080 CCountedPointer<CEnginePrimitiveManagerRepeatedStaticMeshes>::DeleteData): the vptr as the class's own -- vtable
     // slot 0 is the scalar deleting destructor (the deleter's `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]`). Same layout.

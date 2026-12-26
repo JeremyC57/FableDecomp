@@ -14,7 +14,13 @@ class C3DPositionInterpolator:public CBaseClass {
 class C3DPositionInterpolator {
 #endif
 public:
+#ifdef FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_DEFAULT_CTOR_INLINE
+ // Opt-in (row 0x00BD92E0): the empty default constructor (FableWin.pdb only, one PDB), expanded in retail: CBaseClass's constructor, then the
+ // table 0x0123981C (0x00BD934E..0x00BD9353); both positions stay as they are.
+ C3DPositionInterpolator() { }
+#else
  C3DPositionInterpolator();
+#endif
  C3DPositionInterpolator(const C3DVector& startPosition,const C3DVector& endPosition);
 #ifndef FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_IMPLICIT_DTOR
  virtual ~C3DPositionInterpolator();

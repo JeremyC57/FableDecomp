@@ -32822,7 +32822,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bacdd0'
-        Module = 'std'
+        Module = 'CEnginePrimitiveManager'
         Source = '00/ba/std_Consvalpairmorphe_00bacdd0.cpp'
         TestSource = '00/ba/std_Consvalpairmorphe_00bacdd0_test.cpp'
         PassPattern = 'TESTOK_CONS_VAL_PAIR_MORPH_E'
@@ -48912,7 +48912,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b32ff0'
-        Module = 'GFPredicateAnd<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript'
+        Module = 'CEnginePrimitiveRenderer'
         Source = '00/b3/GFPredicateAndNScriptCPredicateAndNScriptCPredicateAndNScriptCPredicateAndNScrip_CIsThingAlive_00b32ff0.cpp'
         TestSource = '00/b3/GFPredicateAndNScriptCPredicateAndNScriptCPredicateAndNScriptCPredicateAndNScrip_CIsThingAlive_00b32ff0_test.cpp'
         PassPattern = 'PARITY_OK_B32FF0'
@@ -201385,7 +201385,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00baa380'
-        Module = 'CMeshBaseWithStrip_00baa380'
+        Module = 'CEngineInternalPrimitiveMorphedStaticMesh'
         Source = '00/ba/CMeshBaseWithStrip00baa380_scalardeletingdestructor_00baa380.cpp'
         TestSource = '00/ba/CMeshBaseWithStrip00baa380_scalardeletingdestructor_00baa380_test.cpp'
         PassPattern = '00baa380_TEST PASS'

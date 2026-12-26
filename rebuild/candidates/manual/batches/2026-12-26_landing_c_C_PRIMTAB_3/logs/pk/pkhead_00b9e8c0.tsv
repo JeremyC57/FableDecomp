@@ -1,0 +1,7 @@
+# leaf ?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z  source_a=yes  
+EQ	EQ	004c2110	b,c	pickany	18	18	n	n	??0C3DOrientationInterpolator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DOrientationInterpolator@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0SFourWords@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??0CEngineInternalPrimitiveStaticMeshBase@@QAE@JK@Z
+NOADDR	NOADDR	-	-	pickany	96	-	n	n	??0CEngineInternalPrimitive2DStaticMesh@@QAE@XZ
+EQ	EQ	004c2130	b,c	pickany	30	30	n	y	??_GC3DOrientationInterpolator@@UAEPAXI@Z

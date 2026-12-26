@@ -1,0 +1,5 @@
+00baa820.obj ??_7CEngineInternalPrimitiveOcclusionBase@@6B@ retail 012a3ed4 slots 29 OK notes 0
+  0 OK 00b9c6f0 ??_ECEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00baa820.obj ??_7CEngineInternalPrimitiveRepeatedZSprite@@6B@ retail 012a524c slots 29 OK notes 0
+  0 OK 00bac6e0 ??_ECEngineInternalPrimitiveRepeatedZSprite@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

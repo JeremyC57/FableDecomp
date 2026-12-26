@@ -1,0 +1,16 @@
+# leaf ?AddPrimitive@CEngineScene@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekMinCoord@C3DBoundingBox@@QBEABVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekMaxCoord@C3DBoundingBox@@QBEABVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetEnable@CEngineInternalPrimitiveBase@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRenderLayerMask@CEngineInternalPrimitiveBase@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?IsPersistent@CEngineInternalPrimitiveBase@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DBoundingBox@@QAE@XZ

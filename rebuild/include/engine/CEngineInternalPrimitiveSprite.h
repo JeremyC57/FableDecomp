@@ -20,6 +20,12 @@ public:
     virtual bool GetWorldPosition(C3DVector&);   // slot 15 0x00BB16E0
     virtual bool GetBoundingSphereWorldSpace(C3DBoundingSphere&);   // slot 18 0x00BACF00
 #endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_TYPE_CTOR
+protected:
+    // Opt-in: FableWin.pdb ??0CEngineInternalPrimitiveSprite@@IAE@W4EEnginePrimitiveType@@K@Z, for the derived flare sprite; expanded in 0x00BCDF50. No layout change.
+    CEngineInternalPrimitiveSprite(EEnginePrimitiveType type, unsigned long flags) : CEngineInternalPrimitiveBase(type, flags) { }
+public:
+#endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_CTOR
     // Opt-in (B6, B_PRIMHANDLE_4): the default constructor, inline in retail's CreateInternalPrimitive 0x00BACF90 and AddSprite 0x00BAE160
     // (0x00BAE17A `push 200000h ; push 7`, call 0x00B8FF00, store of table 0x012A5444). No layout change.

@@ -1,0 +1,12 @@
+selection	2	2	same
+size	113	113	same
+value	0	0	same
+bytes	fa21277e5c0ef58a65e877325b7ebc9994357b82	fa21277e5c0ef58a65e877325b7ebc9994357b82	same
+relocs	6	6	same
+  reloc	+1d	type 20	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@Z
+  reloc	+43	type 20	_free
+  reloc	+51	type 20	??1CBaseClass@@UAE@XZ
+  reloc	+5c	type 20	??1CBaseClass@@UAE@XZ
+  reloc	+64	type 20	??1C3DAnimationInterpolator@@UAE@XZ
+  reloc	+6d	type 20	??1CEngineInternalPrimitiveMeshBase@@UAE@XZ
+IDENTICAL

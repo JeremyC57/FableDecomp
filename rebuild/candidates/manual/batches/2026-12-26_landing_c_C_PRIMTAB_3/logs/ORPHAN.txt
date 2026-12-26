@@ -1,0 +1,48 @@
+orphan check: 43 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13857 live self addresses added)
+orphan check: 43 symbols lose their last address
+orphan check: 10542 landed candidate objects
+orphan check: preprocessor cache 7340 hits, 3895 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 10493 hits (693 of them thin rows read from their unit), 49 compiled ($S/orphan_cache)
+  ??0CEngineInternalPrimitiveNative@@QAE@JK@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1C3DAnimationInterpolator@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineInternalPrimitiveOcclusionBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEngineInternalRepeatedStaticMeshNative@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEngineInternalRepeatedZSpriteNative@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEnginePrimitiveHandleNative@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMeshBaseWithStrip_00baa380@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddPrimitive@CEngineScene@@QAEXPAUCEngineInternalPrimitiveNative@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddPrimitive@CEngineScene@@QAEXPAVCEngineInternalPrimitiveBase@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddPrimitive@CEngineSceneMap@@QAEXPAVCEngineInternalPrimitiveBase@@ABVC2DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyCompositeDestructor_00bd9250@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AutoTinyMemberDestructor_00baa2b0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Build@CNested@@QAE?AUCResult@@PAUCIsThingAlive@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitive2DAnimatedMesh_dtor@@YIXPAVCEngineInternalPrimitive2DAnimatedMesh@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitive2DAnimatedMesh_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitive2DAnimatedMesh@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveAnimatedMeshFromFile_dtor@@YIXPAUCEngineInternalPrimitiveAnimatedMeshFromFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveAnimatedMeshFromFile_scalar_deleting_destructor@@YIPAXPAUCEngineInternalPrimitiveAnimatedMeshFromFile@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveAnimatedMesh_dtor@@YIXPAVCEngineInternalPrimitiveAnimatedMesh@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveAnimatedMesh_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveAnimatedMesh@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveGroup_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPredicate_And_Build@COuter@@QAE?AUCResult@@PAUCIsThingAlive@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CollectStats@CEngineInternalPrimitiveRepeatedStaticMesh_Methods@@QAEXAAUStatMap@@HK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Construct@AllocatorConsValPairMorphE@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreatePrimitive@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreatePrimitive@CEnginePrimitiveManagerRepeatedStaticMeshesMethods@@QAE?AUCEnginePrimitiveHandleNative@@ABUCAddMeshDesc@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreatePrimitive@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAE?AUCEnginePrimitiveHandleNative@@ABUCRepeatedSpriteDescription@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineInternalPrimitiveRepeatedStaticMesh@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineInternalPrimitiveRepeatedZSprite@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineInternalPrimitiveStaticMesh@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineInternalPrimitiveStaticMeshFromFile@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsInsideFrustum@@YI_NPAVCEngineInternalPrimitiveRepeatedStaticMesh@@HABVCEngineCamera@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RealCtor@EgoPairMorphImpl@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RegisterPrimitive@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAEXPAUCEngineInternalPrimitiveNative@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Run_00b991d0@Sub@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineInternalPrimitiveRepeatedStaticMesh@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineInternalPrimitiveRepeatedZSprite@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineInternalPrimitiveStaticMesh@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineInternalPrimitiveStaticMeshFromFile@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SubMesh_CollectStats@@YIXPAVC3DMeshInfo@@AAUStatMap@@HK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshesMethods@@QAEXABUCEnginePrimitiveHandleNative@@ABUCAddMeshDesc@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes_Methods@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?m@Base00b98d50@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,142 @@
+addr       parity           behav  name
+004c20d0   RELOCATION_MATCH PASS   C3DPositionInterpolator
+004c2e20   RELOCATION_MATCH PASS   C3DAnimationInterpolator
+00b3acf0   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+00b3acf0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00b3acf0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00b3acf0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveAttachmentInfo (engine/CEnginePrimitiveAttachmentInfo.h)
+00b3acf0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00b3acf0   RELOCATION_MATCH PASS   ~CEngineInternalAttachedPrimitive
+00b94d30   RELOCATION_MATCH PASS   AddPrimitive
+00b9ab30   WARN STANDIN_LEAF ?AddRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z (catalog CEnginePrimitiveManagerRepeatedStaticMeshes::CreatePrimitive; names another function)
+00b9ab30   RELOCATION_MATCH PASS   CreatePrimitive
+00ba7820   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00ba8210   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveStaticMeshFromFile@@UAEPAXI@Z (catalog CEngineInternalPrimitiveStaticMeshFromFile::`scalar_deleting_destructor'; names another function)
+00ba8210   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00baba70   WARN RELOC_NAME: ?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z -> 00bacdd0 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>'
+00baba70   WARN STANDIN_LEAF ?AddRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z (catalog CEnginePrimitiveManagerRepeatedZSprites::CreatePrimitive; names another function)
+00baba70   RELOCATION_MATCH PASS   CreatePrimitive
+00bacd50   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveOcclusionGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveOcclusionGroup::ScalarDeletingDestructor; names another function)
+00bacd50   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00bb6a50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerWeatherMask (engine/CEnginePrimitiveManagerWeatherMask.h)
+00bb6a50   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bbbb80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc67d0   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveGroup@@UAEPAXI@Z (catalog CEngineInternalPrimitiveGroup::`scalar_deleting_destructor'; names another function)
+00bc67d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bcde40   WARN RELOC_NAME: ??1CTrailArray@@QAE@XZ -> 00bcdad0 labelled 'CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12'
+00bcde40   RELOCATION_MATCH PASS   ~CEngineInternalPrimitiveWeaponTrail
+00bd6b90   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bd92e0   RELOCATION_MATCH PASS   CEngineInternalPrimitiveAnimatedMesh
+00bd96f0   WARN STANDIN_LEAF ??_GCEngineInternalPrimitive2DAnimatedMesh@@UAEPAXI@Z (catalog CEngineInternalPrimitive2DAnimatedMesh::`scalar_deleting_destructor'; names another function)
+00bd96f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bd9920   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveAnimatedMeshFromFile@@UAEPAXI@Z (catalog CEngineInternalPrimitiveAnimatedMeshFromFile::`scalar_deleting_destructor'; names another function)
+00bd9920   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bd9a70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 18
+  004c20d0 RELOCATION_MATCH C3DPositionInterpolator::??0C3DPositionInterpolator@@QAE@XZ
+  004c2e20 RELOCATION_MATCH C3DAnimationInterpolator::??0C3DAnimationInterpolator@@QAE@XZ
+  00b3acf0 RELOCATION_MATCH CEngineInternalAttachedPrimitive::??1CEngineInternalAttachedPrimitive@@UAE@XZ
+  00b94d30 RELOCATION_MATCH CEngineScene::?AddPrimitive@CEngineScene@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z
+  00b9ab30 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedStaticMeshes::?AddRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+  00ba7820 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00ba8210 RELOCATION_MATCH CEngineInternalPrimitiveStaticMeshFromFile::??_GCEngineInternalPrimitiveStaticMeshFromFile@@UAEPAXI@Z
+  00baba70 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::?AddRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
+  00bacd50 RELOCATION_MATCH CEngineInternalPrimitiveOcclusionGroup::??_GCEngineInternalPrimitiveOcclusionGroup@@UAEPAXI@Z
+  00bb6a50 RELOCATION_MATCH CEnginePrimitiveManagerWeatherMask::?CreateInternalPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bbbb80 RELOCATION_MATCH CEngineInternalPrimitiveDecal::??_GCEngineInternalPrimitiveDecal@@UAEPAXI@Z
+  00bc67d0 RELOCATION_MATCH CEngineInternalPrimitiveGroup::??_GCEngineInternalPrimitiveGroup@@UAEPAXI@Z
+  00bcde40 RELOCATION_MATCH CEngineInternalPrimitiveWeaponTrail::??1CEngineInternalPrimitiveWeaponTrail@@UAE@XZ
+  00bd6b90 RELOCATION_MATCH CEnginePrimitiveManager2DAnimatedMeshes::?CreateInternalPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bd92e0 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::??0CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+  00bd96f0 RELOCATION_MATCH CEngineInternalPrimitive2DAnimatedMesh::??_GCEngineInternalPrimitive2DAnimatedMesh@@UAEPAXI@Z
+  00bd9920 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMeshFromFile::??_GCEngineInternalPrimitiveAnimatedMeshFromFile@@UAEPAXI@Z
+  00bd9a70 RELOCATION_MATCH CEngineInternalPrimitive2DMorphedAnimatedMesh::??_GCEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAXI@Z
+addr       parity           behav  name
+004c2110   RELOCATION_MATCH PASS   C3DOrientationInterpolator
+00b31fe0   RELOCATION_MATCH PASS   UpdateRepeatedStaticMesh
+00b44eb0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00b991d0   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00b991d0   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00b991d0   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00b991d0   WARN SHARED_HEADER_AVAILABLE CEngineFadeDistance (engine/CEngineFadeDistance.h)
+00b991d0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00b991d0   RELOCATION_MATCH PASS   UpdateRepeatedStaticMesh
+00b9c710   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveRepeatedStaticMesh@@UAEPAXI@Z (catalog CEngineInternalPrimitiveRepeatedStaticMesh::`scalar_deleting_destructor'; names another function)
+00b9c710   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00ba80f0   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveStaticMesh@@UAEPAXI@Z (catalog CEngineInternalPrimitiveStaticMesh::`scalar_deleting_destructor'; names another function)
+00ba80f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00baa380   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bac6e0   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveRepeatedZSprite@@UAEPAXI@Z (catalog CEngineInternalPrimitiveRepeatedZSprite::`scalar_deleting_destructor'; names another function)
+00bac6e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bacf90   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bb6ca0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bbceb0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bc7e50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerLines (engine/CEnginePrimitiveManagerLines.h)
+00bc7e50   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bcdf50   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bd6df0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bd94c0   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveAnimatedMesh@@UAEPAXI@Z (catalog CEngineInternalPrimitiveAnimatedMesh::`scalar_deleting_destructor'; names another function)
+00bd94c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bd9710   RELOCATION_MATCH PASS   CEngineInternalPrimitive2DMorphedAnimatedMesh
+00bd9940   RELOCATION_MATCH PASS   CEngineInternalPrimitiveMorphedAnimatedMesh
+
+WINS: 17
+  004c2110 RELOCATION_MATCH C3DOrientationInterpolator::??0C3DOrientationInterpolator@@QAE@XZ
+  00b31fe0 RELOCATION_MATCH CEnginePrimitiveRenderer::?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+  00b44eb0 RELOCATION_MATCH CEngineLightingManager::?CreateInternalPrimitive@CEngineLightingManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00b991d0 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedStaticMeshes::?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+  00b9c710 RELOCATION_MATCH CEngineInternalPrimitiveRepeatedStaticMesh::??_GCEngineInternalPrimitiveRepeatedStaticMesh@@UAEPAXI@Z
+  00ba80f0 RELOCATION_MATCH CEngineInternalPrimitiveStaticMesh::??_GCEngineInternalPrimitiveStaticMesh@@UAEPAXI@Z
+  00baa380 RELOCATION_MATCH CEngineInternalPrimitiveMorphedStaticMesh::??_GCEngineInternalPrimitiveMorphedStaticMesh@@UAEPAXI@Z
+  00bac6e0 RELOCATION_MATCH CEngineInternalPrimitiveRepeatedZSprite::??_GCEngineInternalPrimitiveRepeatedZSprite@@UAEPAXI@Z
+  00bacf90 RELOCATION_MATCH CEnginePrimitiveManagerSprites::?CreateInternalPrimitive@CEnginePrimitiveManagerSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bb6ca0 RELOCATION_MATCH CEngineInternalPrimitiveWeatherMask::??_GCEngineInternalPrimitiveWeatherMask@@UAEPAXI@Z
+  00bbceb0 RELOCATION_MATCH CEnginePrimitiveManagerParticleGroup::?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bc7e50 RELOCATION_MATCH CEnginePrimitiveManagerLines::?CreateInternalPrimitive@CEnginePrimitiveManagerLines@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bcdf50 RELOCATION_MATCH CEnginePrimitiveManagerFlareSprites::?CreateInternalPrimitive@CEnginePrimitiveManagerFlareSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bd6df0 RELOCATION_MATCH CEnginePrimitiveManagerAnimatedMeshesBase::?CreateInternalPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bd94c0 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::??_GCEngineInternalPrimitiveAnimatedMesh@@UAEPAXI@Z
+  00bd9710 RELOCATION_MATCH CEngineInternalPrimitive2DMorphedAnimatedMesh::??0CEngineInternalPrimitive2DMorphedAnimatedMesh@@QAE@XZ
+  00bd9940 RELOCATION_MATCH CEngineInternalPrimitiveMorphedAnimatedMesh::??0CEngineInternalPrimitiveMorphedAnimatedMesh@@QAE@XZ
+addr       parity           behav  name
+004c2dd0   RELOCATION_MATCH PASS   C3DAnimationBlendState
+00b32f70   WARN RELOC_NAME: ?AddRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z -> 00b9ab30 labelled 'CEnginePrimitiveManagerRepeatedStaticMeshes::CreatePrimitive'
+00b32f70   RELOCATION_MATCH PASS   AddRepeatedStaticMesh
+00b8ff00   RELOCATION_MATCH PASS   CEngineInternalPrimitiveBase
+00b99bb0   RELOCATION_MATCH PASS   IsInsideFrustum
+00b9e8c0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00ba81b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00baa820   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bacc00   RELOCATION_MATCH PASS   CEngineInternalPrimitiveOcclusionGroup
+00bacfd0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager2DSprites (engine/CEnginePrimitiveManager2DSprites.h)
+00bacfd0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bba440   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerDecal (engine/CEnginePrimitiveManagerDecal.h)
+00bba440   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bc64f0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveGroupManager (engine/CEnginePrimitiveGroupManager.h)
+00bc64f0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bc99c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bce340   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bd9250   RELOCATION_MATCH PASS   ~CEngineInternalPrimitiveAnimatedMesh
+00bd94e0   RELOCATION_MATCH PASS   CEngineInternalPrimitive2DAnimatedMesh
+00bd9830   RELOCATION_MATCH PASS   CEngineInternalPrimitiveAnimatedMeshFromFile
+00bd9a40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 17
+  004c2dd0 RELOCATION_MATCH C3DAnimationBlendState::??0C3DAnimationBlendState@@QAE@XZ
+  00b32f70 RELOCATION_MATCH CEnginePrimitiveRenderer::?AddRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+  00b8ff00 RELOCATION_MATCH CEngineInternalPrimitiveBase::??0CEngineInternalPrimitiveBase@@QAE@JK@Z
+  00b99bb0 RELOCATION_MATCH CEngineInternalPrimitiveRepeatedStaticMesh::?IsInsideFrustum@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NABVCEngineCamera@@_N@Z
+  00b9e8c0 RELOCATION_MATCH CEnginePrimitiveManager2DStaticMeshes::?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00ba81b0 RELOCATION_MATCH CEngineInternalPrimitive2DStaticMesh::??_GCEngineInternalPrimitive2DStaticMesh@@UAEPAXI@Z
+  00baa820 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bacc00 RELOCATION_MATCH CEngineInternalPrimitiveOcclusionGroup::??0CEngineInternalPrimitiveOcclusionGroup@@QAE@PAVCEngineSceneGridCell@@PAVCEngineSceneGrid@@KK@Z
+  00bacfd0 RELOCATION_MATCH CEnginePrimitiveManager2DSprites::?CreateInternalPrimitive@CEnginePrimitiveManager2DSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bba440 RELOCATION_MATCH CEnginePrimitiveManagerDecal::?CreateInternalPrimitive@CEnginePrimitiveManagerDecal@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bc64f0 RELOCATION_MATCH CEnginePrimitiveGroupManager::?CreateInternalPrimitive@CEnginePrimitiveGroupManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bc99c0 RELOCATION_MATCH CEngineInternalPrimitiveLine::??_GCEngineInternalPrimitiveLine@@UAEPAXI@Z
+  00bce340 RELOCATION_MATCH CEngineInternalPrimitiveFlareSprite::??_GCEngineInternalPrimitiveFlareSprite@@UAEPAXI@Z
+  00bd9250 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMesh::??1CEngineInternalPrimitiveAnimatedMesh@@UAE@XZ
+  00bd94e0 RELOCATION_MATCH CEngineInternalPrimitive2DAnimatedMesh::??0CEngineInternalPrimitive2DAnimatedMesh@@QAE@XZ
+  00bd9830 RELOCATION_MATCH CEngineInternalPrimitiveAnimatedMeshFromFile::??0CEngineInternalPrimitiveAnimatedMeshFromFile@@QAE@XZ
+  00bd9a40 RELOCATION_MATCH CEngineInternalPrimitiveMorphedAnimatedMesh::??_GCEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAXI@Z

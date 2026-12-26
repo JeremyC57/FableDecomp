@@ -1,0 +1,14 @@
+??0CBaseClass@@QAE@ABV0@@Z
+??0CEngineInternalPrimitiveOcclusionNative@@QAE@JK@Z
+??0CEngineInternalRepeatedZSpriteNative@@QAE@XZ
+??0CEnginePrimitiveHandleNative@@QAE@ABU0@@Z
+??0CEnginePrimitiveHandleNative@@QAE@PAUCEngineInternalPrimitiveNative@@@Z
+??0CPrimitiveCountedPointerNative@@QAE@ABU0@@Z
+??0CPrimitiveCountedPointerNative@@QAE@PAUCEngineInternalPrimitiveNative@@@Z
+??0CRepeatedSphere@@QAE@XZ
+??1CEngineInternalPrimitiveOcclusionNative@@UAE@XZ
+??1CEnginePrimitiveHandleNative@@UAE@XZ
+??1CPrimitiveCountedPointerNative@@QAE@XZ
+??_GCEngineInternalRepeatedZSpriteNative@@UAEPAXI@Z
+??_GCEnginePrimitiveHandleNative@@UAEPAXI@Z
+?RemoveReference@CEngineInternalPrimitiveNative@@QAEJXZ

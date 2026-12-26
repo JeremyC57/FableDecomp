@@ -5,7 +5,12 @@
 class C3DAnimationInterpolator : public CBaseClass {
 public:
 #ifndef FABLE_RETAIL_C3DANIMATIONINTERPOLATOR_IMPLICIT
+#ifdef FABLE_RETAIL_C3DANIMATIONINTERPOLATOR_CTOR_BODY
+ // Opt-in (row 0x004C2E20): the inline default constructor; retail has it expanded in 0x00BD92E0. The destructor 0x004C2E90 stays a call, as in 0x004C3D10.
+ C3DAnimationInterpolator() {}
+#else
  C3DAnimationInterpolator();
+#endif
 #ifdef FABLE_RETAIL_CLOTHING_INTERPOLATOR_STATE_CTOR_PASS33
  C3DAnimationInterpolator(const C3DAnimationBlendState& start,const C3DAnimationBlendState& end)
      : StartState(start), EndState(end) {}

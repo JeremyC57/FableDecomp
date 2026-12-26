@@ -9,7 +9,7 @@
 // destructor, and the function returns -- the derived class is `__declspec(novtable)` and nothing
 // between it and the root has a destructor body.
 // Retail offsets (Ego_r.pdb: Trail +0x5C, TrailElementCreationTime +0x6C; retail CArrays are 12 bytes).
-// Leaf: ??1CEngineInternalPrimitiveWeaponTrail
+// Leaf: ??1CEngineInternalPrimitiveWeaponTrail@@UAE@XZ
 // Naming (NF455, r454b): the destructor is virtual, ??1CEngineInternalPrimitiveWeaponTrail@@UAE@XZ as both PDB name sets spell it (was ??1CEngineInternalPrimitiveWeaponTrail@@QAE@XZ); the class stays
 //   `__declspec(novtable)` here, so the TU emits no vftable or deleting destructor for it and the object is unchanged.
 
@@ -36,18 +36,16 @@ struct CFloatArray {                               // CArray<float>
     ~CFloatArray() { if (m_pData) free(m_pData); }
 };
 
-class CIVCountedPointeeBase { public:                     // vtable 0x012354D0
-    virtual void v00();
-    ~CIVCountedPointeeBase() { }
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "rebuild_abi.h"
+#include "engine/CIVCountedPointeeBase.h"                // the root, table 0x012354D0: deleting destructor 0x004664E0, Delete 0x0042D930
 
 struct __declspec(novtable) CEngineInternalPrimitiveWeaponTrail : CIVCountedPointeeBase {
-    unsigned char _pad_04[0x58];                   // primitive base members, TrailType +0x48 ... SkipPoints +0x58
+    unsigned char _pad_08[0x54];                   // primitive base members, TrailType +0x48 ... SkipPoints +0x58
     CTrailArray Trail;                             // +0x5C
     CFloatArray TrailElementCreationTime;          // +0x68
     float CurrentTime;                             // +0x74
     float FallOffTime;                             // +0x78
-    virtual void v00();
     virtual ~CEngineInternalPrimitiveWeaponTrail();
 };
 

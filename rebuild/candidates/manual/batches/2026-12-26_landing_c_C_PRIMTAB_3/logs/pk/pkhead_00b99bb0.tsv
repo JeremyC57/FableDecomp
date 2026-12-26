@@ -1,0 +1,11 @@
+# leaf ?IsInsideFrustum@@YI_NPAVCEngineInternalPrimitiveRepeatedStaticMesh@@HABVCEngineCamera@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NEQ	NEQ	00b49810	c	pickany	280	282	n	n	?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z
+NEQ	NEQ	00b9c500	c	pickany	284	286	n	n	?CalcShortestDistanceToPoint@C3DBoundingBox@@QBEMABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	static	4	-	n	n	?Box@@YAABVC3DBoundingBox@@PBVCEngineInternalPrimitiveRepeatedStaticMesh@@@Z
+NOADDR	NOADDR	-	-	static	4	-	n	n	?MaxDrawDistance@@YAMPBVCEngineInternalPrimitiveRepeatedStaticMesh@@@Z
+NOADDR	NOADDR	-	-	static	4	-	n	n	?CameraPosition@@YAABVC3DVector@@ABVCEngineCamera@@@Z
+NOADDR	NOADDR	-	-	static	6	-	n	n	?Planes@@YAPBVCPlane@@ABVCEngineCamera@@@Z

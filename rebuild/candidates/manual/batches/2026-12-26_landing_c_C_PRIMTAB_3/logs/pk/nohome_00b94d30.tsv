@@ -1,0 +1,15 @@
+??0C2DVector@@QAE@MM@Z
+??0C3DBoundingBox@@QAE@XZ
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??DC3DVector@@QBE?BV0@M@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?GetEnable@CEngineInternalPrimitiveBase@@QBE_NXZ
+?GetRenderLayerMask@CEngineInternalPrimitiveBase@@QBEKXZ
+?IsPersistent@CEngineInternalPrimitiveBase@@QBE_NXZ
+?PeekMaxCoord@C3DBoundingBox@@QBEABVC3DVector@@XZ
+?PeekMinCoord@C3DBoundingBox@@QBEABVC3DVector@@XZ
+?sqrt@@YAMM@Z
+_sqrtf

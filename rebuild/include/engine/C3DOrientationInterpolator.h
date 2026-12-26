@@ -9,7 +9,13 @@
 #include "engine/CRightHandedSet.h"
 class C3DOrientationInterpolator : public CBaseClass {
 public:
+#ifdef FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_DEFAULT_CTOR_INLINE
+    // Opt-in (row 0x00BD92E0): the empty default constructor (FableWin.pdb only, one PDB), expanded in retail: CBaseClass's constructor, then
+    // the table 0x01239824 (0x00BD9361..0x00BD9366); both orientations stay as they are.
+    C3DOrientationInterpolator() { }
+#else
     C3DOrientationInterpolator();
+#endif
 #ifdef FABLE_RETAIL_EMITTER_CAMERA_ATTACHMENT_PASS29
     C3DOrientationInterpolator(const CRightHandedSet& start, const CRightHandedSet& end)
         : StartOrientation(start), EndOrientation(end) { }

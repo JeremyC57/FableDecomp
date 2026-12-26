@@ -1,0 +1,29 @@
+addr       parity           behav  name
+00b32ff0   WARN RELOC_NAME: ?AddRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z -> 00baba70 labelled 'CEnginePrimitiveManagerRepeatedZSprites::CreatePrimitive'
+00b32ff0   WARN STANDIN_LEAF ?AddRepeatedZSprite@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z (catalog NScript::GFPredicateAnd<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>; names another function)
+00b32ff0   RELOCATION_MATCH PASS   CIsThingAlive>
+00b9c6f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bd9a40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00b32ff0 RELOCATION_MATCH CEnginePrimitiveRenderer::?AddRepeatedZSprite@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
+  00b9c6f0 RELOCATION_MATCH CEngineInternalPrimitiveOcclusionBase::??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z
+  00bd9a40 RELOCATION_MATCH CEngineInternalPrimitiveMorphedAnimatedMesh::??_GCEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAXI@Z
+addr       parity           behav  name
+00b98d50   RELOCATION_MATCH PASS   GetBoundingBoxTransform
+00ba0fc0   WARN RELOC_NAME: ?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z -> 00bacdd0 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>'
+00ba0fc0   RELOCATION_MATCH PASS   AddStaticMesh
+00bd9a70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00b98d50 RELOCATION_MATCH CEngineInternalPrimitiveRepeatedStaticMesh::?GetBoundingBoxTransform@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NAAVCMatrix3x4@@@Z
+  00ba0fc0 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::?AddStaticMesh@CEnginePrimitiveManagerStaticMeshesBase@@QAE?AVCEnginePrimitiveHandle@@PBVC3DMeshInfo@@0ABVCMatrix3x4@@MABVCEngineFadeDistance@@JABVCRGBColour@@JM_NK@Z
+  00bd9a70 RELOCATION_MATCH CEngineInternalPrimitive2DMorphedAnimatedMesh::??_GCEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAXI@Z
+addr       parity           behav  name
+00b98de0   RELOCATION_MATCH PASS   CollectStats
+00bacdd0   WARN STANDIN_LEAF ?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z (catalog std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>; names another function)
+00bacdd0   RELOCATION_MATCH PASS   CEntry>_const&>
+
+WINS: 2
+  00b98de0 RELOCATION_MATCH CEngineInternalPrimitiveRepeatedStaticMesh::?CollectStats@CEngineInternalPrimitiveRepeatedStaticMesh@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z
+  00bacdd0 RELOCATION_MATCH CEnginePrimitiveManager::?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z

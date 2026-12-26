@@ -1,0 +1,5 @@
+00bb6a50.obj ??_7CEngineInternalPrimitiveWeatherMask@@6B@ retail 012a570c slots 28 OK notes 0
+  0 OK 00bb6ca0 ??_ECEngineInternalPrimitiveWeatherMask@@UAEPAXI@Z ??_G bytes EQ (31)
+00bb6a50.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

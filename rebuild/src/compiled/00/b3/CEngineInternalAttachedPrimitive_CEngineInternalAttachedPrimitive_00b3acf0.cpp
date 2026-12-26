@@ -1,5 +1,5 @@
 // CEngineInternalAttachedPrimitive::~CEngineInternalAttachedPrimitive() -- destructor: the attachment info's two dummy names, the output-primitive and parent handles (each tells its primitive when it is the last handle, then releases it), then the root CIVCountedPointeeBase's vtable
-// Leaf: ??1CEngineInternalAttachedPrimitive
+// Leaf: ??1CEngineInternalAttachedPrimitive@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B3ACF0, 203 bytes (+ int3 padding); called only from the deleting destructor at 0x00B3ACD3.
 // Callees: ~CCharString 0x0099EAE0 (ChildDummyName +0xa0, ParentDummyName +0x98), CBaseClass::~CBaseClass 0x0099A2E0 (each
 //   handle's root); the handle's primitive virtual slots 3 (+0xc, OnLastHandleReleased(handle)) and 1 (+4, Destroy).
@@ -71,10 +71,9 @@ class CMatrix3x4 { public:
     float E[12];
 };
 
-class CIVCountedPointeeBase { public:                         // vtable 0x012354D0
-    long RefCount;                                     // +0x04
-    virtual ~CIVCountedPointeeBase() { }
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "rebuild_abi.h"
+#include "engine/CIVCountedPointeeBase.h"                // the root, table 0x012354D0: deleting destructor 0x004664E0, Delete 0x0042D930
 
 struct __declspec(novtable) CEngineInternalPrimitiveBase : CIVCountedPointeeBase {
     unsigned char _body[0x80 - 8];

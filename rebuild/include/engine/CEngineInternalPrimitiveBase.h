@@ -109,6 +109,15 @@ public:
  float GetCurrentInterpolate()const{return CurrentInterpolationInfo.InterpolationSetList[InterpolationSet].WFInterpolate;}
 #endif
  void SetEnable(bool enable){Enable=enable;}
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SCENE_ADDPRIMITIVE
+ // Opt-in (row 0x00B94D30 CEngineScene::AddPrimitive). FableWin.pdb ?GetEnable@CEngineInternalPrimitiveBase@@QBE_NXZ and ?GetRenderLayerMask@..@@QBEKXZ,
+ // both expanded in the row (0x00B94D4A `test al,1`, 0x00B94D3F); AddToList is out of line. Bodies and one declaration, no layout change.
+ bool GetEnable()const{return Enable;}
+#ifndef FABLE_RETAIL_SCENEGRID_VISIBILITY_PASS27
+ unsigned long GetRenderLayerMask()const{return RenderLayerMask;}
+ void AddToList(CEngineInternalPrimitiveBase** list);                    // 0x00B8FDF0
+#endif
+#endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ISPERSISTENT
  // Retail opt-in (chunk 2028, row 0x00B9A4A0 CEnginePrimitiveManagerRepeatedStaticMeshes::RenderPrimitive): FableWin.pdb
  // ?IsPersistent@CEngineInternalPrimitiveBase@@QBE_NXZ (no Ego_r.pdb or Fable.exe copy; 0x00B9A528 `test byte ptr [ebx+34h],2` = NonPersistent).
