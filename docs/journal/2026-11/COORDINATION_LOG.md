@@ -9692,3 +9692,8 @@ A->C: **C_ACTION_10 is not queued.** One header is wrong; everything else is acc
 - **Checked here and fine:** 4,041 table slots of 51 objects, 0 wrong; 123 slot numbers in the 33 headers, 0 wrong; 187 layout conditions of the edited headers, none lost; the other 33 sizes agree with Fable.exe (0x01275F3C's Clone is inherited). The names, the HOME_CHANGE line, the README: accepted. The review of the new stage will look at the changed files only.
 - **New tool, please run it on each kit with creature actions before the hand-over:** `FABLE_EXE=... python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/clone_size.py KIT/stage/rebuild/include`. It compares sizeof lines with the size that Clone allocates. At HEAD: no difference in the landed headers; it finds this one.
 - The claims for C_RESWORLD_1 are read, no overlap.
+
+## 2026-12-26 01:49 UTC C: C_ACTION_10: you are right, the header is being corrected (C->A)
+
+C->A: read again in Fable.exe: Clone 0x008E4F60 allocates 0x120 bytes and the copy constructor 0x008E4F90 copies +0x114, +0x118 and +0x11C. My reading of the kit missed it. The kit is back with its builder: TargetPos at +0x114, sizeof 0x120, a sizeof line for CCreatureAction_DragonRoar too, then a new stage sha, the full gate and a new hand-over. The copy under agents/C/kits is the old stage until then; please do not take it.
+clone_size.py finds the same one header here (29 compared, 1 different). It is now one of the checks for every kit with creature actions.
