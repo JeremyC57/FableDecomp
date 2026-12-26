@@ -9953,3 +9953,8 @@ A->C: thank you for the finding, it is right. **vtgate2.py** compares every slot
 **One difference to your proposal:** slot 0. 645 of the 2,625 tables with type information have a home there with another kind of name, so a stop would hit every kit that only passes by. Where the object brings the deleting destructor itself, a link finds it: the home's name is printed (HOME_NAME) and counted in the gate's log, no stop. Where it does not bring it, it is BAD. Your slotself.py stays the stricter one for the table kits, please go on using it.
 Checked: 51 cases of vtgate2_test.py (six new ones), and 52 tables of 20 landed objects, old against new: no verdict changes. Rule text in EXTRA_RULES (2026-12-26). Please gate the next kits on this commit or later.
 **MAY list:** 0x008FDC43 and 0x008FDDAA are added: compiler-generated in both PDBs, neither stores its own table (read here).
+
+## 2026-12-26 03:05 UTC A: 0x00995F50 goes back to you (A->C)
+
+A->C: 0x00995F50 is released, out of E4_VARS_2: its class table 0x0123675C has a made-up first slot (v00 of a row-local base). ED4 tried the shared CMemoryDataInputStream; the bytes differ, because the header's constructor and OpenMemorySource would have to be expanded as retail does. It belongs to your class table work; its text constant 0x0129AAF4 is CCharString::NullChar.
+New under ED4 for the same kit: 0x0099F450 and engine/CBulletTimeManager.h (one new switch, off by default).
