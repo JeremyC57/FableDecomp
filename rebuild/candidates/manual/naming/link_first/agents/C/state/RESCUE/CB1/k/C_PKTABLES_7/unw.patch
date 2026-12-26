@@ -445,16 +445,6 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01214cb0_01214cb0.cpp b/reb
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
-diff --git a/rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp b/rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp
---- a/rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp
-+++ b/rebuild/src/compiled/01/21/global_Unwind01215000_01215000.cpp
-@@ -1,5 +1,5 @@
- // CCodaContext::Create3DSource(unsigned int) -- compiler-generated cleanup and frame handler.
--// Retail: 0x01215000, 21 bytes; associated EH section for parent 0x00C3DB80.
-+// Retail: 0x01215000, 21 bytes; associated EH section for parent 0x00C3DB80. It frees the memory of the CCoda3DSource (operator delete 0x00BFE9BC).
- // Leaf: .text$x
- // Flags: /EHsc
- // Extent: unwind01215000..0121500B; handler0121500B..01215015.
 diff --git a/rebuild/src/compiled/01/21/global_Unwind01215960_01215960.cpp b/rebuild/src/compiled/01/21/global_Unwind01215960_01215960.cpp
 --- a/rebuild/src/compiled/01/21/global_Unwind01215960_01215960.cpp
 +++ b/rebuild/src/compiled/01/21/global_Unwind01215960_01215960.cpp
@@ -464,3 +454,39 @@ diff --git a/rebuild/src/compiled/01/21/global_Unwind01215960_01215960.cpp b/reb
  // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
  // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
  // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214aaa_01214aaa.cpp b/rebuild/src/compiled/01/21/global_Unwind01214aaa_01214aaa.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214aaa_01214aaa.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214aaa_01214aaa.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01214AAA of CInstance::Update (parent @ 0x00C38D60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It frees the memory of the CCodaFrameStreamer whose constructor was left by an exception (operator delete 0x00BFE9BC).
+ // Parent evidence: retail FuncInfo 0x0136EBA0 lists 0x01214AAA in its unwind map; its __ehhandler thunk
+ // 0x01214AC5 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C38D60.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214AAA, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214ab5_01214ab5.cpp b/rebuild/src/compiled/01/21/global_Unwind01214ab5_01214ab5.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214ab5_01214ab5.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214ab5_01214ab5.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01214AB5 of CInstance::Update (parent @ 0x00C38D60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0xb of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CString of the first assert text (0x00C0BA40).
+ // Parent evidence: retail FuncInfo 0x0136EBA0 lists 0x01214AB5 in its unwind map; its __ehhandler thunk
+ // 0x01214AC5 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C38D60.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214AB5, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214abd_01214abd.cpp b/rebuild/src/compiled/01/21/global_Unwind01214abd_01214abd.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214abd_01214abd.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214abd_01214abd.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01214ABD of CInstance::Update (parent @ 0x00C38D60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x13 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CString of the second assert text (0x00C0BA40).
+ // Parent evidence: retail FuncInfo 0x0136EBA0 lists 0x01214ABD in its unwind map; its __ehhandler thunk
+ // 0x01214AC5 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C38D60.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01214ABD, oracle length 8 bytes.

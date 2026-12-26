@@ -3,7 +3,7 @@ import os,subprocess,difflib,re
 L=os.environ['L']; K='C_BANK_CLASS_1'; W=os.environ['W']
 p=L+'/k/%s.patch'%K; t=open(p,encoding='latin-1',newline='').read()
 fs=subprocess.run(['git','-C',W,'ls-tree','-r','--name-only','origin/FullDecomp-C','rebuild/tests'],capture_output=True,text=True).stdout.split()
-for a in ('00c08b80','00c08c50','00c09270','01213c1a'):
+for a in ('00c08b80','00c08c50','00c09270'):
     f=[x for x in fs if x.endswith(a+'_test.cpp')][0]
     if '+++ b/'+f in t: print(a,'in the patch'); continue
     b=None

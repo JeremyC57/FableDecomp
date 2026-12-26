@@ -69,10 +69,10 @@ index cf420b6634..17d23b9b3e 100644
  
      CRampedParam m_gains[16];
 diff --git a/rebuild/include/libpk/CInstanceMailboxes.h b/rebuild/include/libpk/CInstanceMailboxes.h
-index 74f025dab7..3dff126379 100644
+index 74f025dab7..ac2e16b621 100644
 --- a/rebuild/include/libpk/CInstanceMailboxes.h
 +++ b/rebuild/include/libpk/CInstanceMailboxes.h
-@@ -4,24 +4,56 @@
+@@ -4,24 +4,57 @@
  // or RTTI): what Update does with the message. All have the same layout; the queue behind m_pQueue returns its count from slot 2.
  #include "libpk/PKCProtectionInstance.h"
  #include "libpk/CMessageQueue.h"
@@ -118,21 +118,23 @@ index 74f025dab7..3dff126379 100644
 +    void* Receive(void* message);                                // 0x00C39830
 +    PKCSemaphore m_semaphore;                                  // +0x1C
 +#endif
-+};
+ };
 +#ifdef FABLE_RETAIL_CINSTANCEMAILBOX_CTOR
 +struct CInstanceStopMailbox {                                  // CInstance +0xD8
 +    PKCCriticalSection m_criticalSection;
 +    CMessageQueue*     m_pQueue;
 +    CInstanceStopMailbox(CMessageQueue* queue, long maximum);    // 0x00C39990
 +    void* Receive(void* message);                                // 0x00C399F0
++    long GetCount();                                             // 0x00C39AF0
 +    PKCSemaphore m_semaphore;                                  // +0x1C
- };
- #endif
++};
 +#endif
+ #endif
 diff --git a/rebuild/include/libpk/CSoundEventManager.h b/rebuild/include/libpk/CSoundEventManager.h
+index e148801d5d..2a4d8d098d 100644
 --- a/rebuild/include/libpk/CSoundEventManager.h
 +++ b/rebuild/include/libpk/CSoundEventManager.h
-@@ -198,7 +198,15 @@
+@@ -198,7 +198,15 @@ struct CSoundEventManager {                              // vtable 0x012B2748
   CAudioResources* Resources;                             // +0x7BC, constructed in 00C11D00
   float Gain;                                             // +0x7C0 (1.0)
   CTimerHost* Timer;                                      // +0x7C4 (50 Hz, the resources as its target)
@@ -152,7 +154,7 @@ diff --git a/rebuild/include/libpk/CSoundSystemOwner.h b/rebuild/include/libpk/C
 index 0abc3106cf..0f2b431770 100644
 --- a/rebuild/include/libpk/CSoundSystemOwner.h
 +++ b/rebuild/include/libpk/CSoundSystemOwner.h
-@@ -32,6 +32,9 @@
+@@ -32,6 +32,9 @@ struct CSoundSystem;
  #ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
  struct CInstanceManager;
  #endif
@@ -162,7 +164,7 @@ index 0abc3106cf..0f2b431770 100644
  class CSoundPlayer {
  public:
      CSoundPlayer(CSoundSystem*, const LHA::CInitialiseMusicOptions&, long);
-@@ -45,6 +48,7 @@
+@@ -45,6 +48,7 @@ public:
      unsigned char State[0x14];
  #endif
  };
@@ -170,7 +172,7 @@ index 0abc3106cf..0f2b431770 100644
  struct PKCDeferredBank {
      struct MapOwner { unsigned char State[0xd0]; LHA::CGameMap* GameMap; };
      PKCDeferredBank(CSoundSystem*, const LHA::CInitialiseAtmosOptions&, int);
-@@ -52,6 +56,9 @@
+@@ -52,6 +56,9 @@ struct PKCDeferredBank {
      MapOwner* Owner;
      unsigned char State[0x98];
  };
@@ -180,7 +182,7 @@ index 0abc3106cf..0f2b431770 100644
  struct CRequest_00c09110 {
      virtual void Invoke() = 0;
      virtual ~CRequest_00c09110() {}
-@@ -61,6 +68,7 @@
+@@ -61,6 +68,7 @@ struct CVtable_012b1b40 : CRequest_00c09110 {
      virtual void Invoke();
      LHA::CBinaryDataWriter* Writer;
  };
@@ -212,7 +214,7 @@ diff --git a/rebuild/include/libpk/PKCAutoDeleteArray.h b/rebuild/include/libpk/
 index d5b1e21b2a..47ff41afc4 100644
 --- a/rebuild/include/libpk/PKCAutoDeleteArray.h
 +++ b/rebuild/include/libpk/PKCAutoDeleteArray.h
-@@ -7,7 +7,11 @@
+@@ -7,7 +7,11 @@ void __cdecl operator delete[](void* block);       // 0x00BFEB1C; without it VC7
  #endif
  template <class T> class PKCAutoDeleteArray {
  public:
@@ -798,7 +800,7 @@ index 88d91d2898..c9beea987e 100644
  #include "libpk/CSoundSystem.h"
  extern PKCCriticalSection g_lock_0143bb14;
  
-@@ -10,7 +11,7 @@
+@@ -10,7 +11,7 @@ bool FABLE_FASTCALL Process_00c172f0(CProcessor_00c09110*, void*, void*, CReques
  bool CSoundSystem::ExtractMetaData(const unsigned short* fileName, LHA::CBinaryDataWriter& output)
  {
      PKCProtectionInstance lock(&g_lock_0143bb14);
@@ -2129,23 +2131,6 @@ index a085d9c513..cf19dc73da 100644
          m_state = 5;
      }
      if (m_state == 5) {
-diff --git a/rebuild/src/compiled/00/c3/CCodaContext_Create3DSource_00c3db80.cpp b/rebuild/src/compiled/00/c3/CCodaContext_Create3DSource_00c3db80.cpp
-index 8a40ae14ff..f895446fe8 100644
---- a/rebuild/src/compiled/00/c3/CCodaContext_Create3DSource_00c3db80.cpp
-+++ b/rebuild/src/compiled/00/c3/CCodaContext_Create3DSource_00c3db80.cpp
-@@ -5,6 +5,12 @@
- #define FABLE_RETAIL_CCODACONTEXT_PROCESS
- #define FABLE_RETAIL_CCODACONTEXT_SETERROR
- #define FABLE_RETAIL_CCODACONTEXT_CREATE3D
-+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
-+#define FABLE_RETAIL_CCODASOURCE_EAX
-+#define FABLE_RETAIL_CCODASOURCE_ALLOCATEVOICE
-+#define FABLE_RETAIL_CCODA3DSOURCE_EFFECTIVEGAIN
-+#define FABLE_RETAIL_CCODA3DSOURCE_FILTERS
-+#define FABLE_RETAIL_CCODA3DSOURCE_ALLOCATEVOICE   // the nine slots of the class table 0x012B5AB0
- #include "engine/CCodaContext.h"
- #include "engine/CCoda3DSource.h"
- #include "engine/CodaCaps.h"
 diff --git a/rebuild/src/compiled/00/c3/CComponent_GetCurrentState_00c38af0.cpp b/rebuild/src/compiled/00/c3/CComponent_GetCurrentState_00c38af0.cpp
 index ebd4328d69..340c6fc486 100644
 --- a/rebuild/src/compiled/00/c3/CComponent_GetCurrentState_00c38af0.cpp
@@ -2178,6 +2163,201 @@ index ebd4328d69..340c6fc486 100644
 +    int message;
 +    m_cc.m_entry.Receive(&message);
 +}
+diff --git a/rebuild/src/compiled/00/c3/CInstance_Update_00c38d60.cpp b/rebuild/src/compiled/00/c3/CInstance_Update_00c38d60.cpp
+index 36e16bd3a7..acd5bd2e50 100644
+--- a/rebuild/src/compiled/00/c3/CInstance_Update_00c38d60.cpp
++++ b/rebuild/src/compiled/00/c3/CInstance_Update_00c38d60.cpp
+@@ -5,84 +5,29 @@
+ //   streamer's constructor, 1 / 2 around the two assert strings), 7-entry jump table 0x00C39110 (0 and 6 share the exit).
+ // Identity: libpk .\CInstance.cpp (assert file string 0x012B542C, lines 0xCA / 0xCB). The only caller 0x00C2D490 binds
+ //   ?Update@CInstance@@QAEXJJJ@Z; the counts are unsigned (`prime > frames` is `cmp ; jbe`, the prime loop counts down with
+-//   `dec ; jne`, frames / samples go to the ctor's unsigned slots: NAME_FIXES). Class layout as the landed CInstance::SetScale
+-//   0x00C38850 (frame streamer +0x16C, scale +0x17C, state +0xF8) and the landed dtor 0x00C38B20 (landed as
+-//   CActivationReceptor_00c38b20, the same record: +0xFC registry with Detach 0x00C48560, +0x16C streamer deleted through
+-//   slot 6, the Query / Current / Stop / Final helpers). The manifest label "CTCActivationReceptorBase_HandleStateTransition"
++//   `dec ; jne`, frames / samples go to the ctor's unsigned slots: NAME_FIXES). The class and its channels are the shared
++//   ones of libpk/CInstance.h, as in the destructor 0x00C38B20. The manifest label "CTCActivationReceptorBase_HandleStateTransition"
+ //   is propagated and wrong.
+-// Callees: the five mailbox ports' message tests 0x00C393F0 (+0xC), 0x00C395B0 (+0x40), 0x00C39770 (+0x74), 0x00C39930
+-//   (+0xAC: the landed shape, under a scoped lock the port's mailbox slot 2), 0x00C39AF0 (+0xD8); CInstance::Query 0x00C38A40
++// Callees: the message counts of the five mailboxes, 0x00C393F0 (final, +0xC), 0x00C395B0 (format, +0x40), 0x00C39770 (frame, +0x74), 0x00C39930
++//   (start, +0xAC: under a scoped lock the mailbox's queue slot 2), 0x00C39AF0 (stop, +0xD8); CInstance::Query 0x00C38A40
+ //   (start flag, stop flag out, optional 8-byte format out), CheckFrameStreamer 0x00C388A0, Current 0x00C38AC0, Stop 0x00C38AF0,
+-//   Final 0x00C38B10; the registry's Attach 0x00C483A0 (landed as CAIStateGroup_BirdFlyToFood_00c483a0::Update(SPair), a
+-//   propagated label) and Detach 0x00C48560; CRampedParam_00c3a8f0::IsSettledAtZero 0x00C3A8F0 (tested as a bool: `test al,al`)
+-//   and the ramp step 0x00C3A7D0; operator new 0x00BFEA1A / delete 0x00BFE9BC; CCodaFrameStreamer ctor 0x00C49820
++//   Final 0x00C38B10; the decoder's RequestRead 0x00C483A0 and RequestClose 0x00C48560; the gain ramp's IsSettledAtZero 0x00C3A8F0 (tested
++//   as a bool: `test al,al`) and ApplyGainToFrame 0x00C3A7D0; operator new 0x00BFEA1A / delete 0x00BFE9BC; CCodaFrameStreamer ctor 0x00C49820
+ //   (the landed definer's spelling); CCodaFrame::Silence 0x00C49180; streamer slots 0 (take a frame back), 2, 3 (free frame),
+ //   4 (sample rate), 6 (deleting dtor); the assert stream CString 0x00C0DEC0 / 0x00C0DF00 / 0x00C0BA40, CDebugBreak 0x00C16750,
+-//   _afxPchNil, g_pfnLogSink_0143bb2c.
++//   _afxPchNil, g_pfnAssertHook.
+ // Shape: a `done`-flag loop around the switch (VC7.1 then jumps back to the state load instead of rotating the dispatch to the
+ //   loop bottom), with explicit `done = true` cases 0 and 6 beside the default (so the table spans 0..6 with no `dec eax`);
+ //   the refusals return from inside the cases (their own epilogues); the assert blocks are the landed CheckFrameStreamer form.
+ void* __cdecl operator new(unsigned int size);              // 0x00BFEA1A
+ void __cdecl operator delete(void* block);                  // 0x00BFE9BC
+-extern char* _afxPchNil;                             // 0x0139C900
+-typedef void (__fastcall* PFNLOGSINK_00c38d60)(const char* text);
+-extern PFNLOGSINK_00c38d60 g_pfnLogSink_0143bb2c;          // 0x0143BB2C
+-
+-class CString { public:
+-    char* m_pchData;
+-    CString() : m_pchData(_afxPchNil) { }
+-    ~CString();                                             // 0x00C0BA40
+-    CString& __fastcall operator<<(const char* text);       // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);             // 0x00C0DF00
+-};
+-struct CDebugBreak {
+-    CDebugBreak();                                          // 0x00C16750
+-};
+-
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#include "engine/CString.h"
+ #define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
+ #include "libpk/CCodaFrameStreamer.h"
+-struct SItem_00c38b20 { long m_0; long m_4; long m_8; };
+-
+-struct SStreamFormat { unsigned long m_channels; long m_rate; };
+-
+-struct CMailboxPort_00c393f0 { unsigned char _body[0x34]; long HasMessage(); };   // 0x00C393F0
+-struct CMailboxPort_00c395b0 { unsigned char _body[0x34]; long HasMessage(); };   // 0x00C395B0
+-struct CMailboxPort_00c39770 { unsigned char _body[0x38]; long HasMessage(); };   // 0x00C39770
+-struct CMailboxPort_00c39930 { unsigned char _body[0x2c]; long HasMessage(); };   // 0x00C39930
+-struct CMailboxPort_00c39af0 { unsigned char _body[0x20]; long HasMessage(); };   // 0x00C39AF0
+-struct CRegistry_00c38b20 {
+-    unsigned char _body[0x3c];
+-    void Attach(long streamer, void* port);                // 0x00C483A0
+-    void Detach(void* port);                                // 0x00C48560
+-};
+-struct CRampedParam_00c3a8f0 {
+-    unsigned char _body[0x34];
+-    bool IsSettledAtZero();                                 // 0x00C3A8F0
+-    void Advance(SItem_00c38b20* item, long position);     // 0x00C3A7D0
+-};
+-
+-class CInstance { public:
+-    unsigned char         _pad000[0xc];
+-    CMailboxPort_00c393f0 m_0c;                             // +0x00C
+-    CMailboxPort_00c395b0 m_40;                             // +0x040
+-    CMailboxPort_00c39770 m_74;                             // +0x074
+-    CMailboxPort_00c39930 m_ac;                             // +0x0AC
+-    CMailboxPort_00c39af0 m_d8;                             // +0x0D8
+-    long                  m_state;                          // +0x0F8
+-    CRegistry_00c38b20    m_registry;                       // +0x0FC
+-    CRampedParam_00c3a8f0 m_138;                            // +0x138
+-    CFrameStreamer*       m_pFrameStreamer;                 // +0x16C
+-    long                  m_170;                            // +0x170
+-    long                  m_174;                            // +0x174
+-    long                  m_178;                            // +0x178
+-    float                 m_scale;                          // +0x17C
+-    bool Query(bool* stop, SStreamFormat* format);          // 0x00C38A40
+-    long CheckFrameStreamer();                              // 0x00C388A0
+-    SItem_00c38b20* Current();                              // 0x00C38AC0
+-    void Stop();                                            // 0x00C38AF0
+-    void Final();                                           // 0x00C38B10
+-    void Update(unsigned long frames, unsigned long samples, unsigned long prime);
+-};
++#include "libpk/CInstance.h"
+ 
+ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned long prime)
+ {
+@@ -93,16 +38,16 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
+             done = true;
+             break;
+         case 1: {
+-            if (!m_ac.HasMessage())
++            if (!m_94.m_entry.GetCount())
+                 return;
+-            if (!m_40.HasMessage())
++            if (!m_2c.m_entry.GetCount())
+                 return;
+             bool stop;
+             SStreamFormat format;
+             if (!Query(&stop, &format)) {
+                 if (stop) {
+                     m_state = 4;
+-                    m_registry.Detach(&m_d8);
++                    m_registry.RequestClose(reinterpret_cast<CDecoderCloseReplyMailbox*>(&m_cc.m_entry));
+                 } else {
+                     m_state = 0;
+                 }
+@@ -113,8 +58,8 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
+                 {
+                     CString line;
+                     line << ".\\CInstance.cpp" << "(" << 202L << ") : " << "EMEM" << "\n";
+-                    if (g_pfnLogSink_0143bb2c)
+-                        g_pfnLogSink_0143bb2c(line.m_pchData);
++                    if (g_pfnAssertHook)
++                        g_pfnAssertHook(line.m_pchData);
+                 }
+                 CDebugBreak();
+             }
+@@ -123,8 +68,8 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
+                     CString line;
+                     line << ".\\CInstance.cpp" << "(" << 203L << ") : "
+                          << "Cannot prime more than the streaming buffer count - it will block!" << "\n";
+-                    if (g_pfnLogSink_0143bb2c)
+-                        g_pfnLogSink_0143bb2c(line.m_pchData);
++                    if (g_pfnAssertHook)
++                        g_pfnAssertHook(line.m_pchData);
+                 }
+                 CDebugBreak();
+             }
+@@ -140,26 +85,26 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
+             long ready = CheckFrameStreamer();
+             if (!ready)
+                 return;
+-            m_registry.Attach(ready, &m_74);
++            m_registry.RequestRead(reinterpret_cast<CCodaFrame*>(ready), reinterpret_cast<CDecoderReadReplyMailbox*>(&m_60.m_entry));
+             m_state = 3;
+             break;
+         }
+         case 3: {
+-            if (!m_74.HasMessage())
++            if (!m_60.m_entry.GetCount())
+                 return;
+-            SItem_00c38b20* item = Current();
+-            if (item->m_8 && !m_138.IsSettledAtZero()) {
++            CCodaFrame* frame = Current();
++            if (frame->m_samples && !m_138.IsSettledAtZero()) {
+                 m_state = 2;
+             } else {
+                 m_state = 4;
+-                m_registry.Detach(&m_d8);
++                m_registry.RequestClose(reinterpret_cast<CDecoderCloseReplyMailbox*>(&m_cc.m_entry));
+             }
+-            m_138.Advance(item, m_pFrameStreamer->GetSampleRate());
+-            m_pFrameStreamer->SubmitFrame(reinterpret_cast<CCodaFrame*>(item));
++            m_138.ApplyGainToFrame(*frame, m_pFrameStreamer->GetSampleRate());
++            m_pFrameStreamer->SubmitFrame(frame);
+             break;
+         }
+         case 4:
+-            if (!m_d8.HasMessage())
++            if (!m_cc.m_entry.GetCount())
+                 return;
+             if (m_pFrameStreamer && m_pFrameStreamer->GetQueuedFrameCount())
+                 return;
+@@ -169,12 +114,12 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
+                 m_pFrameStreamer = 0;
+             }
+             m_state = 0;
+-            m_174 = -1;
+-            m_178 = -1;
+-            m_170 = -1;
++            m_param1 = -1;
++            m_param2 = -1;
++            m_position = -1;
+             return;
+         case 5:
+-            if (!m_0c.HasMessage())
++            if (!m_entry.GetCount())
+                 return;
+             Final();
+             m_state = 6;
 diff --git a/rebuild/src/compiled/00/c3/CMessageReceiver00c38ac0_ReceiveMessage_00c38ac0.cpp b/rebuild/src/compiled/00/c3/CMessageReceiver00c38ac0_ReceiveMessage_00c38ac0.cpp
 index b0594766b7..ba1c27bd7e 100644
 --- a/rebuild/src/compiled/00/c3/CMessageReceiver00c38ac0_ReceiveMessage_00c38ac0.cpp
@@ -2838,181 +3018,3 @@ index a0bbd83617..6b7205264d 100644
 -    int GetIntMember_00c3a100();
 -};
 -#pragma pack(pop)
--int T::GetIntMember_00c3a100() { return this->field; }
-\ No newline at end of file
-+// PKCOneShotQueue<CInstanceFormatMessage>::Count() -- slot 3.
-+// Leaf: ?Count@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEHXZ
-+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?GetIntMember_00c3a100@T@@QAEHXZ.
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A100.
-+#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
-+#include "libpk/PKCOneShotQueue.h"
-+template int PKCOneShotQueue<CInstanceFormatMessage>::Count();
-diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a2f0_00c3a2f0.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a2f0_00c3a2f0.cpp
-index 3a92002cd7..89967251c8 100644
---- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a2f0_00c3a2f0.cpp
-+++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a2f0_00c3a2f0.cpp
-@@ -1,15 +1,7 @@
--// Leaf: ?IsMemberNotNull_00c3a2f0@T@@QAE_NXZ
--// Name: IsMemberNotNull_00c3a2f0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
--//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
--//   <stem>_<address>; the stem (IsMemberNotNull) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
--//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
--//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
--// `return this->ptr != 0;` (xor/test/setne). __fastcall this=ecx.
--#pragma pack(push,1)
--struct T {
--    char pad_0[0x10];
--    int ptr;
--    bool IsMemberNotNull_00c3a2f0();
--};
--#pragma pack(pop)
--bool T::IsMemberNotNull_00c3a2f0() { return this->ptr != 0; }
-\ No newline at end of file
-+// PKCOneShotQueue<CInstanceFrameMessage>::HasValue() -- slot 2.
-+// Leaf: ?HasValue@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEHXZ
-+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?IsMemberNotNull_00c3a2f0@T@@QAE_NXZ.
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A2F0.
-+#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
-+#include "libpk/PKCOneShotQueue.h"
-+template int PKCOneShotQueue<CInstanceFrameMessage>::HasValue();
-diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a300_00c3a300.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a300_00c3a300.cpp
-index 10f0077586..cda7431cb6 100644
---- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a300_00c3a300.cpp
-+++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a300_00c3a300.cpp
-@@ -1,16 +1,7 @@
--// Leaf: ?GetIntMember_00c3a300@T@@QAEHXZ
--// Name: GetIntMember_00c3a300 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
--//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
--//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
--//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
--//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
--// Member getter at this+0x10. __fastcall this=ecx. pack(1) keeps the field at
--// the retail byte offset (natural alignment would shift an odd one).
--#pragma pack(push,1)
--struct T {
--    char pad[0x10];
--    int field;
--    int GetIntMember_00c3a300();
--};
--#pragma pack(pop)
--int T::GetIntMember_00c3a300() { return this->field; }
-\ No newline at end of file
-+// PKCOneShotQueue<CInstanceFrameMessage>::Count() -- slot 3.
-+// Leaf: ?Count@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEHXZ
-+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?GetIntMember_00c3a300@T@@QAEHXZ.
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A300.
-+#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
-+#include "libpk/PKCOneShotQueue.h"
-+template int PKCOneShotQueue<CInstanceFrameMessage>::Count();
-diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a500_00c3a500.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a500_00c3a500.cpp
-index 83f9fab354..d0ce588430 100644
---- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a500_00c3a500.cpp
-+++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a500_00c3a500.cpp
-@@ -1,15 +1,7 @@
--// Leaf: ?IsMemberNotNull_00c3a500@T@@QAE_NXZ
--// Name: IsMemberNotNull_00c3a500 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
--//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
--//   <stem>_<address>; the stem (IsMemberNotNull) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
--//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
--//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
--// `return this->ptr != 0;` (xor/test/setne). __fastcall this=ecx.
--#pragma pack(push,1)
--struct T {
--    char pad_0[0x14];
--    int ptr;
--    bool IsMemberNotNull_00c3a500();
--};
--#pragma pack(pop)
--bool T::IsMemberNotNull_00c3a500() { return this->ptr != 0; }
-\ No newline at end of file
-+// PKCOneShotQueue<SInstanceStartMessage>::HasValue() -- slot 2.
-+// Leaf: ?HasValue@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEHXZ
-+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?IsMemberNotNull_00c3a500@T@@QAE_NXZ.
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A500.
-+#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
-+#include "libpk/PKCOneShotQueue.h"
-+template int PKCOneShotQueue<SInstanceStartMessage>::HasValue();
-diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a510_00c3a510.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a510_00c3a510.cpp
-index 986383fa99..494f27292b 100644
---- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a510_00c3a510.cpp
-+++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a510_00c3a510.cpp
-@@ -1,16 +1,7 @@
--// Leaf: ?GetIntMember_00c3a510@T@@QAEHXZ
--// Name: GetIntMember_00c3a510 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
--//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
--//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
--//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
--//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
--// Member getter at this+0x14. __fastcall this=ecx. pack(1) keeps the field at
--// the retail byte offset (natural alignment would shift an odd one).
--#pragma pack(push,1)
--struct T {
--    char pad[0x14];
--    int field;
--    int GetIntMember_00c3a510();
--};
--#pragma pack(pop)
--int T::GetIntMember_00c3a510() { return this->field; }
-\ No newline at end of file
-+// PKCOneShotQueue<SInstanceStartMessage>::Count() -- slot 3.
-+// Leaf: ?Count@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEHXZ
-+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?GetIntMember_00c3a510@T@@QAEHXZ.
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A510.
-+#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
-+#include "libpk/PKCOneShotQueue.h"
-+template int PKCOneShotQueue<SInstanceStartMessage>::Count();
-diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a6e0_00c3a6e0.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a6e0_00c3a6e0.cpp
-index 9297b1bf7a..d1c4e1028e 100644
---- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a6e0_00c3a6e0.cpp
-+++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a6e0_00c3a6e0.cpp
-@@ -1,15 +1,7 @@
--// Leaf: ?IsMemberNotNull_00c3a6e0@T@@QAE_NXZ
--// Name: IsMemberNotNull_00c3a6e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
--//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
--//   <stem>_<address>; the stem (IsMemberNotNull) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
--//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
--//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
--// `return this->ptr != 0;` (xor/test/setne). __fastcall this=ecx.
--#pragma pack(push,1)
--struct T {
--    char pad_0[0x8];
--    int ptr;
--    bool IsMemberNotNull_00c3a6e0();
--};
--#pragma pack(pop)
--bool T::IsMemberNotNull_00c3a6e0() { return this->ptr != 0; }
-\ No newline at end of file
-+// PKCOneShotQueue<CInstanceStopMessage>::HasValue() -- slot 2.
-+// Leaf: ?HasValue@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEHXZ
-+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?IsMemberNotNull_00c3a6e0@T@@QAE_NXZ.
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A6E0.
-+#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT
-+#include "libpk/PKCOneShotQueue.h"
-+template int PKCOneShotQueue<CInstanceStopMessage>::HasValue();
-diff --git a/rebuild/src/compiled/00/c3/gapscan_sub00c3a6f0_00c3a6f0.cpp b/rebuild/src/compiled/00/c3/gapscan_sub00c3a6f0_00c3a6f0.cpp
-index 293e923236..3737df8622 100644
---- a/rebuild/src/compiled/00/c3/gapscan_sub00c3a6f0_00c3a6f0.cpp
-+++ b/rebuild/src/compiled/00/c3/gapscan_sub00c3a6f0_00c3a6f0.cpp
-@@ -1,16 +1,7 @@
--// Leaf: ?GetIntMember_00c3a6f0@T@@QAEHXZ
--// Name: GetIntMember_00c3a6f0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
--//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
--//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
--//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
--//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
--// Member getter at this+0x8. __fastcall this=ecx. pack(1) keeps the field at
--// the retail byte offset (natural alignment would shift an odd one).
--#pragma pack(push,1)
--struct T {
--    char pad[0x8];
--    int field;
--    int GetIntMember_00c3a6f0();
--};
--#pragma pack(pop)
--int T::GetIntMember_00c3a6f0() { return this->field; }
-\ No newline at end of file
-+// PKCOneShotQueue<CInstanceStopMessage>::Count() -- slot 3.
-+// Leaf: ?Count@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEHXZ
-+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?GetIntMember_00c3a6f0@T@@QAEHXZ.
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A6F0.
-+#define FABLE_RETAIL_PKCONESHOTQUEUE_COUNT

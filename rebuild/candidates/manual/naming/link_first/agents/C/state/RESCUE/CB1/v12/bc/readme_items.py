@@ -68,7 +68,11 @@ def _unw():
     return {k:(len(T[k]),h+'\n'.join('| %s | %s | %s | %s |'%(x(a),x(b),c,d) for a,b,c,d in sorted(T[k]))) for k in T}
 import glob
 _H=glob.glob(os.environ['L']+'/v12/kt/head_*')[0]
-PAR={a:re.findall(r'#include "\.\./src/compiled/\S*_([0-9a-f]{8})\.cpp"',open(glob.glob(_H+'/rebuild/src/compiled/*/*/*_%s.cpp'%a)[0],encoding='latin-1').read())[-1] for a in open(os.environ['L']+'/k/C_BANK_CLASS_1/model.tsv').read().split() if re.match('0[0-9a-f]{7}$',a)}
+PAR={}
+for a in open(os.environ['L']+'/k/C_BANK_CLASS_1/model.tsv').read().split():
+    if re.match('0[0-9a-f]{7}$',a):
+        q=re.findall(r'#include "\.\./src/compiled/\S*_([0-9a-f]{8})\.cpp"',open(glob.glob(_H+'/rebuild/src/compiled/*/*/*_%s.cpp'%a)[0],encoding='latin-1').read())
+        if q: PAR[a]=q[-1]
 _U=_unw()
 ITEMS=ITEMS+['''## The %d unwind rows of the rename part
 
@@ -117,21 +121,29 @@ After this kit no landed row, test, header or oracle line has an old name of the
 - **Naming lines and earlier notes:** the lines `Naming (kit C_BANK_CLASS_1 ...): the self was ...` in the rows, one comment in libpk/CStreamSoundBank.h, and the notes of earlier dates in the journals.
 - **File names.** A row's file keeps its name when the class changes, as in every naming kit.
 
-The script class NScript::CQ_HobbeCaveScript::CHobbeTorrent and NUISystem::CChangingStateComponent are real classes; their rows are untouched. The descriptive lines of 0x00C09B10, 0x00C09B20 and 0x00C0E580, rows outside the kit, named the old class in their notes; the kit replaces the notes, not the names.''']
-NAMETEXT='''The slot names of 0x012B25A8 are those of LHA::CBank, and CSoundSystem::LoadBank is that of LHA::CSystem (class records of Ego_r.pdb and FableWin.pdb). All other names are descriptive, since libpk has no PDB record and no RTTI; rebuild/oracles/descriptive_names.tsv has a line for each. No address has two names, and no name stands on two addresses.'''
-HDRTEXT='''libpk/CStreamSoundBank.h has the class now (`FABLE_RETAIL_BANK_CLASS`; `FABLE_RETAIL_BANK_LOAD_LOG` gives the load log and the request alone). These changes act without a switch, because the class has one name in all of them; the including rows are measured below:
+The script class NScript::CQ_HobbeCaveScript::CHobbeTorrent and NUISystem::CChangingStateComponent are real classes; their rows are untouched. The descriptive lines of 0x00C09B10, 0x00C09B20 and 0x00C0E580 named the old class in their notes; the kit replaces the notes, not the names.
 
-- libpk/CCustomDriver.h, CDriverGroup.h, CBankProcessor.h, CSoundSystemVisitors.h, PKCCustomDrivers.h: CScriptHost becomes CStreamSoundBank.
-- libpk/CSoundSystemOwner.h: the list of banks is `CSoundSystemList m_banks` (was `CVtable_012b1c98 Tree`), the dispatcher `CItemDispatcher m_items`; DeleteBank and DeleteAllBanks are declared.
-- libpk/PKCBinaryDataWriterStream.h: the interface of the writer is `PKSerialiseCWriter` (was `CRequest_00c09110`).
-- libpk/CItem.h: CItemDispatcher declares Lock and Unlock. libpk/CSoundAtmos.h: the accessor of the bank needs no cast.
-- engine/CString.h: the one declaration of 0x00C0DF20 named above.
+**The visitor of 0x00C088C0.** 0x00C09B10 and 0x00C09B20, the destructor and the deleting destructor of `CPurgeOwnersVisitor`, keep their names. Their files write the class table 0x012B1B70, whose slot 0 (Visit, 0x00C088C0) has the bank as its parameter, so they set FABLE_RETAIL_BANK_CLASS and name the one class there.''']
+NAMETEXT='''The slot names of 0x012B25A8 are those of LHA::CBank, and CSoundSystem::LoadBank is that of LHA::CSystem (class records of Ego_r.pdb and FableWin.pdb). All other names are descriptive, since libpk has no PDB record and no RTTI; rebuild/oracles/descriptive_names.tsv has a line for each. No address has two names, and no name stands on two addresses.'''
+HDRTEXT='''libpk/CStreamSoundBank.h has the class now (`FABLE_RETAIL_BANK_CLASS`; `FABLE_RETAIL_BANK_LOAD_LOG` gives the load log and the request alone). 
+
+**The old name in the headers.** libpk/CCustomDriver.h, CDriverGroup.h, CSoundSystemVisitors.h, PKCCustomDrivers.h and CBankProcessor.h still say `CScriptHost`. With FABLE_RETAIL_BANK_CLASS, off by default, the word is a typedef of `CStreamSoundBank` in the first four, and libpk/CBankProcessor.h includes libpk/CStreamSoundBank.h with the same typedef in place of libpk/CScriptHost.h. So the compiled names have one class, and no row outside the kit reads another text. libpk/CScriptHost.h, the sixth header, holds the class with the old name, and libpk/CLoadLog.h names it in a comment. C_BANK_CLASS_2 lands directly after this kit. It writes the one name into the headers, takes the typedef and the switch out and removes libpk/CScriptHost.h; it changes no name and no byte. Account A agreed to this (log, 2026-12-26 14:15 UTC).
+
+A file that sets the switch must not reach libpk/CScriptHost.h: a declaration of the old class after the typedef stops VC7.1 with an internal error. I followed the includes of all changed sources and tests with their switches: none that sets it reaches the header. Four that do not set it still do, through libpk/CBankProcessor.h, as at HEAD: 0x00C17260, 0x00C17820 with its test, and 0x00C196A0. No symbol of their objects has the old name.
+
+**No symbol has the old name after the kit.** 1,003 landed rows outside the kit read the word in their source or in a header. All were compiled with their flags, and every symbol of each object was searched. Two referred to it, 0x00C09B10 and 0x00C09B20, through slot 0 of the class table of `CPurgeOwnersVisitor`; both are rows of the kit now. The lines of self_symbols.tsv, reloc_bindings.tsv, descriptive_names.tsv and data_vas.tsv with the old name all belong to rows of the kit, but for one: the descriptive line of 0x00C308A0 names the file libpk/CScriptHost.h, not a symbol, and changes with C_BANK_CLASS_2.
+
+**Changed without a switch:** libpk/CSoundSystemOwner.h. The list of banks is `CSoundSystemList m_banks` (was `CVtable_012b1c98 Tree`), the dispatcher `CItemDispatcher m_items`, and DeleteBank and DeleteAllBanks are declared. 43 rows are in the kit only because the text of this header changes for them; their own code is the same: 0x00C089F0 0x00C08B70 0x00C08C50 0x00C09270 0x00C092D0 0x00C0A550 0x00C0A560 0x00C0A570 0x00C0A580 0x00C0A590 0x00C0A5A0 0x00C0A5B0 0x00C15C70 0x00C1C110 0x00C34410 and the unwind rows 0x01210A77 0x01210A7F 0x01210B5A 0x01210B6C 0x01211C18 0x01212460; and, as rows of the kits C_PKTABLES_7, C_EVENT_LISTS_1 and C_ATMOS_1, which land before this one, 0x00C088D0 0x00C08B80 0x00C09AD0 0x00C0AB60 0x00C0AF20 0x00C0B380 0x00C11180 0x00C111C0 0x00C14C30 0x00C15A70 0x00C15C00 0x00C16050 0x00C2CAD0 with the unwind rows 0x01210A00 0x01210A5A 0x01210A62 0x01210E3E 0x01210F03 0x01211C06 0x01211C72 0x01211C7A 0x012139B7.
+
+Three more rows of C_PKTABLES_7 read libpk/PKCBinaryDataWriterStream.h, where the interface of the write stream takes its one name `PKSerialiseCWriter`: 0x00C088B0, 0x00C08D20 and 0x00C09AE0. The objects of 0x00C08D20, 0x00C09AD0 and 0x00C09AE0 hold the class table 0x012B1AA0 of that interface, so the name of the table changes in them; their code does not.
+
+libpk/PKCBinaryDataWriterStream.h names the interface of the writer `PKSerialiseCWriter` (was `CRequest_00c09110`). Only rows of the kit include it.
+
+By small switches that are off by default: libpk/CItem.h declares Lock and Unlock of `CItemDispatcher` (FABLE_RETAIL_CITEMDISPATCHER_LOCK), engine/CString.h the one declaration of 0x00C0DF20 named above (FABLE_RETAIL_CSTRING_APPEND_POINTER), and libpk/CSoundSystemVisitors.h the driver visitors (FABLE_RETAIL_CDRIVERVISITOR_CLASSES).
 
 Off by default, and set by 0x00C17640 alone: `FABLE_RETAIL_LIBPK_WORD_MEMBERS`. Under it libpk/PKCCriticalSection.h holds a CRITICAL_SECTION (engine/Win32Types.h) in place of 0x18 bytes, and the first 0x48 bytes of the reader in libpk/PKCBufferedReader.h are words, with the two known members by name. As byte arrays they gave our 0x00C16F00 a security cookie under /GS, which Fable.exe does not have. That shows only that no byte array stands there; the unnamed members of the reader are unknown.
 
 Off by default: `FABLE_RETAIL_CAUDIOFORMAT_CTOR` (libpk/CAudioFormat.h), `FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK` (libpk/CSoundEventManager.h), `FABLE_RETAIL_SAMPLE_CLASSES` (libpk/CCustomDriver.h) and `FABLE_RETAIL_PKSERIALISECPARSER_CONSTRUCTORS` (engine/PKSerialiseCParser.h: the two constructors, and the writer by its class).
-
-libpk/CScriptHost.h has no user after this kit and C_BANK_CLASS_2. The file stays as it is; A decides whether it goes.
 
 Headers that another kit of account C changes too, with the order: engine/PKSerialiseCParser.h (after C_BANKREC_1), libpk/CBankProcessor.h (after C_BANKREC_1), libpk/CItem.h (after C_PKTABLES_5), libpk/CDriverGroup.h (after C_PKLISTS_3), libpk/CSoundEventManager.h (after C_PKTABLES_4, C_PKTABLES_7), libpk/CSoundSystemOwner.h (after C_PKTABLES_7, C_EVENT_LISTS_1, C_ATMOS_1), engine/CString.h (after C_PKTABLES_7), libpk/CSoundAtmos.h (after C_EVENT_LISTS_1), libpk/CAudioFormat.h (after C_DRIVERTAB_1), libpk/PKCBinaryDataWriterStream.h (after C_PKTABLES_7).
 
@@ -139,7 +151,7 @@ Headers that another kit of account C changes too, with the order: engine/PKSeri
 
 **0x00C0F010** (the deleting destructor of `CDriverVisitor`) makes the compiler write the table by a helper that calls the destructor. A first form with a derived class of its own would have left the table of that class in the object, which Fable.exe does not have.
 
-**The load log.** libpk/CStreamSoundBank.h takes `CLoadLog` from libpk/CLoadLog.h, the landed header where the list is a member of the log. libpk/CScriptHost.h defines a class of the same name with the list as its base, so no file may include both. With the text of all includes followed and the switches left out of account, none of the kit's files includes libpk/CScriptHost.h, and no landed row from 0x00C00000 to 0x00C4FFFF or in the unwind block 0x0121xxxx includes both. 0x00C172F0 and 0x00C17640 call the destructor 0x00C30940 as a virtual one at HEAD; here they call `??1CLoadLog@@QAE@XZ`, the name of its own row.
+**The load log.** libpk/CStreamSoundBank.h takes `CLoadLog` from libpk/CLoadLog.h, the landed header where the list is a member of the log. libpk/CScriptHost.h defines a class of the same name with the list as its base, so no file may include both. No file of the kit includes both (read from the includes of every changed source and test, with their switches), and with the switches left out of account no landed row from 0x00C00000 to 0x00C4FFFF or in the unwind block 0x0121xxxx includes both. 0x00C172F0 and 0x00C17640 call the destructor 0x00C30940 as a virtual one at HEAD; here they call `??1CLoadLog@@QAE@XZ`, the name of its own row.
 
 **0x00C196A0.** This row joins because libpk/CSoundSystemOwner.h names the member at +0x3C `m_items` now, and the row reads it. Its code does not change.'''
 FLAGTEXT='''**The load chain (ten rows).** 0x00C16CE0, 0x00C16D90, 0x00C16F00 and 0x00C17400 and their unwind rows 0x01211DAC, 0x01211DC1, 0x01211DE8, 0x01211DF3, 0x01211DFE and 0x01211E45 take the flags of the file they include, 0x00C17640: /GS is added. In Fable.exe only 0x00C174A0 and 0x00C17640 have a security cookie; the other four have no local byte array and need none.
@@ -149,7 +161,8 @@ FLAGTEXT='''**The load chain (ten rows).** 0x00C16CE0, 0x00C16D90, 0x00C16F00 an
 **The bank's file.** The file of 0x00C0ECE0 defines three functions in the order of Fable.exe: `LHA::CBank::~CBank` 0x00C0E580, `~CStreamSoundBank` 0x00C0ECE0 and the constructor 0x00C0EDF0. ~CBank is expanded in 0x00C0ECE0 (the store of 0x012B221C at 0x00C0EDDC) and in its deleting destructor 0x00C0E590; the table 0x012B221C is stored nowhere else but at 0x00C0E572, 0x00C0E580, 0x00C0E598 and 0x00C0EDDC. So it is an ordinary function of the same source file and stays strong. The rows 0x00C0E580, 0x00C0E590 and 0x00C0EDF0 are thin rows of that file.'''
 CALLERS='''@@OPENC@@'''
 OUTTEXT='''@@OUTTAB@@'''
-OPEN='''- C_BANK_CLASS_2 follows: rows of the same family whose names do not change; it moves them to libpk/CStreamSoundBank.h.
+OPEN='''- C_BANK_CLASS_2 follows directly, with no kit between that uses these headers or the switch. After it the typedef, the switch and libpk/CScriptHost.h are gone and the old name stands nowhere under rebuild/src, include, tests and oracles; it changes no name and no byte.
+- 0x00C267E0, a row outside the kit, calls 0x00C0E7E0 and 0x00C0E870 by other names (OPEN_CALLERS.tsv).
 - 0x00C098E0, the constructor of PKCAutoDelete<CStreamSoundBank> (11 bytes), has no row; nothing in Fable.exe refers to it.
 - The file manager at +0x5C of the sound system is still declared as `CProcessor_00c09110*`; it is a PKCFileManager (0x00C08D40 and 0x00C09110 cast it, as 0x00C08D40 did at HEAD). That goes with the kit of the sound system's start-up, together with its two derived classes.'''
 SUBJECT='the sound bank is one class, CStreamSoundBank, and the sound system writes whole class tables'

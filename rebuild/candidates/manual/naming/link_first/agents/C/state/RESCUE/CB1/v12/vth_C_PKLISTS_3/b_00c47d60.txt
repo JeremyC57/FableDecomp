@@ -1,7 +1,0 @@
-  NEW_OK ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ 012b7e68
-  NEW_OK ??_7CAmbientTriggerList@@6B@ 012b7f88
-  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
-  GONE_OK ??_7CBase_012b1ab0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c47d60
-  GONE_OK ??_7CVtable_012b7f88@@6B@ -> ??_7CAmbientTriggerList@@6B@ 012b7f88 in 00c47d60
-  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7ef8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7ef8 from the landed bindings; stored by the instruction at 00c47989 | BAD the address 012b7
-VTBETTER 00c47d60 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 3, gone 2, stopping 1

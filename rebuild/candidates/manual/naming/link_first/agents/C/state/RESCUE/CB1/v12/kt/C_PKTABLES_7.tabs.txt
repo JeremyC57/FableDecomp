@@ -325,11 +325,7 @@ GATE2 BAD
   END next table 012b54b4 starts here, stored by the instruction at 00c3a312
 GATE2 OK
 ## 00c3a2f0 obj_old
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 35, in <module>
-    for l in open(f,errors='replace'):
-             ~~~~^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/kt/vt_h/ghidra_out/labels_kits_C_PKLISTS_3_2026-12-26.tsv'
+GATE2 OK
 ## 00c3a2f0 obj
 GATE2 OK
 ## 00c3a300 obj_old
@@ -408,18 +404,6 @@ GATE2 OK
 ## 00c3d990 obj_old
 GATE2 OK
 ## 00c3d990 obj
-GATE2 OK
-## 00c3db80 obj_old
-00c3db80.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 4 BAD notes 0
-  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
-  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
-  1 BAD 00c3d990 ?Is3D@CCoda3DSource@@UBE_NXZ want ?ReturnTrue_00c3d990@T@@QAE_NXZ
-  RETAIL_LONGER next dword 00c44170 is a manifest function start
-GATE2 BAD
-## 00c3db80 obj
-00c3db80.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
-  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
-  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
 GATE2 OK
 ## 00c412d0 obj_old
 GATE2 OK
@@ -765,19 +749,23 @@ GATE2 OK
 GATE2 OK
 ## 01214cb0 obj
 GATE2 OK
-## 01215000 obj_old
-01215000.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 4 BAD notes 0
-  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
-  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
-  1 BAD 00c3d990 ?Is3D@CCoda3DSource@@UBE_NXZ want ?ReturnTrue_00c3d990@T@@QAE_NXZ
-  RETAIL_LONGER next dword 00c44170 is a manifest function start
-GATE2 BAD
-## 01215000 obj
-01215000.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
-  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
-  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
-GATE2 OK
 ## 01215960 obj_old
 GATE2 OK
 ## 01215960 obj
+GATE2 OK
+## 00c38d60 obj_old
+GATE2 OK
+## 00c38d60 obj
+GATE2 OK
+## 01214aaa obj_old
+GATE2 OK
+## 01214aaa obj
+GATE2 OK
+## 01214ab5 obj_old
+GATE2 OK
+## 01214ab5 obj
+GATE2 OK
+## 01214abd obj_old
+GATE2 OK
+## 01214abd obj
 GATE2 OK

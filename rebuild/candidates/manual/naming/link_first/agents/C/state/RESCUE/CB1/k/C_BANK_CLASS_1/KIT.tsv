@@ -167,7 +167,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c16d90	C_BANK_CLASS_1	binder	binder	hand_port	?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCStreamSoundBank@@@Z	00c174a0	
 00c16f00	C_BANK_CLASS_1	binder	binder	hand_port	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z	00c174a0	
 00c17260	C_BANK_CLASS_1	binder	binder	hand_port	?LoadBank@@YGXPAVCLoadLog@@PAXPAVPKSerialiseCWriter@@@Z	00c172f0	
-00c172f0	C_BANK_CLASS_1	binder	binder	hand_port	?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z	00c09110	
+00c172f0	C_BANK_CLASS_1	binder	binder	hand_port	?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z	00c09110,00c09ad0	
 00c17400	C_BANK_CLASS_1	binder	binder	hand_port	?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z	00c174a0	
 00c174a0	C_BANK_CLASS_1	binder	binder	hand_port	?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z	00c17640	
 00c17640	C_BANK_CLASS_1	binder	binder	hand_port	?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z	00c08d40	
@@ -192,7 +192,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c31d80	C_BANK_CLASS_1	binder	binder	hand_port	??0PKCAutoFile@@QAE@PAVCAudioFile@@@Z	00c174a0	
 00c31db0	C_BANK_CLASS_1	binder	binder	hand_port	?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ	00c174a0	
 012b1a64	C_BANK_CLASS_1	binder	binder	hand_port	??_7CSystem@LHA@@6B@	00c09380	
-012b1aa0	C_BANK_CLASS_1	binder	binder	hand_port	??_7PKSerialiseCWriter@@6B@	00c09110,00c09860	
+012b1aa0	C_BANK_CLASS_1	binder	binder	hand_port	??_7PKSerialiseCWriter@@6B@	00c09110,00c09860,00c08d20,00c09ad0,00c09ae0	
 012b1ab0	C_BANK_CLASS_1	binder	binder	hand_port	??_7CTypedListBase@@6B@	00c09380,00c098d0,00c09db0,00c0a160	
 012b1c98	C_BANK_CLASS_1	binder	binder	hand_port	??_7CSoundSystemList@@6B@	00c09380,00c094a0,00c0a160,00c0a660	
 012b1d44	C_BANK_CLASS_1	binder	binder	hand_port	??_7?$PKCTRItemAdapter@VCStreamSoundBank@@@@6B@	00c0a3b0	
@@ -239,3 +239,4 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c09b10	C_BANK_CLASS_1	self	self	hand_port	??1CPurgeOwnersVisitor@@UAE@XZ	00c09b10	
 00c09b20	C_BANK_CLASS_1	self	self	hand_port	??_GCPurgeOwnersVisitor@@UAEPAXI@Z	00c09b20	
 00c088c0	C_BANK_CLASS_1	binder	binder	hand_port	?Visit@CPurgeOwnersVisitor@@UAEXPAVCStreamSoundBank@@@Z	00c09b10,00c09b20	
+00c09860	C_BANK_CLASS_1	binder	binder	hand_port	??_GPKSerialiseCWriter@@UAEPAXI@Z	00c08d20,00c09ad0,00c09ae0	

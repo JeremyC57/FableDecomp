@@ -74,3 +74,5 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 01211aa3	C_ATMOS_1	self	self	hand_port	??1PKCDeferredBank@@UAE@XZ	01211aa3	
 01211ab1	C_ATMOS_1	self	self	hand_port	??1PKCDeferredBank@@UAE@XZ	01211ab1	
 01211ab9	C_ATMOS_1	self	self	hand_port	??1PKCDeferredBank@@UAE@XZ	01211ab9	
+00c3db80	C_ATMOS_1	self	self	hand_port	?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z	00c3db80	
+00c2a5c0	C_ATMOS_1	binder	binder	hand_port	?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceWorld@@@Z	00c2a640,00c2a6d0	

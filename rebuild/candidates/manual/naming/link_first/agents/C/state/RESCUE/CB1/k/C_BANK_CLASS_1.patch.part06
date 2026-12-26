@@ -429,15 +429,3 @@ diff --git a/rebuild/tests/00/c0/unattributed_Refresh00c09270_00c09270_test.cpp 
  template<class T> inline void PKCTRList<T>::MorphToArray() { abort(); }
  template<class T> inline void PKCTRList<T>::MorphToTree() { abort(); }
  template<class T> inline T* PKCTRList<T>::Find(const T*) { abort(); return 0; }
-diff --git a/rebuild/tests/01/21/global_Unwind01213c1a_01213c1a_test.cpp b/rebuild/tests/01/21/global_Unwind01213c1a_01213c1a_test.cpp
---- a/rebuild/tests/01/21/global_Unwind01213c1a_01213c1a_test.cpp
-+++ b/rebuild/tests/01/21/global_Unwind01213c1a_01213c1a_test.cpp
-@@ -133,7 +133,7 @@
- unsigned long CEventTriggerRef::GetDriverCount(){assert(this==LastTrigger&&m_pRegistry==Registry&&m_pTrigger==reinterpret_cast<CItem*>(&TriggerTokens[Current])&&Phase==4);++DriverCountCalls;Phase=5;return 3+Current;}
- long CEventTriggerRef::InsertDriver(unsigned long position,void*driver){assert(this==LastTrigger&&Phase==5&&position==3+Current&&driver==&DriverTokens[Current]);++InsertCalls;Phase=6;return 0;}
- void*CIndexMap_00c3abd0::Get(unsigned long n){assert(this==&Processor->m_drivers&&n==DriverRecords[Current].m_number&&Phase==0);++MapCalls;return Kind()==0?0:&DriverTokens[Current];}
--CBankProcessor::CBankProcessor(CBankData*d,void*manager,CLoadLog*log):m_pData(d),m_pManager(manager),m_pLog(log),m_pCriteriaTriggers(0),m_pNumberTriggers(0),m_bSampleNameTriggers(false),m_bNamedTriggers(false){}
-+CBankProcessor::CBankProcessor(CBankData*d,CStreamSoundBank*manager,CLoadLog*log):m_pData(d),m_pManager(manager),m_pLog(log),m_pCriteriaTriggers(0),m_pNumberTriggers(0),m_bSampleNameTriggers(false),m_bNamedTriggers(false){}
- CBankProcessor::~CBankProcessor(){}
- CLoadLog::CLoadLog():PKCTRList<CLoadMessage>(&Tree),Tree(0),Valid(true){}CLoadLog::~CLoadLog(){}
- CIndexMap_00c3abd0::CIndexMap_00c3abd0():PKCTRList<SIndexNode_00c3abd0>(&Tree),Tree(0){}

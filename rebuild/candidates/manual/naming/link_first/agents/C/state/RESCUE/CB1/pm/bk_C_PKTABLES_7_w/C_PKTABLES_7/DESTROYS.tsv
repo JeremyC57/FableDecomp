@@ -1,0 +1,3 @@
+01211c2a	It destroys the local PKCProtectionInstance (0x00C0FFE0).
+01210df0	It destroys the 16 names of the gain faders at +0x364 (0x00C0BA40, through the array iterator 0x00BFEED8).
+01215000	It frees the memory of the CCoda3DSource (operator delete 0x00BFE9BC).

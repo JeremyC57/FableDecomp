@@ -1,7 +1,0 @@
-  NEW_OK ??_7CAmbientEventList@@6B@ 012b7ca0
-  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
-  GONE_OK ??_7CVtable_012b7ca0@@6B@ -> ??_7CAmbientEventList@@6B@ 012b7ca0 in 00c45660
-  GONE_OK ??_7CVtable_012b7ca0_Base@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c45660 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
-  STOP NEW_WRONG ??_7?$PKCTRList@VCAmbientEvent@@@@6B@: ??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail 012b7bc8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b7bc8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7bc8 from the landed bindings; stored by the instruction at 00c45106 | BAD the address 012b7bc8 is no landed class table: only
-  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail 012b7c10 slots 18 BAD notes 0 | BINDING_BY_KIT 012b7c10: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c10 from the landed bindings; stored by the instruction at 00c452d9 | BAD the address 012b
-VTBETTER 01215460 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2

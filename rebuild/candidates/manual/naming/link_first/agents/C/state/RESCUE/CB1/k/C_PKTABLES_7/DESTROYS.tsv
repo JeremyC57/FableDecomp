@@ -1,3 +1,5 @@
 01211c2a	It destroys the local PKCProtectionInstance (0x00C0FFE0).
 01210df0	It destroys the 16 names of the gain faders at +0x364 (0x00C0BA40, through the array iterator 0x00BFEED8).
-01215000	It frees the memory of the CCoda3DSource (operator delete 0x00BFE9BC).
+01214aaa	It frees the memory of the CCodaFrameStreamer whose constructor was left by an exception (operator delete 0x00BFE9BC).
+01214ab5	It destroys the CString of the first assert text (0x00C0BA40).
+01214abd	It destroys the CString of the second assert text (0x00C0BA40).

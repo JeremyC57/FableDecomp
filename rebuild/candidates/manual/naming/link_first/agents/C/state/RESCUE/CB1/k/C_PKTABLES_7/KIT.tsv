@@ -69,7 +69,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c3a780	C_PKTABLES_7	self	self	hand_port	??0CInstanceStopChannel@@QAE@XZ	00c3a780	
 00c3a7a0	C_PKTABLES_7	self	self	hand_port	??1CInterpolatedFloat@@QAE@XZ	00c3a7a0	
 00c3d990	C_PKTABLES_7	self	self	hand_port	?Is3D@CCoda3DSource@@UBE_NXZ	00c3d990	
-00c3db80	C_PKTABLES_7	self	self	hand_port	?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z	00c3db80	
 00c412d0	C_PKTABLES_7	self	self	hand_port	?GetEffectiveGain@CCoda3DSource@@UBEMXZ	00c412d0	
 00c48290	C_PKTABLES_7	self	self	hand_port	??1CASyncDecoder@@QAE@XZ	00c48290	
 00c73eb0	C_PKTABLES_7	self	self	hand_port	?GetLength@CTestToneAudioStream@@UAEJXZ	00c73eb0	
@@ -101,7 +100,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c2d5e0	C_PKTABLES_7	binder	binder	hand_port	?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z	00c161a0	
 00c38850	C_PKTABLES_7	binder	binder	hand_port	?SetScale@CInstance@@QAEXM@Z	00c2d1e0,00c2d2f0	
 00c38a40	C_PKTABLES_7	binder	binder	hand_port	?Query@CInstance@@QAE_NPA_NPAUSStreamFormat@@@Z	00c38b20	
-00c38ac0	C_PKTABLES_7	binder	binder	hand_port	?Current@CInstance@@QAEPAVCCodaFrame@@XZ	00c38b20	
+00c38ac0	C_PKTABLES_7	binder	binder	hand_port	?Current@CInstance@@QAEPAVCCodaFrame@@XZ	00c38b20,00c38d60	
 00c38af0	C_PKTABLES_7	binder	binder	hand_port	?Stop@CInstance@@QAEXXZ	00c38b20	
 00c38b10	C_PKTABLES_7	binder	binder	hand_port	?Final@CInstance@@QAEXXZ	00c38b20	
 00c38b20	C_PKTABLES_7	binder	binder	hand_port	??1CInstance@@QAE@XZ	00c2d2f0,00c2d3b0	
@@ -119,7 +118,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c3a7a0	C_PKTABLES_7	binder	binder	hand_port	??1CInterpolatedFloat@@QAE@XZ	00c38b20	
 00c48290	C_PKTABLES_7	binder	binder	hand_port	??1CASyncDecoder@@QAE@XZ	00c38b20	
 00c48430	C_PKTABLES_7	binder	binder	hand_port	?RequestExit@CASyncDecoder@@QAEXPAUCDecoderExitReplyMailbox@@@Z	00c38b20	
-00c48560	C_PKTABLES_7	binder	binder	hand_port	?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z	00c38b20	
+00c48560	C_PKTABLES_7	binder	binder	hand_port	?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z	00c38b20,00c38d60	
 00c73ea0	C_PKTABLES_7	binder	binder	hand_port	??1CTestToneAudioStream@@UAE@XZ	00c73f80	
 012b1aa0	C_PKTABLES_7	binder	binder	hand_port	??_7CRequest_00c09110@@6B@	00c09ad0	
 012b1b40	C_PKTABLES_7	binder	binder	hand_port	??_7PKCBinaryDataWriterStream@@6B@	00c08d20	
@@ -132,7 +131,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 012b54c4	C_PKTABLES_7	binder	binder	hand_port	??_7?$PKCOneShotQueue@VCInstanceStopMessage@@@@6B@	00c3a520	
 012bf014	C_PKTABLES_7	binder	binder	hand_port	??_7CTestToneAudioStream@@6B@	00c73ef0	
 0143bb14	C_PKTABLES_7	binder	binder	hand_port	?g_lock_0143bb14@@3VPKCCriticalSection@@A	00c0aa10,00c0ac00	
-0143bb2c	C_PKTABLES_7	binder	binder	hand_port	?g_pfnAssertHook@@3P6IXPBD@ZA	00c3a330,00c3a420	
+0143bb2c	C_PKTABLES_7	binder	binder	hand_port	?g_pfnAssertHook@@3P6IXPBD@ZA	00c3a330,00c3a420,00c38d60	
 01210b1c	C_PKTABLES_7	self	self	hand_port	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z	01210b1c	
 01210b24	C_PKTABLES_7	self	self	hand_port	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z	01210b24	
 01210df0	C_PKTABLES_7	self	self	hand_port	??1CAudioParamBlock@@QAE@XZ	01210df0	
@@ -142,4 +141,15 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 01210ef1	C_PKTABLES_7	self	self	hand_port	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z	01210ef1	
 01211c2a	C_PKTABLES_7	self	self	hand_port	?Stop@CSoundPlayer@@UAEXI@Z	01211c2a	
 01211c4e	C_PKTABLES_7	self	self	hand_port	?SetGlobalGain@CSoundPlayer@@UAEXM@Z	01211c4e	
-01215000	C_PKTABLES_7	self	self	hand_port	?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z	01215000	
+00c38d60	C_PKTABLES_7	self	self	hand_port	?Update@CInstance@@QAEXKKK@Z	00c38d60	
+00c393f0	C_PKTABLES_7	binder	binder	hand_port	?GetCount@CInstanceFinalMailbox@@QAEJXZ	00c38d60	
+00c395b0	C_PKTABLES_7	binder	binder	hand_port	?GetCount@CInstanceFormatMailbox@@QAEJXZ	00c38d60	
+00c39770	C_PKTABLES_7	binder	binder	hand_port	?GetCount@CInstanceFrameMailbox@@QAEJXZ	00c38d60	
+00c39930	C_PKTABLES_7	binder	binder	hand_port	?GetCount@CInstanceStartMailbox@@QAEJXZ	00c38d60	
+00c39af0	C_PKTABLES_7	binder	binder	hand_port	?GetCount@CInstanceStopMailbox@@QAEJXZ	00c38d60	
+00c3a7d0	C_PKTABLES_7	binder	binder	hand_port	?ApplyGainToFrame@CInterpolatedFloat@@QAEXAAVCCodaFrame@@K@Z	00c38d60	
+00c483a0	C_PKTABLES_7	binder	binder	hand_port	?RequestRead@CASyncDecoder@@QAEXPAVCCodaFrame@@PAUCDecoderReadReplyMailbox@@@Z	00c38d60	
+00c3a8f0	C_PKTABLES_7	binder	binder	hand_port	?IsSettledAtZero@CInterpolatedFloat@@QAE_NXZ	00c38d60	
+01214aaa	C_PKTABLES_7	self	self	hand_port	?Update@CInstance@@QAEXKKK@Z	01214aaa	
+01214ab5	C_PKTABLES_7	self	self	hand_port	?Update@CInstance@@QAEXKKK@Z	01214ab5	
+01214abd	C_PKTABLES_7	self	self	hand_port	?Update@CInstance@@QAEXKKK@Z	01214abd	

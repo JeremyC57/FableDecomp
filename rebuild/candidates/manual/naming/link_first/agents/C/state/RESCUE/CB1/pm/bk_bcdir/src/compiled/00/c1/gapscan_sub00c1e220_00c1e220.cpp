@@ -1,1 +1,0 @@
-/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/bc/src/00c1e220.cpp

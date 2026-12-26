@@ -701,3 +701,10 @@ owner	old	new	target
 00c09b10	?Visit@CPurgeOwnersVisitor@@UAEXPAVCScriptHost@@@Z	?Visit@CPurgeOwnersVisitor@@UAEXPAVCStreamSoundBank@@@Z	00c088c0
 00c09b20	??_GCPurgeOwnersVisitor@@UAEPAXI@Z	??_GCPurgeOwnersVisitor@@UAEPAXI@Z	00c09b20
 00c09b20	?Visit@CPurgeOwnersVisitor@@UAEXPAVCScriptHost@@@Z	?Visit@CPurgeOwnersVisitor@@UAEXPAVCStreamSoundBank@@@Z	00c088c0
+00c08d20	??_GCRequest_00c09110@@UAEPAXI@Z	??_GPKSerialiseCWriter@@UAEPAXI@Z	00c09860
+00c08d20	??_7CRequest_00c09110@@6B@	??_7PKSerialiseCWriter@@6B@	012b1aa0
+00c09ad0	??_GCRequest_00c09110@@UAEPAXI@Z	??_GPKSerialiseCWriter@@UAEPAXI@Z	00c09860
+00c09ad0	??_7CRequest_00c09110@@6B@	??_7PKSerialiseCWriter@@6B@	012b1aa0
+00c09ad0	?Process_00c172f0@@YI_NPAUCProcessor_00c09110@@PAX1PAUCRequest_00c09110@@@Z	?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z	00c172f0
+00c09ae0	??_GCRequest_00c09110@@UAEPAXI@Z	??_GPKSerialiseCWriter@@UAEPAXI@Z	00c09860
+00c09ae0	??_7CRequest_00c09110@@6B@	??_7PKSerialiseCWriter@@6B@	012b1aa0

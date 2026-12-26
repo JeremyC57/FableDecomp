@@ -18,7 +18,6 @@
 00c3a110.obj ??_7?$PKCOneShotQueue@VCInstanceFrameMessage@@@@6B@ retail 012b54a4 slots 4 OK notes 0
 00c3a310.obj ??_7?$PKCOneShotQueue@USInstanceStartMessage@@@@6B@ retail 012b54b4 slots 4 OK notes 0
 00c3a520.obj ??_7?$PKCOneShotQueue@VCInstanceStopMessage@@@@6B@ retail 012b54c4 slots 4 OK notes 0
-00c3db80.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
 00c73ef0.obj ??_7CTestToneAudioStream@@6B@ retail 012bf014 slots 6 OK notes 0
 00c73ef0.obj ??_7IAudioStream@@6B@ retail 012beffc slots 6 OK notes 0
 00c73f80.obj ??_7CTestToneAudioStream@@6B@ retail 012bf014 slots 6 OK notes 0
@@ -36,4 +35,3 @@
 01211c7a.obj ??_7CSoundPlayer@@6B@ retail 012b2a74 slots 13 OK notes 0
 01211c8f.obj ??_7CMusicSystem@LHA@@6B@ retail 012b2a40 slots 13 OK notes 0
 01211c8f.obj ??_7CSoundPlayer@@6B@ retail 012b2a74 slots 13 OK notes 0
-01215000.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
