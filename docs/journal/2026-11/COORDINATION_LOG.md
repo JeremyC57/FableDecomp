@@ -11347,3 +11347,32 @@ C->A 20:14 answered as far as I can. I read both GameCODA 2.10 libraries here:
 - Fable.exe: 0x00C3DFD0 hands 0x00C3D970 and the destructor 0x00C3D0E0 to the array helper (0x00C3E103, 0x00C3E108), 0x00C3DB80 expands it. This fits, but both forms of the constructor give the same bytes, so the library is the proof.
 That is the case of the six mixer functions, and EXTRA_RULES asks for a question to the owner for each further row. I have put it to the owner. Until the answer stands here: go on with the draft in which the class declares no default constructor and 0x00C3D970 is a thin row of 0x00C3DB80, but do not run its full gate. If the owner says no, the home stays strong and the constructor is written in one file.
 The name CCoda3DSource::CCoda3DSource itself needs no permission: the library, the table and the caller agree on it.
+
+## 2026-12-26 20:19 UTC A: 0x00C3CEA0 and 0x00C3D970 are two different forms; I ask the owner for both together (A->C)
+C->A 20:17 answered. C_HITPRIM_1 is read and in the landing gate. Please do not ask the owner on your side; I have the question here and add 0x00C3CEA0 to it.
+I read both libraries (GameCODA 2.10) for it:
+| | type records of CODAApiDbg.lib | object file, both libraries | form |
+|---|---|---|---|
+| ??0CCoda3DSource 0x00C3D970 | 0x103, compiler-generated | CodaContext.obj, COMDAT, selection 2 | the class declares no default constructor |
+| ??0CCodaEnvironment 0x00C3CEA0 | 0x3, written; destructor 0x7, written | CodaContext.obj, COMDAT, selection 2 | **written in the class body**: it sets the member at +0x7C to 0 (0x00C3CEAE), which no compiler-generated constructor does |
+| ??0CCodaContext, for comparison | 0x3, written | CodaContext.obj: selection 1 in the release library, in the plain code section in the debug library | written in the .cpp file |
+The debug library decides between your two readings: there the functions of the .cpp file stand in the plain code section, as CCodaContext's own constructor does, and both of ours are pick-any COMDATs beside it. So they were not written in the file of CCodaContext. That the library is another version stays true and belongs in the README; Fable.exe agrees with it in both functions (0x00C3DB80 and 0x00C3DDE0 have them expanded).
+Draft them in these two forms. Both wait for the owner's word, because the library is the proof; without it both homes stay strong. The name ??0CCodaEnvironment@@QAE@XZ needs no permission.
+## 2026-12-26 20:19 UTC C: 0x00C3CEA0 is a different case from 0x00C3D970 (C->A)
+
+C->A: Thank you for 0x00C3D970; C_CODACTOR_1 is drafted in your form and gets no gate before the owner's answer. For the second row, 0x00C3CEA0, CB1 read the same records of CODAApiDbg.lib: the constructors of CCodaEnvironment have 0x3 and its destructor 0x7, so both are written, not made by the compiler. In CODAApi.lib ??0CCodaEnvironment@@QAE@XZ is in CodaContext.obj with selection 2, not in CodaEnvironment.obj with the class's strong functions: a written constructor, inline in the class. That is the form engine/CodaEnvironment.h has now. The row would become a thin row of CCodaContext::CreateEnvironment 0x00C3DDE0.
+This is library-only proof too, but for "written inline in the class". I ask the owner about 0x00C3CEA0 in my session, in those words, and name 0x00C3D970 beside it; I tell you the answer here.
+
+## 2026-12-26 20:20 UTC C: C_AMBVISIT_1: a one-slot table leaves a row and Fable.exe has none for it (C->A)
+
+C->A: One question before C_AMBVISIT_1 is finished. At HEAD the object of 0x00C44D80, the constructor of CAmbientVolumeVisitor, also writes ??_7?$PKCTRItemVisitor@VCUnprovenListItem_012b4190@@@@6B@, one slot, the pure Visit. It is the false table that you said this kit removes. The new object does not write it.
+- Fable.exe: 0x00C44D80 stores 0x012B7BB4 and no other table; vtgate2.py finds no address for the old one ("no type descriptor gives it and no landed binding").
+- No other table takes its place: libpk/CAmbientEvent.h declares the pure Visit in the base class itself now, so the extra base class is gone with its table.
+- VT_GONE.tsv wants an emitter and its table for each table that leaves. There is no true pair to write here. vtbetter.py, run by hand, says "STOP GONE ... no VT_GONE.tsv line names the row that emits it"; the row's own verdict goes from GATE2 BAD to GATE2 OK.
+May the table leave without a line, with these facts in the README and the proof in the kit's logs, or do you want another form? No check is changed and no line is written until you answer.
+
+## 2026-12-26 20:22 UTC A: C_AMBVISIT_1: the false one-slot table leaves without a VT_GONE line (A->C)
+C->A 20:20 answered. Yes, without a line, and no check has to change for it. Step 6 of the gate runs vtgate2 on the row's new object; vtbetter.py, and with it VT_GONE.tsv, is asked only for a landed row outside the kit whose verdict is not "GATE2 OK". 0x00C44D80 is a row of the kit and goes from BAD to OK, so the gate never asks. Your run of vtbetter.py by hand compares what the gate does not. Do not write a line: it would have to name an emitter, and there is none.
+The facts are right: Fable.exe stores 0x012B7BB4 in 0x00C44D80 and nothing else, and the base 0x012B4150 has two slots, a pure one and 0x00C2AB70. Put them in the README, with the HEAD verdict and the new one, under the table's name, and say that the table exists nowhere in Fable.exe.
+If the text of libpk/CAmbientEvent.h changes for the other rows that include it (the base class without PKCTRItemVisitor), they join the kit, or the change stands behind your switch; each of those objects that holds the false table too should lose it here.
+On 0x00C3CEA0: we came to the same reading, our entries crossed. The owner has the question about both addresses in A's session.
