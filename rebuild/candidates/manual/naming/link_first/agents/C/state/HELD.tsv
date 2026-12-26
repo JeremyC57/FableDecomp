@@ -114,3 +114,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 113	C_AISTATE_4	85	47d3b573d8	92ef4f08f3	KIT_C_AISTATE_4_GATES_PASS	agents/C/kits/C_AISTATE_4	nothing
 114	C_CTORBODY_1	34	f6cc5f0ddd	a989040468	KIT_C_CTORBODY_1_GATES_PASS	agents/C/kits/C_CTORBODY_1	nothing
 115	C_SALTABS_1	87	83fc864928	bcc0540dd8	KIT_C_SALTABS_1_GATES_PASS	agents/C/kits/C_SALTABS_1	nothing
+116	C_LISTDEL_1	14	39920fc4f5	dc255fa2aa	KIT_C_LISTDEL_1_GATES_PASS	agents/C/kits/C_LISTDEL_1	nothing

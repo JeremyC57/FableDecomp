@@ -1,0 +1,15 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c227b0	PKCTRList<CCodaPlayback>	~PKCTRList	SetMemberConst_00c227b0	_global
+00c227c0	PKCTRList<CStreamBuffer>	~PKCTRList	SetMemberConst_00c227c0	_global
+00c22e80	PKCTRList<CPooledResource>	~PKCTRList	SetMemberConst_00c22e80	_global
+00c22e90	PKCTRList<CSoundControl>	~PKCTRList	SetMemberConst_00c22e90	_global
+00c22ea0	PKCTRList<CSoundEvent>	~PKCTRList	SetMemberConst_00c22ea0	_global
+00c23620	PKCTRList<CPooledResource>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b3938
+00c23730	PKCTRList<CSoundControl>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b3978
+00c23840	PKCTRList<CSoundEvent>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b39b8
+00c23950	PKCTRList<CCodaPlayback>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b39f8
+00c23990	PKCTRList<CStreamBuffer>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b3a38
+00c2aca0	PKCTRList<CSoundResource>	~PKCTRList	SetMemberConst_00c2aca0	_global
+00c2acb0	PKCTRList<CResourceWorld>	~PKCTRList	SetMemberConst_00c2acb0	_global
+00c2adf0	PKCTRList<CSoundResource>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b4190
+00c2af00	PKCTRList<CResourceWorld>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b41d0
