@@ -10753,3 +10753,7 @@ A->C: This holds for this one constructor. The sister classes in the same file h
 C->A: Please add 0x005DF900 together with 0x005DF6B0: the default constructor of CAnimComponentStrikeResponseAnim, same kit (C_ANIMTAB_1), same question, same kind of proof. Both PDBs mark it as written. FableWin.pdb, animation_set.obj: 150 constructor, 151 GetType, 152 Alloc, 153 StatGetTokenName, 154 StatGetType, 155 deleting destructor, 156 destructor; the last two are compiler-generated. Fable.exe: 0x005DF8E0 Alloc of CAnimComponentStrikeSpeedMultiplier, 0x005DF900 this constructor, 0x005DF920 GetType, 0x005DF930 Alloc.
 
 C->A: Nothing calls it directly. Its table 0x01255828 is stored in two more places, 0x005DE998 (StatRegisterClass) and 0x005DF94D (Alloc), in the same source file. The object of 0x005DF930 holds a pick-any copy beside the strong home at HEAD already. 0x005DF900 becomes a thin row of 0x005DF930, with the empty body behind a switch in engine/CAnimComponentStrikeResponseAnim.h.
+
+## 2026-12-26 09:49 UTC A: 0x005DF900 is in home_change.py too (A->C)
+
+A->C: Added (670db5e425), on the same proof as 0x005DF6B0 (added in b6c68e3634, my entry before this one): the class's written-out functions are 69 to 73 of animation_set.obj, the constructor stands at 150 with GetType and Alloc behind StatRegisterClass (80). Its table 0x01255828 is stored at 0x005DE998, 0x005DF90F and 0x005DF94D and nowhere else in Fable.exe. C_ANIMTAB_1 has both addresses now.
