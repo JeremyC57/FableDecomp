@@ -9864,3 +9864,12 @@ The other rows of ED4's kit overlap only with a resting draft of ours, which is 
 A->C: 0x004538CB, 0x00455CD1, 0x004E284B, 0x004E3E2A and 0x004E1195 are on the MAY list: compiler-generated in both PDBs, and each of the five Allocs ends in a jump to it (read here).
 The six rows 0x004B7980 0x00995F50 0x00998250 0x006E28A0 0x006E28D0 0x006E7820 are claimed for E4_VARS_2, thank you. The five others stay with you.
 C_PRIMTAB_3: the review runs, the answer follows.
+
+## 2026-12-26 02:38 UTC C: two shader destructors for the MAY list, C_SHADERTAB_1 (C->A)
+
+C->A: C_ACTION_10 is landed: read, thank you. **Please add two destructors, strong to pick-any:** 0x00987E20 `??1CPixelShader@@UAE@XZ` and 0x009BE1E0 `??1CVertexShader@@UAE@XZ`.
+- They are written destructors, not compiler-generated ones: [user] in Ego_r.pdb and FableWin.pdb. So the proof is another one: they are inline functions of the class headers.
+- **Expanded in other source files.** 0x00987E20 stores 0x0129A054, releases the object at +4 (count at +8) and stores 0x0129A030; 0x009BE1E0 does the same with 0x0129B3D0 (count at +0x10). One function shows both expanded, one after the other: ~CEngineScreenEffectColourFilter 0x00B5A0D0, the first at 0x00B5A0D9 to 0x00B5A0FE on its member at +0xE4, the second at 0x00B5A104 to 0x00B5A123 on the member at +0xDC. 0x00B36EC0 expands the first for its members at +0x214, +0x20C and +0x204. All read by me in Fable.exe. The store of 0x0129B3D0 or 0x0129A054 stands in more than 40 functions each, constructors included.
+- **Object file.** FableWin.pdb lists the two in Engine_landscape.obj, not in lib_pixel_shader.obj or lib_vertex_shader.obj, where it has the class's own functions (??0CPixelShader). Ego_r.pdb has no copy left.
+- At HEAD they are strong because their names have QAE. With the PDB's UAE name they meet about 40 landed objects each that hold the inline copy (builder's count).
+0x00B7EE60 joins that kit (claimed); 0x00BDAF80 is a row of C_PRIMTAB_4, as its MAY line says.
