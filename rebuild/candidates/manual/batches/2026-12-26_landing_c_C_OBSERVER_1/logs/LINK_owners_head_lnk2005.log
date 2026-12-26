@@ -1,0 +1,1 @@
+0052e2f0.obj : error LNK2005: "public: __thiscall NUISystem::CObserver::CObserver(void)" (??0CObserver@NUISystem@@QAE@XZ) already defined in 0052d9e0.obj

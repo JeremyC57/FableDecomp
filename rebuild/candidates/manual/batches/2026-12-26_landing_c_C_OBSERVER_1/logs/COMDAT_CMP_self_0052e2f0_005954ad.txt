@@ -1,0 +1,9 @@
+selection	2	2	same
+size	39	37	DIFF
+value	0	0	same
+bytes	cc5852fe0b38f08932db9ffd715a7fd8e2a488f5	0941202973b5883c78fdff9a6c9574f1a4f3ff10	DIFF
+relocs	3	3	DIFF
+  reloc	+8	type 6	??_7CObserver@NUISystem@@6B@
+  reloc	+d	type 20	??1?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ
+  reloc	+1a	type 20	??3@YAXPAX@Z
+DIFFERENT

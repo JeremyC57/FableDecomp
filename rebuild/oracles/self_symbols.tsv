@@ -35216,3 +35216,5 @@ address	symbol	status	leaf_given
 00c3a520	??0?$PKCOneShotQueue@VCInstanceStopMessage@@@@QAE@XZ	RELOCATION_MATCH	??0?$PKCOneShotQueue@VCInstanceStopMessage@@@@QAE@XZ
 00c3a7a0	??1CInterpolatedFloat@@QAE@XZ	RELOCATION_MATCH	??1CInterpolatedFloat@@QAE@XZ
 00c412d0	?GetEffectiveGain@CCoda3DSource@@UBEMXZ	RELOCATION_MATCH	?GetEffectiveGain@CCoda3DSource@@UBEMXZ
+0052d9e0	??0CObserver@NUISystem@@QAE@XZ	RELOCATION_MATCH	??0CObserver@NUISystem@@QAE@XZ
+0052e2f0	??_GCObserver@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCObserver@NUISystem@@UAEPAXI@Z

@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0052d9e0   RELOCATION_MATCH PASS   CObserver
+
+WINS: 1
+  0052d9e0 RELOCATION_MATCH NUISystem::CObserver::??0CObserver@NUISystem@@QAE@XZ
+addr       parity           behav  name
+0052e2f0   WARN RELOC_NAME: ??1?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ -> 0052e1e0 labelled 'CRetailTree_erase0052dca0::~CRetailTree_erase0052dca0'
+0052e2f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  0052e2f0 RELOCATION_MATCH NUISystem::CObserver::??_GCObserver@NUISystem@@UAEPAXI@Z

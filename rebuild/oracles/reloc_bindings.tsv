@@ -48216,3 +48216,4 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?Read@CTestToneAudioStream@@UAEJPAUSAudioBuffer@@K@Z	00c73f10	00c73f10
 ??_GCTestToneAudioStream@@UAEPAXI@Z	00c73f80	00c73f80
 ??_7CMixer@LHA@@6B@	012b1e60	00c0b200
+??_GCObserver@NUISystem@@UAEPAXI@Z	0052e2f0	0052e2f0

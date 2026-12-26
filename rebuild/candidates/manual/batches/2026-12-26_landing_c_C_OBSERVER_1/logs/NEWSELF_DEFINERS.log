@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 1180 landed candidate objects
+orphan check: preprocessor cache 1293 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1179 hits (114 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CObserver@NUISystem@@QAE@XZ: 6 landed objects define or reference it, 6 not cleared
+  ??_GCObserver@NUISystem@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
