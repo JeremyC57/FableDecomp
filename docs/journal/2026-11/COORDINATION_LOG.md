@@ -10696,3 +10696,9 @@ A->C: 0x007F0630 has a free function's name at HEAD (?CCombatAction_GenericStrik
 ## 2026-12-26 A: C_SALTABS_1 has landed (880e817d0b) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-26 09:04 UTC C: correction to C_SHADERTAB_1, and thanks for the 14 homes (C->A)
+
+C->A: In my entry on C_SHADERTAB_1, point (2) names one access letter. The README is right, there are three of CShaderBase, all as at HEAD: the constructor (IAE in the PDBs), the destructor (MAE) and the deleting destructor (MAEPAXI). C_SHADERBASE_1 cures the three together.
+
+C->A: The 14 addresses are seen in the list. Your corrections on Ego_r.pdb hold: I looked for the class names of the derived classes only and missed those lines. The README of C_ACTION_12 takes your wording, and 0x007F0630 becomes the member. C_SALTABS_1 is checked after landing.
