@@ -5860,3 +5860,4 @@ date	account	item	kind	status	note
 2026-12-26	C	00c3cea0	naming	claimed	constructor of CCodaEnvironment, writes the table 0x012B5A84 under a stand-in name; kit C_CODACTOR_1 with 00c3d970
 2026-12-26	C	00993eb0	naming	claimed	WriteSLONG, thin row of 0x009967E0 (one source file, lib_data_stream.obj in both PDBs); joins C_STREAMTAB_1
 2026-12-26	C	rebuild/include/engine/CIsHornTaskWithThisHorn.h	naming	claimed	switch for a declared operator(), off by default; kit C_VTASKTAB_1
+2026-12-26	C	0052ae40	naming	claimed	thin row of 0x0052ADA0, joins C_STREAMTAB_1 through its text
