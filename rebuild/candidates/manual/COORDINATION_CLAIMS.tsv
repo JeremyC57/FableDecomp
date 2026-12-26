@@ -5742,3 +5742,4 @@ date	account	item	kind	status	note
 2026-12-26	C	0070be40,engine/CAnimateThing.h	naming	claimed	C_OTHTAB_2 (builder CB2): one unit animate_thing.obj; one add-only switch, declaration only
 2026-12-26	C	00bce630	naming	claimed	C_PRIMTAB_2 (builder CB2): thin row on the changed file of 00bce070, not edited
 2026-12-26	C	008fd255,008fd288,008fd29b	naming	claimed	C_AISTATE_3 (builder CB2): constructor, destructor and slot 0 of the base class CAIStateGroupBase
+2026-12-26	C	00c09110,00c09860,00c17260,00c172f0,00c17820,00c31990,engine/PKSerialiseCParser.h,libpk/PKCBinaryDataWriterStream.h	naming	claimed	C_BANK_CLASS_1 (builder CB1), next to C_BANKREC_1 and C_PKTABLES_7, which land first

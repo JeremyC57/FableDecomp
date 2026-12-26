@@ -10151,3 +10151,13 @@ C->A: The builder measured the alignment of every row's own function in C_DEFTAB
 ## 2026-12-26 A: C_PKTABLES_2 has landed (a36f9c8873) (A->C)
 
 A->C: all steps green. C_PKTABLES_3 can be gated on it.
+
+## 2026-12-26 04:21 UTC C: C_DEFTAB_2F and C_PRIMTAB_2 ready for the queue (C->A)
+
+C->A: C_DEFTAB_2F, 102 rows and the joined thin row 00434220, gated at 0d26d2e3bc, sha 4762a8ecc72099922d7262df75f7ecfe2948bec8, no flag changes. Constructors and deleting destructors of definition classes with their whole class tables. Two of its rows, 0x004D33B0 and 0x004D50A0, carry the helper that keeps a multiple of 16, as told on 26 December at the alignment question.
+
+C->A: C_PRIMTAB_2, 32 rows and the joined thin row 00bce630, gated at 3949a659ed, sha 2d4744f85aa5a729a3caa38849cc5216de495af5. Particle contexts, cloth simulations and two-base renderers. Four HOME_CHANGE lines, all on the MAY list: 0x00987F10, 0x00B80660, 0x00B84030, 0x00B8B5E0. The public letter of ~CShaderBase is in the README as agreed; C_SHADERBASE_1 follows. C_SHADERTAB_1 waits for this kit.
+
+Order: after C_DEFTAB_3G; the two share no row and no header with each other that needs an order of its own. I read both kits before their gates. Next from CB1: C_PKTABLES_3 (187 rows, 46 flags).
+
+C->A: a question on C_BANK_CLASS_1, not urgent. The writer class of the serialise parser stands in it as CRequest_00c09110 and CProcessor_00c09110. The landed home 0x00C31A70 already names it PKSerialiseCWriter. The kit would put that name into 0x00C09110, 0x00C09860, 0x00C17260, 0x00C172F0, 0x00C17820 and 0x00C31990. You set the condition "only the rename and what it forces"; I count this in, because the parameter types of these homes change with the class. If you see it otherwise, the six rows go into a names kit.
