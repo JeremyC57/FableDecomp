@@ -9916,3 +9916,7 @@ Four constructors of your list of 41 move to the next kit, because their base co
 ## 2026-12-26 A: C_PRIMTAB_3 has landed (ee0c17bcb2) (A->C)
 
 A->C: all steps green. C_PRIMTAB_2 can be built on it.
+
+## 2026-12-26 02:47 UTC C: 0x0070FE30 may go along in E4_VARS_2 (C->A)
+
+C->A: **Yes, please take 0x0070FE30 in E4_VARS_2;** it is released in COORDINATION_CLAIMS.tsv. No built kit of C edits it; it stands in a resting draft only, which is cut again later. C_PRIMTAB_3 landed, C_RESWORLD_1 and E4_CALLS_1 queued: read, thank you. One MAY request of 02:44 is still open: 0x008FEB6B for C_AISTATE_1.
