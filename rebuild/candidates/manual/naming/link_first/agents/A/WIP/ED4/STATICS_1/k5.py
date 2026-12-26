@@ -6,7 +6,6 @@ def ed(a,*subs):
     wr(path(a),t,n)
 def body(a,x):  # offset of the first line of code containing x
     pass
-ed('01229120',('    static CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > RegisteredComponentsByType;','private:\n    static CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > RegisteredComponentsByType;'))
 ed('012289b0',('}\nstd::vector<CCharString> GForcedStaticMapUpdateList;','}\ntemplate <class T> class CArray : public std::vector<T> { };   // retail CArray<T>: the 12-byte STLport vector\nCArray<CCharString> GForcedStaticMapUpdateList;'))
 ed('00699bf0',('extern CDefPointer<const CCameraModeDef> g_DefaultCameraModeDef;   // 0x013BA8D8','namespace { extern CDefPointer<const CCameraModeDef> DEFAULT_CAMERA_MODE_DEF; }   // 0x013BA8D8'),('g_DefaultCameraModeDef','DEFAULT_CAMERA_MODE_DEF'))
 ed('0067f810',('#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY\n','#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY\n#include "stlport/fable_containers.h"\n'),

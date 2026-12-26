@@ -1296,15 +1296,16 @@ index b9b731ce6b..f3150811fe 100644
      long handle;
      bool found = SymbolMap.FindSymbol(name.GetAsUpperCase(), handle);
 diff --git a/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0.cpp b/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0.cpp
-index e289e4dc10..78ec577cee 100644
+index e289e4dc10..878c695411 100644
 --- a/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0.cpp
 +++ b/rebuild/src/compiled/00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0.cpp
-@@ -9,26 +9,22 @@
+@@ -9,26 +9,23 @@
  // zero stores and the index push; esi carries the zero across it); the template pointer is read before the local's
  // destructor; the map path is the inline Find ternary over LowerBound(&handle) (the handle compared from its own argument
  // slot, `end` re-read for the caller's test) returning the entry's object pointer.
 +#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
 +#include "engine/CCountedPointer.h"
++struct CParticleEmitterInfo;
  namespace NParticleEngine { class CParticleEmitter; }
  typedef NParticleEngine::CParticleEmitter CEmitter;
 -struct SCountBlock;
@@ -1323,7 +1324,8 @@ index e289e4dc10..78ec577cee 100644
 +    bool GetEmitterTemplate(CEmitterPointer& out, bool index);   // 0x00AF1480
 +};
  class CParticleDataBank { public:
-     CParticleEmitterInfo* GetEmitterInfo(long handle);           // 0x00AF1280
+-    CParticleEmitterInfo* GetEmitterInfo(long handle);           // 0x00AF1280
++    struct ::CParticleEmitterInfo* GetEmitterInfo(long handle);           // 0x00AF1280 (return type as its other caller 0x00AE8A80 binds it)
  };
  }
  struct CBankPointer {                                // CCountedPointer<CParticleDataBank>
@@ -1333,7 +1335,7 @@ index e289e4dc10..78ec577cee 100644
      NParticleEngine::CParticleDataBank* operator->() const { return Object; }
  };
  struct SEmitterEntry {                               // pair<long, CCountedPointer<CParticleEmitter>>
-@@ -50,26 +46,28 @@ struct CEmitterVectorMap {                           // CVectorMap<long, CCounte
+@@ -50,26 +47,28 @@ struct CEmitterVectorMap {                           // CVectorMap<long, CCounte
      }
  };
  class CSymbolMap { public: unsigned char m_data[0x24]; };
@@ -1354,7 +1356,7 @@ index e289e4dc10..78ec577cee 100644
      if (EmitterBank.Object) {
          if (handle) {
 -            CParticleEmitterInfo* info = EmitterBank->GetEmitterInfo(handle);
-+            NParticleEngine::CParticleEmitterInfo* info = EmitterBank->GetEmitterInfo(handle);
++            NParticleEngine::CParticleEmitterInfo* info = (NParticleEngine::CParticleEmitterInfo*)EmitterBank->GetEmitterInfo(handle);
              CEmitterPointer emitter;
              if (info->GetEmitterTemplate(emitter, index))
 -                return emitter.Object;

@@ -17,3 +17,17 @@
 - then E4_STATICS_2 (k1 k2 k3 k4 .py + 01224140 0122a820 00769270; CAFile.h stays claimed by C: tell main when ready)
 - then PGuiDef group as own kit (10 rows + 0121a360 + CPlayerGui.h) when C agrees.
 - New tools: varuse.py ADDR=NAME (all users of a variable from the image), varcheck.py.
+- RegisteredComponentsByType (0x013B8C28) is private in the PDB, 17 rows bind it public through engine/CAnimationEntry.h: whole group later, 01229120 taken out of STATICS_1 (73 rows).
+- E4_GUIDEF_1 = 13 rows + 0121a360 + CPlayerGui.h (also 00439070 0043b570 00444f20, which bind the public spelling).
+- After the five kits: DOUBLE_NAMES/ (order: wrong name, class/namespace, type, stand-in; whole addresses; none with rows of C; row list of each kit to main first).
+- E4_CALLS_2: last rebuild on 6d3f316d06 ($L/run_CALLS2.log); after it post2.sh, ownlink.sh, gained.py, then hand over.
+- E4_STATICS_1: HAND/KIT/MODEL/SELF_MULTI_OK/meta/others/notes ready in STATICS_1/ (73 rows); still to do in clean $W: apply.sh -> row tests, localmodels, edits.patch, build. Needs EXTRA_MOVES for the _$E2 rows (split_unknown -> standin).
+- E4_GUIDEF_1/g1.py: header (private), 00438770 (needs its local CScreenMessage), 00438990 00438a20 01228b70 + header users byte-equal; open: 004387f0 0043a380 00438aa0 0043a080 (shared NPlayerGui_CStatBar.h / CDrawQuestInfo.h exist).
+- 05:10 E4_CALLS_2 HANDED OVER (base 6d3f316d06).
+- E4_CALLS_2 reviewed by main, goes into the queue (main checks the LNK2005 pair in the gate's output).
+- LATER LIST: RegisteredComponentsByType group = 0x01229120 + the 17 rows that bind it public through engine/CAnimationEntry.h, one kit (main agreed).
+- main: do not edit in a tree while its build runs (orphan_check.py / ppcache.py stop with "the tree CHANGED"; 3d380b85f2). Leave functions behind 0x008FD1B0..0x009034F0 and all alignment questions alone (owner decides).
+- STATICS_1: base for build 5234740ac4 or later; edits applied in $W; row tests 52/52 PASS; open: 0053d970 (try the shared NUISystem_CMenuEntry.h instead of a new local CHoverable), 012289b0 (shared CArray.h).
+- E4_CALLS_2 LANDED (30287c64a0). E4_STATICS_1 build started 05:2x on d6641633a1 (run_ST1.log).
+- 05:36 E4_STATICS_1 rebuilt on da2bb65fc5 (CENSUS_OWN flag in STATICS_1/, prep 0 left).
+- E4_GUIDEF_1: g1.py complete, all 14 rows byte-equal in w2 (CPlayerGui.h lines private). Next: kit files (meta: 0121a360/01228b70 table lines), then build after STATICS_2.

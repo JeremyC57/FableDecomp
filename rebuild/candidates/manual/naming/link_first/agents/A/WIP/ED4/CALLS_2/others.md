@@ -10,7 +10,6 @@ Read from the object symbols of all landed rows, for every other spelling in the
 | 0x009BEF80 | `void CDisplayManager::SetViewport(C2DBoxI const &)` | 0x00B89140 (free) |
 | 0x009D68A0 | `void CBankFileAsyncData::DiscardAsyncData(CCountedPointer<CBankFileAsyncData> &)` | 0x00BF38F0 (free) |
 | 0x00AE94A0 | `CCountedPointer<NParticleEngine::CParticleEmitter>::~CCountedPointer<NParticleEngine::CParticleEm...` | 0x00AE8A80 (C) |
-| 0x00AF1280 | `NParticleEngine::CParticleEmitterInfo * NParticleEngine::CParticleDataBank::GetEmitterInfo(long)` | 0x00AE8A80 (C) |
 | 0x00AF1480 | `bool NParticleEngine::CParticleEmitterInfo::GetEmitterTemplate(CCountedPointer<NParticleEngine::C...` | 0x00AE8A80 (C) |
 | 0x0129AAF4 | `char const CCharString::NullChar` | 0x005DCF70 0x009EB590 0x00404720 0x00995F50 0x009EB2C0 (C); 0x00A63DB0 0x00A64230 (free) |
 | 0x0129BA40 | `CD3DFormatInfo const *const GD3DFormats` | 0x009E3820 0x009C02D0 0x009BFB30 (C); 0x009C05C0 (A) |

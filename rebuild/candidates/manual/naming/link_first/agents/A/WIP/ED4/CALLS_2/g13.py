@@ -9,3 +9,8 @@ one('struct CParticleEmitterInfo {','class CParticleEmitterInfo { public:'); one
 one('    SCountBlock* Block;\n','    void* Block;\n'); one('            CParticleEmitterInfo* info','            NParticleEngine::CParticleEmitterInfo* info'); t=t.replace('emitter.Object','emitter.Data').replace('it->second.Object','it->second.Data')
 one('namespace NParticleEngine { class CParticleEmitter; }\n','#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY\n#include "engine/CCountedPointer.h"\nnamespace NParticleEngine { class CParticleEmitter; }\n')
 wr(path('00ae89e0'),t,n)
+one('class CParticleDataBank { public:\n    CParticleEmitterInfo* GetEmitterInfo','class CParticleDataBank { public:\n    struct ::CParticleEmitterInfo* GetEmitterInfo')
+one('// 0x00AF1280\n','// 0x00AF1280 (return type as its other caller 0x00AE8A80 binds it)\n')
+one('* info = EmitterBank->GetEmitterInfo(handle)','* info = (NParticleEngine::CParticleEmitterInfo*)EmitterBank->GetEmitterInfo(handle)')
+one('namespace NParticleEngine { class CParticleEmitter; }\n','struct CParticleEmitterInfo;\nnamespace NParticleEngine { class CParticleEmitter; }\n')
+wr(path('00ae89e0'),t,n)

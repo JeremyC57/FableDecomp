@@ -31,7 +31,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 009d4e90	ED4	binder	binder	hand_port	??1CDefStringTable@@QAE@XZ	0122a780	
 009d68a0	ED4	binder	binder	hand_port	?DiscardAsyncData@CBankFileAsyncData@@SIXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	00bdc450	
 00ae94a0	ED4	binder	binder	hand_port	??1?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ	00ae89e0	
-00af1280	ED4	binder	binder	hand_port	?GetEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAVCParticleEmitterInfo@2@J@Z	00ae89e0	
 00af1480	ED4	binder	binder	hand_port	?GetEmitterTemplate@CParticleEmitterInfo@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@_N@Z	00ae89e0	
 0129aaf4	ED4	binder	binder	hand_port	?NullChar@CCharString@@1DB	0076df90	
 0129ba40	ED4	binder	binder	hand_port	?GD3DFormats@@3QBVCD3DFormatInfo@@B	009be8f0	

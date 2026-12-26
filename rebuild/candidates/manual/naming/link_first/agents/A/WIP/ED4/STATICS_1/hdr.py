@@ -1,6 +1,7 @@
 """headers of E4_STATICS_1, behind new switches"""
 import sys,os; sys.path.insert(0,os.environ['L']+'/tools'); from edlib import *
 def ins(h,anchor,txt,after=True):
+    if len(sys.argv)>1 and h not in sys.argv[1:]: return
     p='rebuild/include/engine/'+h; t,n=rd(p); assert t.count(anchor)>=1,(h,anchor)
     if txt.split('\n')[0] in t: return
     i=t.index(anchor); i=i+len(anchor) if after else i; wr(p,t[:i]+txt+t[i:],n)

@@ -11,7 +11,7 @@ def leaf(p,r,want=None):
         n=v['name']
         if v['sec']<=0 or n.startswith(('.','$','??_C','__real')): continue
         q=v['sec']-1; sz,pr=struct.unpack_from('<II',D,20+40*q+16)
-        if not struct.unpack_from('<I',D,20+40*q+36)[0]&0x20 or sz<5: continue
+        if not struct.unpack_from('<I',D,20+40*q+36)[0]&0x20 or sz<(1 if r=='01228a50' else 5): continue
         b=D[pr:pr+sz]; R=IMG(int(r,16),sz); m={z for ra,i,t in s[q]['rel'] for z in range(ra,ra+4)}
         if all(z in m or b[z]==R[z] for z in range(sz)):
             g.append((n!=SS.get(r),-sz,n,{ra:(y[i]['name'],(struct.unpack('<I',R[ra:ra+4])[0]-struct.unpack('<I',b[ra:ra+4])[0]+(int(r,16)+ra+4 if t==20 else 0))&0xffffffff) for ra,i,t in s[q]['rel']}))

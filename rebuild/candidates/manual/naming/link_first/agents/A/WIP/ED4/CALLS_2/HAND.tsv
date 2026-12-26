@@ -31,7 +31,6 @@ owner	old	new	target
 00ae8810	?SaveToFile@CCharString@@QAEXABV1@@Z	?SaveToFile@CCharString@@QBEXAAVCAFile@@@Z	0099e5f0
 00ae8980	?OpenBank@CParticleEmitterDatabase@@QAEXABVCCharString@@@Z	?OpenBank@CParticleEmitterDatabase@NParticleEngine@@QAEXABVCCharString@@@Z	00ae8980
 00ae89e0	?GetEmitterTemplate@CParticleEmitterDatabase@@QAEPAVCParticleEmitter@NParticleEngine@@JJ@Z	?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z	00ae89e0
-00ae89e0	?GetEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAUCParticleEmitterInfo@@J@Z	?GetEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAVCParticleEmitterInfo@2@J@Z	00af1280
 00ae89e0	?GetEmitterTemplate@CParticleEmitterInfo@@QAE_NAAUCEmitterPointer@@J@Z	?GetEmitterTemplate@CParticleEmitterInfo@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@_N@Z	00af1480
 00ae89e0	??1CEmitterPointer@@QAE@XZ	??1?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ	00ae94a0
 00ae8bf0	??0CParticleEmitterDatabase@@QAE@XZ	??0CParticleEmitterDatabase@NParticleEngine@@QAE@XZ	00ae8bf0

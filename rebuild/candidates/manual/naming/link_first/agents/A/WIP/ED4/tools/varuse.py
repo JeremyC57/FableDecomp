@@ -22,3 +22,15 @@ for x in sys.argv[1:]:
                 t=text(k).split('\n'); hit=[l.strip()[:150] for l in t if re.search(r'0x0*%x\b'%a0,l,re.I) and ';' in l.split('//')[0]]
                 how=hit[0] if hit else ('header '+' '.join(sorted(set(re.findall(r'#include "engine/(\w+)\.h"','\n'.join(t))))[:9])[:120])
                 print('   ',k,how)
+    # full spellings (class, access letter, type) of the address with their rows, from the object symbol lists (symidx.pkl) and reloc_bindings
+    pk=os.environ['L']+'/symidx.pkl'
+    if os.path.exists(pk):
+        import pickle
+        if 'IDX' not in globals():
+            IDX=pickle.load(open(pk,'rb')); TB={}
+            for l in open('rebuild/oracles/reloc_bindings.tsv',errors='replace'):
+                q=l.split('\t')
+                if len(q)>2: TB.setdefault(q[1],set()).add(q[0])
+        for y in sorted(TB.get('%08x'%a0,())):
+            r=sorted(set(IDX[0].get(y,[]))&set(land)); e=sorted(set(IDX[1].get(y,[]))&set(land)); m=re.match(r'\?\w+@(?:\w+@)+@([0-9])',y)
+            print('    spelling %s | %s | %d rows %s%s'%(y[:120],{'0':'private','1':'protected','2':'public','3':'global'}.get(m[1],'') if m else '',len(r),' '.join(r[:16]),' | defined in '+' '.join(e[:5]) if e else ''))

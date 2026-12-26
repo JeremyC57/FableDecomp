@@ -10,7 +10,7 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 |---|---|
 | rows | 57 |
 | rows that change their own name | 17 |
-| calls and variables renamed | 58, at 30 addresses |
+| calls and variables renamed | 57, at 29 addresses |
 
 ## Own names
 | row | name at HEAD | now |
@@ -69,7 +69,6 @@ Both bodies come from the shared header now; a helper that takes the address mak
 | 0x009BF220 | `void CDisplayManagerBackScreenView::InitVirtualPixels(void)` | `void CDisplayManager::InitVirtualPixels(void)` | 0x009BE980 |
 | 0x009BF220 | `void CDisplayManagerBackScreenView::SetViewport(C2DBoxI const &)` | `void CDisplayManager::SetViewport(C2DBoxI const &)` | 0x009BEF80 |
 | 0x00AE8810 | `void CCharString::SaveToFile(CCharString const &)` | `void CCharString::SaveToFile(CAFile &) const` | 0x0099E5F0 |
-| 0x00AE89E0 | `CParticleEmitterInfo * NParticleEngine::CParticleDataBank::GetEmitterInfo(long)` | `NParticleEngine::CParticleEmitterInfo * NParticleEngine::CParticleDataBank::GetEmitterInfo(long)` | 0x00AF1280 |
 | 0x00AE89E0 | `bool CParticleEmitterInfo::GetEmitterTemplate(CEmitterPointer &, long)` | `bool NParticleEngine::CParticleEmitterInfo::GetEmitterTemplate(CCountedPointer<NParticleEngine::CParticleEmitter...` | 0x00AF1480 |
 | 0x00AE89E0 | `CEmitterPointer::~CEmitterPointer(void)` | `CCountedPointer<NParticleEngine::CParticleEmitter>::~CCountedPointer<NParticleEngine::CParticleEmitter>(void)` | 0x00AE94A0 |
 | 0x00B25950 | `CRenderStateManager *g_pRenderStateManager_013cb508` | `static CRenderStateManager *CRenderStateCaptureBlock::StateManager` | 0x013CB508 |
@@ -116,7 +115,6 @@ Read from the object symbols of all landed rows, for every other spelling in the
 | 0x009BEF80 | `void CDisplayManager::SetViewport(C2DBoxI const &)` | 0x00B89140 (free) |
 | 0x009D68A0 | `void CBankFileAsyncData::DiscardAsyncData(CCountedPointer<CBankFileAsyncData> &)` | 0x00BF38F0 (free) |
 | 0x00AE94A0 | `CCountedPointer<NParticleEngine::CParticleEmitter>::~CCountedPointer<NParticleEngine::CParticleEm...` | 0x00AE8A80 (C) |
-| 0x00AF1280 | `NParticleEngine::CParticleEmitterInfo * NParticleEngine::CParticleDataBank::GetEmitterInfo(long)` | 0x00AE8A80 (C) |
 | 0x00AF1480 | `bool NParticleEngine::CParticleEmitterInfo::GetEmitterTemplate(CCountedPointer<NParticleEngine::C...` | 0x00AE8A80 (C) |
 | 0x0129AAF4 | `char const CCharString::NullChar` | 0x005DCF70 0x009EB590 0x00404720 0x00995F50 0x009EB2C0 (C); 0x00A63DB0 0x00A64230 (free) |
 | 0x0129BA40 | `CD3DFormatInfo const *const GD3DFormats` | 0x009E3820 0x009C02D0 0x009BFB30 (C); 0x009C05C0 (A) |

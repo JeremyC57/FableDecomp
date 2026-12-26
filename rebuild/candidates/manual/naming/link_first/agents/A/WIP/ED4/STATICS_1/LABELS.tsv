@@ -1,0 +1,54 @@
+address	name	evidence
+0121a040	`dynamic initializer for 'GForcedStaticMapUpdateList''	PDB name
+0121a110	`dynamic initializer for 'error''	PDB name
+0121a430	CTBaseSingletonNoDefaultAlloc<CQuestManager>::`dynamic initializer for 'PClass''	PDB name
+0121a6d0	NUISystem::CHoverable::`dynamic initializer for 'GAlreadyHovered''	PDB name
+0121ae40	CAnimationEntry::`dynamic initializer for 'RegisteredComponentsByToken''	PDB name
+0121ae80	CAnimationEntry::`dynamic initializer for 'RegisteredComponentsByType''	PDB name
+0121dfb0	CPhysicalPrimitiveInit::`dynamic initializer for 'RegisteredPrimitives''	PDB name
+0121e070	CCreatureActionBase::`dynamic initializer for 'RegisteredActions''	PDB name
+0121e0b0	`dynamic initializer for 'DEFAULT_CAMERA_MODE_DEF''	PDB name
+0121e180	CTBaseSingleton<CSkeletalMorphResourceManager>::`dynamic initializer for 'PClass''	PDB name
+0121e440	NAnimationEvents::`dynamic initializer for 'PGameEventManager''	PDB name
+0121e450	NAnimationEvents::`dynamic initializer for 'PSoundEventManager''	PDB name
+0121ed80	CTCCreatureModeManager::CModeBase::`dynamic initializer for 'BaseFilter''	PDB name
+0121f1a0	CTCAIScratchpad::`dynamic initializer for 'GossipVillages''	PDB name
+0121f1e0	CTCAIScratchpad::`dynamic initializer for 'GossipFactions''	PDB name
+0121f740	`dynamic initializer for 'SThingNullName''	PDB name
+01224070	CXMVPlayer::`dynamic initializer for 'PlayerFont''	PDB name
+01224240	CMemoryAllocator::`dynamic initializer for 'Deallocator''	PDB name
+01224290	CTexture::`dynamic initializer for 'BlankTexture''	PDB name
+012244e0	NParticleEngine::`dynamic initializer for 'PEnvironmentInteraction''	PDB name
+012248d0	CEngineClothSimulationMeshBase::`dynamic initializer for 'StaticParticleSims''	PDB name
+01228930	`dynamic atexit destructor for 'GGame''	PDB name
+012289b0	`dynamic atexit destructor for 'GForcedStaticMapUpdateList''	PDB name
+01228a50	`dynamic atexit destructor for 'error''	PDB name
+01228bf0	CGameJoystickManager::`dynamic atexit destructor for 'PClass''	PDB name
+01228eec	`dynamic atexit destructor for 'TITLE_NAME''	PDB name
+01228f4d	`dynamic atexit destructor for 'WEAPONS_SUBTITLE''	PDB name
+01228f57	`dynamic atexit destructor for 'CLOTHES_SUBTITLE''	PDB name
+01228f61	`dynamic atexit destructor for 'ITEMS_SUBTITLE''	PDB name
+012290c0	CAnimationEntry::`dynamic atexit destructor for 'RegisteredComponentsByToken''	PDB name
+01229250	`dynamic atexit destructor for 'UNKNOWN_THREAT_OPINION_SOURCE''	PDB name
+012292e0	CCreatureActionBase::`dynamic atexit destructor for 'RegisteredActions''	PDB name
+012294a0	CTCWife::`dynamic atexit destructor for 'CourtingAdviceGroupNames''	PDB name
+012294d0	CTCTrophy::`dynamic atexit destructor for 'InstructionsText''	PDB name
+01229560	NAnimationEvents::`dynamic atexit destructor for 'PGameEventManager''	PDB name
+012295a0	NAnimationEvents::`dynamic atexit destructor for 'PSoundEventManager''	PDB name
+012295f0	COpinionReactionManager::`dynamic atexit destructor for 'AttitudeStrings''	PDB name
+01229a20	CTCCreatureModeManager::`dynamic atexit destructor for 'RegisteredModes''	PDB name
+01229d00	CTCAIScratchpad::`dynamic atexit destructor for 'GossipVillages''	PDB name
+01229d60	CTCAIScratchpad::`dynamic atexit destructor for 'GossipFactions''	PDB name
+01229df0	CTCOracleMinigame::`dynamic atexit destructor for 'SymbolStrings''	PDB name
+0122a1c0	`dynamic atexit destructor for 'SThingNullName''	PDB name
+0122a680	`dynamic atexit destructor for 'GSystemManager''	PDB name
+0122a9e0	`dynamic atexit destructor for 'GInkeyBuffer''	PDB name
+0122a9f0	`dynamic atexit destructor for 'GScratchBuffer''	PDB name
+0122aa00	CTexture::`dynamic atexit destructor for 'BlankTexture''	PDB name
+0122ac30	NParticleEngine::`dynamic atexit destructor for 'PEnvironmentInteraction''	PDB name
+0122ad80	CEngineClothSimulationMeshBase::`dynamic atexit destructor for 'StaticParticleSims''	PDB name
+0122add0	`dynamic atexit destructor for 'g_soundLock''	no PDB name; the landed name of the initializer row
+0122ade0	`dynamic atexit destructor for 'g_lock_0143bb14''	no PDB name; the landed name of the initializer row
+0122adf0	`dynamic atexit destructor for 'g_DefaultAllocator''	no PDB name; the landed name of the initializer row
+0122ae30	`dynamic atexit destructor for 'g_OpenAL''	no PDB name; the landed name of the initializer row
+0122aef0	`dynamic atexit destructor for 'NPCAttitudeStrings''	PDB name
