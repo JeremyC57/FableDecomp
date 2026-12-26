@@ -1,0 +1,22 @@
+??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b7db0
+00c467d0.obj ??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail 012b7db0 slots 18 OK notes 0
+  4 OK 00c46cc0 ??_E?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b7df8 starts here: its address is stored by the instruction at 00c468ab
+??_7?$PKCTRList@USRegionNode@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b7d68
+00c467d0.obj ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7d68 slots 16 OK notes 0
+  4 OK 00c46ac0 ??_E?$PKCTRList@USRegionNode@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b7da8 starts here: its address is stored by the instruction at 00c46b0c
+??_7CRegionCollector@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b7d64
+00c467d0.obj ??_7CRegionCollector@@6B@ retail 012b7d64 slots 1 OK notes 0
+  END next table 012b7d68 starts here: its address is stored by the instruction at 00c469d6
+??_7CRegionNodeList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b7df8
+00c467d0.obj ??_7CRegionNodeList@@6B@ retail 012b7df8 slots 18 OK notes 0
+  4 OK 00c46d80 ??_ECRegionNodeList@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b7e40 starts here: its address is stored by the instruction at 00c47492
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+00c467d0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+??_7PKCTRAllocator@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b2f60
+00c467d0.obj ??_7PKCTRAllocator@@6B@ retail 012b2f60 slots 2 OK notes 0
+  END next table 012b2f68 starts here: its address is stored by the instruction at 00c19e62
+GATE2 OK

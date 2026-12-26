@@ -1,0 +1,16 @@
+??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b7e68
+00c47e50.obj ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ retail 012b7e68 slots 16 OK notes 0
+  4 OK 00c476f0 ??_E?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b7ea8 starts here: its address is stored by the instruction at 00c47716
+??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b7ef8
+00c47e50.obj ??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail 012b7ef8 slots 18 OK notes 0
+  4 OK 00c47ab0 ??_E?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b7f40 starts here: its address is stored by the instruction at 00c47ad9
+??_7CAmbientTriggerList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b7f88
+00c47e50.obj ??_7CAmbientTriggerList@@6B@ retail 012b7f88 slots 18 OK notes 0
+  4 OK 00c47e50 ??_ECAmbientTriggerList@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b7fd0 starts here: its address is stored by the instruction at 00c473a8
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+00c47e50.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

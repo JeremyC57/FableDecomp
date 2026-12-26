@@ -1,0 +1,51 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c1e750	CDriverGroup	GetOtherDriverCount	GetMember_dword0x1c_00c1e750	_global
+00c36cf0	CGridCursor	CountCells	CheckThingAlive_00c36cf0	_unattributed
+00c37b90	CSoundEmitter	DestroyEntry	DestroyEntry	CEntryHost_00c37b90
+00c45210	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>	~PKCTRMultiKeyedList	SetMemberConst_00c45210	_global
+00c452f0	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c452f0	_unattributed
+00c45360	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>	FindByKey	vfunc_17	CVtable_012b7c10
+00c45380	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>	IsEqual	sub_00c45380	_global
+00c453a0	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>	IsLess	LessByKeyThenAddress_00c453a0	_unattributed
+00c453c0	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>	IsKeyEqual	sub_00c453c0	_global
+00c453e0	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>	IsKeyLess	sub_00c453e0	_global
+00c45400	PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b7c10
+00c45660	CAmbientEventList	CAmbientEventList	CVtable_012b7ca0	CVtable_012b7ca0
+00c456b0	CAmbientEventList	~CAmbientEventList	~CVtable_012b7ca0	CVtable_012b7ca0
+00c457a0	CAmbientEventList	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b7ca0
+00c465f0	CRegionCollector	MarkRegion	GameEvent_HandleMoveHeroToRegion	_global
+00c466f0	CRegionCollector	Visit	AddGridCorners	_unattributed
+00c469c0	PKCTRList<SRegionNode>	~PKCTRList	SetMemberConst_00c469c0	_global
+00c469f0	PKCTRList<SRegionNode>	MorphToArray	sub_00c469f0	_global
+00c46a00	PKCTRList<SRegionNode>	MorphToTree	sub_00c46a00	_global
+00c46a10	PKCTRList<SRegionNode>	Find	IsNewDestinationGoingToResetNavigation	CTCCreatureNavigation
+00c46a50	PKCTRList<SRegionNode>	Add	vfunc_9	CVtable_012b7d68
+00c46ac0	PKCTRList<SRegionNode>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b7d68
+00c46ae0	PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>	~PKCTRKeyedList	SetMemberConst_00c46ae0	_global
+00c46bb0	PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c46bb0	_unattributed
+00c46c20	PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>	FindByKey	vfunc_17	CVtable_012b7db0
+00c46cc0	PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b7db0
+00c46ce0	CRegionNodeList	CRegionNodeList	CVtable_012b7df8	CVtable_012b7df8
+00c46d30	CRegionNodeList	~CRegionNodeList	~CVtable_012b7df8	CVtable_012b7df8
+00c46d80	CRegionNodeList	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b7df8
+00c47170	CAmbientSource	ClearTriggers	ClearTriggers	SContext_00c62500
+00c471c0	CAmbientSource	ClearChannels	ClearChannels	SContext_00c62500
+00c47340	CAmbientSource	CAmbientSource	RedblackTreeNode_ctor	_global
+00c473f0	CAmbientSource	~CAmbientSource	~CPredicateOwner_00c473f0	CPredicateOwner_00c473f0
+00c474b0	CAmbientTrigger	`scalar_deleting_destructor'	ScalarDeletingDtor_00c474b0	_global
+00c474d0	CAmbientChannel	`scalar_deleting_destructor'	ScalarDeletingDtor_00c474d0	_global
+00c47820	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>	~PKCTRMultiKeyedList	SetMemberConst_00c47820	_global
+00c479a0	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>	TransferAllFrom	TransferAllFrom_CItemCollectionOwner_00c479a0	_unattributed
+00c47a10	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>	FindByKey	vfunc_17	CVtable_012b7ef8
+00c47a30	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>	IsEqual	sub_00c47a30	_global
+00c47a50	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>	IsLess	LessByKeyThenAddress_00c47a50	_unattributed
+00c47a70	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>	IsKeyEqual	sub_00c47a70	_global
+00c47a90	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>	IsKeyLess	sub_00c47a90	_global
+00c47ab0	PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b7ef8
+00c47d10	CAmbientTriggerList	CAmbientTriggerList	CVtable_012b7f88	CVtable_012b7f88
+00c47d60	CAmbientTriggerList	~CAmbientTriggerList	~CVtable_012b7f88	CVtable_012b7f88
+00c47e50	CAmbientTriggerList	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b7f88
+00c62140	CAmbientChannel	~CAmbientChannel	Nop_ret0_00c62140	_global
+00c62180	CAmbientChannel	ReleaseHandle	ReleaseHandle	CHandleOwner_00c62180
+00c62340	CAmbientTrigger	~CAmbientTrigger	Nop_ret0_00c62340	_global
+00c62500	CAmbientTrigger	RemoveHandle	RemoveHandle	CHandleOwner_00c62500
