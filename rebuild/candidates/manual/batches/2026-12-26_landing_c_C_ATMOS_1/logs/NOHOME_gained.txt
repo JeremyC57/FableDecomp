@@ -1,0 +1,13 @@
+00c14ad0	?FindBankChannel@CSoundAtmosBankChannelList@@QAEPAVCSoundAtmosChannel@@PAVCBank@LHA@@@Z	listed: unbooked, unreached
+00c14e40,00c15a10,012119f7,012119ff,01211a07,01211a12,01211a1a,01211a25,01211a30,01211a3e,01211a4c,01211a57	??0?$PKCTRList@VCSoundAtmosChannel@@@@QAE@PAVPKCContainer_00c17b70@@@Z	listed: unbooked, unreached
+00c14e40,00c15a10,012119f7,012119ff,01211a07,01211a12,01211a1a,01211a25,01211a30,01211a3e,01211a4c,01211a57	??0?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@QAE@PAVPKCContainer_00c17b70@@@Z	listed: unbooked, unreached
+00c14e40,00c15a10,012119f7,012119ff,01211a07,01211a12,01211a1a,01211a25,01211a30,01211a3e,01211a4c,01211a57	??0?$PKCTRUnkeyedList@VCSoundAtmos@@@@QAE@PAVPKCContainer_00c17b70@@@Z	listed: unbooked, unreached
+00c14e40,00c15a10,012119f7,012119ff,01211a07,01211a12,01211a1a,01211a25,01211a30,01211a3e,01211a4c,01211a57	??0CAtmosSystem@LHA@@QAE@XZ	listed: unbooked, unreached
+00c14e40,00c15a10,012119f7,012119ff,01211a07,01211a12,01211a1a,01211a25,01211a30,01211a3e,01211a4c,01211a57	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c14e40,00c14f90,00c15a10,00c38470,012119f7,012119ff,01211a07,01211a12,01211a1a,01211a25,01211a30,01211a3e,01211a4c,01211a57,01211a6c,01211a74,01211a7f,01211a8a,01211a95,01211aa3,01211ab1,01211ab9,01214762,0121476a	??1CMixerConfiguration@LHA@@UAE@XZ	listed: unbooked, unreached
+00c14e40,00c14f90,00c15a10,012119f7,012119ff,01211a07,01211a12,01211a1a,01211a25,01211a30,01211a3e,01211a4c,01211a57,01211a6c,01211a74,01211a7f,01211a8a,01211a95,01211aa3,01211ab1,01211ab9	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c38680	??0CChannel@LHA@@QAE@XZ	listed: unbooked, unreached
+00c38680	??0CRampedParam@@QAE@XZ	listed: unbooked, unreached
+00c3db80,01215000	??0CCodaVector@@QAE@XZ	listed: unbooked, unreached
+00c3db80,01215000	??0CODA3DSOURCE@@QAE@XZ	listed: unbooked, unreached
+00c3db80,01215000	??_UCCodaObjectBase@@SAPAXI@Z	listed: unbooked, unreached

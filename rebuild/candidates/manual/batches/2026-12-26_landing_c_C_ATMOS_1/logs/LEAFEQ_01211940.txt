@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L335 in HEAD, $L3401 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Transfer@CPersistContext_00c148c0@@QAEXPAX0@Z -> ?SetMapHandleGain@PKCDeferredBank@@UAEXIM@Z
+LEAFEQ_EH map line used: ?Transfer@CTarget_00c148c0@@QAEXPAX0@Z -> ?SetEntryValue@CResourceRegistry@@QAEXKM@Z
+LEAFEQ_EH map line used: __ehhandler$?Transfer@CPersistContext_00c148c0@@QAEXPAX0@Z -> __ehhandler$?SetMapHandleGain@PKCDeferredBank@@UAEXIM@Z
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 0 in new
+LEAFEQ PASS (--eh: leaf 102 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 3 map lines used)

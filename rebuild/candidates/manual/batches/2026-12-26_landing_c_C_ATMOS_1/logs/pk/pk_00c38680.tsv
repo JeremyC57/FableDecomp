@@ -1,0 +1,9 @@
+# leaf ??_GCSoundAtmosChannel@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c383a0	b,c	pickany	7	7	n	n	??1CChannel@LHA@@UAE@XZ
+EQ	EQ	00c383b0	b,c	pickany	31	31	n	n	??_GCChannel@LHA@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??0CRampedParam@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CChannel@LHA@@QAE@XZ
+EQ	EQ	00c38570	b,c	strong	137	137	n	n	??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1266
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1267
+EQ	EQ	01214792	a2	static	10	-	n	n	__ehhandler$??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z

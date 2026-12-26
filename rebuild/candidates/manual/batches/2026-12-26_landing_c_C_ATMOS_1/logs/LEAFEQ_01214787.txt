@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L964 in HEAD, $L1267 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z -> ??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z
+LEAFEQ_EH map line used: ??_7CConstraintRepeat_00c38470@@6B@ -> ??_7CSoundAtmosChannel@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z -> __ehhandler$??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z
+LEAFEQ_EH other functions in the objects, not compared: 5 in HEAD, 5 in new
+LEAFEQ PASS (--eh: leaf 137 bytes, 2 tied and 0 named sections, 73 bytes, 14 relocations, 3 map lines used)

@@ -1,0 +1,19 @@
+LEAFEQ_SITE 01211a7f section 1 +0x51: ??1CDiceRuleHolderBase@@UAE@XZ -> ??1?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAE@XZ, retail 0x00c15440; elsewhere ??1?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 1 of 1
+LEAFEQ_EH funclet: label $L775 in HEAD, $L3544 in new, at section 1 (.text$x) +0x13
+LEAFEQ_EH map line used: ??1CDiceController@@QAE@XZ -> ??1CInstanceRegistry@@QAE@XZ
+LEAFEQ_EH map line used: ??1CDiceGameState@@QAE@XZ -> ??1CResourceRegistry@@QAE@XZ
+LEAFEQ_EH map line used: ??1CDiceQuad@@UAE@XZ -> ??1CFlagOverride@@UAE@XZ
+LEAFEQ_EH map line used: ??1CDiceRuleHolderA@@UAE@XZ -> ??1CSoundAtmosList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CDiceRuleHolderB@@UAE@XZ -> ??1CSoundAtmosBankChannelList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CDiceRuleHolderBase@@UAE@XZ -> ??1?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CTCBaseShell@@UAE@XZ -> ??1CAtmosSystem@LHA@@UAE@XZ
+LEAFEQ_EH map line used: ??1PKCDeferredBank@@UAE@XZ -> ??1PKCDeferredBank@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CDiceQuadBase@@6B@ -> ??_7CMixerConfiguration@LHA@@6B@
+LEAFEQ_EH map line used: ??_7CDiceRuleHolderA@@6B@ -> ??_7CSoundAtmosList@@6B@
+LEAFEQ_EH map line used: ??_7CDiceRuleHolderB@@6B@ -> ??_7CSoundAtmosBankChannelList@@6B@
+LEAFEQ_EH map line used: ??_7CDiceRuleHolderBase@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ??_7CTCBaseShell@@6B@ -> ??_7CAtmosSystem@LHA@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1PKCDeferredBank@@UAE@XZ -> __ehhandler$??1PKCDeferredBank@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 16 in HEAD, 20 in new
+LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 187 bytes, 37 relocations, 14 map lines used)

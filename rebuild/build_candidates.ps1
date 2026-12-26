@@ -55498,14 +55498,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2aa70'
-        Module = '_global'
+        Module = 'CResourceWorld'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa70.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa70_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c2aa70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2aa90'
-        Module = '_global'
+        Module = 'CGridCursor'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa90.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa90_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c2aa90_TEST PASS'
@@ -55935,9 +55935,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38680'
-        Module = 'CVtable_012b53b0'
+        Module = 'CSoundAtmosChannel'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38680.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38680_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c38680_TEST PASS'
     }
     [pscustomobject]@{
@@ -82119,9 +82120,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15a10'
-        Module = 'CVtable_012b29f8'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15a10.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15a10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c15a10'
     }
     [pscustomobject]@{
@@ -82364,7 +82366,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2bea0'
-        Module = '_global'
+        Module = 'CSoundEmitter'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bea0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bea0_test.cpp'
         PassPattern = 'PASS_00c2bea0'
@@ -106827,28 +106829,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c147f0'
-        Module = '_gapscan'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/gapscan_sub00c147f0_00c147f0.cpp'
         TestSource = '00/c1/gapscan_sub00c147f0_00c147f0_test.cpp'
         PassPattern = 'PASS_00c147f0'
     }
     [pscustomobject]@{
         Address = '00c14800'
-        Module = '_gapscan'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/gapscan_sub00c14800_00c14800.cpp'
         TestSource = '00/c1/gapscan_sub00c14800_00c14800_test.cpp'
         PassPattern = 'PASS_00c14800'
     }
     [pscustomobject]@{
         Address = '00c14810'
-        Module = '_gapscan'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/gapscan_sub00c14810_00c14810.cpp'
         TestSource = '00/c1/gapscan_sub00c14810_00c14810_test.cpp'
         PassPattern = 'PASS_00c14810'
     }
     [pscustomobject]@{
         Address = '00c14c30'
-        Module = '_gapscan'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/gapscan_sub00c14c30_00c14c30.cpp'
         TestSource = '00/c1/gapscan_sub00c14c30_00c14c30_test.cpp'
         PassPattern = 'PASS_00c14c30'
@@ -107507,7 +107509,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38400'
-        Module = '_gapscan'
+        Module = 'CSoundAtmosChannel'
         Source = '00/c3/gapscan_sub00c38400_00c38400.cpp'
         TestSource = '00/c3/gapscan_sub00c38400_00c38400_test.cpp'
         PassPattern = 'PASS_00c38400'
@@ -186945,7 +186947,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38410'
-        Module = '_unattributed'
+        Module = 'CSoundAtmosChannel'
         Source = '00/c3/unattributed_Register00c38410_00c38410.cpp'
         TestSource = '00/c3/unattributed_Register00c38410_00c38410_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187121,7 +187123,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c14c40'
-        Module = 'CCombatActionBase'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/CCombatActionBase_Clone_00c14c40.cpp'
         TestSource = '00/c1/CCombatActionBase_Clone_00c14c40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187617,7 +187619,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38470'
-        Module = '_unattributed'
+        Module = 'CSoundAtmosChannel'
         Source = '00/c3/unattributed_CConstraintRepeat00c38470_00c38470.cpp'
         TestSource = '00/c3/unattributed_CConstraintRepeat00c38470_00c38470_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187681,7 +187683,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c148c0'
-        Module = '_unattributed'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/unattributed_Transfer00c148c0_00c148c0.cpp'
         TestSource = '00/c1/unattributed_Transfer00c148c0_00c148c0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187793,7 +187795,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c088d0'
-        Module = '_unattributed'
+        Module = 'CSoundSystem'
         Source = '00/c0/unattributed_ReleaseDevice00c088d0_00c088d0.cpp'
         TestSource = '00/c0/unattributed_ReleaseDevice00c088d0_00c088d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187833,7 +187835,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38600'
-        Module = 'CGuiControlTree'
+        Module = 'CSoundAtmosChannel'
         Source = '00/c3/CGuiControlTree_SelectNextEntryByName_00c38600.cpp'
         TestSource = '00/c3/CGuiControlTree_SelectNextEntryByName_00c38600_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -280824,7 +280826,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38570'
-        Module = 'CConstraintRepeat_00c38470'
+        Module = 'CSoundAtmosChannel'
         Source = '00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570.cpp'
         TestSource = '00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -305718,7 +305720,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c14ad0'
-        Module = 'CEntryOwner_00c14ad0'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/CEntryOwner00c14ad0_ReleaseTarget_00c14ad0.cpp'
         TestSource = '00/c1/CEntryOwner00c14ad0_ReleaseTarget_00c14ad0_test.cpp'
         PassPattern = '00c14ad0_TEST PASS'

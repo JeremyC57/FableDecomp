@@ -1,31 +1,21 @@
-// CInputManagerDX_00c088d0::ReleaseDevice() -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the device at +0x64 is released through its virtual slot 17 with 1 and cleared when present
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C088D0, oracle length 103 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+64h] ; test ecx,ecx ; mov dword ptr [esp+14h],0 ; je skip ; mov eax,[ecx] ; push 1 ; call [eax+44h] ; mov dword ptr [esi+64h],0 ; skip: lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret
-// The scoped-lock shape of `2026-10-14_linux_i1117`. The manifest label (a destructor name) is
-// propagated garbage for this body; the class is named by address.
+// CSoundSystem::DeleteAtmosSystem() -- under the library's lock, deletes the atmosphere system when there is one
+// Leaf: ?DeleteAtmosSystem@CSoundSystem@@QAEXXZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C088D0, 103 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Its two users call it on the sound system: the destructor 0x00C09380 (call 0x00C093EB) and PKCDeferredBank::DeleteMe 0x00C14C30 on its member +0x04. The object at +0x64 is what LHA::CSystem::GetAtmosSystem returns; slot 17 is its destructor.
+// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?ReleaseDevice@CInputManagerDX_00c088d0@@QAEXXZ.
+#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
+#include "libpk/CSoundAtmos.h"
+#define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+#include "libpk/CSoundSystem.h"
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
-
-struct IInputDevice_00c088d0 {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
-    virtual void Release(long flags);      // slot 17
-};
-
-struct CInputManagerDX_00c088d0 {
-    unsigned char _pad[0x64];
-    IInputDevice_00c088d0* m_pDevice;      // +0x64
-    void ReleaseDevice();
-};
-
-void CInputManagerDX_00c088d0::ReleaseDevice()
+void CSoundSystem::DeleteAtmosSystem()
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    if (m_pDevice) {
-        m_pDevice->Release(1);
-        m_pDevice = 0;
+    if (Atmos) {
+        delete Atmos;
+        Atmos = 0;
     }
 }

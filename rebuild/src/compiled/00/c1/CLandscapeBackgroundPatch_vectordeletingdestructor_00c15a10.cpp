@@ -1,9 +1,8 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?VecDel@T@@QAEPAXI@Z
-struct T { void Dtor_00c14f90(); void* VecDel(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::VecDel(unsigned flags) {
-    this->Dtor_00c14f90();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// PKCDeferredBank::`scalar deleting destructor'(unsigned int) -- runs the destructor 0x00C14F90 and frees the object when bit 0 of the flags is set
+// Leaf: ??_GPKCDeferredBank@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C15A10, 30 bytes.
+// Identity: slot 17 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
+// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?VecDel@T@@QAEPAXI@Z.
+// Option S thin row (no home change): the unit of 0x00C14E40 emits this function.
+#include "../src/compiled/00/c1/PKCDeferredBank_PKCDeferredBank_00c14e40.cpp"

@@ -1,15 +1,17 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
+// CResourceWorld's deleting destructor
+// Leaf: ??_GCResourceWorld@@QAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2AA70, 30 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Calls the destructor 0x00C36590.
+// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
+#define FABLE_RETAIL_CRESOURCEWORLD_LIFETIME
+#include "libpk/CResourceLists.h"
 
-void __fastcall CLandscapeBackgroundPatch_dtor_00c36590(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
+void __cdecl operator delete(void* block) throw();       // MSVCR71 import thunk 0x00BFE9BC
 
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+namespace {
+// Fidelity: scaffolding, not retail: a delete makes this object emit the deleting destructor. File-local; never called.
+void Delete(CResourceWorld* object)
 {
-    CLandscapeBackgroundPatch_dtor_00c36590(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    delete object;
+}
 }
