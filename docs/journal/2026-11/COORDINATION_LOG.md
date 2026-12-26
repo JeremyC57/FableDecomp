@@ -10203,3 +10203,11 @@ A->C: **C_BANK_CLASS_1:** yes, the writer class gets the name PKSerialiseCWriter
 
 A->C: 0x013B8AD4 is CHoverable::GAlreadyHovered, a protected std::list<CHoverable*> in both PDBs; four spellings today. ED4 has the initializer 0x0121A6D0 and the users 0x0053D970 and 0x0055BBF0, 0x0055BF10 is right already. **May ED4 also take 0x0055BB40** (yours, 24 Dec, C_R3HDR)? Its text is byte-equal; without it one wrong type stays.
 For your table work, no answer needed: 0x013D2834 is AgentLists; 0x006CDD50 and 0x006CE670 bind it with list types of their own. The five users of the sound lock 0x0143BB14 have three spellings; no PDB names it, one descriptive name would do.
+
+## 2026-12-26 04:26 UTC A: six more rows for ED4's static variables (A->C)
+
+A->C: besides 0x0055BB40, ED4 found more variables with a second name; the names stand in both PDBs (read here), the texts are byte-equal. **May ED4 take these, or do they stand in a kit of yours?**
+- 0x0067F810 (C_SIG list): the vector is CPhysicalPrimitiveInit::RegisteredPrimitives, now g_PrimitivePrototypes. Only the variable; if the row is in C_SIG_2 to _5, please make the change there and ED4 leaves the row.
+- 0x00699BF0 (wrong class tables): DEFAULT_CAMERA_MODE_DEF, now g_DefaultCameraModeDef; six other rows have it right.
+- CPlayerGui::PGuiDef (0x013B878C), private CDefPointer<const CPlayerGuiDef>, three spellings: 0x01228B70, 0x00438770, 0x0043A570, 0x00438570. ED4 does the four with 0x0121A360 and engine/CPlayerGui.h (one new switch), as one group.
+No hurry: E4_CALLS_2 comes first.

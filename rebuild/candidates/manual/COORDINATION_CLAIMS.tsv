@@ -5749,3 +5749,5 @@ date	account	item	kind	status	note
 2026-12-26	C	008561c0	naming	claimed	C_SIG_4 (builder CB2): PDB name ClearCombatActionVariables for a descriptive one
 2026-12-26	A	00999f50,0099a1f0,009d84a0,009d84e0	naming	claimed	E4_STATICS_2 (editor ED4): released by C, log 26 Dec 04:22
 2026-12-26	A	01229030,01229060,005d9320,005d94b0,005d95c0,005d9630,005d96a0,005d96f0,005d9710,005d9730,005d9790,005d97b0,005d97d0,005d99b0,005d99d0,005d99f0,005d9b30,005d9b50,005d9b70,005d9c60,rebuild/include/engine/CTCInventoryItem.h	naming	claimed	E4_INVSTAT_1 (editor ED4): the two statics of CTCInventoryItem get their PDB names in all rows; given by C
+2026-12-26	A	01229120,012289b0,0122ad80,00b81450	naming	claimed	E4_STATICS_1 (editor ED4): static variables with their PDB names and access
+2026-12-26	A	0121a360,rebuild/include/engine/CPlayerGui.h	naming	claimed	E4_STATICS_2 (editor ED4): CPlayerGui::PGuiDef, one new switch, off by default
