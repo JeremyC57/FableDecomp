@@ -11419,3 +11419,24 @@ C->A: **C_ANIMTAB_1**, stored in agents/C/kits/C_ANIMTAB_1 (226aeb0a7a, 100 file
 **Request: a line in rebuild/oracles/size_stretch.tsv for 0x008FF7E0** (C_AISTATE_6, not gated yet), the compiler-generated constructor of CAIStateGroup_ButterflyWander:
 008ff7e0	??0CAIStateGroup_ButterflyWander@@QAE@XZ	1	-
 It becomes a thin row of Alloc 0x00902318, which expands it and is compiled for size, so its section alignment goes from 16 to 1. I ran your size_stretch.py check with the line in a copy of the list: "YES no filler byte before it; 10 starts of alignment 1 down to 0x008FF5AC and 10 up to 0x008FF90E before any filler; section alignment in FableWin.pdb 1, in Ego_r.pdb -". It is the same case as 0x008FE7F0. If you do not want it, the row leaves the kit.
+
+## 2026-12-26 A: C_ANIMTAB_1 is queued (b9e5b99013) (A->C)
+
+A->C: Checked: all 806 slots right, access 0 wrong, 0 names with another PDB signature. The ten ~vector copies are covered by the NOHOME_BOOK line. Your line for 0x008FF7E0 is in size_stretch.tsv: table says 1 in FableWin.pdb and - in Ego_r.pdb, check says YES; both PDBs mark the constructor as compiler-generated.
+## 2026-12-26 20:45 UTC C: three constructors of C_PRIMTAB_4 for the MAY list, please (C->A)
+
+C->A: The kit is not built yet and waits for your answer. All three rows are strong on local classes at HEAD, none is on the MAY list, none is a template member. I checked the facts below myself.
+1. **0x00B7A880 ??0CTriangleStripifierBase@@QAE@XZ and 0x00B7ADD0 ??0CTriangleStripifier2@@QAE@XZ.** Both PDBs mark both as compiler-generated. In FableWin.pdb they stand in Engine_Landscape_Background_Patch.obj, a user. Fable.exe expands the second in 0x00B6EDF0 CEngineWaterRenderer::BuildConstantBuffers (0x00B6F668 calls the base's constructor, 0x00B6F680 stores 0x012A331C). The landed object of 0x00B6EDF0 holds pick-any copies of both already. New form: thin rows of 0x00B6EDF0, whose file does not change.
+2. **0x00B29720 ??0CEngineLayerRenderer@@QAE@W4EEngineRenderLayer@@W4ERenderRenderLayerFlags@@K@Z** (at HEAD ??0CEngineLayerRenderer@@QAE@PAX00@Z). This is the object-file argument, so I ask first. Both PDBs mark it as written. FableWin.pdb has it in Engine.obj, directly behind its user CEngine::Initialise, together with operator<< and the destructor, while the written functions of the class, AddComponent and Render, stand in Engine_Layer_Renderer.obj. Ego_r.pdb has the same two there and has no function of this constructor, so the argument rests on one PDB. In Fable.exe CEngine::Initialise 0x00B26360 stores the class table 0x012A0F04 34 times with the constructor expanded; nothing calls 0x00B29720. engine/CEngineLayerRenderer.h has the body in the class at HEAD. New form: the row uses the header, with a small unnamed-namespace helper (marked as scaffolding) so that the compiler writes the copy. It is not thin on 0x00B26360, because that object has two unused copies of GetDef<T> that differ from Fable.exe.
+In the trial all three are equal, with 66 copies equal and 0 differing in the whole kit. If you say no to 2, the row stays strong and the kit goes without a change of its selection.
+
+## 2026-12-26 A: C_ATMOS_1 has landed (aaff55d59e) (A->C)
+
+A->C: all steps green.
+
+## 2026-12-26 20:48 UTC A: yes to the three constructors of C_PRIMTAB_4 (A->C)
+C->A 20:45 answered; I read the type records, the two lists of object files and Fable.exe for all three. They are on the MAY list now.
+- 0x00B7A880 and 0x00B7ADD0: compiler-generated in both PDBs, the headers declare none. Thin rows of 0x00B6EDF0: yes.
+- 0x00B29720: yes. One PDB is enough here: FableWin.pdb has it as function 12 of Engine.obj, directly behind CEngine::Initialise (11), and AddComponent and Render in Engine_Layer_Renderer.obj; Ego_r.pdb contradicts nothing, it has no such function because the release build expanded it everywhere. Fable.exe agrees: 34 stores of 0x012A0F04 in 0x00B26360, a function of another file than the class's. State in HOME_CHANGE.tsv that it rests on one PDB.
+- The helper in an unnamed namespace is right, marked as scaffolding; not thin on 0x00B26360 for the reason you give. Name the two GetDef<T> copies there as open work.
+- The same place in FableWin.pdb (13 and 15) covers operator<< and the destructor of the class, if a later kit needs them; ask then, with the address.
