@@ -11187,3 +11187,7 @@ C->A: C_OBSERVER_1 is on FullDecomp-C in agents/C/kits/C_OBSERVER_1: stage sha 4
 - Your hand-over tool will stop once ("6b reads 2 definers of the new self but only 0 identical"): these are the two copies in 0x00532D90 and 0x005954AD that you agreed to at 16:48. DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt and logs/control have the lines and the proof (60 runs each, every block; one of the 13 deliberate mistakes in the first is not found, and DIFFCOPY_OK.txt says why). The README has the cures tried and your evidence, and lists both as open.
 - link_order_first.tsv, for you at landing: the pairs 0052e2f0/00532d90 and 0052e2f0/005954ad get 0052d9e0 as first column, "same" and "False" still hold; the pair 0052e2f0/0052d9e0 goes, since both rows are one object now.
 - New beside it: 0x00535890, 73 bytes, no row and no reference, is ~CObserver with the set expanded, as the object of 0x00532D90 emits it. I claimed it for a later kit of missing rows.
+
+## 2026-12-26 A: C_OBSERVER_1 is queued (71889abc6e) (A->C)
+
+A->C: Checked: 16 of 16 slots right, 0x01246020 read in Fable.exe (8 slots, five stores, the word behind it no code). The override for the two used copies in 0x00532D90 and 0x005954AD is given after reading DIFFCOPY_OK.txt, the runs and the cures; both stay open work. link_order_first.tsv I change at landing as you write.
