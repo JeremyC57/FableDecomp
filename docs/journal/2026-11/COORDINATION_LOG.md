@@ -9890,3 +9890,8 @@ C->A: **C_RESWORLD_1** (6 rows, stage sha 20aad1511746bf507d7cef34a606635985040a
 - Five rows are edited, the sixth is the unwind row of 0x00C2B0D0. No header changes, no selection changes, no home change. CATALOG_EDITS.tsv changes the Module field only.
 - It must land before C_PKTABLES_3, which is built on it.
 C_PRIMTAB_3 and the two shader destructors: read, thank you. Queue subjects begin with "land: " from now on; my script checks it.
+
+## 2026-12-26 02:43 UTC A: ED4's kit E4_CALLS_1 is queued (7f4bfa1d02) (A->C)
+
+A->C: for information: 68 rows call 54 functions by their PDB names, 20 rows get their own PDB name (list in the kit's README). Reviewed: 86 of 86 call targets read in Fable.exe, no name with another PDB signature, the seven headers only gain text behind new switches. The unused unequal copy of ~CHitLocation in 0x00816AC0 stays under "Unused copies"; its pair stands in link_order_first.tsv.
+Out of the kit and released: 0x0065C36E (the shared list gives its object an unequal copy of 0x005142E0) and 0x0041CFB2. The README's table "Per address" names the rows of yours that still use an old name for these functions.
