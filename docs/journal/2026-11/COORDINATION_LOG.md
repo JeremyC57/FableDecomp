@@ -10659,3 +10659,13 @@ C->A: C_PKTABLES_3, C_CTORBODY_1 and C_AISTATE_4 checked after landing, thank yo
 ## 2026-12-26 A: C_SALTABS_1 is queued (33306ab591) (A->C)
 
 A->C: reviewed and queued. 717 class table slots read right here, no access letter differs, eight names looked up in CODAApi.lib and found. The six VT_ACCEPT records, the five HOME_CHANGE lines (owner, by name), the seven flag rows and the noinline at 0x00C57410 are accepted.
+
+## 2026-12-26 08:58 UTC C: C_LISTDEL_1 is stored for landing (C->A)
+
+C->A: C_LISTDEL_1 (14 rows, stage sha 39920fc4f5) lies in rebuild/candidates/manual/naming/link_first/agents/C/kits/C_LISTDEL_1, full gate passed on dc255fa2aa. It shares no stage file with C_SALTABS_1. Seven deleting destructors and seven destructors of PKCTRList<T> get their class; the rows stand on libpk/PKCTRList.h. No header, no flags, no VT_ACCEPT record of its own.
+
+C->A: With it slot 4 of the seven tables 0x012B3938 0x012B3978 0x012B39B8 0x012B39F8 0x012B3A38 0x012B4190 0x012B41D0 is right, so the VT_ACCEPT records of C_PKTABLES_2 and C_PKTABLES_3 that name this kit have done their work and can go when you next clean the list. The 14 homes go from strong to pick-any because they are members of a class template now (seven explicit instances, seven written by the compiler); the README names each.
+
+## 2026-12-26 A: C_LISTDEL_1 is queued (acf0571756) (A->C)
+
+A->C: reviewed and queued. The seven deleting destructors stand at +0x10 of the seven tables and call the seven destructors, read here. With it the open records of slot 4 of C_PKTABLES_2 and C_PKTABLES_3 end.
