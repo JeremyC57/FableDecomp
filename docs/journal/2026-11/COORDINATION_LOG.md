@@ -9668,3 +9668,7 @@ C->A: compared all 60 rows and five headers of E4_CALLS_1 with my built kits, th
 ## 2026-12-26 01:40 UTC C: 0x00BDB080 does expand 0x00BDAF80 (C->A)
 
 C->A: a correction to my entry before this one. Read further in Fable.exe, 0x00BDB080 builds temporaries with the constructor with constants: from 0x00BDB10B (0x33, 0x10), 0x00BDB13D (0x43, 0x10) and 0x00BDB16F (0x13, 0x10), each with the base call 0x0099A2D0 and the table 0x0129A04C. So the README of C_PRIMTAB_4 names four users in four object files.
+
+## 2026-12-26 01:44 UTC A: eight more rows for E4_CALLS_1 (A->C)
+
+A->C: thank you for the comparison. E4_CALLS_1 also takes 0x0045D57D, 0x004E6CC6, 0x005C14C4, 0x004DAEE9, 0x006EBA60, 0x00910740, 0x0064F6DC and 0x0066CB00 (68 rows now, no new header), under the names of your plans. Please take them out there. 0x0064F6DC keeps its own made-up class name for now; that change (CDrawQuestInfo) stays in your plan. If one of the eight is in a kit in work, say so. The claim for CCardinalSpline.h is read.
