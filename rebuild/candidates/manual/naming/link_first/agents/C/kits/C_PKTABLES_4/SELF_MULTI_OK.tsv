@@ -1,0 +1,64 @@
+symbol	address	reason
+??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z	0121162e	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C11D00.
+??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z	00c11d00	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C11D00.
+??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z	01211639	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C11D00.
+??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z	01211647	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C11D00.
+??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z	01211652	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C11D00.
+??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z	0121165d	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C11D00.
+??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z	01211668	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C11D00.
+?StopAllEvents@CSoundEventManager@@UAEXXZ	012116d7	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C123B0.
+?StopAllEvents@CSoundEventManager@@UAEXXZ	00c123b0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C123B0.
+?StopEventsWithUserData@CSoundEventManager@@UAEXI@Z	012116e9	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C12460.
+?StopEventsWithUserData@CSoundEventManager@@UAEXI@Z	00c12460	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C12460.
+?StopEmitterEvents@CSoundEventManager@@UAEXI@Z	012116fb	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C12520.
+?StopEmitterEvents@CSoundEventManager@@UAEXI@Z	00c12520	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C12520.
+?GetWaitingEventCount@CSoundEventManager@@UAEIXZ	0121170d	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C125E0.
+?GetWaitingEventCount@CSoundEventManager@@UAEIXZ	00c125e0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C125E0.
+?GetPlayingEventCount@CSoundEventManager@@UAEIXZ	0121171f	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C12680.
+?GetPlayingEventCount@CSoundEventManager@@UAEIXZ	00c12680	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C12680.
+??1CStreamRequestWorker@@QAE@XZ	012118e0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14560.
+??1CStreamRequestWorker@@QAE@XZ	00c14560	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14560.
+??1CStreamRequestWorker@@QAE@XZ	012118e8	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14560.
+??1CStreamRequestWorker@@QAE@XZ	012118f3	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14560.
+??1CStreamRequestWorker@@QAE@XZ	012118fe	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14560.
+??1CRequestWorker@@QAE@XZ	01211910	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14630.
+??1CRequestWorker@@QAE@XZ	00c14630	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14630.
+??1CRequestWorker@@QAE@XZ	01211918	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14630.
+??1CRequestWorker@@QAE@XZ	01211923	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14630.
+??1CRequestWorker@@QAE@XZ	0121192e	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14630.
+?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	01212100	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C196A0.
+?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z	00c196a0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C196A0.
+?GetEntryDriver@PKCEventTriggers@@QAEPAUCDriver@@PAVCNamedEntry@@II@Z	01212112	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19760.
+?GetEntryDriver@PKCEventTriggers@@QAEPAUCDriver@@PAVCNamedEntry@@II@Z	00c19760	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19760.
+?GetEntrySubEventCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@@Z	01212124	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19850.
+?GetEntrySubEventCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@@Z	00c19850	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19850.
+?GetEntryVariationCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@I@Z	01212136	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C198C0.
+?GetEntryVariationCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@I@Z	00c198c0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C198C0.
+?GetRange@PKCEventTriggers@@UAEMABVCET@LHA@@@Z	01212148	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C199A0.
+?GetRange@PKCEventTriggers@@UAEMABVCET@LHA@@@Z	00c199a0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C199A0.
+?GetDriver@PKCEventTriggers@@UAEPAVCDriver@LHA@@ABVCET@3@II@Z	0121215a	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19AD0.
+?GetDriver@PKCEventTriggers@@UAEPAVCDriver@LHA@@ABVCET@3@II@Z	00c19ad0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19AD0.
+?GetSubEventCount@PKCEventTriggers@@UAEHABVCET@LHA@@@Z	0121216c	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19B70.
+?GetSubEventCount@PKCEventTriggers@@UAEHABVCET@LHA@@@Z	00c19b70	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19B70.
+?GetVariationCount@PKCEventTriggers@@UAEHABVCET@LHA@@I@Z	0121217e	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19C10.
+?GetVariationCount@PKCEventTriggers@@UAEHABVCET@LHA@@I@Z	00c19c10	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19C10.
+?GetTextEventTriggerCount@PKCEventTriggers@@UAEHPAVCBank@LHA@@@Z	01212190	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19CB0.
+?GetTextEventTriggerCount@PKCEventTriggers@@UAEHPAVCBank@LHA@@@Z	00c19cb0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19CB0.
+?GetNumEventTriggerCount@PKCEventTriggers@@UAEHPAVCBank@LHA@@@Z	012121a2	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19D20.
+?GetNumEventTriggerCount@PKCEventTriggers@@UAEHPAVCBank@LHA@@@Z	00c19d20	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C19D20.
+?Push@CRequestWorker@@QAEXPAUPKCRequest@@@Z	01213300	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C26CD0.
+?Push@CRequestWorker@@QAEXPAUPKCRequest@@@Z	00c26cd0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C26CD0.
+?Push@CStreamRequestWorker@@QAEXPAUPKCStreamRequest@@@Z	012133a0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C27130.
+?Push@CStreamRequestWorker@@QAEXPAUPKCStreamRequest@@@Z	00c27130	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C27130.
+??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	00c094a0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C094A0; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bae	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C094A0; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bb6	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C094A0; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bbe	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C094A0; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bc9	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C094A0; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bd4	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C094A0; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bdc	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C094A0; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210be7	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C094A0; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bf2	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C094A0; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bfd	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C094A0; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210c08	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C094A0; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210c13	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C094A0; its name does not change, the row had no line in self_symbols.tsv at HEAD.

@@ -1,0 +1,91 @@
+step4 regrade 185 / 185
+CALLTARGETS C_PKTABLES_4: 494 references, 0 BAD, 0 BAD VALUE, 12 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 74 funclet rows left out
+ROWDATA C_PKTABLES_4: 157 rows read, 4 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_PKTABLES_4 157 objects
+00c094a0 HEAD debt, unchanged 00c0a220 ??_GCSteeringTree@@UAEPAXI@Z
+01210bae HEAD debt, unchanged 00c0a220 ??_GCSteeringTree@@UAEPAXI@Z
+01210bb6 HEAD debt, unchanged 00c0a220 ??_GCSteeringTree@@UAEPAXI@Z
+01210bbe HEAD debt, unchanged 00c0a220 ??_GCSteeringTree@@UAEPAXI@Z
+01210bc9 HEAD debt, unchanged 00c0a220 ??_GCSteeringTree@@UAEPAXI@Z
+01210bd4 HEAD debt, unchanged 00c0a220 ??_GCSteeringTree@@UAEPAXI@Z
+01210bdc HEAD debt, unchanged 00c0a220 ??_GCSteeringTree@@UAEPAXI@Z
+01210be7 HEAD debt, unchanged 00c0a220 ??_GCSteeringTree@@UAEPAXI@Z
+01210bf2 HEAD debt, unchanged 00c0a220 ??_GCSteeringTree@@UAEPAXI@Z
+01210bfd HEAD debt, unchanged 00c0a220 ??_GCSteeringTree@@UAEPAXI@Z
+01210c08 HEAD debt, unchanged 00c0a220 ??_GCSteeringTree@@UAEPAXI@Z
+01210c13 HEAD debt, unchanged 00c0a220 ??_GCSteeringTree@@UAEPAXI@Z
+step5 C_PKTABLES_4 116 rows done
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 44 new selves (orphan cache census)
+strong-definition pre-check: 116 row objects, 43 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 75 new selves (0 homes define no copy, 0 anonymous-namespace), 8467 candidate objects read (2 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00c14720 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCStreamLoadQueue@@QAEPAXI@Z
+SELECTION_CHANGE 00c14740 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCStreamCompletionQueue@@QAEPAXI@Z
+SELECTION_CHANGE summary: 116 rows measured, 114 unchanged, 2 changed, 0 not measured
+ 
+00c094a0 same verdict as HEAD
+00c19e40 as recorded in VT_ACCEPT.tsv
+01210bae same verdict as HEAD
+01210bb6 same verdict as HEAD
+01210bbe same verdict as HEAD
+01210bc9 same verdict as HEAD
+01210bd4 same verdict as HEAD
+01210bdc same verdict as HEAD
+01210be7 same verdict as HEAD
+01210bf2 same verdict as HEAD
+01210bfd same verdict as HEAD
+01210c08 same verdict as HEAD
+01210c13 same verdict as HEAD
+step6 C_PKTABLES_4: 60 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 1
+00c094a0 NOHOME 31 bytes USED by ??_7CSteeringContainerBase@@6B@ ??_GCSteeringContainerBase@@UAEPAXI@Z
+00c094a0	00c0a220	30	bytes	USED by ??_7CSteeringTree@@6B@	DIFF at 0 CALL ??3@YAXPAX@Z not cd8d6e35	??_GCSteeringTree@@UAEPAXI@Z
+00c094a0 NOHOME 31 bytes USED by ??_7CSoundSystemBase@@6B@ ??_GCSoundSystemBase@@UAEPAXI@Z
+00c094a0	00c09270	30	bytes	USED by ??_7CSoundSystem@@6B@	DIFF at 0 CALL ??1CSoundSystem@@UAE@XZ not 64c1b383 CALL ??3@YAXPAX@Z not 00c09285	??_GCSoundSystem@@UAEPAXI@Z
+01210bae NOHOME 31 bytes USED by ??_7CSteeringContainerBase@@6B@ ??_GCSteeringContainerBase@@UAEPAXI@Z
+01210bae	00c0a220	30	bytes	USED by ??_7CSteeringTree@@6B@	DIFF at 0 CALL ??3@YAXPAX@Z not cd8d6e35	??_GCSteeringTree@@UAEPAXI@Z
+01210bae NOHOME 31 bytes USED by ??_7CSoundSystemBase@@6B@ ??_GCSoundSystemBase@@UAEPAXI@Z
+01210bae	00c09270	30	bytes	USED by ??_7CSoundSystem@@6B@	DIFF at 0 CALL ??1CSoundSystem@@UAE@XZ not 64c1b383 CALL ??3@YAXPAX@Z not 00c09285	??_GCSoundSystem@@UAEPAXI@Z
+01210bb6 NOHOME 31 bytes USED by ??_7CSteeringContainerBase@@6B@ ??_GCSteeringContainerBase@@UAEPAXI@Z
+01210bb6	00c0a220	30	bytes	USED by ??_7CSteeringTree@@6B@	DIFF at 0 CALL ??3@YAXPAX@Z not cd8d6e35	??_GCSteeringTree@@UAEPAXI@Z
+01210bb6 NOHOME 31 bytes USED by ??_7CSoundSystemBase@@6B@ ??_GCSoundSystemBase@@UAEPAXI@Z
+01210bb6	00c09270	30	bytes	USED by ??_7CSoundSystem@@6B@	DIFF at 0 CALL ??1CSoundSystem@@UAE@XZ not 64c1b383 CALL ??3@YAXPAX@Z not 00c09285	??_GCSoundSystem@@UAEPAXI@Z
+01210bbe NOHOME 31 bytes USED by ??_7CSteeringContainerBase@@6B@ ??_GCSteeringContainerBase@@UAEPAXI@Z
+01210bbe	00c0a220	30	bytes	USED by ??_7CSteeringTree@@6B@	DIFF at 0 CALL ??3@YAXPAX@Z not cd8d6e35	??_GCSteeringTree@@UAEPAXI@Z
+01210bbe NOHOME 31 bytes USED by ??_7CSoundSystemBase@@6B@ ??_GCSoundSystemBase@@UAEPAXI@Z
+01210bbe	00c09270	30	bytes	USED by ??_7CSoundSystem@@6B@	DIFF at 0 CALL ??1CSoundSystem@@UAE@XZ not 64c1b383 CALL ??3@YAXPAX@Z not 00c09285	??_GCSoundSystem@@UAEPAXI@Z
+01210bc9 NOHOME 31 bytes USED by ??_7CSteeringContainerBase@@6B@ ??_GCSteeringContainerBase@@UAEPAXI@Z
+01210bc9	00c0a220	30	bytes	USED by ??_7CSteeringTree@@6B@	DIFF at 0 CALL ??3@YAXPAX@Z not cd8d6e35	??_GCSteeringTree@@UAEPAXI@Z
+01210bc9 NOHOME 31 bytes USED by ??_7CSoundSystemBase@@6B@ ??_GCSoundSystemBase@@UAEPAXI@Z
+01210bc9	00c09270	30	bytes	USED by ??_7CSoundSystem@@6B@	DIFF at 0 CALL ??1CSoundSystem@@UAE@XZ not 64c1b383 CALL ??3@YAXPAX@Z not 00c09285	??_GCSoundSystem@@UAEPAXI@Z
+01210bd4 NOHOME 31 bytes USED by ??_7CSteeringContainerBase@@6B@ ??_GCSteeringContainerBase@@UAEPAXI@Z
+01210bd4	00c0a220	30	bytes	USED by ??_7CSteeringTree@@6B@	DIFF at 0 CALL ??3@YAXPAX@Z not cd8d6e35	??_GCSteeringTree@@UAEPAXI@Z
+01210bd4 NOHOME 31 bytes USED by ??_7CSoundSystemBase@@6B@ ??_GCSoundSystemBase@@UAEPAXI@Z
+01210bd4	00c09270	30	bytes	USED by ??_7CSoundSystem@@6B@	DIFF at 0 CALL ??1CSoundSystem@@UAE@XZ not 64c1b383 CALL ??3@YAXPAX@Z not 00c09285	??_GCSoundSystem@@UAEPAXI@Z
+01210bdc NOHOME 31 bytes USED by ??_7CSteeringContainerBase@@6B@ ??_GCSteeringContainerBase@@UAEPAXI@Z
+01210bdc	00c0a220	30	bytes	USED by ??_7CSteeringTree@@6B@	DIFF at 0 CALL ??3@YAXPAX@Z not cd8d6e35	??_GCSteeringTree@@UAEPAXI@Z
+01210bdc NOHOME 31 bytes USED by ??_7CSoundSystemBase@@6B@ ??_GCSoundSystemBase@@UAEPAXI@Z
+01210bdc	00c09270	30	bytes	USED by ??_7CSoundSystem@@6B@	DIFF at 0 CALL ??1CSoundSystem@@UAE@XZ not 64c1b383 CALL ??3@YAXPAX@Z not 00c09285	??_GCSoundSystem@@UAEPAXI@Z
+01210be7 NOHOME 31 bytes USED by ??_7CSteeringContainerBase@@6B@ ??_GCSteeringContainerBase@@UAEPAXI@Z
+01210be7	00c0a220	30	bytes	USED by ??_7CSteeringTree@@6B@	DIFF at 0 CALL ??3@YAXPAX@Z not cd8d6e35	??_GCSteeringTree@@UAEPAXI@Z
+01210be7 NOHOME 31 bytes USED by ??_7CSoundSystemBase@@6B@ ??_GCSoundSystemBase@@UAEPAXI@Z
+01210be7	00c09270	30	bytes	USED by ??_7CSoundSystem@@6B@	DIFF at 0 CALL ??1CSoundSystem@@UAE@XZ not 64c1b383 CALL ??3@YAXPAX@Z not 00c09285	??_GCSoundSystem@@UAEPAXI@Z
+01210bf2 NOHOME 31 bytes USED by ??_7CSteeringContainerBase@@6B@ ??_GCSteeringContainerBase@@UAEPAXI@Z
+01210bf2	00c0a220	30	bytes	USED by ??_7CSteeringTree@@6B@	DIFF at 0 CALL ??3@YAXPAX@Z not cd8d6e35	??_GCSteeringTree@@UAEPAXI@Z
+01210bf2 NOHOME 31 bytes USED by ??_7CSoundSystemBase@@6B@ ??_GCSoundSystemBase@@UAEPAXI@Z
+01210bf2	00c09270	30	bytes	USED by ??_7CSoundSystem@@6B@	DIFF at 0 CALL ??1CSoundSystem@@UAE@XZ not 64c1b383 CALL ??3@YAXPAX@Z not 00c09285	??_GCSoundSystem@@UAEPAXI@Z
+01210bfd NOHOME 31 bytes USED by ??_7CSteeringContainerBase@@6B@ ??_GCSteeringContainerBase@@UAEPAXI@Z
+01210bfd	00c0a220	30	bytes	USED by ??_7CSteeringTree@@6B@	DIFF at 0 CALL ??3@YAXPAX@Z not cd8d6e35	??_GCSteeringTree@@UAEPAXI@Z
+01210bfd NOHOME 31 bytes USED by ??_7CSoundSystemBase@@6B@ ??_GCSoundSystemBase@@UAEPAXI@Z
+01210bfd	00c09270	30	bytes	USED by ??_7CSoundSystem@@6B@	DIFF at 0 CALL ??1CSoundSystem@@UAE@XZ not 64c1b383 CALL ??3@YAXPAX@Z not 00c09285	??_GCSoundSystem@@UAEPAXI@Z
+01210c08 NOHOME 31 bytes USED by ??_7CSteeringContainerBase@@6B@ ??_GCSteeringContainerBase@@UAEPAXI@Z
+01210c08	00c0a220	30	bytes	USED by ??_7CSteeringTree@@6B@	DIFF at 0 CALL ??3@YAXPAX@Z not cd8d6e35	??_GCSteeringTree@@UAEPAXI@Z
+01210c08 NOHOME 31 bytes USED by ??_7CSoundSystemBase@@6B@ ??_GCSoundSystemBase@@UAEPAXI@Z
+01210c08	00c09270	30	bytes	USED by ??_7CSoundSystem@@6B@	DIFF at 0 CALL ??1CSoundSystem@@UAE@XZ not 64c1b383 CALL ??3@YAXPAX@Z not 00c09285	??_GCSoundSystem@@UAEPAXI@Z
+01210c13 NOHOME 31 bytes USED by ??_7CSteeringContainerBase@@6B@ ??_GCSteeringContainerBase@@UAEPAXI@Z
+01210c13	00c0a220	30	bytes	USED by ??_7CSteeringTree@@6B@	DIFF at 0 CALL ??3@YAXPAX@Z not cd8d6e35	??_GCSteeringTree@@UAEPAXI@Z
+01210c13 NOHOME 31 bytes USED by ??_7CSoundSystemBase@@6B@ ??_GCSoundSystemBase@@UAEPAXI@Z
+01210c13	00c09270	30	bytes	USED by ??_7CSoundSystem@@6B@	DIFF at 0 CALL ??1CSoundSystem@@UAE@XZ not 64c1b383 CALL ??3@YAXPAX@Z not 00c09285	??_GCSoundSystem@@UAEPAXI@Z
