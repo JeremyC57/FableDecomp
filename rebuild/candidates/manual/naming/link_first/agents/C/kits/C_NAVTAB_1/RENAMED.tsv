@@ -1,0 +1,8 @@
+old_symbol	target
+?CAProgressDisplay_InitialiseTextures@@YGXHH@Z	00497850
+?CAProgressDisplay_SetToDisplayText@@YGXH@Z	00497860
+?IsActive@CProgressDisplay@@QBE_NXZ	0049b460
+?CObstacleNavigatorExternalInterface_GetTerrainHeightAt@@YGMPAX@Z	004df3d4
+?CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed@@YGMPAX@Z	004df46e
+?CObstacleNavigatorExternalInterface_GetPNavigatorObstacles@@YIHXZ	004df47f
+??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@AAUCRegionList@@_N@Z	00a772d0
