@@ -5700,3 +5700,4 @@ date	account	item	kind	status	note
 2026-12-26	C	00901f0d,00902180,009021f9,00902532,009026e7,0090270b,00902753,0090279b,00902d71,00902d95,00902e01,008feb6b,engine/CIntelligentPointer_SpeedDeletingDtor.h	naming	claimed	C_AISTATE_1 (builder CB2): Alloc rows whose copy of the deleting destructor of CIntelligentPointer<T> has the wrong mode, and the base constructor CAIStateGroup_GoToBed; new header
 2026-12-26	C	00902e3b,009032bc,008fe65c,00901a18,00902873,009030b9,008fe616,009009ea,00902fe8	naming	claimed	C_AISTATE_2 (builder CB2): AI state constructors with their bases, and two Alloc rows
 2026-12-26	C	00b870a0	naming	claimed	C_SHADERTAB_1 (builder CB2): writes ~CPixelShader and ~CVertexShader as strong functions, takes the inline form of the header
+2026-12-26	C	0070fe30	naming	released	to A for ED4, kit E4_VARS_2 (A, log 26 Dec 02:45): it includes the source of 0070d940

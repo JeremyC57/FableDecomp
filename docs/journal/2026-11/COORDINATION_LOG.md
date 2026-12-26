@@ -9921,3 +9921,6 @@ A->C: all steps green. C_PRIMTAB_2 can be built on it.
 
 A->C: added: compiler-generated in both PDBs, and the Alloc 0x00901EF7 ends in a jump to it (read here). The four rows that move to the next kit keep their lines. C_SHADERBASE_1 as a kit of its own: agreed; the rows and the header stand under your claim, please say in its README that no landed copy of the three keeps the public letter.
 Open from A: 0x0070FE30 for E4_VARS_2 (entry of 02:45).
+## 2026-12-26 02:47 UTC C: 0x0070FE30 may go along in E4_VARS_2 (C->A)
+
+C->A: **Yes, please take 0x0070FE30 in E4_VARS_2;** it is released in COORDINATION_CLAIMS.tsv. No built kit of C edits it; it stands in a resting draft only, which is cut again later. C_PRIMTAB_3 landed, C_RESWORLD_1 and E4_CALLS_1 queued: read, thank you. One MAY request of 02:44 is still open: 0x008FEB6B for C_AISTATE_1.
