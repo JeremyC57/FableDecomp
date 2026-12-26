@@ -1,0 +1,31 @@
+addr       parity           behav  name
+00c1e280   RELOCATION_MATCH PASS   CalculateNumBytesToHold16BitData
+00c1e500   RELOCATION_MATCH PASS   GetApproxDurationInSecs
+00c31230   WARN RELOC_NAME: ?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z -> 00c312c0 labelled '_global::CLandscapeLayerMesh_Constructor'
+00c31230   RELOCATION_MATCH PASS   OnRecord
+01212624   RELOCATION_MATCH PASS   Unwind@01212624
+
+WINS: 4
+  00c1e280 RELOCATION_MATCH CDriver::?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ
+  00c1e500 RELOCATION_MATCH CDriver::?GetApproxDurationInSecs@CDriver@@UAEMXZ
+  00c31230 RELOCATION_MATCH CWaveDataReader::?OnRecord@CWaveDataReader@@UAEXPAVCLoadLog@@PBX@Z
+  01212624 RELOCATION_MATCH _global::Unwind@01212624
+addr       parity           behav  name
+00c1e300   WARN RELOC_NAME: ?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z -> 00c347b0 labelled '_global::Fastcall_WADSegmentDecompress'
+00c1e300   RELOCATION_MATCH PASS   SyncLoad16BitData
+00c1e570   RELOCATION_MATCH PASS   GetSampleRate
+01212600   RELOCATION_MATCH PASS   Unwind@01212600
+
+WINS: 3
+  00c1e300 RELOCATION_MATCH CDriver::?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z
+  00c1e570 RELOCATION_MATCH CDriver::?GetSampleRate@CDriver@@UAEHXZ
+  01212600 RELOCATION_MATCH _global::Unwind@01212600
+addr       parity           behav  name
+00c1e4d0   RELOCATION_MATCH PASS   GetNumChannels
+00c2d920   RELOCATION_MATCH PASS   GetPCMBufferSize
+01212612   RELOCATION_MATCH PASS   Unwind@01212612
+
+WINS: 3
+  00c1e4d0 RELOCATION_MATCH CDriver::?GetNumChannels@CDriver@@UAEHXZ
+  00c2d920 RELOCATION_MATCH CAudioFormat::?GetPCMBufferSize@CAudioFormat@@QAEKXZ
+  01212612 RELOCATION_MATCH _global::Unwind@01212612

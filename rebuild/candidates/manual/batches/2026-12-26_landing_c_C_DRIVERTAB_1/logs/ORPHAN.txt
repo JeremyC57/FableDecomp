@@ -1,0 +1,18 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13842 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 7 landed candidate objects
+orphan check: preprocessor cache 10 hits, 0 preprocessed, 10 hits repeated in full, 0 differ
+orphan check: symbol cache 7 hits (3 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?BytesToSamples@CSoundFormat@@QAEKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Count@CSub_00c1e280@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DecodeSoundData_00c34630@@YIJPAUCSoundFormat@@PAX1K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAlignedDuration@CSequenceClient00c1e9f0@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAtmosOwnerId@CAtmosOwner_00c1e570@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPCMBufferSize@CSoundFormat@@QAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetShortValue@CAudioOwner_00c1e4d0@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetValue@CReactionFrequency_00c1e500@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnRecord@CWaveDataReader@@UAEXPAXPBUSWaveDataRecord@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?QueryDistance@CPathFinding_00c1e280@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Read@CVtable_012b33f0@@UAEJPAXPAJ1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SamplesToBytes@CSoundFormat@@QAEKK@Z: 0 landed objects define or reference it, 0 not cleared

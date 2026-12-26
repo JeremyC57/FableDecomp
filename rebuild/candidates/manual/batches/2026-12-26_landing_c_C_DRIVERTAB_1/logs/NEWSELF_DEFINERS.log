@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 916 landed candidate objects
+orphan check: preprocessor cache 916 hits, 372 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 915 hits (372 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ: 2 landed objects define or reference it, 2 not cleared
+  ?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z: 4 landed objects define or reference it, 4 not cleared
+  ?GetApproxDurationInSecs@CDriver@@UAEMXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetNumChannels@CDriver@@UAEHXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetPCMBufferSize@CAudioFormat@@QAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSampleRate@CDriver@@UAEHXZ: 2 landed objects define or reference it, 2 not cleared
+  ?OnRecord@CWaveDataReader@@UAEXPAVCLoadLog@@PBX@Z: 3 landed objects define or reference it, 3 not cleared
+  ?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z: 2 landed objects define or reference it, 2 not cleared

@@ -1,25 +1,19 @@
-// CAtmosOwner_00c1e570::GetAtmosOwnerId() -- under the profile lock at 0x0143BB14, read the word at +0x18 of the object at +4 and return it after the lock is released
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1E570, length 42 bytes.
-// Callees: PKCProtectionInstance::PKCProtectionInstance(void*) @ 0x00C0FFC0 / ~PKCProtectionInstance @ 0x00C0FFE0 (the 8-byte scoped lock). Shape: the value survives the lock's
-// destructor in esi and is moved to eax after it (`return m_pOwner->m_id;` with the lock in scope). The chunk label
-// "CEditControlCentre::SetAtmosEditingMode" is propagated; the class is named by address.
+// CDriver::GetSampleRate() -- under the library lock: the sample rate of the sample's format
+// Leaf: ?GetSampleRate@CDriver@@UAEHXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1E570, 42 bytes.
+// Identity: slot 3 of the class table 0x012B33F0. The class implements LHA::CDriver: its table has the five slots of the interface (class records of FableWin.pdb and Ego_r.pdb),
+//   in the same order, and the custom driver interface hands the object out as LHA::CDriver*. The name of the function is the interface's; the class name is descriptive.
+// Naming (kit C_DRIVERTAB_1, 2026-12-26): the self was ?GetAtmosOwnerId@CAtmosOwner_00c1e570@@QAEJXZ.
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+#define FABLE_RETAIL_SAMPLE_PLAYBACK_PASS33
 #include "libpk/PKCProtectionInstance.h"
-extern unsigned char g_AtmosProfileSection_0143bb14[1];   // 0x0143BB14
+#include "libpk/CCustomDriver.h"
+extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
-struct SAtmosOwnerRecord_00c1e570 {
-    unsigned char _pad[0x18];
-    long m_id;                                     // +0x18
-};
-
-struct CAtmosOwner_00c1e570 {
-    unsigned char              _pad[4];
-    SAtmosOwnerRecord_00c1e570* m_pOwner;          // +0x04
-    long GetAtmosOwnerId();
-};
-
-long CAtmosOwner_00c1e570::GetAtmosOwnerId()
+int CDriver::GetSampleRate()
 {
-    PKCProtectionInstance lock((PKCCriticalSection*)g_AtmosProfileSection_0143bb14);
-    return m_pOwner->m_id;
+    PKCProtectionInstance lock(&g_lock_0143bb14);
+    return m_pSample->m_format.m_sampleRate;
 }

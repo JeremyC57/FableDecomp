@@ -1,28 +1,19 @@
-// CAudioOwner_00c1e4d0::GetShortValue() -- take the audio library's global profile lock and return the unsigned 16-bit word at +0x14 of the object at +4, widened, once the lock is released
-// Leaf: GetShortValue
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1E4D0, length 43 bytes (vtable slot @ 0x012B33F8 of a no-RTTI audio-library interface).
-// Callees: PKCProtectionInstance::PKCProtectionInstance(void*) @ 0x00C0FFC0 / ~PKCProtectionInstance @ 0x00C0FFE0 (the 8-byte scoped lock: section + entry tick).
-// Shape: the `movzx esi,word ptr [eax+14h]` keeps the widened value in the callee-saved esi across the lock's
-// destructor (`mov eax,esi` after it): an `unsigned short` member returned as a long. The vtable neighbour
-// 0x00C1E570 (landed) returns the long at +0x18 of the same record. The manifest label is propagated; the
-// class is named by address.
+// CDriver::GetNumChannels() -- under the library lock: the channel count of the sample's format
+// Leaf: ?GetNumChannels@CDriver@@UAEHXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1E4D0, 43 bytes.
+// Identity: slot 2 of the class table 0x012B33F0. The class implements LHA::CDriver: its table has the five slots of the interface (class records of FableWin.pdb and Ego_r.pdb),
+//   in the same order, and the custom driver interface hands the object out as LHA::CDriver*. The name of the function is the interface's; the class name is descriptive.
+// Naming (kit C_DRIVERTAB_1, 2026-12-26): the self was ?GetShortValue@CAudioOwner_00c1e4d0@@QAEJXZ.
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+#define FABLE_RETAIL_SAMPLE_PLAYBACK_PASS33
 #include "libpk/PKCProtectionInstance.h"
-extern unsigned char g_AudioProfileSection_0143bb14[1];   // 0x0143BB14
+#include "libpk/CCustomDriver.h"
+extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
-struct SAudioOwnerRecord_00c1e4d0 {
-    unsigned char  _pad[0x14];
-    unsigned short m_shortValue;                   // +0x14
-};
-
-struct CAudioOwner_00c1e4d0 {
-    unsigned char               _pad[4];
-    SAudioOwnerRecord_00c1e4d0* m_pOwner;          // +0x04
-    long GetShortValue();
-};
-
-long CAudioOwner_00c1e4d0::GetShortValue()
+int CDriver::GetNumChannels()
 {
-    PKCProtectionInstance lock((PKCCriticalSection*)g_AudioProfileSection_0143bb14);
-    return m_pOwner->m_shortValue;
+    PKCProtectionInstance lock(&g_lock_0143bb14);
+    return m_pSample->m_format.m_channels;
 }

@@ -1,0 +1,13 @@
+?BytesToSamples@CSoundFormat@@QAEKK@Z	00c2d800
+?Count@CSub_00c1e280@@QAEJXZ	00c2d920
+?DecodeSoundData_00c34630@@YIJPAUCSoundFormat@@PAX1K@Z	00c34630
+?GetAlignedDuration@CSequenceClient00c1e9f0@@QAEJXZ	00c1e9f0
+?GetAtmosOwnerId@CAtmosOwner_00c1e570@@QAEJXZ	00c1e570
+?GetPCMBufferSize@CSoundFormat@@QAEKXZ	00c2d920
+?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ	00c1e9c0
+?GetShortValue@CAudioOwner_00c1e4d0@@QAEJXZ	00c1e4d0
+?GetValue@CReactionFrequency_00c1e500@@QAEMXZ	00c1e500,01212624
+?OnRecord@CWaveDataReader@@UAEXPAXPBUSWaveDataRecord@@@Z	00c31230
+?QueryDistance@CPathFinding_00c1e280@@QAEJXZ	00c1e280,01212600
+?Read@CVtable_012b33f0@@UAEJPAXPAJ1@Z	01212612
+?SamplesToBytes@CSoundFormat@@QAEKK@Z	00c2d820

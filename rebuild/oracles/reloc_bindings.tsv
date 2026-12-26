@@ -3437,7 +3437,6 @@ __imp__CreateThread@24	0143fe68	00c1ac40
 ??_7CUIComponent_00c1e110@@6B@	012b33c0	00c1e110
 ??1CUIComponentBase_00c1e180@@QAE@XZ	00c1eb10	00c1e180
 ??_7CUIComponent_00c1e180@@6B@	012b33c0	00c1e180
-?Count@CSub_00c1e280@@QAEJXZ	00c2d920	00c1e280
 ??_7CVtable_012b3420@@6B@	012b3420	00c1f550
 ??1CMember_00c34b80@@QAE@XZ	00c34b80	00c1f5a0
 ??1CMember_00c34e60@@QAE@XZ	00c34e60	00c1f5f0
@@ -3552,8 +3551,6 @@ __imp__rand	01440124	00c2d100
 ?FindQuietestInstance@CInstanceManager@@QAEPAUCInstance@@XZ	00c2d520	00c2d5e0
 ?IsIdle@CInstance@@QAE_NXZ	00c38840	00c2d5e0
 ?StartInstance@CInstanceManager@@QAEXJPBUSThemeRequest@@@Z	00c2d260	00c2d5e0
-?BytesToSamples@CSoundFormat@@QAEKK@Z	00c2d800	00c2d920
-?SamplesToBytes@CSoundFormat@@QAEKK@Z	00c2d820	00c2d920
 ?AddSample@CBankProcessor@@QAEXPBUSSampleHeader@@@Z	00c2e190	00c2e270
 ??0?$CRecordList@USSampleHeader@@@@QAE@XZ	00c304f0	00c2eed0
 ??0?$CRecordList@USDriverRecord@@@@QAE@XZ	00c305e0	00c2eed0
@@ -14101,8 +14098,6 @@ _swd_search2	00c073c0	00c07420
 ??_7CMediaSample@@6B@	012bf6e0	00cac640
 ?ReallyFree@CMemAllocator@@IAEXXZ	00caa3c0	00cac640
 _lzo1x_decompress_asm_fast	00c069d0	00be8920
-?DecodeSoundData_00c34630@@YIJPAUCSoundFormat@@PAX1K@Z	00c34630	00c1e300
-?GetPCMBufferSize@CSoundFormat@@QAEKXZ	00c2d920	00c1e300
 ?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	00c347b0	00c1e300
 ?clear@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEXXZ	00cd3699	00cff9a0
 ?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z	00c22100	00c26090
@@ -16489,8 +16484,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ?FadeOutAll@CInstanceManager@@QAEXM@Z	00c2d210	00c15cd0
 ??1PKCCriticalSection@@QAE@XZ	00c1c820	00c1adb0
 ??1CReplyMailbox@@QAE@XZ	00c1dce0	00c1df70
-?GetAlignedDuration@CSequenceClient00c1e9f0@@QAEJXZ	00c1e9f0	00c1e280
-?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ	00c1e9c0	00c1e280
 ??1CSoundEvent@@QAE@XZ	00c207f0	00c23ba0
 ??0PKCCriticalSection@@QAE@XZ	00c1c810	00c26c10
 ?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	00c27ef0	00c28400
@@ -48035,3 +48028,11 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z	00a9f0d0	00a9f0d0
 ??_GCEnginePrimitiveSimulationInfo@@UAEPAXI@Z	00b84070	00b84070
 ??1?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@XZ	00b83df0	00b84070
+?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ	00c1e280	00c1e280
+?GetPCMBufferSize@CAudioFormat@@QAEKXZ	00c2d920	00c1e280
+?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z	00c1e300	00c1e300
+?DecodeAdpcmToPcm@@YIJPAUCAudioFormat@@PBXPAXK@Z	00c34630	00c1e300
+?GetNumChannels@CDriver@@UAEHXZ	00c1e4d0	00c1e4d0
+?GetApproxDurationInSecs@CDriver@@UAEMXZ	00c1e500	00c1e500
+?GetSampleRate@CDriver@@UAEHXZ	00c1e570	00c1e570
+?OnRecord@CWaveDataReader@@UAEXPAVCLoadLog@@PBX@Z	00c31230	00c31230

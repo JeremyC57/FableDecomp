@@ -22452,10 +22452,10 @@ address	symbol	status	leaf_given
 00c1e200	?GetIntMember_00c1e200@T@@QAEHXZ	MATCH	?GetIntMember_00c1e200@T@@QAEHXZ
 00c1e210	?ReturnConstant_00c1e210@T@@QAEHH@Z	MATCH	?ReturnConstant_00c1e210@T@@QAEHH@Z
 00c1e220	?GetIntMember_00c1e220@T@@QAEHXZ	MATCH	?GetIntMember_00c1e220@T@@QAEHXZ
-00c1e280	?QueryDistance@CPathFinding_00c1e280@@QAEJXZ	RELOCATION_MATCH	PathFinding_QueryDistance
-00c1e4d0	?GetShortValue@CAudioOwner_00c1e4d0@@QAEJXZ	RELOCATION_MATCH	GetShortValue
-00c1e500	?GetValue@CReactionFrequency_00c1e500@@QAEMXZ	RELOCATION_MATCH	GetValue_00c1e500
-00c1e570	?GetAtmosOwnerId@CAtmosOwner_00c1e570@@QAEJXZ	RELOCATION_MATCH	GetAtmosOwnerId
+00c1e280	?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ	RELOCATION_MATCH	?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ
+00c1e4d0	?GetNumChannels@CDriver@@UAEHXZ	RELOCATION_MATCH	?GetNumChannels@CDriver@@UAEHXZ
+00c1e500	?GetApproxDurationInSecs@CDriver@@UAEMXZ	RELOCATION_MATCH	?GetApproxDurationInSecs@CDriver@@UAEMXZ
+00c1e570	?GetSampleRate@CDriver@@UAEHXZ	RELOCATION_MATCH	?GetSampleRate@CDriver@@UAEHXZ
 00c1e600	??1?$CPtrArray@PAUCBlendEntry@@@@QAE@XZ	RELOCATION_MATCH	??1?$CPtrArray@PAUCBlendEntry@@@@QAE@XZ
 00c1e6d0	??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z	RELOCATION_MATCH	??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z
 00c1e780	?AddDriver@CDriverGroup@@QAEXPAUCDriver@@@Z	RELOCATION_MATCH	?AddDriver@CDriverGroup@@QAEXPAUCDriver@@@Z
@@ -22870,7 +22870,7 @@ address	symbol	status	leaf_given
 00c2d890	?BytesToSeconds@CAudioFormat@@QAEMK@Z	RELOCATION_MATCH	BytesToSeconds
 00c2d8e0	?IsAnyMemberNonZero_00c2d8e0@@YI_NPAVCTCTavernGame@@@Z	MATCH	?IsAnyMemberNonZero_00c2d8e0@@YI_NPAVCTCTavernGame@@@Z
 00c2d900	?GetIntMember_00c2d900@@YIHPBE@Z	MATCH	?GetIntMember_00c2d900@@YIHPBE@Z
-00c2d920	?GetPCMBufferSize@CSoundFormat@@QAEKXZ	RELOCATION_MATCH	GetPCMBufferSize
+00c2d920	?GetPCMBufferSize@CAudioFormat@@QAEKXZ	RELOCATION_MATCH	?GetPCMBufferSize@CAudioFormat@@QAEKXZ
 00c2d970	?GetBytesPerSample@CAudioFormat@@QAEMXZ	RELOCATION_MATCH	GetBytesPerSample
 00c2d9a0	?GetApproxDurationInSecs@CAudioFormat@@QAEMXZ	RELOCATION_MATCH	?GetApproxDurationInSecs@CAudioFormat@@QAEMXZ
 00c2da10	?GetPosition@CSegmentFile@@QAEKXZ	RELOCATION_MATCH	?GetPosition@CSegmentFile@@QAEKXZ
@@ -22957,7 +22957,7 @@ address	symbol	status	leaf_given
 00c30d90	?IsKeyLess@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z	MATCH	?IsKeyLess@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
 00c30dd0	??0CVtable_012b4cc0@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable_012b4cc0@
 00c30e20	??1CVtable_012b4cc0@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b4cc0@@QAE@XZ
-00c31230	?OnRecord@CWaveDataReader@@UAEXPAXPBUSWaveDataRecord@@@Z	RELOCATION_MATCH	OnRecord
+00c31230	?OnRecord@CWaveDataReader@@UAEXPAVCLoadLog@@PBX@Z	RELOCATION_MATCH	?OnRecord@CWaveDataReader@@UAEXPAVCLoadLog@@PBX@Z
 00c312c0	?CreateEntry@CAutoMapOwner_00c312c0@@QAEPAUCEntry_00c312c0@@PBQAX@Z	RELOCATION_MATCH	CLandscapeLayerMesh_Constructor
 00c31560	?CreateEntry@CAutoMapOwner_00c31560@@QAEPAUCEntry_00c31560@@PBQAX@Z	RELOCATION_MATCH	CEngineWaterBackgroundSubPatch_Constructor
 00c31710	?CreateEntry@CAutoMapOwner_00c31710@@QAEPAUCEntry_00c31710@@PAX@Z	RELOCATION_MATCH	CControllerDisconnect_Constructor
@@ -25970,9 +25970,9 @@ address	symbol	status	leaf_given
 012125b0	?InitializeAndDispatch@CAIStateGroup_00c1df70@@QAE_NPAX000@Z	RELOCATION_MATCH	Unwind@012125b0
 012125d0	??0CUIComponent_00c1e110@@QAE@PAUCUIOwner_00c1e110@@PAX111@Z	RELOCATION_MATCH	Unwind@012125d0
 012125e2	??1CUIComponent_00c1e180@@QAE@XZ	RELOCATION_MATCH	Unwind@012125e2
-01212600	?QueryDistance@CPathFinding_00c1e280@@QAEJXZ	RELOCATION_MATCH	Unwind@01212600
-01212612	?Read@CVtable_012b33f0@@UAEJPAXPAJ1@Z	RELOCATION_MATCH	Unwind@01212612
-01212624	?GetValue@CReactionFrequency_00c1e500@@QAEMXZ	RELOCATION_MATCH	Unwind@01212624
+01212600	?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ	RELOCATION_MATCH	Unwind@01212600
+01212612	?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z	RELOCATION_MATCH	Unwind@01212612
+01212624	?GetApproxDurationInSecs@CDriver@@UAEMXZ	RELOCATION_MATCH	Unwind@01212624
 01212640	??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z	RELOCATION_MATCH	Unwind@01212640
 0121264b	??0CDriverGroup@@QAE@PAVCScriptHost@@K@Z	RELOCATION_MATCH	Unwind@0121264b
 01212660	??1CDriverGroup@@QAE@XZ	RELOCATION_MATCH	Unwind@01212660
@@ -34907,3 +34907,5 @@ address	symbol	status	leaf_given
 00a6d550	??1CPhysicsMesh@@UAE@XZ	RELOCATION_MATCH	??1CPhysicsMesh@@UAE@XZ
 00b81e00	??0CEnginePrimitiveSimulationInfo@@QAE@XZ	RELOCATION_MATCH	??0CEnginePrimitiveSimulationInfo@@QAE@XZ
 01229630	_$E2	RELOCATION_MATCH	_$E2
+00c1e300	?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z	RELOCATION_MATCH	?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z
+00c26090	?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z	RELOCATION_MATCH	?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z

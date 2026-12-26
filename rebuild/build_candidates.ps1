@@ -187519,7 +187519,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e500'
-        Module = '_unattributed'
+        Module = 'CDriver'
         Source = '00/c1/unattributed_GetValue00c1e500_00c1e500.cpp'
         TestSource = '00/c1/unattributed_GetValue00c1e500_00c1e500_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189443,7 +189443,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e280'
-        Module = '_unattributed'
+        Module = 'CDriver'
         Source = '00/c1/unattributed_QueryDistance00c1e280_00c1e280.cpp'
         TestSource = '00/c1/unattributed_QueryDistance00c1e280_00c1e280_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -200027,7 +200027,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e570'
-        Module = 'CAtmosOwner_00c1e570'
+        Module = 'CDriver'
         Source = '00/c1/CAtmosOwner00c1e570_GetAtmosOwnerId_00c1e570.cpp'
         TestSource = '00/c1/CAtmosOwner00c1e570_GetAtmosOwnerId_00c1e570_test.cpp'
         PassPattern = '00c1e570_TEST PASS'
@@ -213627,7 +213627,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e4d0'
-        Module = 'CAudioOwner_00c1e4d0'
+        Module = 'CDriver'
         Source = '00/c1/CAudioOwner00c1e4d0_GetShortValue_00c1e4d0.cpp'
         TestSource = '00/c1/CAudioOwner00c1e4d0_GetShortValue_00c1e4d0_test.cpp'
         PassPattern = '00c1e4d0_TEST PASS'
@@ -215862,7 +215862,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2d920'
-        Module = 'CSoundFormat'
+        Module = 'CAudioFormat'
         Source = '00/c2/CSoundFormat_GetPCMBufferSize_00c2d920.cpp'
         TestSource = '00/c2/CSoundFormat_GetPCMBufferSize_00c2d920_test.cpp'
         PassPattern = '00c2d920_TEST PASS'
@@ -370879,7 +370879,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e300'
-        Module = 'CVtable_012b33f0'
+        Module = 'CDriver'
         Source = '00/c1/CVtable012b33f0_Read_00c1e300.cpp'
         TestSource = '00/c1/CVtable012b33f0_Read_00c1e300_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
