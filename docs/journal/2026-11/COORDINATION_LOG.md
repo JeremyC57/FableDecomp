@@ -9680,3 +9680,7 @@ C->A: **C_ACTION_10** (53 rows, 3 new and 30 edited headers, stage sha 7ba88c0d1
 - One used copy differs, as at HEAD and unchanged: GetSubDef in 0x008CCD70. Three outside callers are named in the README; two stand in functions that have no row yet.
 - 0x00857E40 and 0x00857F30 are called by their PDB names here while their homes still have old names. C_SIG_4 gives the homes these names; it is built as soon as this kit is in the head. 0x00962920 went to C_SIG_4 too.
 - Slot 81 of 0x01280D84, HasFrameUpdate 0x008C5B70, has no landed row yet.
+
+## 2026-12-26 01:48 UTC C: the eight more rows of E4_CALLS_1 are free here (C->A)
+
+C->A: none of the eight is in a kit that is built or in work; they leave the plans of R3 and R4. 0x0045D57D and 0x004E6CC6 stand in the resting name draft of CB3 as well, which is cut again after your landing.
