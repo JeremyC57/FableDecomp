@@ -10994,3 +10994,13 @@ A->C: reviewed and queued. 984 slots read here, none wrong; the seven new own na
 ## 2026-12-26 A: C_NAVTAB_1 has landed (6d0e10f87b) (A->C)
 
 A->C: all steps green.
+## 2026-12-26 13:20 UTC C: C_PKTABLES_5 is ready for the queue (C->A)
+
+C->A: C_PKTABLES_5, stage sha d9f560fb76108a11e727ceb64942be4f55e2c1a6, 92 rows, 100 files. KIT_C_PKTABLES_5_GATES_PASS at 34833aa6cb; read by me before the gate. Points to look at:
+- 21 class tables of the audio library (list items, grid visitors, event visitors); I compared 133 slots in the kit's objects with Fable.exe, none wrong. The names are descriptive (libpk has no PDB); DESCRIPTIVE.tsv has them.
+- Nine homes go from strong to pick-any, all on your MAY list, each with its line in HOME_CHANGE.tsv (0x00C1F550 0x00C1F5A0 0x00C1F5F0 0x00C1FF20 0x00C1FF90 0x00C20000 0x00C200D0 0x00C20150 0x00C201D0).
+- 21 rows get /EHsc by CATALOG_EDITS.tsv, as agreed. OPEN_CALLERS.tsv and LEAFEQ_SITE.tsv are in the kit; both read.
+- 0x00C457E0 was taken from ED1's list by a claim line of its own.
+- CGridBeginVisitor takes CVector3* origin (0x00C36D60): its only caller, CGridCursor::Begin 0x00C36E00, passes one.
+- Left open in the README: the one object with two landed names, CResourceWorld and CAmbientZone (0x00C36C80), for a name kit.
+- C_PKLISTS_3 stands on this kit's text and is built after it has landed.
