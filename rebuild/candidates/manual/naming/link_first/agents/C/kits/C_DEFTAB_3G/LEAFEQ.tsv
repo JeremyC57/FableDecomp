@@ -1,0 +1,71 @@
+address	head_leaf	new_leaf	map_old	map_new
+0044c213	??0CSmashableDef@@QAE@XZ	??0CSmashableDef@@QAE@XZ
+0044c253	??0CActionUseDef@@QAE@XZ	??0CActionUseDef@@QAE@XZ
+0044f78b	?ScalarDeletingDestructor@CSmashableDef@@QAEPAXI@Z	??_GCSmashableDef@@UAEPAXI@Z	?g_vtable@@3PAPAXA	??_7CDefPointeeBase@@6B@
+0044f78b	?ScalarDeletingDestructor@CSmashableDef@@QAEPAXI@Z	??_GCSmashableDef@@UAEPAXI@Z	?Dtor@CSmashableDef@@QAEXXZ	??1CResource@@UAE@XZ
+0044f7c3	?ScalarDeletingDestructor@CActionUseDef@@QAEPAXI@Z	??_GCActionUseDef@@UAEPAXI@Z	?g_vtable@@3PAPAXA	??_7CDefPointeeBase@@6B@
+0044f7c3	?ScalarDeletingDestructor@CActionUseDef@@QAEPAXI@Z	??_GCActionUseDef@@UAEPAXI@Z	?Dtor@CActionUseDef@@QAEXXZ	??1CResource@@UAE@XZ
+004546af	??0CAppearanceModifierDef@@QAE@XZ	??0CAppearanceModifierDef@@QAE@XZ
+00454b5f	??0CThingBuildingDef@@QAE@XZ	??0CThingBuildingDef@@QAE@XZ
+00455f3c	??$TransferSubComponent@VCTCNoiseDef@@@CPersistContext@@QAEXPBDAAVCTCNoiseDef@@@Z	??$TransferSubComponent@VCTCNoiseDef@@@CPersistContext@@QAEXPBDAAVCTCNoiseDef@@@Z
+00455fa8	?vfunc_1@CPersistContext_TransferableSubComponent@@UAE_NXZ	?AreDefaultValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAE_NXZ
+00455fb4	?vfunc_2@CPersistContext_TransferableSubComponent@@UAEX_N@Z	?SetDefaulValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAEX_N@Z
+004563fe	?CAppearanceModifierDef_scalar_deleting_destructor@CAppearanceModifierDef@@QAEPAXI@Z	??_GCAppearanceModifierDef@@UAEPAXI@Z	?CAppearanceModifierDef_dtor@CAppearanceModifierDef@@QAEXXZ	??1CAppearanceModifierDef@@UAE@XZ
+0045641a	??1CAppearanceModifierDef@@UAE@XZ	??1CAppearanceModifierDef@@UAE@XZ
+0045645d	?CSystemRegistry_dtor@@YIXPAUCSystemRegistry@@@Z	??1CSoundMap@@QAE@XZ
+0045647d	??0CEntitySoundDef@@QAE@XZ	??0CEntitySoundDef@@QAE@XZ
+00457f73	??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ	??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ
+00459321	?CThingBuildingDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCThingBuildingDef@@UAEPAXI@Z	?CThingBuildingDef_Destruct@@YIXPAX@Z	??1CThingBaseDef@@UAE@XZ
+0045ce06	?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCEntitySoundDef@@UAEPAXI@Z	?AutoTinyScalarDestructor_0045ce22@@YIXPAX@Z	??1CEntitySoundDef@@UAE@XZ
+0045ce22	?CAIStateGroup_HoverHornetQueen_dtor@@YIXPAUCAIStateGroup_HoverHornetQueen@@@Z	??1CEntitySoundDef@@UAE@XZ	@MemberB28_dtor@4	??1CSoundMap@@QAE@XZ
+0045ce22	?CAIStateGroup_HoverHornetQueen_dtor@@YIXPAUCAIStateGroup_HoverHornetQueen@@@Z	??1CEntitySoundDef@@UAE@XZ	?HHQ_vtbl@@3HA	??_7CDefPointeeBase@@6B@
+0046a130	??0CAppearanceDef@@QAE@XZ	??0CAppearanceDef@@QAE@XZ
+0046cdfc	??_GCAppearanceDef@@UAEPAXI@Z	??_GCAppearanceDef@@UAEPAXI@Z	??1CAnimationSet@@QAE@XZ	??1?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAE@XZ
+0046f1b4	??0CAbilityButtonGuiDef@@QAE@ABV0@@Z	??0CAbilityButtonGuiDef@@QAE@ABV0@@Z
+0046fece	??0CAppearanceModifierGraphics@@QAE@XZ	??0CAppearanceModifierGraphics@@QAE@XZ
+0047318d	??0CEnvironmentThemeDef@@QAE@ABV0@@Z	??0CEnvironmentThemeDef@@QAE@ABV0@@Z
+0047367a	??$Transfer@VCAnimationSet@@@CPersistContext@@QAEXAAVCAnimationSet@@@Z	??$Transfer@VCAnimationSet@@@CPersistContext@@QAEXAAVCAnimationSet@@@Z	??1CAnimationSet@@QAE@XZ	??1?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAE@XZ
+00477460	??_GCEngineLocalDetailLayerDef@@UAEPAXI@Z	??_GCEngineLocalDetailLayerDef@@UAEPAXI@Z
+004784b3	??0CAppearanceModifierScalingDef@@QAE@ABV0@@Z	??0CAppearanceModifierScalingDef@@QAE@ABV0@@Z
+00478706	??_GCAbilityTrackDef@@UAEPAXI@Z	??_GCAbilityTrackDef@@UAEPAXI@Z
+004799a0	??0CEngineLocalDetailLayerDef@@QAE@XZ	??0CEngineLocalDetailLayerDef@@QAE@XZ
+0047a3ea	??0CAbilityTrackDef@@QAE@XZ	??0CAbilityTrackDef@@QAE@XZ
+004db771	?Alloc_24ByteStruct@@YIPAPAXPAPAXPAX1@Z	??0?$_Rb_tree_base@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z
+004db7be	?Alloc_24ByteStruct_2@@YIPAPAXPAPAXPAX1@Z	??0?$_Rb_tree_base@U?$pair@$$CBW4EClothingSuitPart@@J@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@@Z
+004db8d7	?Alloc_40ByteStruct@@YIPAPAXPAPAXPAX1@Z	??0?$_Rb_tree_base@U?$pair@$$CBJVCComboMultiplierData@@@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@1@@Z
+004db8fb	?Alloc_32ByteStruct@@YIPAPAXPAPAXPAX1@Z	??0?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@1@@Z
+004dd0ee	?CopyBackBufferToTexture_InitSurface1@ListNodeOwner_004dd0ee@@QAEPAU1@KK@Z	??0?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@ABU?$less@W4EQuestCardPrerequisite@@@1@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z	?ListNode_AllocateNode_004dd0ee@@YGXK@Z	??0?$_Rb_tree_base@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z
+004dd12f	?CopyBackBufferToTexture_InitSurface2@ListNodeOwner_004dd12f@@QAEPAU1@KK@Z	??0?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@ABU?$less@W4EClothingSuitPart@@@1@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@@Z	?ListNode_AllocateNode_004dd12f@@YGXK@Z	??0?$_Rb_tree_base@U?$pair@$$CBW4EClothingSuitPart@@J@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@@Z
+004dd233	?TextureFormat_Handler_04@ListNodeOwner_004dd233@@QAEPAU1@KK@Z	??0?$_Rb_tree@JU?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Select1st@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@1@@Z	?ListNode_AllocateNode_004dd233@@YGXK@Z	??0?$_Rb_tree_base@U?$pair@$$CBJVCComboMultiplierData@@@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@1@@Z
+004dd25d	?TextureFormat_Handler_05@ListNodeOwner_004dd25d@@QAEPAU1@KK@Z	??0?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@@std@@QAE@ABU?$less@W4EDamageAttribute@@@1@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@1@@Z	?ListNode_AllocateNode_004dd25d@@YGXK@Z	??0?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@1@@Z
+004df7d3	?map@map_T_004df7d3@std@@QAEPAU12@XZ	??0?$map@W4EQuestCardPrerequisite@@JU?$less@W4EQuestCardPrerequisite@@@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@XZ	?_Rb_tree_004dd0ee@map_T_004df7d3@std@@QAEXPAD0@Z	??0?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@ABU?$less@W4EQuestCardPrerequisite@@@1@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z
+004df7ff	?map@map_T_004df7ff@std@@QAEPAU12@XZ	??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ	?_Rb_tree_004dd12f@map_T_004df7ff@std@@QAEXPAD0@Z	??0?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@ABU?$less@W4EClothingSuitPart@@@1@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@@Z
+004e00bc	??0CQuestCardDef@@QAE@XZ	??0CQuestCardDef@@QAE@XZ	??0CPrerequisiteMap@@QAE@XZ	??0?$map@W4EQuestCardPrerequisite@@JU?$less@W4EQuestCardPrerequisite@@@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@XZ
+004e0860	??0CExperienceDef@@QAE@XZ	??0CExperienceDef@@QAE@XZ
+004e0900	??0CHeroSuitDef@@QAE@XZ	??0CHeroSuitDef@@QAE@XZ	??0CMember_004df7ff@@QAE@XZ	??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ
+004e1049	??0CTavernGameDef@@QAE@XZ	??0CTavernGameDef@@QAE@XZ
+004e2349	?CQuestCardDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCQuestCardDef@@UAEPAXI@Z
+004e2365	??1CQuestCardDef@@UAE@XZ	??1CQuestCardDef@@UAE@XZ
+004e2612	??0CWeaponDef@@QAE@XZ	??0CWeaponDef@@QAE@XZ
+004e27c4	?CExperienceDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCExperienceDef@@UAEPAXI@Z	?CExperienceDef_Destruct@@YIXPAX@Z	??1CExperienceDef@@UAE@XZ
+004e27e0	??1CDefPointeeBase_Derived_004e27e0@@UAE@XZ	??1CExperienceDef@@UAE@XZ
+004e281f	?CHeroSuitDef_scalar_deleting_destructor@@YIPAXPAVCHeroSuitDef@@HE@Z	??_GCHeroSuitDef@@UAEPAXI@Z	?CMember_dtor_004dd159@@YIXPAUCMember@@@Z	??1?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ
+004e281f	?CHeroSuitDef_scalar_deleting_destructor@@YIPAXPAVCHeroSuitDef@@HE@Z	??_GCHeroSuitDef@@UAEPAXI@Z	?g_vtbl@@3HB	??_7CDefPointeeBase@@6B@
+004e2d54	?ScalarDeletingDestructor@CTavernGameDef@@QAEPAXI@Z	??_GCTavernGameDef@@UAEPAXI@Z	?Dtor@CTavernGameDef@@QAEXXZ	??1CTavernGameDef@@UAE@XZ
+004e3d2e	?CWeaponDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCWeaponDef@@UAEPAXI@Z
+004e3d4a	??1CWeaponDef@@UAE@XZ	??1CWeaponDef@@UAE@XZ
+004e9627	?CDateAndTime@@YIPAV0@PAV0@@Z	??0CObjectAugmentationParticleSet@@QAE@XZ
+004ea1f0	??0CAnimatingObjectDef@@QAE@XZ	??0CAnimatingObjectDef@@QAE@XZ	??0CMember_005dd2e0@@QAE@XZ	??0CAnimationSet@@QAE@XZ
+004eb953	?map@map_T_004eb953@std@@QAEPAU12@XZ	??0?$map@JVCComboMultiplierData@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@3@@std@@QAE@XZ	?_Rb_tree_004dd233@map_T_004eb953@std@@QAEXPAD0@Z	??0?$_Rb_tree@JU?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Select1st@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@1@@Z
+004eb971	?map@map_T_004eb971@std@@QAEPAU12@XZ	??0?$map@W4EDamageAttribute@@VCHeroStatIncreaseData@@U?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@4@@std@@QAE@XZ	?_Rb_tree_004dd25d@map_T_004eb971@std@@QAEXPAD0@Z	??0?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@@std@@QAE@ABU?$less@W4EDamageAttribute@@@1@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@1@@Z
+004eb9e8	??0CHeroExperienceDef@@QAE@XZ	??0CHeroExperienceDef@@QAE@XZ	??0CMapLongDefString@@QAE@XZ	??0?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@QAE@XZ
+004eb9e8	??0CHeroExperienceDef@@QAE@XZ	??0CHeroExperienceDef@@QAE@XZ	??0CMapLongComboMultiplierData@@QAE@XZ	??0?$map@JVCComboMultiplierData@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@3@@std@@QAE@XZ
+004eb9e8	??0CHeroExperienceDef@@QAE@XZ	??0CHeroExperienceDef@@QAE@XZ	??0CMapStatIncreasePerHitType@@QAE@XZ	??0?$map@W4EDamageAttribute@@VCHeroStatIncreaseData@@U?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@4@@std@@QAE@XZ
+004eba84	?CAnimatingObjectDef_scalar_deleting_destructor@@YIPAXPAVCAnimatingObjectDef@@HE@Z	??_GCAnimatingObjectDef@@UAEPAXI@Z	?CMember_dtor_00461f3b@@YIXPAUCMember@@@Z	??1?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAE@XZ
+004eba84	?CAnimatingObjectDef_scalar_deleting_destructor@@YIPAXPAVCAnimatingObjectDef@@HE@Z	??_GCAnimatingObjectDef@@UAEPAXI@Z	?g_vtbl@@3HB	??_7CDefPointeeBase@@6B@
+004ebb00	?CHeroExperienceDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCHeroExperienceDef@@UAEPAXI@Z
+004ebbf2	?Copy@CAnimatingObjectDef@@QAEXPBVCDefClassBase@@@Z	?Copy@CAnimatingObjectDef@@UAEXPBVCDefClassBase@@@Z	?CopyBase@CAnimatingObjectDef@@QAEXPBVCDefClassBase@@@Z	??4CDefClassBase@@QAEAAV0@ABV0@@Z
+004ebbf2	?Copy@CAnimatingObjectDef@@QAEXPBVCDefClassBase@@@Z	?Copy@CAnimatingObjectDef@@UAEXPBVCDefClassBase@@@Z	?Copy@SubMember@@QAEXPBU1@@Z	??4CAnimationSet@@QAEAAV0@ABV0@@Z
+006773f0	?Transfer@CActionUseDef_Transfer@@QAEXAAVCPersistContext@@@Z	?Transfer@CActionUseDef@@UAEXAAVCPersistContext@@@Z	?TransferBinaryIn@CDefString@@QAEXPAVCMemoryDataInputStream@@@Z	?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z
+00458017	??_GCSpecialAbilitiesThunderLightningStormDef@@UAEPAXI@Z	??_GCSpecialAbilitiesThunderLightningStormDef@@UAEPAXI@Z
+00473496	??_GCEnvironmentThemeDef@@UAEPAXI@Z	??_GCEnvironmentThemeDef@@UAEPAXI@Z
