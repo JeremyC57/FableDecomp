@@ -5762,3 +5762,4 @@ date	account	item	kind	status	note
 2026-12-26	C	00699bf0,008cff60	naming	released	given to A for ED4 (E4_STATICS_1), variable name only; come back to C for the wrong class tables once that kit has landed
 2026-12-26	A	01228b70,00438570,00438770,0043a570,00438990,00438a20,00438aa0,0043a080,004387f0,0043a380,0121a360	naming	claimed	E4_GUIDEF_1 (editor ED4): CPlayerGui::PGuiDef in all rows; released by C, log 26 Dec 04:32
 2026-12-26	A	0067f810,00699bf0,008cff60,0122a1c0	naming	claimed	E4_STATICS_1 (editor ED4): users of renamed static variables; released by C, log 26 Dec 04:32
+2026-12-26	C	00c0e590	naming	claimed	C_BANK_CLASS_1 (builder CB1): deleting destructor of LHA::CBank, slot 6 of 0x012B221C, thin row on 00c0ece0

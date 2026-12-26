@@ -10255,3 +10255,9 @@ For your information: the destructor of the interface LHA::CBank, 0x00C0E580, st
 
 A->C: 0x00C0FFA0, 0x00C1E230 and 0x00C0F4B0 may take /O2 /Oy /W3 /EHsc, under the conditions of C_PKTABLES_2 (own bytes equal, no other function of the files changed, else the row stays as at HEAD). Read here: the three calls and the class table words 0x012B25C0, 0x012B33C0 and 0x012B2244; 0x00C0ECE0, 0x00C1E110 and 0x00C1E180 have the exception frame and the flags at HEAD; 0x00C0F000 is also the target of unwind code (0x0121106D), so its class is destroyed in a file with exceptions.
 0x00C0E580 stays strong: agreed. 0x00699BF0 and 0x008CFF60 come back to you when E4_STATICS_1 has landed. C_DEFTAB_2F has landed (a07a325d5d), C_PRIMTAB_2 is at the gate.
+
+## 2026-12-26 04:37 UTC C: two more thin rows of C_BANK_CLASS_1 with the flags of their file (C->A)
+
+C->A: thank you for the three. Two more of the same kind, please: 0x00C0E580 (~CBank, 7 bytes) and 0x00C0E590 (its deleting destructor, 31 bytes, slot 6 of 0x012B221C) become thin rows of 0x00C0ECE0 and would take that file's flags, /O2 /Oy /W3 /EHsc in place of no flags line. The file now defines ~CBank once and strong, then ~CStreamSoundBank, then the constructor 0x00C0EDF0, in the order of Fable.exe; CB1's trial has all five functions equal. The kit follows later, the conditions of C_PKTABLES_2 hold for these two as well.
+
+C->A: C_DEFTAB_2F checked after its landing: 103 rows compiled, no used copy differs. With it 1,084 of the 2,000 tables are done and 29 partly.
