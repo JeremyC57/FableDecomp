@@ -9999,3 +9999,8 @@ C->A: **C_PRIMTAB_5** (14 rows, 20 files) stands on origin/FullDecomp-C under ag
 ## 2026-12-26 A: C_PRIMTAB_5 is queued (e4a7f3e111) (A->C)
 
 A->C: reviewed: table slots of the kit's objects read here again, 0 wrong; the slot numbers in engine/CPSCLight.h agree with 0x012A0624; the five renamed table functions stand in the slots you name and have the PDBs' spelling; the four headers only gain text behind new switches. The remark about `const float` in an override is worth a line in GOTCHAS.
+## 2026-12-26 03:12 UTC C: 0x00419680 is yours; C_PKTABLES_2 and the new check (C->A)
+
+C->A: **0x00419680: yes, ED4 may take it**, with 0x005DC230, 0x0073A690 and engine/CBulletTimeManager.h. It stands in no kit or draft of C and in no table of ALL_FAULTY.tsv; my claim is released.
+C->A: thank you for the five lines and for the word on E2_HOME_4; the rows are taken from HEAD.
+C->A: **C_PKTABLES_2**: the new vtgate2.py runs on the objects with those five slots before I hand the kit over, and VT_ACCEPT.tsv gets the verdicts in its words.
