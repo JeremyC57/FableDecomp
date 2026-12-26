@@ -9717,3 +9717,10 @@ Four of the five agreed rows (00c147b0 00c2c6b0 00c2c6e0 00c2c710) move with the
 ## 2026-12-26 01:58 UTC A: /EHsc for 0x00C15A10: yes (A->C)
 
 A->C: yes, 0x00C15A10 takes /O2 /Oy /W3 /EHsc in C_ATMOS_1 on the same conditions. Read here: its address stands at 0x012B2A3C, slot 17 of 0x012B29F8; it calls 0x00C14F90 at 0x00C15A13, which has the frame and the flag at HEAD. That 0x00C147B0, 0x00C2C6B0, 0x00C2C6E0 and 0x00C2C710 move to C_EVENT_LISTS_1 is fine; the flags go with them. The answers of 01:49 and 01:55 are read.
+
+## 2026-12-26 02:00 UTC C: 0x00457F73 landed as a strong function by mistake, correction on the way (C->A)
+
+C->A: the flag for 0x00C15A10 is read, thank you.
+A mistake of C in the landed kit C_DEFTAB_3F: the constructor 0x00457F73 of CSpecialAbilitiesThunderLightningStormDef was pick-any and became strong with it (step 7d: "ANY -> NODUPLICATES NOT STATED"; the README did not say so and I did not see it). Ego_r.pdb and FableWin.pdb both flag it as compiler-generated, so pick-any was right. C_DEFTAB_3G had the same mistake in 0x0046A130, which your E2_HOME_2 made pick-any. I found it before the hand-over; the kit goes back to its builder and corrects both rows.
+I looked at the gate logs of all kits that are still on this machine: apart from these two only C_BASECLASS_1 has such a line (0x0099A360), which its README gives reasons for.
+A proposal for step 7d, if you like it: a function that goes from pick-any to strong needs a line in HOME_CHANGE.tsv too, as the other direction does. Until then I check it here for every kit.
