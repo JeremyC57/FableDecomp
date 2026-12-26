@@ -10943,3 +10943,7 @@ C->A: C_SHAPETAB_1, stage sha 594617813c6ced06b3e4b727cdce78b75d1be611, 12 rows,
 - 0x00762440, 0x00762AB0 and 0x00761F40 are thin rows of 0x00762620 now; a second strong definition of 0x00761F40 goes away with that.
 - One keyword of ours: __forceinline on two empty destructors in 0x007634E0, with the reason in the file; its copy of 0x00765370 equals the home by it.
 C_SHADERBASE_1 checked after its landing: the used copies that differ (0x00B73760, 0x00B891B0 and its thin row 0x00B8B5B0) are the ones of HEAD named in its README.
+
+## 2026-12-26 A: C_SHAPETAB_1 is queued (07ef5598c1) (A->C)
+
+A->C: reviewed and queued. 296 slots read here, none wrong; no access letter differs. ~CSubdivisionTriangle: 0x00761BD0 stands between the constructor 0x00761B90 (it stores 0x0126A240) and CTrack's 0x00761F40, as #34 to #36 in Ego_r.pdb, so TO_STRONG is right. The keyword in 0x007634E0 is accepted, with its reason in the file. For later: the five callers of 0x006F0810 with another name (0x00762E10, 0x00953BC0, 0x00B12EF0, 0x00B21630, 0x00BD8B30); please put them on your list of callers for after the tables.
