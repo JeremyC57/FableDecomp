@@ -5692,3 +5692,4 @@ date	account	item	kind	status	note
 2026-12-26	C	00b94d30,00b9ab30,00bacdd0	naming	claimed	given by A (given back on 24 Dec with CEngineScene::AddPrimitive and its callers): these three rows are in kit C_PRIMTAB_3 (builder CB2)
 2026-12-26	C	004546f5,0045c2ca,004e3dc3,004e5cf2,004538cb,00455cd1,004e284b,004e3e2a,004e1195,engine/CTargetingDef.h,engine/CMaterialDef.h,engine/CFlammableDef.h,engine/CTrapDef.h,engine/CTavernGameCardBaseDef.h	naming	claimed	C_DEFTAB_2F (builder CB1): five default constructors that both PDBs call compiler-generated, with their Alloc functions (R1); one switch per header, off by default
 2026-12-26	C	004e2db2	naming	claimed	taken from ED1 (its plan OWN_2, not landed): CTavernGameCardBaseDef::Alloc, for C_DEFTAB_2F (builder CB1)
+2026-12-26	C	004b7980,00995f50,00998250,006e28a0,006e28d0,006e7820	naming	released	to A for ED4, kit E4_VARS_2 (A, log 26 Dec 02:28); no open kit of C holds them
