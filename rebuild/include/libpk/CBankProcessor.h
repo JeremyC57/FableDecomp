@@ -14,7 +14,11 @@
 #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
 // Opt-in (rows 0x00C2F7D0 / 0x00C2FA20 / 0x00C2FC70; use with SSAMPLEHEADER_FORMAT and BANK_PLAY_FIELDS_PASS33 for the full records):
 // the parser and the records' out-of-line constructor, destructor and serialiser. Descriptive; libpk has no PDB. Declarations only.
+#ifdef FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER
+#include "engine/PKSerialiseCParser.h"
+#else
 class PKSerialiseCParser {public:void* Reader;void* Writer;bool IsReading();bool TransferSize(unsigned long*);}; // 0x00C31960, 0x00C31B50
+#endif
 #endif
 // Actual consumed record prefixes; no guessed full serialized tails.
 #ifdef FABLE_RETAIL_SSAMPLEHEADER_FORMAT
@@ -40,6 +44,18 @@ struct SDriverRecord {
 #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
  SDriverRecord();~SDriverRecord();bool Serialise(PKSerialiseCParser& parser); // 0x00C3BAF0, 0x00C3B960, 0x00C3B970
 #endif
+#ifdef FABLE_RETAIL_SDRIVERRECORD_NAME    // the fields as 0x00C3B970 transfers them
+ unsigned long m_number,m_sample;
+ CString m_name;                                                      // +0x08: a string (0x00C3BAF0, 0x00C3B960, 0x00C3B970)
+ unsigned short driverGroup,group;
+ unsigned long priority;
+ long loopCount;
+ unsigned short pitchSendFaders,gainSendFaders,gain,pitch;
+ unsigned short flagWord;                                             // +0x20: the byte `flags` and the one after it
+ unsigned short pitchVar;
+ float minDist,maxDist;
+ long frequencyDivisor;
+#else
  unsigned long m_number,m_sample,unused;
  unsigned short driverGroup,group;
  unsigned priority;
@@ -49,13 +65,19 @@ struct SDriverRecord {
  unsigned short pitchVar;
  float minDist,maxDist;
  int frequencyDivisor;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(154, sizeof(SDriverRecord)==0x30);
 #else
 struct SDriverRecord {unsigned long m_number,m_sample;};
 #endif
 #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
+#ifdef FABLE_RETAIL_CEVENTRECORD_ARRAY
+#include "libpk/PKCAutoDeleteArray.h"
+struct CEventRecord {CString m_name;PKCAutoDeleteArray<unsigned long> m_values; // the same 0x0C bytes
+#else
 struct CEventRecord {CString m_name;unsigned long* m_pValues;unsigned long m_valueCount; // 0x0C bytes: copy ctor 0x00C3B710
+#endif
 #ifdef FABLE_RETAIL_LIBPK_BANK_RECORD_KEYS   // the keys of the record lists (libpk/CBankRecordLists.h)
  const CString& GetName() const {return m_name;}
 #endif
@@ -84,6 +106,9 @@ template<class T>class CBankRecordList:public PKCTRList<T>{public:
  unsigned char Unrecovered08[8];
 #endif
 };
+#ifdef FABLE_RETAIL_CBANKDATA_RECORD_LISTS   // defined in libpk/CBankRecordLists.h, over the list classes of the constructors
+struct CBankData;
+#else
 struct CBankData {
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
  CBankData();~CBankData();
@@ -94,6 +119,7 @@ struct CBankData {
  bool Prepare();                                                     // 0x00C2ED50
 #endif
 CBankRecordList<SSampleHeader>m_samples;CBankRecordList<SDriverRecord>m_drivers;CBankRecordList<CEventRecord>m_events;};
+#endif
 struct SIndexNode_00c3abd0{void*m_pValue;unsigned long m_index;};
 // NativeC3ABF0 installs012b5578,impl4=&Tree8,constructs actual40BTreeC194F0.
 class CIndexMap_00c3abd0:public PKCTRList<SIndexNode_00c3abd0>{public:
@@ -260,7 +286,9 @@ struct CBankProcessor{
 #endif
 };
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#ifndef FABLE_RETAIL_CBANKDATA_RECORD_LISTS
 FABLE_STATIC_ASSERT_AT(108, sizeof(CBankData)==0x30);
+#endif
 FABLE_STATIC_ASSERT_AT(109, sizeof(CSampleIndexMap)==0x30);
 FABLE_STATIC_ASSERT_AT(110, sizeof(CBankProcessor)==0x7c);
 FABLE_STATIC_ASSERT_AT(111, offsetof(CBankProcessor,m_samples)==0x3c);

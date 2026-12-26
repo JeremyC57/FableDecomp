@@ -1,0 +1,106 @@
+addr       parity           behav  name
+00c2ed90   RELOCATION_MATCH PASS   Visit
+00c2ee20   RELOCATION_MATCH PASS   CSampleHeaderWriter
+00c2ef90   WARN STANDIN_LEAF ??_GSSampleHeader@@QAEPAXI@Z (catalog SSampleHeader::`scalar_deleting_destructor'; names another function)
+00c2ef90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2f3b0   RELOCATION_MATCH PASS   ~CSampleHeaderWriter
+00c2f420   WARN STANDIN_LEAF ??_GCEventRecordWriter@@UAEPAXI@Z (catalog CEventRecordWriter::`scalar_deleting_destructor'; names another function)
+00c2f420   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2f480   WARN STANDIN_LEAF ??_GCEventRecordVisitor@@UAEPAXI@Z (catalog CEventRecordVisitor::`scalar_deleting_destructor'; names another function)
+00c2f480   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c3b7a0   WARN RELOC_NAME: ?IsReading@PKSerialiseCParser@@QAE_NXZ -> 00c31960 labelled 'CGraphicFrame::IsInitialised'
+00c3b7a0   RELOCATION_MATCH PASS   Serialise
+00c3b930   RELOCATION_MATCH PASS   SSampleHeader
+01213c60   RELOCATION_MATCH PASS   Unwind@01213c60
+01213cc0   RELOCATION_MATCH PASS   Unwind@01213cc0
+01213cf3   RELOCATION_MATCH PASS   Unwind@01213cf3
+01213d43   RELOCATION_MATCH PASS   Unwind@01213d43
+01213d93   RELOCATION_MATCH PASS   Unwind@01213d93
+01214e42   RELOCATION_MATCH PASS   Unwind@01214e42
+00c2f3f0   WARN STANDIN_LEAF ??_GCDriverRecordWriter@@UAEPAXI@Z (catalog CDriverRecordWriter::`scalar_deleting_destructor'; names another function)
+00c2f3f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 15
+  00c2ed90 RELOCATION_MATCH CSampleHeaderWriter::?Visit@CSampleHeaderWriter@@UAEXPAUSSampleHeader@@@Z
+  00c2ee20 RELOCATION_MATCH CSampleHeaderWriter::??0CSampleHeaderWriter@@QAE@PAUPKSerialiseCParser@@@Z
+  00c2ef90 RELOCATION_MATCH SSampleHeader::??_GSSampleHeader@@QAEPAXI@Z
+  00c2f3b0 RELOCATION_MATCH CSampleHeaderWriter::??1CSampleHeaderWriter@@UAE@XZ
+  00c2f420 RELOCATION_MATCH CEventRecordWriter::??_GCEventRecordWriter@@UAEPAXI@Z
+  00c2f480 RELOCATION_MATCH CEventRecordVisitor::??_GCEventRecordVisitor@@UAEPAXI@Z
+  00c3b7a0 RELOCATION_MATCH CEventRecord::?Serialise@CEventRecord@@QAE_NAAUPKSerialiseCParser@@@Z
+  00c3b930 RELOCATION_MATCH SSampleHeader::??0SSampleHeader@@QAE@XZ
+  01213c60 RELOCATION_MATCH _global::Unwind@01213c60
+  01213cc0 RELOCATION_MATCH _global::Unwind@01213cc0
+  01213cf3 RELOCATION_MATCH _global::Unwind@01213cf3
+  01213d43 RELOCATION_MATCH _global::Unwind@01213d43
+  01213d93 RELOCATION_MATCH _global::Unwind@01213d93
+  01214e42 RELOCATION_MATCH _global::Unwind@01214e42
+  00c2f3f0 RELOCATION_MATCH CDriverRecordWriter::??_GCDriverRecordWriter@@UAEPAXI@Z
+addr       parity           behav  name
+00c2edc0   RELOCATION_MATCH PASS   Visit
+00c2ee40   RELOCATION_MATCH PASS   CDriverRecordWriter
+00c2efc0   WARN STANDIN_LEAF ??_GSDriverRecord@@QAEPAXI@Z (catalog SDriverRecord::`scalar_deleting_destructor'; names another function)
+00c2efc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2f3e0   RELOCATION_MATCH PASS   ~CDriverRecordWriter
+00c2f440   WARN STANDIN_LEAF ??_GCSampleHeaderVisitor@@UAEPAXI@Z (catalog CSampleHeaderVisitor::`scalar_deleting_destructor'; names another function)
+00c2f440   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c3b690   RELOCATION_MATCH PASS   CEventRecord
+00c3b840   RELOCATION_MATCH PASS   ~SSampleHeader
+00c3b960   RELOCATION_MATCH PASS   ~SDriverRecord
+01213c80   RELOCATION_MATCH PASS   Unwind@01213c80
+01213ce0   RELOCATION_MATCH PASS   Unwind@01213ce0
+01213d30   RELOCATION_MATCH PASS   Unwind@01213d30
+01213d80   RELOCATION_MATCH PASS   Unwind@01213d80
+01214110   RELOCATION_MATCH PASS   Unwind@01214110
+01214e4a   RELOCATION_MATCH PASS   Unwind@01214e4a
+
+WINS: 14
+  00c2edc0 RELOCATION_MATCH CDriverRecordWriter::?Visit@CDriverRecordWriter@@UAEXPAUSDriverRecord@@@Z
+  00c2ee40 RELOCATION_MATCH CDriverRecordWriter::??0CDriverRecordWriter@@QAE@PAUPKSerialiseCParser@@@Z
+  00c2efc0 RELOCATION_MATCH SDriverRecord::??_GSDriverRecord@@QAEPAXI@Z
+  00c2f3e0 RELOCATION_MATCH CDriverRecordWriter::??1CDriverRecordWriter@@UAE@XZ
+  00c2f440 RELOCATION_MATCH CSampleHeaderVisitor::??_GCSampleHeaderVisitor@@UAEPAXI@Z
+  00c3b690 RELOCATION_MATCH CEventRecord::??0CEventRecord@@QAE@XZ
+  00c3b840 RELOCATION_MATCH SSampleHeader::??1SSampleHeader@@QAE@XZ
+  00c3b960 RELOCATION_MATCH SDriverRecord::??1SDriverRecord@@QAE@XZ
+  01213c80 RELOCATION_MATCH _global::Unwind@01213c80
+  01213ce0 RELOCATION_MATCH _global::Unwind@01213ce0
+  01213d30 RELOCATION_MATCH _global::Unwind@01213d30
+  01213d80 RELOCATION_MATCH _global::Unwind@01213d80
+  01214110 RELOCATION_MATCH _global::Unwind@01214110
+  01214e4a RELOCATION_MATCH _global::Unwind@01214e4a
+addr       parity           behav  name
+00c2edf0   RELOCATION_MATCH PASS   Visit
+00c2ee60   RELOCATION_MATCH PASS   CEventRecordWriter
+00c2eff0   WARN STANDIN_LEAF ??_GCEventRecord@@QAEPAXI@Z (catalog CEventRecord::`scalar_deleting_destructor'; names another function)
+00c2eff0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2f410   RELOCATION_MATCH PASS   ~CEventRecordWriter
+00c2f460   WARN STANDIN_LEAF ??_GCDriverRecordVisitor@@UAEPAXI@Z (catalog CDriverRecordVisitor::`scalar_deleting_destructor'; names another function)
+00c2f460   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c3b710   WARN STANDIN_LEAF ??0CEventRecord@@QAE@ABU0@@Z (catalog CShaderResourceArray::CShaderResourceArray::Assign; names another function)
+00c3b710   RELOCATION_MATCH PASS   Assign
+00c3b850   RELOCATION_MATCH PASS   Serialise
+00c3baf0   RELOCATION_MATCH PASS   SDriverRecord
+01213ca0   RELOCATION_MATCH PASS   Unwind@01213ca0
+01213ceb   RELOCATION_MATCH PASS   Unwind@01213ceb
+01213d3b   RELOCATION_MATCH PASS   Unwind@01213d3b
+01213d8b   RELOCATION_MATCH PASS   Unwind@01213d8b
+01214e30   RELOCATION_MATCH PASS   Unwind@01214e30
+00c2f3c0   WARN STANDIN_LEAF ??_GCSampleHeaderWriter@@UAEPAXI@Z (catalog CSampleHeaderWriter::`scalar_deleting_destructor'; names another function)
+00c2f3c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 14
+  00c2edf0 RELOCATION_MATCH CEventRecordWriter::?Visit@CEventRecordWriter@@UAEXPAUCEventRecord@@@Z
+  00c2ee60 RELOCATION_MATCH CEventRecordWriter::??0CEventRecordWriter@@QAE@PAUPKSerialiseCParser@@@Z
+  00c2eff0 RELOCATION_MATCH CEventRecord::??_GCEventRecord@@QAEPAXI@Z
+  00c2f410 RELOCATION_MATCH CEventRecordWriter::??1CEventRecordWriter@@UAE@XZ
+  00c2f460 RELOCATION_MATCH CDriverRecordVisitor::??_GCDriverRecordVisitor@@UAEPAXI@Z
+  00c3b710 RELOCATION_MATCH CShaderResourceArray::??0CEventRecord@@QAE@ABU0@@Z
+  00c3b850 RELOCATION_MATCH SSampleHeader::?Serialise@SSampleHeader@@QAE_NAAUPKSerialiseCParser@@@Z
+  00c3baf0 RELOCATION_MATCH SDriverRecord::??0SDriverRecord@@QAE@XZ
+  01213ca0 RELOCATION_MATCH _global::Unwind@01213ca0
+  01213ceb RELOCATION_MATCH _global::Unwind@01213ceb
+  01213d3b RELOCATION_MATCH _global::Unwind@01213d3b
+  01213d8b RELOCATION_MATCH _global::Unwind@01213d8b
+  01214e30 RELOCATION_MATCH _global::Unwind@01214e30
+  00c2f3c0 RELOCATION_MATCH CSampleHeaderWriter::??_GCSampleHeaderWriter@@UAEPAXI@Z

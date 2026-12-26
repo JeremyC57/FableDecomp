@@ -1,0 +1,48 @@
+orphan check: 43 symbols to census (--symbols)
+orphan check: operator ??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z: 187 class-token rows, 6 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 411 landed candidate objects
+orphan check: preprocessor cache 545 hits, 181 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 411 hits (132 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CDriverRecordWriter@@QAE@PAUPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEventRecord@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CEventRecordWriter@@QAE@PAUPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSampleHeaderWriter@@QAE@PAUPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SDriverRecord@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0SSampleHeader@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCAutoDelete@UCEventRecord@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCAutoDelete@USDriverRecord@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCAutoDelete@USSampleHeader@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCAutoDeleteArray@K@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CDriverRecordWriter@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEventRecord@@QAE@XZ: 12 landed objects define or reference it, 12 not cleared
+  ??1CEventRecordWriter@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSampleHeaderWriter@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1SDriverRecord@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1SSampleHeader@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCDriverRecordVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCDriverRecordWriter@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventRecord@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCEventRecordVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEventRecordWriter@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSampleHeaderVisitor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSampleHeaderWriter@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GSDriverRecord@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GSSampleHeader@@QAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ?Release@?$PKCAutoDelete@UCEventRecord@@@@QAEPAUCEventRecord@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@?$PKCAutoDelete@USSampleHeader@@@@QAEPAUSSampleHeader@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@?$PKCAutoDeleteArray@K@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Serialise@CEventRecord@@QAE_NAAUPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Serialise@SDriverRecord@@QAE_NAAUPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Serialise@SSampleHeader@@QAE_NAAUPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CBankData@@QAE_NAAUPKSerialiseCParser@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?TransferFloat@PKSerialiseCParser@@QAE_NPAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferLong@PKSerialiseCParser@@QAE_NPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferShort@PKSerialiseCParser@@QAE_NPAG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CDriverRecordWriter@@UAEXPAUSDriverRecord@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CEventRecordWriter@@UAEXPAUCEventRecord@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CSampleHeaderWriter@@UAEXPAUSSampleHeader@@@Z: 0 landed objects define or reference it, 0 not cleared

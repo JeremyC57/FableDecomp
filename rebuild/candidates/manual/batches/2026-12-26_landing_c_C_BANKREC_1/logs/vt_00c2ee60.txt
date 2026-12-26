@@ -1,0 +1,10 @@
+00c2ee60.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0
+  BINDING_BY_KIT 012b4974: HEAD binds no such name; HEAD's names of this address: ??_7CVtable_012b4974@@6B@, ??_7T@@6B@
+  BOUND 012b4974 from the landed bindings; stored by the instruction at 00c2f012, 00c2f370, 00c2f410
+  1 OK 00c2f480 ??_ECEventRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b497c starts here, stored by the instruction at 00c2ee26
+00c2ee60.obj ??_7CEventRecordWriter@@6B@ retail 012b498c slots 2 OK notes 0
+  BINDING_BY_KIT 012b498c: HEAD binds no such name; HEAD's names of this address: ??_7CUnprovenTransferVisitor_00C2EDF0@@6B@
+  BOUND 012b498c from the landed bindings; stored by the instruction at 00c2ee66
+  1 OK 00c2f420 ??_ECEventRecordWriter@@UAEPAXI@Z ??_G by name
+GATE2 OK

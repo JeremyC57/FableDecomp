@@ -1,0 +1,5 @@
+# leaf ??_GCSampleHeaderWriter@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSampleHeaderVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CSampleHeaderVisitor@@UAE@XZ
+EQ	EQ	00c2f440	b,c	pickany	31	31	n	n	??_GCSampleHeaderVisitor@@UAEPAXI@Z
+EQ	EQ	00c2ee20	b,c	strong	25	25	n	n	??0CSampleHeaderWriter@@QAE@PAUPKSerialiseCParser@@@Z

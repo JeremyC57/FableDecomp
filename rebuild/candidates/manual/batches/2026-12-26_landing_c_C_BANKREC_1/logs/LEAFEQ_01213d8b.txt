@@ -1,0 +1,12 @@
+LEAFEQ_EH funclet: label $L773 in HEAD, $L2559 in new, at section 1 (.text$x) +0xb
+LEAFEQ_EH map line used: ??0CUnprovenTransferRecord_00C3B7A0@@QAE@XZ -> ??0CEventRecord@@QAE@XZ
+LEAFEQ_EH map line used: ??0CUnprovenTransferVisitor_00C2EDF0@@QAE@PAVPKSerialiseCParser@@@Z -> ??0CEventRecordWriter@@QAE@PAUPKSerialiseCParser@@@Z
+LEAFEQ_EH map line used: ??1?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B7A0@@@@QAE@XZ -> ??1?$PKCAutoDelete@UCEventRecord@@@@QAE@XZ
+LEAFEQ_EH map line used: ??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ -> ??1CEventRecord@@QAE@XZ
+LEAFEQ_EH map line used: ??1CUnprovenTransferVisitor_00C2EDF0@@UAE@XZ -> ??1CEventRecordWriter@@UAE@XZ
+LEAFEQ_EH map line used: ?Release@?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B7A0@@@@QAEPAVCUnprovenTransferRecord_00C3B7A0@@XZ -> ?Release@?$PKCAutoDelete@UCEventRecord@@@@QAEPAUCEventRecord@@XZ
+LEAFEQ_EH map line used: ?Transfer@CUnprovenRecordList_00c2fc70@@QAE_NPAVPKSerialiseCParser@@@Z -> ?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z
+LEAFEQ_EH map line used: ?Transfer_00C3B7A0@CUnprovenTransferRecord_00C3B7A0@@QAE_NPAVPKSerialiseCParser@@@Z -> ?Serialise@CEventRecord@@QAE_NAAUPKSerialiseCParser@@@Z
+LEAFEQ_EH map line used: __ehhandler$?Transfer@CUnprovenRecordList_00c2fc70@@QAE_NPAVPKSerialiseCParser@@@Z -> __ehhandler$?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 9 in HEAD, 11 in new
+LEAFEQ PASS (--eh: leaf 410 bytes, 2 tied and 0 named sections, 89 bytes, 28 relocations, 9 map lines used)

@@ -1,25 +1,22 @@
-// SRecord_00c3b930::SRecord_00c3b930() -- zero a 0x20-byte record, its +0x04 word taken from a global default and two shorts at +0x10/+0x12
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3B930, length 39 bytes (+ int3 padding). Reads the global @ 0x0139C900.
-// Leaf: ??0SRecord_00c3b930
-// The catalog label "CVsyncCallbackTimerInfo::CVsyncCallbackTimerInfo" is propagated; the caller (0x00C2F860) is inside
-// CMessageEvent_ProcessLoadingFrame_Vsync. Shape: plain initialiser list in member order; the two `mov word ptr` stores
-// of cx mark 16-bit members.
-extern char* _afxPchNil;   // 0x0139C900
+// SSampleHeader::SSampleHeader() -- an empty sample record: every number 0, the string empty
+// Leaf: ??0SSampleHeader@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3B930. Called by CRecordList<SSampleHeader>::Transfer 0x00C2F7D0.
+// Identity: descriptive; this part of libpk has no PDB and no RTTI. The record is the one of libpk/CBankProcessor.h.
+// Naming (kit C_BANKREC_1): the self was ??0SRecord_00c3b930@@QAE@XZ.
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
+#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
+#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
+#define FABLE_RETAIL_PKSERIALISECPARSER_READER_PASS23
+#define FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER
+#define FABLE_RETAIL_SDRIVERRECORD_NAME
+#define FABLE_RETAIL_CEVENTRECORD_ARRAY
+#define FABLE_RETAIL_PKCAUTODELETEARRAY_ULONG
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#include "libpk/CBankProcessor.h"
 
-struct SRecord_00c3b930 {
-    long  m_a;         // +0x00
-    void* m_default;   // +0x04
-    long  m_c;         // +0x08
-    long  m_d;         // +0x0c
-    short m_e;         // +0x10
-    short m_f;         // +0x12
-    long  m_g;         // +0x14
-    long  m_h;         // +0x18
-    long  m_i;         // +0x1c
-    SRecord_00c3b930();
-};
-
-SRecord_00c3b930::SRecord_00c3b930()
-    : m_a(0), m_default(_afxPchNil), m_c(0), m_d(0), m_e(0), m_f(0), m_g(0), m_h(0), m_i(0)
+SSampleHeader::SSampleHeader()
+    : m_number(0), m_length(0), m_dataOffset(0), m_channels(0), m_formatTag(0), m_sampleRate(0), m_loopStart(0), m_loopEnd(0)
 {
 }

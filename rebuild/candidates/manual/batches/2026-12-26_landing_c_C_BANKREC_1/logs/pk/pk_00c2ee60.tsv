@@ -1,0 +1,5 @@
+# leaf ??0CEventRecordWriter@@QAE@PAUPKSerialiseCParser@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEventRecordVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEventRecordVisitor@@UAE@XZ
+EQ	EQ	00c2f480	b,c	pickany	31	31	n	n	??_GCEventRecordVisitor@@UAEPAXI@Z
+EQ	EQ	00c2f420	b,c	pickany	30	30	n	y	??_GCEventRecordWriter@@UAEPAXI@Z

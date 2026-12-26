@@ -34412,21 +34412,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c31b60'
-        Module = 'CMainGameComponent'
+        Module = 'PKSerialiseCParser'
         Source = '00/c3/CMainGameComponent_BeginInputLoading_00c31b60.cpp'
         TestSource = '00/c3/CMainGameComponent_BeginInputLoading_00c31b60_test.cpp'
         PassPattern = '00c31b60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c31b70'
-        Module = 'CMainGameComponent'
+        Module = 'PKSerialiseCParser'
         Source = '00/c3/CMainGameComponent_BeginInputLoading_00c31b70.cpp'
         TestSource = '00/c3/CMainGameComponent_BeginInputLoading_00c31b70_test.cpp'
         PassPattern = '00c31b70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c31b80'
-        Module = 'CMainGameComponent'
+        Module = 'PKSerialiseCParser'
         Source = '00/c3/CMainGameComponent_BeginInputLoading_00c31b80.cpp'
         TestSource = '00/c3/CMainGameComponent_BeginInputLoading_00c31b80_test.cpp'
         PassPattern = '00c31b80_TEST PASS'
@@ -41395,7 +41395,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b690'
-        Module = 'CWADFile'
+        Module = 'CEventRecord'
         Source = '00/c3/CWADFile_Close_00c3b690.cpp'
         TestSource = '00/c3/CWADFile_Close_00c3b690_test.cpp'
         PassPattern = 'RB_c3b690_OK'
@@ -47683,7 +47683,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b650'
-        Module = 'CActiveFile'
+        Module = 'PKCAutoDeleteArray<unsigned long>'
         Source = '00/c3/CActiveFile_OnReadFinished_00c3b650.cpp'
         TestSource = '00/c3/CActiveFile_OnReadFinished_00c3b650_test.cpp'
         PassPattern = 'ONREADFINISHED_OK'
@@ -55660,14 +55660,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f3c0'
-        Module = 'CVtable_012b497c'
+        Module = 'CSampleHeaderWriter'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3c0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3c0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c2f3c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2f3f0'
-        Module = 'CVtable_012b4984'
+        Module = 'CDriverRecordWriter'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3f0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3f0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c2f3f0_TEST PASS'
@@ -82376,28 +82376,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ef90'
-        Module = '_global'
+        Module = 'SSampleHeader'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ef90.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ef90_test.cpp'
         PassPattern = 'PASS_00c2ef90'
     }
     [pscustomobject]@{
         Address = '00c2efc0'
-        Module = '_global'
+        Module = 'SDriverRecord'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2efc0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2efc0_test.cpp'
         PassPattern = 'PASS_00c2efc0'
     }
     [pscustomobject]@{
         Address = '00c2eff0'
-        Module = '_global'
+        Module = 'CEventRecord'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2eff0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2eff0_test.cpp'
         PassPattern = 'PASS_00c2eff0'
     }
     [pscustomobject]@{
         Address = '00c2f420'
-        Module = 'CVtable_012b498c'
+        Module = 'CEventRecordWriter'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f420.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f420_test.cpp'
         PassPattern = 'PASS_00c2f420'
@@ -122348,23 +122348,26 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f3b0'
-        Module = '_global'
+        Module = 'CSampleHeaderWriter'
         Source = '00/c2/CBase_CBase_00c2f3b0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2f3b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2f3b0'
     }
     [pscustomobject]@{
         Address = '00c2f3e0'
-        Module = '_global'
+        Module = 'CDriverRecordWriter'
         Source = '00/c2/CBase_CBase_00c2f3e0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2f3e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2f3e0'
     }
     [pscustomobject]@{
         Address = '00c2f410'
-        Module = '_global'
+        Module = 'CEventRecordWriter'
         Source = '00/c2/CBase_CBase_00c2f410.cpp'
         TestSource = '00/c2/CBase_CBase_00c2f410_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2f410'
     }
     [pscustomobject]@{
@@ -140116,14 +140119,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f440'
-        Module = 'CVtable_012b4964'
+        Module = 'CSampleHeaderVisitor'
         Source = '00/c2/CVtable012b4964_ScalarDeletingDestructor_00c2f440.cpp'
         TestSource = '00/c2/CVtable012b4964_ScalarDeletingDestructor_00c2f440_test.cpp'
         PassPattern = '00c2f440_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2f460'
-        Module = 'CVtable_012b496c'
+        Module = 'CDriverRecordVisitor'
         Source = '00/c2/CVtable012b496c_ScalarDeletingDestructor_00c2f460.cpp'
         TestSource = '00/c2/CVtable012b496c_ScalarDeletingDestructor_00c2f460_test.cpp'
         PassPattern = '00c2f460_TEST PASS'
@@ -140534,7 +140537,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f480'
-        Module = 'CVtable_012b4974'
+        Module = 'CEventRecordVisitor'
         Source = '00/c2/CVtable012b4974_ScalarDeletingDestructor_00c2f480.cpp'
         TestSource = '00/c2/CVtable012b4974_ScalarDeletingDestructor_00c2f480_test.cpp'
         PassPattern = '00c2f480_TEST PASS'
@@ -186998,7 +187001,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b6b0'
-        Module = '_unattributed'
+        Module = 'CEventRecord'
         Source = '00/c3/unattributed_CTCInventoryItem00c3b6b0_00c3b6b0.cpp'
         TestSource = '00/c3/unattributed_CTCInventoryItem00c3b6b0_00c3b6b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -197309,7 +197312,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c31810'
-        Module = 'PKCAutoDeleteArray'
+        Module = 'PKCAutoDeleteArray<unsigned long>'
         Source = '00/c3/PKCAutoDeleteArray_PKCAutoDeleteArrayResize00c31810_00c31810.cpp'
         TestSource = '00/c3/PKCAutoDeleteArray_PKCAutoDeleteArrayResize00c31810_00c31810_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -197333,7 +197336,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ebc0'
-        Module = 'PKCAutoDeleteArray'
+        Module = 'PKCAutoDeleteArray<unsigned long>'
         Source = '00/c2/PKCAutoDeleteArray_CAutoDeleteArrayAt00c2ebc0_00c2ebc0.cpp'
         TestSource = '00/c2/PKCAutoDeleteArray_CAutoDeleteArrayAt00c2ebc0_00c2ebc0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -202232,7 +202235,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3baf0'
-        Module = 'CAutoMapEntry_00c3baf0'
+        Module = 'SDriverRecord'
         Source = '00/c3/CAutoMapEntry00c3baf0_CAutoMapEntry00c3baf0_00c3baf0.cpp'
         TestSource = '00/c3/CAutoMapEntry00c3baf0_CAutoMapEntry00c3baf0_00c3baf0_test.cpp'
         PassPattern = '00c3baf0_TEST PASS'
@@ -221382,7 +221385,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b930'
-        Module = 'SRecord_00c3b930'
+        Module = 'SSampleHeader'
         Source = '00/c3/SRecord00c3b930_SRecord00c3b930_00c3b930.cpp'
         TestSource = '00/c3/SRecord00c3b930_SRecord00c3b930_00c3b930_test.cpp'
         PassPattern = '00c3b930_TEST PASS'
@@ -276947,7 +276950,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b970'
-        Module = '_global'
+        Module = 'SDriverRecord'
         Source = '00/c3/global_CComplexShaderSetLoadAllShaders_00c3b970.cpp'
         TestSource = '00/c3/global_CComplexShaderSetLoadAllShaders_00c3b970_test.cpp'
         PassPattern = '00c3b970_TEST PASS'
@@ -278015,7 +278018,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ee80'
-        Module = 'CPKSerialisedShaderGroup_00c2ee80'
+        Module = 'CBankData'
         Source = '00/c2/CPKSerialisedShaderGroup00c2ee80_Transfer_00c2ee80.cpp'
         TestSource = '00/c2/CPKSerialisedShaderGroup00c2ee80_Transfer_00c2ee80_test.cpp'
         PassPattern = '00c2ee80_TEST PASS'
@@ -307034,14 +307037,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b7a0'
-        Module = 'CBankCriteria_00c3b7a0'
+        Module = 'CEventRecord'
         Source = '00/c3/CBankCriteria00c3b7a0_Serialise_00c3b7a0.cpp'
         TestSource = '00/c3/CBankCriteria00c3b7a0_Serialise_00c3b7a0_test.cpp'
         PassPattern = '00c3b7a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3b850'
-        Module = 'CBankSampleInfo_00c3b850'
+        Module = 'SSampleHeader'
         Source = '00/c3/CBankSampleInfo00c3b850_Serialise_00c3b850.cpp'
         TestSource = '00/c3/CBankSampleInfo00c3b850_Serialise_00c3b850_test.cpp'
         PassPattern = '00c3b850_TEST PASS'
@@ -338538,7 +338541,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f070'
-        Module = 'PKCAutoDelete<CUnprovenPKObject_00c2f070>'
+        Module = 'PKCAutoDelete<SSampleHeader>'
         Source = '00/c2/PKCAutoDeleteCUnprovenPKObject00c2f070_Release_00c2f070.cpp'
         TestSource = '00/c2/PKCAutoDeleteCUnprovenPKObject00c2f070_Release_00c2f070_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -338546,7 +338549,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f190'
-        Module = 'PKCAutoDelete<CUnprovenPKObject_00c2f190>'
+        Module = 'PKCAutoDelete<SDriverRecord>'
         Source = '00/c2/PKCAutoDeleteCUnprovenPKObject00c2f190_Release_00c2f190.cpp'
         TestSource = '00/c2/PKCAutoDeleteCUnprovenPKObject00c2f190_Release_00c2f190_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -338554,7 +338557,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f2b0'
-        Module = 'PKCAutoDelete<CUnprovenPKObject_00c2f2b0>'
+        Module = 'PKCAutoDelete<CEventRecord>'
         Source = '00/c2/PKCAutoDeleteCUnprovenPKObject00c2f2b0_Release_00c2f2b0.cpp'
         TestSource = '00/c2/PKCAutoDeleteCUnprovenPKObject00c2f2b0_Release_00c2f2b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -358824,70 +358827,70 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ed90'
-        Module = 'CUnprovenTransferVisitor_00C2ED90'
+        Module = 'CSampleHeaderWriter'
         Source = '00/c2/CUnprovenTransferVisitor00C2ED90_Visit_00c2ed90.cpp'
         TestSource = '00/c2/CUnprovenTransferVisitor00C2ED90_Visit_00c2ed90_test.cpp'
         PassPattern = '00c2ed90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2edc0'
-        Module = 'CUnprovenTransferVisitor_00C2EDC0'
+        Module = 'CDriverRecordWriter'
         Source = '00/c2/CUnprovenTransferVisitor00C2EDC0_Visit_00c2edc0.cpp'
         TestSource = '00/c2/CUnprovenTransferVisitor00C2EDC0_Visit_00c2edc0_test.cpp'
         PassPattern = '00c2edc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2edf0'
-        Module = 'CUnprovenTransferVisitor_00C2EDF0'
+        Module = 'CEventRecordWriter'
         Source = '00/c2/CUnprovenTransferVisitor00C2EDF0_Visit_00c2edf0.cpp'
         TestSource = '00/c2/CUnprovenTransferVisitor00C2EDF0_Visit_00c2edf0_test.cpp'
         PassPattern = '00c2edf0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2ee20'
-        Module = 'CUnprovenTransferVisitor_00C2ED90'
+        Module = 'CSampleHeaderWriter'
         Source = '00/c2/CUnprovenTransferVisitor00C2ED90_CUnprovenTransferVisitor00C2ED90_00c2ee20.cpp'
         TestSource = '00/c2/CUnprovenTransferVisitor00C2ED90_CUnprovenTransferVisitor00C2ED90_00c2ee20_test.cpp'
         PassPattern = '00c2ee20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2ee40'
-        Module = 'CUnprovenTransferVisitor_00C2EDC0'
+        Module = 'CDriverRecordWriter'
         Source = '00/c2/CUnprovenTransferVisitor00C2EDC0_CUnprovenTransferVisitor00C2EDC0_00c2ee40.cpp'
         TestSource = '00/c2/CUnprovenTransferVisitor00C2EDC0_CUnprovenTransferVisitor00C2EDC0_00c2ee40_test.cpp'
         PassPattern = '00c2ee40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2ee60'
-        Module = 'CUnprovenTransferVisitor_00C2EDF0'
+        Module = 'CEventRecordWriter'
         Source = '00/c2/CUnprovenTransferVisitor00C2EDF0_CUnprovenTransferVisitor00C2EDF0_00c2ee60.cpp'
         TestSource = '00/c2/CUnprovenTransferVisitor00C2EDF0_CUnprovenTransferVisitor00C2EDF0_00c2ee60_test.cpp'
         PassPattern = '00c2ee60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2f030'
-        Module = 'PKCAutoDelete<CUnprovenTransferRecord_00C3B850>'
+        Module = 'PKCAutoDelete<SSampleHeader>'
         Source = '00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B850_PKCAutoDelete_00c2f030.cpp'
         TestSource = '00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B850_PKCAutoDelete_00c2f030_test.cpp'
         PassPattern = '00c2f030_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2f150'
-        Module = 'PKCAutoDelete<CUnprovenTransferRecord_00C3B970>'
+        Module = 'PKCAutoDelete<SDriverRecord>'
         Source = '00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B970_PKCAutoDelete_00c2f150.cpp'
         TestSource = '00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B970_PKCAutoDelete_00c2f150_test.cpp'
         PassPattern = '00c2f150_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2f270'
-        Module = 'PKCAutoDelete<CUnprovenTransferRecord_00C3B7A0>'
+        Module = 'PKCAutoDelete<CEventRecord>'
         Source = '00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B7A0_PKCAutoDelete_00c2f270.cpp'
         TestSource = '00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B7A0_PKCAutoDelete_00c2f270_test.cpp'
         PassPattern = '00c2f270_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2f7d0'
-        Module = 'CUnprovenRecordList_00c2f7d0'
+        Module = 'CRecordList<SSampleHeader>'
         Source = '00/c2/CUnprovenRecordList00c2f7d0_Transfer_00c2f7d0.cpp'
         TestSource = '00/c2/CUnprovenRecordList00c2f7d0_Transfer_00c2f7d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -358895,7 +358898,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2fa20'
-        Module = 'CUnprovenRecordList_00c2fa20'
+        Module = 'CRecordList<SDriverRecord>'
         Source = '00/c2/CUnprovenRecordList00c2fa20_Transfer_00c2fa20.cpp'
         TestSource = '00/c2/CUnprovenRecordList00c2fa20_Transfer_00c2fa20_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -358903,7 +358906,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2fc70'
-        Module = 'CUnprovenRecordList_00c2fc70'
+        Module = 'CRecordList<CEventRecord>'
         Source = '00/c2/CUnprovenRecordList00c2fc70_Transfer_00c2fc70.cpp'
         TestSource = '00/c2/CUnprovenRecordList00c2fc70_Transfer_00c2fc70_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -385139,14 +385142,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b840'
-        Module = 'CUnprovenTransferRecord_00C3B850'
+        Module = 'SSampleHeader'
         Source = '00/c3/CUnprovenTransferRecord00C3B850_CUnprovenTransferRecord00C3B850_00c3b840.cpp'
         TestSource = '00/c3/CUnprovenTransferRecord00C3B850_CUnprovenTransferRecord00C3B850_00c3b840_test.cpp'
         PassPattern = '00c3b840_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3b960'
-        Module = 'CUnprovenTransferRecord_00C3B970'
+        Module = 'SDriverRecord'
         Source = '00/c3/CUnprovenTransferRecord00C3B970_CUnprovenTransferRecord00C3B970_00c3b960.cpp'
         TestSource = '00/c3/CUnprovenTransferRecord00C3B970_CUnprovenTransferRecord00C3B970_00c3b960_test.cpp'
         PassPattern = '00c3b960_TEST PASS'

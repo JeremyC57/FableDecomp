@@ -62,7 +62,22 @@ template <class T> class CRecordList {
 public:
     CRecordList();                                          // 0x00C304F0 0x00C305E0 0x00C306D0
     ~CRecordList();                                         // 0x00C30550 0x00C30640 0x00C30730
+#ifdef FABLE_RETAIL_CRECORDLIST_TRANSFER
+    bool Transfer(PKSerialiseCParser* archive);             // 0x00C2F7D0 0x00C2FA20 0x00C2FC70
+#endif
     typename CRecordListClass<T>::List m_list;              // +0x00
 };
+
+#ifdef FABLE_RETAIL_CBANKDATA_RECORD_LISTS
+struct CBankData {                                          // 0x30 bytes
+    CRecordList<SSampleHeader> m_samples;                   // +0x00
+    CRecordList<SDriverRecord> m_drivers;                   // +0x10
+    CRecordList<CEventRecord>  m_events;                    // +0x20
+    CBankData();                                            // 0x00C2EED0
+    ~CBankData();                                           // 0x00C2EF30
+    bool Transfer(PKSerialiseCParser& parser);              // 0x00C2EE80
+};
+FABLE_STATIC_ASSERT_AT(200, sizeof(CBankData) == 0x30);
+#endif
 
 #endif // FABLE_LIBPK_CBANKRECORDLISTS_H

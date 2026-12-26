@@ -1,0 +1,69 @@
+moves 66 expected 66
+
+MOVE	00c2ed90	standin	->	agree_descriptive	1	?Visit@CSampleHeaderWriter@@UAEXPAUSSampleHeader@@@Z
+MOVE	00c2edc0	standin	->	agree_descriptive	1	?Visit@CDriverRecordWriter@@UAEXPAUSDriverRecord@@@Z
+MOVE	00c2edf0	standin	->	agree_descriptive	1	?Visit@CEventRecordWriter@@UAEXPAUCEventRecord@@@Z
+MOVE	00c2ee20	standin	->	agree_descriptive	1	??0CSampleHeaderWriter@@QAE@PAUPKSerialiseCParser@@@Z
+MOVE	00c2ee40	standin	->	agree_descriptive	1	??0CDriverRecordWriter@@QAE@PAUPKSerialiseCParser@@@Z
+MOVE	00c2ee60	standin	->	agree_descriptive	1	??0CEventRecordWriter@@QAE@PAUPKSerialiseCParser@@@Z
+MOVE	00c2ef90	generated_linkonly	->	agree_descriptive	1	??_GSSampleHeader@@QAEPAXI@Z
+MOVE	00c2efc0	generated_linkonly	->	agree_descriptive	1	??_GSDriverRecord@@QAEPAXI@Z
+MOVE	00c2eff0	generated_linkonly	->	agree_descriptive	1	??_GCEventRecord@@QAEPAXI@Z
+MOVE	00c2f030	standin	->	agree_descriptive	1	??1?$PKCAutoDelete@USSampleHeader@@@@QAE@XZ
+MOVE	00c2f070	split_unknown	->	agree_descriptive	1	?Release@?$PKCAutoDelete@USSampleHeader@@@@QAEPAUSSampleHeader@@XZ
+MOVE	00c2f150	standin	->	agree_descriptive	1	??1?$PKCAutoDelete@USDriverRecord@@@@QAE@XZ
+MOVE	00c2f190	split_unknown	->	agree_descriptive	1	?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ
+MOVE	00c2f270	standin	->	agree_descriptive	1	??1?$PKCAutoDelete@UCEventRecord@@@@QAE@XZ
+MOVE	00c2f2b0	split_unknown	->	agree_descriptive	1	?Release@?$PKCAutoDelete@UCEventRecord@@@@QAEPAUCEventRecord@@XZ
+MOVE	00c2f3b0	split_unknown	->	agree_descriptive	1	??1CSampleHeaderWriter@@UAE@XZ
+MOVE	00c2f3c0	standin	->	agree_descriptive	1	??_GCSampleHeaderWriter@@UAEPAXI@Z
+MOVE	00c2f3e0	split_unknown	->	agree_descriptive	1	??1CDriverRecordWriter@@UAE@XZ
+MOVE	00c2f3f0	standin	->	agree_descriptive	1	??_GCDriverRecordWriter@@UAEPAXI@Z
+MOVE	00c2f410	split_unknown	->	agree_descriptive	1	??1CEventRecordWriter@@UAE@XZ
+MOVE	00c2f420	generated_linkonly	->	agree_descriptive	1	??_GCEventRecordWriter@@UAEPAXI@Z
+MOVE	00c2f440	standin	->	agree_descriptive	1	??_GCSampleHeaderVisitor@@UAEPAXI@Z
+MOVE	00c2f460	standin	->	agree_descriptive	1	??_GCDriverRecordVisitor@@UAEPAXI@Z
+MOVE	00c2f480	standin	->	agree_descriptive	1	??_GCEventRecordVisitor@@UAEPAXI@Z
+MOVE	00c2f7d0	split_unknown	->	agree_descriptive	1	?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z
+MOVE	00c2fa20	split_unknown	->	agree_descriptive	1	?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z
+MOVE	00c2fc70	split_unknown	->	agree_descriptive	1	?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z
+MOVE	00c31960	split_unknown	->	agree_unverified	1	?IsReading@PKSerialiseCParser@@QAE_NXZ
+MOVE	00c31b30	split_unknown	->	agree_descriptive	1	?Transfer@PKSerialiseCParser@@QAE_NPAXK@Z
+MOVE	00c31b50	split_unknown	->	agree_unverified	1	?TransferSize@PKSerialiseCParser@@QAE_NPAK@Z
+MOVE	00c31b60	split_unknown	->	agree_descriptive	1	?TransferLong@PKSerialiseCParser@@QAE_NPAJ@Z
+MOVE	00c31b70	split_unknown	->	agree_descriptive	1	?TransferShort@PKSerialiseCParser@@QAE_NPAG@Z
+MOVE	00c31b80	split_unknown	->	agree_descriptive	1	?TransferFloat@PKSerialiseCParser@@QAE_NPAM@Z
+MOVE	00c31b90	split_unknown	->	agree_unverified	1	?TransferString@PKSerialiseCParser@@QAE_NAAVCString@@@Z
+MOVE	00c31d40	split_unknown	->	agree_unverified	1	?TransferVersion@PKSerialiseCParser@@QAEEK@Z
+MOVE	00c3b650	agree_unverified	->	agree_descriptive	1	??1?$PKCAutoDeleteArray@K@@QAE@XZ
+MOVE	00c3b690	split_unknown	->	agree_descriptive	1	??0CEventRecord@@QAE@XZ
+MOVE	00c3b6b0	split_unknown	->	agree_descriptive	1	??1CEventRecord@@QAE@XZ
+MOVE	00c3b7a0	split_unknown	->	agree_descriptive	1	?Serialise@CEventRecord@@QAE_NAAUPKSerialiseCParser@@@Z
+MOVE	00c3b840	split_unknown	->	agree_descriptive	1	??1SSampleHeader@@QAE@XZ
+MOVE	00c3b850	split_unknown	->	agree_descriptive	1	?Serialise@SSampleHeader@@QAE_NAAUPKSerialiseCParser@@@Z
+MOVE	00c3b930	split_unknown	->	agree_descriptive	1	??0SSampleHeader@@QAE@XZ
+MOVE	00c3b960	split_unknown	->	agree_descriptive	1	??1SDriverRecord@@QAE@XZ
+MOVE	00c3b970	split_unknown	->	agree_descriptive	1	?Serialise@SDriverRecord@@QAE_NAAUPKSerialiseCParser@@@Z
+MOVE	00c3baf0	standin	->	agree_descriptive	1	??0SDriverRecord@@QAE@XZ
+MOVE	01213c60	standin	->	agree_unverified	1	??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z
+MOVE	01213c80	standin	->	agree_std	1	?Release@?$PKCAutoDelete@USSampleHeader@@@@QAEPAUSSampleHeader@@XZ
+MOVE	01213ca0	standin	->	agree_std	1	?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ
+MOVE	01213cc0	standin	->	agree_std	1	?Release@?$PKCAutoDelete@UCEventRecord@@@@QAEPAUCEventRecord@@XZ
+MOVE	01213ce0	standin	->	agree_std	1	?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z
+MOVE	01213ceb	standin	->	agree_std	1	?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z
+MOVE	01213cf3	standin	->	agree_std	1	?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z
+MOVE	01213d30	standin	->	agree_std	1	?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z
+MOVE	01213d3b	standin	->	agree_std	1	?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z
+MOVE	01213d43	standin	->	agree_std	1	?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z
+MOVE	01213d80	standin	->	agree_std	1	?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z
+MOVE	01213d8b	standin	->	agree_std	1	?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z
+MOVE	01213d93	standin	->	agree_std	1	?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z
+MOVE	01214110	standin	->	agree_unverified	1	?Resize@?$PKCAutoDeleteArray@K@@QAEXK@Z
+MOVE	01214e30	standin	->	agree_std	1	??1CEventRecord@@QAE@XZ
+MOVE	012b4964	split_unknown	->	agree_descriptive	1	
+MOVE	012b496c	split_unknown	->	agree_descriptive	1	
+MOVE	012b4974	split_unknown	->	agree_descriptive	1	
+MOVE	012b497c	standin	->	agree_descriptive	1	
+MOVE	012b4984	standin	->	agree_descriptive	1	
+MOVE	012b498c	standin	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -45532,41 +45532,41 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c2eab0	ProcessAllDrivers	CBankProcessor	unknown	undefined	0		0	yes	accepted									
 00c2eb00	Load	CBankProcessor	unknown	undefined	0		0	yes	accepted									
 00c2eba0	~CSubEventName	CSubEventName	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CCharStringData_Release_00c2eba0.cpp
-00c2ebc0	PKCAutoDeleteArray_RangeCheck_Abort	_global	unknown	undefined	0		0	yes	accepted									
+00c2ebc0	operator[]	PKCAutoDeleteArray<unsigned long>	unknown	undefined	0		0	yes	accepted									
 00c2ecd0	IsSubEvent	CSubEventName	unknown	undefined	0		0	yes	accepted									
 00c2ed20	RemoveSuffix	CSubEventName	unknown	undefined	0		0	yes	accepted									
 00c2ed50	Prepare	CBankData	__thiscall	bool	1	CIsThingAlive *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CIsThingAlive_operator_00c2ed50.cpp
 00c2ed70	operator()	NScript::CIsThingAlive	__thiscall	bool	1	CIsThingAlive *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CIsThingAlive_operator_00c2ed70.cpp
-00c2ed90	Visit	CUnprovenTransferVisitor_00C2ED90	unknown	undefined	0		0	yes	accepted									
-00c2edc0	Visit	CUnprovenTransferVisitor_00C2EDC0	unknown	undefined	0		0	yes	accepted									
-00c2edf0	Visit	CUnprovenTransferVisitor_00C2EDF0	unknown	undefined	0		0	yes	accepted									
-00c2ee20	CUnprovenTransferVisitor_00C2ED90	CUnprovenTransferVisitor_00C2ED90	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
-00c2ee40	CUnprovenTransferVisitor_00C2EDC0	CUnprovenTransferVisitor_00C2EDC0	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
-00c2ee60	CUnprovenTransferVisitor_00C2EDF0	CUnprovenTransferVisitor_00C2EDF0	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
-00c2ee80	Transfer	CPKSerialisedShaderGroup_00c2ee80	__thiscall	bool	2	CFilter_Bind4<CMessageEventFilter_IsOfType,CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange>,CMessageEventFilter_ThingSearchFilter<CThingFilter_IsValidGossipee>,CMessageEventFilter_ThingSearchFilter<CThingFilter_IsNavLineOfSightToThing>_> *,CMessageEvent *	1	yes	accepted									
+00c2ed90	Visit	CSampleHeaderWriter	unknown	undefined	0		0	yes	accepted									
+00c2edc0	Visit	CDriverRecordWriter	unknown	undefined	0		0	yes	accepted									
+00c2edf0	Visit	CEventRecordWriter	unknown	undefined	0		0	yes	accepted									
+00c2ee20	CSampleHeaderWriter	CSampleHeaderWriter	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
+00c2ee40	CDriverRecordWriter	CDriverRecordWriter	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
+00c2ee60	CEventRecordWriter	CEventRecordWriter	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
+00c2ee80	Transfer	CBankData	__thiscall	bool	2	CFilter_Bind4<CMessageEventFilter_IsOfType,CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange>,CMessageEventFilter_ThingSearchFilter<CThingFilter_IsValidGossipee>,CMessageEventFilter_ThingSearchFilter<CThingFilter_IsNavLineOfSightToThing>_> *,CMessageEvent *	1	yes	accepted									
 00c2eed0	CBankData	CBankData	__thiscall	undefined	1	WaypointData *	0	yes	accepted									
 00c2ef30	~CBankData	CBankData	__thiscall	void	1	WaypointData *	1	yes	accepted									
-00c2ef90	ScalarDeletingDtor_00c2ef90	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ef90.cpp
-00c2efc0	ScalarDeletingDtor_00c2efc0	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2efc0.cpp
-00c2eff0	ScalarDeletingDtor_00c2eff0	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2eff0.cpp
-00c2f030	~PKCAutoDelete	PKCAutoDelete<CUnprovenTransferRecord_00C3B850>	__thiscall	void	1	CActiveFile *	1	yes	accepted									
-00c2f070	Release	PKCAutoDelete<CUnprovenPKObject_00c2f070>	unknown	undefined	0		0	yes	accepted									
-00c2f150	~PKCAutoDelete	PKCAutoDelete<CUnprovenTransferRecord_00C3B970>	__thiscall	void	1	CActiveFile *	1	yes	accepted									
-00c2f190	Release	PKCAutoDelete<CUnprovenPKObject_00c2f190>	unknown	undefined	0		0	yes	accepted									
-00c2f270	~PKCAutoDelete	PKCAutoDelete<CUnprovenTransferRecord_00C3B7A0>	__thiscall	void	1	CActiveFile *	1	yes	accepted									
-00c2f2b0	Release	PKCAutoDelete<CUnprovenPKObject_00c2f2b0>	unknown	undefined	0		0	yes	accepted									
+00c2ef90	`scalar_deleting_destructor'	SSampleHeader	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ef90.cpp
+00c2efc0	`scalar_deleting_destructor'	SDriverRecord	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2efc0.cpp
+00c2eff0	`scalar_deleting_destructor'	CEventRecord	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2eff0.cpp
+00c2f030	~PKCAutoDelete	PKCAutoDelete<SSampleHeader>	__thiscall	void	1	CActiveFile *	1	yes	accepted									
+00c2f070	Release	PKCAutoDelete<SSampleHeader>	unknown	undefined	0		0	yes	accepted									
+00c2f150	~PKCAutoDelete	PKCAutoDelete<SDriverRecord>	__thiscall	void	1	CActiveFile *	1	yes	accepted									
+00c2f190	Release	PKCAutoDelete<SDriverRecord>	unknown	undefined	0		0	yes	accepted									
+00c2f270	~PKCAutoDelete	PKCAutoDelete<CEventRecord>	__thiscall	void	1	CActiveFile *	1	yes	accepted									
+00c2f2b0	Release	PKCAutoDelete<CEventRecord>	unknown	undefined	0		0	yes	accepted									
 00c2f380	SetMemberConst_00c2f380	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2f380.cpp
 00c2f390	SetMemberConst_00c2f390	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2f390.cpp
 00c2f3a0	SetMemberConst_00c2f3a0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2f3a0.cpp
-00c2f3b0	SetMemberConst_00c2f3b0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2f3b0.cpp
-00c2f3c0	`scalar deleting destructor'	CVtable_012b497c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3c0.cpp
-00c2f3e0	SetMemberConst_00c2f3e0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2f3e0.cpp
-00c2f3f0	`scalar deleting destructor'	CVtable_012b4984	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3f0.cpp
-00c2f410	SetMemberConst_00c2f410	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2f410.cpp
-00c2f420	`scalar deleting destructor'	CVtable_012b498c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f420.cpp
-00c2f440	ScalarDeletingDestructor	CVtable_012b4964	unknown	undefined	0		0			discovered	gapscan							
-00c2f460	ScalarDeletingDestructor	CVtable_012b496c	unknown	undefined	0		0			discovered	gapscan							
-00c2f480	ScalarDeletingDestructor	CVtable_012b4974	unknown	undefined	0		0			discovered	gapscan							
+00c2f3b0	~CSampleHeaderWriter	CSampleHeaderWriter	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2f3b0.cpp
+00c2f3c0	`scalar_deleting_destructor'	CSampleHeaderWriter	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3c0.cpp
+00c2f3e0	~CDriverRecordWriter	CDriverRecordWriter	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2f3e0.cpp
+00c2f3f0	`scalar_deleting_destructor'	CDriverRecordWriter	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3f0.cpp
+00c2f410	~CEventRecordWriter	CEventRecordWriter	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2f410.cpp
+00c2f420	`scalar_deleting_destructor'	CEventRecordWriter	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f420.cpp
+00c2f440	`scalar_deleting_destructor'	CSampleHeaderVisitor	unknown	undefined	0		0			discovered	gapscan							
+00c2f460	`scalar_deleting_destructor'	CDriverRecordVisitor	unknown	undefined	0		0			discovered	gapscan							
+00c2f480	`scalar_deleting_destructor'	CEventRecordVisitor	unknown	undefined	0		0			discovered	gapscan							
 00c2f4c0	sub_00c2f4c0	_global	unknown	undefined	0		0			discovered	gapscan							
 00c2f4d0	vfunc_6	CVtable_012b4998	__thiscall	void	2	CManager *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CManager_CManagerUpdateErrorMessagea_00c2f4d0.cpp
 00c2f4e0	vfunc_7	CVtable_012b4998	__thiscall	bool	3	CTCCreatureNavigation *,C3DVector *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2f4e0.cpp
@@ -45600,19 +45600,19 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c2f790	Reserve	PKCTRList<CUnprovenListItem_012b4a18>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c2f7a0	GetCount	PKCTRList<CUnprovenListItem_012b4a18>	unknown	undefined	0		0			discovered	gapscan		chunk 1001 split (vtable-cell evidence: SPLITS.tsv)					
 00c2f7b0	`scalar deleting destructor'	CVtable_012b4a18	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f7b0.cpp
-00c2f7d0	Transfer	CUnprovenRecordList_00c2f7d0	unknown	undefined	0		0	yes	accepted									
+00c2f7d0	Transfer	CRecordList<SSampleHeader>	unknown	undefined	0		0	yes	accepted									
 00c2f970	~PKCTRKeyedList	PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2f970.cpp
 00c2f980	Call_00c2f980	_unattributed	__thiscall	ulong	1	CIndexBuffer *	1	yes	accepted									
 00c2f9d0	SetMemberConst_00c2f9d0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2f9d0.cpp
 00c2f9e0	sub_00c2f9e0	_global	unknown	undefined	0		0			discovered	gapscan							
 00c2fa00	Slot17_ScalarDeletingDestructor	CVtable_012b4a18	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2fa00.cpp
-00c2fa20	Transfer	CUnprovenRecordList_00c2fa20	unknown	undefined	0		0	yes	accepted									
+00c2fa20	Transfer	CRecordList<SDriverRecord>	unknown	undefined	0		0	yes	accepted									
 00c2fbc0	~PKCTRKeyedList	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2fbc0.cpp
 00c2fbd0	Call_00c2fbd0	_unattributed	__thiscall	ulong	1	CIndexBuffer *	1	yes	accepted									
 00c2fc20	SetMemberConst_00c2fc20	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2fc20.cpp
 00c2fc30	sub_00c2fc30	_global	unknown	undefined	0		0			discovered	gapscan							
 00c2fc50	Slot19_ScalarDeletingDestructor	CVtable_012b4a18	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2fc50.cpp
-00c2fc70	Transfer	CUnprovenRecordList_00c2fc70	unknown	undefined	0		0	yes	accepted									
+00c2fc70	Transfer	CRecordList<CEventRecord>	unknown	undefined	0		0	yes	accepted									
 00c2fe10	~PKCTRKeyedList	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2fe10.cpp
 00c2fe20	Call_00c2fe20	_unattributed	__thiscall	ulong	1	CIndexBuffer *	1	yes	accepted									
 00c2fe70	SetMemberConst_00c2fe70	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2fe70.cpp
@@ -45701,7 +45701,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c31560	CEngineWaterBackgroundSubPatch_Constructor	_global	unknown	undefined	0		0	yes	accepted									
 00c31660	OnRecord	CSampleTableReader_012b4d40	unknown	undefined	0		0			discovered	gapscan							
 00c31710	CControllerDisconnect_Constructor	_global	unknown	undefined	0		0	yes	accepted									
-00c31810	Resize	PKCAutoDeleteArray::PKCAutoDeleteArray	unknown	undefined	0		0	yes	accepted									
+00c31810	Resize	PKCAutoDeleteArray<unsigned long>	unknown	undefined	0		0	yes	accepted									
 00c31960	IsInitialised	CGraphicFrame	__thiscall	bool	1	CGraphicFrame *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CGraphicFrame_IsInitialised_00c31960.cpp
 00c31970	CUnprovenRecord_00c31970	CUnprovenRecord_00c31970	__thiscall	undefined	2	CThingFilter_SolidToThing *,CThing *	0	yes	accepted									
 00c31990	CValueHolder_00c31990	CValueHolder_00c31990	__thiscall	undefined	3	CSBAgents *,vector<CSteeringAgent_const*,std::allocator<CSteeringAgent_const*>_> *,CSteeringAgent *	0	yes	accepted									
@@ -45709,9 +45709,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c31a70	ValidateWriter	PKSerialiseCParser	unknown	undefined	0		0	yes	accepted									
 00c31b30	Transfer	PKSerialiseCParser	__thiscall	void	3	CDisplayViewManager *,CInterpolationInfo *,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CDisplayViewManager_Render_00c31b30.cpp
 00c31b50	TransferSize	PKSerialiseCParser	__thiscall	void	2	CMainGameComponent *,CWideString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CMainGameComponent_BeginInputLoading_00c31b50.cpp
-00c31b60	BeginInputLoading	CMainGameComponent	__thiscall	void	2	CMainGameComponent *,CWideString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CMainGameComponent_BeginInputLoading_00c31b60.cpp
-00c31b70	BeginInputLoading	CMainGameComponent	__thiscall	void	2	CMainGameComponent *,CWideString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CMainGameComponent_BeginInputLoading_00c31b70.cpp
-00c31b80	BeginInputLoading	CMainGameComponent	__thiscall	void	2	CMainGameComponent *,CWideString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CMainGameComponent_BeginInputLoading_00c31b80.cpp
+00c31b60	TransferLong	PKSerialiseCParser	__thiscall	void	2	CMainGameComponent *,CWideString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CMainGameComponent_BeginInputLoading_00c31b60.cpp
+00c31b70	TransferShort	PKSerialiseCParser	__thiscall	void	2	CMainGameComponent *,CWideString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CMainGameComponent_BeginInputLoading_00c31b70.cpp
+00c31b80	TransferFloat	PKSerialiseCParser	__thiscall	void	2	CMainGameComponent *,CWideString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CMainGameComponent_BeginInputLoading_00c31b80.cpp
 00c31b90	TransferString	PKSerialiseCParser	unknown	undefined	0		0	yes	accepted									
 00c31d40	TransferVersion	PKSerialiseCParser	unknown	undefined	0		0	yes	accepted									
 00c31d80	PKCAutoFile	PKCAutoFile	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_EHepilog3_00c31d80.cpp
@@ -46218,20 +46218,20 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3b580	CSampleIndexList	CSampleIndexList	__thiscall	undefined	2	CActionParamString *,CWideString *	0	yes	accepted									
 00c3b5d0	~CSampleIndexList	CSampleIndexList	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 00c3b620	`scalar_deleting_destructor'	CSampleIndexList	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeBackgroundPatch_vectordeletingdestructor_00c3b620.cpp
-00c3b650	OnReadFinished	CFileInstaller::CActiveFile	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CActiveFile_OnReadFinished_00c3b650.cpp
+00c3b650	~PKCAutoDeleteArray	PKCAutoDeleteArray<unsigned long>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CActiveFile_OnReadFinished_00c3b650.cpp
 00c3b670	CShaderResourceList_00c3b670	CShaderResourceList_00c3b670	__thiscall	undefined	2	CControllerDisconnect *,long	0	yes	accepted									
-00c3b690	Close	CWADFile	__thiscall	void	1	CWADFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CWADFile_Close_00c3b690.cpp
-00c3b6b0	~CUnprovenTransferRecord_00C3B7A0	CUnprovenTransferRecord_00C3B7A0	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
+00c3b690	CEventRecord	CEventRecord	__thiscall	void	1	CWADFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CWADFile_Close_00c3b690.cpp
+00c3b6b0	~CEventRecord	CEventRecord	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 00c3b710	Assign	CShaderResourceArray::CShaderResourceArray	unknown	undefined	0		0	yes	accepted									
-00c3b7a0	Serialise	CBankCriteria_00c3b7a0	unknown	undefined	0		0	yes	accepted									
-00c3b840	~CUnprovenTransferRecord_00C3B850	CUnprovenTransferRecord_00C3B850	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
-00c3b850	Serialise	CBankSampleInfo_00c3b850	unknown	undefined	0		0	yes	accepted									
+00c3b7a0	Serialise	CEventRecord	unknown	undefined	0		0	yes	accepted									
+00c3b840	~SSampleHeader	SSampleHeader	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
+00c3b850	Serialise	SSampleHeader	unknown	undefined	0		0	yes	accepted									
 00c3b900	SWaveEntry	SWaveEntry	__thiscall	undefined	2	CLandscapeLayerMesh *,CEngineLandscapeMap *	0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\c3\0x00C3B900_CLandscapeLayerMesh_CLandscapeLayerMesh.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\CLandscapeLayerMesh_CLandscapeLayerMesh_00c3b900.cpp
-00c3b930	SRecord_00c3b930	SRecord_00c3b930	__thiscall	undefined	1	CVsyncCallbackTimerInfo *	0	yes	accepted									
-00c3b960	~CUnprovenTransferRecord_00C3B970	CUnprovenTransferRecord_00C3B970	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
-00c3b970	CComplexShaderSet_LoadAllShaders	_global	unknown	undefined	0		0	yes	accepted									
+00c3b930	SSampleHeader	SSampleHeader	__thiscall	undefined	1	CVsyncCallbackTimerInfo *	0	yes	accepted									
+00c3b960	~SDriverRecord	SDriverRecord	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
+00c3b970	Serialise	SDriverRecord	unknown	undefined	0		0	yes	accepted									
 00c3baa0	CAutoMapEntry_00c3baa0	CAutoMapEntry_00c3baa0	__thiscall	undefined	2	CEngineWaterBackgroundSubPatch *,CEngineLandscapeMap *	0	yes	accepted									
-00c3baf0	CAutoMapEntry_00c3baf0	CAutoMapEntry_00c3baf0	__thiscall	undefined	2	CEngineWaterBackgroundSubPatch *,CEngineLandscapeMap *	0	yes	accepted									
+00c3baf0	SDriverRecord	SDriverRecord	__thiscall	undefined	2	CEngineWaterBackgroundSubPatch *,CEngineLandscapeMap *	0	yes	accepted									
 00c3bb40	CAudioBankTableReader	CAudioBankTableReader	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c3\global_EHepilog3_00c3bb40.cpp
 00c3bb50	Load	CAudioBankTableReader	unknown	undefined	0		0	yes	accepted									
 00c3bcb0	LoadCriteria	CAudioBankTableReader	unknown	undefined	0		0	yes	accepted									

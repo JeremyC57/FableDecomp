@@ -1,0 +1,90 @@
+addr       parity           behav  name
+00c2ebc0   RELOCATION_MATCH PASS   operator[]
+00c2f070   RELOCATION_MATCH PASS   Release
+00c2f270   RELOCATION_MATCH PASS   ~PKCAutoDelete
+00c2f3f0   WARN STANDIN_LEAF ??_GCDriverRecordWriter@@UAEPAXI@Z (catalog CDriverRecordWriter::`scalar_deleting_destructor'; names another function)
+00c2f3f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2fc70   WARN RELOC_NAME: ?IsReading@PKSerialiseCParser@@QAE_NXZ -> 00c31960 labelled 'CGraphicFrame::IsInitialised'
+00c2fc70   RELOCATION_MATCH PASS   Transfer
+00c31b70   RELOCATION_MATCH PASS   TransferShort
+00c3b6b0   RELOCATION_MATCH PASS   ~CEventRecord
+00c2f3e0   RELOCATION_MATCH PASS   ~CDriverRecordWriter
+01213c80   RELOCATION_MATCH PASS   Unwind@01213c80
+01213ce0   RELOCATION_MATCH PASS   Unwind@01213ce0
+01213d30   RELOCATION_MATCH PASS   Unwind@01213d30
+01213d80   RELOCATION_MATCH PASS   Unwind@01213d80
+01214110   RELOCATION_MATCH PASS   Unwind@01214110
+
+WINS: 13
+  00c2ebc0 RELOCATION_MATCH PKCAutoDeleteArray<unsigned long>::??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z
+  00c2f070 RELOCATION_MATCH PKCAutoDelete<SSampleHeader>::?Release@?$PKCAutoDelete@USSampleHeader@@@@QAEPAUSSampleHeader@@XZ
+  00c2f270 RELOCATION_MATCH PKCAutoDelete<CEventRecord>::??1?$PKCAutoDelete@UCEventRecord@@@@QAE@XZ
+  00c2f3f0 RELOCATION_MATCH CDriverRecordWriter::??_GCDriverRecordWriter@@UAEPAXI@Z
+  00c2fc70 RELOCATION_MATCH CRecordList<CEventRecord>::?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z
+  00c31b70 RELOCATION_MATCH PKSerialiseCParser::?TransferShort@PKSerialiseCParser@@QAE_NPAG@Z
+  00c3b6b0 RELOCATION_MATCH CEventRecord::??1CEventRecord@@QAE@XZ
+  00c2f3e0 RELOCATION_MATCH CDriverRecordWriter::??1CDriverRecordWriter@@UAE@XZ
+  01213c80 RELOCATION_MATCH _global::Unwind@01213c80
+  01213ce0 RELOCATION_MATCH _global::Unwind@01213ce0
+  01213d30 RELOCATION_MATCH _global::Unwind@01213d30
+  01213d80 RELOCATION_MATCH _global::Unwind@01213d80
+  01214110 RELOCATION_MATCH _global::Unwind@01214110
+addr       parity           behav  name
+00c2ee80   RELOCATION_MATCH PASS   Transfer
+00c2f150   RELOCATION_MATCH PASS   ~PKCAutoDelete
+00c2f2b0   RELOCATION_MATCH PASS   Release
+00c2f7d0   WARN RELOC_NAME: ?IsReading@PKSerialiseCParser@@QAE_NXZ -> 00c31960 labelled 'CGraphicFrame::IsInitialised'
+00c2f7d0   RELOCATION_MATCH PASS   Transfer
+00c31810   RELOCATION_MATCH PASS   Resize
+00c31b80   RELOCATION_MATCH PASS   TransferFloat
+00c3b970   RELOCATION_MATCH PASS   Serialise
+00c2f410   RELOCATION_MATCH PASS   ~CEventRecordWriter
+01213ca0   RELOCATION_MATCH PASS   Unwind@01213ca0
+01213ceb   RELOCATION_MATCH PASS   Unwind@01213ceb
+01213d3b   RELOCATION_MATCH PASS   Unwind@01213d3b
+01213d8b   RELOCATION_MATCH PASS   Unwind@01213d8b
+01214e30   RELOCATION_MATCH PASS   Unwind@01214e30
+
+WINS: 13
+  00c2ee80 RELOCATION_MATCH CBankData::?Transfer@CBankData@@QAE_NAAUPKSerialiseCParser@@@Z
+  00c2f150 RELOCATION_MATCH PKCAutoDelete<SDriverRecord>::??1?$PKCAutoDelete@USDriverRecord@@@@QAE@XZ
+  00c2f2b0 RELOCATION_MATCH PKCAutoDelete<CEventRecord>::?Release@?$PKCAutoDelete@UCEventRecord@@@@QAEPAUCEventRecord@@XZ
+  00c2f7d0 RELOCATION_MATCH CRecordList<SSampleHeader>::?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z
+  00c31810 RELOCATION_MATCH PKCAutoDeleteArray<unsigned long>::?Resize@?$PKCAutoDeleteArray@K@@QAEXK@Z
+  00c31b80 RELOCATION_MATCH PKSerialiseCParser::?TransferFloat@PKSerialiseCParser@@QAE_NPAM@Z
+  00c3b970 RELOCATION_MATCH SDriverRecord::?Serialise@SDriverRecord@@QAE_NAAUPKSerialiseCParser@@@Z
+  00c2f410 RELOCATION_MATCH CEventRecordWriter::??1CEventRecordWriter@@UAE@XZ
+  01213ca0 RELOCATION_MATCH _global::Unwind@01213ca0
+  01213ceb RELOCATION_MATCH _global::Unwind@01213ceb
+  01213d3b RELOCATION_MATCH _global::Unwind@01213d3b
+  01213d8b RELOCATION_MATCH _global::Unwind@01213d8b
+  01214e30 RELOCATION_MATCH _global::Unwind@01214e30
+addr       parity           behav  name
+00c2f030   RELOCATION_MATCH PASS   ~PKCAutoDelete
+00c2f190   RELOCATION_MATCH PASS   Release
+00c2f3c0   WARN STANDIN_LEAF ??_GCSampleHeaderWriter@@UAEPAXI@Z (catalog CSampleHeaderWriter::`scalar_deleting_destructor'; names another function)
+00c2f3c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2fa20   WARN RELOC_NAME: ?IsReading@PKSerialiseCParser@@QAE_NXZ -> 00c31960 labelled 'CGraphicFrame::IsInitialised'
+00c2fa20   RELOCATION_MATCH PASS   Transfer
+00c31b60   RELOCATION_MATCH PASS   TransferLong
+00c3b650   RELOCATION_MATCH PASS   ~PKCAutoDeleteArray
+00c2f3b0   RELOCATION_MATCH PASS   ~CSampleHeaderWriter
+01213c60   RELOCATION_MATCH PASS   Unwind@01213c60
+01213cc0   RELOCATION_MATCH PASS   Unwind@01213cc0
+01213cf3   RELOCATION_MATCH PASS   Unwind@01213cf3
+01213d43   RELOCATION_MATCH PASS   Unwind@01213d43
+01213d93   RELOCATION_MATCH PASS   Unwind@01213d93
+
+WINS: 12
+  00c2f030 RELOCATION_MATCH PKCAutoDelete<SSampleHeader>::??1?$PKCAutoDelete@USSampleHeader@@@@QAE@XZ
+  00c2f190 RELOCATION_MATCH PKCAutoDelete<SDriverRecord>::?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ
+  00c2f3c0 RELOCATION_MATCH CSampleHeaderWriter::??_GCSampleHeaderWriter@@UAEPAXI@Z
+  00c2fa20 RELOCATION_MATCH CRecordList<SDriverRecord>::?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z
+  00c31b60 RELOCATION_MATCH PKSerialiseCParser::?TransferLong@PKSerialiseCParser@@QAE_NPAJ@Z
+  00c3b650 RELOCATION_MATCH PKCAutoDeleteArray<unsigned long>::??1?$PKCAutoDeleteArray@K@@QAE@XZ
+  00c2f3b0 RELOCATION_MATCH CSampleHeaderWriter::??1CSampleHeaderWriter@@UAE@XZ
+  01213c60 RELOCATION_MATCH _global::Unwind@01213c60
+  01213cc0 RELOCATION_MATCH _global::Unwind@01213cc0
+  01213cf3 RELOCATION_MATCH _global::Unwind@01213cf3
+  01213d43 RELOCATION_MATCH _global::Unwind@01213d43
+  01213d93 RELOCATION_MATCH _global::Unwind@01213d93

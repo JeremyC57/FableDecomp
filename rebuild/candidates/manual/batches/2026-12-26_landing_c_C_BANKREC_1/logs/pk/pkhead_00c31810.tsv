@@ -1,0 +1,4 @@
+# leaf ?Resize@CAutoDeleteArray_00c31810@@QAEXK@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L356
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Resize@CAutoDeleteArray_00c31810@@QAEXK@Z

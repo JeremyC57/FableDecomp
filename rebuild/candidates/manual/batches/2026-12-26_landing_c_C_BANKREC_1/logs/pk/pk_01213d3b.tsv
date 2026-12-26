@@ -1,0 +1,17 @@
+# leaf ?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CDriverRecordVisitor@@UAE@XZ
+EQ	EQ	00c2f460	b,c	pickany	31	31	n	n	??_GCDriverRecordVisitor@@UAEPAXI@Z
+EQ	EQ	00c2f3e0	b,c	strong	7	7	n	n	??1CDriverRecordWriter@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$PKCAutoDelete@USDriverRecord@@@@QAE@PAUSDriverRecord@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$PKCAutoDelete@USDriverRecord@@@@QBEPAUSDriverRecord@@XZ
+EQ	EQ	00c2efc0	b,c	pickany	30	30	n	n	??_GSDriverRecord@@QAEPAXI@Z
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+EQ	EQ	00c2f150	a,b,c	pickany	35	35	y	y	??1?$PKCAutoDelete@USDriverRecord@@@@QAE@XZ
+EQ	EQ	00c2f190	b,c	pickany	192	192	y	y	?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2531
+EQ	EQ	01213ca8	a2	static	10	-	n	y	__ehhandler$?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L2558
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2559
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2560
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z

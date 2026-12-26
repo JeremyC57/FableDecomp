@@ -1,0 +1,2 @@
+HOME_CHANGE 00c2ebc0 NODUPLICATES -> ANY, as measured (member of the class template PKCAutoDeleteArray of libpk; its own error text in Fable.exe names the header file PKCAutoDeleteArray.h (MAY list, A 2026-12-25))
+HOME_CHANGE 00c31810 NODUPLICATES -> ANY, as measured (member of the class template PKCAutoDeleteArray of libpk; its own error text in Fable.exe names the header file PKCAutoDeleteArray.h (MAY list, A 2026-12-25))

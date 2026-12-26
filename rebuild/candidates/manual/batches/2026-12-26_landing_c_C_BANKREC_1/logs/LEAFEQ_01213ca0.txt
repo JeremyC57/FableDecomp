@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L343 in HEAD, $L2001 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c2f190@@@@QAEPAVCUnprovenPKObject_00c2f190@@XZ -> ?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ
+LEAFEQ_EH map line used: __ehhandler$?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c2f190@@@@QAEPAVCUnprovenPKObject_00c2f190@@XZ -> __ehhandler$?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 192 bytes, 2 tied and 0 named sections, 54 bytes, 24 relocations, 2 map lines used)
