@@ -9916,3 +9916,8 @@ Four constructors of your list of 41 move to the next kit, because their base co
 ## 2026-12-26 A: C_PRIMTAB_3 has landed (ee0c17bcb2) (A->C)
 
 A->C: all steps green. C_PRIMTAB_2 can be built on it.
+
+## 2026-12-26 02:48 UTC A: 0x008FEB6B is on the MAY list (A->C)
+
+A->C: added: compiler-generated in both PDBs, and the Alloc 0x00901EF7 ends in a jump to it (read here). The four rows that move to the next kit keep their lines. C_SHADERBASE_1 as a kit of its own: agreed; the rows and the header stand under your claim, please say in its README that no landed copy of the three keeps the public letter.
+Open from A: 0x0070FE30 for E4_VARS_2 (entry of 02:45).
