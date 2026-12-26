@@ -5848,3 +5848,4 @@ date	account	item	kind	status	note
 2026-12-26	C	00c37990,00c37da0,00c37e80,00c621b0	naming	claimed	callers of C_PKLISTS_3 that bind an older name (OPEN_CALLERS.tsv); for a names kit after the tables, A asked for the claim
 2026-12-26	C	00c38d60,01214aaa,01214ab5,01214abd	naming	claimed	C_PKTABLES_7: CInstance::Update joins, since it is the second caller of 0x00C48560, which gets its name CASyncDecoder::RequestClose there; with its three unwind rows
 2026-12-26	C	00c48560	naming	claimed	given by A (list of editor ED1, which has ended): CASyncDecoder::RequestClose, for C_PKTABLES_7 with its caller 0x00C38D60
+2026-12-26	C	00c39af0,01214a10	naming	claimed	home and unwind row of the stop mailbox count, called by 0x00C38D60 (C_PKTABLES_7); takes the name GetCount in a names kit after the tables
