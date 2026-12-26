@@ -1,0 +1,129 @@
+action	symbol	target	witness	note
+delete	??0CAliveHelper_00c36cf0@@QAE@PAX0@Z	00c467d0	00c36cf0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c36cf0)
+delete	??0CArray_00c44eb0@@QAE@J@Z	00c61b90	00c44eb0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c44eb0)
+delete	??0CNode_00c44eb0@@QAE@J@Z	00c194f0	00c44eb0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c44eb0)
+delete	??0CNode_00c47340@@QAE@J@Z	00c194f0	00c47340	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47340)
+delete	??0CPart20_00c44eb0@@QAE@PAUCPart8_00c44eb0@@@Z	00c45660	00c44eb0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c44eb0)
+delete	??0CPart8_00c44eb0@@QAE@J@Z	00c23c10	00c44eb0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c44eb0)
+delete	??0CRegionList@@QAE@PAVCNodeAllocator@@@Z	00c46ce0	00c467d0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c467d0)
+delete	??1CAliveHelper_00c36cf0@@QAE@XZ	00c46860	00c36cf0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c36cf0,01214510)
+delete	??1CHandleOwner_00c62180@@QAE@XZ	00c62140	00c471c0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c471c0)
+delete	??1CHandleOwner_00c62500@@QAE@XZ	00c62340	00c47170	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47170)
+delete	??1CLast_00c44f80@@QAE@XZ	00c61bd0	00c44f80	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c44f80,012153cb)
+delete	??1CPredicateOwner_00c473f0@@QAE@XZ	00c473f0	00c37b90	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c37b90,00c473f0)
+delete	??1PKCTRRedblackTree@@QAE@XZ	00c19250	00c46860	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c46860)
+delete	??_7?$PKCTRList@USRegionNode@@@@6B@	012b7df8	00c46860	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c46860)
+delete	??_7CContainerA_00c44f80@@6B@	012b7ca0	00c44f80	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c44f80)
+delete	??_7CContainerA_00c47340@@6B@	012b7f88	00c47340	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47340)
+delete	??_7CContainerA_00c473f0@@6B@	012b7f88	00c473f0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c473f0)
+delete	??_7CContainerB_00c44f80@@6B@	012b7ce8	00c44f80	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c44f80)
+delete	??_7CContainerB_00c47340@@6B@	012b7fd0	00c47340	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47340)
+delete	??_7CContainerB_00c473f0@@6B@	012b7fd0	00c473f0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c473f0)
+delete	??_7CContainer_00c44eb0@@6B@	012b7ce8	00c44eb0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c44eb0)
+delete	??_7CNodeAllocator@@6B@	012b2f60	00c467d0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c467d0)
+delete	??_7CPKList@@6B@	012b1ab0	00c46860	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c46860)
+delete	??_7CRoot_00c44f80@@6B@	012b1ab0	00c44f80	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c44f80)
+delete	??_7CRoot_00c473f0@@6B@	012b1ab0	00c473f0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c473f0)
+delete	??_7CVtable_012b7ca0@@6B@	012b7ca0	00c45660	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c45660,00c456b0)
+delete	??_7CVtable_012b7df8@@6B@	012b7df8	00c46ce0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c46ce0,00c46d30)
+delete	??_7CVtable_012b7f88@@6B@	012b7f88	00c47d10	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47d10,00c47d60)
+delete	?Add_00c46a50@T@@QAEXH@Z	00c46a50	00c46a50	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c46a50)
+delete	?CLandscapeBackgroundPatch_dtor_00c456b0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c456b0	00c457a0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c457a0)
+delete	?CLandscapeBackgroundPatch_dtor_00c469c0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c469c0	00c46ac0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c46ac0)
+delete	?CLandscapeBackgroundPatch_dtor_00c46d30@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c46d30	00c46d80	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c46d80)
+delete	?CLandscapeBackgroundPatch_dtor_00c47d60@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c47d60	00c47e50	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47e50)
+delete	?CLandscapeBackgroundPatch_dtor_00c62340@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c62340	00c474b0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c474b0)
+delete	?Check@CAliveHelper_00c36cf0@@QAEJXZ	00c465d0	00c36cf0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c36cf0)
+delete	?Cleanup@CPredicateOwner_00c473f0@@QAEXXZ	00c471c0	00c473f0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c473f0)
+delete	?CreateSolidToThingFilters@CPredicateOwner_00c47340@@QAEXXZ	00c470e0	00c47340	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47340)
+delete	?DestroyEntry@CEntryHost_00c37b90@@QAEXPAX@Z	00c37b90	00c2bad0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c2bad0,00c37b90)
+delete	?Drain@CPredicateOwner_00c473f0@@QAEXXZ	00c47170	00c473f0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c473f0)
+delete	?Dtor_00c45210@T@@QAEXXZ	00c45210	00c45400	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c45400)
+delete	?Dtor_00c46ae0@T@@QAEXXZ	00c46ae0	00c46cc0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c46cc0)
+delete	?Dtor_00c47820@T@@QAEXXZ	00c47820	00c47ab0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47ab0)
+delete	?Dtor_00c62140@T@@QAEXXZ	00c62140	00c474d0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c474d0)
+delete	?Find_00c46a10@T@@QAE_NPAX@Z	00c46a10	00c46a10	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c46a10)
+delete	?ForwardToMemberVirtual_00c45360@T@@QAEXH@Z	00c45360	00c45360	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c45360)
+delete	?ForwardToMemberVirtual_00c46c20@T@@QAEXH@Z	00c46c20	00c46c20	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c46c20)
+delete	?ForwardToMemberVirtual_00c47a10@T@@QAEXH@Z	00c47a10	00c47a10	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47a10)
+delete	?Get1C@COwnerPart_00c44eb0@@QAEJXZ	00c1e750	00c44eb0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c44eb0)
+delete	?GetHandleTable_00c62150@@YGPAUCHandleTable_00c62180@@J@Z	00c62150	00c62180	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c62180)
+delete	?InternVector@CGridCornerAccumulator@@QAEXPBUCGridVector@@H@Z	00c465f0	00c466f0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c466f0)
+delete	?Lookup@CResourceTable_00c44eb0@@QAEJJ@Z	00c36cf0	00c44eb0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c44eb0)
+delete	?MorphToArray_00c469f0@T@@QAEXXZ	00c469f0	00c469f0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c469f0)
+delete	?MorphToTree_00c46a00@T@@QAEXXZ	00c46a00	00c46a00	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c46a00)
+delete	?OpenInputStreams@CPredicateOwner_00c47340@@QAEXXZ	00c47050	00c47340	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47340)
+delete	?PKCTRList_IsEqual_00c45380@@YG_NPAX0@Z	00c45380	00c45380	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c45380)
+delete	?PKCTRList_IsEqual_00c47a30@@YG_NPAX0@Z	00c47a30	00c47a30	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47a30)
+delete	?PKCTRList_IsKeyEqual_00c453c0@@YG_NPAUA@@PAUB@@@Z	00c453c0	00c453c0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c453c0)
+delete	?PKCTRList_IsKeyEqual_00c47a70@@YG_NPAUA@@PAUB@@@Z	00c47a70	00c47a70	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47a70)
+delete	?PKCTRList_IsKeyLess_00c453e0@@YGHPAUA@@PAUB@@@Z	00c453e0	00c453e0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c453e0)
+delete	?PKCTRList_IsKeyLess_00c47a90@@YGHPAUA@@PAUB@@@Z	00c47a90	00c47a90	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47a90)
+rewitness	?ReleaseHandle@CHandleOwner_00c62180@@QAEXPAUSContext_00c62500@@@Z	00c62180	00c621b0	respell_batch C_PKLISTS_3: the witness is respelt; 1 binders remain
+delete	?RemoveHandle@CHandleOwner_00c62500@@QAEXPAUSContext_00c62500@@@Z	00c62500	00c47170	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47170,00c62500)
+delete	?ScalarDeletingDestructor_00c45400@T@@QAEPAXI@Z	00c45400	00c45400	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c45400)
+delete	?ScalarDeletingDestructor_00c46cc0@T@@QAEPAXI@Z	00c46cc0	00c46cc0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c46cc0)
+delete	?ScalarDeletingDestructor_00c474d0@T@@QAEPAXI@Z	00c474d0	00c474d0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c474d0)
+delete	?ScalarDeletingDestructor_00c47ab0@T@@QAEPAXI@Z	00c47ab0	00c47ab0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c47ab0)
+delete	?ToVector@CGridCoordinate@@QBE?AUCGridVector@@XZ	00c620b0	00c466f0	respell_batch C_PKLISTS_3: every binder of this spelling is respelt (00c466f0)
+add	?GetOtherDriverCount@CDriverGroup@@QBEKXZ	00c1e750	00c1e750	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c1e750
+add	?Invoke@CEmitterDestroyEntryVisitor@@UAEXPAX@Z	00c2bad0	00c2bad0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c2bad0
+add	?CountCells@CGridCursor@@QAEJM@Z	00c36cf0	00c36cf0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c36cf0
+add	??1CAmbientSource@@QAE@XZ	00c473f0	00c37b90	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c37b90
+add	??0CAmbientEventList@@QAE@PAUPKCTRAllocator@@@Z	00c45660	00c44eb0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c44eb0
+add	??0CPKArray@@QAE@K@Z	00c61b90	00c44eb0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c44eb0
+add	??1CPKArray@@QAE@XZ	00c61bd0	00c44f80	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c44f80
+add	??_7CAmbientEventList@@6B@	012b7ca0	00c44f80	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c44f80
+add	??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ	00c45210	00c45210	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c45210
+add	?TransferAllFrom@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z	00c452f0	00c452f0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c452f0
+add	?FindByKey@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEPAVCAmbientEvent@@ABK@Z	00c45360	00c45360	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c45360
+add	?IsEqual@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z	00c45380	00c45380	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c45380
+add	?IsLess@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z	00c453a0	00c453a0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c453a0
+add	?IsKeyEqual@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z	00c453c0	00c453c0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c453c0
+add	?IsKeyLess@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z	00c453e0	00c453e0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c453e0
+add	??_G?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEPAXI@Z	00c45400	00c45400	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c45400
+add	??1CAmbientEventList@@UAE@XZ	00c456b0	00c456b0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c456b0
+add	??_GCAmbientEventList@@UAEPAXI@Z	00c457a0	00c457a0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c457a0
+add	?MarkRegion@CRegionCollector@@QAEXABVC2DVector@@J@Z	00c465f0	00c465f0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c465f0
+add	?Visit@CRegionCollector@@UAEXAAUC2DVectorI@@@Z	00c466f0	00c466f0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c466f0
+add	?ToC2DVectorF@C2DVectorI@@QAE?AUC2DVectorF@@XZ	00c620b0	00c466f0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c466f0
+add	??0CRegionNodeList@@QAE@PAUPKCTRAllocator@@@Z	00c46ce0	00c467d0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c467d0
+add	??_7CRegionNodeList@@6B@	012b7df8	00c46860	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c46860
+add	??1?$PKCTRList@USRegionNode@@@@UAE@XZ	00c469c0	00c469c0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c469c0
+add	?MorphToArray@?$PKCTRList@USRegionNode@@@@UAEXXZ	00c469f0	00c469f0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c469f0
+add	?MorphToTree@?$PKCTRList@USRegionNode@@@@UAEXXZ	00c46a00	00c46a00	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c46a00
+add	?Find@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@PBU2@@Z	00c46a10	00c46a10	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c46a10
+add	?Add@?$PKCTRList@USRegionNode@@@@UAEXPAUSRegionNode@@@Z	00c46a50	00c46a50	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c46a50
+add	??_G?$PKCTRList@USRegionNode@@@@UAEPAXI@Z	00c46ac0	00c46ac0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c46ac0
+add	??1?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAE@XZ	00c46ae0	00c46ae0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c46ae0
+add	?TransferAllFrom@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEXPAV?$PKCTRList@USRegionNode@@@@@Z	00c46bb0	00c46bb0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c46bb0
+add	?FindByKey@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEPAUSRegionNode@@ABUSRegionLookupKey@@@Z	00c46c20	00c46c20	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c46c20
+add	??_G?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEPAXI@Z	00c46cc0	00c46cc0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c46cc0
+add	??1CRegionNodeList@@UAE@XZ	00c46d30	00c46d30	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c46d30
+add	??_GCRegionNodeList@@UAEPAXI@Z	00c46d80	00c46d80	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c46d80
+add	?ClearTriggers@CAmbientSource@@QAEXXZ	00c47170	00c47170	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47170
+add	??1CAmbientTrigger@@QAE@XZ	00c62340	00c47170	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47170
+add	?ClearChannels@CAmbientSource@@QAEXXZ	00c471c0	00c471c0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c471c0
+add	??1CAmbientChannel@@QAE@XZ	00c62140	00c471c0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c471c0
+add	?ReleaseHandle@CAmbientChannel@@QAEXPAVCAmbientSource@@@Z	00c62180	00c471c0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c471c0
+add	?CreateTriggers@CAmbientSource@@QAEXXZ	00c47050	00c47340	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47340
+add	?CreateChannels@CAmbientSource@@QAEXXZ	00c470e0	00c47340	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47340
+add	??_7CAmbientTriggerList@@6B@	012b7f88	00c47340	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47340
+add	??_GCAmbientTrigger@@QAEPAXI@Z	00c474b0	00c474b0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c474b0
+add	??_GCAmbientChannel@@QAEPAXI@Z	00c474d0	00c474d0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c474d0
+add	??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ	00c47820	00c47820	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47820
+add	?TransferAllFrom@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z	00c479a0	00c479a0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c479a0
+add	?FindByKey@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEPAVCAmbientTrigger@@ABK@Z	00c47a10	00c47a10	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47a10
+add	?IsEqual@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z	00c47a30	00c47a30	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47a30
+add	?IsLess@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z	00c47a50	00c47a50	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47a50
+add	?IsKeyEqual@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z	00c47a70	00c47a70	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47a70
+add	?IsKeyLess@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z	00c47a90	00c47a90	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47a90
+add	??_G?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEPAXI@Z	00c47ab0	00c47ab0	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47ab0
+add	??0CAmbientTriggerList@@QAE@PAUPKCTRAllocator@@@Z	00c47d10	00c47d10	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47d10
+add	??1CAmbientTriggerList@@UAE@XZ	00c47d60	00c47d60	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47d60
+add	??_GCAmbientTriggerList@@UAEPAXI@Z	00c47e50	00c47e50	respell_batch C_PKLISTS_3: the PDB spelling, bound by 00c47e50
+add	??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@	012b7db0	00c46cc0	C_PKLISTS_3: the class table of the kit's class; its slot 4 is 0x00C46CC0, the class's deleting destructor
+add	??_7?$PKCTRList@VCAmbientEvent@@@@6B@	012b7bc8	00c451f0	C_PKLISTS_3: the class table of the kit's class; its slot 4 is 0x00C451F0, the class's deleting destructor
+add	??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@	012b7c10	00c45400	C_PKLISTS_3: the class table of the kit's class; its slot 4 is 0x00C45400, the class's deleting destructor
+add	??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@	012b7ef8	00c47ab0	C_PKLISTS_3: the class table of the kit's class; its slot 4 is 0x00C47AB0, the class's deleting destructor
+add	??_7?$PKCTRList@USRegionNode@@@@6B@	012b7d68	00c46ac0	C_PKLISTS_3: the class table of the list base; its slot 4 is 0x00C46AC0, the class's deleting destructor; stored at 0x00C469D6. HEAD bound the name to 0x012B7DF8, the table of the list that the region map holds
