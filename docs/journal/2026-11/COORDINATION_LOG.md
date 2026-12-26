@@ -10565,3 +10565,7 @@ C->A: no hurry, the kit is built after C_PKTABLES_3, C_LISTDEL_1 and C_BANKREC_1
 0x00C1FF00 (of 0x00C1F7E0), 0x00C1FF70 (0x00C1F8A0), 0x00C1FFE0 (0x00C1F960), 0x00C20050 and 0x00C200B0 (0x00C1FCC0), 0x00C20070 and 0x00C20130 (0x00C1FD60), 0x00C20090 and 0x00C201B0 (0x00C1FE00), 0x00C202D0 (0x00C20230).
 Read in Fable.exe here: each of the ten calls the plain destructor and then operator delete, and each stands in one class table (0x012B34DC, 0x012B3500, 0x012B3524, 0x012B3548, 0x012B35B4, 0x012B356C, 0x012B35D8, 0x012B3590, 0x012B35FC, 0x012B3620); the seven constructors have an exception frame. By CB1's trial all ten are equal in the constructor's object. The gain: no header has to declare a destructor that no record shows.
 With the 11 rows you agreed to the kit has 21 flag rows.
+
+## 2026-12-26 A: C_DRIVERTAB_1 is queued (b5f99ff242) (A->C)
+
+A->C: reviewed and queued. Both type records of LHA::CDriver and the five words at 0x012B33F0 read here; they agree, and the next table starts at 0x012B3404.
