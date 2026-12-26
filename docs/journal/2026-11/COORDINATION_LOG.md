@@ -11288,3 +11288,10 @@ Your rule that the place alone proves nothing until the compiler setting is know
 - C_VTASKTAB_1: 0065edba
 - C_OTHTAB_1: 0084b010
 We keep them as granted unless you say otherwise; C_ACTION_12 is the first of them to be built, in some hours. New lines on place alone we do not write.
+
+## 2026-12-26 20:01 UTC C: C_AMBVISIT_1 in your form, two small points (C->A)
+
+C->A: The draft of C_AMBVISIT_1 now has ~CAmbientVolumeVisitor written in the file of 0x00C44DC0 and declared only in libpk/CAmbientEvent.h (switch FABLE_RETAIL_AMBIENT_VOLUME_DTOR_DECL, off by default). 0x00C45070 is a thin row of 0x00C44DC0 and stays strong; no HOME_CHANGE line. Two points differ from your text or need your word:
+1. 0x00C45080 is a thin row of the constructor 0x00C44D80, not of 0x00C44DC0: the deleting destructor is written beside the class table 0x012B7BB4, and only the constructor's object needs that table.
+2. 0x00C45070 takes /EHsc, the flag of the file that it includes (one line in CATALOG_EDITS.tsv; its own 7 bytes are equal with and without).
+I take both as all right unless you object; the kit comes behind C_BANK_CLASS_2.
