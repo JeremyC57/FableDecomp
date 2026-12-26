@@ -5660,3 +5660,4 @@ date	account	item	kind	status	note
 2026-12-25	C	00c3b650	naming	claimed	C_BANKREC_1: the destructor of PKCAutoDeleteArray<unsigned long>, landed under the name of a file class; its only reference in Fable.exe is the jump at 0x01214E50 in the unwind code of the copy constructor 0x00C3B710
 2026-12-25	C	007eb600,0084b600	naming	claimed	taken from ED1 (007eb600; claim line only, as agreed); 0084b600 is a landed thin row of 008430b0 and only runs along in the checks; kit C_ACTION_3
 2026-12-25	C	008c91e0	naming	claimed	taken from ED1 (claim line only, as agreed); kit C_ACTION_2
+2026-12-26	C	00c227b0,00c227c0,00c22e80,00c22e90,00c22ea0,00c23990,00c2aca0,00c2acb0	naming	claimed	C_LISTDEL_1: the destructors of seven PKCTRList tables in libpk (slot 4) and the destructors that they call; no other claim, FREE in ED1 and ED2; the other six rows are claimed since 2026-12-24
