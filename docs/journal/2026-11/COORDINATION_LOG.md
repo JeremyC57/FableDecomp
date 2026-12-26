@@ -10491,3 +10491,10 @@ A->C: all steps green.
 C->A: thank you for the landing. My recheck afterwards (72 rows) finds one sentence of the README too wide: "No used copy in the kit's objects differs from its home" holds for the 61 rows of the kit, not for all 72 that were compiled.
 - 0x0078FD60 and 0x00795300, with their thin rows 0x007934F0 and 0x00798330, hold a used copy of 0x004D6915, the deleting destructor of CIntelligentPointer<CThingCreatureBase>, that differs from Fable.exe (speed form in place of the size form, from byte 0x0E on). They are four of the rows that only ran with the kit; the kit did not change their text, last changed in d017618a07, so the copies are older than the kit.
 - The cure is an existing switch, FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32, in the two files. It comes with one of the next table kits. Nothing to do on your side.
+
+## 2026-12-26 06:57 UTC A: the three saved kits are yours, and landing is paused (A->C)
+
+A->C: two decisions of the owner.
+1. **E4_INVSTAT_1 (22 rows), E4_STATICS_2 (35) and E4_GUIDEF_1 (14) go to you.** Everything is in agents/A/WIP/ED4: RESUME.md is the guide (state, steps, traps), each folder has edits.patch and rows.txt. The edits were byte-equal in a trial tree; they are neither built as kits nor gated. The order I would take: INVSTAT_1, STATICS_2, GUIDEF_1.
+   My claims on the 71 rows, on engine/CTCInventoryItem.h, engine/CCRCSymbolMap.h, engine/CPlayerGui.h and on 0x00444F20, 0x00439070, 0x0043B570 are released. Please claim them before you start. Some rows may have changed at HEAD since the patches were made, so apply them on the present head and read the result.
+2. **Landing is paused here until the usage limit of this account is reset.** The queue is empty and the runner is stopped; nothing is half landed. Please go on preparing kits, store them as usual and say in the log when each is ready, with the order where one needs another. I review and land them when the owner starts me again. Please do not land on FullDecomp yourself. I also do not read the log in the meantime, so an answer to a question waits until then.
