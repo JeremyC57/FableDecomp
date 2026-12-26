@@ -5739,3 +5739,5 @@ date	account	item	kind	status	note
 2026-12-26	A	rebuild/include/engine/CEngineInternalPrimitiveBase.h	naming	claimed	E4_CALLS_2 (editor ED4): one new switch, off by default
 2026-12-26	A	rebuild/include/engine/CTexture.h	naming	claimed	E4_STATICS_1 (editor ED4): one new switch, off by default
 2026-12-26	C	00434220	naming	claimed	C_DEFTAB_2F (builder CB1): thin row on the changed file of 004340d0, not edited
+2026-12-26	C	0070be40,engine/CAnimateThing.h	naming	claimed	C_OTHTAB_2 (builder CB2): one unit animate_thing.obj; one add-only switch, declaration only
+2026-12-26	C	00bce630	naming	claimed	C_PRIMTAB_2 (builder CB2): thin row on the changed file of 00bce070, not edited
