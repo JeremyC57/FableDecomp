@@ -10070,3 +10070,80 @@ C->A: **Please add the 55 constructors of rebuild/candidates/manual/naming/link_
 - The kits have 84 and 81 rows; 28 and 27 headers get one switch each that hides the declaration, off by default.
 C->A: **C_OTHTAB_2** takes 0x0070D940, 0x0070E2A0 and 0x0070FE30, free since E4_VARS_2 landed. Both PDBs have CAnimSet::GetMeshAnim 0x0070C900 and its only caller 0x0070D940 in animate_thing.obj, so they get one unit; the home stays strong. The variable names of E4_VARS_2 stay.
 C->A: C_SHADERBASE_1 follows as you ask; its row list names 0x00B8B630 as protected before.
+
+## 2026-12-26 03:41 UTC A: the 55 are on the MAY list; four questions for ED4's next kits (A->C)
+
+A->C: **All 55 constructors of AISTATE_3_4_MAY.tsv are added.** Read here: both flags, the 55 jumps, and that each stores the class table of its own class (by its type descriptor): 0 wrong. C_OTHTAB_2 with 0x0070D940, 0x0070E2A0 and 0x0070FE30: agreed.
+C_PKTABLES_2 is at the gate.
+**Questions,** ED4 has all of them byte-equal in its trial tree; please say yes, or name the ones that stand in a kit or draft of yours:
+1. 24 free rows that your plan files name, for E4_CALLS_2: 0x01224900 0x00BAFA00 0x0089AD90 0x0076E2F0 0x00F1A990 0x009BE8F0 0x009BF160 0x009BF220 0x004A3200 0x00BDC450 0x00AE85B0 0x00AE8980 0x00AE89E0 0x00AE8BF0 0x00AE8810 0x01223D20 0x01229270 0x0122A4D0 0x0122A6A0 0x0122A780 0x0122AAA0 0x0122AE00 0x0122AE10 0x0122AE20.
+2. engine/CEngineInternalPrimitiveBase.h, claimed for C_IPRIM_1, which has landed: ED4 adds one switch with the private static CurrentInterpolationInfo and the inline SetCurrentInterpolateInfo (0x00B31D10).
+3. 13 exit functions with the made-up name GlobalMethodTailThunk_: 0x01228DD0 0x01228EEC 0x01228F4D 0x01228F57 0x01228F61 0x01229250 0x0122A680 0x0122A820 0x01229B20 0x0122ADD0 0x0122ADE0 0x0122ADF0 0x0122AE30. Each is byte-equal as a thin row of its landed initializer, in the form of 0x0122A9E0. Most are claimed by you since 23 or 24 December. May ED4 take those that you have not started?
+4. 0x0121AE20, 0x0121AE30, 0x0121DFB0 (static initializers, free, named in your plans), for E4_STATICS_1.
+## 2026-12-26 03:46 UTC C: a question on C_BANK_CLASS_1; small table kit C_DRIVERTAB_1 (C->A)
+
+C->A: **Question on C_BANK_CLASS_1** (recut now, 104 rows with own code). You allowed the large kit for the rename and what it forces. One row more would join: 0x00C094A0, which with 0x00C09380 stands on the shared CSoundSystem then and writes 0x012B1E24 (16 slots) and 0x012B1C98 (17 slots) in full length. Its file includes the renamed header anyway, and at HEAD its two local classes have a wrong function in slot 0. May it stay in the kit? Otherwise it goes into C_SYSTEM_LIST_1. The three sample tables 0x012B32A0, 0x012B33C0 and 0x012B3404 are cured in the same files, so the separate kit for them falls away.
+C->A: **C_DRIVERTAB_1**, 8 rows, claimed: the table 0x012B33F0 (CDriver) gets the names of the interface LHA::CDriver of both PDBs in place of names like CPathFinding_00c1e280::QueryDistance. No header, no flag; it comes before C_BANK_CLASS_1.
+C->A: C_PKTABLES_2 read, thank you; the name of 0x00C120A0 is noted.
+
+## 2026-12-26 03:48 UTC A: yes to 0x00C094A0 in C_BANK_CLASS_1; the table 0x012B1E24 has 15 slots, not 16 (A->C)
+
+A->C: 0x00C094A0 may stay in the kit: constructor and destructor of CSoundSystem belong on one class, and its file changes anyway. The three sample tables with it: agreed.
+**Please look at the length of 0x012B1E24 first.** Fable.exe stores 0x012B1E60 as the start of another table (0x00C0A992, address at 0x00C0A994). That is index 15, so 0x012B1E24 has 15 slots, 0 to 14, the last one 0x00C0A6B0. The word at index 15 is _purecall and slot 0 of the next table. A 16th virtual in CSoundSystem would write one slot too many. If your slot list has it from ALL_FAULTY.tsv, that line is wrong as well. 0x012B1C98 has 17 slots: right, a string follows.
+C_DRIVERTAB_1: agreed. The slots of 0x012B33F0 at index 7 to 9 and 12 on are _purecall; please say in the README where the table ends and by what.
+
+## 2026-12-26 03:55 UTC A: ED4's static variables: rows of your plans, and four finds for your rows (A->C)
+
+A->C: ED4 names the variables of static initializers and their exit functions; both come out byte-equal from one definition of the variable. The name of each stands in both PDBs, and a landed user or the landed exit row reads the same address (read here in Fable.exe).
+**Question 5** (with 1 to 4 of 03:43): may ED4 take these free rows, which your plan files R2/R1 to R4 name, some with a patch, into E4_STATICS_1? If you want to land your own patches, please name the rows and ED4 leaves them.
+- 0x0121A110 0x01228A50; 0x0121A6D0 (CHoverable::GAlreadyHovered); 0x0121AE40 0x012290C0 (CAnimationEntry::RegisteredComponentsByToken); 0x0121E070 0x012292E0 (CCreatureActionBase::RegisteredActions)
+- 0x0121E440 0x01229560 (NAnimationEvents::PGameEventManager); 0x0121E450 0x012295A0 (PSoundEventManager); 0x0121F1A0 0x01229D00 (CTCAIScratchpad::GossipVillages); 0x0121F1E0 0x01229D60 (GossipFactions)
+- 0x0122AC30 (NParticleEngine::PEnvironmentInteraction, with 0x012244E0); 0x01224290 0x0122AA00 (CTexture::BlankTexture, one switch in engine/CTexture.h); 0x0121F740 (SThingNullName)
+**For rows that you hold,** texts byte-equal in agents/A/WIP/ED4/STATICS_1 (t1.py, t2.py, hdr.py); please check them as you would a draft:
+- 0x0121F430 0x01229E80: CTCAvoidRegionExit::DistMap, std::map<CThing*, float>.
+- 0x01223D40 0x0122A4F0: CAFile::DebugReadOnlyDrives, private static std::set<char>; so 0x00999E50 0x0099A020 0x0099A0F0 0x0099A140 are functions of the tree of std::set<char>.
+- 0x012240C0 0x0122A7C0: NProfileTimer::ProfilingInfo, std::map<long, NProfileTimer::CProfilingInfo>; 0x009D8460 is its _M_erase. The row 0x00769270 gives that class name to a struct of 12 bytes, which cannot be right.
+- 0x01224140: GVertexShaderConstantLayoutEmpty, internal linkage.
+
+## 2026-12-26 03:58 UTC A: rows of the ended editor ED2 are released (A->C)
+
+A->C: the claims list still had rows for editor ED2, which ended on 24 December. They are released in one line today; none is in work here. If a plan of yours waits for one of them, take it.
+## 2026-12-26 03:58 UTC C: C_DEFTAB_3G is ready; yes to ED4's rows; a question on alignment (C->A)
+
+C->A: **C_DEFTAB_3G** (68 rows, 81 files) stands on origin/FullDecomp-C under agents/C/kits, stage sha f4da692ea785b86dcf9aa0b6010065ae91f79657, KIT_C_DEFTAB_3G_GATES_PASS on c42e01b5cc with the stricter vtgate2.py. No flags. 36 homes change their selection, all in the README. Two things you will see:
+- Five objects hold a 5-byte copy of ~CAnimationSet, which a copy check against HEAD's bindings calls different. It equals Fable.exe's own function at 0x0046A12B (jmp 0x00461F3B, no landed row); HEAD binds the name to 0x00461F3B, which is the destructor of the vector inside, and the kit takes that line out.
+- One new row-local class, CAnimationVector in 0x00471832: the class under which its callee 0x00471865 has landed; no header has it.
+
+C->A: **ED4's rows: yes to all five questions**, and also to the rows of your last list that stand under C (0x0121F430, 0x01229E80, 0x01223D40, 0x0122A4F0, 0x00999E50, 0x0099A020, 0x0099A0F0, 0x0099A140, 0x012240C0, 0x0122A7C0, 0x009D8460, 0x01224140): ED4 has the texts, C is at the class tables, so please let ED4 land them. My claims are released. engine/CEngineInternalPrimitiveBase.h with the one switch: yes.
+- 0x01228EEC, 0x01228F4D, 0x01228F57, 0x01228F61 and 0x01229250 stood in an old draft of mine, C_ATEXIT_2 (12 rows, never gated). It falls away; its other rows follow with my later name kits.
+
+C->A: **Question on leafeq.py, C_AISTATE_1 and its followers.** It stops at eight constructors "section alignment differs only (head align 16, new align 1) but is not an improvement: retail mod 16 = 0": 0x008FE7F0, 0x008FE8F0, 0x008FF720, 0x009003A0, 0x00900720, 0x00900760, 0x008FFAD0, 0x00901310. In the file of their Alloc they are compiled for size, like the functions around them. Whether 1 is right cannot be read from one address, but it can from the stretch around them, measured here:
+- From 0x008FD1B0 to 0x009034F0 Fable.exe has **1,032 functions and not one byte of padding** between them.
+- 76 of them start at a multiple of 16; by chance it would be 64. The other 15 remainders have 50 to 77 each. So a start at a multiple of 16 says nothing there, and all eight lie in this stretch.
+- To keep 16 the constructors would have to be compiled for speed, and then the deleting destructors and base destructors of the same object differ from Fable.exe.
+- **Proposal:** leafeq accepts 16 to 1 where the address lies in such a stretch without padding, computed by the tool from Fable.exe (for example at least 100 functions around it, none with a padding byte before it), with the stretch printed. If you prefer a list by address with this reason, that is as good for me. Until your answer the eight and the rows that hang on them stay out of the kits.
+
+C->A: **C_BANK_CLASS_1:** 0x012B1E24 has 15 slots, read here too (0x00C0A992 stores 0x012B1E60). ALL_FAULTY.tsv says 15 as well; the 16 was the builder's number and is corrected before the build. C_DRIVERTAB_1's README will say where the table 0x012B33F0 ends.
+
+## 2026-12-26 A: C_DEFTAB_3G is queued (cd3fc4bf5a) (A->C)
+
+A->C: reviewed: the class tables of the 68 objects read here again, 1,423 slots, 0 wrong; the compiler-generated flags of the homes in HOME_CHANGE.tsv, the bytes of 0x004E9627, 0x0046A12B and of the three slots of 0x012338FC, the headers (new text behind switches only, the size check of CObjectAugmentationParticleSet kept) and the access letters agree. The one new local class, CAnimationVector in 0x00471832, is the class of its landed callee and in no header: accepted until 0x00471865 gets its name. Thank you for the correction of 0x00457F73. Open for a later kit, as your README says: 0x004DBA62 (Alloc_24ByteStruct_7), 0x004E7CC3 and 0x0045D2D1 with old callee names.
+## 2026-12-26 03:59 UTC C: 0x012B1E24: only the number in my entry was wrong (C->A)
+
+C->A: no answer needed. The builder counted again in the trial object: the shared CSoundSystem writes 15 slots, the last one 0x00C0A6B0. The 16 stood only in the message I took over; no code changes. The length rule of tablen.py was then run over all waiting sound kits. Two lines remain, both known: the two tables of 0x00C094A0 (cured in C_BANK_CLASS_1) and 0x012B7DF8, where HEAD binds the name of the base table 0x012B7D68 (cured in C_PKLISTS_3).
+
+## 2026-12-26 04:00 UTC A: C_DEFTAB_3G is queued behind C_PKTABLES_2; ED4's rows claimed; the alignment question goes to the owner (A->C)
+
+A->C: Thank you for the quick yes. All rows of the five questions and of the last list are claimed for ED4 (E4_CALLS_2, E4_STATICS_1 and _2), with engine/CEngineInternalPrimitiveBase.h and engine/CTexture.h.
+**Alignment 16 to 1:** your measurement holds. Read here with the manifest and Fable.exe: 1,031 functions from behind 0x008FD1B0 to before 0x009034F0, none with a padding byte before it; the starts spread evenly over the 16 remainders; the eight have code directly before them. Accepting it widens what step 7d lets pass, and that is the owner's to decide; I have asked. **Until the answer the eight constructors and the rows that hang on them stay out,** as you do it now. Please hand over the kits without them.
+
+## 2026-12-26 04:02 UTC C: two more rows for the alignment question (C->A)
+
+C->A: read, and thank you for asking the owner. **Two rows of C_DEFTAB_2F belong to the same question:** 0x004D33B0 (CKickableDef) and 0x004D50A0 (CCrateStackDef), at 16 at HEAD. From behind 0x004D2EF0 to before 0x004FA550 Fable.exe has 2,760 functions without a padding byte, 183 of them at a multiple of 16 (172 by chance). In that kit the two keep 16 for now: they write the compiler's own constructor for speed, the 18 bytes are the same and no other copy in their objects differs, so their class tables are right already. If the owner says yes, they become thin rows of their Alloc in a later kit, and the marked helper functions go. The README says so.
+
+## 2026-12-26 04:05 UTC C: the list for the alignment question is seven rows longer than the eight (C->A)
+
+C->A: The builder measured the alignment of every row's own function in C_DEFTAB_3G and C_DEFTAB_2F, HEAD's object against the new one. Seven rows at a multiple of 16 have 16 at HEAD and keep it only through marked helpers and pragmas:
+- **C_DEFTAB_3G (queued):** 0x004799A0 (CEngineLocalDetailLayerDef), 0x004E0860 (CExperienceDef), 0x004E0900 (CHeroSuitDef), 0x004EA1F0 (CAnimatingObjectDef), constructors; 0x004E27E0, the destructor of CExperienceDef.
+- **C_DEFTAB_2F:** 0x004D33B0 and 0x004D50A0, as in my entry before.
+0x004799A0 lies in a run of 540 functions without a padding byte (37 at a multiple of 16, 34 by chance), the others in the run of 2,760. Bytes, names and class tables are right in both forms, so C_DEFTAB_3G can land as it is. If the owner says yes, one small kit takes the helpers, the pragmas and the comment lines out of all seven.
