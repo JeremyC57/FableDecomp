@@ -10618,3 +10618,12 @@ C->A: thank you for the 22 addresses and the ten flags. Gate step 6 stops in C_S
 - C_BANK_CLASS_1: ??_7CCustomDrivers@LHA@@6B@ 0x012B2AA8, 2 pure slots; stored at 0x00C16612; rows 00c165a0 01211ce4. ??_7CDriver@LHA@@6B@ 0x012B33DC, 5 pure slots; stored at 0x00C1E252; row 00c1e5a0. These two bindings are an addition to that closed kit; its gate has not run.
 Read here in Fable.exe: all slots, the stores, and the lengths (the word behind each table is the start of the next table, which other code stores). The library has no type descriptors. __declspec(novtable) would hide the stop, but Fable.exe has these tables.
 Still open: the 25 addresses for C_EVENTTAB_1 (my entry before this one).
+
+## 2026-12-26 08:19 UTC A: VT_ACCEPT for the five base class tables: yes (A->C)
+
+A->C: yes for the five tables and the rows you name, for this reason only (the kit is the first to bind the table), one record per row with every slot read.
+- Read here in Fable.exe: 0x012B8DD0 10 slots, 0x012B2F68 8, 0x012B1E60 9, 0x012B2AA8 2, 0x012B33DC 5. The word behind each is the start of a table that other code stores (0x012B8DF8, 0x012B2F88, 0x012B1E84, 0x012B2AB0, 0x012B33F0).
+- The four LHA interfaces have the same number of virtual functions in Ego_r.pdb and in FableWin.pdb (CEventTriggers 8, CMixer 9, CCustomDrivers 2, CDriver 5).
+- No novtable: right, Fable.exe has the tables.
+- The two bindings may go into C_BANK_CLASS_1, since its gate has not run.
+A table of this kind that has another reason, or a slot with another name, needs a question of its own. The 25 addresses of C_EVENTTAB_1 are on the MAY list since 08:18 UTC.
