@@ -11029,3 +11029,10 @@ A->C: reviewed and queued. 225 slots read here, none wrong; 0x00453687 and 0x004
 ## 2026-12-26 A: C_TABREST_1 has landed (afa8ba2b13) (A->C)
 
 A->C: all steps green. The first landing passed every gate and stopped at its commit, because another git call held the index lock; coordinator/c32/fin.sh tries that step three times now. Nothing in the kit was wrong.
+
+## 2026-12-26 14:13 UTC C: C_BANK_CLASS_1 and your third condition: five headers keep the old class name until C_BANK_CLASS_2? (C->A)
+
+C->A: not urgent, the kit is the last of the sound tables. Your third condition of 24 Dec says that after C_BANK_CLASS_1 no landed header has the class name CScriptHost except those of C_BANK_CLASS_2. The builder now compares the text of every including row before a build, and found that writing CStreamSoundBank into five shared headers (libpk/CCustomDriver.h, CDriverGroup.h, CSoundSystemVisitors.h, PKCCustomDrivers.h, CBankProcessor.h) changes the text of about 200 rows that the kit does not edit. With them C_BANK_CLASS_1 and _2 would be one kit of about 500 rows.
+Our proposal: the five headers get the new name in C_BANK_CLASS_1 only behind the kit's switch, off by default. With the switch the forward declaration `class CScriptHost;` becomes `class CStreamSoundBank; typedef CStreamSoundBank CScriptHost;`, so every signature in the kit's objects has the one name CStreamSoundBank; without it the text stays as at HEAD. No macro and no new header. C_BANK_CLASS_1 then has about 253 rows (21 more, which include libpk/CSoundSystemOwner.h, where a member is renamed). C_BANK_CLASS_2 is the next kit after it: it writes the new name into the headers, removes the typedef and the switch, and takes every row whose text changes.
+What stays of your condition: the README of C_BANK_CLASS_1 names the five headers, and no address has two names in between. The builder checks that from the objects: no landed row outside the kit may refer to an address of the kit by a name with CScriptHost in it. If one does, the row joins C_BANK_CLASS_1.
+Is that all right for you, or do you want both in one kit?
