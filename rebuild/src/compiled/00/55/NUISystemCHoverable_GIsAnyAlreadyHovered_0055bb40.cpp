@@ -1,5 +1,5 @@
 // NUISystem::CHoverable::GIsAnyAlreadyHovered(C2DBoxI& mouse, CComponent* component) -- whether some component already in the global hovered list claims the mouse box against component: when both can be hovered, a hovered one under the mouse with priority not above component's; otherwise one under the mouse with the same priority
-// Leaf: ?GIsAnyAlreadyHovered@
+// Leaf: ?GIsAnyAlreadyHovered@CHoverable@NUISystem@@SI_NAAVC2DBoxI@2@PAVCComponent@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0055BB40, 164 bytes (176 with padding), plain `ret` (Ego_r.pdb
 //   `?GIsAnyAlreadyHovered@CHoverable@NUISystem@@KI_NAAVC2DBoxI@@PAVCComponent@2@@Z`: protected static __fastcall, the
 //   box in ecx, the component in edx).
@@ -12,30 +12,13 @@
 // Shape: the list's begin is read through the global once, the end re-read from it after every pass (the virtual calls
 //   may change it); `component->GetHoverPriority() >= hovered->GetHoverPriority()` (and the `==` form) -- VC7.1 calls the
 //   right operand first and compares `cmp component, hovered`; writing `hovered <= component` swaps the cmp operands.
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+
 namespace NUISystem {
 class C2DBoxI {
 public:
     long TLX, TLY, BRX, BRY;
-};
-
-template <class T> struct SListNode {
-    SListNode* _M_next;
-    SListNode* _M_prev;
-    T          _M_data;
-};
-template <class T> class CRetailList {                  // STLport list: one word, the sentinel node
-public:
-    struct iterator {
-        SListNode<T>* _M_node;
-        iterator(SListNode<T>* n) : _M_node(n) {}
-        iterator(const iterator& o) : _M_node(o._M_node) {}
-        T& operator*() const { return _M_node->_M_data; }
-        iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
-        bool operator!=(const iterator& o) const { return _M_node != o._M_node; }
-    };
-    SListNode<T>* _M_node;
-    iterator begin() { return iterator(_M_node->_M_next); }
-    iterator end() { return iterator(_M_node); }
 };
 
 class CComponentRoot {                                  // the primary base (vptr at +0)
@@ -81,14 +64,15 @@ class CComponent : public CComponentRoot, public CObserver {
 };
 
 class CHoverable : public CComponent {
+protected:
+    static std::list<CHoverable*> GAlreadyHovered;    // 0x013B8AD4
 public:
-    static CRetailList<CHoverable*> GAlreadyHovered;    // 0x013B8AD4
     static bool __fastcall GIsAnyAlreadyHovered(C2DBoxI& mouse, CComponent* component);
 };
 
 bool __fastcall CHoverable::GIsAnyAlreadyHovered(C2DBoxI& mouse, CComponent* component)
 {
-    for (CRetailList<CHoverable*>::iterator it = GAlreadyHovered.begin(); it != GAlreadyHovered.end(); ++it) {
+    for (std::list<CHoverable*>::iterator it = GAlreadyHovered.begin(); it != GAlreadyHovered.end(); ++it) {
         CHoverable* hovered = *it;
         if (hovered->CanBeHovered() && component->CanBeHovered()) {
             if (hovered->IsHovered(mouse) && component->GetHoverPriority() >= hovered->GetHoverPriority())

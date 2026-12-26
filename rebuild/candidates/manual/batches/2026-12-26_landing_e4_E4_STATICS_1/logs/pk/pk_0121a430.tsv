@@ -1,0 +1,6 @@
+# leaf _$E1  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCQuestManager@@@@QAE@XZ
+EQ	EQ	004b8d30	c	pickany	53	53	n	n	??1?$CCountedPointer@VCQuestManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+EQ	EQ	01228ca0	a	static	57	57	y	y	_$E2

@@ -24,9 +24,9 @@
 #include "engine/CIntelligentPointer.h"
 #include "engine/CGameScriptThing.h"
 
-extern CCharString g_CCharString_013bafcc;              // 0x013BAFCC ("%%%NULL", landed initializer 0x0121F740)
+namespace { extern CCharString SThingNullName; }              // 0x013BAFCC ("%%%NULL", landed initializer 0x0121F740)
 
 bool CGameScriptThing::IsNull() const
 {
-    return Name == g_CCharString_013bafcc;
+    return Name == SThingNullName;
 }

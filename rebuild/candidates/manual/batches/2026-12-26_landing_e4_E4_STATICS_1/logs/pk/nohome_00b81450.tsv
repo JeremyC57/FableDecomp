@@ -1,0 +1,7 @@
+??A?$vector@V?$CCountedPointer@VCParticleSimulation@@@@@std@@QAEAAV?$CCountedPointer@VCParticleSimulation@@@@I@Z
+??C?$CCountedPointer@VCParticleSimulation@@@@QBEPAVCParticleSimulation@@XZ
+??C?$CCountedPointer@VCParticleSimulationRenderData@@@@QBEPAVCParticleSimulationRenderData@@XZ
+?Get@?$CCountedPointer@VCParticleSimulationRenderData@@@@QBEPAVCParticleSimulationRenderData@@XZ
+?IsRenderDataBusy@CParticleSimulation@@QBE_NXZ
+?begin@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@@std@@QAEPAV?$CCountedPointer@VCParticleSimulation@@@@XZ
+?size@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@@std@@QBEIXZ

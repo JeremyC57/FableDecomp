@@ -1,0 +1,15 @@
+NOCOPY	0x01228A50: the home object defines no copy of its new self
+NOCOPY	0x01228EEC: the home object defines no copy of its new self
+NOCOPY	0x01228F4D: the home object defines no copy of its new self
+NOCOPY	0x01228F57: the home object defines no copy of its new self
+NOCOPY	0x01228F61: the home object defines no copy of its new self
+NOCOPY	0x01229250: the home object defines no copy of its new self
+NOCOPY	0x01229560: the home object defines no copy of its new self
+NOCOPY	0x012295A0: the home object defines no copy of its new self
+NOCOPY	0x0122A680: the home object defines no copy of its new self
+NOCOPY	0x0122AA00: the home object defines no copy of its new self
+NOCOPY	0x0122AC30: the home object defines no copy of its new self
+NOCOPY	0x0122ADD0: the home object defines no copy of its new self
+NOCOPY	0x0122ADE0: the home object defines no copy of its new self
+NOCOPY	0x0122ADF0: the home object defines no copy of its new self
+NOCOPY	0x0122AE30: the home object defines no copy of its new self

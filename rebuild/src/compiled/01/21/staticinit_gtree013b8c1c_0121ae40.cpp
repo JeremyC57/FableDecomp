@@ -1,30 +1,21 @@
-// dynamic initializer for CRetailTree_node0x18 g_tree_013b8c1c @ 0x013B8C1C -- builds the red-black head node inline, registers the destructor
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AE40, oracle length 60 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x18 ; call malloc ; mov [0x13b8c1c],eax ; xor ecx,ecx ; mov [0x13b8c20],ecx ; mov byte ptr [eax],cl ; (re-read head) mov [eax+4],ecx ; mov [eax+8],eax ; mov [eax+0Ch],eax ; push offset thunk ; call _atexit ; add esp,8 ; ret
-// Compiler-generated `??__E` initializer of one static-storage retail std::map/set: the inline
-// default constructor allocates the 0x18-byte head node (malloc @ 0x00BFEA0E), zeroes the size,
-// clears the node's colour byte and parent and points left/right at the node itself (head is
-// re-read through the global between the stores), then the destructor thunk @ 0x012290C0 is
-// registered with _atexit @ 0x004012BC. Named by its address. One of 15 bodies.
-extern "C" void* __cdecl malloc(unsigned int size);
+// `dynamic initializer for 'CAnimationEntry::RegisteredComponentsByToken'' (0x013B8C1C) -- builds the empty STLport map (header node from malloc); registers the exit destructor 0x012290C0 with atexit
+// Leaf: _$E1
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AE40, 60 bytes.
+// Name: Ego_r.pdb animation_set.obj and FableWin.pdb have `dynamic initializer for 'CAnimationEntry::RegisteredComponentsByToken''; second source: the landed 0x005DD670 fills it (kit E4_STATICS_1).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FROM_RAW
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CVECTORMAP_INSERT
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_ANIMCOMPONENT
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#include "engine/CAnimationEntry.h"
 
-struct CRetailTree_node0x18 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x18 - 16]; };
-    node* head;
-    unsigned long size;
-    CRetailTree_node0x18()
-    {
-        head = (node*)malloc(sizeof(node));
-        size = 0;
-        head->colour = 0;
-        head->parent = 0;
-        head->left = head;
-        head->right = head;
-    }
-    ~CRetailTree_node0x18();
-};
-
-CRetailTree_node0x18 g_tree_013b8c1c;
+std::map<CCharString, CIVCountedPointer<CAnimComponentBase> > CAnimationEntry::RegisteredComponentsByToken;   // 0x013B8C1C

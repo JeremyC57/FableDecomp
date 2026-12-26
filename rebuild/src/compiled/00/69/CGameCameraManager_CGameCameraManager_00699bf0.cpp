@@ -71,7 +71,7 @@ public:
     }
 };
 
-extern CDefPointer<const CCameraModeDef> g_DefaultCameraModeDef;   // 0x013BA8D8
+namespace { extern CDefPointer<const CCameraModeDef> DEFAULT_CAMERA_MODE_DEF; }   // 0x013BA8D8
 
 #include "engine/CCountedPointer.h"
 
@@ -313,5 +313,5 @@ CGameCameraManager::~CGameCameraManager()
     CameraListIndex = 0;
     InitialModeCameraListIndex = 0;
     SpecialCameraListIndex = 0;
-    g_DefaultCameraModeDef.Clear();
+    DEFAULT_CAMERA_MODE_DEF.Clear();
 }

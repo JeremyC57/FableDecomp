@@ -1,0 +1,5 @@
+# leaf _$E1  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+EQ	EQ	01229340	a	static	40	40	y	y	_$E2

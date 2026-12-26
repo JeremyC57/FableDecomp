@@ -1,0 +1,9 @@
+??$find@Uiterator@?$list@PAVCComponent@NUISystem@@@std@@PAVCComponent@NUISystem@@@std@@YA?AUiterator@?$list@PAVCComponent@NUISystem@@@0@U120@0ABQAVCComponent@NUISystem@@@Z
+??0iterator@?$list@PAVCComponent@NUISystem@@@std@@QAE@PAU_List_node_base@2@@Z
+??9iterator@?$list@PAVCComponent@NUISystem@@@std@@QBE_NABU012@@Z
+??Diterator@?$list@PAVCComponent@NUISystem@@@std@@QBEAAPAVCComponent@NUISystem@@XZ
+??Eiterator@?$list@PAVCComponent@NUISystem@@@std@@QAEAAU012@XZ
+?AsComponent@CHoverable@NUISystem@@QAEPAVCComponent@2@XZ
+?begin@?$list@PAVCComponent@NUISystem@@@std@@QAE?AUiterator@12@XZ
+?end@?$list@PAVCComponent@NUISystem@@@std@@QAE?AUiterator@12@XZ
+?erase@?$list@PAVCComponent@NUISystem@@@std@@QAE?AUiterator@12@U312@@Z

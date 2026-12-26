@@ -50,7 +50,9 @@ template <class T> class CArray : public std::vector<T> {
 
 class CEngineClothSimulationMeshBase {
 public:
+protected:
     static CArray<CCountedPointer<CParticleSimulation> > StaticParticleSims;   // 0x014378B8
+public:
     static void __fastcall ClearStaticParticleSims();
 };
 

@@ -1078,7 +1078,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ??_7CBlurredAttitudesDef@@6B@	0125b8ac	0067c6d0
 ??1CResource@@UAE@XZ	009fc550	0067d610
 ??_7CPhysicalPrimitiveBase@@6B@	0125b97c	0067f710
-?g_PrimitivePrototypes@@3UCPrototypeVector@@A	013ba888	0067f810
 ?resize@?$CArray@UCVoiceEntry@@@@QAEXK@Z	00681340	00680950
 ?LinearInsert_00680cb0@@YIXPAUSElement8@@0U1@USCompare@@@Z	00680cb0	00680dc0
 ?InsertionSort_00680dc0@@YIXPAUSElement8@@0USCompare@@@Z	00680dc0	006813a0
@@ -3919,16 +3918,10 @@ _rand	00bfeb16	00d2c530
 ?Compress@CRangeCompressor@@QAEJPBXJJPAEJ@Z	00f3ae50	00f3afc0
 ??0CStatic_00a38500@@QAE@XZ	00a38500	0121a630
 ?g_CStatic_00a38500_013b8a54@@3UCStatic_00a38500@@A	013b8a54	0121a630
-?g_list_013b8ad4@@3UCRetailList_node0xc@@A	013b8ad4	0121a6d0
-?g_tree_013b8c1c@@3UCRetailTree_node0x18@@A	013b8c1c	0121ae40
-?g_tree_013ba8c8@@3UCRetailTree_node0x1c@@A	013ba8c8	0121e070
 ?g_CCharString_013bad28@@3VCCharString@@A	013bad28	0121eca0
 ??0CStatic_009e5200@@QAE@XZ	009e5200	0121ef30
 ?g_CStatic_009e5200_013badb4@@3UCStatic_009e5200@@A	013badb4	0121ef30
-?g_tree_013bae50@@3UCRetailTree_node0x20@@A	013bae50	0121f1a0
-?g_tree_013bae5c@@3UCRetailTree_node0x20@@A	013bae5c	0121f1e0
 ?g_tree_013baf00@@3UCRetailTree_node0x18@@A	013baf00	0121f430
-?g_CCharString_013bafcc@@3VCCharString@@A	013bafcc	0121f740
 ?g_list_013bb664@@3UCRetailList_node0xc@@A	013bb664	01221840
 ??0CThreadedFileManager@@QAE@XZ	0098f3a0	01223d20
 ?g_tree_013bca04@@3UCRetailTree_node0x14@@A	013bca04	01223d40
@@ -3936,11 +3929,6 @@ _rand	00bfeb16	00d2c530
 ?g_scaled_0143e8c4@@3JA	0143e8c4	01224c30
 ?g_013ac74c@@3JA	013ac74c	01224c40
 ?g_scaled_0143e8c0@@3JA	0143e8c0	01224c40
-?Erase_005e1f30@CRetailTree@@QAEXPAUSNode@@@Z	005e1f30	012290c0
-_g_BinaryTree_RefcountedNode_Deleter_012290c0	013b8c1c	012290c0
-_g_CSoundPair_Tree_Deleter_012292e0	013ba8c8	012292e0
-_g_List_RecursiveDestroy_Deleter2_01229d00	013bae50	01229d00
-_g_List_RecursiveDestroy_Deleter3_01229d60	013bae5c	01229d60
 _g_Cleanup_LTextTreeWalker_0_01229e80	013baf00	01229e80
 _g_Cleanup_LTextTreeWalker_5_0122a4f0	013bca04	0122a4f0
 _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
@@ -3986,10 +3974,6 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ??1CInstance@@QAE@XZ	00c37da0	00c2baf0
 ??_7?$PKCStaticQueue@PAVCCodaFrame@@@@6B@	012b80c8	00c49af0
 ??1CTimer@@QAE@XZ	00cd4470	00daabd0
-?g_pointer_013babb4@@3UCCountedPointerStatic@@A	013babb4	01229560
-?g_pointer_013babbc@@3UCCountedPointerStatic@@A	013babbc	012295a0
-?g_pointer_013cb4fc@@3UCCountedPointerStatic@@A	013cb4fc	0122aa00
-?g_pointer_013d2e2c@@3UCCountedPointerStatic@@A	013d2e2c	0122ac30
 ?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A	0143e920	00cd3f40
 ?HasTargetBeenHitByKraken@CTCKraken@@QAE_NXZ	007fb500	008cf460
 ?RemoveObstruction@CTCKrakenTentacle@@QAEXXZ	007f0810	008cf540
@@ -5430,12 +5414,10 @@ __imp__accept@12	01440524	008f8ea0
 ?__copy@@YIPAVCDataBankGroupEntry@NGameText@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	009ca6c0	009c8660
 ?__copy@@YIPAVCDataBankTextEntry@NGameText@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	009ca660	009c8660
 ?Initialise@CClickable@NUISystem@@UAEXXZ	0055ac90	0053d190
-?HoveredComponents_013b8ad4@NUISystem@@3UCHoveredList@1@A	013b8ad4	0053d970
 ?GotoPreviousScreen@CFrontEndManager@NUISystem@@QAEX_N@Z	00597bf2	0054e280
 ?OnLeftUnclicked@CClickable@NUISystem@@UAEXXZ	0055acf0	00557af0
 ?GetActionText@CKeyRedefiner@NUISystem@@ABEXAAVCWideString@@ABVCCharString@@@Z	00558170	005586a0
 ??$__find@U?$_Rb_tree_iterator@W4EEvent@NUISystem@@@std@@W4EEvent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@W4EEvent@NUISystem@@@0@U10@0ABW4EEvent@NUISystem@@ABUinput_iterator_tag@0@@Z	0052dec0	0052d900
-?GHoveredComponents@CHoverable@NUISystem@@2V?$list@PAVCComponent@NUISystem@@@std@@A	013b8ad4	0055bbf0
 __imp__SHGetFolderPathW@20	01440280	0041a430
 ?GetMyDocumentsDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a430	0041a540
 ?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z	0055b9d0	00558d90
@@ -5722,7 +5704,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?HideList@CScrollableList@NUISystem@@IAEXM@Z	005559d0	005565c0
 ?ResetAssignedInputsWASD@CUserProfileManager@@QAEXXZ	00408820	005565c0
 ??1CHoverable@NUISystem@@UAE@XZ	0055bc30	00559040
-?GAlreadyHovered@CHoverable@NUISystem@@2V?$CRetailList@PAVCHoverable@NUISystem@@@2@A	013b8ad4	0055bb40
 ?SetPosition@CDiskFileWin32@@UAEXJ@Z	0099abf0	0055cfb0
 ??YCCharString@@QAEABV0@PBD@Z	0099f100	0055e5f0
 @md5_append@12	00a3df30	0055e5f0
@@ -6473,7 +6454,6 @@ __imp___mbschr	0144001c	00c0d740
 ?Run@CItemAction@@QAEXXZ	00c1f480	00c10400
 ?GetFreeSlot@CSoundEventSet@@QAEPAXXZ	00c21e50	00c10cd0
 ??ACSoundEventPool@@QAEAAUCSoundEvent@@K@Z	00c13620	00c11cb0
-?StaticParticleSims@CEngineClothSimulationMeshBase@@2V?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@A	014378b8	00b81450
 ?erase@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@@std@@QAEPAV?$CCountedPointer@VCParticleSimulation@@@@PAV3@@Z	00b835d0	00b81450
 ??$__copy@PAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCParticleSimulation@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00b83330	00b83d30
 ??$__adjust_heap@PAVCSortElement@CEngineSubPrimitiveRenderer@@HV12@U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@YIXPAVCSortElement@CEngineSubPrimitiveRenderer@@HHV12@U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@0@@Z	00b852f0	00b855f0
@@ -7476,7 +7456,6 @@ _fclose	00bfea20	00402130
 ??1?$_List_base@U?$pair@VC3DVector@@VCRGBColour@@@std@@V?$allocator@U?$pair@VC3DVector@@VCRGBColour@@@std@@@2@@std@@QAE@XZ	0069cdb0	00699bf0
 ??_7CGameCameraManager@@6B@	0125c754	00699bf0
 ?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ	004b8050	00699bf0
-?g_DefaultCameraModeDef@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A	013ba8d8	00699bf0
 ??_7CManager@NAnimationEvents@@6B@	01264974	006faa90
 ?GetDefDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a080	006faa90
 ?Reset@?$CCountedPointer@VCManager@NAnimationEvents@@@@QAEXPAVCManager@NAnimationEvents@@@Z	006fd460	006faa90
@@ -10383,9 +10362,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?LoadSea@CWaterSeaGenerator_00b6d420@@QAEXPAVCMemoryDataInputStream@@PAUCVertexBufferWin32_00b6d420@@PAJPAUCIndexBuffer_00b6d420@@2@Z	00be91e0	00b6d420
 ?Load@CWaterSeaStaticMapInfoBlock@@QAE_NAAVCMemoryDataInputStream@@J@Z	00b6d6e0	00b6daf0
 ?clear@?$CRetailList@V?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@@@QAEXXZ	00b836e0	00b81cf0
-?InsertOverflow@?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXPAV?$CCountedPointer@VCParticleSimulation@@@@ABV2@ABU__false_type@@K_N@Z	00b83970	00b81d60
-?clear@?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXXZ	00b83d30	00b81d60
-?g_PendingReleaseParticleSims@@3U?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@A	014378b8	00b81d60
 ?InitialiseBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEXABVC3DMesh2@@@Z	00bd2a90	00b83750
 ?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@QAEXPAVCEngineInternalPrimitiveBase@@@Z	00b91140	00b91340
 ?MovePrimitivesTo@CEngineSceneGridCell@@AAEXAAV1@@Z	00b918b0	00b91f00
@@ -12091,7 +12067,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ?GFX_RESET_KEY_NAME@CSystemRegistry@@2VCWideString@@B	013bca2c	01223e00
 ?GAME_LOCAL_MACHINE_REG_KEY@CSystemRegistry@@2VCWideString@@B	013bca30	01223e40
 ?PID_KEY_NAME@CSystemRegistry@@2VCWideString@@B	013bca34	01223e80
-?GForcedStaticMapUpdateList@@3V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8678	012289b0
 ?RegisteredComponentDefaults@CAnimationEntry@@2V?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@A	013b8c38	01229090
 ?RegisteredComponentsByType@CAnimationEntry@@2V?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@A	013b8c28	01229120
 ?sorted_combination_anims@?1??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4V?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@A	013bac20	01229630
@@ -31459,8 +31434,6 @@ _COS_45	013bad6c	0121ee10
 ?SetAsCharReleased@CInputEvent@@QAEXGN@Z	00a03ce0	009f57a0
 ?GScratchBuffer@@3VCScratchBuffer@@A	013cb498	01224270
 ?g_KeyRedefinerFlag@@3EA	013b864f	00408820
-?Erase_00696970@CRetailTree@@QAEXPAUSNode@@@Z	00696970	012292e0
-?Erase@CRetailTree@@QAEXPAUSNode@@@Z	007ae0e0	01229d00
 ?Erase_007e8fe0@CRetailTree@@QAEXPAUSNode@@@Z	007e8fe0	01229e80
 ?Erase_00999e50@CRetailTree@@QAEXPAUSNode@@@Z	00999e50	0122a4f0
 ?Erase_009d8460@CRetailTree@@QAEXPAUSNode@@@Z	009d8460	0122a7c0
@@ -31533,7 +31506,6 @@ _Unlink_0042a34e	0042a34e	006e6e50
 ??0CCreatureAction_BriarRoseForcePush@@QAE@AAVCThingCreatureBase@@0@Z	009572a0	00956fe0
 ?Invoke_0098eff0@AutoTinyThunkTarget@@QAEXXZ	0098eff0	0098f0e0
 ??1CBaseClassNonCopyable@@QAE@XZ	0099a300	00a8e040
-?Invoke@AutoTinyThunkTarget@@QAEXXZ	0099eae0	01228eec
 ?LoadFromFile@CCharString@@QAEXPAUCAFile@X_004fe630@@PAXH@Z	0099f2e0	004fe630
 ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@2@0@Z	009aaf70	009ab020
 ??$__copy@PBVCLipSyncPhoneme@@PAV1@H@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	00a484b0	00a4a520
@@ -38334,7 +38306,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Invoke_0090b750@AutoTinyThunkTarget@@QAEXXZ	0090b750	0122a230
 ?Invoke_0098d710@AutoTinyThunkTarget@@QAEXXZ	0098d710	0122a820
 ?Invoke_0098f1e0@AutoTinyThunkTarget@@QAEXXZ	0098f1e0	0098f370
-?Invoke_009a5800@AutoTinyThunkTarget@@QAEXXZ	009a5800	0122a680
 ?Invoke_00a47ef0@AutoTinyThunkTarget@@QAEXXZ	00a47ef0	0122aaa0
 ?IsAcceptButton@CNavButton@NUISystem@@QBE_NXZ	00558c10	00558c70
 ?IsAttacked@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z	006e9270	00662430
@@ -38652,20 +38623,12 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_ArcCosTable@@3PAMA	013cb530	00b03ca0
 ?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A	013bb768	0122a460
 ?g_AutoTinyThunkObject_013b8a54@@3UAutoTinyThunkTarget@@A	013b8a54	01228dd0
-?g_AutoTinyThunkObject_013b8b4c@@3UAutoTinyThunkTarget@@A	013b8b4c	01228eec
-?g_AutoTinyThunkObject_013b8b70@@3UAutoTinyThunkTarget@@A	013b8b70	01228f4d
-?g_AutoTinyThunkObject_013b8b74@@3UAutoTinyThunkTarget@@A	013b8b74	01228f57
-?g_AutoTinyThunkObject_013b8b78@@3UAutoTinyThunkTarget@@A	013b8b78	01228f61
-?g_AutoTinyThunkObject_013ba898@@3UAutoTinyThunkTarget@@A	013ba898	01229250
 ?g_AutoTinyThunkObject_013badb4@@3UAutoTinyThunkTarget@@A	013badb4	01229b20
 ?g_AutoTinyThunkObject_013bb664@@3UAutoTinyThunkTarget@@A	013bb664	0122a230
-?g_AutoTinyThunkObject_013ca618@@3UAutoTinyThunkTarget@@A	013ca618	0122a680
 ?g_AutoTinyThunkObject_013ca8a8@@3UAutoTinyThunkTarget@@A	013ca8a8	0122a820
 ?g_AutoTinyThunkObject_013caa30@@3UAutoTinyThunkTarget@@A	013caa30	0122a870
 ?g_AutoTinyThunkObject_013d27e4@@3UAutoTinyThunkTarget@@A	013d27e4	0122aa60
 ?g_AutoTinyThunkObject_013d2834@@3UAutoTinyThunkTarget@@A	013d2834	0122aaa0
-?g_AutoTinyThunkObject_0143bafc@@3UAutoTinyThunkTarget@@A	0143bafc	0122add0
-?g_AutoTinyThunkObject_0143bb14@@3UAutoTinyThunkTarget@@A	0143bb14	0122ade0
 ?g_CVillageTaskBase_vftable@@3QAXA	0125a830	006582df
 ?g_FloatOne@@3MA	0122ded8	008ca950
 ?g_FramesPerSecond@@3JA	01375550	006d8580
@@ -47302,7 +47265,6 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCVtable_012b7bac@@UAEPAXI@Z	00c450d0	00c450d0
 ??_GCVtable_012b7e40@@UAEPAXI@Z	00c47540	00c47540
 ??_GCVtable_012b7e48@@UAEPAXI@Z	00c47590	00c47590
-?GlobalMethodTailThunk_0122adf0@@YIXXZ	0122adf0	0122adf0
 ?IsToEvadeAllHits@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a70	008c3a70
 ?IsToUseRotationInAnimation@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a80	008c3a80
 ?IsToCauseRecoil@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a90	008c3a90
@@ -48044,3 +48006,8 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??1CThreadedFileManager@@QAE@XZ	0098e690	0122a4d0
 ??1CBankFileManager@@UAE@XZ	009a7b70	0122a6a0
 ??1CDefStringTable@@QAE@XZ	009d4e90	0122a780
+?SThingNullName@?A0xc737012d@@3VCCharString@@A	013bafcc	008cff60
+?StaticParticleSims@CEngineClothSimulationMeshBase@@1V?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@A	014378b8	00b81450
+?DeallocateMemory@?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXXZ	00b83d30	00b81d60
+?GForcedStaticMapUpdateList@@3V?$CArray@VCCharString@@@@A	013b8678	012289b0
+?BlankTexture@CTexture@@0V?$CCountedPointer@VCTexture@@@@A	013cb4fc	0122aa00

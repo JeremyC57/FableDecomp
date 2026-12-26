@@ -1,0 +1,8 @@
+# leaf ?OnUnhovered@CMenuEntry@NUISystem@@MAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CIVRefCount@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CIVRefCount@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Release@CUIDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CUIDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCUIDefPointer@@QBEPAUCUIDef@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?find@CHoveredList@NUISystem@@QBEPAUNode@12@PAVCComponent@2@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?erase@CHoveredList@NUISystem@@QAEXPAUNode@12@@Z

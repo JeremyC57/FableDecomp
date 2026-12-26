@@ -1,0 +1,3 @@
+# leaf ?SetPPrimitiveFromType@CPhysicalPrimitiveInit@@QAE_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@V?$allocator@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@V?$allocator@V?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@XZ

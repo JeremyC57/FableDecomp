@@ -56999,14 +56999,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01219fe0	GForceStartingHolySite	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a000	GDummyObjectFilter	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a020	GRunLUAScript	_static_init	unknown	undefined	0		0			discovered	gapscan							
-0121a040	g_CStatic_012289b0_012289b0	_static_init	unknown	undefined	0		0			discovered	gapscan							
+0121a040	`dynamic initializer for 'GForcedStaticMapUpdateList''	_global	unknown	undefined	0		0			discovered	gapscan							
 0121a050	REACTION_MANAGER_DEF_INSTANTIATION_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a070	GDebugPlaySpeechForNarratorName	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a090	NGlobalConsole::XBPerfLogFileName	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a0b0	NGlobalConsole::LastSpeechSubString	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a0d0	NGlobalConsole::LastSpeechSymbol	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a0f0	NGlobalConsole::GConsoleDebugString	_static_init	unknown	undefined	0		0			discovered	gapscan							
-0121a110	g_CStatic_01228a50_01228a50	_static_init	unknown	undefined	0		0			discovered	gapscan							
+0121a110	`dynamic initializer for 'error''	_global	unknown	undefined	0		0			discovered	gapscan							
 0121a11c	DEMO_WORLD_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a137	DEMO_COMBAT_STRENGTH_HOLY_SITE	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a152	DEMO_COMBAT_SKILL_HOLY_SITE	_static_init	unknown	undefined	0		0			discovered	gapscan							
@@ -57037,7 +57037,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0121a3e0	GResetProgressTipText	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a400	GResetProgressTipTitleText	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a420	g_CStatic_01228c60_01228c60	_static_init	unknown	undefined	0		0			discovered	gapscan							
-0121a430	g_CStatic_01228ca0_01228ca0	_static_init	unknown	undefined	0		0			discovered	gapscan							
+0121a430	`dynamic initializer for 'PClass''	CTBaseSingletonNoDefaultAlloc<CQuestManager>	unknown	undefined	0		0			discovered	gapscan							
 0121a440	`dynamic initializer for 'TCsToBeRemoved''	CThing	unknown	undefined	0		0			discovered	gapscan							
 0121a460	GeneralAttitudeToAnimName''	`dynamic initializer for 'CConversationAttitude	unknown	undefined	0		0			discovered	gapscan							
 0121a4f0	ConversationAttitudeToAnimName''	`dynamic initializer for 'CConversationAttitude	unknown	undefined	0		0			discovered	gapscan							
@@ -57047,7 +57047,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0121a650	REACTION_MANAGER_DEF_INSTANTIATION_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a670	`dynamic initializer for 'UIDsToReplaceWithUID''	NThingManager	unknown	undefined	0		0			discovered	gapscan							
 0121a6ac	$E_GPreviousSelected	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan							
-0121a6d0	g_list_013b8ad4	_static_init	unknown	undefined	0		0			discovered	gapscan							
+0121a6d0	`dynamic initializer for 'GAlreadyHovered''	NUISystem::CHoverable	unknown	undefined	0		0			discovered	gapscan							
 0121a6f0	ConsoleVarScoreboardUserName	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a710	ConsoleVarScoreboardPassword	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121a730	ConsoleVarScoreboardSelectedClan	_static_init	unknown	undefined	0		0			discovered	gapscan							
@@ -57100,8 +57100,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0121adf0	BACKWARDS_LEFT_FORTY_FIVE_DEGREES_ORIENTATION	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121ae20	g_CStatic_01229030_01229030	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121ae30	g_CStatic_01229060_01229060	_static_init	unknown	undefined	0		0			discovered	gapscan							
-0121ae40	g_tree_013b8c1c	_static_init	unknown	undefined	0		0			discovered	gapscan							
-0121ae80	g_CStatic_01229120_01229120	_static_init	unknown	undefined	0		0			discovered	gapscan							
+0121ae40	`dynamic initializer for 'RegisteredComponentsByToken''	CAnimationEntry	unknown	undefined	0		0			discovered	gapscan							
+0121ae80	`dynamic initializer for 'RegisteredComponentsByType''	CAnimationEntry	unknown	undefined	0		0			discovered	gapscan							
 0121ae90	g_CStatic_01229090_01229090	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121ae9c	`dynamic initializer for 'TITLE_NAME'`	`anonymous namespace'	unknown	undefined	0		0			discovered	gapscan							
 0121aec0	InitQuestCardRHSet	NInventoryQuestsGlobals	unknown	undefined	0		0	yes	accepted									
@@ -57113,21 +57113,21 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0121df50	MISSING_ANIM_SHOW_IF_STARTS_WITH	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121df70	MISSING_ANIM_EMOTE_TEXT	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121df90	REACTION_MANAGER_DEF_INSTANTIATION_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
-0121dfb0	g_CStatic_01229210_01229210	_static_init	unknown	undefined	0		0			discovered	gapscan							
+0121dfb0	`dynamic initializer for 'RegisteredPrimitives''	CPhysicalPrimitiveInit	unknown	undefined	0		0			discovered	gapscan							
 0121dfc0	REACTION_MANAGER_DEF_INSTANTIATION_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121dfe0	UNKNOWN_THREAT_OPINION_SOURCE	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121e000	g_CStatic_00687180_013ba89c	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121e010	`dynamic initializer for 'GlobalUpdateTCs''	CTCBase	unknown	undefined	0		0			discovered	gapscan							
 0121e030	`dynamic initializer for 'RegisteredActionEvents''	CCreatureActionBase	unknown	undefined	0		0			discovered	gapscan							
-0121e070	g_tree_013ba8c8	_static_init	unknown	undefined	0		0			discovered	gapscan							
-0121e0b0	g_CStatic_01229340_01229340	_static_init	unknown	undefined	0		0			discovered	gapscan							
+0121e070	`dynamic initializer for 'RegisteredActions''	CCreatureActionBase	unknown	undefined	0		0			discovered	gapscan							
+0121e0b0	`dynamic initializer for 'DEFAULT_CAMERA_MODE_DEF''	_global	unknown	undefined	0		0			discovered	gapscan							
 0121e0c0	`dynamic initializer for 'MAIN_SIGN_POST_DEF_NAME''	`anonymous namespace'	unknown	undefined	0		0			discovered	gapscan							
 0121e0e0	`dynamic initializer for 'DRESSING_SIGN_POST_DEF_NAME''	`anonymous namespace'	unknown	undefined	0		0			discovered	gapscan							
 0121e100	`dynamic initializer for 'MAIN_OWNED_SIGN_POST_DEF_NAME''	`anonymous namespace'	unknown	undefined	0		0			discovered	gapscan							
 0121e120	`dynamic initializer for 'MAIN_RENT_SIGN_POST_DEF_NAME''	`anonymous namespace'	unknown	undefined	0		0			discovered	gapscan							
 0121e140	CLevelLoader::LoadAllSectionName	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121e160	CLevelLoader::GlobalSectionName	_static_init	unknown	undefined	0		0			discovered	gapscan							
-0121e180	g_CStatic_01229400_01229400	_static_init	unknown	undefined	0		0			discovered	gapscan							
+0121e180	`dynamic initializer for 'PClass''	CTBaseSingleton<CSkeletalMorphResourceManager>	unknown	undefined	0		0			discovered	gapscan							
 0121e190	REACTION_MANAGER_DEF_INSTANTIATION_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121e1b0	REACTION_MANAGER_DEF_INSTANTIATION_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121e1d0	REACTION_MANAGER_DEF_INSTANTIATION_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
@@ -57141,8 +57141,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0121e3f0	g_list_013baba0	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121e410	g_CStatic_01229530_01229530	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121e420	DEFAULT_ATTACK_PATTERN_DEF_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
-0121e440	g_CStatic_01229560_01229560	_static_init	unknown	undefined	0		0			discovered	gapscan							
-0121e450	g_CStatic_012295a0_012295a0	_static_init	unknown	undefined	0		0			discovered	gapscan							
+0121e440	`dynamic initializer for 'PGameEventManager''	NAnimationEvents	unknown	undefined	0		0			discovered	gapscan							
+0121e450	`dynamic initializer for 'PSoundEventManager''	NAnimationEvents	unknown	undefined	0		0			discovered	gapscan							
 0121e460	REACTION_MANAGER_DEF_INSTANTIATION_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121e480	`dynamic initializer'	COpinionReactionManager::AttitudeStrings	unknown	undefined	0		0			discovered	gapscan							
 0121e5c0	CTCDayOrNightOnlySupport::DAY_ONLY_SUFFIX	_static_init	unknown	undefined	0		0			discovered	gapscan							
@@ -57209,7 +57209,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0121ed40	SClockTurnAnim	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121ed60	DEFAULT_UNARMED_COMBAT_IDLE_COUNT	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121ed70	$E1	_global	unknown	undefined	0		0			discovered	gapscan							
-0121ed80	g_CStatic_01229a10_0122ffcc	_static_init	unknown	undefined	0		0			discovered	gapscan							
+0121ed80	`dynamic initializer for 'BaseFilter''	CTCCreatureModeManager::CModeBase	unknown	undefined	0		0			discovered	gapscan							
 0121ed90	CLOCKWISE_90	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121edb0	ANTI_CLOCKWISE_90	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121edd0	CLOCKWISE_180	_static_init	unknown	undefined	0		0			discovered	gapscan							
@@ -57240,8 +57240,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0121f0e0	`dynamic initializer for 'ActiveGossipCategories''	CTCAIScratchpad	unknown	undefined	0		0			discovered	gapscan							
 0121f120	`dynamic initializer for 'IsGossipForPlayer''	CTCAIScratchpad	unknown	undefined	0		0			discovered	gapscan							
 0121f160	`dynamic initializer for 'Gossip''	CTCAIScratchpad	unknown	undefined	0		0			discovered	gapscan							
-0121f1a0	g_tree_013bae50	_static_init	unknown	undefined	0		0			discovered	gapscan							
-0121f1e0	g_tree_013bae5c	_static_init	unknown	undefined	0		0			discovered	gapscan							
+0121f1a0	`dynamic initializer for 'GossipVillages''	CTCAIScratchpad	unknown	undefined	0		0			discovered	gapscan							
+0121f1e0	`dynamic initializer for 'GossipFactions''	CTCAIScratchpad	unknown	undefined	0		0			discovered	gapscan							
 0121f220	$E_VALUE_DISPLAY_DURATION	_global	unknown	undefined	0		0			discovered	gapscan							
 0121f240	REACTION_MANAGER_DEF_INSTANTIATION_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121f260	$E_DrunkennessDeltaPerFrameOfDrinking	CTCDrunkenness	unknown	undefined	0		0			discovered	gapscan							
@@ -57268,7 +57268,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0121f680	`dynamic initializer for 'CCombatSequenceBase::IsValidPredicates''	_global	unknown	undefined	0		0			discovered	gapscan							
 0121f6c0	`dynamic initializer for 'CCombatSequenceBase::OnStartModules''	_global	unknown	undefined	0		0			discovered	gapscan							
 0121f700	`dynamic initializer for 'CCombatSequenceBase::OnStopModules''	_global	unknown	undefined	0		0			discovered	gapscan							
-0121f740	g_CCharString_013bafcc	_static_init	unknown	undefined	0		0			discovered	gapscan							
+0121f740	`dynamic initializer for 'SThingNullName''	_global	unknown	undefined	0		0			discovered	gapscan							
 0121f760	DEFAULT_SLEEP_ANIM_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121f780	$E_JACK_TOTAL_DURATION	_global	unknown	undefined	0		0			discovered	gapscan							
 0121f7a0	$E_JACK_GLOW_START_FRAME	_global	unknown	undefined	0		0			discovered	gapscan							
@@ -57368,7 +57368,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01224240	g_CStatic_0122a9a0_0122a9a0	_static_init	unknown	undefined	0		0			discovered	gapscan							
 01224250	`dynamic initializer for 'GInkeyBuffer''	_global	unknown	undefined	0		0			discovered	gapscan							
 01224270	sub_01224270	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-01224290	g_CStatic_0122aa00_0122aa00	_static_init	unknown	undefined	0		0			discovered	gapscan							
+01224290	`dynamic initializer for 'BlankTexture''	CTexture	unknown	undefined	0		0			discovered	gapscan							
 012242a0	g_CStatic_0122aa40_0122aa40	_static_init	unknown	undefined	0		0			discovered	gapscan							
 012242b0	sub_012242b0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 012242d0	GNullName	_static_init	unknown	undefined	0		0			discovered	gapscan							
@@ -57387,7 +57387,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 012244b0	`dynamic initializer for 'PEmitterDatabase''	NParticleEngine	unknown	undefined	0		0			discovered	gapscan							
 012244c0	`dynamic initializer for 'PEmitterManager''	NParticleEngine	unknown	undefined	0		0			discovered	gapscan							
 012244d0	`dynamic initializer for 'PPSCManager''	NParticleEngine	unknown	undefined	0		0			discovered	gapscan							
-012244e0	g_CStatic_0122ac30_0122ac30	_static_init	unknown	undefined	0		0			discovered	gapscan							
+012244e0	`dynamic initializer for 'PEnvironmentInteraction''	NParticleEngine	unknown	undefined	0		0			discovered	gapscan							
 012244f0	$E1	_global	unknown	undefined	0		0			discovered	gapscan							
 01224540	$E_LOCAL_HEAP_CParticle	_global	unknown	undefined	0		0			discovered	gapscan							
 01224590	sub_01224590	_gapscan	unknown	undefined	0		0			discovered	gapscan							
@@ -57420,7 +57420,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01224890	WATER_MESH_VERT_SPAN_SINE	_static_init	unknown	undefined	0		0			discovered	gapscan							
 012248a0	WATER_MESH_VERT_SPAN_COSINE	_static_init	unknown	undefined	0		0			discovered	gapscan							
 012248b0	sub_012248b0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-012248d0	g_CStatic_0122ad80_0122ad80	_static_init	unknown	undefined	0		0			discovered	gapscan							
+012248d0	`dynamic initializer for 'StaticParticleSims''	CEngineClothSimulationMeshBase	unknown	undefined	0		0			discovered	gapscan							
 012248e0	WATER_MESH_VERT_SPAN_SINE	_static_init	unknown	undefined	0		0			discovered	gapscan							
 012248f0	WATER_MESH_VERT_SPAN_COSINE	_static_init	unknown	undefined	0		0			discovered	gapscan							
 01224900	sub_01224900	_gapscan	unknown	undefined	0		0			discovered	gapscan							
@@ -57479,7 +57479,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 012288d0	Release_013b7d4c	_global	__fastcall	void	0		1	yes	accepted									
 01228910	AtexitDtor_CCharString_at_013b7d5c_01228910	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228910_01228910.cpp
 01228920	AtexitDtor_CCharString_at_013b85e0_01228920	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228920_01228920.cpp
-01228930	`dynamic atexit destructor for 'GGame'`	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228930_01228930.cpp
+01228930	`dynamic atexit destructor for 'GGame''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228930_01228930.cpp
 01228940	AtexitDtor_CCharString_at_013b865c_01228940	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228940_01228940.cpp
 01228950	AtexitDtor_CCharString_at_013b8660_01228950	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228950_01228950.cpp
 01228960	AtexitDtor_CCharString_at_013b8664_01228960	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228960_01228960.cpp
@@ -57487,14 +57487,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01228980	AtexitDtor_CCharString_at_013b866c_01228980	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228980_01228980.cpp
 01228990	AtexitDtor_CCharString_at_013b8670_01228990	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228990_01228990.cpp
 012289a0	AtexitDtor_CCharString_at_013b8674_012289a0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk012289a0_012289a0.cpp
-012289b0	_$E2	_global	unknown	undefined	0		0	yes	accepted									
+012289b0	`dynamic atexit destructor for 'GForcedStaticMapUpdateList''	_global	unknown	undefined	0		0	yes	accepted									
 012289f0	AtexitDtor_CCharString_at_013b86f4_012289f0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk012289f0_012289f0.cpp
 01228a00	AtexitDtor_CCharString_at_013b86f8_01228a00	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228a00_01228a00.cpp
 01228a10	AtexitDtor_CCharString_at_013b86fc_01228a10	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228a10_01228a10.cpp
 01228a20	AtexitDtor_CCharString_at_013b8700_01228a20	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228a20_01228a20.cpp
 01228a30	AtexitDtor_CCharString_at_013b8704_01228a30	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228a30_01228a30.cpp
 01228a40	AtexitDtor_CCharString_at_013b8708_01228a40	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228a40_01228a40.cpp
-01228a50	Nop_ret0_01228a50	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\E2_E2_01228a50.cpp
+01228a50	`dynamic atexit destructor for 'error''	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\E2_E2_01228a50.cpp
 01228a51	AtexitDtor_CCharString_at_013b8720_01228a51	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228a51_01228a51.cpp
 01228a5b	AtexitDtor_CCharString_at_013b8724_01228a5b	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228a5b_01228a5b.cpp
 01228a65	AtexitDtor_CCharString_at_013b8728_01228a65	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228a65_01228a65.cpp
@@ -57520,7 +57520,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01228b98	AtexitDtor_CCharString_at_013b8798_01228b98	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228b98_01228b98.cpp
 01228ba2	Static__Dest_val_std__allocator_CCountedPointer_on_013b879c_01228ba2	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228ba2_01228ba2.cpp
 01228bb0	`dynamic atexit destructor for 'CProgressDisplay::PFont''	_global	__fastcall	void	0		1	yes	accepted									
-01228bf0	Release_013b89a0	_global	__fastcall	void	0		1	yes	accepted									
+01228bf0	`dynamic atexit destructor for 'PClass''	CGameJoystickManager	__fastcall	void	0		1	yes	accepted									
 01228c30	AtexitDtor_CCharString_at_013b89d4_01228c30	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228c30_01228c30.cpp
 01228c40	AtexitDtor_CCharString_at_013b89d8_01228c40	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228c40_01228c40.cpp
 01228c50	AtexitDtor_CCharString_at_013b89dc_01228c50	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228c50_01228c50.cpp
@@ -57546,7 +57546,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01228ec4	AtexitDtor_CCharString_at_013b8b38_01228ec4	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228ec4_01228ec4.cpp
 01228ece	AtexitDtor_CCharString_at_013b8b3c_01228ece	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228ece_01228ece.cpp
 01228ed8	`dynamic atexit destructor for 'CrimeText''	`anonymous namespace'	__thiscall	void	1	CDebugManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\CDebugManager_ThrowException_01228ed8.cpp
-01228eec	AtexitDtor_CCharString_at_013b8b4c_01228eec	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228eec_01228eec.cpp
+01228eec	`dynamic atexit destructor for 'TITLE_NAME''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228eec_01228eec.cpp
 01228ef6	AtexitDtor_CCharString_at_013b8b50_01228ef6	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228ef6_01228ef6.cpp
 01228f00	AtexitDtor_CCharString_at_013b8b54_01228f00	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f00_01228f00.cpp
 01228f0a	AtexitDtor_CCharString_at_013b8b58_01228f0a	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f0a_01228f0a.cpp
@@ -57555,9 +57555,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01228f2f	AtexitDtor_CCharString_at_013b8b64_01228f2f	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f2f_01228f2f.cpp
 01228f39	AtexitDtor_CCharString_at_013b8b68_01228f39	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f39_01228f39.cpp
 01228f43	AtexitDtor_CCharString_at_013b8b6c_01228f43	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f43_01228f43.cpp
-01228f4d	AtexitDtor_CCharString_at_013b8b70_01228f4d	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f4d_01228f4d.cpp
-01228f57	AtexitDtor_CCharString_at_013b8b74_01228f57	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f57_01228f57.cpp
-01228f61	AtexitDtor_CCharString_at_013b8b78_01228f61	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f61_01228f61.cpp
+01228f4d	`dynamic atexit destructor for 'WEAPONS_SUBTITLE''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f4d_01228f4d.cpp
+01228f57	`dynamic atexit destructor for 'CLOTHES_SUBTITLE''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f57_01228f57.cpp
+01228f61	`dynamic atexit destructor for 'ITEMS_SUBTITLE''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f61_01228f61.cpp
 01228f6b	AtexitDtor_CCharString_at_013b8b7c_01228f6b	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f6b_01228f6b.cpp
 01228f75	AtexitDtor_CCharString_at_013b8b80_01228f75	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f75_01228f75.cpp
 01228f7f	AtexitDtor_CCharString_at_013b8b84_01228f7f	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01228f7f_01228f7f.cpp
@@ -57580,7 +57580,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01229030	`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF''	`anonymous_namespace'::`anonymous_namespace'	unknown	undefined	0		0	yes	accepted									
 01229060	`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF''	`anonymous_namespace'::`anonymous_namespace'	unknown	undefined	0		0	yes	accepted									
 01229090	_$E2	_global	__thiscall	void	2	CDrawQuestInfo *,CCharString *	1	yes	accepted									
-012290c0	BinaryTree_RefcountedNode_Deleter_012290c0	_unattributed	unknown	undefined	0		0	yes	accepted									
+012290c0	`dynamic atexit destructor for 'RegisteredComponentsByToken''	CAnimationEntry	unknown	undefined	0		0	yes	accepted									
 01229120	_$E2	_global	__thiscall	void	2	CDrawQuestInfo *,CCharString *	1	yes	accepted									
 01229150	`dynamic atexit destructor for 'no_text_entry''	CTCTavernGame::SetStateAfterInstructions'::`5'	unknown	undefined	0		0	unmeasured	accepted									
 01229160	`dynamic atexit destructor for 'no_text_entry''	CTCTavernGame::GetText'::`2'	unknown	undefined	0		0	unmeasured	accepted									
@@ -57593,11 +57593,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01229200	AtexitDtor_CCharString_at_013ba884_01229200	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229200_01229200.cpp
 01229210	_$E2	_global	__thiscall	void	2	CDrawQuestInfo *,CCharString *	1	yes	accepted									
 01229240	AtexitDtor_CCharString_at_013ba894_01229240	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229240_01229240.cpp
-01229250	AtexitDtor_CCharString_at_013ba898_01229250	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229250_01229250.cpp
+01229250	`dynamic atexit destructor for 'UNKNOWN_THREAT_OPINION_SOURCE''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229250_01229250.cpp
 01229260	`dynamic atexit destructor for 'GlobalUpdateTCs''	CTCBase	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229260_01229260.cpp
 01229270	`dynamic atexit destructor for 'RegisteredTCs''	CTCBase	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229270_01229270.cpp
 01229280	`dynamic atexit destructor for 'RegisteredActionEvents''	CCreatureActionBase	unknown	undefined	0		0	yes	accepted									
-012292e0	CSoundPair_Tree_Deleter_012292e0	_unattributed	unknown	undefined	0		0	yes	accepted									
+012292e0	`dynamic atexit destructor for 'RegisteredActions''	CCreatureActionBase	unknown	undefined	0		0	yes	accepted									
 01229340	`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF''	`anonymous_namespace'::`anonymous_namespace'	unknown	undefined	0		0	yes	accepted									
 01229370	_$E2	_global	unknown	undefined	0		0	unmeasured	review-medium									
 01229390	`dynamic atexit destructor for 'interpolated_theme''	CEnvironment::RenderUpdate'::`5'	unknown	undefined	0		0	unmeasured	accepted									
@@ -57613,17 +57613,17 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01229460	AtexitDtor_CCharString_at_013bab28_01229460	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229460_01229460.cpp
 01229470	AtexitDtor_CCharString_at_013bab2c_01229470	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229470_01229470.cpp
 01229480	CreateCRC	CFontBankStateBlock	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_CreateCRC_01229480.cpp
-012294a0	CreateCRC	CFontBankStateBlock	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_CreateCRC_012294a0.cpp
+012294a0	`dynamic atexit destructor for 'CourtingAdviceGroupNames''	CTCWife	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_CreateCRC_012294a0.cpp
 012294c0	AtexitDtor_CCharString_at_013bab80_012294c0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk012294c0_012294c0.cpp
-012294d0	InstructionsText'` (the TU-local _$E2 of row 0x0121E3A0's TU; never bind _$E names)	`dynamic atexit destructor for 'CTCTrophy	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_CreateCRC_012294d0.cpp
+012294d0	`dynamic atexit destructor for 'InstructionsText''	CTCTrophy	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_CreateCRC_012294d0.cpp
 012294f0	FreeGlobal_0x13bab94_012294f0	_global	__fastcall	void	4	CCharString *,float,bool,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_DisplayProgress_012294f0.cpp
 01229510	RenderMeshPrimitiveBlocks	CEnginePrimitiveManagerStaticMeshesBase	__fastcall	void	4	C3DPrimitive2 *,C3DTextureStages *,bool,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_RenderMeshPrimitiveBlocks_01229510.cpp
 01229530	FreeGlobal_0x13baba4_01229530	_global	__fastcall	void	4	CCharString *,float,bool,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_DisplayProgress_01229530.cpp
 01229550	AtexitDtor_CCharString_at_013babb0_01229550	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229550_01229550.cpp
-01229560	Release_013babb4	_global	__fastcall	void	0		1	yes	accepted									
-012295a0	Release_013babbc	_global	__fastcall	void	0		1	yes	accepted									
+01229560	`dynamic atexit destructor for 'PGameEventManager''	NAnimationEvents	__fastcall	void	0		1	yes	accepted									
+012295a0	`dynamic atexit destructor for 'PSoundEventManager''	NAnimationEvents	__fastcall	void	0		1	yes	accepted									
 012295e0	AtexitDtor_CCharString_at_013babc8_012295e0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk012295e0_012295e0.cpp
-012295f0	CreateCRC	CFontBankStateBlock	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_CreateCRC_012295f0.cpp
+012295f0	`dynamic atexit destructor for 'AttitudeStrings''	COpinionReactionManager	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_CreateCRC_012295f0.cpp
 01229610	AtexitDtor_CCharString_at_013bac18_01229610	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229610_01229610.cpp
 01229620	AtexitDtor_CCharString_at_013bac1c_01229620	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229620_01229620.cpp
 01229630	_$E2	_global	unknown	undefined	0		0	unmeasured	review-medium									
@@ -57687,7 +57687,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 012299f0	`dynamic atexit destructor for 'SDoorCloseAnim''	`anonymous namespace'	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk012299f0_012299f0.cpp
 01229a00	AtexitDtor_CCharString_at_013bad3c_01229a00	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229a00_01229a00.cpp
 01229a10	`dynamic atexit destructor for 's_NoGroupAnimFilter_01382438''	_global	unknown	undefined	0		0	yes	accepted									
-01229a20	FreeGlobal_0x13bad44_01229a20	_global	__fastcall	void	4	CCharString *,float,bool,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_DisplayProgress_01229a20.cpp
+01229a20	`dynamic atexit destructor for 'RegisteredModes''	CTCCreatureModeManager	__fastcall	void	4	CCharString *,float,bool,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_DisplayProgress_01229a20.cpp
 01229a40	AtexitDtor_CCharString_at_013bad5c_01229a40	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229a40_01229a40.cpp
 01229a50	AtexitDtor_CCharString_at_013bad60_01229a50	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229a50_01229a50.cpp
 01229a60	AtexitDtor_CCharString_at_013bad64_01229a60	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229a60_01229a60.cpp
@@ -57717,12 +57717,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 01229be0	`dynamic atexit destructor for 'ActiveGossipCategories''	CTCAIScratchpad	unknown	undefined	0		0	yes	accepted									
 01229c40	`dynamic atexit destructor for 'IsGossipForPlayer''	CTCAIScratchpad	unknown	undefined	0		0	yes	accepted									
 01229ca0	`dynamic atexit destructor for 'Gossip''	CTCAIScratchpad	unknown	undefined	0		0	yes	accepted									
-01229d00	List_RecursiveDestroy_Deleter2_01229d00	_unattributed	unknown	undefined	0		0	yes	accepted									
-01229d60	List_RecursiveDestroy_Deleter3_01229d60	_unattributed	unknown	undefined	0		0	yes	accepted									
+01229d00	`dynamic atexit destructor for 'GossipVillages''	CTCAIScratchpad	unknown	undefined	0		0	yes	accepted									
+01229d60	`dynamic atexit destructor for 'GossipFactions''	CTCAIScratchpad	unknown	undefined	0		0	yes	accepted									
 01229dc0	AtexitDtor_CCharString_at_013bae6c_01229dc0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk01229dc0_01229dc0.cpp
 01229dd0	`dynamic atexit destructor for 'no_text_entry''	CTCBetting::GetText'::`2'	unknown	undefined	0		0	unmeasured	accepted									
 01229de0	`dynamic atexit destructor for 'no_text_entry''	CTCOracleMinigame::GetTextWithNarrator'::`2'	unknown	undefined	0		0	unmeasured	accepted									
-01229df0	CreateCRC	CFontBankStateBlock	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_CreateCRC_01229df0.cpp
+01229df0	`dynamic atexit destructor for 'SymbolStrings''	CTCOracleMinigame	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_CreateCRC_01229df0.cpp
 01229e10	`dynamic atexit destructor for 'no_text_entry''	CTCFireheartMinigame::GetText'::`2'	unknown	undefined	0		0	unmeasured	accepted									
 01229e20	CreateCRC	CFontBankStateBlock	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_CreateCRC_01229e20.cpp
 01229e40	RenderMeshPrimitiveBlocks	CEnginePrimitiveManagerStaticMeshesBase	__fastcall	void	4	C3DPrimitive2 *,C3DTextureStages *,bool,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_RenderMeshPrimitiveBlocks_01229e40.cpp
@@ -57745,7 +57745,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0122a0a0	`dynamic atexit destructor for 'CCombatSequenceBase::IsValidPredicates''	_global	unknown	undefined	0		0	yes	accepted									
 0122a100	`dynamic atexit destructor for 'CCombatSequenceBase::OnStartModules''	_global	unknown	undefined	0		0	yes	accepted									
 0122a160	`dynamic atexit destructor for 'CCombatSequenceBase::OnStopModules''	_global	unknown	undefined	0		0	yes	accepted									
-0122a1c0	AtexitDtor_CCharString_at_013bafcc_0122a1c0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a1c0_0122a1c0.cpp
+0122a1c0	`dynamic atexit destructor for 'SThingNullName''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a1c0_0122a1c0.cpp
 0122a1d0	AtexitDtor_CCharString_at_013bafd4_0122a1d0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a1d0_0122a1d0.cpp
 0122a1e0	AtexitDtor_CCharString_at_013baff4_0122a1e0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a1e0_0122a1e0.cpp
 0122a1f0	AtexitDtor_CCharString_at_013baff8_0122a1f0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a1f0_0122a1f0.cpp
@@ -57804,7 +57804,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0122a600	`dynamic atexit destructor for 'GFontTextureCache''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a600_0122a600.cpp
 0122a610	DestroyPendingLoadedGlyphs	NStreamingFontBankGlobals	unknown	undefined	0		0	yes	accepted									
 0122a660	FreeGlobal_0x13c5a88_0122a660	_global	__fastcall	void	4	CCharString *,float,bool,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_DisplayProgress_0122a660.cpp
-0122a680	AtexitDtor_CSystemManager_at_013ca618_0122a680	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a680_0122a680.cpp
+0122a680	`dynamic atexit destructor for 'GSystemManager''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a680_0122a680.cpp
 0122a690	AtexitDtor_CCharString_at_013ca7d4_0122a690	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a690_0122a690.cpp
 0122a6a0	`dynamic atexit destructor for 'GBankFileManager''	NBankFileManager	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a6a0_0122a6a0.cpp
 0122a6b0	AtexitDtor_CCharString_at_013ca7dc_0122a6b0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a6b0_0122a6b0.cpp
@@ -57826,9 +57826,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0122a940	$E2	_global	unknown	undefined	0		0	unmeasured	accepted									
 0122a960	`dynamic atexit destructor for 'CTBaseSingleton<CCodeSectionManager>::PClass''	_global	__fastcall	void	0		1	yes	accepted									
 0122a9a0	DestroyDeallocator	CMemoryAllocator	__fastcall	void	0		1	yes	accepted									
-0122a9e0	AtexitDtor_CInitBaseClass_at_013cb2f8_0122a9e0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a9e0_0122a9e0.cpp
-0122a9f0	AtexitDtor_CInitBaseClass_at_013cb498_0122a9f0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a9f0_0122a9f0.cpp
-0122aa00	Release_013cb4fc	_global	__fastcall	void	0		1	yes	accepted									
+0122a9e0	`dynamic atexit destructor for 'GInkeyBuffer''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a9e0_0122a9e0.cpp
+0122a9f0	`dynamic atexit destructor for 'GScratchBuffer''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122a9f0_0122a9f0.cpp
+0122aa00	`dynamic atexit destructor for 'BlankTexture''	CTexture	__fastcall	void	0		1	yes	accepted									
 0122aa40	FreeGlobal_0x13d2770_0122aa40	_global	__fastcall	void	4	CCharString *,float,bool,bool	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_DisplayProgress_0122aa40.cpp
 0122aa60	AtexitDtor_CCharString_at_013d27e4_0122aa60	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122aa60_0122aa60.cpp
 0122aa70	AtexitDtor_CCharString_at_013d27e8_0122aa70	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122aa70_0122aa70.cpp
@@ -57843,7 +57843,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0122ab70	`dynamic atexit destructor for 'PEmitterDatabase''	NParticleEngine	__fastcall	void	0		1	yes	accepted									
 0122abb0	`dynamic atexit destructor for 'PEmitterManager''	NParticleEngine	__fastcall	void	0		1	yes	accepted									
 0122abf0	`dynamic atexit destructor for 'PPSCManager''	NParticleEngine	__fastcall	void	0		1	yes	accepted									
-0122ac30	Release_013d2e2c	_global	__fastcall	void	0		1	yes	accepted									
+0122ac30	`dynamic atexit destructor for 'PEnvironmentInteraction''	NParticleEngine	__fastcall	void	0		1	yes	accepted									
 0122ac70	ClearCachedDefs	CTCInventoryItem	__fastcall	void	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_ClearCachedDefs_0122ac70.cpp
 0122ac90	ClearCachedDefs	CTCInventoryItem	__fastcall	void	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_ClearCachedDefs_0122ac90.cpp
 0122acb0	ClearCachedDefs	CTCInventoryItem	__fastcall	void	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_ClearCachedDefs_0122acb0.cpp
@@ -57854,15 +57854,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0122ad20	ClearCachedDefs	CTCInventoryItem	__fastcall	void	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_ClearCachedDefs_0122ad20.cpp
 0122ad40	ClearCachedDefs	CTCInventoryItem	__fastcall	void	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_ClearCachedDefs_0122ad40.cpp
 0122ad60	_$E2	_global	unknown	undefined	0		0	unmeasured	review-medium									
-0122ad80	_$E2	_global	__thiscall	void	2	CDrawQuestInfo *,CCharString *	1	yes	accepted									
+0122ad80	`dynamic atexit destructor for 'StaticParticleSims''	CEngineClothSimulationMeshBase	__thiscall	void	2	CDrawQuestInfo *,CCharString *	1	yes	accepted									
 0122adb0	_$E2	_global	unknown	undefined	0		0	unmeasured	review-medium									
-0122add0	Static_operator_new_00c1c820_on_0143bafc_0122add0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122add0_0122add0.cpp
-0122ade0	Static_operator_new_00c1c820_on_0143bb14_0122ade0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122ade0_0122ade0.cpp
-0122adf0	Static_CBase_on_0143bb34_0122adf0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122adf0_0122adf0.cpp
+0122add0	`dynamic atexit destructor for 'g_soundLock''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122add0_0122add0.cpp
+0122ade0	`dynamic atexit destructor for 'g_lock_0143bb14''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122ade0_0122ade0.cpp
+0122adf0	`dynamic atexit destructor for 'g_DefaultAllocator''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122adf0_0122adf0.cpp
 0122ae00	`dynamic atexit destructor for 'g_EmptyCString''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122ae00_0122ae00.cpp
 0122ae10	`dynamic atexit destructor for 'CODA_Buffers''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122ae10_0122ae10.cpp
 0122ae20	`dynamic atexit destructor for 'CODA''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122ae20_0122ae20.cpp
-0122ae30	Static_CEngineWaterRenderer_Destructor_on_0143bdb0_0122ae30	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122ae30_0122ae30.cpp
+0122ae30	`dynamic atexit destructor for 'g_OpenAL''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122ae30_0122ae30.cpp
 0122ae40	`dynamic atexit destructor for 'CSalSwBaseVoice::m_FormatBuffer''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122ae40_0122ae40.cpp
 0122ae50	`dynamic atexit destructor for 'CSalSwBaseVoice::m_ProcessBuffer''	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122ae50_0122ae50.cpp
 0122ae60	AtexitDtor_CCharString_at_0143e8ec_0122ae60	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122ae60_0122ae60.cpp
@@ -57871,7 +57871,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0122ae7e	`dynamic atexit destructor for 'pGlobalScriptDef''	_global	unknown	undefined	0		0	yes	accepted									
 0122aea0	dynamic atexit destructor for ScriptActiveStatuses	_global	__cdecl	void	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\global_GlobalMethodTailThunk0122aea0_0122aea0.cpp
 0122aeb0	`dynamic atexit destructor for 'PClass''	CScriptDefinitionManager	__fastcall	void	0		1	yes	accepted									
-0122aef0	CreateCRC	CFontBankStateBlock	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\CreateCRC_CreateCRC_0122aef0.cpp
+0122aef0	`dynamic atexit destructor for 'NPCAttitudeStrings''	_global	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\CreateCRC_CreateCRC_0122aef0.cpp
 009036f0	GFConvertScriptMoveTypeToAIMoveType	_global	__fastcall	EMovementType	1	EScriptEntityMoveType	1											
 00902556	CAIStateGroup_WanderAroundShops::Alloc	CAIStateGroup_WanderAroundShops	unknown	undefined	0		0			discovered	function_partition							
 0090259b	CAIStateGroup_SitInPub::Alloc	CAIStateGroup_SitInPub	unknown	undefined	0		0			discovered	function_partition							

@@ -16796,7 +16796,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01229a20'
-        Module = '_global'
+        Module = 'CTCCreatureModeManager'
         Source = '01/22/global_DisplayProgress_01229a20.cpp'
         TestSource = '01/22/global_DisplayProgress_01229a20_test.cpp'
         PassPattern = 'AUTO_TINY_01229a20_TEST PASS'
@@ -16950,28 +16950,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '012294a0'
-        Module = '_global'
+        Module = 'CTCWife'
         Source = '01/22/global_CreateCRC_012294a0.cpp'
         TestSource = '01/22/global_CreateCRC_012294a0_test.cpp'
         PassPattern = 'AUTO_TINY_012294a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '012294d0'
-        Module = '_global'
+        Module = 'CTCTrophy'
         Source = '01/22/global_CreateCRC_012294d0.cpp'
         TestSource = '01/22/global_CreateCRC_012294d0_test.cpp'
         PassPattern = 'AUTO_TINY_012294d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '012295f0'
-        Module = '_global'
+        Module = 'COpinionReactionManager'
         Source = '01/22/global_CreateCRC_012295f0.cpp'
         TestSource = '01/22/global_CreateCRC_012295f0_test.cpp'
         PassPattern = 'AUTO_TINY_012295f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '01229df0'
-        Module = '_global'
+        Module = 'CTCOracleMinigame'
         Source = '01/22/global_CreateCRC_01229df0.cpp'
         TestSource = '01/22/global_CreateCRC_01229df0_test.cpp'
         PassPattern = 'AUTO_TINY_01229df0_TEST PASS'
@@ -67792,7 +67792,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122aef0'
-        Module = 'CreateCRC'
+        Module = '_global'
         Source = '01/22/CreateCRC_CreateCRC_0122aef0.cpp'
         TestSource = '01/22/CreateCRC_CreateCRC_0122aef0_test.cpp'
         PassPattern = 'AUTO_TINY_0122aef0_TEST PASS'
@@ -144373,7 +144373,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121f740'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/21/staticinit_gCCharString013bafcc_0121f740.cpp'
         TestSource = '01/21/staticinit_gCCharString013bafcc_0121f740_test.cpp'
         PassPattern = '0121f740_TEST PASS'
@@ -145038,7 +145038,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121a040'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/21/staticinit_gCStatic012289b0012289b0_0121a040.cpp'
         TestSource = '01/21/staticinit_gCStatic012289b0012289b0_0121a040_test.cpp'
         PassPattern = '0121a040_TEST PASS'
@@ -145073,7 +145073,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121a430'
-        Module = '_static_init'
+        Module = 'CTBaseSingletonNoDefaultAlloc<CQuestManager>'
         Source = '01/21/staticinit_gCStatic01228ca001228ca0_0121a430.cpp'
         TestSource = '01/21/staticinit_gCStatic01228ca001228ca0_0121a430_test.cpp'
         PassPattern = '0121a430_TEST PASS'
@@ -145094,14 +145094,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121ae80'
-        Module = '_static_init'
+        Module = 'CAnimationEntry'
         Source = '01/21/staticinit_gCStatic0122912001229120_0121ae80.cpp'
         TestSource = '01/21/staticinit_gCStatic0122912001229120_0121ae80_test.cpp'
         PassPattern = '0121ae80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0121dfb0'
-        Module = '_static_init'
+        Module = 'CPhysicalPrimitiveInit'
         Source = '01/21/staticinit_gCStatic0122921001229210_0121dfb0.cpp'
         TestSource = '01/21/staticinit_gCStatic0122921001229210_0121dfb0_test.cpp'
         PassPattern = '0121dfb0_TEST PASS'
@@ -145115,14 +145115,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121e0b0'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/21/staticinit_gCStatic0122934001229340_0121e0b0.cpp'
         TestSource = '01/21/staticinit_gCStatic0122934001229340_0121e0b0_test.cpp'
         PassPattern = '0121e0b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0121e180'
-        Module = '_static_init'
+        Module = 'CTBaseSingleton<CSkeletalMorphResourceManager>'
         Source = '01/21/staticinit_gCStatic0122940001229400_0121e180.cpp'
         TestSource = '01/21/staticinit_gCStatic0122940001229400_0121e180_test.cpp'
         PassPattern = '0121e180_TEST PASS'
@@ -145143,14 +145143,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121e440'
-        Module = '_static_init'
+        Module = 'NAnimationEvents'
         Source = '01/21/staticinit_gCStatic0122956001229560_0121e440.cpp'
         TestSource = '01/21/staticinit_gCStatic0122956001229560_0121e440_test.cpp'
         PassPattern = '0121e440_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0121e450'
-        Module = '_static_init'
+        Module = 'NAnimationEvents'
         Source = '01/21/staticinit_gCStatic012295a0012295a0_0121e450.cpp'
         TestSource = '01/21/staticinit_gCStatic012295a0012295a0_0121e450_test.cpp'
         PassPattern = '0121e450_TEST PASS'
@@ -145171,7 +145171,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121ed80'
-        Module = '_static_init'
+        Module = 'CTCCreatureModeManager::CModeBase'
         Source = '01/21/staticinit_gCStatic01229a100122ffcc_0121ed80.cpp'
         TestSource = '01/21/staticinit_gCStatic01229a100122ffcc_0121ed80_test.cpp'
         PassPattern = '0121ed80_TEST PASS'
@@ -145255,7 +145255,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01224290'
-        Module = '_static_init'
+        Module = 'CTexture'
         Source = '01/22/staticinit_gCStatic0122aa000122aa00_01224290.cpp'
         TestSource = '01/22/staticinit_gCStatic0122aa000122aa00_01224290_test.cpp'
         PassPattern = '01224290_TEST PASS'
@@ -145311,14 +145311,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '012244e0'
-        Module = '_static_init'
+        Module = 'NParticleEngine'
         Source = '01/22/staticinit_gCStatic0122ac300122ac30_012244e0.cpp'
         TestSource = '01/22/staticinit_gCStatic0122ac300122ac30_012244e0_test.cpp'
         PassPattern = '012244e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '012248d0'
-        Module = '_static_init'
+        Module = 'CEngineClothSimulationMeshBase'
         Source = '01/22/staticinit_gCStatic0122ad800122ad80_012248d0.cpp'
         TestSource = '01/22/staticinit_gCStatic0122ad800122ad80_012248d0_test.cpp'
         PassPattern = '012248d0_TEST PASS'
@@ -148844,7 +148844,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121a6d0'
-        Module = '_static_init'
+        Module = 'NUISystem::CHoverable'
         Source = '01/21/staticinit_glist013b8ad4_0121a6d0.cpp'
         TestSource = '01/21/staticinit_glist013b8ad4_0121a6d0_test.cpp'
         PassPattern = '0121a6d0_TEST PASS'
@@ -148900,7 +148900,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121ae40'
-        Module = '_static_init'
+        Module = 'CAnimationEntry'
         Source = '01/21/staticinit_gtree013b8c1c_0121ae40.cpp'
         TestSource = '01/21/staticinit_gtree013b8c1c_0121ae40_test.cpp'
         PassPattern = '0121ae40_TEST PASS'
@@ -148914,7 +148914,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121e070'
-        Module = '_static_init'
+        Module = 'CCreatureActionBase'
         Source = '01/21/staticinit_gtree013ba8c8_0121e070.cpp'
         TestSource = '01/21/staticinit_gtree013ba8c8_0121e070_test.cpp'
         PassPattern = '0121e070_TEST PASS'
@@ -148942,14 +148942,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121f1a0'
-        Module = '_static_init'
+        Module = 'CTCAIScratchpad'
         Source = '01/21/staticinit_gtree013bae50_0121f1a0.cpp'
         TestSource = '01/21/staticinit_gtree013bae50_0121f1a0_test.cpp'
         PassPattern = '0121f1a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0121f1e0'
-        Module = '_static_init'
+        Module = 'CTCAIScratchpad'
         Source = '01/21/staticinit_gtree013bae5c_0121f1e0.cpp'
         TestSource = '01/21/staticinit_gtree013bae5c_0121f1e0_test.cpp'
         PassPattern = '0121f1e0_TEST PASS'
@@ -149236,7 +149236,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121a110'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/21/staticinit_gCStatic01228a5001228a50_0121a110.cpp'
         TestSource = '01/21/staticinit_gCStatic01228a5001228a50_0121a110_test.cpp'
         PassPattern = '0121a110_TEST PASS'
@@ -154627,7 +154627,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01228bf0'
-        Module = '_global'
+        Module = 'CGameJoystickManager'
         Source = '01/22/global_Release013b89a0_01228bf0.cpp'
         TestSource = '01/22/global_Release013b89a0_01228bf0_test.cpp'
         PassPattern = '01228bf0_TEST PASS'
@@ -154662,14 +154662,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01229560'
-        Module = '_global'
+        Module = 'NAnimationEvents'
         Source = '01/22/global_Release013babb4_01229560.cpp'
         TestSource = '01/22/global_Release013babb4_01229560_test.cpp'
         PassPattern = '01229560_TEST PASS'
     }
     [pscustomobject]@{
         Address = '012295a0'
-        Module = '_global'
+        Module = 'NAnimationEvents'
         Source = '01/22/global_Release013babbc_012295a0.cpp'
         TestSource = '01/22/global_Release013babbc_012295a0_test.cpp'
         PassPattern = '012295a0_TEST PASS'
@@ -154725,7 +154725,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122aa00'
-        Module = '_global'
+        Module = 'CTexture'
         Source = '01/22/global_Release013cb4fc_0122aa00.cpp'
         TestSource = '01/22/global_Release013cb4fc_0122aa00_test.cpp'
         PassPattern = '0122aa00_TEST PASS'
@@ -154753,7 +154753,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122ac30'
-        Module = '_global'
+        Module = 'NParticleEngine'
         Source = '01/22/global_Release013d2e2c_0122ac30.cpp'
         TestSource = '01/22/global_Release013d2e2c_0122ac30_test.cpp'
         PassPattern = '0122ac30_TEST PASS'
@@ -177609,7 +177609,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '012290c0'
-        Module = '_unattributed'
+        Module = 'CAnimationEntry'
         Source = '01/22/unattributed_BinaryTreeRefcountedNodeDeleter012290c0_012290c0.cpp'
         TestSource = '01/22/unattributed_BinaryTreeRefcountedNodeDeleter012290c0_012290c0_test.cpp'
         PassPattern = '012290c0_TEST PASS'
@@ -177623,7 +177623,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '012292e0'
-        Module = '_unattributed'
+        Module = 'CCreatureActionBase'
         Source = '01/22/unattributed_CSoundPairTreeDeleter012292e0_012292e0.cpp'
         TestSource = '01/22/unattributed_CSoundPairTreeDeleter012292e0_012292e0_test.cpp'
         PassPattern = '012292e0_TEST PASS'
@@ -177651,14 +177651,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01229d00'
-        Module = '_unattributed'
+        Module = 'CTCAIScratchpad'
         Source = '01/22/unattributed_ListRecursiveDestroyDeleter201229d00_01229d00.cpp'
         TestSource = '01/22/unattributed_ListRecursiveDestroyDeleter201229d00_01229d00_test.cpp'
         PassPattern = '01229d00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '01229d60'
-        Module = '_unattributed'
+        Module = 'CTCAIScratchpad'
         Source = '01/22/unattributed_ListRecursiveDestroyDeleter301229d60_01229d60.cpp'
         TestSource = '01/22/unattributed_ListRecursiveDestroyDeleter301229d60_01229d60_test.cpp'
         PassPattern = '01229d60_TEST PASS'
@@ -347451,7 +347451,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122ad80'
-        Module = '_global'
+        Module = 'CEngineClothSimulationMeshBase'
         Source = '01/22/global_E2_0122ad80.cpp'
         TestSource = '01/22/global_E2_0122ad80_test.cpp'
         PassPattern = '0122ad80_TEST PASS'

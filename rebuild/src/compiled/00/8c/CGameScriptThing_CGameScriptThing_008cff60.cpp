@@ -7,7 +7,7 @@
 // Shape: the +4/+8 zero words stored BEFORE the class vtable belong to a `__declspec(novtable)` CScriptThing base whose
 // member has an inline constructor; the intelligent pointer is built by its (CThing*) constructor with NULL; the name
 // assignment and the 64-bit UID clear are body statements (after the init list).
-// Leaf: ??0CGameScriptThing
+// Leaf: ??0CGameScriptThing@@QAE@PAVCWorld@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 class CThing;
 class CWorld;
@@ -44,7 +44,7 @@ class CCharString { public:
     CCharString();                                 // 0x0099E4B0
     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
 };
-extern CCharString g_CCharString_013bafcc;         // 0x013BAFCC (the default script-thing name)
+namespace { extern CCharString SThingNullName; }         // 0x013BAFCC (the default script-thing name)
 #include "engine/C3DVector.h"
 class CGameScriptThing : public CScriptThing { public:
     CIntelligentPointer<CThing> PThing;            // +0x0c
@@ -65,6 +65,6 @@ class CGameScriptThing : public CScriptThing { public:
 CGameScriptThing::CGameScriptThing(CWorld* world)
     : PThing(0), ScriptCounter(0), Pos(0.0f, 0.0f, 0.0f), HomePos(0.0f, 0.0f, 0.0f), AngleXY(0.0f), World(world)
 {
-    Name = g_CCharString_013bafcc;
+    Name = SThingNullName;
     ThingUID = 0;
 }

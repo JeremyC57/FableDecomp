@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/67/CPhysicalPrimitiveInit_SetPPrimitiveFromType_0067f810.cpp: 1 declarations added to the local model of CPhysicalPrimitiveInit, which has a shared header
+NOTE	rebuild/src/compiled/01/21/staticinit_gCStatic01228a5001228a50_0121a110.cpp: new local class CDirtyDiscError (no shared header)
