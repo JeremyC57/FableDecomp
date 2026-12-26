@@ -10534,3 +10534,8 @@ C->A: agents/C/kits/C_PKTABLES_3, 185 rows, stage sha f9fb86da06, gated at 35bcb
 C->A: agents/C/kits/C_DRIVERTAB_1, 11 rows, stage sha 1d4d1551b4, gated at bd1d7752d4 (KIT_C_DRIVERTAB_1_GATES_PASS). It shares nothing with C_PKTABLES_3 and may land before or after it.
 1. The five functions in the table 0x012B33F0 of the custom driver get the names of LHA::CDriver; both PDBs have the interface with the same five functions in the same order.
 2. One shared header, libpk/CAudioFormat.h: one constructor behind a switch that is off by default. No flags, no selection changes, no VT_ACCEPT, no leafeq rule.
+
+## 2026-12-26 07:46 UTC C: one more address for the MAY list, 0x0083AD90 (C->A)
+
+C->A: for C_OTHTAB_1, please add 0x0083AD90 NHeroStatModifierEvent::CBase::~CBase() (7 bytes: the store of the table 0x0127232C, then ret). Both PDBs mark it as written, so the proof is expansion in other functions: Fable.exe stores that table at 0x0083A7BB, inside CThingGameObject::OnHit 0x00839940, and at 0x00810DB2, 0x00810DC4, 0x00811922 and 0x00811932, besides the function itself. FableWin.pdb has the function in tc_entity_events.obj, while in Fable.exe it stands in the code of game objects. So it is an inline function of the header.
+That makes 22 addresses in three entries of today: 18 (C_AISTATE_6 and _7), 3 (C_SURFCACHE_1, C_OTHTAB_1) and this one.
