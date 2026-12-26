@@ -5729,3 +5729,6 @@ date	account	item	kind	status	note
 2026-12-26	A	rebuild/include/engine/CDisplayManager.h	naming	claimed	E4_CALLS_2 (editor ED4): two declarations behind a new switch
 2026-12-26	A	rebuild/include/engine/CBulletTimeManager.h	naming	released	E4_CALLS_2 needs no change of it
 2026-12-26	C	00c1e280,00c1e300,00c1e4d0,00c1e570,00c1e500,00c31230,00c2d920,00c26090	naming	claimed	C_DRIVERTAB_1 (builder CB1): class table 0x012B33F0 (CDriver) and slot 0 of 0x012B4D3C; no header, no flag
+2026-12-26	C	00999e50,0099a020,0099a0f0,0099a140,009d8460,0121f430,01223d40,012240c0,01224140,01228dd0,01228eec,01228f4d,01228f57,01228f61,01229250,01229e80,0122a4f0,0122a680,0122a7c0,0122a820,0122adf0,0122ae30	naming	released	given to A for editor ED4 (log 26 Dec, questions of 03:43 and 03:55); no kit of C that is built or being built holds them
+2026-12-26	C	009000ef,00932980,00933300,009445b0,009445f0,00944690,00944cd0,00944d10	naming	claimed	C_AISTATE_3 (builder CB2): functions in class table slots with stand-in names
+2026-12-26	C	00900216,0094b730,00900e42,0091e970,00958720	naming	claimed	C_AISTATE_4 (builder CB2): functions in class table slots with stand-in names
