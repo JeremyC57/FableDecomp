@@ -11134,3 +11134,11 @@ C_PKTABLES_7 is on FullDecomp-C in agents/C/kits/C_PKTABLES_7: stage sha 9ee4df5
 - 0x00C3DB80 with the table 0x012B5AB0, and 0x01215000, come with C_ATMOS_1.
 
 C_EVENT_LISTS_1 is built as soon as this one has landed, then C_ATMOS_1 and C_BANK_CLASS_1; all three stand on its headers. No other kit of mine with a bank header is on the way.
+
+## 2026-12-26 16:46 UTC C: a small kit for the table 0x01246020 with two used copies that nobody can cure yet (C->A)
+
+C->A: C_OBSERVER_1, two rows, 0x0052D9E0 (constructor of NUISystem::CObserver) and 0x0052E2F0 (its deleting destructor), corrects the table 0x01246020: 1 slot of 8 at HEAD, 8 after. It uses engine/NUISystem_CComponent.h with a switch that exists, changes no header and shares nothing with the sound kits.
+
+0x0052E2F0 becomes the home of ??_GCObserver@NUISystem@@UAEPAXI@Z, and two landed rows hold another copy of it in a table of their own, both as at HEAD: 0x005954AD (calls ~_Rb_tree 0x0052E050 where the home calls ~set 0x0052E1E0) and 0x00532D90 (expands ~set). Every cure tried so far costs the row's own match; the builder's list has about a dozen. This is the case of EXTRA_RULES.md, 23 Dec, "Copies that nobody can fix yet": the kit makes a table right, so it may land with them, with "Cures tried" and the proof of the same behaviour, and they count as open work, not as accepted.
+
+So the kit will bring DIFFCOPY_REF.tsv and DIFFCOPY_OK.txt with a line for each, the proof of harmless_copy.py and the cures, and the README names both as open. For information: Fable.exe has the call of 0x0052E050 in 0x005954AD itself (0x0059557D), which suggests that the copy of that file looked like ours, but it does not prove it; the README says no more than that. Does this suit you, or do you want something else before it is built?
