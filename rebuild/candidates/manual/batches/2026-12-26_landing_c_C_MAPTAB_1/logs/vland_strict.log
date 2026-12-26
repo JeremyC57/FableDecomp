@@ -1,0 +1,6 @@
+addr       parity           behav  name
+008270c0   WARN STANDIN_LEAF ??_GCScriptedMapBrush@@UAEPAXI@Z (catalog CScriptedMapBrush::`scalar_deleting_destructor'; names another function)
+008270c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  008270c0 RELOCATION_MATCH CScriptedMapBrush::??_GCScriptedMapBrush@@UAEPAXI@Z

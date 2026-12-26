@@ -1,0 +1,21 @@
+orphan check: 16 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13763 live self addresses added)
+orphan check: 16 symbols lose their last address
+orphan check: 27011 landed candidate objects
+orphan check: preprocessor cache 28335 hits, 423 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 27008 hits (1747 of them thin rows read from their unit), 3 compiled ($S/orphan_cache)
+  ??0CScriptedMapCellVector@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CThingIDSet@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CThingPosMap@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCharString@NManager00820e20@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CIDrawMap_vftable_01272494@NManager00820e20@@3PAHA: 0 landed objects define or reference it, 0 not cleared
+  ?CMap_vftable_CBaseClassNonCopyable_01272524@NManager00820e20@@3PAHA: 0 landed objects define or reference it, 0 not cleared
+  ?CMap_vftable_CIDrawMap_0127252c@NManager00820e20@@3PAHA: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptedMapBrush_scalar_deleting_destructor@@YIPAXPAVCScriptedMapBrush@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CGameMapGrid@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CMap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CBaseClassNonCopyable@NManager00820e20@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@CMap@NManager00820e20@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CMap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CMap@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@CScriptedMapBrushList@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$CRetailVector@UCScriptedMapBrushUpdateArea@@@@QAEPAUCScriptedMapBrushUpdateArea@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared

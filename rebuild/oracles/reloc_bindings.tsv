@@ -1673,7 +1673,6 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 __snprintf	00bfeb96	0081e4f0
 ?GetMemoryFootprint@CHeightMap@@ABEJXZ	008f5ee0	0081e7b0
 ?GetMemoryFootprint@CGameMap@@QBEJXZ	006b74b0	0081e7b0
-?Clear@CGameMapGrid@@QAEXXZ	008f6050	0081e7e0
 __CxxThrowException@8	00bfeb84	0081e960
 ?GetThingsToAdd@CScriptedMapBrush@@QBEXAAUUIDList@@@Z	0082e9c0	00820790
 ?SetAsActivated@CThing@@QAEX_N@Z	004c7770	00820790
@@ -1684,9 +1683,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??1CScriptedMapBrush@@UAE@XZ	0082e780	00820f80
 ?FreeTree_CTreeOwner_00824870@CTreeOwner_00824870@@QAEXPAUSNode@@@Z	00824870	00824870
 ?Erase@CRetailTree_erase00824870@@QAEXPAUnode@1@@Z	00824870	00825880
-??0CScriptedMapCellVector@@QAE@ABU0@@Z	00824dd0	00827040
-??0CThingIDSet@@QAE@ABU0@@Z	00826000	00827040
-??0CThingPosMap@@QAE@ABU0@@Z	008267c0	00827040
 ??_7CScriptedMapBrush@@6B@	01272518	00827040
 ?InsertionSort_008270e0@@YIXPAUSElement12@@0USCompare@@@Z	008270e0	00827350
 ?UnguardedInsertionSortAux_00825b40@@YIXPAUSElement12@@00USCompare@@@Z	00825b40	00827350
@@ -4965,11 +4961,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ??0CFileLargeThemePalette@@QAE@XZ	0050ee40	0051b940
 ??0CFileLargeThemePalette@@QAE@XZ	0050ee40	0051c2f0
 ??$__adjust_heap@UElement@N007214a0@@UCKeyPairCompareLess@2@@N007214a0@@YIXPAUElement@0@HHU10@UCKeyPairCompareLess@0@@Z	0071ff00	007214a0
-??1CCharString@NManager00820e20@@QAE@XZ	0099eae0	00820e20
-?CIDrawMap_vftable_01272494@NManager00820e20@@3PAHA	01272494	00820e20
-?Destroy@CBaseClassNonCopyable@NManager00820e20@@QAEXXZ	0099a300	00820e20
-?CMap_vftable_CIDrawMap_0127252c@NManager00820e20@@3PAHA	0127252c	00820e20
-?CMap_vftable_CBaseClassNonCopyable_01272524@NManager00820e20@@3PAHA	01272524	00820e20
 ??_7CThingNoise@@6B@	01272ee4	008385b0
 ?DoActivationSequence@CThing@@QAE_NXZ	004c9ca0	008385b0
 ?A@Component@Row00868b40@@QAEMXZ	0078be40	00868b40
@@ -28492,8 +28483,6 @@ _z_inflateInit_	00c02310	00a3a840
 ?InitGameMap@CMap@@IAEXXZ	0081ee00	00820cc0
 ?InitHeightMap@CMap@@IAEXXZ	0081ed90	00820cc0
 ?InitThemePalette@CMap@@IAEXXZ	008f71a0	00820cc0
-?clear@CScriptedMapBrushList@@QAEXXZ	00824580	00820cc0
-?erase@?$CRetailVector@UCScriptedMapBrushUpdateArea@@@@QAEPAUCScriptedMapBrushUpdateArea@@PAU2@0@Z	00825cf0	00820cc0
 ?LoadFromFile@CMap@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z	00821a80	008224e0
 ??_7CCreatureAction_ActivateZTarget@@6B@	012738ec	00842460
 ??_7CCreatureAction_ActivateQuest@@6B@	012752c4	00843f50
@@ -37654,7 +37643,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CGameCameraManager@@QAEXXZ	00699bf0	0069e790
 ?Dtor@CJoystick@@QAEXXZ	009e4420	009e4980
 ?Dtor@CLookAtFront@@QAEXXZ	0056e0e0	00873b60
-?Dtor@CMap@@QAEXXZ	00820e20	008278b0
 ?Dtor@CMeshBankManager@@QAEXXZ	00a0a150	00a0a8a0
 ?Dtor@CMiniMapDisplay@@QAEXXZ	00442610	004426e0
 ?Dtor@CModeNull@@QAEXXZ	00739e20	0073eb70
@@ -48254,3 +48242,15 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z	0049e220	0049e220
 ??_ECWorld@@W3AEPAXI@Z	004ae8a0	004ae8a0
 ??_GCWorld@@UAEPAXI@Z	004ae8d0	004ae8d0
+??_GCIDrawMap@@UAEPAXI@Z	0081e250	0081e250
+?Clear@CMap@@IAEXXZ	0081e7e0	0081e7e0
+??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKABVC2DCoordI@@ABVCMapInit@@@Z	00820cc0	00820cc0
+?erase@?$vector@VCScriptedMapBrushUpdateArea@CMap@@V?$allocator@VCScriptedMapBrushUpdateArea@CMap@@@std@@@std@@QAEPAVCScriptedMapBrushUpdateArea@CMap@@PAV34@0@Z	00825cf0	00820cc0
+??1CMap@@UAE@XZ	00820e20	00820e20
+??0?$vector@VCScriptedMapCell@CScriptedMapBrush@@V?$allocator@VCScriptedMapCell@CScriptedMapBrush@@@std@@@std@@QAE@ABV01@@Z	00824dd0	00827040
+??0?$set@_KU?$less@_K@std@@V?$allocator@_K@2@@std@@QAE@ABV01@@Z	00826000	00827040
+??0?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@4@@std@@QAE@ABV01@@Z	008267c0	00827040
+??_GCScriptedMapBrush@@UAEPAXI@Z	008270c0	008270c0
+?DrawGetSeaLevel@CMap@@UBEMM@Z	00827870	00827870
+??_GCMap@@UAEPAXI@Z	008278b0	008278b0
+??0CScriptedMapBrush@@QAE@XZ	0082e6e0	0082e6e0

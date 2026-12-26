@@ -1,0 +1,2 @@
+00820cc0.obj : error LNK2005: "public: void __thiscall CMap::Clear(void)" (?Clear@CMap@@QAEXXZ) already defined in 0081e7e0.obj
+00827880.obj : error LNK2005: "public: __thiscall CMap::CMap(class CGameDefinitionManager const &,class CWorld &,unsigned long *,long,class C2DBoxI const &,class CAFile &,class CASuspendableProcess *)" (??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKJABVC2DBoxI@@AAVCAFile@@PAVCASuspendableProcess@@@Z) already defined in 008224e0.obj

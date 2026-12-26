@@ -60,6 +60,12 @@ private:
     float CreationTimeSeconds;                   // +0x4c
     long CreationPattern;                        // +0x50
 public:
+#ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_CTORS
+    // Opt-in (class tables, 0x01272518): the two written constructors of both PDBs, public. The copy constructor 0x00827040 is
+    // compiler-generated in both PDBs and so is not declared.
+    CScriptedMapBrush();                                        // 0x0082E6E0
+    CScriptedMapBrush(const CScriptedMapBrushInit& init);       // 0x0082E600
+#endif
     virtual ~CScriptedMapBrush();
     void SetGameHeight(long,long,float);
     void SetTheme(long,long,unsigned long,unsigned long);

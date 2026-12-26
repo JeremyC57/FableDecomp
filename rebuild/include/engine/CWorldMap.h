@@ -46,6 +46,10 @@ public:
     // 0x00820F80. Declaration only: no layout change.
     void RegisterScriptedMapBrush(long map, const class CScriptedMapBrush& brush);   // 0x004FF900
 #endif
+#ifdef FABLE_RETAIL_CWORLDMAP_DEREGISTERSCRIPTEDMAPBRUSH
+    // Opt-in (row 0x00820E20): ?DeregisterScriptedMapBrush@CWorldMap@@QAEXABVCScriptedMapBrush@@@Z in Ego_r.pdb, Ego_d.pdb and FableWin.pdb.
+    void DeregisterScriptedMapBrush(const class CScriptedMapBrush& brush);         // 0x004FE5B0
+#endif
 #ifdef FABLE_RETAIL_CWORLDMAP_SETREGIONSASCONNECTED
     // Opt-in (NF433, row 0x0088E3D0 CGameScriptInterface::MiniMapAllowRouteBetweenRegions): Ego_r.pdb / FableWin.pdb
     // ?SetRegionsAsConnectedInGraph@CWorldMap@@QAEXABVCCharString@@0_N@Z, out of line in retail at 0x004FC970 (the row's call on

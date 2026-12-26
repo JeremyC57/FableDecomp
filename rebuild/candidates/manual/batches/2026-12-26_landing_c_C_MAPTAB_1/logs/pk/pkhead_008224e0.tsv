@@ -1,0 +1,25 @@
+# leaf ??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKJABVC2DBoxI@@AAVCAFile@@PAVCASuspendableProcess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DCoordI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CScriptedMapBrushList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIDrawMap@@UAE@XZ
+EQ	EQ	0081e250	b,c	pickany	31	31	n	y	??_GCIDrawMap@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIDrawMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxI@@QAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$scoped_ptr@VCCachedVolumes@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$scoped_ptr@VCGameMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$scoped_ptr@VCHeightMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@UCScriptedMapBrushUpdateArea@@@@QAEPAUCScriptedMapBrushUpdateArea@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@UCScriptedMapBrushUpdateArea@@@@QAEPAUCScriptedMapBrushUpdateArea@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@UCScriptedMapBrushUpdateArea@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@VCThemePaletteEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@UCScriptedMapBrushUpdateArea@@@@QAE@ABU?$CAllocator@UCScriptedMapBrushUpdateArea@@@@PAUCScriptedMapBrushUpdateArea@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@VCThemePaletteEntry@@@@QAE@ABU?$CAllocator@VCThemePaletteEntry@@@@PAVCThemePaletteEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?clear@?$CRetailVector@UCScriptedMapBrushUpdateArea@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@UCScriptedMapBrushUpdateArea@@@@QAE@ABU?$CAllocator@UCScriptedMapBrushUpdateArea@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@VCThemePaletteEntry@@@@QAE@ABU?$CAllocator@VCThemePaletteEntry@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@UCScriptedMapBrushUpdateArea@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCThemePaletteEntry@@@@QAE@XZ
+EQ	EQ	008278b0	b,c	pickany	30	30	n	y	??_GCMap@@UAEPAXI@Z
+EQ	EQ	00827880	b,c	pickany	8	8	n	y	??_ECMap@@W3AEPAXI@Z

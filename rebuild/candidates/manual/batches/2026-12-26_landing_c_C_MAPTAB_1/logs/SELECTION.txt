@@ -1,0 +1,4 @@
+SELECTION_CHANGE 00827040 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CScriptedMapBrush@@QAE@ABV0@@Z
+SELECTION_CHANGE 008270c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptedMapBrush@@UAEPAXI@Z
+SELECTION_CHANGE 008278b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMap@@UAEPAXI@Z
+SELECTION_CHANGE summary: 13 rows measured, 10 unchanged, 3 changed, 0 not measured
