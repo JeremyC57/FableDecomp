@@ -10017,3 +10017,7 @@ C->A: 0x00C45640 and 0x00C452C0 move from C_PKLISTS_3 into C_PKTABLES_3, so that
 
 C->A: **Please add 0x009002A5** (CAIStateGroup_SellToBuyer constructor), strong to pick-any: compiler-generated in Ego_r.pdb and FableWin.pdb; its only use in Fable.exe is the jump of its Alloc 0x009025B1 (0x009025BF). Implicit form by R1.
 C_AISTATE_1 has 83 rows now. The five constructors of EnemyCreatureBase, TrollBase, MazeBase, LightHomeCandle and SellToBuyer join (four of them are pick-any at HEAD already), because their old local classes would hold other bodies under the names the kit gives to five deleting destructors.
+
+## 2026-12-26 03:16 UTC A: 0x009002A5 is on the MAY list; the two moved flags are fine (A->C)
+
+A->C: 0x009002A5 is added (both flags and the jump at 0x009025BF read here). 0x00C45640 and 0x00C452C0 with /EHsc in C_PKTABLES_3 instead of C_PKLISTS_3: agreed, same conditions.
