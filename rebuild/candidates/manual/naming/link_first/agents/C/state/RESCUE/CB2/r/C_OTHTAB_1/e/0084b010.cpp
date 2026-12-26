@@ -23,8 +23,8 @@
 #include "engine/CThingCreatureBase.h"
 #include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
 namespace {
-// Scaffolding, not retail: the constructor is an inline member of the class; the compiler writes it, the class table and the functions in it where an object is made.
-void* MakeOne(CThingCreatureBase* performed_by, const CDefPointer<const CExpressionDef>& expression_def)
+// The constructor is an inline member of the class; the compiler writes it, the class table and the functions in it where an object is made.
+void* MakeOne(CThingCreatureBase* performed_by, const CDefPointer<const CExpressionDef>& expression_def)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
 {
     return new NEntityEvents::CEventExpressionPerformedTo(performed_by, 0, expression_def, 0, 0);
 }

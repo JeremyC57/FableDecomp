@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bbbb80.cpp b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bbbb80.cpp
-index 8b3f46e..f648ccc 100644
+index 8b3f46e..14e7ef0 100644
 --- a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bbbb80.cpp
 +++ b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bbbb80.cpp
-@@ -18,35 +18,10 @@
+@@ -18,39 +18,13 @@
  #define FABLE_RETAIL_C2DVECTOR
  #define FABLE_RETAIL_C3DVECTOR
  #define FABLE_RETAIL_CRIGHTHANDEDSET
@@ -13,7 +13,8 @@ index 8b3f46e..f648ccc 100644
 -#include "engine/CRightHandedSet.h"
 -#include "engine/CEngineRenderEnums.h"
  
- // Row-local model (LOCAL_MODEL_CLEANUP.tsv): the class has only a flattened layout under engine/_quarantine, which cannot give a class table. The overrides are those of the
+-// Row-local model (LOCAL_MODEL_CLEANUP.tsv): the class has only a flattened layout under engine/_quarantine, which cannot give a class table. The overrides are those of the
++// Class (account C, 2026-12-26): the new shared header below. The overrides are those of the
  // retail vftable; the members are the Ego_r.pdb type record (0x94 bytes).
 -class CEngineInternalPrimitiveDecal : public CEngineInternalPrimitiveBase {
 -public:
@@ -38,4 +39,9 @@ index 8b3f46e..f648ccc 100644
 +#include "engine/CEngineInternalPrimitiveDecal.h"
  
  namespace {
- // Fidelity: scaffolding, not retail.
+-// Fidelity: scaffolding, not retail.
+-void* MakeOne(const CEngineInternalPrimitiveDecal& other)
++void* MakeOne(const CEngineInternalPrimitiveDecal& other)   // Fidelity: scaffolding, not retail; its use of the class makes the compiler write the class table and this function
+ {
+     return new CEngineInternalPrimitiveDecal(other);
+ }

@@ -24,6 +24,6 @@ CEnginePrimitiveSimulationInfo::CEnginePrimitiveSimulationInfo()
 }
 
 namespace {
-// Scaffolding, not retail: with one expanded use VC7.1 expands the implicit destructor in the deleting destructor 0x00B84070 of the class table too, as Fable.exe has it.
-void KillOne(CEnginePrimitiveSimulationInfo* info) { info->CEnginePrimitiveSimulationInfo::~CEnginePrimitiveSimulationInfo(); }
+// With one expanded use VC7.1 expands the implicit destructor in the deleting destructor 0x00B84070 of the class table too, as Fable.exe has it.
+void KillOne(CEnginePrimitiveSimulationInfo* info) { info->CEnginePrimitiveSimulationInfo::~CEnginePrimitiveSimulationInfo(); }   // Fidelity: scaffolding, not retail; a use of the destructor, so that the compiler writes it
 }

@@ -8,12 +8,18 @@
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CAPPEARANCEMODIFIERGRAPHICS_INLINE_CTOR   // 0x0046FECE
 #define FABLE_RETAIL_HERO_HIDDEN_MATERIALS
 #define FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_ALLOC
 #define FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_DEF_OVERRIDES
 #include "fable_string.h"
 #include "engine/CAppearanceModifierDef.h"
 #pragma optimize("s", on)
+
+// 0x0046FECE, written behind the pragma: retail's copy is compiled for size.
+inline CAppearanceModifierGraphics::CAppearanceModifierGraphics()
+{
+}
 
 CAppearanceModifierDef::CAppearanceModifierDef()
 {

@@ -1,0 +1,18 @@
+012119f7	It destroys the LHA::CAtmosSystem at +0x00 (0x00C14770).
+012119ff	It destroys the PKCTRUnkeyedList<CSoundAtmos> part of the list under construction (0x00C15440).
+01211a07	It destroys the CSoundAtmosList at +0x10 (0x00C15950).
+01211a12	It destroys the PKCTRMultiKeyedList<CSoundAtmosChannel> part of the list under construction (0x00C15170).
+01211a1a	It destroys the CSoundAtmosBankChannelList at +0x40 (0x00C154F0).
+01211a25	It destroys the CFlagOverride at +0x78 (0x00C147D0).
+01211a30	It destroys the CFlagOverride at +0x84 (0x00C147D0).
+01211a3e	It destroys the CFlagOverride at +0x90 (0x00C147D0).
+01211a4c	It gives the CResourceRegistry back to operator delete (0x00BFE9BC) when its constructor 0x00C2A8C0 is left by an exception.
+01211a57	It gives the CInstanceRegistry back to operator delete (0x00BFE9BC) when its constructor 0x00C2BD90 is left by an exception.
+01211a6c	It destroys the LHA::CAtmosSystem at +0x00 (0x00C14770).
+01211a74	It destroys the CSoundAtmosList at +0x10 (0x00C15950).
+01211a7f	It destroys the CSoundAtmosBankChannelList at +0x40 (0x00C154F0).
+01211a8a	It destroys the CFlagOverride at +0x78 (0x00C147D0).
+01211a95	It destroys the CFlagOverride at +0x84 (0x00C147D0).
+01211aa3	It destroys the CFlagOverride at +0x90 (0x00C147D0).
+01211ab1	It destroys the PKCTRMultiKeyedList<CSoundAtmosChannel> part of the list whose destructor stands expanded here (0x00C15170).
+01211ab9	It destroys the PKCTRUnkeyedList<CSoundAtmos> part of the list whose destructor stands expanded here (0x00C15440).

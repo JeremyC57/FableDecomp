@@ -9,4 +9,4 @@
 00bdaec0	?Override_00bdaf60@CMulti_00bdaf60@@W3AEXXZ	??_ECEngineLandscapeMemoryManager@@W3AEPAXI@Z	00bdaec0
 00bdfd60	?CLocalDetailPrimitiveMesh_scalar_deleting_destructor@@YIPAXPAUCLocalDetailPrimitiveMesh@@HI@Z	??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z	00bdfd60
 00bdf6d0	?RenderUpdate@CLocalDetailPrimitiveBase@@QAEXHHHHH@Z	?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z	00bdf6d0
-00b6c120	?_M_insert_overflow@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@IAEXPAVCVertexShader@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCVertexShader@@	00b6c120
+00b6d6a0	?SetEffectQuality@CEngineWaterRenderer@@QAE_NPBUCEffectQualitySettings_00b6d6a0@@@Z	?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z	00b6d6a0

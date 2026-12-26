@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/4c/C3DAnimationBlendState_C3DAnimationBlendState_004c2dd0.cpp b/rebuild/src/compiled/00/4c/C3DAnimationBlendState_C3DAnimationBlendState_004c2dd0.cpp
-index daa24a5..b9d69b0 100644
+index daa24a5..f8731db 100644
 --- a/rebuild/src/compiled/00/4c/C3DAnimationBlendState_C3DAnimationBlendState_004c2dd0.cpp
 +++ b/rebuild/src/compiled/00/4c/C3DAnimationBlendState_C3DAnimationBlendState_004c2dd0.cpp
-@@ -1,30 +1,29 @@
+@@ -1,30 +1,28 @@
 -// C3DAnimationBlendState::C3DAnimationBlendState() -- base CBase_0099a2d0(), this vtable, then 1 members zeroed
 +// C3DAnimationBlendState::C3DAnimationBlendState() -- base CBaseClass(), own vtable, then Data = 0
  // Leaf: ??0C3DAnimationBlendState@@QAE@XZ
@@ -45,10 +45,9 @@ index daa24a5..b9d69b0 100644
 -C3DAnimationBlendState::C3DAnimationBlendState()
 -    : CBaseClass()
 -    , m_data()
-+// Emitter: VC7.1 puts the pick-any copy of an inline constructor into an object only where code uses it; this file-local helper is that use, nothing more (not retail's).
 +// It is a local object because the deleting destructor 0x004C3CD0 has the destructor expanded: VC7.1 does that only after it has expanded it once.
 +namespace {
-+void MakeOne()
++void MakeOne()   // Fidelity: scaffolding, not retail; the use that makes the compiler write the constructor out of line
  {
 -}
 \ No newline at end of file

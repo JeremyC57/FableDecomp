@@ -31,3 +31,6 @@ Wrong-table rows of your groups with no draft and no landing yet (main, 2026-12-
 - 2026-12-25 22:38: main removed the tree wt_cb3 too (clean, detached at 2e488a0071, which is on FullDecomp-C) for disk space. Before any build: git -C /tmp/claude-0/s/912842151751/scratchpad/wt_coord worktree add --detach /tmp/claude-0/s/912842151751/scratchpad/wt_cb3 origin/FullDecomp-C
 main, 2026-12-26 00:42 UTC: 00a3bf10 (C_NONAME_3) goes to CB2's table kit C_OTHTAB_2; take it out of C_NONAME_3 when you cut it again.
 main, 2026-12-26 00:46 UTC: 00b239c0 and 00b990b0 (nv/nn/union.rows) are in A's kit E4_VARS_1; cut again after it has landed.
+main, 2026-12-26 00:59 UTC: 00bc14e0 (C_NONAME_4) gets one #define line in CB2's table kit C_SHADERTAB_1, which lands first; cut again then.
+main, 2026-12-26 01:24 UTC: E4_VARS_1 has landed (974c7c2a27); 00b239c0 and 00b990b0 are free again.
+main, 2026-12-26 01:40 UTC: rows of A's kit E4_CALLS_1 (see the claims file) leave your lists: 18 of nv/nn/union.rows. Cut again after it has landed; check with $S/research/e4chk.sh E4_CALLS_1.

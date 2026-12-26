@@ -1,0 +1,22 @@
+// NEntityEvents::CEventDied::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CEventDied inlined (PDeadBody then PKilledBy, then CEventBase's inline destructor) and operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCEventDied@NEntityEvents@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00669360, 47 bytes (+ int3 padding), thiscall, `ret 4`; reached only through vtable slot 0.
+// Identity (proven): NEntityEvents::CEventDied::`scalar deleting destructor'; evidence: slot 0 of vtable 0x0125AAF4 (RTTI
+//   .?AVCEventDied@NEntityEvents@@ : CEventBase@NEntityEvents), the vtable the J108 constructor 0x00669300 stores.
+// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer() 0x00A01C10 (Ego_r.pdb ??1CBaseIntelligentPointer@@UAE@XZ;
+//   each CIntelligentPointer<CThing> member's implicit destructor is its base's, called directly), operator delete 0x00BFE9BC.
+// Shape: no vtable store for CEventDied (its destructor is implicit: VC7.1 resets the vptr only in user-written destructors);
+//   the members are destroyed in reverse order, then CEventBase's user-written inline destructor stores 0x0124F2C4 (RTTI
+//   .?AVCEventBase@NEntityEvents@@). The deleting destructor is emitted with the vtable in a TU that constructs the class:
+//   MakeOne is that construction (a modelling device; the constructor is J108's).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the copy constructor of the intelligent pointer is out of line in retail
+#define FABLE_RETAIL_CEVENTDIED_CANONICAL_BASE
+#include "engine/NEntityEvents_CEventDied.h"
+namespace {
+// Scaffolding, not retail: the compiler writes the class table and the deleting destructor in it where an object is made.
+void* MakeOne(const NEntityEvents::CEventDied& event)
+{
+    return new NEntityEvents::CEventDied(event);
+}
+}

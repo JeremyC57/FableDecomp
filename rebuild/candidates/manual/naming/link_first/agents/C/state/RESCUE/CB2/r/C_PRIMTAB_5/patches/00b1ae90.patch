@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp
+index 97cf69d..f8f9bee 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_scalardeletingdestructor_00b1ae90.cpp
+@@ -1,14 +1,5 @@
+-struct CPSCLight {
+-    void* vftable;
+-};
+-
+-void __fastcall CPSCLight_dtor(CPSCLight* light);
+-void operator delete(void*);
+-
+-void* __fastcall CPSCLight_scalar_deleting_destructor(CPSCLight* light, int edx_unused, unsigned int flags)
+-{
+-    CPSCLight_dtor(light);
+-    if (flags & 1)
+-        operator delete(light);
+-    return light;
+-}
+\ No newline at end of file
++// NParticleEngine::CPSCLight::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A0624: run the destructor 0x00B1AEB0, then free the object when flag bit 0 is set
++// Leaf: ??_GCPSCLight@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B1AE90, 30 bytes, `ret 4`.
++// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00B1A640, included below with no code of its own (Option S).
++#include "../src/compiled/00/b1/NParticleEngineCPSCLight_CPSCLight_00b1a640.cpp"

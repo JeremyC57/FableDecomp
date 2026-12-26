@@ -1,0 +1,1366 @@
+## 00c08b80 obj_old
+GATE2 OK
+## 00c08b80 obj
+GATE2 OK
+## 00c147b0 obj_old
+00c147b0.h.obj ??_7CVtable_012b2828@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ??_ECVtable_012b2828@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00c147b0 obj
+00c147b0.n.obj ??_7CFlagOverride@@6B@ retail 012b4630 slots 3 OK notes 0
+  BOUND 012b4630 from the landed bindings; stored by the instruction at 00c2c6b4
+  2 OK 00c2c6e0 ??_ECFlagOverride@@UAEPAXI@Z ??_G by name
+  END next table 012b463c starts here, stored by the instruction at 00c2c700
+00c147b0.n.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+GATE2 OK
+## 00c147d0 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c147d0.h.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c147d0.h.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c147d0.h.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c147d0.h.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c147d0.h.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c147d0 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c147d0.n.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c147d0.n.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c147d0.n.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c147d0.n.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 OK notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c147d0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c14d70 obj_old
+GATE2 OK
+## 00c14d70 obj
+GATE2 OK
+## 00c14d80 obj_old
+00c14d80.h.obj ??_7CParam_012b283c@@6B@ retail 012b283c slots 1 BAD notes 0
+  BOUND 012b283c from the landed bindings; stored by the instruction at 00c14d96, 00c150f2
+  0 BAD 00c14d70 ?v00@CParam_012b283c@@UAEXXZ want ?sub_00c14d70@CClass_00c14d70@@UAEXPAUCObject_00c2cb80@@@Z
+  RETAIL_LONGER next dword 00c15110 is a manifest function start
+GATE2 BAD
+## 00c14d80 obj
+00c14d80.n.obj ??_7CAtmosUpdateVisitor@@6B@ retail 012b283c slots 2 OK notes 0
+  BOUND 012b283c from the landed bindings; stored by the instruction at 00c14d96, 00c150f2
+  1 OK 00c15110 ??_ECAtmosUpdateVisitor@@UAEPAXI@Z ??_G by name
+00c14d80.n.obj ??_7CAtmosVisitor@@6B@ retail 012b2834 slots 2 OK notes 0
+  BOUND 012b2834 from the landed bindings; stored by the instruction at 00c150d2, 00c150e0, 00c15100
+  1 OK 00c15130 ??_ECAtmosVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b283c starts here, stored by the instruction at 00c14d96
+GATE2 OK
+## 00c15100 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c15100 obj
+00c15100.n.obj ??_7CAtmosUpdateVisitor@@6B@ retail 012b283c slots 2 OK notes 0
+  BOUND 012b283c from the landed bindings; stored by the instruction at 00c14d96, 00c150f2
+  1 OK 00c15110 ??_ECAtmosUpdateVisitor@@UAEPAXI@Z ??_G by name
+00c15100.n.obj ??_7CAtmosVisitor@@6B@ retail 012b2834 slots 2 OK notes 0
+  BOUND 012b2834 from the landed bindings; stored by the instruction at 00c150d2, 00c150e0, 00c15100
+  1 OK 00c15130 ??_ECAtmosVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b283c starts here, stored by the instruction at 00c14d96
+GATE2 OK
+## 00c15110 obj_old
+GATE2 OK
+## 00c15110 obj
+00c15110.n.obj ??_7CAtmosUpdateVisitor@@6B@ retail 012b283c slots 2 OK notes 0
+  BOUND 012b283c from the landed bindings; stored by the instruction at 00c14d96, 00c150f2
+  1 OK 00c15110 ??_ECAtmosUpdateVisitor@@UAEPAXI@Z ??_G by name
+00c15110.n.obj ??_7CAtmosVisitor@@6B@ retail 012b2834 slots 2 OK notes 0
+  BOUND 012b2834 from the landed bindings; stored by the instruction at 00c150d2, 00c150e0, 00c15100
+  1 OK 00c15130 ??_ECAtmosVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b283c starts here, stored by the instruction at 00c14d96
+GATE2 OK
+## 00c15130 obj_old
+00c15130.h.obj ??_7CVtable_012b2834@@6B@ retail 012b2834 slots 1 BAD notes 0
+  BOUND 012b2834 from the landed bindings; stored by the instruction at 00c150d2, 00c150e0, 00c15100
+  0 BAD 00bfea08 ??_ECVtable_012b2834@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00c15130 is a manifest function start
+GATE2 BAD
+## 00c15130 obj
+00c15130.n.obj ??_7CAtmosVisitor@@6B@ retail 012b2834 slots 2 OK notes 0
+  BOUND 012b2834 from the landed bindings; stored by the instruction at 00c150d2, 00c150e0, 00c15100
+  1 OK 00c15130 ??_ECAtmosVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b283c starts here, stored by the instruction at 00c14d96
+GATE2 OK
+## 00c15150 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c15150 obj
+00c15150.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c15160 obj_old
+00c15160.h.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c15160 obj
+00c15160.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c15170 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c15170 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c15170.n.obj ??_7CSoundAtmosBankChannelList@@6B@ retail 012b28d8 slots 18 OK notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  4 OK 00c15660 ??_ECSoundAtmosBankChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b2920 starts here, stored by the instruction at 00c15689
+00c15170.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c151a0 obj_old
+GATE2 OK
+## 00c151a0 obj
+GATE2 OK
+## 00c151b0 obj_old
+GATE2 OK
+## 00c151b0 obj
+GATE2 OK
+## 00c151c0 obj_old
+GATE2 OK
+## 00c151c0 obj
+GATE2 OK
+## 00c151e0 obj_old
+GATE2 OK
+## 00c151e0 obj
+GATE2 OK
+## 00c15200 obj_old
+GATE2 OK
+## 00c15200 obj
+GATE2 OK
+## 00c15220 obj_old
+GATE2 OK
+## 00c15220 obj
+GATE2 OK
+## 00c15230 obj_old
+GATE2 OK
+## 00c15230 obj
+GATE2 OK
+## 00c15240 obj_old
+GATE2 OK
+## 00c15240 obj
+GATE2 OK
+## 00c15250 obj_old
+GATE2 OK
+## 00c15250 obj
+GATE2 OK
+## 00c15260 obj_old
+GATE2 OK
+## 00c15260 obj
+GATE2 OK
+## 00c15270 obj_old
+GATE2 OK
+## 00c15270 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c15270.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c15290 obj_old
+00c15290.h.obj ??_7?$PKCTRList@VCEventScript@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCEventScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+00c15290.h.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c15290 obj
+00c15290.n.obj ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+00c15290.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c152b0 obj_old
+GATE2 OK
+## 00c152b0 obj
+GATE2 OK
+## 00c152c0 obj_old
+GATE2 OK
+## 00c152c0 obj
+GATE2 OK
+## 00c152d0 obj_old
+GATE2 OK
+## 00c152d0 obj
+GATE2 OK
+## 00c152f0 obj_old
+GATE2 OK
+## 00c152f0 obj
+GATE2 OK
+## 00c15310 obj_old
+GATE2 OK
+## 00c15310 obj
+GATE2 OK
+## 00c15330 obj_old
+GATE2 OK
+## 00c15330 obj
+GATE2 OK
+## 00c15340 obj_old
+GATE2 OK
+## 00c15340 obj
+GATE2 OK
+## 00c15350 obj_old
+GATE2 OK
+## 00c15350 obj
+GATE2 OK
+## 00c15360 obj_old
+GATE2 OK
+## 00c15360 obj
+GATE2 OK
+## 00c15370 obj_old
+GATE2 OK
+## 00c15370 obj
+GATE2 OK
+## 00c15380 obj_old
+00c15380.h.obj ??_7?$PKCTRList@VCEventScript@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCEventScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+00c15380.h.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c15380 obj
+00c15380.n.obj ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+00c15380.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c153a0 obj_old
+00c153a0.h.obj ??_7?$PKCTRItemAdapter@UCEvent@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+00c153a0.h.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c153a0 obj
+00c153a0.n.obj ??_7?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+00c153a0.n.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c153f0 obj_old
+00c153f0.h.obj ??_7?$PKCTRItemAdapter@UCEvent@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+00c153f0.h.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c153f0 obj
+00c153f0.n.obj ??_7?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+00c153f0.n.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c15400 obj_old
+GATE2 OK
+## 00c15400 obj
+GATE2 OK
+## 00c15420 obj_old
+00c15420.h.obj ??_7?$PKCTRItemAdapter@UCEvent@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+00c15420.h.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c15420 obj
+00c15420.n.obj ??_7?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+00c15420.n.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c15440 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c15440 obj
+00c15440.n.obj ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+??_7?$PKCTRUnkeyedList@VCSoundAtmos@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c15440.n.obj ??_7CSoundAtmosList@@6B@ retail 012b29b0 slots 17 OK notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  4 OK 00c159f0 ??_ECSoundAtmosList@@UAEPAXI@Z ??_G by name
+00c15440.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c15450 obj_old
+00c15450.h.obj ??_7?$PKCTRItemAdapter@VCEventScript@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+00c15450.h.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c15450 obj
+00c15450.n.obj ??_7?$PKCTRItemAdapter@VCSoundAtmos@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+00c15450.n.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c154a0 obj_old
+00c154a0.h.obj ??_7?$PKCTRItemAdapter@VCEventScript@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+00c154a0.h.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c154a0 obj
+00c154a0.n.obj ??_7?$PKCTRItemAdapter@VCSoundAtmos@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+00c154a0.n.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c154b0 obj_old
+GATE2 OK
+## 00c154b0 obj
+GATE2 OK
+## 00c154d0 obj_old
+00c154d0.h.obj ??_7?$PKCTRItemAdapter@VCEventScript@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+00c154d0.h.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c154d0 obj
+00c154d0.n.obj ??_7?$PKCTRItemAdapter@VCSoundAtmos@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+00c154d0.n.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c154f0 obj_old
+00c154f0.h.obj ??_7CBase_012b1ab0@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CBase_012b1ab0@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c154f0.h.obj ??_7CVtable_012b28d8@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ?v00@CVtable_012b28d8@@UAEXXZ want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+GATE2 BAD
+## 00c154f0 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c154f0.n.obj ??_7CSoundAtmosBankChannelList@@6B@ retail 012b28d8 slots 18 OK notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  4 OK 00c15660 ??_ECSoundAtmosBankChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b2920 starts here, stored by the instruction at 00c15689
+00c154f0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c15540 obj_old
+GATE2 OK
+## 00c15540 obj
+GATE2 OK
+## 00c155b0 obj_old
+GATE2 OK
+## 00c155b0 obj
+GATE2 OK
+## 00c155d0 obj_old
+GATE2 OK
+## 00c155d0 obj
+GATE2 OK
+## 00c155f0 obj_old
+GATE2 OK
+## 00c155f0 obj
+GATE2 OK
+## 00c15620 obj_old
+GATE2 OK
+## 00c15620 obj
+GATE2 OK
+## 00c15640 obj_old
+GATE2 OK
+## 00c15640 obj
+GATE2 OK
+## 00c15660 obj_old
+GATE2 OK
+## 00c15660 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c15660.n.obj ??_7CSoundAtmosBankChannelList@@6B@ retail 012b28d8 slots 18 OK notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  4 OK 00c15660 ??_ECSoundAtmosBankChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b2920 starts here, stored by the instruction at 00c15689
+00c15660.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c156a0 obj_old
+GATE2 OK
+## 00c156a0 obj
+GATE2 OK
+## 00c15710 obj_old
+GATE2 OK
+## 00c15710 obj
+GATE2 OK
+## 00c15730 obj_old
+GATE2 OK
+## 00c15730 obj
+GATE2 OK
+## 00c15740 obj_old
+GATE2 OK
+## 00c15740 obj
+GATE2 OK
+## 00c157f0 obj_old
+GATE2 OK
+## 00c157f0 obj
+GATE2 OK
+## 00c158a0 obj_old
+GATE2 OK
+## 00c158a0 obj
+00c158a0.n.obj ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+??_7?$PKCTRUnkeyedList@VCSoundAtmos@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c158a0.n.obj ??_7CSoundAtmosList@@6B@ retail 012b29b0 slots 17 OK notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  4 OK 00c159f0 ??_ECSoundAtmosList@@UAEPAXI@Z ??_G by name
+00c158a0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c158e0 obj_old
+GATE2 OK
+## 00c158e0 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c158e0.n.obj ??_7CSoundAtmosBankChannelList@@6B@ retail 012b28d8 slots 18 OK notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  4 OK 00c15660 ??_ECSoundAtmosBankChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b2920 starts here, stored by the instruction at 00c15689
+00c158e0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c15900 obj_old
+00c15900.h.obj ??_7CVtable_012b29b0@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ?v00@CVtable_012b29b0@@UAEXXZ want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+??_7CVtable_012b29b0_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c15900 obj
+00c15900.n.obj ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+??_7?$PKCTRUnkeyedList@VCSoundAtmos@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c15900.n.obj ??_7CSoundAtmosList@@6B@ retail 012b29b0 slots 17 OK notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  4 OK 00c159f0 ??_ECSoundAtmosList@@UAEPAXI@Z ??_G by name
+00c15900.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c15950 obj_old
+00c15950.h.obj ??_7CBase_012b1ab0@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CBase_012b1ab0@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c15950.h.obj ??_7CVtable_012b29b0@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ?v00@CVtable_012b29b0@@UAEXXZ want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+GATE2 BAD
+## 00c15950 obj
+00c15950.n.obj ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+??_7?$PKCTRUnkeyedList@VCSoundAtmos@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c15950.n.obj ??_7CSoundAtmosList@@6B@ retail 012b29b0 slots 17 OK notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  4 OK 00c159f0 ??_ECSoundAtmosList@@UAEPAXI@Z ??_G by name
+00c15950.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c159a0 obj_old
+00c159a0.h.obj ??_7CVtable_012b28d8@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ?v00@CVtable_012b28d8@@UAEXXZ want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+??_7CVtable_012b28d8_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c159a0 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c159a0.n.obj ??_7CSoundAtmosBankChannelList@@6B@ retail 012b28d8 slots 18 OK notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  4 OK 00c15660 ??_ECSoundAtmosBankChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b2920 starts here, stored by the instruction at 00c15689
+00c159a0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c159f0 obj_old
+GATE2 OK
+## 00c159f0 obj
+00c159f0.n.obj ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+??_7?$PKCTRUnkeyedList@VCSoundAtmos@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c159f0.n.obj ??_7CSoundAtmosList@@6B@ retail 012b29b0 slots 17 OK notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  4 OK 00c159f0 ??_ECSoundAtmosList@@UAEPAXI@Z ??_G by name
+00c159f0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2a490 obj_old
+GATE2 OK
+## 00c2a490 obj
+GATE2 OK
+## 00c2bb10 obj_old
+GATE2 OK
+## 00c2bb10 obj
+GATE2 OK
+## 00c2c590 obj_old
+GATE2 OK
+## 00c2c590 obj
+GATE2 OK
+## 00c2c600 obj_old
+GATE2 OK
+## 00c2c600 obj
+GATE2 OK
+## 00c2c6b0 obj_old
+00c2c6b0.h.obj ??_7CFlagOverride@@6B@ retail 012b4630 slots 1 BAD notes 0
+  BOUND 012b4630 from the landed bindings; stored by the instruction at 00c2c6b4
+  0 BAD 00c2c590 ?v00@CFlagOverride@@UAEXXZ want ?GetLeafDataFromWindow@CTCCameraPointFixedPoint_00c2c590@@QAEXPAX_N@Z
+  RETAIL_LONGER next dword 00c2c600 is a manifest function start
+00c2c6b0.h.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ?v00@CFlagOverrideBase@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00c2c6b0 obj
+00c2c6b0.n.obj ??_7CFlagOverride@@6B@ retail 012b4630 slots 3 OK notes 0
+  BOUND 012b4630 from the landed bindings; stored by the instruction at 00c2c6b4
+  2 OK 00c2c6e0 ??_ECFlagOverride@@UAEPAXI@Z ??_G by name
+  END next table 012b463c starts here, stored by the instruction at 00c2c700
+00c2c6b0.n.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+GATE2 OK
+## 00c2c6e0 obj_old
+GATE2 OK
+## 00c2c6e0 obj
+00c2c6e0.n.obj ??_7CFlagOverride@@6B@ retail 012b4630 slots 3 OK notes 0
+  BOUND 012b4630 from the landed bindings; stored by the instruction at 00c2c6b4
+  2 OK 00c2c6e0 ??_ECFlagOverride@@UAEPAXI@Z ??_G by name
+  END next table 012b463c starts here, stored by the instruction at 00c2c700
+00c2c6e0.n.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+GATE2 OK
+## 00c2c700 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2c700.h.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2c700.h.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2c700.h.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2c700.h.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2c700.h.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2c700 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2c700.n.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2c700.n.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2c700.n.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2c700.n.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 OK notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2c700.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2c710 obj_old
+00c2c710.h.obj ??_7CVtable_012b463c@@6B@ retail 012b463c slots 1 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  0 BAD 00bfea08 ??_ECVtable_012b463c@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00c2c710 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2c710.n.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2c710.n.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2c710.n.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2c710.n.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 OK notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2c710.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2c730 obj_old
+GATE2 OK
+## 00c2c730 obj
+GATE2 OK
+## 00c2c740 obj_old
+GATE2 OK
+## 00c2c740 obj
+GATE2 OK
+## 00c2c750 obj_old
+GATE2 OK
+## 00c2c750 obj
+GATE2 OK
+## 00c2c7e0 obj_old
+GATE2 OK
+## 00c2c7e0 obj
+GATE2 OK
+## 00c2c8f0 obj_old
+GATE2 OK
+## 00c2c8f0 obj
+GATE2 OK
+## 00c2c970 obj_old
+GATE2 OK
+## 00c2c970 obj
+GATE2 OK
+## 00c2c9d0 obj_old
+GATE2 OK
+## 00c2c9d0 obj
+GATE2 OK
+## 00c2ca40 obj_old
+GATE2 OK
+## 00c2ca40 obj
+GATE2 OK
+## 00c2cad0 obj_old
+GATE2 OK
+## 00c2cad0 obj
+GATE2 OK
+## 00c2cb80 obj_old
+00c2cb80.h.obj ??_7CParam_012b4664@@6B@ retail 012b4664 slots 1 BAD notes 0
+  BOUND 012b4664 from the landed bindings; stored by the instruction at 00c2cb96, 00c2cd32
+  0 BAD 00c2c740 ?v00@CParam_012b4664@@UAEXXZ want ?sub_00c2c740@CClass_00c2c740@@UAEXPAUCObject_00c38550@@@Z
+  RETAIL_LONGER next dword 00c2cd50 is a manifest function start
+GATE2 BAD
+## 00c2cb80 obj
+00c2cb80.n.obj ??_7CAtmosChannelUpdateVisitor@@6B@ retail 012b4664 slots 2 OK notes 0
+  BOUND 012b4664 from the landed bindings; stored by the instruction at 00c2cb96, 00c2cd32
+  1 OK 00c2cd50 ??_ECAtmosChannelUpdateVisitor@@UAEPAXI@Z ??_G by name
+00c2cb80.n.obj ??_7CVtable_012b465c@@6B@ retail 012b465c slots 2 OK notes 0
+  BOUND 012b465c from the landed bindings; stored by the instruction at 00c2cd02, 00c2cd20, 00c2cd40
+  1 OK 00c2cd70 ??_ECVtable_012b465c@@UAEPAXI@Z ??_G by name
+  END next table 012b4664 starts here, stored by the instruction at 00c2cb96
+GATE2 OK
+## 00c2cbd0 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cbd0.h.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2cbd0.h.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2cbd0.h.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2cbd0.h.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2cbd0.h.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2cbd0 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cbd0.n.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2cbd0.n.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2cbd0.n.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2cbd0.n.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 OK notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2cbd0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2cc60 obj_old
+00c2cc60.h.obj ??_7CContainerRoot@@6B@ retail 012b1ab0 slots 12 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CContainerRoot@@UAEXXZ want ;__purecall
+  1 BAD 00bfea08 ?v01@CContainerRoot@@UAEXXZ want ;__purecall
+  2 BAD 00bfea08 ?v02@CContainerRoot@@UAEXXZ want ;__purecall
+  3 BAD 00bfea08 ?v03@CContainerRoot@@UAEXXZ want ;__purecall
+  4 BAD 00c09890 ?v04@CContainerRoot@@UAEXXZ want ??_GCTypedListBase@@UAEPAXI@Z
+  5 BAD retail slot 756f6853 is not a code address in .text (our vftable longer than retail?)
+  6 BAD retail slot 6820646c is not a code address in .text (our vftable longer than retail?)
+  7 BAD retail slot 20657661 is not a code address in .text (our vftable longer than retail?)
+  8 BAD retail slot 63656863 is not a code address in .text (our vftable longer than retail?)
+  9 BAD retail slot 2064656b is not a code address in .text (our vftable longer than retail?)
+  10 BAD retail slot 73726966 is not a code address in .text (our vftable longer than retail?)
+  11 BAD retail slot 2e2e2e74 is not a code address in .text (our vftable longer than retail?)
+00c2cc60.h.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 12 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?v00@CEventContainer@@UAEXXZ want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?v01@CContainerRoot@@UAEXXZ want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?v02@CContainerRoot@@UAEXXZ want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?v03@CContainerRoot@@UAEXXZ want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 BAD 00c2d080 ?v04@CContainerRoot@@UAEXXZ want ??_GCEventContainer@@UAEPAXI@Z
+  5 BAD 00c151a0 ?v05@CContainerRoot@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?v06@CContainerRoot@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?v07@CContainerRoot@@UAEXXZ want ?Find_00c151c0@T@@QAE_NPAX@Z
+  8 BAD 00c151e0 ?v08@CContainerRoot@@UAEXXZ want ?Remove@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z
+  9 BAD 00c15200 ?v09@CContainerRoot@@UAEXXZ want ?Add_00c15200@T@@QAEXH@Z
+  10 BAD 00c153a0 ?v10@CContainerRoot@@UAEXXZ want ?ForEach@?$PKCTRList@UCEvent@@@@UAEXPAX@Z
+  11 BAD 00c15220 ?Next@CContainerRoot@@UAEPAUCEvent@@XZ want ?GetFirst@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@XZ
+  RETAIL_LONGER next dword 00c15230 is a manifest function start
+00c2cc60.h.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2cc60.h.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ?v00@CFlagOverrideBase@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c2cc60.h.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+GATE2 BAD
+## 00c2cc60 obj
+00c2cc60.n.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2cc60.n.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2cc60.n.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2cc60.n.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 OK notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2cc60.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c2cd40 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c2cd40 obj
+00c2cd40.n.obj ??_7CAtmosChannelUpdateVisitor@@6B@ retail 012b4664 slots 2 OK notes 0
+  BOUND 012b4664 from the landed bindings; stored by the instruction at 00c2cb96, 00c2cd32
+  1 OK 00c2cd50 ??_ECAtmosChannelUpdateVisitor@@UAEPAXI@Z ??_G by name
+00c2cd40.n.obj ??_7CVtable_012b465c@@6B@ retail 012b465c slots 2 OK notes 0
+  BOUND 012b465c from the landed bindings; stored by the instruction at 00c2cd02, 00c2cd20, 00c2cd40
+  1 OK 00c2cd70 ??_ECVtable_012b465c@@UAEPAXI@Z ??_G by name
+  END next table 012b4664 starts here, stored by the instruction at 00c2cb96
+GATE2 OK
+## 00c2cd50 obj_old
+GATE2 OK
+## 00c2cd50 obj
+00c2cd50.n.obj ??_7CAtmosChannelUpdateVisitor@@6B@ retail 012b4664 slots 2 OK notes 0
+  BOUND 012b4664 from the landed bindings; stored by the instruction at 00c2cb96, 00c2cd32
+  1 OK 00c2cd50 ??_ECAtmosChannelUpdateVisitor@@UAEPAXI@Z ??_G by name
+00c2cd50.n.obj ??_7CVtable_012b465c@@6B@ retail 012b465c slots 2 OK notes 0
+  BOUND 012b465c from the landed bindings; stored by the instruction at 00c2cd02, 00c2cd20, 00c2cd40
+  1 OK 00c2cd70 ??_ECVtable_012b465c@@UAEPAXI@Z ??_G by name
+  END next table 012b4664 starts here, stored by the instruction at 00c2cb96
+GATE2 OK
+## 00c2cd90 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cd90.h.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2cd90.h.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2cd90.h.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2cd90.h.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2cd90.h.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2cd90 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cd90.n.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2cd90.n.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2cd90.n.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2cd90.n.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 OK notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2cd90.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2cdc0 obj_old
+GATE2 OK
+## 00c2cdc0 obj
+GATE2 OK
+## 00c2ce30 obj_old
+GATE2 OK
+## 00c2ce30 obj
+GATE2 OK
+## 00c2ce50 obj_old
+GATE2 OK
+## 00c2ce50 obj
+GATE2 OK
+## 00c2ce60 obj_old
+GATE2 OK
+## 00c2ce60 obj
+GATE2 OK
+## 00c2cf10 obj_old
+GATE2 OK
+## 00c2cf10 obj
+GATE2 OK
+## 00c2cfc0 obj_old
+GATE2 OK
+## 00c2cfc0 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cfc0.n.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2cfc0.n.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2cfc0.n.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2cfc0.n.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 OK notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2cfc0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2cfe0 obj_old
+00c2cfe0.h.obj ??_7CVtable_012b46b8@@6B@ retail 012b46b8 slots 1 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?v00@CVtable_012b46b8@@UAEXXZ want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c2ce50 is a manifest function start
+??_7CVtable_012b46b8_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c2cfe0 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cfe0.n.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 OK notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2cfe0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2d030 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2d030.h.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2d030.h.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2d030.h.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2d030.h.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2d030.h.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2d030 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2d030.n.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2d030.n.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2d030.n.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2d030.n.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 OK notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2d030.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2d080 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2d080.h.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2d080.h.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2d080.h.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2d080.h.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2d080.h.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2d080 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2d080.n.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2d080.n.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2d080.n.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2d080.n.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 OK notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2d080.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2d0a0 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2d0a0.h.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2d0a0.h.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2d0a0.h.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2d0a0.h.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2d0a0.h.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2d0a0 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2d0a0.n.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2d0a0.n.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2d0a0.n.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2d0a0.n.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 OK notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2d0a0.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 01210a5a obj_old
+GATE2 OK
+## 01210a5a obj
+GATE2 OK
+## 01210a62 obj_old
+GATE2 OK
+## 01210a62 obj
+GATE2 OK
+## 012119d3 obj_old
+012119d3.h.obj ??_7CParam_012b283c@@6B@ retail 012b283c slots 1 BAD notes 0
+  BOUND 012b283c from the landed bindings; stored by the instruction at 00c14d96, 00c150f2
+  0 BAD 00c14d70 ?v00@CParam_012b283c@@UAEXXZ want ?sub_00c14d70@CClass_00c14d70@@UAEXPAUCObject_00c2cb80@@@Z
+  RETAIL_LONGER next dword 00c15110 is a manifest function start
+GATE2 BAD
+## 012119d3 obj
+012119d3.n.obj ??_7CAtmosUpdateVisitor@@6B@ retail 012b283c slots 2 OK notes 0
+  BOUND 012b283c from the landed bindings; stored by the instruction at 00c14d96, 00c150f2
+  1 OK 00c15110 ??_ECAtmosUpdateVisitor@@UAEPAXI@Z ??_G by name
+012119d3.n.obj ??_7CAtmosVisitor@@6B@ retail 012b2834 slots 2 OK notes 0
+  BOUND 012b2834 from the landed bindings; stored by the instruction at 00c150d2, 00c150e0, 00c15100
+  1 OK 00c15130 ??_ECAtmosVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b283c starts here, stored by the instruction at 00c14d96
+GATE2 OK
+## 01211ad0 obj_old
+01211ad0.h.obj ??_7?$PKCTRItemAdapter@UCEvent@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+01211ad0.h.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 01211ad0 obj
+01211ad0.n.obj ??_7?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+01211ad0.n.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 01211af0 obj_old
+01211af0.h.obj ??_7?$PKCTRItemAdapter@VCEventScript@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+01211af0.h.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 01211af0 obj
+01211af0.n.obj ??_7?$PKCTRItemAdapter@VCSoundAtmos@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+01211af0.n.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 01211b10 obj_old
+01211b10.h.obj ??_7CBase_012b1ab0@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CBase_012b1ab0@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211b10.h.obj ??_7CVtable_012b28d8@@6B@ retail 012b28d8 slots 1 BAD notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  0 BAD 00c155d0 ?v00@CVtable_012b28d8@@UAEXXZ want ?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c155f0 is a manifest function start
+GATE2 BAD
+## 01211b10 obj
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+01211b10.n.obj ??_7CSoundAtmosBankChannelList@@6B@ retail 012b28d8 slots 18 OK notes 0
+  BOUND 012b28d8 from the landed bindings; stored by the instruction at 00c14ea8, 00c1503a, 00c1550d
+  4 OK 00c15660 ??_ECSoundAtmosBankChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b2920 starts here, stored by the instruction at 00c15689
+01211b10.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 01211b30 obj_old
+GATE2 OK
+## 01211b30 obj
+GATE2 OK
+## 01211b50 obj_old
+GATE2 OK
+## 01211b50 obj
+GATE2 OK
+## 01211b70 obj_old
+01211b70.h.obj ??_7CVtable_012b29b0@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ?v00@CVtable_012b29b0@@UAEXXZ want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+??_7CVtable_012b29b0_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01211b70 obj
+01211b70.n.obj ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+??_7?$PKCTRUnkeyedList@VCSoundAtmos@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+01211b70.n.obj ??_7CSoundAtmosList@@6B@ retail 012b29b0 slots 17 OK notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  4 OK 00c159f0 ??_ECSoundAtmosList@@UAEPAXI@Z ??_G by name
+01211b70.n.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 01211b90 obj_old
+01211b90.h.obj ??_7CBase_012b1ab0@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CBase_012b1ab0@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01211b90.h.obj ??_7CVtable_012b29b0@@6B@ retail 012b29b0 slots 1 BAD notes 0
+  BOUND 012b29b0 from the landed bindings; stored by the instruction at 00c14e8a, 00c15057, 00c15930
+  0 BAD 00c15710 ?v00@CVtable_012b29b0@@UAEXXZ want ?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c15730 is a manifest function start
+GATE2 BAD
+## 01211b90 obj

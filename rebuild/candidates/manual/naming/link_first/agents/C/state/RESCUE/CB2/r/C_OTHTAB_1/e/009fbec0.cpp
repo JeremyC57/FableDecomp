@@ -13,8 +13,8 @@
 
 #pragma optimize("s", on)
 namespace {
-// Scaffolding, not retail: the class table of CResource and its deleting destructor 0x004664FF come from a unit that is built for size.
-void* CopyResource(const CResource& resource)
+// The class table of CResource and its deleting destructor 0x004664FF come from a unit that is built for size.
+void* CopyResource(const CResource& resource)   // Fidelity: scaffolding, not retail; makes the compiler write the class table and the functions in it
 {
     return new CResource(resource);
 }

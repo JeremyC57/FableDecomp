@@ -17,8 +17,8 @@ inline CAsyncLoadingMemoryPool::~CAsyncLoadingMemoryPool()
 {
 }
 namespace {
-// Scaffolding, not retail: the compiler writes the class table and the deleting destructor in it where the destructor is used.
-void KillOne(CAsyncLoadingMemoryPool* pool)
+// The compiler writes the class table and the deleting destructor in it where the destructor is used.
+void KillOne(CAsyncLoadingMemoryPool* pool)   // Fidelity: scaffolding, not retail; a use of the destructor, so that the compiler writes it
 {
     pool->CAsyncLoadingMemoryPool::~CAsyncLoadingMemoryPool();
 }

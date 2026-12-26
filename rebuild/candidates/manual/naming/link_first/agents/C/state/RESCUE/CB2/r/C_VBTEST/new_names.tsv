@@ -1,0 +1,12 @@
+00a63020	??0CVertexShader@@AAE@ABV?$CArray@K@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@2@Z
+00a62fc0	??0CVertexShaderData@@AAE@PAUIDirect3DVertexDeclaration9@@PAUIDirect3DVertexShader9@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@3@Z
+00a630d0	??_GCVertexShaderData@@EAEPAXI@Z
+00a5ed00	??_GCPixelShaderData@@EAEPAXI@Z
+009e27e0	??0CVertexBufferBase@@IAE@XZ
+00bdaf80	??0CShaderConstantRange@@QAE@JK@Z
+0098de90	??_GCShaderRenderManager@@UAEPAXI@Z
+00bdaf60	??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z
+00bdaec0	??_ECEngineLandscapeMemoryManager@@W3AEPAXI@Z
+00bdfd60	??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z
+00bdf6d0	?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z
+00b6c120	?_M_insert_overflow@?$vector@VCVertexShader@@

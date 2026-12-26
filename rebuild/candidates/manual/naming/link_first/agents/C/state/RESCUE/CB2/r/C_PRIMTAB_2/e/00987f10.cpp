@@ -6,8 +6,8 @@
 #include "engine/CSimpleMemoryPool.h"
 
 namespace {
-// Scaffolding, not retail: an object of the class, whose destruction makes VC7.1 write the destructor.
-void MakeOne()
+// An object of the class, whose destruction makes VC7.1 write the destructor.
+void MakeOne()   // Fidelity: scaffolding, not retail; makes the compiler write the function
 {
     CSimpleMemoryPool pool(0, 0);
 }

@@ -8,7 +8,7 @@
 // Callees: ResetStrikeState @ 0x008561C0 (clears the strike-event flags/times; manifest "CV_ChickenKickingScript::Init"
 //          is propagated), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8, twice through one
 //          `lea ebx,[esi+8]`), CThingCreatureBase::GetAppropriateCombatAnimationFromList(const vector&) @ 0x00666B50,
-//          CCreatureActionBase::SetAnimation(const CAnimationEntry*, float, float) @ 0x00693030,
+//          CCreatureActionBase::SetAnimation(const CAnimationEntry&, float, float) @ 0x00693030,
 //          CCreatureActionBase::Initialise @ 0x00694D10 (direct base call), virtual IsStrikeAction (slot 15, +0x3c),
 //          CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface for type 0x30 = bit 16 of the bitset dword at +0x24),
 //          CTCCombat::SetNextComboChainPos(CCombatActionBase*) @ 0x00734570.
@@ -46,7 +46,8 @@ class CCreatureActionBase { public:                // retail sizeof 0xa8
     unsigned char _pad04[4];                // +0x04
     CIntelligentPointer<CThingCreatureBase> PCreature;   // +0x08
     unsigned char _pad10[0xa8 - 0x10];
-    void SetAnimation(const CAnimationEntry* entry, float blendIn, float speed);   // 0x00693030
+protected:
+    void SetAnimation(const CAnimationEntry& entry, float blendIn, float speed);   // 0x00693030
 };
 
 class CCombatActionBase : public CCreatureActionBase { public:
@@ -61,7 +62,7 @@ void CCombatActionBase::Initialise()
 {
     ResetStrikeState();
     long index = PCreature.Get()->GetAppropriateCombatAnimationFromList(CombatAnimations);
-    SetAnimation(CombatAnimations[index], -1.0f, 1.0f);
+    SetAnimation(*CombatAnimations[index], -1.0f, 1.0f);
     CCreatureActionBase::Initialise();
     if (IsStrikeAction()) {
         CTCCombat* pCombat;

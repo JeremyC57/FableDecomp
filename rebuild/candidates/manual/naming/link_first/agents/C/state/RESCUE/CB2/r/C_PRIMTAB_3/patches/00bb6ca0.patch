@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb6ca0.cpp b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb6ca0.cpp
-index efa8f68..fa30cad 100644
+index efa8f68..0165d8c 100644
 --- a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb6ca0.cpp
 +++ b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb6ca0.cpp
-@@ -19,24 +19,10 @@
+@@ -19,28 +19,13 @@
  #define FABLE_RETAIL_C3DBOUNDINGBOX
  #define FABLE_RETAIL_C3DBOUNDINGSPHERE
  #define FABLE_RETAIL_CMATRIX3X4
@@ -11,7 +11,8 @@ index efa8f68..fa30cad 100644
 -#include "engine/C3DBoundingBox.h"
 -#include "engine/CMatrix3x4.h"
  
- // Row-local model (LOCAL_MODEL_CLEANUP.tsv): the class has only a flattened layout under engine/_quarantine, which cannot give a class table. The overrides are those of the
+-// Row-local model (LOCAL_MODEL_CLEANUP.tsv): the class has only a flattened layout under engine/_quarantine, which cannot give a class table. The overrides are those of the
++// Class (account C, 2026-12-26): the new shared header below. The overrides are those of the
  // retail vftable; the members are the Ego_r.pdb type record (0xA8 bytes).
 -class CEngineInternalPrimitiveWeatherMask : public CEngineInternalPrimitiveBase {
 -public:
@@ -27,4 +28,9 @@ index efa8f68..fa30cad 100644
 +#include "engine/CEngineInternalPrimitiveWeatherMask.h"
  
  namespace {
- // Fidelity: scaffolding, not retail.
+-// Fidelity: scaffolding, not retail.
+-void* MakeOne(const CEngineInternalPrimitiveWeatherMask& other)
++void* MakeOne(const CEngineInternalPrimitiveWeatherMask& other)   // Fidelity: scaffolding, not retail; its use of the class makes the compiler write the class table and this function
+ {
+     return new CEngineInternalPrimitiveWeatherMask(other);
+ }

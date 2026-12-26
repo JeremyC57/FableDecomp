@@ -19,7 +19,7 @@ namespace {
 class __declspec(novtable) CAnyHandler : public CFailedAllocationHandler {
     virtual bool HandleFailedAllocation(unsigned long) { return false; }
 };
-void* MakeOne()
+void* MakeOne()   // Fidelity: scaffolding, not retail; makes the compiler write the function
 {
     return new CAnyHandler;
 }

@@ -1,7 +1,7 @@
 // CKeyboardDX::CKeyboardDX(CInputManagerDX& manager, bool exclusive) -- build the DirectInput keyboard: CKeyboard base, remember the input manager, clear the key states, create the system-keyboard device, set its cooperative level, data format and a 256-entry buffer and acquire it, then fill the engine-key -> DIK scan-code table
 // Leaf: ??0CKeyboardDX@@QAE@AAVCInputManagerDX@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AB64E0, length 1293 bytes, `ret 8`.
-// Callees: CKeyboard::CKeyboard(CInputManager*, bool) @ 0x00A66930 (manifest label "NHeroInformationScreens_Keyboard_Constructor"
+// Callees: CKeyboard::CKeyboard(CInputManager&, bool) @ 0x00A66930 (manifest label "NHeroInformationScreens_Keyboard_Constructor"
 //   is propagated), CKeyboardDX::SetExclusiveMode(bool) @ 0x00AB6450 (landed; bound statically inside the ctor), the
 //   IDirectInput8 COM slot 3 (+0x0c CreateDevice) on the manager's DirectInput (+0x80), and the IDirectInputDevice8 COM
 //   slots 6 (+0x18 SetProperty), 7 (+0x1c Acquire) and 11 (+0x2c SetDataFormat). Vtable 0x0129EA60.

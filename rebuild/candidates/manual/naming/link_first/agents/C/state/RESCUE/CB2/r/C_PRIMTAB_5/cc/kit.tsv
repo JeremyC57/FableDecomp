@@ -1,0 +1,15 @@
+00b18020	??0CPSCAttractor@NParticleEngine@@QAE@XZ
+00b18760	??_GCPSCAttractor@NParticleEngine@@UAEPAXI@Z
+00b1a640	??0CPSCLight@NParticleEngine@@QAE@XZ
+00b1ae40	?GetGUIName@CPSCLight@NParticleEngine@@UBE?AVCCharString@@XZ
+00b1ae90	??_GCPSCLight@NParticleEngine@@UAEPAXI@Z
+00b1af40	?GetComponentCost@CPSCSpline@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+00b1b030	?GetUpdateParam@CPSCSpline@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z
+00b1b350	??0CPSCSpline@NParticleEngine@@QAE@XZ
+00b1b470	?GetGUIName@CPSCSpline@NParticleEngine@@UBE?AVCCharString@@XZ
+00b1b490	??_GCPSCSpline@NParticleEngine@@UAEPAXI@Z
+00b202c0	?GetComponentCost@CPSCSplineBase@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+00b21530	??0CPSCSplineBase@NParticleEngine@@QAE@XZ
+00b230c0	??_GCPSCSplineBase@NParticleEngine@@UAEPAXI@Z
+00b2c400	??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z
+00b2ee00	??_GCCompositeSurfaceCache@@UAEPAXI@Z

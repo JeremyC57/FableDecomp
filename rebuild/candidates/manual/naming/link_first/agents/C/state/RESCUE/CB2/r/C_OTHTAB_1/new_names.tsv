@@ -82,3 +82,4 @@
 0084b670	??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z
 0084b010	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z
 009041a0	?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
+00a62f70	?CanMoveResource@CMovableResourceMemoryPool@@MAE_NPAXJ@Z

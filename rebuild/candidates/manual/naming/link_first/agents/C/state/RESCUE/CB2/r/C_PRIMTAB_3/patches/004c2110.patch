@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/4c/C3DOrientationInterpolator_C3DOrientationInterpolator_004c2110.cpp b/rebuild/src/compiled/00/4c/C3DOrientationInterpolator_C3DOrientationInterpolator_004c2110.cpp
-index 0ba2dc4..7ee27eb 100644
+index 0ba2dc4..8463b1a 100644
 --- a/rebuild/src/compiled/00/4c/C3DOrientationInterpolator_C3DOrientationInterpolator_004c2110.cpp
 +++ b/rebuild/src/compiled/00/4c/C3DOrientationInterpolator_C3DOrientationInterpolator_004c2110.cpp
-@@ -9,13 +9,17 @@
+@@ -9,13 +9,16 @@
  // constructor @ 0x0099A2D0 runs, then the compiler stores this class's vtable (0x01239824
  // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
  // bodies of this shape.
@@ -20,9 +20,8 @@ index 0ba2dc4..7ee27eb 100644
 -
 -C3DOrientationInterpolator::C3DOrientationInterpolator()
 -    : CBaseClass()
-+// Emitter: VC7.1 puts the pick-any copy of an inline constructor into an object only where code uses it; this file-local helper is that use, nothing more (not retail's).
 +namespace {
-+void* MakeOne()
++void* MakeOne()   // Fidelity: scaffolding, not retail; the use that makes the compiler write the constructor out of line
  {
 -}
 \ No newline at end of file

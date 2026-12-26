@@ -6,4 +6,5 @@ address	from	to	rule
 0045641a	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); on the MAY list at f0cee2c959
 004e2365	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); on the MAY list at f0cee2c959
 004e3d4a	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); on the MAY list at f0cee2c959
-0046fece	NODUPLICATES	ANY	default constructor, compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py); on the MAY list at f0cee2c959
+0046fece	NODUPLICATES	ANY	default constructor, compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), written out inline in engine/CAppearanceModifierGraphics.h; on the MAY list at f0cee2c959
+00457f73	NODUPLICATES	ANY	default constructor, compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), written out inline in its row; on the MAY list, landed as pick-any with E2_HOME_2 and made strong again by C_DEFTAB_3F by mistake
