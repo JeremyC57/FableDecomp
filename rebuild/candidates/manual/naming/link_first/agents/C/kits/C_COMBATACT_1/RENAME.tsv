@@ -1,0 +1,3 @@
+old	new	address	note
+??1CBase_0062e900@@QAE@XZ	??1CCombatActionBase@@UAE@XZ	00868350	the call / reference to 0x0062E900 (respell_batch)
+??_GCBase_0062e900_Derived_00868350@@QAEPAXI@Z	??_GCCombatAction_GenericStrikeResponseKnockdown@@UAEPAXI@Z	00868350	the self (respell_batch)
