@@ -1,0 +1,4 @@
+address	field	old	new
+007bf3d0	name	CTCShotDefinitionBase::HasPassedTarget	NThingShot::CTCShotDefinitionBase::HasPassedTarget
+007c2480	name	CTCShotDefinitionBase::UpdateEffects	NThingShot::CTCShotDefinitionBase::UpdateEffects
+007c25a0	name	CTCShotDefinitionBase::InitAttachedEffects	NThingShot::CTCShotDefinitionBase::InitAttachedEffects

@@ -1,0 +1,5 @@
+home	row	symbol	reason
+004118c0	007bdb66	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	the range-checked bitset test 0x00410DE0 is reached by a jump, Fable.exe expands it; nothing in the object refers to the copy. Cures tried: README
+004118c0	007bdcfc	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	the range-checked bitset test 0x00410DE0 is reached by a jump, Fable.exe expands it; nothing in the object refers to the copy. Cures tried: README
+004118c0	007bde31	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	the range-checked bitset test 0x00410DE0 is reached by a jump, Fable.exe expands it; nothing in the object refers to the copy. Cures tried: README
+004118c0	007be0f9	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	the range-checked bitset test 0x00410DE0 is reached by a jump, Fable.exe expands it; nothing in the object refers to the copy. Cures tried: README

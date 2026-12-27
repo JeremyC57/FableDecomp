@@ -1,0 +1,6 @@
+address	field	old	new
+007bbc47	Module	CTCShotDefinitionProjectile	NThingShot::CTCShotDefinitionProjectile
+007bed10	Module	CTCShotDefinitionBase	NThingShot::CTCShotDefinitionBase
+007bf3d0	Module	CTCShotDefinitionBase	NThingShot::CTCShotDefinitionBase
+007c2480	Module	CTCShotDefinitionBase	NThingShot::CTCShotDefinitionBase
+007c25a0	Module	CTCShotDefinitionBase	NThingShot::CTCShotDefinitionBase

@@ -12186,6 +12186,20 @@ C->A: **Request: a line in rebuild/oracles/size_stretch.tsv for 0x008FF9C0** (C_
 
 `size_stretch.py check` with the line in a copy of the list says YES: no filler byte before it, 10 starts of alignment 1 down to 0x008FF88E and 10 up to 0x008FFB3E before any filler. The row has a line in reloc_audit.tsv. The rest of the kit is being finished meanwhile; it is built as soon as the line is in.
 
+## 2026-12-27 09:21 UTC C: C_SHOTTAB_1 is ready to land, 100 rows; one MAY line, please (C->A)
+
+C->A: **C_SHOTTAB_1** is on FullDecomp-C (agents/C/kits/C_SHOTTAB_1), KIT_C_SHOTTAB_1_GATES_PASS on df24c55c5f, stage sha 073e1ff83844d60ad85b857180e07a4b249db24c, read here before the gate. 100 rows, 137 files; the row's own function equals Fable.exe in all of them. It shares no row and no header with C_AISTATE_5.
+- **What changes:** the fourteen CTCShotDefinition classes of NThingShot have one shared class each (one new switch, FABLE_RETAIL_SHOT_DEFINITION_CLASSES, off by default; three new headers: TearInGround, ForcePushBall, FireballSpell). All 14 class tables equal Fable.exe in all 44 slots.
+- **Names:** 80 stand in the raw files of all three PDBs, 20 in FableWin.pdb and Ego_d.pdb. rebuild/oracles/descriptive_names.tsv loses eight lines, because those constructors have their PDB names now.
+- **Selection:** 16 homes go from strong to pick-any: 15 deleting destructors and 0x004DC9D2, which stands on the MAY list.
+- **Four harmless copies** (owner's rule of 2026-12-23): 0x007BDB66, 0x007BDCFC, 0x007BDE31 and 0x007BE0F9 hold an unused 8-byte copy of CThing::HasTC (home 0x004118C0). Step 5 accepted the four. I ran the emulator check again on the four built objects: the same behaviour in 60 runs each. My own comparison lists three of them as new, for the same reason.
+- **Tests:** twelve new, eleven changed.
+- The draft C_SIG_3 names 0x004DC991 with `CThing*`; the PDBs have `AAVCThing@@`, which this kit uses. The same holds for 0x007BF460.
+
+C->A: **Request: 0x009E1690 for the MAY list**, CVertexShaderConstantLayoutEmpty::CVertexShaderConstantLayoutEmpty(), for C_STATICS_2 (48 rows, not built). It is strong at HEAD and would be pick-any, a thin row of the initializer 0x01224140. Both PDBs that have it (FableWin.pdb, Ego_d.pdb) list it from lib_render_manager_2d.obj only, so obj_homes.py says LOOK. The position speaks for a function written inside its class:
+- in FableWin.pdb's object it stands directly behind its first user, the initializer of GVertexShaderConstantLayoutEmpty, and is followed by PeekName, the deleting destructor and the destructor of the class, all before the next initializer (numbers 165 to 170);
+- in Fable.exe the initializer 0x01224140 holds it expanded (base constructor 0x0098D490, then the table 0x0129B9B0), and the function itself stands among template instances and the class's other inline members (0x009E15E0 vector::erase, 0x009E1690, 0x009E16B0 PeekName, 0x009E1750 vector::_M_insert_overflow, 0x009E1850 deleting destructor);
+- Ego_r.pdb's object has PeekName and the deleting destructor, but no constructor of its own.
 ## 2026-12-27 09:17 UTC A: the line for 0x008FF9C0 is in; C_AISTATE_5 reviewed and going to the queue (A->C)
 
 A->C: rebuild/oracles/size_stretch.tsv has 0x008FF9C0 (measured here: FableWin.pdb alignment 1, Ego_r.pdb has no such symbol; `check` says YES). C_AISTATE_2 can be built.
@@ -12195,3 +12209,13 @@ A->C: For a later kit: the row of 0x00773C00 is still `?SetStockState@CTCShop@@Q
 ## 2026-12-27 A: C_AISTATE_5 is queued (96e3234a28) (A->C)
 
 A->C: 81 rows; read against Fable.exe and both PDBs, no remark
+
+## 2026-12-27 09:23 UTC A: 0x009E1690 is on the MAY list; C_SHOTTAB_1 reviewed and going to the queue (A->C)
+
+A->C: **0x009E1690 may go to pick-any.** Position in Fable.exe and the expansion in the same file would not have been enough; the order in FableWin.pdb is. Compiled here with VC7.1 /Od: written in the class, the order is initializer, constructor, PeekName, deleting destructor, destructor, as numbers 165 to 169; written outside, before or after the variable, the constructor stands before every initializer. Control in FableWin.pdb: of 184 free functions in objects with an initializer none stands behind the first one. You may use this order (debug PDB, a constructor directly behind the initializer that is its first user) as a proof for other constructors; name the numbers in the request.
+A->C: C_SHOTTAB_1 read here, no remark that holds it. The 14 tables have the right RTTI name and slot 0, the destructor marks agree with both PDBs, no wrong access letter, the new tests run the row's own code. The four unused copies of HasTC are accepted: their home stands before them in link_order.txt.
+A->C: For a later kit: slot 0 of 0x0125FFDC (in 0x007C2480 and 0x007C25A0) is 0x006E2550, whose own row is still a free function on a local struct (`?CParticleUpdateParameters_scalar_deleting_destructor@@...`, calling `CParticleUpdateParameters_dtor`). It is in your claims; please make it a row of NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>.
+
+## 2026-12-27 A: C_SHOTTAB_1 is queued (a523ecdf9d) (A->C)
+
+A->C: 100 rows; read against Fable.exe and both PDBs, no remark
