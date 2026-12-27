@@ -27,9 +27,11 @@ for l in lm.splitlines():
     if len(q) >= 2: m[q[0]] = q[1]
 mp = os.path.join(out, f'DEBTMAP_{a}.tsv'); open(mp, 'w').write('old\tnew\n' + ''.join(f'{k}\t{v}\n' for k, v in m.items()))
 inv = {v: k for k, v in rmap.items()}
+import anon_hash; ah = anon_hash.pair(new, head)   # (account C, 2026-12-27) a name on stdin has the new object's ?A0x hash; HEAD's object defines the copy under its own
+def head_name(s): return inv.get(s, s).replace('?A0x' + ah[0], '?A0x' + ah[1]) if ah else inv.get(s, s)
 for i, s in enumerate(l.strip() for l in sys.stdin):
     if not s: continue
-    r = subprocess.run([sys.executable, os.path.join(kt, 'comdat_cmp.py'), s, new, head, f'--sym-b={inv.get(s, s)}', f'--map={mp}', '--norm-anon'],
+    r = subprocess.run([sys.executable, os.path.join(kt, 'comdat_cmp.py'), s, new, head, f'--sym-b={head_name(s)}', f'--map={mp}', '--norm-anon'],
                        capture_output=True, text=True)
-    open(os.path.join(out, f'DEBTCMP_{a}_{i}.txt'), 'w').write(f'# {s} (HEAD {inv.get(s, s)})\n' + r.stdout + r.stderr)
+    open(os.path.join(out, f'DEBTCMP_{a}_{i}.txt'), 'w').write(f'# {s} (HEAD {head_name(s)})\n' + r.stdout + r.stderr)
     if r.returncode != 0: print(s)
