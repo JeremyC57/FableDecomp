@@ -1,0 +1,6 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/include/engine/CTCDNavigationSeed.h	b2e87b874c2c430e83808a7d1aaaa90a8808dce9	59	stage/rebuild/include/engine/CTCDNavigationSeed.h	replace	be9989dbcdcdb8435228e938a86cba469d969cdb
+rebuild/src/compiled/00/77/CTCDNavigationSeed_Create_00778de0.cpp	34c068a4720afb5421d1abf016d5a8d30f1f789d	47	stage/rebuild/src/compiled/00/77/CTCDNavigationSeed_Create_00778de0.cpp	new row source	
+rebuild/tests/00/77/CTCDNavigationSeed_Create_00778de0_test.cpp	61d6c4dbf13a18250f83b8bd91c75a46f226e8f2	44	stage/rebuild/tests/00/77/CTCDNavigationSeed_Create_00778de0_test.cpp	new row test	
+rebuild/src/compiled/00/82/CThingBuilding_ConstructFromParams_0082cfd0.cpp	77135b064fc7c5a2d7bbaa571e62b364ae8a8a87	7	stage/rebuild/src/compiled/00/82/CThingBuilding_ConstructFromParams_0082cfd0.cpp	new row source	
+rebuild/tests/00/82/CThingBuilding_ConstructFromParams_0082cfd0_test.cpp	3a689079c9357a01688a7d92077fad920bc96553	24	stage/rebuild/tests/00/82/CThingBuilding_ConstructFromParams_0082cfd0_test.cpp	new row test	

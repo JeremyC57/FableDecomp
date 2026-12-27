@@ -6194,3 +6194,4 @@ date	account	item	kind	status	note
 2026-12-27	C	00450828,00451135,00451957,00453447,00456ce1,00456cfb,00456cff,0045de51,rebuild/include/engine/COpinionReactionMaskDef.h	naming	done	C_OPINIONMASK_1 landed 8706ca95e2: 8 rows, 1 header
 2026-12-27	C	00f28100	naming	claimed	C_FILLINSERT_1: vector<CArenaWaveDef>::resize(n, x), the caller of its row 00f281e0; the kit also takes the six rows of C_SCENEGRID_1 (27 rows)
 2026-12-27	C	00437500,00438020,004381b0,00438570,00438770,004387f0,00438990,00438a20,00438aa0,0043a080,0043a380,004d483f,004d486f,0070e8b0,007876d0,00900241,009e99c0,00b94540,00de8370,00e54e90,00e72630,00e7c010,00e97070,00e9e420,00ece7f0,00f2d6e0	naming	claimed	C_TESTS_3: tests only, traps for functions of the C library that work
+2026-12-27	C	00442770	naming	claimed	C_FILLINSERT_1: vector<float>::resize(n, x); the row says unsigned int by the catalog label only
