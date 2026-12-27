@@ -1,3 +1,17 @@
+diff --git a/rebuild/include/engine/CAIStateGroupBase.h b/rebuild/include/engine/CAIStateGroupBase.h
+index 89a1f22..58ab1c9 100644
+--- a/rebuild/include/engine/CAIStateGroupBase.h
++++ b/rebuild/include/engine/CAIStateGroupBase.h
+@@ -52,7 +52,9 @@ public:
+ #ifdef FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
+     long GetPriority() const { return Priority; }
+ #endif
++#ifndef FABLE_RETAIL_CAISTATEGROUPBASE_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26, row 0x008FD255): Ego_r.pdb and FableWin.pdb mark the constructor compiler-generated; the switch leaves the declaration out
+     CAIStateGroupBase();                                                 // 0x008FD255 ??0CAIStateGroupBase@@QAE@XZ
++#endif
+ #ifdef FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+     virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority,
+                             const CCharString& name);                    // slot 1  0x008FCEC0
 diff --git a/rebuild/include/engine/CAIStateGroup_BanditSitRoundCampfire.h b/rebuild/include/engine/CAIStateGroup_BanditSitRoundCampfire.h
 index bd9164f..98a858e 100644
 --- a/rebuild/include/engine/CAIStateGroup_BanditSitRoundCampfire.h
@@ -123,7 +137,7 @@ index 926c5de..d6cf84a 100644
  FABLE_STATIC_ASSERT_AT(25, sizeof(CAIStateGroup_MinionGuardReactToBribe) == 0x24);
  #else
 diff --git a/rebuild/include/engine/CAIStateGroup_MinionGuardReactToCriminal.h b/rebuild/include/engine/CAIStateGroup_MinionGuardReactToCriminal.h
-index ade5638..211ea45 100644
+index ade5638..b7a145d 100644
 --- a/rebuild/include/engine/CAIStateGroup_MinionGuardReactToCriminal.h
 +++ b/rebuild/include/engine/CAIStateGroup_MinionGuardReactToCriminal.h
 @@ -15,6 +15,10 @@
@@ -137,9 +151,16 @@ index ade5638..211ea45 100644
  #pragma pack(push, 1)
  #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
  class CCharString; class CAIStateGroupBase;
-@@ -42,8 +46,12 @@ public:
-         FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionGuardReactToCriminal,PositionPlayerWasWhenWarned)==0x1c);
-         FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionGuardReactToCriminal,DeedLastWarnedAbout)==0x30);
+@@ -38,12 +42,16 @@ private:
+     long WarningsGiven, FrameWarningStarted, DeedLastWarnedAbout;
+ public:
+     static void CheckGuardLayout(){
+-        FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionGuardReactToCriminal,PHero)==0x14);
+-        FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionGuardReactToCriminal,PositionPlayerWasWhenWarned)==0x1c);
+-        FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionGuardReactToCriminal,DeedLastWarnedAbout)==0x30);
++        FABLE_STATIC_ASSERT_AT(41, offsetof(CAIStateGroup_MinionGuardReactToCriminal,PHero)==0x14);
++        FABLE_STATIC_ASSERT_AT(42, offsetof(CAIStateGroup_MinionGuardReactToCriminal,PositionPlayerWasWhenWarned)==0x1c);
++        FABLE_STATIC_ASSERT_AT(43, offsetof(CAIStateGroup_MinionGuardReactToCriminal,DeedLastWarnedAbout)==0x30);
      }
 +#else
 +#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOCRIMINAL_IMPLICIT_CTOR
@@ -501,7 +522,7 @@ index 71f041d..c3939ce 100644
  FABLE_STATIC_ASSERT_AT(23, sizeof(CAIStateGroup_VillageTaskHorn)==32);
  #endif
 diff --git a/rebuild/include/engine/CAIStateGroup_VillageTaskPatrol.h b/rebuild/include/engine/CAIStateGroup_VillageTaskPatrol.h
-index 82a1569..977f589 100644
+index 82a1569..c426fad 100644
 --- a/rebuild/include/engine/CAIStateGroup_VillageTaskPatrol.h
 +++ b/rebuild/include/engine/CAIStateGroup_VillageTaskPatrol.h
 @@ -21,8 +21,10 @@ private:
@@ -513,7 +534,8 @@ index 82a1569..977f589 100644
   virtual ~CAIStateGroup_VillageTaskPatrol();
 +#endif
  };
- FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_VillageTaskPatrol)==32);
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_VillageTaskPatrol)==32);
++FABLE_STATIC_ASSERT_AT(27, sizeof(CAIStateGroup_VillageTaskPatrol)==32);
  #endif
 diff --git a/rebuild/include/engine/CAIStateGroup_VillageTaskSecuritySweep.h b/rebuild/include/engine/CAIStateGroup_VillageTaskSecuritySweep.h
 index fed2f90..9868716 100644
@@ -538,7 +560,7 @@ index fed2f90..9868716 100644
  #endif
  };
 diff --git a/rebuild/include/engine/CAIStateGroup_VillageTaskTorch.h b/rebuild/include/engine/CAIStateGroup_VillageTaskTorch.h
-index 6d81225..e586059 100644
+index 6d81225..a211059 100644
 --- a/rebuild/include/engine/CAIStateGroup_VillageTaskTorch.h
 +++ b/rebuild/include/engine/CAIStateGroup_VillageTaskTorch.h
 @@ -15,10 +15,12 @@ private:
@@ -552,7 +574,8 @@ index 6d81225..e586059 100644
   CAIStateGroup_VillageTaskTorch & operator=(const CAIStateGroup_VillageTaskTorch & p0);
 +#endif
  };
- FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_VillageTaskTorch)==32);
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_VillageTaskTorch)==32);
++FABLE_STATIC_ASSERT_AT(23, sizeof(CAIStateGroup_VillageTaskTorch)==32);
  #endif
 diff --git a/rebuild/include/engine/CAIStateGroup_WanderAroundShops.h b/rebuild/include/engine/CAIStateGroup_WanderAroundShops.h
 index 4492859..6f3f9d0 100644

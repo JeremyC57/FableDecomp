@@ -1,0 +1,1 @@
+void __stdcall CJoystickDX_AddRumble(int arg0, int rumble, int arg2) {}

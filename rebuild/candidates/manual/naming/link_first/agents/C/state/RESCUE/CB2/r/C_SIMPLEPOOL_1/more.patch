@@ -1,0 +1,50 @@
+diff --git a/rebuild/include/engine/CSimpleMemoryPool.h b/rebuild/include/engine/CSimpleMemoryPool.h
+index 37dc989..8d22489 100644
+--- a/rebuild/include/engine/CSimpleMemoryPool.h
++++ b/rebuild/include/engine/CSimpleMemoryPool.h
+@@ -35,6 +35,9 @@ public:
+         unsigned long Size;                                              // +0x00
+         CArea*        NextFreeArea;                                      // +0x04
+         EAreaStatus   Status;                                            // +0x08
++#ifdef FABLE_RETAIL_CSIMPLEMEMORYPOOL_COMPLETE
++        unsigned char* GetDataPointer() { return reinterpret_cast<unsigned char*>(this) + GetHeaderSize(); }   // FableWin.pdb, inline in retail
++#endif
+     };
+ #ifdef FABLE_RETAIL_CSIMPLEMEMORYPOOL_ALLOCATED_SIZE
+     // Ego_r TPI 40C99 and FableWin TPI 4695C give the same public fields.
+@@ -42,12 +45,16 @@ public:
+     class CMemoryBlock : public CIVCountedPointeeBase {
+     public:
+         virtual ~CMemoryBlock();
++#ifdef FABLE_RETAIL_CSIMPLEMEMORYPOOL_COMPLETE
++        CMemoryBlock(unsigned long size);                                // 0x00A5C670
++        CMemoryBlock(unsigned char* data, unsigned long size);           // 0x00A5C6B0
++#endif
+         unsigned char* BlockData;
+         bool OwnsData;
+         unsigned long BlockSize;
+         CMemoryBlock* NextBlock;
+     };
+-    FABLE_STATIC_ASSERT(sizeof(CMemoryBlock) == 0x18);
++    FABLE_STATIC_ASSERT_AT(50, sizeof(CMemoryBlock) == 0x18);
+     // Ego_r 00BCF9A0, FableWin 032F46B0, and retail 00A5C5E0.
+     unsigned long CalculateMemoryAllocatedByPool() const;
+ #else
+@@ -79,6 +86,17 @@ public:
+     // retail: New<C3DAnimationSequence> 0x00A533F0, New<C3DAnimationSequenceData> 0x00A53440, both landed). Declaration only.
+     template<class T> T* New(unsigned long count);
+ #endif
++#ifdef FABLE_RETAIL_CSIMPLEMEMORYPOOL_COMPLETE
++    // Opt-in (unit 0x00A5C570): the other member functions, from Ego_r.pdb and FableWin.pdb. Free stands at 0x00A5C700 in retail; Align, GetHeaderSize, CreateArea and
++    // InsertFreeArea have no code of their own there (FableWin.pdb @@CIKK@Z / @@CIKXZ, both PDBs @@AAEPAVCArea@1@PAXK@Z / @@AAEXPAVCArea@1@@Z).
++    void Free(void* data);                                               // 0x00A5C700
++private:
++    static unsigned long FABLE_FASTCALL Align(unsigned long size) { return (size + 0xf) / 16 * 16; }
++    static unsigned long FABLE_FASTCALL GetHeaderSize() { return 0x10; }
++    void CreateNewMemoryBlock(unsigned long size);                       // 0x00A5C890
++    CArea* CreateArea(void* data, unsigned long size);
++    void InsertFreeArea(CArea* area);
++#endif
+ private:
+     void ClearMemoryBlocks();                                            // 0x00A5C600 ?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ
+ public:

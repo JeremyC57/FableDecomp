@@ -1,0 +1,29 @@
+# emu_stategroup.py on the HEAD objects of the four rows
+== 009126c0.obj
+008fd29b  30/28  same  60 runs  blocks home 3/3 copy 3/3    ??_GCAIStateGroupBase@@UAEPAXI@Z
+   mistakes found 4 of 4
+   flags used: 0 1 2 3 ; counts of users of the name: 1 2 3 4
+   flag bit 0 not set: ; same calls: True ; sequences (function, object - this): [('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), ()), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073776587),)), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073764508),))]
+   flag bit 1 set ; same calls: True ; sequences (function, object - this): [('fault 99e9b9 e6', False, (('~CCharString', 12),), ()), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073764709), ('??3@YAXPAX@Z', 0))), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073756955), ('??3@YAXPAX@Z', 0)))]
+   runs compared call by call 150 different 0
+== 00913490.obj
+008fd29b  30/28  same  60 runs  blocks home 3/3 copy 3/3    ??_GCAIStateGroupBase@@UAEPAXI@Z
+   mistakes found 4 of 4
+   flags used: 0 1 2 3 ; counts of users of the name: 1 2 3 4
+   flag bit 0 not set: ; same calls: True ; sequences (function, object - this): [('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), ()), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073776587),)), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073764508),))]
+   flag bit 1 set ; same calls: True ; sequences (function, object - this): [('fault 99e9b9 e6', False, (('~CCharString', 12),), ()), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073764709), ('??3@YAXPAX@Z', 0))), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073756955), ('??3@YAXPAX@Z', 0)))]
+   runs compared call by call 150 different 0
+== 00918190.obj
+008fd29b  40/28  same  60 runs  blocks home 3/3 copy 3/3    ??_GCAIStateGroupBase@@UAEPAXI@Z
+   mistakes found 6 of 6
+   flags used: 0 1 2 3 ; counts of users of the name: 1 2 3 4
+   flag bit 0 not set: ; same calls: True ; sequences (function, object - this): [('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), ()), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073776587),)), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073764508),))]
+   flag bit 1 set ; same calls: True ; sequences (function, object - this): [('fault 99e9b9 e6', False, (('~CCharString', 12),), ()), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073764709), ('??3@YAXPAX@Z', 0))), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073756955), ('??3@YAXPAX@Z', 0)))]
+   runs compared call by call 150 different 0
+== 00919a40.obj
+008fd29b  30/28  same  60 runs  blocks home 3/3 copy 3/3    ??_GCAIStateGroupBase@@UAEPAXI@Z
+   mistakes found 4 of 4
+   flags used: 0 1 2 3 ; counts of users of the name: 1 2 3 4
+   flag bit 0 not set: ; same calls: True ; sequences (function, object - this): [('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), ()), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073776587),)), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073764508),))]
+   flag bit 1 set ; same calls: True ; sequences (function, object - this): [('fault 99e9b9 e6', False, (('~CCharString', 12),), ()), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073764709), ('??3@YAXPAX@Z', 0))), ('ok', True, (('~CCharString', 12), ('~CBaseClass', 0)), (('??3@YAXPAX@Z', -1073756955), ('??3@YAXPAX@Z', 0)))]
+   runs compared call by call 150 different 0

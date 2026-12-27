@@ -1,0 +1,11 @@
+## NThingShot::CTCShotDefinitionFireballSpell bases [('NThingShot::CTCShotDefinitionProjectile', 0)]
+   publ static   CTCBase *Alloc(CThing &)
+   publ static   CCharString StatGetClassTypeName()
+   publ virtual   CCharString GetClassTypeName() const
+   publ -  art CTCShotDefinitionFireballSpell(const NThingShot::CTCShotDefinitionFireballSpell &)
+   publ -   CTCShotDefinitionFireballSpell(CThing &)
+   publ virtual   ~CTCShotDefinitionFireballSpell()
+   publ virtual   bool GetStatToModifyOnHit(EHeroExperienceStatCategory &)
+   prot virtual   void OnCollision(ECollideType, const C3DVector &, const C3DVector &, CThing *)
+   publ -  art NThingShot::CTCShotDefinitionFireballSpell &operator=(const NThingShot::CTCShotDefinitionFireballSpell &)
+   publ intro 0 art __vecDelDtor(unsigned int)

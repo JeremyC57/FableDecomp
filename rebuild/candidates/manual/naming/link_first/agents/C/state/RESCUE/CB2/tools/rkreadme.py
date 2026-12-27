@@ -38,7 +38,7 @@ for o,a,b,t in pairs:
     call[(t,b)][0].add(a); call[(t,b)][1].add(o)
 U=und({n for n in ren.values()}|{b for _,b in call}|{slf.get(a,'') for a in ren if slf.get(a,'')[:1]=='?'})
 def sh(n,k=170):
-    u=U.get(n,n); u=re.sub(r'\b(class|struct|enum|union) ','',u).replace('|','\\|'); u=re.sub(r', std::allocator<[^<>]*(<[^<>]*(<[^<>]*>)?[^<>]*>)?[^<>]*>','',u)
+    u=U.get(n) or n; u=re.sub(r'\b(class|struct|enum|union) ','',u).replace('|','\\|'); u=re.sub(r', std::allocator<[^<>]*(<[^<>]*(<[^<>]*>)?[^<>]*>)?[^<>]*>','',u)
     return u if len(u)<=k else u[:k-3]+'...'
 ax=lambda a:'0x'+a.upper()
 def src(n):

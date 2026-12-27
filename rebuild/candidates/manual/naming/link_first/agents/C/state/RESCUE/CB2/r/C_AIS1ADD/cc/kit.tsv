@@ -1,0 +1,10 @@
+008fda5d	??0CAIStateGroup_MoveGoodsBase@@QAE@XZ
+008fdb27	??0CAIStateGroup_Clean@@QAE@XZ
+00902f71	??1CAIStateGroup_CreatureUseCoverBase@@MAE@XZ
+00902fb9	??0CAIStateGroup_CreatureUseCoverBase@@QAE@XZ
+00902f9d	??_GCAIStateGroup_CreatureUseCoverBase@@MAEPAXI@Z
+008ffd1e	??_GCAIStateGroup_MoveGoodsBase@@UAEPAXI@Z
+008ffed8	??_GCAIStateGroup_Clean@@UAEPAXI@Z
+009033a4	?Alloc@CAIStateGroup_CreatureAdvanceInCover@@SIPAVCAIStateGroupBase@@XZ
+009033e4	?Alloc@CAIStateGroup_CreatureTakeCover@@SIPAVCAIStateGroupBase@@XZ
+009034b5	?Alloc@CAIStateGroup_CreatureFindCover@@SIPAVCAIStateGroupBase@@XZ

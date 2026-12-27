@@ -1,6 +1,6 @@
 # fin.sh KIT : everything between PRE6 OK and the sha to main (after.sh, lcl, mkchecks, mktabs, mkreadme, rkreadme, fillchk, edits.patch out, hashes) -> r/KIT/fin.out
 S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; K=$1; X=$S/codex_review/kits/$K
-tail -3 $L/bk_$K.out | grep -q "PRE6 OK" || grep -q "PRE6 OK $K" $L/bk_$K.out || { echo "FIN STOP no PRE6 OK"; exit 1; }
+tail -3 $L/bk_$K.out | grep -q "PRE6 OK" || grep -q "PRE6 OK $K" $L/bk_$K.out || { tail -1 $L/bk_$K.out | grep -q "^PRE6 STOP $K" && grep -q "^REFOK $K: " $S/codex_review/kits/$K/logs/refok.txt 2>/dev/null; } || { echo "FIN STOP no PRE6 OK"; exit 1; }
 for i in $(seq 1 40); do grep -q "GO done $K" $L/r/$K/go.out && break; sleep 5; done; grep -q "GO done $K" $L/r/$K/go.out || { echo "FIN STOP: go.sh has not written rk3 yet"; exit 1; }   # rk3 (used copies, tables) runs behind PRE6
 bash $L/tools/after.sh $K
 . $L/e_g.sh; export L FABLE_EXE

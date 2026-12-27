@@ -1,16 +1,22 @@
 diff --git a/rebuild/src/compiled/00/94/CAIStateGroupWorkHammerAnvil_OnActivate_00944d10.cpp b/rebuild/src/compiled/00/94/CAIStateGroupWorkHammerAnvil_OnActivate_00944d10.cpp
-index 5e16a2a..084e53d 100644
+index 5e16a2a..b1ecb9b 100644
 --- a/rebuild/src/compiled/00/94/CAIStateGroupWorkHammerAnvil_OnActivate_00944d10.cpp
 +++ b/rebuild/src/compiled/00/94/CAIStateGroupWorkHammerAnvil_OnActivate_00944d10.cpp
-@@ -1,6 +1,5 @@
+@@ -1,40 +1,52 @@
  // CAIStateGroup_WorkHammerAnvil::OnActivate() -- claim a free action point on the anvil, else terminate
 -// Leaf: ?OnActivate@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXXZ
 -// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 +// Leaf: ?OnActivate@CAIStateGroup_WorkHammerAnvil@@MAEXXZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00944D10, length 154 bytes (+ int3 padding).
  // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x3), CVectorMap::LowerBound @ 0x0040F020 (inlined
- // GetInterface, type 0x2D = bit 13 of the presence word at +0x24), CTCUserActionPointBase::IsActionPointFree
-@@ -12,29 +11,42 @@
+-// GetInterface, type 0x2D = bit 13 of the presence word at +0x24), CTCUserActionPointBase::IsActionPointFree
++// GetTC, type 0x2D = bit 13 of the presence word at +0x24), CTCUserActionPointBase::IsActionPointFree
+ // @ 0x007FEBF0, CTCUserActionPointBase::GetFreeActionPoint(creature, pos*, rhset*, index*) @ 0x007FEDE0,
+ // CAIStateGroupBase::Terminate @ 0x008FCF40 (manifest label "CXMVPlaybackInfo" is propagated and rejected).
+ //
+ // Shape: one `&&` chain -- IS_THING_ALIVE(PAnvil) (two GetPItem calls), then the third GetPItem feeds the
+-// bool-returning GetInterface (its bit test is the third `je fail`), then the action-point component (kept in
++// bool-returning GetTC (its bit test is the third `je fail`), then the action-point component (kept in
  // esi) is asked whether a point is free and to reserve it into ActionPointPos (+0x1d), ActionPointRHSet
  // (+0x29) and ActionPointIndex (+0x44) for the brain's creature. Success sets TookActionPoint (+0x14) and
  // returns; any failure clears it and terminates the state group. The creature is a named local taken before

@@ -1,0 +1,10 @@
+## NThingShot::CTCShotDefinitionSpreadShotProjectile bases [('NThingShot::CTCShotDefinitionProjectile', 0)]
+   publ static   CTCBase *Alloc(CThing &)
+   publ static   CCharString StatGetClassTypeName()
+   publ virtual   CCharString GetClassTypeName() const
+   publ -  art CTCShotDefinitionSpreadShotProjectile(const NThingShot::CTCShotDefinitionSpreadShotProjectile &)
+   publ -   CTCShotDefinitionSpreadShotProjectile(CThing &)
+   prot virtual   void InitMovement()
+   publ virtual  art ~CTCShotDefinitionSpreadShotProjectile()
+   publ -  art NThingShot::CTCShotDefinitionSpreadShotProjectile &operator=(const NThingShot::CTCShotDefinitionSpreadShotProjectile &)
+   publ intro 0 art __vecDelDtor(unsigned int)

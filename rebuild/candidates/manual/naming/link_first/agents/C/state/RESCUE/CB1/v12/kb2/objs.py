@@ -1,13 +1,9 @@
 # compiles each row of diff.rows from base and new at one path (cur -> base | new) and compares the objects (objcmp.py); result objs.tsv
 import os,re,sys,glob,subprocess
 S=os.environ['S'];L=os.environ['L'];X=L+'/v12/kb2'; T=S+'/wt_cb4'; os.environ.update(FABLE_ROOT=T,FABLE_REPO=T)
-cat=open(T+'/rebuild/build_candidates.ps1',encoding='latin-1').read(); FL={}
+cat=open(X+'/base/rebuild/build_candidates.ps1',encoding='latin-1').read(); FL={}
 for m in re.finditer(r"@\{([^{}]*?Address = '([0-9a-f]{8})'.*?)\n\s*\}",cat,re.S):
     q=re.search(r"CompilerFlags = '([^']*)'",m[1]); FL[m[2]]=q[1].split() if q else []
-for k in('C_EVENT_LISTS_1','C_ATMOS_1','C_BANK_CLASS_1'):
-    for l in open(L+'/k/%s.spec.tsv'%k):
-        q=l.rstrip('\n').split('\t')
-        if len(q)>3 and q[1]=='=flags': FL[q[0]]=q[3].split()
 rows=[a for a in open(X+'/diff.rows').read().split()]; only=sys.argv[1:]; out={}
 f=X+'/objs.tsv'
 if only: rows=only

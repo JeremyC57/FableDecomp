@@ -11,9 +11,10 @@ for a in open(R+'in.txt').read().split():
 open(R+'HAND0.tsv','w').write(''.join(h)); open(R+'new_names.tsv','w').write(''.join(n)); print(''.join(h))
 W='default constructor, compiler-generated in Ego_r.pdb and FableWin.pdb (class records); '
 R1=W+'the class has an Alloc factory, so it is implicit by rule R1 (home_change.py MAY list)'
-B=W+'the class has no Alloc factory, so the body is written in the class (home_change.py MAY list)'
+B=W[:-2]+', so the class declares none (home_change.py MAY list)'
 x=['address\tfrom\tto\trule\n']
-for a in '008fe65c 00901a18 00902873 009030b9 0090143e 00902b74 008ffad0 00901310'.split(): x.append('%s\tNODUPLICATES\tANY\t%s\n'%(a,R1))
-for a in '008fe616 009009ea'.split(): x.append('%s\tNODUPLICATES\tANY\t%s\n'%(a,B))
+for a in '008fe65c 00901a18 00902873 009030b9 0090143e 00902b74 008ffad0 00901310 008ff98e 008ff9c0 00900b81 009019ea 0090233c 00902c55'.split(): x.append('%s\tNODUPLICATES\tANY\t%s\n'%(a,R1))
+for a in '008fe616 009009ea 008ff247 008ff94e 00900bef 009019aa'.split(): x.append('%s\tNODUPLICATES\tANY\t%s\n'%(a,B))
 x.append('008fe477\tNODUPLICATES\tANY\tdestructor, compiler-generated in Ego_r.pdb and FableWin.pdb (class records), implicit in the class (home_change.py MAY list)\n')
+for a in '00901596 00901635 00927be0'.split(): x.append('%s\tNODUPLICATES\tANY\tdestructor, compiler-generated in Ego_r.pdb and FableWin.pdb (class records), implicit in the class (home_change.py MAY list)\n'%a)
 os.makedirs(L+'extra/C_AISTATE_2',exist_ok=True); open(L+'extra/C_AISTATE_2/HOME_CHANGE.tsv','w').write(x[0]+''.join(sorted(x[1:])))
