@@ -1,18 +1,5 @@
-// dynamic initializer for CStatic_01228b70 g_CStatic_01228b70_01228b70 @ 0x01228B70 -- has nothing to run for the constructor, then registers its destructor with atexit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A360, oracle length 12 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x1228b70 ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01228b70
-// living at 0x01228B70: it has nothing to run for the constructor and registers the
-// destructor thunk @ 0x01228B70 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-// real identifier is not recoverable. One of 6 bodies of this shape.
-struct CStatic_01228b70 {
-    // trivial default constructor: nothing observable runs before the atexit registration
-    ~CStatic_01228b70();                // 0x00000000, reached through the atexit thunk
-};
-
-CStatic_01228b70 g_CStatic_01228b70_01228b70;
+// `dynamic initializer for 'CPlayerGui::PGuiDef'' -- the static pointer has nothing to construct at run time; registers its exit destructor with atexit
+// Leaf: _$E1
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A360, 12 bytes: `push 0x01228B70 ; call _atexit ; pop ecx ; ret`.
+// Name: Ego_r.pdb player_gui.obj and FableWin.pdb have `dynamic initializer for 'CPlayerGui::PGuiDef''; the exit destructor 0x01228B70 releases the pointer at 0x013B878C, which every method of CPlayerGui loads.
+#include "../src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp"

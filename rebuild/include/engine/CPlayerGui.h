@@ -100,6 +100,13 @@ public:
     NPlayerGui::CDrawQuestInfo& GetQuestInfo() { return *PDrawQuestInfo; }
 private:
 #endif
+#if defined(FABLE_RETAIL_CPLAYERGUI_SETDISPLAYBOTTOMHALFGUI) && defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
+public:
+    // Opt-in (kit C_PGUIDEF_1, row 0x00636E90 CPlayer::InitModeViewHero): FableWin.pdb and Ego_d.pdb ?SetDisplayBottomHalfGUI@CPlayerGui@@QAEX_N@Z (public),
+    // inline in retail (the row stores to +0x330 in place). Body only: no layout change.
+    void SetDisplayBottomHalfGUI(bool display) { DisplayBottomHalfGUI = display; }
+private:
+#endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_ISOPEN_PASS26
 public:
     bool IsOpen() const;
@@ -240,8 +247,9 @@ private: unsigned char _pad_0x04[0x14];                              // +0x04 Wo
     friend class NPlayerGui::CDrawRenown;
     friend class NPlayerGui::CDrawMorality;
 #endif
+private:
+    static CDefPointer<const CPlayerGuiDef> PGuiDef;                     // 0x013B878C (?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A in Ego_r.pdb / FableWin.pdb)
 public:
-    static CDefPointer<const CPlayerGuiDef> PGuiDef;                     // 0x013B878C
     ~CPlayerGui();                                                       // 0x0043A570 (virtual through the singleton base)
 private:
 #else
@@ -390,7 +398,9 @@ public: void AddHitByMelee(CThing&,CThing&,const C3DVector&);
     // (public static __fastcall), out of line in retail at 0x00438570 (no this set up at its callers). Declaration only.
     static const class CPlayerGuiDef& __fastcall PeekGuiDef();
 #if defined(FABLE_RETAIL_PLAYER_GUI_DEF_CACHE) && !defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
+private:
     static CDefPointer<const CPlayerGuiDef> PGuiDef;
+public:
 #endif          // 0x00438570
 #endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_UPDATEMONEY

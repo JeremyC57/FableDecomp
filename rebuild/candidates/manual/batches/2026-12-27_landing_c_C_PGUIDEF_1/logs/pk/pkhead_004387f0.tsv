@@ -1,0 +1,4 @@
+# leaf ?RenderUpdateGuiTimers@CPlayerGui@@QAEXM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	?GetPlayerGuiDef@@YAPBVCPlayerGuiDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QBEPAVCDrawQuestInfo@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCStatBase@NPlayerGui@@@@QBEPAVCStatBase@NPlayerGui@@XZ

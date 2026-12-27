@@ -1,0 +1,3 @@
+# leaf ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetMiniMap@CDrawMiniMap@NPlayerGui@@QAEAAVCMiniMapDisplay@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QBEPAVCDrawMiniMap@NPlayerGui@@XZ

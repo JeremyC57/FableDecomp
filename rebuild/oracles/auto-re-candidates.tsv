@@ -10644,7 +10644,7 @@ address	name	length	bytes
 004378b0	CPlayerGui::SetMiniMapRegion	11	8b8960010000e923672100
 004378c0	CPlayerGui::UpdateMiniMapMarkers	11	8b8960010000e9cfc52000
 004378d0	CPlayerGui::ToggleMiniMapCentering	11	8b8960010000e93e672100
-004378e0	_global::Forward_Init_via0x160_004378e0	11	8b8960010000e9b7c52000
+004378e0	CPlayerGui::ForceMiniMapToBeNotCentered	11	8b8960010000e9b7c52000
 004378f0	CPlayerGui::AddPerceivingThing	11	8b89b8010000e9e0292100
 00437900	CPlayerGui::RemovePerceivingThing	11	8b89b8010000e991ea2000
 00437910	CPlayerGui::GetPerceivedThings	11	8b89b8010000e98a5a2100
@@ -10658,7 +10658,7 @@ address	name	length	bytes
 004379e0	CPlayerGui::ShowScreenshotMessage	11	8b8948020000e995f82100
 00437a00	CPlayerGui::IsShowingScreenshotMessage	11	8b8948020000e935f82100
 00437d00	CPlayerGui::DrawBettingHUD	11	8b8910020000e9471c2100
-00437ff0	_global::Forward_Clear_via0x1f0_00437ff0	11	8b89f0010000e90ee72000
+00437ff0	CPlayerGui::ClearTargetingHighlight	11	8b89f0010000e90ee72000
 00438000	CPlayerGui::Draw2DText	11	8b8938020000e9c6c12100
 00438010	CPlayerGui::Draw2DText	11	8b8938020000e9bf362100
 0045a154	CInventoryDef::Copy	5	e900000000

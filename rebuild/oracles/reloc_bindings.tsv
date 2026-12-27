@@ -77,7 +77,6 @@ _EraseTreeNode	0042a34e	0042adb6
 ?DeleteData@?$CCountedPointer@VCDisplayViewManager@@@@SIXPAX@Z	00436ba0	00436cc0
 ?AddDamageChange@CDrawDamage@NPlayerGui@@QAEXM_N@Z	006472b2	00437940
 ?GetLength@CWideString@@QBEJXZ	0099b220	00438020
-?g_PlayerGuiDef@@3UCPlayerGuiDefPointer@@A	013b878c	00438770
 ?C3DAnimationBlendState_vtable@@3QAXA	0122f598	0043f450
 ?Release@T@@QAEXPAX0@Z	0043f510	0043fdc0
 ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z	00443520	004440c0
@@ -1852,7 +1851,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?SetObjectiveAsCompleted@CQuestManager@@QAEXK@Z	004af960	00891800
 ?SetObjectiveAsFailed@CQuestManager@@QAEXK@Z	004af990	00891810
 ?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	004fb490	00747110
-?g_pGameUI_013b8790@@3PAUCGameUI_Retail@@A	013b8790	00891ad0
 ?AddBar@CDrawQuestInfo@NPlayerGui@@QAEJMMABVCRGBColour@@0ABVCCharString@@1M@Z	0064f7fc	00891ac0
 ?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCounter@@ABVCCharString@@M@Z	0064f9a7	00891b30
 ?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z	0064fa0f	00891b40
@@ -1865,7 +1863,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?UpdateCounterList@CDrawQuestInfo@NPlayerGui@@QAEXJJJ@Z	00644e80	00891be0
 ?method@Inner@@QAEXHHH@Z	00644efd	00891c80
 ??8CDefString@@QBE_NABVCCharString@@@Z	004b7980	00891db0
-?SetMarkerGraphic@CMiniMapDisplay_Retail@@QAEXPAUCThing_Retail@@J@Z	0082a340	00891fa0
 ?RemoveAllMarkers@CMiniMapDisplay@@QAEXXZ	0082a300	00892030
 ?g_ActiveGossipCategoriesSize@@3HA	013bae30	00893040
 ?g_IsGossipForPlayerSize@@3HA	013bae3c	00893050
@@ -3705,7 +3702,6 @@ __aullshr	00bfecf0	00779340
 ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	007b0880
 ?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	006a1440	007b0880
 ?IsActionListEmpty@CTCScriptedControl@@QBE_NXZ	007122c0	007e76b0
-?g_pPlayerGui@@3PAVCPlayerGui@@A	013b8790	00636e90
 ?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ	0057aad9	0057d8be
 ?AddRenownChange@CPlayerGui@@QAEXJ@Z	00437920	0057d8be
 ?UpgradeRenownLevel@CTCHeroStats@@QAEXXZ	0057cae9	0057d8be
@@ -8470,7 +8466,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?SetEnvironmentInteraction@NParticleEngine@@YIXV?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@@Z	00aeab20	004174f1
 ??0CMainGameComponentInit@@QAE@ABV0@@Z	00415e17	00418dca
 ?RemoveEngine@CEngineManager@@QAEXAAVCIEngine@@@Z	006404b0	004354a0
-?GetDef@CDefinitionManager@@QAE_NABVCCharString@@PAUCPlayerGuiDefPointer@@@Z	0043ff30	00438770
 ??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z	00438020	00438aa0
 ?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	00438aa0
 ?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	009bece0	00438aa0
@@ -9437,7 +9432,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	008903d0
 ?IsBoastTaken@CQuestManager@@QAE_NJVCCharString@@@Z	004af810	00891550
 ?RemoveBoast@CQuestManager@@QAEXJVCCharString@@@Z	004afe20	00891580
-?AddBarHealth@CDrawQuestInfo_Retail@@QAEJPAUCThing_Retail@@ABVCRGBColour@@ABVCCharString@@M@Z	0064f885	00891ad0
 ?DeactivateQuest@CQuestManager@@QAEXABVCCharString@@K@Z	004b43d0	00892f00
 ?SetQuestAsPersistent@CQuestManager@@QAEXABVCCharString@@_N@Z	004b2490	00893020
 ?FindMostRecentMessage@CMessageEventManager_Retail@@QAEPAUCMessageEvent_Retail@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@VCMessageEventFilter_OccuredBetween@@@@@Z	008abf20	00893960
@@ -13524,7 +13518,6 @@ _strncat	00f3fcfa	00c5dc60
 ??1CEntityScriptBase@@UAE@XZ	00f35b40	00dc3ea0
 ??1CScriptBase@@UAE@XZ	00cbd510	00dcc000
 ??0CChickenSign@CV_ChickenKickingScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e64d90	00e64d10
-?PGuiDef@CPlayerGui@@2V?$CDefPointer@VCPlayerGuiDef@@@@A	013b878c	01228b70
 ?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z	00af8f80	00af90c0
 ?GetParticleEmitterManager@NParticleEngine@@YIAAVCParticleEmitterManager@1@XZ	00aeaaf0	00afb7c0
 ?GetMeshBank@NParticleEngine@@YIABVCMeshDataBank@@XZ	00aeaab0	00b00db0
@@ -16546,7 +16539,6 @@ $notRedefined$4401	0068a01d	00689df0
 ?Reset@?$CCountedPointer@VC3DMeshFileRootChunk@@@@QAEXPAVC3DMeshFileRootChunk@@@Z	00a9ced0	00a9bbe0
 ??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@	01231720	0043a570
 ??_7CPlayerGui@@6B@	0123177c	0043a570
-?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	0043a570
 ?clear@?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAEXXZ	0043fe40	0043a570
 ?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAEXXZ	0043fdf0	0043a570
 ?DeclareGossipCategories@CGameflowScript@NScript@@QAEXXZ	00ce6d00	00ce6cf0
@@ -24273,7 +24265,6 @@ _wcscpy	00bfed76	00999850
 ??0CCharString@@QAE@PBDJ@Z	0099ebf0	00636e90
 ??_7CMoveOnCylinder@NCameraModes@@6B@	0125a064	00636e90
 ?PushCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	006987a0	00636e90
-?ResetDrawSpiritsHealth@CPlayerGui@@QAEXXZ	004378e0	00636e90
 ?AccurateNormalise@C3DVector@@QAEAAV1@XZ	00a14440	006637d0
 ?SetEmitterOrientation@CTCDParticleEmitter@@QAEXABVCRightHandedSet@@@Z	006e0480	006637d0
 ?SetEmitterPosition@CTCDParticleEmitter@@QAEXABVC3DVector@@@Z	006e0500	006637d0
@@ -28038,14 +28029,12 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?g_UnprovenScaledFloat_013D27DC@@3MA	013d27dc	012242b0
 ?CloseAllBanks@CASoundManager@@QAEXXZ	009918f0	004175e5
 ?Get@CConsole@@SAPAV1@XZ	00414c90	004175e5
-?Release@CCountedPointer41915a@@QAEXXZ	0041915a	004175e5
 ?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z	009bf5a0	004175e5
 ?Set@CGameDefinitionManager@@SIXPAV1@@Z	0044c71f	004175e5
 ?UninitEventPackageLoading@CMainGameComponent@@IAEXXZ	004160a6	004175e5
 ?UninitEventPackageSaving@CMainGameComponent@@IAEXXZ	00416122	004175e5
 ?Uninitialise@CFrameRateSmoother@@QAEXXZ	0049ba20	004175e5
 ?UnloadAllBanks@CASoundManager@@QAEXXZ	00991750	004175e5
-?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A	013b8790	004175e5
 ?get@?$scoped_ptr@VCWorld@@@boost@@QBEPAVCWorld@@XZ	00418f47	004175e5
 ?AsyncUpdatePending@CBankFileAsync@@QAEXXZ	009d68b0	009c9070
 ?BuildText@CDataBankTextEntry@NGameText@@ABEXXZ	009c8fb0	009c9070
@@ -28393,7 +28382,6 @@ __imp__CompareStringA@24	0143fef4	00cb28f0
 ?SetImplementation@CScriptGameResourceObjectMovieBase@@QAEXPAV1@@Z	008ab970	0089b110
 ?g_MovieCameraID@@3JA	01380c34	0089b110
 ?g_MovieState@@3JA	013bad00	0089b110
-?g_MovieTransitionState@@3PAUMovieTransitionState@@A	013b8790	0089b110
 ?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ	006e7b80	00dc8c80
 ?ResetCells@CQ_PrisonEscapeRescueMotherScript@NScript@@QAEXXZ	00dd9a50	00dd9900
 ?Construct@CScriptedThingStorage@@QAEXXZ	007e72a0	00ddd030
@@ -48653,3 +48641,16 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z	00b05ad0	00b05ad0
 ??_GCPSCSingleSprite@NParticleEngine@@UAEPAXI@Z	00b0a140	00b0a140
 ??1CPSCSingleSprite@NParticleEngine@@UAE@XZ	00b0a160	00b0a140
+?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	00438570
+?RenderUpdateGuiTimers@CPlayerGui@@QAEXM@Z	004387f0	004387f0
+?ClearPrimitivesIfNecessary@CDrawMoney@NPlayerGui@@UAEXXZ	00644263	00644263
+?ClearPrimitivesIfNecessary@CDrawRenown@NPlayerGui@@UAEXXZ	0064427c	0064427c
+?ClearPrimitivesIfNecessary@CDrawMorality@NPlayerGui@@UAEXXZ	00644295	00644295
+?DrawStatBox@CCrimeStatBar@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@JJJABVCWideString@@E_N4@Z	0064619f	0064619f
+?AddQuestInfoBarHealth@CGameScriptInterface@@UBEJABVCScriptThing@@ABVCRGBColour@@ABVCCharString@@M@Z	00891ad0	00891ad0
+?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJABVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z	0064f885	00891ad0
+?DisplayMoneyBag@CGameScriptInterface@@UBEX_N@Z	00891c40	00891c40
+?DisplayMiniGameInfo@CGameScriptInterface@@UBEX_NW4EMiniGameType@@@Z	00891c60	00891c60
+?MiniMapSetMarkerGraphic@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z	00891fa0	00891fa0
+?SetMarkerGraphic@CMiniMapDisplay@@QAEXABVCThing@@J@Z	0082a340	00891fa0
+?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z	0089b110	0089b110

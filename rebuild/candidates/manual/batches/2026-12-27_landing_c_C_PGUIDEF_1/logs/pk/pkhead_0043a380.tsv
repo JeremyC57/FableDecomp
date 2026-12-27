@@ -1,0 +1,3 @@
+# leaf ?InitialActivate@CPlayerGui@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?NumAbilityButtons@CPlayerGuiDef@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	?GetPlayerGuiDef@@YAPBVCPlayerGuiDef@@XZ

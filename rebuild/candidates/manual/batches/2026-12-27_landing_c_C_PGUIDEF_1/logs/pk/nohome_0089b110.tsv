@@ -1,0 +1,7 @@
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?CancelAbilitiesForCutscene@CGameScriptInterfaceMethods@@QBEXXZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?GetBoast@@YAPAUBoastMethods@@PAUCThingNative@@@Z
+?GetSubtitleRenderer@CPlayerGui@@QAEAAVCSubtitleRenderer@@XZ
+?IsGamePausedFlagSet@CSubtitleRenderer@@QBE_NXZ
+?NewScriptFrame@CGameScriptInterfaceMethods@@QBEXXZ

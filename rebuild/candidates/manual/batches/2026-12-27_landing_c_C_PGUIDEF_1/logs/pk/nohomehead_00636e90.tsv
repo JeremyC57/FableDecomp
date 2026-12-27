@@ -1,0 +1,7 @@
+??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@W4ENullDef@@@Z
+??0C3DVector@@QAE@XZ
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0CMoveOnCylinder@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+?GetGameCamera@CWorld@@QAEPAVCAIGameCameraBase@@XZ
+?Release@?$CDefPointer@$$CBVCCameraModeDef@@@@QAEXXZ

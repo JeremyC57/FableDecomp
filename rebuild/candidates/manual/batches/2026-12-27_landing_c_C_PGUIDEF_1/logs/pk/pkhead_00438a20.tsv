@@ -1,0 +1,5 @@
+# leaf ?SetAbilityButton@CPlayerGui@@QAEXJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?NumAbilityButtons@CPlayerGuiDef@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	?GetPlayerGuiDef@@YAPBVCPlayerGuiDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CLongVector@@QAEPAJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACLongVector@@QAEAAJK@Z

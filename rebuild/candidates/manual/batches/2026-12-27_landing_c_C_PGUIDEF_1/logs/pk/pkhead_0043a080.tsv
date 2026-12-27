@@ -1,0 +1,19 @@
+# leaf ?Update@CPlayerGui@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	?GetPlayerGuiDef@@YAPBVCPlayerGuiDef@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBEPAVCDrawStatUpdates@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@QBEPAVCDrawAutoPickups@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QBEPAVCDrawPerceivers@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawDamage@NPlayerGui@@@@QBEPAVCDrawDamage@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QBEPAVCDrawQuestInfo@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QBEPAVCDrawGuildSeal@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QBEPAVCDrawQuickAccessIcons@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QBEPAVCDrawMeleeActionButtonEffects@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CScriptScreenText@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScreenMessage@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetPlayerCharacter@CPlayer@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_GCScriptScreenText@NPlayerGui@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCScreenMessage@NPlayerGui@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?erase@?$CList@VCScriptScreenText@NPlayerGui@@@@QAEPAU?$SListNode@VCScriptScreenText@NPlayerGui@@@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?erase@?$CList@VCScreenMessage@NPlayerGui@@@@QAEPAU?$SListNode@VCScreenMessage@NPlayerGui@@@@PAU2@@Z

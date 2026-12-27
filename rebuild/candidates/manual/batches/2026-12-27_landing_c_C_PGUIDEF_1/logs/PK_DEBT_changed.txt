@@ -1,0 +1,22 @@
+00645099 no-home debt copy changed: ??0C2DVector@@QAE@ABV0@@Z
+00645099 no-home debt copy changed: ??0C2DVector@@QAE@MM@Z
+00645099 no-home debt copy changed: ??A?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@I@Z
+00646580 no-home debt copy changed: ??0C2DVector@@QAE@ABV0@@Z
+00646580 no-home debt copy changed: ??0C2DVector@@QAE@MM@Z
+00646580 no-home debt copy changed: ??0C3DVector@@QAE@MMM@Z
+00646580 no-home debt copy changed: ??A?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEAAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@I@Z
+00646580 no-home debt copy changed: ??A?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@I@Z
+00646580 no-home debt copy changed: ??HC2DVector@@QBE?AV0@ABV0@@Z
+00646580 no-home debt copy changed: ?SetAsDrawing@CDrawBase@NPlayerGui@@QAEX_N@Z
+0064ae80 debt copy changed: ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z (comdat_cmp DIFFERENT from HEAD's own copy, $S/land_c_C_PGUIDEF_1/pk/debtcmp)
+0064ae80 no-home debt copy changed: ??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+0064ae80 no-home debt copy changed: ??0C2DVector@@QAE@ABV0@@Z
+0064ae80 no-home debt copy changed: ??0C2DVector@@QAE@MM@Z
+0064ae80 no-home debt copy changed: ??0CRGBColour@@QAE@EEEE@Z
+0064ae80 no-home debt copy changed: ??4?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEAAV0@ABV0@@Z
+0064ae80 no-home debt copy changed: ??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJI@Z
+0064ae80 no-home debt copy changed: ??A?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEAAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@I@Z
+0064ae80 no-home debt copy changed: ??A?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEAAVCEnginePrimitiveHandle@@I@Z
+0064ae80 no-home debt copy changed: ?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+00651b04 no-home debt copy changed: ?Release@CIVCountedPointeeBase@@QBEJXZ
+00651b04 no-home debt copy changed: ?__stl_throw_out_of_range@std@@YAXPBD@Z

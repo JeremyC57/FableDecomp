@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	0041915a	split_fixable	->	agree_pdb	1	?ReleaseData@?$CCountedPointer@VCPlayerGui@@@@QAEXXZ
+MOVE	004378e0	split_fixable	->	agree_pdb	1	?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ
+MOVE	0043ff30	split_fixable	->	agree_pdb	1	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z
+MOVE	0064f885	split_fixable	->	agree_pdb	1	?AddBarHealth@CDrawQuestInfo@NPlayerGui@@QAEJABVCThingPhysical@@ABVCRGBColour@@ABVCCharString@@M@Z
+MOVE	0082a340	split_fixable	->	agree_pdb	1	?SetMarkerGraphic@CMiniMapDisplay@@QAEXABVCThing@@J@Z
+MOVE	0121a350	standin	->	agree_std	1	_$E1
+MOVE	01228b30	standin	->	agree_std	1	_$E2
+MOVE	013b878c	split_unknown	->	agree_pdb	1	
+MOVE	013b8790	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
