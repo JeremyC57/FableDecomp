@@ -70,16 +70,16 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_LEVELWAD_1 | D2 | LANDED b45427705c |
 | C_ANIMPHYS_1 | D2 | LANDED e1bf454bb9 |
 | C_INPUTCON_1 | D2 | KIT_C_INPUTCON_1_GATES_PASS at 301c18398e, sha fd3b66be16, in `kits/C_INPUTCON_1`; C stores it, A lands it |
-| C_FILEFONT_1 | D2 | 13 rows; builds as soon as the census is full; C_CWADFILE_1 behind it |
-| C_CWADFILE_1 | D2 | 22 rows, taken over from CB2; trial equal, tests pass; queued behind C_FILEFONT_1 |
+| C_FILEFONT_1 | D2 | 13 rows; first build 9e51386e77 read; rebuild with CBankFile.h / CFontDataBank.h in 00ab8e10 |
+| C_CWADFILE_1 | D2 | 22 rows; built at 70f2076585, stage sha 69be223543; coordinator reads it |
 | (third handle kit) | D1 | 00dfb320 00d1e3e0 00da9c70 on the shared headers; each gains one unused copy (~CIsThingAlive / ~CIsThingConscious), declaring it only does not work |
-| C_GRAPHBANK_1 | D2 | 34 rows and 00a6c850 drafted; list to come |
+| C_GRAPHBANK_1 | D2 | 35 rows, 12 tables; list sent to C, waits for its yes, claims and three MAY lines (00a43580 00a2cfa0 00a2cfe0) |
 | C_NAVSOUND_1 | D2 | planned |
-| C_SCRIPTPRED_1 | D1 | 14 rows, agreed; link order pairs are in (31e8d179ee); build after C_SCRIPTHANDLE_1 |
+| C_SCRIPTPRED_1 | D1 | stopped before the build: 13 of 14 rows had local classes of shared headers; nine are equal on the headers, 00da6d50 and 00da7830 open; one kit with the third handle kit is likely |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
-| C_SCRIPTSPAWN_1 | D1 | KIT_C_SCRIPTSPAWN_1_GATES_PASS at 44c94007f6, sha 4f6f37bb5b, in `kits/C_SCRIPTSPAWN_1`; C stores it, A lands it |
+| C_SCRIPTSPAWN_1 | D1 | LANDED 447e579f59 |
 | C_SCRIPTHANDLE_1 | D1 | KIT_C_SCRIPTHANDLE_1_GATES_PASS at 9205671442, sha 56d4f186b6, in `kits/C_SCRIPTHANDLE_1`; C stores it, A lands it |
-| C_SCRIPTHANDLE_2 | D1 | 33 rows (switches _MERASE_DECL_ONLY, _MAP_INDEX_DECL_ONLY of stlport/fable_map.h); C agrees, claims in, pre-checks passed; build next |
+| C_SCRIPTHANDLE_2 | D1 | 33 rows; built at 3d00c2471a, stage sha d71a968ec5, read; in `in/` for C's reading |
 
 - Both builders started on 2026-12-27. Order of the owner in this session: when a builder ends, start a new one on what is left of `RESTART_SCRIPT.tsv` and `RESTART_ENGINE.tsv`, so that two keep working, until the lists are done or the owner stops it. A successor goes on from `STATE_D1.md` / `STATE_D2.md` in its lane.
 - Drafts of kits that wait: `drafts_wait/KIT` (inputs of the builders). Tools of this round: `tools/calltgt.sh`, `tools/thinof.sh`, `tools/gate1.sh`.
