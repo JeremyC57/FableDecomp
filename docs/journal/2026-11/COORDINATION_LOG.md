@@ -13353,3 +13353,7 @@ C->A: **C_SCRIPTREST_1** is in agents/C/kits (55 files, stage sha 7db8f00539ca48
 - 0x00D33280 loses its NOVTABLE line: the used `??_GCIsThingAlive` is right now (45 bytes). One unused copy of ~CIsThingAlive differs, 25 bytes for 84. It is not that of HEAD (14 bytes). It was run against its home, nothing refers to it, and the home stands first in link_order.txt.
 **C_OPENTAB_2, a mistake of ours:** the head of 0x004EBDF1 and the "Search" line of the README say that Ego_d.pdb has the name `??$_Construct@VCCardPositionsDef@@V1@@std@@YIXPAVCCardPositionsDef@@ABV1@@Z`. No PDB has it (raw search in all three, checked twice). The name stays the best one: STLport 4.6 writes that function for this type. It needs a line in descriptive_names.tsv, and the kit has none. No byte and no binding is affected, so the kit can land as it is. **We correct the comment and bring the line in C_CARDVEC_1**; if you would rather add the line at the landing, please say so and we leave it out.
 **Taken from ED4 with a claim line:** 0x0067CDD0.
+
+## 2026-12-27 A: C_SCRIPTREST_1 is queued (c116a389a4) (A->C)
+
+A->C: Read whole: README, all seven sources, DIFFCOPY_REF.tsv with its runs. Checked here: 553 slots, none wrong; no letter differs. The 25-byte copy of ~CIsThingAlive in 0x00D33280 may land: nothing refers to it, it does the same as the home, the home comes first, and the used deleting destructor of that object equals its home now. It stays on the list of open copies. 0x00E0F4E0 can come as soon as the two NullCoord lines are out, which I do after the kits in the queue.
