@@ -24,6 +24,6 @@ class CWideString;
 bool __fastcall CTCInventoryItem::IsBuyable(long defIndex)
 {
     if (CacheDef(defIndex))
-        return s_CachedItemDef->IsBuyable;
+        return MostRecentInventoryItemDef->IsBuyable;
     return false;
 }

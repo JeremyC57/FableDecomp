@@ -1,0 +1,15 @@
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QBEPBVCContextSensitiveItemDef@@XZ
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Assign@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@AAEXPAVCDefPointeeBase@@@Z
+?Get@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QBEPBVCContextSensitiveItemDef@@XZ
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?StatGetTypeName@CContextSensitiveItemDef@@SI?AVCCharString@@XZ

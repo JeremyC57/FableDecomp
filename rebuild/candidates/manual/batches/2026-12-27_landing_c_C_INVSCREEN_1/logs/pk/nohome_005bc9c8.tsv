@@ -1,0 +1,7 @@
+??A?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEAAVCCategory@NInventory@@I@Z
+??A?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAVCItem@NInventory@@I@Z
+?OnKill@CItem@NInventory@@QAEXXZ
+?begin@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEPAVCCategory@NInventory@@XZ
+?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ
+?size@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QBEIXZ
+?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ

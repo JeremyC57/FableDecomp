@@ -1,0 +1,68 @@
+addr       parity           behav  name
+004d3075   RELOCATION_MATCH PASS   Alloc
+005bc754   MATCH            PASS   OnKill
+005be119   RELOCATION_MATCH PASS   GetInventoryShoppingValidity
+005cc512   WARN STANDIN_LEAF ??_GCTCInventoryWeapons@@UAEPAXI@Z (catalog CTCInventoryWeapons::`scalar_deleting_destructor'; names another function)
+005cc512   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005d96a0   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+005d96a0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d96a0   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d96a0   RELOCATION_MATCH PASS   GetEngineGraphic
+01229030   RELOCATION_MATCH PASS   `dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF''
+005d99d0   RELOCATION_MATCH PASS   GetInventoryType
+
+WINS: 7
+  004d3075 RELOCATION_MATCH CTCInventoryTrade::?Alloc@CTCInventoryTrade@@SIPAVCTCBase@@AAVCThing@@@Z
+  005bc754 MATCH CCategory::?OnKill@CCategory@NInventory@@QAEXXZ
+  005be119 RELOCATION_MATCH CTCInventoryBase::?GetInventoryShoppingValidity@CTCInventoryBase@NInventory@@UAE_NXZ
+  005cc512 RELOCATION_MATCH CTCInventoryWeapons::??_GCTCInventoryWeapons@@UAEPAXI@Z
+  005d96a0 RELOCATION_MATCH CTCInventoryItem::?GetEngineGraphic@CTCInventoryItem@@SI?AVCEngineGraphic@@J@Z
+  01229030 RELOCATION_MATCH CTCInventoryItem::_$E2
+  005d99d0 RELOCATION_MATCH CTCInventoryItem::?GetInventoryType@CTCInventoryItem@@SI?AW4ETCInterfaceType@@J@Z
+addr       parity           behav  name
+0059eb0c   RELOCATION_MATCH PASS   CTCInventoryTrade
+005bc9c8   RELOCATION_MATCH PASS   OnKill
+005bff07   RELOCATION_MATCH PASS   CTCInventoryBase
+005d95c0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005d95c0   RELOCATION_MATCH PASS   GetDescription
+005d9730   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+005d9730   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9730   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9730   RELOCATION_MATCH PASS   GetStartingRightHandedSet
+01229060   RELOCATION_MATCH PASS   `dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF''
+0121ae20   WARN RELOC_NAME: _$E2 -> 01229030 labelled '`anonymous_namespace'::`anonymous_namespace'::`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF'''
+0121ae20   RELOCATION_MATCH PASS   `dynamic initializer for 'MostRecentThingDef''
+
+WINS: 7
+  0059eb0c RELOCATION_MATCH CTCInventoryTrade::??0CTCInventoryTrade@@QAE@AAVCThing@@@Z
+  005bc9c8 RELOCATION_MATCH CTCInventoryBase::?OnKill@CTCInventoryBase@NInventory@@UAEXXZ
+  005bff07 RELOCATION_MATCH NInventory::CTCInventoryBase::??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z
+  005d95c0 RELOCATION_MATCH CTCInventoryItem::?GetDescription@CTCInventoryItem@@SI?AVCWideString@@J@Z
+  005d9730 RELOCATION_MATCH CTCInventoryItem::?GetStartingRightHandedSet@CTCInventoryItem@@SI?AVCRightHandedSet@@J@Z
+  01229060 RELOCATION_MATCH CTCInventoryItem::_$E2
+  0121ae20 RELOCATION_MATCH CTCInventoryItem::_$E1
+addr       parity           behav  name
+005b320f   WARN STANDIN_LEAF ??_GCTCInventoryTrade@@UAEPAXI@Z (catalog CTCInventoryTrade::`scalar_deleting_destructor'; names another function)
+005b320f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005bd597   RELOCATION_MATCH PASS   CloseInventory
+005c39f0   RELOCATION_MATCH PASS   ~CTCInventoryWeapons
+005d9630   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+005d9630   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+005d9630   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005d9630   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005d9630   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d9630   RELOCATION_MATCH PASS   GetDetails
+005d9c60   RELOCATION_MATCH PASS   IsClothing
+005c2d16   WARN STANDIN_LEAF ??_GCTCInventoryBase@NInventory@@UAEPAXI@Z (catalog NInventory::CTCInventoryBase::`scalar_deleting_destructor'; names another function)
+005c2d16   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0121ae30   WARN RELOC_NAME: _$E2 -> 01229060 labelled '`anonymous_namespace'::`anonymous_namespace'::`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF'''
+0121ae30   RELOCATION_MATCH PASS   `dynamic initializer for 'MostRecentInventoryItemDef''
+
+WINS: 7
+  005b320f RELOCATION_MATCH CTCInventoryTrade::??_GCTCInventoryTrade@@UAEPAXI@Z
+  005bd597 RELOCATION_MATCH NInventory::CTCInventoryBase::?CloseInventory@CTCInventoryBase@NInventory@@UAEXXZ
+  005c39f0 RELOCATION_MATCH CTCInventoryWeapons::??1CTCInventoryWeapons@@UAE@XZ
+  005d9630 RELOCATION_MATCH CTCInventoryItem::?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z
+  005d9c60 RELOCATION_MATCH CTCInventoryItem::?IsClothing@CTCInventoryItem@@SI_NJ@Z
+  005c2d16 RELOCATION_MATCH NInventory::CTCInventoryBase::??_GCTCInventoryBase@NInventory@@UAEPAXI@Z
+  0121ae30 RELOCATION_MATCH CTCInventoryItem::_$E1

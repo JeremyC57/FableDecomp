@@ -1,0 +1,28 @@
+moves 25 expected 25
+
+MOVE	004d3075	split_fixable	->	agree_pdb	1	?Alloc@CTCInventoryTrade@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004dd1c4	split_unknown	->	agree_std	1	??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ
+MOVE	004df86c	split_fixable	->	agree_pdb	1	??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ
+MOVE	0059eb0c	agree_unverified	->	agree_pdb	1	??0CTCInventoryTrade@@QAE@AAVCThing@@@Z
+MOVE	005b1c79	split_unknown	->	agree_std	1	??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@1@@Z
+MOVE	005b1c9d	split_unknown	->	agree_std	1	??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z
+MOVE	005b1cc1	split_unknown	->	agree_std	1	??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z
+MOVE	005b1ce5	split_unknown	->	agree_std	1	??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z
+MOVE	005b20f5	split_unknown	->	agree_std	1	??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@1@@Z
+MOVE	005b2136	split_unknown	->	agree_std	1	??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z
+MOVE	005b2177	split_unknown	->	agree_std	1	??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z
+MOVE	005b21ca	split_unknown	->	agree_std	1	??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z
+MOVE	005b2706	split_unknown	->	agree_pdb	1	??0?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE@XZ
+MOVE	005b2724	split_unknown	->	agree_pdb	1	??0?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAE@XZ
+MOVE	005b2747	split_unknown	->	agree_pdb	1	??0?$map@PAVCComponent@NUISystem@@PAV12@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@XZ
+MOVE	005b2e6c	split_unknown	->	agree_pdb	1	??0?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE@XZ
+MOVE	005b320f	agree_unverified	->	agree_pdb	1	??_GCTCInventoryTrade@@UAEPAXI@Z
+MOVE	005bc754	agree_unverified	->	agree_pdb	1	?OnKill@CCategory@NInventory@@QAEXXZ
+MOVE	005bc9c8	split_fixable	->	agree_pdb	1	?OnKill@CTCInventoryBase@NInventory@@UAEXXZ
+MOVE	005bd597	split_fixable	->	agree_pdb	1	?CloseInventory@CTCInventoryBase@NInventory@@UAEXXZ
+MOVE	005be119	split_fixable	->	agree_pdb	1	?GetInventoryShoppingValidity@CTCInventoryBase@NInventory@@UAE_NXZ
+MOVE	005c2d16	agree_unverified	->	agree_pdb	1	??_GCTCInventoryBase@NInventory@@UAEPAXI@Z
+MOVE	005cc512	agree_unverified	->	agree_pdb	1	??_GCTCInventoryWeapons@@UAEPAXI@Z
+MOVE	013b8c14	split_fixable	->	agree_pdb	1	
+MOVE	013b8c18	agree_descriptive	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

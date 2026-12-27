@@ -42,6 +42,10 @@ public:
     // GetTypeFromDefIndexPC 0x0059C447 returns 1 for the weapon categories, 0 for the clothing ones, 2 otherwise.
     // Enumerators as spelled in the LF_ENUMERATE records of Ego_r.pdb, Ego_d.pdb, FableWin.pdb and the Anniversary 360 PDB (2026-11-20).
     enum EItem_Menu_Type { MENU_TYPE_CLOTHING = 0, MENU_TYPE_WEAPONS = 1, MENU_TYPE_ITEMS = 2 };
+#ifdef FABLE_RETAIL_CTCINVENTORYTRADE_CTOR   // opt-in (account C, 2026-12-27, rows 0x0059EB0C / 0x004D3075): declarations only, names from both PDBs
+    CTCInventoryTrade(CThing& thing);                                    // 0x0059EB0C
+    static CTCBase* __fastcall Alloc(CThing& thing);                      // 0x004D3075
+#endif
 #ifdef FABLE_RETAIL_TRADE_DESTRUCTOR_PASS33
     virtual ~CTCInventoryTrade();
     // Ego_r and FableWin public overrides. The trade screen uses both

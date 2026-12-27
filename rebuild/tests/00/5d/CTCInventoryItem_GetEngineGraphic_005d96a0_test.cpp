@@ -18,17 +18,17 @@ class CInventoryItemDef { public:
 };
 #pragma pack(pop)
 static CInventoryItemDef g_defs[2];
-static const CInventoryItemDef* s_CachedItemDef = 0;
+static const CInventoryItemDef* MostRecentInventoryItemDef = 0;
 static bool CacheDef(long defIndex)
 {
     if (defIndex < 0 || defIndex >= 2) return false;
-    s_CachedItemDef = &g_defs[defIndex];
+    MostRecentInventoryItemDef = &g_defs[defIndex];
     return true;
 }
 static CEngineGraphic GetEngineGraphic(long defIndex)
 {
     if (CacheDef(defIndex))
-        return s_CachedItemDef->Graphic;
+        return MostRecentInventoryItemDef->Graphic;
     return CEngineGraphic();
 }
 int main()

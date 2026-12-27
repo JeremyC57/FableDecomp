@@ -1,0 +1,7 @@
+# leaf ?OnKill@CTCInventoryBase_Retail@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?OnKill@CItem@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@CItemVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACItemVector@@QAEAAUCItem@@K@Z
+EQ	EQ	005bc754	a	strong	39	39	y	y	?OnKill@CCategory@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@CCategoryVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACCategoryVector@@QAEAAUCCategory@@K@Z

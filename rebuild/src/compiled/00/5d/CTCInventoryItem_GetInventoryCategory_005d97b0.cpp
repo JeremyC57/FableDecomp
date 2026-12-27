@@ -23,6 +23,6 @@
 long __fastcall CTCInventoryItem::GetInventoryCategory(long defIndex)
 {
     if (CacheDef(defIndex))
-        return s_CachedItemDef->InventoryCategory;
+        return MostRecentInventoryItemDef->InventoryCategory;
     return -1;
 }

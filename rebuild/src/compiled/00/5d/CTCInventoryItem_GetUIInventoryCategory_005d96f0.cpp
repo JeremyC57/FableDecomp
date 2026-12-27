@@ -23,6 +23,6 @@
 EUIInventoryCategory __fastcall CTCInventoryItem::GetUIInventoryCategory(long defIndex)
 {
     if (CacheDef(defIndex))
-        return *(const EUIInventoryCategory*)s_CachedItemDef->UIInventoryCategory;
+        return *(const EUIInventoryCategory*)MostRecentInventoryItemDef->UIInventoryCategory;
     return UI_INVENTORY_CATEGORY_OTHER;
 }

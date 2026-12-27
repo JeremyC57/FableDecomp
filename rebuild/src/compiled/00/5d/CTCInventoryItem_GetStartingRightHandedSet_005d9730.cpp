@@ -34,13 +34,13 @@ private:
     static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0 ?CacheDef@CTCInventoryItem@@CI_NJ@Z (Ego_r.pdb + FableWin.pdb: private static)
 public:
     static CRightHandedSet __fastcall GetStartingRightHandedSet(long defIndex);
-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;                          // 0x013B8C18
 private:
+    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;   // 0x013B8C18
     static CRightHandedSet __fastcall GetRHSetFromOrientation(EInventoryObjectOrientation orientation);   // 0x005D8EF0
 };
 CRightHandedSet __fastcall CTCInventoryItem::GetStartingRightHandedSet(long defIndex)
 {
     if (CacheDef(defIndex))
-        return GetRHSetFromOrientation(reinterpret_cast<const EInventoryObjectOrientation&>(s_CachedItemDef->Orientation));
+        return GetRHSetFromOrientation(reinterpret_cast<const EInventoryObjectOrientation&>(MostRecentInventoryItemDef->Orientation));
     return DEFAULT_ORIENTATION;
 }

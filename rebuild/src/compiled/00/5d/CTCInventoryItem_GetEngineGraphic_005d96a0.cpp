@@ -29,11 +29,12 @@ private:
     static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0 ?CacheDef@CTCInventoryItem@@CI_NJ@Z (Ego_r.pdb + FableWin.pdb: private static)
 public:
     static CEngineGraphic __fastcall GetEngineGraphic(long defIndex);
-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;      // 0x013B8C18
+private:
+    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;   // 0x013B8C18
 };
 CEngineGraphic __fastcall CTCInventoryItem::GetEngineGraphic(long defIndex)
 {
     if (CacheDef(defIndex))
-        return reinterpret_cast<const CEngineGraphic&>(s_CachedItemDef->Graphic);
+        return reinterpret_cast<const CEngineGraphic&>(MostRecentInventoryItemDef->Graphic);
     return CEngineGraphic();
 }

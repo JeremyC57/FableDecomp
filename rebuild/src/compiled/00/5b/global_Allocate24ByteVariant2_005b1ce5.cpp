@@ -1,3 +1,5 @@
-#pragma optimize("s",on)
-#include <cstdlib>
-void** __fastcall Allocate_24Byte_Variant2(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+// std::_Rb_tree_base of map<NUISystem::CComponent*, NUISystem::CComponent*>: constructor from the allocator -- clears the header pointer, then allocates the 0x18-byte header node
+// Leaf: ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B1CE5, built for size, `ret 4`. Its one caller is the tree constructor 0x005B21CA.
+// Name: the compiler's for the STLport member; both PDBs are builds with another standard library and do not have it.
+#include "../src/compiled/00/5b/std_map_T_005b2747_map_005b2747.cpp"

@@ -1,0 +1,9 @@
+# leaf ?OnKill@CTCInventoryBase@NInventory@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?OnKill@CItem@NInventory@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEPAVCCategory@NInventory@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAVCItem@NInventory@@I@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEAAVCCategory@NInventory@@I@Z
+EQ	EQ	005bc754	a,b,c	strong	39	39	y	y	?OnKill@CCategory@NInventory@@QAEXXZ

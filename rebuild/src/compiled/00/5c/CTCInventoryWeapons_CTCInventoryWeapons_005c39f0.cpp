@@ -1,106 +1,50 @@
 // CTCInventoryWeapons::~CTCInventoryWeapons() -- releases both active-weapon pointers, then the menu list, the item map and the primitive handles, then the screen and inventory bases
 // Leaf: ??1CTCInventoryWeapons@@UAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C39F0, 165 bytes; frame-pointer size TU
-// (`#pragma optimize("s", on)`). Label correction: the catalog calls this row
-// "~CTCInventoryAbilities"; the vtables it stores, 0x01253FF4 (+0) and 0x01253FE0 (+0x130), are CTCInventoryWeapons'
-// (rtti-vtables.tsv), and the members it destroys are CTCInventoryWeapons' PDB members.
-// Callees: CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) @ 0x004A96F0, ::operator= @ 0x004A9760,
-//          CBaseIntelligentPointer::~CBaseIntelligentPointer() @ 0x00A01C10 (x4), list<NUISystem::CComponent*> dtor
-//          @ 0x0042ABCA, map<NUISystem::CComponent*,long> dtor @ 0x004DD1C4 (landed as ~CClothingItemMap),
-//          vector<CEnginePrimitiveHandle> dtor @ 0x00440C40 (landed as ~CRetailHandleVector), NInventory::
-//          CTCInventoryBase::~CTCInventoryBase() @ 0x005C00A0.
-// Shape: both vtables stored first; each weapon pointer is cleared with `PX = 0` (an implicit conversion
-// temporary in the 8-byte frame, re-addressed with `lea` after its ctor, assigned out of line and destroyed); members die in reverse order; the
-// NHeroInformationScreens::CBase secondary base's inline destructor stores its vtable 0x0123A3E0 just before the
-// primary base destructor.
-// Layout: Ego_r.pdb CTCInventoryWeapons at retail offsets (CTCInventoryBase is 0x130 bytes in retail):
-// PActiveMeleeWeapon +0x134, PActiveRangedWeapon +0x141 (the PDB's odd offset: pack(1) on the pointer classes
-// only), ActiveWeaponPrimitiveHandles +0x154, WeaponMenuItemMap +0x170, AvailableWeaponsEntries +0x198.
-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C39F0, 165 bytes; built for size with a frame pointer (`#pragma optimize("s", on)`).
+// Tables: this unit writes 0x01253FF4 (+0, 88 slots), 0x01253FE0 (+0x130, 4 slots) and the CBase table 0x0123A3E0 (4 slots); each compared with Fable.exe
+//   slot by slot.
+// Callees: CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) @ 0x004A96F0, ::operator= @ 0x004A9760, CBaseIntelligentPointer::~CBaseIntelligentPointer()
+//   @ 0x00A01C10 (x4), the list base destructor @ 0x0042ABCA, the tree destructor of WeaponMenuItemMap @ 0x004DD1C4, vector<CEnginePrimitiveHandle>::~vector
+//   @ 0x00440C40, NInventory::CTCInventoryBase::~CTCInventoryBase() @ 0x005C00A0.
+// Shape: both tables are stored first; each weapon pointer is cleared with `Pointer = 0` (a converted temporary, assigned out of line and destroyed); the members
+//   die in reverse order; the inline empty CBase destructor stores 0x0123A3E0 just before the base destructor.
+// Class: engine/CTCInventoryWeapons.h with the switches of the constructor 0x005C3947, whose object holds the same three tables.
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+#define FABLE_RETAIL_CTCINVENTORYBASE_LIFETIMES
+#define FABLE_RETAIL_CTCINVENTORYBASE_PASS22_DTOR
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#define FABLE_RETAIL_CDRAWABILITYBUTTONS_TEST_CTORS_PASS27
+#define FABLE_RETAIL_INVENTORY_WEAPONS_LIFETIME_PASS33
+#define FABLE_RETAIL_INVENTORY_SELECT_PASS33
+#define FABLE_RETAIL_CTCINVENTORYWEAPONS_VSLOTS
+#define FABLE_RETAIL_CTCINVENTORYWEAPONS_VSLOTS3
+#define FABLE_RETAIL_CTCINVENTORYWEAPONS_HISCREEN
+#define FABLE_RETAIL_CTCINVENTORYWEAPONS_PROCESSBUTTONARELEASED
+#define FABLE_RETAIL_CTCINVENTORYWEAPONS_METHODS
+#define FABLE_RETAIL_CTCINVENTORYWEAPONS_ITEMDESCRIPTION
+#define FABLE_RETAIL_CTCINVENTORYWEAPONS_REMOVEALLCONFISCATEDITEMS
+#define FABLE_RETAIL_CTCINVENTORYWEAPONS_ONITEMRETURNED
+#define FABLE_RETAIL_CTCINVENTORYWEAPONS_CONFISCATEITEMS
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_VECTOR_N_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_FLASH_MAP_CTOR_DECL_PASS30
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCInventoryWeapons.h"
 
-class CThing;
-
-#pragma pack(push, 1)
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
-public:
-    CIntelligentPointer(T* thing);       // 0x004A96F0
-    CIntelligentPointer& operator=(const CIntelligentPointer& other);   // 0x004A9760
-
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-#pragma pack(pop)
-
-// NF156 (2026-11-20, q4776): the local CComponentList stand-in replaced by the shared STLport std::list<NUISystem::CComponent*>
-//   (stlport/fable_containers.h); ~list 0x0042ABCA stays out of line with its body visible (FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE, as
-//   the landed list<CComponent*> callers 0x00583815 / 0x005A887D).
-// NF241 (2026-11-22, the list<CComponent*> family pass): the out-of-line list destructor call binds _List_base<CComponent*>'s
-//   destructor 0x0042ABCA (was FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE, binding list's own name there; retail 0x0042B6D2 is list's
-//   size-optimised `~list() {}`, a 5-byte `jmp 0x0042ABCA`). Same bytes.
-#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
-#include "stlport/fable_containers.h"
-namespace NUISystem { class CComponent; }
-struct CClothingItemMap {                            // std::map<NUISystem::CComponent*, long> (12 bytes)
-    void* _M_header; unsigned long _M_node_count; unsigned char _M_key_compare;
-    ~CClothingItemMap();                             // 0x004DD1C4
-};
-struct CRetailHandleVector {                         // std::vector<CEnginePrimitiveHandle> (12 bytes)
-    void* _M_start; void* _M_finish; void* _M_end_of_storage;
-    ~CRetailHandleVector();                          // 0x00440C40
-};
-
-namespace NInventory {
-class CTCInventoryBase { public:                            // retail 0x130 bytes
-    unsigned char _pad04[0x12C];
-    virtual ~CTCInventoryBase();                     // 0x005C00A0
-};
-}
-namespace NHeroInformationScreens {
-class CBase { public:                                       // vtable 0x0123A3E0
-    virtual void v00();
-    virtual ~CBase() {}
-};
-}
-
-struct NUISystemComponent;
-class CTCInventoryWeapons : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
-public:
-    CIntelligentPointer<CThing> PActiveMeleeWeapon;   // +0x134
-    long                       ActiveMeleeWeaponDefIndex;   // +0x13C
-    bool                       MeleeWeaponCarriedOnLoad;    // +0x140
-    CIntelligentPointer<CThing> PActiveRangedWeapon;  // +0x141
-    long                       ActiveRangedWeaponDefIndex;  // +0x14C
-    bool                       RangedWeaponCarriedOnLoad;   // +0x150
-    CRetailHandleVector        ActiveWeaponPrimitiveHandles;   // +0x154
-    long                       ConfiscatedActiveMeleeWeaponDefIndex;    // +0x160
-    long                       ConfiscatedActiveRangedWeaponDefIndex;   // +0x164
-    long                       PreviouslyWieldedMeleeWeaponDefIndex;    // +0x168
-    long                       PreviouslyWieldedRangedWeaponDefIndex;   // +0x16C
-    CClothingItemMap           WeaponMenuItemMap;    // +0x170
-    NUISystemComponent*        WeaponsList;          // +0x17C
-    NUISystemComponent*        PAssignedRangedIcon;  // +0x180
-    NUISystemComponent*        PAssignedMeleeIcon;   // +0x184
-    NUISystemComponent*        PAssignedRangedMenuEntry;   // +0x188
-    NUISystemComponent*        PAssignedMeleeMenuEntry;    // +0x18C
-    NUISystemComponent*        PRangedList;          // +0x190
-    NUISystemComponent*        PMeleeList;           // +0x194
-    std::list<NUISystem::CComponent*> AvailableWeaponsEntries;   // +0x198
-    virtual void v00();
-    virtual ~CTCInventoryWeapons();
-};
+inline NHeroInformationScreens::CBase::~CBase() {}
 
 CTCInventoryWeapons::~CTCInventoryWeapons()
 {

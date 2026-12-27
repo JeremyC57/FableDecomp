@@ -145212,14 +145212,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121ae20'
-        Module = '_static_init'
+        Module = 'CTCInventoryItem'
         Source = '01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp'
         TestSource = '01/21/staticinit_gCStatic0122903001229030_0121ae20_test.cpp'
         PassPattern = '0121ae20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0121ae30'
-        Module = '_static_init'
+        Module = 'CTCInventoryItem'
         Source = '01/21/staticinit_gCStatic0122906001229060_0121ae30.cpp'
         TestSource = '01/21/staticinit_gCStatic0122906001229060_0121ae30_test.cpp'
         PassPattern = '0121ae30_TEST PASS'
@@ -360161,14 +360161,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01229030'
-        Module = 'StaticDestruction'
+        Module = 'CTCInventoryItem'
         Source = '01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp'
         TestSource = '01/22/StaticDestruction_DestroysCachedThingDef_01229030_test.cpp'
         PassPattern = '01229030_TEST PASS'
     }
     [pscustomobject]@{
         Address = '01229060'
-        Module = 'StaticDestruction'
+        Module = 'CTCInventoryItem'
         Source = '01/22/StaticDestruction_DestroysCachedItemDef_01229060.cpp'
         TestSource = '01/22/StaticDestruction_DestroysCachedItemDef_01229060_test.cpp'
         PassPattern = '01229060_TEST PASS'

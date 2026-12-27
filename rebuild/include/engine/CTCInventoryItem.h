@@ -135,8 +135,7 @@ public:
 #ifdef FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
     // NF56 opt-in (rows 0x005D96F0 GetUIInventoryCategory / 0x005D99D0 GetInventoryType): the static def cache the static accessors
     // read. FableWin.pdb ?CacheDef@CTCInventoryItem@@CI_NJ@Z (private static __fastcall, out of line at 0x005D94B0: loads the thing def and
-    // its CInventoryItemDef for defIndex); the cached CInventoryItemDef pointer at 0x013B8C18 has no PDB data symbol: descriptive name,
-    // the public spelling the landed rows bind (?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A).
+    // its CInventoryItemDef for defIndex) and ?MostRecentInventoryItemDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCInventoryItemDef@@@@A (private).
     // Needs engine/CDefPointer.h and engine/CInventoryItemDef.h. Declarations only; no layout change (statics).
 private:
 #ifdef FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
@@ -145,11 +144,10 @@ private:
 #ifndef FABLE_RETAIL_INVENTORY_CONTEXT_CACHE_PASS30
     static CDefPointer<const CThingBaseDef> MostRecentThingDef;
 #endif
-    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;
 #endif
+    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;         // 0x013B8C18
     static bool __fastcall CacheDef(long defIndex);                                 // 0x005D94B0
 public:
-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;                    // 0x013B8C18
 #endif
 #ifdef FABLE_RETAIL_CTCINVENTORYITEM_ISCONFISCATABLE
     // NF59 opt-in (2026-11-17, row 0x005D9790): Ego_r.pdb 0x0055A6F0 / FableWin.pdb 0x01E02690 ?IsConfiscatable@CTCInventoryItem@@SI_NJ@Z,

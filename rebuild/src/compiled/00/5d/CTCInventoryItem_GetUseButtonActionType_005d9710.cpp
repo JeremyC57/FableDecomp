@@ -23,6 +23,6 @@
 EInventoryActionType __fastcall CTCInventoryItem::GetUseButtonActionType(long defIndex)
 {
     if (CacheDef(defIndex))
-        return *(const EInventoryActionType*)s_CachedItemDef->UseButtonAction;
+        return *(const EInventoryActionType*)MostRecentInventoryItemDef->UseButtonAction;
     return (EInventoryActionType)0;
 }

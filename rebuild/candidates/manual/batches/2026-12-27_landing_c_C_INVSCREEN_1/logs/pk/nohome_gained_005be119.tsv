@@ -1,0 +1,5 @@
+??$GetTC@VCTCPhysicsBase@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCPhysicsBase@@@Z
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ
+?GetShopKeeper@CTCShop@@QBEPAVCThingCreatureBase@@XZ
+??$GetTC@VCTCShop@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCShop@@@Z

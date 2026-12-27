@@ -17,7 +17,7 @@
 // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): 0x013BCA24 is CWideString::NullString (?NullString@CWideString@@2V1@A, public static;
 //   Ego_r.pdb + FableWin.pdb `dynamic initializer for 'CWideString::NullString'', initializer 0x01223DA0 landed by agentFAM09); was g_emptyWideString.
 // NF59 (round 7, queue q10532): moved onto engine/CTCInventoryItem.h (KINDS declares this static, the CACHEDEF opt-in the private
-//   static ?CacheDef@CTCInventoryItem@@CI_NJ@Z and s_CachedItemDef), engine/CDefPointer.h and fable_string.h's CWideString (copy ctor
+//   static ?CacheDef@CTCInventoryItem@@CI_NJ@Z and MostRecentInventoryItemDef), engine/CDefPointer.h and fable_string.h's CWideString (copy ctor
 //   0x0099B720, NullString 0x013BCA24), engine/CIVCountedPointer.h (the clearing release) and engine/CIVCountedPointeeBase.h; the local CTCInventoryItem / CDefPointer / CWideString / CIVCountedPointer / CIVCountedPointeeBase models bound CacheDef as public (SI).
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCBASE
@@ -59,9 +59,9 @@ private: public:
 CWideString __fastcall CTCInventoryItem::GetDescription(long defIndex)
 {
     if (CacheDef(defIndex)) {
-        if (s_CachedItemDef->ItemDescription > 0) {
+        if (MostRecentInventoryItemDef->ItemDescription > 0) {
             CDataBank* bank = CMainGameComponent::Get()->TextBank;
-            const unsigned long& textIndex = s_CachedItemDef->ItemDescription;
+            const unsigned long& textIndex = MostRecentInventoryItemDef->ItemDescription;
             return bank->GetPTextEntry(textIndex, true)->GetText();
         }
     }

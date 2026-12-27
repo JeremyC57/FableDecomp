@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+005bc9c8.obj : error LNK2005: "public: void __thiscall CCategory::OnKill(void)" (?OnKill@CCategory@@QAEXXZ) already defined in 005bc754.obj
+005d9c60.obj : error LNK2005: "public: static enum ETCInterfaceType __fastcall CTCInventoryItem::GetInventoryType(long)" (?GetInventoryType@CTCInventoryItem@@SI?AW4ETCInterfaceType@@J@Z) already defined in 005d99d0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_INVSCREEN_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

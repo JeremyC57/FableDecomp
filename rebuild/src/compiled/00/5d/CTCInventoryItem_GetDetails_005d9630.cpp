@@ -77,14 +77,15 @@ private:
     static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0 ?CacheDef@CTCInventoryItem@@CI_NJ@Z (Ego_r.pdb + FableWin.pdb: private static)
 public:
     static CWideString __fastcall GetDetails(long defIndex);
-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;      // 0x013B8C18
+private:
+    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;   // 0x013B8C18
 };
 CWideString __fastcall CTCInventoryItem::GetDetails(long defIndex)
 {
     if (CacheDef(defIndex)) {
-        if (s_CachedItemDef->ItemDetails > 0) {
+        if (MostRecentInventoryItemDef->ItemDetails > 0) {
             CDataBank* bank = CMainGameComponent::Get()->TextBank;
-            const unsigned long& textIndex = s_CachedItemDef->ItemDetails;
+            const unsigned long& textIndex = MostRecentInventoryItemDef->ItemDetails;
             return bank->GetPTextEntry(textIndex, true).Object->GetText();
         }
     }

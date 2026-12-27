@@ -23,5 +23,7 @@
 CDefPointer<const CInventoryItemDef> __fastcall CTCInventoryItem::GetPDef(long defIndex)
 {
     CacheDef(defIndex);
-    return s_CachedItemDef;
+    return MostRecentInventoryItemDef;
 }
+
+#pragma optimize("s", on)   // the compiler's copies of ~CDefPointer and Release then equal their homes 0x004D998F / 0x004D69BC

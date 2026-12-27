@@ -1,0 +1,6 @@
+??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCInventoryItemDef@@@@QBEPBVCInventoryItemDef@@XZ
+?DecRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetRefCount@CIVCountedPointeeBase@@QBEKXZ
+?Release@CIVCountedPointeeBase@@QBEXXZ

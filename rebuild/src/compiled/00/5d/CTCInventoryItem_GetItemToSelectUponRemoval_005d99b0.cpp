@@ -23,6 +23,6 @@
 long __fastcall CTCInventoryItem::GetItemToSelectUponRemoval(long defIndex)
 {
     if (CacheDef(defIndex))
-        return s_CachedItemDef->ItemToSelectUponRemoval;
+        return MostRecentInventoryItemDef->ItemToSelectUponRemoval;
     return 0;
 }

@@ -26,18 +26,18 @@ struct CDataBank {
 static CDataBank g_bank;
 class CInventoryItemDef { public: unsigned long ItemDescription; unsigned long ItemDetails; };
 static CInventoryItemDef g_defs[4];
-static const CInventoryItemDef* s_CachedItemDef = 0;
+static const CInventoryItemDef* MostRecentInventoryItemDef = 0;
 static bool CacheDef(long defIndex)
 {
     if (defIndex < 0 || defIndex >= 4) return false;
-    s_CachedItemDef = &g_defs[defIndex];
+    MostRecentInventoryItemDef = &g_defs[defIndex];
     return true;
 }
 static CWideString Get(long defIndex)
 {
     if (CacheDef(defIndex)) {
-        if (s_CachedItemDef->ItemDescription > 0) {
-            const unsigned long& textIndex = s_CachedItemDef->ItemDescription;
+        if (MostRecentInventoryItemDef->ItemDescription > 0) {
+            const unsigned long& textIndex = MostRecentInventoryItemDef->ItemDescription;
             return g_bank.GetPGroupEntry(textIndex, true).Object->GetText();
         }
     }

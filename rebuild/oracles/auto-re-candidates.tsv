@@ -13395,10 +13395,10 @@ address	name	length	bytes
 0059aa86	CCountedPointer<NUISystem::CScrollableList>::ShareData	38	56578b7c24108bf1397e047414e8fcfeffff85ff8b44240c8906897e047402ff075f5ec20800
 0059b32a	std::map<T_0059b32a>::map	25	558bec51568d45ff508d45ff508bf1e830fdffff8bc65ec9c3
 005b1dd9	RBTree_FindNode_Int	37	8b018b480485c974198b5424048b123951107c078bc18b4908eb038b490c85c975edc20400
-005b2706	std::map<T_005b2706>::map	25	558bec51568d45ff508d45ff508bf1e8dbf9ffff8bc65ec9c3
-005b2724	std::map<T_005b2724>::map	25	558bec51568d45ff508d45ff508bf1e8fef9ffff8bc65ec9c3
-005b2747	std::map<T_005b2747>::map	25	558bec51568d45ff508d45ff508bf1e86ffaffff8bc65ec9c3
-005b2e6c	std::map<T_005b2e6c>::map	25	558bec51568d45ff508d45ff508bf1e8f7f2ffff8bc65ec9c3
+005b2706	std::map<NUISystem::CComponent *, std::pair<long, long>, std::less<NUISystem::CComponent *>>::map<NUISystem::CComponent *, std::pair<long, long>, std::less<NUISystem::CComponent *>>	25	558bec51568d45ff508d45ff508bf1e8dbf9ffff8bc65ec9c3
+005b2724	std::map<NUISystem::CComponent *, NUISystem::CList *, std::less<NUISystem::CComponent *>>::map<NUISystem::CComponent *, NUISystem::CList *, std::less<NUISystem::CComponent *>>	25	558bec51568d45ff508d45ff508bf1e8fef9ffff8bc65ec9c3
+005b2747	std::map<NUISystem::CComponent *, NUISystem::CComponent *, std::less<NUISystem::CComponent *>>::map<NUISystem::CComponent *, NUISystem::CComponent *, std::less<NUISystem::CComponent *>>	25	558bec51568d45ff508d45ff508bf1e86ffaffff8bc65ec9c3
+005b2e6c	std::map<NUISystem::CComponent *, std::pair<CWideString, long>, std::less<NUISystem::CComponent *>>::map<NUISystem::CComponent *, std::pair<CWideString, long>, std::less<NUISystem::CComponent *>>	25	558bec51568d45ff508d45ff508bf1e8f7f2ffff8bc65ec9c3
 005bb3b3	std::set<EClothingSuitPart, std::less<EClothingSuitPart>, std::allocator<EClothingSuitPart>>::set	25	558bec51568d45ff508d45ff508bf1e85efcffff8bc65ec9c3
 005bb3d1	std::map<EClothingSuitPart,bool,std::less<EClothingSuitPart>,std::allocator<std::pair<EClothingSuitPart const,bool>>>::map	25	558bec51568d45ff508d45ff508bf1e881fcffff8bc65ec9c3
 005d84f2	std::_Rb_tree<unsigned long,std::pair<unsigned long const,long>,std::_Select1st<std::pair<unsigned long const,long> >,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,long> > >::_M_lower_bound	37	8b018b480485c974198b5424048b1239511072078bc18b4908eb038b490c85c975edc20400
@@ -20638,8 +20638,8 @@ address	name	length	bytes
 0121a3b0	$E1	12	68f08b2201e8026f1eff59c3
 0121a420	_static_init::g_CStatic_01228c60_01228c60	12	68608c2201e8926e1eff59c3
 0121a430	CTBaseSingletonNoDefaultAlloc<CQuestManager>::`dynamic initializer for 'PClass''	12	68a08c2201e8826e1eff59c3
-0121ae20	_static_init::g_CStatic_01229030_01229030	12	6830902201e892641eff59c3
-0121ae30	_static_init::g_CStatic_01229060_01229060	12	6860902201e882641eff59c3
+0121ae20	CTCInventoryItem::`dynamic initializer for 'MostRecentThingDef''	12	6830902201e892641eff59c3
+0121ae30	CTCInventoryItem::`dynamic initializer for 'MostRecentInventoryItemDef''	12	6860902201e882641eff59c3
 0121ae80	CAnimationEntry::`dynamic initializer for 'RegisteredComponentsByType''	12	6820912201e832641eff59c3
 0121dfb0	CPhysicalPrimitiveInit::`dynamic initializer for 'RegisteredPrimitives''	12	6810922201e802331eff59c3
 0121e000	_static_init::g_CStatic_00687180_013ba89c	12	6870922201e8b2321eff59c3
