@@ -75,7 +75,11 @@ private:
  CCountedPointer<CProfileManager> ProfileManager;
  unsigned char SystemColours[100]; // CGuiColoursInfo SystemColours at0x100.
  CWideString TempPath;
+#ifdef FABLE_RETAIL_CSYSTEMMANAGER_APPLICATIONNAME   // opt-in (rows 0x009A5800, 0x009A7440): the member with its type
+ CCharString ApplicationName;                                           // +0x168
+#else
  unsigned char ApplicationName[4]; // CCharString ApplicationName at0x168.
+#endif
  bool ForceMusicPlay;float ForceMusicPlayOffset;
  bool (__fastcall* ErrorFunc)(ESystemCode);
  bool (__fastcall* IMEMessageFunc)(HWND,unsigned int,unsigned int,long,long&);

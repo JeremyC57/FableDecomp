@@ -49,6 +49,10 @@ protected:
 #endif
 class CEventExpressionPerformedTo : public CEventBase {
 public:
+#ifdef FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_GETLIFETIME
+    // Opt-in (rows 0x0084B010 / 0x009041A0): slot 3 of the class table 0x01274240 is the class's own function, 0x00810EE0 (Ego_r.pdb and FableWin.pdb).
+    virtual long GetLifeTime() const;
+#endif
 #ifdef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
     CEventExpressionPerformedTo(CThingCreatureBase*, long, const CDefPointer<const CExpressionDef>&, long, long);
     virtual EEventType GetType() const;

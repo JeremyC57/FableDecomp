@@ -13,7 +13,18 @@
 #include "stlport/fable_containers.h"
 #endif
 
+#ifdef FABLE_RETAIL_MICROTHREAD_NAMESPACE
+// Opt-in (rows 0x00A44740, 0x00A44620, 0x00A447D0): MicroThreadInfo is a class of the namespace MicroThread and the two functions stand beside it,
+// as in Ego_r.pdb and FableWin.pdb. Declarations only.
+namespace MicroThread {
+    class MicroThreadInfo;
+    MicroThreadInfo* FABLE_FASTCALL CreateMicroThread(void (* const entry)(void*), void* const argument);   // 0x009D8710
+    void FABLE_FASTCALL DeleteMicroThread(MicroThreadInfo* thread);      // 0x009D8640
+}
+using MicroThread::MicroThreadInfo;
+#else
 struct MicroThreadInfo;
+#endif
 
 class CSuspendableProcessMicrothread : public CASuspendableProcess {
 public:

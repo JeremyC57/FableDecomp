@@ -9,6 +9,9 @@ class CCompressionInfo;
 class CACompressor : public CBaseClass {
 public:
     CACompressor(long);
+#ifdef FABLE_RETAIL_CACOMPRESSOR_WORKSPACE_CTOR
+    CACompressor(void* workspace, long workspace_size);          // 0x00A3AE70 (Ego_r.pdb, FableWin.pdb)
+#endif
 #ifndef FABLE_RETAIL_CACOMPRESSOR_IMPLICIT_DTOR_PASS33
     virtual ~CACompressor();
 #endif

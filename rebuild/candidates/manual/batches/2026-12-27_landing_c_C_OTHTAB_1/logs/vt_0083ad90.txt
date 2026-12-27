@@ -1,0 +1,2 @@
+0083ad90.obj ??_7CBase@NHeroStatModifierEvent@@6B@ retail 0127232c slots 1 OK notes 0
+GATE2 OK

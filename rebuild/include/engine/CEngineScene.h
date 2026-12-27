@@ -32,6 +32,11 @@ class CEngineScene : public CBaseClassNonCopyable {
 public:
     void RenderEntireScene(EEngineRenderLayer layer);
     void InvalidateBoundingBoxesAndDrawDistances(); // Ego_r00A46C40/FableWin02E21B80; native00B93500
+#ifdef FABLE_RETAIL_CENGINESCENE_ENUMERATESCENE
+    // Opt-in (row 0x00B320A0): Ego_r.pdb / FableWin.pdb ?EnumerateScene@CEngineScene@@QAEXAAVCEngineSceneEnumerator@@@Z, out of line in retail. Declaration only.
+public:
+    void EnumerateScene(class CEngineSceneEnumerator& enumerator);       // 0x00B93290
+#endif
 #ifdef FABLE_RETAIL_CENGINESCENE_ADDPRIMITIVE
     // Opt-in (rows 0x00B94D30, 0x00BACDD0, 0x00B9AB30): Ego_r.pdb / FableWin.pdb ?AddPrimitive@CEngineScene@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z. Declaration only.
     void AddPrimitive(CEngineInternalPrimitiveBase& primitive, unsigned long flags);   // 0x00B94D30

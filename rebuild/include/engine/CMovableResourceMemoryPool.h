@@ -19,9 +19,11 @@ virtual void MoveResource(void *,long,void *,void *,unsigned long);
 virtual bool CanMoveResource(void *,long);
 virtual void ValidateResource(void *);
 public:
+#ifndef FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL_IMPLICIT_DTOR // retail opt-in: the compiler's own; 0x00A62F90 calls ~CHandleBasedMemoryPool directly
 virtual ~CMovableResourceMemoryPool();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CMovableResourceMemoryPool)==0x464);
+FABLE_STATIC_ASSERT_AT(24, sizeof(CMovableResourceMemoryPool)==0x464);
 #endif
 #else
 #ifndef FABLE_ENGINE_CMOVABLERESOURCEMEMORYPOOL_H
@@ -45,8 +47,8 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CMovableResourceMemoryPool) == 0x464);
-FABLE_STATIC_ASSERT(offsetof(CMovableResourceMemoryPool, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(48, sizeof(CMovableResourceMemoryPool) == 0x464);
+FABLE_STATIC_ASSERT_AT(49, offsetof(CMovableResourceMemoryPool, __vftable) == 0x0);
 
 #endif // FABLE_ENGINE_CMOVABLERESOURCEMEMORYPOOL_H
 

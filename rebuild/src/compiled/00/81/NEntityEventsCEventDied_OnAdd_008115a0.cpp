@@ -1,5 +1,5 @@
 // NEntityEvents::CEventDied::OnAdd(const CTCEntityEvents& events) -- when the killer is a hero with hero stats, tell the stats about the kill (a CKilledThing modifier event carrying the dead thing's creature-def value) unless the dead thing is flagged or is a ghost sword
-// Leaf: OnAdd
+// Leaf: ?OnAdd@CEventDied@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z; 004365b0: ?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008115A0, length 297 bytes (+ int3 padding), `ret 4`.
@@ -21,6 +21,7 @@
 // pointer lives in the dead `events` slot and the 0xa0 key shares its word with the stack event.
 #include "fable_compiler.h"
 class CTCBase;
+class CCreatureStatsDef;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
@@ -108,7 +109,7 @@ class CDefClassBase : public CDefPointee { public:
 class CThingBaseDef : public CDefClassBase { public: };
 class CCreatureDef : public CDefClassBase { public:
     unsigned char _pad20[0x40 - 0x20];
-    long m_value40;                                     // +0x40 the value the kill event reports
+    CCreatureStatsDef* m_value40;                       // +0x40 PStats (Ego_r.pdb), the def the event refers to
 };
 class CDefinitionManager { public:
     friend class CDefClassBase;
@@ -153,16 +154,8 @@ class CGameDefinitionManager : public CDefinitionManager { public:
     static CGameDefinitionManager& __fastcall Get();    // 0x0044C6B0
 };
 
-namespace NHeroStatModifierEvent {
-class CBase { public:
-    virtual void v00();
-};
-struct CKilledThing : CBase {                           // vtable 0x0127233C
-    long m_value;
-    CKilledThing(long value) : m_value(value) {}
-    virtual void v00();
-};
-}
+#define FABLE_RETAIL_NHEROSTATMODIFIEREVENT_KILLS
+#include "engine/NHeroStatModifierEvent_CHitThing.h"
 class CTCHeroStats { public:
     void InformOfEvent(const NHeroStatModifierEvent::CBase& event);   // 0x0057A56C (Ego_r.pdb, by reference)
 };
@@ -180,24 +173,16 @@ class CTCEntityEvents { public:
     const CThing* GetThing() const { return ParentThing; }
 };
 
-namespace NEntityEvents {
-class CEventBase { public:
-    virtual void v00();
-    virtual void v01();
-    virtual void OnAdd(const CTCEntityEvents& events);
-    long m_frame;                                       // +0x04
-};
-struct CEventDied : CEventBase {
-    CBaseIntelligentPointer m_pKiller;                  // +0x08
-    virtual void OnAdd(const CTCEntityEvents& events);
-};
+#define FABLE_RETAIL_CEVENTDIED_CANONICAL_BASE
+#include "engine/NEntityEvents_CEventDied.h"
 
+namespace NEntityEvents {
 void CEventDied::OnAdd(const CTCEntityEvents& events)
 {
-    if (((CThing*)m_pKiller.GetPItem()) == 0)
+    if (((CThing*)PKilledBy.GetPItem()) == 0)
         return;
     CTCHeroStats* stats;
-    if (!((CThing*)m_pKiller.GetPItem())->GetInterface(&stats, 4))
+    if (!((CThing*)PKilledBy.GetPItem())->GetInterface(&stats, 4))
         return;
     CDefPointer<const CThingBaseDef> def;
     CGameDefinitionManager::Get().GetDef(events.GetThing()->GetGlobalDefIndex(), &def);
@@ -210,7 +195,7 @@ void CEventDied::OnAdd(const CTCEntityEvents& events)
         flagged = true;
     bool ghost = CTCGhostSword::IsThingGhostSword(thing);
     if (!flagged && !ghost) {
-        NHeroStatModifierEvent::CKilledThing event(creatureDef->m_value40);
+        NHeroStatModifierEvent::CKilledThing event(*creatureDef->m_value40);
         stats->InformOfEvent(event);
     }
 }

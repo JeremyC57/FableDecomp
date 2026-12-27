@@ -18,6 +18,10 @@ public:
 #ifdef FABLE_RETAIL_CRESOURCE_UNLOAD_NEXT_PASS33
     bool UnloadNextResource(unsigned long min_size);
 #endif
+#ifdef FABLE_RETAIL_CRESOURCELIST_CTOR
+    // Opt-in (rows 0x009FC570, 0x009FC5F0): ??0CResourceList@@QAE@XZ. A declaration only.
+    CResourceList();                                                     // 0x009FC570
+#endif
     virtual ~CResourceList();
     virtual bool HandleFailedAllocation(unsigned long);
 #ifdef FABLE_RETAIL_CRESOURCELIST_FRAME_END_PASS33

@@ -1,0 +1,18 @@
+SELECTION_CHANGE 00450be3 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCGameDefinitionManager@@UAEPAXI@Z
+SELECTION_CHANGE 00450bff NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CGameDefinitionManager@@UAE@XZ
+SELECTION_CHANGE 0069e790 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCGameCameraManager@@UAEPAXI@Z
+SELECTION_CHANGE 006c2e90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCLevelLoader@@UAEPAXI@Z
+SELECTION_CHANGE 00812130 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEventShownItem@NEntityEvents@@UAEPAXI@Z
+SELECTION_CHANGE 0083ad90 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CBase@NHeroStatModifierEvent@@QAE@XZ
+SELECTION_CHANGE 0084b010 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z
+SELECTION_CHANGE 0084b670 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z
+SELECTION_CHANGE 0084b690 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEventExpressionPerformedTo@NEntityEvents@@UAE@XZ
+SELECTION_CHANGE 0088cf00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIBrain@@UAEPAXI@Z
+SELECTION_CHANGE 009b9270 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDefinitionManager@@UAEPAXI@Z
+SELECTION_CHANGE 009e4980 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCJoystick@@UAEPAXI@Z
+SELECTION_CHANGE 00a0a8f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSystemFont@@QAE@XZ
+SELECTION_CHANGE 00a19b20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNavigatorFlyer@@UAEPAXI@Z
+SELECTION_CHANGE 00a2aa80 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z
+SELECTION_CHANGE 00a62f90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMovableResourceMemoryPool@@UAEPAXI@Z
+SELECTION_CHANGE 00b31d80 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEngineSceneEnumerator@@QAE@XZ
+SELECTION_CHANGE summary: 117 rows measured, 100 unchanged, 17 changed, 0 not measured

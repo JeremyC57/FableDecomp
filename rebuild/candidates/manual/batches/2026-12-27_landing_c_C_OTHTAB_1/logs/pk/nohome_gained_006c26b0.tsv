@@ -1,0 +1,13 @@
+??0?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@1@PAU?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@1@@Z
+??0?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ
+??0?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@QAE@XZ
+??0?$list@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@1@@Z
+??1?$CCountedPointer@VCObject@CLevelLoader@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@QAE@XZ
+??_G?$CCountedPointer@VCObject@CLevelLoader@@@@QAEPAXI@Z
+?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@2@IPBX@Z
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@2@I@Z

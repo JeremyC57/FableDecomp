@@ -1,0 +1,7 @@
+008d4740.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+008d4740.obj ??_7CGameScriptThing@@6B@ retail 012852cc slots 79 OK notes 0
+  0 OK 008d4720 ??_ECGameScriptThing@@UAEPAXI@Z ??_G bytes EQ (30)
+008d4740.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

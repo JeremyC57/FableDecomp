@@ -1,0 +1,5 @@
+# leaf ??_GCKeyboardDX@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CKeyboard@@QAE@XZ
+EQ	EQ	00a66ae0	b,c	pickany	30	30	n	n	??_GCKeyboard@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CKeyboardDX@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?MakeOne_00ab6a50@@YAPAXXZ

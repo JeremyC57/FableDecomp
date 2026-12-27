@@ -1,0 +1,18 @@
+# leaf ??0CSystemManager@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCDebugManager@@@@QAE@XZ
+EQ	EQ	009a6ea0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCDebugManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCInputManager@@@@QAE@XZ
+EQ	EQ	009a6f50	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCInputManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCDisplayManager@@@@QAE@XZ
+EQ	EQ	009a6f90	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCDisplayManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCGraphicBankManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCGraphicBankManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCMeshBankManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCMeshBankManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCASoundManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCASoundManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCFontManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCFontManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCProfileManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCProfileManager@@@@QAE@XZ
+EQ	EQ	009a75a0	b,c	pickany	30	30	n	y	??_GCSystemManager@@UAEPAXI@Z

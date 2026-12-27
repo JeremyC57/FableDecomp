@@ -1,0 +1,15 @@
+# leaf ??_GCGameDefinitionManager@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCGlobalDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCEngineDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCEnvironmentDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCHeroStatsDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCGlobalDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCEngineDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCEnvironmentDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCHeroStatsDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCGlobalDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCEngineDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCEnvironmentDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCHeroStatsDef@@@@QAE@XZ
+EQ	EQ	0044c6c2	b,c	strong	93	93	n	n	??0CGameDefinitionManager@@QAE@XZ
+EQ	EQ	00450bff	a,b,c	pickany	115	115	y	y	??1CGameDefinitionManager@@UAE@XZ

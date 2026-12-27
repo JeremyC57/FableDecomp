@@ -1,0 +1,5 @@
+00a0a8f0.obj ??_7CRenderManagerCore@@6B@ retail 0129c9a4 slots 1 OK notes 0
+  0 OK 00a0b590 ??_ECRenderManagerCore@@UAEPAXI@Z ??_G bytes EQ (71)
+00a0a8f0.obj ??_7CSystemFont@@6B@ retail 0129c998 slots 2 OK notes 0
+  0 OK 00a0a920 ??_ECSystemFont@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

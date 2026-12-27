@@ -1,0 +1,4 @@
+# leaf ??0CResource@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+NEQ	NEQ	004664e0	b,c	pickany	30	31	n	n	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NEQ	NEQ	004664ff	c	pickany	30	28	n	y	??_GCResource@@UAEPAXI@Z

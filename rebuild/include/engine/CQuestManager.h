@@ -669,8 +669,15 @@ private:
     std::vector<CCharString> BetweenStartAndEndScreenQuests; // +0x4c (Ego_r vector<CCharString>)
     unsigned char _pad_0x58[0x5c - 0x58];                    // +0x58 AvailableQuestCardTypes
 #else
+#ifdef FABLE_RETAIL_CQUESTMANAGER_GAMESCRIPTTHINGMANAGER   // opt-in (account C, 2026-12-26, row 0x008D1B80): ?GetGameScriptThingManager@CQuestManager@@QAEAAVCGameScriptThingManager@@XZ (FableWin.pdb), inline in Fable.exe, over the first member with its type of Ego_r.pdb
+    class CGameScriptThingManager& GetGameScriptThingManager() { return *PGameScriptThingManager; }
+private:
+    CCountedPointer<class CGameScriptThingManager> PGameScriptThingManager;   // +0x04
+    unsigned char _pad_0x0c[0x5c - 0x0c];                    // +0x0c RuntimeQuestPersistence .. AvailableQuestCardTypes
+#else
 private:
     unsigned char _pad_0x04[0x5c - 0x04];                    // +0x04 PGameScriptThingManager .. AvailableQuestCardTypes
+#endif
 #endif
     std::list<CIntelligentPointer<CThing> > ActiveQuestCards;    // +0x5c
     std::list<CIntelligentPointer<CThing> > CompletedQuestCards; // +0x60

@@ -1,4 +1,5 @@
 // Leaf: ?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
+#define FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_GETLIFETIME
 #define FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE
 #define FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY
 #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
@@ -117,6 +118,7 @@ void NEntityEvents::CEventBase::OnAdd(const CTCEntityEvents&) {}
 long NEntityEvents::CEventBase::GetLifeTime() const {return 0;}
 bool NEntityEvents::CEventBase::IsReadyToDie() const {return false;}
 NEntityEvents::EEventType NEntityEvents::CEventExpressionPerformedTo::GetType() const {return StatGetType();}
+long NEntityEvents::CEventExpressionPerformedTo::GetLifeTime() const {return 0;}
 static NEntityEvents::CEventExpressionPerformedTo* submitted;
 void CTCEntityEvents::AddEvent(NEntityEvents::CEventBase* event) {
     valid &= this==reinterpret_cast<CTCEntityEvents*>(events); ++submissions;

@@ -1,0 +1,3 @@
+00ab7850.obj ??_7CJoystickDX@@6B@ retail 0129ea7c slots 19 OK notes 0
+  9 OK 00ab7950 ??_ECJoystickDX@@UAEPAXI@Z ??_G bytes EQ (76)
+GATE2 OK

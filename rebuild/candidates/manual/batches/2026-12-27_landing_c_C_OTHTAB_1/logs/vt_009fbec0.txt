@@ -1,0 +1,11 @@
+009fbec0.obj ??_7CFailedAllocationHandler@@6B@ retail 0129b874 slots 2 OK notes 0
+  0 OK 009d5140 ??_ECFailedAllocationHandler@@UAEPAXI@Z ??_G bytes EQ (31)
+009fbec0.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+009fbec0.obj ??_7CResource@@6B@ retail 012354a4 slots 10 OK notes 0
+  0 OK 004664ff ??_ECResource@@UAEPAXI@Z ??_G bytes EQ (28)
+009fbec0.obj ??_7CResourceBank@@6B@ retail 0129c814 slots 1 OK notes 0
+  0 OK 009fc750 ??_ECResourceBank@@UAEPAXI@Z ??_G bytes EQ (30)
+009fbec0.obj ??_7CResourceList@@6B@ retail 0129c808 slots 2 OK notes 0
+  0 OK 009fc700 ??_ECResourceList@@UAEPAXI@Z ??_G bytes EQ (67)
+GATE2 OK

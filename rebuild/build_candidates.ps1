@@ -224262,7 +224262,7 @@ $catalog = @(
         Module = 'CSuspendableProcessMicrothread'
         Source = '00/a4/CSuspendableProcessMicrothread_CSuspendableProcessMicrothread_00a44740.cpp'
         TestSource = '00/a4/CSuspendableProcessMicrothread_CSuspendableProcessMicrothread_00a44740_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00a44740_TEST PASS'
     }
     [pscustomobject]@{

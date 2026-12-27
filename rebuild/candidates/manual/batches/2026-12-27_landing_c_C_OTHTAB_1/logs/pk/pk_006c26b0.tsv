@@ -1,0 +1,17 @@
+# leaf ??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCObject@CLevelLoader@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@1@PAU?$_List_node@V?$CCountedPointer@VCObject@CLevelLoader@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCObject@CLevelLoader@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@1@@Z
+EQ	EQ	006c2c00	a2,b,c	pickany	89	89	n	n	?clear@?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAEXXZ
+EQ	EQ	006c2ce0	b,c	pickany	25	25	n	n	??1?$_List_base@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@V?$CCountedPointer@VCObject@CLevelLoader@@@@V?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCObject@CLevelLoader@@@@@1@@Z
+EQ	EQ	006c2e90	b,c	pickany	40	40	n	y	??_GCLevelLoader@@UAEPAXI@Z

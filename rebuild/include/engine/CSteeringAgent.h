@@ -48,6 +48,10 @@ public:
     float PeekBestDistRight() const { return BestDistRight; }
     float PeekBestDistLeft() const { return BestDistLeft; }
 #endif
+#ifdef FABLE_RETAIL_CSTEERINGAGENT_CREATELINELIST
+ // Opt-in (row 0x00A1BFC0): Ego_r.pdb and FableWin.pdb ?CreateLineList@CSteeringAgent@@QAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z.
+ void CreateLineList(std::vector<C3DVector, std::allocator<C3DVector> >& lines);   // 0x00A1B470
+#endif
 #ifdef FABLE_RETAIL_CSTEERINGAGENT_MOVETOWARD_PASS26
  // Both PDBs and original031ac720 dispatch/accessor chain.
  void SetCurrentMaxSpeed(float speed){CurrentMaxSpeed=speed;}

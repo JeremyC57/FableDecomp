@@ -1,0 +1,67 @@
+moves 64 expected 64
+
+MOVE	00450be3	agree_unverified	->	agree_pdb	1	??_GCGameDefinitionManager@@UAEPAXI@Z
+MOVE	00450bff	split_unknown	->	agree_pdb	1	??1CGameDefinitionManager@@UAE@XZ
+MOVE	00462cb0	split_fixable	->	agree_pdb	1	??4?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	00699bf0	split_fixable	->	agree_pdb	1	??1CGameCameraManager@@UAE@XZ
+MOVE	0069e790	rtti_identified	->	agree_pdb	1	??_GCGameCameraManager@@UAEPAXI@Z
+MOVE	006c2e90	rtti_identified	->	agree_pdb	1	??_GCLevelLoader@@UAEPAXI@Z
+MOVE	007044b0	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCScriptThing@@@@SIXPAX@Z
+MOVE	007046d0	split_fixable	->	agree_pdb	1	?SetImplementation@CScriptThing@@QAEXV?$CCountedPointer@VCScriptThing@@@@@Z
+MOVE	00704730	split_fixable	->	agree_pdb	1	?GetNullScriptThing@CGameScriptThingManager@@QAE?AVCScriptThing@@XZ
+MOVE	008116d0	split_unknown	->	agree_pdb	1	??1CEventShownItem@NEntityEvents@@UAE@XZ
+MOVE	00812130	agree_unverified	->	agree_pdb	1	??_GCEventShownItem@NEntityEvents@@UAEPAXI@Z
+MOVE	0084b670	agree_unverified	->	agree_pdb	1	??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z
+MOVE	0084b690	split_unknown	->	agree_pdb	1	??1CEventExpressionPerformedTo@NEntityEvents@@UAE@XZ
+MOVE	0088bbe0	split_fixable	->	agree_pdb	1	??1CAIBrain@@UAE@XZ
+MOVE	0088cf00	rtti_identified	->	agree_pdb	1	??_GCAIBrain@@UAEPAXI@Z
+MOVE	008cff60	agree_unverified	->	agree_pdb	1	??0CGameScriptThing@@AAE@AAVCWorld@@@Z
+MOVE	008d0820	rtti_identified	->	agree_pdb	1	?IsOpenDoor@CGameScriptThing@@UBE_NXZ
+MOVE	008d1890	rtti_identified	->	agree_pdb	1	?MsgWhoHitMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+MOVE	008d1b80	rtti_identified	->	agree_pdb	1	?MsgWhoTalkedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+MOVE	008d1dd0	rtti_identified	->	agree_pdb	1	?MsgWhoExpressedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+MOVE	008d21b0	rtti_identified	->	agree_pdb	1	?MsgWhoKnockedMeOut@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+MOVE	008d4690	rtti_identified	->	agree_pdb	1	?GetScriptCounter@CGameScriptThing@@UAEJXZ
+MOVE	008f5bf0	agree_unverified	->	agree_pdb	1	?ModifyHeroStats@CKnockedThingUnconscious@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z
+MOVE	008f5c20	standin	->	agree_pdb	1	?ModifyHeroStats@CKilledThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z
+MOVE	009b02e0	split_fixable	->	agree_pdb	1	??1CDefinitionManager@@UAE@XZ
+MOVE	009b9270	agree_unverified	->	agree_pdb	1	??_GCDefinitionManager@@UAEPAXI@Z
+MOVE	009d8640	split_unknown	->	agree_pdb	1	?DeleteMicroThread@MicroThread@@YIXPAVMicroThreadInfo@1@@Z
+MOVE	009d8710	split_fixable	->	agree_pdb	1	?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@Q6AXPAX@ZQAX@Z
+MOVE	009e4420	split_fixable	->	agree_pdb	1	??1CJoystick@@UAE@XZ
+MOVE	009e4980	rtti_identified	->	agree_pdb	1	??_GCJoystick@@UAEPAXI@Z
+MOVE	009fc5c0	split_fixable	->	agree_pdb	1	??1CResourceList@@UAE@XZ
+MOVE	00a02db0	split_fixable	->	agree_pdb	1	??1CHandleBasedMemoryPool@@UAE@XZ
+MOVE	00a15670	split_fixable	->	agree_pdb	1	??0CNavigatorManager@@QAE@KPAKABVCNavigatorManagerExternalInterface@@@Z
+MOVE	00a17590	rtti_identified	->	agree_pdb	1	?AddNewClassType@CNavigatorManager@@UAEXABVCClassTypeInit@@@Z
+MOVE	00a18f00	rtti_identified	->	agree_pdb	1	?MoveToNavLineOfSightProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
+MOVE	00a18f20	rtti_identified	->	agree_pdb	1	?CalculateRouteFromTo@CNavigatorFlyer@@UAEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@@Z
+MOVE	00a18f70	split_fixable	->	agree_pdb	1	?Create@CNavigatorFlyer@@SIPAV1@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z
+MOVE	00a19ac0	rtti_identified	->	agree_pdb	1	?CreateLineList@CNavigatorBase@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+MOVE	00a19b20	rtti_identified	->	agree_pdb	1	??_GCNavigatorFlyer@@UAEPAXI@Z
+MOVE	00a1b470	split_fixable	->	agree_pdb	1	?CreateLineList@CSteeringAgent@@QAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+MOVE	00a1bfc0	rtti_identified	->	agree_pdb	1	?CreateLineList@CNavigatorAStar@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+MOVE	00a2aa80	agree_unverified	->	agree_pdb	1	??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z
+MOVE	00a36f90	split_fixable	->	agree_pdb	1	?AddNewClassType@CClassFactory@@MAEXABVCClassTypeInit@@@Z
+MOVE	00a373b0	split_fixable	->	agree_pdb	1	??0CClassFactory@@IAE@E@Z
+MOVE	00a3ae70	agree_unverified	->	agree_pdb	1	??0CACompressor@@QAE@PAXJ@Z
+MOVE	00a445d0	agree_unverified	->	agree_pdb	1	??0CASuspendableProcess@@QAE@_NJM@Z
+MOVE	00a44620	split_fixable	->	agree_pdb	1	??1CSuspendableProcessMicrothread@@MAE@XZ
+MOVE	00a446a0	split_fixable	->	agree_pdb	1	?ThreadEntry@CSuspendableProcessMicrothread@@CAXPAX@Z
+MOVE	00a44740	split_fixable	->	agree_pdb	1	??0CSuspendableProcessMicrothread@@IAE@_NJM@Z
+MOVE	00a44a40	rtti_conflict	->	agree_pdb	1	??_GCSuspendableProcessMicrothread@@MAEPAXI@Z
+MOVE	00a47180	split_fixable	->	agree_pdb	1	??1CNavigatorBase@@UAE@XZ
+MOVE	00a62f70	rtti_identified	->	agree_pdb	1	?CanMoveResource@CMovableResourceMemoryPool@@MAE_NPAXJ@Z
+MOVE	00a62f90	rtti_identified	->	agree_pdb	1	??_GCMovableResourceMemoryPool@@UAEPAXI@Z
+MOVE	00a66ac0	rtti_identified	->	agree_pdb	1	?SetHasInputFocus@CKeyboard@@UAEX_N@Z
+MOVE	00ab4700	rtti_identified	->	agree_pdb	1	?SetPos@CMouseDX@@UAEXPBVC2DVector@@@Z
+MOVE	00ab5710	split_fixable	->	agree_pdb	1	?SetExclusiveMode@CMouseDX@@UAE_N_N@Z
+MOVE	00ab6450	split_fixable	->	agree_pdb	1	?SetExclusiveMode@CKeyboardDX@@UAE_N_N@Z
+MOVE	00ab7900	rtti_identified	->	agree_pdb	1	?GetJoystickDeviceNumber@CJoystickDX@@UBEJXZ
+MOVE	00ab7930	rtti_identified	->	agree_pdb	1	?AddRumble@CJoystickDX@@UAEXJABVCInitRumble@CJoystick@@_N@Z
+MOVE	00ab7940	rtti_identified	->	agree_pdb	1	?ClearAllRumbles@CJoystickDX@@UAEXXZ
+MOVE	00b36c00	agree_unverified	->	agree_pdb	1	??0CEngineSceneEnumeratorResetVisibilityRatio@@QAE@W4EEngineOcclusionLayer@@@Z
+MOVE	00b900a0	rtti_identified	->	agree_pdb	1	?ProcessPrimitive@CEngineSceneEnumeratorResetVisibilityRatio@@UAEXAAVCEngineInternalPrimitiveBase@@@Z
+MOVE	012723d8	split_fixable	->	agree_pdb	1	
+MOVE	012aca94	standin	->	agree_std	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,7 @@
+# leaf ??_GCEngineSceneEnumeratorResetVisibilityRatio@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00b31d80	b,c	pickany	18	18	n	n	??0CEngineSceneEnumerator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSceneEnumerator@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSceneEnumeratorResetVisibilityRatio@@UAE@XZ
+EQ	EQ	00b31dc0	b,c	pickany	30	30	n	n	??_GCEngineSceneEnumerator@@UAEPAXI@Z
+EQ	EQ	00b36c00	b,c	strong	27	27	n	n	??0CEngineSceneEnumeratorResetVisibilityRatio@@QAE@W4EEngineOcclusionLayer@@@Z
+EQ	EQ	00b320a0	b,c	strong	88	88	n	n	?ResetVisibilityRatios@CEnginePrimitiveRenderer@@AAEXXZ

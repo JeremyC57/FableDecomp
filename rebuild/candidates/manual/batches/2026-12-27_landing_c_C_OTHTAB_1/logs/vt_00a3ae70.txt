@@ -1,0 +1,3 @@
+00a3ae70.obj ??_7CACompressor@@6B@ retail 0129b424 slots 5 OK notes 0
+  0 OK 009c6f40 ??_ECACompressor@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

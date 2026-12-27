@@ -9,7 +9,9 @@
 class CSystemFontCharacter;
 class CSystemFont : public CInitBaseClass {
 public:
+#ifndef FABLE_RETAIL_CSYSTEMFONT_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26, row 0x00A0A8F0): Ego_r.pdb and FableWin.pdb mark the constructor compiler-generated; the switch leaves the declaration out
     CSystemFont();
+#endif
     bool Initialise();                                                   // 0x00A6C170
     void Uninitialise();                                                 // 0x00A6C120
     CSystemFontCharacter* GetCharacter(unsigned char);

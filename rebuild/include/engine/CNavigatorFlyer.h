@@ -13,6 +13,13 @@ protected:
  CNavigatorFlyer(CNavigatorManager&,const CNavigatorExternalInterface&);
 public:
 #endif
+#ifdef FABLE_RETAIL_CNAVIGATORFLYER_CREATE
+ // Opt-in (row 0x00A18F70): both PDBs; Fable.exe has the protected constructor expanded in Create only. Without _CTOR_PASS31.
+ static CNavigatorFlyer* __fastcall Create(CNavigatorManager& manager, const CNavigatorExternalInterface& external_interface);   // 0x00A18F70
+protected:
+ CNavigatorFlyer(CNavigatorManager& manager, const CNavigatorExternalInterface& external_interface) : CNavigatorBase(manager, 4, external_interface) {}
+public:
+#endif
  virtual ENavigatorReturn MoveToPos(const C3DVector&,const C3DVector&,float,C3DVector&,bool,bool,bool,bool,bool,bool,float);
  virtual ENavigatorReturn MoveToPosProximity(const C3DVector&,const C3DVector&,float,float,C3DVector&,bool,bool,bool,bool,bool,bool,float);
  virtual ENavigatorReturn MoveToNavLineOfSightProximity(const C3DVector&,const C3DVector&,float,float,C3DVector&,bool,bool,bool,bool,bool,bool,float);
@@ -26,7 +33,9 @@ public:
  virtual void UpdateLastPosition(const C3DVector&);
  virtual void CalculateRouteFromTo(const C3DVector&,const C3DVector&,std::vector<std::pair<C2DVector,unsigned char>,std::allocator<std::pair<C2DVector,unsigned char> > >&);
  virtual void InitialiseFromPreCalculatedRoute(const C3DVector&,const std::vector<std::pair<C2DVector,unsigned char>,std::allocator<std::pair<C2DVector,unsigned char> > >&,const C3DVector&);
+#ifndef FABLE_RETAIL_CNAVIGATORFLYER_CREATE   // both PDBs mark the destructor as compiler-generated: slot 0 0x00A19B20 calls ~CNavigatorBase 0x00A47180
  virtual ~CNavigatorFlyer();
+#endif
 private:
  C3DVector DestinationPos;
 };

@@ -1,0 +1,5 @@
+# leaf ??_GCHandleBasedMemoryPool@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CHandleInfoArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CHandleInfoArray@@QAE@XZ
+NEQ	NEQ	00a02d20	b,c	pickany	49	129	n	n	??0CHandleBasedMemoryPool@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	82	-	n	n	?Create_CHandleBasedMemoryPool@@YAPAVCHandleBasedMemoryPool@@XZ

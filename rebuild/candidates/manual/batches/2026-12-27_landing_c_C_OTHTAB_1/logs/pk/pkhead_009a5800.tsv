@@ -1,0 +1,10 @@
+# leaf ??1CSystemManager@@UAE@XZ  source_a=yes  
+EQ	EQ	009a6ea0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCDebugManager@@@@QAE@XZ
+EQ	EQ	009a6f50	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCInputManager@@@@QAE@XZ
+EQ	EQ	009a6f90	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCDisplayManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCGraphicBankManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCMeshBankManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCFontManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCExtraManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCProfileManager@@@@QAE@XZ
+EQ	EQ	009a75a0	b,c	pickany	30	30	n	y	??_GCSystemManager@@UAEPAXI@Z

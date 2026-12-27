@@ -1,0 +1,12 @@
+# leaf ??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+EQ	EQ	009a4400	b	pickany	53	53	n	n	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@XZ
+EQ	EQ	00a2b630	a2,b,c	pickany	84	84	n	y	??1CMeshData@CPhysicsMeshInfo@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?ReferenceMeshDataConstructor@@YAPAXPBVCPhysicsMeshInfo@@@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyOne@@YAXPAVCMeshData@CPhysicsMeshInfo@@@Z
+EQ	EQ	00a2b610	b,c	pickany	30	30	n	y	??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z

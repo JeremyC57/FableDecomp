@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b02e0.cpp: 1 declarations added to the local model of CDefinitionManager, which has a shared header
+NOTE	rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b0470.cpp: 2 declarations added to the local model of CDefinitionManager, which has a shared header
+NOTE	rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b0470.cpp: 1 declarations added to the local model of CResourceList, which has a shared header
+NOTE	rebuild/tests/00/a1/CNavigatorManager_AddNewClassType_00a17590_test.cpp: gains SHARED_HEADER_AVAILABLE CClassTypeInit (engine/CClassTypeInit.h)
+NOTE	rebuild/tests/00/a4/CSuspendableProcessMicrothread_CSuspendableProcessMicrothread_00a44740_test.cpp: new local class Process (no shared header)
+NOTE	rebuild/tests/00/a4/CSuspendableProcessMicrothread_Restart_00a447d0_test.cpp: new local class Process (no shared header)
+NOTE	rebuild/tests/00/a6/CMovableResourceMemoryPool_CanMoveResource_00a62f70_test.cpp: new local class Pool (no shared header)
