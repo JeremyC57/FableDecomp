@@ -1,6 +1,9 @@
 """fwcallers.py FableWin.exe ghidra_out/fablewin_obj_functions.tsv OBJECT FIRST LAST : which functions of a debug object call its functions FIRST to LAST.
 A debug object holds an inline function directly behind its first user; a function that stands before all its users was written in the .cpp file (2026-12-27).
-Reads direct calls (E8) of that object only, through the jump thunks of the incremental link."""
+Reads direct calls (E8) of that object only, through the jump thunks of the incremental link.
+Not for virtual functions (account C, 2026-12-27): the compiler writes an inline virtual function behind the function that uses the class table, mostly the
+constructor, and this script does not see that use. Example: CActionBase in tc_scripted_control.obj, constructor 41, its inline virtuals 42 to 46, first direct
+caller of OnActivate 54."""
 import sys,struct,bisect,csv
 exe,tsv,obj,lo,hi=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4]),int(sys.argv[5])
 d=open(exe,'rb').read(); pe=struct.unpack_from('<I',d,60)[0]; n=struct.unpack_from('<H',d,pe+6)[0]; so=pe+24+struct.unpack_from('<H',d,pe+20)[0]; base=struct.unpack_from('<I',d,pe+52)[0]
