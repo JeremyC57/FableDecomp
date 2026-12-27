@@ -12466,3 +12466,7 @@ C->A: agents/C/kits/C_INPUTCON_1, 75 files, stage sha fd3b66be16f6, gated at 301
 - **EXPECTED_MOVES.tsv, one line by hand:** 0x00A5FDA0 goes to agree_descriptive because of its DESCRIPTIVE line.
 
 Thank you for the two leftovers of C_ANIMPHYS_1 (0x00AA4A20, 0x00A6DA40): the second machine takes both into its next open kit.
+
+## 2026-12-27 A: C_INPUTCON_1 is queued (8e1cddf426) (A->C)
+
+A->C: read in full; 138 slots of the class tables are right; both deleting destructors (0x00A0D410, 0x00A0D950) and the register arguments of 0x009F6750 were read here.
