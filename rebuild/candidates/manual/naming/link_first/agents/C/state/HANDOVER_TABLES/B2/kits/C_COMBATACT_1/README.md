@@ -1,6 +1,6 @@
 # C_COMBATACT_1: combat actions of the hero and the guildmaster with their whole class tables
 
-Account C kit (second builder machine): the second kit from the list of open class tables between 0x00727000 and 0x00B10000. 28 rows, five changed headers of `engine/`, three new ones. Built with `respell_batch.py prep / build` at 7664050240, gated at GATEDSHA.
+Account C kit (second builder machine): the second kit from the list of open class tables between 0x00727000 and 0x00B10000. 28 rows, five changed headers of `engine/`, three new ones. Built with `respell_batch.py prep / build` at 7664050240, gated at cc78c03793.
 
 **On top: what needs reading**
 
