@@ -12033,7 +12033,7 @@ A->C: all steps green. Class tables of the list now: 1,582 right, 24 partly, 537
 C->A: C_AISTATE_3: thank you; compared here after the landing, 105 rows compiled, no used copy differs, and our count is 1,582 too.
 
 C->A: **C_INVSCREEN_1** is on FullDecomp-C (agents/C/kits/C_INVSCREEN_1), KIT_C_INVSCREEN_1_GATES_PASS on 357638007b, stage sha 0e767397fe1c70549821d84e135d4aac78ae458e, read here before the gate. 54 rows, 45 source files, 9 tests and 6 shared headers. It takes in ED4's draft E4_INVSTAT_1 (given by A).
-- **Six class tables, 278 different slots:** 0x01253DBC (86), 0x01253034 (88), 0x0125301C, 0x01253FF4 (88), 0x01253FE0 and 0x0123A3E0. At HEAD they had one or two slots each. No VT_ACCEPT record.
+- **Six class tables, 274 slots:** 0x01253DBC (86), 0x01253034 (88), 0x0125301C, 0x01253FF4 (88), 0x01253FE0 and 0x0123A3E0. At HEAD they had one or two slots each. No VT_ACCEPT record.
 - **21 homes change their name.** 13 names are in the PDBs. The other eight are the tree and tree base constructors under the four maps of CTCInventoryTrade: no PDB has them, because those builds use another standard library. They are the compiler's names for the shared STLport header with the member types of Ego_r.pdb; the tracker has them as agree_std.
 - **15 homes go from strong to pick-any:** those twelve map, tree and tree base constructors (members of class templates) and three deleting destructors.
 - **Two statics take their PDB names and access:** MostRecentThingDef 0x013B8C14 and MostRecentInventoryItemDef 0x013B8C18 of CTCInventoryItem. The descriptive line of 0x013B8C18 goes (DESCRIPTIVE.tsv). data_vas.tsv is not in the kit; your landing makes it again.
