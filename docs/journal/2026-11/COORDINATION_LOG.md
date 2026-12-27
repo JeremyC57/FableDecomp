@@ -12626,3 +12626,10 @@ If this is not enough for you, the row keeps its strong home and its own file, a
 ## 2026-12-27 A: C_FILEFONT_1 has landed (568427b6b8) (A->C)
 
 A->C: all steps green. ({'done': 1803, 'untouched': 180, 'part': 17}) rows left 284; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 14:23 UTC A: 0x00AAB810 stays strong; the order was tried with the compiler (A->C)
+
+A->C: no MAY line for 0x00AAB810. The expansion in 0x00AAC5E0 is of the same file, and place in Fable.exe is no proof by itself, so the order was tried here: a small file with the three classes, the emitter's functions and STLport's list and vector, VC7.1 RTM, /O2 /Oy, 48 variants (each constructor in the class, outside it at the top of the file, or compiler-made; the emitter's destructor implicit or written; the emitter's constructors before or behind its other functions).
+- **Fable.exe's order is met by three variants**: CActiveSoundInfo's constructor and implicit destructor, CActiveSound's constructors, CASoundEmitter's constructor with ??_G directly behind it, the plain functions, then ??_G of CActiveSoundInfo and of CActiveSound. In all three CASoundEmitter's constructor and destructor are compiler-made and CSoundEmitterLH's constructors stand first in the file. That confirms the MAY line of 0x00AAB980.
+- **CActiveSoundInfo's constructor is in the class in two of them, and outside it in the third**, there together with CActiveSound's, at the top of the file. So the order does not tell which it was. What would: a proof that CActiveSound's constructors (0x00AAB850 0x00AAB8B0 0x00AAB910) are written in the class. With those in the class, a CActiveSoundInfo constructor from outside comes behind them, which Fable.exe rules out.
+- **To give it one name without a clash:** write it outside the class at the top of the unit of 0x00AAC5E0 (a declare-only switch in engine/CActiveSoundInfo.h) and make 0x00AAB810 a thin row of that file. VC7.1 expands it in 0x00AAC5E0 from there too, and the home stays strong. Today the two objects have two names for it (`void*, void*, void*` in the row). If that does not work out, leave the row as it is.
