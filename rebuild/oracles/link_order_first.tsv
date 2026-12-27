@@ -971,6 +971,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00ef7ab0	00e16a80	??1CIsThingConscious@NScript@@UAE@XZ	same	True
 00ef7ab0	00e16c40	??1CIsThingConscious@NScript@@UAE@XZ	same	True
 00ef7ab0	00d1e3e0	??1CIsThingConscious@NScript@@UAE@XZ	same	True
+00ef7ab0	00e386e0	??1CIsThingConscious@NScript@@UAE@XZ	same	True
 00cde330	00cddbc0	??_GCPersonalScriptMainScript@NScript@@UAEPAXI@Z	same	False
 00ce19e0	00cde350	??_GCPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z	same	False
 00cdeb40	00cdec30	??_GCArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z	differs	False
@@ -13099,3 +13100,5 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 006e6b60	006e61a0	??0CScriptConversation@@QAE@ABV0@@Z	same	True
 004da6c8	00816ac0	??1CHitLocation@NHitLocations@@QAE@XZ	same	False
 00485420	00993b50	-	-	-
+00450e6e	00693c70	??0?$_Rb_tree_base@U?$pair@$$CBJVCCharString@@@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z	same	True
+0045170f	00693c70	??0?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z	same	True
