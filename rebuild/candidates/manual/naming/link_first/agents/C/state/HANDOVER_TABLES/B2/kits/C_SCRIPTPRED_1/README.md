@@ -1,6 +1,6 @@
 # C_SCRIPTPRED_1: fifteen script rows on the shared classes, with the whole class tables of the predicates
 
-Account C kit, made on C's second machine, from the list of wrong class tables (group SCRIPT, 2026-12-27). 15 rows, no shared header changes, one home changes from strong to pick-any, no compiler flag change. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 7a150c72c9, gated at GATEDSHA.
+Account C kit, made on C's second machine, from the list of wrong class tables (group SCRIPT, 2026-12-27). 15 rows, no shared header changes, one home changes from strong to pick-any, no compiler flag change. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 7a150c72c9, gated at c6c8d4fc65.
 
 **On top: what needs reading**
 
