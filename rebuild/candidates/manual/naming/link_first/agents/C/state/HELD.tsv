@@ -197,3 +197,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 196	C_OPENTAB_2	67	9281b9f7f5	00cd46dad3	KIT_C_OPENTAB_2_GATES_PASS	agents/C/kits/C_OPENTAB_2	nothing
 197	C_ACTPTR_2	7	8e9fc61415	b0aa5ecb72	KIT_C_ACTPTR_2_GATES_PASS	agents/C/kits/C_ACTPTR_2	nothing
 198	C_ACTPTR_3	6	041c0e6304	9ce61d1951	KIT_C_ACTPTR_3_GATES_PASS	agents/C/kits/C_ACTPTR_3	nothing
+199	C_SCRIPTREST_1	7	7db8f00539	e14e9c6636	KIT_C_SCRIPTREST_1_GATES_PASS	agents/C/kits/C_SCRIPTREST_1	nothing
