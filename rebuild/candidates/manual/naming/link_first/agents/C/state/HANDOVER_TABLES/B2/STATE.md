@@ -93,7 +93,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | LANDED (1fbc4bd62d notes it), 18 rows |
 | C_COMBATACT_1 | D2 | LANDED (3ccba952da), 28 rows |
-| C_ACTPTR_1 | D2 | 83 rows (with C_ACTBASE_1), sha f533980c65aef459ff36fcf5ee09e68e81e82269, base 0a6d988277, read by B2, in `in/`; waits for C's answer, then full gate. Wrong used copies 0. After the landing A takes the two 0099a300 lines out of fold_list.tsv |
+| C_ACTPTR_1 | D2 | KIT_C_ACTPTR_1_GATES_PASS at 6c83282829, sha f533980c65, in `kits/C_ACTPTR_1`; C stores it, A lands it |
 | C_ACTBASE_1 | D2 | joined with C_ACTPTR_1 |
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |

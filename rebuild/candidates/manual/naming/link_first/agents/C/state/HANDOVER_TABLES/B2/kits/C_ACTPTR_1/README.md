@@ -1,6 +1,6 @@
 # C_ACTPTR_1: scripted-control and talk actions with their whole class tables, and nobody calls `~CActionBase` any more
 
-Account C kit (second builder machine): the third kit from the list of open class tables between 0x00727000 and 0x00B10000. 83 rows, eight changed headers of `engine/`, two new ones. Built with `respell_batch.py prep / build` at 0a6d988277, gated at GATEDSHA.
+Account C kit (second builder machine): the third kit from the list of open class tables between 0x00727000 and 0x00B10000. 83 rows, eight changed headers of `engine/`, two new ones. Built with `respell_batch.py prep / build` at 0a6d988277, gated at 6c83282829.
 
 **On top: what needs reading**
 
