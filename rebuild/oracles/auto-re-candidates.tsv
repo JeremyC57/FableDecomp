@@ -1064,7 +1064,7 @@ address	name	length	bytes
 004367c0	_global::StdList_Clear_004367c0	47	56578bf98b078b303bf074178d6424008bc68b3650e83a827c008b0783c4043bf075ed8b0789008b3f897f045f5ec3
 0045f630	CSpecialAbilitiesBattleChargeDef::Copy	5	e900000000
 0045e65b	COpinionPersonalityDef::Copy	5	e900000000
-0047200d	COpinionDeedReactionDef::`scalar_deleting_destructor'	38	568bf18d4e3ce81b0000008bcee8e1e2fbfff644240801740756e890c97800598bc65ec20400
+0047200d	COpinionDeedReactionDef::`scalar deleting destructor'	38	568bf18d4e3ce81b0000008bcee8e1e2fbfff644240801740756e890c97800598bc65ec20400
 0045855a	CObjectFamilyDef::~CObjectFamilyDef	25	568bf18b463c85c0740750e8aa647a00598bce5ee98d7dfdff
 00458476	CSoundDef::~CSoundDef	81	568bf18b466c85c0740750e88e657a00598b466085c0740750e880657a00598b465485c0740750e872657a00598b464885c0740750e864657a00598b463c85c0740750e856657a00598bce5ee9397efdff
 0045dd00	COpinionReactionMaskDef::Copy	5	e900000000
@@ -10684,7 +10684,7 @@ address	name	length	bytes
 00462678	CThingShotDef::Copy	5	e900000000
 00462969	CSimBuildingDef::Copy	5	e900000000
 004643ca	CThingBuildingDef::Copy	5	e900000000
-00472033	_global::TailJmp_OnReadFinished_00472033	5	e900000000
+00472033	std::vector<EOpinionAttitudeType>::~vector<EOpinionAttitudeType>	5	e900000000
 00472046	COpinionDeedReactionDef::Copy	5	e9ccfdffff
 00472e7e	CEnvironmentThemeDaySetDef::Copy	5	e900000000
 004734b2	CEnvironmentThemeDef::Copy	5	e98ffbffff

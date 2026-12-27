@@ -1,0 +1,2 @@
+SAME	0x0047200D new self (pickany) v 0x00471F60 (pickany): ??_GCOpinionDeedReactionDef@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x006C9C30 new self (pickany) v 0x006C5A80 (pickany): ??_GCTCHeroOpinionDeedLog@@UAEPAXI@Z [comdat_cmp IDENTICAL]

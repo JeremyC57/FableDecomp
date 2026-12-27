@@ -1,0 +1,6 @@
+SELECTION_CHANGE 00456ffe NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0COpinionSourceDef@@QAE@XZ
+SELECTION_CHANGE 00471f60 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0COpinionDeedReactionDef@@QAE@ABV0@@Z
+SELECTION_CHANGE 0047200d NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCOpinionDeedReactionDef@@UAEPAXI@Z
+SELECTION_CHANGE 00472033 NODUPLICATES -> ANY NOT STATED (template) ??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 00479574 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0COpinionDeedReactionDef@@QAE@XZ
+SELECTION_CHANGE summary: 7 rows measured, 2 unchanged, 5 changed, 0 not measured

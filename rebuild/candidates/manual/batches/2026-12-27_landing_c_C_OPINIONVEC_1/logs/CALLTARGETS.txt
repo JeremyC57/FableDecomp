@@ -1,0 +1,2 @@
+stand-in 006c5d70 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+CALLTARGETS C_OPINIONVEC_1: 28 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

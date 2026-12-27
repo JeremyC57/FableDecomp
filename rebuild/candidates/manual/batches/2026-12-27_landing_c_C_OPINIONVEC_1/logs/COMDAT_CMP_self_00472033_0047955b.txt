@@ -1,0 +1,7 @@
+selection	2	2	same
+size	5	14	DIFF
+value	0	0	same
+bytes	1c6805f0905b4f0651666bbd7d1c393e82239b4c	2a668cf6209ef1ba329cf62fd542bb534f7a8571	DIFF
+relocs	1	1	DIFF
+  reloc	+1	type 20	??1?$_Vector_base@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+DIFFERENT

@@ -1,0 +1,7 @@
+??0COpinionDeedReactionDef@@QAE@ABV0@@Z
+??0COpinionDeedReactionDef@@QAE@XZ
+??0COpinionSourceDef@@QAE@XZ
+??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+??1CTCHeroOpinionDeedLog@@UAE@XZ
+??_GCOpinionDeedReactionDef@@UAEPAXI@Z
+??_GCTCHeroOpinionDeedLog@@UAEPAXI@Z

@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00471f97	split_fixable	->	agree_pdb	1	??0?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@ABV01@@Z
+MOVE	0047200d	rtti_identified	->	agree_pdb	1	??_GCOpinionDeedReactionDef@@UAEPAXI@Z
+MOVE	00472033	split_unknown	->	agree_pdb	1	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+MOVE	00472038	split_unknown	->	agree_std	1	??1?$_Vector_base@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
