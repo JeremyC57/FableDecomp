@@ -1,0 +1,11 @@
+address	leaf
+00d167c0	?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ
+00d16bb0	?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ
+00d16dc0	?Init@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ
+00e04bd0	?Init@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ
+00e38f80	?Init@CAttackingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ
+00f08a30	?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ
+00f08c30	?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ
+00f08e90	?Init@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ
+00f28f90	??0CScriptDef@@QAE@XZ
+00f344c0	??0CFeatDef@@QAE@XZ

@@ -5,7 +5,7 @@
 #include <cstdarg>
 #include <new>
 #include "engine/C3DVector.h"
-#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
 #define FABLE_RETAIL_NSCRIPT
@@ -153,7 +153,7 @@ void CSuspendableProcessMicrothread::Restart() STUB
 void CSpawnedFuncBase::OnPredicateFail() STUB
 void CSpawnedFuncBase::OnInterrupted() STUB
 CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id) : CSuspendableProcessMicrothread(true, 0x40, 0.1f), ID(id), Name(Text(name)), AssociatedRegionName("") { }
-template <> CCountedPointer<const NScript::CPredicateBase>::~CCountedPointer() { }
+CSpawnedFuncBase::~CSpawnedFuncBase() { }
 // A thread: function, script and object behind the shared part; it is run through slot 4 of its table
 void CScriptBase::AddSpawnedFunction(CSpawnedFuncBase* thread, const CCharString& region)
 {

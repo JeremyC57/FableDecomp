@@ -1,11 +1,11 @@
-// Behaviour test for 0x00D16DC0 CBH_GangLeader::Init: runs the row's own function: every call of the game interface in its order, the members it writes, and each thread it starts, run through the class table in the row's object.
+// Behaviour test for 0x00E38F80 CAttackingAssassin::Init: runs the row's own function: every call of the game interface in its order, the members it writes, and each thread it starts, run through the class table in the row's object.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <cstdarg>
 #include <new>
 #include "engine/C3DVector.h"
-#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
 #define FABLE_RETAIL_NSCRIPT
@@ -23,8 +23,8 @@
 // The script and the entity as far as their names go; the row's object has the function
 namespace NScript {
 struct Access;
-class CQ_BountyHuntScript { public: void WatchForDecapitation(CScriptThing thing); void WatchForLeaderKilled(CScriptThing thing); class CBH_GangLeader { friend struct Access; virtual void Init(); }; };
-struct Access { static void Run(void* entity) { ((CQ_BountyHuntScript::CBH_GangLeader*)entity)->CQ_BountyHuntScript::CBH_GangLeader::Init(); } };
+class CV_AssassinAttacksScript { public: void WatchForAssassinDead(CScriptThing thing); class CAttackingAssassin { friend struct Access; virtual void Init(); }; };
+struct Access { static void Run(void* entity) { ((CV_AssassinAttacksScript::CAttackingAssassin*)entity)->CV_AssassinAttacksScript::CAttackingAssassin::Init(); } };
 }
 static int g_failed = 0;
 #define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
@@ -138,8 +138,11 @@ static void* __fastcall ThingGetDataString(void* self, int, void** out) { CHECK(
 static bool __fastcall ThingIsAlive(void* self, int) { return std::strcmp(((const char**)self)[1], "bandit 2") != 0; }
 static unsigned long g_entity[0x20], g_parent[0x100]; static void* g_bandits[9]; static int g_threads, g_asked, g_stopAt;
 static void Bandits(int n) { static const char* const names[3] = { "bandit 1", "bandit 2", "bandit 3" }; for (int i = 0; i < n; ++i) Make(g_bandits + 3 * i, names[i]); g_parent[0xa8 / 4] = (unsigned long)g_bandits; g_parent[0xac / 4] = (unsigned long)(g_bandits + 3 * n); }
-void NScript::CQ_BountyHuntScript::WatchForDecapitation(CScriptThing thing) { CHECK((void*)this == g_parent); Log("WatchForDecapitation %s", Name(thing)); }
-void NScript::CQ_BountyHuntScript::WatchForLeaderKilled(CScriptThing thing) { CHECK((void*)this == g_parent); Log("WatchForLeaderKilled %s", Name(thing)); }
+static void __fastcall EntityAttachToScript(void* self, int, const CScriptThing& a0, const CCharString& a1) { CHECK(self == g_game); Log("EntityAttachToScript %s %s", Name(a0), Text(a1)); }
+static void __fastcall EntitySetAsOpinionSource(void* self, int, const CScriptThing& a0, const CCharString& a1) { CHECK(self == g_game); Log("EntitySetAsOpinionSource %s %s", Name(a0), Text(a1)); }
+static void __fastcall SetThingPersistent(void* self, int, const CScriptThing& a0, int a1) { CHECK(self == g_game); Log("SetThingPersistent %s %d", Name(a0), a1 & 0xff); }
+static void __fastcall EntitySetCutsceneBehaviour(void* self, int, const CScriptThing& a0, int a1) { CHECK(self == g_game); Log("EntitySetCutsceneBehaviour %s %d", Name(a0), a1); }
+void NScript::CV_AssassinAttacksScript::WatchForAssassinDead(CScriptThing thing) { CHECK((void*)this == g_parent); Log("WatchForAssassinDead %s", Name(thing)); }
 CASuspendableProcess::CASuspendableProcess(bool, long, float) : StopRunning(false) { }
 CASuspendableProcess::~CASuspendableProcess() { }
 void CASuspendableProcess::SuspendableProcess() STUB
@@ -151,24 +154,23 @@ void CSuspendableProcessMicrothread::Restart() STUB
 void CSpawnedFuncBase::OnPredicateFail() STUB
 void CSpawnedFuncBase::OnInterrupted() STUB
 CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id) : CSuspendableProcessMicrothread(true, 0x40, 0.1f), ID(id), Name(Text(name)), AssociatedRegionName("") { }
-template <> CCountedPointer<const NScript::CPredicateBase>::~CCountedPointer() { }
+CSpawnedFuncBase::~CSpawnedFuncBase() { }
 // A thread: function, script and object behind the shared part; it is run through slot 4 of its table
 void CScriptBase::AddSpawnedFunction(CSpawnedFuncBase* thread, const CCharString& region)
 {
     CHECK((void*)this == g_parent && g_owners[0] == 6 + g_threads); ++g_threads;             // one owner more for each thread
-    CSpawnedFunc1<NScript::CQ_BountyHuntScript, CScriptThing>* t = (CSpawnedFunc1<NScript::CQ_BountyHuntScript, CScriptThing>*)thread;
+    CSpawnedFunc1<NScript::CV_AssassinAttacksScript, CScriptThing>* t = (CSpawnedFunc1<NScript::CV_AssassinAttacksScript, CScriptThing>*)thread;
     CHECK((void*)t->PClass == g_parent && !std::strcmp(Name(t->Par1), "me")); Log("spawn %s %d '%s'", Text(thread->Name), (int)thread->ID, Text(region));
     thread->SuspendableProcess(); CHECK(thread->StopRunning && g_owners[0] == 5 + g_threads);
 }
 static const char* const g_expected0[] = {   // the one path
-    "spawn ParentClass.WatchForLeaderKilled 0 ''",
-    "WatchForLeaderKilled me",
-    "spawn ParentClass.WatchForDecapitation 0 ''",
-    "WatchForDecapitation me",
-    "+1c 0",
-    "+20 0",
-    "+24 0",
-    "+28 0",
+    "EntityAttachToScript me V_AssassinAttacks",
+    "EntitySetAsOpinionSource me OPINION_SOURCE_SCRIPTED_ASSASSIN",
+    "SetThingPersistent me 1",
+    "EntitySetCutsceneBehaviour me 1",
+    "spawn ParentClass.WatchForAssassinDead 0 ''",
+    "WatchForAssassinDead me",
+    "+1c 00.cc.cc.cc",
     0
 };
 static void Word(int n)
@@ -186,17 +188,17 @@ static void Run(int scene, const char* const* expected)
     int lines = 0; while (expected[lines]) ++lines;
     NScript::Access::Run(g_entity);
     CHECK(g_strings == 2 * g_threads && g_owners[0] == 5 + g_threads);                       // what is left belongs to the threads
-    for (int w = 7; w < 11; ++w) Word(w);
-    for (int k = 11; k < 0x20; ++k) CHECK(g_entity[k] == 0xcccccccc);
+    for (int w = 7; w < 8; ++w) Word(w);
+    for (int k = 8; k < 0x20; ++k) CHECK(g_entity[k] == 0xcccccccc);
     CHECK(g_lines == lines); bool same = g_lines == lines; for (int n = 0; n < g_lines && n < lines; ++n) if (std::strcmp(g_log[n], expected[n])) { ++g_failed; same = false; }
     if (!same) { for (int m = 0; m < g_lines; ++m) std::printf("LOG x|%s\n", g_log[m]); std::printf("LOG x|=\n"); }
 }
 int main()
 {
     for (int i = 0; i < 920; ++i) g_slots[i] = (void*)Never; for (int j = 0; j < 90; ++j) g_thingSlots[j] = (void*)Never;
-   
+    g_slots[465] = (void*)EntityAttachToScript; g_slots[622] = (void*)EntitySetAsOpinionSource; g_slots[477] = (void*)SetThingPersistent; g_slots[512] = (void*)EntitySetCutsceneBehaviour;
     g_thingSlots[2] = (void*)ThingGetDefName; g_thingSlots[3] = (void*)ThingGetDataString; g_thingSlots[6] = (void*)ThingGetPos; g_thingSlots[75] = (void*)ThingIsAlive;
     Reset();  Run(0, g_expected0);
-    std::printf(g_failed ? "00d16dc0_TEST FAIL\n" : "00d16dc0_TEST PASS\n");
+    std::printf(g_failed ? "00e38f80_TEST FAIL\n" : "00e38f80_TEST PASS\n");
     return g_failed;
 }

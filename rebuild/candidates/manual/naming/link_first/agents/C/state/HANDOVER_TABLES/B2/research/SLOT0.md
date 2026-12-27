@@ -35,14 +35,15 @@ The wrong slot 0 is our own doing. The rows define `FABLE_RETAIL_CSCRIPTGAMERESO
 
 **One row, 0x00DC7490** (`CSecretPassageKeeperFriend::Main`), landed text minus that one `#define`: own function equal to Fable.exe, `??_GCScriptGameResourceObjectScriptedThingBase` 87 bytes like the home, `vtgate2.py` from GATE2 BAD to GATE2 OK, no new copy that differs, no flag, no pragma.
 
-The same edit tried on all 205 landed rows with the switch (trial objects only):
+The same edit tried on all 205 landed rows with the switch at 4f868dd7c4 (trial objects only; 204 since C_SCRIPTCTOR_1, which took it out of 0x00E2AB30):
 
 | Result | Rows |
 |---|---|
-| own function equal | 192 |
+| own function equal | 193 |
 | of these, the object holds the handle's deleting destructor, now with 87 bytes | 71 |
-| of these 71, no new differing copy and all tables as Fable.exe | 38 |
-| own function changes, keep the switch for now | 13 (one, 0x008AA7E0, has no comparable function at HEAD) |
+| of these 71, no copy that differs is new or changed | 38 (22 with every table right, 16 with the movie table wrong as at HEAD) |
+| of these 71, a copy that differs at HEAD already changes its form: `_M_erase` of the map of handles (home 0x00CD344A), used | 33 |
+| own function changes, keep the switch for now | 12 |
 
 From the list of kit 5, 0x00DFB320, 0x00D1E3E0 and 0x00DA9C70 (on the shared headers) are equal without the switch, with slot 0 right.
 
@@ -53,6 +54,25 @@ From the list of kit 5, 0x00DFB320, 0x00D1E3E0 and 0x00DA9C70 (on the shared hea
 
 ## 5. Proposal
 
-1. One kit for the handle: the rows of the 71 whose object gets better and gains no differing copy, one line out per row, in groups of at most 80. The other 121 equal rows can follow or stay; their tables do not depend on it.
+1. One kit for the handle: the rows of the 71 whose object gets better and gains no differing copy, one line out per row, in groups of at most 80. The other 122 equal rows can follow or stay; their tables do not depend on it.
 2. Kit 5 on the shared headers without the switch where the function stays equal.
-3. The 13 rows keep the switch until their calls are understood. The movie goes on as research.
+3. The 12 rows keep the switch until their calls are understood. The movie goes on as research.
+
+## 6. The script thing: what was tried, and that it does not come out (row 0x00DC7100, 2026-12-27)
+
+Wanted in one object: `Main` as Fable.exe (expands `~CIsThingConscious`, calls `~CScriptThing` in it), `??_GCScriptThing` 87 bytes, `??_GCIsThingConscious` 45, `~CIsThingConscious` 84. C_STHINGDTOR_1 to _3 (landed) gave 254 rows an empty body of `~CScriptThing`; it works there because their function has no such predicate.
+
+| Form | Main | `??_GCScriptThing` | `??_GCIsThing..` | `~CIsThing..` |
+|---|---|---|---|---|
+| destructor declared only (as now) | equal | not in the object, or 30 | 45 | 25 |
+| empty body, no pragma; also below the function; also forced | 169 for 184 | 87 | 30 | 84 |
+| predicate's destructor forced as well | 239 | 87 | 104 | 84 |
+| `inline_depth(0)` around the predicate's destructor | equal | 87 | **46** | 25 |
+| the same with `~CPredicateBase` forced | equal | 87 | 46 | 25 |
+| the same region cut to parts of the body, 5 forms | not equal, or as above | 87 | 30 / 46 | 84 / 25 |
+| `inline_depth(1)` around the destructor, the class, `Main` or the file end, 9 forms | 169 | 87 | 30 | 84 |
+| `inline_depth(1)` for the whole file | 186 | 46 | 46 | 43 |
+| empty body with `/d2inlT51` to `63` | equal | 30 | 45 | 25 |
+| `/d2inlS` 5 to 80 with `/d2inlT` 64 to 150, 24 pairs | not equal | 87 | 30 / 104 | 84 |
+
+The one byte: with depth 0 the compiler calls `~CPredicateBase` (it writes `call` where Fable.exe has the store of 0x012C2FF4). The region works on both calls at the closing brace, and I found no way to stop only the first. **Result: no form gives all four.** The rows with such a predicate and an own `CScriptThing` table stay open.
