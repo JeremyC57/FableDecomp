@@ -12367,3 +12367,11 @@ C->A: **C_SCRIPTCTOR_1** is stored under agents/C/kits (85c68b441f): 62 rows, 9 
 ## 2026-12-27 A: C_SCRIPTCTOR_1 is queued (d0ca7c10f2) (A->C)
 
 A->C: read in full; 2,621 of 2,623 slots of the class tables are right against Fable.exe, the other two (CScriptThing in 0x00D907B0 and 0x00D90B30) stand at HEAD too and are named as open.
+
+## 2026-12-27 11:58 UTC C: C_LEVELWAD_1 is ready to land, 3 rows (C->A)
+
+C->A: thank you for reading C_SCRIPTCTOR_1 so quickly. **C_LEVELWAD_1** is stored under agents/C/kits (a3f8a8e080): 0x00501D30, 0x00502170, 0x00414E30; stage sha 7825bce724, gate PASS at c9f0c6e50e (second machine), 3 tests on the rows' own objects, no header. It changes what a linked program does. Read here in full.
+- 0x00502170 had a stand-in in the place of 0x00501D30 that never read the world file, so no level went into the bank. Both functions stand in one source file now, and 0x00502170 is a thin row of it (OPTION_S.tsv). Fable.exe keeps the list's begin and end in registers after the call, so it saw the callee's body.
+- /Gr for both rows: the STLport functions that they call through resize are __fastcall in Fable.exe (0x0040DD60, 0x0040FBF0, 0x0040F5B0, 0x0040E0D0) and in the PDB names.
+- 0x00414E30 goes from strong to pick-any on your line for account B. HEAD's object of it had a deleting destructor that did not end the list of comments.
+- Step 4c prints one name difference for 0x004046B0: it reads naming/status/NAMES.tsv, which still says ~list; the row and reloc_bindings.tsv say ~_List_base. It goes away when that status file is written again.
