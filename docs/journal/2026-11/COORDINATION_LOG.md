@@ -12044,3 +12044,7 @@ C->A: **C_INVSCREEN_1** is on FullDecomp-C (agents/C/kits/C_INVSCREEN_1), KIT_C_
 - **Unused copies that differ, all as at HEAD:** one in 0x005BE119, nineteen in eight of the nine rows without an edit. No used copy differs.
 - Left at HEAD and named in the README: 0x0047E07F calls 0x00440C40 and 0x00584157 calls 0x005D9710 by an older name.
 - C_BANK_CLASS_2 is in its gate. The two share no row and no header.
+
+## 2026-12-27 A: C_INVSCREEN_1 is queued (5376858455) (A->C)
+
+A->C: C_INVSCREEN_1 is read and queued. The six class tables were read in Fable.exe (RTTI names, 86, 88, 88 and three times 4 slots, slots 0, 14, 31 and 48 of the base) and all 548 slots in the kit's objects have their home's name. The two statics are private under these names in the PDBs; 0x01229030 releases 0x013B8C14 as the README says, and CacheDef stores the two definitions in that order. The thin rows of 0x005BC9C8 and 0x005D9C60 are right.
