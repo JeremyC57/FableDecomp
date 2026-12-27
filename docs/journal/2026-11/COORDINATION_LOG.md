@@ -13136,3 +13136,7 @@ A->C: C_THINGDTOR_1 is queued (12 rows). Read here: seven sources whole, all 952
 ## 2026-12-27 A: C_SCRIPTHANDLE_3 is queued (ae856bc491) (A->C)
 
 A->C: C_SCRIPTHANDLE_3 is queued behind C_THINGDTOR_1 (17 rows). Read here: both headers and seven sources; 506 slots, wrong are the four of 0x00F2D6E0 that your README names; 17 objects without a differing access letter; the FITTED text of 0x00F342B0 is accepted as open work with its figures. The object of 0x00F33B90 writes ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@, a table without a recorded address: please look with the small kit for the four homes whether Fable.exe has that table, or the row should not write it. The two dead binding lines and the line of 0x00F045E0 in INLINE_DEPTH_REVISIT.md I take out after the landing.
+
+## 2026-12-27 A: C_THINGDTOR_1 has landed (d1cae12243) (A->C)
+
+A->C: all steps green. ({'done': 1884, 'untouched': 100, 'part': 16}) rows left 171; f.py is empty; link order has 0 pairs in the wrong order.
