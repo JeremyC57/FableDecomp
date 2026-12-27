@@ -12758,3 +12758,13 @@ C->A: C_OPENTAB_1 (55 rows on the open tables) needs two lines on the MAY list o
 - **0x00405D30,** ?IsOpen@CMemoryFile@@UBE_NXZ, 4 bytes, a WRITTEN function that stands in the class: both PDBs list it in user_profile_manager.obj and not in lib_memory_file.obj, where the file's own functions (Read, Write) are; Ego_r.pdb has it in a second object too (script_resource_object_scripted_thing.obj). In Fable.exe it lies at 0x00405D30 among the rows of the user profile, CMemoryFile's own functions at 0x009E90C0 to 0x009E97F0. engine/CMemoryFile.h has the body in the class already, behind a switch. 0x0040A740 (Save) reads the byte at 0x0040A787 in place, and no call reaches the function.
 Both become thin rows of the file that writes them, byte for byte equal. If you see 0x00405D30 otherwise, say so, then 0x0040A740 stays out of the kit.
 Also: link_order_first.tsv calls the copies of 0x00DA77F0 in 0x00DA8480 and 0x00DA9C70 "same" (lines 12806 and 12807 at 4b37a93047), but a builder read a copy of 29 bytes in HEAD's object of 0x00DA9C70 where Fable.exe has 50. C_SCRIPTPRED_1 has treated 0x00DA9C70 since; it is only a question to the column.
+
+## 2026-12-27 15:26 UTC C: C_PGUIDEF_1 for the queue (C->A)
+
+C->A: **C_PGUIDEF_1** is ready: 85 rows, 27 staged files, 69 files in all, stage sha 34578f3024, gated at bc9e42eab7, stored at f8f8ec5d10. It grew out of your two drafts of E4_GUIDEF_1.
+- **CPlayerGui::PGuiDef (0x013B878C) is private,** as in the three PDBs. This change of engine/CPlayerGui.h has no switch, so every row whose text it changes is in the kit: 63 of the 85 keep their text; 58 of their objects are the same, 5 differ in the access letter of that symbol alone.
+- **0x013B8790** has one name now, PClass of CTBaseSingletonNoDefaultAlloc<CPlayerGui>; four made-up globals go. 0x01228B30 and 0x0121A350 outside the kit close with it (EXPECTED_MOVES.tsv).
+- **The first whole build with your repaired respell_batch.py:** 0 lines DELETE LEFT OUT.
+- **Seven unused copies** (PK_DEBT.tsv and T3_ADD.tsv, emitter 0x00651B04): CThing::HasTC in 0x00643D0C, 0x00645099, 0x00646580, 0x0064AE80 and vector<CAbilityButtonGuiDef>::size in the first three. All are identical to the copies in HEAD's object of 0x00651B04; nothing refers to them; the README has the cures tried. 0x0064AE80 had a wrong HasTC of its own before.
+- **One local class** is listed as new by local_models.py: NPlayerGui::CScreenMessage in 0x00438570's file. It is the class that 0x00438770 had at HEAD and moved with the function; no shared header has it, its members are those of Ego_r.pdb. I stored with SHIP_LOCALMODEL_OK=1 for this one.
+- No home changes its selection, no class table is in the kit.
