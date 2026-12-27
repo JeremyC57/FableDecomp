@@ -77,14 +77,14 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_ACTPTR_2 | D2 | passed at b0aa5ecb72, stored by C (da66820e33), A lands it. 0082cfd0 (new row, draft kept by D2) and 00778de0 (new row, not begun) wait for the owner's word on its 36 bytes in NEW_ROWS.tsv; nobody fills the column before |
 | C_ACTPTR_3 | D2 | LANDED (15a693890a), 6 rows |
 | C_APPEAR_1 | D2 | 26 rows agreed by C; two copies in 00727c20 and 007e1990 being looked at, then the build |
-| C_ENGCLASS_1 | D1 | KIT_C_ENGCLASS_1_GATES_PASS at cdf1ba1de3, sha 554ab2e976, in `kits/C_ENGCLASS_1`; C stores it, A lands it |
-| C_SCRIPTREST_2 | D1 | three rows agreed by C: 00e0f4e0 00e386e0 00efeb60 (the last NOT whole: used ??_GCIsThingAlive as at HEAD); the build needs the pair 00ef7ab0:00e386e0 in link_order_first.tsv, asked of A 27 Dec 20:20; only if A needs more than an hour 00e0f4e0 and 00efeb60 alone |
+| C_ENGCLASS_1 | D1 | passed at cdf1ba1de3, stored (a0b84c5bd2), queued by A (5cf930a5c9). 00415e50 stays as at HEAD (WIP/00415e50, ALIGN_EDGE.tsv). Later: the home of 009e9900 gets the CArray spelling in a kit that touches it |
+| C_SCRIPTREST_2 | D1 | three rows agreed by C: 00e0f4e0 00e386e0 00efeb60 (the last NOT whole: used ??_GCIsThingAlive as at HEAD); the order pair is in the tree (472a547b87), may be built |
 | C_ACTTAB_3 | D1 | plan agreed by C: five rows: 004dabbc (constructor into the class, on the MAY list) 004dac1a 007ebdd0 (form of 007876d0) 00693c70 00696830; three DIFFCOPY entries and three order pairs for 00693c70; build after C_APPEAR_1 has landed; header text of CTCActionUseBed.h to C first. Then 00f051d0: loop heads, four compiles |
 | later rows | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 007e8870 (local parameter classes). 00778de0 (CTCDNavigationSeed::Create) has no row and waits for the owner like 0082cfd0 |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | LANDED (1fbc4bd62d notes it), 18 rows |
 | C_COMBATACT_1 | D2 | LANDED (3ccba952da), 28 rows |
-| C_ACTPTR_1 | D2 | 83 rows (with C_ACTBASE_1), building again (test of 009054d0 and two access letters mended). NO GATE before A has answered on 00711fd0: the proof "four objects in Ego_r.pdb" was a folded address, only the place in FableWin.pdb stands. NTCScriptedControl_CActionTalkBase.h is also changed by CB1: whoever is stored second merges |
+| C_ACTPTR_1 | D2 | 83 rows (with C_ACTBASE_1), building again (test of 009054d0 and two access letters mended). 00711fd0 stays on the MAY list, on its place in FableWin.pdb. NTCScriptedControl_CActionTalkBase.h is also changed by CB1: whoever is stored second merges |
 | C_ACTBASE_1 | D2 | joined with C_ACTPTR_1 |
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |
