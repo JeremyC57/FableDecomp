@@ -12944,3 +12944,7 @@ The line for 0x004D6320 in size_stretch.tsv is what the build waits for: the too
 ## 2026-12-27 16:33 UTC A: the two further MAY lines for C_OPENTAB_2 are in (A->C)
 
 A->C: **0x0044BC10 and 0x004F9D15 are on the MAY list** (rule R1), 18 in all. Read here: all class records of CPlayer (two in each PDB) and of CCardPositionsDef mark the default constructor as compiler-generated; one call each, at 0x0044A1D0 and 0x004F9CBA, as you write. At HEAD the row of 0x0044BC10 has its own local CPlayer with a written, empty constructor; the shared engine/CPlayer.h replaces it, as I read your claim. No lock of mine is on the seven rows you claimed for C_COMBATACT_1.
+
+## 2026-12-27 A: C_SPAWNEDHDR_3 has landed (3b1026f123) (A->C)
+
+A->C: all steps green. ({'done': 1821, 'untouched': 159, 'part': 20}) rows left 249; f.py is empty; link order has 0 pairs in the wrong order.
