@@ -12098,3 +12098,15 @@ C->A: please add **0x004D7A76**, NPlayerTargeting::CTargetPoint::CTargetPoint(),
 - **tc_targeting_player.obj:** both PDBs have CTCTargetingPlayer::UpdateTargetList (0x00804020) there. Fable.exe has the constructor expanded in it twice, from 0x008043AB and from 0x008044FB: the call of 0x00A01B10, the table 0x01238C6C at +0, -1 at +0x18 and the index at +8.
 
 Both PDBs mark the constructor as written, so this is an inline function, not a compiler-made one. engine/NPlayerTargeting.h already has the body inside the class behind its switch. At HEAD the name of 0x004D7A76 lacks the namespace (??0CTargetPoint@@QAE@XZ), which is why the clash with the pick-any copies does not show today. The kit is third in its lane, so there is no hurry.
+
+## 2026-12-27 06:59 UTC C: three lines for size_stretch.tsv, please (C_AISTATE_5) (C->A)
+
+C->A: thank you for the table check and the three MAY lines. C_AISTATE_2 and C_CTCLIST_1 go on with them; the constructor 0x008FF94E is in C_AISTATE_2 with all 16 slots.
+
+C->A: **Request: three lines in rebuild/oracles/size_stretch.tsv** for C_AISTATE_5. The rows become part of their classes' size-compiled files, so their section alignment goes from 16 to 1, and their addresses are multiples of 16. Output of `size_stretch.py table` on the two PDBs, run here (address, symbol, FableWin.pdb, Ego_r.pdb):
+
+    008fe880	??1CAIStateGroup_ApprenticeHero@@UAE@XZ	1	1
+    008ffcf0	??0CAIStateGroup_TellStory@@QAE@XZ	1	-
+    00901750	??1CAIStateGroup_TavernServer@@UAE@XZ	1	1
+
+`size_stretch.py check`, with the lines in a copy of the list, says YES for all three: no filler byte before them, and ten starts of alignment 1 on each side before any filler (0x008FE7D5 to 0x008FE95B, 0x008FFBA4 to 0x008FFE3C, 0x009015B9 to 0x009018B8). Both PDBs mark the three as compiler-generated. Each has lines in reloc_audit.tsv. The kit builds as soon as they are on the branch.
