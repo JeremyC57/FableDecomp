@@ -61,13 +61,8 @@ public:
     // Opt-in (E1_CALLS_2, row 0x00911A00): declaration only. Both PDBs ?HasThingsToNotAttack@CTCTargetingAI@@QBE_NXZ (in the _ATTACK branch above).
     bool HasThingsToNotAttack() const;                                   // 0x007F6150
 #endif
-#ifdef FABLE_RETAIL_CTCTARGETINGAI_CALLED_SETSCRIPTTARGETOVERRIDE
-    // Opt-in (account C, rows 0x008A03F0 and 0x008A0260, which call it, and its own row 0x008ABBA0): Ego_r.pdb / FableWin.pdb
-    // ?SetScriptTargetOverride@CTCTargetingAI@@QAEXPAVCThingCreatureBase@@@Z. Declaration only.
-    void SetScriptTargetOverride(CThingCreatureBase* target);            // 0x008ABBA0
-#endif
 #ifdef FABLE_RETAIL_CTCTARGETINGAI_CLASSTYPENAME
-    // Opt-in (account C, the same rows): ?StatGetClassTypeName@CTCTargetingAI@@SI?AVCCharString@@XZ of FableWin.pdb and Ego_d.pdb (none in Ego_r.pdb), expanded at 0x008A0444. No layout change.
+    // Opt-in (account C, rows 0x008A03F0 and 0x008A0260): ?StatGetClassTypeName@CTCTargetingAI@@SI?AVCCharString@@XZ of FableWin.pdb and Ego_d.pdb (none in Ego_r.pdb), expanded at 0x008A0444. No layout change.
     static CCharString __fastcall StatGetClassTypeName() { return "CTCTargetingAI"; }
 #endif
 #ifdef FABLE_RETAIL_CTCTARGETINGAI_SETSCRIPTTARGETOVERRIDE

@@ -15,6 +15,7 @@ COMMENTS='The head comments name the PDBs, the source lines, the callees by thei
 TOP='''**On top: what needs reading**
 
 - **One home goes from strong to pick-any**, 0x009EEA10, with a line in HOME_CHANGE.tsv.
+- **Used copies that differ from Fable.exe: none at HEAD, none with the kit** (usedcopies.py over the ten objects). With the kit two copies are written that nothing uses: ResetHistory in 0x009EAB80 and `std::less<CCharString>::operator()` in 0x009EB220 (booked in PK_DEBT.tsv, equal to the copy in 0x00501450; with a declaration of the search only, the row\'s own code changes).
 - **ResetHistory** is not the function that 0x009EAF80 calls, as the old text had it (see the paragraph on it below).
 
 '''

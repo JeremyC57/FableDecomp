@@ -1,6 +1,6 @@
 # gen.py : b/ROW.cpp + linker lines (@T name symbol = the function under test, @S symbol name = a stand-in, @K = taken from the C library; every other outside symbol of e/ROW.obj -> Unexpected) -> et/ROW.cpp
 import re,subprocess,os
-N='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_PARSERCTOR_1/'
+N='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_ANIMENTRY_1/'
 for f in sorted(os.listdir(N+'b')):
     a=f[:-4]; t=open(N+'b/'+f).read()
     if '//@T' not in t: open(N+'et/'+f,'w').write(t); print(a,'as it is'); continue

@@ -10,13 +10,21 @@
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CTHING_GETTCOFLEAFTYPE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CTCTARGETINGAI_CALLED_SETSCRIPTTARGETOVERRIDE
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CTCTARGETINGAI_SETSCRIPTTARGETOVERRIDE
 #define FABLE_RETAIL_CTCTARGETINGAI_CLASSTYPENAME
 #include "engine/CGameScriptInterface.h"
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
 #include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
 #include "engine/CTCTargetingAI.h"
 
 void CGameScriptInterface::ClearThingBestEnemyTarget(const CScriptThing& thing) const

@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
-index 7d59dd0..d3ccfdb 100644
+index 7d59dd0..7c71e7d 100644
 --- a/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
 +++ b/rebuild/src/compiled/00/a9/C3DPrimitive2_InitialiseFromMeshFileData_00a91640.cpp
 @@ -4,6 +4,12 @@
@@ -23,7 +23,12 @@ index 7d59dd0..d3ccfdb 100644
  #define FABLE_RETAIL_C3DVECTOR_NORMALISE_ZXY
  #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
  #define FABLE_RETAIL_C3DCLOTHPRIMITIVE_CTOR
-@@ -69,9 +76,6 @@ __copy(CIVCountedPointer<N3DPrimitive::CTriangleList>* first, CIVCountedPointer<
+@@ -65,13 +72,11 @@ namespace std {
+ template<> CIVCountedPointer<N3DPrimitive::CTriangleList>* __fastcall
+ __copy(CIVCountedPointer<N3DPrimitive::CTriangleList>* first, CIVCountedPointer<N3DPrimitive::CTriangleList>* last,
+        CIVCountedPointer<N3DPrimitive::CTriangleList>* result, const random_access_iterator_tag&, int*);   // 0x00A964C0
++template<> void vector<C3DVertex2>::_M_fill_insert(C3DVertex2*, size_type, const C3DVertex2&);   // 0x00A97040
+ }
  
  template<class T> void FABLE_FASTCALL GFExplicitNew(T* objects, unsigned long count);   // 0x00A94150 / 0x00A96270
  
