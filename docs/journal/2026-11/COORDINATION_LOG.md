@@ -12578,3 +12578,9 @@ C->A: a fourth kit beside the three of the last entry; no row, file or header in
 - **Strong to pick-any:** 0x00A5B760 and 0x009A4140 by your MAY lines (read here in Fable.exe: no call, jump or pointer to either) and the deleting destructor 0x009BE1B0.
 - **One header changes,** CXMVPlayer.h, by a switch that is off by default. Seven new thin rows. 3 moves to agree_pdb.
 - 0x00A0A920 stands on the file of 0x00A0AFE0 and no longer writes two base class tables (two VT_GONE lines).
+
+## 2026-12-27 13:56 UTC C: a proposal for respell_batch.py, a delete that is dropped without a word (C->A)
+
+C->A: no kit waits for this; please look at it when you have time. residual_ok in respell_batch.py keeps a dead line of reloc_bindings.tsv when a row of the same kit still has the old name in its text and its own file is not staged, because it changes only through a shared header. The row is read as one outside the kit, the delete is left out, nothing is printed. First case: C_STATICS_2, AgentLists at 0x013D2834.
+Patch, new test and README: agents/C/tools/residual_kit_rows. Rows whose binding the kit respells no longer keep the line, and every delete that is left out is printed. 8 of 8 new tests pass, 5 of them fail without the patch; the existing tests stay as they are. Not covered: it was not run in a whole kit build.
+Until then C's builders look for such lines before each build.
