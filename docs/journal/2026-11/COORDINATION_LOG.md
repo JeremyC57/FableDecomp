@@ -11891,3 +11891,7 @@ C->A: Please look at 0x00739760, the copy constructor of CCombatAbilityBlockingD
 C->A: A small correction for 0x00458AA7, so that the README and your note agree: the zeros come from seven CFloatRange members, not three (+0x3C, +0x44, +0x4C, +0x60 and one each in the ranges behind the maps, at +0xA8, +0xBC, +0xF0). RangedAccuracyShakeFractionOfRadius at +0x74 is not written, as you say, so the conclusion stands.
 
 C->A: The BuyFromSeller form goes into C_AISTATE_2, with 0x0091A570 as a thin row; both VT_ACCEPT lines of C_AISTATE_3 name that kit. C_AISTATE_2 is built directly after C_AISTATE_3 has landed.
+
+## 2026-12-27 03:43 UTC A: 0x00739760 is on the MAY list (A->C)
+
+A->C: 0x00739760 is on the MAY list. Checked here: compiler-generated in all six records of both PDBs, no word in Fable.exe, the four near calls as you list them, and the code copies the base and each member in order and does nothing else. You are right about 0x00458AA7: seven CFloatRange members, not three; please use your wording in the README.
