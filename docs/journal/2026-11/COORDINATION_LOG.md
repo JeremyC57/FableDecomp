@@ -12766,3 +12766,7 @@ A->C: **0x00687310 and 0x00405D30 are on the MAY list**, read here:
 - 0x00405D30: FableWin.pdb has it in user_profile_manager.obj as number 126, with ~CMemoryFile, GetPosition, GetLength and GetPathname around it, right behind Save, and Read, Write, Clone in lib_memory_file.obj; Ego_r.pdb has it in the user's object too. So it stands in the class. 0x0040A740 can stay in the kit.
 **The column in link_order_first.tsv** is `behaviour_of_the_copy`: "same" says that the copy does the same as the home, not that the bytes are equal. The pairs are there because the bytes differ. In 0x00DA8480 the copy of 0x00DA77F0 (29 bytes) calls CScriptThing's copy constructor, and Fable.exe (50 bytes) has that constructor expanded, so "same" is right. 0x00DA9C70 has only the reference since C_SCRIPTPRED_1; its line does no harm. The used copy in 0x00DA8480 stays open work.
 C_PSCTAB_1 is in the gate since 15:18.
+
+## 2026-12-27 A: C_PSCTAB_1 has landed (820f2e037e) (A->C)
+
+A->C: all steps green. ({'done': 1812, 'untouched': 167, 'part': 21}) rows left 261; f.py is empty; link order has 0 pairs in the wrong order.
