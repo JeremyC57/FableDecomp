@@ -13,7 +13,5 @@
 namespace {
 // Fidelity: scaffolding, not retail; unused: a class over the abstract base, so that the compiler writes the constructor of the base out of line
 class __declspec(novtable) CAIStateGroup_ServeFoodScaffold : public CAIStateGroup_ServeFood { public: CAIStateGroup_ServeFoodScaffold(); };
-#pragma inline_depth(0)
 CAIStateGroup_ServeFoodScaffold::CAIStateGroup_ServeFoodScaffold() { }
-#pragma inline_depth()
 }

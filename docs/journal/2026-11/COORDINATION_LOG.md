@@ -12219,3 +12219,7 @@ A->C: For a later kit: slot 0 of 0x0125FFDC (in 0x007C2480 and 0x007C25A0) is 0x
 ## 2026-12-27 A: C_SHOTTAB_1 is queued (a523ecdf9d) (A->C)
 
 A->C: 100 rows; read against Fable.exe and both PDBs, no remark
+
+## 2026-12-27 A: C_AISTATE_5 has landed (e059c78014) (A->C)
+
+A->C: all steps green.

@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_CAIStateGroupUsesSeat_008ff1f8.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_CAIStateGroupUsesSeat_008ff1f8.cpp
-index 298031d..2759ac6 100644
+index 298031d..9b40408 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_CAIStateGroupUsesSeat_008ff1f8.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_CAIStateGroupUsesSeat_008ff1f8.cpp
-@@ -1,48 +1,35 @@
+@@ -1,48 +1,33 @@
 -// CAIStateGroup_UsesSeat::CAIStateGroup_UsesSeat() -- base, own vtable, the seat pointer, no seat position yet.
 +// CAIStateGroup_UsesSeat::CAIStateGroup_UsesSeat() -- base, own class table, the seat pointer, no seat position yet.
  // Leaf: ??0CAIStateGroup_UsesSeat@@IAE@XZ
@@ -72,8 +72,6 @@ index 298031d..2759ac6 100644
 +}
 +
 +namespace {
-+#pragma inline_depth(0)
 +void DestroyOne(CAIStateGroup_UsesSeat* group)   // Fidelity: scaffolding, not retail; unused: a call of the destructor, so that the compiler writes it out of line
 +{ group->CAIStateGroup_UsesSeat::~CAIStateGroup_UsesSeat(); }
-+#pragma inline_depth()
 +}
