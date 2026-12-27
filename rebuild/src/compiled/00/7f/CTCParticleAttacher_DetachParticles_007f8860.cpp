@@ -1,53 +1,24 @@
-// CTCParticleAttacher::DetachParticles() -- kill every attached particle thing (CKillParticle over ParticleList), then empty the list
+// CTCParticleAttacher::DetachParticles() -- kills the particles and empties the list
 // Leaf: ?DetachParticles@CTCParticleAttacher@@QAEXXZ
-// Flags: /Gr
-// Retail: Fable.exe (TLC, VC7.1) @ 0x007F8860, built /Gr.
-// Identity: Ego_r.pdb ?DetachParticles@CTCParticleAttacher@@QAEXXZ; ParticleList vector<CIntelligentPointer<CThing>> +0x10.
-// Callees: std::for_each<..., CKillParticle> 0x007F8760 (__fastcall under /Gr), vector::erase 0x004AC0F0.
-// Shape: `std::for_each(begin, end, CKillParticle()); ParticleList.clear();` (CKillParticle has a user ctor: hidden return slot).
+// Flags: /O2 /Oy /W3 /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007F8860, 47 bytes. Calls at 0x00641474, 0x00773576, 0x007DE6AE, 0x007DF01B and 0x008CD010.
+// Callees: std::for_each 0x007F8760, vector::erase 0x004AC0F0.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE   // clear() calls 0x004AC0F0
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"
 #define FABLE_RETAIL_CTHING
-#include "engine/CThing.h"
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-#include "engine/CDefPointer.h"
-#include "stlport/fable_containers.h"
-
-namespace std {
-// STLport 4.6 _algo.h
-template <class _InputIter, class _Function>
-_Function for_each(_InputIter __first, _InputIter __last, _Function __f)
-{
-    for ( ; __first != __last; ++__first)
-        __f(*__first);
-    return __f;
-}
-}
-
-class CKillParticle {                                        // FableWin ??RCKillParticle@@QBEXAAV?$CIntelligentPointer@VCThing@@@@@Z
-public:
-    CKillParticle() { }
-    void operator()(CIntelligentPointer<CThing>& particle) const
-    {
-        if (particle.Get())
-            particle->Kill(false);
-    }
-};
-
-class CParticleAttacherDef;
-
-class CTCParticleAttacher : public CTCBase {                 // Ego_r.pdb CTCParticleAttacher (retail 0x1C with the 12-byte vector)
-public:
-    CTCParticleAttacher(CThing&);
-    virtual ~CTCParticleAttacher();
-    void AttachParticles();
-    void DetachParticles();
-    bool AreParticlesAttached() const;
-    CDefPointer<const CParticleAttacherDef>    PDef;         // +0x0c
-    std::vector<CIntelligentPointer<CThing> >  ParticleList; // +0x10
-};
-FABLE_STATIC_ASSERT(sizeof(CTCParticleAttacher) == 0x1c);
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_CTCPARTICLEATTACHER_LIFETIME
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCParticleAttacher.h"
+#include "engine/CKillParticle.h"
+#include "stlport/fable_algorithm.h"
 
 void CTCParticleAttacher::DetachParticles()
 {

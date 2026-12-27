@@ -69,6 +69,11 @@ public:
     virtual CCharString GetClassTypeName() const;
 #endif
     virtual bool IsActionPointIndexBlocked(CThing& thing, C3DVector& position, CRightHandedSet& orientation, long index) const;   // 0x007FF0C0
+#ifdef FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS_FACTORY
+    // Opt-in (rows 0x004E23FF 0x004E03BF 0x004D34ED): the factory of the component and its class name, as in the PDBs.
+    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                 // 0x004E23FF
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCNamedUserActionPoints", -1); }   // 0x004D34ED
+#endif
 #ifdef FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS_GETNAME
     // Nested opt-in (wf4, row 0x007B8B10): Ego_r.pdb / FableWin.pdb ?GetName@CTCNamedUserActionPoints@@QAEXJAAVCCharString@@@Z
     // (Ego_r 0x007F2830, retail 0x007FEFC0), out of line; the name comes back through the reference.

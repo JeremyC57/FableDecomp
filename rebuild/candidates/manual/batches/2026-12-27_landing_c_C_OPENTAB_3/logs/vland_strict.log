@@ -1,0 +1,19 @@
+addr       parity           behav  name
+004ab470   RELOCATION_MATCH PASS   _List_base
+004e036c   RELOCATION_MATCH PASS   GetClassTypeName
+
+WINS: 2
+  004ab470 RELOCATION_MATCH std::_List_base<CThing*, std::allocator<CThing*> >::??0?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z
+  004e036c RELOCATION_MATCH CTCSingleUserActionPoints::?GetClassTypeName@CTCSingleUserActionPoints@@UBE?AVCCharString@@XZ
+addr       parity           behav  name
+004d34da   RELOCATION_MATCH PASS   StatGetClassTypeName
+004e23e2   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  004d34da RELOCATION_MATCH CTCSingleUserActionPoints::?StatGetClassTypeName@CTCSingleUserActionPoints@@SI?AVCCharString@@XZ
+  004e23e2 RELOCATION_MATCH CTCSingleUserActionPoints::?Alloc@CTCSingleUserActionPoints@@SIPAVCTCBase@@AAVCThing@@@Z
+addr       parity           behav  name
+004e0368   MATCH            PASS   GetInterfaceType
+
+WINS: 1
+  004e0368 MATCH CTCSingleUserActionPoints::?GetInterfaceType@CTCSingleUserActionPoints@@UBE?AW4ETCInterfaceType@@XZ

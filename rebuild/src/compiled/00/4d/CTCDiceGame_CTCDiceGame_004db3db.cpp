@@ -1,39 +1,21 @@
-// CTCDiceGame::CTCDiceGame(CThing* parent) -- CTCBase(parent), NumberOfPlayers = 0, own vtable, null CurrentPlayer pointer
+// CTCDiceGame::CTCDiceGame(CThing&) -- the component of a thing: no players, no current player
 // Leaf: ??0CTCDiceGame@@QAE@AAVCThing@@@Z
-// Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase_Calls (which bound ??0CTCBase_Calls@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
-//   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCDiceGame@@QAE@AAVCThing@@@Z).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DB3DB, length 38 bytes.
-// Callees: CTCBase::CTCBase(CThing&) @ 0x00686800; CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) @ 0x004A96F0
-// (out of line, called with 0).
-// Vtable 0x0124093C = CTCDiceGame (rtti-vtables.tsv). PDB CTCDiceGame (0x18 bytes): NumberOfPlayers +0x0c,
-// CurrentPlayer (CIntelligentPointer<CThing>) +0x10.
-// Shape: /Os (pass-through base argument, `and dword ptr [esi+0Ch],0` zero store); the scalar
-// initialiser is stored before the vtable store, the pointer member's out-of-line constructor follows it.
-#pragma optimize("s", on)
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DB3DB, 38 bytes, `ret 4`, compiled for size. Class table: 0x0124093C (RTTI .?AVCTCDiceGame@@).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callee: CTCBase::CTCBase 0x00686800. The deleting destructor is the compiler's own; its row is this source.
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-class CCharString; enum ETCInterfaceType;
-class CThing;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE   // called: 0x004A96F0
+#include "engine/CTCDiceGame.h"
+#pragma optimize("s", on)
 
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE   // 0x004A96F0
-#include "engine/CIntelligentPointer.h"
-
-class CTCDiceGame : public CTCBase {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
- public:
-    long                       NumberOfPlayers;             // +0x0c
-    CIntelligentPointer<CThing> CurrentPlayer;              // +0x10
-    CTCDiceGame(CThing& parent);
-    public: virtual ~CTCDiceGame();   // its own function in retail
-};
-
-CTCDiceGame::CTCDiceGame(CThing& parent)
-    : CTCBase(parent)
+CTCDiceGame::CTCDiceGame(CThing& thing)
+    : CTCBase(thing)
     , NumberOfPlayers(0)
     , CurrentPlayer(0)
 {
+}
+
+namespace {   // Fidelity: scaffolding, not retail (never called): a second use of the destructor, as in the unit of Fable.exe, keeps VC7.1 from expanding it in the deleting destructor
+void DestroyDiceGame(CTCDiceGame* game) { game->CTCDiceGame::~CTCDiceGame(); }
 }

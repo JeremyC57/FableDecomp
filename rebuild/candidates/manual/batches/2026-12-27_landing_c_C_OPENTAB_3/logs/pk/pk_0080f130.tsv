@@ -1,0 +1,4 @@
+# leaf ?GetRandomFlightHeight@CTCNymph@@IAEMXZ  source_a=yes  
+EQ	EQ	004cdae0	b,c	pickany	47	47	n	n	?GFRandom@@YIKKPAK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCNymphDef@@@@QBEPBVCNymphDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCNymphDef@@@@QBEPBVCNymphDef@@XZ

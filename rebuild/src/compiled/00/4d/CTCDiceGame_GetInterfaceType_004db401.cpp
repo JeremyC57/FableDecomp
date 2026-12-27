@@ -1,19 +1,12 @@
-// CTCDiceGame::GetInterfaceType() const -- the component's interface type: 240 (0xF0)
+// CTCDiceGame::GetInterfaceType() const -- the interface type of the component
 // Leaf: ?GetInterfaceType@CTCDiceGame@@UBE?AW4ETCInterfaceType@@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004DB401, 6 bytes (`mov eax,F0h; ret`).
-// Identity (sweep3 GetInterfaceType family; was "CTCDiceGame::vfunc_21"): slot 21 of the CTCDiceGame vtable 0x0124093C, directly before
-//   GetClassTypeName (slot 22, named in 327 TC vtables): CTCBase declares GetInterfaceType then GetClassTypeName (Ego_r
-//   0x007B0610 / 0x007B0620 for CTCAssassinRush); every one of the 244 slot-21 bodies returns a per-class constant
-//   (CTCBoss = 0xAD agrees with the landed HasTC(0xad) / GetTC<CTCBoss>(0xad) callers). Ego_r/FableWin ?GetInterfaceType@CTCDiceGame@@UBE?AW4ETCInterfaceType@@XZ.
-// The ETCInterfaceType enumerator names are not in the name sets, so the value is written as a cast.
-enum ETCInterfaceType { };
-
-class CTCDiceGame {
-public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-};
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DB401, 6 bytes, slot 21 of the class table 0x0124093C.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_CCHARSTRING
+#include "engine/CTCDiceGame.h"
+#pragma optimize("s", on)
 
 ETCInterfaceType CTCDiceGame::GetInterfaceType() const
 {
-    return (ETCInterfaceType)0xF0;
+    return TCI_DICE_GAME;
 }

@@ -1,27 +1,22 @@
-// CTCDayOrNightOnlySupport::CTCDayOrNightOnlySupport(CThing& thing) -- CTCBase(thing), then this class's vtable and a null DayNightOrBoth
+// CTCDayOrNightOnlySupport::CTCDayOrNightOnlySupport(CThing&) -- the component of a thing: day and night by default
 // Leaf: ??0CTCDayOrNightOnlySupport@@QAE@AAVCThing@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00702AA0, 32 bytes, thiscall, `ret 4`, returns this.
-// Identity (proven): stores vtable 0x01264D3C (RTTI .?AVCTCDayOrNightOnlySupport@@ : CTCBase); FableWin.pdb ??0CTCDayOrNightOnlySupport@@QAE@AAVCThing@@@Z; only caller CTCDayOrNightOnlySupport::Alloc 0x004D4927 (landed); Ego_r.pdb DayNightOrBoth (EDayNightOrBoth) at +0x0C.
-// Callees: CTCBase::CTCBase(CThing&) 0x00686800.
-// Shape (family K017, representative 0x00702AA0): the base call, the vtable store, then the one zero store at 0x0C
-//   (an init-list zero or an embedded CDefPointer's inline default ctor) -- agent952 H073's TC ctor shape in a speed TU.
-//   CTCBase is modelled locally as the landed G056/H073 rows do (engine/CTCBase.h has no constructor).
-class CThing;
-class CTCBase {                                          // retail 0x0C bytes (Ego_r.pdb)
-public:
-    CTCBase(CThing& thing);                              // 0x00686800
-    virtual ~CTCBase();
-    CThing* ParentThing;                                 // +0x04
-    bool ToBeRemoved;                                    // +0x08
-    bool IsInGlobalUpdateTCs;                            // +0x09
-};
-class CTCDayOrNightOnlySupport : public CTCBase {
-public:
-    CTCDayOrNightOnlySupport(CThing& thing);
-public:
-    long DayNightOrBoth;                                 // +0x0C EDayNightOrBoth
-};
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00702AA0, 32 bytes, `ret 4`. Class table: 0x01264D3C (RTTI .?AVCTCDayOrNightOnlySupport@@).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callee: CTCBase::CTCBase 0x00686800. The deleting destructor is the compiler's own; its row is this source.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CQUESTMANAGER_SECTIONNAMES_PASS29
+#define FABLE_RETAIL_QUEST_SECTION_OVERFLOW_PASS29
+#define FABLE_RETAIL_CTCDAYORNIGHTONLYSUPPORT_LIFETIME
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CTCDayOrNightOnlySupport.h"
+
 CTCDayOrNightOnlySupport::CTCDayOrNightOnlySupport(CThing& thing)
-    : CTCBase(thing), DayNightOrBoth(0)
+    : CTCBase(thing)
+    , DayNightOrBoth(BOTH_DAY_AND_NIGHT)
 {
 }

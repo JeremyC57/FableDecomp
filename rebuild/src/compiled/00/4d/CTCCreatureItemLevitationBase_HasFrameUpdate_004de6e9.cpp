@@ -1,11 +1,14 @@
-// CTCCreatureItemLevitationBase::HasFrameUpdate() const -- returns true
+// CTCCreatureItemLevitationBase::HasFrameUpdate() const -- the component wants a call each frame
 // Leaf: ?HasFrameUpdate@CTCCreatureItemLevitationBase@@UBE_NXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004DE6E9, thiscall, `ret`.
-// Identity: slot 8 of CTCCreatureItemLevitationHero's vtable 0x0124167C (defined here: the slot holds this body in 3 vtable(s), all of CTCCreatureItemLevitationBase or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 16 TLC-named slots of that vtable puts HasFrameUpdate(void) at this slot; Ego_r/FableWin name set: ?HasFrameUpdate@CTCCreatureItemLevitationBase@@UBE_NXZ; `ret` matches the signature.
-class CTCCreatureItemLevitationBase {
-public:
-    virtual bool HasFrameUpdate() const;
-};
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DE6E9, 3 bytes, slot 8 of the class table 0x0124156C.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCCREATUREITEMLEVITATIONBASE_MEMBERS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCCreatureItemLevitationBase.h"
+#pragma optimize("s", on)
+
 bool CTCCreatureItemLevitationBase::HasFrameUpdate() const
 {
     return true;

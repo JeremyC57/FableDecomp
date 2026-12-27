@@ -1,0 +1,2 @@
+004e3325 no-home debt copy changed: ?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z
+004e33bb no-home debt copy changed: ??0CCardinalSpline@@QAE@XZ

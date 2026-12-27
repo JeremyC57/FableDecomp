@@ -1,0 +1,6 @@
+# leaf ?OnInitialActivate@CTCDayOrNightOnlySupport@@UAEXXZ  source_a=yes  
+EQ	EQ	00411570	a,a2,b,c	pickany	40	40	y	y	?Compare@?$CBasicString@D@@KIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+EQ	EQ	004a93c0	b,c	pickany	34	34	n	n	??8?$CBasicString@D@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z

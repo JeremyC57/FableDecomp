@@ -1,0 +1,3 @@
+004e0350.obj ??_7CTCSingleUserActionPoints@@6B@ retail 01241eac slots 29 OK notes 0
+  0 OK 004e037c ??_ECTCSingleUserActionPoints@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

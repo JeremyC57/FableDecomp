@@ -1,0 +1,3 @@
+# leaf ??$for_each@PAV?$CIntelligentPointer@VCThing@@@@USKillThing@@@std@@YI?AUSKillThing@@PAV?$CIntelligentPointer@VCThing@@@@0U1@@Z  source_a=yes  
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??RSKillThing@@QBEXAAV?$CIntelligentPointer@VCThing@@@@@Z

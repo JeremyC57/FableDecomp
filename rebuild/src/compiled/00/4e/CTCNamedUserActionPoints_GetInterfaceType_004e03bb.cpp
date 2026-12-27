@@ -1,20 +1,22 @@
-// CTCNamedUserActionPoints::GetInterfaceType() const -- the component's interface type: 46 (0x2E)
+// CTCNamedUserActionPoints::GetInterfaceType() const -- the interface type of the component
 // Leaf: ?GetInterfaceType@CTCNamedUserActionPoints@@UBE?AW4ETCInterfaceType@@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004E03BB, 4 bytes (`push 2Eh; pop eax; ret`).
-// Identity (sweep3 GetInterfaceType family; was "CTCNamedUserActionPoints::vfunc_21"): slot 21 of the CTCNamedUserActionPoints vtable 0x01241F24, directly before
-//   GetClassTypeName (slot 22, named in 327 TC vtables): CTCBase declares GetInterfaceType then GetClassTypeName (Ego_r
-//   0x007B0610 / 0x007B0620 for CTCAssassinRush); every one of the 244 slot-21 bodies returns a per-class constant
-//   (CTCBoss = 0xAD agrees with the landed HasTC(0xad) / GetTC<CTCBoss>(0xad) callers). Ego_r/FableWin ?GetInterfaceType@CTCNamedUserActionPoints@@UBE?AW4ETCInterfaceType@@XZ.
-// The ETCInterfaceType enumerator names are not in the name sets, so the value is written as a cast.
-#pragma optimize("s", on)                                    // the TU is size-optimised (push/pop for the constant), as landed
-enum ETCInterfaceType { };
-
-class CTCNamedUserActionPoints {
-public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-};
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E03BB, 4 bytes, slot 21 of the class table 0x01241F24.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS
+#define FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS_LIFETIME_PASS27
+#define FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS_FACTORY
+#define FABLE_RETAIL_NAMED_ACTION_POINTS_CREATE_PASS32
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCNamedUserActionPoints.h"
+#pragma optimize("s", on)
 
 ETCInterfaceType CTCNamedUserActionPoints::GetInterfaceType() const
 {
-    return (ETCInterfaceType)0x2E;
+    return TCI_NAMED_USER_ACTION_POINTS;
 }

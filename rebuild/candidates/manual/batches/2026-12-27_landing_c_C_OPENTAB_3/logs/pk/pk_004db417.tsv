@@ -1,0 +1,5 @@
+# leaf ??_GCTCDiceGame@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	004d607c	a,b,c	pickany	19	19	y	y	??1CTCDiceGame@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyDiceGame@?A0xcd679ff3@@YAXPAVCTCDiceGame@@@Z
+EQ	EQ	004db3db	b,c	strong	38	38	n	n	??0CTCDiceGame@@QAE@AAVCThing@@@Z

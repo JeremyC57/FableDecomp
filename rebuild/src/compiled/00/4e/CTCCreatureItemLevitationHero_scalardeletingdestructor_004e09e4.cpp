@@ -1,11 +1,6 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x004DE6ED now binds its PDB spelling ??1CTCCreatureItemLevitationBase@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCCreatureItemLevitationHero_Destruct@@YIXPAX@Z.
-class CTCCreatureItemLevitationBase { public: virtual ~CTCCreatureItemLevitationBase(); };
-void* __fastcall CTCCreatureItemLevitationHero_ScalarDeletingDestructor(void* hero, int, unsigned int flags)
-{
-    reinterpret_cast<CTCCreatureItemLevitationBase*>(hero)->CTCCreatureItemLevitationBase::~CTCCreatureItemLevitationBase();
-    if (flags & 1)
-        operator delete(hero);
-    return hero;
-}
+// CTCCreatureItemLevitationHero::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0124167C
+// Leaf: ??_GCTCCreatureItemLevitationHero@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E09E4, compiled for size.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Thin row of 0x004DE742: the class declares no destructor (both PDBs mark it as the compiler's), and the constructor's file holds the copy.
+#include "../src/compiled/00/4d/CTCCreatureItemLevitationHero_CTCCreatureItemLevitationHero_004de742.cpp"

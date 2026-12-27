@@ -1,0 +1,4 @@
+??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

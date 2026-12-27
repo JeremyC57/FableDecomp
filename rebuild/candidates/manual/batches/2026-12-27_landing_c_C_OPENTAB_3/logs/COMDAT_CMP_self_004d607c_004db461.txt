@@ -1,0 +1,8 @@
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	aca02c3387811a3661905b5f1db76940362063db	aca02c3387811a3661905b5f1db76940362063db	same
+relocs	2	2	same
+  reloc	+7	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+f	type 20	??1CTCBase@@UAE@XZ
+IDENTICAL

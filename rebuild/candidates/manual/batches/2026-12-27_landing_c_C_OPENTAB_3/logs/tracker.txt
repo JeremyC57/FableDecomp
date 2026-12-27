@@ -1,0 +1,27 @@
+moves 24 expected 24
+
+MOVE	004ab470	split_unknown	->	agree_descriptive	1	??0?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z
+MOVE	004ac0f0	split_unknown	->	agree_std	1	?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z
+MOVE	004d3c61	split_fixable	->	agree_pdb	1	?Alloc@CTCEmoteIcon@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004db417	agree_unverified	->	agree_pdb	1	??_GCTCDiceGame@@UAEPAXI@Z
+MOVE	004db461	agree_unverified	->	agree_pdb	1	??_GCTCPlot@@UAEPAXI@Z
+MOVE	004dc021	agree_unverified	->	agree_pdb	1	??_GCTCActionUseReadable@@UAEPAXI@Z
+MOVE	004dc63d	agree_unverified	->	agree_pdb	1	??_GCTCVillageMember@@UAEPAXI@Z
+MOVE	004e037c	agree_unverified	->	agree_pdb	1	??_GCTCSingleUserActionPoints@@UAEPAXI@Z
+MOVE	004e0968	agree_unverified	->	agree_pdb	1	??_GCTCCreatureItemLevitationBase@@UAEPAXI@Z
+MOVE	004e09e4	agree_unverified	->	agree_pdb	1	??_GCTCCreatureItemLevitationHero@@UAEPAXI@Z
+MOVE	004e0bda	agree_unverified	->	agree_pdb	1	??_GCTCParticleAttacher@@UAEPAXI@Z
+MOVE	004e241c	agree_unverified	->	agree_pdb	1	??_GCTCNamedUserActionPoints@@UAEPAXI@Z
+MOVE	004e290e	agree_unverified	->	agree_pdb	1	??_GCTCGatherPointBuilding@@UAEPAXI@Z
+MOVE	004e2947	agree_unverified	->	agree_pdb	1	??_GCTCGatherPointRadialArea@@UAEPAXI@Z
+MOVE	004e339f	agree_unverified	->	agree_pdb	1	??_GCTCNymph@@UAEPAXI@Z
+MOVE	00702bf0	agree_unverified	->	agree_pdb	1	??_GCTCDayOrNightOnlySupport@@UAEPAXI@Z
+MOVE	00713290	split_unknown	->	split_fixable	2	?CCategory_GetHighlightedItemCountInCategory@@YIJPAUCCategory@@PAXPAUCResult@@@Z
+MOVE	0071ac70	split_fixable	->	agree_pdb	1	?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@1@ABVCWideString@@MM@Z
+MOVE	0071afe0	agree_unverified	->	agree_pdb	1	??0CTCEmoteIcon@@AAE@AAVCThing@@@Z
+MOVE	0071b100	agree_unverified	->	agree_pdb	1	??_GCTCEmoteIcon@@UAEPAXI@Z
+MOVE	0071b120	split_fixable	->	agree_pdb	1	??1CTCEmoteIcon@@UAE@XZ
+MOVE	007f8760	split_unknown	->	agree_descriptive	1	??$for_each@PAV?$CIntelligentPointer@VCThing@@@@VCKillParticle@@@std@@YI?AVCKillParticle@@PAV?$CIntelligentPointer@VCThing@@@@0V1@@Z
+MOVE	007ffd60	agree_unverified	->	agree_pdb	1	?IsPointInside@CTCGatherPointRadialArea@@MBE_NABVC3DVector@@@Z
+MOVE	007ffe80	agree_unverified	->	agree_pdb	1	?OnSerialiseLeaf@CTCGatherPointRadialArea@@MAEXAAVCPersistContext@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

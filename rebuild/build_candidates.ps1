@@ -126609,7 +126609,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ab470'
-        Module = '_global'
+        Module = 'std::_List_base<CThing*, std::allocator<CThing*> >'
         Source = '00/4a/global_ListNodeAllocateSelfLinked_004ab470.cpp'
         TestSource = '00/4a/global_ListNodeAllocateSelfLinked_004ab470_test.cpp'
         PassPattern = 'LIST_SENTINEL_CTOR_004ab470_PASS'

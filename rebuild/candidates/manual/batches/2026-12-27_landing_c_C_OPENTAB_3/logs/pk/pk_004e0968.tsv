@@ -1,0 +1,15 @@
+# leaf ??_GCTCCreatureItemLevitationBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCThing@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCThing@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@PAVCThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@PAVCThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_List_node@PAVCThing@@@std@@@std@@QAEPAU?$_List_node@PAVCThing@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@PAVCThing@@@std@@@std@@QAE@ABV01@@Z
+EQ	EQ	004de6ed	a,b,c	pickany	19	19	y	y	??1CTCCreatureItemLevitationBase@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyLevitation@?A0xad073ec9@@YAXPAVCTCCreatureItemLevitationBase@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCThing@@@std@@U12@V?$allocator@U?$_List_node@PAVCThing@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVCThing@@@std@@U12@V?$allocator@U?$_List_node@PAVCThing@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCThing@@@std@@@1@PAU?$_List_node@PAVCThing@@@1@@Z
+EQ	EQ	004ab470	a2,b,c	pickany	32	32	n	n	??0?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z
+EQ	EQ	004ac030	b,c	pickany	32	32	n	n	??0?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z
+EQ	EQ	004de6b6	b,c	strong	47	47	n	n	??0CTCCreatureItemLevitationBase@@QAE@AAVCThing@@@Z

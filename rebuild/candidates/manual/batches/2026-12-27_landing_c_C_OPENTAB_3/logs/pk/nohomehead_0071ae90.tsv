@@ -1,0 +1,7 @@
+??4CIVCountedPointer@@QAEAAV0@H@Z
+??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?IsUnique@CIVCountedPointer@@QBE_NXZ
+?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+?Release@CEnginePrimitiveHandle@@QAEXXZ

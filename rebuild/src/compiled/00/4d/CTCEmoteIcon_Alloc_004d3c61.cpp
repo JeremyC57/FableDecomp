@@ -1,22 +1,24 @@
-#pragma optimize("s",on)
-// CTCEmoteIcon::Alloc(CThing&) -- factory: new CTCEmoteIcon(owner)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D3C61, oracle length 29 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push 0x30 ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCEmoteIcon::CTCEmoteIcon ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
-// A __fastcall factory: allocates sizeof(CTCEmoteIcon) = 0x30 bytes (operator new @ 0x00BFEA1A,
-// landed-trusted), null-checks the block and runs the constructor @ 0x0071AFE0 on it with the
-// argument, returning the new object (or null). One of 338 bodies of this shape; the class
-// is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
-class CThing;
+// CTCEmoteIcon::Alloc(CThing&) -- the factory of the component for the registry
+// Leaf: ?Alloc@CTCEmoteIcon@@SIPAVCTCBase@@AAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D3C61, 29 bytes, static, the thing in ecx, compiled for size: operator new 0x00BFEA1A, then the constructor 0x0071AFE0.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CTCEMOTEICON_LIFETIME
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCEmoteIcon.h"
+#pragma optimize("s", on)
 
-class CTCEmoteIcon { public:
-    unsigned char _body[0x30];       // sizeof(CTCEmoteIcon) = 0x30
-    CTCEmoteIcon(CThing* owner);                   // 0x0071AFE0
-};
-
-CTCEmoteIcon* __fastcall CTCEmoteIcon_Alloc(CThing* owner)
+CTCBase* FABLE_FASTCALL CTCEmoteIcon::Alloc(CThing& thing)
 {
-    return new CTCEmoteIcon(owner);
+    return new CTCEmoteIcon(thing);
 }

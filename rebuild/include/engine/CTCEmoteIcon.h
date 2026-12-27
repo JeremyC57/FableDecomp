@@ -19,9 +19,13 @@ namespace NTCMessages {class CMessageClearPrimitives;}
 // Layout: original Ego2d5a2/FW complete48-byte owner; native fields12..40.
 class CTCEmoteIcon:public CTCBase {
 public:
-#if defined(FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT) || defined(FABLE_RETAIL_EXPRESSION_INIT_PASS29)
+#if defined(FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT) || defined(FABLE_RETAIL_EXPRESSION_INIT_PASS29) || defined(FABLE_RETAIL_CTCEMOTEICON_LIFETIME)
  enum EEmotePriority { EMOTE_PRIORITY_DEBUG_HIGH=0,EMOTE_PRIORITY_FOLLOWING=1,EMOTE_PRIORITY_TROPHY_MINIGAME=2,EMOTE_PRIORITY_WIFE=3,EMOTE_PRIORITY_ATTRACTION=4,EMOTE_PRIORITY_EXPRESSION=5,EMOTE_PRIORITY_BRIBE=6,EMOTE_PRIORITY_DEBUG_LOW=7,EMOTE_PRIORITY_NONE=8 };
+#ifdef FABLE_RETAIL_CTCEMOTEICON_LIFETIME
+ enum EEmoteType { EMOTE_TYPE_TEXT=0,EMOTE_TYPE_ICON=1,EMOTE_TYPE_NULL=2 };   // Ego_r.pdb and FableWin.pdb
+#else
  enum EEmoteType;
+#endif
 #elif defined(_MSC_VER)
  enum EEmotePriority;
  enum EEmoteType;
@@ -73,12 +77,20 @@ public: static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType();
 #endif
 public: virtual ETCInterfaceType GetInterfaceType() const;
 public: static CTCBase * FABLE_FASTCALL Alloc(CThing & p0);
+#ifdef FABLE_RETAIL_CTCEMOTEICON_LIFETIME
+public: static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCEmoteIcon", -1); }
+#else
 public: static CCharString FABLE_FASTCALL StatGetClassTypeName();
+#endif
 public: virtual CCharString GetClassTypeName() const;
+#ifndef FABLE_RETAIL_CTCEMOTEICON_LIFETIME
 public: CTCEmoteIcon(const CTCEmoteIcon & p0);
+#endif
 private: CTCEmoteIcon(CThing & p0);
+#ifndef FABLE_RETAIL_CTCEMOTEICON_LIFETIME   // opt-in (rows 0x0071AFE0 0x0071B120 0x0071B100 0x0071B0D0 0x0071B0E0 0x004D3C61): copy constructor, destructor 0x0071B120 and assignment are the compiler's own (both PDBs)
 public: virtual ~CTCEmoteIcon();
 public: CTCEmoteIcon & operator=(const CTCEmoteIcon & p0);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(67, sizeof(CTCEmoteIcon)==48);
 #endif

@@ -2214,6 +2214,9 @@ public:
     // _List_base<CComponent*>'s constructor (list's own 0x0042B6A6 calls it; the Adjust*OptionsSliders rows use _BASE_VISIBLE_NOINLINE
     // since NF241 2026-11-22). Needs FABLE_STLP_NOINLINE (e.g. FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE).
     FABLE_STLP_NOINLINE
+#elif defined(FABLE_RETAIL_STLP_LIST_ALLOC_CTOR_FORCEINLINE)
+    // Opt-in, inline budget (rows 0x004DE6B6 0x004DE6ED 0x004E0968): list(alloc) is expanded and _List_base(alloc) called, and the unit keeps no copy of list(alloc) for its size.
+    FABLE_FORCEINLINE
 #endif
     explicit list(const _Alloc& a=_Alloc()) : _List_base<_Tp,_Alloc>(a) { }
 #ifdef FABLE_RETAIL_STLP_LIST_CTORS_PASS22

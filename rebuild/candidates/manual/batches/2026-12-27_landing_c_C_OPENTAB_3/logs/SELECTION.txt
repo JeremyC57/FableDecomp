@@ -1,0 +1,16 @@
+SELECTION_CHANGE 004ab470 NODUPLICATES -> ANY NOT STATED (template) ??0?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z
+SELECTION_CHANGE 004db417 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCDiceGame@@UAEPAXI@Z
+SELECTION_CHANGE 004db461 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCPlot@@UAEPAXI@Z
+SELECTION_CHANGE 004dc021 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCActionUseReadable@@UAEPAXI@Z
+SELECTION_CHANGE 004dc63d NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCVillageMember@@UAEPAXI@Z
+SELECTION_CHANGE 004e037c NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCSingleUserActionPoints@@UAEPAXI@Z
+SELECTION_CHANGE 004e0968 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCCreatureItemLevitationBase@@UAEPAXI@Z
+SELECTION_CHANGE 004e09e4 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCCreatureItemLevitationHero@@UAEPAXI@Z
+SELECTION_CHANGE 004e0bda NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCParticleAttacher@@UAEPAXI@Z
+SELECTION_CHANGE 004e241c NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCNamedUserActionPoints@@UAEPAXI@Z
+SELECTION_CHANGE 004e290e NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCGatherPointBuilding@@UAEPAXI@Z
+SELECTION_CHANGE 004e2947 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCGatherPointRadialArea@@UAEPAXI@Z
+SELECTION_CHANGE 004e339f NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCNymph@@UAEPAXI@Z
+SELECTION_CHANGE 00702bf0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCDayOrNightOnlySupport@@UAEPAXI@Z
+SELECTION_CHANGE 0071b100 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCEmoteIcon@@UAEPAXI@Z
+SELECTION_CHANGE summary: 114 rows measured, 99 unchanged, 15 changed, 0 not measured

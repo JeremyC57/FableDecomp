@@ -1,11 +1,6 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x004DC659 now binds its PDB spelling ??1CTCVillageMember@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCVillageMember_Destruct@@YIXPAX@Z.
-class CTCVillageMember { public: virtual ~CTCVillageMember(); };
-void* __fastcall CTCVillageMember_ScalarDeletingDestructor(void* member, int, unsigned int flags)
-{
-    reinterpret_cast<CTCVillageMember*>(member)->CTCVillageMember::~CTCVillageMember();
-    if (flags & 1)
-        operator delete(member);
-    return member;
-}
+// CTCVillageMember::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0124007C
+// Leaf: ??_GCTCVillageMember@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DC63D, compiled for size.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Thin row of 0x004DAEE9: the class declares no destructor (both PDBs mark it as the compiler's), and the constructor's file holds the copy.
+#include "../src/compiled/00/4d/CTCVillageMember_CTCVillageMember_004daee9.cpp"

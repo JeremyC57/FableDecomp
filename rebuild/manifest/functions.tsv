@@ -4586,7 +4586,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004ab370	Reset	CCountedPointer<CScriptInfoManager>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 004ab3f0	list	std::list<T_0xc_004ab3f0>	unknown	undefined	0		0	yes	accepted									
 004ab420	~_List_base	std::_List_base<CReactionMatch*>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CGuiControlTreePane_SortTreeRecursively_004ab420.cpp
-004ab470	ListNode_AllocateSelfLinked	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\global_ListNodeAllocateSelfLinked_004ab470.cpp
+004ab470	_List_base	std::_List_base<CThing*, std::allocator<CThing*> >	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\global_ListNodeAllocateSelfLinked_004ab470.cpp
 004ab490	~_List_base	std::_List_base<CThing*>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CGuiControlTreePane_SortTreeRecursively_004ab490.cpp
 004ab4d0	vector_Initialize_Circular	std	__fastcall	void **	3	void **,void *,void *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\global_ListSentinelDefaultConstruct004ab4d0_004ab4d0.cpp
 004ab4f0	~_List_base	std::_List_base<CThingAICreature*>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CGuiControlTreePane_SortTreeRecursively_004ab4f0.cpp
@@ -23608,7 +23608,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007f8490	PopItem	CTCCreatureItemLevitationBase	__thiscall	void	1	CTCCreatureItemLevitationBase *	1	yes	accepted									
 007f84c0	UpdateLevitationTarget	CTCCreatureItemLevitationNymph	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007f8540	LeafUpdate	CTCCreatureItemLevitationHero	__thiscall	void	1	CTCCreatureItemLevitationHero *	1	yes	accepted									
-007f8760	for_each	std	__fastcall	void	4	CSpeechFrame *,CSpeechFrame *,allocator<CSpeechFrame> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+007f8760	for_each over a range of CIntelligentPointer<CThing> with CKillParticle	std	__fastcall	void	4	CSpeechFrame *,CSpeechFrame *,allocator<CSpeechFrame> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 007f87a0	GetSubDef<CParticleAttacherDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAICreatureWillPowerIndicatorDef_const_> *	1	yes	accepted									
 007f8860	DetachParticles	CTCParticleAttacher	unknown	undefined	0		0	yes	accepted									
 007f8890	AttachParticles	CTCParticleAttacher	__thiscall	void	1	CTCParticleAttacher *	1	yes	accepted									
@@ -23739,10 +23739,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007ffd30	FrameUpdate	CTCGatherPointBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007ffd40	IsPointInside	CTCGatherPointBuilding	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007ffd50	vfunc_29	CTCGatherPointBuilding	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007ffd60	vfunc_28	CTCGatherPointRadialArea	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007ffd60	IsPointInside	CTCGatherPointRadialArea	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007ffdb0	RemoveAsUser	CTCGatherPointBase	unknown	undefined	0		0	yes	accepted									
 007ffe40	OnSerialise	CTCGatherPointBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007ffe80	vfunc_1	CTCGatherPointRadialArea	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007ffe80	OnSerialiseLeaf	CTCGatherPointRadialArea	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007ffeb0	AddAsUser	CTCGatherPointBase	__thiscall	bool	2	CTCGatherPointBase *,CThing *	1	yes	accepted									
 007fffa0	ResetActionSpeedMultiplierOverride_007fffa0	_global	unknown	undefined	0		0	yes	accepted									
 007fffb0	GetActionSpeedMultiplier	CTCHaste	__thiscall	float	1	CTCHaste *	1	yes	accepted									

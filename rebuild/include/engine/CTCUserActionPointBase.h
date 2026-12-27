@@ -63,6 +63,11 @@ public:
     virtual void OnCreate();
 #endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_SINGLE_USER_ACTION_POINTS; }
+#ifdef FABLE_RETAIL_CTCSINGLEUSERACTIONPOINTS_FACTORY
+    // Opt-in (rows 0x004E23E2 0x004E036C 0x004D34DA): the factory of the component and its class name, as in the PDBs.
+    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                 // 0x004E23E2
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCSingleUserActionPoints", -1); }   // 0x004D34DA
+#endif
 #ifdef FABLE_RETAIL_SIT_ROUND_CAMPFIRE_PASS27
     explicit CTCSingleUserActionPoints(CThing& thing);
 #endif

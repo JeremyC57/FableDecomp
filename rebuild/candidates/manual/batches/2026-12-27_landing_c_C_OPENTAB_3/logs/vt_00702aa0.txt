@@ -1,0 +1,3 @@
+00702aa0.obj ??_7CTCDayOrNightOnlySupport@@6B@ retail 01264d3c slots 28 OK notes 0
+  0 OK 00702bf0 ??_ECTCDayOrNightOnlySupport@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
