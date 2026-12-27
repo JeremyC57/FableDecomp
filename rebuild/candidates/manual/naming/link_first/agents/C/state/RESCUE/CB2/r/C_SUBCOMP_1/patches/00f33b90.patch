@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp
+index 88a5a07..4729280 100644
+--- a/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContext_TransferVectorOfSubComponentsCFireHeartPatternDe_00f33b90.cpp
+@@ -24,6 +24,7 @@
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
++#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"

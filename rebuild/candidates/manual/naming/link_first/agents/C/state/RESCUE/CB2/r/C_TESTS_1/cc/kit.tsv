@@ -1,0 +1,17 @@
+004aa360	?TransferBinaryIn@?$CPersistTraits@N@@QAEXAAVCMemoryDataInputStream@@AAN@Z
+005ec0f0	?EnterGame@CTCTavernGame@@UAEXXZ
+007d5f10	??_GCTCTavernGameCardSorting@@UAEPAXI@Z
+007d7520	??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z
+007d79a0	??_GCTCTavernGameCardPairs@@UAEPAXI@Z
+007d7fd0	?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ
+007db280	??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z
+007dca70	??_GCTCTavernGameCardBlackjack@@UAEPAXI@Z
+008c3a70	?IsToEvadeAllHits@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ
+008c3a80	?IsToUseRotationInAnimation@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ
+008c3a90	?IsToCauseRecoil@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ
+008ef390	?EnterGame@CTCTavernGameCoinBase@@UAEXXZ
+008f1720	?EndRound@CTCTavernGameCardBase@@UAEXXZ
+008f1cd0	??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z
+008f2ac0	??_GCTCTavernGameCardBase@@UAEPAXI@Z
+00ae89e0	?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z
+00ae8a80	?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QBEPBVCParticleEmitter@2@J_N@Z

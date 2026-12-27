@@ -50,7 +50,7 @@ class CGameDefinitionManager;
 #if defined(FABLE_RETAIL_CENVIRONMENT_THEMEINDEX) || defined(FABLE_RETAIL_CENVIRONMENT_SPELLEFFECTINTERPOLATOR) || defined(FABLE_RETAIL_CENVIRONMENT_SPELLEFFECTINTERFACE)
 #error "the inline functions of these switches read the plain pointer members, which FABLE_RETAIL_CENVIRONMENT_LIFETIME types as the PDBs do"
 #endif
-#include "engine/scoped_ptr.h"
+#include "boost/scoped_ptr.h"
 #include "engine/CEnvironmentSpellEffectInterface.h"
 #include "engine/CEnvironmentSpellEffectInterpolator.h"
 #endif
@@ -84,13 +84,8 @@ public:
         C3DVector ShadowVector;                                                  // +0xc00
         bool      OverrideWindDirection;                                         // +0xc0c
         C3DVector OldWindDirection;                                              // +0xc0d
-#ifdef FABLE_RETAIL_CENVIRONMENT_LIFETIME
         unsigned char _pad_0xc19[0x3];                                           // +0xc19
-        float     OldWindSpeed;                                                  // +0xc1c, 15 bytes behind OldWindDirection as in both PDBs; the constructor clears it at 0x006B4A2D
-#else
-        float     OldWindSpeed;                                                  // +0xc19
-        unsigned char _pad_0xc1d[0x3];                                           // +0xc1d
-#endif
+        float     OldWindSpeed;                                                  // +0xc1c, 15 bytes behind OldWindDirection as in both PDBs (written at 0x006B2B44 and 0x006B4A2D)
     };
 #ifndef FABLE_RETAIL_CENVIRONMENT
     void Update(float time);                                     // 0x006B3FF0

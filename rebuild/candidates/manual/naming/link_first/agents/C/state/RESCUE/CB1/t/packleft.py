@@ -1,19 +1,36 @@
 """packleft.py FOLDER: rows of a draft folder that the packer of the build would leave out ("pick-any copy ... is new under its name", "second target"): copies in the drafts whose bytes differ from the home and
 which HEAD's object of the same row does not have under that name, and hand lines whose address is no target in the row. Exit 1 when there is one. Run by mkkit.sh before anything is written."""
-import os,sys,subprocess
+import os,sys,subprocess,json,glob
 sys.path.insert(0,os.environ['L']+'/t')
 from neqx import read
 F=sys.argv[1].rstrip('/'); L=os.environ['L']; rows=open(F+'/all.lst').read().split()
 o=subprocess.run(['python3',F+'/copies.py']+rows,capture_output=True,text=True,stdin=subprocess.DEVNULL); bad=0
 if o.returncode: print(o.stderr[-600:]); sys.exit(1)
+PR=json.load(open(max(glob.glob(L+'/out/*/_work/head_pairs.json')+glob.glob(L+'/pm/head_pairs.json'),key=os.path.getmtime)))['pairs']
+HD=[x.rstrip('\n').split('\t') for x in open(F+'/handrun.out')] if os.path.exists(F+'/handrun.out') else []
+BD=[x.rstrip('\n').split('\t') for x in open(os.environ['W']+'/rebuild/oracles/reloc_bindings.tsv',encoding='latin-1') if x.count('\t')>1]
+def retired(a,n,q):
+    """respell_batch.py retired_copy: every row that gives (name, address) at HEAD respells it in this folder, and nothing refers to the copy"""
+    import re
+    m=re.search(r"\[\('([0-9a-f]{8})'",' '.join(q)); 
+    if not m or len(n)>=110: return False
+    t=m[1]; giv={r for r,v in PR.items() if not r.endswith('#self') and [n,t] in [list(x) for x in v]}|{x[2] for x in BD if x[0]==n and x[1]==t}
+    done={h[0] for h in HD if len(h)>3 and h[1]==n and h[3]==t and h[2]!=n}
+    if not giv or giv-done: print('   binders that stay',n[:80],t,sorted(giv-done)); return False
+    sys.path.insert(0,os.environ['W']+'/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch')
+    from respell_batch import self_contained
+    u=self_contained(F+'/obj/%s.obj'%a,n)
+    if u: print('   copy counts:',u,n[:80],a); return False
+    return True
 for l in o.stdout.splitlines():
     if 'COPY DIFFERS' not in l: continue
     q=l.split(); a,n=q[0],q[3]
     if n.startswith('_$E'): continue   # initialisers of statics: a name per file
     p=F+'/obj_old/%s.obj'%a; old=False
     if os.path.exists(p):
-        S,Y=read(p); old=any(y[0]==n and y[2]>0 for y in Y)
+        S,Y=read(p); old=any((y[0]==n or len(n)==110 and y[0].startswith(n)) and y[2]>0 for y in Y)   # copies.py cuts names at 110
     if old: print('HEAD debt',l[:200])
+    elif retired(a,n,q): print('NAME LEAVES',l[:200])
     else: bad+=1; print('LEFT OUT',l[:200])
 if os.path.exists(F+'/handrun.out'):
     h=subprocess.run(['python3',L+'/t/handtgt.py',F+'/handrun.out'],capture_output=True,text=True).stdout.splitlines()
