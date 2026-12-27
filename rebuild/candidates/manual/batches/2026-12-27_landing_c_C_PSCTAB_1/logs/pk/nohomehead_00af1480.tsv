@@ -1,0 +1,10 @@
+??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+??0?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@PAV12@@Z
+??4?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAEAAV0@PAVCEmitterData@CParticleEmitterInfo@NParticleEngine@@@Z
+??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+??C?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QBEPAVCEmitterData@CParticleEmitterInfo@NParticleEngine@@XZ
+?Release@CResource@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEXXZ
+?ReleaseRef@?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAEXXZ
+?ShareData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEXPAVCParticleEmitter@NParticleEngine@@PAVCCPPointerInfo@@@Z

@@ -1,0 +1,5 @@
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@U12@V?$allocator@U?$_List_node@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@@std@@QAE@XZ
+??1?$list@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@@std@@QAE@XZ
+??1CEnginePrimitiveSpriteTrail@@QAE@XZ
+?deallocate@?$allocator@U?$_List_node@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@@std@@QAEXPAU?$_List_node@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@2@I@Z

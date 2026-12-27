@@ -1,0 +1,4 @@
+# leaf ??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+EQ	EQ	00af19a0	b,c	strong	41	41	n	n	??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@AAV12@@Z

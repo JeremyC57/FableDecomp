@@ -1,0 +1,5 @@
+00af2010 no-home debt copy changed: ??1?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAE@XZ
+00af2010 no-home debt copy changed: ??1CParticleEmitterInfo@NParticleEngine@@QAE@XZ
+00af2010 no-home debt copy changed: ??4?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+00af2010 no-home debt copy changed: ??4CParticleEmitterInfo@NParticleEngine@@QAEAAV01@ABV01@@Z
+00af2160 no-home debt copy changed: ??1?$CArray@VCParticleEmitterInfo@NParticleEngine@@@@QAE@XZ

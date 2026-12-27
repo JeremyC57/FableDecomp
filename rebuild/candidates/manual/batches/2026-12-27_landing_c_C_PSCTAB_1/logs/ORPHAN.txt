@@ -1,0 +1,40 @@
+orphan check: 35 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13703 live self addresses added)
+orphan check: 35 symbols lose their last address
+orphan check: 33931 landed candidate objects
+orphan check: preprocessor cache 35245 hits, 1287 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33847 hits (2601 of them thin rows read from their unit), 84 compiled ($S/orphan_cache)
+  ??0CBankFile@N_009d5f80@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CBankFile@N_009d6490@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CBankSecondaryBase@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d5f80@@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCRenderSprite_dtor@@YIXPAUCPSCRenderSprite@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCRenderSprite_scalar_deleting_destructor@@YIPAXPAUCPSCRenderSprite@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCSingleSprite_dtor@@YIXPAUCPSCSingleSprite@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCSingleSprite_scalar_deleting_destructor@@YIPAXPAUCPSCSingleSprite@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CParticleDataBank_dtor@@YIXPAUCParticleDataBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CParticleDataBank_scalar_deleting_destructor@@YIPAXPAUCParticleDataBank@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CParticleEmitter_dtor@@YIXPAUCParticleEmitter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CParticleEmitter_scalar_deleting_destructor@@YIPAXPAUCParticleEmitter@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CParticleUpdateParameters_dtor@@YIXPAUCParticleUpdateParameters@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CParticleUpdateParameters_scalar_deleting_destructor@@YIPAXPAUCParticleUpdateParameters@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CParticle_scalar_deleting_destructor@@YIPAXPAVCParticle@NParticleEngine@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackward_ParticleEmitterInfo_00af1b30@@YIPAUCParticleEmitterInfo@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_ParticleEmitterInfo_00af1ce0@@YIPAVCParticleEmitterInfo@NParticleEngine@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyRange@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CPSCRenderMesh@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDataFormatVersion@CParticleDataBank@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetEmitterInfo@CParticleDataBank@@QAEPAUCCategory@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAUCParticleEmitterInfo@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEmitterTemplate@CParticleEmitterInfo@@QAE_NAAUCEmitterPointer@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEmitterTemplate_00ae8a80@CParticleEmitterDatabase@@QAEPAVCParticleEmitter@NParticleEngine@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Hook@T@@QAEXHHHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsDiskFile@CParticleDataBank@@QAE_NHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CEmitterMap@@QAEPAUSEmitterEntry@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CEmitterVectorMap@@QAEPAUSEmitterEntry@@PBJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NotifyBankSize@CParticleDataBank@@QAEXKPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@CParticleEmitterInfoArray@@QAEXKABVCParticleEmitterInfo@NParticleEngine@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CPSCRenderMesh@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefault@CRightHandedSet@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?__copy@@YIPAVCParticleEmitterInfo@NParticleEngine@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared

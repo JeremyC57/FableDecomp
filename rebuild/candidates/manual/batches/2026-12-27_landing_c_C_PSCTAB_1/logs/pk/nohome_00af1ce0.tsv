@@ -1,0 +1,16 @@
+??$_Destroy@PAVCParticleEmitterInfo@NParticleEngine@@@std@@YAXPAVCParticleEmitterInfo@NParticleEngine@@0@Z
+??$__copy_ptrs@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@@std@@YAPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABU__false_type@0@@Z
+??$__destroy@PAVCParticleEmitterInfo@NParticleEngine@@V12@@std@@YAXPAVCParticleEmitterInfo@NParticleEngine@@00@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??4?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+??4CParticleEmitterInfo@NParticleEngine@@QAEAAV01@ABV01@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CIVCountedPointer@VCEmitterData@CParticleEmitterInfo@NParticleEngine@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?begin@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEPAVCParticleEmitterInfo@NParticleEngine@@XZ
+?clear@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXXZ
+?end@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEPAVCParticleEmitterInfo@NParticleEngine@@XZ
+?erase@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEPAVCParticleEmitterInfo@NParticleEngine@@PAV34@0@Z

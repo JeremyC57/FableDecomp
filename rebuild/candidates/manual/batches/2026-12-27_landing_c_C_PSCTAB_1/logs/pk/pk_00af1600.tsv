@@ -1,0 +1,12 @@
+# leaf ??1CParticleDataBank@NParticleEngine@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@QAEXPAVCParticleEmitterInfo@NParticleEngine@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCParticleEmitterInfo@NParticleEngine@@V12@@std@@YAXPAVCParticleEmitterInfo@NParticleEngine@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCParticleEmitterInfo@NParticleEngine@@V12@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCParticleEmitterInfo@NParticleEngine@@@std@@YAXPAVCParticleEmitterInfo@NParticleEngine@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CArray@VCParticleEmitterInfo@NParticleEngine@@@@QAE@XZ
+EQ	EQ	00af2160	b,c	pickany	11	11	n	y	??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z
+EQ	EQ	00af21e0	b,c	pickany	30	30	n	y	??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z

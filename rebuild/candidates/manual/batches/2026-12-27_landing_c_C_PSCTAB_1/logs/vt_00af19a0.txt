@@ -1,0 +1,3 @@
+00af19a0.obj ??_7CEmitterData@CParticleEmitterInfo@NParticleEngine@@6B@ retail 0129f354 slots 10 OK notes 0
+  0 OK 00af1bd0 ??_ECEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	111	111	same
+value	0	0	same
+bytes	afc50899a4c69f95e23fec5b0bfee6fda4a821bb	afc50899a4c69f95e23fec5b0bfee6fda4a821bb	same
+relocs	2	2	same
+  reloc	+5	type 20	??0CDynamicObjectHeapBase@@QAE@XZ
+  reloc	+20	type 6	??_7?$CDynamicObjectHeap@$0JM@$0IDE@@@6B@
+IDENTICAL

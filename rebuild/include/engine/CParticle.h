@@ -26,6 +26,11 @@ class CParticle:public CBaseClassNonCopyable {
 public:
  virtual void Delete();
  virtual ~CParticle();
+#ifdef FABLE_RETAIL_CPARTICLE_CTOR   // opt-in (account C, 2026-12-27, row 0x00AF7A90): declarations only; the names stand in Ego_r.pdb and FableWin.pdb, which mark the constructor as written
+ CParticle();                                      // 0x00AF7A90
+ static void* FABLE_FASTCALL operator new(unsigned int);   // 0x00AF86C0, from the particle pool
+ static void FABLE_FASTCALL operator delete(void*);        // 0x00AF8650, back to the pool; called by the deleting destructor 0x00AF7B40
+#endif
 #ifdef FABLE_RETAIL_CPARTICLE_UPDATE_ADD
  // Original both-PDB members and donor02F42CD0..02F42E86.
  void SetClosestAttractorDistance(float distance){ClosestAttractorDistance=distance;}

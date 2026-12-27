@@ -1,24 +1,27 @@
-// 00af7b60 NParticleEngine::CParticle::~CParticle
+// NParticleEngine::CParticle::~CParticle() -- compiler-expanded member destructors: ParentHandleList, PrimIDList, RandomAcceleration; then ~CBaseClassNonCopyable.
 // Leaf: ??1CParticle@NParticleEngine@@UAE@XZ
-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
-// Flags:
-#include <stdlib.h>
-#include "rebuild_abi.h"
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-class CBaseClassNonCopyable:public CBaseClass{CBaseClassNonCopyable(const CBaseClassNonCopyable&);protected:CBaseClassNonCopyable();virtual ~CBaseClassNonCopyable();};
-// Layout: handle private counted-pointer storage is unobserved; destruction is external.
-class CEnginePrimitiveHandle:public CBaseClass{unsigned char unreadData[4];public:virtual ~CEnginePrimitiveHandle();};
-#include "engine/CArray.h"
-// Layout: native CArray storage/lifetime is its twelve-byte STLport vector base.
-namespace boost{template<class T>class scoped_ptr{T*ptr;scoped_ptr(const scoped_ptr&);public:explicit scoped_ptr(T*p=0):ptr(p){}~scoped_ptr(){delete ptr;}};}
-namespace NParticleEngine{
-// Layout: random-acceleration state is unread; raw original base and virtual slots retained.
-class CRandomAcceleration:public CBaseClassNonCopyable{unsigned char unread[20];public:virtual ~CRandomAcceleration();virtual void Delete();};
-class CParticle:public CBaseClassNonCopyable{unsigned char unreadPrefix[124];boost::scoped_ptr<CRandomAcceleration>RandomAcceleration;CArray<CArray<long> >PrimIDList;CArray<CEnginePrimitiveHandle>ParentHandleList;
-#ifdef PASS9_TEST
-friend int ::main();
-#endif
-public:virtual ~CParticle();virtual void Delete();};
-CParticle::~CParticle(){}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF7B60, 103 bytes.
+// Class (account C, 2026-12-27): engine/CParticle.h with the switches of the constructor 0x00AF7A90; the object writes the class table 0x0129F4F0 (2 slots) and a copy
+//   of the deleting destructor 0x00AF7B40, which gives the memory back through the class's own operator delete 0x00AF8650.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#define FABLE_RETAIL_CQUATERNION_MULASSIGN
+#define FABLE_RETAIL_CPARTICLE_CTOR
+#include "stlport/fable_containers.h"
+#include "engine/CParticle.h"
+
+namespace NParticleEngine {
+
+CParticle::~CParticle()
+{
 }
-FABLE_STATIC_ASSERT(sizeof(NParticleEngine::CParticle)==156);FABLE_STATIC_ASSERT(sizeof(CEnginePrimitiveHandle)==8);
+
+} // namespace NParticleEngine

@@ -1,0 +1,10 @@
+00af1600.obj ??_7CParticleDataBank@NParticleEngine@@6BCBankFileAsync@@@ retail 0129f38c slots 21 OK notes 0
+  BINDING_BY_KIT 0129f38c: HEAD binds no such name; HEAD's names of this address: ??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d5f80@@@, ??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@
+  BOUND 0129f38c from the landed bindings; stored by the instruction at 00af1611, 00af168c
+  BASE CBankFileAsync@@ at offset 0 by the type descriptor
+  0 OK 00af21e0 ??_ECParticleDataBank@NParticleEngine@@UAEPAXI@Z ??_G by name
+00af1600.obj ??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@ retail 0129f380 slots 1 OK notes 0
+  BOUND 0129f380 from the landed bindings; stored by the instruction at 00af1617, 00af1686
+  BASE CResourceBank@@ at offset 356 by the type descriptor
+  0 OK 00af2160 ??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z ??_G by name
+GATE2 OK

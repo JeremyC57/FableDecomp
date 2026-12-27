@@ -1,0 +1,4 @@
+# leaf ?CopyBackward_ParticleEmitterInfo_00af1b30@@YIPAUCParticleEmitterInfo@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CIVCountedPointeeBase@@QAEXXZ
+EQ	EQ	006ca680	c	pickany	54	54	n	n	??4CIVCountedPointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??4CParticleEmitterInfo@@QAEAAU0@ABU0@@Z

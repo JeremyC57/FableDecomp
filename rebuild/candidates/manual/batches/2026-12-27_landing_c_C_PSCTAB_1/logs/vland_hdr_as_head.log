@@ -1,0 +1,78 @@
+addr       parity           behav  name
+006e2550   WARN STANDIN_LEAF ??_G?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::`scalar_deleting_destructor'; names another function)
+006e2550   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00af0380   RELOCATION_MATCH PASS   CParticleEmitter
+00af1280   MATCH            PASS   GetParticleEmitterInfo
+00af1600   RELOCATION_MATCH PASS   ~CParticleDataBank
+00af1ce0   MATCH            PASS   __copy
+00af7a90   RELOCATION_MATCH PASS   CParticle
+00af87c0   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00afe5a0   WARN STANDIN_LEAF ??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CPSCRenderSprite::`scalar_deleting_destructor'; names another function)
+00afe5a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b09360   RELOCATION_MATCH PASS   CPSCSingleSprite
+00af19a0   RELOCATION_MATCH PASS   CEmitterData
+
+WINS: 10
+  006e2550 RELOCATION_MATCH NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::??_G?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z
+  00af0380 RELOCATION_MATCH NParticleEngine::CParticleEmitter::??0CParticleEmitter@NParticleEngine@@QAE@XZ
+  00af1280 MATCH NParticleEngine::CParticleDataBank::?GetParticleEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAVCParticleEmitterInfo@2@K@Z
+  00af1600 RELOCATION_MATCH NParticleEngine::CParticleDataBank::??1CParticleDataBank@NParticleEngine@@UAE@XZ
+  00af1ce0 MATCH std::??$__copy@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00af7a90 RELOCATION_MATCH NParticleEngine::CParticle::??0CParticle@NParticleEngine@@QAE@XZ
+  00af87c0 RELOCATION_MATCH CDynamicObjectHeap<156,2100>::??0?$CDynamicObjectHeap@$0JM@$0IDE@@@QAE@_N@Z
+  00afe5a0 RELOCATION_MATCH NParticleEngine::CPSCRenderSprite::??_GCPSCRenderSprite@NParticleEngine@@UAEPAXI@Z
+  00b09360 RELOCATION_MATCH NParticleEngine::CPSCSingleSprite::??0CPSCSingleSprite@NParticleEngine@@QAE@XZ
+  00af19a0 RELOCATION_MATCH NParticleEngine::CParticleEmitterInfo::CEmitterData::??0CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAE@AAV12@@Z
+addr       parity           behav  name
+00ae89e0   RELOCATION_MATCH PASS   GetEmitterTemplate
+00af07a0   MATCH            PASS   SetIdentity
+00af1480   RELOCATION_MATCH PASS   GetEmitterTemplate
+00af1670   RELOCATION_MATCH PASS   CParticleDataBank
+00af2010   RELOCATION_MATCH PASS   _M_fill_insert
+00af7b40   WARN STANDIN_LEAF ??_GCParticle@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CParticle::`scalar_deleting_destructor'; names another function)
+00af7b40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00af8a70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b017f0   RELOCATION_MATCH PASS   ~CPSCRenderMesh
+00b0a140   WARN STANDIN_LEAF ??_GCPSCSingleSprite@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CPSCSingleSprite::`scalar_deleting_destructor'; names another function)
+00b0a140   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00af1bd0   WARN STANDIN_LEAF ??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CParticleEmitterInfo::CEmitterData::`scalar_deleting_destructor'; names another function)
+00af1bd0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 10
+  00ae89e0 RELOCATION_MATCH NParticleEngine::CParticleEmitterDatabase::?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z
+  00af07a0 MATCH CRightHandedSet::?SetIdentity@CRightHandedSet@@QAEXXZ
+  00af1480 RELOCATION_MATCH NParticleEngine::CParticleEmitterInfo::?GetEmitterTemplate@CParticleEmitterInfo@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@_N@Z
+  00af1670 RELOCATION_MATCH NParticleEngine::CParticleDataBank::??0CParticleDataBank@NParticleEngine@@QAE@XZ
+  00af2010 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXPAVCParticleEmitterInfo@NParticleEngine@@IABV34@@Z
+  00af7b40 RELOCATION_MATCH NParticleEngine::CParticle::??_GCParticle@NParticleEngine@@UAEPAXI@Z
+  00af8a70 RELOCATION_MATCH CDynamicObjectHeap<156,2100>::??_G?$CDynamicObjectHeap@$0JM@$0IDE@@@UAEPAXI@Z
+  00b017f0 RELOCATION_MATCH NParticleEngine::CPSCRenderMesh::??1CPSCRenderMesh@NParticleEngine@@UAE@XZ
+  00b0a140 RELOCATION_MATCH NParticleEngine::CPSCSingleSprite::??_GCPSCSingleSprite@NParticleEngine@@UAEPAXI@Z
+  00af1bd0 RELOCATION_MATCH NParticleEngine::CParticleEmitterInfo::CEmitterData::??_GCEmitterData@CParticleEmitterInfo@NParticleEngine@@UAEPAXI@Z
+addr       parity           behav  name
+00ae8a80   RELOCATION_MATCH PASS   GetEmitterTemplate
+00af10c0   WARN STANDIN_LEAF ??_GCParticleEmitter@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CParticleEmitter::`scalar_deleting_destructor'; names another function)
+00af10c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00af15b0   RELOCATION_MATCH PASS   Close
+00af1b30   MATCH            PASS   __copy_backward
+00af2160   WARN RELOC_NAME: ??_ECParticleDataBank@NParticleEngine@@UAEPAXI@Z -> 00af21e0 labelled 'NParticleEngine::CParticleDataBank::`scalar_deleting_destructor''
+00af2160   RELOCATION_MATCH PASS   `vector deleting destructor'
+00af7b60   RELOCATION_MATCH PASS   ~CParticle
+00afbbd0   RELOCATION_MATCH PASS   ~CPSCRenderSprite
+00b05ad0   WARN STANDIN_LEAF ??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CPSCRenderMesh::`scalar_deleting_destructor'; names another function)
+00b05ad0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00af1550   RELOCATION_MATCH PASS   BeginLoading
+00af21e0   WARN STANDIN_LEAF ??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CParticleDataBank::`scalar_deleting_destructor'; names another function)
+00af21e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 10
+  00ae8a80 RELOCATION_MATCH NParticleEngine::CParticleEmitterDatabase::?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QBEPBVCParticleEmitter@2@J_N@Z
+  00af10c0 RELOCATION_MATCH NParticleEngine::CParticleEmitter::??_GCParticleEmitter@NParticleEngine@@UAEPAXI@Z
+  00af15b0 RELOCATION_MATCH NParticleEngine::CParticleDataBank::?Close@CParticleDataBank@NParticleEngine@@UAEXXZ
+  00af1b30 MATCH std::??$__copy_backward@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00af2160 RELOCATION_MATCH NParticleEngine::CParticleDataBank::??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z
+  00af7b60 RELOCATION_MATCH NParticleEngine::CParticle::??1CParticle@NParticleEngine@@UAE@XZ
+  00afbbd0 RELOCATION_MATCH NParticleEngine::CPSCRenderSprite::??1CPSCRenderSprite@NParticleEngine@@UAE@XZ
+  00b05ad0 RELOCATION_MATCH NParticleEngine::CPSCRenderMesh::??_GCPSCRenderMesh@NParticleEngine@@UAEPAXI@Z
+  00af1550 RELOCATION_MATCH NParticleEngine::CParticleEmitterInfo::?BeginLoading@CParticleEmitterInfo@NParticleEngine@@QAEXXZ
+  00af21e0 RELOCATION_MATCH NParticleEngine::CParticleDataBank::??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z
