@@ -3,6 +3,7 @@
 // Flags: /Gr
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CSTRINGPARSER_INLINE_CTOR
 #define FABLE_RETAIL_CPERSISTCONTEXT
 #define FABLE_RETAIL_CAFILE
 #define FABLE_RETAIL_BASE_OBJECT
@@ -12,12 +13,6 @@
 #include "engine/CStringParser.h"
 #include "engine/CPersistContext.h"
 #include "engine/CAFile.h"
-
-CStringParser::CStringParser(const CCharString& string,void (__fastcall* callback)(const CCharString&),const CCharString& filename,long base_line_offset)
-{
- TempCharString=string;
- Init(string.GetAsCharArray(),callback,filename,base_line_offset);
-}
 
 void NParticleEngine::CParticleEmitterDatabase::Load(CAFile& file,const CEmitterDatabaseSerialiseInfo& info)
 {

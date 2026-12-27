@@ -35936,3 +35936,5 @@ address	symbol	status	leaf_given
 00886430	?SetDefaultThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXM_N@Z	RELOCATION_MATCH	?SetDefaultThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXM_N@Z
 00887380	?RestoreDefaultTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ	RELOCATION_MATCH	?RestoreDefaultTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ
 00887b00	?ProcessTransitions@CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAEXXZ	RELOCATION_MATCH	?ProcessTransitions@CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAEXXZ
+00404720	??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z	RELOCATION_MATCH	??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z
+00ae8d50	?Load@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	RELOCATION_MATCH	?Load@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z

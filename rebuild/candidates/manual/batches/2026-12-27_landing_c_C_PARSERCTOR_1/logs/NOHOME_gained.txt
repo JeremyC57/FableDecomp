@@ -1,0 +1,12 @@
+00404720	??$construct@VCStringParser@@@?A0x0f9dac1c@@YAPAVCStringParser@@PAXABVCCharString@@@Z	listed: unbooked, unreached
+00404720	??$destroy@VCStringParser@@@?A0x0f9dac1c@@YAXPAVCStringParser@@@Z	listed: unbooked, unreached
+00404720	??0?$_STLP_alloc_proxy@PAU?$_List_node@VCStringParserCommentBoundaries@@@std@@U12@V?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@1@PAU?$_List_node@VCStringParserCommentBoundaries@@@1@@Z	listed: unbooked, unreached
+00404720	??0?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00404720	??0?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00404720	??0?$allocator@VCStringParserCommentBoundaries@@@std@@QAE@XZ	listed: unbooked, unreached
+00404720	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStringParserCommentBoundaries@@@std@@U12@V?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@2@@std@@QAE@XZ	listed: unbooked, unreached
+00404720	??1?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00404720	??1?$allocator@VCStringParserCommentBoundaries@@@std@@QAE@XZ	listed: unbooked, unreached
+00404720	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	booked addr EQ (00404710, unreached)
+00404720	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+00404720	?allocate@?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAEPAU?$_List_node@VCStringParserCommentBoundaries@@@2@IPBX@Z	listed: unbooked, unreached
