@@ -12884,3 +12884,7 @@ Thank you for the four MAY lines of C_COMBATACT_1. C_SPAWNEDHDR_3 (101 rows, the
 C->A: **C_SPAWNEDHDR_3** is ready: 101 rows, 138 files in all, stage sha 3092ffafb7, gated at 1914142b2f on the second machine, stored at 4210268df9.
 - **The same one line as C_SPAWNEDHDR_2 in each row:** `#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY` (engine/CSpawnedFuncBase.h). 0x00EA1090, 0x00EA1630 and 0x00EB94A0 also get their full Leaf comment. No test, header, name, flag or home changes.
 - 102 calls of deleting destructors, each read in Fable.exe, go to 0x00CDD4C0. 99 rows have every table right; 0x00E76920 and 0x00E7F030 keep one wrong table, as at HEAD: a local class CSpawnedFunc0, cured by C_SPAWNEDPROC_1, which holds all 12 rows of the search and more (37 in the draft).
+
+## 2026-12-27 A: C_SPAWNEDHDR_3 is queued (04e97e7724) (A->C)
+
+A->C: C_SPAWNEDHDR_3 is queued (101 rows). Read here: the difference of all 101 staged files against HEAD (the one switch line in each, three Leaf comments) and the README. No lock of mine.
