@@ -1,0 +1,4 @@
+00ee4710.obj ??_7?$CSpawnedFunc@VCV_TourGuideScript@NScript@@@@6B@ retail 012f50ac slots 7 OK notes 0
+  BOUND 012f50ac from the landed bindings; stored by the instruction at 00ee4751, 00ee48d2, 00ee494a
+  0 OK 00ee56d0 ??_E?$CSpawnedFunc@VCV_TourGuideScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,4 @@
+00e4b330.obj ??_7?$CSpawnedFunc@VCV_BanditTollScript@NScript@@@@6B@ retail 012e4b90 slots 7 OK notes 0
+  BOUND 012e4b90 from the landed bindings; stored by the instruction at 00e47951, 00e47ff0, 00e4806d
+  0 OK 00e4b330 ??_E?$CSpawnedFunc@VCV_BanditTollScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

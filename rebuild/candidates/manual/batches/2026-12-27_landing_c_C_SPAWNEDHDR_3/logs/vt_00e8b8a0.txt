@@ -1,0 +1,4 @@
+00e8b8a0.obj ??_7?$CSpawnedFunc@VCV_GhostGrannyNecklaceScript@NScript@@@@6B@ retail 012eba50 slots 7 OK notes 0
+  BOUND 012eba50 from the landed bindings; stored by the instruction at 00e8b8e1, 00e8bb4a, 00e8bbc2
+  0 OK 00e8b940 ??_E?$CSpawnedFunc@VCV_GhostGrannyNecklaceScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,48 @@
+addr       parity           behav  name
+00e39b40   RELOCATION_MATCH PASS   Main
+00e62980   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e7e1f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e93e40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e987c0   RELOCATION_MATCH PASS   Main
+00ec18f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  00e39b40 RELOCATION_MATCH NScript::CV_BordelloScript::?Main@CV_BordelloScript@NScript@@UAEXXZ
+  00e62980 RELOCATION_MATCH CSpawnedFunc<NScript::CV_ChickenKickingScript>::??_G?$CSpawnedFunc@VCV_ChickenKickingScript@NScript@@@@UAEPAXI@Z
+  00e7e1f0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_FishingCompetitionScript>::??_G?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@UAEPAXI@Z
+  00e93e40 RELOCATION_MATCH CSpawnedFunc<NScript::CV_HauntedHouseScript>::??_G?$CSpawnedFunc@VCV_HauntedHouseScript@NScript@@@@UAEPAXI@Z
+  00e987c0 RELOCATION_MATCH NScript::CV_HeroDuelScript::?Main@CV_HeroDuelScript@NScript@@UAEXXZ
+  00ec18f0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_RandomPopulationSimScript>::??_G?$CSpawnedFunc@VCV_RandomPopulationSimScript@NScript@@@@UAEPAXI@Z
+addr       parity           behav  name
+00e479b0   RELOCATION_MATCH PASS   Main
+00e6a7f0   RELOCATION_MATCH PASS   DoMission
+00e7f030   RELOCATION_MATCH PASS   OnPredicateFail
+00e98700   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e98700   RELOCATION_MATCH PASS   RegisterMain
+00ea2e80   RELOCATION_MATCH PASS   Main
+00edc450   RELOCATION_MATCH PASS   DoMission
+
+WINS: 6
+  00e479b0 RELOCATION_MATCH NScript::CV_BanditTollScript::?Main@CV_BanditTollScript@NScript@@UAEXXZ
+  00e6a7f0 RELOCATION_MATCH NScript::CV_ChapelOfEvilScript::?DoMission@CV_ChapelOfEvilScript@NScript@@QAEXXZ
+  00e7f030 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::?OnPredicateFail@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ
+  00e98700 RELOCATION_MATCH NScript::CV_HeroDuelScript::?RegisterMain@CV_HeroDuelScript@NScript@@UAEXXZ
+  00ea2e80 RELOCATION_MATCH NScript::CV_LostTraderScript::?Main@CV_LostTraderScript@NScript@@UAEXXZ
+  00edc450 RELOCATION_MATCH NScript::CV_TempleOfLightScript::?DoMission@CV_TempleOfLightScript@NScript@@QAEXXZ
+addr       parity           behav  name
+00e628e0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e628e0   RELOCATION_MATCH PASS   RegisterMain
+00e7e150   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e7e150   RELOCATION_MATCH PASS   RegisterMain
+00e93da0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e93da0   RELOCATION_MATCH PASS   RegisterMain
+00e987a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ec1850   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ec1850   RELOCATION_MATCH PASS   RegisterMain
+
+WINS: 5
+  00e628e0 RELOCATION_MATCH NScript::CV_ChickenKickingScript::?RegisterMain@CV_ChickenKickingScript@NScript@@UAEXXZ
+  00e7e150 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::?RegisterMain@CV_FishingCompetitionScript@NScript@@UAEXXZ
+  00e93da0 RELOCATION_MATCH NScript::CV_HauntedHouseScript::?RegisterMain@CV_HauntedHouseScript@NScript@@UAEXXZ
+  00e987a0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_HeroDuelScript>::??_G?$CSpawnedFunc@VCV_HeroDuelScript@NScript@@@@UAEPAXI@Z
+  00ec1850 RELOCATION_MATCH NScript::CV_RandomPopulationSimScript::?RegisterMain@CV_RandomPopulationSimScript@NScript@@UAEXXZ

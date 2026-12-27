@@ -1,0 +1,4 @@
+00e77640.obj ??_7?$CSpawnedFunc1@VCV_ExposeMayorScript@NScript@@J@@6B@ retail 012e9924 slots 7 OK notes 0
+  BOUND 012e9924 from the landed bindings; stored by the instruction at 00e76b91
+  0 OK 00e77640 ??_E?$CSpawnedFunc1@VCV_ExposeMayorScript@NScript@@J@@UAEPAXI@Z ??_G by name
+GATE2 OK

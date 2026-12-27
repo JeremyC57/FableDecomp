@@ -1,0 +1,302 @@
+addr       parity           behav  name
+00e39aa0   WARN SHARED_HEADER_AVAILABLE CV_BordelloScript (engine/CV_BordelloScript.h)
+00e39aa0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e39aa0   RELOCATION_MATCH PASS   RegisterMain
+00e46ce0   WARN SHARED_HEADER_AVAILABLE CV_BanditCampPathScript (engine/CV_BanditCampPathScript.h)
+00e46ce0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e4f730   WARN SHARED_HEADER_AVAILABLE CV_BeardyBaldyScript (engine/CV_BeardyBaldyScript.h)
+00e4f730   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e4f730   RELOCATION_MATCH PASS   RegisterMain
+00e54830   WARN SHARED_HEADER_AVAILABLE CV_BookCollectingScript (engine/CV_BookCollectingScript.h)
+00e54830   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e57c60   WARN SHARED_HEADER_AVAILABLE CV_BeggarAndChildScript (engine/CV_BeggarAndChildScript.h)
+00e57c60   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e57c60   RELOCATION_MATCH PASS   RegisterMain
+00e5d2e0   WARN SHARED_HEADER_AVAILABLE CV_BodyGuardScript (engine/CV_BodyGuardScript.h)
+00e5d2e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e693f0   WARN SHARED_HEADER_AVAILABLE CV_ChapelOfEvilScript (engine/CV_ChapelOfEvilScript.h)
+00e693f0   RELOCATION_MATCH PASS   Main
+00e756d0   WARN SHARED_HEADER_AVAILABLE CV_ExposeMayorScript (engine/CV_ExposeMayorScript.h)
+00e756d0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e756d0   RELOCATION_MATCH PASS   RegisterMain
+00e77640   WARN SHARED_HEADER_AVAILABLE CV_ExposeMayorScript (engine/CV_ExposeMayorScript.h)
+00e77640   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e820d0   WARN SHARED_HEADER_AVAILABLE CV_FisticuffsClubScript (engine/CV_FisticuffsClubScript.h)
+00e820d0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e820d0   RELOCATION_MATCH PASS   RegisterMain
+00e8b940   WARN SHARED_HEADER_AVAILABLE CV_GhostGrannyNecklaceScript (engine/CV_GhostGrannyNecklaceScript.h)
+00e8b940   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e929b0   WARN SHARED_HEADER_AVAILABLE CV_HiddenBootyScript (engine/CV_HiddenBootyScript.h)
+00e929b0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e929b0   RELOCATION_MATCH PASS   RegisterMain
+00e985c0   WARN SHARED_HEADER_AVAILABLE CV_HeroDollsScript (engine/CV_HeroDollsScript.h)
+00e985c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e9fc10   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00e9fc10   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e9fc10   RELOCATION_MATCH PASS   RegisterMain
+00ea1630   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00ea1630   RELOCATION_MATCH PASS   PhaseOne
+00ea7650   WARN SHARED_HEADER_AVAILABLE CV_LostTraderScript (engine/CV_LostTraderScript.h)
+00ea7650   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea8130   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00ea8130   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00ea8130   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00ea8130   WARN SHARED_HEADER_AVAILABLE CV_MazeResearchScript (engine/CV_MazeResearchScript.h)
+00ea8130   WARN SHARED_HEADER_AVAILABLE CQ_SunnyvaleMasterData (engine/CQ_SunnyvaleMasterData.h)
+00ea8130   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00ea8130   RELOCATION_MATCH PASS   Main
+00eae980   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistFinalScript (engine/CV_MurderTwistFinalScript.h)
+00eae980   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eae980   RELOCATION_MATCH PASS   RegisterMain
+00eb6d50   WARN SHARED_HEADER_AVAILABLE CV_MayorsInvitationScript (engine/CV_MayorsInvitationScript.h)
+00eb6d50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ebed50   WARN SHARED_HEADER_AVAILABLE CV_OracleScript (engine/CV_OracleScript.h)
+00ebed50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ec1160   WARN SHARED_HEADER_AVAILABLE CV_ParanoidWhispersScript (engine/CV_ParanoidWhispersScript.h)
+00ec1160   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ec3ca0   WARN SHARED_HEADER_AVAILABLE CV_RockTrollFirstEncounterScript (engine/CV_RockTrollFirstEncounterScript.h)
+00ec3ca0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ec3ca0   RELOCATION_MATCH PASS   RegisterMain
+00ec5440   WARN SHARED_HEADER_AVAILABLE CV_SickChildScript (engine/CV_SickChildScript.h)
+00ec5440   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ec5440   RELOCATION_MATCH PASS   RegisterMain
+00ed0ff0   WARN SHARED_HEADER_AVAILABLE CV_SingingStonesScript (engine/CV_SingingStonesScript.h)
+00ed0ff0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ed4b90   WARN SHARED_HEADER_AVAILABLE CV_SwordInTheStoneScript (engine/CV_SwordInTheStoneScript.h)
+00ed4b90   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ed4b90   RELOCATION_MATCH PASS   RegisterMain
+00ed8370   WARN SHARED_HEADER_AVAILABLE CV_TalentlessBardScript (engine/CV_TalentlessBardScript.h)
+00ed8370   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00edaf10   WARN SHARED_HEADER_AVAILABLE CV_TempleOfLightScript (engine/CV_TempleOfLightScript.h)
+00edaf10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ee1d70   WARN SHARED_HEADER_AVAILABLE CV_TravellingHeroesScript (engine/CV_TravellingHeroesScript.h)
+00ee1d70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 28
+  00e39aa0 RELOCATION_MATCH NScript::CV_BordelloScript::?RegisterMain@CV_BordelloScript@NScript@@UAEXXZ
+  00e46ce0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_BanditCampPathScript>::??_G?$CSpawnedFunc@VCV_BanditCampPathScript@NScript@@@@UAEPAXI@Z
+  00e4f730 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::?RegisterMain@CV_BeardyBaldyScript@NScript@@UAEXXZ
+  00e54830 RELOCATION_MATCH CSpawnedFunc<NScript::CV_BookCollectingScript>::??_G?$CSpawnedFunc@VCV_BookCollectingScript@NScript@@@@UAEPAXI@Z
+  00e57c60 RELOCATION_MATCH NScript::CV_BeggarAndChildScript::?RegisterMain@CV_BeggarAndChildScript@NScript@@UAEXXZ
+  00e5d2e0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_BodyGuardScript>::??_G?$CSpawnedFunc@VCV_BodyGuardScript@NScript@@@@UAEPAXI@Z
+  00e693f0 RELOCATION_MATCH NScript::CV_ChapelOfEvilScript::?Main@CV_ChapelOfEvilScript@NScript@@UAEXXZ
+  00e756d0 RELOCATION_MATCH NScript::CV_ExposeMayorScript::?RegisterMain@CV_ExposeMayorScript@NScript@@UAEXXZ
+  00e77640 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_ExposeMayorScript,long>::??_G?$CSpawnedFunc1@VCV_ExposeMayorScript@NScript@@J@@UAEPAXI@Z
+  00e820d0 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::?RegisterMain@CV_FisticuffsClubScript@NScript@@UAEXXZ
+  00e8b940 RELOCATION_MATCH CSpawnedFunc<NScript::CV_GhostGrannyNecklaceScript>::??_G?$CSpawnedFunc@VCV_GhostGrannyNecklaceScript@NScript@@@@UAEPAXI@Z
+  00e929b0 RELOCATION_MATCH NScript::CV_HiddenBootyScript::?RegisterMain@CV_HiddenBootyScript@NScript@@UAEXXZ
+  00e985c0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_HeroDollsScript>::??_G?$CSpawnedFunc@VCV_HeroDollsScript@NScript@@@@UAEPAXI@Z
+  00e9fc10 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::?RegisterMain@CV_KnotholeGladeGatesScript@NScript@@UAEXXZ
+  00ea1630 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::?PhaseOne@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ
+  00ea7650 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_LostTraderScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00ea8130 RELOCATION_MATCH NScript::CV_MazeResearchScript::CEmptyGrave::?Main@CEmptyGrave@CV_MazeResearchScript@NScript@@EAEXXZ
+  00eae980 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::?RegisterMain@CV_MurderTwistFinalScript@NScript@@UAEXXZ
+  00eb6d50 RELOCATION_MATCH CSpawnedFunc<NScript::CV_MayorsInvitationScript>::??_G?$CSpawnedFunc@VCV_MayorsInvitationScript@NScript@@@@UAEPAXI@Z
+  00ebed50 RELOCATION_MATCH CSpawnedFunc<NScript::CV_OracleScript>::??_G?$CSpawnedFunc@VCV_OracleScript@NScript@@@@UAEPAXI@Z
+  00ec1160 RELOCATION_MATCH CSpawnedFunc<NScript::CV_ParanoidWhispersScript>::??_G?$CSpawnedFunc@VCV_ParanoidWhispersScript@NScript@@@@UAEPAXI@Z
+  00ec3ca0 RELOCATION_MATCH NScript::CV_RockTrollFirstEncounterScript::?RegisterMain@CV_RockTrollFirstEncounterScript@NScript@@UAEXXZ
+  00ec5440 RELOCATION_MATCH NScript::CV_SickChildScript::?RegisterMain@CV_SickChildScript@NScript@@UAEXXZ
+  00ed0ff0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_SingingStonesScript>::??_G?$CSpawnedFunc@VCV_SingingStonesScript@NScript@@@@UAEPAXI@Z
+  00ed4b90 RELOCATION_MATCH NScript::CV_SwordInTheStoneScript::?RegisterMain@CV_SwordInTheStoneScript@NScript@@UAEXXZ
+  00ed8370 RELOCATION_MATCH CSpawnedFunc<NScript::CV_TalentlessBardScript>::??_G?$CSpawnedFunc@VCV_TalentlessBardScript@NScript@@@@UAEPAXI@Z
+  00edaf10 RELOCATION_MATCH CSpawnedFunc<NScript::CV_TempleOfLightScript>::??_G?$CSpawnedFunc@VCV_TempleOfLightScript@NScript@@@@UAEPAXI@Z
+  00ee1d70 RELOCATION_MATCH CSpawnedFunc<NScript::CV_TravellingHeroesScript>::??_G?$CSpawnedFunc@VCV_TravellingHeroesScript@NScript@@@@UAEPAXI@Z
+addr       parity           behav  name
+00e3b8a0   WARN SHARED_HEADER_AVAILABLE CV_BordelloScript (engine/CV_BordelloScript.h)
+00e3b8a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e47910   WARN SHARED_HEADER_AVAILABLE CV_BanditTollScript (engine/CV_BanditTollScript.h)
+00e47910   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e47910   RELOCATION_MATCH PASS   RegisterMain
+00e4f7d0   WARN SHARED_HEADER_AVAILABLE CV_BeardyBaldyScript (engine/CV_BeardyBaldyScript.h)
+00e4f7d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e55ce0   WARN SHARED_HEADER_AVAILABLE CV_BookCollectingScript (engine/CV_BookCollectingScript.h)
+00e55ce0   RELOCATION_MATCH PASS   AskForBook
+00e57d00   WARN SHARED_HEADER_AVAILABLE CV_BeggarAndChildScript (engine/CV_BeggarAndChildScript.h)
+00e57d00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e69030   WARN SHARED_HEADER_AVAILABLE CV_ChapelOfEvilScript (engine/CV_ChapelOfEvilScript.h)
+00e69030   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e69030   RELOCATION_MATCH PASS   RegisterMain
+00e6e2e0   WARN SHARED_HEADER_AVAILABLE CV_DemonDoorsScript (engine/CV_DemonDoorsScript.h)
+00e6e2e0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e6e2e0   RELOCATION_MATCH PASS   RegisterMain
+00e75770   WARN SHARED_HEADER_AVAILABLE CV_ExposeMayorScript (engine/CV_ExposeMayorScript.h)
+00e75770   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e7b440   WARN SHARED_HEADER_AVAILABLE CV_FishermanScript (engine/CV_FishermanScript.h)
+00e7b440   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e7b440   RELOCATION_MATCH PASS   RegisterMain
+00e82170   WARN SHARED_HEADER_AVAILABLE CV_FisticuffsClubScript (engine/CV_FisticuffsClubScript.h)
+00e82170   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e90790   WARN SHARED_HEADER_AVAILABLE CV_GuildMasterScript (engine/CV_GuildMasterScript.h)
+00e90790   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e90790   RELOCATION_MATCH PASS   RegisterMain
+00e93bc0   WARN SHARED_HEADER_AVAILABLE CV_HiddenBootyScript (engine/CV_HiddenBootyScript.h)
+00e93bc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e9c410   WARN SHARED_HEADER_AVAILABLE CV_IntroductionToTrophiesScript (engine/CV_IntroductionToTrophiesScript.h)
+00e9c410   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e9c410   RELOCATION_MATCH PASS   RegisterMain
+00e9fcb0   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00e9fcb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea2de0   WARN SHARED_HEADER_AVAILABLE CV_LostTraderScript (engine/CV_LostTraderScript.h)
+00ea2de0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ea2de0   RELOCATION_MATCH PASS   RegisterMain
+00ea7760   WARN SHARED_HEADER_AVAILABLE CV_MazeResearchScript (engine/CV_MazeResearchScript.h)
+00ea7760   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ea7760   RELOCATION_MATCH PASS   RegisterMain
+00ea8740   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistScript (engine/CV_MurderTwistScript.h)
+00ea8740   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ea8740   RELOCATION_MATCH PASS   RegisterMain
+00eb64d0   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistFinalScript (engine/CV_MurderTwistFinalScript.h)
+00eb64d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eb94a0   WARN SHARED_HEADER_AVAILABLE CV_MayorsInvitationScript (engine/CV_MayorsInvitationScript.h)
+00eb94a0   RELOCATION_MATCH PASS   WatchExposeMayorProgress
+00ebeee0   WARN SHARED_HEADER_AVAILABLE CV_ParanoidWhispersScript (engine/CV_ParanoidWhispersScript.h)
+00ebeee0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ebeee0   RELOCATION_MATCH PASS   RegisterMain
+00ec1240   WARN SHARED_HEADER_AVAILABLE CV_PicnicAreaAfterWaspBossScript (engine/CV_PicnicAreaAfterWaspBossScript.h)
+00ec1240   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ec1240   RELOCATION_MATCH PASS   RegisterMain
+00ec4920   WARN SHARED_HEADER_AVAILABLE CV_RockTrollFirstEncounterScript (engine/CV_RockTrollFirstEncounterScript.h)
+00ec4920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ecd760   WARN SHARED_HEADER_AVAILABLE CV_SickChildScript (engine/CV_SickChildScript.h)
+00ecd760   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ed3a90   WARN SHARED_HEADER_AVAILABLE CV_StatueMasterScript (engine/CV_StatueMasterScript.h)
+00ed3a90   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ed3a90   RELOCATION_MATCH PASS   RegisterMain
+00ed4c30   WARN SHARED_HEADER_AVAILABLE CV_SwordInTheStoneScript (engine/CV_SwordInTheStoneScript.h)
+00ed4c30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ed99a0   WARN SHARED_HEADER_AVAILABLE CV_TalentlessBardScript (engine/CV_TalentlessBardScript.h)
+00ed99a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00edb190   WARN SHARED_HEADER_AVAILABLE CV_TempleOfLightScript (engine/CV_TempleOfLightScript.h)
+00edb190   RELOCATION_MATCH PASS   Main
+00ee4710   WARN SHARED_HEADER_AVAILABLE CV_TourGuideScript (engine/CV_TourGuideScript.h)
+00ee4710   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ee4710   RELOCATION_MATCH PASS   RegisterMain
+
+WINS: 28
+  00e3b8a0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_BordelloScript>::??_G?$CSpawnedFunc@VCV_BordelloScript@NScript@@@@UAEPAXI@Z
+  00e47910 RELOCATION_MATCH NScript::CV_BanditTollScript::?RegisterMain@CV_BanditTollScript@NScript@@UAEXXZ
+  00e4f7d0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_BeardyBaldyScript>::??_G?$CSpawnedFunc@VCV_BeardyBaldyScript@NScript@@@@UAEPAXI@Z
+  00e55ce0 RELOCATION_MATCH NScript::CV_BookCollectingScript::CBS_Teacher::?AskForBook@CBS_Teacher@CV_BookCollectingScript@NScript@@AAE_NJVCCharString@@@Z
+  00e57d00 RELOCATION_MATCH CSpawnedFunc<NScript::CV_BeggarAndChildScript>::??_G?$CSpawnedFunc@VCV_BeggarAndChildScript@NScript@@@@UAEPAXI@Z
+  00e69030 RELOCATION_MATCH NScript::CV_ChapelOfEvilScript::?RegisterMain@CV_ChapelOfEvilScript@NScript@@UAEXXZ
+  00e6e2e0 RELOCATION_MATCH NScript::CV_DemonDoorsScript::?RegisterMain@CV_DemonDoorsScript@NScript@@UAEXXZ
+  00e75770 RELOCATION_MATCH CSpawnedFunc<NScript::CV_ExposeMayorScript>::??_G?$CSpawnedFunc@VCV_ExposeMayorScript@NScript@@@@UAEPAXI@Z
+  00e7b440 RELOCATION_MATCH NScript::CV_FishermanScript::?RegisterMain@CV_FishermanScript@NScript@@UAEXXZ
+  00e82170 RELOCATION_MATCH CSpawnedFunc<NScript::CV_FisticuffsClubScript>::??_G?$CSpawnedFunc@VCV_FisticuffsClubScript@NScript@@@@UAEPAXI@Z
+  00e90790 RELOCATION_MATCH NScript::CV_GuildMasterScript::?RegisterMain@CV_GuildMasterScript@NScript@@UAEXXZ
+  00e93bc0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_HiddenBootyScript>::??_G?$CSpawnedFunc@VCV_HiddenBootyScript@NScript@@@@UAEPAXI@Z
+  00e9c410 RELOCATION_MATCH NScript::CV_IntroductionToTrophiesScript::?RegisterMain@CV_IntroductionToTrophiesScript@NScript@@UAEXXZ
+  00e9fcb0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_KnotholeGladeGatesScript>::??_G?$CSpawnedFunc@VCV_KnotholeGladeGatesScript@NScript@@@@UAEPAXI@Z
+  00ea2de0 RELOCATION_MATCH NScript::CV_LostTraderScript::?RegisterMain@CV_LostTraderScript@NScript@@UAEXXZ
+  00ea7760 RELOCATION_MATCH NScript::CV_MazeResearchScript::?RegisterMain@CV_MazeResearchScript@NScript@@UAEXXZ
+  00ea8740 RELOCATION_MATCH NScript::CV_MurderTwistScript::?RegisterMain@CV_MurderTwistScript@NScript@@UAEXXZ
+  00eb64d0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_MurderTwistFinalScript>::??_G?$CSpawnedFunc@VCV_MurderTwistFinalScript@NScript@@@@UAEPAXI@Z
+  00eb94a0 RELOCATION_MATCH NScript::CV_MayorsInvitationScript::?WatchExposeMayorProgress@CV_MayorsInvitationScript@NScript@@QAEXXZ
+  00ebeee0 RELOCATION_MATCH NScript::CV_ParanoidWhispersScript::?RegisterMain@CV_ParanoidWhispersScript@NScript@@UAEXXZ
+  00ec1240 RELOCATION_MATCH NScript::CV_PicnicAreaAfterWaspBossScript::?RegisterMain@CV_PicnicAreaAfterWaspBossScript@NScript@@UAEXXZ
+  00ec4920 RELOCATION_MATCH CSpawnedFunc<NScript::CV_RockTrollFirstEncounterScript>::??_G?$CSpawnedFunc@VCV_RockTrollFirstEncounterScript@NScript@@@@UAEPAXI@Z
+  00ecd760 RELOCATION_MATCH CSpawnedFunc<NScript::CV_SickChildScript>::??_G?$CSpawnedFunc@VCV_SickChildScript@NScript@@@@UAEPAXI@Z
+  00ed3a90 RELOCATION_MATCH NScript::CV_StatueMasterScript::?RegisterMain@CV_StatueMasterScript@NScript@@UAEXXZ
+  00ed4c30 RELOCATION_MATCH CSpawnedFunc<NScript::CV_SwordInTheStoneScript>::??_G?$CSpawnedFunc@VCV_SwordInTheStoneScript@NScript@@@@UAEPAXI@Z
+  00ed99a0 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_TalentlessBardScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00edb190 RELOCATION_MATCH NScript::CV_TempleOfLightScript::?Main@CV_TempleOfLightScript@NScript@@UAEXXZ
+  00ee4710 RELOCATION_MATCH NScript::CV_TourGuideScript::?RegisterMain@CV_TourGuideScript@NScript@@UAEXXZ
+addr       parity           behav  name
+00e46c40   WARN SHARED_HEADER_AVAILABLE CV_BanditCampPathScript (engine/CV_BanditCampPathScript.h)
+00e46c40   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e46c40   RELOCATION_MATCH PASS   RegisterMain
+00e4b330   WARN SHARED_HEADER_AVAILABLE CV_BanditTollScript (engine/CV_BanditTollScript.h)
+00e4b330   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e543b0   WARN SHARED_HEADER_AVAILABLE CV_BookCollectingScript (engine/CV_BookCollectingScript.h)
+00e543b0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e543b0   RELOCATION_MATCH PASS   RegisterMain
+00e57000   WARN SHARED_HEADER_AVAILABLE CV_BookCollectingScript (engine/CV_BookCollectingScript.h)
+00e57000   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e5d240   WARN SHARED_HEADER_AVAILABLE CV_BodyGuardScript (engine/CV_BodyGuardScript.h)
+00e5d240   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e5d240   RELOCATION_MATCH PASS   RegisterMain
+00e690d0   WARN SHARED_HEADER_AVAILABLE CV_ChapelOfEvilScript (engine/CV_ChapelOfEvilScript.h)
+00e690d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e74d20   WARN SHARED_HEADER_AVAILABLE CV_DemonDoorsScript (engine/CV_DemonDoorsScript.h)
+00e74d20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e76920   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e76920   WARN SHARED_HEADER_AVAILABLE CV_ExposeMayorScript (engine/CV_ExposeMayorScript.h)
+00e76920   RELOCATION_MATCH PASS   Main
+00e7c810   WARN SHARED_HEADER_AVAILABLE CV_FishermanScript (engine/CV_FishermanScript.h)
+00e7c810   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e8b8a0   WARN SHARED_HEADER_AVAILABLE CV_GhostGrannyNecklaceScript (engine/CV_GhostGrannyNecklaceScript.h)
+00e8b8a0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e8b8a0   RELOCATION_MATCH PASS   RegisterMain
+00e90b90   WARN SHARED_HEADER_AVAILABLE CV_GuildMasterScript (engine/CV_GuildMasterScript.h)
+00e90b90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e96e70   WARN SHARED_HEADER_AVAILABLE CV_HeroDollsScript (engine/CV_HeroDollsScript.h)
+00e96e70   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00e96e70   RELOCATION_MATCH PASS   RegisterMain
+00e9e090   WARN SHARED_HEADER_AVAILABLE CV_IntroductionToTrophiesScript (engine/CV_IntroductionToTrophiesScript.h)
+00e9e090   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea1090   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00ea1090   RELOCATION_MATCH PASS   DoMission
+00ea58e0   WARN SHARED_HEADER_AVAILABLE CV_LostTraderScript (engine/CV_LostTraderScript.h)
+00ea58e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea8050   WARN SHARED_HEADER_AVAILABLE CV_MazeResearchScript (engine/CV_MazeResearchScript.h)
+00ea8050   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea87e0   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistScript (engine/CV_MurderTwistScript.h)
+00ea87e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eb6cb0   WARN SHARED_HEADER_AVAILABLE CV_MayorsInvitationScript (engine/CV_MayorsInvitationScript.h)
+00eb6cb0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eb6cb0   RELOCATION_MATCH PASS   RegisterMain
+00ebccd0   WARN SHARED_HEADER_AVAILABLE CV_OracleScript (engine/CV_OracleScript.h)
+00ebccd0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ebccd0   RELOCATION_MATCH PASS   RegisterMain
+00ebef80   WARN SHARED_HEADER_AVAILABLE CV_ParanoidWhispersScript (engine/CV_ParanoidWhispersScript.h)
+00ebef80   RELOCATION_MATCH PASS   Main
+00ec1730   WARN SHARED_HEADER_AVAILABLE CV_PicnicAreaAfterWaspBossScript (engine/CV_PicnicAreaAfterWaspBossScript.h)
+00ec1730   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ec5330   WARN SHARED_HEADER_AVAILABLE CV_RockTrollFirstEncounterScript (engine/CV_RockTrollFirstEncounterScript.h)
+00ec5330   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ed0f50   WARN SHARED_HEADER_AVAILABLE CV_SingingStonesScript (engine/CV_SingingStonesScript.h)
+00ed0f50   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ed0f50   RELOCATION_MATCH PASS   RegisterMain
+00ed49f0   WARN SHARED_HEADER_AVAILABLE CV_StatueMasterScript (engine/CV_StatueMasterScript.h)
+00ed49f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ed7790   WARN SHARED_HEADER_AVAILABLE CV_TalentlessBardScript (engine/CV_TalentlessBardScript.h)
+00ed7790   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ed7790   RELOCATION_MATCH PASS   RegisterMain
+00edae70   WARN SHARED_HEADER_AVAILABLE CV_TempleOfLightScript (engine/CV_TempleOfLightScript.h)
+00edae70   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00edae70   RELOCATION_MATCH PASS   RegisterMain
+00edec70   WARN SHARED_HEADER_AVAILABLE CV_TravellingHeroesScript (engine/CV_TravellingHeroesScript.h)
+00edec70   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00edec70   RELOCATION_MATCH PASS   RegisterMain
+00ee47b0   WARN SHARED_HEADER_AVAILABLE CV_TourGuideScript (engine/CV_TourGuideScript.h)
+00ee47b0   RELOCATION_MATCH PASS   Main
+
+WINS: 28
+  00e46c40 RELOCATION_MATCH NScript::CV_BanditCampPathScript::?RegisterMain@CV_BanditCampPathScript@NScript@@UAEXXZ
+  00e4b330 RELOCATION_MATCH CSpawnedFunc<NScript::CV_BanditTollScript>::??_G?$CSpawnedFunc@VCV_BanditTollScript@NScript@@@@UAEPAXI@Z
+  00e543b0 RELOCATION_MATCH NScript::CV_BookCollectingScript::?RegisterMain@CV_BookCollectingScript@NScript@@UAEXXZ
+  00e57000 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_BookCollectingScript,long>::??_G?$CSpawnedFunc1@VCV_BookCollectingScript@NScript@@J@@UAEPAXI@Z
+  00e5d240 RELOCATION_MATCH NScript::CV_BodyGuardScript::?RegisterMain@CV_BodyGuardScript@NScript@@UAEXXZ
+  00e690d0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_ChapelOfEvilScript>::??_G?$CSpawnedFunc@VCV_ChapelOfEvilScript@NScript@@@@UAEPAXI@Z
+  00e74d20 RELOCATION_MATCH CSpawnedFunc<NScript::CV_DemonDoorsScript>::??_G?$CSpawnedFunc@VCV_DemonDoorsScript@NScript@@@@UAEPAXI@Z
+  00e76920 RELOCATION_MATCH NScript::CV_ExposeMayorScript::CEM_FlashLightPoint::?Main@CEM_FlashLightPoint@CV_ExposeMayorScript@NScript@@EAEXXZ
+  00e7c810 RELOCATION_MATCH CSpawnedFunc<NScript::CV_FishermanScript>::??_G?$CSpawnedFunc@VCV_FishermanScript@NScript@@@@UAEPAXI@Z
+  00e8b8a0 RELOCATION_MATCH NScript::CV_GhostGrannyNecklaceScript::?RegisterMain@CV_GhostGrannyNecklaceScript@NScript@@UAEXXZ
+  00e90b90 RELOCATION_MATCH CSpawnedFunc<NScript::CV_GuildMasterScript>::??_G?$CSpawnedFunc@VCV_GuildMasterScript@NScript@@@@UAEPAXI@Z
+  00e96e70 RELOCATION_MATCH NScript::CV_HeroDollsScript::?RegisterMain@CV_HeroDollsScript@NScript@@UAEXXZ
+  00e9e090 RELOCATION_MATCH CSpawnedFunc<NScript::CV_IntroductionToTrophiesScript>::??_G?$CSpawnedFunc@VCV_IntroductionToTrophiesScript@NScript@@@@UAEPAXI@Z
+  00ea1090 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::?DoMission@CV_KnotholeGladeGatesScript@NScript@@QAEXXZ
+  00ea58e0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_LostTraderScript>::??_G?$CSpawnedFunc@VCV_LostTraderScript@NScript@@@@UAEPAXI@Z
+  00ea8050 RELOCATION_MATCH CSpawnedFunc<NScript::CV_MazeResearchScript>::??_G?$CSpawnedFunc@VCV_MazeResearchScript@NScript@@@@UAEPAXI@Z
+  00ea87e0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_MurderTwistScript>::??_G?$CSpawnedFunc@VCV_MurderTwistScript@NScript@@@@UAEPAXI@Z
+  00eb6cb0 RELOCATION_MATCH NScript::CV_MayorsInvitationScript::?RegisterMain@CV_MayorsInvitationScript@NScript@@UAEXXZ
+  00ebccd0 RELOCATION_MATCH NScript::CV_OracleScript::?RegisterMain@CV_OracleScript@NScript@@UAEXXZ
+  00ebef80 RELOCATION_MATCH NScript::CV_ParanoidWhispersScript::?Main@CV_ParanoidWhispersScript@NScript@@UAEXXZ
+  00ec1730 RELOCATION_MATCH CSpawnedFunc<NScript::CV_PicnicAreaAfterWaspBossScript>::??_G?$CSpawnedFunc@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@UAEPAXI@Z
+  00ec5330 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_RockTrollFirstEncounterScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00ed0f50 RELOCATION_MATCH NScript::CV_SingingStonesScript::?RegisterMain@CV_SingingStonesScript@NScript@@UAEXXZ
+  00ed49f0 RELOCATION_MATCH CSpawnedFunc<NScript::CV_StatueMasterScript>::??_G?$CSpawnedFunc@VCV_StatueMasterScript@NScript@@@@UAEPAXI@Z
+  00ed7790 RELOCATION_MATCH NScript::CV_TalentlessBardScript::?RegisterMain@CV_TalentlessBardScript@NScript@@UAEXXZ
+  00edae70 RELOCATION_MATCH NScript::CV_TempleOfLightScript::?RegisterMain@CV_TempleOfLightScript@NScript@@UAEXXZ
+  00edec70 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::?RegisterMain@CV_TravellingHeroesScript@NScript@@UAEXXZ
+  00ee47b0 RELOCATION_MATCH NScript::CV_TourGuideScript::?Main@CV_TourGuideScript@NScript@@UAEXXZ

@@ -1,0 +1,4 @@
+00ec1240.obj ??_7?$CSpawnedFunc@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@6B@ retail 012f1244 slots 7 OK notes 0
+  BOUND 012f1244 from the landed bindings; stored by the instruction at 00ec1281
+  0 OK 00ec1730 ??_E?$CSpawnedFunc@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK
