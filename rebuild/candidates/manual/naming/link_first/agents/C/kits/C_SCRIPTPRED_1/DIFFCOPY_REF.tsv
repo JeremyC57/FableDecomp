@@ -1,0 +1,11 @@
+home	row	symbol	reason
+00ef7ab0	00d1e3e0	??1CIsThingConscious@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; nothing in the object refers to the copy. Cures tried: README
+00ef7ab0	00d68810	??1CIsThingConscious@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; nothing in the object refers to the copy. Cures tried: README
+00e241b0	00da9c70	??1CIsThingAlive@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; nothing in the object refers to the copy. Cures tried: README
+00ef7ab0	00dc7100	??1CIsThingConscious@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; nothing in the object refers to the copy. Cures tried: README
+00ef7ab0	00dc72a0	??1CIsThingConscious@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; nothing in the object refers to the copy. Cures tried: README
+00ef7ab0	00df4610	??1CIsThingConscious@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; nothing in the object refers to the copy. Cures tried: README
+00e241b0	00dfb320	??1CIsThingAlive@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; nothing in the object refers to the copy. Cures tried: README
+00ef7ab0	00e0cff0	??1CIsThingConscious@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; nothing in the object refers to the copy. Cures tried: README
+00ef7ab0	00e16a80	??1CIsThingConscious@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; nothing in the object refers to the copy. Cures tried: README
+00ef7ab0	00e16c40	??1CIsThingConscious@NScript@@UAE@XZ	the row's copy (25 bytes) calls ~CScriptThing 0x004AA840, the home (84 bytes) has it expanded; nothing in the object refers to the copy. Cures tried: README
