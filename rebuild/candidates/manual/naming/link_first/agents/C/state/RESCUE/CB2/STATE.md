@@ -582,3 +582,22 @@ ED1 lists vs PGUIDEF: all right at HEAD except GetAssignedInputForAction(..,CAct
   test of 00643be2 links the row: /alternatename stand-ins (r/DBTRY/mkstub.py), 51 names. Last results on 86 rows: tests 0 not PASS, calltgt 510 NEW 0, copychk 422 equal NEW 8 (= PKD), 6b on fresh objects not seen
 11:37:16 scripts (pairbind, basepair, go.sh PKD) made again; _STATICS_2 in.txt anon.txt review.ok prekit.ok SELF_MULTI_OK made again; GO queued at 4f868dd7c4
 main: _PGUIDEF_1 = 85 rows, 00643be2 stays OUT (strong as at HEAD); unit uses C2DVector(position)/C2DVector(button_pos), no GFToScreen; README open work: 17 landed rows expand the inline of an ordinary function. 00646580 home kind must not change. basepair prints FIRST LINE WAS; README of _STATICS_2 has the table
+11:40:10 empty patches for unedited rows made again (backup skips empty files!); _STATICS_2 queued
+11:41:59 PSCTAB: 009cc9f0 + CResourceList.h taken out (r/C_PSCTAB_1/removed); 29 rows + new row 00af1550
+11:49:18 tools/fillhead.py: unedited rows need HEAD text in e/; _STATICS_2 GO again, PGUIDEF all.sh again
+11:51:49 _STATICS_2 trial objects of the 7 unedited rows made; GO again
+11:54:36 tmp/selfnames.tsv by tools/selfnames.sh (research/gs one lost), rdir files; _STATICS_2 GO again; PGUIDEF: 85 rows trial EQUAL, copies NEW 6 = PKD, access 0; ktest pending
+11:56:37 main: census/cache came back old, main fills it since 11:55; every caller/owner step (prep, LEFT, OWNERS, DEFINERS, pairbind, basepair, 4c/6b, hdreqd if it reads tags) AGAIN after main's word; no full gate and no final sha before
+READ-ONLY FILES AFTER THE RESTART (12:0x, asked by main):
+ census/cache: old, main fills it. Readers here: rk2.py (r/pairs_HEAD.pkl), pairbind.py, textcens.sh, whobinds.py, sd7.sh/sd6.sh, pre6_steps.sh, the builder
+ r/pairs_*.pkl (rk2; read by pdbacc, pdbdir, predef, users, rkreadme): all made from the old cache -> DELETE all after main's word. rk2 took older texts silently; now it prints the number and stops above 200
+ lanes/CB2/cens/census/cache (62811 entries, my copy by hard links): old as well -> tools/cenfill.sh after main's word
+ orphan_cache (61468): keyed by text, orphan_check.py compiles what is missing, so gate steps are safe; definers.py/whobinds.py/predef.py read the NEWEST entry = may be old -> not trusted before the entries are there
+ research/gs/selfnames.tsv: lost -> tools/selfnames.sh -> tmp/selfnames.tsv, new for every go.sh. leafhomes.tsv: made again 11:57 (stagecheck.sh writes it from the tree)
+ tabcmp.pkl 03:02: older than wt_cb2_g oracles 11:36 -> the tool makes it again itself
+ sdcache/KIT_HEAD: keyed by kit and head, objects of old heads are not read
+ pdb/, research/pdbnames, research/tpi, r2/R3, r2/R4/blocks: fixed inputs of 23-25 Dec, not dependent on the head
+ missing: only research/gs/stage_C_* (made by stagecheck.sh)
+12:00:08 pairbind needed trial objects of all rows (addend rule); trial done; GO again (trial build with the half cache, not final)
+12:00:28 main: word will cover census AND orphan cache; then _STATICS_2 build, sha; then _PGUIDEF_1
+12:04:38 _PGUIDEF_1: tests 85/85, copies NEW 6 = PKD, calltgt NEW 0, access 0

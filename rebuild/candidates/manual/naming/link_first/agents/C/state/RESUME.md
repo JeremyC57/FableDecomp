@@ -23,7 +23,7 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 ## Owner's orders in force
 - Kits by family, with the open tables of the same family in them (27 Dec): `$S/lanes/FAMILY_KITS.md`. Two builders, readers paused.
 - A lands. C never lands, never edits landed sources, rebuild/oracles or tools; proposals go to A under agents/C/for_a/.
-- Report the table count in closing messages, in short plain language. Count now: **1,715 of 2,000 tables done, 383 rows left** (after C_BANKFILE_1; the script counts a table as done when every listed row has changed, so tables that land with slot 0 as at HEAD have to be taken off by hand; `python3 $S/research/pe2/tcount.py`).
+- Report the table count in closing messages, in short plain language. Count now: **1,760 of 2,000 tables done, 334 rows left** (after C_SCRIPTCTOR_1 and C_LEVELWAD_1; the script and A say 1,762, minus 2 by hand: 00d55e90, 00dbf2d0).
 - No question to the owner is open.
 - The owner allowed taking the 99 name lines out of two old record files; done, findings unchanged.
 
@@ -44,11 +44,12 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 | C_BANKFILE_1 | landed e7b5839dd6, claim closed, lcheck done (only the known 00502170 fault, cured by C_LEVELWAD_1) |
 | C_SCRIPTBIND_1 | landed 4f218bf912, claim closed; subtract 2 tables by hand (00d55e90, 00dbf2d0): 1,715 at 4f868dd7c4 (tcount says 1717, A too) |
 | C_ANIMPHYS_1 (B2/D2, 31 rows, 3 headers) | claims whole (00aa4990 00a86b30 00a86f60 added), MAY lines in (5e8439ffee); sha comes; 0x0129DEA4 loses its second name, 0x00A87120 its made-up name; cures 00a86cd0 00a4ee10 00ac56f0 00a55400 |
-| C_LEVELWAD_1 (B2/D2, 3 rows 00501d30 00502170 00414e30) | 00414e30 is on the MAY list already; free to build and gate after my reading |
+| C_LEVELWAD_1 (3 rows) | landed b45427705c, compared, claims closed |
+| C_SCRIPTPRED_1 (B2/D1, 14 rows) | drafted; seven link order pairs asked from A 12:06; after SPAWN, ANIMPHYS, INPUTCON |
 | later B2/D2 | C_GRAPHBANK_1, C_INPUTCON_1, C_FILEFONT_1, C_NAVSOUND_1: FullDecomp-B HANDOVER_TABLES/B2/research/ENGINE_PLAN.md; 0x00A5B710 is claimed by A |
-| C_SCRIPTCTOR_1 (B2/D1, 62 rows, 9 headers, 45 tables) | read+accepted 86af602a96 (11:42); full gate on B2, then hand-over (HANDOVER_TABLES/B2/kits), store.sh, log entry |
+| C_SCRIPTCTOR_1 (62 rows) | landed 61ec294f53, compared, claims closed |
 | C_SCRIPTSPAWN_1 (B2/D1, 10 rows, 2 headers) | claimed; MAY line 00f344c0 in (3b7f821bab); inline_depth(0) round the constructor of CSpawnedFunc1 only, after one exact flag search on one row; PK_DEBT line ??0CSubDefClassBase with emitter 00f336f0 |
-| C_INPUTCON_1 (B2/D2, 17 rows, 5 headers, 8 tables) | claimed; MAY line 00414f30 in (3b7f821bab); /Gr on 00a5ffd0 00a5fda0; cures 00a0d290 00a0d4a0. Then C_FILEFONT_1 (00a5b760; 0x00A5B710 is A's) |
+| C_INPUTCON_1 (B2/D2, 17 rows, 5 headers, 8 tables) | claimed; MAY line 00414f30 in (3b7f821bab); /Gr on 00a5ffd0 00a5fda0; cures 00a0d290 00a0d4a0. Then C_FILEFONT_1 (00a5b760, the COPY CONSTRUCTOR of CCachedFile, thin row of 00a5b710; A agrees, MAY line in 72116c8be5; claims of ED1..ED4 are free) |
 | Second machine, later | small kit for 00d907b0 00d90b30 (names CQ_HobbeCaveScript@NScript, CScriptThing table); D2's search for deleting destructors that do less than their home; list ENGINE_USED_COPIES.tsv on FullDecomp-B |
 | C_HEROEXP_1 (CB1, 72 rows; one file with six functions: 006d6510 006d6590 006d6770 006d6850 006d6f60 006d6fa0) | drafts equal, trial again with 72 rows; 0x0064A060 left out until C_PGUIDEF_1 has landed; 0x007475C0 becomes CTCStealth::GetAudibilityMultiplier; private 0x006D73D0 with all five callers |
 
@@ -76,3 +77,4 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - cpush.sh writes the commit trailer of the present session; compare it with the system reminder of the new one.
 - Refused steps that nobody may do another way: a_ok.py; gated.sh C_NAVTAB_1; removal of stray `/hand_new.tsv`.
 - 2026-12-27: wt_cb4 removed (clean tree, 835e36e5c1; CB1 uses wt_cb4_t now); recreate: git -C wt_coord worktree add --detach $S/wt_cb4 835e36e5c1
+- 2026-12-27 11:55: census/cache was old after the restart (6,313 rows missing); filled by census/drv.py over cb1tmp/miss.txt in wt_census, orphan_cache by research/fill_orphan_text.py. No build or gate here before both are done; check with cb1tmp/miss.py. After a restart ALWAYS run that check first. Kits of B2: research/take.sh KIT SAVEDIR, then store.sh.
