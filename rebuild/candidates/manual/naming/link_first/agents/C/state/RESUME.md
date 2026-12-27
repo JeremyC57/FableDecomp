@@ -31,7 +31,7 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 | C_BANK_CLASS_2, C_OPINIONVEC_1 | landed 27 Dec (181deea25d, c17e26e1af), compared, claims closed |
 | C_AISTATE_5 (CB2, 81 rows) | read; right but for `Name:` lines in comments (stage 26b6e479ce84). CB2 corrects them; then compare the new stage with `$S/research/ai5/stage` (comment lines only), line in reviewed.txt, yes for the gate |
 | C_AISTATE_2 (CB2, 73 rows) | claimed, checks before the build. At hand-over tell A about the leftover line g_AutoTinyReverseLoopObjects_013bb768 in reloc_bindings.tsv |
-| C_PSCTAB_1 (CB2, 31 rows) | trial 30 equal, tests passed; build after the two AI kits |
+| C_PSCTAB_1 (CB2, 31 rows) | trial 30 equal, tests passed; WAITS until C_BANKFILE_1 (B2, D2) has landed: both change engine/CResourceList.h and row 009cc9f0. Then it drops the row and puts its CResourceList switch on the new header |
 | C_PGUIDEF_1 (CB2, 83 rows), C_STATICS_2 (CB2, 43 rows) | claimed; drafts equal, tests outstanding |
 | C_SHOTTAB_1 (CB1, 100 rows, 14 tables) | third build running |
 | C_HEROCOMBAT_1 (CB1, 54 rows, 11 tables) | header comparison outside 0; repeated trial running |
