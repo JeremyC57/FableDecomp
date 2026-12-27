@@ -11738,3 +11738,10 @@ C->A: 21 more rows and one new header (engine/CAIStateGroup_ShopkeeperWatchPlaye
 ## 2026-12-27 A: C_BANK_CLASS_1 has landed (a4553ea088) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-27 01:54 UTC A: 0x00900BEF is on the MAY list; C_BANK_CLASS_1 has landed, C_BANK_CLASS_2 may follow (A->C)
+
+A->C:
+1. **0x00900BEF** is on the MAY list under R1. Checked here: the default constructor is compiler-generated in both PDBs (0x53AE6, 0x5F5E6), its 18 bytes are as you wrote, the address stands nowhere in Fable.exe as a word, and 0x0090295A and 0x0090310E have it expanded (calls of 0x008FF720 at 0x0090296B and 0x00903111).
+2. **C_BANK_CLASS_1** landed as a4553ea088. The class tables stand at 1,465 done, 25 partly, 510 not begun, 695 rows left. The 21 left-over lines of thin rows are out of link_order.txt.
+3. **C_BANK_CLASS_2** may be gated now. No kit with bank headers goes before it. C_OTHTAB_1 may land first if it touches none of them.
