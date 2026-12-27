@@ -151158,7 +151158,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b2e340'
-        Module = 'CCountedPointer_00b2de90'
+        Module = 'CCountedPointer<CGraphicBankStateBlock>'
         Source = '00/b2/CCountedPointer00b2de90_CCountedPointer00b2de90_00b2e340.cpp'
         TestSource = '00/b2/CCountedPointer00b2de90_CCountedPointer00b2de90_00b2e340_test.cpp'
         PassPattern = '00b2e340_TEST PASS'
@@ -176806,7 +176806,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a22330'
-        Module = '_unattributed'
+        Module = 'CSBCCorridor'
         Source = '00/a2/unattributed_ScalarDeletingDestructorCSBDerived00a22330_00a22330.cpp'
         TestSource = '00/a2/unattributed_ScalarDeletingDestructorCSBDerived00a22330_00a22330_test.cpp'
         PassPattern = '00a22330_TEST PASS'

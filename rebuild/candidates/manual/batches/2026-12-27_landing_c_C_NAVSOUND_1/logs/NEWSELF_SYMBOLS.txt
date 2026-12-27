@@ -1,0 +1,4 @@
+??0CActiveSoundInfo@@QAE@PBVCASoundBank@@JM@Z
+??0CSBAgents@@QAE@ABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@PBVCSteeringAgent@@@Z
+??_GCActiveSoundInfo@@UAEPAXI@Z
+??_GCSBCCorridor@@UAEPAXI@Z

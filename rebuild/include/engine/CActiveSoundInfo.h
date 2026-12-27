@@ -12,8 +12,13 @@ class CASoundBank;
 // argument (caller 0x00AAC26F..0x00AAC275: GFGetTime() stored with `fstp dword ptr [esp]`). Names descriptive (no PDB covers the module).
 class CActiveSoundInfo : public CBaseClass {
 public:
+#ifdef FABLE_RETAIL_CACTIVESOUNDINFO_CTOR_DECL_ONLY
+    // Opt-in (row 0x00AAC5E0): declaration only; the body stands outside the class at the top of that file.
+    CActiveSoundInfo(const CASoundBank* pbank, long sample_index, float start_time);   // 0x00AAB810
+#else
     CActiveSoundInfo(const CASoundBank* pbank, long sample_index, float start_time)
         : SampleIndex(sample_index), PBank(pbank), StartTime(start_time) { }
+#endif
     long               SampleIndex;                                      // +0x04
     const CASoundBank* PBank;                                            // +0x08
     float              StartTime;                                        // +0x0C

@@ -15,12 +15,16 @@
 #include "engine/CSB.h"
 class CSBAgents : public CSB {
 public:
+#ifdef FABLE_RETAIL_CSBAGENTS_CTOR
+    // Opt-in (row 0x00A873C0): Ego_r.pdb and FableWin.pdb, public; the second argument is not used in Fable.exe. Declaration only.
+    CSBAgents(const std::vector<const CSteeringAgent*>& agents, const CSteeringAgent* target);   // 0x00A873C0
+#endif
     virtual bool Process(const CSteeringAgent* agent);                   // slot 1  0x00A873E0
     virtual ESB_TYPE GetType();                                          // slot 2  0x00A88910
 private:
     const std::vector<const CSteeringAgent*>* Agents;                    // +0x0c a reference in the PDB record
 };
-FABLE_STATIC_ASSERT(sizeof(CSBAgents) == 0x10);
+FABLE_STATIC_ASSERT_AT(23, sizeof(CSBAgents) == 0x10);
 #else
 
 #pragma pack(push, 1)
@@ -32,8 +36,8 @@ struct CSBAgents {
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CSBAgents) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CSBAgents, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CSBAgents, Agents) == 0xc);
+FABLE_STATIC_ASSERT_AT(35, sizeof(CSBAgents) == 0x10);
+FABLE_STATIC_ASSERT_AT(36, offsetof(CSBAgents, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CSBAgents, Agents) == 0xc);
 #endif // FABLE_RETAIL_CSB_TABLES
 #endif // FABLE_ENGINE_CSBAGENTS_H

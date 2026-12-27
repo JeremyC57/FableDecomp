@@ -1,0 +1,13 @@
+??$_Construct@VCActiveSoundInfo@@V1@@std@@YAXPAVCActiveSoundInfo@@ABV1@@Z
+??$_Copy_Construct@VCActiveSoundInfo@@V1@@std@@YAXPAVCActiveSoundInfo@@ABV1@@Z
+??$_Destroy@PAVCActiveSoundInfo@@@std@@YAXPAVCActiveSoundInfo@@0@Z
+??$_Destroy@VCActiveSoundInfo@@@std@@YAXPAVCActiveSoundInfo@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0CActiveSoundInfo@@QAE@ABV0@@Z
+??0CBaseClass@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@IAEXPAVCActiveSoundInfo@@00@Z
+?allocate@?$allocator@VCActiveSoundInfo@@@std@@QAEPAVCActiveSoundInfo@@IPBX@Z
+?deallocate@?$allocator@VCActiveSoundInfo@@@std@@QAEXPAVCActiveSoundInfo@@I@Z
+?size@?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@QBEIXZ

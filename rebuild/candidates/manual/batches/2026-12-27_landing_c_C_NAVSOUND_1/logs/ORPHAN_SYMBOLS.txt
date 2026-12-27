@@ -1,0 +1,4 @@
+??0CActiveSoundInfo@@QAE@PAX00@Z	00aab810
+??0CSBAgents@@QAE@PAX0@Z	00a873c0
+??_GCSB_Derived_00a22330@@UAEPAXI@Z	00a22330
+?CActiveSoundInfo_scalar_deleting_destructor@@YIPAXPAUCActiveSoundInfo@@HI@Z	00aac7d0

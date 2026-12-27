@@ -18482,7 +18482,7 @@ address	symbol	status	leaf_given
 00a22130	??1?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAE@XZ
 00a221b0	?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@2@@Z	RELOCATION_MATCH	?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@2@@Z
 00a222b0	?insert_equal@?$_Rb_tree@MU?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Select1st@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@U?$less@M@2@V?$allocator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@2@ABU?$pair@$$CBMPBVCANavQuadTreeNode@@@2@@Z	RELOCATION_MATCH	?insert_equal@?$_Rb_tree@MU?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@
-00a22330	??_GCSB_Derived_00a22330@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CSB_Derived_00a22330
+00a22330	??_GCSBCCorridor@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSBCCorridor@@UAEPAXI@Z
 00a223a0	??1?$map@JVCAStarState@CNavigatorAStar@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@4@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@JVCAStarState@CNavigatorAStar@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@4@@std@@QAE@XZ
 00a224d0	??_GCNavigatorAStar@@UAEPAXI@Z	RELOCATION_MATCH	??_GCNavigatorAStar@@UAEPAXI@Z
 00a23900	?FreeDeviceSpecificResources@CMeshDataBankEntry@@UAEXXZ	MATCH	?FreeDeviceSpecificResources@CMeshDataBankEntry@@UAEXXZ
@@ -19522,7 +19522,7 @@ address	symbol	status	leaf_given
 00a87110	?HasChildren@CPhysicsFacesSegmentLeaf@@MBE_NXZ	MATCH	?HasChildren@CPhysicsFacesSegmentLeaf@@MBE_NXZ
 00a87120	??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicsFacesSegmentLeaf@@MAEPAXI@Z
 00a87140	??1CPhysicsFacesSegmentLeaf@@MAE@XZ	RELOCATION_MATCH	??1CPhysicsFacesSegmentLeaf@@MAE@XZ
-00a873c0	??0CSBAgents@@QAE@PAX0@Z	RELOCATION_MATCH	??0CSBAgents@
+00a873c0	??0CSBAgents@@QAE@ABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@PBVCSteeringAgent@@@Z	RELOCATION_MATCH	??0CSBAgents@@QAE@ABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@PBVCSteeringAgent@@@Z
 00a87580	?Process@CSBGoal@@UAE_NPBVCSteeringAgent@@@Z	RELOCATION_MATCH	?Process@CSBGoal@@UAE_NPBVCSteeringAgent@@@Z
 00a88910	?GetType@CSBAgents@@UAE?AW4ESB_TYPE@CSB@@XZ	MATCH	?GetType@CSBAgents@@UAE?AW4ESB_TYPE@CSB@@XZ
 00a88920	??_GCSBAgents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSBAgents@@UAEPAXI@Z
@@ -19804,14 +19804,14 @@ address	symbol	status	leaf_given
 00aab6e0	??_GC3DMeshFileConvexVolumeChunk@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00aab7a0	?CreateFileObject@CLHFileManager@@UAEPAVCFile@LHA@@PBD@Z	RELOCATION_MATCH	?CreateFileObject@CLHFileManager@@UAEPAVCFile@LHA@@PBD@Z
 00aab7d0	?CreateFileObject@CLHFileManager@@UAEPAVCFile@LHA@@PBG@Z	RELOCATION_MATCH	?CreateFileObject@CLHFileManager@@UAEPAVCFile@LHA@@PBG@Z
-00aab810	??0CActiveSoundInfo@@QAE@PAX00@Z	RELOCATION_MATCH	??0CActiveSoundInfo@
+00aab810	??0CActiveSoundInfo@@QAE@PBVCASoundBank@@JM@Z	RELOCATION_MATCH	??0CActiveSoundInfo@@QAE@PBVCASoundBank@@JM@Z
 00aab850	??0CActiveSound@CSoundEmitterLH@@QAE@PAX000_N1@Z	RELOCATION_MATCH	??0CActiveSound
 00aab9a0	??_GCASoundEmitter@@UAEPAXI@Z	RELOCATION_MATCH	??_GCASoundEmitter@@UAEPAXI@Z
 00aabca0	?RemoveInactiveSounds@CSoundEmitterLH@@QAEXXZ	RELOCATION_MATCH	RemoveInactiveSounds
 00aac530	??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@@Z	RELOCATION_MATCH	??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@@Z
 00aac580	??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@ABVC3DVector@@@Z	RELOCATION_MATCH	??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@ABVC3DVector@@@Z
 00aac5e0	?GetActiveSampleInfo@CSoundEmitterLH@@UBEXABVCASoundBank@@JAAV?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@@Z	RELOCATION_MATCH	?GetActiveSampleInfo@CSoundEmitterLH@@UBEXABVCASoundBank@@JAAV?$vector@VCActiveSoundInfo@@
-00aac7d0	?CActiveSoundInfo_scalar_deleting_destructor@@YIPAXPAUCActiveSoundInfo@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00aac7d0	??_GCActiveSoundInfo@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActiveSoundInfo@@UAEPAXI@Z
 00aac7f0	??_GCActiveSound@CSoundEmitterLH@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActiveSound@CSoundEmitterLH@@UAEPAXI@Z
 00aaca40	??0list_T_0x8_00aaca40@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00aaca40@std@@
 00aacb10	??$__uninitialized_copy@PAVCActiveSoundInfo@@PAV1@@std@@YIPAVCActiveSoundInfo@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@

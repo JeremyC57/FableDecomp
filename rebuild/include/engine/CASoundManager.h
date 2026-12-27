@@ -242,7 +242,18 @@ public:
     // and EnableSound 0x00991600 / EnableMusic 0x009915E0 / EnableAtmos 0x00991620 store; CMusicManager::UpdateCurrentMusicOffset
     // 0x006BD8A0 reads +0x25 before GetMusicOffset. No PDB members: descriptive names after the setters. Layout unchanged.
 protected:
-#ifdef FABLE_RETAIL_CASOUNDMANAGER_BASE_MEMBERS
+#ifdef FABLE_RETAIL_CASOUNDMANAGER_SETTINGS
+    // Opt-in (row 0x00991910, the constructor, which sets them all; layout unchanged): the settings copied from CSoundManagerInit. Descriptive names, as in that header.
+    float         Setting08;                                             // +0x04
+    float         Setting0C;                                             // +0x08
+    float         Scale;                                                 // +0x0c
+    float         InverseScale;                                          // +0x10
+    long          Setting04;                                             // +0x14
+    unsigned long EmitterLimit;                                          // +0x18, compared with GetNoFreeEmitters (slot 10)
+    float         Volume;                                                // +0x1c
+    bool          ExclusiveMode;                                         // +0x20
+    unsigned char _pad_0x21[0x24 - 0x21];
+#elif defined(FABLE_RETAIL_CASOUNDMANAGER_BASE_MEMBERS)
     // Retail opt-in (NE3_BANK_REG_1, rows 0x009915C0 / 0x00993690 / 0x009936A0; default off, layout unchanged): the two members that the
     // base bodies of slots 6, 12 and 13 use. Descriptive names; the base constructor 0x00991910 sets both.
     unsigned char _pad_0x04[0x18 - 0x04];

@@ -1,5 +1,5 @@
 // std::__uninitialized_copy(CActiveSoundInfo* first, CActiveSoundInfo* last, CActiveSoundInfo* result, const __false_type&) -- copy-construct the sound records [first, last) into raw storage at result and return the end of the copies
-// Leaf: ??$__uninitialized_copy@
+// Leaf: ??$__uninitialized_copy@PAVCActiveSoundInfo@@PAV1@@std@@YIPAVCActiveSoundInfo@@PAV1@00ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AACB10, length 58 bytes (+6 int3), __fastcall (first in ecx, last in
 //   edx, result and the empty tag reference on the stack, `ret 8`), returns the end of the copies in eax.
 // Identity: both callers (0x00AACDFB, 0x00AACE54) are in vector<CActiveSoundInfo>::_M_insert_overflow 0x00AACDA0 (the
@@ -9,15 +9,9 @@
 //   null test, the implicit copy constructor of the polymorphic record stores the vtable then copies the three words.
 inline void* operator new(unsigned int, void* p) { return p; }
 
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-class CActiveSoundInfo : public CBaseClass {       // vtable 0x0129E674, 16 bytes
-public:
-    void* m_pSound;                                // +0x04
-    void* m_pOwner;                                // +0x08
-    void* m_pInfo;                                 // +0x0c
-    virtual ~CActiveSoundInfo();
-};
+#define FABLE_RETAIL_CACTIVESOUNDINFO_LH_CTOR
+#define FABLE_RETAIL_CACTIVESOUNDINFO_CTOR_DECL_ONLY
+#include "engine/CActiveSoundInfo.h"                   // : CBaseClass, class table 0x0129E674, 16 bytes
 
 namespace std {
 struct __false_type { __false_type() {} };

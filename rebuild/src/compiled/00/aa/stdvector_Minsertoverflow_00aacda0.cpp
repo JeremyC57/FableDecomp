@@ -1,5 +1,5 @@
 // std::vector::_M_insert_overflow(CActiveSoundInfo* pos, const CActiveSoundInfo& x, const __false_type&, size_type fill_len, bool atend) -- STLport growth of the active-sound vector: move into a size + max(size, n) block with x inserted fill_len times at pos
-// Leaf: ?_M_insert_overflow@
+// Leaf: ?_M_insert_overflow@?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@IAEXPAVCActiveSoundInfo@@ABV3@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AACDA0, 255 bytes, thiscall `ret 14h`.
 // Identity: called by the landed std::vector<CActiveSoundInfo>::push_back 0x00AACEF0 (which names this address); the
 //   16-byte element stores vtable 0x0129E674 = CActiveSoundInfo (RTTI) in the inline fill_len == 1 copy. The catalog's
@@ -14,15 +14,9 @@ extern "C" void __cdecl free(void* p);                                          
 
 inline void* operator new(unsigned int, void* p) { return p; }
 
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-class CActiveSoundInfo : public CBaseClass {       // vtable 0x0129E674, 16 bytes (no PDB record; landed 0x00AAB810)
-public:
-    void* m_pSound;                                // +0x04
-    void* m_pOwner;                                // +0x08
-    void* m_pInfo;                                 // +0x0c
-    virtual ~CActiveSoundInfo();
-};
+#define FABLE_RETAIL_CACTIVESOUNDINFO_LH_CTOR
+#define FABLE_RETAIL_CACTIVESOUNDINFO_CTOR_DECL_ONLY
+#include "engine/CActiveSoundInfo.h"                   // : CBaseClass, class table 0x0129E674, 16 bytes
 
 namespace std {
 

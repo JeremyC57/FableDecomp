@@ -1,5 +1,5 @@
 // std::vector<CActiveSoundInfo>::push_back(const CActiveSoundInfo& x) -- copy-construct the sound record at finish and advance when there is room, else grow through _M_insert_overflow
-// Leaf: ?push_back@?$vector@VCActiveSoundInfo@@
+// Leaf: ?push_back@?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@QAEXABVCActiveSoundInfo@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AACEF0, length 72 bytes (+8 int3), `ret 4`.
 // Callees: std::vector<CActiveSoundInfo>::_M_insert_overflow(pointer, const CActiveSoundInfo&, const __false_type&,
 //   size_type, bool) @ 0x00AACDA0 (thiscall, five arguments: finish, value, the tag, 1, true).
@@ -9,15 +9,9 @@
 //   `add [ecx+4],10h`; the overflow arm passes `__false_type()` homed on the value argument slot.
 inline void* operator new(unsigned int, void* p) { return p; }
 
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-class CActiveSoundInfo : public CBaseClass {       // vtable 0x0129E674, 16 bytes
-public:
-    void* m_pSound;                                // +0x04
-    void* m_pOwner;                                // +0x08
-    void* m_pInfo;                                 // +0x0c
-    virtual ~CActiveSoundInfo();
-};
+#define FABLE_RETAIL_CACTIVESOUNDINFO_LH_CTOR
+#define FABLE_RETAIL_CACTIVESOUNDINFO_CTOR_DECL_ONLY
+#include "engine/CActiveSoundInfo.h"                   // : CBaseClass, class table 0x0129E674, 16 bytes
 
 namespace std {
 

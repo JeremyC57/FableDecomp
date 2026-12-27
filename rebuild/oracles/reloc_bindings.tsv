@@ -48677,3 +48677,6 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ_N@Z	00f33d40	00f33d40
 ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXAAVCPersistContext@@J@Z	00f33d70	00f33d70
 ?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z	00f342b0	00f342b0
+??_GCSBCCorridor@@UAEPAXI@Z	00a22330	00a22330
+??0CActiveSoundInfo@@QAE@PBVCASoundBank@@JM@Z	00aab810	00aab810
+??_GCActiveSoundInfo@@UAEPAXI@Z	00aac7d0	00aac7d0
