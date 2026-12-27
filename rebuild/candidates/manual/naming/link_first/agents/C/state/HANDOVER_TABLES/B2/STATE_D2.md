@@ -1,9 +1,9 @@
 # STATE_D2 (2026-12-27), newest section
 - C_BANKFILE_1: LANDED (4f868dd7c4 has it).
-- C_ANIMPHYS_1: 31 rows (26 + 00aa4990 00a86b10 00a86b30 00a86f60 00a870f0, landed thin rows of changed parents, text unchanged and NOT in in/.../src), 3 headers. Inputs in/C_ANIMPHYS_1, work ap/, README readme_animphys1.md. First build stopped at 00aa4990. NO new build before C's yes to the five. Then: ap/line.sh (BASEREF), calltgt.sh on the built objects, stagecheck.sh, tools/finkit.sh.
-- C_INPUTCON_1: 17 rows, 5 headers, all trials clean on 60dfb38219. Inputs in/C_INPUTCON_1 (made by ic/fill.sh), work ic/, README readme_inputcon1.md. List sent; NO build before C's yes. Then BASEREF=... ic/line.sh.
-- C_LEVELWAD_1: 3 rows (00414e30 is new: strong to pick-any, needs a claim and a MAY line). Inputs in/C_LEVELWAD_1 and all checks clean on 4f868dd7c4; README readme_levelwad1.md, work lw/. Build after the answer: BASEREF=4f868dd7c4 lw/line.sh.
-- Next: C_GRAPHBANK_1 (after C_BANKFILE_1), C_FILEFONT_1, C_NAVSOUND_1. Plan and measurements: research/.
+- C_ANIMPHYS_1: 31 rows, build runs (ap/line.sh, base in ap/base.txt); then finkit.sh, calltgt.sh, stagecheck.sh.
+- C_INPUTCON_1: 17 rows, 5 headers, agreed; build after C_ANIMPHYS_1 (BASEREF=... ic/line.sh). Inputs made by ic/fill.sh; HOME_CHANGE.tsv written by hand.
+- C_LEVELWAD_1: BUILT at 7dc88a4607, pre-check PASS, 3 rows, stage sha 7825bce724; README filled, one sentence corrected by hand in the kit's README (step 4c); waits for the full gate.
+- Next: C_FILEFONT_1 (ff/: 00a5b590, 00ab7a70 with 00ab9990 equal; do not edit 00a5b710), C_GRAPHBANK_1 (gb/: textures belong into one file, lib_texture_manager_2.obj), the search research/LESS_THAN_HOME.tsv in between (only when no kit waits), C_NAVSOUND_1. tools/headfault.py shows a cured fault with HEAD's object.
 - Before each build: tools/thinof.sh COMMIT rows.txt (landed rows that include a source of the kit). They belong in the kit when their object changes; the builder does not say so for all of them.
 - sd6b.py reads only rows with a text in in/KIT/src: put unchanged thin rows there for the check, take them out again before the build.
 - Survey of used copies: research/USED_COPIES.tsv, all 33 read one by one (copies.py prints both sides, copies.out). 10 real, 9 that a link would miss a name for, 14 harmless; 28 still open at 4f868dd7c4.

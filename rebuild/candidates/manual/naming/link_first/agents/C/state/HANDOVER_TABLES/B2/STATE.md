@@ -64,14 +64,14 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 |---|---|---|
 | (research) | D1 | all 111 script tables measured, causes and plan of six kits in `research/PLAN.md` |
 | C_SCRIPTBIND_1 | D1 | LANDED 4f218bf912 (gates at 215e173393) |
-| C_SCRIPTCTOR_1 | D1 | built and read, sha 86af602a96, `in/C_SCRIPTCTOR_1` (62 rows, 9 headers); waits for C, then full gate |
+| C_SCRIPTCTOR_1 | D1 | accepted by C at 86af602a96; full gate runs |
 | C_BANKFILE_1 | D2 | LANDED e7b5839dd6 |
 | (research) | D2 | all 53 engine lines measured, causes and kits in `research/ENGINE_PLAN.md` |
-| C_LEVELWAD_1 | D2 | being built at 4f868dd7c4 (00501d30 00502170) |
-| C_ANIMPHYS_1 | D2 | 31 rows, MAY lines there; waits for the claims of 00a86b30 00a86f60, then build |
-| C_INPUTCON_1 | D2 | 17 rows, 5 headers, drafted; waits for claims and the MAY line of 00414f30 |
+| C_LEVELWAD_1 | D2 | built and read, sha 7825bce724, `in/C_LEVELWAD_1` (3 rows); waits for C, then full gate |
+| C_ANIMPHYS_1 | D2 | 31 rows, 3 headers; being built |
+| C_INPUTCON_1 | D2 | 17 rows, 5 headers; build next |
 | C_GRAPHBANK_1 C_FILEFONT_1 C_NAVSOUND_1 | D2 | planned |
-| C_SCRIPTSPAWN_1 | D1 | 10 rows, 2 headers, drafted; waits for C (pragma form) and the MAY line of 00f344c0 |
+| C_SCRIPTSPAWN_1 | D1 | 10 rows, 2 headers; flag search on one row, then build |
 
 - Both builders started on 2026-12-27. Order of the owner in this session: when a builder ends, start a new one on what is left of `RESTART_SCRIPT.tsv` and `RESTART_ENGINE.tsv`, so that two keep working, until the lists are done or the owner stops it. A successor goes on from `STATE_D1.md` / `STATE_D2.md` in its lane.
 - Drafts of kits that wait: `drafts_wait/KIT` (inputs of the builders). Tools of this round: `tools/calltgt.sh`, `tools/thinof.sh`, `tools/gate1.sh`.

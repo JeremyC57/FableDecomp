@@ -1,5 +1,6 @@
 // CWorldMap::GetLevelFilesFromWorldFile(const CWideString& worldFile, std::vector<CWideString>& levelFiles) -- read the world file into a zeroed buffer and parse it: "NewMap <n>" starts map n, "LevelName "<file>"" names its level file under the levels directory, "EndMap" stores that name as levelFiles[n]
 // Leaf: ?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+// Flags: /O2 /Oy /W3 /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00501D30, 1087 bytes including the int3 VC7.1 emits after the final no-return
 //   `call _CxxThrowException` (the chunk oracle strips it as padding: 1086; grade against the N+1 row as the 2026-10-22
 //   int3 rows, GOTCHAS line 555), `ret 8`. Ego_r.pdb / FableWin.pdb

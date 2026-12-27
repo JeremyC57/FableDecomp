@@ -1,0 +1,215 @@
+# C_LEVELWAD_1: every changed line against 7dc88a4607: 3 source files, 237 lines. X is the class the row declares.
+# lines	files	pattern
+6	1	- (empty line)
+6	2	- }
+6	2	- };
+5	2	- {
+4	2	+ }
+3	2	+ (empty line)
+2	2	+ {
+2	1	- public:
+1	1	+ #define FABLE_RETAIL_BASE_OBJECT
+1	1	+ #define FABLE_RETAIL_CAFILE_GETSAFESECTORSIZE
+1	1	+ #define FABLE_RETAIL_CBANKFILE_CTOR_DECL
+1	1	+ #define FABLE_RETAIL_CBANKFILE_EDITOR_ENTRY_UPDATE
+1	1	+ #define FABLE_RETAIL_CBANKFILE_ENTRIES
+1	1	+ #define FABLE_RETAIL_CCHARSTRING
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER
+1	1	+ #define FABLE_RETAIL_CSTRINGPARSER
+1	1	+ #define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
+1	1	+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+1	1	+ #define FABLE_RETAIL_STLP_LIST
+1	1	+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD // ...
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR // ...
+1	1	+ #define FABLE_RETAIL_WAD_ADD_FILE_PASS24
+1	1	+ #define FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33
+1	1	+ #include "../src/compiled/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp"
+1	1	+ #include "engine/CStringParser.h"
+1	1	+ #include "engine/CWADBank.h" // ...
+1	1	+ public:
+1	1	- #define FABLE_RETAIL_BASE_OBJECT
+1	1	- #define FABLE_RETAIL_CAFILE_GETSAFESECTORSIZE
+1	1	- #define FABLE_RETAIL_CBANKFILE_CTOR_DECL
+1	1	- #define FABLE_RETAIL_CBANKFILE_EDITOR_ENTRY_UPDATE
+1	1	- #define FABLE_RETAIL_CBANKFILE_ENTRIES
+1	1	- #define FABLE_RETAIL_CCHARSTRING
+1	1	- #define FABLE_RETAIL_CCOUNTEDPOINTER
+1	1	- #define FABLE_RETAIL_CWIDESTRING
+1	1	- #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+1	1	- #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL // ...
+1	1	- #define FABLE_RETAIL_WAD_ADD_FILE_PASS24
+1	1	- #define FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33
+1	1	- #include "engine/CAFile.h"
+1	1	- #include "engine/CBaseClass.h" // ...
+1	1	- #include "engine/CWADBank.h" // ...
+1	1	- #include "fable_string.h"
+1	1	- class CParsedItem;
+
+# lines that fit no pattern, in full: 167
+00414e30	- // CStringParser::CStringParser(char*, void (*)(CCharString*), const CCharString&, long) -- constructs the parser members and initialises it over the given text
+00414e30	- // Leaf: ??0CStringParser@@
+00414e30	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00414E30, 88 bytes. Callees: CBaseClass::CBaseClass @ 0x0099A2D0,
+00414e30	- // CCharString::CCharString() @ 0x0099E4B0 (Filename, TempCharString), malloc @ 0x00BFEA0E (the comment list's head
+00414e30	- // node), CStringParser::Init(char*, callback, const CCharString&, long) @ 0x009B9530. Manifest label
+00414e30	- // "CStringParser::ConstructorInitialize".
+00414e30	- // Layout: retail CStringParser is 0x28 bytes, not the PDB's 0x30 (engine/CStringParser.h): the comment list is ONE word
+00414e30	- // here (head pointer, 16-byte self-linked head node) where the PDB has 12 bytes, so ErrorCallback sits at +0x18 and
+00414e30	- // CursorPos (InQuotes, StringPos, Line) at +0x1C. The header disagrees with the bytes, so the class is modelled locally
+00414e30	- // with the PDB member names (CBase root with the vtable 0x0122D874).
+00414e30	- // Shape: the comment list's inline constructor zeroes the head, allocates the 16-byte node, self-links it and stores it
+00414e30	- // after the `add esp,4` (as the landed default constructor 0x00485C90); ErrorCallback and CursorPos are left to Init.
+00414e30	- extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+00414e30	+ // CStringParser::CStringParser(const char*, error function, const CCharString&, long) -- a parser on a text, with its error function, the name of the file and the first line's number
+00414e30	+ // Leaf: ??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z
+00414e30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00414E30, 88 bytes, `ret 10h`; class table 0x0122D874. Ten callers, 0x009EC890 among them.
+00414e30	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00414e30	+ // Callees: CBaseClass's constructor 0x0099A2D0, CCharString's constructor 0x0099E4B0 (Filename, TempCharString), malloc 0x00BFEA0E (the empty node of the list of comments),
+00414e30	+ //   CStringParser::Init 0x009B9530.
+00414e30	+ // The body stands in the class's header (engine/CStringParser.h): Fable.exe expands it in 0x00501D30 (0x00501DD2..0x00501E0D), and both Ego_r.pdb and FableWin.pdb have the
+00414e30	+ //   function in command_line.obj, the first file that uses it, not in the parser's own file. So it is a pick-any function.
+00414e30	+ namespace {
+00414e30	+ // Fidelity: scaffolding, not retail: the smallest use of the constructor and of the destructor, so this file emits both functions of the class table. Internal to this file.
+00414e30	+ void ReferenceConstructorFromText(const char* text, void (__fastcall* callback)(const CCharString&), const CCharString& filename, long base_line_offset)
+00414e30	+     CStringParser parser(text, callback, filename, base_line_offset);
+00414e30	- class CCharStringData { public:
+00414e30	-     char*         PData;                           // +0x0
+00414e30	-     unsigned long Length;                          // +0x4
+00414e30	- extern char g_emptyLiteral_0129aaf4[];             // 0x0129AAF4: ""
+00414e30	- class CCharString {
+00414e30	-     CCharStringData* PStringData;
+00414e30	-     CCharString();                                 // 0x0099E4B0
+00414e30	-     CCharString(const CCharString& other);         // 0x0099EC30
+00414e30	-     CCharString(const char* text, long length);    // 0x0099EBF0 (-1 = strlen)
+00414e30	-     ~CCharString();                                // 0x0099EAE0
+00414e30	-     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+00414e30	-     char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->PData; }
+00414e30	- struct CStringParserCommentList {                  // retail list<CStringParserCommentBoundaries>: the head pointer only
+00414e30	-     struct SNode { SNode* Next; SNode* Prev; char* PStart; char* PEnd; };
+00414e30	-     SNode* m_pHead;
+00414e30	-     CStringParserCommentList() : m_pHead(0)
+00414e30	-         SNode* node = (SNode*)malloc(sizeof(SNode));
+00414e30	-         node->Next = node;
+00414e30	-         node->Prev = node;
+00414e30	-         m_pHead = node;
+00414e30	-     CStringParserCommentList(const CStringParserCommentList& other);   // 0x00463871
+00414e30	- struct CCursorPos {
+00414e30	-     bool          InQuotes;                        // +0x0
+00414e30	-     unsigned long StringPos;                       // +0x4
+00414e30	-     unsigned long Line;                            // +0x8
+00414e30	- typedef void (__fastcall* TStringParserErrorCallback)(const CCharString&);
+00414e30	- class CStringParser : public CBaseClass {               // vtable 0x0122D874
+00414e30	-     char*                      String;             // +0x04
+00414e30	-     unsigned long              BaseLineOffset;     // +0x08
+00414e30	-     CCharString                Filename;           // +0x0C
+00414e30	-     CCharString                TempCharString;     // +0x10
+00414e30	-     CStringParserCommentList   Comments;           // +0x14
+00414e30	-     TStringParserErrorCallback ErrorCallback;      // +0x18
+00414e30	-     CCursorPos                 CursorPos;          // +0x1C
+00414e30	-     CStringParser(const char* text, TStringParserErrorCallback errorCallback, const CCharString& filename, long baseLineOffset);
+00414e30	-     void Init(const char* text, TStringParserErrorCallback errorCallback, const CCharString& filename, long baseLineOffset);   // 0x009B9530
+00414e30	- CStringParser::CStringParser(const char* text, TStringParserErrorCallback errorCallback, const CCharString& filename, long baseLineOffset)
+00414e30	-     Init(text, errorCallback, filename, baseLineOffset);
+00501d30	+ // Flags: /O2 /Oy /W3 /Gr
+00501d30	- //   (protected; `this` is never read). Sole caller CWorldMap::CreateWorldLevelWad 0x00502170 (landed).
+00501d30	+ //   (protected; `this` is never read). Sole caller CWorldMap::CreateWorldLevelWad 0x00502170, the second function of this file.
+00501d30	+ // Unit: 0x00501D30 and 0x00502170 stand in one source file here; the row 0x00502170 includes this file. In 0x00502170 Fable.exe keeps the list's begin and
+00501d30	+ //   end in registers after the call: the compiler saw that the callee does not keep the list's address. So the bodies of STLport's resize,
+00501d30	+ //   _M_fill_insert and _M_insert_overflow are visible (FABLE_RETAIL_STLP_VECTOR), as in Fable.exe's source file.
+00501d30	+ // Flag /Gr: STLport's free functions that those bodies call are __fastcall in Fable.exe (for example 0x0040DD60, 0x0040F5B0).
+00501d30	+ // Callees of 0x00502170: 0x00501D30, DisplayProgress 0x009E9F40, CBankFileAsync's constructor 0x009D5F80 and destructor 0x009D6490 (CWADBank's own are the
+00501d30	+ //   compiler's; class table 0x012442DC), CAFile::GetSafeSectorSize 0x00997B30, OpenFileReadWrite 0x009D5200, BeginUpdateEntries 0x009CE8D0, AddFile
+00501d30	+ //   0x00A3A410, GetThingFilenameFromLevelFilename 0x004FAFF0, EndUpdateEntries 0x009CEA70, Close 0x009D58A0.
+00501d30	+ extern bool GAllowDataGeneration;                       // 0x01375459
+00501d30	+ extern bool g_WADBuildLevels;                           // 0x0137545A, descriptive name as at HEAD
+00501d30	+     void CreateWorldLevelWad(const CWideString& worldFile, const CWideString& wadFile);                // 0x00502170
+00501d30	+     static CWideString __fastcall GetThingFilenameFromLevelFilename(const CWideString& levelFile);     // 0x004FAFF0
+00501d30	+ // 0x00502170: a step of the development build. When both switches are on, every level of the world file (the first real one has index 1) and its thing
+00501d30	+ // file go into the bank.
+00501d30	+ void CWorldMap::CreateWorldLevelWad(const CWideString& worldFile, const CWideString& wadFile)
+00501d30	+     if (!GAllowDataGeneration || !g_WADBuildLevels)
+00501d30	+         return;
+00501d30	+     std::vector<CWideString> levelFiles;
+00501d30	+     GetLevelFilesFromWorldFile(worldFile, levelFiles);
+00501d30	+     NProgressDisplay::DisplayProgress("Opening WAD bank", -1.0f, false, false);
+00501d30	+     CWADBank bank;
+00501d30	+     bank.OpenFileReadWrite(wadFile, 0, CAFile::GetSafeSectorSize());
+00501d30	+     bank.BeginUpdateEntries();
+00501d30	+     unsigned long count = levelFiles.size();
+00501d30	+     for (unsigned long i = 1; i < count; ++i) {
+00501d30	+         NProgressDisplay::DisplayProgress("Updating WAD bank entries", -1.0f, false, false);
+00501d30	+         CWideString levelFile(levelFiles[i]);
+00501d30	+         bank.AddFile(levelFile);
+00501d30	+         CWideString thingFile = CWorldMap::GetThingFilenameFromLevelFilename(levelFiles[i]);
+00501d30	+         bank.AddFile(thingFile);
+00501d30	+     bank.EndUpdateEntries();
+00501d30	+     bank.Close();
+00502170	- // CWorldMap::CreateWorldLevelWad(const CWideString& worldFile, const CWideString& wadFile) -- development build step:
+00502170	- // when both WAD-building switches are on, read the level list from the world file, open the WAD bank for writing and
+00502170	- // add every real level (from index 1) and its thing file to it, then close the bank
+00502170	+ // CWorldMap::CreateWorldLevelWad(const CWideString& worldFile, const CWideString& wadFile) -- a step of the development build: puts every level of a world file, and its thing file, into a bank file
+00502170	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00502170, 383 bytes, `ret 8`. PDB ?CreateWorldLevelWad@CWorldMap@@QAEXABVCW...
+00502170	- // Callees: CWorldMap::GetLevelFilesFromWorldFile(const CWideString&, vector<CWideString>&) 0x00501D30,
+00502170	- //   CCharString(const char*, long) 0x0099EBF0 / ~ 0x0099EAE0, the __fastcall DisplayProgress(const CCharString&, float,
+00502170	- //   bool, bool) 0x009E9F40, CBankFileAsync ctor 0x009D5F80 (CWADBank vtable 0x012442DC stored inline after it, as
+00502170	- //   the landed CWorldMap::SetAsUsingWAD 0x004FDAB0), the default bank block size 0x00997B30 (`mov eax,800h`),
+00502170	- //   CBankFileAsync::OpenFileReadWrite 0x009D5200, CBankFile::BeginUpdateEntries 0x009CE8D0 / EndUpdateEntries
+00502170	- //   0x009CEA70, CWideString copy ctor 0x0099B720 / ~ 0x0099B510, the bank's add-file update 0x00A3A410, the
+00502170	- //   __fastcall GetThingFilenameFromLevelFilename 0x004FAFF0, CBankFileAsync::Close 0x009D58A0, ~CBankFileAsync
+00502170	- //   0x009D6490, free 0x00BFEA14 (vector storage).
+00502170	- // Layout: no CWorldMap members are touched (`this` only forwarded to GetLevelFilesFromWorldFile); the two switches
+00502170	- //   are bytes 0x01375459 / 0x0137545A; the CWADBank local is 0x164 bytes.
+00502170	- // Name fix (agentNF6 2026-11-10): NProgressDisplay::DisplayProgress 0x009E9F40 is ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z (Ego_r.pdb / FableWin.pdb; namespace NProgressDisplay, (text, float, bool, bool)); the float takes the stack slot either way under __fastcall, so the call bytes are unchanged.
+00502170	- extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+00502170	- // CX1: CCharString / CWideString from the shared fable_string.h and CAFile from engine/CAFile.h (opt-in FABLE_RETAIL_CAFILE_GETSAFESECTORSIZE:
+00502170	- //   Ego_r.pdb / FableWin.pdb ?GetSafeSectorSize@CAFile@@SIJXZ, 0x00997B30); the row-local string models are gone.
+00502170	- namespace NProgressDisplay { void __fastcall DisplayProgress(const CCharString& text, float progress, bool a, bool b); }   // 0x009E9F40
+00502170	- extern bool GAllowDataGeneration;                          // 0x01375459 (Ego_r / FableWin / Ego_d publics; NF236: was g_WADBuildEnabled)
+00502170	- extern bool g_WADBuildLevels;                           // 0x0137545A
+00502170	- template <class T> struct vector {                      // STLport vector (12 bytes)
+00502170	-     T* _M_start;
+00502170	-     T* _M_finish;
+00502170	-     T* _M_end_of_storage;
+00502170	-     vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+00502170	-     ~vector()
+00502170	-         for (T* p = _M_start; p != _M_finish; ++p)
+00502170	-             p->~T();
+00502170	-         if (_M_start)
+00502170	-             free(_M_start);
+00502170	-     unsigned long size() const { return _M_finish - _M_start; }
+00502170	-     T& operator[](unsigned long n) { return _M_start[n]; }
+00502170	- // Naming (NF480 gen, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00502170	- //   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+00502170	- //   0x004FAFF0 ?GetThingFilenameFromLevelFilename@CWorldMap@@SI?AVCWideString@@ABV2@@Z (was ?GetThingFilenameFromLevelFilename@@YI?AVCWideString@@ABV1@@Z)
+00502170	- class CWorldMap { public:
+00502170	-     void GetLevelFilesFromWorldFile(const CWideString& worldFile, vector<CWideString>& levelFiles);   // 0x00501D30
+00502170	-     void CreateWorldLevelWad(const CWideString& worldFile, const CWideString& wadFile);
+00502170	-  public: static CWideString __fastcall GetThingFilenameFromLevelFilename(CWideString const&); };
+00502170	- CWideString* ReadLevelFileList(const CWideString& worldFile, CWideString* first, CWideString* last);
+00502170	- // Same-TU stand-in for GetLevelFilesFromWorldFile 0x00501D30 (retail's LTCG knowledge): with its body visible VC7.1
+00502170	- // knows the level-file vector's address does not escape, so begin/end stay in registers across the later calls.
+00502170	- #pragma auto_inline(off)
+00502170	- void CWorldMap::GetLevelFilesFromWorldFile(const CWideString& worldFile, vector<CWideString>& levelFiles)
+00502170	-     levelFiles._M_finish = ReadLevelFileList(worldFile, levelFiles._M_start, levelFiles._M_end_of_storage);
+00502170	- #pragma auto_inline(on)
+00502170	- void CWorldMap::CreateWorldLevelWad(const CWideString& worldFile, const CWideString& wadFile)
+00502170	-     if (!GAllowDataGeneration || !g_WADBuildLevels)
+00502170	-         return;
+00502170	-     vector<CWideString> levelFiles;
+00502170	-     GetLevelFilesFromWorldFile(worldFile, levelFiles);
+00502170	-     NProgressDisplay::DisplayProgress("Opening WAD bank", -1.0f, false, false);
+00502170	-     CWADBank bank;
+00502170	-     bank.OpenFileReadWrite(wadFile, 0, CAFile::GetSafeSectorSize());
+00502170	-     bank.BeginUpdateEntries();
+00502170	-     unsigned long count = levelFiles.size();
+00502170	-     for (unsigned long i = 1; i < count; ++i) {
+00502170	-         NProgressDisplay::DisplayProgress("Updating WAD bank entries", -1.0f, false, false);
+00502170	-         CWideString levelFile(levelFiles[i]);
+00502170	-         bank.AddFile(levelFile);
+00502170	-         CWideString thingFile = CWorldMap::GetThingFilenameFromLevelFilename(levelFiles[i]);
+00502170	-         bank.AddFile(thingFile);
+00502170	-     bank.EndUpdateEntries();
+00502170	-     bank.Close();
+00502170	+ // Flags: /O2 /Oy /W3 /Gr
+00502170	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00502170, 383 bytes, `ret 8`.
+00502170	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00502170	+ // Unit: 0x00501D30 (GetLevelFilesFromWorldFile, called once, at 0x005021AF) and 0x00502170 stand in one source file; the text is in the row of 0x00501D30.

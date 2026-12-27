@@ -55,3 +55,4 @@ A line whose rows stand in several kits closes with the last of them: 012C2FF4, 
 3. `inline_depth(1)`: allowed (owner, 2026-11-08) only for expanded against called. Order: natural control flow, then the /d2inlT or /d2inlS row flag, then the pragma with the smallest N, the reason and the Revisit marker in line 2. Every one of the eight rows needs the try without it. No two-view CScriptThing.
 4. 0x00F344C0: name right (FableWin.pdb, Ego_d.pdb; Ego_r.pdb has no such symbol). For A: the flags of the class records of both PDBs and what stands around it in the object. Calls at 0x00F34436 and 0x00F349BB.
 5. The five nested `Main` names: agreed, all three PDBs; callers and bindings go with them.
+- Small kit asked for by C (2026-12-27): 0x00D907B0 and 0x00D90B30, the nested `Main` names with private access and their wrong CScriptThing table 0x01238C8C.
