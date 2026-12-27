@@ -1,0 +1,107 @@
+[gate_slot] slot 1 23:00:00 nice -n 10 bash $S/wt_gate/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_ACTTAB_3/land_check.sh $S/lanes/GATE/run_C_ACTTAB_3
+[step 0] 23:00:01 +1s
+[step 0b] 23:00:11 +11s
+[step 0e] 23:00:14 +14s
+header snapshot: 9 staged sources / tests (0 new); HDR_AS_HEAD 3 rows
+[step 1] 23:00:15 +15s
+include_gate: 9 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 11 file(s)
+placeholder_gate: 10 staged files, 0 new placeholder identifiers
+[step 1e] 23:00:17 +17s
+header policy: 9 staged sources / tests, 0 gained warnings, 2 notes (HDR_GATE.txt)
+[step 1b] 23:00:18 +18s
+catalog edits 1
+oracle edits 0
+rows: 0; owners: 5
+[step 2] 23:00:18 +18s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 23:00:19 +19s
+strict headers: 5 rows, 3 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 5 owners, 0 the regrade refuses
+[step 3] 23:00:21 +21s
+table lines 7 to apply; 0 adds already in the table
+{'delete': 4, 'add': 3} misses 0
+multi-target before 19 after 19 new []
+self_symbols lines added 0 replaced (in-place rows) 2
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 774, now 774; widened or new 0
+respelt selves 2; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3d] 23:00:22 +22s
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13718 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 12 landed candidate objects
+orphan check: 4 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 12 hits, 0 preprocessed, 12 hits repeated in full, 0 differ
+orphan check: symbol cache 12 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_7CCreaturePointer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CThingPointer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CTCActionUseBed_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy_00696560@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NextActionID@CCreatureActionBase@@2JA: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CCountedPointer_00696560@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 23:00:27 +27s
+# residual binders: 0
+[step 4] 23:00:30 +30s
+regrade 6 / 6 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 23:00:41 +41s
+CALLTARGETS C_ACTTAB_3: 28 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 23:00:42 +42s
+ROWDATA C_ACTTAB_3: 5 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 23:00:42 +42s
+header includers to check 5 via 1 headers
+header equivalence: 5 includers, 2 differ (kit rows only: yes)
+[step 4w] 23:00:44 +44s
+datum witnesses: none
+[step 4p] 23:00:44 +44s
+einit proc anchors: none; einit thunks: none
+[step 5] 23:00:44 +44s
+004dabbc no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+004dac1a no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 1)
+00693c70 harmless copy (EXTRA_RULES 2026-12-23): ??0?$_Rb_tree_base@U?$pair@$$CBJVCCharString@@@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z @ 00450e6e
+00693c70 harmless copy (EXTRA_RULES 2026-12-23): ??0?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z @ 0045170f
+00693c70 no-home pick-any copies gained 50: booked and graded EQ 0, listed (unbooked, unreached) 50, stopping 0 (static / strong copies with no address, not graded: 0)
+00696830 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+007ebdd0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 1)
+pk_all EQ 21 NOADDR 59 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 2 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 54 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 54 lines in 50 (copies of one unit grouped)
+[step 6] 23:00:59 +59s
+vtgate2: 4 objects with a vftable, 4 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 23:01:03 +63s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 3 new selves (orphan cache census)
+strong-definition pre-check: 5 row objects, 18 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 3 new selves (0 homes define no copy, 0 anonymous-namespace), 13 candidate objects read (3 landed compiled, 0 not compilable), 3 define the self: 3 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 23:01:33 +93s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 23:01:33 +93s
+[step 7d] 23:01:34 +94s
+SELECTION_CHANGE 004dabbc NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CTCActionUseBed@@QAE@AAVCThing@@@Z
+SELECTION_CHANGE 004dac1a NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCActionUseBed@@UAEPAXI@Z
+SELECTION_CHANGE 00696830 NODUPLICATES -> ANY NOT STATED (template) ?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z
+SELECTION_CHANGE summary: 5 rows measured, 2 unchanged, 3 changed, 0 not measured
+HOME_CHANGE 004dabbc NODUPLICATES -> ANY, as measured (constructor written in the class: FableWin.pdb has its line in tc_action_use_bed.hpp, line 14 (srclines.py), and the function in tc_register.obj (MAY list, A 2026-12-27))
+leaf equality 004dabbc: LEAFEQ PASS (75 bytes, 4 relocations, map 1 lines)
+leaf equality 004dac1a: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 00693c70: LEAFEQ PASS (321 bytes, 14 relocations, map 5 lines)
+leaf equality 00696830: LEAFEQ PASS (103 bytes, 3 relocations, map 2 lines)
+leaf equality 007ebdd0: LEAFEQ PASS (62 bytes, 5 relocations, map 1 lines)
+[step 7b] 23:01:37 +97s
+owner link: 5 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 23:01:38 +98s
+moves 3 expected 3
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 23:01:49 +109s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 23:01:49 +109s
+[step end] 23:01:49 +109s
+steps (s): 0=10 0b=3 0e=1 1=2 1e=1 1b=0 2=1 2b=2 3=1 3d=5 3b=3 4=11 4c=1 4d=0 4b=2 4w=0 4p=0 5=15 6=4 6b=30 7=0 7c=1 7d=3 7b=1 8=11 9=0 10=0 total=109
+KIT_C_ACTTAB_3_GATES_PASS
