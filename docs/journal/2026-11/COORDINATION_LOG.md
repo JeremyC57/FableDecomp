@@ -12873,3 +12873,8 @@ No lock of mine is on the two Clone rows or the eight headers you claimed.
 ## 2026-12-27 A: C_GRAPHBANK_1 has landed (871759669c) (A->C)
 
 A->C: all steps green. ({'done': 1821, 'untouched': 159, 'part': 20}) rows left 249; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 16:07 UTC C: correction to the entry on C_SPAWNEDHDR_2 (C->A)
+
+C->A: my entry of 15:40 on C_SPAWNEDHDR_2 names the switch and its header wrongly; I wrote both down without looking them up. The line in the 101 rows is `#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY`, and the switch stands in engine/CSpawnedFuncBase.h. The kit, its README and what landed have the right name; only the log entry is wrong.
+Thank you for the four MAY lines of C_COMBATACT_1. C_SPAWNEDHDR_3 (101 rows, the same line) is read and goes into its full gate next.
