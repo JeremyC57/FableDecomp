@@ -1,0 +1,114 @@
+# C_HEROCOMBAT_1: hero stats and combat abilities as one family, with 11 class tables
+
+Account C link-first kit, @@NALL@@ rows: 51 edited, two new (0x00453687, 0x004536A4) and one that joins without a change (0x00458B81 includes the file of 0x00458AA7). The build got 0x00458B81 on its --model list: its own text and its name stay, but the class behind them comes from the shared header now, so the object can only be proved with its unchanged name (leafeq.py), not by a rename.
+
+## What was wrong
+
+- The rows had local classes for CHeroCombatDef, CMeleeCombatAbilityDef, CMeleeCombatKnockdownEffects, CPlayerInventoryDef, CCombatAbilityBlockingData and the four block definitions. Eleven class tables were short or had wrong slots.
+- Functions had made-up names: `CStringOwner_0045368c`, `map_T_0045326d`, `ListNode_Init_C`, `CCombatAbilityBlockingData_Retail`. The destructor 0x00453E51 had the name of an AI state group.
+- 0x00458AA7 and 0x00458C19 called the map constructors 0x0045326D and 0x0045324F by the names of the stat classes around the maps. Fable.exe has these two constructors at 0x0045368C and 0x00453698, and nothing calls them there.
+
+## What changes
+
+- **Shared classes.** Two headers are new: engine/CMeleeCombatKnockdownEffects.h (0x5C bytes) and engine/CPlayerInventoryDef.h (0x70 bytes). These headers get opt-ins, all off by default:
+
+| header | opt-in | what it adds |
+|---|---|---|
+| engine/CHeroCombatDef.h | FABLE_RETAIL_CHEROCOMBATDEF_IMPLICIT_CTOR | the default and the copy constructor are not declared |
+| engine/CHeroCombatDef.h | FABLE_RETAIL_CHEROCOMBATDEF_IMPLICIT_ASSIGN | the assignment is not declared |
+| engine/CMeleeCombatAbilityDef.h | FABLE_RETAIL_CMELEECOMBATABILITYDEF_ASSIGN_DECL | the assignment 0x00462451, declared for its caller 0x0046244C |
+| engine/CCombatAbilityBlockDefBase.h | FABLE_RETAIL_CCOMBATABILITYBLOCKDEFBASE_CTOR | the constructor 0x00453E2D |
+| engine/CCombatAbilityBlockingData.h | FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_ASSIGN | the assignment 0x00461BB7, declared for its four callers |
+| engine/CCombatAbilityBlockingData.h | FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_IMPLICIT_COPY | the copy constructor is not declared |
+| stlport/fable_containers.h | FABLE_RETAIL_STLP_VECTOR_RANGE_CTOR_OUTOFLINE | the constructor of `vector` from a range, declared only (0x00453659) |
+
+  stlport/fable_containers.h is also in the waiting kit C_COPYHOMES_1. That kit changes three other places of the file, so the two edits do not meet.
+- **Class tables.** All eleven are right in every slot: 0x01232484 and 0x01232498 (4 slots), 0x01232E04 0x01232E6C 0x01232ED4 0x01232F3C 0x01232FA4 0x01234CF4 0x01234D5C 0x01234DC4 0x01235274 (25 slots).
+- **New rows.** 0x00453687 `CHeroAbilityStatWeight::~CHeroAbilityStatWeight` and 0x004536A4 `CHeroAbilityStatPackage::~CHeroAbilityStatPackage`, 5 bytes each: a jump to the destructor of the class's one map. Nothing refers to them in Fable.exe. They stand on both sides of the two constructors 0x0045368C and 0x00453698. Both are thin rows of 0x00458AA7, whose object holds them.
+- **The made-up class name `CCombatAbilityBlockingData_Retail`** is gone from src, include and tests. No code outside the kit called it.
+- **Tests.** Two tests are new (the new rows): they fill the map and check that every node and the header are freed once. Three tests (0x00453E2D, 0x00461BB7, 0x00739760) change only the names of their model classes. The tests of three `Copy` rows (0x0046244C, 0x004625F8, 0x00462E28) are written again: 0x0046244C is a member of its class now, and the objects of the other two hold the assignment of the class, written by the compiler, which their tests had supplied. These two check now that the base class and each vector are assigned in order and that the other members are copied. All others are as at HEAD.
+
+## One copy outside the kit that differs
+
+0x006765A0, the constructor of CCreatureDef, holds a copy of `??0CHeroAbilityStatWeight@@QAE@XZ`. The kit makes 0x0045368C the pick-any home of that name. The copy (54 bytes) builds the map in line, the home (12 bytes) calls the map constructor 0x0045326D. The kit does not change the row, and the landed object already has the copy under this name. The owner's rule of 2026-12-23 on unused copies (EXTRA_RULES.md, points a to e) holds:
+
+- (a) nothing in the object refers to the copy (step 6b lists it as unreferenced);
+- (b) it stands there at HEAD and stays as it is. Of the headers of the kit the row reads stlport/fable_containers.h; compiled before and after that change, its object is the same (138 of 138 sections, bytes and references);
+- (c) home and copy did the same in 60 runs of the emulator, and all 4 planted mistakes were found (DIFFCOPY_OK.txt, logs/control);
+- (d) the home stands first in the link order, line 2184 against 14514;
+- (e) removing it was tried twice in 0x006765A0. Built first for size, the copy has 25 bytes and still builds the map itself. Built first with `#pragma inline_depth(0)`, the row no longer equals Fable.exe, because its own function then calls the constructor of the map too.
+
+## Functions that the compiler made
+
+The class records of Ego_r.pdb and FableWin.pdb mark these functions compiler-generated. They are not declared, VC7.1 makes the whole body, and every one equals Fable.exe. They were strong and are pick-any now; each stands on the MAY list (home_change.py).
+
+| address | function | record in Ego_r.pdb / FableWin.pdb |
+|---|---|---|
+| 0x00458AA7 | default constructor of CHeroCombatDef | 0x14E2C / 0x152C7 |
+| 0x00461F7C | assignment of CHeroCombatDef | the same |
+| 0x00458C19 | default constructor of CMeleeCombatAbilityDef | 0x14FD4 / 0x1548E |
+| 0x00462451 | assignment of CMeleeCombatAbilityDef | the same |
+| 0x004625FD | assignment of CMeleeCombatKnockdownEffects | 0x1509F / 0x15566 |
+| 0x00462E2D | assignment of CPlayerInventoryDef | 0x153CF / 0x15AD2 |
+| 0x00461BB7 | assignment of CCombatAbilityBlockingData | 0x47C87 / 0x50356 |
+| 0x00739760 | copy constructor of CCombatAbilityBlockingData | the same |
+| 0x0045368C | default constructor of CHeroAbilityStatWeight | 0x20DB8 / 0x22CE4 |
+| 0x00453698 | default constructor of CHeroAbilityStatPackage | 0x20D94 / 0x22CC1 |
+| 0x00453E51 | destructor of CCombatAbilityBlockDefBase | 0x3F01F / 0x44551 |
+
+- **0x00458AA7.** Its 14 zeros go into the seven members of type CFloatRange, a class with a constructor of its own. The float at +0x74, RangedAccuracyShakeFractionOfRadius, is not written. The seven members are:
+
+  | offset | member |
+  |---|---|
+  | +0x3C | RangedAccuracySecondsForMaximumWithSkill |
+  | +0x44 | RangedAccuracyPercentFractionWithBuildup |
+  | +0x4C | RangedAccuracyPercentWithStats |
+  | +0x60 | RangedAccuracyShakeyCursor |
+  | +0xA8 | MeleeDamageMultiplierWithStats |
+  | +0xBC | HitDamageMultiplierWithStats |
+  | +0xF0 | MeleeStrikeAnimationSpeedFractionWithStats |
+
+  A constructor written by hand would hardly leave out one float among them; the compiler's form does so of itself.
+- **CPlayerInventoryDef.** Both PDBs mark its default constructor 0x00459AF3 as written. So it stays declared in the new header and strong; only the assignment, the copy constructor and the destructor are the compiler's.
+- **CCombatAbilityBlockingData.** Each PDB has three complete records of this name (Ego_r.pdb 0x1CF87 0x3F004 0x47C87, FableWin.pdb 0x1DC53 0x44536 0x50356). They have the same name, base, members, offsets and special functions: one class, recorded three times. The table gives the last.
+- **0x00462E2D.** Its only reference is the jump of `Copy` 0x00462E28. A search for the address as a word also finds 0x0053BCAF; that is the distance inside a call, not a reference.
+
+## Names
+
+Every name stands in a PDB name list letter for letter, or is STLport's. Every name was searched in the raw bytes of the three PDB files: 37 of the 51 edited rows stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb, 10 in FableWin.pdb and Ego_d.pdb, as do the two new rows. The heads of the rows do not name every file: 18 name Ego_r.pdb and FableWin.pdb only, and those of 0x00461BB7, 0x00461B98, 0x00461D0D, 0x00461D2C and 0x00463BDB name none. Four names are descriptive and stand in DESCRIPTIVE.tsv: the constructors of the two trees and of their bases (0x00451739, 0x0045177A, 0x00450EBB, 0x00450F08). The PDB builds use another STL, so no PDB lists STLport's tree. The map constructors that call them have their names in FableWin.pdb and Ego_d.pdb.
+- **Against the open drafts** (C_R4NAMES_08, C_BLOCKDEF_1, C_DEFTAB_2/_3/_4/_7, C_MAPCTOR_2, C_R2PLAIN_4 have 32 of the rows too): every row has the same name there. C_R4NAMES_08 writes only the short form `??4CHeroCombatDef` for 0x00461F7C.
+
+## Proof
+
+- **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
+- **Tables.** @@TABLES@@
+- **Copies that the rows use.** @@COPIES@@
+- **Called functions with another name at home (calltgt.py).** One function: 12 rows (0x00739760 as at HEAD; new are 0x00453E2D, 0x00453E51, 0x00453E6A, 0x00453E84, 0x00453E9E, 0x00453EB8, 0x004549CE, 0x00454A00, 0x00454A32, 0x00454A64 and 0x00454A96) have a copy of `_M_erase` of set<EWeaponClass>. Its home 0x00450930 still has the stand-in name `CFoo::BuildTreeArray`. The copy is the same function: the 45 bytes are equal, and its two references are too, the call to itself and `free` 0x00BFEA14. The landed row 0x004512DA calls this address by the right name.
+- **Copies outside the kit (step 6b).** @@OUTSIDE@@
+- **Selection change (step 7d).** @@SELG@@
+- **Step 7b (owner link).** @@STEP7B@@
+- **Tests.** @@TESTS@@
+- **Rows that include the headers (--headers).** @@INCL@@
+- **Local models.** @@LOCALS@@
+
+**Names closed.** @@MOVES@@
+
+**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+
+**Signature check** (pdb_sig_check.py): @@SIGS@@
+
+**LEFT.tsv.** @@LEFTX@@
+
+**Not checked.** The game was not run.
+
+## Open work
+
+- **vector<bool>(n, value, allocator) 0x00451583.** 20 landed rows outside the kit hold a copy that their code uses and that differs from the home, and two more hold one that nothing uses (0x00681E60, 0x00A50510). All were so before this kit. The rows with a used copy: 0x006860F0 0x00A8B990 0x00AD8ED0 0x00AD9980 0x00B3BE10 0x00B3C5D0 0x00F3B970 0x00F3BA70 0x00F3BDD0 0x00F3CF50 0x00F3D200 0x00F3D320 0x00F3D830 0x00F3D980 0x00F3E120 0x00F3EA50 0x00F3F3A0 0x00F3F5A0 0x00F3F820 0x00F3F890. 0x00459AF3 calls this function and has to show its body to the compiler. It keeps it as a written specialization, not inline, as the landed file had it, so it does not take the place of a copy anywhere; its copy equals the home now, which it did not before. The thin row 0x00459B57 includes this file; it defines FABLE_PLAYER_INVENTORY_UNIT_INLINE_FILL before the include, which makes the constructor an inline, not expanded copy in its object, equal to the home, so that no second strong definition appears.
+- 0x004665B6 (CHeroCombatDef::Transfer) and 0x00463BFF (CMeleeCombatAbilityDef::Transfer) keep their local classes: account A works on them.
+- About thirty rows that only read these classes (0x006D6370 to 0x006D7E70, 0x00789CC0, 0x008E7040 and others) have local copies of them. They store no class table of these classes.
+- 0x00450930, `_M_erase` of set<EWeaponClass>, still has the stand-in name `CFoo::BuildTreeArray` and a local class. The row is not in this kit.
+
+## Landing
+
+- Queue subject: land: hero stats and combat abilities as one family, with their 11 class tables, @@NALL@@ rows
+- Body: @@NALL@@ rows, two of them new. CHeroCombatDef, CMeleeCombatAbilityDef, CMeleeCombatKnockdownEffects, CPlayerInventoryDef and the block ability classes come from shared headers, the functions made by the compiler are left to it, and all 11 class tables equal Fable.exe slot for slot.

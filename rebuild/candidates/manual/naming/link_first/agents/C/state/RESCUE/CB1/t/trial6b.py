@@ -8,7 +8,13 @@ ps=open('rebuild/build_candidates.ps1',encoding='utf-8-sig').read(); ent={}
 for blk in re.findall(r"\[pscustomobject\]@\{(.*?)\n    \}",ps,re.S):
     kv=dict(re.findall(r"(\w+) = '([^']*)'",blk))
     if 'Address' in kv: ent[kv['Address'].lower()]=kv
+NEW={}   # rows that HEAD does not have: k/KIT/new6b.tsv (address, source path, own symbol); they have no HEAD object, their name counts as a new self
+if os.path.exists(L+f'k/{K}/new6b.tsv'):
+    for l in open(L+f'k/{K}/new6b.tsv'):
+        q=l.rstrip('\n').split('\t')
+        if len(q)==3 and q[0] not in ent: NEW[q[0]]=q[2]; ent[q[0]]={'Source':q[1]}; print('new row',q[0])
 def head(a):
+    if a in NEW: return '/none'
     for d in (OLD,L+'homeobj'):
         if os.path.exists(f'{d}/{a}.obj'): return f'{d}/{a}.obj'
     o=L+f'homeobj/{a}.obj'; fl=[f for f in ent[a].get('CompilerFlags','').split() if f not in('/O2','/Oy','/W3')]
@@ -18,7 +24,8 @@ own={}
 for l in open(L+f'k/{K}/HAND.tsv'):
     q=l.rstrip('\n').split('\t')
     if len(q)>3 and q[0]==q[3]: own[q[0]]=q[2]
-for a in open(LST).read().split():
+own.update(NEW)
+for a in open(LST).read().split()+[x for x in NEW if x not in open(LST).read().split()]:
     if not os.path.exists(f'{OBJ}/{a}.obj'): print('no object',a); continue
     t=open(f'{SRC}/{a}.cpp').read() if os.path.exists(f'{SRC}/{a}.cpp') else ''; n=own.get(a)
     if n: ss.append(f'{a}\t{n}\tRELOCATION_MATCH\t{n}')
@@ -26,7 +33,7 @@ for a in open(LST).read().split():
     if c: th.append(f'{a}\t{c.group(1)}')
     d=f'{X}/lv/{a[:2]}/{a[2:4]}/{a}'; os.makedirs(d); shutil.copy(f'{OBJ}/{a}.obj',d+f'/{a}.obj'); h=head(a); R.append(a)
     if os.path.exists(h): shutil.copy(h,X+f'/own_head/{a}.obj')
-    else: print(a,'HEAD does not compile')
+    elif a not in NEW: print(a,'HEAD does not compile')
 open(X+'/kit/SELF_SYMBOLS.tsv','w').write('\n'.join(ss)+'\n'); open(X+'/kit/OPTION_S.tsv','w').write('thin\tparent\n'+'\n'.join(th)+'\n')
 open(X+'/kit/FILES.tsv','w').write('staged_path\tsha1\n'+''.join('rebuild/src/compiled/%s\t-\n'%ent[a]['Source'].replace('\\','/') for a in R))
 for f in glob.glob(L+f'k/{K}/kitfiles/*'): shutil.copy(f,X+'/kit/')

@@ -44,6 +44,9 @@ old={key(l) for l in rd('head.out')}; new=[l for l in rd('new.out') if key(l) no
 for l in open(D+'/pick.txt'):
     if l.startswith(('STALE','HEADER','NO HEAD','rows')): print(K,l.strip())
 if 'Traceback' in open(D+'/new.err').read()+open(D+'/head.err').read() or 'READ ALL' not in t or 'READ ALL' not in open(D+'/head.out').read(): print(K,'READER FAILED')
+import re,os
+nr=len(open(D+'/../in.txt').read().split()); rr=re.findall(r'READ ALL (\d+)',t)
+if not rr or int(rr[-1])!=nr: print(K,'READER FAILED: read',rr,'of',nr,'rows')   # 2026-12-27: in.txt on one line was read as one row, and the check passed with 0 copies
 rf='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/extra/%s/DIFFCOPY_REF.tsv'%K   # 2026-12-26: copies that A let in as open work (C_STREAMTAB_1); the gate proves each of them again (harmless_copy.py)
 import os
 nm={(q[1],q[2]) for q in (l.rstrip('\n').split('\t') for l in open(rf)) if len(q)>3} if os.path.exists(rf) else set()

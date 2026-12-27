@@ -1,0 +1,2 @@
+# lowload.sh : waits until the load is 16 or less and at least 2 GB are free (main's limits for a build); no time limit, one line per 5 minutes
+n=0; while :; do l=$(cut -d. -f1 /proc/loadavg); f=$(df -BM --output=avail /tmp | tail -1 | tr -dc 0-9); [ "$l" -lt 16 ] && [ "$f" -ge 2048 ] && break; [ $((n%15)) = 0 ] && echo "LOWLOAD waits: load $l, free ${f} MB $(date +%T)"; n=$((n+1)); sleep 20; done

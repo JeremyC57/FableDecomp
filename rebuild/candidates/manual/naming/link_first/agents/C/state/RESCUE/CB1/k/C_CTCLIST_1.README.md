@@ -64,6 +64,7 @@ Every name was searched in the raw bytes of the three PDB files. The names of th
 - **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
 - **Tables.** @@TABLES@@
 - **Copies that the rows use.** @@COPIES@@
+- **Called functions with another name at home (calltgt.py, all rows, built objects).** 0 new. Four lines are as at HEAD, all in 0x00804020: two are the open work below; the bytes of the other two (`for_each` 0x008065C0 and the constructor of CGetBestTargetInDirection 0x008059F0) are equal, and their references were compared with Fable.exe: the first calls 0x00805A90, the predicate of the same class, the second reads 0x0129BA3C twice and calls 0x00A14440, as in Fable.exe.
 - **Copies outside the kit (step 6b).** @@OUTSIDE@@
 - **Selection change (step 7d).** @@SELG@@
 - **Step 7b (owner link).** @@STEP7B@@
@@ -87,7 +88,7 @@ Every name was searched in the raw bytes of the three PDB files. The names of th
 - 0x004E407D and 0x004E4D7E have no name yet. Each is a 5-byte jump to 0x004E34EC without a caller: the destructors of the CArray and of the CVectorMap of this pair. The order of the functions tells which is which; they come with the kit of missing rows.
 - 0x0066126B, the deleting destructor in the first slot of the table of CTCVillage, still has the name `CTCVillage_ScalarDeletingDestructor` in the landed files. The row is not in this kit; it stands in the list of deleting destructors to be named.
 
-- 0x00804020 still uses four copies that differ from their homes, all as at HEAD: 0x006A7270, 0x008060C0, 0x00806CF0 and 0x008092D0. Its unused copies of 0x00434740 and 0x0059422B differ too, as at HEAD.
+- 0x00804020 still uses four copies that differ from their homes, all as at HEAD: 0x006A7270, 0x008060C0, 0x00806CF0 and 0x008092D0. Two more, also as at HEAD, are found only by calltgt.py, because their homes have other names in the tables: `remove_copy_if` with the predicates of 0x0080A850 and of 0x00807B70 (the copies expand or call the predicates where the home does the opposite). The row is compiled with /d2inlT68, and both the row and its copies depend on that setting. Its unused copies of 0x00434740 and 0x0059422B differ too, as at HEAD.
 
 ## Landing
 

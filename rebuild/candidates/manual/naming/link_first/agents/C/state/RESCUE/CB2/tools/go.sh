@@ -1,6 +1,8 @@
 # go.sh KIT RDIR [build] : rk1 (compile, names, pairs), rk2 (name agreement), hp (header policy), rkfix (comments), lmod (local models), outclash (6b ahead), rk3 (class tables, used copies); with 'build' the kit build follows (bk.sh, own commit base)
 S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; K=$1; R=$L/r/$K; T=$L/tools
 [ -d $R/e ] && [ -n "$(find $R/e $R/inc -name '*.cpp' -newer $R/more.patch -o -name '*.h' -newer $R/more.patch 2>/dev/null | head -1)" ] && { echo 'GO: texts newer than the patches, rehd.sh'; bash $T/rehd.sh $K; }   # 2026-12-24: a rebuild ran with old patches
+{ [ -s $R/in.txt ] && ! grep -qvE '^[0-9a-f]{8}$' $R/in.txt && [ -z "$(sort $R/in.txt | uniq -d)" ]; } || { echo "GO STOP in.txt: one address per line, none twice"; exit 1; }   # 2026-12-27: a file on one line was read as one row by copychk
+[ "$3" = build ] && bash $T/lowload.sh
 bash $T/rk1.sh $K $R/in.txt $2 || exit 1; tail -1 $R/rk1.txt | grep -q "bad 0" || { echo "GO bad rows, once more: $(tail -1 $R/rk1.txt)"; bash $T/rk1.sh $K $R/in.txt $2 || exit 1; tail -1 $R/rk1.txt | grep -q "bad 0" || { echo "GO STOP bad rows: $(tail -1 $R/rk1.txt)"; exit 1; }; }   # 2026-12-25: a build ran with a row left over
 bash $T/rk2.sh $K; python3 $T/hp.py $K | tee $R/hp.txt; (. $L/e.sh; python3 $T/rkfix.py $K)
 bash $T/lmod.sh $K $2; grep -q ", OK$" $R/lmod.txt || lm=1        # A's shipping check on the texts

@@ -1,0 +1,3 @@
+# cp.sh OBJ : differing copies of one object
+. /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/e_g.sh; S=/tmp/claude-0/s/912842151751/scratchpad; D=$S/lanes/CB2/r/DBTRY/cc; rm -rf "${D:?}"; mkdir -p $D/o; cp $1 $D/o/00651b04.obj; echo 00651b04 > $D/rows; cd $S/wt_cb2_g; export W=$PWD FABLE_ROOT=$PWD FABLE_EXE="$S/dl/game/Fable The Lost Chapters/Fable.exe" L=$S/research/gs LEAFHOMES=$S/lanes/CB2/r/C_PGUIDEF_1/cc/homes.tsv PYTHONPATH=$S/research/gs:$S/lanes/CB1/t KITHOMES=$S/lanes/CB2/r/C_PGUIDEF_1/cc/kit.tsv
+python3 $S/lanes/CB2/r/ucc.py --all $D/o $D/rows > $D/out 2>$D/err; echo "equal $(grep -c ^EQUAL $D/out) diff $(grep -c DIFF $D/out)"; grep DIFF $D/out | awk -F'\t' '{print $2,$3,substr($4,1,40),substr($5,1,60),substr($6,1,70)}'

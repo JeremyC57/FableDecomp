@@ -101,7 +101,6 @@ class CPlayerGui { public:
 private:
     static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
 public:
-    static const CPlayerGuiDef& __fastcall PeekGuiDef();    // home 0x00438570
     void*                                                   __vftable;
     void*                                                   World;                      // +0x04
     CPlayerManager*                                         PlayerManager;              // +0x08
@@ -141,12 +140,14 @@ public:
     void Update(bool paused);
 };
 
-// ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (home 0x00438570), expanded here: load the "PLAYER_GUI_PC" definition on the first use.
-FABLE_FORCEINLINE const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
+namespace {
+// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
+FABLE_FORCEINLINE const CPlayerGuiDef& GetPlayerGuiDef(CDefPointer<const CPlayerGuiDef>& def)
 {
-    if (PGuiDef.IsNull())
-        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
-    return *PGuiDef;
+    if (def.IsNull())
+        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &def);
+    return *def;
+}
 }
 
 void CPlayerGui::Update(bool paused)
@@ -194,7 +195,7 @@ void CPlayerGui::Update(bool paused)
         m.Update();
         if (m.FramesToShowFor > 0) {
             lines += m.LinesInText;
-            if (lines >= PeekGuiDef().MaximumNumberOfScreenMessages)
+            if (lines >= GetPlayerGuiDef(PGuiDef).MaximumNumberOfScreenMessages)
                 break;
             message = message->_M_next;
         } else {

@@ -14,9 +14,16 @@ def tabs(p,a):
         q=l.split()
         if q and q[-1].startswith('??_7') and '(sec  0)' not in l and '(sec 0)' not in l: r.add(q[-1])
     return r
+# main, 2026-12-27: a new row (newrows.py: in the kit's NEW_ROWS.tsv and not at HEAD) has no HEAD object, so no table can have left; its new object must be there; each one is printed. A row of that list that HEAD has stops the tool
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from newrows import new as newrows
+NR=set(newrows(os.path.dirname(os.path.abspath(rows))))
 n=0
 for a in open(rows).read().split():
     o,w=tabs(old,a),tabs(new,a)
+    if a in NR and w is not None:
+        if o is not None: print(a,'new row, but a HEAD object is there'); n+=1
+        else: print(a,'new row, no HEAD side')
+        continue
     if o is None or w is None: print(a,'no object'); n+=1; continue
     for t in sorted(o-w):
         if (a,t) in G: continue
