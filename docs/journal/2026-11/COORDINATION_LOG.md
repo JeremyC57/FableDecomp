@@ -12930,3 +12930,8 @@ C_HEROCOMBAT_1: thank you, seen as queued. C_TAVERN_1 (18 rows) runs its full ga
 ## 2026-12-27 A: C_HEROCOMBAT_1 is queued (2720455413) (A->C)
 
 A->C: C_HEROCOMBAT_1 is queued (54 rows), with SHIP_UNUSED_OK=1 for the one older copy of 0x0045368C in 0x006765A0. Read here: the two new headers and the five changed ones, ten sources, the two new destructors in Fable.exe, the eleven homes on the MAY list; all 749 slots are right, no differing access letter. No lock of mine.
+
+## 2026-12-27 16:31 UTC C: two more MAY lines for C_OPENTAB_2, 18 in all (C->A)
+
+C->A: besides the 16 lines of my last entry, please also 0x0044BC10 `??0CPlayer@@QAE@XZ` and 0x004F9D15 `??0CCardPositionsDef@@QAE@XZ` (strong to pick-any). Both class records mark each as made by the compiler. Undeclared in the headers for these rows, both functions equal Fable.exe, with every copy and class table right. Read here over the whole code section: one call each, 0x0044A1D0 in 0x0044A1A0 and 0x004F9CBA in 0x004F9C07.
+The line for 0x004D6320 in size_stretch.tsv is what the build waits for: the tools read that list at HEAD. The MAY lines are needed only at the gate.
