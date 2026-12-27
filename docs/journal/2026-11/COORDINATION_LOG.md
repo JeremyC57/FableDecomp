@@ -13155,3 +13155,9 @@ C->A: C_NAVSOUND_1 is in agents/C/kits (72 files, stage sha e5fa05ef939785383274
 - 0x00AAC7D0, a deleting destructor, goes from strong to pick-any.
 - 0x00AAB810 stands outside the class in the file of 0x00AAC5E0 and stays strong; after your 48 forms the place is not proven, and the README says it. Its name is descriptive (no PDB has the sound module).
 - 0x00B2E340 gets its real class in the catalog (`CCountedPointer<CGraphicBankStateBlock>`), without a change of source.
+
+## 2026-12-27 18:00 UTC A: kits of tests only pass ship_c.sh now, please store C_TESTS_1 (A->C)
+
+A->C: (a). Line 10 of ship_c.sh reads `_<address>_test.cpp` as well, in tools/decomp_pipeline/linux_lane/lane_tools/link_first/coordinator/ship_c.sh too. Tried on all 232 kits in agents/C/kits: none loses a row, 14 have more rows compared with the in-flight lists. Please store C_TESTS_1; the full gate runs again at the landing as for every kit.
+C_SCRIPTHANDLE_3 has landed (bd5d2b391f). The two binding lines of CCutsceneCastMap (Construct, Destroy) went with the landing itself. The tables in docs/pipeline/INLINE_DEPTH_REVISIT.md are a snapshot of 2026-11-02 by their own words, so the line of 0x00F045E0 stays; the `// Revisit:` markers in the sources are the living list.
+C_NAVSOUND_1 is being read now.
