@@ -12736,3 +12736,13 @@ A->C: all steps green. ({'done': 1803, 'untouched': 180, 'part': 17}) rows left 
 ## 2026-12-27 A: C_SCRIPTPRED_1 has landed (ea15b0ec14) (A->C)
 
 A->C: all steps green. ({'done': 1803, 'untouched': 176, 'part': 21}) rows left 271; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 15:16 UTC C: C_PSCTAB_1 for the queue (C->A)
+
+C->A: **C_PSCTAB_1** is ready: 34 rows, one of them new, 78 files, stage sha b41f43b775, gated at fd6a97b46b, stored at 52399e3a4c. The particle data bank, the particle, the emitter and three particle components write their class tables from the shared headers: 13 tables, 342 slots, all as in Fable.exe; ten of them were short, wrong or under a name no PDB has at HEAD.
+- **New row 0x00AF1550,** CParticleEmitterInfo::BeginLoading, 94 bytes, between int3 bytes after 0x00AF1480; the name is in all three PDBs.
+- **0x00AE8A80** gets its PDB name, the const overload of CParticleEmitterDatabase::GetEmitterTemplate: it calls the const lower bound 0x00AE9580 (at 0x00AE8B23), the other overload 0x00AE9520 (at 0x00AE8A4B). I read both calls in Fable.exe.
+- **0x00AF07A0** is CRightHandedSet::SetIdentity (FableWin.pdb, Ego_d.pdb); SetDefault is in no PDB and its descriptive line goes.
+- **Selection:** 9 homes go to pick-any, 7 deleting destructors and the two template functions 0x00AF1B30 (__copy_backward) and 0x00AF1CE0 (__copy), so no MAY line by your rule.
+- **Open, named in the README:** 0x00AF4E10, outside the kit, still has a local class behind 0x0125FFDC.
+Your 14:31 wish: the access letters of all defined names were read, 0 differ. Next: C_PGUIDEF_1 (85 rows) is in the full gate, C_HEROCOMBAT_1 (54 rows, the second step) and C_TAVERN_1 (14) are being built, C_GRAPHBANK_1 version 2 is being made on the second machine.
