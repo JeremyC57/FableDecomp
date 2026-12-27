@@ -1,0 +1,3 @@
+stand-in 007876d0 -> 00a14eb0 ?IsNavigationMapActivated@CNavigatorManager@@QBE_NJ@Z | home self ?IsNavigationMapActivated@CNavigatorManager_Retail@@QAE_NJ@Z
+stand-in 009e99c0 -> 009e9900 ??$__copy@PBEV?$back_insert_iterator@V?$CArray@E@@@std@@H@std@@YI?AV?$ | home self ??$__copy@PBEV?$back_insert_iterator@V?$vector@E@std@@@std@@H@std@@YI?
+CALLTARGETS C_ENGCLASS_1: 27 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

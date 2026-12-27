@@ -1,23 +1,9 @@
-// CParticleUpdateParamDesc::CParticleUpdateParamDesc(void* name, void* param) -- CBase, the name at +4, own vtable, the parameter at +8
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B0F310, length 34 bytes.
-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0. Vtable 0x0125FEE4 = CParticleUpdateParamDesc (rtti-vtables.tsv); the
-// chunk label "CVertexShaderData::CVertexShaderData" is propagated over this byte-identical shell.
-// Shape: first argument stored at +4 before the vtable store (`__declspec(novtable)` argument base), the
-// second at +8 after it; `ret 8`.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-struct __declspec(novtable) CParticleUpdateParamDescBase : CBaseClass {
-    void* m_pName;                            // +0x04
-    CParticleUpdateParamDescBase(void* name) : CBaseClass(), m_pName(name) { }
-};
-
-struct CParticleUpdateParamDesc : CParticleUpdateParamDescBase {   // vtable 0x0125FEE4
-    void* m_pParam;                           // +0x08
-    virtual void v00();
-    CParticleUpdateParamDesc(void* name, void* param);
-};
-
-CParticleUpdateParamDesc::CParticleUpdateParamDesc(void* name, void* param)
-    : CParticleUpdateParamDescBase(name), m_pParam(param)
-{
-}
+// NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::CParticleUpdateParamDesc(CParticleUpdateParamCallback<unsigned long, unsigned long>* callback, unsigned long index) -- a parameter description with its callback and index
+// Leaf: ??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B0F310, length 34 bytes, `ret 8`.
+// Callees: CBaseClass::CBaseClass() 0x0099A2D0. Class table 0x0125FEE4 (RTTI .?AV?$CParticleUpdateParamDesc@KK@NParticleEngine@@; one slot, the deleting destructor 0x006E1AD0).
+// Model: engine/CPSCBase.h, FABLE_RETAIL_ORBIT_UPDATE_PARAMS_PASS30 (the constructor in the class). Name: FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_ORBIT_UPDATE_PARAMS_PASS30
+#include "engine/CPSCBase.h"
+// The explicit instantiation of the one member makes the unit write it (pick-any).
+template NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>::CParticleUpdateParamDesc(NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>* callback, unsigned long index);

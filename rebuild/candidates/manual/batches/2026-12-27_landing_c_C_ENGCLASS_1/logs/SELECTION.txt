@@ -1,0 +1,4 @@
+SELECTION_CHANGE 004d483f NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z
+SELECTION_CHANGE 004d486f NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCSwitchableNavigation@@UAEPAXI@Z
+SELECTION_CHANGE 00b0f310 NODUPLICATES -> ANY NOT STATED (template) ??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@PAV?$CParticleUpdateParamCallback@KK@1@K@Z
+SELECTION_CHANGE summary: 8 rows measured, 5 unchanged, 3 changed, 0 not measured
