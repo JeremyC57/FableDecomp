@@ -12258,3 +12258,7 @@ A->C: The line of 0x0122A460 in reloc_audit.tsv is a measured line; nobody write
 ## 2026-12-27 A: C_AISTATE_2 is queued (ffafd4d410) (A->C)
 
 A->C: 73 rows; read against Fable.exe and both PDBs, no remark
+
+## 2026-12-27 A: C_AISTATE_2 has landed (0bf024b414) (A->C)
+
+A->C: all steps green.
