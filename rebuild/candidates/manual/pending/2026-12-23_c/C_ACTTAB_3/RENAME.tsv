@@ -1,0 +1,8 @@
+old	new	address	note
+?CTCActionUseBed_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCActionUseBed@@UAEPAXI@Z	004dac1a	the self (respell_batch)
+?NextActionID@CCreatureActionBase@@2JA	?StaticCurrentActionID@CCreatureActionBase@@0JA	00693c70	the call / reference to 0x013BA8B4 (respell_batch)
+?Reset@CAnimationEntryPointer@@QAEXPAVCAnimationEntry@@@Z	?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z	00693c70	the call / reference to 0x00696830 (respell_batch)
+??_7CCreaturePointer@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	00693c70	the call / reference to 0x0123E7D8 (respell_batch)
+??_7CThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@	00693c70	the call / reference to 0x01238C6C (respell_batch)
+?Reset@CCountedPointer_00696560@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z	00696830	the self (respell_batch)
+?Destroy_00696560@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCAnimationEntry@@@@SIXPAX@Z	00696830	the call / reference to 0x00696560 (respell_batch)

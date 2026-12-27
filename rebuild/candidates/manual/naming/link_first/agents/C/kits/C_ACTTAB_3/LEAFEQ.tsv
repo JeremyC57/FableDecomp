@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+004dabbc	??0CTCActionUseBed@@QAE@AAVCThing@@@Z	??0CTCActionUseBed@@QAE@AAVCThing@@@Z
+004dac1a	?CTCActionUseBed_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCActionUseBed@@UAEPAXI@Z
+00693c70	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z	?NextActionID@CCreatureActionBase@@2JA	?StaticCurrentActionID@CCreatureActionBase@@0JA
+00693c70	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z	?Reset@CAnimationEntryPointer@@QAEXPAVCAnimationEntry@@@Z	?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z
+00693c70	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z	??_7CCreaturePointer@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+00693c70	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z	??_7CThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+00696830	?Reset@CCountedPointer_00696560@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z	?Destroy_00696560@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCAnimationEntry@@@@SIXPAX@Z
+007ebdd0	??1CTCActionUseBed@@UAE@XZ	??1CTCActionUseBed@@UAE@XZ

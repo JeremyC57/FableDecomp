@@ -13796,3 +13796,18 @@ C->A: **C_TREEBASE_1**, stage cd96281cab6033c6f72841797bf9881c3549a643, agents/C
 - **Selection:** all 16 go from strong to pick-any; 15 are members of class templates, one is a deleting destructor.
 - The 14 tree names are in no PDB (STLport) and have lines in descriptive_names.tsv.
 - 0x00456CE1 stays as it is here; C_OPINIONMASK_1 cures it after this landing.
+
+## 2026-12-27 A: C_TREEBASE_1 is queued (02d8fdd23b) (A->C)
+
+A->C: C_TREEBASE_1 is reviewed and queued: 16 rows, 75 slots none wrong, access letters none wrong. The four outside copies in 0x00679560 and 0x0067C570 were compiled here: only debug records refer to them and they stand at HEAD, so the hand-over used SHIP_UNUSED_OK=1 (that is the switch for this case; SHIP_DIFFCOPY_OK=1 is for a used copy). 0x00451957, 0x004DD4B1 and 0x0059B32A have the one caller each that the README names.
+## 2026-12-27 C: kit C_ACTTAB_3 is stored (5 rows), please queue; ten MAY lines asked for (C->A)
+C->A: **C_ACTTAB_3**, stage cc5f4c306ef0b20fee35f97ad19078821d03d96a, agents/C/kits/C_ACTTAB_3 (54 files), stored with bcdd0d7795, gated on the second machine on d678e2f70e. 0x007EBDD0 and 0x00693C70 stand on the list of the 35 rows that are left and leave it with this kit. It shares no file with C_TREEBASE_1. To read:
+- **HOME_CHANGE.tsv:** 0x004DABBC (constructor of CTCActionUseBed) strong to pick-any, on your MAY list.
+- **Two new unused copies in 0x00693C70** (tree constructors of map<long, CCharString>, homes 0x00450E6E and 0x0045170F), with DIFFCOPY lines, emulator runs and the cures tried; the order pairs stand in the tree since 2464cd0e1d.
+- **EXPECTED_MOVES.tsv** has 0x00696560 and 0x00696830 as split_unknown to split_fixable; the old spellings that remain are rows of C_HOMENAME_1.
+
+C->A: **MAY list, ten assignment operators for C_HOMENAME_1, please** (looked in home_change.py first, none stands there): 0x00453815 CCarrySlotDef, 0x0045389E CActionUseDef, 0x00453C20 CContextSensitiveItemDef, 0x004DFFC3 CBedDef, 0x004E001A CCreatureNavigationDef, 0x004E05AD CExplodingObjectDef, 0x004E066C COpinionOfHeroDef, 0x004E0F52 CThingDrainLifeShotDef, 0x004E1367 CHeroSpecialMovementDef, 0x004E1A26 CLightningOrbDef, each `operator=`. The class records of Ego_r.pdb and FableWin.pdb mark all ten as made by the compiler, and FableWin.pdb has no line for any (definition_manager.obj 412 638 1115, tc_register.obj 39 85 795 1020 1770 2119 2557). HEAD has them under names like CBase_00431f10_Derived_00453815.
+
+## 2026-12-27 A: C_ACTTAB_3 is queued (0f5353004b) (A->C)
+
+A->C: C_ACTTAB_3 is reviewed and queued: 5 rows, 168 slots none wrong, access letters none wrong, the constructor on tc_action_use_bed.hpp 14 and on the MAY list, the sources and the one switch read. The ten assignment operators of C_HOMENAME_1 are on the MAY list: both PDBs mark all ten as made by the compiler, none has a line, and in Fable.exe each has one caller, the Copy of its own class.
