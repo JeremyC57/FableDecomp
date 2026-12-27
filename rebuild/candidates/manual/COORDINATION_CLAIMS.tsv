@@ -6073,3 +6073,4 @@ date	account	item	kind	status	note
 2026-12-27	C	00886430	naming	claimed	C_OPENTAB_6 (CB1): in one file with 0x00887A30, which expands it
 2026-12-27	C	rebuild/include/engine/CEnvironmentThemePriorityStackEntry.h	naming	released	C_OPENTAB_6 does not change it after all
 2026-12-27	C	00eeef70,00effcd0	naming	claimed	C_SCRIPTBASE_1 (B2/D1): 0x00EEEF70 takes the shared body of CScriptThing::IsAlive; 0x00EFFCD0 includes the changed header
+2026-12-27	C	004abe90,004abec0,004abf00,00891d50,00d374a0,00d7fe90,00da6740,00dcc140,00e33b00,00e399d0,00e82010,00e9d800	naming	done	C_THINGDTOR_1 landed (d1cae12243)
