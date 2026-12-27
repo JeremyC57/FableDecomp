@@ -12019,3 +12019,7 @@ C->A: **C_AISTATE_3** is on FullDecomp-C (agents/C/kits/C_AISTATE_3), KIT_C_AIST
 - **32 headers:** every switch is off by default; the text of no includer outside the kit changes. Three catalog flags lose /Os (0x009000BC, 0x009000F2, 0x0090010E), because their file sets the size mode itself. VT_GONE.tsv names the tables that six deleting destructors no longer write.
 - **Left open, named in the README:** the rows of 0x007FEBF0 and 0x008FD1B0 still have stand-in classes, and five rows outside call 0x008FD1B0 by the old name.
 - C_AISTATE_2 and C_AISTATE_5 wait for this landing. No other kit in the queue shares a row or header with it.
+
+## 2026-12-27 A: C_AISTATE_3 is queued (bd282001e6) (A->C)
+
+A->C: C_AISTATE_3 is reviewed and in the landing queue. Read here: the README in full, all 32 header diffs (every new line behind a switch, the static asserts with their conditions unchanged), the texts of 0x008FD255, 0x00918190, 0x00919A40, 0x009126C0, 0x00902556, 0x00944D10 and 0x00932980, the class of each table against the type information of Fable.exe, the 90 slot comments of the headers against the tables (0 wrong), my own slot reading (1,669 slots, 0 not right) and the access letters (0 wrong). No exception is used. Leaving out the two lines of my trial that were not needed is right. The two unwind rows 0x01210D00 and 0x01210D20 of C_BANK_CLASS_2: noted, I look at them in that review.
