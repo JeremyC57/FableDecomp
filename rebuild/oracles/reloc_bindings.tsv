@@ -3527,10 +3527,6 @@ __imp__CoTaskMemFree@4	01440630	00cb1cc0
 ??_7CActiveEntityScriptBase@@6B@	012c3594	00ce1110
 ??_7CSpawnedFuncBase@@6B@	012c2f9c	00ce1110
 ?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00cb7940	00d15090
-??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	004abe90	00d167c0
-??1CScriptThingRuntime@@UAE@XZ	004aa840	00d167c0
-??_7CScriptThingRuntime@@6B@	01238c8c	00d167c0
-??_7CSpawnedFuncPhase3@@6B@	012ca5e0	00d167c0
 ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	007e74d0	00d2c530
 ??_7CIsThingAlive@NScript@@6B@	012c32f0	00d2c530
 _rand	00bfeb16	00d2c530
@@ -3554,7 +3550,6 @@ _rand	00bfeb16	00d2c530
 ?Insert@CRetailVector_elem60@@QAEXPAUSElement60@@KABU2@@Z	00f281e0	00f28100
 ??_7CFeatDef@@6B@	012fb778	00f2d270
 ?mv@Alloc@@QAEPAUEWeaponClass@@PAU2@PAI@Z	004658df	00f334c0
-??_7CVtable_012fb778@@6B@	012fb778	00f344c0
 ??_7CDynamicObjectHeapBase@@6B@	01301cd4	00f36c60
 ?AllocResourceEntry@CGPUScratchBufferTextureManager@@AAEJJ@Z	00f372b0	00f37390
 ?g_CSurfaceVtable@@3PAPAXA	0122f84c	00f37390
@@ -4199,7 +4194,6 @@ _wcsncmp	00bfeb0a	004071c0
 ?IsReadyForPhaseChange@CTCBoss@@QBE_NXZ	007aee90	00961fb0
 ?GetSightRadius@CTCPerceiveThing@@QBEMXZ	007448f0	00936210
 ?GetBar@CAIStateGroup_TavernKeeper@@QAE_NXZ	00968650	00968e00
-??_7CSpawnedFuncAmbush@@6B@	012f7ebc	00f08a30
 __imp__mixerGetControlDetailsA@12	014404bc	00c71430
 __imp__mixerGetDevCapsA@12	01440480	00c71430
 __imp__mixerGetLineControlsA@12	014404cc	00c71430
@@ -4482,8 +4476,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?resize@CLipSyncEntryVector@@QAEXKABUSLipSyncEntry@@@Z	00a43f20	00a42df0
 ??$GetSubDef@UCThunderDef@@@CDefClassBase@@QAE_NPAPAUCThunderDef@@@Z	008e3240	0096c2e0
 ?GetValue@CTCEnvironmentValue@@QAEJXZ	007aed40	0096c2e0
-??_7CSpawnedFuncBounty@@6B@	012ca5e0	00d16dc0
-??9CCharStringCmp@@QBE_NPBD@Z	0099e960	00f08c30
 ?GetUpFromSeat@CAIStateGroup_UsesSeat@@IAE_NXZ	00938a10	0090fdb0
 ?Lock@CCriticalSectionLock@@QAEXXZ	00a62980	009d6490
 ??1CRootPointer@@QAE@XZ	00a9a350	00aa79c0
@@ -15701,17 +15693,11 @@ _mdct_butterflies@12	00c9c400	00c9c620
 ??_7CGlobal_OpenChestScript@NScript@@6B@	012f5760	00eec7a0
 ??_7?$CSpawnedFunc0@VCTestTheInventoryScript@NScript@@@@6B@	012f59ac	00eeea90
 ?TestForLampOn@CTestTheInventoryScript@NScript@@QAEXXZ	00eeec00	00eeea90
-?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	00cb7e50	00d167c0
-?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00d16920	00d167c0
-?WatchForHostage2Killed@CQ_BountyHuntScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00d16d00	00d16bb0
-?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncBounty@@ABVCCharString@@@Z	00cb7e50	00d16dc0
 ?WatchForDecapitation@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d16fd0	00d16dc0
 ?WatchForLeaderKilled@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d17090	00d16dc0
 ??_7CBaseClassNative@@6B@	01231710	00d408b0
-?Add@CV_AssassinAttacksScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	00cb7e50	00e38f80
 ?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	00e39140	00e38f80
 ?GetStatueAngle@CV_StatueMasterScript@NScript@@QAEMXZ	00ed43d0	00ed41d0
-?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	00cb7e50	00f08a30
 ??_7CV_AmbushScamScript@NScript@@6B@	012e2428	00e2ab60
 ??1CV_AmbushScamScript@NScript@@UAE@XZ	00e32310	00e322f0
 ??_7CV_SingingStonesScript@NScript@@6B@	012f2b0c	00ed0e60
@@ -30814,7 +30800,6 @@ _UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	013b8be4	0121acd0
 ?g_InvalidSoundHandle@@3KA	0129d25c	0078ebf0
 ?g_InvalidSoundHandle@@3KB	0129d25c	0066b370
 _Unlink_0042a34e	0042a34e	006e6e50
-??0CPSCBase@@QAE@XZ	0042d9e0	00f344c0
 ?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z	0049c6f0	007fdb10
 ?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	0049c700	007fdb10
 ??$CopyHolySites@USThingListIterator@@U?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@@@YI?AU?$back_insert_iterator@U?$CRetailVector@PAVCThing@@@@@@USThingListIterator@@0U0@@Z	004adcb0	004a0940
@@ -37889,8 +37874,6 @@ _sub	004292c0	005925ca
 ??_7CIntelligentPointerThing@@6B@	0128b098	0093fbc0
 ??_7CIntelligentPointerThing@@6B@	0128b0a0	00940180
 ??_7CIntelligentPointerThing@@6B@	0128b0a8	00940820
-??_7CSpawnedFuncPhase3@@6B@	012e15d0	00e1f3e0
-??_7CSpawnedFuncPhase3@@6B@	012e37bc	00e38f80
 ??_7CTBaseSingleton@@6B@	0129c75c	009f1560
 ?GetTargetingRangeForTargetType@?A0x58ed6966@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z	008028d0	00802b60
 ?IsThingInRangeOfPound@?A0x9e6dcc01@@YI_NABVCThing@@0@Z	00961b90	00961c50
@@ -48655,3 +48638,6 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ??_GC3DMeshFileEngineMaterialChunk@@UAEPAXI@Z	00ac6290	00ac6290
 ??1?$vector@VCOptimisedSubMesh@QuadricOptimiserInternals@@V?$allocator@VCOptimisedSubMesh@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ	00ad83a0	00ad88c0
 ??_GCOptimisedMesh@QuadricOptimiserInternals@@UAEPAXI@Z	00ad88c0	00ad88c0
+?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d16920	00d167c0
+?WatchForHostage2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d16d00	00d16bb0
+??_7?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@6B@	012e37bc	00e38f80

@@ -9,14 +9,18 @@
 enum EFeatAttackType { FAT_ATTACK_ANY = 0, FAT_ATTACK_SWORD = 1, FAT_ATTACK_BOW = 2, FAT_ATTACK_HANDS = 3, FAT_ATTACK_WILL = 4 };
 class CFeatDef : public CSubDefClassBase {
 public:
+#ifndef FABLE_RETAIL_CFEATDEF_IMPLICIT_CTOR
     CFeatDef();
+#endif  // Opt-in (row 0x00F344C0): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb.
 #ifdef FABLE_RETAIL_CFEATDEF_EMIT_VFTABLE
     // Opt-in (row 0x00F2D300, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that the unit
     // emits the vftable and with it ??_G, and no copy of the real constructors, whose homes are their own rows.
     struct EmitVftable;
     CFeatDef(EmitVftable*) { }
 #endif
+#ifndef FABLE_RETAIL_CFEATDEF_IMPLICIT_CTOR
     CFeatDef(const CFeatDef&);
+#endif
     CFeatDef& operator=(const CFeatDef&);
 #ifndef FABLE_RETAIL_CFEATDEF_IMPLICIT_DTOR
     virtual ~CFeatDef();
