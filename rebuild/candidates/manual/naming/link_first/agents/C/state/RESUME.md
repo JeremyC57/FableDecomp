@@ -121,3 +121,16 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - Watcher log_seen552.
 - 14:23: C_HEROCOMBAT_1 gate PASS 5de3ea3b48 but NOT STORED: ship.sh line 39 (rule 3) wants 0 T3; one booked debt copy (0045368c in 006765a0, unused, uncurable). No override fits; ship.sh is A's: decision asked of A in the log. README/T3_ADD say link order line 14499 for 006765a0, right is 14486: correct when the kit is touched again.
 - 14:23: C_HEROEXP_1 1bc41f1046 READ here, good; waits for A's MAY line 00478132, then HOME_CHANGE.tsv into the kit (lanes/CB1/k/C_HEROEXP_1/kitfiles), pre-check, gate. CB1 has ended its turn (resume by SendMessage).
+- Watcher log_seen553.
+- 14:27: LANDED C_CWADFILE_1 ef0014969c, C_FILEFONT_1 568427b6b8 (claims done). C_GRAPHBANK_1 STORED 1846818689, log entry for A. A: 00aab810 stays strong, try thin row of 00aac5e0's unit. C_HEROCOMBAT_1: way (d) two kits if A says no to (a). List of open tables: agents/C/state/OPEN_TABLES_2026-12-27.tsv (197 tables, 284 rows). Split: D1 scripts from 00cb; D2 rows 00727000-00b1; CB1 rows below 00727000.
+- Watcher log_seen554.
+- 14:31: A: MAY 00478132 in; C_HEROEXP_1 gate (CB1). HEROCOMBAT in two steps: C_CREATUREDEF_1 (006765a0 006768f0 006768d0) first, then 54 rows with SHIP_UNUSED_OK=1.
+- C_NAVSOUND_1 now 11 rows (A's way works, no MAY line); claims in; waits for GRAPHBANK landing. TAVERN 12 rows.
+- 14:3x C_PGUIDEF_1 built at d9cc484aa8; two EXPECTED_ADD lines (01228b30, 0121a350) YES; A's repair: 0 DELETE LEFT OUT, 12 deletes 13 adds, 3 RESIDUAL_OK lines; tell A with the kit.
+- 14:45 PLANS of the open tables: CB1: C_OPENTAB_1 (55 rows, drafts YES), C_OPENTAB_2 (67), kit 3 (006a9140 006a91d0 0069e940 00693c70 006e7150 006e7740 006e7d50); list lanes/CB1/v12/tb/PLAN.tsv. D2: C_CTCPLAIN_1 (28), C_COMBATACT_1 (24), C_ACTPTR_1 (scripted actions + talk actions from CB1 + pointers), C_APPEAR_1 (16), 5 hard ones. Later kit: 22 homes of CGameScriptInterface (0088E000-008A3000), CB1 slotn.txt. Headers are read by main before the first build.
+- 0052E360 = NUISystem::CUIInterface; the row for CScriptGameResourceObjectMovie.h is 006E7C90 (0089B110 follows later).
+- 14:49: C_HEROEXP_1 STORED 647c0de03c, log entry. ACCEPTED: C_CREATUREDEF_1 cf0ed443cc (gate CB1), C_SCRIPTPRED_1 5bcb5a795d (gate B2; store needs FORCE_NEWDIFF_READ=1 for 8 lines 00ef7ab0). C_SPAWNEDHDR_2.._4: 101 rows each, _2 building at B2.
+- Watcher log_seen555.
+- 14:57 C_GRAPHBANK_1 BACK FROM A (log 14:31): Uninitialise 00a696d0 public, thin row, 36 rows; B2 makes version 2; store with STORE_AGAIN_OK/overwrite, FORCE_NEWDIFF_READ=1. New check research/access_def.py ROWS OBJDIR (also agents/C/tools). watch.sh keeps log_seen_all.txt now (a gap between two watchers lost the entry). Watcher log_seen556. C_HEROEXP_1 QUEUED 95e16bf4b1.
+- 14:55: C_CREATUREDEF_1 STORED 995ff5d9d0, log entry. Old 57-row C_HEROCOMBAT_1 moved to codex_review/held/C_HEROCOMBAT_1_57rows. C_OPENTAB_1 claims in (0055d590 00639900 + 7 headers), 17 of 55 drafts equal. wt_cb4 (2.4 GB): reported unused by CB1, not touched.
+- 14:57: C_SCRIPTPRED_1 STORED 3a4cf40d73, log entry. take.sh's 2nd argument is the read folder (research/rd_XX). B2: C_GRAPHBANK_1 v2 being made by D2, C_SPAWNEDHDR_2 building (D1).

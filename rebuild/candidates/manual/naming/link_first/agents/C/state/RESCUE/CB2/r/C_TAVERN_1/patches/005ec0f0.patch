@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/5e/CTCTavernGame_EnterGame_005ec0f0.cpp b/rebuild/src/compiled/00/5e/CTCTavernGame_EnterGame_005ec0f0.cpp
-index cac56bd..5a24fa8 100644
+index cac56bd..ffe8a27 100644
 --- a/rebuild/src/compiled/00/5e/CTCTavernGame_EnterGame_005ec0f0.cpp
 +++ b/rebuild/src/compiled/00/5e/CTCTavernGame_EnterGame_005ec0f0.cpp
 @@ -1,222 +1,15 @@
@@ -238,6 +238,6 @@ index cac56bd..5a24fa8 100644
 +//          CTCGamePlayer::SetGame 0x005EDC00; CTCQuickAccessMenu::Deactivate 0x00625920; CPlayerGui::Close(bool) 0x00438400 and
 +//          ClearTargetingHighlight 0x00437FF0; CTCTavernGame::GetHeroStats 0x005EB4B0; the def's slot 1; the virtual LeaveGame (slot 30).
 +// Globals: CTCAIScratchpad::QuitTavernGame 0x013BAE1C, CMainGameComponent::PMainGameComponent 0x013B86A0, CPlayerGui's PClass 0x013B8790.
-+// TU: Option S thin row of 0x005EB9E0 FrameUpdate, whose file holds SetState, SetStateAfterOK, FrameUpdate and EnterGame in address order as retail's does: SetState(ETGS_GREETING) is
++// TU: Option S thin row of 0x005EB9E0 FrameUpdate, whose file holds SetState, SetStateAfterOK, SetStateAfterInstructions, FrameUpdate and EnterGame in address order as retail's does: SetState(ETGS_GREETING) is
 +//   the ordinary function 0x005E9B20, expanded by the compiler. Included below with no code of its own.
 +#include "../src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp"

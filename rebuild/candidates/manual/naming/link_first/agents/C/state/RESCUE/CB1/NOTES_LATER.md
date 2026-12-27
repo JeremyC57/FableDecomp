@@ -34,3 +34,10 @@ C_MAPCTOR_2 (draft of CB4, lanes/CB4/in/C_MAPCTOR_2): 00450ebb 00450f08 00451739
 - Wrong: line 3 of the file of 004e1b46 ("called by CTCDExplosiveTrail"); line 24 of the test of 004e3401 ("called by the list constructor 0x004E1B46 of the row's own object").
 - Rule for READMEs: "its one caller is X" needs the address of the call instruction beside it.
 - 0x00450930: home for a later name kit (11 callers in C_HEROCOMBAT_1 bind another spelling, bytes and references equal).
+
+## 2026-12-27 14:35 survey of CB2's five resting kits (stopped by main: tables first). Material: v12/rst (survey1.py, survey2.py, draft/), v12/un (joined drafts), k/C_QUADRICS_2.patch + spec
+- C_CLOTHSIM_1 (14), C_IPRIM_3 (27), C_BILLBOARD_1 (8): ALL LANDED since, by C_PRIMTAB_2 (015ede468b) and C_PRIMTAB_3 (ee0c17bcb2); HEAD's text is the draft's or better. These 49 rows leave. Nothing to do.
+- C_QUADRICS_2 (20 rows + COptimisedPrimitive.h): nothing landed, all rows unchanged since fbdbb63ea5, patch applies. No class tables. Three =flags lines (00ac7cb0 00ac9a60 /Gr; 00accbf0 without). No MAY line needed. 13 differing copies cured.
+- C_SHAPES_1 (23): 007560c0 007563e0 00756d00 landed (C_LISTBASE_1), 00761f40 is thin on 00762620 now (C_SHAPETAB_1). Open: 006e11f0 00755f40 00760020 00760190 00761200 00762090 00762110 007624e0 00762e10 00763060 007640f0 00764bc0 00789238 0078d250 0082fb90 00854dd0 0096c2e0 00b12ef0 and 007634e0 (needs FABLE_RETAIL_NSHAPE_COPY_PICKANY only) = 19. MAY line of 00789238 is there. CTCShapeManager.h: only the _CTOR block is still needed.
+  To solve: the draft of 007624e0 defines CTrack's constructor 0x00761F40 strongly, as the unit 00762620 does at HEAD: declare it only (Fable.exe calls it at 0x00762516) or join the units. PK_DEBT in 0096c2e0 (CDefPointer<CDefClassBase> dtor + Release): cure not tried yet; they come with engine/CDefClassBase_GetSubDef.h. The README quotes machine bytes of Fable.exe: take them out.
+- Proposed grouping then: one kit of 39 rows (20 + 19).

@@ -1,0 +1,224 @@
+0040a740 CUserProfileManager_Save_0040a740
+    0122e0fc slots+length   ??_7CMemoryFile@@6B@                                         obj [2] exe 16  rtti CMemoryFile off 0  hdr CMemoryFile.h
+00415e50 CNetworkServer_CNetworkServer_00415e50
+    0122ed30 short          ??_7CNetworkServer@@6B@                                      obj [1] exe 2  rtti CNetworkServer off 0  hdr CNetworkServer.h
+004304a0 CControlsDef_CControlsDef_004304a0
+    01230ba0 slots+length   ??_7CDefPointeeBase@@6B@                                     obj [1] exe 10  rtti CDefPointeeBase off 0  hdr CDefPointeeBase.h
+00433693 CStartupDefinitionManager_CStartupDefinitionManager_00433693
+    0123117c short          ??_7CStartupDefinitionManager@@6B@                           obj [1] exe 3  rtti CStartupDefinitionManager off 0  hdr CStartupDefinitionManager.h
+00434e10 CDisplayEngine_CDisplayEngine_00434e10
+    01231574 short          ??_7CDisplayEngine@@6B@                                      obj [1] exe 3  rtti CDisplayEngine off 0  hdr CDisplayEngine.h
+004354c0 CDisplayEngine_CDisplayEngine_004354c0
+    01231574 short          ??_7CDisplayEngine@@6B@                                      obj [1] exe 3  rtti CDisplayEngine off 0  hdr CDisplayEngine.h
+0043f6c0 std_uninitializedfillnCEnginePrimitiveHandleunsigned_0043f6c0
+    0122f598 long           ??_7CEnginePrimitiveHandle@@6B@                              obj [2] exe 1  rtti CEnginePrimitiveHandle off 0  hdr CEnginePrimitiveHandle.h
+    other tables in the object: CBaseClass@@6B@:1
+004400c0 std_uninitializedcopyCEnginePrimitiveHandleCEnginePr_004400c0
+    0122f598 long           ??_7CEnginePrimitiveHandle@@6B@                              obj [2] exe 1  rtti CEnginePrimitiveHandle off 0  hdr CEnginePrimitiveHandle.h
+    other tables in the object: CBaseClass@@6B@:1
+00440180 global_UninitializedFillNCEnginePrimitiveHandle00440180_00440180
+    0122f598 long           ??_7CEnginePrimitiveHandle@@6B@                              obj [2] exe 1  rtti CEnginePrimitiveHandle off 0  hdr CEnginePrimitiveHandle.h
+    other tables in the object: CBaseClass@@6B@:1
+004413c0 stdvectorCEnginePrimitiveHandle_Minsertoverflow_004413c0
+    0122f598 long           ??_7CEnginePrimitiveHandle@@6B@                              obj [2] exe 1  rtti CEnginePrimitiveHandle off 0  hdr CEnginePrimitiveHandle.h
+    other tables in the object: CBaseClass@@6B@:1
+004455d0 CInputTypeBase_ScalarDeletingDestructor_004455d0
+    01231784 short          ??_7CInputTypeBase@@6B@                                      obj [1] exe 8  rtti CInputTypeBase off 0  hdr CInputTypeBase.h
+00447ab0 CInputTypeBase_ScalarDeletingDestructor_00447ab0
+    01231784 short          ??_7CInputTypeBase@@6B@                                      obj [1] exe 8  rtti CInputTypeBase off 0  hdr CInputTypeBase.h
+0044bc10 CPlayer_CPlayer_0044bc10
+    01231cc4 short          ??_7CPlayer@@6B@                                             obj [1] exe 2  rtti CPlayer off 0  hdr CPlayer.h
+    other tables in the object: ?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@:1
+0046644c CDefClassBase_CDefClassBase_0046644c
+    01230bcc short          ??_7CDefClassBase@@6B@                                       obj [1] exe 25  rtti CDefClassBase off 0  hdr CDefClassBase.h
+00472c2a stdvector_Mfillinsert_00472c2a
+    01230ba0 slots+length   ??_7CDefPointeeBase@@6B@                                     obj [1] exe 10  rtti CDefPointeeBase off 0  hdr CDefPointeeBase.h
+0047df8a CTCInGameMenu_CTCInGameMenu_0047df8a
+    01236804 short          ??_7CTCInGameMenu@@6B@                                       obj [1] exe 28  rtti CTCInGameMenu off 0  hdr CTCInGameMenu.h
+0047e07f CTCInGameMenu_CTCInGameMenu_0047e07f
+    01236804 short          ??_7CTCInGameMenu@@6B@                                       obj [1] exe 28  rtti CTCInGameMenu off 0  hdr CTCInGameMenu.h
+00488020 CPlayer_CPlayer_00488020
+    01231cc4 short          ??_7CPlayer@@6B@                                             obj [1] exe 2  rtti CPlayer off 0  hdr CPlayer.h
+0048d390 CInputProcessJumpingAndRolling_scalardeletingdestructor_0048d390
+    0125be98 short          ??_7CInputProcessGameBase@@6B@                               obj [1] exe 9  rtti CInputProcessGameBase off 0  hdr CInputProcessGameBase.h
+    01238050 short          ??_7CInputProcessJumpingAndRolling@@6B@                      obj [1] exe 9  rtti CInputProcessJumpingAndRolling off 0  hdr CInputProcessJumpingAndRolling.h
+004d4fcf CInterestingToVillagersDef_CInterestingToVillagersDef_004d4fcf
+    0123c6d4 short          ??_7CInterestingToVillagersDef@@6B@                          obj [1] exe 25  rtti CInterestingToVillagersDef off 0  hdr CInterestingToVillagersDef.h
+004d5eca CCarriedReadableDef_CCarriedReadableDef_004d5eca
+    0123db94 short          ??_7CCarriedReadableDef@@6B@                                 obj [1] exe 25  rtti CCarriedReadableDef off 0  hdr CCarriedReadableDef.h
+004d6320 CTCVolumeContainmentTrackerDef_CTCVolumeContainmentTrackerDef_004d6320
+    0123e0c4 short          ??_7CTCVolumeContainmentTrackerDef@@6B@                      obj [1] exe 25  rtti CTCVolumeContainmentTrackerDef off 0  hdr CTCVolumeContainmentTrackerDef.h
+004d6638 CFireheartMinigameDef_CFireheartMinigameDef_004d6638
+    0123e584 short          ??_7CFireheartMinigameDef@@6B@                               obj [1] exe 25  rtti CFireheartMinigameDef off 0  hdr CFireheartMinigameDef.h
+004da9d7 CTCActionUseReadable_CTCActionUseReadable_004da9d7
+    0123f234 short          ??_7CTCActionUseReadable@@6B@                                obj [1] exe 32  rtti CTCActionUseReadable off 0  hdr CTCActionUseReadable.h
+004dabbc CTCActionUseBed_CTCActionUseBed_004dabbc
+    0123f784 short          ??_7CTCActionUseBed@@6B@                                     obj [1] exe 32  rtti CTCActionUseBed off 0  hdr CTCActionUseBed.h
+004db433 CTCPlot_CTCPlot_004db433
+    012409b4 short          ??_7CTCPlot@@6B@                                             obj [1] exe 28  rtti CTCPlot off 0  hdr -- CTCPlot.h
+004dc03d CTCActionUseReadable_CTCActionUseReadable_004dc03d
+    0123f234 short          ??_7CTCActionUseReadable@@6B@                                obj [1] exe 32  rtti CTCActionUseReadable off 0  hdr CTCActionUseReadable.h
+004dc659 CTCVillageMember_CTCVillageMember_004dc659
+    0124007c short          ??_7CTCVillageMember@@6B@                                    obj [1] exe 28  rtti CTCVillageMember off 0  hdr CTCVillageMember.h
+    other tables in the object: ?$CIntelligentPointer@VCThing@@@@6B@:1
+004de742 CTCCreatureItemLevitationHero_CTCCreatureItemLevitationHero_004de742
+    0124167c short          ??_7CTCCreatureItemLevitationHero@@6B@                       obj [1] exe 32  rtti CTCCreatureItemLevitationHero off 0  hdr -- CTCCreatureItemLevitationHero.h
+004de8c2 CBossDef_CBossDef_004de8c2
+    0124185c short          ??_7CBossDef@@6B@                                            obj [1] exe 25  rtti CBossDef off 0  hdr CBossDef.h
+004e0350 CTCSingleUserActionPoints_CTCSingleUserActionPoints_004e0350
+    01241eac short          ??_7CTCSingleUserActionPoints@@6B@                           obj [1] exe 29  rtti CTCSingleUserActionPoints off 0  hdr -- CTCSingleUserActionPoints.h
+004e0398 CTCNamedUserActionPoints_CTCNamedUserActionPoints_004e0398
+    01241f24 short          ??_7CTCNamedUserActionPoints@@6B@                            obj [1] exe 29  rtti CTCNamedUserActionPoints off 0  hdr CTCNamedUserActionPoints.h
+004e06c3 CShopDef_CShopDef_004e06c3
+    01241f9c short          ??_7CShopDef@@6B@                                            obj [1] exe 25  rtti CShopDef off 0  hdr CShopDef.h
+004e0afb CTCGatherPointBuilding_CTCGatherPointBuilding_004e0afb
+    01242264 short          ??_7CTCGatherPointBuilding@@6B@                              obj [1] exe 31  rtti CTCGatherPointBuilding off 0  hdr -- CTCGatherPointBuilding.h
+004e0b23 CTCGatherPointRadialArea_CTCGatherPointRadialArea_004e0b23
+    012422e4 short          ??_7CTCGatherPointRadialArea@@6B@                            obj [1] exe 31  rtti CTCGatherPointRadialArea off 0  hdr -- CTCGatherPointRadialArea.h
+004e0bf6 CTCParticleAttacher_CTCParticleAttacher_004e0bf6
+    0124176c short          ??_7CTCParticleAttacher@@6B@                                 obj [1] exe 28  rtti CTCParticleAttacher off 0  hdr CTCParticleAttacher.h
+004e0d7e CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004e0d7e
+    01230ba0 slots+length   ??_7CDefPointeeBase@@6B@                                     obj [2] exe 10  rtti CDefPointeeBase off 0  hdr CDefPointeeBase.h
+004e1516 CMultiStaticMeshDef_CMultiStaticMeshDef_004e1516
+    0124265c short          ??_7CMultiStaticMeshDef@@6B@                                 obj [1] exe 25  rtti CMultiStaticMeshDef off 0  hdr -- CMultiStaticMeshDef.h
+004e1748 CSoundAtmospheresDef_CSoundAtmospheresDef_004e1748
+    012427a4 short          ??_7CSoundAtmospheresDef@@6B@                                obj [1] exe 25  rtti CSoundAtmospheresDef off 0  hdr -- CSoundAtmospheresDef.h
+004e2170 CVillageDef_CVillageDef_004e2170
+    01230ba0 slots+length   ??_7CDefPointeeBase@@6B@                                     obj [2] exe 10  rtti CDefPointeeBase off 0  hdr CDefPointeeBase.h
+004e26f1 CDefPointeeBaseDerived004e26f1_CDefPointeeBaseDerived004e26f1_004e26f1
+    01230ba0 slots+length   ??_7CDefPointeeBase@@6B@                                     obj [2] exe 10  rtti CDefPointeeBase off 0  hdr CDefPointeeBase.h
+004e33bb CTCNymph_CTCNymph_004e33bb
+    01242ad4 short          ??_7CTCNymph@@6B@                                            obj [2] exe 28  rtti CTCNymph off 0  hdr CTCNymph.h
+    other tables in the object: ?$CIntelligentPointer@VCThing@@@@6B@:1 ?$CIntelligentPointer@VCThingCreatureBase@@@@6B@:1
+004e373b CHeroMorphDef_CHeroMorphDef_004e373b
+    01242bcc short          ??_7CHeroMorphDef@@6B@                                       obj [1] exe 25  rtti CHeroMorphDef off 0  hdr -- CHeroMorphDef.h
+004e424b CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004e424b
+    01230ba0 slots+length   ??_7CDefPointeeBase@@6B@                                     obj [2] exe 10  rtti CDefPointeeBase off 0  hdr CDefPointeeBase.h
+004e48a7 CTCSearchableContainer_CTCSearchableContainer_004e48a7
+    012431f4 short          ??_7CTCSearchableContainer@@6B@                              obj [1] exe 28  rtti CTCSearchableContainer off 0  hdr -- CTCSearchableContainer.h
+004ebba3 CObjectAugmentationsDef_CObjectAugmentationsDef_004ebba3
+    01243974 short          ??_7CObjectAugmentationsDef@@6B@                             obj [1] exe 25  rtti CObjectAugmentationsDef off 0  hdr CObjectAugmentationsDef.h
+004ebdf1 std_Construct_004ebdf1
+    012439dc short          ??_7CCardPositionsDef@N004ebdf1@@6B@                         obj [1] exe 25  rtti CCardPositionsDef off 0  hdr CCardPositionsDef.h
+004ecafd CObjectAugmentationsDef_CObjectAugmentationsDef_004ecafd
+    01230ba0 slots+length   ??_7CDefPointeeBase@@6B@                                     obj [2] exe 10  rtti CDefPointeeBase off 0  hdr CDefPointeeBase.h
+004edfdc stdvectorCMultiStaticMeshEntryDef_Mfillinsert_004edfdc
+    01230ba0 slots+length   ??_7CDefPointeeBase@@6B@                                     obj [2] exe 10  rtti CDefPointeeBase off 0  hdr CDefPointeeBase.h
+004f9df8 stdvectorCCardPositionsDef_Mfillinsert_004f9df8
+    01230ba0 slots+length   ??_7CDefPointeeBase@@6B@                                     obj [1] exe 10  rtti CDefPointeeBase off 0  hdr CDefPointeeBase.h
+    012439dc short          ??_7CCardPositionsDef@@6B@                                   obj [2] exe 25  rtti CCardPositionsDef off 0  hdr CCardPositionsDef.h
+004fa550 CIDrawWorldMap_ScalarDeletingDestructor_004fa550
+    01244284 slots+length   ??_7CIDrawWorldMap@@6B@                                      obj [1] exe 12  rtti CIDrawWorldMap off 0  hdr CIDrawWorldMap.h
+005177e0 CMemoryFile_CMemoryFile_005177e0
+    0122e0fc slots+length   ??_7CMemoryFile@@6B@                                         obj [1] exe 16  rtti CMemoryFile off 0  hdr CMemoryFile.h
+00523440 CThingManager_CThingManager_00523440
+    01245c44 short          ??_7CThingManager@@6B@                                       obj [1] exe 4  rtti CThingManager off 0  hdr CThingManager.h
+0052e360 CUIInterface_ScalarDeletingDestructor_0052e360
+    01246044 short          ??_7CUIInterface@@6B@                                        obj [1] exe 3  rtti CUIInterface@NUISystem off 0  hdr -- NUISystem_CUIInterface.h
+0055d520 CTCPhotojournalCapture_CTCPhotojournalCapture_0055d520
+    0124c4b4 short          ??_7CTCPhotojournalCapture@@6B@                              obj [1] exe 29  rtti CTCPhotojournalCapture off 0  hdr CTCPhotojournalCapture.h
+0055de40 CTCPhotojournalCapture_scalardeletingdestructor_0055de40
+    0124c4b4 short          ??_7CTCPhotojournalCapture@@6B@                              obj [1] exe 29  rtti CTCPhotojournalCapture off 0  hdr CTCPhotojournalCapture.h
+005da6a0 CTCWeapon_CTCWeapon_005da6a0
+    012554fc short          ??_7CTCWeapon@@6B@                                           obj [1] exe 28  rtti CTCWeapon off 0  hdr CTCWeapon.h
+005e4030 CTCQuestCompletionUI_CTCQuestCompletionUI_005e4030
+    0125589c short          ??_7CTCQuestCompletionUI@@6B@                                obj [1] exe 28  rtti CTCQuestCompletionUI off 0  hdr CTCQuestCompletionUI.h
+005e41e0 CTCQuestCompletionUI_CTCQuestCompletionUI_005e41e0
+    0125589c short          ??_7CTCQuestCompletionUI@@6B@                                obj [1] exe 28  rtti CTCQuestCompletionUI off 0  hdr CTCQuestCompletionUI.h
+00632ff0 stdvector_Mfillinsert_00632ff0
+    01230ba0 slots+length   ??_7CDefPointeeBase@@6B@                                     obj [1] exe 10  rtti CDefPointeeBase off 0  hdr CDefPointeeBase.h
+006398b0 CTCRegionDisplay_CTCRegionDisplay_006398b0
+    0125a0ec short          ??_7CTCRegionDisplay@@6B@                                    obj [1] exe 28  rtti CTCRegionDisplay off 0  hdr CTCRegionDisplay.h
+0063a230 CTCRegionDisplay_scalardeletingdestructor_0063a230
+    0125a0ec short          ??_7CTCRegionDisplay@@6B@                                    obj [1] exe 28  rtti CTCRegionDisplay off 0  hdr CTCRegionDisplay.h
+0066a560 CCombatActionGenericResponseToDecapitation_CCombatActionGenericResponseToDecapitation_0066a560
+    0125ad94 short          ??_7CCombatAction_GenericResponseToDecapitation@@6B@         obj [1] exe 81  rtti CCombatAction_GenericResponseToDecapitation off 0  hdr CCombatAction_GenericResponseToDecapitation.h
+00677520 CReactionMatch_ScalarDeletingDestructor_00677520
+    0125b6d0 short          ??_7CReactionMatch@@6B@                                      obj [1] exe 5  rtti CReactionMatch off 0  hdr CReactionMatch.h
+00677540 CReactionMatchSecondaryAxisMRShifted_CReactionMatchSecondaryAxisMRShifted_00677540
+    0125b6d0 short          ??_7CReactionMatch@@6B@                                      obj [1] exe 5  rtti CReactionMatch off 0  hdr CReactionMatch.h
+    0125b6e8 short          ??_7CReactionMatch_SecondaryAxisMRShifted@@6B@               obj [1] exe 5  rtti CReactionMatch_SecondaryAxisMRShifted off 0  hdr CReactionMatch_SecondaryAxisMRShifted.h
+006775b0 CReactionMatchSecondaryAxisCentredMRShifted_CReactionMatchSecondaryAxisCentredMRShifted_006775b0
+    0125b6d0 short          ??_7CReactionMatch@@6B@                                      obj [1] exe 5  rtti CReactionMatch off 0  hdr CReactionMatch.h
+    0125b700 short          ??_7CReactionMatch_SecondaryAxisCentredMRShifted@@6B@        obj [1] exe 5  rtti CReactionMatch_SecondaryAxisCentredMRShifted off 0  hdr CReactionMatch_SecondaryAxisCentredMRShifted.h
+0067cc50 CBlurredAttitudesDefVector_Mfillinsert_0067cc50
+    01230ba0 slots+length   ??_7CDefPointeeBase@@6B@                                     obj [2] exe 10  rtti CDefPointeeBase off 0  hdr CDefPointeeBase.h
+00687730 CMessageEventManager_AddMessage_00687730
+    0125be8c short          ??_7CMessageEvent@@6B@                                       obj [1] exe 2  rtti CMessageEvent off 0  hdr CMessageEvent.h
+    other tables in the object: ?$CIntelligentPointer@VCThing@@@@6B@:1
+00687a30 CInputProcessGameBase_CInputProcessGameBase_00687a30
+    0125be98 short          ??_7CInputProcessGameBase@@6B@                               obj [1] exe 9  rtti CInputProcessGameBase off 0  hdr CInputProcessGameBase.h
+00690db0 CCombatActionGenericBreakOffDrain_CCombatActionGenericBreakOffDrain_00690db0
+    0125bf6c short          ??_7CCombatAction_GenericBreakOffDrain@@6B@                  obj [1] exe 81  rtti CCombatAction_GenericBreakOffDrain off 0  hdr -- CCombatAction_GenericBreakOffDrain.h
+00693c70 CCreatureActionBase_CCreatureActionBase_00693c70
+    01238c6c long           ??_7CThingPointer@@6B@                                       obj [2] exe 1  rtti ?$CIntelligentPointer@VCThing@@ off 0  hdr -- VCThing_?$CIntelligentPointer.h
+    other tables in the object: CCreaturePointer@@6B@:2 CCreatureActionBase@@6B@:70
+006971a0 CAIGameCameraBase_ScalarDeletingDestructor_006971a0
+    0125c1f4 slots+length   ??_7CAIGameCameraBase@@6B@                                   obj [1] exe 25  rtti CAIGameCameraBase off 0  hdr CAIGameCameraBase.h
+0069e940 NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940
+    0125c7e0 short          ??_7CView3DBase@NDisplayView@@6B@                            obj [1] exe 5  rtti CView3DBase@NDisplayView off 0  hdr -- NDisplayView_CView3DBase.h
+    0125c7f8 short          ??_7CView3DThirdPerson@NDisplayView@@6B@                     obj [1] exe 5  rtti CView3DThirdPerson@NDisplayView off 0  hdr -- NDisplayView_CView3DThirdPerson.h
+006a9140 CInputProcessControlSpirit_CInputProcessControlSpirit_006a9140
+    0125d110 short          ??_7CInputProcessControlSpirit@@6B@                          obj [1] exe 9  rtti CInputProcessControlSpirit off 0  hdr CInputProcessControlSpirit.h
+    other tables in the object: ?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@6B@:1
+006b2a70 CIDrawEnvironment_CIDrawEnvironment_006b2a70
+    0125d4e4 short          ??_7CIDrawEnvironment@@6B@                                   obj [1] exe 2  rtti CIDrawEnvironment off 0  hdr CIDrawEnvironment.h
+006b4900 CEnvironment_CEnvironment_006b4900
+    0125d53c short          ??_7CEnvironment@@6B@                                        obj [2] exe 6  rtti CEnvironment off 0  hdr CEnvironment.h
+    other tables in the object: ?$CIntelligentPointer@VCThing@@@@6B@:1
+006ddae0 CTCTrophy_CTCTrophy_006ddae0
+    0125fc54 short          ??_7CTCTrophy@@6B@                                           obj [1] exe 28  rtti CTCTrophy off 0  hdr CTCTrophy.h
+006dfb40 CTCTrophy_scalardeletingdestructor_006dfb40
+    0125fc54 short          ??_7CTCTrophy@@6B@                                           obj [1] exe 28  rtti CTCTrophy off 0  hdr CTCTrophy.h
+006e0500 CTCDParticleEmitter_SetEmitterPosition_006e0500
+    0123981c long           ??_7C3DPositionInterpolator@@6B@                             obj [2] exe 1  rtti C3DPositionInterpolator off 0  hdr C3DPositionInterpolator.h
+006e7150 CGameScriptInterfaceBase_CGameScriptInterfaceBase_006e7150
+    0126009c short          ??_7CGameScriptInterfaceBase@@6B@                            obj [1] exe 917  rtti CGameScriptInterfaceBase off 0  hdr CGameScriptInterfaceBase.h
+006e7740 CGameScriptInterface_CGameScriptInterface_006e7740
+    01260f0c short          ??_7CGameScriptInterface@@6B@                                obj [1] exe 918  rtti CGameScriptInterface off 0  hdr CGameScriptInterface.h
+    other tables in the object: CScriptThing@@6B@:79
+006e7c90 CScriptGameResourceObjectMovie_scalardeletingdestructor_006e7c90
+    01260f00 short          ??_7CScriptGameResourceObjectMovie@@6B@                      obj [1] exe 2  rtti CScriptGameResourceObjectMovie off 0  hdr -- CScriptGameResourceObjectMovie.h
+006e7d50 CGameScriptInterface_scalardeletingdestructor_006e7d50
+    0126009c short          ??_7CGameScriptInterfaceBase@@6B@                            obj [1] exe 917  rtti CGameScriptInterfaceBase off 0  hdr CGameScriptInterfaceBase.h
+    01260f0c short          ??_7CGameScriptInterface@@6B@                                obj [1] exe 918  rtti CGameScriptInterface off 0  hdr CGameScriptInterface.h
+006f1770 CCombatSequenceGeneric_CCombatSequenceGeneric_006f1770
+    01261d74 short          ??_7CCombatSequenceGeneric@@6B@                              obj [1] exe 20  rtti CCombatSequenceGeneric off 0  hdr CCombatSequenceGeneric.h
+006fd8c0 CGameCameraBase_CGameCameraBase_006fd8c0
+    01264a8c slots+length   ??_7CGameCameraBase@@6B@                                     obj [1] exe 25  rtti CGameCameraBase off 0  hdr CGameCameraBase.h
+    0125c1f4 slots+length   ??_7CAIGameCameraBase@@6B@                                   obj [1] exe 25  rtti CAIGameCameraBase off 0  hdr CAIGameCameraBase.h
+006fd9f0 CGameCameraBase_CGameCameraBase_006fd9f0
+    01264a8c slots+length   ??_7CGameCameraBase@@6B@                                     obj [1] exe 25  rtti CGameCameraBase off 0  hdr CGameCameraBase.h
+    0125c1f4 slots+length   ??_7CAIGameCameraBase@@6B@                                   obj [1] exe 25  rtti CAIGameCameraBase off 0  hdr CAIGameCameraBase.h
+006fe780 CGameCameraBase_scalardeletingdestructor_006fe780
+    01264a8c slots+length   ??_7CGameCameraBase@@6B@                                     obj [2] exe 25  rtti CGameCameraBase off 0  hdr CGameCameraBase.h
+    0125c1f4 slots+length   ??_7CAIGameCameraBase@@6B@                                   obj [1] exe 25  rtti CAIGameCameraBase off 0  hdr CAIGameCameraBase.h
+006fed30 CReactionFrequencyTraitsPeriodicFrequency_CReactionFrequencyTraitsPeriodicFrequency_006fed30
+    01264b7c slots          ??_7CReactionFrequencyTraits_PeriodicFrequency@@6B@          obj [5] exe 5  rtti CReactionFrequencyTraits_PeriodicFrequency off 0  hdr CReactionFrequencyTraits_PeriodicFrequency.h
+    other tables in the object: CReactionFrequencyTraits@@6B@:5
+006ff930 CReactionFrequencyTraits_CreateFromType_006ff930
+    01264b7c slots          ??_7CReactionFrequencyTraits_PeriodicFrequency@@6B@          obj [5] exe 5  rtti CReactionFrequencyTraits_PeriodicFrequency off 0  hdr CReactionFrequencyTraits_PeriodicFrequency.h
+    01264b64 slots          ??_7CReactionFrequencyTraits_LinearTime@@6B@                 obj [5] exe 5  rtti CReactionFrequencyTraits_LinearTime off 0  hdr CReactionFrequencyTraits_LinearTime.h
+    01264b94 slots          ??_7CReactionFrequencyTraits_ControlledCount@@6B@            obj [5] exe 5  rtti CReactionFrequencyTraits_ControlledCount off 0  hdr CReactionFrequencyTraits_ControlledCount.h
+    other tables in the object: CReactionFrequencyTraits@@6B@:5
+00702aa0 CTCDayOrNightOnlySupport_CTCDayOrNightOnlySupport_00702aa0
+    01264d3c short          ??_7CTCDayOrNightOnlySupport@@6B@                            obj [1] exe 28  rtti CTCDayOrNightOnlySupport off 0  hdr CTCDayOrNightOnlySupport.h
+00712df0 CActionTalkedTo_CActionTalkedTo_00712df0
+    0126580c short          ??_7CActionTalkedTo@@6B@                                     obj [1] exe 6  rtti CActionTalkedTo@NTCScriptedControl off 0  hdr -- NTCScriptedControl_CActionTalkedTo.h
+    other tables in the object: ?$CIntelligentPointer@VCScriptConversation@NTCScriptedCo:1
+00714d30 NTCScriptedControlCActionTalkBase_OnAdd_00714d30
+    01265520 short          ??_7CScriptConversation@NTCScriptedControl@@6B@              obj [1] exe 2  rtti CScriptConversation@NTCScriptedControl off 0  hdr NTCScriptedControl_CScriptConversation.h
+00715710 NTCScriptedControlCActionFollowCreature_OnActivate_00715710
+    0125c818 long           ??_7CPhysicsSnapshot@@6B@                                    obj [2] exe 1  rtti CTCParamsPhysicsBase off 0  hdr CTCParamsPhysicsBase.h
+007158f0 NTCScriptedControlCActionFollowCreature_OnCleanup_007158f0
+    0125c818 long           ??_7CTCParamsPhysicsBase@@6B@                                obj [2] exe 1  rtti CTCParamsPhysicsBase off 0  hdr CTCParamsPhysicsBase.h
+    other tables in the object: CTCParamsBase@@6B@:1
+00717950 NTCScriptedControlCActionTalkBase_CActionTalkBase_00717950
+    012659a8 short          ??_7CActionTalkBase@NTCScriptedControl@@6B@                  obj [1] exe 7  rtti CActionTalkBase@NTCScriptedControl off 0  hdr NTCScriptedControl_CActionTalkBase.h
+00717bc0 NTCScriptedControlCActionOverheadTalkToThing_CActionOverheadTalkToThing_00717bc0
+    012659fc short          ??_7CActionOverheadTalkToThing@NTCScriptedControl@@6B@       obj [1] exe 7  rtti CActionOverheadTalkToThing@NTCScriptedControl off 0  hdr -- NTCScriptedControl_CActionOverheadTalkToThing.h
+00717e60 CScriptConversation_CScriptConversation_00717e60
+    01265520 long           ??_7CScriptConversation@@6B@                                 obj [3] exe 2  rtti CScriptConversation@NTCScriptedControl off 0  hdr NTCScriptedControl_CScriptConversation.h
+0071afe0 CTCEmoteIcon_CTCEmoteIcon_0071afe0
+    01265abc short          ??_7CTCEmoteIcon@@6B@                                        obj [1] exe 28  rtti CTCEmoteIcon off 0  hdr CTCEmoteIcon.h
+    other tables in the object: CEnginePrimitiveHandle@@6B@:1

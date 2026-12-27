@@ -6,4 +6,3 @@ symbol	row	use	verdict
 ??0CParticleEmitter@NParticleEngine@@QAE@XZ	00af12a0	references	ORPHAN
 ??1CPSCRenderMesh@NParticleEngine@@UAE@XZ	00b012e0	references	ORPHAN
 ??1CPSCRenderSprite@NParticleEngine@@UAE@XZ	00afb7c0	references	ORPHAN
-?GetEmitterTemplate@CParticleEmitterInfo@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@_N@Z	00ae89e0	references	ORPHAN
