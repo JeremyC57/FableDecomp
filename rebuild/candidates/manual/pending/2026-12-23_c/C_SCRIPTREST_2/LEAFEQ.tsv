@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+00e0f4e0	?Main@CFleeingWoman@CQ_WaspBossScript@NScript@@EAEXXZ	?Main@CFleeingWoman@CQ_WaspBossScript@NScript@@EAEXXZ	?g_ZeroVector@@3VC3DVector@@A	?NullCoord@CScriptThing@@1VC3DVector@@A
+00e386e0	?Main@CChestHidingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ	?Main@CChestHidingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ
+00efeb60	?Main@CBalvMarker@CBenTestScriptsScript@NScript@@EAEXXZ	?Main@CBalvMarker@CBenTestScriptsScript@NScript@@EAEXXZ	??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ
+00efeb60	?Main@CBalvMarker@CBenTestScriptsScript@NScript@@EAEXXZ	?Main@CBalvMarker@CBenTestScriptsScript@NScript@@EAEXXZ	??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@
+00efeb60	?Main@CBalvMarker@CBenTestScriptsScript@NScript@@EAEXXZ	?Main@CBalvMarker@CBenTestScriptsScript@NScript@@EAEXXZ	??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@
+00efeb60	?Main@CBalvMarker@CBenTestScriptsScript@NScript@@EAEXXZ	?Main@CBalvMarker@CBenTestScriptsScript@NScript@@EAEXXZ	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
