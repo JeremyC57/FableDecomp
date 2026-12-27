@@ -1,0 +1,16 @@
+address	leaf
+00d1e3e0	?Main@CGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@EAEXXZ
+00d68810	?Main@CWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@EAEXXZ
+00da9c70	?Main@CMinionWarningGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+00dc7100	?Main@CStartGravekeeperCutsceneMarker@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+00dc72a0	?Main@CUndeadSpawnCutscene@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+00df4610	?Main@CKrakenMinion@CQ_TentacleKrakenBossFightScript@NScript@@EAEXXZ
+00dfb320	?Main@CTC_BanditGuard@CQ_TraderConflictGoodScript@NScript@@EAEXXZ
+00e0cff0	?Main@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ
+00e16a80	?Main@CWB_ScaredVillager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ
+00e16c40	?Main@CWB_Villager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ
+00e86e60	?FisticuffsChallenge@CV_FisticuffsClubScript@NScript@@QAEXXZ
+00ef5b80	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z
+00ef5c00	??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABV01@@Z
+00ef5cb0	?Main@CLookAtMe1@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+00ef6ec0	??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z
