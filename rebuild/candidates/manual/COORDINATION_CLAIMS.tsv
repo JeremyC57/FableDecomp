@@ -6088,3 +6088,4 @@ date	account	item	kind	status	note
 2026-12-27	C	rebuild/include/engine/CTCTavernGameMaster.h	naming	claimed	C_ACTPTR_3 (second machine, D2): one opt-in body, off by default
 2026-12-27	C	007e3930	naming	claimed	C_SUBCOMP_1 (CB2): CPersistTraits<CDefString>::TransferOut on the shared headers, in the form of 0x007E3820
 2026-12-27	C	rebuild/include/engine/NScript_CQ_WaspBossScript.h	naming	claimed	C_SCRIPTREST_1 (second machine, D1): one nested class declared behind a switch, off by default
+2026-12-27	C	006dfe70,006e13e0	naming	claimed	C_SHAPES_1 (CB2): 0x01380104 gets its real name DEFAULT_RHSET (file static, PDBs) in all three rows that use it
