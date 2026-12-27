@@ -503,3 +503,4 @@ C_PSCTAB_1: main claimed 28 rows + 5 headers; do NOT edit engine/CBankFile.h. 00
 07:00 OPINIONVEC sha 75d8b90a0d to main (PRE6 STOP 6b, 13 copies); _5 waits for 3 size_stretch lines 008fe880 008ffcf0 00901750; PSCTAB needs row 00af7b60
 07:05 PSCTAB: 00af7b60 drafted, tables+tests OK (29/29), waits for claim; size_stretch check YES x3 sent
 07:04 order: pause after OPINIONVEC gate, no new build or gate; handover. OPINIONVEC gate started
+07:07 OPINIONVEC gate PASSED eca025de13 (75d8b90a0d); PAUSE by the owner's order; HANDOVER_SUMMARY.md new, old text in HANDOVER_OLD.md; q.sh stopped; next: _2, _5 (size_stretch lines are in, b3cb9f3238), PSCTAB, only when main says go
