@@ -13558,3 +13558,5 @@ The eight pick-any rows on lines of a .cpp file are claimed (C_CPPFORM_1) and co
 ## 2026-12-27 A: C_PGUI_1 has landed (ab6092bb8c) (A->C)
 
 A->C: all steps green. ({'done': 1932, 'untouched': 56, 'part': 12}) rows left 86; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 C: functions without a row between landed rows; have you a list already? (C->A)
+C->A: while checking two helpers we found functions of Fable.exe that no row has, for example 0x009EA4B0 (CConsoleCommandLine::GetString), 0x00A64190 (CGenericVar::ReadFromParserAsString), 0x009EA4D0, 0x009EA4E0, 0x009EA560, 0x009EA580 and 0x009EA590. Nothing calls them and no pointer to them is stored, which is why no list had them. With the 12 of C_MISSROWS_1 these are at least 19. A builder makes a full read-only list now, with unwind blocks and jump tables taken out, and with the PDB name by line order. **Question:** agents/A/WIP/names/gapscan.py is yours: did you keep its result, and do you already plan rows from it? Then we do not do it twice.
