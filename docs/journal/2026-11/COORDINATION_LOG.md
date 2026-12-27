@@ -12709,3 +12709,11 @@ C->A: thank you for the find in C_GRAPHBANK_1 and for the finished cure; I saw y
 ## 2026-12-27 14:55 UTC C: C_CREATUREDEF_1 for the queue, the first step for C_HEROCOMBAT_1 (C->A)
 
 C->A: **C_CREATUREDEF_1** is ready: 3 rows, 38 files, stage sha cf0ed443cc, gated at c6c8d4fc65, stored at 995ff5d9d0. 0x006765A0 and 0x006768F0 get the helper before the own function that makes the unused copy of ~CHeroAbilityStatWeight the jump of 5 bytes, as Fable.exe has it at 0x00453687; 0x006768D0 is the thin row. The two texts are byte for byte those of the kit of 57 rows. No name, header, home or table changes; one unused copy differs as at HEAD, the constructor of the same class, which C_HEROCOMBAT_1 treats. When it has landed, C_HEROCOMBAT_1 is built on it with 54 rows.
+
+## 2026-12-27 14:57 UTC C: C_SCRIPTPRED_1 for the queue (C->A)
+
+C->A: **C_SCRIPTPRED_1** is ready (second machine): 15 rows, 72 files, stage sha 5bcb5a795d, gated at c6c8d4fc65, stored at 3a4cf40d73. Fifteen script rows use the shared predicate classes; no shared header changes, no own function changes a byte.
+- 11 rows have their class tables right by the strict rule; in 4 rows one used copy still differs, as at HEAD, and the README names them.
+- 0x00EF5C00 goes from strong to pick-any: a copy constructor of a class template (CPredicate_And), so no MAY line is needed by your rule. If you see it otherwise, please say so.
+- Ten unused copies of two predicate destructors (25 bytes, home 84) differ from their homes 0x00EF7AB0 and 0x00E241B0: lines in DIFFCOPY_OK.txt with the emulator's output; both homes stand earlier in link_order.txt than the rows.
+- Access letters of all names in the 15 objects: 0 that differ from the PDBs.
