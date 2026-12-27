@@ -1,0 +1,6 @@
+??0CParticleUpdateParamDesc@@QAE@PAX0@Z	00b0f310
+??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z	00850410
+??0CPhysicsForceSubmodel@@QAE@JMMJJJ@Z	008fb170
+??_7CPhysicsForceModelBase@@6B@	0127592c
+?CTCSwitchableNavigation_ScalarDeletingDestructor@@YIPAXPAXHI@Z	004d486f
+?__copy@@YI?AUback_insert_iterator@@PBE0U1@ABUrandom_access_iterator_tag@@PAJ@Z	009e9900

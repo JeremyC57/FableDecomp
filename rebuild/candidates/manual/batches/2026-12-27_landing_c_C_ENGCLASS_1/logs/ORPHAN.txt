@@ -1,0 +1,11 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13710 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 34261 landed candidate objects
+orphan check: preprocessor cache 36940 hits, 109 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34245 hits (2788 of them thin rows read from their unit), 16 compiled ($S/orphan_cache)
+  ??0CParticleUpdateParamDesc@@QAE@PAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CPhysicsForceSubmodel@@QAE@JMMJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CPhysicsForceModelBase@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CTCSwitchableNavigation_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy@@YI?AUback_insert_iterator@@PBE0U1@ABUrandom_access_iterator_tag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared

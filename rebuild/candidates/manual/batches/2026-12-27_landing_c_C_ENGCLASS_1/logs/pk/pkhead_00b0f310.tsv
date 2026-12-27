@@ -1,0 +1,4 @@
+# leaf ??0CParticleUpdateParamDesc@@QAE@PAX0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CParticleUpdateParamDescBase@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CParticleUpdateParamDescBase@@UAE@XZ
+EQ	EQ	006e1ad0	t	pickany	30	30	n	y	??_GCParticleUpdateParamDesc@@UAEPAXI@Z

@@ -1,5 +1,5 @@
 // CTCSwitchableNavigation::~CTCSwitchableNavigation() -- when its navigation map is active, un-blocks the parent thing's switchable nodes, then ~CTCBase (tail jump)
-// Leaf: ??1CTCSwitchableNavigation
+// Leaf: ??1CTCSwitchableNavigation@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007876D0, length 71 bytes. Vtable 0x0123C02C (CTCSwitchableNavigation).
 // Callees: CTCBase::GetWorld() @ 0x00686A70 (returns the global world's +0x24; manifest "CViewBase::GetDisplayEngine" is
 // propagated, as noted in the landed 0x008EC7E0), CNavigatorManager::IsNavigationMapActivated(long) @ 0x00A14EB0,
@@ -8,40 +8,30 @@
 // thing's 64-bit id is read from +0x18/+0x1c and masked to 40 bits (`and eax,0FFh` on the high dword).
 // Shape: a user destructor (it stores its own vtable first); the manager is a named local taken right after GetWorld
 // (kept in edi for both calls).
-class CWorld;
-
+// Model: engine/CTCSwitchableNavigation.h, FABLE_RETAIL_VT_CTCSWITCHABLENAVIGATION. VC7.1 gives the copy of the deleting destructor the mode of the first function of
+//   the file that uses the class table; its home 0x004D486F is compiled for size (28 bytes). Without the helper below the copy has 30.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_NAVIGATORMANAGER
+#define FABLE_RETAIL_CNAVIGATORMANAGER
+#define FABLE_RETAIL_CNAVIGATORMANAGER_SWITCHABLENODES
+#define FABLE_RETAIL_VT_CTCSWITCHABLENAVIGATION
+#include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
+#include "engine/CWorld.h"
+#include "engine/CNavigatorManager.h"
+#pragma optimize("s", on)
+#include "engine/CTCSwitchableNavigation.h"
 
-class CNavigatorManager { public:
-    void SetSwitchableNodesAsBlocked(long mapIndex, unsigned __int64 id, bool blocked);   // 0x00A15470
-public:
-    bool IsNavigationMapActivated(long) const;   // 0x00A14EB0
-};
-
-class CWorld { public:
-    unsigned char      _pad_0x00[0x48];
-    CNavigatorManager* PNavigatorManager;    // +0x48
-};
-
-class CTCBase { public:
-    virtual void v00();
-    CThing* ParentThing;                     // +0x04
-    bool    ToBeRemoved;                     // +0x08
-    bool    IsInGlobalUpdateTCs;             // +0x09
-    virtual ~CTCBase();                              // 0x00686830
-protected:
-    CWorld& GetWorld() const;   // 0x00686A70
-};
-
-class CTCSwitchableNavigation : public CTCBase { public:   // vtable 0x0123C02C
-    long MapIndex;                           // +0x0c
-    virtual void v00();
-    ~CTCSwitchableNavigation();
-};
-
+namespace {
+// Fidelity: scaffolding, not retail (never called): the first user of the class table, compiled for size, so that the copy of the deleting destructor equals its home.
+CTCSwitchableNavigation* MakeNavigation(CThing& thing) { return new CTCSwitchableNavigation(thing); }
+}
+#pragma optimize("", on)
 CTCSwitchableNavigation::~CTCSwitchableNavigation()
 {
-    CNavigatorManager* navigator = GetWorld().PNavigatorManager;
+    CNavigatorManager* navigator = &GetWorld().GetNavigatorManager();
     if (navigator->IsNavigationMapActivated(MapIndex))
         navigator->SetSwitchableNodesAsBlocked(MapIndex, ParentThing->GetUniqueID() & 0xFFFFFFFFFFui64, false);
 }

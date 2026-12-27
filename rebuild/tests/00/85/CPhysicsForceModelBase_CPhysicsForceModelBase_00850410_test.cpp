@@ -1,65 +1,46 @@
+// Behaviour test for 0x00850410 CPhysicsForceModelBase, the constructor: runs the row's own function from the row's object. Every field, the three collision point objects with their numbers and in their order, the class table with its two own functions and six pure ones.
 #include <cstdio>
-#ifndef _MSC_VER
-#define __cdecl
-#endif
-// CPhysicsForceModelBase::CPhysicsForceModelBase(CBase*, CGameCameraManager*, CPhysicsState*) -- initialize linked state and three 0x24-byte force submodels; retail @ 0x00850410, 199 bytes.
-// The landed GetVelocity model confirms the vptr +0 and LinkedState +4 base layout. Each submodel constructor call is the external helper at 0x008FB170, with six scalar parameters stored at subobject offsets +0xc..+0x20. The trailing state, float, flags, owner and camera-manager fields follow the retail stores at +0x74..+0xa8.
-struct CBase;
+#include <cstdlib>
+#include <cstring>
+#include <new>
 class CGameCameraManager;
-struct CPhysicsState;
-struct CPhysicsForceSubmodel {
-    unsigned char _storage[0x24];
-    CPhysicsForceSubmodel(long kind, float a, float b, long c, long d, long e); // 0x008FB170
-};
-struct CPhysicsForceModelBase {
-    virtual void Slot00();
-    CPhysicsState* LinkedState;
-    CPhysicsForceSubmodel first;
-    CPhysicsForceSubmodel second;
-    CPhysicsForceSubmodel third;
-    long value74, value78, value7c, value80, value84, value88, value8c, value90, value94;
-    float scale98;
-    unsigned long flags9c;
-    unsigned char enabledA0;
-    unsigned char padA1[3];
-    CBase* owner;
-    CGameCameraManager* cameraManager;
-    CPhysicsForceModelBase(CBase* owner, CGameCameraManager* camera, CPhysicsState* state);
-};
-CPhysicsForceModelBase::CPhysicsForceModelBase(CBase* owner, CGameCameraManager* camera, CPhysicsState* state)
-    : LinkedState(state),
-      first(10, 0.0f, 0.05f, 255, 0, 0),
-      second(20, 0.25f, 0.26f, 255, 180, 60),
-      third(10, 0.25f, 0.05f, 0, 0, 255),
-      value74(0), value78(0), value7c(0), value80(0), value84(0), value88(0), value8c(0), value90(0), value94(0),
-      scale98(1.0f), flags9c(0xffffffff), enabledA0(0), owner(owner), cameraManager(camera)
+// The classes as far as the names go; the row's object has the constructor and the class table
+namespace NCameraModes {
+class CBase; class CPhysicsState;
+class CPhysicsCollisionPointsObject { public: CPhysicsCollisionPointsObject(long scanDensity, float startTheta, float deltaTheta, long red, long green, long blue); };
+class CPhysicsForceModelBase { public: CPhysicsForceModelBase(CBase& owner, const CGameCameraManager& camera, CPhysicsState& state); virtual void FrameUpdate(); virtual void Reset(); };
+}
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+extern "C" void __cdecl Trap() { std::printf("unexpected call\n"); std::exit(1); }                       // every function of a class table that this test must not reach
+static int g_blocks;
+void* __cdecl operator new(unsigned int size) { ++g_blocks; return std::malloc(size); }
+void __cdecl operator delete(void* block) { if (block) { --g_blocks; std::free(block); } }
+typedef void* (__fastcall* TDelete)(void* self, int, unsigned int flags);                             // slot 0 of a class table
+static const void* g_at; static char g_log[80][100]; static int g_lines;
+static void Log(const char* what, long a = 0, long b = 0) { if (g_lines == 80) Trap(); _snprintf(g_log[g_lines++], 99, what, a, b); }
+static bool Logged(int at, const char* what) { return at < g_lines && !std::strcmp(g_log[at], what); }
+static float g_start[4], g_delta[4];
+NCameraModes::CPhysicsCollisionPointsObject::CPhysicsCollisionPointsObject(long scanDensity, float startTheta, float deltaTheta, long red, long green, long blue)
 {
+    if (g_lines > 6) Trap(); g_start[g_lines / 2] = startTheta; g_delta[g_lines / 2] = deltaTheta; Log("object at +%lx, density %ld", (long)((char*)this - (char*)g_at), scanDensity); Log("colour %06lx", red << 16 | green << 8 | blue);
 }
-
-void CPhysicsForceModelBase::Slot00() {}
-static int calls;
-static long kinds[3], cvals[3], dvals[3], evals[3];
-static CPhysicsForceSubmodel* receivers[3];
-static float avals[3], bvals[3];
-CPhysicsForceSubmodel::CPhysicsForceSubmodel(long k, float a, float b, long c, long d, long e) {
-    int i=calls++;
-    receivers[i]=this;
-    kinds[i]=k; avals[i]=a; bvals[i]=b; cvals[i]=c; dvals[i]=d; evals[i]=e;
-    unsigned int* words=(unsigned int*)_storage; words[3]=(unsigned int)k; words[4]=(unsigned int)c; words[5]=(unsigned int)d; words[6]=(unsigned int)e;
-}
-int main() {
-    CBase* owner=(CBase*)0x1010;
-    CGameCameraManager* camera=(CGameCameraManager*)0x2020;
-    CPhysicsState* state=(CPhysicsState*)0x3030;
-    CPhysicsForceModelBase model(owner,camera,state);
-    if (calls!=3 || receivers[0]!=&model.first || receivers[1]!=&model.second || receivers[2]!=&model.third || model.LinkedState!=state || model.owner!=owner || model.cameraManager!=camera ||
-        model.value74 || model.value78 || model.value7c || model.value80 || model.value84 ||
-        model.value88 || model.value8c || model.value90 || model.value94 || model.enabledA0 ||
-        model.scale98!=1.0f || model.flags9c!=0xffffffffUL ||
-        kinds[0]!=10 || avals[0]!=0.0f || bvals[0]!=0.05f || cvals[0]!=255 || dvals[0] || evals[0] ||
-        kinds[1]!=20 || avals[1]!=0.25f || bvals[1]!=0.26f || cvals[1]!=255 || dvals[1]!=180 || evals[1]!=60 ||
-        kinds[2]!=10 || avals[2]!=0.25f || bvals[2]!=0.05f || cvals[2] || dvals[2] || evals[2]!=255) {
-        std::printf("00850410_TEST FAIL\n"); return 1;
-    }
-    std::printf("00850410_TEST PASS\n"); return 0;
+void NCameraModes::CPhysicsForceModelBase::FrameUpdate() { CHECK((void*)this == g_at); Log("FrameUpdate"); }
+void NCameraModes::CPhysicsForceModelBase::Reset() { CHECK((void*)this == g_at); Log("Reset"); }
+extern "C" int __cdecl _purecall() { Trap(); return 0; }
+int main()
+{
+    unsigned long raw[0xb0 / 4]; std::memset(raw, 0xee, sizeof(raw)); g_at = raw; int owner, camera, state;
+    void* back = new ((void*)raw) NCameraModes::CPhysicsForceModelBase(*(NCameraModes::CBase*)&owner, *(const CGameCameraManager*)&camera, *(NCameraModes::CPhysicsState*)&state);
+    CHECK(back == raw && raw[1] == (unsigned long)&state && g_lines == 6);
+    CHECK(Logged(0, "object at +8, density 10") && Logged(1, "colour ff0000") && g_start[0] == 0.0f && g_delta[0] == 0.05f);
+    CHECK(Logged(2, "object at +2c, density 20") && Logged(3, "colour ffb43c") && g_start[1] == 0.25f && g_delta[1] == 0.26f);
+    CHECK(Logged(4, "object at +50, density 10") && Logged(5, "colour 0000ff") && g_start[2] == 0.25f && g_delta[2] == 0.05f);
+    for (int i = 0x08 / 4; i < 0x74 / 4; ++i) CHECK(raw[i] == 0xeeeeeeee);                               // the objects write themselves
+    for (int j = 0x74 / 4; j < 0x98 / 4; ++j) CHECK(raw[j] == 0);                                        // three vectors
+    CHECK(*(float*)&raw[0x98 / 4] == 1.0f && raw[0x9c / 4] == 0xffffffff && raw[0xa0 / 4] == 0xeeeeee00 && raw[0xa4 / 4] == (unsigned long)&owner && raw[0xa8 / 4] == (unsigned long)&camera && raw[0xac / 4] == 0xeeeeeeee);
+    typedef void (__fastcall* TCall)(void* self); void** table = (void**)raw[0]; g_lines = 0; ((TCall)table[0])(raw); ((TCall)table[1])(raw); CHECK(g_lines == 2 && Logged(0, "FrameUpdate") && Logged(1, "Reset"));
+    for (int k = 2; k < 8; ++k) CHECK(table[k] == (void*)_purecall);
+    std::printf(g_failed ? "00850410_TEST FAIL\n" : "00850410_TEST PASS\n");
+    return g_failed != 0;
 }
