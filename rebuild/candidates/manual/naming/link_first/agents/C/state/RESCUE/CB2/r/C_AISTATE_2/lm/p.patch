@@ -119,10 +119,10 @@ index 656b504..a86d283 100644
 +//   file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupEatAtTavern_Alloc_00902c83.cpp"
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupServeFood_CAIStateGroupServeFood_008fe616.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupServeFood_CAIStateGroupServeFood_008fe616.cpp
-index 17d3eb6..ccccf96 100644
+index 17d3eb6..18af5ab 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupServeFood_CAIStateGroupServeFood_008fe616.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupServeFood_CAIStateGroupServeFood_008fe616.cpp
-@@ -1,24 +1,19 @@
+@@ -1,24 +1,17 @@
 -// CAIStateGroup_ServeFood::CAIStateGroup_ServeFood() -- base CAIStateGroupBase() then this class's vtable
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FE616, oracle length 18 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -162,9 +162,7 @@ index 17d3eb6..ccccf96 100644
 +namespace {
 +// Fidelity: scaffolding, not retail; unused: a class over the abstract base, so that the compiler writes the constructor of the base out of line
 +class __declspec(novtable) CAIStateGroup_ServeFoodScaffold : public CAIStateGroup_ServeFood { public: CAIStateGroup_ServeFoodScaffold(); };
-+#pragma inline_depth(0)
 +CAIStateGroup_ServeFoodScaffold::CAIStateGroup_ServeFoodScaffold() { }
-+#pragma inline_depth()
 +}
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupServeFoodAtTavern_CAIStateGroupServeFoodAtTavern_008fe65c.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupServeFoodAtTavern_CAIStateGroupServeFoodAtTavern_008fe65c.cpp
 index d4b45ef..0a8b908 100644
@@ -199,10 +197,10 @@ index d4b45ef..0a8b908 100644
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupServeFoodAtTavern_Alloc_00901a49.cpp"
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_CAIStateGroupUsesSeat_008ff1f8.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_CAIStateGroupUsesSeat_008ff1f8.cpp
-index 298031d..2759ac6 100644
+index 298031d..9b40408 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_CAIStateGroupUsesSeat_008ff1f8.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_CAIStateGroupUsesSeat_008ff1f8.cpp
-@@ -1,48 +1,35 @@
+@@ -1,48 +1,33 @@
 -// CAIStateGroup_UsesSeat::CAIStateGroup_UsesSeat() -- base, own vtable, the seat pointer, no seat position yet.
 +// CAIStateGroup_UsesSeat::CAIStateGroup_UsesSeat() -- base, own class table, the seat pointer, no seat position yet.
  // Leaf: ??0CAIStateGroup_UsesSeat@@IAE@XZ
@@ -272,10 +270,8 @@ index 298031d..2759ac6 100644
 +}
 +
 +namespace {
-+#pragma inline_depth(0)
 +void DestroyOne(CAIStateGroup_UsesSeat* group)   // Fidelity: scaffolding, not retail; unused: a call of the destructor, so that the compiler writes it out of line
 +{ group->CAIStateGroup_UsesSeat::~CAIStateGroup_UsesSeat(); }
-+#pragma inline_depth()
 +}
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_scalardeletingdestructor_008ff22b.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupUsesSeat_scalardeletingdestructor_008ff22b.cpp
 index 0d9be01..14325f8 100644

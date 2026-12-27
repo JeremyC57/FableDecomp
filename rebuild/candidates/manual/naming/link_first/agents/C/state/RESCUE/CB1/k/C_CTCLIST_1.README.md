@@ -1,6 +1,6 @@
 # C_CTCLIST_1: components that own a list of things, with their class tables
 
-Account C link-first kit, @@NALL@@ rows: 34 edited, one new (0x004E1B46) and three that join without a change (0x004E141B, 0x004E183A and 0x004E4029 include the file of an edited constructor).
+Account C link-first kit, @@NALL@@ rows: 34 edited, one new (0x004E1B46) and three that join without a change (0x004E141B, 0x004E183A and 0x004E4029 include the file of an edited constructor). The build got these three on its --model list: their own text and names stay, but the classes behind them change, so each object is proved with its unchanged name (leafeq.py), not by a rename.
 
 ## What was wrong
 

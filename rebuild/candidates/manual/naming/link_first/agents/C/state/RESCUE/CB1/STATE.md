@@ -850,3 +850,11 @@ after pretrial: python3 t/vtgoneunw.py KIT write (VT_GONE lines of the unwind ro
 09:09 HEROEXP header comparison: changed 3 rows 353 outside 0; removed v12/kt/C_SHOTTAB_1 and pm/idx_tmp (disk 4.3 GB)
 09:12 HERO build STOPPED: 00458b81 (thin of 00458aa7) not in the kit's rows -> objeq_rename fails; fixing
 09:09 HERO build restarted with model.tsv (00458b81 keeps its name, leafeq PASS by hand); same file for CTCLIST: 004e141b 004e183a 004e4029 (thin rows on kit rows)
+09:13 HEROEXP README drafted; trial running; HERO build running; SHOTTAB gate in step 7d
+09:16 SHOTTAB GATES_PASS on df24c55c5f
+09:20 HEROEXP trial: gate-relevant clash 006d6590 v 006d6f60 cured (one unit, 006d6590 thin); rest is HEAD debt (7de0 in its 4 callers, 6520, 6850, 6660/66e0 in 83b0; README open work); patch new; second trial still to run; new tool t/defsym.py
+09:21 main: SHOTTAB stored on C 69b7b7f217, leave its stage until landed; HERO model row to be named with reason in README; CTC 38 rows ok, 3 thin rows claimed; run CB2's lanes/CB2/tools/calltgt.py on built objects of HERO, CTC, HEROEXP before each sha; one build of mine at a time
+09:21 t/calltgt.sh KIT made (wrapper of CB2 calltgt.py): SHOTTAB NEW 0; CTC trial objects NEW 0; HEROEXP NEW 1: 006d73d0 -> 006dabe0 __find_if
+09:22 calltgt: HEROEXP NEW 0 after the cut home name of 006dabe0 is completed (bytes equal); README HERO+CTC name the --model rows
+09:22 t/calltgt.sh now calls CB2's program unchanged
+09:24 main: calltgt name list = KITNAMES,selfnames.tsv,leafhomes.tsv (done in t/calltgt.sh); BYTES DIFFER cured before build; 'bytes equal' lines: compare references, name in README, send with sha; CTC again on built objects, 38 rows; HEROEXP unit agreed (6590 stays strong: README), HEAD copies ok if step 6b passes

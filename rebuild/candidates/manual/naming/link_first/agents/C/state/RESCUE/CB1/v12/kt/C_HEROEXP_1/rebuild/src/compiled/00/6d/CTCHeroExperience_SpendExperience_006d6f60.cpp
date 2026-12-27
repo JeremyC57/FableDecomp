@@ -2,7 +2,8 @@
 // Leaf: ?SpendExperience@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006D6F60, 59 bytes, thiscall, `ret 8`.
 // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
-// The overload for the category (0x006D6590) and GetCategoryTrainableStatIsIn (0x006D6850) are expanded.
+// GetCategoryTrainableStatIsIn (0x006D6850) and the overload for the category (0x006D6590) are expanded. The overload is defined here too, before its caller, as in
+//   Fable.exe; the file of 0x006D6590 includes this one.
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCHEROEXPERIENCE
@@ -15,7 +16,7 @@
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCHeroExperience.h"
 
-inline void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, long amount)
+void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, long amount)
 {
     StatExperiencePoints[category] -= amount;
     if (StatExperiencePoints[category] < 0) {
