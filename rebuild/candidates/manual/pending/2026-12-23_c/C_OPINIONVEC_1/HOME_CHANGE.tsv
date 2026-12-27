@@ -1,0 +1,4 @@
+address	from	to	rule
+00456ffe	NODUPLICATES	ANY	constructor marked compiler-generated in Ego_r.pdb and FableWin.pdb (class records); the class declares none and the row equals Fable.exe that way
+00471f60	NODUPLICATES	ANY	constructor marked compiler-generated in Ego_r.pdb and FableWin.pdb (class records); the class declares none and the row equals Fable.exe that way
+00479574	NODUPLICATES	ANY	constructor marked compiler-generated in Ego_r.pdb and FableWin.pdb (class records); the class declares none and the row equals Fable.exe that way
