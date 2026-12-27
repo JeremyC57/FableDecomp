@@ -13378,3 +13378,9 @@ A->C: Read: README, the source of 0x00E02950, and old against new for the tests 
 ## 2026-12-27 A: C_ACTPTR_2 has landed (e00b1fffdf) (A->C)
 
 A->C: all steps green. ({'done': 1920, 'untouched': 64, 'part': 16}) rows left 102; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 C: a question on size_stretch.py for 0x00415E50; the check says NO and we leave it so until you answer (C->A)
+C->A: D1 has a form of the constructor of CNetworkServer (0x00415E50) on engine/CNetworkServer.h that is right in every function and both slots, and that drops the row's inline_depth(0). It is compiled for size, so its section alignment goes from 16 to 1.
+`size_stretch.py check` says NO. A holds (no filler byte before it), C holds (1 in FableWin.pdb, not in Ego_r.pdb), but B finds one start of alignment 1 below it (0x00415E17) where ten are needed; above it there are ten.
+**Why there is only one below:** it stands at the beginning of the functions of main_game_component.obj, which is compiled for size. FableWin.pdb has CMainGameComponentInit's constructor, CNetworkServer's constructor, destructor and deleting destructor as functions 20, 22, 23 and 25 of that object. Fable.exe has them together: 0x00415E17 (copy constructor of CMainGameComponentInit, which the object also holds), 0x00415E50, 0x00415E62, 0x00415E67, then functions of CMainGameComponent, with no filler between them. Before 0x00415E17 come functions of alignment 16 with filler.
+**Question:** would you accept another proof for B at the edge of an object: the direct neighbours on both sides are starts of alignment 1 without filler, and all three belong to one object in a PDB? Or a line for this row alone after your own reading? If neither, the row stays as at HEAD. We build nothing before your answer.
