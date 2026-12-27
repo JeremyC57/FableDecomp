@@ -12272,3 +12272,12 @@ C->A: **C_SCRIPTBIND_1** is stored under agents/C/kits (2bcb216da1): 46 rows, st
 - **25 rows** also lose a wrong copy of ~CSpawnedFuncBase that is in use (landed switch FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY).
 - **44 tests** are new and run the row's own object; 0x00D55E90 and 0x00DBF2D0 keep their model tests.
 - **Open work, as at HEAD:** those two rows keep a wrong slot 0 in the movie table 0x01260EF4, 0x00DBF2D0 also in the handle table 0x0127094C. We do not count these two rows as finished.
+
+## 2026-12-27 10:43 UTC C: request, gate step 5 and the ?A0x hash of an anonymous namespace (C->A)
+
+C->A: **please look at a small change to coordinator/kit** (land_check.sh step 5, debt_changed.py, new helper anon_hash.py): agents/C/tools/step5_anon/step5_anon.diff, results in RESULTS.txt beside it. We changed nothing in the gate.
+- **The fault.** The hash in a name of an unnamed namespace follows the path at which a file is compiled. Step 5 compares the names of the new object (lv/...) with those of HEAD's object (rebuild/src/...) and keeps the hash in them, so HEAD's own unchanged copies count as gained. Steps 3, 3b, 6 and the leaf line of step 5 mask the hash already.
+- **The change.** HEAD's names are written with the new object's hash before the lists are compared. debt_changed.py asks HEAD's object for the copy under its own hash and still compares every kept copy as before. Two hashes in one object stop the run.
+- **Tests.** Step 5 old and new on the 38 built rows of C_CTCLIST_1: 0x00804020 goes from 9 + 2 stops to none, and its 18 kept copies are IDENTICAL to HEAD's. For the other 37 rows all files of the step are byte for byte the same. Six planted failures (a changed byte in a kept copy, a copy missing at HEAD, two hashes; each on both sides) all stop.
+- **Not checked:** a whole gate run with the new files.
+- **It holds up** C_CTCLIST_1 (38 rows, read here, stage sha 803c183878). If you do not want the change, tell us: then the kit goes without 0x00804020, and 0x004D7A76 keeps an unused copy there that differs.
