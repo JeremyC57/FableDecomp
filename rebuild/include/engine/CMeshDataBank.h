@@ -56,6 +56,9 @@ class CMeshDataBankEntry;
 #ifdef FABLE_RETAIL_CMESHDATABANK_PEEKSTATICANIMATED
 class C3DMeshInfo;
 #endif
+#ifdef FABLE_RETAIL_CMESHDATABANK_MEMBERS
+#include "engine/CMeshBankStateBlock.h"
+#endif
 class C3DAnimFileXLoader;
 class C3DAnimationManager;
 class C3DMeshFileXLoader;
@@ -250,6 +253,48 @@ public:
     // Row 0x00724630: Ego_r / FableWin ?PeekPhysicsMeshInfo@CMeshDataBank@@QBEPBVCPhysicsMeshInfo@@K@Z, out of line 0x00A24250.
     const class CPhysicsMeshInfo* PeekPhysicsMeshInfo(unsigned long index) const;   // 0x00A24250
 #endif
+#ifdef FABLE_RETAIL_CMESHDATABANK_MEMBERS
+    // Opt-in (row 0x00A27350, the destructor): every member with its type of Ego_r.pdb and FableWin.pdb, so that the compiler destroys them.
+    // Needs the switches of row 0x00A26D40 (FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY, .._INITIALISEENTRY_PASS27, FABLE_RETAIL_C3DANIMATIONINFO_BUILD).
+private:
+    friend class C3DAnimationInfo;
+    boost::scoped_ptr<C3DMeshFileXLoader>         MeshLoader;              // +0x164
+    boost::scoped_ptr<C3DAnimFileXLoader>         AnimLoader;              // +0x168
+    CCharString                                   Filename;                // +0x16c
+    CResourceBank                                 MeshResourceBank;        // +0x170
+    CResourceBank                                 MeshStatsResourceBank;   // +0x1ec
+    CResourceBank                                 AnimationResourceBank;   // +0x268
+    CResourceBank                                 PhysicsMeshResourceBank; // +0x2e4
+    CCountedPointer<CMovableResourceMemoryPool>   AnimationMemoryPool;     // +0x360
+    CCountedPointer<CMovableResourceMemoryPool>   ClothMemoryPool;         // +0x368
+    CCountedPointer<CMovableResourceMemoryPool>   MeshDataMemoryPool;      // +0x370
+    CCountedPointer<CXboxBufferMemoryPool>        XboxMemoryPool;          // +0x378
+    CArray<CMeshDataBankEntry*>                   MeshesAndAnimations;     // +0x380
+    CArray<C3DMeshInfo>                           MeshInfoBuffer;          // +0x38c
+    CArray<class CPhysicsMeshInfo>                PhysicsMeshInfoBuffer;   // +0x398
+    CArray<class C3DAnimationInfo>                AnimationInfoBuffer;     // +0x3a4
+    CArray<CCountedPointer<CMeshDataBankEntry> >  DynamicInfoBuffer;       // +0x3b0
+    CCharString                                   AnimationEnumType;       // +0x3bc
+    CCountedPointer<C3DAnimationManager>          AnimationManager;        // +0x3c0
+    std::map<CCharString, CArray<CLipSyncEntry> > LipSyncAnimations;       // +0x3c8
+    CGraphicDataBank*                             TextureBank;             // +0x3d4
+    bool                                          DP3BumpEnable;           // +0x3d8
+    unsigned char                                 _pad_0x3d9[0x3];         // +0x3d9
+    CArray<unsigned long>                         GroupBlockSizes;         // +0x3dc
+    unsigned long                                 MaxBonesPerVertex;       // +0x3e8
+    unsigned long                                 MaxParticleMeshFacesToRepeat; // +0x3ec
+    CCountedPointer<C3DQuadricBasedMeshOptimiser> MeshOptimiser;           // +0x3f0
+    CCountedPointer<C3DMeshStripifier>            MeshStripifier;          // +0x3f8
+    float                                         MaximumLODErrors[4];     // +0x400
+    float                                         MiminumLODReductionPercent; // +0x410
+    unsigned long                                 MiminumLODReductionFaces; // +0x414
+    float                                         MinimumAnimationMatch;   // +0x418
+    CCountedPointer<CPushBufferBuildInfo>         PushBufferBuildInfo;     // +0x41c
+    long                                          UnloadableMeshMemory;    // +0x424
+    long                                          UnloadMeshFrameDelay;    // +0x428
+    CMeshBankStateBlock                           StateBlock;              // +0x42c
+public:
+#else
     C3DMeshFileXLoader*           MeshLoader_ptr;            // +0x164 scoped_ptr<C3DMeshFileXLoader>::ptr
 #ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD
 // Retail opt-in (Codex pass19): original Ego_r/FableWin types and donor calls; native animation rows 00a24d70/00a26ad0. See NAMING_EVIDENCE.md.
@@ -347,6 +392,7 @@ public:
     long                          UnloadableMeshMemory;      // +0x424
     long                          UnloadMeshFrameDelay;      // +0x428
     unsigned char                 StateBlock[0x34];          // +0x42c CMeshBankStateBlock
+#endif
 #ifdef FABLE_RETAIL_CMESHDATABANK_GETANIMATIONMANAGER
     // Retail opt-in (chunk Q21, row 0x00B39080): FableWin.pdb ?GetAnimationManager@CMeshDataBank@@QBEAAVC3DAnimationManager@@XZ
     // (0x01B38250; inline in retail: `mov esi,[esi+3C0h]`, the counted pointer's Data, 0x00B39117). No layout change.
@@ -409,6 +455,7 @@ public:
 #pragma pack(pop)
 
 FABLE_STATIC_ASSERT_AT(237, sizeof(CMeshDataBank) == 0x460);
+#ifndef FABLE_RETAIL_CMESHDATABANK_MEMBERS
 #ifndef FABLE_RETAIL_CMESHDATABANK_BASES
 FABLE_STATIC_ASSERT_AT(239, offsetof(CMeshDataBank, __vftable) == 0x0);
 #endif
@@ -460,5 +507,6 @@ FABLE_STATIC_ASSERT_AT(285, offsetof(CMeshDataBank, PushBufferBuildInfo_Info) ==
 FABLE_STATIC_ASSERT_AT(286, offsetof(CMeshDataBank, UnloadableMeshMemory) == 0x424);
 FABLE_STATIC_ASSERT_AT(287, offsetof(CMeshDataBank, UnloadMeshFrameDelay) == 0x428);
 FABLE_STATIC_ASSERT_AT(288, offsetof(CMeshDataBank, StateBlock) == 0x42c);
+#endif
 
 #endif // FABLE_ENGINE_CMESHDATABANK_H

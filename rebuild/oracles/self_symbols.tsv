@@ -18139,7 +18139,7 @@ address	symbol	status	leaf_given
 009ff580	?NotifyBankOpened@CGraphicDataBank@@MAEXXZ	RELOCATION_MATCH	?NotifyBankOpened@CGraphicDataBank@@MAEXXZ
 009ff6b0	?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z	RELOCATION_MATCH	InternalGetFrameForcedLoading
 009ff710	?GetVolumeTexture@CGraphicInfoFrame@@QBE_NPAPAVCVolumeTexture@@K@Z	RELOCATION_MATCH	?GetVolumeTexture@CGraphicInfoFrame@@QBE_NPAPAVCVolumeTexture@@K@Z
-009ff8b0	?Notify@C@@QAEXPAX0@Z	RELOCATION_MATCH	NotifyBankSize
+009ff8b0	?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	RELOCATION_MATCH	?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
 009ff8d0	?GetFrame@CGraphicInfo@@QBE_NAAVCGraphicFrame@@KKK@Z	RELOCATION_MATCH	?GetFrame@CGraphicInfo@@QBE_NAAVCGraphicFrame@@KKK@Z
 009ffb50	??0CManagedTextureOwner@@QAE@XZ	RELOCATION_MATCH	??0CManagedTextureOwner@@QAE@XZ
 009ffb80	??_GCManagedTextureOwner@@UAEPAXI@Z	RELOCATION_MATCH	??_GCManagedTextureOwner@@UAEPAXI@Z
@@ -18155,7 +18155,7 @@ address	symbol	status	leaf_given
 00a00920	??_GCGraphicBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGraphicBankStateBlock@@UAEPAXI@Z
 00a00940	?CreateCRC@CGraphicBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CGraphicBankStateBlock@@UAEKXZ
 00a00950	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	RELOCATION_MATCH	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z
-00a009a0	??_GCGraphicInfoFrame@@QAEPAXI@Z	RELOCATION_MATCH	??_GCGraphicInfoFrame
+00a009a0	??_GCGraphicInfoFrame@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGraphicInfoFrame@@UAEPAXI@Z
 00a00a90	??$fill@PAVCGraphicInfoFrame@@V1@@std@@YIXPAVCGraphicInfoFrame@@0ABV1@@Z	MATCH	??$fill@PAVCGraphicInfoFrame@@V1@@std@@YIXPAVCGraphicInfoFrame@@0ABV1@@Z
 00a00b20	??$__copy@PAVCGraphicInfoFrame@@PAV1@H@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy@PAVCGraphicInfoFrame@@PAV1@H@std@@YIPAVCGraphicInfoFrame@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 00a00b90	?UnInitialise@CGraphicFrame@@QAEXXZ	RELOCATION_MATCH	UnInitialise
@@ -18170,7 +18170,7 @@ address	symbol	status	leaf_given
 00a014d0	?GetGraphicMaxWidth@CGraphicDataBank@@UBEKK@Z	MATCH	?GetGraphicMaxWidth@CGraphicDataBank@@
 00a01540	?GetGraphicMaxHeight@CGraphicDataBank@@UBEKK@Z	MATCH	?GetGraphicMaxHeight@CGraphicDataBank@@
 00a016f0	?resize@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@
-00a01800	?CGraphicDataBank_scalar_deleting_destructor@@YIPAXPAVCGraphicDataBank@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00a01800	??_GCGraphicDataBank@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGraphicDataBank@@UAEPAXI@Z
 00a01920	?GetSoundIndexFromSymbol@CASoundBank@@QBEJABVCCharString@@@Z	RELOCATION_MATCH	GetSoundIndexFromSymbol
 00a01950	?InitSymbols@CASoundBank@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	InitSymbols
 00a01da0	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z	MATCH	?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
@@ -18840,7 +18840,7 @@ address	symbol	status	leaf_given
 00a427e0	?GetEnumerationType@CLipSyncDataBank@@MBE?AVCCharString@@K@Z	RELOCATION_MATCH	GetEnumerationType@CLipSyncDataBank
 00a42830	?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z	RELOCATION_MATCH	?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z
 00a42940	?PrepareDataForInclusion@CLipSyncDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	RELOCATION_MATCH	?PrepareDataForInclusion@CLipSyncDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
-00a42a80	?UnloadResource@CLipSyncDataBankEntry_CData@@QAE_NXZ	MATCH	UnloadResource
+00a42a80	?UnloadResource@CData@CLipSyncDataBankEntry@@UAE_NXZ	MATCH	?UnloadResource@CData@CLipSyncDataBankEntry@@UAE_NXZ
 00a42ac0	?BeginLoadingEntry@CLipSyncDataBank@@QAEXK@Z	RELOCATION_MATCH	BeginLoadingEntry
 00a42af0	?Sizeof@C3DMeshLODInfo_Methods@@QBEKXZ	RELOCATION_MATCH	Sizeof
 00a42b80	??0CLipSyncDataBank@@QAE@XZ	RELOCATION_MATCH	??0CLipSyncDataBank@@QAE@XZ
@@ -18848,13 +18848,13 @@ address	symbol	status	leaf_given
 00a42da0	?Close@CLipSyncDataBank@@UAEXXZ	RELOCATION_MATCH	?Close@CLipSyncDataBank@@UAEXXZ
 00a42e70	?NotifyBankSize@CLipSyncDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	RELOCATION_MATCH	?NotifyBankSize@CLipSyncDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
 00a42ea0	?BuildLipSync@CData@CLipSyncDataBankEntry@@QAEXXZ	RELOCATION_MATCH	BuildLipSync
-00a42fb0	_CData_OnResourceLoaded	RELOCATION_MATCH	OnResourceLoaded
+00a42fb0	?OnResourceLoaded@CData@CLipSyncDataBankEntry@@UAEXXZ	RELOCATION_MATCH	?OnResourceLoaded@CData@CLipSyncDataBankEntry@@UAEXXZ
 00a42fc0	?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z	RELOCATION_MATCH	?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z
 00a43500	??$__uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@ABU__false_type@0@@Z
-00a43580	??0CData@CLipSyncDataBankEntry@@QAE@PAXK@Z	RELOCATION_MATCH	??0CData@
+00a43580	??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z	RELOCATION_MATCH	??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z
 00a43670	??$uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@@Z	MATCH	??$uninitialized_fill_n@PAVCLipSyncDataBankEntry@@IV1@@std@@YIPAVCLipSyncDataBankEntry@@PAV1@IABV1@@Z
 00a43720	??$__copy_backward@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy_backward@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
-00a437b0	?CData_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00a437b0	??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z	RELOCATION_MATCH	??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z
 00a438e0	??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy@PAVCLipSyncDataBankEntry@@PAV1@H@std@@YIPAVCLipSyncDataBankEntry@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 00a43a00	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z	MATCH	??$__destroy_aux@PAVCLipSyncDataBankEntry@@@std@@YIXPAVCLipSyncDataBankEntry@@0ABU__false_type@0@@Z
 00a43f80	??$__destroy_aux@PAVCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAVCLipSyncFrameData@@@std@@YIXPAVCLipSyncFrameData@@0ABU__false_type@0@@Z
@@ -19688,7 +19688,7 @@ address	symbol	status	leaf_given
 00aa4970	?GetChunkDescription@C3DAnimFileXAllocationSizeChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkDescription@C3DAnimFileXAllocationSizeChunk@@UBE?BVCCharString@@XZ
 00aa4990	??_GC3DAnimFileXAllocationSizeChunk@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00aa49b0	?OnDie_impl@CTCInventoryItem@@QAEXXZ	RELOCATION_MATCH	OnDie
-00aa4a20	?ScalarDeletingDestructor@C3DAnimFileXLoader@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00aa4a20	??_GC3DAnimFileXLoader@@UAEPAXI@Z	RELOCATION_MATCH	??_GC3DAnimFileXLoader@@UAEPAXI@Z
 00aa4b00	?CreateNewInstance@C3DMeshFileXTextureIndexChunk@@UBEPAVCChunkedFileChunk@@XZ	RELOCATION_MATCH	?CreateNewInstance@C3DMeshFileXTextureIndexChunk@@UBEPAVCChunkedFileChunk@@XZ
 00aa4b50	?WriteToFile@C3DMeshFileXBoundingSphereChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	?WriteToFile@C3DMeshFileXBoundingSphereChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
 00aa4b90	?WriteToFile@C3DMeshFileXBoundingBoxChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	?WriteToFile@C3DMeshFileXBoundingBoxChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
@@ -35787,3 +35787,4 @@ address	symbol	status	leaf_given
 006ddd30	?OnTrophyUseAction@CTCTrophy@@QAEXAAVCThingCreatureBase@@@Z	RELOCATION_MATCH	?OnTrophyUseAction@CTCTrophy@@QAEXAAVCThingCreatureBase@@@Z
 0089b110	?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z	RELOCATION_MATCH	?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z
 01228b70	_$E2	RELOCATION_MATCH	_$E2
+009fd990	?PrepareDataForInclusion@CGraphicDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	RELOCATION_MATCH	?PrepareDataForInclusion@CGraphicDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z

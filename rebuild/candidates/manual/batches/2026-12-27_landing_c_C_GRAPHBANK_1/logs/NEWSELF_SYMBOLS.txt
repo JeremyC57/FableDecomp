@@ -1,0 +1,11 @@
+??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z
+??0CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
+??1CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
+??_GC3DAnimFileXLoader@@UAEPAXI@Z
+??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z
+??_GCGraphicDataBank@@UAEPAXI@Z
+??_GCGraphicInfoFrame@@UAEPAXI@Z
+?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+?OnResourceLoaded@CData@CLipSyncDataBankEntry@@UAEXXZ
+?PrepareDataForInclusion@CGraphicDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+?UnloadResource@CData@CLipSyncDataBankEntry@@UAE_NXZ

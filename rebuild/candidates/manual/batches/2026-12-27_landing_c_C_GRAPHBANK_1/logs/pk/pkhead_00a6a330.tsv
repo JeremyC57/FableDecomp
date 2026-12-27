@@ -1,0 +1,8 @@
+# leaf ??0CPreallocTexturePool@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAV?$CIVCountedPointer@VCManagedTextureData@@@@V1@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@1@PAV?$CIVCountedPointer@VCManagedTextureData@@@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@QAEPAV?$CIVCountedPointer@VCManagedTextureData@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0?$_Vector_base@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@IABV?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAE@I@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0?$CArray@V?$CIVCountedPointer@VCManagedTextureData@@@@@@QAE@I@Z
+NEQ	NEQ	00a6bfc0	b,c	pickany	30	64	n	y	??_GCPreallocTexturePool@@UAEPAXI@Z

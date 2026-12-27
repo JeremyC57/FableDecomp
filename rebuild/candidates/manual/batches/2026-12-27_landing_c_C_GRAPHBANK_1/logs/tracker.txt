@@ -1,0 +1,22 @@
+moves 19 expected 19
+
+MOVE	009cd620	split_fixable	->	agree_pdb	1	?AddEntry@CBankFile@@QAEXABVCCharString@@K0V?$CCountedPointer@VCBankStateBlock@@@@@Z
+MOVE	009ce360	split_fixable	->	agree_pdb	1	?Close@CBankFile@@UAEXXZ
+MOVE	009fd990	rtti_identified	->	agree_pdb	1	?PrepareDataForInclusion@CGraphicDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+MOVE	009febc0	split_fixable	->	agree_pdb	1	??1CGraphicDataBank@@UAE@XZ
+MOVE	009ff8b0	rtti_identified	->	agree_pdb	1	?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+MOVE	00a009a0	rtti_conflict	->	agree_pdb	1	??_GCGraphicInfoFrame@@UAEPAXI@Z
+MOVE	00a00ed0	split_unknown	->	agree_descriptive	1	?erase@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEPAVCGraphicInfoFrame@@PAV3@0@Z
+MOVE	00a01800	split_fixable	->	agree_pdb	1	??_GCGraphicDataBank@@UAEPAXI@Z
+MOVE	00a01820	split_fixable	->	agree_pdb	1	?resize@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEXI@Z
+MOVE	00a42a80	agree_unverified	->	agree_pdb	1	?UnloadResource@CData@CLipSyncDataBankEntry@@UAE_NXZ
+MOVE	00a42ea0	split_fixable	->	agree_pdb	1	?BuildLipSync@CData@CLipSyncDataBankEntry@@QAEXXZ
+MOVE	00a42fb0	agree_unverified	->	agree_pdb	1	?OnResourceLoaded@CData@CLipSyncDataBankEntry@@UAEXXZ
+MOVE	00a43580	agree_unverified	->	agree_pdb	1	??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z
+MOVE	00a437b0	agree_unverified	->	agree_pdb	1	??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z
+MOVE	00a6c020	split_unknown	->	agree_std	1	?resize@?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAEXIABV?$CIVCountedPointer@VCManagedTextureData@@@@@Z
+MOVE	00a996d0	split_fixable	->	agree_pdb	1	??1C3DAnimFileLoader@@UAE@XZ
+MOVE	00aa4a20	rtti_identified	->	agree_pdb	1	??_GC3DAnimFileXLoader@@UAEPAXI@Z
+MOVE	00b2e340	split_fixable	->	catalog_standin	1	??0?$CCountedPointer@VCGraphicBankStateBlock@@@@QAE@PAVCGraphicBankStateBlock@@@Z
+MOVE	0129c82c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -41514,6 +41514,7 @@ $catalog = @(
         Module = 'CGraphicDataBank'
         Source = '00/9f/CGraphicDataBank_NotifyBankSize_009ff8b0.cpp'
         TestSource = '00/9f/CGraphicDataBank_NotifyBankSize_009ff8b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'RB_9ff8b0_OK'
     }
     [pscustomobject]@{
@@ -53878,6 +53879,7 @@ $catalog = @(
         Module = 'CGraphicDataBank'
         Source = '00/a0/CGraphicDataBank_scalardeletingdestructor_00a01800.cpp'
         TestSource = '00/a0/CGraphicDataBank_scalardeletingdestructor_00a01800_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'CLandscapeBackgroundPatch_00a01800_TEST PASS'
     }
     [pscustomobject]@{
@@ -54048,6 +54050,7 @@ $catalog = @(
         Module = 'CManagedTextureData'
         Source = '00/a6/CManagedTextureData_scalardeletingdestructor_00a6b590.cpp'
         TestSource = '00/a6/CManagedTextureData_scalardeletingdestructor_00a6b590_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'CLandscapeBackgroundPatch_00a6b590_TEST PASS'
     }
     [pscustomobject]@{
@@ -54055,6 +54058,7 @@ $catalog = @(
         Module = 'CTextureManager'
         Source = '00/a6/CTextureManager_scalardeletingdestructor_00a6c000.cpp'
         TestSource = '00/a6/CTextureManager_scalardeletingdestructor_00a6c000_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'CLandscapeBackgroundPatch_00a6c000_TEST PASS'
     }
     [pscustomobject]@{
@@ -81242,6 +81246,7 @@ $catalog = @(
         Module = 'CMeshDataBank'
         Source = '00/a2/CMeshDataBank_scalardeletingdestructor_00a2e370.cpp'
         TestSource = '00/a2/CMeshDataBank_scalardeletingdestructor_00a2e370_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_00a2e370'
     }
     [pscustomobject]@{
@@ -168693,6 +168698,7 @@ $catalog = @(
         Module = 'CGraphicInfoFrame'
         Source = '00/9f/CGraphicInfoFrame_CGraphicInfoFrame_009fdb80.cpp'
         TestSource = '00/9f/CGraphicInfoFrame_CGraphicInfoFrame_009fdb80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009fdb80_TEST PASS'
     }
     [pscustomobject]@{
@@ -202590,6 +202596,7 @@ $catalog = @(
         Module = 'CManagedTextureData'
         Source = '00/a6/CManagedTextureData_CManagedTextureData_00a69980.cpp'
         TestSource = '00/a6/CManagedTextureData_CManagedTextureData_00a69980_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a69980_TEST PASS'
     }
     [pscustomobject]@{
@@ -219310,6 +219317,7 @@ $catalog = @(
         Module = 'CTextureManager'
         Source = '00/a6/CTextureManager_Uninitialise_00a696d0.cpp'
         TestSource = '00/a6/CTextureManager_Uninitialise_00a696d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a696d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -220220,6 +220228,7 @@ $catalog = @(
         Module = 'CGraphicInfoFrame'
         Source = '00/a0/CGraphicInfoFrame_scalardeletingdestructor_00a009a0.cpp'
         TestSource = '00/a0/CGraphicInfoFrame_scalardeletingdestructor_00a009a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a009a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -239827,6 +239836,7 @@ $catalog = @(
         Module = 'CGraphicDataBank'
         Source = '00/9f/CGraphicDataBank_CGraphicDataBank_009febc0.cpp'
         TestSource = '00/9f/CGraphicDataBank_CGraphicDataBank_009febc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS'
     }
     [pscustomobject]@{
@@ -246292,6 +246302,7 @@ $catalog = @(
         Module = 'CTextureManager'
         Source = '00/a6/CTextureManager_CTextureManager_00a6a360.cpp'
         TestSource = '00/a6/CTextureManager_CTextureManager_00a6a360_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a6a360_TEST PASS'
     }
     [pscustomobject]@{
@@ -249021,6 +249032,7 @@ $catalog = @(
         Module = 'CPreallocTexturePool'
         Source = '00/a6/CPreallocTexturePool_Initialise_00a6a540.cpp'
         TestSource = '00/a6/CPreallocTexturePool_Initialise_00a6a540_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a6a540_TEST PASS'
     }
     [pscustomobject]@{
@@ -253840,6 +253852,7 @@ $catalog = @(
         Module = 'CGraphicDataBank'
         Source = '00/9f/CGraphicDataBank_CGraphicDataBank_009fea20.cpp'
         TestSource = '00/9f/CGraphicDataBank_CGraphicDataBank_009fea20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009fea20_TEST PASS'
     }
     [pscustomobject]@{
@@ -259263,6 +259276,7 @@ $catalog = @(
         Module = 'CTextureManager'
         Source = '00/a6/CTextureManager_CTextureManager_00a6a440.cpp'
         TestSource = '00/a6/CTextureManager_CTextureManager_00a6a440_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a6a440_TEST PASS'
     }
     [pscustomobject]@{
@@ -300536,6 +300550,7 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/a0/STLvector_resize_00a016f0.cpp'
         TestSource = '00/a0/STLvector_resize_00a016f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a016f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -354780,6 +354795,7 @@ $catalog = @(
         Module = 'CPreallocTexturePool'
         Source = '00/a6/CPreallocTexturePool_CPreallocTexturePool_00a6a330.cpp'
         TestSource = '00/a6/CPreallocTexturePool_CPreallocTexturePool_00a6a330_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a6a330_TEST PASS'
     }
     [pscustomobject]@{
@@ -362979,6 +362995,7 @@ $catalog = @(
         Module = 'CMeshDataBank'
         Source = '00/a2/CMeshDataBank_CMeshDataBank_00a27350.cpp'
         TestSource = '00/a2/CMeshDataBank_CMeshDataBank_00a27350_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a27350_TEST PASS'
     }
     [pscustomobject]@{
@@ -370917,6 +370934,7 @@ $catalog = @(
         Module = 'CPreallocTexturePool'
         Source = '00/a6/CPreallocTexturePool_scalardeletingdestructor_00a6bfc0.cpp'
         TestSource = '00/a6/CPreallocTexturePool_scalardeletingdestructor_00a6bfc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a6bfc0_TEST PASS'
     }
     [pscustomobject]@{
@@ -373263,6 +373281,7 @@ $catalog = @(
         Module = 'CManagedTextureData'
         Source = '00/a6/CManagedTextureData_CManagedTextureData_00a6b5b0.cpp'
         TestSource = '00/a6/CManagedTextureData_CManagedTextureData_00a6b5b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a6b5b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -376233,6 +376252,7 @@ $catalog = @(
         Module = 'CGraphicDataBank'
         Source = '00/9f/CGraphicDataBank_CloseGraphics_009feb80.cpp'
         TestSource = '00/9f/CGraphicDataBank_CloseGraphics_009feb80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009feb80_TEST PASS'
     }
     [pscustomobject]@{
@@ -376240,6 +376260,7 @@ $catalog = @(
         Module = 'CGraphicDataBank'
         Source = '00/9f/CGraphicDataBank_Close_009fece0.cpp'
         TestSource = '00/9f/CGraphicDataBank_Close_009fece0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009fece0_TEST PASS'
     }
     [pscustomobject]@{
@@ -385169,6 +385190,7 @@ $catalog = @(
         Module = 'CGraphicDataBank'
         Source = '00/a0/CGraphicDataBank_vectordeletingdestructor_00a013d0.cpp'
         TestSource = '00/a0/CGraphicDataBank_vectordeletingdestructor_00a013d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a013d0_TEST PASS'
     }
     [pscustomobject]@{

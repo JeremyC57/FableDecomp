@@ -1,0 +1,84 @@
+addr       parity           behav  name
+009fea20   RELOCATION_MATCH PASS   CGraphicDataBank
+009fece0   RELOCATION_MATCH PASS   Close
+00a013d0   WARN RELOC_NAME: ??_ECGraphicDataBank@@UAEPAXI@Z -> 00a01800 labelled 'CGraphicDataBank::`scalar_deleting_destructor''
+00a013d0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00a27350   RELOCATION_MATCH PASS   ~CMeshDataBank
+00a42980   RELOCATION_MATCH PASS   BeginLoading
+00a437b0   WARN STANDIN_LEAF ??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z (catalog CLipSyncDataBankEntry::CData::`scalar_deleting_destructor'; names another function)
+00a437b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a6a330   RELOCATION_MATCH PASS   CPreallocTexturePool
+00a6a540   RELOCATION_MATCH PASS   Initialise
+00a6c850   RELOCATION_MATCH PASS   CalculateSegmentation
+00b2c4e0   RELOCATION_MATCH PASS   AddCustomMorphTexture
+00a2d770   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a6b590   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 12
+  009fea20 RELOCATION_MATCH CGraphicDataBank::??0CGraphicDataBank@@QAE@XZ
+  009fece0 RELOCATION_MATCH CGraphicDataBank::?Close@CGraphicDataBank@@UAEXXZ
+  00a013d0 RELOCATION_MATCH CGraphicDataBank::??_ECGraphicDataBank@@WBGE@AEPAXI@Z
+  00a27350 RELOCATION_MATCH CMeshDataBank::??1CMeshDataBank@@UAE@XZ
+  00a42980 RELOCATION_MATCH CLipSyncDataBankEntry::?BeginLoading@CLipSyncDataBankEntry@@AAEXKAAVCLipSyncDataBank@@@Z
+  00a437b0 RELOCATION_MATCH CLipSyncDataBankEntry::CData::??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z
+  00a6a330 RELOCATION_MATCH CPreallocTexturePool::??0CPreallocTexturePool@@QAE@XZ
+  00a6a540 RELOCATION_MATCH CPreallocTexturePool::?Initialise@CPreallocTexturePool@@QAEXKKK@Z
+  00a6c850 RELOCATION_MATCH CPhysicsMesh::?CalculateSegmentation@CPhysicsMesh@@AAEXXZ
+  00b2c4e0 RELOCATION_MATCH CEngineSurfaceCompositionManager::?AddCustomMorphTexture@CEngineSurfaceCompositionManager@@QAEKAAVCTexture@@ABVCCharString@@@Z
+  00a2d770 RELOCATION_MATCH CMeshBankStateBlock::??_GCMeshBankStateBlock@@UAEPAXI@Z
+  00a6b590 RELOCATION_MATCH CManagedTextureData::??_GCManagedTextureData@@UAEPAXI@Z
+addr       parity           behav  name
+009feb80   RELOCATION_MATCH PASS   CloseGraphics
+009ff8b0   RELOCATION_MATCH PASS   NotifyBankSize
+00a016f0   RELOCATION_MATCH PASS   resize
+00a2cfa0   RELOCATION_MATCH PASS   CLODStateBlock
+00a42a80   MATCH            PASS   UnloadResource
+00a696d0   MATCH            PASS   Uninitialise
+00a6a360   RELOCATION_MATCH PASS   CTextureManager
+00a6b5b0   RELOCATION_MATCH PASS   ~CManagedTextureData
+00a6da40   RELOCATION_MATCH PASS   CPhysicsMesh
+009fdb80   RELOCATION_MATCH PASS   CGraphicInfoFrame
+00a2e370   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a6c000   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 12
+  009feb80 RELOCATION_MATCH CGraphicDataBank::?CloseGraphics@CGraphicDataBank@@AAEXXZ
+  009ff8b0 RELOCATION_MATCH CGraphicDataBank::?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+  00a016f0 RELOCATION_MATCH std::vector::?resize@?$vector@VCGraphicInfoFrame@@V?$allocator@VCGraphicInfoFrame@@@std@@@std@@QAEXI@Z
+  00a2cfa0 RELOCATION_MATCH CMeshBankStateBlock::CLODStateBlock::??0CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
+  00a42a80 MATCH CLipSyncDataBankEntry::CData::?UnloadResource@CData@CLipSyncDataBankEntry@@UAE_NXZ
+  00a696d0 MATCH CTextureManager::?Uninitialise@CTextureManager@@QAEXXZ
+  00a6a360 RELOCATION_MATCH CTextureManager::??0CTextureManager@@QAE@XZ
+  00a6b5b0 RELOCATION_MATCH CManagedTextureData::??1CManagedTextureData@@UAE@XZ
+  00a6da40 RELOCATION_MATCH CPhysicsMesh::??0CPhysicsMesh@@QAE@ABVC3DMeshFile@@PAVCMovableResourceMemoryPool@@@Z
+  009fdb80 RELOCATION_MATCH CGraphicInfoFrame::??0CGraphicInfoFrame@@QAE@XZ
+  00a2e370 RELOCATION_MATCH CMeshDataBank::??_GCMeshDataBank@@UAEPAXI@Z
+  00a6c000 RELOCATION_MATCH CTextureManager::??_GCTextureManager@@UAEPAXI@Z
+addr       parity           behav  name
+009febc0   RELOCATION_MATCH PASS   ~CGraphicDataBank
+00a009a0   WARN STANDIN_LEAF ??_GCGraphicInfoFrame@@UAEPAXI@Z (catalog CGraphicInfoFrame::`scalar_deleting_destructor'; names another function)
+00a009a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a01800   WARN STANDIN_LEAF ??_GCGraphicDataBank@@UAEPAXI@Z (catalog CGraphicDataBank::`scalar_deleting_destructor'; names another function)
+00a01800   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a2d650   RELOCATION_MATCH PASS   CMeshBankStateBlock
+00a43580   RELOCATION_MATCH PASS   CData
+00a69980   RELOCATION_MATCH PASS   CManagedTextureData
+00a6a440   RELOCATION_MATCH PASS   ~CTextureManager
+00a6bfc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa4a20   WARN STANDIN_LEAF ??_GC3DAnimFileXLoader@@UAEPAXI@Z (catalog C3DAnimFileXLoader::`scalar_deleting_destructor'; names another function)
+00aa4a20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a2cfe0   RELOCATION_MATCH PASS   ~CLODStateBlock
+00a42fb0   RELOCATION_MATCH PASS   OnResourceLoaded
+
+WINS: 11
+  009febc0 RELOCATION_MATCH CGraphicDataBank::??1CGraphicDataBank@@UAE@XZ
+  00a009a0 RELOCATION_MATCH CGraphicInfoFrame::??_GCGraphicInfoFrame@@UAEPAXI@Z
+  00a01800 RELOCATION_MATCH CGraphicDataBank::??_GCGraphicDataBank@@UAEPAXI@Z
+  00a2d650 RELOCATION_MATCH CMeshBankStateBlock::??0CMeshBankStateBlock@@QAE@XZ
+  00a43580 RELOCATION_MATCH CLipSyncDataBankEntry::CData::??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z
+  00a69980 RELOCATION_MATCH CManagedTextureData::??0CManagedTextureData@@QAE@XZ
+  00a6a440 RELOCATION_MATCH CTextureManager::??1CTextureManager@@UAE@XZ
+  00a6bfc0 RELOCATION_MATCH CPreallocTexturePool::??_GCPreallocTexturePool@@UAEPAXI@Z
+  00aa4a20 RELOCATION_MATCH C3DAnimFileXLoader::??_GC3DAnimFileXLoader@@UAEPAXI@Z
+  00a2cfe0 RELOCATION_MATCH CMeshBankStateBlock::CLODStateBlock::??1CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
+  00a42fb0 RELOCATION_MATCH CLipSyncDataBankEntry::CData::?OnResourceLoaded@CData@CLipSyncDataBankEntry@@UAEXXZ

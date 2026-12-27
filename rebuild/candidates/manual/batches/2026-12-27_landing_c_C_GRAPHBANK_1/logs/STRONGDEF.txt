@@ -1,0 +1,4 @@
+SAME	0x00A009A0 new self (pickany) v 0x00A004D0 (pickany): ??_GCGraphicInfoFrame@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00A009A0 new self (pickany) v 0x00A00750 (pickany): ??_GCGraphicInfoFrame@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00A009A0 new self (pickany) v 0x00A00C80 (pickany): ??_GCGraphicInfoFrame@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00A009A0 new self (pickany) v 0x00A00F50 (pickany): ??_GCGraphicInfoFrame@@UAEPAXI@Z [comdat_cmp IDENTICAL]

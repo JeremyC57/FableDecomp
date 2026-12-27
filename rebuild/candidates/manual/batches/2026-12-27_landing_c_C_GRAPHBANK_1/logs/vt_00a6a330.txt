@@ -1,0 +1,7 @@
+00a6a330.obj ??_7CManagedTextureData@@6B@ retail 0129dc24 slots 10 OK notes 0
+  0 OK 00a6b590 ??_ECManagedTextureData@@UAEPAXI@Z ??_G bytes EQ (30)
+00a6a330.obj ??_7CPreallocTexturePool@@6B@ retail 0129dc50 slots 2 OK notes 0
+  0 OK 00a6bfc0 ??_ECPreallocTexturePool@@UAEPAXI@Z ??_G bytes EQ (64)
+00a6a330.obj ??_7CTextureManager@@6B@ retail 0129dc5c slots 1 OK notes 0
+  0 OK 00a6c000 ??_ECTextureManager@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

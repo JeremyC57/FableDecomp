@@ -1,15 +1,40 @@
-// Behaviour test for 0x00A6DA40: CPhysicsMesh::CPhysicsMesh(const C3DMeshFile& file, CMovableResourceMemoryPool* pool) -- build a physics mesh from a mesh file: empty helper/dummy maps, face/point/navigation arrays and containment maps, cleared bounding sphere and segment tree, one reference; then read the mesh, helper and containment data and derive the navigation, bounding, segmentation and centre-of-gravity information
+// Behaviour test for 0x00A6DA40: CPhysicsMesh::CPhysicsMesh(const C3DMeshFile& file, CMovableResourceMemoryPool* pool) -- builds the mesh from a file: points and faces, helpers, navigation lines, bounds, segments, centre of gravity and containment volumes
 // It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
 // the expected values were read from the code of Fable.exe.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <new>
-#include "rebuild_abi.h"
+#define private private: friend struct Access; private
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DHELPERPOINT_LAYOUT_PASS27
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_CCONTAINMENTVOLUME
+#define FABLE_RETAIL_CPHYSICSMESH_NAVIGATION
+#define FABLE_RETAIL_PHYSICS_MESH_FILE_MAPS_PASS29
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_FORCEINLINE
+#define FABLE_RETAIL_CPHYSICSMESH_NAVIGATIONLINELEVELS
+#define FABLE_RETAIL_CPHYSICSMESH_INTERSECTION_PASS23
+#define FABLE_RETAIL_PHYSICS_MESH_READER_PASS30
 #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
-#include "engine/CIVCountedPointeeBase.h"
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#define FABLE_RETAIL_CPHYSICSMESH_CALCULATEBOUNDINGINFO
+#define FABLE_RETAIL_CPHYSICSMESH_BOUNDS
+#define FABLE_RETAIL_CPHYSICSMESH_CTOR
+#define FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CREATE
+#define FABLE_RETAIL_CIPHYSICSFACESSEGMENTBASE_LASTSEARCH
+#include "fable_string.h"
+#include "engine/C2DLineF.h"
+#include "engine/CPhysicsMesh.h"
 #include "engine/CDateAndTime.h"
+#undef private
 
 static int g_fails;
 #define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
@@ -39,7 +64,7 @@ static void* Info(long references) { void** p = (void**)malloc(12); p[0] = (void
 // Calls one function of a class table with zeros for its arguments (the first one a place for a result).
 static void CallSlot(void* object, int slot, int words)
 {
-    union { void* at; void (Any::*f0)(); void (Any::*f1)(void*); void (Any::*f2)(void*, int); void (Any::*f3)(void*, int, int); void (Any::*f4)(void*, int, int, int); void (Any::*f5)(void*, int, int, int, int); void (Any::*f7)(void*, int, int, int, int, int, int); } u;
+    union { void* at; void (Any::*f0)(); void (Any::*f1)(void*); void (Any::*f2)(void*, int); void (Any::*f3)(void*, int, int); void (Any::*f4)(void*, int, int, int); void (Any::*f5)(void*, int, int, int, int); void (Any::*f6)(void*, int, int, int, int, int); void (Any::*f7)(void*, int, int, int, int, int, int); } u;
     u.at = (*(void***)object)[slot]; Any* any = (Any*)object; g_last = "";
     switch (words) {
     case 0: (any->*u.f0)(); break;
@@ -48,6 +73,7 @@ static void CallSlot(void* object, int slot, int words)
     case 3: (any->*u.f3)(g_blob, 0, 0); break;
     case 4: (any->*u.f4)(g_blob, 0, 0, 0); break;
     case 5: (any->*u.f5)(g_blob, 0, 0, 0, 0); break;
+    case 6: (any->*u.f6)(g_blob, 0, 0, 0, 0, 0); break;
     case 7: (any->*u.f7)(g_blob, 0, 0, 0, 0, 0, 0); break;
     }
 }
@@ -57,48 +83,45 @@ static void CheckTable(void* object, const Slot* slots)
     for (; slots->function; ++slots) { CallSlot(object, slots->index, slots->words); if (strcmp(g_last, slots->function)) { ++g_fails; printf("slot %d: %s, expected %s\n", slots->index, g_last, slots->function); } }
     g_log[0] = 0;
 }
-typedef void* (Any::*Deleting)(unsigned int);
-static Deleting SlotOf(void** table, int slot) { union { void* at; Deleting call; } u; u.at = table[slot]; return u.call; }
-class C3DMeshFile; class CMovableResourceMemoryPool;
-class CPhysicsMesh : public CIVCountedPointeeBase { public: CPhysicsMesh(const C3DMeshFile& file, CMovableResourceMemoryPool* pool); virtual ~CPhysicsMesh();
-private: void GetMeshDataFromFileData(const C3DMeshFile&); void GetHelperDataFromFileData(const C3DMeshFile&); void CalculateNavigationLineInfo(); void CalculateBoundingInfo(); void CalculateCentreOfGravity(); void GetContainmentDataFromFileData(const C3DMeshFile&); };
-class C3DTriangle2; class C3DVector; template<class T> class CArray;
-class CIPhysicsFacesSegmentBase { public: static const CIPhysicsFacesSegmentBase* __fastcall Create(const CArray<C3DTriangle2>& faces, const CArray<C3DVector>& points); };
-static int g_count; static void* g_file; static void* g_root;
-static void Step(const char* s, void* mesh, const void* file) { CHECK((char*)mesh == g_obj && (!file || file == g_file)); strcat(g_log, s); }
-// Stand-ins.
-CPhysicsMesh::~CPhysicsMesh() { Whole("Mesh", this); g_quiet = false; }
-void CPhysicsMesh::CalculateBoundingInfo() { Step("Bounds ", this, 0); }
-void CPhysicsMesh::CalculateCentreOfGravity() { Step("Centre ", this, 0); }
-void CPhysicsMesh::CalculateNavigationLineInfo() { Step("Lines ", this, 0); }
-const CIPhysicsFacesSegmentBase* __fastcall CIPhysicsFacesSegmentBase::Create(const CArray<C3DTriangle2>& faces, const CArray<C3DVector>& points) { CHECK((char*)&faces == g_obj + 0x30 && (char*)&points == g_obj + 0x3c); strcat(g_log, "Create "); return (const CIPhysicsFacesSegmentBase*)g_root; }
-void CIVCountedPointeeBase::Delete() const { Log("CIVCountedPointeeBase::Delete", this); }
-template<class T> class CCountedPointer { public: static void __fastcall DeleteData(void*); };
-template<> void __fastcall CCountedPointer<const CIPhysicsFacesSegmentBase>::DeleteData(void* data) { CHECK(data == g_root); }
-void CPhysicsMesh::GetContainmentDataFromFileData(const C3DMeshFile& file) { Step("Containment ", this, &file); }
-void CPhysicsMesh::GetHelperDataFromFileData(const C3DMeshFile& file) { Step("Helpers ", this, &file); }
-void CPhysicsMesh::GetMeshDataFromFileData(const C3DMeshFile& file)
+static int g_faces; static char g_triangles[200 * 6];
+static void Faces(void* mesh) { At<char*>(mesh, 0x30) = g_triangles; At<char*>(mesh, 0x34) = At<char*>(mesh, 0x38) = g_triangles + 6 * g_faces; }
+static void CheckKept(void* mesh) { long* info = At<long*>(mesh, 0xB8); CHECK(At<void*>(mesh, 0xB4) == g_blob + 0x40 && info && info[0] == 1 && *(void**)(info + 2) == g_blob + 0x40); }     // RootSegment holds the new tree
+static void Fresh(void* mesh)                                                      // the mesh before the first reader runs
 {
-    Step("Mesh ", this, &file); CHECK(At<void*>(this, 0xbc) == (void*)(g_blob + 8) && At<long>(this, 8) == 1 && !At<bool>(this, 0xc)); static char faces[6 * 100]; At<char*>(this, 0x30) = faces; At<char*>(this, 0x34) = faces + 6 * g_count;
+    const int fill = (int)0xABABABAB; CHECK(At<int>(mesh, 4) == 1 && At<int>(mesh, 8) == 1 && At<unsigned char>(mesh, 0xC) == 0 && At<unsigned char>(mesh, 0xD) == 0xAB && At<void*>(mesh, 0xBC) == g_blob + 8);
+    static const int maps[4] = { 0x10, 0x20, 0x54, 0x64 }, lists[3] = { 0x30, 0x3C, 0x48 }; int i, k;
+    for (i = 0; i < 4; ++i) { for (k = 0; k < 12; k += 4) CHECK(At<int>(mesh, maps[i] + k) == 0); CHECK(At<unsigned char>(mesh, maps[i] + 13) == 0); }
+    for (i = 0; i < 3; ++i) for (k = 0; k < 12; k += 4) CHECK(At<int>(mesh, lists[i] + k) == 0);
+    for (k = 0x74; k < 0x84; k += 4) CHECK(At<int>(mesh, k) == 0); for (k = 0x84; k < 0xB4; k += 4) CHECK(At<int>(mesh, k) == fill); CHECK(At<int>(mesh, 0xB4) == 0 && At<int>(mesh, 0xB8) == 0);
 }
+// Stand-ins.
+CCharString::~CCharString() { Log("CCharString::~CCharString", this); }
+CPhysicsMesh::~CPhysicsMesh() { Log("CPhysicsMesh::~CPhysicsMesh", this); }
+void CPhysicsMesh::CalculateBoundingInfo() { Log("Bounds", this); }
+void CPhysicsMesh::CalculateCentreOfGravity() { Log("Gravity", this); }
+void CPhysicsMesh::CalculateNavigationLineInfo() { Log("Lines", this); }
+const CIPhysicsFacesSegmentBase* __fastcall CIPhysicsFacesSegmentBase::Create(const CArray<C3DTriangle2>& faces, const CArray<C3DVector>& points) { CHECK((char*)&faces == g_obj + 0x30 && (char*)&points == g_obj + 0x3C); strcat(g_log, "Create "); return (const CIPhysicsFacesSegmentBase*)(g_blob + 0x40); }
+void CIVCountedPointeeBase::Delete() const { Log("CIVCountedPointeeBase::Delete", this); }
+template<> void __fastcall CCountedPointer<const CIPhysicsFacesSegmentBase>::DeleteData(void*) { CHECK(!"the segments are still held"); }
+void CPhysicsMesh::GetContainmentDataFromFileData(const C3DMeshFile& file) { CHECK((void*)&file == g_blob); Log("Containment", this); }
+void CPhysicsMesh::GetHelperDataFromFileData(const C3DMeshFile& file) { CHECK((void*)&file == g_blob); Log("Helpers", this); }
+void CPhysicsMesh::GetMeshDataFromFileData(const C3DMeshFile& file) { CHECK((void*)&file == g_blob); Fresh(this); Faces(this); Log("Data", this); }
 
-static const Slot g_table0[] = {                       // class table 0x0129DC68 of Fable.exe
+static const Slot g_slots[] = {                       // class table 0x0129DC68 of Fable.exe
     { 1, 0, "CIVCountedPointeeBase::Delete" },
     { 0, 0, 0 } };
+struct Access { static void Segments(char* mesh) { ((CPhysicsMesh*)mesh)->CalculateSegmentation(); } };
 static void Test()
 {
-    g_file = g_blob + 4; g_root = g_blob + 0x40; void** table = 0;
-    static const int counts[3] = { 0, 60, 61 };                                  // up to 60 faces stay without a tree of segments
-    for (int run = 0; run < 3; ++run) {
-        g_count = counts[run]; char* memory = Memory(0xAB); new (memory) CPhysicsMesh(*(const C3DMeshFile*)g_file, (CMovableResourceMemoryPool*)(g_blob + 8));
-        if (run == 2) EXPECT("Mesh Helpers Lines Bounds Create Centre Containment "); else EXPECT("Mesh Helpers Lines Bounds Centre Containment ");
-        int i; for (i = 0x10; i < 0x74; i += 4) if (i != 0x1c && i != 0x2c && i != 0x60 && i != 0x70 && (i < 0x30 || i > 0x34)) CHECK(At<long>(memory, i) == 0);
-        for (i = 0x74; i < 0x84; i += 4) CHECK(At<long>(memory, i) == 0);
-        CHECK(!memory[0x1d] && !memory[0x2d] && !memory[0x61] && !memory[0x71] && At<long>(memory, 4) == 1);
-        long* info = At<long*>(memory, 0xb8); CHECK(At<void*>(memory, 0xb4) == (run == 2 ? g_root : 0)); if (run == 2) CHECK(info && info[0] == 1 && (void*)info[2] == g_root); else CHECK(info == 0);
-        g_log[0] = 0; CheckTable(memory, g_table0); table = *(void***)memory;
+    CHECK(sizeof(CPhysicsMesh) == 0xC0); void** table = 0;
+    for (g_faces = 60; g_faces < 62; ++g_faces) {                                 // 0x00A6DA40: the tree of segments is built for more than 60 triangles
+        char* memory = Memory(0xAB); new (memory) CPhysicsMesh(*(const C3DMeshFile*)g_blob, (CMovableResourceMemoryPool*)(g_blob + 8)); table = *(void***)memory;
+        if (g_faces == 60) EXPECT("Data0 Helpers0 Lines0 Bounds0 Gravity0 Containment0 "); else EXPECT("Data0 Helpers0 Lines0 Bounds0 Create Gravity0 Containment0 "); CHECK(At<void*>(memory, 0xBC) == g_blob + 8); if (g_faces == 61) CheckKept(memory); else CHECK(At<int>(memory, 0xB4) == 0 && At<int>(memory, 0xB8) == 0);
     }
-    for (unsigned int flag = 0; flag < 2; ++flag) { char* memory = Memory(0); *(void***)memory = table; CHECK((((Any*)memory)->*SlotOf(table, 0))(flag) == memory); if (flag) EXPECT("Mesh0 delete "); else EXPECT("Mesh0 "); }
+    for (g_faces = 0; g_faces < 200; g_faces += 61) {                             // 0x00A6C850
+        char* memory = Memory(0); Faces(memory); Access::Segments(memory); if (g_faces) { EXPECT("Create "); CheckKept(memory); } else { EXPECT(""); CHECK(At<int>(memory, 0xB4) == 0 && At<int>(memory, 0xB8) == 0); }
+    }
+    char* memory = Memory(0); *(void***)memory = table; CheckTable(memory, g_slots);
 }
 
 int main()

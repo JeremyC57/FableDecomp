@@ -2667,14 +2667,9 @@ _atexit	004012bc	009f0240
 ??1CBankFileAsync@@UAE@XZ	009d6490	009febc0
 ??1CResourceBank@@UAE@XZ	009fc690	009febc0
 ?Uninitialise@CTexture@@QAEXXZ	009f9f70	009febc0
-??_7BankState@@6B@	0129c82c	009febc0
 ??_7CGraphicDataBank@@6BCBankFileAsync@@@	0129c8cc	009febc0
 ??_7CGraphicDataBank@@6BCResourceBank@@@	0129c938	009febc0
-?Close@CBankFileNative@@UAEXXZ	009ce360	009febc0
-?erase@FrameArray@@QAEPAUGraphicInfoFrame@@PAU2@0@Z	00a00ed0	009febc0
-?erase@GraphicArray@@QAEPAUGraphicInfo@@PAU2@0@Z	00a00e60	009febc0
 ?resize@FrameArray@@QAEXI@Z	00a016f0	009ff440
-?Notify@Sub@@QAEXPAX@Z	00a01820	009ff8b0
 ??_7CManagedTextureOwner@@6B@	0129c848	009ffb50
 ??_7CManagedTexture@@6B@	0129c880	00a00600
 __imp__TryEnterCriticalSection@4	0143fd30	00a02140
@@ -9713,7 +9708,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetVolumeLevel@CVolumeTexture@@QBE?AVCVolume@@J@Z	00a67ea0	00a68130
 ?Initialise@CTexture@@QAE_NABVC2DExtentsI@@JABVCPixelFormat@@KW4ESurfacePool@@_N3@Z	009fa280	00a697a0
 ?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z	005669c0	00a6a540
-?resize@?$CArray@V?$CIVCountedPointer@VCManagedTextureData@@@@@@QAEXIABV?$CIVCountedPointer@VCManagedTextureData@@@@@Z	00a6c020	00a6a540
 ?Create@CIPhysicsFacesSegmentBase@@SIPBV1@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@@Z	00a86cd0	00a6c850
 ??$for_each@PAVC3DVector@@V?$CAddElements@VC3DVector@@@@@@YI?AV?$CAddElements@VC3DVector@@@@PAVC3DVector@@0V0@@Z	00a6ece0	00a6c890
 ?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingSphere@@@Z	00a75790	00a75460
@@ -28253,8 +28247,6 @@ __imp__LoadStringA@16	014402d4	0099d470
 ?LocalizedDialogBoxByLanguage@@YIHPAUHINSTANCE__@@PBDPAUHWND__@@P6GH2IIJ@ZG@Z	0099d4d0	0099d520
 __imp__DialogBoxParamA@20	014402dc	0099d520
 __imp__SetCursorPos@8	014403a0	00ab4700
-??0?$CCountedPointer@UCBankStateBlock@@@@QAE@PAUCBankStateBlock@@@Z	00b2e340	00b2c4e0
-?AddEntry@CGraphicDataBank@@QAEXABVCCharString@@K0V?$CCountedPointer@UCBankStateBlock@@@@@Z	009cd620	00b2c4e0
 ?GenerateMipmaps@CTexture@@QAEXKK@Z	009f9e60	00b2c4e0
 ?SetTextureManager@CGraphicDataBank@@QAEXABV?$CCountedPointer@VCTextureManager@@@@@Z	009fd870	00b2c4e0
 ?WriteTextureToBank@CEngineSurfaceCompositionManager@@AAEXAAVCTexture@@AAVCGraphicDataBank@@K_N@Z	00b2bd80	00b2c4e0
@@ -37122,7 +37114,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CEnvironment_dtor@@YIXPAVCEnvironment@@@Z	006b7380	006b7360
 ??1CGameScriptThing@@UAE@XZ	008d4740	008d4720
 ?CGraphicBankManager_dtor@@YIXPAVCGraphicBankManager@@@Z	009f86c0	009f8af0
-?CGraphicDataBank_dtor@@YIXPAVCGraphicDataBank@@@Z	009febc0	00a01800
 ?CGroupEntry_dtor@@YIXPAUCGroupEntry@@@Z	009cae60	009cae40
 ?CGuiVarTransferBool_Sink_004eb9a6@@YIXPAXHE@Z	004eb9a6	004ebace
 ?CGuiVarTransferBool_Sink_00721fe0@@YIXPAXHE@Z	00721fe0	00722070
@@ -37220,7 +37211,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Draw@CFrontEndManager@NUISystem@@QAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@@Z	00595222	0042df9e
 ?DrunkennessDeltaPerSecondOfDrinking@CTCDrunkenness@@0MB	0126deac	00948880
 ?Dtor@C3DAnimFileSequenceChunk@@QAEXXZ	00a55420	00aafff0
-?Dtor@C3DAnimFileXLoader@@QAEXXZ	00a996d0	00aa4a20
 ?Dtor@C3DMeshFileClothChunk@@QAEXXZ	00a9d3c0	00ac69d0
 ?Dtor@C3DMeshFileDummyObjectChunk@@QAEXXZ	00a9c980	00aab1a0
 ?Dtor@C3DMeshFilePrimitiveChunk@@QAEXXZ	00a9d3a0	00abeeb0
@@ -37719,7 +37709,6 @@ _ForwardTarget_007280c0	007280c0	007283f0
 _ForwardTarget_0073ac50	0073ac50	008d6770
 _ForwardTarget_00750dd0	00750dd0	00750e20
 _ForwardTarget_00a01c10	00a01c10	0043e0a0
-_ForwardTarget_00a42ea0	00a42ea0	00a42fb0
 _ForwardTarget_00c167e0	00c167e0	00c168a0
 _ForwardTarget_00c16800	00c16800	00c16890
 ?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	00c36480
@@ -48641,3 +48630,14 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ?MiniMapSetMarkerGraphic@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z	00891fa0	00891fa0
 ?SetMarkerGraphic@CMiniMapDisplay@@QAEXABVCThing@@J@Z	0082a340	00891fa0
 ?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z	0089b110	0089b110
+?PrepareDataForInclusion@CGraphicDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z	009fd990	009fd990
+?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	009ff8b0	009ff8b0
+?resize@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEXI@Z	00a01820	009ff8b0
+??_GCGraphicInfoFrame@@UAEPAXI@Z	00a009a0	00a009a0
+??_GCGraphicDataBank@@UAEPAXI@Z	00a01800	00a01800
+?UnloadResource@CData@CLipSyncDataBankEntry@@UAE_NXZ	00a42a80	00a42a80
+?OnResourceLoaded@CData@CLipSyncDataBankEntry@@UAEXXZ	00a42fb0	00a42fb0
+??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z	00a43580	00a43580
+??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z	00a437b0	00a437b0
+?resize@?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAEXIABV?$CIVCountedPointer@VCManagedTextureData@@@@@Z	00a6c020	00a6a540
+??_GC3DAnimFileXLoader@@UAEPAXI@Z	00aa4a20	00aa4a20

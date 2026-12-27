@@ -77,6 +77,11 @@ public:
     // Both original game PDBs return the selected array by const reference.
     const CArray<C2DLineF>& GetNavigationLines(long level) const;
 #endif
+#ifdef FABLE_RETAIL_CPHYSICSMESH_CTOR
+    // Opt-in (row 0x00A6DA40): Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public. Declaration only. Needs FABLE_RETAIL_PHYSICS_MESH_FILE_MAPS_PASS29 and
+    // FABLE_RETAIL_PHYSICS_MESH_READER_PASS30 (the readers that it calls).
+    CPhysicsMesh(const C3DMeshFile& file, class CMovableResourceMemoryPool* pool);   // 0x00A6DA40
+#endif
     virtual ~CPhysicsMesh();
 #ifdef FABLE_RETAIL_CPHYSICSMESH_CAST_PASS29
     bool GetPointIntersectionFromTo(const C3DVector&, const C3DVector&, CMeshIntersectionData&) const;
@@ -144,6 +149,11 @@ private:
 #endif
     void GenerateLineListFromBaseline(float base_line_z, CArray<C2DLineF>& line_list,
                                       CArray<long>& used_face_list) const;
+#endif
+#ifdef FABLE_RETAIL_CPHYSICSMESH_CTOR
+    void CalculateNavigationLineInfo();                                  // 0x00A74360
+    void CalculateSegmentation();                                        // 0x00A6C850
+    void CalculateCentreOfGravity();                                     // 0x00A6C890
 #endif
 #ifdef FABLE_RETAIL_CPHYSICSMESH_CALCULATEBOUNDINGINFO
     // Retail opt-in (egod2a, row 0x00A6C640): Ego_r.pdb / FableWin.pdb ?CalculateBoundingInfo@CPhysicsMesh@@AAEXXZ (private).

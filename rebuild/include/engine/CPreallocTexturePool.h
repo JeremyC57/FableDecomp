@@ -10,7 +10,12 @@
 class CPreallocTexturePool : public CResourceList {
 public:
     CPreallocTexturePool();                                             // 0x00A6A330
+#ifdef FABLE_RETAIL_CPREALLOCTEXTUREPOOL_COMPGEN_DTOR
+    // Opt-in (row 0x00A6A360 and its file): Ego_r.pdb and FableWin.pdb mark the destructor as the compiler's, so the class declares none.
+    void Initialise(unsigned long pool_index, unsigned long max_size, unsigned long count);   // 0x00A6A540
+#else
     virtual ~CPreallocTexturePool();
+#endif
     CManagedTextureData* Allocate();                                    // 0x00A69830
 #ifdef FABLE_RETAIL_CPREALLOCTEXTUREPOOL_FRAMEEND
     // Opt-in (N1_IDD, rows 0x00A696B0 / 0x00A696C0 and their unit 0x00A698B0): Ego_r.pdb / FableWin.pdb ?FrameEnd@CPreallocTexturePool@@QAEXXZ

@@ -1,0 +1,16 @@
+# leaf ??_ECGraphicDataBank@@WBGE@AEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??1GraphicInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?clear@GraphicArray@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GGraphicInfo@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?clear@FrameArray@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1FrameArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1BankState@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GBankState@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1GraphicBankState@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1TextureManagerPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	?CloseGraphics@CGraphicDataBank@@QAEXXZ
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??1GraphicArray@@QAE@XZ
+EQ	EQ	009febc0	a2,b	strong	278	278	n	y	??1CGraphicDataBank@@UAE@XZ
+EQ	EQ	00a01800	b,c	pickany	30	30	n	y	??_GCGraphicDataBank@@UAEPAXI@Z

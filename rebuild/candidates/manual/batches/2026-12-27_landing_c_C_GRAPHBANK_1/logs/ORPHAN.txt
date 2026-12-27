@@ -1,0 +1,25 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13701 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 39680 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: _CData_OnResourceLoaded _ForwardTarget_00a42ea0
+orphan check: preprocessor cache 42409 hits, 759 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39508 hits (3488 of them thin rows read from their unit), 172 compiled ($S/orphan_cache)
+  ??0?$CCountedPointer@UCBankStateBlock@@@@QAE@PAUCBankStateBlock@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CData@CLipSyncDataBankEntry@@QAE@PAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7BankState@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCGraphicInfoFrame@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddEntry@CGraphicDataBank@@QAEXABVCCharString@@K0V?$CCountedPointer@UCBankStateBlock@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CData_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGraphicDataBank_dtor@@YIXPAVCGraphicDataBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGraphicDataBank_scalar_deleting_destructor@@YIPAXPAVCGraphicDataBank@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Close@CBankFileNative@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@C3DAnimFileXLoader@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Notify@C@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Notify@Sub@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@C3DAnimFileXLoader@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnloadResource@CLipSyncDataBankEntry_CData@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?erase@FrameArray@@QAEPAUGraphicInfoFrame@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@GraphicArray@@QAEPAUGraphicInfo@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CArray@V?$CIVCountedPointer@VCManagedTextureData@@@@@@QAEXIABV?$CIVCountedPointer@VCManagedTextureData@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _CData_OnResourceLoaded: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00a42ea0: 0 landed objects define or reference it, 0 not cleared

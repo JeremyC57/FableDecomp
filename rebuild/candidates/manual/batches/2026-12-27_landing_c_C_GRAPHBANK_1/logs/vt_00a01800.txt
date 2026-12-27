@@ -1,0 +1,13 @@
+00a01800.obj ??_7CBankStateBlock@@6B@ retail 0129c82c slots 4 OK notes 0
+  0 OK 009fcca0 ??_ECBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+00a01800.obj ??_7CGraphicBankStateBlock@@6B@ retail 0129c888 slots 4 OK notes 0
+  0 OK 00a00920 ??_ECGraphicBankStateBlock@@UAEPAXI@Z ??_G bytes EQ (31)
+00a01800.obj ??_7CGraphicDataBank@@6BCBankFileAsync@@@ retail 0129c8cc slots 26 OK notes 0
+  BOUND 0129c8cc from the landed bindings; stored by the instruction at 009fea3d, 009febcb
+  BASE CBankFileAsync@@ at offset 0 by the type descriptor
+  0 OK 00a01800 ??_ECGraphicDataBank@@UAEPAXI@Z ??_G by name
+00a01800.obj ??_7CGraphicDataBank@@6BCResourceBank@@@ retail 0129c938 slots 1 OK notes 0
+  BOUND 0129c938 from the landed bindings; stored by the instruction at 009fea37, 009febd1
+  BASE CResourceBank@@ at offset 356 by the type descriptor
+  0 OK 00a013d0 ??_ECGraphicDataBank@@WBGE@AEPAXI@Z ??_G by name
+GATE2 OK

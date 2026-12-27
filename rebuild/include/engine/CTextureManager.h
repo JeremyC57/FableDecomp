@@ -14,6 +14,9 @@
 // default constructor ??0CTextureManager@@QAE@XZ 0x00A6A360 (Ego_r.pdb / FableWin.pdb; called at 0x00B2CC16 on this+0x9D4).
 // Members opaque (0x5D4 bytes, the generated retail size).
 #include "engine/CBaseClassNonCopyable.h"
+#ifdef FABLE_RETAIL_CTEXTUREMANAGER_POOLS
+#include "engine/CPreallocTexturePool.h"
+#endif
 class CTextureManager : public CBaseClassNonCopyable {
 public:
 #ifdef FABLE_RETAIL_TEXTURE_MIP_REDUCE_PASS29
@@ -26,8 +29,22 @@ public:
 #endif
     CTextureManager();                                       // 0x00A6A360
     virtual ~CTextureManager();                              // 0x00A6A440
+#ifdef FABLE_RETAIL_CTEXTUREMANAGER_POOLS
+    void Uninitialise();                                     // 0x00A696D0
+#endif
 private:
+#ifdef FABLE_RETAIL_CTEXTUREMANAGER_POOLS
+    // Opt-in (row 0x00A6A360 and its file): the members, as in Ego_r.pdb and FableWin.pdb, with pools of 0x54 bytes.
+    bool                 Initialised;                        // +0x04
+    unsigned long        PoolCount;                          // +0x08
+    unsigned long        PreallocSizes[16];                  // +0x0c
+    CPreallocTexturePool PreallocPools[16];                  // +0x4c
+    unsigned long        FailedAllocations[16];              // +0x58c
+    long                 BufferSize;                         // +0x5cc
+    void*                TextureBuffer;                      // +0x5d0
+#else
     unsigned char Unmodeled_0x004[0x5d0];
+#endif
 };
 FABLE_STATIC_ASSERT_AT(24, sizeof(CTextureManager) == 0x5d4);
 #else

@@ -1,0 +1,8 @@
+??0?$CCountedPointer@VCTexture@@@@QAE@XZ
+??0?$CCountedPointer@VCVolumeTexture@@@@QAE@XZ
+??0?$CIVCountedPointer@VCManagedTextureData@@@@QAE@XZ
+??0?$scoped_ptr@UIDirect3DVolumeTexture9@@@@QAE@XZ
+??0CTexture@@QAE@XZ
+??4?$CIVCountedPointer@VCManagedTextureData@@@@QAEAAV0@PAVCManagedTextureData@@@Z
+??A?$CArray@V?$CIVCountedPointer@VCManagedTextureData@@@@@@QAEAAV?$CIVCountedPointer@VCManagedTextureData@@@@K@Z
+?Release@CResource@@QAEXXZ

@@ -30,7 +30,14 @@ class CLipSyncDataBank;
 // Ego_r's CData has its first counted pointer at +0x1c and the second at +0x24.
 class CLipSyncDataBankEntry::CData : public CResource {
 public:
+#ifdef FABLE_RETAIL_LIPSYNC_CDATA_COMPGEN_DTOR
+    // Opt-in (row 0x00A42980 and its file): the constructor stands in the class (BeginLoading expands it, 0x00A43580 is its copy). Ego_r.pdb and FableWin.pdb mark the
+    // destructor as the compiler's, so the class declares none.
+    // Needs FABLE_RETAIL_LIPSYNC_GETDATA_PASS33 (BuildLipSync, BeginLoading).
+    CData(CLipSyncDataBankEntry& owner, CLipSyncDataBank& bank) : Owner(&owner), Bank(&bank) { }
+#else
     virtual ~CData();
+#endif
     virtual bool UnloadResource();
     virtual bool IsResourceLoaded() const;
     virtual void OnResourceLoaded();
@@ -41,6 +48,9 @@ public:
         return size;
     }
 private:
+#ifdef FABLE_RETAIL_LIPSYNC_CDATA_COMPGEN_DTOR
+    friend class CLipSyncDataBankEntry;
+#endif
 #ifdef FABLE_RETAIL_LIPSYNC_GETDATA_PASS33
     friend class CLipSyncDataBank;
 public:

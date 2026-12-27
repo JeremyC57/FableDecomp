@@ -10,13 +10,22 @@ struct IDirect3DTexture9;
 #include "boost/scoped_ptr.h"
 struct IDirect3DVolumeTexture9;
 #endif
+#ifdef FABLE_RETAIL_CMANAGEDTEXTUREDATA_COMPGEN_DTOR
+#include "engine/Direct3DVolumeTexture9.h"
+#endif
 class CManagedTextureData : public CResource {
 public:
 #ifdef FABLE_RETAIL_TEXTUREPOOL_RESIZE_PASS30
     // FableWin 03184A90 and 03184C70. Both constructors in ResizePool are expanded in retail.
+#ifdef FABLE_RETAIL_CMANAGEDTEXTUREDATA_COMPGEN_DTOR
+    // Opt-in (row 0x00A6A360 and its file; needs FABLE_RETAIL_TEXTUREPOOL_RESIZE_PASS30): the constructor 0x00A69980 is written in the file, and no destructor is
+    // declared, because Ego_r.pdb and FableWin.pdb mark it as the compiler's.
+    CManagedTextureData();
+#else
     CManagedTextureData()
         : Width(0), Height(0), Owner(0), D3DHeader(0), Data(0), AllocSize(0), PoolIndex(0),
           Allocated(false), Locked(false), BusyFlag(false) {}
+#endif
     void Initialise(unsigned long alloc_size, unsigned long pool_index)
     {
         Texture.Reset(new CTexture());
@@ -27,7 +36,7 @@ public:
 #ifdef FABLE_RETAIL_PASS22_RESOURCE_ORIGINAL_SPECIAL_MEMBERS
     CManagedTextureData();
 #endif
-#ifndef FABLE_RETAIL_PASS22_RESOURCE_ORIGINAL_SPECIAL_MEMBERS
+#if !defined(FABLE_RETAIL_PASS22_RESOURCE_ORIGINAL_SPECIAL_MEMBERS) && !defined(FABLE_RETAIL_CMANAGEDTEXTUREDATA_COMPGEN_DTOR)
     virtual ~CManagedTextureData();
 #endif
 #ifdef FABLE_RETAIL_CTEXTUREMANAGER_ALLOCATETEXTURE

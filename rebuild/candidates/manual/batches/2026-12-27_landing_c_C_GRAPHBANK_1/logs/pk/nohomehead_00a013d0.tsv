@@ -1,0 +1,12 @@
+??1BankState@@UAE@XZ
+??1CTexture@@QAE@XZ
+??1FrameArray@@QAE@XZ
+??1GraphicArray@@QAE@XZ
+??1GraphicBankState@@UAE@XZ
+??1GraphicInfo@@QAE@XZ
+??1TextureManagerPointer@@QAE@XZ
+??_GBankState@@UAEPAXI@Z
+??_GGraphicInfo@@QAEPAXI@Z
+?CloseGraphics@CGraphicDataBank@@QAEXXZ
+?clear@FrameArray@@QAEXXZ
+?clear@GraphicArray@@QAEXXZ

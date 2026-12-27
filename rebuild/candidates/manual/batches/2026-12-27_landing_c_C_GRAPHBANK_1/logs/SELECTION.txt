@@ -1,0 +1,7 @@
+SELECTION_CHANGE 00a01800 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCGraphicDataBank@@UAEPAXI@Z
+SELECTION_CHANGE 00a2cfa0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
+SELECTION_CHANGE 00a2cfe0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
+SELECTION_CHANGE 00a43580 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CData@CLipSyncDataBankEntry@@QAE@AAV1@AAVCLipSyncDataBank@@@Z
+SELECTION_CHANGE 00a437b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCData@CLipSyncDataBankEntry@@UAEPAXI@Z
+SELECTION_CHANGE 00aa4a20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GC3DAnimFileXLoader@@UAEPAXI@Z
+SELECTION_CHANGE summary: 36 rows measured, 30 unchanged, 6 changed, 0 not measured
