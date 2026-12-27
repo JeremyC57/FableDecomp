@@ -1,0 +1,4 @@
+# leaf ??_GCTB_Bard@CV_TalentlessBardScript@NScript@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+EQ	EQ	00cdebf0	c	pickany	30	30	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+EQ	EQ	00ed7d50	b	strong	80	80	n	n	??0CTB_Bard@CV_TalentlessBardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z

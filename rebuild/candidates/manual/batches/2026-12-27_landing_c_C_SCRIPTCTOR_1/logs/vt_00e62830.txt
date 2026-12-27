@@ -1,0 +1,9 @@
+00e62830.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00e62830.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00e62830.obj ??_7CV_ChickenKickingScript@NScript@@6B@ retail 012e7318 slots 5 OK notes 0
+  BOUND 012e7318 from the landed bindings; stored by the instruction at 00e62848
+  0 OK 00e68e90 ??_ECV_ChickenKickingScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012e732c starts here, stored by the instruction at 00e62921
+GATE2 OK

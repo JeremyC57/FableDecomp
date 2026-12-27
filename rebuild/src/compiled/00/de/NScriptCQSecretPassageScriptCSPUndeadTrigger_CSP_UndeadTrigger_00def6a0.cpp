@@ -19,75 +19,21 @@
 // Naming wave 35: identity reg 00deccb0 "SP_UndeadTrigger" in 00decad0; Alloc 00def620; vtable 012ddf3c; called by the Alloc after operator new; PDB ??0CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@; refs(call)=Alloc; Anniversary RTTI agrees (high); was CVtable_012ddf3c::CVtable_012ddf3c (wave3/labels_alloc.tsv); PDB ??0CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z in FableWin.pdb.
 //   Was `??0CVtable_012ddf3c@@QAE@PAUCScript@@PAXABVCScriptThing@@@Z`: the parent stand-in CScript is the PDB outer NScript::CQ_SecretPassageScript and the class is nested in it with the PDB
 //   parameter types (the parent by reference, as the PDB spells it; same pointer ABI); same bytes.
-class CScriptDataBase;
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+#define FABLE_RETAIL_CQ_SECRETPASSAGESCRIPT_UNDEADTRIGGER
+#include "fable_string.h"
 #include "engine/C3DVector.h"
-#include "engine/fable_slot_types.h"
-struct CScriptThingImpl;
-
-class CScriptThing : public CBaseClass { public:              // vtable 0x01238C8C, 0x0C bytes
-    virtual ~CScriptThing() { }            // 0x004AA840
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 78
-#include "engine/CScriptThingSlots.h"
-    CCountedPointer<CScriptThingImpl> PImp;   // +0x04; zeroed after the vtable store
-    CScriptThing() { }
-    CScriptThing(const CScriptThing& other);   // 0x004ABE90
-};
-
-namespace NScript {
-class CQ_SecretPassageScript {
-public:
-    unsigned char _pad[0x40];
-    void* m_pContext;                      // +0x40
-public:
-    class CSP_UndeadTrigger;         // the entity class below (naming wave 35)
-};
-}
-using NScript::CQ_SecretPassageScript;
-
-// The context store precedes the base vtable store, so it belongs to a root class whose inline
-// constructor is inlined here (its own vtable store is dead and dropped).
-struct CVtable_012c3224_Root {
-    virtual void v00();
-    void* m_pContext;                      // +0x04
-    CVtable_012c3224_Root(void* context) : m_pContext(context) { }
-};
-
-struct CVtable_012c3224 : CVtable_012c3224_Root {
-    virtual void v00();
-    CScriptThing m_thing;                  // +0x08
-    CVtable_012c3224(CQ_SecretPassageScript* owner, const CScriptThing& thing) : CVtable_012c3224_Root(owner->m_pContext), m_thing(thing) { }
-};
-
-// Three words cleared after the derived vtable store: a member object with an inline constructor.
-template<class T> struct CArrayAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer with its own constructor
-    T* p;
-    CArrayAllocProxy(T* v) : p(v) { }
-};
-struct CStateWords {                       // a 12-byte STLport vector: start, finish, alloc-proxy end
-    long*                  _M_start;       // +0x00
-    long*                  _M_finish;      // +0x04
-    CArrayAllocProxy<long> _M_end_of_storage;   // +0x08
-    CStateWords() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-};
-
-namespace NScript {
-class CQ_SecretPassageScript::CSP_UndeadTrigger : public CVtable_012c3224 {
-public:
-    virtual void v00();
-    CQ_SecretPassageScript* m_pOwner;                     // +0x14
-    void* m_pArgument;                     // +0x18
-    CStateWords m_state;                   // +0x1C
-    CScriptThing m_target;                 // +0x28
-    CSP_UndeadTrigger(CQ_SecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me);
-};
-}
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "stlport/fable_containers.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/NScript_CQ_SecretPassageScript.h"
+inline CScriptThing::CScriptThing() { }
 
 NScript::CQ_SecretPassageScript::CSP_UndeadTrigger::CSP_UndeadTrigger(CQ_SecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me)
-    : CVtable_012c3224((&parent), me), m_pOwner((&parent))
+    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
 {
-    m_pArgument = ((void*)data);
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
 }

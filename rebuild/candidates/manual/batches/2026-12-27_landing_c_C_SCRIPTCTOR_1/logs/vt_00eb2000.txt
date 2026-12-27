@@ -1,0 +1,11 @@
+00eb2000.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00eb2000.obj ??_7CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@6B@ retail 012efee8 slots 7 OK notes 0
+  BOUND 012efee8 from the landed bindings; stored by the instruction at 00eb2029
+  0 OK 00eb62e0 ??_ECMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z ??_G by name
+00eb2000.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00eb2000.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

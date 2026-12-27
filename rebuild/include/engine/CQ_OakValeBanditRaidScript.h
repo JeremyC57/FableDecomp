@@ -9,6 +9,12 @@
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_OakValeBanditRaidScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CQ_OAKVALEBANDITRAIDSCRIPT_CTOR
+    // Opt-in (rows 0x00DBF190 and 0x00DC24E0): the constructor and Alloc, which expands it; names in FableWin.pdb, Ego_d.pdb / Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
+public:
+    CQ_OakValeBanditRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+#endif
 #ifdef FABLE_RETAIL_CQ_OAKVALEBANDITRAIDSCRIPT_EMIT_VFTABLE
 public:
     // Opt-in (row 0x00DC2540, the deleting destructor). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so that

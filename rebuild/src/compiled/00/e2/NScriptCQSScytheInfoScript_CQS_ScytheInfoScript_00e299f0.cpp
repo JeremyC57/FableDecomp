@@ -13,53 +13,23 @@
 // Naming wave 35: identity level-script ctor: called by the Alloc 00e2ab00 on the new block, stores script vtable 012e22c8; PDB ??0CQS_ScytheInfoScript@NScript@@QAE@PAVCScriptDataBase@@...; outer CQS_ScytheInfoScript proven by its Main 00e29b20 entity registrations; was CScriptRecordSet_00e299f0::CScriptRecordSet_00e299f0 (wave3/labels_alloc.tsv); PDB ??0CQS_ScytheInfoScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z in Ego_r.pdb / FableWin.pdb.
 //   Was `??0CScriptRecordSet_00e299f0@@QAE@JJ@Z`; the class is renamed into NScript and takes the PDB parameter types, handed to the row's
 //   argument-carrying base model unchanged (data = the first argument, stored at +0x44; the interface at +0x40); same bytes.
-class CScriptDataBase;
-class CGameScriptInterfaceBase;
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-class CScriptBase { public:              // vtable 0x012C1648, 0x40 bytes (naming wave 35: the stand-in CScriptBase is CScriptBase, ctor 0x00CB8110)
-    virtual ~CScriptBase();
-    unsigned char _body[0x3c];
-    CScriptBase();                  // 0x00CB8110
-};
-struct _Rb_tree_node_base {
-    char                _M_color;           // +0x00
-    _Rb_tree_node_base* _M_parent;          // +0x04
-    _Rb_tree_node_base* _M_left;            // +0x08
-    _Rb_tree_node_base* _M_right;           // +0x0c
-};
-template <unsigned int NodeSize> struct _Rb_tree_base {
-    _Rb_tree_node_base* _M_header;
-    _Rb_tree_base() : _M_header(0) { _M_header = (_Rb_tree_node_base*)malloc(NodeSize); }
-};
-template <unsigned int NodeSize> struct CRetailMap : _Rb_tree_base<NodeSize> {   // STLport map/_Rb_tree (12 bytes)
-    unsigned long _M_node_count;
-    unsigned char _M_key_compare;
-    CRetailMap() : _M_node_count(0) { _M_empty_initialize(); }
-    void _M_empty_initialize()
-    {
-        this->_M_header->_M_color = 0;
-        this->_M_header->_M_parent = 0;
-        this->_M_header->_M_left = this->_M_header;
-        this->_M_header->_M_right = this->_M_header;
-    }
-};
-struct __declspec(novtable) CScriptRecordSetBase_00e299f0 : CScriptBase {   // inline intermediate base
-    long             m_40;                  // +0x40
-    long             m_44;                  // +0x44
-    CScriptRecordSetBase_00e299f0(long a, long b) : m_40(b), m_44(a) {}
-};
-namespace NScript {
-class CQS_ScytheInfoScript : public CScriptRecordSetBase_00e299f0 {
-public:   // vtable 0x012E22C8, 0x64 bytes
-    long             m_48;                  // +0x48
-    CRetailMap<0x18> m_map4c;               // +0x4c (8-byte values)
-    CRetailMap<0x24> m_map58;               // +0x58 (20-byte values)
-    CQS_ScytheInfoScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CQS_ScytheInfoScript();    // ??1CQS_ScytheInfoScript@NScript@@UAE@XZ
-};
-}
-using NScript::CQS_ScytheInfoScript;
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_CUTSCENE_ACTOR_CLEAR_SIZE_PASS31
+#define FABLE_RETAIL_SCYTHE_INFO_PASS30
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterface.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/fable_script_cutscene.h"
+#include "engine/CQS_ScytheInfoScript.h"
+
 NScript::CQS_ScytheInfoScript::CQS_ScytheInfoScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
-    : CScriptRecordSetBase_00e299f0((long)data, (long)&game)
+    : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
 {
 }

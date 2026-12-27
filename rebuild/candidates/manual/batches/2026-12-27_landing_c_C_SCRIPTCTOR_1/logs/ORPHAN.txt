@@ -1,0 +1,10 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13723 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 182 landed candidate objects
+orphan check: preprocessor cache 182 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 182 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CScriptBaseNative@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CScriptThingConstructorView@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012c3224@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?g_pGameScriptInterface@@3PAUGameCalls@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A: 0 landed objects define or reference it, 0 not cleared

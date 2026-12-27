@@ -13,47 +13,22 @@
 // Naming wave 35: identity reg 00edef4d "TH_SnowTroll" in 00eded10; Alloc 00ee0240; vtable 012f42b0; called by the Alloc after operator new; PDB ??0CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@; refs(call)=Alloc; Anniversary RTTI agrees (high); was under-qualified CTH_SnowTroll::CTH_SnowTroll (wave3/labels_alloc.tsv); PDB ??0CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z in FableWin.pdb.
 //   Was `??0CTH_SnowTroll@@QAE@PAUCScriptOwner@@PAXABVCScriptThing@@@Z`: the parent stand-in CScriptOwner is the PDB outer NScript::CV_TravellingHeroesScript and the class is nested in it with the PDB
 //   parameter types (the parent by reference, as the PDB spells it; same pointer ABI); same bytes.
-class CScriptDataBase;
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+#define FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_CTH_SNOWTROLL_CTOR
+#define FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_CTH_SNOWTROLL_VIRTUALS
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+#include "stlport/fable_containers.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CV_TravellingHeroesScript.h"
 inline CScriptThing::CScriptThing() { }
-inline CScriptThing::~CScriptThing() { }
-inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-namespace NScript {
-class CV_TravellingHeroesScript {
-public:                         // the quest script that owns this entity script
-    unsigned char _pad00[0x40];
-    void*         m_pInterface;               // +0x40 CGameScriptInterfaceBase*
-public:
-    class CTH_SnowTroll;             // the entity class below (naming wave 35)
-};
-}
-using NScript::CV_TravellingHeroesScript;
-class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
-    virtual void v00();
-    void*        Game;                        // +0x04
-    CScriptThing Me;                          // +0x08
-    CEntityScriptBase(const CScriptThing& thing, void* game) : Game(game), Me(thing) { }
-};
-
-namespace NScript {
-class CV_TravellingHeroesScript::CTH_SnowTroll : public CEntityScriptBase {   // vtable 0x012F42B0
-public:
-    CV_TravellingHeroesScript* ParentClass;                // +0x14 CV_TravellingHeroesScript*
-    void*         PMasterData;                // +0x18 CQ_SunnyvaleMasterData*
-    CScriptThing  Entrance;                      // +0x1c
-    CScriptThing  Exit;                      // +0x28
-    virtual void v00();
-    CTH_SnowTroll(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me);
-};
-}
 
 NScript::CV_TravellingHeroesScript::CTH_SnowTroll::CTH_SnowTroll(CV_TravellingHeroesScript& parent, CScriptDataBase* data, const CScriptThing& me)
-    : CEntityScriptBase(me, parent.m_pInterface), ParentClass((&parent))
+    : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
 {
-    PMasterData = ((void*)data);
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
 }

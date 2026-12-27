@@ -12,47 +12,19 @@
 //   interface at +0x40) is a plain initialiser of the base stored before the base vtable, ParentClass an initialiser, the
 //   CCharString array (constructor only, no destructor in the TU) an inline counted loop, PMasterData a body assignment
 //   stored last.
-class CGameScriptInterface;
-class CScriptDataBase;
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_CTORS
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline CScriptThing::~CScriptThing() { }
-inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
-    virtual void v00();
-    CGameScriptInterface* Game;               // +0x04 (a plain initialiser: stored before the vtable)
-    CScriptThing          Me;                 // +0x08
-    CEntityScriptBase(const CScriptThing& thing, CGameScriptInterface* game) : Game(game), Me(thing) { }
-};
-class CCharString { public:
-    void* PStringData;
-    CCharString();                            // 0x0099E4B0
-};
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_OpeningGraveyardSecretPassageScript {          // the owning quest script (retail 0x74 bytes): only Game is read
-public:
-    unsigned char         _pad00[0x40];                 // CScriptBase
-    CGameScriptInterface* Game;                         // +0x40 (CLevelScriptBase<T>::Game)
-    class CSecretPassageSkeleton;
-};
-class CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton : public CEntityScriptBase {   // vtable 0x012DA494
-public:
-    CQ_OpeningGraveyardSecretPassageScript* ParentClass;   // +0x14
-    CQ_SunnyvaleMasterData*                 PMasterData;   // +0x18
-    bool                                    returned[4];   // +0x1c
-    CCharString                             skeleton_object[4];   // +0x20
-    bool                                    collected_all; // +0x30
-    virtual void v00();
-    CSecretPassageSkeleton(CQ_OpeningGraveyardSecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me);
-};
-CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::CSecretPassageSkeleton(CQ_OpeningGraveyardSecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me)
-    : CEntityScriptBase(me, parent.Game), ParentClass(&parent)
+#include "stlport/fable_containers.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CQ_OpeningGraveyardSecretPassageScript.h"
+
+NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::CSecretPassageSkeleton(CQ_OpeningGraveyardSecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
 {
     PMasterData = (CQ_SunnyvaleMasterData*)data;
-}
 }

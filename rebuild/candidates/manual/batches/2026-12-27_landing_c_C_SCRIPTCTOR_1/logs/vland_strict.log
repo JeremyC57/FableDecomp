@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00cf91f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e016f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e68e90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00cf91f0 RELOCATION_MATCH NScript::CLadyGreyWifeManagerScript::??_GCLadyGreyWifeManagerScript@NScript@@UAEPAXI@Z
+  00e016f0 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CDarkwoodTrader::??_GCDarkwoodTrader@CQ_TraderEscortScript@NScript@@UAEPAXI@Z
+  00e68e90 RELOCATION_MATCH NScript::CV_ChickenKickingScript::??_GCV_ChickenKickingScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00d005c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e32350   RELOCATION_MATCH PASS   CV_ArcheryCompetitionScript
+
+WINS: 2
+  00d005c0 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::??_GCQ_AwakeningTheOracleScript@NScript@@UAEPAXI@Z
+  00e32350 RELOCATION_MATCH NScript::CV_ArcheryCompetitionScript::??0CV_ArcheryCompetitionScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+addr       parity           behav  name
+00dc3ea0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e62830   RELOCATION_MATCH PASS   CV_ChickenKickingScript
+
+WINS: 2
+  00dc3ea0 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::??_GCSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@UAEPAXI@Z
+  00e62830 RELOCATION_MATCH NScript::CV_ChickenKickingScript::??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

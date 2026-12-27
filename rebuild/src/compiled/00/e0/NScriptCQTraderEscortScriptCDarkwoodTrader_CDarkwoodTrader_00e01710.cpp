@@ -15,52 +15,5 @@
 //   0x14, ParentClass +0x14, PMasterData +0x18, Infected +0x1C, BrainState +0x20, CurrentAIState +0x24, PreviousAIState +0x28,
 //   IncubationTime +0x2C, TraderHealthID +0x30, GreetedBuddy / LeadToCamp / InSafeZone +0x34..+0x36, RegulateFollowStateComment +0x38,
 //   RegulateBanterComment +0x3C. engine/CEntityScriptBase.h, engine/CLevelScriptBase.h, engine/CTimer.h (FABLE_RETAIL_NSCRIPT).
-// TU: the PDB ctor is defined (retail keeps it out of line at 0x00E01670), which emits the vtable, ??_G and this implicit dtor (as the
-//   landed CBriarRose dtor 0x00D9FED0).
-void operator delete(void* p);                          // 0x00BFE9BC
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS)
-#include "engine/CTimer.h"
-inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
-#include "engine/CCountedPointer.h"
-#include "engine/CBaseClass.h"
-#include "engine/CScriptThing.h"
-#include "engine/CEntityScriptBase.h"
-#include "engine/CLevelScriptBase.h"
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_TraderEscortScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CDarkwoodTrader : public CEntityScriptBase {
-    public:
-        CQ_TraderEscortScript*  ParentClass;                            // +0x14
-        CQ_SunnyvaleMasterData* PMasterData;                            // +0x18
-        long                    Infected;                               // +0x1c
-        long                    BrainState;                             // +0x20
-        long                    CurrentAIState;                         // +0x24
-        long                    PreviousAIState;                        // +0x28
-        CTimer                  IncubationTime;                         // +0x2c
-        long                    TraderHealthID;                         // +0x30
-        bool                    GreetedBuddy;                           // +0x34
-        bool                    LeadToCamp;                             // +0x35
-        bool                    InSafeZone;                             // +0x36
-        CTimer                  RegulateFollowStateComment;             // +0x38
-        CTimer                  RegulateBanterComment;                  // +0x3c
-        CDarkwoodTrader(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-        virtual void Main();
-        virtual void Init();
-        virtual void OnPersist(CPersistContext& context);
-        virtual void OnPredicateFail();
-    public:
-        virtual CScriptBase* GetParentScript() const;
-    };
-};
-FABLE_STATIC_ASSERT(sizeof(CQ_TraderEscortScript::CDarkwoodTrader) == 0x40);
-CQ_TraderEscortScript::CDarkwoodTrader::CDarkwoodTrader(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me)   // 0x00E01670
-    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-{
-    PMasterData = (CQ_SunnyvaleMasterData*)data;
-}
-}
+// TU: the compiler writes this function in the file of 0x00E01670, which is included with no code of its own.
+#include "../src/compiled/00/e0/NScriptCQTraderEscortScriptCDarkwoodTrader_CDarkwoodTrader_00e01670.cpp"

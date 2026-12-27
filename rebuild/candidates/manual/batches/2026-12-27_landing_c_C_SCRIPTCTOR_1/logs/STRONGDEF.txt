@@ -1,0 +1,6 @@
+SAME	0x00CD4490 selection 1 -> 2 (pickany) v 0x00D907B0 (pickany): ??0CCounter@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00CD4490 selection 1 -> 2 (pickany) v 0x00D90B30 (pickany): ??0CCounter@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00CD4490 selection 1 -> 2 (pickany) v 0x00E5D140 (pickany): ??0CCounter@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00CD4490 selection 1 -> 2 (pickany) v 0x00E5F2B0 (pickany): ??0CCounter@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00CD4490 selection 1 -> 2 (pickany) v 0x00E62760 (pickany): ??0CCounter@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00CD4490 selection 1 -> 2 (pickany) v 0x00EFCC50 (pickany): ??0CCounter@@QAE@XZ [comdat_cmp IDENTICAL]

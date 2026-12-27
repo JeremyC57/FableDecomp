@@ -10,6 +10,11 @@
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CV_ArcheryCompetitionScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+#ifdef FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_VIRTUALS
+    // Opt-in (row 0x00E32350): slot 1 of the class table 0x012E2EE4; names in Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
+public:
+    virtual void RegisterMain();                                         // 0x00E324A0 (slot 1)
+#endif
 #ifdef FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_EMIT_VFTABLE
 public:
     // Opt-in (row 0x00E37660, the deleting destructor; C_SCRIPTNAMES_1). Fidelity: scaffolding, not retail -- a constructor without a retail counterpart, so

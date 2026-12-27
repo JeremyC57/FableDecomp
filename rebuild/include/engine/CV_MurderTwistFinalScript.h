@@ -378,6 +378,10 @@ public:
     };
     class CMurderTwistSheriffGuard : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_CMURDERTWISTSHERIFFGUARD_CTOR
+        // Opt-in (row 0x00EB2000): the constructor; names in FableWin.pdb, Ego_d.pdb.
+        CMurderTwistSheriffGuard(CV_MurderTwistFinalScript&, CScriptDataBase*, const CScriptThing&);   // 0x00EB2000 ??0CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+#endif
 #ifdef FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_SHERIFFS_EMIT_VFTABLE
         // Opt-in (rows 0x00EB62B0 and 0x00EB62E0, the deleting destructors). Fidelity: scaffolding, not retail -- a constructor without a retail
         // counterpart, so that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.

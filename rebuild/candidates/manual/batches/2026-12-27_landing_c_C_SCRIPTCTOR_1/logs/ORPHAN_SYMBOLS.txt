@@ -1,0 +1,5 @@
+??0CScriptBaseNative@@QAE@XZ	00cb8110
+??_7CScriptThingConstructorView@@6B@	01238c8c
+??_7CVtable_012c3224@@6B@	012c3224
+?g_pGameScriptInterface@@3PAUGameCalls@@A	0143e8f8
+?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A	0143e8f8

@@ -1,67 +1,87 @@
-// Behaviour test for NScript::CQ_HeroSoulsGuildmasterScript::CQ_HeroSoulsGuildmasterScript (0x00D84B50): the level-script base stores the game interface and master
-// data, and each STLport map member gets a malloc'd header node that is red, parentless and points at itself.
+// Behaviour test for 0x00D84B50 CQ_HeroSoulsGuildmasterScript::CQ_HeroSoulsGuildmasterScript: runs the row's own constructor from the row's object: calls, every byte written or left alone, each function of the class table, and the destructor behind it.
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
+#include <cstdarg>
+#include <new>
+#include "engine/C3DVector.h"
 
-class CGameScriptInterfaceBase { public: int id; };
-class CScriptDataBase { public: int id; };
-static int g_mallocs = 0;
-static int g_scriptBaseCtors = 0;
-class CScriptBase { public:
-    CScriptBase() { ++g_scriptBaseCtors; }
-    virtual ~CScriptBase() { }
-};
-template <class TData> struct CLevelScriptBase : CScriptBase {
-    CGameScriptInterfaceBase* Game;
-    TData* MasterScriptData;
-    CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), MasterScriptData((TData*)data) { }
-};
-struct CNodeBase { bool color; CNodeBase* parent; CNodeBase* left; CNodeBase* right; };
-template <class V> struct CNode : CNodeBase { V value; };
-template <class V> struct CMap {
-    CNode<V>* header;
-    unsigned int node_count;
-    CMap() : header(0)
-    {
-        header = (CNode<V>*)std::malloc(sizeof(CNode<V>));
-        ++g_mallocs;
-        node_count = 0;
-        header->color = false;
-        header->parent = 0;
-        header->left = header;
-        header->right = header;
-    }
-};
-template <class T> struct CVector {
-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
-    CVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-};
-class CThing { public: int id; };
-struct CPairStrStr { void* first; void* second; };
-struct CPairStrActor { void* first; void* second[4]; };
-template <class V> bool Empty(const CMap<V>& m)
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CQ_HEROSOULSGUILDMASTERSCRIPT_ALLOC_DECLS
+#define FABLE_RETAIL_CQ_HEROSOULSGUILDMASTERSCRIPT_VIRTUALS
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterface.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CQ_HeroSoulsGuildmasterScript.h"
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+static void Unexpected(int line) { std::printf("unexpected call, line %d\n", line); std::exit(1); }
+#define STUB { Unexpected(__LINE__); }
+#define STUBR(x) { Unexpected(__LINE__); return x; }
+// The log: the calls made outside the row's object, in their order
+static char g_log[4000];
+static void Log(const char* format, ...) { char s[200]; va_list v; va_start(v, format); _vsnprintf(s, 199, format, v); s[199] = 0; va_end(v); if (std::strlen(g_log) > 3700) Unexpected(__LINE__); if (*g_log) std::strcat(g_log, ", "); std::strcat(g_log, s); }
+static bool Same(const char* what, const char* expected) { bool r = !std::strcmp(g_log, expected); if (!r) { ++g_failed; std::printf("LOG %s|%s\n", what, g_log); } *g_log = 0; return r; }
+static const char g_empty[] = "";
+CCharString::~CCharString() { Log("~string"); }
+static unsigned long g_memory[0x100], g_parent[0x40], g_data[2], g_impl[2], g_info[4]; static void* g_thing[3];
+// The game interface: a table of 920 functions, only the ones named here may be called
+static void __fastcall Never() { Unexpected(__LINE__); }
+static void* g_slots[920]; static void* g_game[1] = { g_slots }; static int g_timer = 0;
+static long __fastcall RegisterTimer(void* self, int) { CHECK(self == g_game); ++g_timer; Log("RegisterTimer"); return 1000 + g_timer; }
+static void __fastcall DeregisterTimer(void* self, int, int timer) { CHECK(self == g_game); Log("DeregisterTimer %d", timer); }
+static long __fastcall GetWorldFrame(void* self, int) { CHECK(self == g_game); Log("GetWorldFrame"); return 777; }
+void operator delete(void* p) { if (p == g_memory) Log("delete"); else std::free(p); }
+CBaseClass::CBaseClass() { }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+CScriptBase::CScriptBase() { Log("CScriptBase()"); }
+CScriptBase::~CScriptBase() { Log("~CScriptBase"); }
+void CScriptBase::RegisterMain() { Log("CScriptBase::RegisterMain"); }
+void CScriptBase::Main() { Log("CScriptBase::Main"); }
+void CScriptBase::Init() { Log("CScriptBase::Init"); }
+void CScriptBase::OnPersist(CPersistContext&) { Log("CScriptBase::OnPersist"); }
+void NScript::CQ_HeroSoulsGuildmasterScript::OnPersist(CPersistContext&) { Log("CQ_HeroSoulsGuildmasterScript::OnPersist"); }
+void NScript::CQ_HeroSoulsGuildmasterScript::Init() { Log("CQ_HeroSoulsGuildmasterScript::Init"); }
+void NScript::CQ_HeroSoulsGuildmasterScript::Main() { Log("CQ_HeroSoulsGuildmasterScript::Main"); }
+void NScript::CQ_HeroSoulsGuildmasterScript::RegisterMain() { Log("CQ_HeroSoulsGuildmasterScript::RegisterMain"); }
+// One word of the object: cc = left alone, else what stands there (game, data, parent, the two words of the script object, "" = a string, new = memory)
+static void Word(unsigned long v)
 {
-    return m.header != 0 && m.node_count == 0 && !m.header->color && m.header->parent == 0
-        && m.header->left == m.header && m.header->right == m.header;
+    const unsigned char* b = (const unsigned char*)&v; char s[40]; int left = 0; for (int i = 0; i < 4; ++i) left += b[i] == 0xcc;
+    if (v == (unsigned long)g_empty) std::strcpy(s, "\"\""); else if (v == (unsigned long)g_game) std::strcpy(s, "game"); else if (v == (unsigned long)g_data) std::strcpy(s, "data"); else if (v == (unsigned long)g_parent) std::strcpy(s, "parent");
+    else if (v == (unsigned long)g_impl) std::strcpy(s, "impl"); else if (v == (unsigned long)g_info) std::strcpy(s, "info");
+    else if (left == 4) std::strcpy(s, "cc"); else if (left) std::sprintf(s, "%02x.%02x.%02x.%02x", b[0], b[1], b[2], b[3]); else if (v < 0x10000) std::sprintf(s, "%d", (int)v); else std::strcpy(s, "ptr");
+    Log("%s", s);
 }
-class CQ_HeroSoulsGuildmasterScript : public CLevelScriptBase<CScriptDataBase> {
-public:
-    CMap<CPairStrStr> csargs;
-    CQ_HeroSoulsGuildmasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CLevelScriptBase<CScriptDataBase>(data, game) { }
+static void* Call(int slot) { return (*(void* (__fastcall***)(void*, int))g_memory)[slot](g_memory, 0); }
+static void* Call(int slot, int argument) { return (*(void* (__fastcall***)(void*, int, int))g_memory)[slot](g_memory, 0, argument); }
+static void Reset() { std::memset(g_memory, 0xcc, sizeof(g_memory)); g_timer = 0; g_info[0] = 5; }
+static const char* const g_expected[] = {
+    "CScriptBase()",
+    "cc, cc, cc, cc, cc, cc, cc, cc, cc, cc, cc, cc, cc, cc, cc, game, data, cc, cc, cc, cc, ptr, 0, cc",
+    "CQ_HeroSoulsGuildmasterScript::RegisterMain, CQ_HeroSoulsGuildmasterScript::Main, CQ_HeroSoulsGuildmasterScript::Init, CQ_HeroSoulsGuildmasterScript::OnPersist",
+    "~CScriptBase",
+    "~CScriptBase, delete",
 };
-
 int main()
 {
-    CGameScriptInterfaceBase game; game.id = 1;
-    CScriptDataBase data; data.id = 2;
-    CQ_HeroSoulsGuildmasterScript* s = new CQ_HeroSoulsGuildmasterScript(&data, game);
-    bool ok = s->Game == &game && s->MasterScriptData == &data && g_scriptBaseCtors == 1 && Empty(s->csargs) && g_mallocs == 1;
-    std::free(s->csargs.header);
-    delete s;
-    if (!ok) {
-        std::printf("00d84b50_TEST FAIL\n");
-        return 1;
-    }
-    std::printf("00d84b50_TEST PASS\n");
-    return 0;
+    for (int i = 0; i < 920; ++i) g_slots[i] = (void*)Never;
+    g_slots[87] = (void*)RegisterTimer; g_slots[88] = (void*)DeregisterTimer; g_slots[653] = (void*)GetWorldFrame;
+    Reset(); void* made = new ((void*)g_memory) NScript::CQ_HeroSoulsGuildmasterScript((CScriptDataBase*)g_data, *(CGameScriptInterfaceBase*)g_game);
+    CHECK(made == g_memory); Same("calls", g_expected[0]);
+    int size = sizeof(NScript::CQ_HeroSoulsGuildmasterScript); CHECK(size % 4 == 0); for (int w = 1; w < size / 4; ++w) Word(g_memory[w]);
+    Same("words", g_expected[1]); for (int k = size / 4; k < 0x100; ++k) CHECK(g_memory[k] == 0xcccccccc);       // nothing behind the object
+    Call(1); Call(2); Call(3); Call(4, 0); Same("slots", g_expected[2]);
+    CHECK(Call(0, 0) == g_memory); Same("destroy", g_expected[3]);
+    Reset(); new ((void*)g_memory) NScript::CQ_HeroSoulsGuildmasterScript((CScriptDataBase*)g_data, *(CGameScriptInterfaceBase*)g_game); *g_log = 0; CHECK(Call(0, 1) == g_memory); Same("delete", g_expected[4]);
+    std::printf(g_failed ? "00d84b50_TEST FAIL\n" : "00d84b50_TEST PASS\n");
+    return g_failed;
 }

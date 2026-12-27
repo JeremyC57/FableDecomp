@@ -1,247 +1,174 @@
-// Host-only declaration adapter mirrors fable_string.h; target uses its actual header.
-#ifndef _MSC_VER
-#include <stddef.h>
-#define FABLE_WIDE_STRING_HOST_TYPES
-#define FABLE_FASTCALL
-#define __cdecl
-typedef unsigned int fable_u32;
-typedef int fable_i32;
-typedef unsigned char fable_u8;
+// Behaviour test for 0x00ED76E0 CV_TalentlessBardScript::CV_TalentlessBardScript: runs the row's own constructor from the row's object: calls, every byte written or left alone, each function of the class table, and the destructor behind it.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cstdarg>
+#include <new>
+#include "engine/C3DVector.h"
 
-
-
-class CWideStringData
-{ public:
-    wchar_t* text;
-    fable_u32 unknown04;
-    fable_u32 unknown08;
-    fable_i32 owners;
-};
-
-#pragma pack(push, 1)
-class CCharStringData
-{ public:
-    char* text;
-    fable_u32 unknown04;
-    fable_u32 unknown08;
-    fable_u8 flags0C;
-    fable_i32 owners;
-};
-#pragma pack(pop)
-
-class CCharString;
-
-class CWideString
-{
-public:
-    CWideString();
-    CWideString(const CWideString& other);
-    explicit CWideString(const wchar_t* text);
-    ~CWideString();
-    operator const wchar_t*() const;
-    long GetLength() const;
-    const CWideString& operator=(const CWideString& other);
-    const CWideString& operator=(const wchar_t* text);
-    const CWideString& operator+=(const CWideString& other);
-    const CWideString& operator+=(const wchar_t* text);
-    bool operator!=(const wchar_t* other) const;
-
-    static CWideString FABLE_FASTCALL CreateFromCharString(
-        const CCharString& text);
-
-private:
-    explicit CWideString(const CCharString& text);
-    void UnassignString();
-    CWideStringData* AllocStringData(
-        const wchar_t* text,
-        long length);
-
-    CWideStringData* storage_;
-};
-
-CWideString FABLE_FASTCALL operator+(
-    const CWideString& left,
-    const CWideString& right);
-CWideString FABLE_FASTCALL operator+(
-    const CWideString& left,
-    const wchar_t* right);
-CWideString FABLE_FASTCALL operator+(
-    const wchar_t* left,
-    const CWideString& right);
-
-class CCharString
-{
-public:
-    CCharString();
-    CCharString(const char* text, long length);
-    ~CCharString();
-    operator const char*() const;
-    const CCharString& operator=(const CCharString& other);
-    const CCharString& operator=(const char* text);
-    CWideString ToWideString() const;
-
-private:
-    void UnassignString();
-    CCharStringData* AllocStringData(
-        const char* text,
-        long length);
-
-    CCharStringData* storage_;
-};
-
-CCharString FABLE_FASTCALL operator+(
-    const CCharString& left,
-    const char* right);
-
-// Retail folds equivalent narrow/wide string lifetime helpers. These counters
-// remain separate because their addresses and object families are distinct.
-extern fable_i32 g_CWideStringInstanceCount_013BCA20;
-extern fable_i32 g_CCharStringInstanceCount_013BD800;
-extern wchar_t g_FableEmptyWideString_0129A8E0[1];
-
-#endif
-#include <stdio.h>
-#ifndef _MSC_VER
-#define __declspec(x)
-#define __fastcall
-#define FABLE_ENGINE_CSCRIPTTHING_H
-class CCPPointerInfo;
-class CScriptThing { public: void* __vftable; CScriptThing* PImp_Data; CCPPointerInfo* PImp_Info; };
-#define FABLE_ENGINE_CGAMESCRIPTINTERFACE_H
-class CGameScriptInterface { public: void* __vftable; };
-#endif
-// CV_TalentlessBardScript::CV_TalentlessBardScript(CScriptDataBase*,CGameScriptInterface*) -- construct bard script state, strings and timers
-// Retail0x00ED76E0,164 bytes. Historical grade count uncertain: reserve5, leaving at most5 new grades.
-// CScriptBase ctor00CB8110; CBaseClass ctor0099A2D0 (RTTI1231710); CScriptThing vtable1238C8C.
-// Shared CScriptThing is12 bytes; this native constructor view preserves its PImp member.
-// Donor script base84 bytes is64 in retail; SongItems16->12 and SongThingAvailable20->12 explain total260->228.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+#define FABLE_RETAIL_CV_TALENTLESSBARDSCRIPT
+#define FABLE_RETAIL_CV_TALENTLESSBARDSCRIPT_MEMBERS
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
 #include "engine/CGameScriptInterface.h"
-class CScriptDataBase;
-struct CGameScriptTimerMethods {
-    void* BeforeRegisterTimer[87];
-    long (__fastcall *RegisterTimer)(CGameScriptInterface*); // slot87,0x006E79E0
-};
-extern CGameScriptInterface* g_Game; // 0x0143E8F8
-struct CScriptBaseNative {
-    virtual ~CScriptBaseNative();
-    unsigned char RetailMembers[0x3c];
-    CScriptBaseNative(); // 0x00CB8110
-};
-struct __declspec(novtable) CQuestScriptObjectNative : CScriptBaseNative {
-    CGameScriptInterface* Game;
-    CScriptDataBase* Data;
-    CQuestScriptObjectNative(CScriptDataBase* data,CGameScriptInterface* game)
-        : CScriptBaseNative(),Game(game),Data(data) {}
-};
-class CBaseClass { public:
-    virtual ~CBaseClass(); // RTTI1231710 slot0, deleting destructor004371F0
-    CBaseClass(); // 0x0099A2D0
-};
-struct CScriptThingImplementationPointer {
-    CScriptThing* Data;
-    CCPPointerInfo* Info;
-    CScriptThingImplementationPointer() : Data(0),Info(0) {}
-};
-struct CScriptThingConstructorView : CBaseClass {
-    CScriptThingImplementationPointer PImp;
-    virtual ~CScriptThingConstructorView(); // CScriptThing RTTI1238C8C slot0 destructor004AB170
-    CScriptThingConstructorView() : CBaseClass(),PImp() {}
-};
-#ifndef FABLE_WIDE_STRING_HOST_TYPES
-#include "fable_string.h"
-#endif
-struct CQuestInfoStrings { CCharString name; CCharString tag; };
-struct CScriptTimer {
-    long TimerIndex;
-    CScriptTimer() : TimerIndex(((CGameScriptTimerMethods*)g_Game->__vftable)->RegisterTimer(g_Game)) {}
-};
-struct CScriptRetailArray {
-    void* Start; void* Finish; void* End;
-    CScriptRetailArray() : Start(0),Finish(0),End(0) {}
-};
-struct CV_TalentlessBardScript : CQuestScriptObjectNative {
-    virtual ~CV_TalentlessBardScript();
-    bool bHurtBard,bBard_finished;
-    unsigned char BeforeSongCount[2];
-    unsigned long lNumber_of_things_sung_about;
-    bool bRewardGiven;
-    unsigned char BeforeBard[3];
-    CScriptThingConstructorView stBard;
-    bool BardIntroComplete,AttackedByHero,BardFollowing;
-    unsigned char BeforeTimer;
-    CScriptTimer BardWanderTime;
-    CScriptRetailArray SongItems;
-    CQuestInfoStrings QuestInfo[12];
-    CScriptRetailArray SongThingAvailable;
-    CScriptTimer RandomSpeechTimer;
-    CV_TalentlessBardScript(CScriptDataBase*,CGameScriptInterface*);
-};
-CV_TalentlessBardScript::CV_TalentlessBardScript(CScriptDataBase* data,CGameScriptInterface* game)
-    : CQuestScriptObjectNative(data,game),stBard() {}
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+extern CGameScriptInterfaceBase* pDSTGame;
+#include "engine/CTimer.h"
+inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+#include "engine/CV_TalentlessBardScript.h"
+inline CScriptThing::CScriptThing() { }
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+static void Unexpected(int line) { std::printf("unexpected call, line %d\n", line); std::exit(1); }
+#define STUB { Unexpected(__LINE__); }
+#define STUBR(x) { Unexpected(__LINE__); return x; }
+// The log: the calls made outside the row's object, in their order
+static char g_log[4000];
+static void Log(const char* format, ...) { char s[200]; va_list v; va_start(v, format); _vsnprintf(s, 199, format, v); s[199] = 0; va_end(v); if (std::strlen(g_log) > 3700) Unexpected(__LINE__); if (*g_log) std::strcat(g_log, ", "); std::strcat(g_log, s); }
+static bool Same(const char* what, const char* expected) { bool r = !std::strcmp(g_log, expected); if (!r) { ++g_failed; std::printf("LOG %s|%s\n", what, g_log); } *g_log = 0; return r; }
+static const char g_empty[] = "";
+CCharString::CCharString() { Log("string"); *(const void**)this = g_empty; }
+CCharString::~CCharString() { Log("~string"); }
+static unsigned long g_memory[0x100], g_parent[0x40], g_data[2], g_impl[2], g_info[4]; static void* g_thing[3];
+// The game interface: a table of 920 functions, only the ones named here may be called
+static void __fastcall Never() { Unexpected(__LINE__); }
+static void* g_slots[920]; static void* g_game[1] = { g_slots }; static int g_timer = 0;
+static long __fastcall RegisterTimer(void* self, int) { CHECK(self == g_game); ++g_timer; Log("RegisterTimer"); return 1000 + g_timer; }
+static void __fastcall DeregisterTimer(void* self, int, int timer) { CHECK(self == g_game); Log("DeregisterTimer %d", timer); }
+static long __fastcall GetWorldFrame(void* self, int) { CHECK(self == g_game); Log("GetWorldFrame"); return 777; }
+CGameScriptInterfaceBase* pDSTGame = (CGameScriptInterfaceBase*)g_game;
+void operator delete(void* p) { if (p == g_memory) Log("delete"); else std::free(p); }
+const CCharString& CScriptThing::GetName() const { Unexpected(__LINE__); return *(const CCharString*)0; }
+CCharString CScriptThing::GetDefName() const { Unexpected(__LINE__); return GetDefName(); }
+CCharString CScriptThing::GetDataString() const { Unexpected(__LINE__); return GetDataString(); }
+void CScriptThing::SetDataString(const CCharString& a0) STUB
+C3DVector CScriptThing::GetFocalPos() const { Unexpected(__LINE__); return GetFocalPos(); }
+const C3DVector& CScriptThing::GetPos() const { Unexpected(__LINE__); return *(const C3DVector*)0; }
+C3DVector CScriptThing::GetHomePos() const { Unexpected(__LINE__); return GetHomePos(); }
+CCharString CScriptThing::GetCurrentMapName() const { Unexpected(__LINE__); return GetCurrentMapName(); }
+CCharString CScriptThing::GetHomeMapName() const { Unexpected(__LINE__); return GetHomeMapName(); }
+float CScriptThing::GetAngleXY() const STUBR(0)
+CThing* CScriptThing::GetPThing() const STUBR(0)
+FableNScriptUInt64 CScriptThing::GetPThingUniqueID() const { Unexpected(__LINE__); return GetPThingUniqueID(); }
+EAIStateGroupType CScriptThing::GetCurrentStateGroupType() const { Unexpected(__LINE__); return GetCurrentStateGroupType(); }
+EScriptAIPriority CScriptThing::GetCurrentScriptPriority() const { Unexpected(__LINE__); return GetCurrentScriptPriority(); }
+bool CScriptThing::IsSneaking() const STUBR(0)
+bool CScriptThing::IsAwareOfHero() const STUBR(0)
+bool CScriptThing::MsgIsTriggeredBy(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsKilledBy(const CCharString& a0) const STUBR(0)
+CScriptThing CScriptThing::MsgWhoKilledMe() const { Unexpected(__LINE__); return MsgWhoKilledMe(); }
+bool CScriptThing::MsgIsUsedBy(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsHitBy(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsHitByWithFlourish(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsHitByWithDecapitate(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsHitByWithWeapon(const CCharString& a0, const CCharString& a1) const STUBR(0)
+bool CScriptThing::MsgIsHitByWithProjectileWeapon(const CCharString& a0, float& a1) const STUBR(0)
+CScriptThing CScriptThing::MsgWhoHitMe() const { Unexpected(__LINE__); return MsgWhoHitMe(); }
+bool CScriptThing::MsgIsTalkedToBy(const CCharString& a0) const STUBR(0)
+CScriptThing CScriptThing::MsgWhoTalkedToMe() const { Unexpected(__LINE__); return MsgWhoTalkedToMe(); }
+bool CScriptThing::MsgExpressionPerformedTo(CCharString& a0) const STUBR(0)
+CScriptThing CScriptThing::MsgWhoExpressedToMe() const { Unexpected(__LINE__); return MsgWhoExpressedToMe(); }
+long CScriptThing::MsgHowLongWasExpressionPerformed() const STUBR(0)
+bool CScriptThing::MsgIsKnockedOutBy(const CCharString& a0) const STUBR(0)
+CScriptThing CScriptThing::MsgWhoKnockedMeOut() const { Unexpected(__LINE__); return MsgWhoKnockedMeOut(); }
+bool CScriptThing::MsgReceivedMoney(long& a0) const STUBR(0)
+bool CScriptThing::MsgIsPresentedWithItem(CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgReceivedInventoryItem() const STUBR(0)
+bool CScriptThing::MsgPerformedSpecialAbility(EHeroAbility a0) const STUBR(0)
+bool CScriptThing::MsgPerformedAnySpecialAbility() const STUBR(0)
+bool CScriptThing::MsgPerformedAnyAggressiveSpecialAbility() const STUBR(0)
+bool CScriptThing::MsgPerformedAnyNonAggressiveSpecialAbility() const STUBR(0)
+bool CScriptThing::MsgIsHitBySpecialAbilityFrom(EHeroAbility a0, const CCharString& a1) const STUBR(0)
+bool CScriptThing::MsgIsHitByAnySpecialAbilityFrom(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsHitByAnyAggressiveSpecialAbilityFrom(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsHitByAnyNonAggressiveSpecialAbilityFrom(const CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgOpenedChest() const STUBR(0)
+bool CScriptThing::MsgHitEnemyWithMeleeWeapon() const STUBR(0)
+bool CScriptThing::MsgHitFriendWithMeleeWeapon() const STUBR(0)
+bool CScriptThing::MsgHitEnemyWithRangedWeapon() const STUBR(0)
+bool CScriptThing::MsgHitFriendWithRangedWeapon() const STUBR(0)
+bool CScriptThing::MsgHitEnemyWithBareHands() const STUBR(0)
+bool CScriptThing::MsgHitFriendWithBareHands() const STUBR(0)
+bool CScriptThing::MsgAttackedWithMeleeWeaponWithoutHittingAnything() const STUBR(0)
+bool CScriptThing::MsgAttackedWithBareHandsWithoutHittingAnything() const STUBR(0)
+bool CScriptThing::MsgTalkedToAnyone() const STUBR(0)
+bool CScriptThing::MsgGetThingsKilled(std::vector<unsigned long,std::allocator<unsigned long> >& a0) const STUBR(0)
+bool CScriptThing::MsgPerformedFlourish() const STUBR(0)
+bool CScriptThing::MsgPerformedSuccessfulFlourish() const STUBR(0)
+bool CScriptThing::MsgOnMoralityChanged(long& a0) const STUBR(0)
+bool CScriptThing::MsgOnCutSceneAnimEvent(CCharString& a0) const STUBR(0)
+bool CScriptThing::MsgIsKicked() const STUBR(0)
+bool CScriptThing::IsUnconscious() const STUBR(0)
+bool CScriptThing::IsUsable() const STUBR(0)
+bool CScriptThing::IsBeingCarriedBy(const CCharString& a0) const STUBR(0)
+bool CScriptThing::IsOpenDoor() const STUBR(0)
+bool CScriptThing::IsSummonedCreature() const STUBR(0)
+void CScriptThing::SetAsUsable(bool a0) STUB
+void CScriptThing::SetFriendsWithEverythingFlag(bool a0) STUB
+bool CScriptThing::GetActivationTriggerStatus() const STUBR(0)
+void CScriptThing::SetActivationTriggerStatus(bool a0) STUB
+void CScriptThing::SetToKillOnLevelUnload(bool a0) STUB
+void CScriptThing::UpdateThingAttachment() STUB
+void CScriptThing::IncrementScriptCounter() STUB
+void CScriptThing::DecrementScriptCounter() STUB
+long CScriptThing::GetScriptCounter() STUBR(0)
+bool CScriptThing::IsAlive() const STUBR(0)
+bool CScriptThing::IsDead() const STUBR(0)
+bool CScriptThing::IsNull() const STUBR(0)
+bool CScriptThing::IsEqualTo(const CScriptThing& a0) const STUBR(0)
 
-class CScriptDataBase { public: int Token; };
-CGameScriptInterface* g_Game;
-static int bad,scriptBaseCalls,thingBaseCalls,stringCalls,timerCalls,eventCount;
-static char events[32];
-static CCharString* strings[24];
-static void record(char event)
+CBaseClass::CBaseClass() { }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+CScriptBase::CScriptBase() { Log("CScriptBase()"); }
+CScriptBase::~CScriptBase() { Log("~CScriptBase"); }
+void CScriptBase::RegisterMain() { Log("CScriptBase::RegisterMain"); }
+void CScriptBase::Main() { Log("CScriptBase::Main"); }
+void CScriptBase::Init() { Log("CScriptBase::Init"); }
+void CScriptBase::OnPersist(CPersistContext&) { Log("CScriptBase::OnPersist"); }
+void NScript::CV_TalentlessBardScript::OnPersist(CPersistContext&) { Log("CV_TalentlessBardScript::OnPersist"); }
+void NScript::CV_TalentlessBardScript::Init() { Log("CV_TalentlessBardScript::Init"); }
+void NScript::CV_TalentlessBardScript::Main() { Log("CV_TalentlessBardScript::Main"); }
+void NScript::CV_TalentlessBardScript::RegisterMain() { Log("CV_TalentlessBardScript::RegisterMain"); }
+// One word of the object: cc = left alone, else what stands there (game, data, parent, the two words of the script object, "" = a string, new = memory)
+static void Word(unsigned long v)
 {
-    if (eventCount>=32) { bad=1;return; }
-    events[eventCount++]=event;
+    const unsigned char* b = (const unsigned char*)&v; char s[40]; int left = 0; for (int i = 0; i < 4; ++i) left += b[i] == 0xcc;
+    if (v == (unsigned long)g_empty) std::strcpy(s, "\"\""); else if (v == (unsigned long)g_game) std::strcpy(s, "game"); else if (v == (unsigned long)g_data) std::strcpy(s, "data"); else if (v == (unsigned long)g_parent) std::strcpy(s, "parent");
+    else if (v == (unsigned long)g_impl) std::strcpy(s, "impl"); else if (v == (unsigned long)g_info) std::strcpy(s, "info");
+    else if (left == 4) std::strcpy(s, "cc"); else if (left) std::sprintf(s, "%02x.%02x.%02x.%02x", b[0], b[1], b[2], b[3]); else if (v < 0x10000) std::sprintf(s, "%d", (int)v); else std::strcpy(s, "ptr");
+    Log("%s", s);
 }
-CScriptBaseNative::CScriptBaseNative() { ++scriptBaseCalls;record('B'); }
-CScriptBaseNative::~CScriptBaseNative() {}
-CBaseClass::CBaseClass() { ++thingBaseCalls;record('S'); }
-CBaseClass::~CBaseClass() {}
-CScriptThingConstructorView::~CScriptThingConstructorView() {}
-CV_TalentlessBardScript::~CV_TalentlessBardScript() {}
-CCharString::CCharString()
-{
-    if (timerCalls!=1 || stringCalls>=24) { bad=1;return; }
-    strings[stringCalls]=this;
-    storage_=(CCharStringData*)(size_t)(0x1000+stringCalls);
-    ++stringCalls;
-    record('C');
-}
-CCharString::~CCharString() {}
-CCharString::operator const char*() const { return (const char*)storage_; }
-static long __fastcall registerTimer(CGameScriptInterface* game)
-{
-    if (game!=g_Game || scriptBaseCalls!=1 || thingBaseCalls!=1 ||
-        (timerCalls==0 ? stringCalls!=0 : stringCalls!=24)) bad=1;
-    ++timerCalls;record('T');return 100+timerCalls;
-}
-static int run(CScriptDataBase* data,CGameScriptInterface* suppliedGame)
-{
-    bad=scriptBaseCalls=thingBaseCalls=stringCalls=timerCalls=eventCount=0;
-    CV_TalentlessBardScript script(data,suppliedGame);
-    if (bad || scriptBaseCalls!=1 || thingBaseCalls!=1 || stringCalls!=24 || timerCalls!=2 ||
-        eventCount!=28 || events[0]!='B' || events[1]!='S' || events[2]!='T' || events[27]!='T' ||
-        script.Game!=suppliedGame || script.Data!=data ||
-        script.stBard.PImp.Data || script.stBard.PImp.Info ||
-        script.BardWanderTime.TimerIndex!=101 || script.RandomSpeechTimer.TimerIndex!=102 ||
-        script.SongItems.Start || script.SongItems.Finish || script.SongItems.End ||
-        script.SongThingAvailable.Start || script.SongThingAvailable.Finish || script.SongThingAvailable.End) return 0;
-    for (int i=0;i<12;++i) {
-        if (strings[2*i]!=&script.QuestInfo[i].name || strings[2*i+1]!=&script.QuestInfo[i].tag ||
-            events[3+2*i]!='C' || events[4+2*i]!='C' ||
-            (const char*)script.QuestInfo[i].name!=(const char*)(size_t)(0x1000+2*i) ||
-            (const char*)script.QuestInfo[i].tag!=(const char*)(size_t)(0x1001+2*i)) return 0;
-    }
-    return !bad;
-}
+static void* Call(int slot) { return (*(void* (__fastcall***)(void*, int))g_memory)[slot](g_memory, 0); }
+static void* Call(int slot, int argument) { return (*(void* (__fastcall***)(void*, int, int))g_memory)[slot](g_memory, 0, argument); }
+static void Reset() { std::memset(g_memory, 0xcc, sizeof(g_memory)); g_timer = 0; g_info[0] = 5; }
+static const char* const g_expected[] = {
+    "CScriptBase(), RegisterTimer, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, RegisterTimer",
+    "cc, cc, cc, cc, cc, cc, cc, cc, cc, cc, cc, cc, cc, cc, cc, game, data, cc, cc, cc, ptr, 0, 0, cc, 1001, 0, 0, 0, \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", 0, 0, 0, 1002",
+    "CV_TalentlessBardScript::RegisterMain, CV_TalentlessBardScript::Main, CV_TalentlessBardScript::Init, CV_TalentlessBardScript::OnPersist",
+    "DeregisterTimer 1002, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, DeregisterTimer 1001, ~CScriptBase",
+    "DeregisterTimer 1002, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, ~string, DeregisterTimer 1001, ~CScriptBase, delete",
+};
 int main()
 {
-    CGameScriptTimerMethods methods;
-    methods.RegisterTimer=registerTimer;
-    CGameScriptInterface globalGame,passedGame;
-    globalGame.__vftable=&methods;
-    passedGame.__vftable=0;
-    g_Game=&globalGame;
-    CScriptDataBase data;
-    if (!run(&data,&passedGame) || !run(0,0)) {
-        printf("00ed76e0_TEST FAIL\n");return 1;
-    }
-    printf("00ed76e0_TEST PASS\n");return 0;
+    for (int i = 0; i < 920; ++i) g_slots[i] = (void*)Never;
+    g_slots[87] = (void*)RegisterTimer; g_slots[88] = (void*)DeregisterTimer; g_slots[653] = (void*)GetWorldFrame;
+    Reset(); void* made = new ((void*)g_memory) NScript::CV_TalentlessBardScript((CScriptDataBase*)g_data, *(CGameScriptInterfaceBase*)g_game);
+    CHECK(made == g_memory); Same("calls", g_expected[0]);
+    int size = sizeof(NScript::CV_TalentlessBardScript); CHECK(size % 4 == 0); for (int w = 1; w < size / 4; ++w) Word(g_memory[w]);
+    Same("words", g_expected[1]); for (int k = size / 4; k < 0x100; ++k) CHECK(g_memory[k] == 0xcccccccc);       // nothing behind the object
+    Call(1); Call(2); Call(3); Call(4, 0); Same("slots", g_expected[2]);
+    CHECK(Call(0, 0) == g_memory); Same("destroy", g_expected[3]);
+    Reset(); new ((void*)g_memory) NScript::CV_TalentlessBardScript((CScriptDataBase*)g_data, *(CGameScriptInterfaceBase*)g_game); *g_log = 0; CHECK(Call(0, 1) == g_memory); Same("delete", g_expected[4]);
+    std::printf(g_failed ? "00ed76e0_TEST FAIL\n" : "00ed76e0_TEST PASS\n");
+    return g_failed;
 }

@@ -13,47 +13,22 @@
 // Naming wave 35: identity reg 00cde8cf "EndGameBarrier" in 00cde420; Alloc 00cdfe30; vtable 012c3434; called by the Alloc after operator new; PDB ??0CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@; refs(call)=Alloc; was under-qualified CEndGameBarrier::CEndGameBarrier (wave3/labels_alloc.tsv); PDB ??0CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z in FableWin.pdb.
 //   Was `??0CEndGameBarrier@@QAE@PAUCScriptOwner@@PAXABVCScriptThing@@@Z`: the parent stand-in CScriptOwner is the PDB outer NScript::CPersonalScript_GlobalThingsScript and the class is nested in it with the PDB
 //   parameter types (the parent by reference, as the PDB spells it; same pointer ABI); same bytes.
-class CScriptDataBase;
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+#define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_ALLOC_INCLASS
+#define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CENDGAMEBARRIER_VIRTUALS
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+#include "stlport/fable_containers.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CPersonalScript_GlobalThingsScript.h"
 inline CScriptThing::CScriptThing() { }
-inline CScriptThing::~CScriptThing() { }
-inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-namespace NScript {
-class CPersonalScript_GlobalThingsScript {
-public:                         // the quest script that owns this entity script
-    unsigned char _pad00[0x40];
-    void*         m_pInterface;               // +0x40 CGameScriptInterfaceBase*
-public:
-    class CEndGameBarrier;           // the entity class below (naming wave 35)
-};
-}
-using NScript::CPersonalScript_GlobalThingsScript;
-class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
-    virtual void v00();
-    void*        Game;                        // +0x04
-    CScriptThing Me;                          // +0x08
-    CEntityScriptBase(const CScriptThing& thing, void* game) : Game(game), Me(thing) { }
-};
-
-namespace NScript {
-class CPersonalScript_GlobalThingsScript::CEndGameBarrier : public CEntityScriptBase {   // vtable 0x012C3434
-public:
-    CPersonalScript_GlobalThingsScript* ParentClass;                // +0x14 CPersonalScript_GlobalThingsScript*
-    void*         PMasterData;                // +0x18 CQ_SunnyvaleMasterData*
-    CScriptThing  ForceField1;                      // +0x1c
-    CScriptThing  ForceField2;                      // +0x28
-    virtual void v00();
-    CEndGameBarrier(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me);
-};
-}
 
 NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::CEndGameBarrier(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me)
-    : CEntityScriptBase(me, parent.m_pInterface), ParentClass((&parent))
+    : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
 {
-    PMasterData = ((void*)data);
+    PMasterData = (CQ_SunnyvaleMasterData*)data;
 }
