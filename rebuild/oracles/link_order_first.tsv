@@ -8180,7 +8180,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004a96f0	007be05c	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	same	True
 004a96f0	007be3e0	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	same	True
 004a96f0	007be4e0	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	same	True
-004a9710	004d7a76	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
+004a9710	004e2250	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	004d7d7e	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	004d7e46	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	004d8fdd	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
