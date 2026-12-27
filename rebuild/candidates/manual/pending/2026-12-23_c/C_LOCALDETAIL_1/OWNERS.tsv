@@ -1,0 +1,9 @@
+address	leaf
+00b98da0	?GetFadeDistance@CEngineInternalPrimitiveRepeatedStaticMesh@@UBE?AVCEngineFadeDistance@@XZ
+00b991d0	?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+00b9ab30	?AddRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+00bf9bc0	?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ
+00bf9cc0	?RelocateData@CLocalDetailPrimitiveRepeatedMesh@@UAEXJPAX0J@Z
+00bfaba0	?AddObjectsToPrimitiveRenderer@CLocalDetailPrimitiveRepeatedMesh@@UAEXXZ
+00bfb750	??$GFDataIsInsideBlock@PAVC4DVector@@@@YI_NAAPAVC4DVector@@PAXJ@Z
+00b9c710	??_GCEngineInternalPrimitiveRepeatedStaticMesh@@UAEPAXI@Z
