@@ -1,0 +1,9 @@
+old	new	address	note
+??0CWADFile@@QAE@PAVCBankFileAsync@@@Z	??0CWADFile@@QAE@AAVCWADBank@@@Z	00a39b40	the self (respell_batch)
+?CWADFile_GetPosition@@YIHPBE@Z	?GetPosition@CWADFile@@UBEJXZ	00a39c10	the self (respell_batch)
+?Clone@CWADFile@@UAEPAV1@XZ	?Clone@CWADFile@@UBEPAVCAFile@@XZ	00a39c80	the self (respell_batch)
+?Open@CWADFile@@QAEXABVCWideString@@W4FileAccessType@@K@Z	?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z	00a39cc0	the self (respell_batch)
+??0CWADFile@@QAE@PAVCBankFileAsync@@ABVCWideString@@W4FileAccessType@@K@Z	??0CWADFile@@QAE@AAVCWADBank@@ABVCWideString@@W4FileAccessType@@K@Z	00a39d80	the self (respell_batch)
+?Open@CWADFile@@QAEXABVCWideString@@W4FileAccessType@@K@Z	?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z	00a39d80	the call / reference to 0x00A39CC0 (respell_batch)
+_CWADFile_Open	?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	00a39dc0	the self (respell_batch)
+_ForwardTarget_00a39cc0	?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z	00a39dc0	the call / reference to 0x00A39CC0 (respell_batch)
