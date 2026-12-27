@@ -1,52 +1,45 @@
-// CCombatAction_WillShieldInto::CCombatAction_WillShieldInto(CThingCreatureBase& owner, float shieldUpTime, float shieldHealth) -- base CCombatActionBase(owner, 150, GetSoundPair(owner, "SWORD_SWING")), then the shield up-time and health
+// CCombatAction_WillShieldInto::CCombatAction_WillShieldInto(CThingCreatureBase& creature, float shield_up_time, float shield_health) -- a combat action of priority 150 with the sound pair SWORD_SWING, then the two values of the shield
 // Leaf: ??0CCombatAction_WillShieldInto@@QAE@AAVCThingCreatureBase@@MM@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00956760, 102 bytes, thiscall `ret 0Ch` (three arguments).
-// Identity: the constructor stores vtable 0x0129461C last, which rtti-vtables.tsv gives to CCombatAction_WillShieldInto
-//   (slots 0/11/73 = 0x956900 / 0x956990 / 0x9567D0); the Ego_r.pdb name set holds
-//   ??0CCombatAction_WillShieldInto@@QAE@AAVCThingCreatureBase@@MM@Z (owner, two floats: `ret 0Ch`), while the
-//   WillEnflameInto constructor is (CThingCreatureBase&, long) (`ret 8`, the landed 0x009567F0). Ego_r.pdb members
-//   ShieldUpTime +0x12C / ShieldHealth +0x130 sit at +0x114 / +0x118 in retail (CCombatActionBase is 0x114 bytes there).
-// Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0 (the "SWORD_SWING" temporary at
-//   0x0127AC80), CCombatActionBase::GetSoundPair 0x008561A0 (protected static __fastcall, PDB
-//   ?GetSoundPair@CCombatActionBase@@KI?AVCSoundPair@@ABVCThingCreatureBase@@ABVCCharString@@@Z, hidden result in ecx,
-//   owner in edx), CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) 0x00858030.
-// Label: landed as CCombatAction_WillEnflameInto::CCombatAction_WillEnflameInto(CThingCreatureBase*, long, long); the
-//   catalog already says CCombatAction_WillShieldInto::CCombatAction_WillShieldInto.
-class CThingCreatureBase;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00956760, 102 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: CCharString::CCharString 0x0099EBF0, CCombatActionBase::GetSoundPair 0x008561A0, CCombatActionBase::CCombatActionBase 0x00858030,
+//   CCharString::~CCharString 0x0099EAE0.
+// Class table: 0x0129461C.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_VT_CCOMBATACTION_WILLSHIELDINTO
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatAction_WillShieldInto.h"
 
-class CCharString {
-public:
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-    void* PStringData;
-};
-
-class CSoundPair {                                      // user constructor: returned through the hidden pointer
-public:
-    long FirstSound;
-    long LastSound;
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-
-class CCombatActionBase {                               // retail sizeof 0x114
-public:
-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
-    virtual ~CCombatActionBase();
-protected:
-    static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& owner, const CCharString& name);   // 0x008561A0
-    unsigned char _body[0x114 - 4];
-};
-
-class CCombatAction_WillShieldInto : public CCombatActionBase {   // vtable 0x0129461C
-public:
-    CCombatAction_WillShieldInto(CThingCreatureBase& owner, float shieldUpTime, float shieldHealth);
-    float ShieldUpTime;                                 // +0x114
-    float ShieldHealth;                                 // +0x118
-};
-
-CCombatAction_WillShieldInto::CCombatAction_WillShieldInto(CThingCreatureBase& owner, float shieldUpTime, float shieldHealth)
-    : CCombatActionBase(owner, 150, GetSoundPair(owner, "SWORD_SWING")),
-      ShieldUpTime(shieldUpTime),
-      ShieldHealth(shieldHealth)
+CCombatAction_WillShieldInto::CCombatAction_WillShieldInto(CThingCreatureBase& creature, float shield_up_time, float shield_health)
+    : CCombatActionBase(creature, 150, GetSoundPair(creature, "SWORD_SWING")), ShieldUpTime(shield_up_time), ShieldHealth(shield_health)
 {
 }

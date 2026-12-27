@@ -1,50 +1,44 @@
-// CCombatAction_Guildmaster_ShieldFollowersInto::CCombatAction_Guildmaster_ShieldFollowersInto(CThingCreatureBase& owner) -- the combat base for the owner with value 150 and the owner's "SWORD_SWING" sound pair
+// CCombatAction_Guildmaster_ShieldFollowersInto::CCombatAction_Guildmaster_ShieldFollowersInto(CThingCreatureBase& creature) -- a combat action of priority 150 with the sound pair SWORD_SWING of the creature
 // Leaf: ??0CCombatAction_Guildmaster_ShieldFollowersInto@@QAE@AAVCThingCreatureBase@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00978510, 82 bytes (+ int3 padding), thiscall, `ret 4`. Vtable 0x012985B4.
-// Identity: CCombatAction_Guildmaster_ShieldFollowersInto::CCombatAction_Guildmaster_ShieldFollowersInto(CThingCreatureBase&) -- proven; evidence: it stores vtable 0x012985B4 whose RTTI is .?AVCCombatAction_Guildmaster_ShieldFollowersInto@@ :
-//   CCombatActionBase : CCreatureActionBase : CBaseObject : CBaseClass; FableWin.pdb name set holds
-//   ??0CCombatAction_Guildmaster_ShieldFollowersInto@@QAE@AAVCThingCreatureBase@@@Z; the literal 0x0127AC80 is "SWORD_SWING". Family G046 (8 combat action
-//   constructors; the propagated label "CCombatAction_Guildmaster_HealFollowersInto" is right only for 0x009784A0).
-// Callees: CCharString::CCharString(const char*, long) 0x0099EBF0, CCombatActionBase::GetSoundPair(const
-//   CThingCreatureBase&, const CCharString&) 0x008561A0 (`__fastcall` protected static of FableWin.pdb, CSoundPair returned
-//   through a hidden pointer), CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) 0x00858030
-//   (FableWin.pdb), CCharString::~CCharString() 0x0099EAE0.
-// Shape: the literal converts to a CCharString temporary first and dies after the base call, before the vtable store; no EH
-//   frame (built without /GX).
-class CCharString {
-public:
-    CCharString(const char* text, long length = -1);         // 0x0099EBF0
-    ~CCharString();                                          // 0x0099EAE0
-    void* m_pStringData;
-};
-class CSoundPair {
-public:
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-    long FirstSound;
-    long LastSound;
-};
-class CThingCreatureBase {
-public:
-    virtual ~CThingCreatureBase();
-};
-class CCreatureActionBase {
-public:
-    virtual ~CCreatureActionBase();
-    unsigned char _body[0xa8 - 4];                           // retail sizeof(CCreatureActionBase) 0xA8
-};
-class CCombatActionBase : public CCreatureActionBase {
-public:
-    virtual ~CCombatActionBase();                            // 0x0062E900 (Ego_r / FableWin ??1CCombatActionBase@@UAE@XZ): declared, so this unit's ??_G calls it as retail's does
-    CCombatActionBase(CThingCreatureBase& creature, long value, const CSoundPair& sound);   // 0x00858030
-protected:
-    static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);  // 0x008561A0
-};
-class CCombatAction_Guildmaster_ShieldFollowersInto : public CCombatActionBase {
-public:
-    CCombatAction_Guildmaster_ShieldFollowersInto(CThingCreatureBase& owner);
-};
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00978510, 82 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: CCharString::CCharString 0x0099EBF0, CCombatActionBase::GetSoundPair 0x008561A0, CCombatActionBase::CCombatActionBase 0x00858030,
+//   CCharString::~CCharString 0x0099EAE0.
+// Class table: 0x012985B4.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatAction_Guildmaster_FollowersInto.h"
 
-CCombatAction_Guildmaster_ShieldFollowersInto::CCombatAction_Guildmaster_ShieldFollowersInto(CThingCreatureBase& owner)
-    : CCombatActionBase(owner, 150, GetSoundPair(owner, "SWORD_SWING"))
+CCombatAction_Guildmaster_ShieldFollowersInto::CCombatAction_Guildmaster_ShieldFollowersInto(CThingCreatureBase& creature)
+    : CCombatActionBase(creature, 150, GetSoundPair(creature, "SWORD_SWING"))
 {
 }

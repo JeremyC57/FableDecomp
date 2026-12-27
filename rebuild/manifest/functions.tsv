@@ -25876,7 +25876,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00868310	IsToAlignWithGroundNormal	CCombatAction_GenericStrikeResponseKnockdown	__thiscall	bool	1	CCombatAction_GenericStrikeResponseKnockdown *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\86\CCombatActionGenericStrikeResponseKnockdown_IsToAlignWithGroundNormal_00868310.cpp
 00868320	IsToUseRotationInAnimation	CCombatAction_GenericStrikeResponseKnockdown	__thiscall	bool	1	CCombatAction_GenericStrikeResponseKnockdown *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\86\CCombatActionGenericStrikeResponseKnockdown_IsToUseRotationInAnimation_00868320.cpp
 00868330	`scalar_deleting_destructor'	CCombatAction_GenericStrikeResponse	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\86\CLandscapeBackgroundPatch_vectordeletingdestructor_00868330.cpp
-00868350	`scalar_deleting_destructor'	CCombatAction_GenericStrikeResponseKnockdown	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted									
+00868350	`scalar deleting destructor'	CCombatAction_GenericStrikeResponseKnockdown	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted									
 00868390	Clone	CCreatureAction_BeStunned	__thiscall	CCreatureActionBase *	1	CCreatureAction_BeStunned *	1	yes	accepted									
 008683d0	Clone	CCreatureAction_BeDazed	__thiscall	CCreatureActionBase *	1	CCreatureAction_BeDazed *	1	yes	accepted									
 00868400	Clone	CCombatAction_GenericStrikeResponseKnockdown	__thiscall	CCreatureActionBase *	1	CCombatAction_GenericStrikeResponseKnockdown *	1	yes	accepted									

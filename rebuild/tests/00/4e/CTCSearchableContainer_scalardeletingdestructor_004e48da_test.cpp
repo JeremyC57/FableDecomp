@@ -44,7 +44,10 @@ static void Seen(const char* what, const void* where) { if (!g_table) g_table = 
 static char g_want[4096]; static void Want(const char* what, int offset) { if (offset < 0) strcat(g_want, what); else sprintf(g_want + strlen(g_want), "%s%x ", what, offset); }   // the expected notes
 static void CheckWant(int line) { if (strcmp(g_log, g_want)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", line, g_log, g_want); } g_log[0] = g_want[0] = 0; }
 #include <malloc.h>
-static bool InUse(void* block, size_t size) { return _msize(block) == size; }       // is this block of the C heap in use?
+// The C library's free, replaced for this program: it notes the block and leaves the memory alone, so the test never asks anything of a block that is gone.
+static void* g_freed[0x1000]; static int g_frees;
+extern "C" void __cdecl free(void* block) { if (block && g_frees < 0x1000) g_freed[g_frees++] = block; }
+static int Freed(void* block) { CHECK(g_frees < 0x1000); int times = 0; for (int i = 0; i < g_frees; ++i) times += g_freed[i] == block; return times; }      // how often was this block freed?
 static void Items(char* memory, int count) { char* items = count ? (char*)malloc(8 * count) : 0; if (count) memset(items, 0, 8 * count); At<char*>(memory, 0xC) = items; At<char*>(memory, 0x10) = At<char*>(memory, 0x14) = items + 8 * count; }     // the list of items: number and name
 // Stand-ins.
 CBaseClass::CBaseClass() { }
@@ -97,7 +100,7 @@ static void Test()
 {
     for (int run = 0; run < 6; ++run) {                                           // zero, one and three items; slot 0 of the class table with both flags, which calls 0x004E3C6E
         int count = run % 3 == 2 ? 3 : run % 3, flag = run / 3; char* memory = Memory(0); new (memory) CTCSearchableContainer(*(CThing*)g_thing); g_log[0] = 0; Items(memory, count); void* items = At<void*>(memory, 0xC);
-        CHECK((((Any*)memory)->*SlotOf(*(void***)memory, 0))(flag) == memory); for (int i = 0; i < count; ++i) strcat(g_want, "text-- "); strcat(g_want, "base-0 "); if (flag) strcat(g_want, "delete "); CheckWant(__LINE__); CHECK(!count || !InUse(items, 8 * count));
+        CHECK((((Any*)memory)->*SlotOf(*(void***)memory, 0))(flag) == memory); for (int i = 0; i < count; ++i) strcat(g_want, "text-- "); strcat(g_want, "base-0 "); if (flag) strcat(g_want, "delete "); CheckWant(__LINE__); CHECK(!count || Freed(items) == 1);
     }
 }
 

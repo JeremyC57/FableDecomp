@@ -1,0 +1,13 @@
+?CTCClock_dtor@@YIXPAVCTCClock@@@Z	00732cb0
+?CTCClock_scalar_deleting_destructor@@YIPAXPAVCTCClock@@HI@Z	00732c90
+?CTCDrainLife_dtor@@YIXPAVCTCDrainLife@@@Z	007c31c0
+?CTCDrainLife_scalar_deleting_destructor@@YIPAXPAVCTCDrainLife@@HI@Z	007c3e70
+?CTCDrunkenness_scalar_deleting_destructor@@YIPAXPAVCTCDrunkenness@@HI@Z	007bba30
+?CTCFish_dtor@@YIXPAVCTCFish@@@Z	007dfca0
+?CTCFish_scalar_deleting_destructor@@YIPAXPAVCTCFish@@HI@Z	007dfc80
+?CTCWeaponTrail_dtor@@YIXPAVCTCWeaponTrail@@@Z	00770ac0
+?CTCWeaponTrail_scalar_deleting_destructor@@YIPAXPAVCTCWeaponTrail@@HI@Z	00770aa0
+?Dtor@CTCDegradableBase@@QAEXXZ	007710a0
+?Dtor@CTCLifeTimer@@QAEXXZ	00686830
+?ScalarDeletingDestructor@CTCDegradableBase@@QAEPAXI@Z	008ece80
+?ScalarDeletingDestructor@CTCLifeTimer@@QAEPAXI@Z	007e5b10

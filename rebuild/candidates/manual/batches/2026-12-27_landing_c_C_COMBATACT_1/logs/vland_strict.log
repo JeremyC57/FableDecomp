@@ -1,0 +1,54 @@
+addr       parity           behav  name
+00868350   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e4d20   WARN STANDIN_LEAF ??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z (catalog CCombatAction_Guildmaster_HealFollowersRelease::`scalar_deleting_destructor'; names another function)
+008e4d20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e5070   RELOCATION_MATCH PASS   Clone
+00978650   RELOCATION_MATCH PASS   Clone
+008c3b70   WARN STANDIN_LEAF ??_GCCombatAction_WillHealRelease@@UAEPAXI@Z (catalog CCombatAction_WillHealRelease::`scalar_deleting_destructor'; names another function)
+008c3b70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00978610   WARN STANDIN_LEAF ??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z (catalog CCombatAction_Guildmaster_ShieldFollowersInto::`scalar_deleting_destructor'; names another function)
+00978610   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e4940   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_SpeedUpFollowersRelease
+
+WINS: 7
+  00868350 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdown::??_GCCombatAction_GenericStrikeResponseKnockdown@@UAEPAXI@Z
+  008e4d20 RELOCATION_MATCH CCombatAction_Guildmaster_HealFollowersRelease::??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z
+  008e5070 RELOCATION_MATCH CCombatAction_Guildmaster_HealFollowersRelease::?Clone@CCombatAction_Guildmaster_HealFollowersRelease@@EBEPAVCCreatureActionBase@@XZ
+  00978650 RELOCATION_MATCH CCombatAction_Guildmaster_HealFollowersInto::?Clone@CCombatAction_Guildmaster_HealFollowersInto@@EBEPAVCCreatureActionBase@@XZ
+  008c3b70 RELOCATION_MATCH CCombatAction_WillHealRelease::??_GCCombatAction_WillHealRelease@@UAEPAXI@Z
+  00978610 RELOCATION_MATCH CCombatAction_Guildmaster_ShieldFollowersInto::??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z
+  008e4940 RELOCATION_MATCH CCombatAction_Guildmaster_SpeedUpFollowersRelease::??0CCombatAction_Guildmaster_SpeedUpFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z
+addr       parity           behav  name
+008e20f0   RELOCATION_MATCH PASS   FrameUpdate
+008e4d40   WARN STANDIN_LEAF ??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z (catalog CCombatAction_Guildmaster_ShieldFollowersRelease::`scalar_deleting_destructor'; names another function)
+008e4d40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e50a0   RELOCATION_MATCH PASS   Clone
+00978680   RELOCATION_MATCH PASS   Clone
+008e4be0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00978630   WARN STANDIN_LEAF ??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z (catalog CCombatAction_Guildmaster_SpeedUpFollowersInto::`scalar_deleting_destructor'; names another function)
+00978630   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 6
+  008e20f0 RELOCATION_MATCH NCreatureMode::CModeGuildmasterPowerUpShield::?FrameUpdate@CModeGuildmasterPowerUpShield@NCreatureMode@@UAEXXZ
+  008e4d40 RELOCATION_MATCH CCombatAction_Guildmaster_ShieldFollowersRelease::??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z
+  008e50a0 RELOCATION_MATCH CCombatAction_Guildmaster_ShieldFollowersRelease::?Clone@CCombatAction_Guildmaster_ShieldFollowersRelease@@EBEPAVCCreatureActionBase@@XZ
+  00978680 RELOCATION_MATCH CCombatAction_Guildmaster_ShieldFollowersInto::?Clone@CCombatAction_Guildmaster_ShieldFollowersInto@@EBEPAVCCreatureActionBase@@XZ
+  008e4be0 RELOCATION_MATCH CCombatAction_RecoverFromDazed::??_GCCombatAction_RecoverFromDazed@@UAEPAXI@Z
+  00978630 RELOCATION_MATCH CCombatAction_Guildmaster_SpeedUpFollowersInto::??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z
+addr       parity           behav  name
+008e24f0   RELOCATION_MATCH PASS   FrameUpdate
+008e4d60   WARN STANDIN_LEAF ??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z (catalog CCombatAction_Guildmaster_SpeedUpFollowersRelease::`scalar_deleting_destructor'; names another function)
+008e4d60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e50d0   RELOCATION_MATCH PASS   Clone
+009786b0   RELOCATION_MATCH PASS   Clone
+009785f0   WARN STANDIN_LEAF ??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z (catalog CCombatAction_Guildmaster_HealFollowersInto::`scalar_deleting_destructor'; names another function)
+009785f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e48d0   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_ShieldFollowersRelease
+
+WINS: 6
+  008e24f0 RELOCATION_MATCH NCreatureMode::CModeGuildmasterPowerUpSpeed::?FrameUpdate@CModeGuildmasterPowerUpSpeed@NCreatureMode@@UAEXXZ
+  008e4d60 RELOCATION_MATCH CCombatAction_Guildmaster_SpeedUpFollowersRelease::??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z
+  008e50d0 RELOCATION_MATCH CCombatAction_Guildmaster_SpeedUpFollowersRelease::?Clone@CCombatAction_Guildmaster_SpeedUpFollowersRelease@@EBEPAVCCreatureActionBase@@XZ
+  009786b0 RELOCATION_MATCH CCombatAction_Guildmaster_SpeedUpFollowersInto::?Clone@CCombatAction_Guildmaster_SpeedUpFollowersInto@@EBEPAVCCreatureActionBase@@XZ
+  009785f0 RELOCATION_MATCH CCombatAction_Guildmaster_HealFollowersInto::??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z
+  008e48d0 RELOCATION_MATCH CCombatAction_Guildmaster_ShieldFollowersRelease::??0CCombatAction_Guildmaster_ShieldFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z

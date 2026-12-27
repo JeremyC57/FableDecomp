@@ -1011,3 +1011,13 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 - 18:18 C_GSITAB_1 header patch accepted by main, claims in, README text pm/rd_o7.txt; k/C_GSITAB_1.README.md generated; order: _2 sha, _3, _5, GSITAB
 18:29 o2: build 4 READY (SHIP_UNUSED_OK=1; DIFFCOPY_OK.txt 3 lines, emulator run), sha sent to main; W clean at 44087bd56a; next mkkit C_OPENTAB_3
 18:31 m3: fable_containers.h merged with o2's text, mkkit done on BASEREF 8b6592348fc5fc7ee0120a2320172890a7f8f698 (o2 stage, local; file pm/baseref_o2pre); pretrial running (pm/pretrial_C_OPENTAB_3.out)
+18:31 main ACCEPTED o2 sha 9281b9f7 (SHIP_UNUSED_OK=1 for this sha only); gatet.sh started in wt_cb4_t (pm/gatet_C_OPENTAB_2.out). Later kit: 004db97b 004db9c8 004dbaaf (tree base ctors, made-up names)
+18:39 _3: pretrial clean (0 clash, 0 outside, NONAME 0; VT_GONE.tsv 1 line), hdrpre running; _5: mkkit done on o2pre (005dae40 =flags line via desc.py), pretrial next
+18:40 removed own old folders of landed kits: out/{C_OPENTAB_1,C_HEROEXP_1,C_HEROCOMBAT_1,C_CREATUREDEF_1}, s56_C_OPENTAB_1, v12/kt/C_QUADRICS_2
+18:44 _5: pretrial clean (0 clash, 0 outside, NONAME 0, tables gone 0); hdrpre of _5 after that of _3
+18:50 _3 hdrpre: 0 outside of 34239. _3 READY TO BUILD: wait for o2's gate, then basecommit.sh wt_cb4_t C_OPENTAB_2 -> BASEREF, mkkit again (blobs), kitfiles VT_GONE (pm/vtgone_C_OPENTAB_3.tsv), b3.sh
+o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with m3's (clean, tried 18:52)
+18:58 o2 GATES_PASS (sha 9281b9f7, on 00cd46dad3); base commit for later kits: pm/baseref_o2 = 26005b61f7
+18:58 _3 BUILD started on BASEREF 26005b61f7 (pm/b3_C_OPENTAB_3.out, bc_C_OPENTAB_3.log, pm/chain_C_OPENTAB_3.out -> B1END)
+19:01 _3 build 1 stopped: census had no entry for o2's 65 rows on the base; filled with t/run_cen_w.sh (tree W, same drv.py); build 2 started
+19:02 main: o2 stored (3d2c231972); _3 gate waits for landing of _2; 005dae40 /Oa ok; CActionTalkBase.h: C_ACTPTR_1 (D2) probably first -> o7 merges 3-way + hdrpre again

@@ -1,0 +1,3202 @@
+diff --git a/rebuild/include/engine/CEnvironment.h b/rebuild/include/engine/CEnvironment.h
+index 055dc1d721..3db074aace 100644
+--- a/rebuild/include/engine/CEnvironment.h
++++ b/rebuild/include/engine/CEnvironment.h
+@@ -41,8 +41,25 @@ class CGameDefinitionManager;
+ #ifdef FABLE_RETAIL_CENVIRONMENT_SUNLIGHTATTENUATOR
+ #include "engine/CRGBFloatColour.h"
+ #endif
++#ifdef FABLE_RETAIL_CENVIRONMENT_LIFETIME
++// Opt-in (rows 0x006B4900 0x006B7360 0x006B7380): the constructor with what it stands on. By RTTI and both PDBs the class derives from CIDrawEnvironment, holds the
++// definitions by reference and the two spell-effect objects in boost::scoped_ptr; the destructor is the compiler's own in both, so it is not declared and stores no class table.
++#if !defined(FABLE_RETAIL_CENVIRONMENT_VIRTUALS) || !defined(FABLE_RETAIL_CENVIRONMENT_THEMESTACKS) || !defined(FABLE_RETAIL_CENVIRONMENT_UPDATE) || !defined(FABLE_RETAIL_CENVIRONMENT_TICKSTATES)
++#error "FABLE_RETAIL_CENVIRONMENT_LIFETIME needs the virtuals and the typed members: _VIRTUALS, _THEMESTACKS, _UPDATE and _TICKSTATES"
++#endif
++#if defined(FABLE_RETAIL_CENVIRONMENT_THEMEINDEX) || defined(FABLE_RETAIL_CENVIRONMENT_SPELLEFFECTINTERPOLATOR) || defined(FABLE_RETAIL_CENVIRONMENT_SPELLEFFECTINTERFACE)
++#error "the inline functions of these switches read the plain pointer members, which FABLE_RETAIL_CENVIRONMENT_LIFETIME types as the PDBs do"
++#endif
++#include "boost/scoped_ptr.h"
++#include "engine/CEnvironmentSpellEffectInterface.h"
++#include "engine/CEnvironmentSpellEffectInterpolator.h"
++#endif
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_CENVIRONMENT_LIFETIME
++class CEnvironment : public CIDrawEnvironment {
++#else
+ class CEnvironment {
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CREATEFISH_PASS29
+     float GetSnowStrength() const;
+@@ -67,8 +84,8 @@ public:
+         C3DVector ShadowVector;                                                  // +0xc00
+         bool      OverrideWindDirection;                                         // +0xc0c
+         C3DVector OldWindDirection;                                              // +0xc0d
+-        float     OldWindSpeed;                                                  // +0xc19
+-        unsigned char _pad_0xc1d[0x3];                                           // +0xc1d
++        unsigned char _pad_0xc19[0x3];                                           // +0xc19
++        float     OldWindSpeed;                                                  // +0xc1c, 15 bytes behind OldWindDirection as in both PDBs (written at 0x006B2B44 and 0x006B4A2D)
+     };
+ #ifndef FABLE_RETAIL_CENVIRONMENT
+     void Update(float time);                                     // 0x006B3FF0
+@@ -197,8 +214,13 @@ public:
+     // Opt-in (chunk 2051, row 0x004A6E30 CWorld::Init): Ego_r.pdb ??0CEnvironment@@QAE@ABVCGameDefinitionManager@@@Z, retail 0x006B4900. Declaration only.
+     CEnvironment(const CGameDefinitionManager& definitions);                         // 0x006B4900
+ #endif
++#ifndef FABLE_RETAIL_CENVIRONMENT_LIFETIME
+     virtual ~CEnvironment();                                                         // slot 0  0x006B7380
++#endif
+ private:
++#ifdef FABLE_RETAIL_CENVIRONMENT_LIFETIME
++    void BuildThemes();                                                              // 0x006B3350; ?BuildThemes@CEnvironment@@AAEXXZ in both PDBs
++#endif
+     virtual const struct CIDrawEnvironmentParams& PeekInterpolatedParams() const;   // slot 1  0x006B7350
+ public:
+     virtual const class C3DVector& PeekWindDirection() const;                       // slot 2  0x006B7310
+@@ -218,7 +240,11 @@ public:
+ #else
+     void*                                __vftable;          // +0x00 vptr, or first dword of a flattened base subobject
+ #endif
++#ifdef FABLE_RETAIL_CENVIRONMENT_LIFETIME
++    const CGameDefinitionManager&        DefinitionManager;  // +0x04
++#else
+     CGameDefinitionManager*              DefinitionManager;  // +0x04
++#endif
+     float                                SunlightAttenuatorAngleFadeStart; // +0x08
+     float                                SunlightAttenuatorAngleFadeEnd; // +0x0c
+     long                                 RegionTheme;        // +0x10
+@@ -277,8 +303,13 @@ public:
+ #else
+     unsigned char                        ThemeSet[0xc];      // +0x1954 CEnvironmentThemeResourcePallette
+ #endif
++#ifdef FABLE_RETAIL_CENVIRONMENT_LIFETIME
++    boost::scoped_ptr<CEnvironmentSpellEffectInterface> SpellEffectInterface;        // +0x1960
++    boost::scoped_ptr<CEnvironmentSpellEffectInterpolator> SpellEffectInterpolator;  // +0x1964
++#else
+     CEnvironmentSpellEffectInterface*    SpellEffectInterface_ptr; // +0x1960 scoped_ptr<CEnvironmentSpellEffectInterface>::ptr
+     CEnvironmentSpellEffectInterpolator* SpellEffectInterpolator_ptr; // +0x1964 scoped_ptr<CEnvironmentSpellEffectInterpolator>::ptr
++#endif
+ #ifdef FABLE_RETAIL_CENVIRONMENT_UPDATE
+     CIntelligentPointer<CThing>          PRainSplashParticle; // +0x1968
+ #else
+@@ -291,7 +322,9 @@ FABLE_STATIC_ASSERT_AT(258, sizeof(CEnvironment) == 0x1970);
+ #ifndef FABLE_RETAIL_CENVIRONMENT_VIRTUALS
+ FABLE_STATIC_ASSERT_AT(260, offsetof(CEnvironment, __vftable) == 0x0);
+ #endif
++#ifndef FABLE_RETAIL_CENVIRONMENT_LIFETIME   // a reference has no offsetof
+ FABLE_STATIC_ASSERT_AT(262, offsetof(CEnvironment, DefinitionManager) == 0x4);
++#endif
+ FABLE_STATIC_ASSERT_AT(263, offsetof(CEnvironment, SunlightAttenuatorAngleFadeStart) == 0x8);
+ FABLE_STATIC_ASSERT_AT(264, offsetof(CEnvironment, SunlightAttenuatorAngleFadeEnd) == 0xc);
+ FABLE_STATIC_ASSERT_AT(265, offsetof(CEnvironment, RegionTheme) == 0x10);
+@@ -314,8 +347,13 @@ FABLE_STATIC_ASSERT_AT(281, offsetof(CEnvironment, GameTickState) == 0x54);
+ FABLE_STATIC_ASSERT_AT(282, offsetof(CEnvironment, PrevGameTickState) == 0xc74);
+ FABLE_STATIC_ASSERT_AT(283, offsetof(CEnvironment, InterpolatedEnvironmentParams) == 0x1894);
+ FABLE_STATIC_ASSERT_AT(284, offsetof(CEnvironment, ThemeSet) == 0x1954);
++#ifdef FABLE_RETAIL_CENVIRONMENT_LIFETIME
++FABLE_STATIC_ASSERT(offsetof(CEnvironment, SpellEffectInterface) == 0x1960);
++FABLE_STATIC_ASSERT(offsetof(CEnvironment, SpellEffectInterpolator) == 0x1964);
++#else
+ FABLE_STATIC_ASSERT_AT(285, offsetof(CEnvironment, SpellEffectInterface_ptr) == 0x1960);
+ FABLE_STATIC_ASSERT_AT(286, offsetof(CEnvironment, SpellEffectInterpolator_ptr) == 0x1964);
++#endif
+ FABLE_STATIC_ASSERT_AT(287, offsetof(CEnvironment, PRainSplashParticle) == 0x1968);
+ 
+ #if defined(FABLE_RETAIL_CENVIRONMENT_UPDATE) || defined(FABLE_RETAIL_CENVIRONMENT_TICKSTATES)
+diff --git a/rebuild/include/engine/CEnvironmentLookupTexture.h b/rebuild/include/engine/CEnvironmentLookupTexture.h
+index 5ed22a2367..d70adde39b 100644
+--- a/rebuild/include/engine/CEnvironmentLookupTexture.h
++++ b/rebuild/include/engine/CEnvironmentLookupTexture.h
+@@ -13,6 +13,11 @@
+ namespace NEnvironmentInternal {
+ #pragma pack(push, 1)
+ struct CEnvironmentLookupTexture {
++#ifdef FABLE_RETAIL_CENVIRONMENTLOOKUPTEXTURE_LIFETIME
++    // Opt-in (row 0x006B3350, which holds one on the stack): the constructor, a declaration only, and the destructor with its body, which the row expands.
++    CEnvironmentLookupTexture(CWideString file_name);        // 0x00885F50
++    ~CEnvironmentLookupTexture() { delete[] Data; }
++#endif
+     // Ego_r 008C5650 and FableWin 02A4AB20. Retail 008860D0 uses Pitch and Data.
+     CRGBFloatColour LookupFloatColour(long column, long row) const;
+     long  Width;                                             // +0x00
+@@ -22,11 +27,11 @@ struct CEnvironmentLookupTexture {
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CEnvironmentLookupTexture) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CEnvironmentLookupTexture, Width) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CEnvironmentLookupTexture, Height) == 0x4);
+-FABLE_STATIC_ASSERT(offsetof(CEnvironmentLookupTexture, Pitch) == 0x8);
+-FABLE_STATIC_ASSERT(offsetof(CEnvironmentLookupTexture, Data) == 0xc);
++FABLE_STATIC_ASSERT_AT(25, sizeof(CEnvironmentLookupTexture) == 0x10);
++FABLE_STATIC_ASSERT_AT(26, offsetof(CEnvironmentLookupTexture, Width) == 0x0);
++FABLE_STATIC_ASSERT_AT(27, offsetof(CEnvironmentLookupTexture, Height) == 0x4);
++FABLE_STATIC_ASSERT_AT(28, offsetof(CEnvironmentLookupTexture, Pitch) == 0x8);
++FABLE_STATIC_ASSERT_AT(29, offsetof(CEnvironmentLookupTexture, Data) == 0xc);
+ 
+ }
+ #endif // FABLE_ENGINE_CENVIRONMENTLOOKUPTEXTURE_H
+diff --git a/rebuild/include/engine/CEnvironmentSpellEffectInterface.h b/rebuild/include/engine/CEnvironmentSpellEffectInterface.h
+index 9b20422997..bdcf2096b9 100644
+--- a/rebuild/include/engine/CEnvironmentSpellEffectInterface.h
++++ b/rebuild/include/engine/CEnvironmentSpellEffectInterface.h
+@@ -102,6 +102,10 @@ public:
+  // the PrevFrame* slots); UpdateInterpolation tail-jumps to it on SpellEffectInterface +0x1960. Declaration only.
+  void FrameUpdate();                                                                          // 0x00885010
+ #endif
++#ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_CTOR
++ // Opt-in (row 0x006B4900): the constructor of both PDBs. Declaration only.
++ CEnvironmentSpellEffectInterface(CEnvironment* environment);                                 // 0x008852E0
++#endif
+ private:
+  CEnvironment* Environment;
+  CRadialBlurParams RadialBlurParams;
+diff --git a/rebuild/include/engine/CEnvironmentSpellEffectInterpolator.h b/rebuild/include/engine/CEnvironmentSpellEffectInterpolator.h
+index 40006d745e..7d9ad97d35 100644
+--- a/rebuild/include/engine/CEnvironmentSpellEffectInterpolator.h
++++ b/rebuild/include/engine/CEnvironmentSpellEffectInterpolator.h
+@@ -76,6 +76,10 @@ public:
+     // Declaration only.
+     void RadialBlurFadeOut(float time, void* handle);                    // 0x006B82E0
+ #endif
++#ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_CTOR
++    // Opt-in (row 0x006B4900): the constructor of both PDBs. Declaration only.
++    CEnvironmentSpellEffectInterpolator(CEnvironmentSpellEffectInterface* spell_interface, CEnvironment* environment);   // 0x006B84B0
++#endif
+ private:
+     CEnvironment* Environment;                                           // +0x00
+     CEnvironmentSpellEffectInterface* SpellInterface;                    // +0x04
+diff --git a/rebuild/include/engine/CEnvironmentThemePriorityStack.h b/rebuild/include/engine/CEnvironmentThemePriorityStack.h
+index 9f88deb15d..66fefb89ad 100644
+--- a/rebuild/include/engine/CEnvironmentThemePriorityStack.h
++++ b/rebuild/include/engine/CEnvironmentThemePriorityStack.h
+@@ -11,6 +11,10 @@ namespace NEnvironmentInternal {
+ class CEnvironmentThemePriorityStack {
+     CArray<CEnvironmentThemePriorityStackEntry> Ents;
+ public:
++#ifdef FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACK_CTOR
++    // Opt-in (row 0x006B4900): the constructor of both PDBs, ??0CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAE@J@Z. Declaration only.
++    CEnvironmentThemePriorityStack(long count);                                                     // 0x008883C0
++#endif
+ #ifdef FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACK_COPY_DECL
+     // Opt-in (row 0x006B7290 push_back of the vector of stacks): the copy constructor, called out of line in retail. Declaration only.
+     CEnvironmentThemePriorityStack(const CEnvironmentThemePriorityStack& other);                    // 0x006B6840
+diff --git a/rebuild/include/engine/CIDrawEnvironment.h b/rebuild/include/engine/CIDrawEnvironment.h
+index a507a26bf9..d03f63856f 100644
+--- a/rebuild/include/engine/CIDrawEnvironment.h
++++ b/rebuild/include/engine/CIDrawEnvironment.h
+@@ -33,8 +33,10 @@ struct CIDrawEnvironmentParams {
+         // ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ and ??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ, out of line in retail at
+         // 0x006B5FB0 (landed; zeroes the three texture sets) and 0x006B5B80 (landed; frees them last to first). RenderUpdate's
+         // ThemeChannels.resize(6) builds its value temporary with both (0x006B4383 / 0x006B4399). Declarations only.
++#ifndef FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_THEMECHANNEL_IMPLICIT   // opt-in (row 0x006B4900): both are the compiler's own by both PDBs
+         CThemeChannel();                                                 // 0x006B5FB0
+         ~CThemeChannel();                                                // 0x006B5B80
++#endif
+ #endif
+     };
+     float Time;                                                          // +0x00
+@@ -53,10 +55,10 @@ struct CIDrawEnvironmentParams {
+     CIDrawEnvironmentScreenEffectParams ScreenEffectParams;              // +0x60
+ #endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CIDrawEnvironmentParams::CThemeChannel) == 0x1f0);
++FABLE_STATIC_ASSERT_AT(56, sizeof(CIDrawEnvironmentParams::CThemeChannel) == 0x1f0);
+ #ifdef FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_SCREENEFFECTS
+-FABLE_STATIC_ASSERT(offsetof(CIDrawEnvironmentParams, ScreenEffectParams) == 0x60);
+-FABLE_STATIC_ASSERT(sizeof(CIDrawEnvironmentParams) == 0xc0);
++FABLE_STATIC_ASSERT_AT(58, offsetof(CIDrawEnvironmentParams, ScreenEffectParams) == 0x60);
++FABLE_STATIC_ASSERT_AT(59, sizeof(CIDrawEnvironmentParams) == 0xc0);
+ #endif
+ #ifdef FABLE_RETAIL_CIDRAWENVIRONMENT_BASE
+ // Opt-in (row 0x006B2A70): the base of the class, by RTTI and both PDBs. The constructor and the destructor are the compiler's own.
+diff --git a/rebuild/include/engine/CTCInGameMenu.h b/rebuild/include/engine/CTCInGameMenu.h
+index 3e3d9b035f..1d6eee4c21 100644
+--- a/rebuild/include/engine/CTCInGameMenu.h
++++ b/rebuild/include/engine/CTCInGameMenu.h
+@@ -38,6 +38,66 @@ template<> vector<CCharString>::~vector();
+ template<> vector<CWideString>::~vector();
+ }
+ #endif
++#ifdef FABLE_RETAIL_CTCINGAMEMENU_LIFETIME
++// Opt-in (rows 0x0047DF8A 0x0047E07F 0x004861C3 0x004D559D 0x0048616C 0x00486172): the whole class by the class records of Ego_r.pdb and FableWin.pdb, with every member under its type.
++// Offsets: 12-byte STLport vectors, as the constructor 0x0047DF8A writes them. Class table 0x01236804. The copy constructor and the assignment are the compiler's own, so they are not
++// declared. Needs FABLE_RETAIL_CWIDESTRING, FABLE_RETAIL_DEF_CLASS_BASE, FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE and FABLE_RETAIL_STLP_MAP.
++#include "stlport/fable_map.h"
++#include "engine/CDateAndTime.h"
++#include "engine/CDefPointer.h"
++#include "engine/CEnginePrimitiveHandle.h"
++class CInventoryDef;
++class CPlayerGuiDef;
++class C2DVector;
++namespace NUISystem { class CComponent; class CYesNo; }
++class CTCInGameMenu : public CTCBase {
++public:
++    enum EScreenType { SCREEN_IN_GAME_MENU = 0, SCREEN_RETURN_TO_GAME = 1, SCREEN_SAVE_GAME = 2, SCREEN_LOAD_GAME = 3, SCREEN_OPTIONS = 4 };
++    static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_IN_GAME_MENU; }
++    virtual ETCInterfaceType GetInterfaceType() const;               // slot 21 0x0048616C
++    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);             // 0x004D559D
++    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCInGameMenu", -1); }
++    virtual CCharString GetClassTypeName() const;                    // slot 22 0x00486172
++    CTCInGameMenu(CThing& thing);                                    // 0x0047DF8A
++    virtual ~CTCInGameMenu();                                        // 0x0047E07F
++    virtual void OnCreate();                                         // 0x0047D60D
++    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 0x0047D1AC
++    virtual void GlobalUpdate(bool);                                 // slot 26 0x0047E9AE
++private:
++    bool InGameMenuOpen;                                             // +0x0c
++    CDefPointer<const CInventoryDef> PDef;                           // +0x10
++    long GlobalDefIndex;                                             // +0x14
++    EScreenType ActiveScreen;                                        // +0x18
++    long ItemCount;                                                  // +0x1c
++    long ItemHighlightIndex;                                         // +0x20
++    long ItemTopIndex;                                               // +0x24
++    std::vector<CWideString> FileNames;                              // +0x28
++    std::vector<CDateAndTime> FileTimes;                             // +0x34
++    std::vector<CEnginePrimitiveHandle> PrimitiveHandles;            // +0x40
++    std::vector<CEnginePrimitiveHandle> MenuPrimitiveHandles;        // +0x4c
++    std::vector<NUISystem::CComponent*> Components;                  // +0x58
++    long LoadGameIndex;                                              // +0x64
++    double CurStartPauseTime;                                        // +0x68
++    double AccumulativePausedTime;                                   // +0x70
++    std::vector<CCharString> FileRegionNames;                        // +0x78
++    std::vector<CCharString> FileRegionMiniMapNames;                 // +0x84
++    std::vector<long> FilePlayTimes;                                 // +0x90
++    double LastRenderTime;                                           // +0xa0
++    bool OpenInventory;                                              // +0xa8
++    NUISystem::CYesNo* m_pOKDialog;                                  // +0xac
++    NUISystem::CYesNo* PVideoOptionsNotAcceptedDialog;               // +0xb0
++    NUISystem::CYesNo* PVideoOptionsChangedDialog;                   // +0xb4
++    long SaveGameToLoad;                                             // +0xb8
++    double VideoChangesTimer;                                        // +0xc0
++    long SaveGameIndex;                                              // +0xc8
++    long FramesToWaitToSave;                                         // +0xcc
++    NUISystem::CComponent* PSaveInProgress;                          // +0xd0
++    double SaveInProgressTime;                                       // +0xd8
++    std::map<CWideString, bool> Signatures;                          // +0xe0
++    NUISystem::CComponent* PMousePointer;                            // +0xec
++    NUISystem::CYesNo* PYesNo;                                       // +0xf0
++};
++#else
+ class CTCInGameMenu : public CTCBase {
+ public:
+     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_IN_GAME_MENU; }
+@@ -207,6 +267,7 @@ public:
+ public:
+ #endif
+ };
++#endif
+ FABLE_STATIC_ASSERT_AT(127, sizeof(CTCInGameMenu) == 0xf8);
+ #endif
+ #else
+diff --git a/rebuild/include/engine/CTCQuestCompletionUI.h b/rebuild/include/engine/CTCQuestCompletionUI.h
+index fd7cf3bda4..6b65ebbec2 100644
+--- a/rebuild/include/engine/CTCQuestCompletionUI.h
++++ b/rebuild/include/engine/CTCQuestCompletionUI.h
+@@ -45,6 +45,24 @@ public:
+ #endif
+ #endif
+     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_QUEST_COMPLETION_UI; }
++#ifdef FABLE_RETAIL_CTCQUESTCOMPLETIONUI_LIFETIME
++#if !defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DRAW) || !defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION) || !defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_ACTIVATEREAL) || !defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_GLOBALUPDATE) || !defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_VSLOTS)
++#error "FABLE_RETAIL_CTCQUESTCOMPLETIONUI_LIFETIME needs the class with every member under its type: _DRAW, _DESCRIPTION, _ACTIVATEREAL, _GLOBALUPDATE and _VSLOTS"
++#endif
++    // Opt-in (rows 0x005E4030 0x005E41E0 0x005E9800 0x004D62ED 0x005E9720 0x005E9730 0x005E9750): the other functions of the class record of Ego_r.pdb and FableWin.pdb. Class table
++    // 0x0125589C. The copy constructor and the assignment are the compiler's own, so they are not declared.
++    virtual ETCInterfaceType GetInterfaceType() const;                   // slot 21 0x005E9720
++    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                 // 0x004D62ED
++    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCQuestCompletionUI", -1); }
++    virtual CCharString GetClassTypeName() const;                        // slot 22 0x005E9730
++    CTCQuestCompletionUI(CThing& thing);                                 // 0x005E4030
++    virtual ~CTCQuestCompletionUI();                                     // 0x005E41E0
++    virtual void OnCreate();                                             // slot 4 0x005E3DE0
++    virtual void Copy(const CTCBase& component);                         // slot 12 0x005E49E0
++protected:
++    virtual void OnSerialise(CPersistContext& context, bool);            // slot 1 0x005E8220
++public:
++#endif
+ #ifdef FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DRAW
+     // Retail opt-in (Codex pass19): both PDB leaves and vtable0125589c slot11.
+     virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);
+diff --git a/rebuild/include/engine/CTCWeapon.h b/rebuild/include/engine/CTCWeapon.h
+index b4fd3f9c3c..2e2023a6e0 100644
+--- a/rebuild/include/engine/CTCWeapon.h
++++ b/rebuild/include/engine/CTCWeapon.h
+@@ -38,6 +38,23 @@ long GetExplosionType()const;void IncrementNumThingsKilled(CThing*);
+ #endif
+ public:
+     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_WEAPON; }
++#ifdef FABLE_RETAIL_CTCWEAPON_LIFETIME
++#if !defined(FABLE_RETAIL_CTCWEAPON_MEMBERS) || !defined(FABLE_RETAIL_CTCWEAPON_ONCREATE) || !defined(FABLE_RETAIL_CTCWEAPON_VSLOTS) || !defined(FABLE_RETAIL_CTCWEAPON_VSLOTS3)
++#error "FABLE_RETAIL_CTCWEAPON_LIFETIME needs the class with its members and virtuals: _MEMBERS, _ONCREATE, _VSLOTS and _VSLOTS3"
++#endif
++#ifdef FABLE_RETAIL_RANGED_COMBAT_FIXTURE_PASS27
++#error "FABLE_RETAIL_CTCWEAPON_LIFETIME declares the private constructor of the PDBs; FABLE_RETAIL_RANGED_COMBAT_FIXTURE_PASS27 declares it public"
++#endif
++    // Opt-in (rows 0x005DA6A0 0x005DAE20 0x004D3C91 0x005DADE0 0x005DADF0): the other functions of the class record of Ego_r.pdb and FableWin.pdb. Class table 0x012554FC.
++    // The constructor is private in both; the destructor, the copy constructor and the assignment are the compiler's own, so they are not declared.
++    virtual ETCInterfaceType GetInterfaceType() const;       // slot 21 0x005DADE0
++    static CTCBase* __fastcall Alloc(CThing& thing);         // 0x004D3C91
++    static CCharString __fastcall StatGetClassTypeName() { return CCharString("CTCWeapon", -1); }
++    virtual CCharString GetClassTypeName() const;            // slot 22 0x005DADF0
++private:
++    CTCWeapon(CThing& thing);                                // 0x005DA6A0
++public:
++#endif
+ #ifdef FABLE_RETAIL_RANGED_COMBAT_FIXTURE_PASS27
+     CTCWeapon(CThing&);
+ #endif
+diff --git a/rebuild/include/engine/NScreenEffect_CScreenEffectPriorityStack.h b/rebuild/include/engine/NScreenEffect_CScreenEffectPriorityStack.h
+index 6242623187..c452ede8b4 100644
+--- a/rebuild/include/engine/NScreenEffect_CScreenEffectPriorityStack.h
++++ b/rebuild/include/engine/NScreenEffect_CScreenEffectPriorityStack.h
+@@ -32,6 +32,10 @@ public:
+  struct CScreenFilterEntry;
+  struct CThingGraphicArgPasser;
+  typedef std::vector<CThingGraphicArgPasser> ThingGraphicArgPassers;
++#ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_CTOR
++ // Opt-in (row 0x006B84B0): the constructor of both PDBs. Declaration only.
++ CScreenEffectPriorityStack();                                                                     // 0x00881370
++#endif
+  virtual ~CScreenEffectPriorityStack();
+  void* InsertRadialBlurEntry(float,const CEnvironmentSpellEffectInterface::CRadialBlurParams&,const CEnvironmentSpellEffectInterface::CRadialBlurPositionParams&,ScreenEffectPriority);
+  void ScreenFilterSetFlags(const ThingGraphicArgPassers&,void*);
+diff --git a/rebuild/src/compiled/00/47/CTCInGameMenu_CTCInGameMenu_0047df8a.cpp b/rebuild/src/compiled/00/47/CTCInGameMenu_CTCInGameMenu_0047df8a.cpp
+index 8fd4a67348..2686111c53 100644
+--- a/rebuild/src/compiled/00/47/CTCInGameMenu_CTCInGameMenu_0047df8a.cpp
++++ b/rebuild/src/compiled/00/47/CTCInGameMenu_CTCInGameMenu_0047df8a.cpp
+@@ -1,111 +1,35 @@
+-// CTCInGameMenu::CTCInGameMenu(CThing* thing) -- constructor: CTCBase, menu closed, no def, empty item/file/primitive/component lists (five primitive handles reserved), no load or save game selected, the pause and render clocks zeroed, the video-change timer off (-1), no dialogs; then register for the global TC update
+-// Leaf: ??0CTCInGameMenu
+-// Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
+-//   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
+-//   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
+-// Retail 0x0047DF8A, 245 bytes (`ret 4`); vtable 0x01236804. Size TU (`push dword ptr [esp+0Ch]` pass-through, `fldz ; fstp`
+-// double zeroes, `or ecx,-1`): `#pragma optimize("s", on)`, as the landed CTCInGameMenu::ConfirmedVideoOptionsChanged 0x0047D012.
+-// Callees: CTCBase::CTCBase(CThing*) @ 0x00686800, vector<CEnginePrimitiveHandle>::vector(size_type) @ 0x00485D30 (count 5),
+-// map<CWideString,bool>::map() @ 0x00486055 (out of line), CTCBase::AddToGlobalTCs @ 0x00686ED0. Double 0x01236700 = -1.0.
+-// Layout: Ego_r.pdb CTCInGameMenu with retail 12-byte containers (engine/CTCInGameMenu.h carries the PDB offsets, 16-byte
+-// vectors): InGameMenuOpen +0x0c, PDef +0x10, ActiveScreen +0x18, ItemCount +0x1c, ItemHighlightIndex +0x20, ItemTopIndex
+-// +0x24, FileNames +0x28, FileTimes +0x34, PrimitiveHandles +0x40, MenuPrimitiveHandles +0x4c, Components +0x58,
+-// LoadGameIndex +0x64, CurStartPauseTime +0x68, AccumulativePausedTime +0x70, FileRegionNames +0x78, FileRegionMiniMapNames
+-// +0x84, FilePlayTimes +0x90, LastRenderTime +0xa0, OpenInventory +0xa8, m_pOKDialog +0xac, PVideoOptionsNotAcceptedDialog
+-// +0xb0, PVideoOptionsChangedDialog +0xb4, SaveGameToLoad +0xb8, VideoChangesTimer +0xc0, SaveGameIndex +0xc8,
+-// FramesToWaitToSave +0xcc, PSaveInProgress +0xd0, SaveInProgressTime +0xd8, Signatures +0xe0, PMousePointer +0xec, PYesNo +0xf0.
+-// Shape: the containers are the STLport `_Vector_base` + `_STLP_alloc_proxy` model (it pins the vector(5) argument push after
+-// the FileTimes zero stores); every scalar is an initialiser in declaration order.
++// CTCInGameMenu::CTCInGameMenu(CThing&) -- the component of a thing: the menu is closed, five primitives, nothing to load or save
++// Leaf: ??0CTCInGameMenu@@QAE@AAVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0047DF8A, 245 bytes, `ret 4`, compiled for size. Class table: 0x01236804 (RTTI .?AVCTCInGameMenu@@).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callees: CTCBase::CTCBase 0x00686800, vector<CEnginePrimitiveHandle>::vector(n) 0x00485D30, map<CWideString, bool>::map 0x00486055, CTCBase::AddToGlobalTCs 0x00686ED0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE_ADDTOGLOBALTCS
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCINGAMEMENU
++#define FABLE_RETAIL_CTCINGAMEMENU_LIFETIME
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "stlport/fable_containers.h"
++#include "engine/CTCBase.h"
+ #pragma optimize("s", on)
++#include "engine/CTCInGameMenu.h"
+ 
+-class CThing;
++extern template std::vector<CEnginePrimitiveHandle>::vector(unsigned int);   // 0x00485D30, called out of line
++// The destructors of the members have their homes compiled for speed; this file only names them, so it writes no copy of its own.
++extern template std::vector<CEnginePrimitiveHandle>::~vector();              // 0x00440C40
++extern template std::vector<CWideString>::~vector();                         // 0x00412130
++extern template std::vector<CCharString>::~vector();                         // 0x00414EA0
+ 
+-class CTCBase {
+-public:
+-    CTCBase(CThing& thing);                                 // 0x00686800
+-    virtual void v00();
+-    CThing* ParentThing;                                    // +0x04
+-    bool    ToBeRemoved;                                    // +0x08
+-    bool    IsInGlobalUpdateTCs;                            // +0x09
+-public:
+-    void AddToGlobalTCs();   // 0x00686ED0
+-};
+-
+-template <class T> struct CAllocator { CAllocator() { } };  // STLport allocator<T> (empty)
+-template <class T> struct CAllocProxy : CAllocator<T> {     // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+-    T* m_data;
+-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
+-};
+-template <class T> struct CVectorBase {                     // STLport _Vector_base<T, allocator<T> >
+-    T* _M_start;
+-    T* _M_finish;
+-    CAllocProxy<T> _M_end_of_storage;
+-    CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) { }
+-};
+-template <class T> struct CRetailVector : CVectorBase<T> {  // STLport vector<T> (12 bytes)
+-    CRetailVector() : CVectorBase<T>(CAllocator<T>()) { }
+-};
+-class CEnginePrimitiveHandle;
+-struct CEnginePrimitiveHandleVector {                       // std::vector<CEnginePrimitiveHandle> (12 bytes)
+-    void* m_first; void* m_last; void* m_end;
+-    CEnginePrimitiveHandleVector();
+-    CEnginePrimitiveHandleVector(unsigned long count);      // 0x00485D30
+-};
+-struct CSignatureMap {                                      // std::map<CWideString, bool> (12 bytes)
+-    void* _M_header; long _M_node_count; long _M_compare;
+-    CSignatureMap();                                        // 0x00486055
+-};
+-
+-class CWideString;
+-class CCharString;
+-class CDateAndTime;
+-class CDefPointeeBase;
+-namespace NUISystem { class CComponent; class CYesNo; }
+-
+-class CTCInGameMenu : public CTCBase {                      // vtable 0x01236804
+-public:
+-    bool             InGameMenuOpen;                        // +0x0c
+-    CDefPointeeBase* PDef;                                  // +0x10 CDefPointer<CInventoryDef const>
+-    long             GlobalDefIndex;                        // +0x14
+-    long             ActiveScreen;                          // +0x18 EScreenType
+-    long             ItemCount;                             // +0x1c
+-    long             ItemHighlightIndex;                    // +0x20
+-    long             ItemTopIndex;                          // +0x24
+-    CRetailVector<CWideString>   FileNames;                 // +0x28
+-    CRetailVector<CDateAndTime>  FileTimes;                 // +0x34
+-    CEnginePrimitiveHandleVector PrimitiveHandles;          // +0x40
+-    CRetailVector<CEnginePrimitiveHandle> MenuPrimitiveHandles;   // +0x4c
+-    CRetailVector<NUISystem::CComponent*> Components;       // +0x58
+-    long             LoadGameIndex;                         // +0x64
+-    double           CurStartPauseTime;                     // +0x68
+-    double           AccumulativePausedTime;                // +0x70
+-    CRetailVector<CCharString>   FileRegionNames;           // +0x78
+-    CRetailVector<CCharString>   FileRegionMiniMapNames;    // +0x84
+-    CRetailVector<long>          FilePlayTimes;             // +0x90
+-    double           LastRenderTime;                        // +0xa0
+-    bool             OpenInventory;                         // +0xa8
+-    NUISystem::CYesNo* m_pOKDialog;                         // +0xac
+-    NUISystem::CYesNo* PVideoOptionsNotAcceptedDialog;      // +0xb0
+-    NUISystem::CYesNo* PVideoOptionsChangedDialog;          // +0xb4
+-    long             SaveGameToLoad;                        // +0xb8
+-    double           VideoChangesTimer;                     // +0xc0
+-    long             SaveGameIndex;                         // +0xc8
+-    long             FramesToWaitToSave;                    // +0xcc
+-    NUISystem::CComponent* PSaveInProgress;                 // +0xd0
+-    double           SaveInProgressTime;                    // +0xd8
+-    CSignatureMap    Signatures;                            // +0xe0
+-    NUISystem::CComponent* PMousePointer;                   // +0xec
+-    NUISystem::CYesNo* PYesNo;                              // +0xf0
+-    CTCInGameMenu(CThing* thing);
+-    virtual void v00();
+-};
+-
+-CTCInGameMenu::CTCInGameMenu(CThing* thing)
+-    : CTCBase(*thing), InGameMenuOpen(false), PDef(0), ActiveScreen(0), ItemCount(0), ItemHighlightIndex(0), ItemTopIndex(0),
+-      PrimitiveHandles(5), LoadGameIndex(-1), CurStartPauseTime(0.0), AccumulativePausedTime(0.0), LastRenderTime(0.0),
+-      OpenInventory(false), m_pOKDialog(0), PVideoOptionsNotAcceptedDialog(0), PVideoOptionsChangedDialog(0),
+-      SaveGameToLoad(-1), VideoChangesTimer(-1.0), SaveGameIndex(-1), FramesToWaitToSave(-1), PSaveInProgress(0),
+-      PMousePointer(0), PYesNo(0)
++CTCInGameMenu::CTCInGameMenu(CThing& thing)
++    : CTCBase(thing), InGameMenuOpen(false), ActiveScreen(SCREEN_IN_GAME_MENU), ItemCount(0), ItemHighlightIndex(0), ItemTopIndex(0), PrimitiveHandles(5), LoadGameIndex(-1),
++      CurStartPauseTime(0.0), AccumulativePausedTime(0.0), LastRenderTime(0.0), OpenInventory(false), m_pOKDialog(0), PVideoOptionsNotAcceptedDialog(0),
++      PVideoOptionsChangedDialog(0), SaveGameToLoad(-1), VideoChangesTimer(-1.0), SaveGameIndex(-1), FramesToWaitToSave(-1), PSaveInProgress(0), PMousePointer(0), PYesNo(0)
+ {
+     AddToGlobalTCs();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/47/CTCInGameMenu_CTCInGameMenu_0047e07f.cpp b/rebuild/src/compiled/00/47/CTCInGameMenu_CTCInGameMenu_0047e07f.cpp
+index 6ff0485522..1c2113c9b4 100644
+--- a/rebuild/src/compiled/00/47/CTCInGameMenu_CTCInGameMenu_0047e07f.cpp
++++ b/rebuild/src/compiled/00/47/CTCInGameMenu_CTCInGameMenu_0047e07f.cpp
+@@ -1,165 +1,34 @@
+-// CTCInGameMenu::~CTCInGameMenu() -- in-game (pause) menu destructor: unregister, delete the menu components, clear the dialog pointers, tidy the front end, then the members in reverse and the CTCBase base
++// CTCInGameMenu::~CTCInGameMenu() -- deletes the components, drops the dialogs and clears the state of the user interface
+ // Leaf: ??1CTCInGameMenu@@UAE@XZ
+-// Inline-budget: __declspec(noinline) through FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE -- retail calls the map<CWideString,bool> tree
+-//   destructor COMDAT 0x00485E45 from the implicit member destructor; recheck_final.log RELOCATION_MATCH PASS.
+-// Retail 0x0047E07F, 263 bytes (size-optimised TU: `#pragma optimize("s", on)`; `and dword ptr [m],0`, `pop ecx`
+-// after free). Only caller: the deleting destructor 0x004861C6 (vtable 0x01236804 is stored first).
+-// Callees: CTCBase::RemoveFromGlobalTCs 0x00686DF0; the components' virtual deleting destructor (slot 0, `push 1`);
+-// vector<CComponent*>::erase(first, last) 0x00485AA7 (manifest "CGuiControlListBox::SelectEntryFromData" is
+-// propagated); CManager::GetInstance 0x0041E5F2 (__fastcall) and its virtual slots 6 (+0x18), 29 (+0x74)
+-// and 37 (+0x94) (names unknown, as in the landed CTCInventoryTrade::DeleteComponents 0x0059C8AE); the global
+-// front-end node list 0x013B8A98 clear 0x004855A3; member destructors: map<CWideString,bool> 0x00485E45,
+-// vector<CCharString> 0x00414EA0 (x2), vector<CEnginePrimitiveHandle> 0x00440C40 (x2), vector<CWideString>
+-// 0x00412130; free 0x00BFEA14 for the POD vectors; CTCBase::~CTCBase 0x00686830 (tail jump).
+-// Layout: Ego_r.pdb CTCInGameMenu with 12-byte retail STLport vectors (engine/CTCInGameMenu.h uses the PDB's
+-// 16-byte vectors, so every member past +0x28 sits lower in retail; local model): PDef +0x10, FileNames +0x28,
+-// FileTimes +0x34, PrimitiveHandles +0x40, MenuPrimitiveHandles +0x4C, Components +0x58, FileRegionNames +0x78,
+-// FileRegionMiniMapNames +0x84, FilePlayTimes +0x90, the two video-option dialogs +0xB0/+0xB4, Signatures +0xE0.
+-// Shape: STLport size() as an inline `_M_finish - _M_start` (finish loaded first) and operator[] through begin();
+-// the components are cleared through an inline `clear() { erase(begin(), end()); }` (end() read through the vector
+-// pointer in edi; a direct `erase(begin(), end())` re-reads it through `this`); the POD vector dtors are
+-// `__forceinline` `if (start) free(start)`; the CDefPointer dtor zeroes inside its null test.
+-#include "fable_compiler.h"
+-#pragma optimize("s", on)
+-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+-
+-class CThing;
+-template <class T> struct CPODVector {             // STLport vector of a trivial type (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    FABLE_FORCEINLINE ~CPODVector()
+-    {
+-        if (_M_start)
+-            free(_M_start);
+-    }
+-    T* begin() { return _M_start; }
+-    T* end() { return _M_finish; }
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    T& operator[](unsigned long n) { return *(begin() + n); }
+-    T* erase(T* first, T* last);                   // 0x00485AA7 (vector<CComponent*>)
+-    void clear() { erase(begin(), end()); }
+-};
+-// Name fix (agentNF54): the local CWideString-vector stand-in and the local std::vector<CCharString> specialisation replaced by
+-//   the shared stlport/fable_containers.h + fable_string.h: FileNames is std::vector<CWideString> (Ego_r.pdb member type), whose
+-//   destructor 0x00412130 is ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ (Ego_r + FableWin; landed row
+-//   0x00412130; was ??1CWideStringVector@@QAE@XZ); both STLport vector destructors are out of line in this TU
+-//   (FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE: 0x00412130, and 0x00414EA0 ~vector<CCharString> as before).
+-// NF61 (round 7, q10565): the local map<CWideString,bool> stand-in CSignatureMap is replaced by the stlport/fable_map.h map
+-//   (Ego_r.pdb member type) with FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE: its implicit destructor calls the tree destructor
+-//   COMDAT 0x00485E45 (??1?$_Rb_tree@VCWideString@@...@QAE@XZ, NF58's entry spelling, also bound by the landed 0x005954AD). The
+-//   stand-in's fourth word stays as the explicit pad before PMousePointer +0xF0 (the landed layout).
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0047E07F, 263 bytes, compiled for size.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-#include "fable_string.h"
+-#include "stlport/fable_map.h"
+-struct CPrimitiveHandleVector {                    // vector<CEnginePrimitiveHandle>
+-    void* _M_start; void* _M_finish; void* _M_end_of_storage;
+-    ~CPrimitiveHandleVector();                     // 0x00440C40
+-};
+-class CDateAndTime { public: long Words[4]; };
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CDefPointer.h"
+-class CInventoryDef;
+-
+ #define FABLE_RETAIL_CLIST
+-#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT     // NUISystem::CList::GPreviousSelected and its public getter
++#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCINGAMEMENU
++#define FABLE_RETAIL_CTCINGAMEMENU_LIFETIME
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "stlport/fable_containers.h"
++#include "engine/CTCBase.h"
++#pragma optimize("s", on)
++#include "engine/CTCInGameMenu.h"
++#include "engine/NUISystem_CManager.h"
+ #include "engine/NUISystem_CList.h"
+-namespace NUISystem {
+-class CManager { public:
+-    virtual void v000();
+-    virtual void v001();
+-    virtual void v002();
+-    virtual void v003();
+-    virtual void v004();
+-    virtual void v005();
+-    virtual void Slot06();                         // +0x18
+-    virtual void v007();
+-    virtual void v008();
+-    virtual void v009();
+-    virtual void v010();
+-    virtual void v011();
+-    virtual void v012();
+-    virtual void v013();
+-    virtual void v014();
+-    virtual void v015();
+-    virtual void v016();
+-    virtual void v017();
+-    virtual void v018();
+-    virtual void v019();
+-    virtual void v020();
+-    virtual void v021();
+-    virtual void v022();
+-    virtual void v023();
+-    virtual void v024();
+-    virtual void v025();
+-    virtual void v026();
+-    virtual void v027();
+-    virtual void v028();
+-    virtual void Slot29();                         // +0x74
+-    virtual void v030();
+-    virtual void v031();
+-    virtual void v032();
+-    virtual void v033();
+-    virtual void v034();
+-    virtual void v035();
+-    virtual void v036();
+-    virtual void Slot37();                         // +0x94
+-    static CManager* __fastcall GetInstance();   // 0x0041E5F2
+-};
+-}
+-struct CYesNo;
+-
+-class CTCBase {                                    // engine/CTCBase.h offsets
+-public:
+-    virtual ~CTCBase();                            // 0x00686830
+-    CThing* ParentThing;                           // +0x04
+-    bool    ToBeRemoved;                           // +0x08
+-    bool    IsInGlobalUpdateTCs;                   // +0x09
+-    void RemoveFromGlobalTCs();                    // 0x00686DF0
+-};
+ 
+-class CTCInGameMenu : public CTCBase {             // vtable 0x01236804
+-public:
+-    bool InGameMenuOpen;                           // +0x0c
+-    CDefPointer<const CInventoryDef> PDef;         // +0x10
+-    long GlobalDefIndex;                           // +0x14
+-    long ActiveScreen;                             // +0x18
+-    long ItemCount;                                // +0x1c
+-    long ItemHighlightIndex;                       // +0x20
+-    long ItemTopIndex;                             // +0x24
+-    std::vector<CWideString> FileNames;            // +0x28
+-    CPODVector<CDateAndTime> FileTimes;            // +0x34
+-    CPrimitiveHandleVector PrimitiveHandles;       // +0x40
+-    CPrimitiveHandleVector MenuPrimitiveHandles;   // +0x4c
+-    CPODVector<NUISystem::CComponent*> Components; // +0x58
+-    long LoadGameIndex;                            // +0x64
+-    double CurStartPauseTime;                      // +0x68
+-    double AccumulativePausedTime;                 // +0x70
+-    std::vector<CCharString> FileRegionNames;             // +0x78
+-    std::vector<CCharString> FileRegionMiniMapNames;      // +0x84
+-    CPODVector<long> FilePlayTimes;                // +0x90
+-    double LastRenderTime;                         // +0xa0
+-    bool OpenInventory;                            // +0xa8
+-    CYesNo* m_pOKDialog;                           // +0xac
+-    CYesNo* PVideoOptionsNotAcceptedDialog;        // +0xb0
+-    CYesNo* PVideoOptionsChangedDialog;            // +0xb4
+-    long SaveGameToLoad;                           // +0xb8
+-    double VideoChangesTimer;                      // +0xc0
+-    long SaveGameIndex;                            // +0xc8
+-    long FramesToWaitToSave;                       // +0xcc
+-    NUISystem::CComponent* PSaveInProgress;        // +0xd0
+-    double SaveInProgressTime;                     // +0xd8
+-    std::map<CWideString, bool> Signatures;        // +0xe0
+-    unsigned char _padEC[4];                       // +0xec
+-    NUISystem::CComponent* PMousePointer;          // +0xf0
+-    CYesNo* PYesNo;                                // +0xf4
+-    virtual ~CTCInGameMenu();
+-};
++extern template std::vector<CWideString>::~vector();              // 0x00412130, called out of line
++extern template std::vector<CCharString>::~vector();              // 0x00414EA0
++extern template std::vector<CEnginePrimitiveHandle>::~vector();   // 0x00440C40
+ 
+ CTCInGameMenu::~CTCInGameMenu()
+ {
+@@ -169,8 +38,8 @@ CTCInGameMenu::~CTCInGameMenu()
+     Components.clear();
+     PVideoOptionsNotAcceptedDialog = 0;
+     PVideoOptionsChangedDialog = 0;
+-    NUISystem::CManager::GetInstance()->Slot06();
+-    NUISystem::CManager::GetInstance()->Slot29();
+-    NUISystem::CList::GetPreviousSelected().clear();                                           // CList::ClearPreviousSelected 0x0048573D expanded
+-    NUISystem::CManager::GetInstance()->Slot37();
++    NUISystem::CManager::GetInstance()->ClearObservers();
++    NUISystem::CManager::GetInstance()->ClearActionParams();
++    NUISystem::CList::GetPreviousSelected().clear();
++    NUISystem::CManager::GetInstance()->ClearBastardChild();
+ }
+diff --git a/rebuild/src/compiled/00/48/CTCInGameMenu_GetClassTypeName_00486172.cpp b/rebuild/src/compiled/00/48/CTCInGameMenu_GetClassTypeName_00486172.cpp
+index 2bb1be8569..6c59c306af 100644
+--- a/rebuild/src/compiled/00/48/CTCInGameMenu_GetClassTypeName_00486172.cpp
++++ b/rebuild/src/compiled/00/48/CTCInGameMenu_GetClassTypeName_00486172.cpp
+@@ -1,39 +1,21 @@
+-// CTCInGameMenu::GetClassTypeName() const -- the class-type name "CTCInGameMenu" as a CCharString (size-optimised TU)
++// CTCInGameMenu::GetClassTypeName() const -- the class name as a string
+ // Leaf: ?GetClassTypeName@CTCInGameMenu@@UBE?AVCCharString@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00486172, 23 bytes: mov ecx,[esp+4]; push -1; push 0x01236874 "CTCInGameMenu";
+-//   call CCharString::CCharString(const char*, long) 0x0099EBF0; mov eax,[esp+4]; ret 4 -- a const virtual __thiscall returning
+-//   CCharString by value: `this` (ecx) is unused, the hidden result pointer is the one stack argument (re-read, not kept in esi:
+-//   the /Os shape; the /O2 siblings of this slot are 25 bytes).
+-// Identity (NF421, 2026-11-25): Ego_r.pdb and FableWin.pdb name sets both spell ?GetClassTypeName@CTCInGameMenu@@UBE?AVCCharString@@XZ;
+-//   retail vftable 0x01236804 (RTTI .?AVCTCInGameMenu@@) slot 22 (0x0123685C -> 0x00486172) is CTCBase's pure GetClassTypeName slot
+-//   (engine/CTCBase.h); the literal 0x01236874 = "CTCInGameMenu" = the class name (read from the exe).
+-// Form (NF421): the literal is spelt in the virtual itself under `#pragma optimize("s",on)` (kept from HEAD: a size-optimised TU,
+-//   consistent with retail's re-read of [esp+4] instead of keeping the pointer in esi). FableWin.pdb also spells the class's static
+-//   ?StatGetClassTypeName@CTCInGameMenu@@SI?AVCCharString@@XZ (retail's out-of-line copy is 0x004D55BD (bound by 004ee23f)), but a
+-//   virtual that calls that in-class inline static does not give these bytes: measured with stock cl 13.10.3077 (NF421 hand-back,
+-//   batches/t1/evidence/os_inline_measure.txt): under optimize("s") and under /O1, /O1 /Ob2 and /Og /Os /Ob1 the size-mode inliner
+-//   keeps `call StatGetClassTypeName` (14 bytes), and only the direct return gives retail's 23 bytes. So the row does not name the
+-//   static and emits no copy of it.
+-// Respell (NF421): was the stand-in self ?GetTypeAsString@CTCInGameMenu_Methods@@QAE?AVCCharString@@XZ (a non-virtual member of a
+-//   made-up `_Methods` class).
+-// Header: engine/CTCInGameMenu.h under the layout-rename pattern (the 0x004D4A86 CTCBerserk form); prelude FABLE_RETAIL_CTCINGAMEMENU,
+-//   "engine/ETCInterfaceType.h" (the smallest prelude under which the polymorphic check TU compiles, from the header's landed
+-//   includers, minimised line by line: NF421 tools/psearch.py).
+-#pragma optimize("s",on)
+-#define FABLE_RETAIL_CCHARSTRING                     // fable_string.h: CCharString(const char*, long length = -1) 0x0099EBF0
+-#include "fable_string.h"
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00486172, 23 bytes, `ret 4`, slot 22 of the class table 0x01236804. The text is made here, without a call of StatGetClassTypeName.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_CTCINGAMEMENU
++#define FABLE_RETAIL_CTCINGAMEMENU_LIFETIME
++#include "fable_string.h"
+ #include "engine/ETCInterfaceType.h"
+-#define FABLE_RETAIL_CTCBASE                         // the polymorphic CTCBase (slot 22 = the pure GetClassTypeName this overrides)
+-#define CTCInGameMenu CTCInGameMenuLayout
++#include "stlport/fable_containers.h"
+ #include "engine/CTCInGameMenu.h"
+-#undef CTCInGameMenu
+-
+-class CTCInGameMenu : public CTCInGameMenuLayout
+-{
+-public:
+-    virtual CCharString GetClassTypeName() const;
+-};
++#pragma optimize("s", on)
+ 
+ CCharString CTCInGameMenu::GetClassTypeName() const
+ {
+diff --git a/rebuild/src/compiled/00/48/CTCInGameMenu_GetInterfaceType_0048616c.cpp b/rebuild/src/compiled/00/48/CTCInGameMenu_GetInterfaceType_0048616c.cpp
+index 3e5ab131c6..aee68d8206 100644
+--- a/rebuild/src/compiled/00/48/CTCInGameMenu_GetInterfaceType_0048616c.cpp
++++ b/rebuild/src/compiled/00/48/CTCInGameMenu_GetInterfaceType_0048616c.cpp
+@@ -1,36 +1,22 @@
+-// CTCInGameMenu::GetInterfaceType() const -- returns TCI_IN_GAME_MENU
++// CTCInGameMenu::GetInterfaceType() const -- the interface type of the component
+ // Leaf: ?GetInterfaceType@CTCInGameMenu@@UBE?AW4ETCInterfaceType@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0048616C, thiscall, `ret`.
+-// Identity: slot 21 of CTCInGameMenu's vtable 0x01236804 (defined here: the slot holds this body in 1 vtable(s), all of CTCInGameMenu or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 13 TLC-named slots of that vtable puts GetInterfaceType(void) at this slot; Ego_r/FableWin name set: ?GetInterfaceType@CTCInGameMenu@@UBE?AW4ETCInterfaceType@@XZ; `ret` matches the signature.
+-// Header: engine/CTCInGameMenu.h (opt-ins as in the landed row CTCInGameMenu_AddRegionAndTimeInfo_0047f58b.cpp).
+-#define FABLE_RETAIL_CTCINGAMEMENU_VSLOTS
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0048616C, 6 bytes, slot 21 of the class table 0x01236804.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_CTCINGAMEMENU
+-#define FABLE_RETAIL_CAFILE
+-#define FABLE_RETAIL_CDISKFILEWIN32
+-#define FABLE_RETAIL_CDATAINPUTSTREAM
+-#define FABLE_RETAIL_CFILEDATAINPUTSTREAM
+-#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+-#define FABLE_RETAIL_CSTRINGPARSER
+-#define FABLE_RETAIL_CPERSISTCONTEXT
+-#define FABLE_RETAIL_CPERSISTCONTEXTREADSECTION
+-#define FABLE_RETAIL_CARRAY
+-#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CTCINGAMEMENU_LIFETIME
+ #include "fable_string.h"
+ #include "engine/ETCInterfaceType.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CTCInGameMenu.h"
+-#include "engine/CAFile.h"
+-#include "engine/CDiskFileWin32.h"
+-#include "engine/CFileDataInputStream.h"
+-#include "engine/CMemoryDataInputStream.h"
+-#include "engine/CStringParser.h"
+-#include "engine/CPersistContext.h"
+-#include "engine/CPersistContextReadSection.h"
+-#include "engine/CArray.h"
+-#include "engine/C3DVector.h"
+-#include <string.h>
++#pragma optimize("s", on)
++
+ ETCInterfaceType CTCInGameMenu::GetInterfaceType() const
+ {
+     return TCI_IN_GAME_MENU;
+diff --git a/rebuild/src/compiled/00/48/CTCInGameMenu_scalardeletingdestructor_004861c3.cpp b/rebuild/src/compiled/00/48/CTCInGameMenu_scalardeletingdestructor_004861c3.cpp
+index 3c443a11b4..1190826265 100644
+--- a/rebuild/src/compiled/00/48/CTCInGameMenu_scalardeletingdestructor_004861c3.cpp
++++ b/rebuild/src/compiled/00/48/CTCInGameMenu_scalardeletingdestructor_004861c3.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x0047E07F now binds its PDB spelling ??1CTCInGameMenu@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCInGameMenu_Destruct@@YIXPAX@Z.
+-class CTCInGameMenu { public: virtual ~CTCInGameMenu(); };
+-void* __fastcall CTCInGameMenu_ScalarDeletingDestructor(void* menu, int, unsigned int flags)
+-{
+-    reinterpret_cast<CTCInGameMenu*>(menu)->CTCInGameMenu::~CTCInGameMenu();
+-    if (flags & 1)
+-        operator delete(menu);
+-    return menu;
+-}
+\ No newline at end of file
++// CTCInGameMenu::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01236804
++// Leaf: ??_GCTCInGameMenu@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004861C3, 28 bytes, `ret 4`, compiled for size.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Thin row of 0x0047E07F: VC7.1 writes the deleting destructor beside the class table, and the destructor's file holds the table.
++#include "../src/compiled/00/47/CTCInGameMenu_CTCInGameMenu_0047e07f.cpp"
+diff --git a/rebuild/src/compiled/00/48/global_ListNodeAllocateCircularNode_004857bc.cpp b/rebuild/src/compiled/00/48/global_ListNodeAllocateCircularNode_004857bc.cpp
+index 8bd79becb0..589a81ae13 100644
+--- a/rebuild/src/compiled/00/48/global_ListNodeAllocateCircularNode_004857bc.cpp
++++ b/rebuild/src/compiled/00/48/global_ListNodeAllocateCircularNode_004857bc.cpp
+@@ -1,3 +1,12 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall ListNode_AllocateCircularNode(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// std::_Rb_tree_base<pair<const CWideString, bool> >::_Rb_tree_base(const allocator_type&) -- STLport 4.6 _tree.h: makes the header node of 0x18 bytes
++// Leaf: ??0?$_Rb_tree_base@U?$pair@$$CBVCWideString@@_N@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004857BC, 22 bytes, `ret 4`, compiled for size. One call, at 0x00485ACC in the tree's constructor.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source. The instance is that of the landed 0x00485AEF, 0x00485E45 and 0x004857E0.
++// Callee: malloc 0x00BFEA0E.
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#pragma optimize("s", on)
++
++template std::_Rb_tree_base<std::pair<const CWideString, bool>, std::allocator<std::pair<const CWideString, bool> > >::_Rb_tree_base(const std::allocator<std::pair<const CWideString, bool> >&);
+diff --git a/rebuild/src/compiled/00/48/global_ListNodeInitializeCircular_00485ac5.cpp b/rebuild/src/compiled/00/48/global_ListNodeInitializeCircular_00485ac5.cpp
+index 20058cec78..765a51d4eb 100644
+--- a/rebuild/src/compiled/00/48/global_ListNodeInitializeCircular_00485ac5.cpp
++++ b/rebuild/src/compiled/00/48/global_ListNodeInitializeCircular_00485ac5.cpp
+@@ -1,5 +1,12 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_00485ac5(unsigned long variant);
+-struct ListNodeOwner_00485ac5 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00485ac5* ListNode_Initialize_Circular(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_00485ac5* ListNodeOwner_00485ac5::ListNode_Initialize_Circular(unsigned long,unsigned long variant){ListNode_AllocateNode_00485ac5(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// std::_Rb_tree<CWideString, pair<const CWideString, bool> >::_Rb_tree(const less&, const allocator_type&) -- STLport 4.6 _tree.h: an empty tree
++// Leaf: ??0?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@ABU?$less@VCWideString@@@1@ABV?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00485AC5, 42 bytes, `ret 8`, compiled for size. One call, at 0x00486064 in the map's constructor.
++// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source. The instance is that of the landed 0x00485AEF, 0x00485E45 and 0x004857E0.
++// Callee: _Rb_tree_base 0x004857BC.
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#pragma optimize("s", on)
++
++template std::_Rb_tree<CWideString, std::pair<const CWideString, bool>, std::_Select1st<std::pair<const CWideString, bool> >, std::less<CWideString>, std::allocator<std::pair<const CWideString, bool> > >::_Rb_tree(const std::less<CWideString>&, const std::allocator<std::pair<const CWideString, bool> >&);
+diff --git a/rebuild/src/compiled/00/48/std_map_T_00486055_map_00486055.cpp b/rebuild/src/compiled/00/48/std_map_T_00486055_map_00486055.cpp
+index d79d01eba6..6e4e739a18 100644
+--- a/rebuild/src/compiled/00/48/std_map_T_00486055_map_00486055.cpp
++++ b/rebuild/src/compiled/00/48/std_map_T_00486055_map_00486055.cpp
+@@ -1,31 +1,12 @@
+-// std::map<T_00486055>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00485AC5); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_00486055@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/48/CDisplayManager_CopyBackBufferToTexture_00486055.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00485AC5 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
++// std::map<CWideString, bool>::map() -- STLport 4.6 _map.h: an empty map
++// Leaf: ??0?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00486055, 25 bytes, `ret`, compiled for size. Calls at 0x0047E060 (CTCInGameMenu::CTCInGameMenu) and 0x00595496 in 0x005953E2.
++// Name: FableWin.pdb and Ego_d.pdb. The instance is that of the landed 0x00485AEF, 0x00485E45 and 0x004857E0.
++// Callee: _Rb_tree 0x00485AC5.
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#pragma optimize("s", on)
+ 
+-
+-namespace std {
+-struct map_T_00486055 {
+-    void _Rb_tree_00485ac5(char* a, char* b);
+-    map_T_00486055* map();
+-};
+-}
+-
+-std::map_T_00486055* std::map_T_00486055::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_00485ac5(p, q);
+-    return (map_T_00486055*)this;
+-}
+\ No newline at end of file
++template std::map<CWideString, bool>::map();
+diff --git a/rebuild/src/compiled/00/4d/CTCInGameMenu_Alloc_004d559d.cpp b/rebuild/src/compiled/00/4d/CTCInGameMenu_Alloc_004d559d.cpp
+index 5bf0c5b575..c322c8e210 100644
+--- a/rebuild/src/compiled/00/4d/CTCInGameMenu_Alloc_004d559d.cpp
++++ b/rebuild/src/compiled/00/4d/CTCInGameMenu_Alloc_004d559d.cpp
+@@ -1,12 +1,23 @@
+-#pragma optimize("s",on)
++// CTCInGameMenu::Alloc(CThing&) -- the factory of the component for the registry
++// Leaf: ?Alloc@CTCInGameMenu@@SIPAVCTCBase@@AAVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004D559D, 29 bytes, static, the thing in ecx, compiled for size: operator new 0x00BFEA1A, then the constructor 0x0047DF8A.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCINGAMEMENU
++#define FABLE_RETAIL_CTCINGAMEMENU_LIFETIME
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "stlport/fable_containers.h"
++#include "engine/CTCInGameMenu.h"
++#pragma optimize("s", on)
+ 
+-class CTCInGameMenu { public:
+-    CTCInGameMenu* Ctor(void* parent);   // this-call member; returns this
+-};
+-CTCInGameMenu* __fastcall CTCInGameMenu_Alloc(void* parent /*ecx*/)
++CTCBase* FABLE_FASTCALL CTCInGameMenu::Alloc(CThing& thing)
+ {
+-    CTCInGameMenu* p = (CTCInGameMenu*)::operator new(0xF8);
+-    if (p != 0)
+-        return p->Ctor(parent);
+-    return 0;
+-}
+\ No newline at end of file
++    return new CTCInGameMenu(thing);
++}
+diff --git a/rebuild/src/compiled/00/4d/CTCQuestCompletionUI_Alloc_004d62ed.cpp b/rebuild/src/compiled/00/4d/CTCQuestCompletionUI_Alloc_004d62ed.cpp
+index a8722798d0..f672e4272a 100644
+--- a/rebuild/src/compiled/00/4d/CTCQuestCompletionUI_Alloc_004d62ed.cpp
++++ b/rebuild/src/compiled/00/4d/CTCQuestCompletionUI_Alloc_004d62ed.cpp
+@@ -1,28 +1,31 @@
+-#pragma optimize("s",on)
++// CTCQuestCompletionUI::Alloc(CThing&) -- the factory of the component for the registry
+ // Leaf: ?Alloc@CTCQuestCompletionUI@@SIPAVCTCBase@@AAVCThing@@@Z
+-// CTCQuestCompletionUI::Alloc(CThing&) -- factory: new CTCQuestCompletionUI(owner)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D62ED, oracle length 32 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push 0xd8 ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCQuestCompletionUI::CTCQuestCompletionUI ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
+-// A __fastcall factory: allocates sizeof(CTCQuestCompletionUI) = 0xd8 bytes (operator new @ 0x00BFEA1A,
+-// landed-trusted), null-checks the block and runs the constructor @ 0x005E4030 on it with the
+-// argument, returning the new object (or null). One of 338 bodies of this shape; the class
+-// is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+-// Naming (NF455, r454b): the callee 0x005E4030 is ??0CTCQuestCompletionUI@@QAE@AAVCThing@@@Z (both PDB name sets; was ??0CTCQuestCompletionUI@@QAE@PAVCThing@@@Z), so it takes `*owner`: same bytes.
+-class CThing;
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004D62ED, 29 bytes, static, the thing in ecx, compiled for size: operator new 0x00BFEA1A, then the constructor 0x005E4030.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DRAW
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_ACTIVATEREAL
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_GLOBALUPDATE
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_VSLOTS
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_LIFETIME
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCQuestCompletionUI.h"
++#pragma optimize("s", on)
+ 
+-class CTCBase;
+-class CTCQuestCompletionUI { public:
+-    unsigned char _body[0xd8];       // sizeof(CTCQuestCompletionUI) = 0xd8
+-    CTCQuestCompletionUI(CThing& owner);                   // 0x005E4030
+-public:
+-    static CTCBase* __fastcall Alloc(CThing& owner);   // NF499: the PDB static member
+-};
+-
+-CTCBase* __fastcall CTCQuestCompletionUI::Alloc(CThing& owner)
++CTCBase* FABLE_FASTCALL CTCQuestCompletionUI::Alloc(CThing& thing)
+ {
+-    return (CTCBase*)new CTCQuestCompletionUI(*((CThing*)&owner));
++    return new CTCQuestCompletionUI(thing);
+ }
+-// Naming (NF499 gen499 alloc): CTCQuestCompletionUI_Alloc -> the PDB static member CTCQuestCompletionUI::Alloc(CThing&) returning CTCBase*; the owner and the constructor call keep their bytes.
+diff --git a/rebuild/src/compiled/00/4d/CTCWeapon_Alloc_004d3c91.cpp b/rebuild/src/compiled/00/4d/CTCWeapon_Alloc_004d3c91.cpp
+index 2dde8cae9a..0c2ced0d35 100644
+--- a/rebuild/src/compiled/00/4d/CTCWeapon_Alloc_004d3c91.cpp
++++ b/rebuild/src/compiled/00/4d/CTCWeapon_Alloc_004d3c91.cpp
+@@ -1,22 +1,21 @@
+-#pragma optimize("s",on)
+-// CTCWeapon::Alloc(CThing&) -- factory: new CTCWeapon(owner)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D3C91, oracle length 29 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push 0x28 ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCWeapon::CTCWeapon ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
+-// A __fastcall factory: allocates sizeof(CTCWeapon) = 0x28 bytes (operator new @ 0x00BFEA1A,
+-// landed-trusted), null-checks the block and runs the constructor @ 0x005DA6A0 on it with the
+-// argument, returning the new object (or null). One of 338 bodies of this shape; the class
+-// is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+-class CThing;
++// CTCWeapon::Alloc(CThing&) -- the factory of the component for the registry
++// Leaf: ?Alloc@CTCWeapon@@SIPAVCTCBase@@AAVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004D3C91, 29 bytes, static, the thing in ecx, compiled for size: operator new 0x00BFEA1A, then the constructor 0x005DA6A0.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCWEAPON
++#define FABLE_RETAIL_CTCWEAPON_MEMBERS
++#define FABLE_RETAIL_CTCWEAPON_ONCREATE
++#define FABLE_RETAIL_CTCWEAPON_VSLOTS
++#define FABLE_RETAIL_CTCWEAPON_VSLOTS3
++#define FABLE_RETAIL_CTCWEAPON_LIFETIME
++#include "fable_string.h"
++#include "engine/CTCWeapon.h"
++#pragma optimize("s", on)
+ 
+-class CTCWeapon { public:
+-    unsigned char _body[0x28];       // sizeof(CTCWeapon) = 0x28
+-    CTCWeapon(CThing* owner);                   // 0x005DA6A0
+-};
+-
+-CTCWeapon* __fastcall CTCWeapon_Alloc(CThing* owner)
++CTCBase* FABLE_FASTCALL CTCWeapon::Alloc(CThing& thing)
+ {
+-    return new CTCWeapon(owner);
+-}
+\ No newline at end of file
++    return new CTCWeapon(thing);
++}
+diff --git a/rebuild/src/compiled/00/5d/CTCWeapon_CTCWeapon_005da6a0.cpp b/rebuild/src/compiled/00/5d/CTCWeapon_CTCWeapon_005da6a0.cpp
+index 2497816d26..312b603044 100644
+--- a/rebuild/src/compiled/00/5d/CTCWeapon_CTCWeapon_005da6a0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCWeapon_CTCWeapon_005da6a0.cpp
+@@ -1,42 +1,22 @@
+-// CTCWeapon::CTCWeapon(CThing*) -- CTCBase(thing), own vtable, no def, unloaded, not aiming, nothing killed, not wielded
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005DA6A0, length 52 bytes (+ int3 padding).
+-// Callees: CTCBase::CTCBase(CThing*) @ 0x00686800 (manifest "CEngineSubPrimitive2DClockSprite" is propagated).
+-// Vtable 0x012554FC = CTCWeapon (rtti-vtables.tsv). Called by the factory 0x004D3CA3.
+-// Layout: engine/CTCWeapon.h (Ego_r.pdb, 0x28 bytes): WeaponDef +0x0c (CDefPointer), ProjectileWeaponLoaded +0x10,
+-// AimingTime +0x14, AimingTimeOverride +0x18, NumThingsKilled +0x1c, TimeWielded +0x20, Wielded +0x24. The header
+-// flattens the CTCBase base into pads, so a constructor needs the local model below (same offsets).
+-// Shape: one zero register feeds the def pointer's inline constructor and the zero/false initialisers in
+-// declaration order; AimingTime = -1 is assigned in the body (its immediate store comes last).
+-class CThing;
+-class CWeaponDef;
++// CTCWeapon::CTCWeapon(CThing&) -- the component of a thing: not loaded, never aimed, nothing killed, not wielded
++// Leaf: ??0CTCWeapon@@AAE@AAVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DA6A0, 52 bytes, `ret 4`. Class table: 0x012554FC (RTTI .?AVCTCWeapon@@). One call, at 0x004D3CA3 in Alloc 0x004D3C91.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; private in the class records.
++// Callee: CTCBase::CTCBase 0x00686800.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCWEAPON
++#define FABLE_RETAIL_CTCWEAPON_MEMBERS
++#define FABLE_RETAIL_CTCWEAPON_ONCREATE
++#define FABLE_RETAIL_CTCWEAPON_VSLOTS
++#define FABLE_RETAIL_CTCWEAPON_VSLOTS3
++#define FABLE_RETAIL_CTCWEAPON_LIFETIME
++#include "fable_string.h"
++#include "engine/CTCWeapon.h"
+ 
+-struct CTCBase_Calls {                                      // engine/CTCBase.h layout (0xc bytes)
+-    virtual void v00();
+-    CThing* ParentThing;                                    // +0x04
+-    bool    ToBeRemoved;                                    // +0x08
+-    bool    IsInGlobalUpdateTCs;                            // +0x09
+-    CTCBase_Calls(CThing* thing);                           // 0x00686800
+-};
+-
+-struct CDefPointer_CWeaponDef {
+-    const CWeaponDef* Object;
+-    CDefPointer_CWeaponDef() : Object(0) { }
+-};
+-
+-class CTCWeapon : public CTCBase_Calls { public:                          // vtable 0x012554FC
+-    CDefPointer_CWeaponDef WeaponDef;                       // +0x0c
+-    bool                   ProjectileWeaponLoaded;          // +0x10
+-    long                   AimingTime;                      // +0x14
+-    bool                   AimingTimeOverride;              // +0x18
+-    long                   NumThingsKilled;                 // +0x1c
+-    long                   TimeWielded;                     // +0x20
+-    bool                   Wielded;                         // +0x24
+-    virtual void v00();
+-    CTCWeapon(CThing* thing);
+-};
+-
+-CTCWeapon::CTCWeapon(CThing* thing)
+-    : CTCBase_Calls(thing)
++CTCWeapon::CTCWeapon(CThing& thing)
++    : CTCBase(thing)
+     , ProjectileWeaponLoaded(false)
+     , AimingTimeOverride(false)
+     , NumThingsKilled(0)
+@@ -44,4 +24,4 @@ CTCWeapon::CTCWeapon(CThing* thing)
+     , Wielded(false)
+ {
+     AimingTime = -1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5d/CTCWeapon_CTCWeapon_005dae40.cpp b/rebuild/src/compiled/00/5d/CTCWeapon_CTCWeapon_005dae40.cpp
+index d58832a83a..f856a4bb07 100644
+--- a/rebuild/src/compiled/00/5d/CTCWeapon_CTCWeapon_005dae40.cpp
++++ b/rebuild/src/compiled/00/5d/CTCWeapon_CTCWeapon_005dae40.cpp
+@@ -1,26 +1,6 @@
+-// CTCWeapon::~CTCWeapon() -- the compiler-generated destructor: release the WeaponDef def pointer (+0xC), then ~CTCBase (tail jump)
++// CTCWeapon::~CTCWeapon() -- the destructor that the compiler makes: the weapon definition is released, then the base
+ // Leaf: ??1CTCWeapon@@UAE@XZ
+-// Naming wave 31 (family tcd): FableWin.pdb ??1CTCWeapon@@UAE@XZ; the slot-0 ??_G 0x005DAE20 of vtable 0x012554FC (RTTI .?AVCTCWeapon@@ : CTCBase) calls it.
+-//   Was "CTCWeapon::~CTCWeapon" over the invented non-virtual base CBase_00686830 (??1CBase_00686830@@QAE@XZ bound to 0x00686830): the base is engine/CTCBase.h's retail
+-//   branch (family tcb), so the tail is ??1CTCBase@@UAE@XZ 0x00686830 (Ego_r.pdb / FableWin.pdb).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005DAE40, 35 bytes, thiscall, tail `jmp ~CTCBase`.
+-// Layout: Ego_r.pdb CTCWeapon: WeaponDef CDefPointer<const CWeaponDef> +0xC; the other members are trivially destructible.
+-// Shape: no vptr store -- the class declares no destructor (the implicit ??1, as the landed ~CTCLightningOrb 0x004DCEDD); the def pointer
+-//   is engine/CDefPointer.h's (forced-inline release). DestroyOne (a destruction by name, ungraded) makes VC7.1 emit the out-of-line
+-//   implicit ??1 (chunk 656/657; wave 30 0x00A9D3A0).
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CDefPointer.h"                          // CDefPointer<T> (forced-inline Release)
+-#define FABLE_RETAIL_CTCBASE
+-#include "engine/CTCBase.h"                              // : CBaseClassNonCopyable, vtable 0x0125BE0C; ~CTCBase 0x00686830
+-
+-class CWeaponDef;
+-class CTCWeapon : public CTCBase {                        // vtable 0x012554FC
+-public:
+-    CDefPointer<const CWeaponDef> WeaponDef;               // +0x0c
+-};
+-
+-// Emission helper: destroying the object by name is what makes VC7.1 emit the out-of-line implicit ??1.
+-void DestroyOne(CTCWeapon* object)
+-{
+-    object->CTCWeapon::~CTCWeapon();
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DAE40, 35 bytes, tail jump to the base destructor 0x00686830. One call, at 0x005DAE23 in 0x005DAE20.
++// Name: FableWin.pdb and Ego_d.pdb.
++// Thin row of 0x005DA6A0: the class declares no destructor (both PDBs mark it as the compiler's), and the constructor's file holds the copy.
++#include "../src/compiled/00/5d/CTCWeapon_CTCWeapon_005da6a0.cpp"
+diff --git a/rebuild/src/compiled/00/5d/CTCWeapon_GetClassTypeName_005dadf0.cpp b/rebuild/src/compiled/00/5d/CTCWeapon_GetClassTypeName_005dadf0.cpp
+index cc73c978b1..bf87b46c2b 100644
+--- a/rebuild/src/compiled/00/5d/CTCWeapon_GetClassTypeName_005dadf0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCWeapon_GetClassTypeName_005dadf0.cpp
+@@ -1,36 +1,19 @@
+-// CTCWeapon::GetClassTypeName() const -- the class-type name "CTCWeapon" as a CCharString (the in-class StatGetClassTypeName, inlined)
++// CTCWeapon::GetClassTypeName() const -- the class name as a string
+ // Leaf: ?GetClassTypeName@CTCWeapon@@UBE?AVCCharString@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x005DADF0, 25 bytes: push esi; mov esi,[esp+8]; push -1; push 0x0123B324 "CTCWeapon"; mov ecx,esi;
+-//   call CCharString::CCharString(const char*, long) 0x0099EBF0; mov eax,esi; pop esi; ret 4 -- a const virtual __thiscall returning
+-//   CCharString by value: `this` (ecx) is unused, the hidden result pointer is the one stack argument (kept in esi).
+-// Identity (NF417, 2026-11-25): Ego_r.pdb and FableWin.pdb name sets both spell ?GetClassTypeName@CTCWeapon@@UBE?AVCCharString@@XZ;
+-//   retail vftable 0x012554FC (RTTI .?AVCTCWeapon@@) slot 22 (0x01255554 -> 0x005DADF0) is CTCBase's pure GetClassTypeName slot
+-//   (engine/CTCBase.h); the literal 0x0123B324 = "CTCWeapon" = the class name (read from the exe).
+-// Form (NF417): FableWin.pdb spells the class's static ?StatGetClassTypeName@CTCWeapon@@SI?AVCCharString@@XZ (Ego_r has none); the 25
+-//   retail bytes are that static's 19-byte body (push -1; push lit; call; mov eax) expanded into the virtual, so the static is an
+-//   in-class inline (as the landed static row 0x004D3CAE and the binder 0x004EE23F define it) and the virtual calls it; retail's
+-//   out-of-line copy is 0x004D3CAE (bound by 004ee23f). VC7.1 also emits the static's pick-any COMDAT copy in this object (identical to
+-//   the landed copies; the linker keeps one).
+-// Respell (NF417): was the stand-in self ?GetClassTypeName@CTCWeapon_Methods@@QAE?AVCCharString@@XZ (a non-virtual member of a made-up
+-//   `_Methods` class).
+-// Header: engine/CTCWeapon.h under the layout-rename pattern (the 0x004D4A86 CTCBerserk form); its polymorphic branch compiles with the
+-//   prelude FABLE_RETAIL_CTCWEAPON (the smallest prelude, from the header's landed includers, minimised line by line, under which the
+-//   polymorphic check TU compiles: static_cast to CTCBase, &CTCBase::GetClassTypeName, sizeof(class) == sizeof(layout); NF421
+-//   tools/psearch.py). Port (NF421, T3 `nf417 headers debt`): was a local class over CTCBase; no header edit was needed.
+-#define FABLE_RETAIL_CCHARSTRING                     // fable_string.h: CCharString(const char*, long length = -1) 0x0099EBF0
+-#include "fable_string.h"
+-#define FABLE_RETAIL_CTCBASE                         // the polymorphic CTCBase (slot 22 = the pure GetClassTypeName this overrides)
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DADF0, 25 bytes, `ret 4`, slot 22 of the class table 0x012554FC. StatGetClassTypeName stands expanded in it.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callee: CCharString::CCharString(const char*, long) 0x0099EBF0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CTCWEAPON
+-#define CTCWeapon CTCWeaponLayout
++#define FABLE_RETAIL_CTCWEAPON_MEMBERS
++#define FABLE_RETAIL_CTCWEAPON_ONCREATE
++#define FABLE_RETAIL_CTCWEAPON_VSLOTS
++#define FABLE_RETAIL_CTCWEAPON_VSLOTS3
++#define FABLE_RETAIL_CTCWEAPON_LIFETIME
++#include "fable_string.h"
+ #include "engine/CTCWeapon.h"
+-#undef CTCWeapon
+-
+-class CTCWeapon : public CTCWeaponLayout
+-{
+-public:
+-    static CCharString __fastcall StatGetClassTypeName() { return CCharString("CTCWeapon", -1); }
+-    virtual CCharString GetClassTypeName() const;
+-};
+ 
+ CCharString CTCWeapon::GetClassTypeName() const
+ {
+diff --git a/rebuild/src/compiled/00/5d/CTCWeapon_GetInterfaceType_005dade0.cpp b/rebuild/src/compiled/00/5d/CTCWeapon_GetInterfaceType_005dade0.cpp
+index 35c2979af4..eb9adbfe07 100644
+--- a/rebuild/src/compiled/00/5d/CTCWeapon_GetInterfaceType_005dade0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCWeapon_GetInterfaceType_005dade0.cpp
+@@ -1,19 +1,20 @@
+-// CTCWeapon::GetInterfaceType() const -- the component's interface type: 72 (0x48)
++// CTCWeapon::GetInterfaceType() const -- TCI_WEAPON (72)
+ // Leaf: ?GetInterfaceType@CTCWeapon@@UBE?AW4ETCInterfaceType@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x005DADE0, 6 bytes (`mov eax,48h; ret`).
+-// Identity (sweep3 GetInterfaceType family; was "CTCWeapon::vfunc_21"): slot 21 of the CTCWeapon vtable 0x012554FC, directly before
+-//   GetClassTypeName (slot 22, named in 327 TC vtables): CTCBase declares GetInterfaceType then GetClassTypeName (Ego_r
+-//   0x007B0610 / 0x007B0620 for CTCAssassinRush); every one of the 244 slot-21 bodies returns a per-class constant
+-//   (CTCBoss = 0xAD agrees with the landed HasTC(0xad) / GetTC<CTCBoss>(0xad) callers). Ego_r/FableWin ?GetInterfaceType@CTCWeapon@@UBE?AW4ETCInterfaceType@@XZ.
+-// The ETCInterfaceType enumerator names are not in the name sets, so the value is written as a cast.
+-enum ETCInterfaceType { };
+-
+-class CTCWeapon {
+-public:
+-    virtual ETCInterfaceType GetInterfaceType() const;
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DADE0, 6 bytes, slot 21 of the class table 0x012554FC.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCWEAPON
++#define FABLE_RETAIL_CTCWEAPON_MEMBERS
++#define FABLE_RETAIL_CTCWEAPON_ONCREATE
++#define FABLE_RETAIL_CTCWEAPON_VSLOTS
++#define FABLE_RETAIL_CTCWEAPON_VSLOTS3
++#define FABLE_RETAIL_CTCWEAPON_LIFETIME
++#include "fable_string.h"
++#include "engine/CTCWeapon.h"
+ 
+ ETCInterfaceType CTCWeapon::GetInterfaceType() const
+ {
+-    return (ETCInterfaceType)0x48;
++    return TCI_WEAPON;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCWeapon_scalardeletingdestructor_005dae20.cpp b/rebuild/src/compiled/00/5d/CTCWeapon_scalardeletingdestructor_005dae20.cpp
+index c1a6b32991..656a2d6a4e 100644
+--- a/rebuild/src/compiled/00/5d/CTCWeapon_scalardeletingdestructor_005dae20.cpp
++++ b/rebuild/src/compiled/00/5d/CTCWeapon_scalardeletingdestructor_005dae20.cpp
+@@ -1,14 +1,6 @@
+-class CTCWeapon { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CTCWeapon_dtor(CTCWeapon* weapon);
+-void operator delete(void*);
+-
+-void* __fastcall CTCWeapon_scalar_deleting_destructor(CTCWeapon* weapon, int edx_unused, unsigned int flags)
+-{
+-    CTCWeapon_dtor(weapon);
+-    if (flags & 1)
+-        operator delete(weapon);
+-    return weapon;
+-}
+\ No newline at end of file
++// CTCWeapon::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012554FC
++// Leaf: ??_GCTCWeapon@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DAE20, 30 bytes, `ret 4`. It calls the implicit destructor 0x005DAE40.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Thin row of 0x005DA6A0: the class declares no destructor (both PDBs mark it as the compiler's), and the constructor's file holds the table.
++#include "../src/compiled/00/5d/CTCWeapon_CTCWeapon_005da6a0.cpp"
+diff --git a/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_CTCQuestCompletionUI_005e4030.cpp b/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_CTCQuestCompletionUI_005e4030.cpp
+index 8efc8f2c93..486db36e2b 100644
+--- a/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_CTCQuestCompletionUI_005e4030.cpp
++++ b/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_CTCQuestCompletionUI_005e4030.cpp
+@@ -1,175 +1,37 @@
+-// CTCQuestCompletionUI::CTCQuestCompletionUI(CThing& parent) -- quest-completion UI thing component ctor: flags cleared, empty component vector, the boast list and the three start-quest maps built, strings default-constructed, counters zeroed, CanTeleportToGuildMember set; registered for updates
+-// Leaf: ??0CTCQuestCompletionUI
+-// Naming (NF455, r454b): the constructor takes `CThing&`, ??0CTCQuestCompletionUI@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCQuestCompletionUI@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
+-// Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
+-//   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
+-//   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005E4030, length 432 bytes (body 0x1a4 + int3 padding), `ret 4`.
+-// Label correction: the catalog row says CEngineSubPrimitive2DClockSprite::CEngineSubPrimitive2DClockSprite (propagated); the vtable
+-//   stored, 0x0125589C, is CTCQuestCompletionUI (rtti-vtables.tsv), the only caller is 0x004D6302 and the members match the PDB class.
+-// Callees: CTCBase::CTCBase(CThing*) @ 0x00686800, malloc @ 0x00BFEA0E (STLport node allocator), CWideString::CWideString()
+-//   @ 0x0099AED0, CCharString::CCharString() @ 0x0099E4B0, CTCBase::AddToGlobalTCs @ 0x00686ED0.
+-// Layout: Ego_r.pdb CTCQuestCompletionUI; retail STLport containers are 12 bytes (PDB 16), so past Components (+0x10) every member
+-//   sits 4 (then 8, 12, 16, 20) bytes lower: Quitting +0x1c, Frame +0x24, Boasts +0x30, LastRenderTime +0x48, ScriptName +0x50,
+-//   GoldReward +0x58, the maps +0x84/+0x90/+0x9c, PRenownText +0xa8, QuittingFadeOut +0xc0, CanTeleportToGuildMember +0xd4.
+-// Shape: the landed CTCBoastUI (0x0056AC10) / CTCWound (0x00757640) container ctors: the list sentinel malloc'd and linked to itself
+-//   before the store, each map header nulled, malloc'd, count zeroed, header red/null parent/self-linked; members without an
+-//   initialiser (WaitingForBoastProcessing, Completion) are left alone.
+-class CThing;
+-struct CComponent;
+-struct CText;
+-class CQuestCardDef;
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-
+-class CTCBase { public:
+-    virtual void v00();
+-    CThing*       ParentThing;                      // +0x04
+-    bool          ToBeRemoved;                      // +0x08
+-    bool          IsInGlobalUpdateTCs;              // +0x09
+-    CTCBase(CThing& parent);                        // 0x00686800
+-public:
+-    void AddToGlobalTCs();   // 0x00686ED0
+-};
+-
+-class CWideString { public: void* PStringData; CWideString(); };   // 0x0099AED0
+-class CCharString { public: void* PStringData; CCharString(); };   // 0x0099E4B0
+-
+-template <class T> class CDefPointer { public:
+-    T* PItem;
+-    CDefPointer() : PItem(0) { }
+-};
+-
+-template <class T> struct CRetailList {             // STLport list: one sentinel-node pointer
+-    struct node { node* next; node* prev; T value; };
+-    node* head;
+-    CRetailList() : head(0)
+-    {
+-        node* sentinel = (node*)malloc(sizeof(node));
+-        sentinel->next = sentinel;
+-        sentinel->prev = sentinel;
+-        head = sentinel;
+-    }
+-};
+-
+-struct _Rb_tree_node_base {
+-    char                 _M_color;                  // +0
+-    _Rb_tree_node_base*  _M_parent;                 // +4
+-    _Rb_tree_node_base*  _M_left;                   // +8
+-    _Rb_tree_node_base*  _M_right;                  // +0xc
+-};
+-struct SLongULongNode : _Rb_tree_node_base {        // 0x18 bytes
+-    long          first;
+-    unsigned long second;
+-};
+-struct CLongULongMap {                              // STLport map<long, unsigned long>
+-    SLongULongNode* _M_header;                      // +0
+-    unsigned long   _M_node_count;                  // +4
+-    unsigned char   _M_key_compare;                 // +8 less<> (empty)
+-    CLongULongMap()
+-        : _M_header(0)
+-    {
+-        _M_header = (SLongULongNode*)malloc(sizeof(SLongULongNode));
+-        _M_node_count = 0;
+-        _M_header->_M_color = 0;
+-        _M_header->_M_parent = 0;
+-        _M_header->_M_left = _M_header;
+-        _M_header->_M_right = _M_header;
+-    }
+-};
+-
+-struct CComponentVector {                           // STLport vector<CComponent*>
+-    CComponent** _M_start;
+-    CComponent** _M_finish;
+-    CComponent** _M_end_of_storage;
+-    CComponentVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-};
+-
+-struct CBoast { unsigned char _body[0x20]; };       // CQuestManager::CBoast
+-
+-class CTCQuestCompletionUI : public CTCBase { public:             // vtable 0x0125589C
+-    bool                       Active;                      // +0x0c
+-    bool                       ReallyActive;                // +0x0d
+-    CComponentVector           Components;                  // +0x10
+-    bool                       Quitting;                    // +0x1c
+-    bool                       WaitingForRegionLoad;        // +0x1d
+-    bool                       WaitingForPlayerControl;     // +0x1e
+-    bool                       WaitingForBoastProcessing;   // +0x1f
+-    long                       Completion;                  // +0x20
+-    unsigned long              Frame;                       // +0x24
+-    long                       FrameStartedBoastProcessing; // +0x28
+-    CDefPointer<CQuestCardDef> PCardDef;                    // +0x2c
+-    CRetailList<CBoast>        Boasts;                      // +0x30
+-    unsigned long              RenderedObjectDef;           // +0x34
+-    CWideString                QuestSummary;                // +0x38
+-    CWideString                SuccessSummary;              // +0x3c
+-    CWideString                QuestObjective;              // +0x40
+-    double                     LastRenderTime;              // +0x48
+-    CCharString                ScriptName;                  // +0x50
+-    CWideString                FailureReason;               // +0x54
+-    long                       GoldReward;                  // +0x58
+-    long                       RenownReward;                // +0x5c
+-    long                       TargetGoldGained;            // +0x60
+-    long                       InitialGold;                 // +0x64
+-    long                       TargetExperienceGained;      // +0x68
+-    long                       InitialExperience;           // +0x6c
+-    long                       TargetRenownGained;          // +0x70
+-    long                       InitialRenown;               // +0x74
+-    float                      ExperienceGainedDisplayed;   // +0x78
+-    float                      RenownGainedDisplayed;       // +0x7c
+-    float                      GoldGainedDisplayed;         // +0x80
+-    CLongULongMap              StartQuestExperience;        // +0x84
+-    CLongULongMap              StartQuestGold;              // +0x90
+-    CLongULongMap              StartQuestRenown;            // +0x9c
+-    CText*                     PRenownText;                 // +0xa8
+-    CText*                     PGoldText;                   // +0xac
+-    CText*                     PExperienceText;             // +0xb0
+-    float                      AccumFadeTime;               // +0xb4
+-    CComponent*                PFrame;                      // +0xb8
+-    CComponent*                PBlack;                      // +0xbc
+-    bool                       QuittingFadeOut;             // +0xc0
+-    long                       QuestCardDef;                // +0xc4
+-    unsigned long              ExperienceCountingSound;     // +0xc8
+-    unsigned long              GoldCountingSound;           // +0xcc
+-    unsigned long              RenownCountingSound;         // +0xd0
+-    bool                       CanTeleportToGuildMember;    // +0xd4
+-    virtual void v00();
+-    CTCQuestCompletionUI(CThing& parent);
+-};
+-
+-CTCQuestCompletionUI::CTCQuestCompletionUI(CThing& parent)
+-    : CTCBase(parent)
+-    , Active(false)
+-    , ReallyActive(false)
+-    , Quitting(false)
+-    , WaitingForRegionLoad(false)
+-    , WaitingForPlayerControl(false)
+-    , Frame(0)
+-    , FrameStartedBoastProcessing(-1)
+-    , RenderedObjectDef(0)
+-    , LastRenderTime(0.0)
+-    , GoldReward(0)
+-    , RenownReward(0)
+-    , TargetGoldGained(0)
+-    , InitialGold(0)
+-    , TargetExperienceGained(0)
+-    , InitialExperience(0)
+-    , TargetRenownGained(0)
+-    , InitialRenown(0)
+-    , ExperienceGainedDisplayed(0)
+-    , RenownGainedDisplayed(0)
+-    , GoldGainedDisplayed(0)
+-    , PRenownText(0)
+-    , PGoldText(0)
+-    , PExperienceText(0)
+-    , AccumFadeTime(0)
+-    , PFrame(0)
+-    , PBlack(0)
+-    , QuittingFadeOut(false)
+-    , QuestCardDef(0)
+-    , ExperienceCountingSound(0)
+-    , GoldCountingSound(0)
+-    , RenownCountingSound(0)
+-    , CanTeleportToGuildMember(true)
++// CTCQuestCompletionUI::CTCQuestCompletionUI(CThing&) -- the component of a thing: closed, no quest, no texts; the hero may be sent to the guild
++// Leaf: ??0CTCQuestCompletionUI@@QAE@AAVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005E4030, 420 bytes, `ret 4`. Class table: 0x0125589C (RTTI .?AVCTCQuestCompletionUI@@).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callees: CTCBase::CTCBase 0x00686800, malloc 0x00BFEA0E (the list and the three maps), CWideString() 0x0099AED0, CCharString() 0x0099E4B0, CTCBase::AddToGlobalTCs 0x00686ED0.
++#define FABLE_RETAIL_CTCBASE_ADDTOGLOBALTCS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DRAW
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_ACTIVATEREAL
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_GLOBALUPDATE
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_VSLOTS
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_LIFETIME
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCQuestCompletionUI.h"
++
++CTCQuestCompletionUI::CTCQuestCompletionUI(CThing& thing)
++    : CTCBase(thing), Active(false), ReallyActive(false), Quitting(false), WaitingForRegionLoad(false), WaitingForPlayerControl(false), Frame(0), FrameStartedBoastProcessing(-1),
++      RenderedObjectDef(0), LastRenderTime(0.0), GoldReward(0), RenownReward(0), TargetGoldGained(0), InitialGold(0), TargetExperienceGained(0), InitialExperience(0),
++      TargetRenownGained(0), InitialRenown(0), ExperienceGainedDisplayed(0.0f), RenownGainedDisplayed(0.0f), GoldGainedDisplayed(0.0f), PRenownText(0), PGoldText(0),
++      PExperienceText(0), AccumFadeTime(0.0f), PFrame(0), PBlack(0), QuittingFadeOut(false), QuestCardDef(0), ExperienceCountingSound(0), GoldCountingSound(0),
++      RenownCountingSound(0), CanTeleportToGuildMember(true)
+ {
+     AddToGlobalTCs();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_CTCQuestCompletionUI_005e41e0.cpp b/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_CTCQuestCompletionUI_005e41e0.cpp
+index af80e7121a..b1a9d397f0 100644
+--- a/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_CTCQuestCompletionUI_005e41e0.cpp
++++ b/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_CTCQuestCompletionUI_005e41e0.cpp
+@@ -1,453 +1,55 @@
+-// CTCQuestCompletionUI::~CTCQuestCompletionUI() -- quest completion screen TC dtor: leave the global TC list, delete the black overlay, re-enable 3D rendering and mark the world as starting 3D rendering, delete the screen's UI components, reset the UI manager (observers, action params, previous-selection list, bastard child), cancel the cutscene preload and reopen the player GUI; then the member and base destructors
++// CTCQuestCompletionUI::~CTCQuestCompletionUI() -- closes the screen: the overlay and the components go, the 3D scene is drawn again, the user interface is cleared, the player's GUI opens
+ // Leaf: ??1CTCQuestCompletionUI@@UAE@XZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
+-//   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
+-// Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x005E41E0, 587 bytes, tail jump to the base destructor.
+-// Identity: the vtable store 0x0125589C carries RTTI `.?AVCTCQuestCompletionUI@@` (rtti_bases: CTCQuestCompletionUI : CTCBase);
+-//   Ego_r.pdb has `??1CTCQuestCompletionUI@@UAE@XZ`. The catalog label is right.
+-// Callees: CTCBase::RemoveFromGlobalTCs 0x00686DF0, CTCBase::GetWorld 0x00686A70 (Ego_r.pdb `IBEAAVCWorld@@XZ`), CWorld::GetFrame
+-//   0x0049D870 (`SIJXZ`, inside the inline CWorld::SetAsStarting3DRendering, Ego_r.pdb `QAEXXZ`: GetWorld is called first), memmove 0x00BFEAE6 (vector::clear), NUISystem::CManager::GetInstance 0x0041E5F2 and its virtuals
+-//   ClearObservers (CObservable slot 6), ClearActionParams (slot 29: its body 0x0041D207 clears the ThingActionParams /
+-//   UIActionParams lists at +0x5C/+0x60), ClearBastardChild (slot 37: 0x0041DED2 releases BastardChild +0x80 and empties
+-//   BastardChildren +0x88), free 0x00BFEA14, CPlayerGui::IsOpen 0x004374F0 / Open 0x004374B0 (Ego_r.pdb, bound so),
+-//   std::_Rb_tree<long, pair<const long, unsigned long>, ...>::_M_erase 0x005E8C00 (x3), ~CWideString 0x0099B510 (x4),
+-//   ~CCharString 0x0099EAE0, std::_List_base<CQuestManager::CBoast>::clear 0x004B8C00, CTCBase::~CTCBase 0x00686830 (tail jump).
+-//   Virtual calls on the 3D engine (CDisplayEngine::Get3DEngine of the main game component's display engine): CIEngine slot 76
+-//   Enable3DSceneRendering(bool) and slot 56 CutscenePreload(bool, bool) (vtable 0x012A0D24 in Ego_r declaration order: slot 70
+-//   is FreeTextureFromEngineResourcePools, as the landed CMovie::FreeTextures 0x00547B90; both PDB signatures fit the pushes).
+-// Data: CMainGameComponent::Get() 0x013B86A0 (bound), (&CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get()) 0x013B8790 (bound), NUISystem::CList::GPreviousSelected 0x013B8A98:
+-//   Ego_r.pdb names the dynamic initializers of CList::GPreviousSelected then CHoverable::GAlreadyHovered in that order, and the
+-//   retail initializers 0x0121A6AC / 0x0121A6D0 build the lists at 0x013B8A98 then 0x013B8AD4, whose atexit destructors run
+-//   code in the CList (0x0053C9BC) and CHoverable (0x0055C300) TUs; the element type CList* is probable (the CList code at
+-//   0x00536A6F finds and erases `this` in it).
+-// Layout: Ego_r.pdb CTCQuestCompletionUI (0xF0) with retail STLport sizes (vector/map 0xC, list 4): Components +0x10, PCardDef
+-//   +0x2C, Boasts +0x30, QuestSummary +0x38, SuccessSummary +0x3C, QuestObjective +0x40, LastRenderTime +0x48, ScriptName +0x50,
+-//   FailureReason +0x54, StartQuestExperience/Gold/Renown +0x84/+0x90/+0x9C, PFrame +0xB8, PBlack +0xBC (the landed ctor
+-//   0x005E4030 and Deactivate 0x005E3DF0 use the same offsets). engine/CTCBase.h flattens the vptr, so the chain is modelled here.
+-// Shape: the user body in retail order, `delete PBlack; PFrame = 0;`, the component loop (`jbe`, size re-read) and clear, the
+-//   GPreviousSelected clear inlined; then the implicit member dtors in reverse order (three map dtors, five strings, the list's
+-//   out-of-line clear + header free, the def pointer release read once into a local, the vector free).
+-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);   // 0x00BFEAE6
+-
+-namespace std {
+-template <class _Tp> class allocator { public:
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc { public:
+-    _Tp _M_data;
+-};
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-};
+-template <class _Tp> struct less { };
+-template <class _Pair> struct _Select1st { };
+-struct __true_type { __true_type() { } };
+-
+-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+-{
+-    return (__last == __first) ? __result :
+-        ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
+-        ((const char*)__last - (const char*)__first);
+-}
+-template <class _Tp> inline _Tp* __copy_ptrs(const _Tp* __first, const _Tp* __last, _Tp* __result, const __true_type&)
+-{
+-    return (_Tp*)__copy_trivial(__first, __last, __result);
+-}
+-
+-template <class _Tp, class _Alloc> class _Vector_base { public:
+-    _Tp* _M_start;                                          // +0x0
+-    _Tp* _M_finish;                                         // +0x4
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x8
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> { public:
+-    typedef _Tp* iterator;
+-    typedef unsigned int size_type;
+-    iterator begin() { return this->_M_start; }
+-    iterator end() { return this->_M_finish; }
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-    _Tp& operator[](size_type __n) { return *(begin() + __n); }
+-    iterator erase(iterator __first, iterator __last)
+-    {
+-        _Tp* __i = __copy_ptrs(__last, this->_M_finish, __first, __true_type());
+-        this->_M_finish = __i;
+-        return __first;
+-    }
+-    void clear() { erase(begin(), end()); }
+-};
+-
+-struct _Rb_tree_node_base {
+-    bool                _M_color;                           // +0x0
+-    _Rb_tree_node_base* _M_parent;                          // +0x4
+-    _Rb_tree_node_base* _M_left;                            // +0x8
+-    _Rb_tree_node_base* _M_right;                           // +0xC
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;                                  // +0x10
+-};
+-template <class _Tp, class _Alloc> class _Rb_tree_base { public:
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    _STLP_alloc_proxy<_Rb_tree_node_base*, allocator<_Node> > _M_header;   // +0x0
+-    ~_Rb_tree_base() { _M_header.deallocate((_Node*)_M_header._M_data, 1); }
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> { public:
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    unsigned int _M_node_count;                             // +0x4
+-    _Compare     _M_key_compare;                            // +0x8
+-    _Base_ptr& _M_root() const { return this->_M_header._M_data->_M_parent; }
+-    _Base_ptr& _M_leftmost() const { return this->_M_header._M_data->_M_left; }
+-    _Base_ptr& _M_rightmost() const { return this->_M_header._M_data->_M_right; }
+-    ~_Rb_tree() { clear(); }
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase((_Link_type)_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-private:
+-    void _M_erase(_Link_type __x);
+-};
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map { public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    typedef _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _Rep_type;
+-    _Rep_type _M_t;                                         // +0x0 (0xC bytes)
+-    void clear() { _M_t.clear(); }
+-};
+-} // namespace std
+-
+-namespace std {
+-struct _List_node_base {
+-    _List_node_base* _M_next;                               // +0x0
+-    _List_node_base* _M_prev;                               // +0x4
+-};
+-template <class _Tp> struct _List_node : public _List_node_base {
+-    _Tp _M_data;                                            // +0x8
+-};
+-template <class _Tp, class _Alloc> class _List_base { public:
+-    typedef _List_node<_Tp> _Node;
+-    _STLP_alloc_proxy<_List_node_base*, allocator<_Node> > _M_node;   // +0x0: the header node
+-    ~_List_base()
+-    {
+-        clear();
+-        _M_node.deallocate((_Node*)_M_node._M_data, 1);
+-    }
+-    void clear();
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { public:
+-};
+-} // namespace std
+-
+-class CCharString { public:
+-    void* PStringData;
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* PStringData;
+-    ~CWideString();                                         // 0x0099B510
+-};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass { public:
+-protected:
+-    virtual ~CBaseClassNonCopyable();
+-};
+-class CThing;
+-#define CWorld CWorldLayout
+-#include "engine/CWorld.h"
+-#undef CWorld
+-class CWorld : public CWorldLayout { public:
+-    static long __fastcall GetFrame();                      // 0x0049D870
+-    void SetAsStarting3DRendering() { FrameStarted3DRendering = GetFrame(); }   // Ego_r.pdb ?SetAsStarting3DRendering@CWorld@@QAEXXZ (inline here)
+-};
+-class CTCBase : public CBaseClassNonCopyable { public:
+-    CThing* ParentThing;                                    // +0x04
+-    bool    ToBeRemoved;                                    // +0x08
+-    bool    IsInGlobalUpdateTCs;                            // +0x09
+-    virtual ~CTCBase();                                     // 0x00686830
+-    void RemoveFromGlobalTCs();                             // 0x00686DF0
+-protected:
+-    CWorld& GetWorld() const;                               // 0x00686A70
+-};
+-
+-class CDefPointeeBase { public:                             // counted def object: vptr, reference count +4
+-    virtual void CUnprovenSlot0() const;
+-    virtual void CUnprovenSlot1() const;                    // slot 1: called when the last reference goes
+-    mutable long RefCount;                                  // +0x04
+-};
+-template <class T> class CDefPointer { public:
+-    CDefPointeeBase* Object;                                // +0x00 (Ego_r.pdb: CDefPointeeBase*)
+-    ~CDefPointer()
+-    {
+-        CDefPointeeBase* object = Object;
+-        if (object) {
+-            if (--object->RefCount == 0)
+-                object->CUnprovenSlot1();
+-            Object = 0;
+-        }
+-    }
+-};
+-class CQuestCardDef;
+-class CQuestManager { public:
+-    class CBoast { public:                                  // Ego_r.pdb layout (0x20)
+-        long        ID;                                     // +0x00
+-        long        Cost;                                   // +0x04
+-        long        Reward;                                 // +0x08
+-        CCharString ScriptName;                             // +0x0C
+-        CWideString Text;                                   // +0x10
+-        CWideString Title;                                  // +0x14
+-        bool        Evil;                                   // +0x18
+-        bool        Failed;                                 // +0x19
+-        bool        Completed;                              // +0x1A
+-        long        GroupIndex;                             // +0x1C
+-    };
+-};
+-namespace NUISystem {
+-class CComponent { public: virtual ~CComponent(); };
+-class CText;
+-}
+-
+-class CIEngine { public:                                    // vtable 0x012A0D24
+-    virtual ~CIEngine();
+-    virtual void CUnprovenSlot1_012a0d24();
+-    virtual void CUnprovenSlot2_012a0d24();
+-    virtual void CUnprovenSlot3_012a0d24();
+-    virtual void CUnprovenSlot4_012a0d24();
+-    virtual void CUnprovenSlot5_012a0d24();
+-    virtual void CUnprovenSlot6_012a0d24();
+-    virtual void CUnprovenSlot7_012a0d24();
+-    virtual void CUnprovenSlot8_012a0d24();
+-    virtual void CUnprovenSlot9_012a0d24();
+-    virtual void CUnprovenSlot10_012a0d24();
+-    virtual void CUnprovenSlot11_012a0d24();
+-    virtual void CUnprovenSlot12_012a0d24();
+-    virtual void CUnprovenSlot13_012a0d24();
+-    virtual void CUnprovenSlot14_012a0d24();
+-    virtual void CUnprovenSlot15_012a0d24();
+-    virtual void CUnprovenSlot16_012a0d24();
+-    virtual void CUnprovenSlot17_012a0d24();
+-    virtual void CUnprovenSlot18_012a0d24();
+-    virtual void CUnprovenSlot19_012a0d24();
+-    virtual void CUnprovenSlot20_012a0d24();
+-    virtual void CUnprovenSlot21_012a0d24();
+-    virtual void CUnprovenSlot22_012a0d24();
+-    virtual void CUnprovenSlot23_012a0d24();
+-    virtual void CUnprovenSlot24_012a0d24();
+-    virtual void CUnprovenSlot25_012a0d24();
+-    virtual void CUnprovenSlot26_012a0d24();
+-    virtual void CUnprovenSlot27_012a0d24();
+-    virtual void CUnprovenSlot28_012a0d24();
+-    virtual void CUnprovenSlot29_012a0d24();
+-    virtual void CUnprovenSlot30_012a0d24();
+-    virtual void CUnprovenSlot31_012a0d24();
+-    virtual void CUnprovenSlot32_012a0d24();
+-    virtual void CUnprovenSlot33_012a0d24();
+-    virtual void CUnprovenSlot34_012a0d24();
+-    virtual void CUnprovenSlot35_012a0d24();
+-    virtual void CUnprovenSlot36_012a0d24();
+-    virtual void CUnprovenSlot37_012a0d24();
+-    virtual void CUnprovenSlot38_012a0d24();
+-    virtual void CUnprovenSlot39_012a0d24();
+-    virtual void CUnprovenSlot40_012a0d24();
+-    virtual void CUnprovenSlot41_012a0d24();
+-    virtual void CUnprovenSlot42_012a0d24();
+-    virtual void CUnprovenSlot43_012a0d24();
+-    virtual void CUnprovenSlot44_012a0d24();
+-    virtual void CUnprovenSlot45_012a0d24();
+-    virtual void CUnprovenSlot46_012a0d24();
+-    virtual void CUnprovenSlot47_012a0d24();
+-    virtual void CUnprovenSlot48_012a0d24();
+-    virtual void CUnprovenSlot49_012a0d24();
+-    virtual void CUnprovenSlot50_012a0d24();
+-    virtual void CUnprovenSlot51_012a0d24();
+-    virtual void CUnprovenSlot52_012a0d24();
+-    virtual void CUnprovenSlot53_012a0d24();
+-    virtual void CUnprovenSlot54_012a0d24();
+-    virtual void CUnprovenSlot55_012a0d24();
+-    virtual void CutscenePreload(bool preload, bool force);   // slot 56 (+0xE0)
+-    virtual void CUnprovenSlot57_012a0d24();
+-    virtual void CUnprovenSlot58_012a0d24();
+-    virtual void CUnprovenSlot59_012a0d24();
+-    virtual void CUnprovenSlot60_012a0d24();
+-    virtual void CUnprovenSlot61_012a0d24();
+-    virtual void CUnprovenSlot62_012a0d24();
+-    virtual void CUnprovenSlot63_012a0d24();
+-    virtual void CUnprovenSlot64_012a0d24();
+-    virtual void CUnprovenSlot65_012a0d24();
+-    virtual void CUnprovenSlot66_012a0d24();
+-    virtual void CUnprovenSlot67_012a0d24();
+-    virtual void CUnprovenSlot68_012a0d24();
+-    virtual void CUnprovenSlot69_012a0d24();
+-    virtual void CUnprovenSlot70_012a0d24();
+-    virtual void CUnprovenSlot71_012a0d24();
+-    virtual void CUnprovenSlot72_012a0d24();
+-    virtual void CUnprovenSlot73_012a0d24();
+-    virtual void CUnprovenSlot74_012a0d24();
+-    virtual void CUnprovenSlot75_012a0d24();
+-    virtual void Enable3DSceneRendering(bool enable);          // slot 76 (+0x130)
+-};
+-#define CDisplayEngine CDisplayEngineLayout
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005E41E0, 587 bytes, tail jump to the base destructor 0x00686830.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callees: CTCBase::RemoveFromGlobalTCs 0x00686DF0, CTCBase::GetWorld 0x00686A70, CWorld::GetFrame 0x0049D870, NUISystem::CManager::GetInstance 0x0041E5F2, CPlayerGui::IsOpen 0x004374F0
++// and Open 0x004374B0; on the 3D engine slot 76 (Enable3DSceneRendering) and slot 56 (CutscenePreload); then the members.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DRAW
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_ACTIVATEREAL
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_GLOBALUPDATE
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_VSLOTS
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_LIFETIME
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CDISPLAYENGINE_GET3DENGINE
++#define FABLE_RETAIL_CIENGINE
++#define FABLE_RETAIL_CINITBASECLASS
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_QUESTCOMPLETIONUI
++#define FABLE_RETAIL_STLP_TREE_MERASE_NOINLINE
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_ISOPEN_PASS26
++#define FABLE_RETAIL_CPLAYERGUI_OPEN
++#define FABLE_RETAIL_CLIST
++#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT
++#include "engine/CTCQuestCompletionUI.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CList.h"
++#include "engine/CMainGameComponent.h"
+ #include "engine/CDisplayEngine.h"
+-#undef CDisplayEngine
+-class CDisplayEngine : public CDisplayEngineLayout { public:
+-    CIEngine& Get3DEngine() { return *Engine3D; }
+-};
+-template <class T> class scoped_ptr { public:
+-    T* ptr;
+-    T& operator*() const { return *ptr; }
+-};
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:                          // Ego_r.pdb offsets up to +0x28 hold in retail
+-    unsigned char              _pad00[0x28];
+-    scoped_ptr<CDisplayEngine> PDisplayEngine;              // +0x28
+-    CDisplayEngine& GetDisplayEngine() { return *PDisplayEngine; }
+-};
+-#include "engine/CCountedPointer.h"
+-template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
+-    static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
+-public:
+-    static T& __fastcall Get() { return *PClass; }                   // Ego_r / FableWin ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ (inline)
+-};
+-#define CPlayerGui CPlayerGuiLayout
++#include "engine/CIEngine.h"
++#include "engine/CWorld.h"
+ #include "engine/CPlayerGui.h"
+-#undef CPlayerGui
+-class CPlayerGui : public CPlayerGuiLayout { public:
+-    void Open();                                            // 0x004374B0
+-    bool IsOpen() const;                                    // 0x004374F0
+-};
+-
+-namespace NUISystem {
+-enum EEvent { };                                            // values not needed here
+-class CObserver;
+-class CObservable { public:                                 // virtuals in Ego_r declaration order
+-    virtual void SetEvent(EEvent event);                    // slot 0
+-    virtual void SetOwnedEvent(CObserver* observer, EEvent event);   // slot 1
+-    virtual void AddObserver(CObserver* observer);          // slot 2
+-    virtual void AddExclusiveObserver(CObserver* observer); // slot 3
+-    virtual void RemoveExclusiveObserver(CObserver* observer);       // slot 4
+-    virtual void RemoveObserver(CObserver* observer);       // slot 5
+-    virtual void ClearObservers();                          // slot 6 (+0x18)
+-    virtual CObserver* GetExclusiveObserver();              // slot 7
+-    virtual bool IsExclusivelyObserved();                   // slot 8
+-    virtual void AddConcurrentExclusiveObserver(CObserver* observer);    // slot 9
+-    virtual void RemoveConcurrentExclusiveObserver(CObserver* observer); // slot 10
+-};
+-class CManager : public CObservable { public:               // vtable 0x01230134
+-    virtual void CUnprovenSlot11_01230134();
+-    virtual void CUnprovenSlot12_01230134();
+-    virtual void CUnprovenSlot13_01230134();
+-    virtual void CUnprovenSlot14_01230134();
+-    virtual void CUnprovenSlot15_01230134();
+-    virtual void CUnprovenSlot16_01230134();
+-    virtual void CUnprovenSlot17_01230134();
+-    virtual void CUnprovenSlot18_01230134();
+-    virtual void CUnprovenSlot19_01230134();
+-    virtual void CUnprovenSlot20_01230134();
+-    virtual void CUnprovenSlot21_01230134();
+-    virtual void CUnprovenSlot22_01230134();
+-    virtual void CUnprovenSlot23_01230134();
+-    virtual void CUnprovenSlot24_01230134();
+-    virtual void CUnprovenSlot25_01230134();
+-    virtual void CUnprovenSlot26_01230134();
+-    virtual void CUnprovenSlot27_01230134();
+-    virtual void CUnprovenSlot28_01230134();
+-    virtual void ClearActionParams();                       // slot 29 (+0x74)
+-    virtual void CUnprovenSlot30_01230134();
+-    virtual void CUnprovenSlot31_01230134();
+-    virtual void CUnprovenSlot32_01230134();
+-    virtual void CUnprovenSlot33_01230134();
+-    virtual void CUnprovenSlot34_01230134();
+-    virtual void CUnprovenSlot35_01230134();
+-    virtual void CUnprovenSlot36_01230134();
+-    virtual void ClearBastardChild();                       // slot 37 (+0x94)
+-    static CManager* __fastcall GetInstance();              // 0x0041E5F2
+-};
+-class CList { public:
+-protected: static std::list<CList*> GPreviousSelected;   // 0x013B8A98: protected (Ego_d 1V, RN-DEF2-1)
+-public: static std::list<CList*>& __fastcall GetPreviousSelected() { return GPreviousSelected; }   // FableWin.pdb accessor
+-};
+-}
+ 
+-// STLport 4.6 _List_base<T*>::clear, inlined in this TU for the trivially destructible pointer list
+-template <> inline void std::_List_base<NUISystem::CList*, std::allocator<NUISystem::CList*> >::clear()
+-{
+-    _Node* __cur = (_Node*)this->_M_node._M_data->_M_next;
+-    while (__cur != this->_M_node._M_data) {
+-        _Node* __tmp = __cur;
+-        __cur = (_Node*)__cur->_M_next;
+-        this->_M_node.deallocate(__tmp, 1);
+-    }
+-    this->_M_node._M_data->_M_next = this->_M_node._M_data;
+-    this->_M_node._M_data->_M_prev = this->_M_node._M_data;
+-}
+-
+-class CTCQuestCompletionUI : public CTCBase { public:
+-    enum CompletionType { };                                // values not needed here
+-    bool                                    Active;                       // +0x0C
+-    bool                                    ReallyActive;                 // +0x0D
+-    std::vector<NUISystem::CComponent*>     Components;                   // +0x10
+-    bool                                    Quitting;                     // +0x1C
+-    bool                                    WaitingForRegionLoad;         // +0x1D
+-    bool                                    WaitingForPlayerControl;      // +0x1E
+-    bool                                    WaitingForBoastProcessing;    // +0x1F
+-    CompletionType                          Completion;                   // +0x20
+-    unsigned long                           Frame;                        // +0x24
+-    long                                    FrameStartedBoastProcessing;  // +0x28
+-    CDefPointer<const CQuestCardDef>        PCardDef;                     // +0x2C
+-    std::list<CQuestManager::CBoast>        Boasts;                       // +0x30
+-    unsigned long                           RenderedObjectDef;            // +0x34
+-    CWideString                             QuestSummary;                 // +0x38
+-    CWideString                             SuccessSummary;               // +0x3C
+-    CWideString                             QuestObjective;               // +0x40
+-    double                                  LastRenderTime;               // +0x48
+-    CCharString                             ScriptName;                   // +0x50
+-    CWideString                             FailureReason;                // +0x54
+-    long                                    GoldReward;                   // +0x58
+-    long                                    RenownReward;                 // +0x5C
+-    long                                    TargetGoldGained;             // +0x60
+-    long                                    InitialGold;                  // +0x64
+-    long                                    TargetExperienceGained;       // +0x68
+-    long                                    InitialExperience;            // +0x6C
+-    long                                    TargetRenownGained;           // +0x70
+-    long                                    InitialRenown;                // +0x74
+-    float                                   ExperienceGainedDisplayed;    // +0x78
+-    float                                   RenownGainedDisplayed;        // +0x7C
+-    float                                   GoldGainedDisplayed;          // +0x80
+-    std::map<long, unsigned long>           StartQuestExperience;         // +0x84
+-    std::map<long, unsigned long>           StartQuestGold;               // +0x90
+-    std::map<long, unsigned long>           StartQuestRenown;             // +0x9C
+-    NUISystem::CText*                       PRenownText;                  // +0xA8
+-    NUISystem::CText*                       PGoldText;                    // +0xAC
+-    NUISystem::CText*                       PExperienceText;              // +0xB0
+-    float                                   AccumFadeTime;                // +0xB4
+-    NUISystem::CComponent*                  PFrame;                       // +0xB8
+-    NUISystem::CComponent*                  PBlack;                       // +0xBC
+-    bool                                    QuittingFadeOut;              // +0xC0
+-    long                                    QuestCardDef;                 // +0xC4
+-    unsigned long                           ExperienceCountingSound;      // +0xC8
+-    unsigned long                           GoldCountingSound;            // +0xCC
+-    unsigned long                           RenownCountingSound;          // +0xD0
+-    bool                                    CanTeleportToGuildMember;     // +0xD4
+-    virtual ~CTCQuestCompletionUI();
+-};
++extern template void std::_List_base<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast> >::clear();   // 0x004B8C00, called out of line
+ 
+ CTCQuestCompletionUI::~CTCQuestCompletionUI()
+ {
+@@ -464,6 +66,6 @@ CTCQuestCompletionUI::~CTCQuestCompletionUI()
+     NUISystem::CList::GetPreviousSelected().clear();
+     NUISystem::CManager::GetInstance()->ClearBastardChild();
+     CMainGameComponent::Get()->GetDisplayEngine().Get3DEngine().CutscenePreload(false, false);
+-    if (!CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().IsOpen())
+-        CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Open();
+-}
+\ No newline at end of file
++    if (!CPlayerGui::Get().IsOpen())
++        CPlayerGui::Get().Open();
++}
+diff --git a/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_GetClassTypeName_005e9730.cpp b/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_GetClassTypeName_005e9730.cpp
+index dbfad0b198..f0085ee715 100644
+--- a/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_GetClassTypeName_005e9730.cpp
++++ b/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_GetClassTypeName_005e9730.cpp
+@@ -1,36 +1,29 @@
+-// CTCQuestCompletionUI::GetClassTypeName() const -- the class-type name "CTCQuestCompletionUI" as a CCharString (the in-class StatGetClassTypeName, inlined)
++// CTCQuestCompletionUI::GetClassTypeName() const -- the class name as a string
+ // Leaf: ?GetClassTypeName@CTCQuestCompletionUI@@UBE?AVCCharString@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x005E9730, 25 bytes: push esi; mov esi,[esp+8]; push -1; push 0x0123E0A4 "CTCQuestCompletionUI"; mov ecx,esi;
+-//   call CCharString::CCharString(const char*, long) 0x0099EBF0; mov eax,esi; pop esi; ret 4 -- a const virtual __thiscall returning
+-//   CCharString by value: `this` (ecx) is unused, the hidden result pointer is the one stack argument (kept in esi).
+-// Identity (NF417, 2026-11-25): Ego_r.pdb and FableWin.pdb name sets both spell
+-//   ?GetClassTypeName@CTCQuestCompletionUI@@UBE?AVCCharString@@XZ; retail vftable 0x0125589C (RTTI .?AVCTCQuestCompletionUI@@) slot 22
+-//   (0x012558F4 -> 0x005E9730) is CTCBase's pure GetClassTypeName slot (engine/CTCBase.h); the literal 0x0123E0A4 =
+-//   "CTCQuestCompletionUI" = the class name (read from the exe).
+-// Form (NF417): FableWin.pdb spells the class's static ?StatGetClassTypeName@CTCQuestCompletionUI@@SI?AVCCharString@@XZ (Ego_r has
+-//   none); the 25 retail bytes are that static's 19-byte body (push -1; push lit; call; mov eax) expanded into the virtual, so the
+-//   static is an in-class inline (as the landed static row 0x004D630D and the binder 0x004EE23F define it) and the virtual calls it;
+-//   retail's out-of-line copy is 0x004D630D (bound by 004ee23f). VC7.1 also emits the static's pick-any COMDAT copy in this object
+-//   (identical to the landed copies; the linker keeps one).
+-// Respell (NF417): was the stand-in self ?GetClassTypeName@CTCQuestCompletionUI_Methods@@QAE?AVCCharString@@XZ (a non-virtual member of
+-//   a made-up `_Methods` class).
+-// Header: engine/CTCQuestCompletionUI.h under the layout-rename pattern (the 0x004D4A86 CTCBerserk form).
+-#define FABLE_RETAIL_CCHARSTRING                     // fable_string.h: CCharString(const char*, long length = -1) 0x0099EBF0
+-#include "fable_string.h"
+-#define FABLE_RETAIL_CTCBASE                         // the polymorphic CTCBase (slot 22 = the pure GetClassTypeName this overrides)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005E9730, 25 bytes, `ret 4`, slot 22 of the class table 0x0125589C. StatGetClassTypeName stands expanded in it.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callee: CCharString::CCharString(const char*, long) 0x0099EBF0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
+-#include "engine/CThing.h"
+-#define CTCQuestCompletionUI CTCQuestCompletionUILayout
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DRAW
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_ACTIVATEREAL
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_GLOBALUPDATE
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_VSLOTS
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_LIFETIME
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
+ #include "engine/CTCQuestCompletionUI.h"
+-#undef CTCQuestCompletionUI
+-
+-class CTCQuestCompletionUI : public CTCQuestCompletionUILayout
+-{
+-public:
+-    static CCharString __fastcall StatGetClassTypeName() { return CCharString("CTCQuestCompletionUI", -1); }
+-    virtual CCharString GetClassTypeName() const;
+-};
+ 
+ CCharString CTCQuestCompletionUI::GetClassTypeName() const
+ {
+diff --git a/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_GetInterfaceType_005e9720.cpp b/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_GetInterfaceType_005e9720.cpp
+index ee8bc9258c..dc66f54460 100644
+--- a/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_GetInterfaceType_005e9720.cpp
++++ b/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_GetInterfaceType_005e9720.cpp
+@@ -1,19 +1,30 @@
+-// CTCQuestCompletionUI::GetInterfaceType() const -- the component's interface type: 252 (0xFC)
++// CTCQuestCompletionUI::GetInterfaceType() const -- TCI_QUEST_COMPLETION_UI (252)
+ // Leaf: ?GetInterfaceType@CTCQuestCompletionUI@@UBE?AW4ETCInterfaceType@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x005E9720, 6 bytes (`mov eax,FCh; ret`).
+-// Identity (sweep3 GetInterfaceType family; was "CTCQuestCompletionUI::vfunc_21"): slot 21 of the CTCQuestCompletionUI vtable 0x0125589C, directly before
+-//   GetClassTypeName (slot 22, named in 327 TC vtables): CTCBase declares GetInterfaceType then GetClassTypeName (Ego_r
+-//   0x007B0610 / 0x007B0620 for CTCAssassinRush); every one of the 244 slot-21 bodies returns a per-class constant
+-//   (CTCBoss = 0xAD agrees with the landed HasTC(0xad) / GetTC<CTCBoss>(0xad) callers). Ego_r/FableWin ?GetInterfaceType@CTCQuestCompletionUI@@UBE?AW4ETCInterfaceType@@XZ.
+-// The ETCInterfaceType enumerator names are not in the name sets, so the value is written as a cast.
+-enum ETCInterfaceType { };
+-
+-class CTCQuestCompletionUI {
+-public:
+-    virtual ETCInterfaceType GetInterfaceType() const;
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005E9720, 6 bytes, slot 21 of the class table 0x0125589C.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DRAW
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_ACTIVATEREAL
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_GLOBALUPDATE
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_VSLOTS
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_LIFETIME
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCQuestCompletionUI.h"
+ 
+ ETCInterfaceType CTCQuestCompletionUI::GetInterfaceType() const
+ {
+-    return (ETCInterfaceType)0xFC;
++    return TCI_QUEST_COMPLETION_UI;
+ }
+diff --git a/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_IsComponentSerialisable_005e9750.cpp b/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_IsComponentSerialisable_005e9750.cpp
+index 1ef34b2c9e..567e29c4fa 100644
+--- a/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_IsComponentSerialisable_005e9750.cpp
++++ b/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_IsComponentSerialisable_005e9750.cpp
+@@ -1,23 +1,29 @@
+-// CTCQuestCompletionUI::IsComponentSerialisable() const -- returns true
++// CTCQuestCompletionUI::IsComponentSerialisable() const -- true
+ // Leaf: ?IsComponentSerialisable@CTCQuestCompletionUI@@UBE_NXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x005E9750, thiscall, `ret`.
+-// Identity: slot 23 of CTCQuestCompletionUI's vtable 0x0125589C (defined here: the slot holds this body in 1 vtable(s), all of CTCQuestCompletionUI or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 16 TLC-named slots of that vtable puts IsComponentSerialisable(void) at this slot; Ego_r/FableWin name set: ?IsComponentSerialisable@CTCQuestCompletionUI@@UBE_NXZ; `ret` matches the signature.
+-// Header: engine/CTCQuestCompletionUI.h (opt-ins as in the landed row CTCQuestCompletionUI_DrawPreparePrimitivesForRendering_005e3f00.cpp).
+-#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_VSLOTS
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005E9750, 3 bytes, slot 23 of the class table 0x0125589C.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DRAW
+-#define FABLE_RETAIL_CUSERPROFILEMANAGER_UIBACKGROUND
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_ACTIVATEREAL
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_GLOBALUPDATE
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_VSLOTS
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_LIFETIME
++#include "fable_string.h"
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCQuestCompletionUI.h"
+-#include "engine/CEnginePrimitivePrepareInfo.h"
+-#include "engine/NUISystem_CUIMiscThingsDef.h"
+-#include "engine/CDefPointer.h"
+-#include "engine/NUISystem_CManager.h"
+-#include "engine/CUserProfileManager.h"
+-#include "engine/GFGetTime.h"
++
+ bool CTCQuestCompletionUI::IsComponentSerialisable() const
+ {
+     return true;
+diff --git a/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_scalardeletingdestructor_005e9800.cpp b/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_scalardeletingdestructor_005e9800.cpp
+index 97875b196c..9b655c4306 100644
+--- a/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_scalardeletingdestructor_005e9800.cpp
++++ b/rebuild/src/compiled/00/5e/CTCQuestCompletionUI_scalardeletingdestructor_005e9800.cpp
+@@ -1,14 +1,6 @@
+-class CTCQuestCompletionUI { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CTCQuestCompletionUI_dtor(CTCQuestCompletionUI* completionUI);
+-void operator delete(void*);
+-
+-void* __fastcall CTCQuestCompletionUI_scalar_deleting_destructor(CTCQuestCompletionUI* completionUI, int edx_unused, unsigned int flags)
+-{
+-    CTCQuestCompletionUI_dtor(completionUI);
+-    if (flags & 1)
+-        operator delete(completionUI);
+-    return completionUI;
+-}
+\ No newline at end of file
++// CTCQuestCompletionUI::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0125589C
++// Leaf: ??_GCTCQuestCompletionUI@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005E9800, 30 bytes, `ret 4`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Thin row of 0x005E4030: VC7.1 writes the deleting destructor beside the class table, and the constructor's file holds the table.
++#include "../src/compiled/00/5e/CTCQuestCompletionUI_CTCQuestCompletionUI_005e4030.cpp"
+diff --git a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640000.cpp b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640000.cpp
+index 69b72e3502..67d30dbd75 100644
+--- a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640000.cpp
++++ b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640000.cpp
+@@ -1,27 +1,14 @@
+-// NDisplayView::CViewBase::GetWorld() -- the protected view accessor: returns the main game component's GetWorld (CMainGameComponent::PMainGameComponent 0x013B86A0).
++// NDisplayView::CViewBase::GetWorld() -- the world of the main game component
+ // Leaf: ?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00640000, 9 bytes: `mov eax,[0x13b86a0] ; mov eax,[eax+24h] ; ret` (`this` unused).
+-// Name evidence: Ego_r.pdb 0x006793a0 + FableWin.pdb 0x0220EFE0 (debug\view_manager.obj) ?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ; the four
+-//   protected CViewBase accessors sit in the same order (GetWorld, PeekWorld, PeekDisplayEngine, GetDisplayEngine) in both PDBs and in retail
+-//   0x00640000..0x00640030. Was the stand-in `GetDisplayEngine` (a made-up CViewBase view).
+-// Class: no shared NDisplayView::CViewBase header yet; local view with the PDB access (protected) and signatures. The body is the
+-//   shared CMainGameComponent inline accessor (FableWin ?GetWorld@CMainGameComponent, inline in retail).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00640000, 9 bytes: `mov eax,[0x13b86a0] ; mov eax,[eax+24h] ; ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_PEEKDISPLAYENGINE
+ #include "engine/CMainGameComponent.h"
+-
+-namespace NDisplayView {
+-class CViewBase {
+-protected:
+-    CWorld& GetWorld();
+-    const CWorld& PeekWorld() const;
+-    const CDisplayEngine& PeekDisplayEngine() const;
+-    CDisplayEngine& GetDisplayEngine();
+-};
+-}
++#include "engine/NDisplayView_CViewBase.h"
+ 
+ CWorld& NDisplayView::CViewBase::GetWorld()
+ {
+diff --git a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640010.cpp b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640010.cpp
+index e860741628..2e6388af28 100644
+--- a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640010.cpp
++++ b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640010.cpp
+@@ -1,29 +1,16 @@
+-// NDisplayView::CViewBase::PeekWorld() -- the protected view accessor: returns the main game component's PeekWorld (CMainGameComponent::PMainGameComponent 0x013B86A0).
++// NDisplayView::CViewBase::PeekWorld() const -- the world, read only of the main game component
+ // Leaf: ?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00640010, 9 bytes: `mov eax,[0x13b86a0] ; mov eax,[eax+24h] ; ret` (`this` unused).
+-// Name evidence: Ego_r.pdb 0x006793b0 + FableWin.pdb 0x0220F000 (debug\view_manager.obj) ?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ; the four
+-//   protected CViewBase accessors sit in the same order (GetWorld, PeekWorld, PeekDisplayEngine, GetDisplayEngine) in both PDBs and in retail
+-//   0x00640000..0x00640030. Was the stand-in `GetDisplayEngine` (a made-up CViewBase view).
+-// Class: no shared NDisplayView::CViewBase header yet; local view with the PDB access (protected) and signatures. The body is the
+-//   shared CMainGameComponent inline accessor (FableWin ?PeekWorld@CMainGameComponent, inline in retail).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00640010, 9 bytes: `mov eax,[0x13b86a0] ; mov eax,[eax+24h] ; ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_PEEKDISPLAYENGINE
+ #include "engine/CMainGameComponent.h"
+-
+-namespace NDisplayView {
+-class CViewBase {
+-protected:
+-    CWorld& GetWorld();
+-    const CWorld& PeekWorld() const;
+-    const CDisplayEngine& PeekDisplayEngine() const;
+-    CDisplayEngine& GetDisplayEngine();
+-};
+-}
++#include "engine/NDisplayView_CViewBase.h"
+ 
+ const CWorld& NDisplayView::CViewBase::PeekWorld() const
+ {
+-    return CMainGameComponent::Get()->PeekWorld();
++    return CMainGameComponent::Get()->GetWorld();
+ }
+diff --git a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640020.cpp b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640020.cpp
+index dd01278458..7c4e3d2355 100644
+--- a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640020.cpp
++++ b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640020.cpp
+@@ -1,27 +1,14 @@
+-// NDisplayView::CViewBase::PeekDisplayEngine() -- the protected view accessor: returns the main game component's PeekDisplayEngine (CMainGameComponent::PMainGameComponent 0x013B86A0).
++// NDisplayView::CViewBase::PeekDisplayEngine() const -- the display engine, read only of the main game component
+ // Leaf: ?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00640020, 9 bytes: `mov eax,[0x13b86a0] ; mov eax,[eax+28h] ; ret` (`this` unused).
+-// Name evidence: Ego_r.pdb 0x006793c0 + FableWin.pdb 0x0220F020 (debug\view_manager.obj) ?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ; the four
+-//   protected CViewBase accessors sit in the same order (GetWorld, PeekWorld, PeekDisplayEngine, GetDisplayEngine) in both PDBs and in retail
+-//   0x00640000..0x00640030. Was the stand-in `GetDisplayEngine` (a made-up CViewBase view).
+-// Class: no shared NDisplayView::CViewBase header yet; local view with the PDB access (protected) and signatures. The body is the
+-//   shared CMainGameComponent inline accessor (FableWin ?PeekDisplayEngine@CMainGameComponent, inline in retail).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00640020, 9 bytes: `mov eax,[0x13b86a0] ; mov eax,[eax+28h] ; ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_PEEKDISPLAYENGINE
+ #include "engine/CMainGameComponent.h"
+-
+-namespace NDisplayView {
+-class CViewBase {
+-protected:
+-    CWorld& GetWorld();
+-    const CWorld& PeekWorld() const;
+-    const CDisplayEngine& PeekDisplayEngine() const;
+-    CDisplayEngine& GetDisplayEngine();
+-};
+-}
++#include "engine/NDisplayView_CViewBase.h"
+ 
+ const CDisplayEngine& NDisplayView::CViewBase::PeekDisplayEngine() const
+ {
+diff --git a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640030.cpp b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640030.cpp
+index 7f28f3694f..b263a893f6 100644
+--- a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640030.cpp
++++ b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640030.cpp
+@@ -1,27 +1,14 @@
+-// NDisplayView::CViewBase::GetDisplayEngine() -- the protected view accessor: returns the main game component's GetDisplayEngine (CMainGameComponent::PMainGameComponent 0x013B86A0).
++// NDisplayView::CViewBase::GetDisplayEngine() -- the display engine of the main game component
+ // Leaf: ?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00640030, 9 bytes: `mov eax,[0x13b86a0] ; mov eax,[eax+28h] ; ret` (`this` unused).
+-// Name evidence: Ego_r.pdb 0x006793d0 + FableWin.pdb 0x0220F040 (debug\view_manager.obj) ?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ; the four
+-//   protected CViewBase accessors sit in the same order (GetWorld, PeekWorld, PeekDisplayEngine, GetDisplayEngine) in both PDBs and in retail
+-//   0x00640000..0x00640030. Was the stand-in `GetDisplayEngine` (a made-up CViewBase view).
+-// Class: no shared NDisplayView::CViewBase header yet; local view with the PDB access (protected) and signatures. The body is the
+-//   shared CMainGameComponent inline accessor (FableWin ?GetDisplayEngine@CMainGameComponent, inline in retail).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00640030, 9 bytes: `mov eax,[0x13b86a0] ; mov eax,[eax+28h] ; ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_PEEKDISPLAYENGINE
+ #include "engine/CMainGameComponent.h"
+-
+-namespace NDisplayView {
+-class CViewBase {
+-protected:
+-    CWorld& GetWorld();
+-    const CWorld& PeekWorld() const;
+-    const CDisplayEngine& PeekDisplayEngine() const;
+-    CDisplayEngine& GetDisplayEngine();
+-};
+-}
++#include "engine/NDisplayView_CViewBase.h"
+ 
+ CDisplayEngine& NDisplayView::CViewBase::GetDisplayEngine()
+ {
+diff --git a/rebuild/src/compiled/00/69/CView3DBase_UpdateCameraMovementInfo_0069e870.cpp b/rebuild/src/compiled/00/69/CView3DBase_UpdateCameraMovementInfo_0069e870.cpp
+index 3be44a9f3f..dc7be14223 100644
+--- a/rebuild/src/compiled/00/69/CView3DBase_UpdateCameraMovementInfo_0069e870.cpp
++++ b/rebuild/src/compiled/00/69/CView3DBase_UpdateCameraMovementInfo_0069e870.cpp
+@@ -1,53 +1,17 @@
+-// CView3DBase::UpdateCameraMovementInfo(const CCamera& camera) -- shift the current camera into LastCam, store the new one; after the first few updates record the frame's movement vector (last - current) and mark it valid, otherwise count the update
+-// Leaf: ?UpdateCameraMovementInfo@CView3DBase@@
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0069E870, length 123 bytes (padded to 128), `ret 4`.
+-// Callees: none (two `rep movsd` 14-dword CCamera copies).
+-// Layout (PDB, matches retail): CView3DBase vptr +0, PEngine +4, Window C2DBoxF +8, CameraMovementInfo +0x18:
+-// NoUpdates +0x18, MovementVectorValid +0x1c, CurrentCam +0x20, LastCam +0x58 (CCamera, 56 bytes), MovementVector +0x90.
+-// Shape: the difference is a C3DVector temporary built by the 3-float ctor (no user copy ctor) and copied into the member
+-// through integer registers.
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public:
+-    C3DVector Up;                                  // +0x00
+-    C3DVector Forward;                             // +0x0c
+-};
+-class CCamera { public:                                   // 56 bytes
+-    C3DVector       WorldPosition;                 // +0x00
+-    CRightHandedSet RHSet;                         // +0x0c
+-    bool            HeightLocked;                  // +0x24
+-    bool            ViewVecZLocked;                // +0x25
+-    unsigned long   FOVFlags;                      // +0x28
+-    float           HorizontalFOV;                 // +0x2c
+-    float           VerticalFOV;                   // +0x30
+-    float           Zoom;                          // +0x34
+-};
+-struct CCameraMovementInfo {
+-    long      NoUpdates;                           // +0x00
+-    bool      MovementVectorValid;                 // +0x04
+-    CCamera   CurrentCam;                          // +0x08
+-    CCamera   LastCam;                             // +0x40
+-    C3DVector MovementVector;                      // +0x78
+-};
+-class C2DBoxF { public:
+-    float X0, Y0, X1, Y1;
+-};
+-class CIEngine;
+-struct CView3DBase {
+-    virtual void v00();
+-    CIEngine*           PEngine;                   // +0x04
+-    C2DBoxF             Window;                    // +0x08
+-    CCameraMovementInfo CameraMovementInfo;        // +0x18
+-    void UpdateCameraMovementInfo(const CCamera& camera);
+-};
+-void CView3DBase::UpdateCameraMovementInfo(const CCamera& camera)
++// NDisplayView::CView3DBase::UpdateCameraMovementInfo(const CCamera&) -- the current camera becomes the last one; from the third update on the movement is known
++// Leaf: ?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@IAEXABVCCamera@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E870, `ret 4`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#include "engine/NDisplayView_CView3DBase.h"
++
++void NDisplayView::CView3DBase::UpdateCameraMovementInfo(const CCamera& camera)
+ {
+     CameraMovementInfo.LastCam = CameraMovementInfo.CurrentCam;
+     CameraMovementInfo.CurrentCam = camera;
+     if (CameraMovementInfo.NoUpdates > 2) {
+-        CameraMovementInfo.MovementVector = CameraMovementInfo.LastCam.WorldPosition - CameraMovementInfo.CurrentCam.WorldPosition;
++        CameraMovementInfo.MovementVector = CameraMovementInfo.LastCam.PeekWorldPos() - CameraMovementInfo.CurrentCam.PeekWorldPos();
+         CameraMovementInfo.MovementVectorValid = true;
+     }
+     else
+         ++CameraMovementInfo.NoUpdates;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/69/NDisplayViewCView3DBase_SetVWindow_0069edc0.cpp b/rebuild/src/compiled/00/69/NDisplayViewCView3DBase_SetVWindow_0069edc0.cpp
+index abc5b316b1..4caf8519d0 100644
+--- a/rebuild/src/compiled/00/69/NDisplayViewCView3DBase_SetVWindow_0069edc0.cpp
++++ b/rebuild/src/compiled/00/69/NDisplayViewCView3DBase_SetVWindow_0069edc0.cpp
+@@ -1,29 +1,10 @@
+-// NDisplayView::CView3DBase::SetVWindow(const C2DBoxF& window) -- vtable slot 2: stores the view's screen window box
+-// Leaf: ?SetVWindow@CView3DBase@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0069EDC0, 32 bytes.
+-// Name: FableWin.pdb ?SetVWindow@CView3DBase@NDisplayView@@UAEXABVC2DBoxF@@@Z; slot 2 of the vtable 0x0125C7E0
+-// (rtti-vtables.tsv; slot 3 is the landed Render 0x0069E980).
+-// Callees: none.
+-// Layout: Ego_r.pdb CView3DBase (156 bytes) = { vptr, CIEngine* PEngine +4, C2DBoxF Window +8,
+-// CCameraMovementInfo CameraMovementInfo +0x18 }; C2DBoxF is four floats (Left, Top, Right, Bottom), as the
+-// landed Render model.
+-// Shape: the implicit copy of the 16-byte POD box: `add ecx,8` forms &Window once, then four dword moves
+-// through edx (the last through eax). `ret 4`.
+-class C2DBoxF { public: float Left, Top, Right, Bottom; };
+-class CIEngine;
++// NDisplayView::CView3DBase::SetVWindow(const C2DBoxF&) -- keeps the window of the view
++// Leaf: ?SetVWindow@CView3DBase@NDisplayView@@UAEXABVC2DBoxF@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0069EDC0, 32 bytes, `ret 4`, slot 2 of the class table 0x0125C7E0.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#include "engine/NDisplayView_CView3DBase.h"
+ 
+-namespace NDisplayView {
+-
+-struct CView3DBase {
+-    virtual void v00();
+-    CIEngine* PEngine;   // +0x04
+-    C2DBoxF   Window;    // +0x08
+-    virtual void SetVWindow(const C2DBoxF& window);
+-};
+-
+-void CView3DBase::SetVWindow(const C2DBoxF& window)
++void NDisplayView::CView3DBase::SetVWindow(const C2DBoxF& window)
+ {
+     Window = window;
+ }
+-
+-} // namespace NDisplayView
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp b/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp
+index 6ae4c311a9..7613f781bb 100644
+--- a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp
++++ b/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp
+@@ -1,47 +1,12 @@
+-// NDisplayView::CView3DThirdPerson::CView3DThirdPerson() -- inlined CView3DBase constructor (its vtable, cleared target/flags, the display engine's camera manager at +4), then this class's vtable
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0069E940, length 64 bytes.
+-// Callees: CViewBase::GetDisplayEngine @ 0x00640030 (a `__fastcall` member that reads the global engine
+-// record 0x013B86A0 -> +0x28; ecx is still `this` at the call so no reload is emitted).
+-// Vtables: 0x0125C7E0 = NDisplayView::CView3DBase, 0x0125C7F8 = NDisplayView::CView3DThirdPerson
+-// (rtti-vtables.tsv). Shape: the base constructor is inline -- its vtable store, the zero register into
+-// the word at +0x18 and the bytes at +0x1c, +0x44, +0x45, +0x7c, +0x7d (init list, declaration order),
+-// then the body `m_pCameraManager = GetDisplayEngine()->m_2c` -- and the derived class adds only its vtable.
+-// No engine header for the NDisplayView classes; the layout is modelled from the stores.
+-namespace NDisplayView {
+-
+-struct CDisplayEngine {
+-    unsigned char _pad00[0x2c];
+-    void*         m_pCameraManager;           // +0x2c
+-};
+-
+-struct CView3DBase {                          // vtable 0x0125C7E0
+-    virtual void v00();
+-    void*         m_pCameraManager;           // +0x04
+-    unsigned char _pad08[0x10];               // +0x08..+0x17
+-    void*         m_pTarget;                  // +0x18
+-    unsigned char m_targetLocked;             // +0x1c
+-    unsigned char _pad1d[0x27];               // +0x1d..+0x43
+-    unsigned char m_flag44;                   // +0x44
+-    unsigned char m_flag45;                   // +0x45
+-    unsigned char _pad46[0x36];               // +0x46..+0x7b
+-    unsigned char m_flag7c;                   // +0x7c
+-    unsigned char m_flag7d;                   // +0x7d
+-    CDisplayEngine* GetDisplayEngine();       // 0x00640030
+-    CView3DBase()
+-        : m_pTarget(0), m_targetLocked(0), m_flag44(0), m_flag45(0), m_flag7c(0), m_flag7d(0)
+-    {
+-        m_pCameraManager = GetDisplayEngine()->m_pCameraManager;
+-    }
+-};
+-
+-struct CView3DThirdPerson : CView3DBase {     // vtable 0x0125C7F8
+-    virtual void v00();
+-    CView3DThirdPerson();
+-};
+-
+-CView3DThirdPerson::CView3DThirdPerson()
+-    : CView3DBase()
++// NDisplayView::CView3DThirdPerson::CView3DThirdPerson() -- the base constructor stands expanded: no camera movement yet, the 3D engine of the display engine
++// Leaf: ??0CView3DThirdPerson@NDisplayView@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E940, 50 bytes. Class tables: 0x0125C7E0 (CView3DBase), then 0x0125C7F8 (CView3DThirdPerson).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callee: NDisplayView::CViewBase::GetDisplayEngine 0x00640030.
++#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR
++#define FABLE_RETAIL_CDISPLAYENGINE_GET3DENGINE
++#include "engine/NDisplayView_CView3DThirdPerson.h"
++
++NDisplayView::CView3DThirdPerson::CView3DThirdPerson()
+ {
+ }
+-
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0.cpp b/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0.cpp
+index f8a5aca20d..2c1ee8e377 100644
+--- a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0.cpp
++++ b/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0.cpp
+@@ -1,40 +1,14 @@
+-// NDisplayView::CView3DThirdPerson::GetCamera(const CInterpolationInfo& info) -- vtable slot 4: the third-person view's camera is the world's current render camera for that interpolation info
++// NDisplayView::CView3DThirdPerson::GetCamera(const CInterpolationInfo&) -- the camera with which the world is drawn
+ // Leaf: ?GetCamera@CView3DThirdPerson@NDisplayView@@UAE?AVCCamera@@ABVCInterpolationInfo@@@Z
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0069E8F0, 29 bytes.
+-// Name: FableWin.pdb ?GetCamera@CView3DThirdPerson@NDisplayView@@UAE?AVCCamera@@ABVCInterpolationInfo@@@Z; slot 4 of
+-// Callees: NDisplayView::CViewBase::PeekWorld() @ 0x00640010 (Ego_r ?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ, the protected view
+-// accessor returning the main game component's world), then CWorld vtable slot 5 (`call [edx+14h]`) GetCurrentRenderCamera(const CInterpolationInfo&)
+-// const (Ego_r 0x0049DA00), a CCamera by hidden pointer.
+-// Shape: the CCamera result is returned straight through the caller's hidden pointer (esi, reused as the callee's hidden pointer);
+-// `info` is reloaded after the call. `ret 8`.
+-// Class: no shared NDisplayView::CViewBase / CView3DThirdPerson header yet; local views with the PDB access and signatures
+-// (CViewBase's accessors as in rows 0x00640000..0x00640030). CWorld / CCamera / CInterpolationInfo are the shared headers.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E8F0, `ret 8`, slot 4 of the class table 0x0125C7F8.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callees: NDisplayView::CViewBase::PeekWorld 0x00640010, CWorld::GetCurrentRenderCamera.
+ #define FABLE_RETAIL_CWORLD
+-#include "engine/CCamera.h"
+ #include "engine/CInterpolationInfo.h"
+ #include "engine/CWorld.h"
++#include "engine/NDisplayView_CView3DThirdPerson.h"
+ 
+-namespace NDisplayView {
+-
+-class CViewBase {
+-public:
+-    virtual ~CViewBase();
+-protected:
+-    CWorld& GetWorld();
+-    const CWorld& PeekWorld() const;
+-    const CDisplayEngine& PeekDisplayEngine() const;
+-    CDisplayEngine& GetDisplayEngine();
+-};
+-
+-class CView3DThirdPerson : public CViewBase {
+-public:
+-    virtual CCamera GetCamera(const CInterpolationInfo& info);
+-};
+-
+-CCamera CView3DThirdPerson::GetCamera(const CInterpolationInfo& info)
++CCamera NDisplayView::CView3DThirdPerson::GetCamera(const CInterpolationInfo& info)
+ {
+     return PeekWorld().GetCurrentRenderCamera(info);
+ }
+-
+-} // namespace NDisplayView
+diff --git a/rebuild/src/compiled/00/69/NDisplayViewCViewBase_OnInit_0069e840.cpp b/rebuild/src/compiled/00/69/NDisplayViewCViewBase_OnInit_0069e840.cpp
+index 4655e8fb70..4b34b84067 100644
+--- a/rebuild/src/compiled/00/69/NDisplayViewCViewBase_OnInit_0069e840.cpp
++++ b/rebuild/src/compiled/00/69/NDisplayViewCViewBase_OnInit_0069e840.cpp
+@@ -1,13 +1,9 @@
+-// NDisplayView::CViewBase::OnInit() -- does nothing
++// NDisplayView::CViewBase::OnInit() -- the base view does nothing here
+ // Leaf: ?OnInit@CViewBase@NDisplayView@@UAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E840, thiscall, `ret`.
+-// Identity: slot 1 of NDisplayView::CView3DThirdPerson's vtable 0x0125C7F8 (defined here: the slot holds this body in 3 vtable(s), all of NDisplayView::CViewBase or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 2 TLC-named slots of that vtable puts OnInit(void) at this slot; Ego_r/FableWin name set: ?OnInit@CViewBase@NDisplayView@@UAEXXZ; `ret` matches the signature.
+-namespace NDisplayView {
+-class CViewBase {
+-public:
+-    virtual void OnInit();
+-};
+-void CViewBase::OnInit()
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E840, 1 byte, slot 1 of the class table 0x0125C7CC.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#include "engine/NDisplayView_CViewBase.h"
++
++void NDisplayView::CViewBase::OnInit()
+ {
+ }
+-}
+diff --git a/rebuild/src/compiled/00/69/NDisplayViewCViewBase_Render_0069e860.cpp b/rebuild/src/compiled/00/69/NDisplayViewCViewBase_Render_0069e860.cpp
+index 59def3d9a7..e61c026c9e 100644
+--- a/rebuild/src/compiled/00/69/NDisplayViewCViewBase_Render_0069e860.cpp
++++ b/rebuild/src/compiled/00/69/NDisplayViewCViewBase_Render_0069e860.cpp
+@@ -1,14 +1,9 @@
+-// NDisplayView::CViewBase::Render(CInterpolationInfo const &, bool) -- does nothing
++// NDisplayView::CViewBase::Render(const CInterpolationInfo&, bool) -- the base view does nothing here
+ // Leaf: ?Render@CViewBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E860, thiscall, `ret 8`.
+-// Identity: slot 3 of NDisplayView::CViewBase's vtable 0x0125C7CC (defined here: the slot holds this body in 1 vtable(s), all of NDisplayView::CViewBase or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 0 TLC-named slots of that vtable puts Render(CInterpolationInfo const &, bool) at this slot; Ego_r/FableWin name set: ?Render@CViewBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z; `ret` matches the signature.
+-class CInterpolationInfo;
+-namespace NDisplayView {
+-class CViewBase {
+-public:
+-    virtual void Render(CInterpolationInfo const &, bool);
+-};
+-void CViewBase::Render(CInterpolationInfo const &, bool)
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E860, 3 bytes, `ret 8`, slot 3 of the class table 0x0125C7CC.
++// Name: FableWin.pdb and Ego_d.pdb.
++#include "engine/NDisplayView_CViewBase.h"
++
++void NDisplayView::CViewBase::Render(const CInterpolationInfo&, bool)
+ {
+ }
+-}
+diff --git a/rebuild/src/compiled/00/69/NDisplayViewCViewBase_SetVWindow_0069e850.cpp b/rebuild/src/compiled/00/69/NDisplayViewCViewBase_SetVWindow_0069e850.cpp
+index 1388ef324c..181d64e05e 100644
+--- a/rebuild/src/compiled/00/69/NDisplayViewCViewBase_SetVWindow_0069e850.cpp
++++ b/rebuild/src/compiled/00/69/NDisplayViewCViewBase_SetVWindow_0069e850.cpp
+@@ -1,14 +1,9 @@
+-// NDisplayView::CViewBase::SetVWindow(C2DBoxF const &) -- does nothing
++// NDisplayView::CViewBase::SetVWindow(const C2DBoxF&) -- the base view does nothing here
+ // Leaf: ?SetVWindow@CViewBase@NDisplayView@@UAEXABVC2DBoxF@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E850, thiscall, `ret 4`.
+-// Identity: slot 2 of NDisplayView::CViewBase's vtable 0x0125C7CC (defined here: the slot holds this body in 1 vtable(s), all of NDisplayView::CViewBase or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 0 TLC-named slots of that vtable puts SetVWindow(C2DBoxF const &) at this slot; Ego_r/FableWin name set: ?SetVWindow@CViewBase@NDisplayView@@UAEXABVC2DBoxF@@@Z; `ret` matches the signature.
+-class C2DBoxF;
+-namespace NDisplayView {
+-class CViewBase {
+-public:
+-    virtual void SetVWindow(C2DBoxF const &);
+-};
+-void CViewBase::SetVWindow(C2DBoxF const &)
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E850, 3 bytes, `ret 4`, slot 2 of the class table 0x0125C7CC.
++// Name: FableWin.pdb and Ego_d.pdb.
++#include "engine/NDisplayView_CViewBase.h"
++
++void NDisplayView::CViewBase::SetVWindow(const C2DBoxF&)
+ {
+ }
+-}
+diff --git a/rebuild/src/compiled/00/69/gapscan_sub0069e830_0069e830.cpp b/rebuild/src/compiled/00/69/gapscan_sub0069e830_0069e830.cpp
+index b50d0c4d6c..bc3bc55048 100644
+--- a/rebuild/src/compiled/00/69/gapscan_sub0069e830_0069e830.cpp
++++ b/rebuild/src/compiled/00/69/gapscan_sub0069e830_0069e830.cpp
+@@ -1,16 +1,8 @@
+-// NDisplayView::CViewBase::OnUninit() -- the base view has nothing to tear down: empty
++// NDisplayView::CViewBase::OnUninit() -- the base view does nothing here
+ // Leaf: ?OnUninit@CViewBase@NDisplayView@@UAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E830: `ret` (slot 0 of the RTTI vftables of NDisplayView::CViewBase 0x0125C7CC and of the
+-//   derived CView3DBase 0x0125C7E0 / CView3DThirdPerson 0x0125C7F8, which do not override it).
+-// Name evidence: FableWin.pdb 0x0220F2E0 (one PDB) ?OnUninit@CViewBase@NDisplayView@@UAEXXZ; retail symbol map tier P1 (vt, cdx).
+-//   Was the shared made-up stand-in `?Hook@T@@QAEXXZ` (31 definers: group-1 collision).
+-// Class: no shared header models NDisplayView::CViewBase (RTTI: no base class); a local declaration of the one virtual this row defines.
+-namespace NDisplayView {
+-class CViewBase {
+-public:
+-    virtual void OnUninit();
+-};
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E830, 1 byte, slot 0 of the class table 0x0125C7CC.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#include "engine/NDisplayView_CViewBase.h"
+ 
+ void NDisplayView::CViewBase::OnUninit()
+ {
+diff --git a/rebuild/src/compiled/00/6a/CInputProcessControlSpirit_CInputProcessControlSpirit_006a9140.cpp b/rebuild/src/compiled/00/6a/CInputProcessControlSpirit_CInputProcessControlSpirit_006a9140.cpp
+index b460c24c3d..3085e38e4c 100644
+--- a/rebuild/src/compiled/00/6a/CInputProcessControlSpirit_CInputProcessControlSpirit_006a9140.cpp
++++ b/rebuild/src/compiled/00/6a/CInputProcessControlSpirit_CInputProcessControlSpirit_006a9140.cpp
+@@ -1,35 +1,16 @@
+-// CInputProcessControlSpirit::CInputProcessControlSpirit(const CInputProcessGameBaseInit& init) -- the game-base constructor, this vtable, then the PCreature intelligent pointer (+0x28) default-constructed
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A9140, length 43 bytes (+ int3 padding). Vtable 0x0125D110 (CInputProcessControlSpirit).
+-// Callees: CInputProcessGameBase::CInputProcessGameBase(const CInputProcessGameBaseInit&) @ 0x00687A30, CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10
+-// (then the CIntelligentPointer vtable 0x01237F14 stored by the inlined derived constructor).
+-// Layout: engine/CInputProcessControlSpirit.h (PCreature +0x28, 0x30 bytes); the base is modelled locally for its constructor.
+-// Shape: the member's address is taken into edi before the vtable store, the base pointer constructor is called out of line and
+-// the derived vtable stored through edi; `this` returns in eax, `ret 4`.
+-// Leaf: ??0CInputProcessControlSpirit
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-class CInputProcessGameBaseInit;
+-class CBaseObject;
+-class CBaseObjectPointer;
++// CInputProcessControlSpirit::CInputProcessControlSpirit(const CInputProcessGameBaseInit&) -- the input process that steers a spirit: no creature yet
++// Leaf: ??0CInputProcessControlSpirit@@QAE@ABVCInputProcessGameBaseInit@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006A9140, 43 bytes, `ret 4`. Class table: 0x0125D110 (RTTI .?AVCInputProcessControlSpirit@@). One call, at 0x004896B4 in 0x00488D10.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callees: CInputProcessGameBase::CInputProcessGameBase 0x00687A30, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10.
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CThingPlayerCreature;
+-struct CInputProcessGameBase {                      // vtable 0x0125BE98, 0x28 bytes
+-    virtual void v00();
+-    unsigned char _pad04[0x10];                     // +0x04 CAInputProcess
+-    void*         World;                            // +0x14
+-    void*         MyPlayer;                         // +0x18
+-    void*         DefinitionManager;                // +0x1c
+-    void*         Component;                        // +0x20
+-    void*         PGamePlayerInterface;             // +0x24
+-    CInputProcessGameBase(const CInputProcessGameBaseInit& init);   // 0x00687A30
+-};
+-class CInputProcessControlSpirit : public CInputProcessGameBase { public:   // vtable 0x0125D110
+-    virtual void v00();
+-    CIntelligentPointer<const CThingPlayerCreature> PCreature;                  // +0x28
+-    CInputProcessControlSpirit(const CInputProcessGameBaseInit& init);
+-};
++#define FABLE_RETAIL_INPUTPROCESS
++#define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
++#define FABLE_RETAIL_CAINPUTPROCESS_INIT
++#define FABLE_RETAIL_INPUTPROCESS_VTABLE
++#include "engine/CInputProcessControlSpirit.h"
+ 
+ CInputProcessControlSpirit::CInputProcessControlSpirit(const CInputProcessGameBaseInit& init)
+-    : CInputProcessGameBase(init), PCreature()
++    : CInputProcessGameBase(init)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6a/CInputProcessControlSpirit_scalardeletingdestructor_006a91d0.cpp b/rebuild/src/compiled/00/6a/CInputProcessControlSpirit_scalardeletingdestructor_006a91d0.cpp
+index 773567088f..0cb98a6c62 100644
+--- a/rebuild/src/compiled/00/6a/CInputProcessControlSpirit_scalardeletingdestructor_006a91d0.cpp
++++ b/rebuild/src/compiled/00/6a/CInputProcessControlSpirit_scalardeletingdestructor_006a91d0.cpp
+@@ -1,18 +1,6 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAInputProcess {
+-public:
+-    virtual ~CAInputProcess();   // 0x00A0D3D0
+-};
+-void* __fastcall CInputProcessControlSpirit_CompositeScalarDeletingDestructor(void* process, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(process) + 40))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAInputProcess*)(process))->CAInputProcess::~CAInputProcess();
+-    if (flags & 1)
+-        operator delete(process);
+-    return process;
+-}
+\ No newline at end of file
++// CInputProcessControlSpirit::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0125D110
++// Leaf: ??_GCInputProcessControlSpirit@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006A91D0, 40 bytes, `ret 4`. The implicit destructor stands expanded in it.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Thin row of 0x006A9140: the class declares no destructor (both PDBs mark it as the compiler's), and the constructor's file holds the table.
++#include "../src/compiled/00/6a/CInputProcessControlSpirit_CInputProcessControlSpirit_006a9140.cpp"
+diff --git a/rebuild/src/compiled/00/6b/CEnvironment_BuildThemes_006b3350.cpp b/rebuild/src/compiled/00/6b/CEnvironment_BuildThemes_006b3350.cpp
+index 234e791929..cc1730ad33 100644
+--- a/rebuild/src/compiled/00/6b/CEnvironment_BuildThemes_006b3350.cpp
++++ b/rebuild/src/compiled/00/6b/CEnvironment_BuildThemes_006b3350.cpp
+@@ -1,54 +1,54 @@
+-// CEnvironment::BuildThemes() -- build theme resources from the full lighting-table path.
+-// Retail006b3350 165bytes. String calls0099b6b0/e480/b8d0/b510/9110/b7d0/b720; lookup00885f50, palette00888a60, delete[]00bfeb1c.
+-#include <stddef.h>
+-#include <new>
+-#ifdef _MSC_VER
+-#include "engine/CEnvironment.h"
++// CEnvironment::BuildThemes() -- the themes from the lighting table of the environment definition
++// Leaf: ?BuildThemes@CEnvironment@@AAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006B3350, 165 bytes.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb, private in the class records.
++// Callees: CCharString::ToWideString 0x0099E480, CAFile::ConvertPathToFullPath 0x00999110, CEnvironmentLookupTexture::CEnvironmentLookupTexture 0x00885F50, CEnvironmentThemeResourcePallette::Build 0x00888A60.
++#define FABLE_RETAIL_PALETTE_BUILD_PASS30
++#define FABLE_RETAIL_CENVIRONMENTLOOKUPTEXTURE_LIFETIME
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_ENVIRONMENTDEF
++#define FABLE_RETAIL_CENVIRONMENTDEF_PARENT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL
++#define FABLE_RETAIL_PALETTE_THEME_DTOR_IMPLICIT_PASS30
++#define FABLE_RETAIL_CIDRAWENVIRONMENT_BASE
++#define FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_SCREENEFFECTS
++#define FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_THEMECHANNEL_IMPLICIT
++#define FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACK_CTOR
++#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_CTOR
++#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_CTOR
++#define FABLE_RETAIL_CENVIRONMENT_THEMESTACKS
++#define FABLE_RETAIL_CENVIRONMENT_TICKSTATES
++#define FABLE_RETAIL_CENVIRONMENT_UPDATE
++#define FABLE_RETAIL_CENVIRONMENT_VIRTUALS
++#define FABLE_RETAIL_CENVIRONMENT_CTOR
++#define FABLE_RETAIL_CENVIRONMENT_LIFETIME
+ #include "fable_string.h"
+-#define CEnvironmentDef CEnvironmentDefDonor
+-#include "engine/_quarantine/CEnvironmentDef.h"
+-#undef CEnvironmentDef
+-#else
+-#define __fastcall
+-// Host declarations mirror fable_string.h while avoiding its mandatory 32-bit ABI assertions.
+-class CWideString { public:
+- void* Data;
+- CWideString(const wchar_t*); //0099b6b0
+- CWideString(const CWideString&); //0099b720
+- ~CWideString(); //0099b510
+- const CWideString& operator+=(const CWideString&); //0099b8d0
+- const CWideString& operator=(const CWideString&); //0099b7d0
+-};
+-class CCharString { public: void* Data; CWideString ToWideString() const; }; //0099e480
+-#endif
+-class CAFile { public: static CWideString __fastcall ConvertPathToFullPath(const CWideString&); }; //00999110 (LTCG result ecx,source edx)
+-// Donor CEnvironmentDef ColourLookupTexture is+40; native+3c reflects a four-byte base-layout difference.
+-class CEnvironmentDef { public: unsigned char beforeLookup[0x3c]; CCharString ColourLookupTexture; };
+-// Generated _quarantine/CGameDefinitionManager.h is unusable: sizeof1 contradicts its void* vptr. Native EnvironmentDef is audited+d8.
+-class CGameDefinitionManager { public: unsigned char beforeEnvironment[0xd8]; CEnvironmentDef* EnvironmentDef; };
+-// DDK <new> omits the ordinary array-delete declaration; declare it before the inline destructor.
+-void operator delete[](void*) throw();
+-namespace NEnvironmentInternal {
+-struct CEnvironmentLookupTexture {
+- long Width,Height,Pitch; unsigned char* Data;
+- CEnvironmentLookupTexture(CWideString); //00885f50
+- ~CEnvironmentLookupTexture() { delete[] Data; }
+-};
+-class CEnvironmentThemeResourcePallette { public:
+- void Build(const CGameDefinitionManager&,const CEnvironmentDef&,const CEnvironmentLookupTexture&); //00888a60
+-};
++void operator delete[](void*) throw();   // 0x00BFEB1C, declared before the inline destructor that calls it
++#include "stlport/fable_containers.h"
++#include "engine/CEnvironmentLookupTexture.h"
++#include "engine/CEnvironment.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CEnvironmentDef.h"
++class CAFile { public: static CWideString __fastcall ConvertPathToFullPath(const CWideString& path); };   // 0x00999110
++
++void CEnvironment::BuildThemes()
++{
++    const CEnvironmentDef& def = DefinitionManager.PeekEnvironmentDef();
++    CWideString path(L"data\\LightingTable\\");
++    path += def.ColourLookupTexture.ToWideString();
++    path = CAFile::ConvertPathToFullPath(path);
++    NEnvironmentInternal::CEnvironmentLookupTexture texture(path);
++    ThemeSet.Build(DefinitionManager, def, texture);
+ }
+-// Donor CEnvironment::ThemeSet is +1a7c, native +1954 due to smaller native theme game-state/STL layouts.
+-struct CEnvironmentNativeView {
+- void* vtable; CGameDefinitionManager* DefinitionManager;
+- unsigned char priorState[0x1954-8]; NEnvironmentInternal::CEnvironmentThemeResourcePallette ThemeSet;
+- void BuildThemes();
+-};
+-void CEnvironmentNativeView::BuildThemes() {
+- CEnvironmentDef* def=DefinitionManager->EnvironmentDef;
+- CWideString path(L"data\\LightingTable\\");
+- path+=def->ColourLookupTexture.ToWideString();
+- path=CAFile::ConvertPathToFullPath(path);
+- NEnvironmentInternal::CEnvironmentLookupTexture texture(path);
+- ThemeSet.Build(*DefinitionManager,*def,texture);
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6b/CEnvironment_CEnvironment_006b4900.cpp b/rebuild/src/compiled/00/6b/CEnvironment_CEnvironment_006b4900.cpp
+index 8f16d73b19..e029d24def 100644
+--- a/rebuild/src/compiled/00/6b/CEnvironment_CEnvironment_006b4900.cpp
++++ b/rebuild/src/compiled/00/6b/CEnvironment_CEnvironment_006b4900.cpp
+@@ -1,152 +1,44 @@
+-#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+-#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+-#include "rebuild_abi.h"
+-#define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+-// CEnvironment::CEnvironment(const CGameDefinitionManager& defs) -- build the environment: priority channels, tick states, theme pallette, spell-effect interface / interpolator and rain-splash pointer; seed the lightning and sunlight values from the environment defs, build the themes, then give each of the six channels a five-entry stack and blend the day theme into both tick states
++// CEnvironment::CEnvironment(const CGameDefinitionManager&) -- the weather and lighting of the world: values from the environment definition, the two spell-effect objects, the themes and six priority stacks
+ // Leaf: ??0CEnvironment@@QAE@ABVCGameDefinitionManager@@@Z
+-// Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb, the spelling engine/CEnvironment.h declares (NF533-1); the definitions are a const
+-//   reference and the row-local DefinitionManager member a const pointer (read only; R489-3). Was
+-//   ??0CEnvironment@@QAE@PAVCGameDefinitionManager@@@Z.
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Layout: retail CEnvironment (not Ego_r.pdb): CBaseObject polymorphic root, PriorityStackChannels a 12-byte vector at +0x48, tick states
+-//          (pack(1), 0xc20 bytes: 6 x 0x1f4 themes + wind state, override direction at +0xc0d) at +0x54 / +0xc74, theme pallette +0x1954,
+-//          spell-effect scoped_ptrs +0x1960/+0x1964, rain-splash CIntelligentPointer +0x1968 (matches differ 006b3ff0 / 006b3030 views).
+-// Shape: the push_back overflow 0x006B7130 needs a same-TU noinline body that never touches the tag (else the tag keeps the dead defs
+-//          arg word live and the induction spill takes a new frame word); scoped_ptr members with inline px(0) ctors give the store order.
+-#include <stdlib.h>
+-void __cdecl operator delete(void* block);                     // 0x00BFE9BC
+-#include "engine/C3DVector.h"
+-namespace N_0099a2f0 { struct CBaseObject { virtual void v000(); CBaseObject(); }; } using N_0099a2f0::CBaseObject;   // 0x0099A2F0
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006B4900, 824 bytes, `ret 4`. Class table: 0x0125D53C (RTTI .?AVCEnvironment@@).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_ENVIRONMENTDEF
++#define FABLE_RETAIL_CENVIRONMENTDEF_PARENT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CThing;
+-class CRGBFloatColour { public: float R, G, B, A; };
+-struct CBlendedEnvironmentTheme {
+-    unsigned char _b[0x1f4];
+-    CBlendedEnvironmentTheme();                                // 0x008864A0
+-};
+-#pragma pack(push, 1)
+-struct CEnvironmentGameTickState {
+-    CBlendedEnvironmentTheme BlendedTheme[6];                  // +0x000
+-    float         Time;                                        // +0xbb8
+-    float         WindSpeed;                                   // +0xbbc
+-    C3DVector     WindDirection;                               // +0xbc0
+-    float         ThemeWindSpeed;                              // +0xbcc
+-    C3DVector     ThemeWindDirection;                          // +0xbd0
+-    unsigned char _padbdc[0x30];
+-    bool          WindOverridden;                              // +0xc0c
+-    C3DVector     OverrideWindDirection;                       // +0xc0d
+-    unsigned char _padc19[3];
+-    long          ThunderState;                                // +0xc1c
+-};
+-#pragma pack(pop)
+-struct CEnvironmentThemePriorityStackEntry {
+-    unsigned char _b0[8];
+-    void* Start; void* Finish; void* End;
+-    unsigned char _b14[0x1c];
+-    ~CEnvironmentThemePriorityStackEntry() { if (Start) free(Start); }
+-    void SetOnlyTheme(long themeID);                           // 0x00887330 (descriptive name shared with the landed 0x00887A30 caller; no PDB name)
+-};
+-namespace NEnvironmentInternal {
+-inline void _Destroy(CEnvironmentThemePriorityStackEntry* first, CEnvironmentThemePriorityStackEntry* last)
+-{
+-    for (; first != last; ++first)
+-        first->~CEnvironmentThemePriorityStackEntry();
+-}
+-class CEnvironmentThemePriorityStack { public:
+-    CEnvironmentThemePriorityStackEntry* Start;
+-    CEnvironmentThemePriorityStackEntry* Finish;
+-    CEnvironmentThemePriorityStackEntry* End;
+-    explicit CEnvironmentThemePriorityStack(long count);       // 0x008883C0
+-    CEnvironmentThemePriorityStack(const CEnvironmentThemePriorityStack& other);   // 0x006B6840
+-    ~CEnvironmentThemePriorityStack()
+-    {
+-        _Destroy(Start, Finish);
+-        if (Start)
+-            free(Start);
+-    }
+-};
+-}
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL
++#define FABLE_RETAIL_PALETTE_THEME_DTOR_IMPLICIT_PASS30
++#define FABLE_RETAIL_CIDRAWENVIRONMENT_BASE
++#define FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_SCREENEFFECTS
++#define FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_THEMECHANNEL_IMPLICIT
++#define FABLE_RETAIL_CENVIRONMENTTHEMEPRIORITYSTACK_CTOR
++#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_CTOR
++#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_CTOR
++#define FABLE_RETAIL_CENVIRONMENT_THEMESTACKS
++#define FABLE_RETAIL_CENVIRONMENT_TICKSTATES
++#define FABLE_RETAIL_CENVIRONMENT_UPDATE
++#define FABLE_RETAIL_CENVIRONMENT_VIRTUALS
++#define FABLE_RETAIL_CENVIRONMENT_CTOR
++#define FABLE_RETAIL_CENVIRONMENT_LIFETIME
++#include "fable_string.h"
+ #include "stlport/fable_containers.h"
+-struct CVectorRaw {
+-    void* Start; void* Finish; void* End;
+-    CVectorRaw() : Start(0), Finish(0), End(0) { }
+-};
+-struct CEnvironmentThemeSetDay {
+-    void GetBlendedTheme(CBlendedEnvironmentTheme* theme, float hour);   // 0x00888260
+-};
+-struct CEnvironmentThemeResourcePallette {
+-    CEnvironmentThemeSetDay* Day; void* Finish; void* End;
+-    CEnvironmentThemeResourcePallette() : Day(0), Finish(0), End(0) { }
+-};
+-class CEnvironment;
+-template <class T> struct scoped_ptr {
+-    T* px;
+-    scoped_ptr() : px(0) { }
+-};
+-class CEnvironmentSpellEffectInterface { public:
+-    unsigned char _b[0x104];
+-    CEnvironmentSpellEffectInterface(CEnvironment* environment);   // 0x008852E0
+-};
+-struct CEnvironmentSpellEffectSubState { ~CEnvironmentSpellEffectSubState(); };   // 0x008814C0
+-class CEnvironmentSpellEffectInterpolator { public:
+-    unsigned char _b[0x90];
+-    CEnvironmentSpellEffectSubState State;                     // +0x90
+-    unsigned char _b91[0xcf];
+-    CEnvironmentSpellEffectInterpolator(CEnvironmentSpellEffectInterface* iface, CEnvironment* environment);   // 0x006B84B0
+-};
+-struct CEnvironmentDefs {
+-    unsigned char _pad[0x98];
+-    float DiffuseClampAngle;                                   // +0x98
+-    float SunlightAttenuatorAngleFadeStart;                    // +0x9c
+-    float SunlightAttenuatorAngleFadeEnd;                      // +0xa0
+-    unsigned char _pada4[0x60];
+-    float LightningFadeInDuration;                             // +0x104
+-    float LightningFadeOutDuration;                            // +0x108
+-    float LightningFlashDuration;                              // +0x10c
+-    float LightningRainThreshold;                              // +0x110
+-    long  LightningTheme;                                      // +0x114
+-};
+-class CGameDefinitionManager { public: unsigned char _pad[0xd8]; CEnvironmentDefs* Environment; };
+-class CEnvironment : public CBaseObject { public:
+-    virtual void v001();
+-    const CGameDefinitionManager* DefinitionManager;           // +0x04
+-    float SunlightAttenuatorAngleFadeStart;                    // +0x08
+-    float SunlightAttenuatorAngleFadeEnd;                      // +0x0c
+-    long  RegionTheme;                                         // +0x10
+-    long  _pad14;
+-    double LightningStartTime;                                 // +0x18
+-    float LightningFadeInDuration;                             // +0x20
+-    float LightningFadeOutDuration;                            // +0x24
+-    float LightningFlashDuration;                              // +0x28
+-    float LightningRainThreshold;                              // +0x2c
+-    long  LightningTheme;                                      // +0x30
+-    float LightningCurrentFlashChance;                         // +0x34
+-    unsigned long LightningRandomSeed;                         // +0x38
+-    bool ForcedColours;                                        // +0x3c
+-    bool ForcedNonColourValues;                                // +0x3d
+-    bool ForcedEnvironmentTheme;                               // +0x3e
+-    float DiffuseClampAngle;                                   // +0x40
+-    bool PassedFirstUpdate;                                    // +0x44
+-    bool RainEnabled;                                          // +0x45
+-    std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStack> PriorityStackChannels;                 // +0x48
+-    CEnvironmentGameTickState GameTickState;                   // +0x54
+-    CEnvironmentGameTickState PrevGameTickState;               // +0xc74
+-    unsigned char _pad1894[0x54];
+-    CVectorRaw InterpolatedTextureSets;                        // +0x18e8
+-    unsigned char _pad18f4[0x60];
+-    CEnvironmentThemeResourcePallette ThemeSet;                // +0x1954
+-    scoped_ptr<CEnvironmentSpellEffectInterface> SpellEffectInterface;    // +0x1960
+-    scoped_ptr<CEnvironmentSpellEffectInterpolator> SpellEffectInterpolator;   // +0x1964
+-    CIntelligentPointer<CThing> PRainSplashParticle;           // +0x1968
+-    CEnvironment(const CGameDefinitionManager& defs);
+-    void BuildThemes();                                        // 0x006B3350
+-};
++#include "engine/CEnvironment.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CEnvironmentDef.h"
+ 
+-CEnvironment::CEnvironment(const CGameDefinitionManager& defs)
+-    : DefinitionManager(&defs)
++CEnvironment::CEnvironment(const CGameDefinitionManager& definitions)
++    : DefinitionManager(definitions)
+ {
+     LightningStartTime = -1.0;
+     GameTickState.WindDirection = C3DVector(1.0f, 0.0f, 0.0f);
+@@ -154,43 +46,33 @@ CEnvironment::CEnvironment(const CGameDefinitionManager& defs)
+     GameTickState.WindSpeed = 0.2f;
+     GameTickState.ThemeWindSpeed = 0.2f;
+     GameTickState.Time = 0.0f;
+-    GameTickState.WindOverridden = false;
+-    GameTickState.ThunderState = 0;
++    GameTickState.OverrideWindDirection = false;
++    GameTickState.OldWindSpeed = 0.0f;
+     RegionTheme = 0;
+     LightningRandomSeed = 123;
+     LightningCurrentFlashChance = 0.0f;
+-    GameTickState.OverrideWindDirection = C3DVector(1.0f, 0.0f, 0.0f);
+-    CEnvironmentDefs* environment = DefinitionManager->Environment;
+-    DiffuseClampAngle = environment->DiffuseClampAngle;
+-    SunlightAttenuatorAngleFadeStart = environment->SunlightAttenuatorAngleFadeStart;
+-    SunlightAttenuatorAngleFadeEnd = environment->SunlightAttenuatorAngleFadeEnd;
+-    LightningFadeInDuration = environment->LightningFadeInDuration;
+-    LightningFadeOutDuration = environment->LightningFadeOutDuration;
+-    LightningFlashDuration = environment->LightningFlashDuration;
+-    LightningRainThreshold = environment->LightningRainThreshold;
+-    LightningTheme = environment->LightningTheme;
++    GameTickState.OldWindDirection = C3DVector(1.0f, 0.0f, 0.0f);
++    const CEnvironmentDef& def = DefinitionManager.PeekEnvironmentDef();
++    DiffuseClampAngle = def.DiffuseClampAngle;
++    SunlightAttenuatorAngleFadeStart = def.SunlightAttenuatorAngleFadeStart;
++    SunlightAttenuatorAngleFadeEnd = def.SunlightAttenuatorAngleFadeEnd;
++    LightningFadeInDuration = def.LightningFadeInDuration;
++    LightningFadeOutDuration = def.LightningFadeOutDuration;
++    LightningFlashDuration = def.LightningFlashDuration;
++    LightningRainThreshold = def.LightningRainThreshold;
++    LightningTheme = def.LightningTheme;
+     ForcedColours = false;
+     ForcedNonColourValues = false;
+     ForcedEnvironmentTheme = false;
+     PassedFirstUpdate = false;
+     RainEnabled = true;
+-    {
+-        CEnvironmentSpellEffectInterface* created = new CEnvironmentSpellEffectInterface(this);
+-        CEnvironmentSpellEffectInterface* old = SpellEffectInterface.px;
+-        SpellEffectInterface.px = created;
+-        operator delete(old);
+-    }
+-    {
+-        CEnvironmentSpellEffectInterpolator* created = new CEnvironmentSpellEffectInterpolator(SpellEffectInterface.px, this);
+-        CEnvironmentSpellEffectInterpolator* old = SpellEffectInterpolator.px;
+-        SpellEffectInterpolator.px = created;
+-        delete old;
+-    }
++    SpellEffectInterface.reset(new CEnvironmentSpellEffectInterface(this));
++    SpellEffectInterpolator.reset(new CEnvironmentSpellEffectInterpolator(SpellEffectInterface.get(), this));
+     BuildThemes();
+     for (long i = 0; i < 6; ++i) {
+         PriorityStackChannels.push_back(NEnvironmentInternal::CEnvironmentThemePriorityStack(5));
+-        PriorityStackChannels[i].Start->SetOnlyTheme(0);
+-        ThemeSet.Day->GetBlendedTheme(&GameTickState.BlendedTheme[i], 12.0f);
+-        ThemeSet.Day->GetBlendedTheme(&PrevGameTickState.BlendedTheme[i], 12.0f);
++        PriorityStackChannels[i].GetEntry(0).SetTheme(0);
++        ThemeSet.GetBlendedTheme(GameTickState.BlendedTheme[i], 0, 12.0f);
++        ThemeSet.GetBlendedTheme(PrevGameTickState.BlendedTheme[i], 0, 12.0f);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6b/CEnvironment_CEnvironment_006b7380.cpp b/rebuild/src/compiled/00/6b/CEnvironment_CEnvironment_006b7380.cpp
+index 859ee1f5cc..6f7c1e88af 100644
+--- a/rebuild/src/compiled/00/6b/CEnvironment_CEnvironment_006b7380.cpp
++++ b/rebuild/src/compiled/00/6b/CEnvironment_CEnvironment_006b7380.cpp
+@@ -1,200 +1,6 @@
+-// CEnvironment::~CEnvironment() -- destroy the environment's members in reverse order (rain-splash particle pointer, spell-effect interpolator and interface, theme resource pallette, interpolated draw params, both game-tick states, priority-stack channels), then the CBase part
++// CEnvironment::~CEnvironment() -- the compiler's own destructor: the members in reverse order, then the base
+ // Leaf: ??1CEnvironment@@UAE@XZ
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B7380, 263 bytes, thiscall, plain `ret`, no EH frame.
+-// Identity: the catalog's "CGameWorld_Destructor" is a descriptive auto label. The only caller is CEnvironment's scalar
+-//   deleting destructor 0x006B7360 (landed, referenced from the vtable at 0x0125D53C). Members are Ego_r.pdb CEnvironment
+-//   in declaration order; the engine header CEnvironment.h carries the PDB's 16-byte debug vectors, so its offsets disagree
+-//   with retail's 12-byte STLport vectors from +0x58 on and this is a local model: PriorityStackChannels +0x48,
+-//   GameTickState +0x54, PrevGameTickState +0xC74 (0xC20 bytes each: CBlendedEnvironmentTheme[6] of 0x1F4 + 0x68),
+-//   InterpolatedEnvironmentParams +0x1894 (ThemeChannels vector at +0x54), ThemeSet +0x1954, SpellEffectInterface +0x1960,
+-//   SpellEffectInterpolator +0x1964, PRainSplashParticle +0x1968.
+-// Callees: ~CBaseIntelligentPointer 0x00A01C10, ~CScreenEffectPriorityStack 0x008814C0 (the interpolator's member at +0x90),
+-//   operator delete 0x00BFE9BC (both scoped pointers), std::__destroy_aux 0x006B6FF0 (the pallette's day sets), 0x006B6610
+-//   (the theme channels) and 0x006B6F50 (the priority stacks), free 0x00BFEA14 (the three vector blocks), the vector
+-//   destructor iterator 0x00401400 with ~CIDrawEnvironmentTextureSet 0x006B5B00 (each blended theme's TextureSets[3]),
+-//   CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300.
+-// Shape: the compiler-generated member destruction of an empty user destructor. CEnvironment is `__declspec(novtable)` --
+-//   retail stores no vtable of its own before the member destructors (GOTCHAS 24f). The interface's destructor is
+-//   trivial, so its `delete` is a bare operator delete; the interpolator's is not, so it is null-tested. Each STLport
+-//   `_Destroy(first, last)` passes an empty `__false_type` homed in the `push ecx` slot.
+-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+-void operator delete(void* block);                          // 0x00BFE9BC
+-
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();                                       // 0x0099A300
+-};
+-
+-class CThing;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-namespace std {
+-struct __false_type { __false_type() { } };
+-template <class _Tp> class allocator {
+-public:
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};

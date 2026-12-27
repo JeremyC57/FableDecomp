@@ -1,19 +1,29 @@
-// NCreatureMode::CModeGuildmasterPowerUpShield::FrameUpdate() -- base frame update and timer tick; aim each guard's lightning beam from the midpoint of the guildmaster's hands to 1.75 above the guard (killing the beam once its guard is gone); when the timer has run out or the boss has no living helpers left, start the "shield followers release" action
+// NCreatureMode::CModeGuildmasterPowerUpShield::FrameUpdate() -- the lightning beams run from between the guildmaster's hands to the guards; when the time is over or no helper lives, the release action starts
 // Leaf: ?FrameUpdate@CModeGuildmasterPowerUpShield@NCreatureMode@@UAEXXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x008E20F0, 1019 bytes, thiscall, plain `ret`; vtable cell 0x012685FC (slot 3).
-// Identity: Ego_r.pdb ?FrameUpdate@CModeGuildmasterPowerUpShield@NCreatureMode@@UAEXXZ; the vtable's other slots are the landed
-//   OnActivate 0x008E0060 / OnDeactivate 0x008D7A90; the action's vtable 0x01286B04 is CCombatAction_Guildmaster_ShieldFollowersRelease.
-// Callees: CModeBase::FrameUpdate 0x0073AC50, CTCGraphicAppearance::GetHelperPoint 0x004C0560, CBaseIntelligentPointer::GetPItem
-//   0x00A01B50, CThing::GetPos 0x004C73D0 / Kill 0x004C9B80, CVectorMap::LowerBound 0x0040F020 (inline GetTC), CCRC::Calc 0x004014A0,
-//   CBaseClass() 0x0099A2D0, vector<pair<unsigned long, C3DVector> >::_M_insert_overflow 0x0076ADA0, std::sort 0x0076C000 / 0x0076C1A0,
-//   CTCDParticleEmitter::SetEmitterUpdateParameters 0x006E11A0, ~CParticleUpdateParameters 0x006E2500, CTCBoss::CountLivingHelpers
-//   0x007AEEC0, CCombatActionBase::GetSoundPair 0x008561A0 / CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) 0x00858030 /
-//   ~CCombatActionBase 0x0062E900, CThingCreatureBase::SetCurrentAction 0x006644F0, CCharString 0x0099EBF0 / 0x0099EAE0.
-// Data: "weapon_pos_left_hand" 0x01276500, "weapon_pos_right_hand" 0x01276518, "LIGHTNING_START" 0x0126C810, "LIGHTNING_END"
-//   0x0126C800, "SWORD_SWING" 0x0127AC80, 0.5f 0x0122F59C, 1.75f 0x012657FC.
-// Headers (overlay, FABLE_HDR_OVERLAY=$A/hdr): new engine/NCreatureMode_CModeGuildmasterPowerUpShield.h,
-//   engine/NParticleEngine_CParticleUpdateParameters.h, engine/CCombatAction_Guildmaster_FollowersRelease.h; opt-in FABLE_RETAIL_CTCBOSS_LIVINGHELPERS.
-#define FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS  // NF264 (q12750): CCombatActionBase::AllowsCombinationAnims override, so emitted tables bind slot 66 = 0x0062EA10 as retail
+// Flags: /O2 /Oy /W3 /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008E20F0, 1019 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: CTCCreatureModeManager::CModeBase::FrameUpdate 0x0073AC50, CCharString::CCharString 0x0099EBF0, NGraphicAppearance::CTCGraphicAppearance::GetHelperPoint
+//   0x004C0560, CCharString::~CCharString 0x0099EAE0, CBaseIntelligentPointer::GetPItem 0x00A01B50, CThing::GetPos 0x004C73D0, CCRC::Calc 0x004014A0,
+//   CBaseClass::CBaseClass 0x0099A2D0, CTCDParticleEmitter::SetEmitterUpdateParameters 0x006E11A0, CThing::Kill 0x004C9B80, CTCBoss::CountLivingHelpers 0x007AEEC0,
+//   CCombatActionBase::GetSoundPair 0x008561A0, CCombatActionBase::CCombatActionBase 0x00858030, CThingCreatureBase::SetCurrentAction 0x006644F0,
+//   CCombatActionBase::~CCombatActionBase 0x0062E900.
+// Class tables: 0x0125FFDC, 0x01286B04.
+// Unit: the file also has 0x008E48D0, as in Fable.exe.
+// Compiled with /Gr: Fable.exe calls STLport's __uninitialized_copy 0x00768FC0 in the vector's _M_insert_overflow 0x0076ADA0 with arguments in ecx and edx; STLport gives this function no calling convention.
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_VT_CCOMBATACTION_GUILDMASTER_FOLLOWERSRELEASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCLASS

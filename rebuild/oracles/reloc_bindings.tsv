@@ -36336,7 +36336,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??1C3DMeshFileXAnimatedPrimitiveBlockChunk@@UAE@XZ	00aa7480	00aa7460
 ??1C3DPrimitive2@@UAE@XZ	00a90790	00a98430
 ??1CAIStateGroup_HoverHornetQueen@@UAE@XZ	00903383	00903367
-??1CBase_0062e900@@QAE@XZ	0062e900	00868350
 ??1CChunkedFile@@UAE@XZ	00aa7df0	00a9a730
 ??1CCreatureAction_PlayAnimation@@QAE@XZ	00693ef0	00948d40
 ??1CCutsceneCastMap@@QAE@XZ	00cdbfb0	00e12f20
@@ -37088,11 +37087,8 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCBoss_dtor@@YIXPAVCTCBoss@@@Z	007aff70	007aff50
 ?CTCBuyableHouse_dtor@@YIXPAVCTCBuyableHouse@@@Z	006c1be0	006c1bc0
 ?CTCCameraCollision_dtor@@YIXPAVCTCCameraCollision@@@Z	007e3370	007e3350
-?CTCClock_dtor@@YIXPAVCTCClock@@@Z	00732cb0	00732c90
-?CTCDrainLife_dtor@@YIXPAVCTCDrainLife@@@Z	007c31c0	007c3e70
 ?CTCDummyVillager_dtor@@YIXPAVCTCDummyVillager@@@Z	00730440	00730420
 ?CTCEmoteIcon_dtor@@YIXPAVCTCEmoteIcon@@@Z	0071b120	0071b100
-?CTCFish_dtor@@YIXPAVCTCFish@@@Z	007dfca0	007dfc80
 ?CTCFishingRod_dtor@@YIXPAVCTCFishingRod@@@Z	007e24d0	007e24b0
 ?CTCGraphicAppearanceMultipleStaticMeshes_dtor@@YIXPAUCTCGraphicAppearanceMultipleStaticMeshes@@@Z	007e1510	007e1aa0
 ?CTCGraphicAppearance_dtor@@YIXPAUCTCGraphicAppearance@@@Z	004c5da0	004c5d80
@@ -37113,7 +37109,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCTavernGameShoveHaPenny_dtor@@YIXPAUCTCTavernGameShoveHaPenny@@@Z	007d1aa0	007d2240
 ?CTCTavernGame_dtor@@YIXPAVCTCTavernGame@@@Z	005eda50	005eda30
 ?CTCWallMountEffects_dtor@@YIXPAVCTCWallMountEffects@@@Z	007dfaf0	007dfad0
-?CTCWeaponTrail_dtor@@YIXPAVCTCWeaponTrail@@@Z	00770ac0	00770aa0
 ?CTCWeapon_dtor@@YIXPAVCTCWeapon@@@Z	005dae40	005dae20
 ?CTCWife_dtor@@YIXPAVCTCWife@@@Z	006cf1d0	006d4730
 ?CThingMapManager_dtor@@YIXPAUCThingMapManager@@@Z	0051a0a0	0051a080
@@ -37174,7 +37169,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CTCCombat@@QAEXXZ	00735340	00739d20
 ?Dtor@CTCCreatureNavigation@@QAEXXZ	006cc1e0	006cd7f0
 ?Dtor@CTCDayOrNightOnlySupport@@QAEXXZ	00686830	00702bf0
-?Dtor@CTCDegradableBase@@QAEXXZ	007710a0	008ece80
 ?Dtor@CTCDriverBase@@QAEXXZ	00686830	00771250
 ?Dtor@CTCForcePushed@@QAEXXZ	00798620	00798cc0
 ?Dtor@CTCGold@@QAEXXZ	00686830	007cbea0
@@ -37182,7 +37176,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CTCHeroOnlineScoreboard@@QAEXXZ	00562ff0	0056a740
 ?Dtor@CTCInventoryMagic@@QAEXXZ	0072dbe0	0072dd30
 ?Dtor@CTCJackPillar@@QAEXXZ	00686830	00731a00
-?Dtor@CTCLifeTimer@@QAEXXZ	00686830	007e5b10
 ?Dtor@CTCLook@@QAEXXZ	00753290	00755460
 ?Dtor@CTCNoiseDef@@QAEXXZ	009fc550	0044f71b
 ?Dtor@CTCObjectAugmentations@@QAEXXZ	007676a0	0076c790
@@ -48673,3 +48666,15 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ??_GCActiveSoundInfo@@UAEPAXI@Z	00aac7d0	00aac7d0
 ??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@6B@	012e11cc	00e1c580
 ?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ	00e1cac0	00e1cac0
+??1CTCClock@@UAE@XZ	00732cb0	00732c90
+??_GCTCClock@@UAEPAXI@Z	00732c90	00732c90
+??1CTCWeaponTrail@@UAE@XZ	00770ac0	00770aa0
+??_GCTCWeaponTrail@@UAEPAXI@Z	00770aa0	00770aa0
+??_GCTCDrunkenness@@UAEPAXI@Z	007bba30	007bba30
+??1CTCDrainLife@@UAE@XZ	007c31c0	007c3e70
+??_GCTCDrainLife@@UAEPAXI@Z	007c3e70	007c3e70
+??1CTCFish@@UAE@XZ	007dfca0	007dfc80
+??_GCTCFish@@UAEPAXI@Z	007dfc80	007dfc80
+??_GCTCLifeTimer@@UAEPAXI@Z	007e5b10	007e5b10
+??_GCTCDegradableBase@@UAEPAXI@Z	008ece80	008ece80
+??_GCCombatAction_GenericStrikeResponseKnockdown@@UAEPAXI@Z	00868350	00868350

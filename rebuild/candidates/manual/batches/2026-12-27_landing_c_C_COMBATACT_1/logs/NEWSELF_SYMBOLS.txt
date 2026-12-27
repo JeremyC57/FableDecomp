@@ -1,0 +1,5 @@
+??0CCombatAction_ControlledStrafeJump@@QAE@ABV0@@Z
+??0CCombatAction_GenericStrikeResponseKnockdown@@QAE@ABV0@@Z
+??0CCombatAction_Guildmaster_ShieldFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z
+??0CCombatAction_Guildmaster_SpeedUpFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z
+??_GCCombatAction_GenericStrikeResponseKnockdown@@UAEPAXI@Z

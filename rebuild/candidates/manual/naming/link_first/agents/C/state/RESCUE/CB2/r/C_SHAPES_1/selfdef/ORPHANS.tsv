@@ -16,6 +16,7 @@ symbol	row	use	verdict
 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	0080ca20	references	ORPHAN
 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	008dcc80	defines	ORPHAN
 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	008dd7e0	references	ORPHAN
+?Construct@CTCDParticleEmitter@@AAEXJABVC3DVector@@_N1@Z	006e0880	references	ORPHAN
 ?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z	0071c7c0	references	ORPHAN
 ?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z	0071c9f0	references	ORPHAN
 ?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z	0078ecd0	references	ORPHAN

@@ -1,0 +1,6 @@
+# leaf ??_GCTCClock@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCClockDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	00732ad0	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCClockDef@@@@QAEXXZ
+EQ	EQ	00732b30	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCClockDef@@@@QAE@XZ
+EQ	EQ	00732780	b	strong	33	33	n	n	??0CTCClock@@QAE@AAVCThing@@@Z
+EQ	EQ	00732cb0	a,b	pickany	35	35	y	y	??1CTCClock@@UAE@XZ

@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+delete	00f26400	?Size@?$CPersistContext_TransferableVector@VCArenaCreatureDef@@@@EAEJXZ		was:?Size@?$CPersistContext_TransferableVector@VCArenaCreatureDef@@@@EAEJXZ C_SUBCOMP_1: now ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ (Ego_r.pdb and FableWin.pdb; slot 0 of the class table of that wrapper)
+delete	00f344f0	?Size@?$CPersistContext_TransferableVector@VCFeatDef@@@@EAEJXZ		was:?Size@?$CPersistContext_TransferableVector@VCFeatDef@@@@EAEJXZ C_SUBCOMP_1: now ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ (Ego_r.pdb and FableWin.pdb; slot 0 of the class table of that wrapper)

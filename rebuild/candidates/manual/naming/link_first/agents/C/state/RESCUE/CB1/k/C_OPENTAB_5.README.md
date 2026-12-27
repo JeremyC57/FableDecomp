@@ -51,6 +51,7 @@ Account C link-first kit, @@NALL@@ rows, all edited. Part four; C_OPENTAB_1, C_O
 | 0x006B4900 `CEnvironment::CEnvironment(const CGameDefinitionManager&)` | 0x006B7360 0x006B7380 |
 | 0x00887A30 `NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::ProcessTransitions()` | 0x00886430 0x00887B00 |
 
+- **0x005DAE40 loses the compiler flag /Oa** (catalog). It is a thin row of 0x005DA6A0, which is compiled without it, and the gate wants the same flags for both. Its 35 bytes equal Fable.exe without the flag.
 - **0x00886430, 0x00887A30 and 0x00887B00 are one file.** Fable.exe expands `SetDefaultThemeWeight` 0x00886430 in both `ProcessTransitions` functions, the entry's 0x00887A30 and the stack's 0x00887B00. With the three functions in one file VC7.1 does the same, and the header needs no body. At HEAD `SetDefaultThemeWeight` has two strong definitions, in 0x00886430's object and in 0x00887B00's; now it has one.
 - **One function goes from strong to pick-any** (HOME_CHANGE.tsv): `CEnvironment::~CEnvironment()` 0x006B7380. Both PDBs mark it as the compiler's own. Its one caller is the deleting destructor 0x006B7360, call at 0x006B7363; no table points to it.
 - **pick-any, as members of a class template:** the three constructors of std::map<CWideString, bool>, 0x004857BC, 0x00485AC5 and 0x00486055. The five deleting destructors become pick-any by the language's rule.
@@ -84,7 +85,7 @@ Account C link-first kit, @@NALL@@ rows, all edited. Part four; C_OPENTAB_1, C_O
 | 0x006B6F50 | `std::__destroy_aux<NEnvironmentInternal::CEnvironmentThemePriorityStack*>` | the same function over `CRetailVector<Record30>` |
 
 - **0x00887330** has two calls in Fable.exe, in 0x006B4900 and 0x00887A30. Both rows are in the kit, and no landed source keeps the old name. The test of 0x00887A30 has a model of its own and still says SetOnlyTheme.
-- **The deleting destructors in the class tables.** The homes of all five are rows of this kit, and all five get the right name (HOME_NAME lines of vtgate2.py).
+- **The deleting destructors in the class tables.** The homes of all five are rows of this kit, and all five get the right name (vtgate2.py reads slot 0 of each of these tables as OK, with equal bytes).
 - **Planned names of the other accounts.** ED1 had planned the same names as here for 0x004D3C91, 0x006B3350 and 0x006B7380.
 - **Search.** Every name was searched in the raw bytes of the three PDB files; the head of each row names the files that have its name.
   - Family A: 30 rows stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb; four stand in FableWin.pdb and Ego_d.pdb (0x00486055, 0x005DAE40, 0x0069E850, 0x0069E860); 0x004857BC and 0x00485AC5 stand in none.
@@ -140,7 +141,8 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 ## Open work
 
 - **0x006B2B10 and 0x006B63C0** of CEnvironment keep their local classes. The names of 0x006B63C0 and 0x006B5FB0 lack the outer class.
-- **0x0069E980** `CView3DBase::Render` stays out of the kit.
+- **0x0069E980** `CView3DBase::Render` stays out of the kit. It calls 0x0069E870 as a public member; both PDBs have it protected.
+- **Old names in rows outside the kit.** Their bindings stay valid: 0x0049166E calls 0x00485D30 as `CEnginePrimitiveHandleVector::CEnginePrimitiveHandleVector`, 0x009E2E30 calls 0x0099A2F0 as `N_0099a2f0::CBaseObject::CBaseObject`.
 
 ## Landing
 

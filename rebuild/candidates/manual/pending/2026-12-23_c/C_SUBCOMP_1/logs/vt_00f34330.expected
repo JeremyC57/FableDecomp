@@ -1,0 +1,11 @@
+VTG_EXTRA 00f26400 ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEJXZ
+VTG_EXTRA 00f33470 ?Size@?$CPersistContext_TransferableVector@VCDefString@@@@EAEJXZ
+VTG_EXTRA 00f334a0 ?TransferOut@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXAAVCPersistContext@@AAVCCharStr
+VTG_EXTRA 00f334c0 ?Resize@?$CPersistContext_TransferableVector@VCDefString@@@@EAEXJ@Z
+VTG_EXTRA 00f344f0 ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@EAEJXZ
+00f34330.obj ??_7?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@6B@ retail 01301c54 slots 5 OK notes 0
+  BOUND 01301c54 from the landed bindings; stored by the instruction at 00f34491
+  END next table 01301c68 starts here, stored by the instruction at 00f34b2a
+00f34330.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

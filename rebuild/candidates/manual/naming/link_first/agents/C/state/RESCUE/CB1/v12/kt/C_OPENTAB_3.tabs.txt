@@ -1,0 +1,609 @@
+## 004ab470 obj_old
+GATE2 OK
+## 004ab470 obj
+GATE2 OK
+## 004d2b8d obj_old
+GATE2 OK
+## 004d2b8d obj
+GATE2 OK
+## 004d31d8 obj_old
+GATE2 OK
+## 004d31d8 obj
+GATE2 OK
+## 004d34da obj_old
+GATE2 OK
+## 004d34da obj
+GATE2 OK
+## 004d34ed obj_old
+GATE2 OK
+## 004d34ed obj
+GATE2 OK
+## 004d45a1 obj_old
+GATE2 OK
+## 004d45a1 obj
+GATE2 OK
+## 004d4901 obj_old
+GATE2 OK
+## 004d4901 obj
+GATE2 OK
+## 004d4914 obj_old
+GATE2 OK
+## 004d4914 obj
+GATE2 OK
+## 004d6069 obj_old
+GATE2 OK
+## 004d6069 obj
+GATE2 OK
+## 004d607c obj_old
+GATE2 OK
+## 004d607c obj
+004d607c.obj ??_7CTCDiceGame@@6B@ retail 0124093c slots 28 OK notes 0
+  0 OK 004db417 ??_ECTCDiceGame@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004d608f obj_old
+GATE2 OK
+## 004d608f obj
+GATE2 OK
+## 004da9d7 obj_old
+004da9d7.obj ??_7CTCActionUseReadable@@6B@ retail 0123f234 slots 1 BAD notes 0
+  0 BAD 004dc021 ?v00@CTCActionUseReadable@@UAEXXZ want ?CTCActionUseReadable_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 007e8160 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 28, 1 emitted (our table is short)
+GATE2 BAD
+## 004da9d7 obj
+004da9d7.obj ??_7CTCActionUseReadable@@6B@ retail 0123f234 slots 32 OK notes 0
+  0 OK 004dc021 ??_ECTCActionUseReadable@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004da9fb obj_old
+GATE2 OK
+## 004da9fb obj
+GATE2 OK
+## 004daa0b obj_old
+GATE2 OK
+## 004daa0b obj
+GATE2 OK
+## 004daee9 obj_old
+004daee9.obj ??_7CTCVillageMember@@6B@ retail 0124007c slots 28 OK notes 0
+  0 OK 004dc63d ??_ECTCVillageMember@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCVillageMember_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+GATE2 OK
+## 004daee9 obj
+004daee9.obj ??_7CTCVillageMember@@6B@ retail 0124007c slots 28 OK notes 0
+  0 OK 004dc63d ??_ECTCVillageMember@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004daf17 obj_old
+GATE2 OK
+## 004daf17 obj
+GATE2 OK
+## 004daf1b obj_old
+GATE2 OK
+## 004daf1b obj
+GATE2 OK
+## 004db3db obj_old
+004db3db.obj ??_7CTCDiceGame@@6B@ retail 0124093c slots 28 OK notes 0
+  0 OK 004db417 ??_ECTCDiceGame@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCDiceGame_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+GATE2 OK
+## 004db3db obj
+004db3db.obj ??_7CTCDiceGame@@6B@ retail 0124093c slots 28 OK notes 0
+  0 OK 004db417 ??_ECTCDiceGame@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004db401 obj_old
+GATE2 OK
+## 004db401 obj
+GATE2 OK
+## 004db407 obj_old
+GATE2 OK
+## 004db407 obj
+GATE2 OK
+## 004db417 obj_old
+GATE2 OK
+## 004db417 obj
+004db417.obj ??_7CTCDiceGame@@6B@ retail 0124093c slots 28 OK notes 0
+  0 OK 004db417 ??_ECTCDiceGame@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004db433 obj_old
+004db433.obj ??_7CTCPlot@@6B@ retail 012409b4 slots 1 BAD notes 0
+  0 BAD 004db461 ?v00@CTCPlot@@UAEXXZ want ?CTCPlot_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 1 emitted (our table is short)
+GATE2 BAD
+## 004db433 obj
+004db433.obj ??_7CTCPlot@@6B@ retail 012409b4 slots 28 OK notes 0
+  0 OK 004db461 ??_ECTCPlot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004db44b obj_old
+GATE2 OK
+## 004db44b obj
+GATE2 OK
+## 004db451 obj_old
+GATE2 OK
+## 004db451 obj
+GATE2 OK
+## 004db461 obj_old
+GATE2 OK
+## 004db461 obj
+004db461.obj ??_7CTCPlot@@6B@ retail 012409b4 slots 28 OK notes 0
+  0 OK 004db461 ??_ECTCPlot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dc004 obj_old
+GATE2 OK
+## 004dc004 obj
+GATE2 OK
+## 004dc021 obj_old
+GATE2 OK
+## 004dc021 obj
+004dc021.obj ??_7CTCActionUseReadable@@6B@ retail 0123f234 slots 32 OK notes 0
+  0 OK 004dc021 ??_ECTCActionUseReadable@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dc03d obj_old
+004dc03d.obj ??_7CTCActionUseReadable@@6B@ retail 0123f234 slots 1 BAD notes 0
+  0 OK 004dc021 ??_ECTCActionUseReadable@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCActionUseReadable_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 007e8160 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 28, 1 emitted (our table is short)
+GATE2 BAD
+## 004dc03d obj
+004dc03d.obj ??_7CTCActionUseReadable@@6B@ retail 0123f234 slots 32 OK notes 0
+  0 OK 004dc021 ??_ECTCActionUseReadable@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dc620 obj_old
+GATE2 OK
+## 004dc620 obj
+GATE2 OK
+## 004dc63d obj_old
+GATE2 OK
+## 004dc63d obj
+004dc63d.obj ??_7CTCVillageMember@@6B@ retail 0124007c slots 28 OK notes 0
+  0 OK 004dc63d ??_ECTCVillageMember@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dc659 obj_old
+004dc659.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+004dc659.obj ??_7CTCVillageMember@@6B@ retail 0124007c slots 1 BAD notes 0
+  0 OK 004dc63d ??_ECTCVillageMember@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCVillageMember_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 007ee3d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 23, 1 emitted (our table is short)
+GATE2 BAD
+## 004dc659 obj
+004dc659.obj ??_7CTCVillageMember@@6B@ retail 0124007c slots 28 OK notes 0
+  0 OK 004dc63d ??_ECTCVillageMember@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dce1d obj_old
+GATE2 OK
+## 004dce1d obj
+GATE2 OK
+## 004dce3a obj_old
+GATE2 OK
+## 004dce3a obj
+GATE2 OK
+## 004de6b6 obj_old
+004de6b6.obj ??_7CTCCreatureItemLevitationBase@@6B@ retail 0124156c slots 32 OK notes 0
+  0 OK 004e0968 ??_ECTCCreatureItemLevitationBase@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCCreatureItemLevitationBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+GATE2 OK
+## 004de6b6 obj
+004de6b6.obj ??_7CTCCreatureItemLevitationBase@@6B@ retail 0124156c slots 32 OK notes 0
+  0 OK 004e0968 ??_ECTCCreatureItemLevitationBase@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004de6e5 obj_old
+GATE2 OK
+## 004de6e5 obj
+GATE2 OK
+## 004de6e9 obj_old
+GATE2 OK
+## 004de6e9 obj
+GATE2 OK
+## 004de6ec obj_old
+GATE2 OK
+## 004de6ec obj
+GATE2 OK
+## 004de6ed obj_old
+GATE2 OK
+## 004de6ed obj
+004de6ed.obj ??_7CTCCreatureItemLevitationBase@@6B@ retail 0124156c slots 32 OK notes 0
+  0 OK 004e0968 ??_ECTCCreatureItemLevitationBase@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004de742 obj_old
+004de742.obj ??_7CTCCreatureItemLevitationHero@@6B@ retail 0124167c slots 1 BAD notes 0
+  0 BAD 004e09e4 ?v00@CTCCreatureItemLevitationHero@@UAEXXZ want ?CTCCreatureItemLevitationHero_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 31, 1 emitted (our table is short)
+GATE2 BAD
+## 004de742 obj
+004de742.obj ??_7CTCCreatureItemLevitationHero@@6B@ retail 0124167c slots 32 OK notes 0
+  0 OK 004e09e4 ??_ECTCCreatureItemLevitationHero@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004de75a obj_old
+GATE2 OK
+## 004de75a obj
+GATE2 OK
+## 004de76a obj_old
+GATE2 OK
+## 004de76a obj
+GATE2 OK
+## 004de76d obj_old
+GATE2 OK
+## 004de76d obj
+GATE2 OK
+## 004de771 obj_old
+GATE2 OK
+## 004de771 obj
+GATE2 OK
+## 004e0350 obj_old
+004e0350.obj ??_7CTCSingleUserActionPoints@@6B@ retail 01241eac slots 1 BAD notes 0
+  0 BAD 004e037c ?v00@CTCSingleUserActionPoints@@UAEXXZ want ?CTCSingleUserActionPoints_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 28, 1 emitted (our table is short)
+GATE2 BAD
+## 004e0350 obj
+004e0350.obj ??_7CTCSingleUserActionPoints@@6B@ retail 01241eac slots 29 OK notes 0
+  0 OK 004e037c ??_ECTCSingleUserActionPoints@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e0368 obj_old
+GATE2 OK
+## 004e0368 obj
+GATE2 OK
+## 004e036c obj_old
+GATE2 OK
+## 004e036c obj
+GATE2 OK
+## 004e037c obj_old
+GATE2 OK
+## 004e037c obj
+004e037c.obj ??_7CTCSingleUserActionPoints@@6B@ retail 01241eac slots 29 OK notes 0
+  0 OK 004e037c ??_ECTCSingleUserActionPoints@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e0398 obj_old
+004e0398.obj ??_7CTCNamedUserActionPoints@@6B@ retail 01241f24 slots 1 BAD notes 1
+  0 BAD 004e241c ??_ECTCNamedUserActionPoints@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 28, 1 emitted (our table is short)
+GATE2 BAD
+## 004e0398 obj
+004e0398.obj ??_7CTCNamedUserActionPoints@@6B@ retail 01241f24 slots 29 OK notes 0
+  0 OK 004e241c ??_ECTCNamedUserActionPoints@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 004e03bb obj_old
+GATE2 OK
+## 004e03bb obj
+GATE2 OK
+## 004e03bf obj_old
+GATE2 OK
+## 004e03bf obj
+GATE2 OK
+## 004e0968 obj_old
+GATE2 OK
+## 004e0968 obj
+004e0968.obj ??_7CTCCreatureItemLevitationBase@@6B@ retail 0124156c slots 32 OK notes 0
+  0 OK 004e0968 ??_ECTCCreatureItemLevitationBase@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e09c7 obj_old
+GATE2 OK
+## 004e09c7 obj
+GATE2 OK
+## 004e09e4 obj_old
+GATE2 OK
+## 004e09e4 obj
+004e09e4.obj ??_7CTCCreatureItemLevitationHero@@6B@ retail 0124167c slots 32 OK notes 0
+  0 OK 004e09e4 ??_ECTCCreatureItemLevitationHero@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e0afb obj_old
+004e0afb.obj ??_7CTCGatherPointBuilding@@6B@ retail 01242264 slots 1 BAD notes 0
+  0 BAD 004e290e ?v00@CTCGatherPointBuilding@@UAEXXZ want ?CTCGatherPointBuilding_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 007ffe40 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 29, 1 emitted (our table is short)
+GATE2 BAD
+## 004e0afb obj
+004e0afb.obj ??_7CTCGatherPointBuilding@@6B@ retail 01242264 slots 31 OK notes 0
+  0 OK 004e290e ??_ECTCGatherPointBuilding@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e0b13 obj_old
+GATE2 OK
+## 004e0b13 obj
+GATE2 OK
+## 004e0b23 obj_old
+004e0b23.obj ??_7CTCGatherPointRadialArea@@6B@ retail 012422e4 slots 1 BAD notes 0
+  0 BAD 004e2947 ?v00@CTCGatherPointRadialArea@@UAEXXZ want ?CTCGatherPointRadialArea_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 007ffe40 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 30, 1 emitted (our table is short)
+GATE2 BAD
+## 004e0b23 obj
+004e0b23.obj ??_7CTCGatherPointRadialArea@@6B@ retail 012422e4 slots 31 OK notes 0
+  0 OK 004e2947 ??_ECTCGatherPointRadialArea@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e0b3b obj_old
+GATE2 OK
+## 004e0b3b obj
+GATE2 OK
+## 004e23e2 obj_old
+GATE2 OK
+## 004e23e2 obj
+GATE2 OK
+## 004e23ff obj_old
+GATE2 OK
+## 004e23ff obj
+GATE2 OK
+## 004e241c obj_old
+GATE2 OK
+## 004e241c obj
+004e241c.obj ??_7CTCNamedUserActionPoints@@6B@ retail 01241f24 slots 29 OK notes 0
+  0 OK 004e241c ??_ECTCNamedUserActionPoints@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 004e28f1 obj_old
+GATE2 OK
+## 004e28f1 obj
+GATE2 OK
+## 004e290e obj_old
+GATE2 OK
+## 004e290e obj
+004e290e.obj ??_7CTCGatherPointBuilding@@6B@ retail 01242264 slots 31 OK notes 0
+  0 OK 004e290e ??_ECTCGatherPointBuilding@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e292a obj_old
+GATE2 OK
+## 004e292a obj
+GATE2 OK
+## 004e2947 obj_old
+GATE2 OK
+## 004e2947 obj
+004e2947.obj ??_7CTCGatherPointRadialArea@@6B@ retail 012422e4 slots 31 OK notes 0
+  0 OK 004e2947 ??_ECTCGatherPointRadialArea@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 007ffd40 obj_old
+GATE2 OK
+## 007ffd40 obj
+GATE2 OK
+## 007ffd50 obj_old
+GATE2 OK
+## 007ffd50 obj
+GATE2 OK
+## 007ffd60 obj_old
+GATE2 OK
+## 007ffd60 obj
+GATE2 OK
+## 007ffe80 obj_old
+GATE2 OK
+## 007ffe80 obj
+GATE2 OK
+## 004d3c61 obj_old
+GATE2 OK
+## 004d3c61 obj
+GATE2 OK
+## 004d4927 obj_old
+GATE2 OK
+## 004d4927 obj
+GATE2 OK
+## 004d4a43 obj_old
+GATE2 OK
+## 004d4a43 obj
+GATE2 OK
+## 004d617b obj_old
+GATE2 OK
+## 004d617b obj
+GATE2 OK
+## 004de7fd obj_old
+004de7fd.obj ??_7CTCParticleAttacher@@6B@ retail 0124176c slots 28 OK notes 0
+  0 OK 004e0bda ??_ECTCParticleAttacher@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCParticleAttacher_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+GATE2 OK
+## 004de7fd obj
+004de7fd.obj ??_7CTCParticleAttacher@@6B@ retail 0124176c slots 28 OK notes 0
+  0 OK 004e0bda ??_ECTCParticleAttacher@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004de823 obj_old
+GATE2 OK
+## 004de823 obj
+GATE2 OK
+## 004de829 obj_old
+GATE2 OK
+## 004de829 obj
+GATE2 OK
+## 004e0bbd obj_old
+GATE2 OK
+## 004e0bbd obj
+GATE2 OK
+## 004e0bda obj_old
+GATE2 OK
+## 004e0bda obj
+004e0bda.obj ??_7CTCParticleAttacher@@6B@ retail 0124176c slots 28 OK notes 0
+  0 OK 004e0bda ??_ECTCParticleAttacher@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e0bf6 obj_old
+004e0bf6.obj ??_7CTCParticleAttacher@@6B@ retail 0124176c slots 1 BAD notes 0
+  0 OK 004e0bda ??_ECTCParticleAttacher@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCParticleAttacher_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 27, 1 emitted (our table is short)
+GATE2 BAD
+## 004e0bf6 obj
+004e0bf6.obj ??_7CTCParticleAttacher@@6B@ retail 0124176c slots 28 OK notes 0
+  0 OK 004e0bda ??_ECTCParticleAttacher@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e3325 obj_old
+004e3325.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+004e3325.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+004e3325.obj ??_7CTCNymph@@6B@ retail 01242ad4 slots 28 OK notes 0
+  0 OK 004e339f ??_ECTCNymph@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCNymph_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+GATE2 OK
+## 004e3325 obj
+004e3325.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+004e3325.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+004e3325.obj ??_7CTCNymph@@6B@ retail 01242ad4 slots 28 OK notes 0
+  0 OK 004e339f ??_ECTCNymph@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e3386 obj_old
+GATE2 OK
+## 004e3386 obj
+GATE2 OK
+## 004e338c obj_old
+GATE2 OK
+## 004e338c obj
+GATE2 OK
+## 004e339c obj_old
+GATE2 OK
+## 004e339c obj
+GATE2 OK
+## 004e339f obj_old
+GATE2 OK
+## 004e339f obj
+004e339f.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+004e339f.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+004e339f.obj ??_7CTCNymph@@6B@ retail 01242ad4 slots 28 OK notes 0
+  0 OK 004e339f ??_ECTCNymph@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e33bb obj_old
+004e33bb.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+004e33bb.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+004e33bb.obj ??_7CTCNymph@@6B@ retail 01242ad4 slots 2 BAD notes 0
+  0 OK 004e339f ??_ECTCNymph@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCNymph_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  1 BAD 00686960 ?v01@CTCNymph@@UAEXXZ want ?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z
+  RETAIL_LONGER next dword 006867f0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 2 emitted (our table is short)
+GATE2 BAD
+## 004e33bb obj
+004e33bb.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+004e33bb.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+004e33bb.obj ??_7CTCNymph@@6B@ retail 01242ad4 slots 28 OK notes 0
+  0 OK 004e339f ??_ECTCNymph@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e3fef obj_old
+GATE2 OK
+## 004e3fef obj
+GATE2 OK
+## 00702aa0 obj_old
+00702aa0.obj ??_7CTCDayOrNightOnlySupport@@6B@ retail 01264d3c slots 1 BAD notes 0
+  0 OK 00702bf0 ??_ECTCDayOrNightOnlySupport@@UAEPAXI@Z ??_G bytes EQ (30); HOME_NAME ?ScalarDeletingDestructor@CTCDayOrNightOnlySupport@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 1 emitted (our table is short)
+GATE2 BAD
+## 00702aa0 obj
+00702aa0.obj ??_7CTCDayOrNightOnlySupport@@6B@ retail 01264d3c slots 28 OK notes 0
+  0 OK 00702bf0 ??_ECTCDayOrNightOnlySupport@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00702ac0 obj_old
+GATE2 OK
+## 00702ac0 obj
+GATE2 OK
+## 00702b10 obj_old
+GATE2 OK
+## 00702b10 obj
+GATE2 OK
+## 00702bc0 obj_old
+GATE2 OK
+## 00702bc0 obj
+GATE2 OK
+## 00702bd0 obj_old
+GATE2 OK
+## 00702bd0 obj
+GATE2 OK
+## 00702bf0 obj_old
+GATE2 OK
+## 00702bf0 obj
+00702bf0.obj ??_7CTCDayOrNightOnlySupport@@6B@ retail 01264d3c slots 28 OK notes 0
+  0 OK 00702bf0 ??_ECTCDayOrNightOnlySupport@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 0071aa50 obj_old
+GATE2 OK
+## 0071aa50 obj
+GATE2 OK
+## 0071ab10 obj_old
+GATE2 OK
+## 0071ab10 obj
+GATE2 OK
+## 0071ac20 obj_old
+GATE2 OK
+## 0071ac20 obj
+GATE2 OK
+## 0071ac70 obj_old
+GATE2 OK
+## 0071ac70 obj
+GATE2 OK
+## 0071ae90 obj_old
+GATE2 OK
+## 0071ae90 obj
+GATE2 OK
+## 0071af30 obj_old
+GATE2 OK
+## 0071af30 obj
+GATE2 OK
+## 0071afe0 obj_old
+0071afe0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0071afe0.obj ??_7CTCEmoteIcon@@6B@ retail 01265abc slots 1 BAD notes 0
+  0 BAD 0071b100 ?v00@CTCEmoteIcon@@UAEXXZ want ?CTCEmoteIcon_scalar_deleting_destructor@@YIPAXPAVCTCEmoteIcon@@HI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 27, 1 emitted (our table is short)
+GATE2 BAD
+## 0071afe0 obj
+0071afe0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0071afe0.obj ??_7CTCEmoteIcon@@6B@ retail 01265abc slots 28 OK notes 0
+  0 OK 0071b100 ??_ECTCEmoteIcon@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 0071b040 obj_old
+GATE2 OK
+## 0071b040 obj
+GATE2 OK
+## 0071b0d0 obj_old
+GATE2 OK
+## 0071b0d0 obj
+GATE2 OK
+## 0071b0e0 obj_old
+GATE2 OK
+## 0071b0e0 obj
+GATE2 OK
+## 0071b100 obj_old
+GATE2 OK
+## 0071b100 obj
+0071b100.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0071b100.obj ??_7CTCEmoteIcon@@6B@ retail 01265abc slots 28 OK notes 0
+  0 OK 0071b100 ??_ECTCEmoteIcon@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 0071b120 obj_old
+0071b120.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 OK
+## 0071b120 obj
+0071b120.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0071b120.obj ??_7CTCEmoteIcon@@6B@ retail 01265abc slots 28 OK notes 0
+  0 OK 0071b100 ??_ECTCEmoteIcon@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 007f8760 obj_old
+GATE2 OK
+## 007f8760 obj
+GATE2 OK
+## 007f8860 obj_old
+GATE2 OK
+## 007f8860 obj
+GATE2 OK
+## 007f8b50 obj_old
+GATE2 OK
+## 007f8b50 obj
+GATE2 OK
+## 007f8b60 obj_old
+GATE2 OK
+## 007f8b60 obj
+GATE2 OK
+## 0080f130 obj_old
+GATE2 OK
+## 0080f130 obj
+GATE2 OK
+## 0080f210 obj_old
+GATE2 OK
+## 0080f210 obj
+GATE2 OK
+## 0080fd30 obj_old
+GATE2 OK
+## 0080fd30 obj
+GATE2 OK
+## 0080fd90 obj_old
+GATE2 OK
+## 0080fd90 obj
+GATE2 OK

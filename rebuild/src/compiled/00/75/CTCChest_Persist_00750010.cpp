@@ -1,4 +1,4 @@
-// CTCChest::OnSerialise(CPersistContext& context, bool loading) -- the items of the container, then the flag ChestOpen
+// CTCChest::OnSerialise(CPersistContext& context, bool full) -- the items of the container, then the flag ChestOpen
 // Leaf: ?OnSerialise@CTCChest@@UAEXAAVCPersistContext@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00750010, 50 bytes.
 // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.

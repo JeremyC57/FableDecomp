@@ -1,0 +1,40 @@
+addr       parity           behav  name
+004e3c6e   RELOCATION_MATCH PASS   ~CTCContainer
+0074fde0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00750980   WARN STANDIN_LEAF ??_GCTCChest@@UAEPAXI@Z (catalog CTCChest::`scalar_deleting_destructor'; names another function)
+00750980   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00778d20   RELOCATION_MATCH PASS   ~CTCFamilyMember
+007573c0   RELOCATION_MATCH PASS   Kill
+
+WINS: 5
+  004e3c6e RELOCATION_MATCH CTCContainer::??1CTCContainer@@UAE@XZ
+  0074fde0 RELOCATION_MATCH CTCContainer::??_GCTCContainer@@UAEPAXI@Z
+  00750980 RELOCATION_MATCH CTCChest::??_GCTCChest@@UAEPAXI@Z
+  00778d20 RELOCATION_MATCH CTCFamilyMember::??1CTCFamilyMember@@UAE@XZ
+  007573c0 RELOCATION_MATCH CTCWound::CWound::?Kill@CWound@CTCWound@@QAEXAAVCTCTextureDecal@@@Z
+addr       parity           behav  name
+004e48da   WARN STANDIN_LEAF ??_GCTCSearchableContainer@@UAEPAXI@Z (catalog CTCSearchableContainer::`scalar_deleting_destructor'; names another function)
+004e48da   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00750010   RELOCATION_MATCH PASS   OnSerialise
+00757680   RELOCATION_MATCH PASS   ~CTCWound
+00812370   RELOCATION_MATCH PASS   OnSerialise
+00758b00   RELOCATION_MATCH PASS   ~_List_base
+
+WINS: 5
+  004e48da RELOCATION_MATCH CTCSearchableContainer::??_GCTCSearchableContainer@@UAEPAXI@Z
+  00750010 RELOCATION_MATCH CTCChest::?OnSerialise@CTCChest@@UAEXAAVCPersistContext@@_N@Z
+  00757680 RELOCATION_MATCH CTCWound::??1CTCWound@@UAE@XZ
+  00812370 RELOCATION_MATCH CTCSearchableContainer::?OnSerialise@CTCSearchableContainer@@MAEXAAVCPersistContext@@_N@Z
+  00758b00 RELOCATION_MATCH std::_List_base<CTCWound::CWound>::??1?$_List_base@VCWound@CTCWound@@V?$allocator@VCWound@CTCWound@@@std@@@std@@QAE@XZ
+addr       parity           behav  name
+0074e240   RELOCATION_MATCH PASS   OnSerialise
+00750850   RELOCATION_MATCH PASS   ~CTCChest
+00759550   WARN STANDIN_LEAF ??_GCTCWound@@UAEPAXI@Z (catalog CTCWound::`scalar_deleting_destructor'; names another function)
+00759550   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007508d0   RELOCATION_MATCH PASS   CTCChest
+
+WINS: 4
+  0074e240 RELOCATION_MATCH CTCContainerRewardHero::?OnSerialise@CTCContainerRewardHero@@MAEXAAVCPersistContext@@_N@Z
+  00750850 RELOCATION_MATCH CTCChest::??1CTCChest@@UAE@XZ
+  00759550 RELOCATION_MATCH CTCWound::??_GCTCWound@@UAEPAXI@Z
+  007508d0 RELOCATION_MATCH CTCChest::??0CTCChest@@QAE@AAVCThing@@@Z

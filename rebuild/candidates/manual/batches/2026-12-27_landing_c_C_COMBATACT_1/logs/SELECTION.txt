@@ -1,0 +1,5 @@
+SELECTION_CHANGE 0085c360 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCombatAction_ControlledStrafeJump@@QAE@ABV0@@Z
+SELECTION_CHANGE 00868430 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCombatAction_GenericStrikeResponseKnockdown@@QAE@ABV0@@Z
+SELECTION_CHANGE 008e48d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCombatAction_Guildmaster_ShieldFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE 008e4940 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCombatAction_Guildmaster_SpeedUpFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE summary: 34 rows measured, 30 unchanged, 4 changed, 0 not measured

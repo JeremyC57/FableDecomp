@@ -10,3 +10,6 @@ with open(L+'/k/%s/DESCRIPTIVE.tsv'%K,'w') as f:
     f.write('action\taddress\tsymbol\tbasis\tnote\n')
     for a in sorted(D): f.write('\t'.join(('add',a,own[a][1],'one-source:caller-binding',D[a]+'; was:'+own[a][0]))+'\n')
 subprocess.run(['python3',L+'/t/labelev.py',K,L+'/pm/rawname_m5.out'],check=True)
+# the thin row 005dae40 takes the compiler flags of its unit 005da6a0 (without /Oa)
+p=L+'/k/%s.spec.tsv'%K; t=open(p).read(); x='005dae40\t=flags\t/O2 /Oy /W3 /Oa\t/O2 /Oy /W3\n'
+if x not in t: open(p,'a').write(('' if t.endswith('\n') or not t else '\n')+x)

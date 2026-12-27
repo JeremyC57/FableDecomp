@@ -57,7 +57,10 @@ static char g_other[0x400];                                                     
 static char g_want[4096]; static void Want(const char* what, int offset) { if (offset < 0) strcat(g_want, what); else sprintf(g_want + strlen(g_want), "%s%x ", what, offset); }   // the expected notes
 static void CheckWant(int line) { if (strcmp(g_log, g_want)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", line, g_log, g_want); } g_log[0] = g_want[0] = 0; }
 #include <malloc.h>
-static bool InUse(void* block, size_t size) { return _msize(block) == size; }       // is this block of the C heap in use?
+// The C library's free, replaced for this program: it notes the block and leaves the memory alone, so the test never asks anything of a block that is gone.
+static void* g_freed[0x1000]; static int g_frees;
+extern "C" void __cdecl free(void* block) { if (block && g_frees < 0x1000) g_freed[g_frees++] = block; }
+static int Freed(void* block) { CHECK(g_frees < 0x1000); int times = 0; for (int i = 0; i < g_frees; ++i) times += g_freed[i] == block; return times; }      // how often was this block freed?
 static void Items(char* memory, int count) { char* items = count ? (char*)malloc(8 * count) : 0; if (count) memset(items, 0, 8 * count); At<char*>(memory, 0xC) = items; At<char*>(memory, 0x10) = At<char*>(memory, 0x14) = items + 8 * count; }     // the list of items: number and name
 // Stand-ins.
 CBaseClass::CBaseClass() { }
@@ -121,7 +124,7 @@ static void Test()
     for (int run = 0; run < 27; ++run) {                                          // no particle, a living one, a dead one; zero, one and three items; the destructor by itself, then the deleting destructor
         int other = run % 3, count = run / 3 % 3 == 2 ? 3 : run / 3 % 3, flag = run / 9; char* memory = Memory(0); At<void*>(memory, 0x35) = other ? g_other : 0; At<unsigned char>(g_other, 0x91) = other == 2 ? 0xFF : 0xFE; Items(memory, count); void* items = At<void*>(memory, 0xC);
         if (run == 0) g_table = 0; if (flag == 0) ((CTCChest*)memory)->CTCChest::~CTCChest(); else { *(void***)memory = g_table; CHECK((((Any*)memory)->*SlotOf(g_table, 0))(flag - 1) == memory); }
-        if (other == 1) strcat(g_want, "Kill "); strcat(g_want, "ptr-31 "); for (int i = 0; i < count; ++i) strcat(g_want, "text-- "); strcat(g_want, "base-0 "); if (flag == 2) strcat(g_want, "delete "); CheckWant(__LINE__); CHECK(!count || !InUse(items, 8 * count));
+        if (other == 1) strcat(g_want, "Kill "); strcat(g_want, "ptr-31 "); for (int i = 0; i < count; ++i) strcat(g_want, "text-- "); strcat(g_want, "base-0 "); if (flag == 2) strcat(g_want, "delete "); CheckWant(__LINE__); CHECK(!count || Freed(items) == 1);
     }
 }
 

@@ -23,7 +23,7 @@ n=lambda s,p:(re.search(p,s) or [None,'?'])[1]
 acc=g(C+'access.txt',r'^ACCESS names (\d+) wrong (\d+)','access')
 A=['- Each row was compiled at HEAD and with the kit; the row\'s own function is byte-equal to Fable.exe in all %d.'%rows,
 '- Behaviour tests (`logs/kit_tests.log`): %s rows, %s not passed.'%t[:2],
-('- Class tables (gate step 6, run ahead on the built objects): %s rows pass, %s stop.'%s[:2]).replace(', 1 stop.',', and the one line that A accepted stands in VT_ACCEPT.tsv.' if 'accepted by A' in rd(L+K+'.pre6.txt') else ', 1 stop.'),
+('- Class tables (gate step 6, run ahead on the built objects): %s rows pass, %s stop.'%s[:2]).replace(', 1 stop.',', and the one line that A accepted stands in VT_ACCEPT.tsv.' if 'accepted by A' in rd(L+K+'.pre6.txt') else ', 1 stop.') if s[1]=='1' or 'accepted by A' not in rd(L+K+'.pre6.txt') else '- Class tables (gate step 6, run ahead on the built objects): %s rows pass; %s more have one stop line each, and A accepted these %d lines (VT_ACCEPT.tsv).'%(s[0],s[1],len(re.findall(r'(?m)^[0-9a-f]{8} ACCEPTED by A',rd(L+K+'.pre6.txt')))),   # wording only, 2026-12-27
 '- Call targets (step 4c): %s'%re.sub(r'^\S+:?\s*','',ct)[:160],'- Row data (step 4d): %s'%re.sub(r'^\S+:?\s*','',rw)[:160],
 '- Copies (step 6b, run ahead): %s row objects, %s clashes; %s new self names, %s identical pick-any copies elsewhere, %s outside copies that differ.'%(sd[0],sd[2],ns[0],ns[1],ns[2]),
 '- Stage files compiled again on the present head and every copy read against Fable.exe: %s; %s.'%('; '.join(x.strip() for x in dn) or '?','; '.join(nn) or '?'),

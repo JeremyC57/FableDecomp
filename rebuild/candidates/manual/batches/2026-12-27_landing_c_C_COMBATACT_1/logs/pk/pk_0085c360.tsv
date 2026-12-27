@@ -1,0 +1,4 @@
+# leaf ??0CCombatAction_ControlledStrafeJump@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	0085c330	b,c	strong	34	34	n	y	?Clone@CCombatAction_ControlledStrafeJump@@UBEPAVCCreatureActionBase@@XZ
+EQ	EQ	0085c310	c	pickany	30	30	n	y	??_GCCombatAction_ControlledStrafeJump@@UAEPAXI@Z

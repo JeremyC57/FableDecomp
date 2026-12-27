@@ -1,0 +1,29 @@
+addr       parity           behav  name
+00732c90   WARN STANDIN_LEAF ??_GCTCClock@@UAEPAXI@Z (catalog CTCClock::`scalar_deleting_destructor'; names another function)
+00732c90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007c3e70   WARN STANDIN_LEAF ??_GCTCDrainLife@@UAEPAXI@Z (catalog CTCDrainLife::`scalar_deleting_destructor'; names another function)
+007c3e70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ece80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00732c90 RELOCATION_MATCH CTCClock::??_GCTCClock@@UAEPAXI@Z
+  007c3e70 RELOCATION_MATCH CTCDrainLife::??_GCTCDrainLife@@UAEPAXI@Z
+  008ece80 RELOCATION_MATCH CTCDegradableBase::??_GCTCDegradableBase@@UAEPAXI@Z
+addr       parity           behav  name
+00770aa0   WARN STANDIN_LEAF ??_GCTCWeaponTrail@@UAEPAXI@Z (catalog CTCWeaponTrail::`scalar_deleting_destructor'; names another function)
+00770aa0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007dfc80   WARN STANDIN_LEAF ??_GCTCFish@@UAEPAXI@Z (catalog CTCFish::`scalar_deleting_destructor'; names another function)
+007dfc80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  00770aa0 RELOCATION_MATCH CTCWeaponTrail::??_GCTCWeaponTrail@@UAEPAXI@Z
+  007dfc80 RELOCATION_MATCH CTCFish::??_GCTCFish@@UAEPAXI@Z
+addr       parity           behav  name
+007bba30   WARN STANDIN_LEAF ??_GCTCDrunkenness@@UAEPAXI@Z (catalog CTCDrunkenness::`scalar_deleting_destructor'; names another function)
+007bba30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007e5b10   WARN STANDIN_LEAF ??_GCTCLifeTimer@@UAEPAXI@Z (catalog CTCLifeTimer::`scalar_deleting_destructor'; names another function)
+007e5b10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  007bba30 RELOCATION_MATCH CTCDrunkenness::??_GCTCDrunkenness@@UAEPAXI@Z
+  007e5b10 RELOCATION_MATCH CTCLifeTimer::??_GCTCLifeTimer@@UAEPAXI@Z

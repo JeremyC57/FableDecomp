@@ -1,4 +1,4 @@
-// Behaviour test for 0x00812370: CTCSearchableContainer::OnSerialise(CPersistContext& context, bool loading) -- the container that rewards the hero, then the number of searches that are left
+// Behaviour test for 0x00812370: CTCSearchableContainer::OnSerialise(CPersistContext& context, bool full) -- the container that rewards the hero, then the number of searches that are left
 // It links the row's own object. The functions that the row calls are stand-ins that note who was called and for which offset of the object;
 // the expected values were read from the code of Fable.exe.
 #include <stdio.h>

@@ -1,17 +1,6 @@
-class CTCBase {
-public:
-    virtual ~CTCBase();   // 0x00686830
-};
-class CTCDrunkenness { public:
-    void* vftable;
-};
-
-void operator delete(void*);
-
-void* __fastcall CTCDrunkenness_scalar_deleting_destructor(CTCDrunkenness* drunkenness, int edx_unused, unsigned int flags)
-{
-    ((CTCBase*)(drunkenness))->CTCBase::~CTCBase();
-    if (flags & 1)
-        operator delete(drunkenness);
-    return drunkenness;
-}
+// CTCDrunkenness's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+// Leaf: ??_GCTCDrunkenness@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007BBA30, 30 bytes.
+// Name: Ego_d.pdb.
+// Unit: include-only row (Option S) of 0x007BB800, whose file writes the class table; the compiler makes this function with it.
+#include "../src/compiled/00/7b/CTCDrunkenness_CTCDrunkenness_007bb800.cpp"

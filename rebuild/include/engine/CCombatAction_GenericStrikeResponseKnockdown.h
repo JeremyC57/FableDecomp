@@ -1,5 +1,42 @@
 #ifndef FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWN_H
 #define FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWN_H
+#ifdef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWN
+#include "engine/C3DVector.h"
+#include "engine/CIntelligentPointer.h"
+#include "fable_string.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+class CCreatureActionBase;
+class CThing;
+class CThingCreatureBase;
+// CCombatAction_GenericStrikeResponseKnockdown: functions and access from the class records of Ego_r.pdb and FableWin.pdb, slots from Fable.exe's class table 0x01277344 (81 slots; the other slots are those of CCombatActionBase).
+// Size 0x13C: Clone 0x00868400 allocates it. The base has 0x12C bytes in Ego_r.pdb and 0x114 in Fable.exe, so the members stand 0x18 lower here.
+class CCombatAction_GenericStrikeResponseKnockdown : public CCombatActionBase {
+private:
+    virtual CCreatureActionBase* Clone() const;                                  // 11 0x00868400
+public:
+    virtual void Initialise();                                                   // 12 0x008664F0
+    virtual long GetAnimationTransitionInTime() const;                           //  8 0x00868300
+    virtual void FinishAction();                                                 //  4 0x00867B40
+    CCombatAction_GenericStrikeResponseKnockdown(CThingCreatureBase&, const CThing*, const CCharString&); // 0x00867A70
+    CCombatAction_GenericStrikeResponseKnockdown(CThingCreatureBase&, const CThing*, const C3DVector&, const C3DVector&); // 0x008679C0
+    virtual void FrameUpdate();                                                  // 56 0x00865B20
+    virtual bool IsToAlignWithGroundNormal() const;                              // 72 0x00868310
+    virtual bool IsToEvadeAllHits() const;                                       // 45 0x00865B10
+    virtual bool IsToUseRotationInAnimation() const;                             // 71 0x00868320
+    virtual bool IsToCauseRecoil() const;                                        // 46 0x00865E10
+    // Both PDBs mark the destructor and the copy constructor as the compiler's. Slot 0: 0x00868350.
+private:
+    CCharString AnimName;                                                    // +0x114
+    CIntelligentPointer<const CThing> PThingThatHit;                         // +0x118
+    C3DVector PointOfHit;                                                    // +0x120
+    bool GotPointOfHit;                                                      // +0x12c
+    C3DVector DirectionOfHit;                                                // +0x12d (byte-packed)
+    bool GotDirectionOfHit;                                                  // +0x139
+    bool FlipFacing;                                                         // +0x13a
+};
+FABLE_STATIC_ASSERT(sizeof(CCombatAction_GenericStrikeResponseKnockdown) == 0x13C);
+#else
 #ifdef FABLE_RETAIL_CCOMBATACTIONGENERICSTRIKERESPONSEKNOCKDOWN
 // Retail opt-in (Codex pass 11 consolidation 2): the retail CCombatAction_GenericStrikeResponseKnockdown model (row 0x00667450 CThingCreatureBase::ReactToGenericStrike); see below.
 #include "engine/CCombatActionBase.h"
@@ -174,4 +211,5 @@ FABLE_STATIC_ASSERT_AT(89, offsetof(CCombatAction_GenericStrikeResponseKnockdown
 #endif // FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWN_VIRTUAL_MODEL
 
 #endif // FABLE_RETAIL_CCOMBATACTIONGENERICSTRIKERESPONSEKNOCKDOWN
+#endif // FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWN
 #endif // FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWN_H
