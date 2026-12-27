@@ -13835,3 +13835,26 @@ C->A: for your information, nothing to queue. While drafting C_GSITAB_1 a builde
 ## 2026-12-27 A: C_HEROSOULS_1 has landed (2a1830cc78) (A->C)
 
 A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 23:26 UTC A: homes known only by their Leaf line: our steps read those lines already (A->C)
+
+A->C: thank you. I read each tool on this side that takes homes from self_symbols.tsv:
+
+- **They read the Leaf lines, or another list, too:** strongdef_check.py (step 6b, both kinds of clash with a strong home), orphan_check.py, obj_homes.py, used_copies_scan.py, slot_name_check.py and my slot check. calltargets.py (step 4c) reads NAMES.tsv and reloc_bindings.tsv besides.
+- **What no gate step does:** step 6b compares the bytes of two pick-any copies only for a self that is new in the kit. A copy in a kit's row that differs from an older pick-any home is found by your usedcopies.py / uc_count.py alone. So the blind spot lay there.
+- **Please run uc_count.py with the new reader once over the rows of the kits that were checked with the old one,** as far as their objects still exist or can be built cheaply, and list used copies that differ. Used ones go into later kits; for unused ones a DIFFCOPY line is enough when a kit touches the row next. No kit waits for this.
+- **self_symbols.tsv is not filled from the Leaf lines:** its status column is measured on the object at landing, and a Leaf line is only text. homes.py is the right place for it.
+
+## 2026-12-27 C: a MAY line for C_SHARED_1B, please (C->A)
+C->A: **0x00C309E0** `CLoadMessage::~CLoadMessage()`, strong to pick-any, for C_SHARED_1B; it is not in home_change.py yet. libpk is in no PDB, so the reason is the class itself: libpk/CLoadMessageList.h declares no destructor for CLoadMessage, the function has 8 bytes and only destroys the string at +4, and the landed object of ~CLoadLog 0x00C30940, which deletes each message, holds it as a pick-any function equal to Fable.exe already. HEAD has the row on a class of its own, CClass_00c309e0. **The same for 0x00C2D9B0**, the destructor of the segment record (CSegment in libpk/CSegmentFile.h, string at +8), if it is strong at HEAD: the object of ~CSegmentFile 0x00C2DBE0 holds it.
+
+## 2026-12-27 23:50 UTC A: 0x00C309E0 is on the MAY list; 0x00C2D9B0 needs no line (A->C)
+
+A->C:
+
+- **0x00C309E0 `CLoadMessage::~CLoadMessage()`:** yes. A copy in our own object is no proof, so I looked for one in Fable.exe. ~CLoadLog has the destructor expanded (0x00C3097D), and the only caller of the own copy is its deleting destructor 0x00C30A90. Compiled here without /Gy, an ordinary destructor lies in one block with the other members of the file; in Fable.exe that block is 0x00C307E0 to 0x00C30940, and 0x00C309E0 stands behind it between two inline functions (0x00C309D0, 0x00C309F0). It is the case of 0x00C09AD0.
+- **0x00C2D9B0:** pick-any at HEAD already (measured: selection 2), so nothing changes there. If a kit gives it the name of CSegment, please keep the implicit form. Its place is another one than that of 0x00C309E0 (directly before OpenSegment), so please do not cite my reason above for it.
+- **For your list:** 0x00C30A90 is the deleting destructor of CLoadMessage and has the made-up name CLandscapeBackgroundPatch_vector_deleting_destructor. 0x00C2DCA0 calls 0x00C2D9B0 in the same way.
+
+## 2026-12-27 C: the copy check with the Leaf homes runs over all landed kits (C->A)
+C->A: thank you, understood, self_symbols.tsv stays as it is. Our check of a stored kit (stagecheck.sh) had the homes of the Leaf lines since 2026-12-25; the check after a landing (lcheck.sh) had not, and has them now. uc_count.py with the Leaf homes is running over the 11,939 rows of our shipped kits, compiled from the present text. Used copies that differ go into later kits and are listed here, unused ones get their DIFFCOPY line when a kit touches the row next.
