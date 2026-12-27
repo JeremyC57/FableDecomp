@@ -1,3 +1,6 @@
+# When the deleting destructor of the movie handle (home 0x006E7BD0, 87 bytes) comes out right, 27 Dec 2026 (D1, CB2). All movie rows rest until whole script files are built.
+# 1. Some function of the object calls ~Movie (0x006E7B80) out of line, and 2. the class text shows the body of ~CCountedPointer (0x006E7AB0). The body then changes what VC7.1 expands in the own function.
+# Condition 2 is an inference from CB2's ten rows: 0x00DEB000 calls ~Movie twice in Fable.exe and has the 46-byte copy all the same while 0x006E7AB0 is only declared.
 row	calls of 0x006E7AB0 in Fable.exe	calls of 0x006E7B80 in Fable.exe	group	size of ??_GCScriptGameResourceObjectMovieBase at HEAD (retail 87)	tried	result
 006e7630	0	0	neither is called	30	no	
 00ce15e0	1	0	only ~CCountedPointer is called	not in the object	yes	with SCOPED_MOVIE_PASS33: ??_G right, own function not equal (937 bytes); the same with the handle in a local struct: not equal (937 bytes); never-called helper that destroys one movie handle: ??_G 87 and ~Movie 66 right, but the own function calls ~Movie instead of expanding it (937 bytes for 954): helper behind
@@ -92,7 +95,7 @@ row	calls of 0x006E7AB0 in Fable.exe	calls of 0x006E7B80 in Fable.exe	group	size
 00de6c20	2	11	both are called	46	no	
 00de8370	0	4	only the destructor is called	46	no	
 00dea3f0	2	4	both are called	46	no	
-00deb000	1	2	both are called	not in the object	no	
+00deb000	1	2	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
 00dee2e0	1	5	both are called	46	no	
 00df0750	1	0	only ~CCountedPointer is called	46	no	
 00df0b70	1	0	only ~CCountedPointer is called	46	no	
@@ -154,17 +157,17 @@ row	calls of 0x006E7AB0 in Fable.exe	calls of 0x006E7B80 in Fable.exe	group	size
 00eadbb0	4	5	both are called	46	no	
 00eaf1e0	1	3	both are called	46	no	
 00eaf810	2	5	both are called	46	no	
-00eb10c0	2	2	both are called	not in the object	no	
-00eb15c0	2	3	both are called	not in the object	no	
-00eb19c0	2	2	both are called	not in the object	no	
-00eb23e0	3	3	both are called	not in the object	no	
+00eb10c0	2	2	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00eb15c0	2	3	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00eb19c0	2	2	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00eb23e0	3	3	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
 00eb2900	2	3	both are called	46	no	
 00eb2dc0	2	3	both are called	46	no	
 00eb3280	2	3	both are called	46	no	
-00eb3740	2	2	both are called	not in the object	no	
+00eb3740	2	2	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
 00eb40c0	2	4	both are called	46	no	
 00eb4760	1	2	both are called	46	no	
-00eb4f80	2	2	both are called	not in the object	no	
+00eb4f80	2	2	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
 00eb5750	2	4	both are called	46	yes	the declared-only ~CCountedPointer line taken away: ??_G right (87 bytes), own function not equal (1434 bytes)
 00eb5d50	2	3	both are called	46	no	
 00eb8900	1	5	both are called	46	no	
@@ -176,8 +179,8 @@ row	calls of 0x006E7AB0 in Fable.exe	calls of 0x006E7B80 in Fable.exe	group	size
 00ed5830	1	4	both are called	46	no	
 00ed8680	1	2	both are called	46	no	
 00edd170	1	19	both are called	46	no	
-00edf3a0	2	1	both are called	46	no	
-00edfa00	2	1	both are called	46	no	
+00edf3a0	2	1	both are called	46	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00edfa00	2	1	both are called	46	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
 00ee1e40	1	5	both are called	46	no	
 00ee2db0	1	0	only ~CCountedPointer is called	46	no	
 00ee76f0	1	0	only ~CCountedPointer is called	46	no	
@@ -186,7 +189,7 @@ row	calls of 0x006E7AB0 in Fable.exe	calls of 0x006E7B80 in Fable.exe	group	size
 00eea460	1	0	only ~CCountedPointer is called	46	no	
 00eeaef0	0	5	only the destructor is called	30	no	
 00efa4f0	1	3	both are called	46	no	
-00efc500	2	1	both are called	not in the object	no	
+00efc500	2	1	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
 00efdc40	4	4	both are called	46	no	
 00f00c90	0	2	only the destructor is called	30	no	
 00f01480	1	0	only ~CCountedPointer is called	46	no	
