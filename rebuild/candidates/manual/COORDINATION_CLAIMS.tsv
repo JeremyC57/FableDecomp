@@ -6091,3 +6091,4 @@ date	account	item	kind	status	note
 2026-12-27	C	006dfe70,006e13e0	naming	claimed	C_SHAPES_1 (CB2): 0x01380104 gets its real name DEFAULT_RHSET (file static, PDBs) in all three rows that use it
 2026-12-27	C	00e1cac0,00ce1c70,00ce3d70,00eeee40,00eeea90,00eeed20,rebuild/include/engine/CSpawnedFunc.h,rebuild/include/engine/CSpawnedFunc1.h,rebuild/include/engine/CSpawnedFunc2.h,rebuild/include/engine/CTestTheInventoryScript.h	naming	done	C_SPAWNEDPROC_1 landed 02532c56dc (0x00D33280 stays claimed for C_SCRIPTREST_1)
 2026-12-27	C	00eeef70,00effcd0,rebuild/include/engine/CShowTargetedThingHealthScript.h	naming	done	C_SCRIPTBASE_1 landed 54424843b0
+2026-12-27	C	004e48da,0074fde0,00750850,00750980,00757680,00759550,00778d20,00732c90,00770aa0,007bba30,007c3e70,007dfc80,007e5b10,008ece80,0074e240,00750010,00812370	naming	done	C_CTCPLAIN_2 landed e646d4f0eb (0x004E3C6E stays claimed: its name, with 0x00758B00, in a later kit)
