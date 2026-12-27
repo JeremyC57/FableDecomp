@@ -1,0 +1,16 @@
+--- a/rebuild/include/engine/CAIStateGroupBase.h
++++ b/rebuild/include/engine/CAIStateGroupBase.h
+@@ -327,6 +327,13 @@
+     bool IsTerminated() const { return Terminated; }
+ #endif
+     void Terminate();                                                    // 0x008FCF40 ?Terminate@CAIStateGroupBase@@QAEXXZ
++#ifdef FABLE_RETAIL_CAISTATEGROUPBASE_UPDATEMAIN
++    // Opt-in (rows 0x008FCF30 self, 0x0088B7A0 caller): Ego_r.pdb / FableWin.pdb ?UpdateMain@CAIStateGroupBase@@QAEXXZ, out of line; calls Update.
++    void UpdateMain();                                                   // 0x008FCF30
++#ifndef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
++    bool IsTerminated() const { return Terminated; }                     // FableWin.pdb ?IsTerminated@CAIStateGroupBase@@QBE_NXZ, inline
++#endif
++#endif
+ #endif // FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+     CAIBrain*         PBrain;                                            // +0x04
+     EScriptAIPriority ScriptAIPriority;                                  // +0x08

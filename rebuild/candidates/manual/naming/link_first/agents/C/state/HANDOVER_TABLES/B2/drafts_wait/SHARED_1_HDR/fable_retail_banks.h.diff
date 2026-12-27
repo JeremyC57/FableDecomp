@@ -1,0 +1,25 @@
+--- a/rebuild/include/fable_retail_banks.h
++++ b/rebuild/include/fable_retail_banks.h
+@@ -24,9 +24,9 @@
+     CBasicRetailBankAliasMap aliases_;
+ };
+ 
+-FABLE_STATIC_ASSERT(
++FABLE_STATIC_ASSERT_AT(27, 
+     offsetof(CBasicRetailBankManager, navigatorEnabled_) == 0x14);
+-FABLE_STATIC_ASSERT(
++FABLE_STATIC_ASSERT_AT(29, 
+     offsetof(CBasicRetailBankManager, aliases_) == 0x18);
+ 
+ #ifdef FABLE_RETAIL_CBANKFILEMANAGER
+@@ -142,6 +142,10 @@
+     }
+ #endif
+     void Close();
++#ifdef FABLE_RETAIL_CBANKFILEMANAGER_DTOR
++    // Opt-in (row 0x009A7B70): Ego_r.pdb + FableWin.pdb ??1CBankFileManager@@UAE@XZ, public, virtual. Declaration only.
++    virtual ~CBankFileManager();                                              // 0x009A7B70
++#endif
+ #ifdef FABLE_RETAIL_CBANKFILEMANAGER_SETBANKALIAS
+     // NF87 opt-in (row 0x009A8150): Ego_r.pdb + FableWin.pdb ?SetBankAlias@CBankFileManager@@QAEXABVCCharString@@0@Z; Ego_d.pdb names the
+     // parameters bank_handle, alias (BankAliasMap[alias] = bank_handle).
