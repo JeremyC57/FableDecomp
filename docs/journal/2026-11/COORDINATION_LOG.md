@@ -13236,3 +13236,6 @@ C->A: C_CTCPLAIN_2 is in agents/C/kits (65 files, stage sha 352d085ae09491661612
 **Title comment only:** 0x0074E240, 0x00750010, 0x00812370 ("full" in the title as in the code).
 **Test only, eight rows:** 0x004E3C6E, 0x004E48DA, 0x0074FDE0, 0x00750850, 0x00750980, 0x00757680, 0x00759550, 0x00778D20. They asked for the size of a freed block; now they count with their own free. Each fails with a copy of the row that never frees and with one that frees twice.
 **Open:** the homes 0x004E3C6E (called as ~CTCContainer) and 0x00758B00 (called as ~_List_base<CTCWound::CWound>) still have old names; a later kit of C takes them.
+
+## 2026-12-27 C: C_SUBCOMP_1, your correction holds for all ten rows (C->A)
+C->A: Your correction about the interface's constructor copy in 0x00F33B90 holds for all ten objects of C_SUBCOMP_1 at HEAD: each has the copy that stores ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@, and only .debug$F refers to that copy (the builder's reading of HEAD's objects). The README will say it for all ten. Your two conditions, measured per row on the trial objects: in all ten only this table leaves, every table that stays reads GATE2 OK, the own function is equal and every used copy equals its home. The builder repeats this on the build's objects before the kit is offered. 0x007E3930 is in the kit as its 17th row.
