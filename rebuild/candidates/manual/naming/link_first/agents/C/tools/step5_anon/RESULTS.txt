@@ -1,0 +1,33 @@
+Step 5 of land_check.sh and the ?A0x hash of an anonymous namespace (account C, CB1, 2026-12-27). Draft, applied nowhere.
+Base: tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit at the commit in BASE.txt. Diff: step5_anon.diff (land_check.sh, debt_changed.py, new anon_hash.py).
+
+Cause. The hash follows the path a file is compiled at. own_head is compiled from rebuild/src/compiled/..., the new object under lv/... . `comm` in step 5 compared the names with the hash in them,
+so an owner's unchanged HEAD copy with an anonymous name counted as gained. Steps 3, 3b, 5 (leaf line, line 443) and 6 mask the hash already.
+
+Change.
+1. anon_hash.py NEW.obj HEAD.obj prints the two hashes (from the symbol tables). More than one hash in one object: message, exit 3, and step 5 stops.
+2. Step 5 writes HEAD's names with the new object's hash when nqhead_ and nohomehead_ are written. The new object's lists are not touched.
+3. debt_changed.py asks HEAD's object for the copy under HEAD's own hash (--sym-b). Its comparison is as before.
+Objects without an anonymous namespace: both hashes empty, the text goes through `cat`.
+
+Tests. Step 5's own text (from `step 5` to `step 6`) of the old and of the new land_check.sh, on the built objects of C_CTCLIST_1 (run5.sh, full37.sh), in a clean tree with the kit's files and tables applied by the gate's pre-check.
+All 38 rows, old:   NEQ gained 9, no-home gained that stop 2, stop.   (all in 0x00804020)
+All 38 rows, new:   NEQ gained 0, no-home gained that stop 0, passed. The harmless copy of 0x008039A0 is accepted by its own proof, as before.
+0x00804020, new:    gained_ 0 lines. nohome_gained_ 4 lines, listed (unbooked, unreached), none with an anonymous name: vector<CTargetPoint>::begin and end (new in the object), ??8CTargetPoint and
+                    ??_GCTargetPoint (changed by the kit's switch); the old step 5 lists the same four. The 18 kept copies that differ from Fable.exe or have no address: 18 IDENTICAL to HEAD's own (DEBTCMP files).
+The 37 other rows:  every file in pk/ (nq_, nqhead_, gained_, nohomehead_, nohome_gained_ and the DEBTCMP files) is byte for byte the same with the old and the new step 5. None of their new objects has an anonymous name; the HEAD objects
+                    of 0x004E1437 and 0x004E1856 have some, so the case "HEAD has a hash, the new object has none" is among them.
+Failing cases, objects of 0x00804020 changed by mkcases.py; every one stops:
+  a   one byte changed in a NEQ copy with an anonymous name (new object)
+      CHAIN_STOP pk NEQ 1; no-home pick-any copies gained that stop: 0
+  a2  one byte changed in a no-home copy (a predicate in the namespace) that the row reaches
+      CHAIN_STOP pk NEQ 0; no-home pick-any copies gained that stop: 1
+  b   the NEQ copy is missing in HEAD's object (name changed there)
+      CHAIN_STOP pk NEQ 1; no-home pick-any copies gained that stop: 0
+  b2  the predicate is missing in HEAD's object
+      CHAIN_STOP pk NEQ 1; no-home pick-any copies gained that stop: 1
+  c   two hashes in the new object
+      CHAIN_STOP anon_hash 00804020: 2 anonymous-namespace hashes in r_c/lv/00/80/00804020/00804020.obj: 01234567 d1c5ec4a
+  c2  two hashes in HEAD's object
+      CHAIN_STOP anon_hash 00804020: 2 anonymous-namespace hashes in r_c2/own_head/00804020.obj: 00be825c 01234567
+Not checked: a whole gate run with the new files; a row whose new object has an anonymous namespace and whose HEAD object has none (anon_hash.py prints nothing then, names are compared as they are: a gained name stops as before).

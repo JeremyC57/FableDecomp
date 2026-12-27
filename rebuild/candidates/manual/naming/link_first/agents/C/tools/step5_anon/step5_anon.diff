@@ -1,0 +1,74 @@
+--- kit/land_check.sh
++++ kit/land_check.sh
+@@ -73,7 +73,7 @@
+ DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
+ # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
+ if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
+-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py size_stretch.py leafeq_eh.py leafeq_site.py number_symbol.py text_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py nohome_group.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
++for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py size_stretch.py leafeq_eh.py leafeq_site.py number_symbol.py text_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py nohome_group.py anon_hash.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+ [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
+ # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
+ T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
+@@ -461,7 +461,11 @@
+     if r['action']=='replace': o,n=r['symbol'].split(' -> '); m.setdefault(o,[]).append((r['target'],n))
+ for l in sys.stdin:
+     for tg,n in m.get(l.rstrip('\n'),[]): print(tg+'\t'+n)"; }
+-    awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/nq_$a.tsv; { awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pkhead_$a.tsv | rmap; awk -F'\t' '$1=="NOADDR" && $5=="pickany"{print $NF}' $L/pk/pkhead_$a.tsv | rtgt; } | sort -u > $L/pk/nqhead_$a.tsv
++    # (account C, 2026-12-27) the ?A0x hash of an anonymous namespace follows the compile path (lv against own_head): HEAD's names are written with the
++    # new object's hash, so the comm lines below compare the same copy with itself; debt_changed.py still compares each kept copy with HEAD's own
++    ah=$(python3 $KT/anon_hash.py $o $L/own_head/$a.obj) || stop "anon_hash $a: $ah"
++    amap() { if [ -n "$ah" ]; then sed "s/?A0x${ah#* }/?A0x${ah% *}/g"; else cat; fi; }
++    awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/nq_$a.tsv; { awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pkhead_$a.tsv | rmap; awk -F'\t' '$1=="NOADDR" && $5=="pickany"{print $NF}' $L/pk/pkhead_$a.tsv | rtgt; } | amap | sort -u > $L/pk/nqhead_$a.tsv
+     comm -23 $L/pk/nq_$a.tsv $L/pk/nqhead_$a.tsv > $L/pk/gained_$a.tsv
+     # (N1_TOOLS3) HEAD's debt is the same copy only: each copy kept by key is comdat_cmp'd with HEAD's own (kit/debt_changed.py)
+     mkdir -p $L/pk/debtcmp; comm -12 $L/pk/nq_$a.tsv $L/pk/nqhead_$a.tsv | cut -f2 | sort -u | python3 $LC/kit/debt_changed.py $NR $a $o $L/own_head/$a.obj $L/pk/debtcmp > $L/pk/changed_$a.txt || stop "debt_changed $a"
+@@ -469,7 +473,7 @@
+       awk -F'\t' -v s="$s" '$2==s' $L/pk/nq_$a.tsv >> $L/pk/gained_$a.tsv; done < $L/pk/changed_$a.txt
+     pkdebt $a $o; g=$(grep -c . $L/pk/gained_$a.tsv)
+     debt=$((debt + $(grep -c . $L/pk/nq_$a.tsv) - g)); harmless $a $o; neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv)))
+-    awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5=="pickany"{print $NF}' $L/pk/pkhead_$a.tsv | rmap | sort -u > $L/pk/nohomehead_$a.tsv
++    awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5=="pickany"{print $NF}' $L/pk/pkhead_$a.tsv | rmap | amap | sort -u > $L/pk/nohomehead_$a.tsv
+     comm -23 $L/pk/nohome_$a.tsv $L/pk/nohomehead_$a.tsv > $L/pk/nohome_gained_$a.tsv
+     # a no-home copy HEAD's object also emitted stays debt only when it is the same copy (the debt-copy check above)
+     mkdir -p $L/pk/nhcmp; comm -12 $L/pk/nohome_$a.tsv $L/pk/nohomehead_$a.tsv | python3 $LC/kit/debt_changed.py $NR $a $o $L/own_head/$a.obj $L/pk/nhcmp > $L/pk/nhchanged_$a.txt || stop "debt_changed $a (no-home)"
+--- kit/debt_changed.py
++++ kit/debt_changed.py
+@@ -27,9 +27,11 @@
+     if len(q) >= 2: m[q[0]] = q[1]
+ mp = os.path.join(out, f'DEBTMAP_{a}.tsv'); open(mp, 'w').write('old\tnew\n' + ''.join(f'{k}\t{v}\n' for k, v in m.items()))
+ inv = {v: k for k, v in rmap.items()}
++import anon_hash; ah = anon_hash.pair(new, head)   # (account C, 2026-12-27) a name on stdin has the new object's ?A0x hash; HEAD's object defines the copy under its own
++def head_name(s): return inv.get(s, s).replace('?A0x' + ah[0], '?A0x' + ah[1]) if ah else inv.get(s, s)
+ for i, s in enumerate(l.strip() for l in sys.stdin):
+     if not s: continue
+-    r = subprocess.run([sys.executable, os.path.join(kt, 'comdat_cmp.py'), s, new, head, f'--sym-b={inv.get(s, s)}', f'--map={mp}', '--norm-anon'],
++    r = subprocess.run([sys.executable, os.path.join(kt, 'comdat_cmp.py'), s, new, head, f'--sym-b={head_name(s)}', f'--map={mp}', '--norm-anon'],
+                        capture_output=True, text=True)
+-    open(os.path.join(out, f'DEBTCMP_{a}_{i}.txt'), 'w').write(f'# {s} (HEAD {inv.get(s, s)})\n' + r.stdout + r.stderr)
++    open(os.path.join(out, f'DEBTCMP_{a}_{i}.txt'), 'w').write(f'# {s} (HEAD {head_name(s)})\n' + r.stdout + r.stderr)
+     if r.returncode != 0: print(s)
+--- /dev/null	2026-12-27 04:03:59.409427777 +0000
++++ kit/anon_hash.py
+@@ -0,0 +1,22 @@
++#!/usr/bin/env python3
++"""anon_hash.py NEW.obj HEAD.obj : the ?A0x hash of the anonymous namespace in the two objects of one row: `<new> <head>` (8 hex digits each), or nothing when at most one of the two has such names.
++The hash follows the path a file is compiled at, so land_check.sh's own_head (rebuild/src/compiled/...) and its new object (lv/...) never agree. Step 5 writes HEAD's names with the new object's hash
++before it compares the lists, and debt_changed.py asks HEAD's object for its own name. One object is one file and has one hash: more than one ends the run with a message and exit 3.
++Read from the names of the symbol table."""
++import re, struct, sys
++def hashes(path):
++    d = open(path, 'rb').read(); _, _, _, symp, nsym, _, _ = struct.unpack_from('<HHIIIHH', d, 0); strt = symp + nsym * 18; r = set(); i = 0
++    while i < nsym:
++        o = symp + i * 18
++        if d[o:o + 4] == b'\0\0\0\0':   # a short name (up to 8 characters) cannot hold the 12 characters of a token
++            f = strt + struct.unpack_from('<I', d, o + 4)[0]; r |= set(re.findall(rb'\?A0x([0-9a-f]{8})', d[f:d.index(b'\0', f)]))
++        i += 1 + d[o + 17]
++    return sorted(x.decode() for x in r)
++def pair(new, head):
++    n, h = hashes(new), hashes(head)
++    for p, x in ((new, n), (head, h)):
++        if len(x) > 1: print(f'{len(x)} anonymous-namespace hashes in {p}: {" ".join(x)}'); sys.exit(3)
++    return (n[0], h[0]) if n and h else None
++if __name__ == '__main__':
++    p = pair(*sys.argv[1:3])
++    if p: print(*p)
