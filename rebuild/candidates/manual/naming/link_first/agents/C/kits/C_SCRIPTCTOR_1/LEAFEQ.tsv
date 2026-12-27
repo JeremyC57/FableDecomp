@@ -1,0 +1,63 @@
+address	head_leaf	new_leaf	map_old	map_new
+00cd4490	??0CCounter@@QAE@XZ	??0CCounter@@QAE@XZ
+00cdfeb0	??0CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00ce6cb0	??0CGameflowScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CGameflowScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00cef950	?Alloc@CGameflowScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	?Alloc@CGameflowScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00cf91f0	??_GCLadyGreyWifeManagerScript@NScript@@UAEPAXI@Z	??_GCLadyGreyWifeManagerScript@NScript@@UAEPAXI@Z
+00cfac20	??_GCQ_ArenaScript@NScript@@UAEPAXI@Z	??_GCQ_ArenaScript@NScript@@UAEPAXI@Z
+00cfad30	??0CQ_AwakeningTheOracleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CQ_AwakeningTheOracleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00d005c0	??_GCQ_AwakeningTheOracleScript@NScript@@UAEPAXI@Z	??_GCQ_AwakeningTheOracleScript@NScript@@UAEPAXI@Z
+00d005e0	??1CQ_AwakeningTheOracleScript@NScript@@UAE@XZ	??1CQ_AwakeningTheOracleScript@NScript@@UAE@XZ
+00d2d7b0	??0CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d3aff0	??_GCQ_FireHeartScript@NScript@@UAEPAXI@Z	??_GCQ_FireHeartScript@NScript@@UAEPAXI@Z
+00d73220	??0CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d782c0	??_GCQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z	??_GCQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+00d84b50	??0CQ_HeroSoulsGuildmasterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CQ_HeroSoulsGuildmasterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00da2f70	??_GCQ_MinionCampScript@NScript@@UAEPAXI@Z	??_GCQ_MinionCampScript@NScript@@UAEPAXI@Z
+00dbefa0	??_GCQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z	??_GCQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+00dbf190	??0CQ_OakValeBanditRaidScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CQ_OakValeBanditRaidScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00dc24e0	?Alloc@CQ_OakValeBanditRaidScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	?Alloc@CQ_OakValeBanditRaidScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00dc3df0	??0CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00dc3ea0	??_GCSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@UAEPAXI@Z	??_GCSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@UAEPAXI@Z
+00de0320	??0CQ_RansomVictimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CQ_RansomVictimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00debc90	??_GCQ_RansomVictimScript@NScript@@UAEPAXI@Z	??_GCQ_RansomVictimScript@NScript@@UAEPAXI@Z
+00def6a0	??0CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??_7CVtable_012c3224@@6B@	??_7CEntityScriptBase@@6B@
+00e01670	??0CDarkwoodTrader@CQ_TraderEscortScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CDarkwoodTrader@CQ_TraderEscortScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e016f0	??_GCDarkwoodTrader@CQ_TraderEscortScript@NScript@@UAEPAXI@Z	??_GCDarkwoodTrader@CQ_TraderEscortScript@NScript@@UAEPAXI@Z
+00e01710	??1CDarkwoodTrader@CQ_TraderEscortScript@NScript@@UAE@XZ	??1CDarkwoodTrader@CQ_TraderEscortScript@NScript@@UAE@XZ
+00e0afe0	??0CQ_UndeadRisingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CQ_UndeadRisingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e0e760	?Alloc@CQ_UndeadRisingScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	?Alloc@CQ_UndeadRisingScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e1da20	??_GCQ_WizardBattleScript@NScript@@UAEPAXI@Z	??_GCQ_WizardBattleScript@NScript@@UAEPAXI@Z
+00e299f0	??0CQS_ScytheInfoScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CQS_ScytheInfoScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e2ab30	??_GCQS_ScytheInfoScript@NScript@@UAEPAXI@Z	??_GCQS_ScytheInfoScript@NScript@@UAEPAXI@Z
+00e32350	??0CV_ArcheryCompetitionScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CV_ArcheryCompetitionScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e46a30	??_GCV_BordelloScript@NScript@@UAEPAXI@Z	??_GCV_BordelloScript@NScript@@UAEPAXI@Z
+00e477d0	??_GCV_BanditCampPathScript@NScript@@UAEPAXI@Z	??_GCV_BanditCampPathScript@NScript@@UAEPAXI@Z
+00e57aa0	??1CV_BookCollectingScript@NScript@@UAE@XZ	??1CV_BookCollectingScript@NScript@@UAE@XZ
+00e5d140	??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e5dde0	??0CBodyGuard@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CBodyGuard@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e5f240	??0CHenchmanComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CHenchmanComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e5f640	??0CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e5f880	??0CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e62760	??_GCV_BodyGuardScript@NScript@@UAEPAXI@Z	??_GCV_BodyGuardScript@NScript@@UAEPAXI@Z
+00e62830	??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e68e90	??_GCV_ChickenKickingScript@NScript@@UAEPAXI@Z	??_GCV_ChickenKickingScript@NScript@@UAEPAXI@Z
+00e7b2c0	??_GCV_ExposeMayorScript@NScript@@UAEPAXI@Z	??_GCV_ExposeMayorScript@NScript@@UAEPAXI@Z
+00e83920	??0CFisticuffsMember@CV_FisticuffsClubScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CFisticuffsMember@CV_FisticuffsClubScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e839f0	??1CFisticuffsMember@CV_FisticuffsClubScript@NScript@@UAE@XZ	??1CFisticuffsMember@CV_FisticuffsClubScript@NScript@@UAE@XZ
+00e8b730	??_GCV_FisticuffsClubScript@NScript@@UAEPAXI@Z	??_GCV_FisticuffsClubScript@NScript@@UAEPAXI@Z
+00eb2000	??0CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??_7CVtable_012c3224@@6B@	??_7CEntityScriptBase@@6B@
+00eb6a90	??_GCV_MurderTwistFinalScript@NScript@@UAEPAXI@Z	??_GCV_MurderTwistFinalScript@NScript@@UAEPAXI@Z
+00ed7620	??_GCV_SwordInTheStoneScript@NScript@@UAEPAXI@Z	??_GCV_SwordInTheStoneScript@NScript@@UAEPAXI@Z
+00ed76e0	??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CScriptBaseNative@@QAE@XZ	??0CScriptBase@@QAE@XZ
+00ed76e0	??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??_7CScriptThingConstructorView@@6B@	??_7CScriptThing@@6B@
+00ed76e0	??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+00ed7d50	??0CTB_Bard@CV_TalentlessBardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CTB_Bard@CV_TalentlessBardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00ed7db0	??_GCTB_Bard@CV_TalentlessBardScript@NScript@@UAEPAXI@Z	??_GCTB_Bard@CV_TalentlessBardScript@NScript@@UAEPAXI@Z
+00edacf0	??_GCV_TalentlessBardScript@NScript@@UAEPAXI@Z	??_GCV_TalentlessBardScript@NScript@@UAEPAXI@Z
+00ee02c0	??0CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00ee40d0	??_GCV_TravellingHeroesScript@NScript@@UAEPAXI@Z	??_GCV_TravellingHeroesScript@NScript@@UAEPAXI@Z
+00ee41f0	??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00ee6c30	??_GCV_TourGuideScript@NScript@@UAEPAXI@Z	??_GCV_TourGuideScript@NScript@@UAEPAXI@Z
+00ee6c50	??1CV_TourGuideScript@NScript@@UAE@XZ	??1CV_TourGuideScript@NScript@@UAE@XZ
+00ee8c10	??_GCCS_OakValeRevisitedScript@NScript@@UAEPAXI@Z	??_GCCS_OakValeRevisitedScript@NScript@@UAEPAXI@Z

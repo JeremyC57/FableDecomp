@@ -5954,3 +5954,5 @@ date	account	item	kind	status	note
 2026-12-27	C	00d005c0	naming	claimed	C_SCRIPTCTOR_1 (second machine, D1): thin row of 00cfad30, its object changes
 2026-12-27	C	rebuild/include/engine/CFeatDef.h	naming	claimed	C_SCRIPTSPAWN_1 (second machine, D1): constructor left implicit behind a switch
 2026-12-27	C	00a0d410,00a0d4a0,00a0d950,00a5fda0,00a673a0,00a673b0,00a0d2d0,00a0d3d0,rebuild/include/engine/CLinkedList.h,rebuild/include/engine/CAInputProcess.h,rebuild/include/engine/CConsoleVariable.h	naming	claimed	C_INPUTCON_1 (second machine, D2): input and console, 17 rows
+2026-12-27	C	00502170	naming	claimed	C_LEVELWAD_1 (second machine, D2): thin row of 00501d30 now
+2026-12-27	C	00a5b760	naming	claimed	C_FILEFONT_1 (second machine, D2): thin row of 00a5b710, whose file stays as it is

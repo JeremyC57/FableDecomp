@@ -1,0 +1,2 @@
+address	from	to	rule
+00cd4490	NODUPLICATES	ANY	inline in the class; expanded in 0x00E5D140, 0x00D90290, 0x00D907B0, 0x00D90B30 and 0x00EFCC50, no call and no reference to the address in Fable.exe; FableWin.pdb has it once, in register_scripts.obj directly behind its first user, among the functions of CQ_HobbeCaveScript, as a function made on demand

@@ -1,0 +1,4 @@
+address	leaf
+00414e30	??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z
+00501d30	?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+00502170	?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z
