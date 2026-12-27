@@ -1,0 +1,5 @@
+00eeea90 | editor: - | C: claimed C_SPAWNEDHDR_4: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED4/DOUBLE_NAMES/variables.tsv
+00eeec00 | editor: - | C: claimed C_SPAWNEDHDR_4: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED4/DOUBLE_NAMES/functions_3.tsv
+00eeed20 | editor: - | C: claimed C_SPAWNEDHDR_4: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED4/DOUBLE_NAMES/functions_3.tsv ED4/DOUBLE_NAMES/variables.tsv
+00eeef70 | editor: - | C: claimed C_SPAWNEDHDR_4: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+rows 101 hits 4

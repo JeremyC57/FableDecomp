@@ -1,0 +1,6 @@
+004abe90 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED2/OPT3.tsv ED4/DOUBLE_NAMES/functions_1.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+004abec0 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED1/ALLRS6/HAND.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+004abf00 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED1/ALLRS6/HAND.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+00891d50 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00e9d800 | editor: - | C: claimed C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row  | WIP: ED2/CURE_TABLE.tsv
+rows 10 hits 5

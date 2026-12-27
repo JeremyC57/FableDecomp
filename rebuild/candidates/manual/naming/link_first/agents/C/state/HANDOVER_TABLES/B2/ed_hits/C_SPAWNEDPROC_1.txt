@@ -1,0 +1,34 @@
+00ce1af0 | editor: - | C: claimed C_SPAWNEDHDR_1: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00ce1c70 | editor: - | C: claimed C_SPAWNEDPROC_1 (second machine, D1): homes of SuspendableProcess with templates of their  | WIP: ED2/CURE_TABLE.tsv
+00ce6be0 | editor: - | C: claimed C_SPAWNEDHDR_1: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00d0edb0 | editor: - | C: claimed C_SPAWNEDHDR_1: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00d172e0 | editor: - | C: claimed C_SPAWNEDHDR_1: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00d2d6d0 | editor: - | C: claimed C_SPAWNEDHDR_1: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00d3ad60 | editor: - | C: claimed C_SPAWNEDHDR_1: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED4/DOUBLE_NAMES/variables.tsv
+00da6d50 | editor: - | C: claimed C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00da7830 | editor: - | C: claimed C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00da8480 | editor: - | C: claimed C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e052d0 | editor: - | C: claimed C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e07640 | editor: - | C: claimed C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e0e2e0 | editor: - | C: claimed C_SPAWNEDHDR_4: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED4/DOUBLE_NAMES/variables.tsv
+00e0e700 | editor: - | C: claimed C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e1f780 | editor: - | C: claimed C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e2c100 | editor: - | C: claimed C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e2ea60 | editor: - | C: claimed C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e374c0 | editor: - | C: claimed C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e39540 | editor: - | C: claimed C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED4/DOUBLE_NAMES/variables.tsv
+00e54200 | editor: - | C: claimed C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e6b3a0 | editor: - | C: claimed C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e76920 | editor: - | C: claimed C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED4/DOUBLE_NAMES/variables.tsv
+00e7bd60 | editor: - | C: claimed C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e7c830 | editor: - | C: claimed C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e7f030 | editor: - | C: claimed C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED4/DOUBLE_NAMES/variables.tsv
+00e8cb40 | editor: - | C: claimed C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e8d240 | editor: - | C: claimed C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00e9e0b0 | editor: - | C: claimed C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00ed5f50 | editor: - | C: claimed C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00ed75c0 | editor: - | C: claimed C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00edd000 | editor: - | C: claimed C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED2/CURE_TABLE.tsv
+00eeea90 | editor: - | C: claimed C_SPAWNEDHDR_4: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED4/DOUBLE_NAMES/variables.tsv
+00eeed20 | editor: - | C: claimed C_SPAWNEDHDR_4: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #defi | WIP: ED4/DOUBLE_NAMES/functions_3.tsv ED4/DOUBLE_NAMES/variables.tsv
+rows 37 hits 33
