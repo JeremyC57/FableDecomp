@@ -1,0 +1,4 @@
+address	module	name	manifest_name_now	manifest_module_now
+007bf3d0	NThingShot::CTCShotDefinitionBase	HasPassedTarget	HasPassedTarget	CTCShotDefinitionBase
+007c2480	NThingShot::CTCShotDefinitionBase	UpdateEffects	UpdateEffects	CTCShotDefinitionBase
+007c25a0	NThingShot::CTCShotDefinitionBase	InitAttachedEffects	InitAttachedEffects	CTCShotDefinitionBase
