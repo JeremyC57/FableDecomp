@@ -47,8 +47,8 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 | C_LEVELWAD_1 (B2/D2, 3 rows 00501d30 00502170 00414e30) | 00414e30 is on the MAY list already; free to build and gate after my reading |
 | later B2/D2 | C_GRAPHBANK_1, C_INPUTCON_1, C_FILEFONT_1, C_NAVSOUND_1: FullDecomp-B HANDOVER_TABLES/B2/research/ENGINE_PLAN.md; 0x00A5B710 is claimed by A |
 | C_SCRIPTCTOR_1 (B2/D1, 62 rows, 9 headers, 45 tables) | read+accepted 86af602a96 (11:42); full gate on B2, then hand-over (HANDOVER_TABLES/B2/kits), store.sh, log entry |
-| C_SCRIPTSPAWN_1 (B2/D1, 10 rows, 2 headers) | claimed; MAY line 00f344c0 asked 11:42; inline_depth(0) round the constructor of CSpawnedFunc1 only, after one exact flag search on one row; PK_DEBT line ??0CSubDefClassBase with emitter 00f336f0 |
-| C_INPUTCON_1 (B2/D2, 17 rows, 5 headers, 8 tables) | claimed; MAY line 00414f30 asked 11:42; /Gr on 00a5ffd0 00a5fda0; cures 00a0d290 00a0d4a0. Then C_FILEFONT_1 (00a5b760; 0x00A5B710 is A's) |
+| C_SCRIPTSPAWN_1 (B2/D1, 10 rows, 2 headers) | claimed; MAY line 00f344c0 in (3b7f821bab); inline_depth(0) round the constructor of CSpawnedFunc1 only, after one exact flag search on one row; PK_DEBT line ??0CSubDefClassBase with emitter 00f336f0 |
+| C_INPUTCON_1 (B2/D2, 17 rows, 5 headers, 8 tables) | claimed; MAY line 00414f30 in (3b7f821bab); /Gr on 00a5ffd0 00a5fda0; cures 00a0d290 00a0d4a0. Then C_FILEFONT_1 (00a5b760; 0x00A5B710 is A's) |
 | Second machine, later | small kit for 00d907b0 00d90b30 (names CQ_HobbeCaveScript@NScript, CScriptThing table); D2's search for deleting destructors that do less than their home; list ENGINE_USED_COPIES.tsv on FullDecomp-B |
 | C_HEROEXP_1 (CB1, 72 rows; one file with six functions: 006d6510 006d6590 006d6770 006d6850 006d6f60 006d6fa0) | drafts equal, trial again with 72 rows; 0x0064A060 left out until C_PGUIDEF_1 has landed; 0x007475C0 becomes CTCStealth::GetAudibilityMultiplier; private 0x006D73D0 with all five callers |
 
