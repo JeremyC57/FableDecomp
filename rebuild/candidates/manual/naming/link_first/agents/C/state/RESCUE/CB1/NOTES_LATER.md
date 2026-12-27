@@ -59,3 +59,7 @@ C_OPENTAB_3 README, name of 0x004AB470 (main 27 Dec): best guess, descriptive li
 note: a missing #include makes the wine cl hang (rc 124), it is not a compiler loop
 006b5fb0 (??0CThemeChannel@@), 006b63c0 (??4CEnvironmentGameTickState@@ U): names lack the outer class; could be rebased on CEnvironment.h/CIDrawEnvironment.h; CEnvironment.h OldWindSpeed +0xc19 in the TICKSTATES branch is wrong (PDB gap 15 -> +0xc1c)
 - 004db97b 004db9c8 004dbaaf (main, 27 Dec): _Rb_tree_base constructors, landed as Alloc_64ByteStruct / Alloc_24ByteStruct_6 / _8; one caller each: 004dd2d7, 004dd301, 004dd3c4. Names from self calls of C_OPENTAB_2. Also 00679560 (+0067c570): per-tree size settings so its unused tree copies equal their homes.
+- 004f9df8 (??_GCCardPositionsDef copy): inline_depth 1,2,3 at the end of the file tried 27 Dec: ??_G keeps the call of ~CCardPositionsDef in all; depth 1 and 2 change ~ itself (v12/xcure). The draft in o2/dropped gives DIFF at 5 with the present o2/inc: look first.
+  Lead 27 Dec: implicit members take the pragma state of the place where the CLASS HEADER stands.
+- 0067cc50/0067cdd0 (thin of 0067c720): inline_depth(0) round the CBlurredAttitudesDef include does not cure ??4CDefClassBase (its ctor/dtor copies then differ): stay with PK_DEBT + home first (order_link.py: no new ring for the three pairs)
+- 004f9df8 open work: a class header under optimize("t") + inline_depth(1) expands ??_G and calls ~vector as the home, 40 bytes (add esp,4); inline_depth not allowed in kits.

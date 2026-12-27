@@ -1,8 +1,8 @@
 # C_OPENTAB_5: in-game menu, quest screen, weapon component, the 3D views and CEnvironment from the shared headers
 
-Account C link-first kit, @@NALL@@ rows, all edited. Part four; C_OPENTAB_1, C_OPENTAB_2 and C_OPENTAB_3 are the parts before it.
+Account C link-first kit, @@NALL@@ rows: 49 edited and eight that join without a change of their own (see "On top"; the build got them on its --model list). Part four; C_OPENTAB_1, C_OPENTAB_2 and C_OPENTAB_3 are the parts before it.
 
-**Two families in one kit.** They share no file, no header and no row. Family A has 36 rows: CTCInGameMenu, CTCQuestCompletionUI, CTCWeapon, CInputProcessControlSpirit, std::map<CWideString, bool> and the views of NDisplayView. Family B has 13 rows: CEnvironment and the classes that its constructor needs.
+**Two families in one kit.** They share no file, no header and no row. Family A has 36 rows: CTCInGameMenu, CTCQuestCompletionUI, CTCWeapon, CInputProcessControlSpirit, std::map<CWideString, bool> and the views of NDisplayView. Family B has 13 edited rows and the eight that join: CEnvironment and the classes that its constructor needs.
 
 **Claims.** The claim lines name family B's rows and headers under C_OPENTAB_6. That name is not used for a kit.
 
@@ -57,7 +57,7 @@ Account C link-first kit, @@NALL@@ rows, all edited. Part four; C_OPENTAB_1, C_O
 - **pick-any, as members of a class template:** the three constructors of std::map<CWideString, bool>, 0x004857BC, 0x00485AC5 and 0x00486055. The five deleting destructors become pick-any by the language's rule.
 - **No scaffolding** is in the sources of this kit.
 
-**On top.** The offset of OldWindSpeed was wrong in the shared header engine/CEnvironment.h under the old switches _UPDATE and _TICKSTATES: +0xC19 in place of +0xC1C of the tick state. 0x006B2B44 in Fable.exe writes the member at +0xC70 of CEnvironment, and the tick state starts at +0x54. No landed function changes by it: no row reaches the member through the header. The two that use it, 0x006B2B10 and 0x006B63C0, still have local classes (see "Open work").
+**On top.** The offset of OldWindSpeed was wrong in the shared header engine/CEnvironment.h under the old switches _UPDATE and _TICKSTATES: +0xC19 in place of +0xC1C of the tick state. 0x006B2B44 in Fable.exe writes the member at +0xC70 of CEnvironment, and the tick state starts at +0x54. Ego_r.pdb has OldWindDirection at 3229 and OldWindSpeed at 3244 of the tick state, 15 bytes apart, and so has the header now: +0xC0D and +0xC1C. Fable.exe says the same: in the assignment of the tick state 0x006B63C0, `lea edx,[ebx+0C0Dh]` at 0x006B64CC and `lea eax,[esi+0C0Dh]` at 0x006B64D4 take OldWindDirection, `mov eax,[ebx+0C1Ch]` at 0x006B64E8 and `mov [esi+0C1Ch],eax` at 0x006B64EF copy OldWindSpeed. No instruction from 0x006B0000 to 0x006B9000 has the displacement +0xC19. No row reaches the member. Eight rows see the text of it, 0x006B2CA0 0x006B3FF0 0x006B42F0 0x006B7310 0x006B7320 0x006B7330 0x006B7340 0x006B7350; they are in the kit without a change of their own. The two that use it, 0x006B2B10 and 0x006B63C0, still have local classes (see "Open work").
 
 ## Names
 
@@ -140,6 +140,7 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 
 ## Open work
 
+- **0x006B3FF0** has a strong body of CEnvironment::GetRainStrength beside its home 0x006B2BD0, as at HEAD; the kit does not change it. Fable.exe calls 0x006B2BD0 at 0x006B227F and 0x007B1DB8 and expands it in 0x006B3FF0: a written function of the same source file.
 - **0x006B2B10 and 0x006B63C0** of CEnvironment keep their local classes. The names of 0x006B63C0 and 0x006B5FB0 lack the outer class.
 - **0x0069E980** `CView3DBase::Render` stays out of the kit. It calls 0x0069E870 as a public member; both PDBs have it protected.
 - **Old names in rows outside the kit.** Their bindings stay valid: 0x0049166E calls 0x00485D30 as `CEnginePrimitiveHandleVector::CEnginePrimitiveHandleVector`, 0x009E2E30 calls 0x0099A2F0 as `N_0099a2f0::CBaseObject::CBaseObject`.

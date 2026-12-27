@@ -1,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation_008c3a80.cpp b/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation_008c3a80.cpp
+index fc4d384..d05a218 100644
+--- a/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation_008c3a80.cpp
++++ b/rebuild/src/compiled/00/8c/CCombatActionStrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation_008c3a80.cpp
+@@ -29,5 +29,5 @@
+ 
+ bool CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToUseRotationInAnimation() const
+ {
+-    return false;
++    return true;
+ }

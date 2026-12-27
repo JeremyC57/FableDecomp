@@ -283,3 +283,17 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 18:56: C_SUBCOMP_1 STORED e37d69d18e 65=65, log entry.
 - 18:58: C_ACTPTR_1 = 83 rows (with C_ACTBASE_1), novtable condition in CTCScriptedControl.h:90 YES (new switch FABLE_RETAIL_VT_CTCSCRIPTEDCONTROL_ACTIONBASE); no PK_DEBT, no order pairs. C_ACTPTR_2 building.
 - 19:02: C_OPENTAB_2 STORED 3d2c231972 120=120 (overrides FORCE_STOP_READ SHIP_UNUSED_OK SHIP_DIFFCOPY_OK SHIP_LOCALMODEL_OK), log entry asks A about 004F9DF8's copy. _3 builds on 26005b61f7, gate after _2 landed. watcher log_seen597.
+- 19:03: backup pushed; next ~19:35.
+- 19:05: C_ACTPTR_2 ACCEPTED 8e9fc614 (gate on B2, rd_ saved). C_APPEAR_1 (D2, 25) list+headers YES; MAY 007a6650 asked; must take C_OPENTAB_2's CMultiStaticMeshDef.h. D1 gets singles 009e99c0 00b0f310 007876d0 00850410 00900241, then 00415e50; 00e386e0 into a D1 kit with order pair 00ef7ab0:00e386e0 (no ring, checked). CB1 later: 004f9df8 0067cc50 0067cdd0 with PK_DEBT+pair. 148 open split: OPENTAB_2 24, movie 23, COMBATACT 15, OPENTAB_3 13, APPEAR 12, ACTPTR_1 12, OPENTAB_5 8, ACTPTR_2 7, ACTPTR_3 6, singles 5, SCRIPT_LEFT 5, GSI 3, SHAPES 2, SCRIPTREST 2, CB2 2, others.
+- 19:08: C_COMBATACT_1 LANDED 3ccba952da, lcheck 0 differing, claims done; 1904-2=1902 tables, 133 rows left; census full. OPENTAB_5 now 57 rows (8 CEnvironment claimed, no switch). watcher log_seen598.
+- 19:08: C_SHAPES_1 VT_GONE line for 006e11f0 YES (checked in exe), rebuild, then steps 6 6b 7b + sha. C_TESTS_2 (CB2, 10 rows: 00e02950 + nine tests) YES, build after SHAPES. 00f051d0 RESTS (1272 1384 1416 1480 for 1224).
+- 19:09: OPENTAB_5: 8 CEnvironment rows' objects identical, evidence +0xC1C at 006b64e8/006b64ef given; GetRainStrength strong pair (006b3ff0/006b2bd0) stays open as at HEAD. OPENTAB_3 build 2 runs.
+- 19:12: C_SUBCOMP_1 LANDED 5d91958eb1; C_OPENTAB_2 QUEUED 6693c18c01 (004f9df8 stays OPEN work: draft whose only difference is an unused copy may come); MAY 007a6650 in (RENAMED.tsv line needed: HEAD's name lacks NTCMessages). watcher log_seen599.
+- 19:13: C_ACTPTR_2 STORED da66820e33 55=55, log entry. Next at B2 lock: C_SCRIPTREST_1, C_ACTPTR_3.
+- 19:14: C_ACTPTR_3 ACCEPTED 041c0e63 (gate on B2; all 6 rows on ED1/ED2 lists but claims C). C_APPEAR_1 26th row 0071ee70 YES (name 2 PDBs).
+- 19:17: C_SCRIPTREST_1 ACCEPTED 7db8f005 (gate B2, rd_ saved). D1's plan for singles (009e99c0 00b0f310 00850410 00900241+0090027f, 007876d0+004d483f+004d486f) YES; MAY 004d483f asked; claims in.
+- 19:18: C_TESTS_2 ACCEPTED cb73a8ce, gate at CB2. Disk 2.5 GB.
+- 19:21: C_ACTPTR_3 STORED 6c8fecf60c 50 files, log entry; C_ACTPTR_2 QUEUED 51d356da8d; later row 00778de0 CTCDNavigationSeed::Create. C_SCRIPTREST_1 gate at B2. watcher log_seen600.
+- 19:23: C_SCRIPTREST_1 STORED 432fc46cbc 55=55, log entry. C_CARDVEC_1 (CB1 later kit, 34+ drafts: nine later rows, 004ebdf1, 12 new claims + 0067cdd0 from ED4, CCardDef.h); 004ebdf1 needs DESCRIPTIVE line (told A). 00778de0 = NEW row, waits for owner like 0082cfd0 (bytes in public repo). Novtable question closed (7 rows, none wrong). C_ACTPTR_1 before build.
+- 19:24: MAY 004d483f in; D1 engine kit may build; C_ACTPTR_3 QUEUED 002659df41. watcher log_seen601.
+- 19:27: C_TESTS_2 STORED 9fdc1b8987 46=46. CB2 next C_PGUI_1 (CPlayerGui: 00437500 004387f0 00438aa0 0043a080 0043a380 0043cb60 + CScreenMessage header), claims in; draft only.

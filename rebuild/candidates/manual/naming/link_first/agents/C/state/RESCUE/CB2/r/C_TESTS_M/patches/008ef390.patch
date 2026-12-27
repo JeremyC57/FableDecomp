@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp b/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
+index 925e80a..489b254 100644
+--- a/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
++++ b/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
+@@ -56,5 +56,5 @@ void CTCTavernGameCoinBase::EnterGame()
+     ParentThing->PeekBaseDef().GetSubDef(&def);
+     Arrow = CreateGamePiece(def->ArrowDefIndex);
+     Arrow1 = CreateGamePiece(def->ArrowDefIndex);
+-    Arrow2 = CreateGamePiece(def->ArrowDefIndex);
++    Arrow1 = CreateGamePiece(def->ArrowDefIndex);
+ }
+\ No newline at end of file

@@ -123,6 +123,12 @@ private:
 }
 #endif
 class CQuestManager : public CTBaseSingletonNoDefaultAlloc<CQuestManager> {
+#ifdef FABLE_RETAIL_CQUESTMANAGER_DAYORNIGHTONLYSTRING
+public:
+    // Opt-in (row 0x00702B10): public const in Ego_r.pdb and FableWin.pdb. Declaration only, no layout change.
+    CCharString GetDayOrNightOnlyStringFromFullSectionName(const CCharString& sectionName) const;   // 0x004AF350
+private:
+#endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ATTACHENTITIES
 public:
     // Opt-in (row 0x004B26B0): Ego_r.pdb / FableWin.pdb ?AttachExistingScriptedEntitiesToScript@CQuestManager@@QAEXAAVCScriptBase@@@Z

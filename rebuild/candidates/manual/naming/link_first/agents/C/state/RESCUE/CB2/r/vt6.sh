@@ -10,4 +10,4 @@ for a in ${@:-$(cat $R/in.txt)}; do o=$R/e/$a.obj; [ -f $o ] || o=$R/cmp/$a.new.
  timeout 300 nice -n 12 python3 -B $LC/vtgate2.py $h > $D/head_$a.txt 2>&1
  for e in $(python3 -B $LC/vtbetter.py --emitters $a $G); do [ -f $R/e/$e.obj ] && VTG_EXTRA=$X python3 -B $LC/vtgate2.py $R/e/$e.obj > $D/em/vt_$e.txt 2>&1; done
  if [ "$v" = "GATE2 OK" ]; then b=OK; VTB_HEAD_OBJ=$h python3 -B $LC/vtbetter.py $a $D/head_$a.txt $D/now_$a.txt $G $D/em > $D/b_$a.txt 2>&1; { [ "$(grep -c "??_7" $D/now_$a.txt)" -lt "$(grep -c "??_7" $D/head_$a.txt)" ] || grep -q "^$a" $G; } && grep -q "STOP " $D/b_$a.txt && b=STOP; else VTB_HEAD_OBJ=$h python3 -B $LC/vtbetter.py $a $D/head_$a.txt $D/now_$a.txt $G $D/em > $D/b_$a.txt 2>&1 && b=BETTER || b=STOP; fi
- echo "$a $b | $v" >> $R/vt6.txt; done; awk '{print $2}' $R/vt6.txt | sort | uniq -c; echo VT6_DONE >> $R/vt6.txt
+ echo "$a $b | $v" >> $R/vt6.txt; done; awk '{print $2}' $R/vt6.txt | sort | uniq -c; grep "EMITS NO TABLE" $R/vt6.txt | while read a x; do grep -q "^$a" $G || echo "STOP $a $x: gate step 6 wants a VT_GONE.tsv line (C_SHAPES_1, 2026-12-27)"; done; echo VT6_DONE >> $R/vt6.txt

@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_EndRound_008f1720.cpp b/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_EndRound_008f1720.cpp
+index fa3658e..5ba54b5 100644
+--- a/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_EndRound_008f1720.cpp
++++ b/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_EndRound_008f1720.cpp
+@@ -63,6 +63,5 @@ void CTCTavernGameCardBase::EndRound()
+                                      NGraphicAppearance::MESH_EFFECT_PRIORITY_TARGETING, this);
+     }
+     Cards.clear();
+-    SelectedCard = 0;
+     HighlightedCard = 0;
+ }
+\ No newline at end of file
