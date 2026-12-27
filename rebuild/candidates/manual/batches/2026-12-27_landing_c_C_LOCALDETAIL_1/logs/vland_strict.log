@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00b9ab30   WARN STANDIN_LEAF ?AddRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z (catalog CEnginePrimitiveManagerRepeatedStaticMeshes::CreatePrimitive; names another function)
+00b9ab30   RELOCATION_MATCH PASS   CreatePrimitive
+
+WINS: 1
+  00b9ab30 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedStaticMeshes::?AddRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+addr       parity           behav  name
+00bfb750   MATCH            PASS   GFDataIsInsideBlock<C4DVector*>
+
+WINS: 1
+  00bfb750 MATCH _global::??$GFDataIsInsideBlock@PAVC4DVector@@@@YI_NAAPAVC4DVector@@PAXJ@Z
+addr       parity           behav  name
+00b9c710   WARN STANDIN_LEAF ??_GCEngineInternalPrimitiveRepeatedStaticMesh@@UAEPAXI@Z (catalog CEngineInternalPrimitiveRepeatedStaticMesh::`scalar_deleting_destructor'; names another function)
+00b9c710   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00b9c710 RELOCATION_MATCH CEngineInternalPrimitiveRepeatedStaticMesh::??_GCEngineInternalPrimitiveRepeatedStaticMesh@@UAEPAXI@Z

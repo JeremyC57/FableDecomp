@@ -1,0 +1,5 @@
+?AddRepeatedStaticMesh@CLocalDetailRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@@@Z	00b32f70
+?IsObjectOffsetsInRange@@YI_NPAPAVC4DVector@@PAXJ@Z	00bfb750
+?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@QAE?AUCAddMeshDesc@@XZ	00bf9bc0
+?SetupPrimitiveDesc@RepeatedMeshView@@QAE?AUCAddMeshDesc@@XZ	00bf9bc0
+?UpdateRepeatedStaticMesh@CLocalDetailRenderer@@QAEXAAVCEnginePrimitiveHandle@@ABUCAddMeshDesc@@@Z	00b31fe0

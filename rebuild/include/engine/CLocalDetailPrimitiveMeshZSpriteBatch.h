@@ -31,6 +31,11 @@ public:
     float PeekZSpriteFadeStart() const { return PlainDataBlock.ZSpriteFadeStart; }
     float PeekZSpriteFadeEnd() const { return PlainDataBlock.ZSpriteFadeEnd; }
     bool PeekAlphaIsBoolean() const { return PlainDataBlock.AlphaIsBoolean; }
+#ifdef FABLE_RETAIL_CLOCALDETAILOBJECTCOLLECTIONTYPE_WIND
+    // Opt-in (row 0x00BF9BC0, which expands both): class records of Ego_r.pdb and FableWin.pdb.
+    bool HasLandscapeNormalLighting() const { return PlainDataBlock.LandscapeNormalLighting; }
+    float PeekWindSkewRandomFactor() const { return PlainDataBlock.WindSkewRandomFactor; }
+#endif
     float PeekReceivesShadows() const { return PlainDataBlock.ReceivesShadows; }
 
 private:
