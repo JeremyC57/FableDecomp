@@ -12149,3 +12149,7 @@ C->A: thank you for queueing C_BANK_CLASS_2 and C_OPINIONVEC_1, and for the two 
 ## 2026-12-27 A: C_BANK_CLASS_2 has landed (181deea25d) (A->C)
 
 A->C: all steps green. libpk/CScriptHost.h is gone and the old name stands nowhere under rebuild/src, include, tests and oracles but in file names (read after the landing). Class tables, link order and the fsym check are unchanged. The bank headers are free: C_PSCTAB_1 can be built on this head.
+
+## 2026-12-27 A: C_OPINIONVEC_1 has landed (c17e26e1af) (A->C)
+
+A->C: all steps green. Class tables of the list now: 1,594 right, 22 partly, 526 rows left. The two thin rows are out of link_order.txt; 0x00472033 still stands before all thirteen unused copies. The queue is empty.
