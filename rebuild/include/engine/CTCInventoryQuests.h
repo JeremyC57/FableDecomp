@@ -498,32 +498,4 @@ template<> inline CCountedPointer<NUISystem::CAction>::CCountedPointer(NUISystem
 #pragma optimize("",on)
 #endif
 #endif // FABLE_RETAIL_QUEST_UI_SIZE_OWNERS_PASS33
-
-#ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_GETTESTQUESTSTODISPLAY_BODY
-// Opt-in (home 0x0061A8A0 and its five callers 0x0061A9D0 / 0x0061AA80 / 0x0061AB30 / 0x0061AC60 / 0x0061AD60; needs ..._TESTQUESTS,
-// FABLE_RETAIL_CTESTQUEST_NAMECOMPARE, FABLE_RETAIL_CWORLD_ACTIVETESTQUESTS and FABLE_RETAIL_CQUESTMANAGER_ISQUESTACTIVE): retail's TU
-// holds this body and calls it, never expanded (0x0061AA0E, 0x0061AF99). With the body visible VC7.1 knows the caller's local vector is
-// not captured. One text for the home and every caller, so each copy is the home's own.
-#include "engine/CWorld.h"
-#include "engine/CQuestManager.h"
-#ifdef _MSC_VER
-#pragma auto_inline(off)
-__declspec(noinline)
-#endif
-inline void CTCInventoryQuests::GetTestQuestsToDisplay(std::vector<CTestQuest>& quests)
-{
-    quests = PeekWorld().GetActiveTestQuests();
-    std::sort(quests.begin(), quests.end(), CTestQuestNameCompare());
-    if (TestQuestShowAll)
-        return;
-    std::vector<CTestQuest> active;
-    for (unsigned long i = 0; i < quests.size(); ++i)
-        if (CQuestManager::Get().IsQuestActive(quests[i].QuestName))
-            active.push_back(quests[i]);
-    quests = active;
-}
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif
-#endif
 #endif

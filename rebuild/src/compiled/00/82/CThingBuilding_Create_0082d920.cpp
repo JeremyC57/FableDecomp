@@ -27,6 +27,11 @@
 #include "engine/CRightHandedSet.h"
 #include "engine/CTCParamsPhysicsBase.h"
 
+bool CThingBuilding::ConstructFromParams(long def_index, const C3DVector& position, long creation_type, const CCharString& script_name)      // 0x0082CFD0
+{
+    return CThingGameObject::ConstructFromParams(def_index, position, creation_type, 1, script_name, 0, 0, true);
+}
+
 CThingBuilding* FABLE_FASTCALL CThingBuilding::Create(long def_index, const C3DVector& position, long creation_type, const CCharString& script_name)
 {
     CThingBuilding* building = (CThingBuilding*)Alloc();

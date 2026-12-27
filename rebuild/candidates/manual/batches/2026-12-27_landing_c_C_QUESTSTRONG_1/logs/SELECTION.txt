@@ -1,0 +1,2 @@
+SELECTION_CHANGE 0061a8a0 ANY -> NODUPLICATES stated in TO_STRONG.tsv (written in the class's own source file: FableWin.pdb has its lines in tc_inventory_quests.cpp, 1042 to 1061, in line order behind its five callers (776 to 1017); srclines.py) ?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z
+SELECTION_CHANGE summary: 6 rows measured, 5 unchanged, 1 changed, 0 not measured

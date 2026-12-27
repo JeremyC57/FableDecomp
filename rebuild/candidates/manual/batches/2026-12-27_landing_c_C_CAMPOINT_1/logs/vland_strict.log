@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0082d920   RELOCATION_MATCH PASS   Create
+
+WINS: 1
+  0082d920 RELOCATION_MATCH CThingBuilding::?Create@CThingBuilding@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z

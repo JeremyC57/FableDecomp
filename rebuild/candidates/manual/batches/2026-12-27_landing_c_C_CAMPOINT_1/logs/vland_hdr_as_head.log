@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007e8870   RELOCATION_MATCH PASS   Construct
+
+WINS: 1
+  007e8870 RELOCATION_MATCH CTCDCameraPoint::?Construct@CTCDCameraPoint@@AAEXABVC3DVector@@@Z

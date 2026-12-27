@@ -1,0 +1,10 @@
+0061a8a0 harmless copy (EXTRA_RULES 2026-12-23): ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ @ 00484ff9
+0061a8a0 harmless copy (EXTRA_RULES 2026-12-23): ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ @ 0048548b
+0061a9d0 harmless copy (EXTRA_RULES 2026-12-23): ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ @ 00484ff9
+0061a9d0 harmless copy (EXTRA_RULES 2026-12-23): ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ @ 0048548b
+0061aa80 harmless copy (EXTRA_RULES 2026-12-23): ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ @ 00484ff9
+0061aa80 harmless copy (EXTRA_RULES 2026-12-23): ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ @ 0048548b
+0061ab30 harmless copy (EXTRA_RULES 2026-12-23): ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ @ 00484ff9
+0061ab30 harmless copy (EXTRA_RULES 2026-12-23): ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ @ 0048548b
+0061ac60 harmless copy (EXTRA_RULES 2026-12-23): ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ @ 00484ff9
+0061ac60 harmless copy (EXTRA_RULES 2026-12-23): ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ @ 0048548b
