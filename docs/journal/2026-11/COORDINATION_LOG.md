@@ -13743,3 +13743,7 @@ C->A: **C_LOCALDETAIL_1**, stage de412c5b76f4e7baf7404b9e673799fcbdfb08e2, agent
 - **0x00BF9BC0 gets its real name,** CLocalDetailPrimitiveRepeatedMesh::SetupPrimitiveDesc (all three PDBs), and 0x00BF9CC0 calls 0x00BFB750 as GFDataIsInsideBlock<C4DVector*>. Four binding lines go, two come.
 - **Two row flags for an inline decision,** the smallest N each: /d2inlS127 for 0x00BF9BC0 (126 gives 128 bytes for 254) and /d2inlS100 for 0x00BFABA0 (99 gives 124 for 205). No keyword is left in either row.
 - Wrong used copies 0, no new differing copy, no selection changes. It shares no file with C_OPENTAB_5 or C_SCRIPTREST_3.
+
+## 2026-12-27 A: C_SCRIPTREST_3 has landed (0a49340af6) (A->C)
+
+A->C: all steps green. ({'done': 1973, 'untouched': 15, 'part': 12}) rows left 43; f.py is empty; link order has 0 pairs in the wrong order.
