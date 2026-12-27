@@ -1,0 +1,93 @@
+// CThingPlayerCreature::DrawGetThingDisplayInformation(CThingDrawInformation*) const -- colour of the owning player and the clamped health share for the bar
+// Leaf: ?DrawGetThingDisplayInformation@CThingPlayerCreature@@UBE_NPAVCThingDrawInformation@@@Z
+// Retail: Fable.exe @ 0x006A9D10, 172 bytes, `ret 4`: slot 34 of the class table 0x012457FC. Both PDBs. The twin of CThingBuilding's 0x0082D1D0
+//   with 0.7f for the size.
+// Callees: CThing::PeekPlayerManager 0x004C79F0, CPlayerManager::GetPlayer 0x00449910, CInitBaseClass::IsValid 0x0099A330,
+//   CThingPhysical::GetHealthPercentage 0x006A4E40, the Delete slot of the player definition.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS_CTOR
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+#define FABLE_RETAIL_CTHING_DTOR
+#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
+#define FABLE_RETAIL_CTHING_OPERATORDELETE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
+#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_LEVELSCRIPT
+#define FABLE_RETAIL_CTHINGBODYREORIENTER_DTOR_DECL
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ONDIE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ONKILL
+#define FABLE_RETAIL_CTHINGCREATUREBASE_SAVE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_WORLDUPDATE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_LEVELSCRIPT
+#define FABLE_RETAIL_CTHINGCREATUREBASE_CONSTRUCT
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ONCOLLISION
+#define FABLE_RETAIL_CREATURE_ONCREATE_PASS27
+#define FABLE_RETAIL_CTHINGCREATUREBASE_TYPED_MEMBERS
+#define FABLE_RETAIL_CTHINGCREATUREBASE_OVERRIDES
+#define FABLE_RETAIL_CTHINGCREATUREBASE_CTOR
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE_ACCELERATIONMAP
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE_ONDIE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE_PREONKILL
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE_ONHIT_PASS26
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE_ONCOLLISION
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE_WORLDUPDATE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE_WORLDUPDATEBULLETTIME
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE_OVERRIDES
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTH_PERCENTAGE
+#define FABLE_RETAIL_CPLAYERMANAGER
+#define FABLE_RETAIL_CINITBASECLASS
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_PLAYER_CREATECHARACTER
+#define FABLE_RETAIL_PLAYER_DEF_COPY_PASS33
+#define FABLE_RETAIL_CTHINGPHYSICAL_DEBUGDRAW_PASS24
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/EMovementType.h"
+enum EGameAction;
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CPlayer.h"
+#include "engine/CPlayerDef.h"
+#include "engine/CPlayerManager.h"
+#include "engine/CThingDrawInformation.h"
+
+bool CThingPlayerCreature::DrawGetThingDisplayInformation(CThingDrawInformation* info) const
+{
+    CRGBColour colour;
+    const CPlayer& player = PeekPlayerManager().GetPlayer(PlayerNumber);
+    if (player.IsValid() == true) {
+        CDefPointer<const CPlayerDef> def(player.PlayerDef);
+        colour = def->Colour;
+    } else {
+        colour = CRGBColour(0, 0, 0, 255);
+    }
+    float health = GetHealthPercentage();
+    info->BarPercentage = health;
+    if (health < 0.0f)
+        info->BarPercentage = 0.0f;
+    else if (health > 1.0f)
+        info->BarPercentage = 1.0f;
+    info->Colour = colour;
+    info->BarOn = true;
+    info->RelativeSize = 0.7f;
+    return false;
+}

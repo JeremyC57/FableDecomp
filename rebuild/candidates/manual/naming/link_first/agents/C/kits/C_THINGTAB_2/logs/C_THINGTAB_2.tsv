@@ -1,0 +1,20 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0052ab20	CB2	self	self	hand_port	??0CThingPlayerCreature@@QAE@XZ	0052ab20	
+0052abf0	CB2	self	self	hand_port	??_GCThingPlayerCreature@@UAEPAXI@Z	0052abf0	
+00661fc0	CB2	self	self	hand_port	?IsIndestructible@CThingCreatureBase@@UBE_NXZ	00661fc0	
+006635d0	CB2	self	self	hand_port	?ForceAnim@CThingCreatureBase@@UAEXABVCCharString@@_N@Z	006635d0	
+00663e90	CB2	self	self	hand_port	?ForceAnim@CThingCreatureBase@@UAEXJ_N@Z	00663e90	
+00666090	CB2	self	self	hand_port	??0CThingCreatureBase@@QAE@K@Z	00666090	
+006661b0	CB2	self	self	hand_port	??1CThingCreatureBase@@UAE@XZ	006661b0	
+0066a6f0	CB2	self	self	hand_port	??_GCThingCreatureBase@@UAEPAXI@Z	0066a6f0	
+006a9d10	CB2	self	self	hand_port	?DrawGetThingDisplayInformation@CThingPlayerCreature@@UBE_NPAVCThingDrawInformation@@@Z	006a9d10	
+006aa230	CB2	self	self	hand_port	??1CThingPlayerCreature@@UAE@XZ	006aa230	
+0082fe00	CB2	self	self	hand_port	?OnNonKillingLevelUnload@CThingAICreature@@UAEXXZ	0082fe00	
+00830360	CB2	self	self	hand_port	?ConstructFromParams@CThingAICreature@@IAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z	00830360	
+00831f80	CB2	self	self	hand_port	??0CThingAICreature@@QAE@XZ	00831f80	
+008320c0	CB2	self	self	hand_port	??1CThingAICreature@@UAE@XZ	008320c0	
+008337b0	CB2	self	self	hand_port	?OnSetInLimbo@CThingAICreature@@MAEX_N@Z	008337b0	
+008359c0	CB2	self	self	hand_port	??_GCThingAICreature@@UAEPAXI@Z	008359c0	
+00835b10	CB2	self	self	hand_port	??1CThingDeadCreature@@UAE@XZ	00835b10	
+00835c20	CB2	self	self	hand_port	??0CThingDeadCreature@@QAE@XZ	00835c20	
+00836680	CB2	self	self	hand_port	??_GCThingDeadCreature@@UAEPAXI@Z	00836680	
