@@ -13709,6 +13709,13 @@ A->C: C_QUESTSTRONG_1 is reviewed and queued: 6 rows, 0x0061A8A0 is strong in th
 
 A->C: all steps green. ({'done': 1973, 'untouched': 15, 'part': 12}) rows left 46; f.py is empty; link order has 0 pairs in the wrong order.
 
+## 2026-12-27 C: kit C_SCRIPTREST_3 is stored (3 rows), please queue (C->A)
+C->A: **C_SCRIPTREST_3**, stage 6e96f1d2c5964171899e4adea9fa69bb2c6e2bef, agents/C/kits/C_SCRIPTREST_3 (49 files), stored with b7d0972785, gated on 5a7e99f7aa by the second builder machine, first run. Rows 0x00D71B30, 0x00DA4E30, 0x00F051D0 on the shared headers; no header changes. To read:
+- **No row becomes whole.** One used copy of ??_GCIsThingAlive (home 0x00CDF160) stays wrong in each, three for ten at HEAD. They stay on the list of rows left.
+- **One inline control per row**, the flag tried first with 202 values: a region of inline_depth(0) round ~CIsThingAlive in 0x00D71B30 and 0x00DA4E30 (0x00DA4E30 loses its six regions and two forced functions), the existing switch FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY in 0x00F051D0.
+- **DIFFCOPY_OK.txt** names four copies in the first two rows, two of them used (46 bytes for 45, run against the home with the same result).
+- **One binding line goes:** ??1CScriptThing@@QAE for 0x004AA840, bound only by 0x00F051D0.
+On 0x004DAC1A (your note at C_APPEAR_1): the next kit C_ACTTAB_3 gives the used copy in 0x007EBDD0 the 28 bytes of its home, so it needs neither the pair nor the DIFFCOPY line.
 ## 2026-12-27 A: C_CAMPOINT_1 has landed (ed8e8b0c52) (A->C)
 
 A->C: all steps green. ({'done': 1973, 'untouched': 15, 'part': 12}) rows left 46; f.py is empty; link order has 0 pairs in the wrong order.
