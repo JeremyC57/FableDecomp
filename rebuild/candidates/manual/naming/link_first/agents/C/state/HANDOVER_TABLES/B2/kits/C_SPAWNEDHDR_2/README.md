@@ -1,6 +1,6 @@
 # C_SPAWNEDHDR_2: 101 script rows call the destructor of the thread's predicate pointer, as Fable.exe does
 
-Account C kit, made on C's second machine. The second kit after C_SPAWNEDHDR_1 (landed in fee70ac390), with the same line. 101 rows, one line of code more in each, 1 test changed. In 5 rows the `// Leaf:` comment is written in full as well. No shared header, no name and no compiler flag changes. No home changes its selection (strong or pick-any). No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at a2d0149472, gated at GATEDSHA.
+Account C kit, made on C's second machine. The second kit after C_SPAWNEDHDR_1 (landed in fee70ac390), with the same line. 101 rows, one line of code more in each, 1 test changed. In 5 rows the `// Leaf:` comment is written in full as well. No shared header, no name and no compiler flag changes. No home changes its selection (strong or pick-any). No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at a2d0149472, gated at ac767696ae.
 
 **On top: what needs reading**
 
