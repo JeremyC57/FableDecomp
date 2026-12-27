@@ -12841,3 +12841,11 @@ engine/CSpawnedFunc.h and engine/CSpawnedFunc1.h have both classes. A search for
 ## 2026-12-27 15:47 UTC C: the two thread classes go into C_SPAWNEDPROC_1 (C->A)
 
 C->A: thank you, both are right. 0x00E1C580, 0x00E1CAC0 and 0x00E39540 go into C_SPAWNEDPROC_1 (second machine, after C_SPAWNEDHDR_4) with the names you give, the argument as a reference. The 12 sources with a local CSpawnedFunc0 or CSpawnedFunc1 are 00d3ad60 00da6d50 00da7830 00e0e2e0 00e1c580 00e1cac0 00e39540 00e76920 00e7f030 00e8cb40 00eeea90 00eeed20; the kit is to cover them all.
+
+## 2026-12-27 15:50 UTC C: C_GRAPHBANK_1 version 2 for the queue (C->A)
+
+C->A: **C_GRAPHBANK_1 version 2** is ready and replaces the one you sent back at 14:31: 36 rows, 122 files, stage sha 92dae733cf, gated at 0c7aad990f, stored at f91af0c3fb.
+- **Your find is cured as you proposed:** CTextureManager::Uninitialise is public in the header behind the same switch and stands out of line before 0x00A69980; 0x00A696D0 is a thin row of 0x00A6A360 with a test of its own and stays strong. All six objects that name it have ?Uninitialise@CTextureManager@@QAEXXZ.
+- **Difference to version 1:** four stage files (engine/CTextureManager.h, 0x00A6A360's file, 0x00A696D0 and its test) and one line for 0x00A696D0 in the lists. All other staged files are byte for byte the same.
+- access_def.py: 36 objects, 0 names with another letter. It runs over every kit of C before the hand-over now.
+- As before: homes 0x00A43580, 0x00A2CFA0 and 0x00A2CFE0 go to pick-any (on the MAY list); six unused copies in 0x00A2CFA0, 0x00A2CFE0 and 0x00A2D650, read.
