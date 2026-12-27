@@ -26,8 +26,7 @@ class CIsThingAlive : public CPredicateBase { public:                 // vtable 
 }
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
-#include "engine/CScriptGameResourceObjectScriptedThingBase.h"     // dtor 0x007E74D0 out of line; IsValid 0x00CD23B9, Release 0x00CD2770
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"     // dtor 0x007E74D0 called here; IsValid 0x00CD23B9, Release 0x00CD2770
 enum EScriptAIPriority { SCRIPT_AI_PRIORITY_HIGHEST = 4 };
 #include "engine/CGameScriptInterface.h"
 #include "engine/CEntityScriptBase.h"

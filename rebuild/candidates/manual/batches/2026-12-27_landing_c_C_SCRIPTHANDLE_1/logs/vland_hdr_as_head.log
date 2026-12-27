@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00cfcca0   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00cfcca0   WARN SHARED_HEADER_AVAILABLE CQ_AwakeningTheOracleScript (engine/CQ_AwakeningTheOracleScript.h)
+00cfcca0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00cfcca0 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::CPretendGuard::?Main@CPretendGuard@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00ea0090   WARN SHARED_HEADER_AVAILABLE CV_KnotholeGladeGatesScript (engine/CV_KnotholeGladeGatesScript.h)
+00ea0090   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00ea0090 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::CKGG_VillagerOutside::?Main@CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ

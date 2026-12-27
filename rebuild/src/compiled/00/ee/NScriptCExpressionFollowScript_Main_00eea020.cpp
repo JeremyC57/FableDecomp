@@ -19,7 +19,7 @@
 // Re-port (agent DEF65, run mainsa; PRIORITY beh71): the row-local class on CLevelScriptBase<CQ_SunnyvaleMasterData> replaced by the shared
 //   engine/CExpression_FollowScript.h (base CLevelScriptNoMasterBase, the first LF_BCLASS in Ego_r.pdb and FableWin.pdb); the local CCharString,
 //   CRGBColour, CScriptGameResourceObject* models replaced by fable_string.h, engine/CRGBColour.h, engine/CScriptGameResourceObjectScriptedThingBase.h
-//   (its destructor 0x007E74D0 out of line: FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR) and
+//   (its destructor 0x007E74D0 is called here, and expanded in the deleting destructor 0x007E7520) and
 //   engine/CScriptGameResourceObjectMovieBase.h (the PImp release 0x006E7AB0 declared only: FABLE_RETAIL_MURDER_GUARD_MOVIE_PIMP_DECL_P50). Same bytes.
 // Source-level spawn helper of the landed quest rows (TalentlessBard Main 0x00ED7830, EscortTrader DoMission 0x00E1F0C0), here a file-local
 //   forced-inline function (the shared class has no such member); no symbol: retail allocates the thread first and builds the region-name
@@ -28,7 +28,6 @@
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
 #define FABLE_RETAIL_MURDER_GUARD_MOVIE_PIMP_DECL_P50
 #include "fable_compiler.h"
 #include "fable_string.h"

@@ -7,7 +7,6 @@
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
 #include "engine/CV_SickChildScript.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CIsThingAlive.h"

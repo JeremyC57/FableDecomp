@@ -10,7 +10,6 @@
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
 #include "engine/CV_MurderTwistScript.h"
 #include "engine/CIsThingAlive.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"

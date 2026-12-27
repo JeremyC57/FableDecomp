@@ -16,7 +16,6 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
 #include "engine/CQ_PrisonEscapeRescueMotherScript.h"

@@ -5,7 +5,6 @@
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
 #include "fable_string.h"
 #include "engine/CMarkTestScriptsScript.h"
 #include "engine/CGameScriptInterfaceBase.h"

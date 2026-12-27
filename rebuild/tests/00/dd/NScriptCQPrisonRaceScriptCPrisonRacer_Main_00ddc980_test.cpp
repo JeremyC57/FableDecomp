@@ -8,7 +8,6 @@ template<class T> static T ReadField(const void* p,unsigned offset) { T x; memcp
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
 #define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
 #define FABLE_RETAIL_SCRIPT_MOVE_ENUM
 #define FABLE_RETAIL_PRISONRACER_MAIN
@@ -57,8 +56,9 @@ extern "C" void* __fastcall ObjectStart(CBaseObject* p,void*){++objectStarts;ret
 #pragma comment(linker,"/alternatename:??0CBaseObject@@IAE@XZ=@ObjectStart@8")
 bool CScriptGameResourceObjectScriptedThingBase::IsValid() const{racerHandle=(void*)this;return mode&1;}
 void CScriptGameResourceObjectScriptedThingBase::Release(){if(this!=racerHandle)abort();++started;}
-extern "C" void __fastcall EndResource(CScriptGameResourceObjectScriptedThingBase* p,void*){if(p!=racerHandle)abort();++resourceEnds;}
-#pragma comment(linker,"/alternatename:??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ=@EndResource@8")
+// The row's object has the handle's destructor itself; its end is the call of ~CBaseObject on the handle, with the pointer member still empty
+extern "C" void __fastcall EndResource(CBaseObject* p,void*){if((void*)p!=racerHandle || ReadField<long>(p,8) || ReadField<long>(p,12))abort();++resourceEnds;}
+#pragma comment(linker,"/alternatename:??1CBaseObject@@MAE@XZ=@EndResource@8")
 CCharString::CCharString(const char* s,long n){if(!s || n!=-1)abort();put(this,0,s);++strings;}
 CCharString::~CCharString(){++strEnds;}
 static void __fastcall Speed(void* self,void*,const CScriptThing& me,float actual){requireGame(self);if((void*)&me!=racer.b+8)abort();const int prev=ReadField<long>(race.b,0x4c);const float base=(speeds && sprints==slows)?12.0f:10.0f;float exp=base-float(prev)*0.02f;if(actual-exp>0.0001f || exp-actual>0.0001f)abort();++speeds;}
@@ -99,8 +99,6 @@ int main(){
 // Uncalled sibling service and virtual-table boundaries in this production object.
 extern "C" void __cdecl UnusedActionBoundary0(){ printf("Unexpected ??0CCharString@@QAE@PBDJ@Z\n"); fflush(stdout); exit(16); }
 #pragma comment(linker,"/alternatename:??0CCharString@@QAE@PBDJ@Z=_UnusedActionBoundary0")
-extern "C" void __cdecl UnusedActionBoundary1(){ printf("Unexpected ??1CBaseObject@@MAE@XZ\n"); fflush(stdout); exit(16); }
-#pragma comment(linker,"/alternatename:??1CBaseObject@@MAE@XZ=_UnusedActionBoundary1")
 extern "C" void __cdecl UnusedActionBoundary2(){ printf("Unexpected ??1CCharString@@QAE@XZ\n"); fflush(stdout); exit(16); }
 #pragma comment(linker,"/alternatename:??1CCharString@@QAE@XZ=_UnusedActionBoundary2")
 extern "C" void __cdecl UnusedActionBoundary3(){ printf("Unexpected ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z\n"); fflush(stdout); exit(16); }

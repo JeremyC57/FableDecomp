@@ -5,7 +5,6 @@
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
 #include <string.h>
 #include "engine/CQ_BreakSiegeScript.h"
 #include "engine/CQ_SunnyvaleMasterData.h"
