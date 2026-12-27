@@ -22,7 +22,7 @@
 #include "fable_compiler.h"
 #include "rebuild_abi.h"
 #include "stlport/fable_containers.h"
-#include "engine/CCardPositionsDef.h"
 #pragma optimize("s", on)
+#include "engine/CCardPositionsDef.h"
 
 template void std::vector<CCardPositionsDef>::_M_fill_insert(CCardPositionsDef*, unsigned int, const CCardPositionsDef&);

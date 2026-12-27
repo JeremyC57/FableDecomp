@@ -1,4 +1,5 @@
 owner	old	new	target
+00405d30	?IsOpen@CMemoryFile@@UBE_NXZ	?IsOpen@CMemoryFile@@UBE_NXZ	00405d30
 0040a740	?Save@CUserProfileManager@@QAEXXZ	?Save@CUserProfileManager@@QAEXXZ	0040a740
 00415e50	??0CNetworkServer@@QAE@XZ	??0CNetworkServer@@QAE@XZ	00415e50
 0043368b	?InitAndCompile@CStartupDefinitionManager_Methods@@QAEXXZ	?InitAndCompile@CStartupDefinitionManager@@UAEXXZ	0043368b
@@ -12,8 +13,11 @@ owner	old	new	target
 004400c0	??$__uninitialized_copy@PAVCEnginePrimitiveHandle@@PAV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z	??$__uninitialized_copy@PAVCEnginePrimitiveHandle@@PAV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABU__false_type@0@@Z	004400c0
 00440180	?UninitializedFillN_CEnginePrimitiveHandle_00440180@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z	??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z	00440180
 004413c0	?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z	004413c0
+00442350	?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@IABV3@@Z	?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXPAVCEnginePrimitiveHandle@@IABV3@@Z	00442350
+00442350	?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z	004413c0
 004455d0	??_GCInputTypeBase@@UAEPAXI@Z	??_GCInputTypeBase@@UAEPAXI@Z	004455d0
 00447ab0	??_GCInputTypeBase@@UAEPAXI@Z	??_GCInputTypeMouseButtonEvent@@UAEPAXI@Z	00447ab0
+00485d30	??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@I@Z	??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@I@Z	00485d30
 0048d390	??_GCInputProcessJumpingAndRolling@@UAEPAXI@Z	??_GCInputProcessJumpingAndRolling@@UAEPAXI@Z	0048d390
 004fa550	??_GCIDrawWorldMap@@UAEPAXI@Z	??_GCIDrawWorldMap@@UAEPAXI@Z	004fa550
 005177e0	??0CMemoryFile@@QAE@XZ	??0CMemoryFile@@QAE@XZ	005177e0
@@ -32,6 +36,7 @@ owner	old	new	target
 00677520	??_GCReactionMatch@@UAEPAXI@Z	??_GCReactionMatch@@UAEPAXI@Z	00677520
 00677540	??0CReactionMatch_SecondaryAxisMRShifted@@QAE@W4EOpinionReactionType@@W4EOpinion@@MMMMMM@Z	??0CReactionMatch_SecondaryAxisMRShifted@@QAE@W4EOpinionReactionType@@W4EOpinion@@MMMMMM@Z	00677540
 006775b0	??0CReactionMatch_SecondaryAxisCentredMRShifted@@QAE@W4EOpinionReactionType@@W4EOpinion@@MMMMMM@Z	??0CReactionMatch_SecondaryAxisCentredMRShifted@@QAE@W4EOpinionReactionType@@W4EOpinion@@MMMMMM@Z	006775b0
+00687310	??0CMessageEvent@@QAE@ABV0@@Z	??0CMessageEvent@@QAE@ABV0@@Z	00687310
 00687730	?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventDef@@ABVC3DVector@@PAVCThing@@2J@Z	?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventDef@@ABVC3DVector@@PAVCThing@@2J@Z	00687730
 00687a30	??0CInputProcessGameBase@@QAE@ABVCInputProcessGameBaseInit@@@Z	??0CInputProcessGameBase@@QAE@ABVCInputProcessGameBaseInit@@@Z	00687a30
 00687df0	?CInputProcessGameBase_scalar_deleting_destructor@@YIPAXPAUCInputProcessGameBase@@HI@Z	??_GCInputProcessGameBase@@UAEPAXI@Z	00687df0

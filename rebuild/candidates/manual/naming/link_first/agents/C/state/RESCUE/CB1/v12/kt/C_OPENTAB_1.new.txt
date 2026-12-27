@@ -1,3 +1,4 @@
+00405d30.obj ??_7CMemoryFile@@6B@ retail 0122e0fc slots 16 OK notes 0
 0040a740.obj ??_7CMemoryFile@@6B@ retail 0122e0fc slots 16 OK notes 0
 00415e50.obj ??_7CNetworkServer@@6B@ retail 0122ed30 slots 2 BAD notes 1
 00433693.obj ??_7CStartupDefinitionManager@@6B@ retail 0123117c slots 3 OK notes 0
@@ -11,10 +12,13 @@
 00440180.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
 004413c0.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
 004413c0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
+00442350.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+00442350.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
 004455d0.obj ??_7CInputTypeBase@@6B@ retail 01231784 slots 8 OK notes 0
 004455d0.obj ??_7CInputTypeKeyboardKeyEvent@@6B@ retail 012318a4 slots 8 OK notes 0
 00447ab0.obj ??_7CInputTypeBase@@6B@ retail 01231784 slots 8 OK notes 0
 00447ab0.obj ??_7CInputTypeMouseButtonEvent@@6B@ retail 012318c8 slots 8 OK notes 0
+00485d30.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
 0048d390.obj ??_7CInputProcessJumpingAndRolling@@6B@ retail 01238050 slots 9 OK notes 0
 004fa550.obj ??_7CIDrawWorldMap@@6B@ retail 01244284 slots 12 OK notes 0
 005177e0.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
@@ -34,6 +38,8 @@
 00677540.obj ??_7CReactionMatch_SecondaryAxisMRShifted@@6B@ retail 0125b6e8 slots 5 OK notes 0
 006775b0.obj ??_7CReactionMatch@@6B@ retail 0125b6d0 slots 5 OK notes 0
 006775b0.obj ??_7CReactionMatch_SecondaryAxisCentredMRShifted@@6B@ retail 0125b700 slots 5 OK notes 0
+00687310.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+00687310.obj ??_7CMessageEvent@@6B@ retail 0125be8c slots 2 OK notes 0
 00687730.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
 00687730.obj ??_7CMessageEvent@@6B@ retail 0125be8c slots 2 OK notes 0
 00687a30.obj ??_7CInputProcessGameBase@@6B@ retail 0125be98 slots 9 OK notes 0

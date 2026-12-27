@@ -1139,6 +1139,120 @@ index d34d0a5..ad2398c 100644
 +    PositionMesh(Pointer, GamePositionPos, GamePositionRHSet, C3DVector(0.0f, 0.0f, def->PointerHeightOffset), 0.0f, 0.0f);
  }
 \ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_CTCTavernGameCardBlackjack_007db280.cpp b/rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_CTCTavernGameCardBlackjack_007db280.cpp
+index 7c4fbfc..fe17d15 100644
+--- a/rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_CTCTavernGameCardBlackjack_007db280.cpp
++++ b/rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_CTCTavernGameCardBlackjack_007db280.cpp
+@@ -1,41 +1,49 @@
+-// CTCTavernGameCardBlackjack::CTCTavernGameCardBlackjack(CThing& owner) -- constructor: card-base constructor, own vtable, then three empty card vectors (+0x318, +0x324, +0x330)
++// CTCTavernGameCardBlackjack::CTCTavernGameCardBlackjack(CThing& owner) -- constructor: card-base constructor, own vtable, then three empty vectors: DealersCards, PlayersCards, Bets (+0x318, +0x324, +0x330)
+ // Leaf: ??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z
+ // Retail: Fable.exe @ 0x007DB280, 81 bytes (`ret 4`; vtable 0x0126F8F4).
+ // Callees: CTCTavernGameCardBase::CTCTavernGameCardBase(owner) 0x008F1CD0.
+-// Shape: the vtable store comes BEFORE the nine register-zero stores, so the zeroed words are member
+-//        objects with inline constructors (GOTCHAS wave 24i): three 12-byte vectors {first, last,
+-//        end-of-storage}. Init-list scalars would be scheduled before the vtable store. +0x33C (the
+-//        hand being scored, see HasGoneBust 0x007DA8B0) is left uninitialised.
++// Shape: the vtable store comes BEFORE the nine register-zero stores, so the zeroed words are member objects with inline constructors (GOTCHAS wave 24i):
++//        the vectors DealersCards (+0x318), PlayersCards (+0x324) and Bets (+0x330). +0x33C (the hand being scored, see HasGoneBust 0x007DA8B0) and the members
++//        behind it are left uninitialised.
+ // Naming (NF198, 2026-11-20, q11993): the CTCTavernGameCard* constructors take the PDB CThing& (Ego_r.pdb + FableWin.pdb
+ //   ??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z 0x008F1CD0, ??0CTCTavernGameCardSorting@@QAE@AAVCThing@@@Z 0x007D5AD0,
+-//   ??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z 0x007D7520, ??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z 0x007DB280); respelled in place
+-//   on the row's local models as one family with the three Alloc factories 0x004D5A11 / 0x004D5A44 / 0x004D5AAA (were CThing*; same bytes).
+-class CThing;
+-struct CTavernCard;
+-
+-struct CCardVector {                    // retail 12-byte vector<CTavernCard*>
+-    CTavernCard** m_first;
+-    CTavernCard** m_last;
+-    CTavernCard** m_endOfStorage;
+-    CCardVector() : m_first(0), m_last(0), m_endOfStorage(0) {}
+-};
+-
+-struct CTCTavernGameCardBase {
+-    CTCTavernGameCardBase(CThing& owner);       // 0x008F1CD0
+-    virtual void v00();
+-    unsigned char _pad_0x04[0x314];
+-};
+-
+-struct CTCTavernGameCardBlackjack : CTCTavernGameCardBase {
+-    CCardVector m_playerCards;          // +0x318
+-    CCardVector m_dealerCards;          // +0x324
+-    CCardVector m_deck;                 // +0x330
+-    CCardVector* m_pCurrentHand;        // +0x33c
+-    CTCTavernGameCardBlackjack(CThing& owner);
+-    virtual void v00();
+-};
++//   ??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z 0x007D7520, ??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z 0x007DB280); one family with the
++//   three Alloc factories 0x004D5A11 / 0x004D5A44 / 0x004D5AAA (were CThing*; same bytes).
++// Account C (2026-12-27): the local CTCTavernGameCardBase, CTCTavernGameCardBlackjack and vector are gone; the classes come from the shared headers, and the object writes the
++//   whole class table 0x0126F8F4 (62 slots).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CTCTAVERNGAME
++#define FABLE_RETAIL_BLACKJACK_DEAL_PASS23
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_ECARDGAMETYPE_VALUES
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_ENTERGAME
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_NEWROUND
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_ENDROUND
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_QUITMIDGAME
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_OVERRIDES
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBLACKJACK_UPDATEHIGHLIGHTEDCARD
++#define FABLE_RETAIL_BLACKJACK_DEALCARDS_PASS26
++#define FABLE_RETAIL_BLACKJACK_SPLIT_PASS32
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBLACKJACK_SCORETEXT
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBLACKJACK_OVERRIDES
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/CTCTavernGameCardBase.h"
++#include "engine/CTCTavernGameCardBlackjack.h"
+ 
+ CTCTavernGameCardBlackjack::CTCTavernGameCardBlackjack(CThing& owner)
+     : CTCTavernGameCardBase(owner)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_scalardeletingdestructor_007dca70.cpp b/rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_scalardeletingdestructor_007dca70.cpp
+index 30319d3..1a10565 100644
+--- a/rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_scalardeletingdestructor_007dca70.cpp
++++ b/rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_scalardeletingdestructor_007dca70.cpp
+@@ -1,14 +1,7 @@
+-struct CTCTavernGameCardBlackjack {
+-    void* vftable;
+-};
+-
+-void __fastcall CTCTavernGameCardBlackjack_dtor(CTCTavernGameCardBlackjack* blackjack);
+-void operator delete(void*);
+-
+-void* __fastcall CTCTavernGameCardBlackjack_scalar_deleting_destructor(CTCTavernGameCardBlackjack* blackjack, int edx_unused, unsigned int flags)
+-{
+-    CTCTavernGameCardBlackjack_dtor(blackjack);
+-    if (flags & 1)
+-        operator delete(blackjack);
+-    return blackjack;
+-}
+\ No newline at end of file
++// CTCTavernGameCardBlackjack::`scalar deleting destructor'(unsigned int flags) -- the destructor 0x007DCA90, then the object is freed when bit 0 of flags is set.
++// Leaf: ??_GCTCTavernGameCardBlackjack@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007DCA70, 30 bytes. Slot 0 of class table 0x0126F8F4.
++// Callees: CTCTavernGameCardBlackjack::~CTCTavernGameCardBlackjack 0x007DCA90, operator delete 0x00BFE9BC.
++// Class (account C, 2026-12-27): the object of the constructor 0x007DB280 writes this function together with the class table, so this row
++//   includes that file and has no code of its own.
++#include "../src/compiled/00/7d/CTCTavernGameCardBlackjack_CTCTavernGameCardBlackjack_007db280.cpp"
 diff --git a/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp b/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
 index ead6628..6484e47 100644
 --- a/rebuild/src/compiled/00/8e/CTCTavernGameCoinBase_EnterGame_008ef390.cpp
@@ -1321,6 +1435,152 @@ index c020933..fa3658e 100644
      }
      Cards.clear();
      SelectedCard = 0;
+diff --git a/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_CTCTavernGameCardBase_008f1cd0.cpp b/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_CTCTavernGameCardBase_008f1cd0.cpp
+index 8bac45f..7367fa0 100644
+--- a/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_CTCTavernGameCardBase_008f1cd0.cpp
++++ b/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_CTCTavernGameCardBase_008f1cd0.cpp
+@@ -7,84 +7,40 @@
+ // GamePositionPos +0x108, GamePositionActionPointIndex +0x114, MinX..MaxY +0x118..+0x124, Cards +0x128, Pack +0x134, Pointer +0x140,
+ // PointerScale +0x144, ParticleEffects +0x148, Counter +0x154, RoundFinished +0x158, Times[52] +0x15C, BestTimes[52] +0x22C, NumCards +0x2FC,
+ // GameType +0x300, CardOrder +0x304, SelectedCard +0x308, HighlightedCard +0x30C, CurrentMovingCard +0x310.
+-// Shape: the three vectors (STLport _Vector_base + _STLP_alloc_proxy model) and the two card pointers in the init list, one zero register;
++// Shape: the three vectors (STLport) and the two card pointers in the init list, one zero register;
+ // PointerScale and Pointer are body assignments (stored last, PointerScale first).
+ // Naming (NF198, 2026-11-20, q11993): the CTCTavernGameCard* constructors take the PDB CThing& (Ego_r.pdb + FableWin.pdb
+ //   ??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z 0x008F1CD0, ??0CTCTavernGameCardSorting@@QAE@AAVCThing@@@Z 0x007D5AD0,
+-//   ??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z 0x007D7520, ??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z 0x007DB280); respelled in place
+-//   on the row's local models as one family with the three Alloc factories 0x004D5A11 / 0x004D5A44 / 0x004D5AAA (were CThing*; same bytes).
++//   ??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z 0x007D7520, ??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z 0x007DB280); one family with the
++//   three Alloc factories 0x004D5A11 / 0x004D5A44 / 0x004D5AAA (were CThing*; same bytes).
++// Account C (2026-12-27): the local CTCTavernGameCardBase and vector are gone; the class comes from the shared header, and the object writes the whole class table
++//   0x01288294 (62 slots; slots 22, 43, 45, 56 and 57 are _purecall).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CRIGHTHANDEDSET
+ #define FABLE_RETAIL_CTCTAVERNGAME
+-#include "engine/CTCTavernGame.h"
+-class CInputEvent; class CInputProcessTavernGame; class CPersistContext; class CProcessedInput; class CWideString;
+-class CThing;
+-class CCard;
+-class CThingObject;
+-template <class T> struct CAllocator {              // STLport allocator<T>: empty
+-    CAllocator() { }
+-};
+-template <class T> struct CAllocProxy : CAllocator<T> {    // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
+-    T* m_data;
+-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
+-};
+-template <class T> struct CVectorBase {             // STLport _Vector_base<T, allocator<T> >
+-    T*             _M_start;
+-    T*             _M_finish;
+-    CAllocProxy<T> _M_end_of_storage;
+-    CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) { }
+-};
+-template<class T> struct CVector : CVectorBase<T> { // STLport vector<T> (12 bytes)
+-    CVector() : CVectorBase<T>(CAllocator<T>()) { }
+-};
+-struct CIntelligentPointerThing { void* m_vfptr; CThing* m_pItem; };
+-struct CTCTavernGameCardBase : CTCTavernGame {
+-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+-public:
+-    virtual void OnInitialActivate();
+-    virtual void FrameUpdate();
+-    virtual void ProcessInput(const CInputEvent &, CProcessedInput &, CInputProcessTavernGame *);
+-    virtual void OnSerialise(CPersistContext &, bool);
+-    virtual void EnterGame();
+-    virtual void LeaveGame();
+-    virtual void NewGame();
+-    virtual void NewRound();
+-    virtual void EndRound();
+-    virtual void QuitMidGame();
+-    virtual void DealCards();
+-    virtual void CardsMoving();
+-    virtual void CardsFinishedMoving();
+-    virtual void CardsTurning();
+-    virtual void TurnCardsBack();
+-    virtual void CardsMainGame() = 0;
+-    virtual long GetCardOrder() = 0;
+-    virtual void GetRandomCard(long &, long &, long, long);
+-    virtual bool SelectCard();
+-    virtual void ShuffleCards();
+-    virtual CWideString GetCurrentScore();
+-    virtual void ReactionAndPayout();
+-    virtual void UpdateHighlightedCard();
+-  // vtable 0x01288294
+-    unsigned char GamePositionRHSet[0x18];      // +0xf0 CRightHandedSet
+-    float GamePositionPos[3];                   // +0x108 C3DVector
+-    long  GamePositionActionPointIndex;         // +0x114
+-    float MinX, MaxX, MinY, MaxY;               // +0x118
+-    CVector<CCard*> Cards;                      // +0x128
+-    CVector<CCard*> Pack;                       // +0x134
+-    CThingObject* Pointer;                      // +0x140
+-    float PointerScale;                         // +0x144
+-    CVector<CIntelligentPointerThing> ParticleEffects;   // +0x148
+-    float Counter;                              // +0x154
+-    bool  RoundFinished;                        // +0x158
+-    float Times[52];                            // +0x15c
+-    float BestTimes[52];                        // +0x22c
+-    long  NumCards;                             // +0x2fc
+-    long  GameType;                             // +0x300 ECardGameType
+-    long  CardOrder;                            // +0x304
+-    CCard* SelectedCard;                        // +0x308
+-    CCard* HighlightedCard;                     // +0x30c
+-    long  CurrentMovingCard;                    // +0x310
+-    CTCTavernGameCardBase(CThing& thing);
+-    virtual ~CTCTavernGameCardBase();
+-};
++#define FABLE_RETAIL_BLACKJACK_DEAL_PASS23
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_ECARDGAMETYPE_VALUES
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_ENTERGAME
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_NEWROUND
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_ENDROUND
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_QUITMIDGAME
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_OVERRIDES
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_PURE
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/CTCTavernGameCardBase.h"
+ 
+ CTCTavernGameCardBase::CTCTavernGameCardBase(CThing& thing)
+     : CTCTavernGame(thing)
+diff --git a/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0.cpp b/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0.cpp
+index 0db296f..46d2f89 100644
+--- a/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0.cpp
++++ b/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0.cpp
+@@ -1,14 +1,7 @@
+-struct CTCTavernGameCardBase {
+-    void* vftable;
+-};
+-
+-void __fastcall CTCTavernGameCardBase_dtor(CTCTavernGameCardBase* card);
+-void operator delete(void*);
+-
+-void* __fastcall CTCTavernGameCardBase_scalar_deleting_destructor(CTCTavernGameCardBase* card, int edx_unused, unsigned int flags)
+-{
+-    CTCTavernGameCardBase_dtor(card);
+-    if (flags & 1)
+-        operator delete(card);
+-    return card;
+-}
+\ No newline at end of file
++// CTCTavernGameCardBase::`scalar deleting destructor'(unsigned int flags) -- the destructor 0x007D5E80, then the object is freed when bit 0 of flags is set.
++// Leaf: ??_GCTCTavernGameCardBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008F2AC0, 30 bytes. Slot 0 of class table 0x01288294.
++// Callees: CTCTavernGameCardBase::~CTCTavernGameCardBase 0x007D5E80, operator delete 0x00BFE9BC.
++// Class (account C, 2026-12-27): the object of the constructor 0x008F1CD0 writes this function together with the class table, so this row
++//   includes that file and has no code of its own.
++#include "../src/compiled/00/8f/CTCTavernGameCardBase_CTCTavernGameCardBase_008f1cd0.cpp"
 diff --git a/rebuild/src/compiled/01/22/CTCTavernGame_dynamicatexitdestructorfornotextentry_01229150.cpp b/rebuild/src/compiled/01/22/CTCTavernGame_dynamicatexitdestructorfornotextentry_01229150.cpp
 index aa635e4..7754132 100644
 --- a/rebuild/src/compiled/01/22/CTCTavernGame_dynamicatexitdestructorfornotextentry_01229150.cpp

@@ -9,5 +9,9 @@
 007d79a0	??_GCTCTavernGameCardPairs@@UAEPAXI@Z
 007d7ba0	?EndRound@CTCTavernGameSpotTheAddition@@UAEXXZ
 007d7fd0	?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ
+007db280	??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z
+007dca70	??_GCTCTavernGameCardBlackjack@@UAEPAXI@Z
 008ef390	?EnterGame@CTCTavernGameCoinBase@@UAEXXZ
 008f1720	?EndRound@CTCTavernGameCardBase@@UAEXXZ
+008f1cd0	??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z
+008f2ac0	??_GCTCTavernGameCardBase@@UAEPAXI@Z

@@ -1,6 +1,6 @@
 # C_HEROCOMBAT_1: hero stats and combat abilities as one family, with 11 class tables
 
-Account C link-first kit, @@NALL@@ rows: 51 edited, two new (0x00453687, 0x004536A4) and one that joins without a change (0x00458B81 includes the file of 0x00458AA7). The build got it on its --model list: its own text and name stay, but the file behind it changes, so the object can only be proved with its unchanged name (leafeq.py), not by a rename.
+Account C link-first kit, 54 rows: 51 edited, two new (0x00453687, 0x004536A4) and one that joins without a change (0x00458B81 includes the file of 0x00458AA7). The build got it on its --model list: its own text and name stay, but the file behind it changes, so the object can only be proved with its unchanged name (leafeq.py), not by a rename.
 
 Step two of two. Step one was C_CREATUREDEF_1 (landed as 9a33945c33): the three rows of CCreatureDef 0x006765A0, 0x006768F0 and 0x006768D0, whose files held a copy of the destructor of CHeroAbilityStatWeight that would differ from its new home here.
 
@@ -79,24 +79,24 @@ Every name stands in a PDB name list letter for letter, or is STLport's. Every n
 
 ## Proof
 
-- **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
+- **Bytes.** All 54 rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
+- **Tables.** 26 objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py).
+- **Copies that the rows use.** usedcopies.py: 0 used copies differ from their home. One unused copy differs, the same as in the HEAD object (comdat_cmp.py: IDENTICAL): the assignment of CHeroAbilityStatWeight 0x0046230E in 0x00461F7C.
 - **Called functions with another name at home (calltgt.py).** One function: 12 rows (0x00739760 as at HEAD; new are 0x00453E2D, 0x00453E51, 0x00453E6A, 0x00453E84, 0x00453E9E, 0x00453EB8, 0x004549CE, 0x00454A00, 0x00454A32, 0x00454A64 and 0x00454A96) have a copy of `_M_erase` of set<EWeaponClass>. Its home 0x00450930 still has the stand-in name `CFoo::BuildTreeArray`. The copy is the same function: the 45 bytes are equal, and its two references are too, the call to itself and `free` 0x00BFEA14. The landed row 0x004512DA calls this address by the right name.
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers (--headers).** @@INCL@@
-- **Local models.** @@LOCALS@@
+- **Copies outside the kit (step 6b).** 0 clashes. 74 files outside the kit define one of the 44 homes that are new to the check: 73 hold an identical pick-any copy, and one holds the unused copy of the constructor of CHeroAbilityStatWeight (0x0045368C in 0x006765A0, above; DIFFCOPY_OK.txt).
+- **Selection change (step 7d).** 24 homes go from strong to pick-any. 6 are functions of STLport templates (0x00450EBB 0x00450F08 0x00451739 0x0045177A 0x0045324F 0x0045326D), 7 are deleting destructors (0x004549CE 0x00454A00 0x00454A32 0x00454A64 0x00454A96 0x00458D23 0x00459B57), which VC7.1 always makes pick-any, and 11 stand in HOME_CHANGE.tsv and on the MAY list of home_change.py: the functions of the table above (0x00458AA7 0x00461F7C 0x00458C19 0x00462451 0x004625FD 0x00462E2D 0x00461BB7 0x00739760 0x0045368C 0x00453698 0x00453E51). No other home changes. The two new rows have no HEAD object to compare with.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Tests.** 54 rows have a test and pass it with the text of the kit (kit_tests.log).
+- **Rows that include the headers (--headers).** 34045 landed rows outside the kit include one of the 5 changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
+- **Local models.** local_models.py: 53 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 28 addresses that got a name: 24 end as agree_pdb, 4 end as agree_descriptive. The new row 0x004536A4 is not among them: reloc_bindings.tsv has this name at the address at HEAD (witness 0x00458B9D), and the status stays agree_pdb.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIGS@@
+**Signature check** (pdb_sig_check.py): no name with another PDB signature.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: the build proved all 52 rows that have a HEAD object; the two new rows have none and are compared with Fable.exe only.
 
 **Not checked.** The game was not run.
 
@@ -109,5 +109,5 @@ Every name stands in a PDB name list letter for letter, or is STLport's. Every n
 
 ## Landing
 
-- Queue subject: land: hero stats and combat abilities as one family, with their 11 class tables, @@NALL@@ rows
-- Body: @@NALL@@ rows, two of them new. CHeroCombatDef, CMeleeCombatAbilityDef, CMeleeCombatKnockdownEffects, CPlayerInventoryDef and the block ability classes come from shared headers, the functions made by the compiler are left to it, and all 11 class tables equal Fable.exe slot for slot.
+- Queue subject: land: hero stats and combat abilities as one family, with their 11 class tables, 54 rows
+- Body: 54 rows, two of them new. CHeroCombatDef, CMeleeCombatAbilityDef, CMeleeCombatKnockdownEffects, CPlayerInventoryDef and the block ability classes come from shared headers, the functions made by the compiler are left to it, and all 11 class tables equal Fable.exe slot for slot.

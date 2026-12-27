@@ -143,3 +143,25 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 15:25: C_PGUIDEF_1 gate queued behind C_PSCTAB_1; store: 7 unused copies in all (0064ae80 too), readkit counts 6 as new. C_TAVERN_1 (14) queued for build.
 - 15:16: C_PSCTAB_1 STORED 52399e3a4c (78 files), log entry. C_PGUIDEF_1 in the full gate since 15:15 at bc9e42eab7.
 - 15:30: ACCEPTED C_SPAWNEDHDR_2 0f6500f816 (B2/D1, 101 rows, gate yes; then take.sh with research/rd_SPAWNEDHDR_2). C_PSCTAB_1 QUEUED d5bfdd041c. C_OPENTAB_1 = 55 rows (00687310 00405d30 00442350 claimed; two MAY lines asked of A 00687310 00405d30 in cc2a40039f); fable_containers.h claimed for C_OPENTAB_2. Watcher log_seen561.
+- 15:30 backup pushed; next ~16:00.
+- 15:40: C_CTCPLAIN_1 (B2/D2, 47 rows, 17 headers) list+headers ACCEPTED, claims ac767696ae; asked: helper cure for ~CTCContainer 004e3c6e (size form), list of strong->pick-any homes for MAY lines. C_GRAPHBANK_1 v2 built, pre-check. Open tables in it ~28.
+- 15:26: C_PGUIDEF_1 STORED f8f8ec5d10 (69 files; SHIP_LOCALMODEL_OK=1 for CScreenMessage, read), log entry.
+- 15:30: C_SPAWNEDPROC_1 = 32 rows (+00d3ad60 00e0e2e0). Gate of C_SPAWNEDHDR_2 runs at B2; _3 _4 ready to build.
+- 15:29: C_PSCTAB_1 LANDED 820f2e037e; tcount 1812-2=1810, 261 left; census full; claims done. MAY lines 00687310 00405d30 are IN (A 15:24; look at 00687310's five callers 006874a5 006876e7 006878ce 00687949 00687979). CB2: C_TAVERN_2 (007db280 007dca70 008f1cd0 008f2ac0), then trial over 27 script handle rows (0126008c/0127094c; asked B2 whether D1 has them), then 00f28810 00f280a0 00f342b0 00f34bf0 00f353f0, then C_SHAPES_1. DEAD_BINDINGS given to A. Asked B2 for PLAN_D2.tsv. Watcher log_seen563.
+- 15:32: the 27 script handle rows are CB2's (C_SCRIPTHANDLE_3, after C_TAVERN_2; no claims written yet, list to come). C_HEROCOMBAT_1 built 15:26, checks. PLAN_D2.tsv comes to B2/.
+- 15:35: D2's plan research/PLAN_D2.tsv (148 rows, B2 01623b1a9d); claims for 15 neighbours written.
+- 15:40: C_GRAPHBANK_1 v2 ACCEPTED 92dae733cf, read copy research/rd_GRAPHBANK_1v2 (2nd argument of take.sh); store with STORE_AGAIN_OK=1 FORCE_NEWDIFF_READ=1 after its gate. readkit.sh has b2in now (B2/in although B2/kits has an older one). C_PGUIDEF_1 QUEUED de57066414. OPENTAB_1: 56th row 00485d30 wants claim, MAY line for 005177e0 (CMemoryFile default ctor). Watcher log_seen564.
+- 15:34: asked A MAY 005177e0; claims 00485d30 005177e0. C_TAVERN_1+2 become ONE kit of 18 rows, built after C_PGUIDEF_1 lands. C_HEROCOMBAT_1 precheck PASS 15:31, sha comes.
+- 15:37: C_CTCPLAIN_1 (53 rows, 18 headers) headers+main sources ACCEPTED for build; asked A MAY 004e3c6e. Ego_d.pdb text search finds names that egod_carved_names lacks.
+- 15:39: MAY 005177e0 IN (merged 0c7aad990f). Watcher log_seen565.
+- 15:40: C_SPAWNEDHDR_2 STORED 180023332e, log entry. Gate GRAPHBANK v2 running at B2, SPAWNEDHDR_3 building.
+- C_CTCPLAIN_1 = 54 rows (+007b6c90), builds now.
+- 15:43: MAY 004e3c6e IN (merged c5d511ffb5). No MAY line open. Watcher log_seen566.
+- C_PGUIDEF_1 LANDED 4abe44eb5f, claims done, census refilled. C_TAVERN_1 (18 rows) may build. Watcher log_seen567.
+- 15:47: 13 dead lines OUT; C_SPAWNEDHDR_2 QUEUED 3af4d94504. Watcher log_seen568.
+- 15:47: A's note on wrong thread classes -> C_SPAWNEDPROC_1 must hold all 12 local CSpawnedFunc0/1 rows (asked for 00da7830 00da6d50 too), arg as reference for WizardBattle.
+- 15:55: C_HEROCOMBAT_1 ACCEPTED c17d59d1c5 (54 rows; read copy rd_HEROCOMBAT_1b), full gate next; store with SHIP_UNUSED_OK=1. Claims CVillageDef.h CPlayer.h CTCHeroMorph.h for C_OPENTAB_2. MAY list for ~10 definition classes (OPENTAB_2) comes with its trial.
+- 15:58: YES to C_THINGDTOR_1 (D1, 9 rows: 004abe90 004abec0 004abf00 00891d50 00dcc140 00e399d0 00e82010 00e9d800 00d7fe90; +00d71b30 00d374a0 tried). C_SPAWNEDPROC_1 32-34 rows, header CTestTheInventoryScript.h claimed. 37 rows of ??_GCScriptThing rest with figures at B2.
+- 15:50: C_GRAPHBANK_1 v2 STORED f91af0c3fb (122=122), log entry; its landing opens C_NAVSOUND_1.
+- 15:55: HEROCOMBAT gate restarted (one EXPECTED_MOVES line for 004536a4 out, README text; read, stage unchanged).
+- 16:00: C_SPAWNEDPROC_1 34 rows (+00da6d50 00da7830 by specialised ctor), maybe +00ce1c70 00ce3d70; C_THINGDTOR_1 10 rows (+00d374a0), 36 rest: state/lists/THING_LEFT_2026-12-27.tsv.
