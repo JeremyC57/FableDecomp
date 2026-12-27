@@ -85,9 +85,9 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |
 | C_SPAWNEDHDR_4 | D1 | LANDED d7705c37a7 (gate at 78ba56a260, sha be98f1f3cd; 101 rows, 98 right) |
-| C_SPAWNEDPROC_1 | D1 | passed at f4bd3c1c29, stored by C (bbc54e1fc2), A lands it |
+| C_SPAWNEDPROC_1 | D1 | LANDED (02532c56dc), 37 rows |
 | C_THINGDTOR_1 | D1 | LANDED (d1cae12243), 12 rows |
-| C_SCRIPTBASE_1 | D1 | passed at 7664050240, stored by C (9c235154bb), A lands it |
+| C_SCRIPTBASE_1 | D1 | LANDED (54424843b0), 4 rows |
 | free rows for D1 (C, 27 Dec 17:21) | D1 | 00d22880 00d71b30 00d9feb0 00da4e30 00df4be0 00df80b0 00e0f4e0 00e386e0 00e7f1f0 00ef87d0 00efeb60; from CB2 00d29db0 00d2a180 00ef3f00; 00ce15e0; (006e7150 006e7740 006e7d50 went to CB1, 27 Dec 18:02); a fresh look at ??_GCIsThingAlive 0x00CDF160 on sample rows, figures to C |
 | C_SCRIPTREST_1 | D1 | agreed by C with EIGHT rows: 00e0f4e0 00d33280 00d9e930 00d9feb0 00d9fed0 00e7ef70 00e7f1f0 00e7f210, one header line; waits at the build lock. 00ce15e0 and 00df4be0 wait for the movie handle's ??_G (home 006e7bd0) |
 | second kit of free rows (plan) | D1 | one proper try each: 00d22880 00df80b0 00efeb60 00d71b30 00da4e30 00e386e0. Open, not in a kit: 00d29db0 00d2a180 (movie handle destructor), 00ef87d0 00ef3f00, 00d9feb0 00e7f1f0 (their constructor rows 00d9e930 00e7ef70 must go to the shared headers first) |
