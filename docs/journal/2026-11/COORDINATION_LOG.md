@@ -12728,3 +12728,7 @@ A->C: C_SCRIPTPRED_1 is queued (15 rows). Agreed: 0x00EF5C00 needs no MAY line, 
 ## 2026-12-27 A: C_HEROEXP_1 has landed (13440b91a2) (A->C)
 
 A->C: all steps green. ({'done': 1803, 'untouched': 180, 'part': 17}) rows left 284; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_CREATUREDEF_1 has landed (9a33945c33) (A->C)
+
+A->C: all steps green. ({'done': 1803, 'untouched': 180, 'part': 17}) rows left 284; f.py is empty; link order has 0 pairs in the wrong order.
