@@ -1,30 +1,23 @@
+// CPlayerInventoryDef::Transfer(CPersistContext&) -- the three slot tables, the flags and the first selected slot
 // Leaf: ?Transfer@CPlayerInventoryDef@@UAEXAAVCPersistContext@@@Z
-#pragma optimize("s",on)
-// Name fix (agentNF54): the local CPersistContext stand-in replaced by the shared engine/CPersistContext.h and the opaque 12-byte
-//   fields by the Ego_r.pdb members (Slot / MaxInSlot / InitialAmount vector<long>, IsUsable vector<bool>, InitialSelectedSlot long;
-//   retail STLport vectors are 12 bytes, vector<bool> a plain byte vector as in the landed 0x00CDCF80): the three vector<long> calls
-//   0x00466A47 are the name-dropping release ??$TransferVector@J@CPersistContext@@QAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z (the
-//   landed row's own leaf; was the stand-in ?Transfer_00466a47@CPersistContext@@QAEXPAX@Z), and 0x00467597 (whose callees are
-//   GFSerialiseVectorBinaryIn / Out<bool> 0x004675F6 / 0x004675C5) the same template for bool (was ?Transfer_00467597, NAME_FIXES).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00467553, 68 bytes, thiscall, `ret 4`.
+// Name: Ego_r.pdb and FableWin.pdb. Slot 18 of the class table 0x01235274.
+// Callees: CPersistContext::TransferVector for vector<long> 0x00466A47 (three times) and for vector<bool> 0x00467597, Transfer(long&) 0x00431102.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CPERSISTCONTEXT
-#include "stlport/fable_containers.h"
+#include "engine/CDefString.h"
+#include "engine/CParentDefClassBase.h"
+#pragma optimize("s", on)   // this module is compiled for size
+#include "engine/CPlayerInventoryDef.h"
 #include "engine/CPersistContext.h"
-class CPlayerInventoryDef { public:
-    unsigned char _pad[0x38];
-    std::vector<long> Slot;          // 0x3c
-    std::vector<long> MaxInSlot;     // 0x48
-    std::vector<long> InitialAmount; // 0x54
-    std::vector<bool> IsUsable;      // 0x60
-    long InitialSelectedSlot;        // 0x6c
-    virtual void Transfer(CPersistContext& ctx);
-};
 
-void CPlayerInventoryDef::Transfer(CPersistContext& ctx)
+void CPlayerInventoryDef::Transfer(CPersistContext& context)
 {
-    ctx.TransferVector(Slot);
-    ctx.TransferVector(MaxInSlot);
-    ctx.TransferVector(InitialAmount);
-    ctx.TransferVector(IsUsable);
-    ctx.Transfer(InitialSelectedSlot);
+    context.TransferVector(Slot);
+    context.TransferVector(MaxInSlot);
+    context.TransferVector(InitialAmount);
+    context.TransferVector(IsUsable);
+    context.Transfer(InitialSelectedSlot);
 }
-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?Transfer@CPlayerInventoryDef@@UAEXAAVCPersistContext@@@Z); evidence: RTTI vtable slot + PDB name set.

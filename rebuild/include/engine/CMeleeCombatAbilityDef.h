@@ -12,6 +12,9 @@ public:
     virtual void Transfer(CPersistContext&);
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
+#ifdef FABLE_RETAIL_CMELEECOMBATABILITYDEF_ASSIGN_DECL
+    CMeleeCombatAbilityDef& operator=(const CMeleeCombatAbilityDef& other);   // opt-in (row 0x0046244C): 0x00462451, called out of line. Declaration only.
+#endif
     CDefString FlourishAnimName;
     CDefString FlourishResponseAnimName;
     float DamageMultiplier;

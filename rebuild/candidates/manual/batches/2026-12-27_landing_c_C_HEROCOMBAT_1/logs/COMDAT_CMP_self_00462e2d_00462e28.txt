@@ -1,0 +1,11 @@
+selection	2	2	same
+size	75	75	same
+value	0	0	same
+bytes	4f5b2b0f6fdb39a4144ab2047f0aa5564ec5e1ae	4f5b2b0f6fdb39a4144ab2047f0aa5564ec5e1ae	same
+relocs	5	5	same
+  reloc	+a	type 20	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+  reloc	+16	type 20	??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+22	type 20	??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+2e	type 20	??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+3a	type 20	??4?$vector@_NV?$allocator@_N@std@@@std@@QAEAAV01@ABV01@@Z
+IDENTICAL

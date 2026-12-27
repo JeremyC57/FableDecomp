@@ -1,0 +1,31 @@
+moves 28 expected 28
+
+MOVE	00450ebb	split_unknown	->	agree_descriptive	1	??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@1@@Z
+MOVE	00450f08	split_unknown	->	agree_descriptive	1	??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@1@@Z
+MOVE	00451739	split_unknown	->	agree_descriptive	1	??0?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@ABU?$less@W4EHeroTrainableStatType@@@1@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@1@@Z
+MOVE	0045177a	split_unknown	->	agree_descriptive	1	??0?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@QAE@ABU?$less@W4EHeroTrainableStatType@@@1@ABV?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@1@@Z
+MOVE	0045324f	split_fixable	->	agree_pdb	1	??0?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ
+MOVE	0045326d	split_fixable	->	agree_pdb	1	??0?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@QAE@XZ
+MOVE	00453687	-	->	agree_pdb	1	??1CHeroAbilityStatWeight@@QAE@XZ
+MOVE	0045368c	standin	->	agree_pdb	1	??0CHeroAbilityStatWeight@@QAE@XZ
+MOVE	00453698	standin	->	agree_pdb	1	??0CHeroAbilityStatPackage@@QAE@XZ
+MOVE	00453de0	split_fixable	->	agree_pdb	1	??0CCombatAbilityBlockingData@@QAE@W4ECombatAbilityInterfaceType@@W4EWeaponClass@@@Z
+MOVE	00453e51	split_unknown	->	agree_pdb	1	??1CCombatAbilityBlockDefBase@@UAE@XZ
+MOVE	00453e80	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CCombatAbilityBlockUnarmedAttackDef@@UAEKXZ
+MOVE	00453e9a	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CCombatAbilityBlockLightWeaponAttackDef@@UAEKXZ
+MOVE	004549ce	rtti_identified	->	agree_pdb	1	??_GCCombatAbilityBlockDefBase@@UAEPAXI@Z
+MOVE	00454a00	rtti_identified	->	agree_pdb	1	??_GCCombatAbilityBlockUnarmedAttackDef@@UAEPAXI@Z
+MOVE	00454a32	rtti_identified	->	agree_pdb	1	??_GCCombatAbilityBlockLightWeaponAttackDef@@UAEPAXI@Z
+MOVE	00454a64	rtti_identified	->	agree_pdb	1	??_GCCombatAbilityBlockHeavyWeaponAttackDef@@UAEPAXI@Z
+MOVE	00454a96	rtti_identified	->	agree_pdb	1	??_GCCombatAbilityBlockProjectileWeaponAttackDef@@UAEPAXI@Z
+MOVE	00458d23	rtti_identified	->	agree_pdb	1	??_GCMeleeCombatKnockdownEffects@@UAEPAXI@Z
+MOVE	00459b57	rtti_identified	->	agree_pdb	1	??_GCPlayerInventoryDef@@UAEPAXI@Z
+MOVE	00461b98	rtti_identified	->	agree_pdb	1	?Copy@CCombatAbilityBlockLightWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	00461bb7	split_unknown	->	agree_pdb	1	??4CCombatAbilityBlockingData@@QAEAAV0@ABV0@@Z
+MOVE	00461d0d	rtti_identified	->	agree_pdb	1	?Copy@CCombatAbilityBlockHeavyWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	00461d2c	rtti_identified	->	agree_pdb	1	?Copy@CCombatAbilityBlockProjectileWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	0046244c	rtti_identified	->	agree_pdb	1	?Copy@CMeleeCombatAbilityDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	00462451	split_fixable	->	agree_pdb	1	??4CMeleeCombatAbilityDef@@QAEAAV0@ABV0@@Z
+MOVE	004624c6	split_fixable	->	agree_pdb	1	??4?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	00463bdb	rtti_identified	->	agree_pdb	1	?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

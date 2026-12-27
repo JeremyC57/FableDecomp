@@ -1,11 +1,8 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x00459B73 now binds its PDB spelling ??1CPlayerInventoryDef@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CPlayerInventoryDef_Destruct@@YIXPAX@Z.
-class CPlayerInventoryDef { public: virtual ~CPlayerInventoryDef(); };
-void* __fastcall CPlayerInventoryDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
-{
-    reinterpret_cast<CPlayerInventoryDef*>(def)->CPlayerInventoryDef::~CPlayerInventoryDef();
-    if (flags & 1)
-        operator delete(def);
-    return def;
-}
+// CPlayerInventoryDef::`scalar deleting destructor'(unsigned int): slot 0 of the class table 0x01235274
+// Leaf: ??_GCPlayerInventoryDef@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00459B57, 28 bytes, thiscall, `ret 4`, returns this.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// The compiler writes this function itself: it is a copy in the object of 0x00459AF3, equal to Fable.exe here in bytes and calls.
+//   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
+#define FABLE_PLAYER_INVENTORY_UNIT_INLINE_FILL   // the vector<bool> constructor of that file is a copy here, not a second definition
+#include "../src/compiled/00/45/CPlayerInventoryDef_CPlayerInventoryDef_00459af3.cpp"

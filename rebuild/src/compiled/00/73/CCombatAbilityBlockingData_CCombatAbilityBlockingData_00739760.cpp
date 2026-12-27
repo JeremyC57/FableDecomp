@@ -1,26 +1,18 @@
+// CCombatAbilityBlockingData::CCombatAbilityBlockingData(const CCombatAbilityBlockingData&) -- the memberwise copy: the base (expanded), the block angle, two flags, the set of weapon classes, the weapon class
 // Leaf: ??0CCombatAbilityBlockingData@@QAE@ABV0@@Z
-// Inline-budget: #pragma inline_depth(0) round the scaffold DestroyOne only, set back directly after it -- the call of the implicit destructor in it stays a call and ??_G calls 0x00453E1A as in retail; the retail function of this row is compiled outside it.
-// CCombatAbilityBlockingData::CCombatAbilityBlockingData(const CCombatAbilityBlockingData&) -- copy constructor: the inlined CCombatAbilityData copy (its vtable, five dwords), own vtable, block angle, two flags, the weapon-class set copied out of line, the weapon class
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00739760, length 91 bytes.
-// Callees: the std::set<EWeaponClass> copy constructor @ 0x00738DC0 (labelled "BinaryTree_Clone":
-// allocates the head node and clones the source tree). Vtables: 0x01232484 = CCombatAbilityData
-// (the inlined base copy constructor's dead store survives), 0x01232DEC = CCombatAbilityBlockingData.
-// Retail layout (engine header +4 from +0x30 on, because the PDB set is 16 bytes): base
-// CCombatAbilityData 0x18 {vptr, PercentageChance +4, SecondsDuration +8, SecondsToWaitBeforeRepeat
-// +0xc, Anim +0x10, InterfaceType +0x14}, BlockAngle +0x18, BlockCanBeBroken +0x1c,
-// ForceRecoilWhenBlocking +0x1d, ValidBlockWeaponTypes (set, 12 bytes) +0x20, WeaponClass +0x2c;
-// size 0x30. Every scalar is copied with a plain move (the float too), so this is the memberwise
-// copy; it is written out as an explicit member-initialiser copy constructor so the symbol is
-// emitted out of line.
-// Names (2026-12-22, kit B_DELDTOR_3): Ego_r.pdb + FableWin.pdb classes from the shared headers; was CCombatAbilityBlockingData_Retail : CCombatAbilityData_Retail, whose
-//   made-up virtual stood in slot 0 of the tables 0x01232484 and 0x01232DEC. The base class is included under the size setting, as in the landed 0x007355F0, so that its deleting
-//   destructor here is retail's 29-byte form (0x0044C45E); the body of this row is speed code.
-// Pick-any: the file also emits a 5-byte copy of ??1?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ, a jump to ~_Rb_tree 0x00451B07. Unreached; retail has it at 0x0045358B, where no row stands (nohome_copies.tsv).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00739760, 93 bytes, thiscall, `ret 4`, returns this.
+// Name: Ego_r.pdb and FableWin.pdb. It stores the class tables 0x01232484 (CCombatAbilityData) and 0x01232DEC (CCombatAbilityBlockingData), RTTI.
+// Callee: the copy constructor of set<EWeaponClass> 0x00738DC0.
+// The class records of Ego_r.pdb and FableWin.pdb mark the copy constructor compiler-generated: it is not declared, and VC7.1 makes the whole body.
+// Settings: this function is compiled for speed; the classes are read under the size setting, as in the landed 0x007355F0, so that the deleting destructors 0x0044C45E and 0x004549B2
+//   and the template copies (0x00451B07, 0x00453E1A) have the size-optimized form of Fable.exe.
+// Pick-any: the file also gives a 5-byte copy of ??1?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ, a jump to ~_Rb_tree 0x00451B07. Unreached; retail has it at 0x0045358B, where no row stands (nohome_copies.tsv).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCOMBATABILITYDATA
 #define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA
 #define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_COMPGEN_DTOR
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_IMPLICIT_COPY
 #define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
 #define FABLE_RETAIL_STLP_SET_COPY
 #include "engine/CDefString.h"
@@ -31,14 +23,9 @@
 inline CCombatAbilityBlockingData::CCombatAbilityBlockingData(ECombatAbilityInterfaceType interfaceType, EWeaponClass weaponClass)
     : CCombatAbilityData(interfaceType), BlockAngle(120.0f), BlockCanBeBroken(true), ForceRecoilWhenBlocking(true), WeaponClass(weaponClass) { }
 #pragma optimize("", on)
-CCombatAbilityBlockingData::CCombatAbilityBlockingData(const CCombatAbilityBlockingData& other)
-    : CCombatAbilityData(other)
-    , BlockAngle(other.BlockAngle)
-    , BlockCanBeBroken(other.BlockCanBeBroken)
-    , ForceRecoilWhenBlocking(other.ForceRecoilWhenBlocking)
-    , ValidBlockWeaponTypes(other.ValidBlockWeaponTypes)
-    , WeaponClass(other.WeaponClass)
-{
+namespace {
+// Fidelity: scaffolding, not retail: a copy makes VC7.1 emit the implicit copy constructor. Never called.
+void* CopyOne(const CCombatAbilityBlockingData& other) { return new CCombatAbilityBlockingData(other); }
 }
 #pragma optimize("s", on)
 // Template copies and the scaffold below are size code, as retail's 0x00451B07, 0x00453E1A and 0x004549B2.

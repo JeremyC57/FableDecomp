@@ -13339,8 +13339,8 @@ address	name	length	bytes
 0044c2e2	CHeroMarriageDef::GetSizeofClass	6	b8c8000000c3
 004518e1	std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::~_Rb_tree	23	568bf1e85df7ffff8b3685f6740756e81fd17a00595ec3
 00451b07	std::_Rb_tree<EWeaponClass, EWeaponClass, std::_Identity<EWeaponClass>, std::less<EWeaponClass>, std::allocator<EWeaponClass> >::~_Rb_tree	23	568bf1e8cbf7ffff8b3685f6740756e8f9ce7a00595ec3
-0045324f	std::map<T_0045324f>::map	25	558bec51568d45ff508d45ff508bf1e8d6e4ffff8bc65ec9c3
-0045326d	std::map<T_0045326d>::map	25	558bec51568d45ff508d45ff508bf1e8f9e4ffff8bc65ec9c3
+0045324f	std::map<EHeroTrainableStatType, long>::map	25	558bec51568d45ff508d45ff508bf1e8d6e4ffff8bc65ec9c3
+0045326d	std::map<EHeroTrainableStatType, float>::map	25	558bec51568d45ff508d45ff508bf1e8f9e4ffff8bc65ec9c3
 00453309	std::map<EWorldMapNameGraphic, unsigned long, std::less<EWorldMapNameGraphic>>::map<EWorldMapNameGraphic, unsigned long, std::less<EWorldMapNameGraphic>>	25	558bec51568d45ff508d45ff508bf1e8c8e4ffff8bc65ec9c3
 0045336d	std::map<long, CBlendedParticleEffectSet, std::less<long>>::map<long, CBlendedParticleEffectSet, std::less<long>>	25	558bec51568d45ff508d45ff508bf1e8b4e4ffff8bc65ec9c3
 0045338b	std::map<ECombatCreatureType, long, std::less<ECombatCreatureType>>::map<ECombatCreatureType, long, std::less<ECombatCreatureType>>	25	558bec51568d45ff508d45ff508bf1e8d7e4ffff8bc65ec9c3
@@ -13965,8 +13965,8 @@ address	name	length	bytes
 0043006f	Stack_Initialize	22	568bf18326006a18e892e97c008906598bc65ec20400
 00451022	std::_Rb_tree_base<std::pair<ECombatCreatureType const, long>>::_Rb_tree_base<std::pair<ECombatCreatureType const, long>>	22	568bf18326006a18e8dfd97a008906598bc65ec20400
 0045121c	std::_Rb_tree_base<std::pair<EOpinion const, float>>::_Rb_tree_base<std::pair<EOpinion const, float>>	22	568bf18326006a18e8e5d77a008906598bc65ec20400
-00450ebb	ListNode_AllocateNode_Variant_B	22	568bf18326006a18e846db7a008906598bc65ec20400
-00450f08	ListNode_AllocateNode_Variant_C	22	568bf18326006a18e8f9da7a008906598bc65ec20400
+00450ebb	std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, long>>::_Rb_tree_base	22	568bf18326006a18e846db7a008906598bc65ec20400
+00450f08	std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, float>>::_Rb_tree_base	22	568bf18326006a18e8f9da7a008906598bc65ec20400
 00450fd5	std::_Rb_tree_base<std::pair<long const, CBlendedParticleEffectSet>>::_Rb_tree_base<std::pair<long const, CBlendedParticleEffectSet>>	22	568bf18326006a24e82cda7a008906598bc65ec20400
 004512b6	std::_Rb_tree_base<std::pair<EDamageAttribute const, float>, std::allocator<std::pair<EDamageAttribute const, float>>>::_Rb_tree_base	22	568bf18326006a18e84bd77a008906598bc65ec20400
 00450f2c	std::_Rb_tree_base<std::pair<CCharString const, EGameAction>>::_Rb_tree_base<std::pair<CCharString const, EGameAction>>	22	568bf18326006a18e8d5da7a008906598bc65ec20400
@@ -14023,8 +14023,8 @@ address	name	length	bytes
 00443ac0	CCountedPointer<NPlayerGui::CDrawSpiritScores>::DeleteData	63	538bd985db7436568b731c578b7b203bf7740f8b066a008bceff1083c6083bf775f18b431c85c05f5e740950e823af7b0083c40453e8c2ae7b0083c4045bc3
 00443b20	CCountedPointer<NPlayerGui::CDrawMouseCursor>::DeleteData	63	538bd985db7436568b731c578b7b203bf7740f8b066a008bceff1083c6083bf775f18b431c85c05f5e740950e8c3ae7b0083c40453e862ae7b0083c4045bc3
 0045170f	std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString>>, std::less<long>>::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString>>, std::less<long>>	42	56ff74240c8bf1e853f7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
-00451739	ListNode_Init_B	42	56ff74240c8bf1e876f7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
-0045177a	ListNode_Init_C	42	56ff74240c8bf1e882f7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
+00451739	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, long>, std::_Select1st<std::pair<EHeroTrainableStatType const, long>>, std::less<EHeroTrainableStatType>>::_Rb_tree	42	56ff74240c8bf1e876f7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
+0045177a	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, float>, std::_Select1st<std::pair<EHeroTrainableStatType const, float>>, std::less<EHeroTrainableStatType>>::_Rb_tree	42	56ff74240c8bf1e882f7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 004517bb	std::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st<std::pair<CCharString const, EGameAction>>, std::less<CCharString>>::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st<std::pair<CCharString const, EGameAction>>, std::less<CCharString>>	42	56ff74240c8bf1e865f7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 004517e5	std::_Rb_tree<EWorldMapNameGraphic, std::pair<EWorldMapNameGraphic const, unsigned long>, std::_Select1st<std::pair<EWorldMapNameGraphic const, unsigned long>>, std::less<EWorldMapNameGraphic>>::_Rb_tree<EWorldMapNameGraphic, std::pair<EWorldMapNameGraphic const, unsigned long>, std::_Select1st<std::pair<EWorldMapNameGraphic const, unsigned long>>, std::less<EWorldMapNameGraphic>>	42	56ff74240c8bf1e888f7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 00451835	std::_Rb_tree<long, std::pair<long const, CBlendedParticleEffectSet>, std::_Select1st<std::pair<long const, CBlendedParticleEffectSet>>, std::less<long>>::_Rb_tree<long, std::pair<long const, CBlendedParticleEffectSet>, std::_Select1st<std::pair<long const, CBlendedParticleEffectSet>>, std::less<long>>	42	56ff74240c8bf1e894f7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
@@ -20844,8 +20844,8 @@ address	name	length	bytes
 00406070	_unattributed::CStringOwner_00406070	12	568bf1e8388459008bc65ec3
 004060e0	_unattributed::CStringOwner_004060e0	12	568bf1e8e84d59008bc65ec3
 0042a33f	_unattributed::CStringOwner_0042a33f	12	568bf1e8894210008bc65ec3
-0045368c	_unattributed::CStringOwner_0045368c	12	568bf1e8d9fbffff8bc65ec3
-00453698	_unattributed::CStringOwner_00453698	12	568bf1e8affbffff8bc65ec3
+0045368c	CHeroAbilityStatWeight::CHeroAbilityStatWeight	12	568bf1e8d9fbffff8bc65ec3
+00453698	CHeroAbilityStatPackage::CHeroAbilityStatPackage	12	568bf1e8affbffff8bc65ec3
 00453888	CSpecialEffectsStringMap::CSpecialEffectsStringMap	12	568bf1e835fbffff8bc65ec3
 0049378c	_unattributed::CStringOwner_0049378c	12	568bf1e83c7750008bc65ec3
 0057f616	_unattributed::CStringOwner_0057f616	12	568bf1e8bfafffff8bc65ec3
@@ -58961,3 +58961,5 @@ address	name	length	bytes
 00401620	CAFile::~CAFile	5	e9db8c5900
 004e1b46	std::list<std::pair<CIntelligentPointer<CThing>,long> >::list	18	56ff7424088bf1e8db9bffff8bc65ec20400
 00af1550	NParticleEngine::CParticleEmitterInfo::BeginLoading	94	53578bf98b0733db3bc3754f566a30e8b6d410008bf083c4043bf3741e8bcee84ca9f0ffc70654f32901895e1c895e20895e24895e28897e2ceb0233f68b0f3bcb740cff490475058b01ff5004891f89378bce5e5f5be9b5fdffff5f5bc3
+00453687	CHeroAbilityStatWeight::~CHeroAbilityStatWeight	5	e918e1ffff
+004536a4	CHeroAbilityStatPackage::~CHeroAbilityStatPackage	5	e9bae0ffff

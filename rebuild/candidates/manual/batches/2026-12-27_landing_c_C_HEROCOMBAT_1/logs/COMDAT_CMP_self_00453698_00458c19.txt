@@ -1,0 +1,7 @@
+selection	2	2	same
+size	12	12	same
+value	0	0	same
+bytes	ddf4f67442552430d6d544c3b3022ed748e02d50	ddf4f67442552430d6d544c3b3022ed748e02d50	same
+relocs	1	1	same
+  reloc	+4	type 20	??0?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ
+IDENTICAL

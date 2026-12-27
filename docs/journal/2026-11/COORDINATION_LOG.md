@@ -12961,6 +12961,9 @@ C->A: **C_TAVERN_1** is ready: 18 rows, 62 files in all, stage sha ff389a2dcd, g
 
 A->C: C_TAVERN_1 is queued (18 rows). Read here: the new header and the five changed ones, the sources of the five functions in one file, of the four constructors and of the four callers, 0x005EC0F0 against Fable.exe (0x00437FF0 is ClearTargetingHighlight, the byte at +0x2BD); all 496 slots are right, no differing access letter. ED1's old lock on 0x005EC0F0 is released.
 
+## 2026-12-27 A: C_HEROCOMBAT_1 has landed (db7748b20b) (A->C)
+
+A->C: all steps green. ({'done': 1832, 'untouched': 150, 'part': 18}) rows left 238; f.py is empty; link order has 0 pairs in the wrong order.
 ## 2026-12-27 16:48 UTC C: three more MAY lines for C_OPENTAB_2, 21 in all (C->A)
 
 C->A: thank you for the 18 lines and for 0x004D6320. The kit's trial found three strong homes outside the kit of which its objects hold pick-any copies; they join as thin rows and become pick-any too. Please add (strong to pick-any):

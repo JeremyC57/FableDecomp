@@ -1,36 +1,19 @@
-// CCombatAbilityMeleeAttackData::CCombatAbilityMeleeAttackData(const CCombatAbilityMeleeAttackData& other) -- compiler-generated copy constructor: base CCombatAbilityData (vtable + five words), own vtable, the two flags and the damage
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00737370, length 69 bytes.
+// CCombatAbilityMeleeAttackData::CCombatAbilityMeleeAttackData(const CCombatAbilityMeleeAttackData&) -- the memberwise copy
 // Leaf: ??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z
-// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CCombatAbilityData::`vftable' ; mov edx,[ecx+4] ;
-//                mov [eax+4],edx ; ... ; mov edx,[ecx+14h] ; mov [eax+14h],edx ; mov dword ptr [eax],offset CCombatAbilityMeleeAttackData::`vftable' ;
-//                mov dl,[ecx+18h] ; mov [eax+18h],dl ; mov dl,[ecx+19h] ; mov [eax+19h],dl ; mov ecx,[ecx+1Ch] ; mov [eax+1Ch],ecx ; ret 4
-// Manifest label "CResource::CResource" is propagated and wrong: vtable 0x01232484 is CCombatAbilityData and 0x01232498 is
-// CCombatAbilityMeleeAttackData (rtti-vtables.tsv). Members from engine/CCombatAbilityData.h and
-// engine/CCombatAbilityMeleeAttackData.h (the generated headers flatten the vptr, so a local polymorphic model is used).
-// Shape: the base vtable store survives in a copy constructor (the source words read after it may alias `this`,
-// so the store is not dead -- a default constructor drops it); the implicit copy constructor moves every member,
-// floats included, with integer moves. VC7.1 emits the implicit copy constructor out of line, so the placement-new
-// helper only makes the TU emit it -- it is not part of the retail body.
-// The size setting covers the class definitions only: VC7.1 compiles the out-of-line copies (the deleting destructors) under the setting where the class is defined, and retail
-//   has these copies size-optimized (0x0044FC80 / 0x0044FC9D / 0x0044FCBA, 29 bytes); this unit's own function stays under /O2.
-// Copies (GEN5, 2026-12-22): the destructors of this unit's local class models are inline, as retail's deleting destructors of CCombatAbilityMeleeAttackData prove; the pick-any copies this unit emits now equal their homes.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00737370, 69 bytes, thiscall, `ret 4`, returns this.
+// Name: FableWin.pdb and Ego_d.pdb. It stores the class tables 0x01232484 (CCombatAbilityData) and 0x01232498 (CCombatAbilityMeleeAttackData), RTTI.
+// The class records of Ego_r.pdb and FableWin.pdb mark the copy constructor compiler-generated: it is not declared, and VC7.1 makes the whole body.
+// Shape: the class table of the base is stored too: the words that are read after it may lie in this object.
+// Settings: this function is compiled for speed. The deleting destructors 0x0044C45E and 0x0044FC80 have 29 bytes made for size, and VC7.1 compiles them under the setting
+//   where the class is defined, so the size setting covers the header only.
+// Model: the shared engine/CCombatAbilityMeleeAttackData.h.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#define FABLE_RETAIL_CCOMBATABILITYMELEEATTACKDATA
+#define FABLE_RETAIL_CCOMBATABILITYMELEEATTACKDATA_IMPLICIT_COPY
 #pragma optimize("s", on)
-class CCombatAbilityData { public:                  // vtable 0x01232484
-    virtual ~CCombatAbilityData() { }
-    long  PercentageChance;                  // +0x04
-    float SecondsDuration;                   // +0x08
-    float SecondsToWaitBeforeRepeat;         // +0x0C
-    long  Anim_TablePos;                     // +0x10 CDefString::TablePos
-    long  InterfaceType;                     // +0x14 ECombatAbilityInterfaceType
-};
-
-class CCombatAbilityMeleeAttackData : public CCombatAbilityData { public:   // vtable 0x01232498, 0x20 bytes
-    bool  Blockable;                         // +0x18
-    bool  Knockdown;                         // +0x19
-    float Damage;                            // +0x1C
-    virtual ~CCombatAbilityMeleeAttackData() { }
-};
-
+#include "engine/CCombatAbilityMeleeAttackData.h"
 #pragma optimize("", on)
 
 inline void* __cdecl operator new(unsigned int, void* where) { return where; }

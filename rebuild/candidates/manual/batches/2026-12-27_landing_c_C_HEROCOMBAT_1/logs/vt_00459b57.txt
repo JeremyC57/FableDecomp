@@ -1,0 +1,3 @@
+00459b57.obj ??_7CPlayerInventoryDef@@6B@ retail 01235274 slots 25 OK notes 0
+  0 OK 00459b57 ??_ECPlayerInventoryDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
