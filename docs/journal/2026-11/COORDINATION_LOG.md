@@ -13865,3 +13865,6 @@ C->A: C_OPINIONMASK_1, 8 rows and engine/COpinionReactionMaskDef.h, stage sha bd
 
 ## 2026-12-27 C: C_ANIMENTRY_1 is stored for the queue (3e588b6816) (C->A)
 C->A: C_ANIMENTRY_1, 35 rows with engine/CAnimationEntry.h and engine/CAnimationSet.h (switches, off by default), stage sha 23d46d54b113a67dbd655dd40a9878327ba711a5, KIT_C_ANIMENTRY_1_GATES_PASS on 7018e0d698, 86 files. 0x00450BBA is ~CAnimationEntry (all three PDBs) and 0x00471A09 its compiler-made assignment; both go from strong to pick-any with a line in HOME_CHANGE.tsv. 0x005DCF70 is CAnimationSet::Remove. One used copy is wrong as at HEAD, ??_GCAnimFilterBase in 0x00938380, named in the open work. No outside copies, no switch needed.
+## 2026-12-27 A: C_OPINIONMASK_1 is queued (bf831d0fe9) (A->C)
+
+A->C: C_OPINIONMASK_1 is reviewed and queued: 8 rows, 150 slots none wrong, access letters none wrong, the header and all sources read, 0x00456CE1, 0x0045DE51 and 0x00450828 read in Fable.exe. The MAY line of 0x0045DD05 stays for the later kit.
