@@ -1,0 +1,17 @@
+00d732f0	?RemoveParty@CQ_HangingTreeGoodScript@NScript@@QAEX_N@Z
+00d823a0	?PlayCutscene@CQ_HeroSoulsBriarScript@NScript@@QAEXVCCharString@@@Z
+00deb000	?DealWithHeroHittingMe@CVictimsBrother@CQ_RansomVictimScript@NScript@@AAEXXZ
+00e02950	?Main@CInfectedBalverine@@
+00e292c0	?Main@CMeetSisterMessenger@CQS_MeetSisterScript@NScript@@EAEXXZ
+00e2a900	?PlayCutscene@CQS_ScytheInfoScript@NScript@@QAEXVCCharString@@_N@Z
+00e96660	?Main@CM_HeroInsideHouse@
+00eb15c0	?DoGivingRewardToHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00eb19c0	?DoSayingWellDoneToHero@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00eb23e0	?DoAskingHeroToSpeakToBoss@CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00eb3740	?DoSayingThankYouToHero@CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00eb4f80	?DoRemindingHeroToKillSheriff@CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00edf3a0	?Main@CTH_ThunderBoy@CV_TravellingHeroesScript@NScript@@EAEXXZ
+00edfa00	?Main@CTH_ThunderGirl@CV_TravellingHeroesScript@NScript@@EAEXXZ
+00ee2db0	?PlayCutscene@CV_TravellingHeroesScript@NScript@@QAEXVCCharString@@@Z
+00efc500	?Main@CPersonalScript_AardvarkScript@NScript@@UAEXXZ
+00f051d0	?Main@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@EAEXXZ

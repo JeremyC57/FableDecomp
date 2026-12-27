@@ -1,0 +1,11 @@
+== 004dd3c4 00679560 (emu_valid.py --mut, general memories; ??1CCardPositionsDef read as 0x004F9CFC, its landed row)
+004dd3c4  56/42  same  90 runs  blocks home 1/1 copy 1/1    ??0?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pa
+   mistakes found 4 of 4
+
+== 004dd3c4 0067c570 (emu_valid.py --mut, general memories; ??1CCardPositionsDef read as 0x004F9CFC, its landed row)
+004dd3c4  56/42  same  90 runs  blocks home 1/1 copy 1/1    ??0?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pa
+   mistakes found 4 of 4
+
+== 004ebe96 004f9df8 (emu_valid.py --mut, general memories; ??1CCardPositionsDef read as 0x004F9CFC, its landed row)
+004ebe96  31/38  same  89 runs  blocks home 3/3 copy 3/3    ??_GCCardPositionsDef@@UAEPAXI@Z
+   mistakes found 3 of 3

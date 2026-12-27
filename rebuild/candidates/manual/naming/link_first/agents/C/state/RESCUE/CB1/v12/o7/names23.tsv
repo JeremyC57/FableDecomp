@@ -1,0 +1,23 @@
+18	0089ac10	?MsgOnLevelLoaded@CGameScriptInterface@@UBE_NAAU?$CList@VCCharString@@@@@Z	?MsgOnLevelLoaded@CGameScriptInterface@@UBE_NAAV?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+100	0089f9e0	?CreateEffect@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@ABVC3DVector@@0M_N2@Z	?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@00_N2@Z	?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0M_N2@Z
+101	0089f910	?CreateEffect@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@ABU2@00_N2@Z	?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@00_N2@Z	?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0M_N2@Z
+103	0089fbb0	?CreateExperienceOrb@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVC3DVector@@J@Z	?CreateExperienceOrb@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC3DVector@@J@Z
+113	0089e4c0	?CGameScriptInterface_AddScreenTitleMessage@@YIXPAXK0M_N@Z	?AddScreenTitleMessage@CGameScriptInterface@@UBEXABVCCharString@@M_N@Z
+136	008985a0	?IsReportedOrUnreportedCrimeKnown@CGameScriptInterface@@QBE_NABVCScriptThing@@@Z	?IsReportedOrUnreportedCrimeKnown@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+198	00890250	?CGameScriptInterface_IsEntityWieldingRangedWeapon@@YG_NPAX@Z	?IsEntityWieldingRangedWeapon@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+296	00896a30	?SetQuestCardObjective@CGameScriptInterfaceMethods@@QBEXABVCCharString@@000@Z	?SetQuestCardObjective@CGameScriptInterface@@UBEXABVCCharString@@000@Z
+312	00896e60	?SetPreferredQuickAccessItem@CGameScriptInterface_Methods@@QBEXABUCharString896e60@@JH@Z	?SetPreferredQuickAccessItem@CGameScriptInterface@@UBEXABVCCharString@@JJ@Z
+343	00891c80	?CGameScriptInterface_UpdateMiniGameInfoBar@@YGXH@Z	?UpdateMiniGameInfoBar@CGameScriptInterface@@UBEXM@Z
+365	00890710	?AddPersonToConversation@CGameScriptInterface@@QBEXJABVCScriptThing@@@Z	?AddPersonToConversation@CGameScriptInterface@@UBEXJABVCScriptThing@@@Z
+370	0089b110	?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z	?StartMovieSequence@CGameScriptInterface@@UAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z
+452	008a03f0	?ClearThingBestEnemyTarget@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@@Z	?ClearThingBestEnemyTarget@CGameScriptInterface@@UBEXABVCScriptThing@@@Z
+459	0089dff0	?CGameScriptInterface_EntitySetAlwaysBlockAttacksFromThing@@YIXPAX0PAUCEntityWrap@@1E@Z	?EntitySetAlwaysBlockAttacksFromThing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z
+501	0089d970	?EntityResetForceToLookAt@CGameScriptInterface@@QBEXABVCScriptThing@@@Z	?EntityResetForceToLookAt@CGameScriptInterface@@UBEXABVCScriptThing@@@Z
+513	0088ea50	?EntityGetSex@CGameScriptInterface@@QBEJABVCScriptThing@@@Z	?EntityGetSex@CGameScriptInterface@@UBE?AW4ESex@@ABVCScriptThing@@@Z
+520	0089dc70	?EntityGiveGold@CGameScriptInterface@@QBEXABVCScriptThing@@J@Z	?EntityGiveGold@CGameScriptInterface@@UBEXABVCScriptThing@@J@Z
+522	0089dd30	?EntityGetBossPhase@CGameScriptInterface@@QBEJABVCScriptThing@@@Z	?EntityGetBossPhase@CGameScriptInterface@@UBEJABVCScriptThing@@@Z
+545	0089df10	?SetLightColour@CGameScriptInterface@@QBEXABVCScriptThing@@ABVCRGBColour@@@Z	?SetLightColour@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCRGBColour@@@Z
+582	0089bcd0	?SetFireToThing@CGameScriptInterface@@QBEXABVCScriptThing@@@Z	?SetFireToThing@CGameScriptInterface@@UBEXABVCScriptThing@@@Z
+584	0089bd90	?IsThingOnFire@CGameScriptInterface@@QBE_NABVCScriptThing@@@Z	?IsThingOnFire@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+737	008913c0	?CGameScriptInterface_IsHeroInTavernGame@@YIHPAX@Z	?IsHeroInTavernGame@CGameScriptInterface@@UBE_NXZ
+743	008a1890	?SetTavernTableAvailableForUse@CGameScriptInterface@@QBEXABVCScriptThing@@_N@Z	?SetTavernTableAvailableForUse@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z

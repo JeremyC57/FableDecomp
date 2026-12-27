@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp
-index 4c769e7..4f9836e 100644
+index 4c769e7..0749310 100644
 --- a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp
 +++ b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp
 @@ -1,123 +1,81 @@
@@ -169,7 +169,7 @@ index 4c769e7..4f9836e 100644
 -}
 \ No newline at end of file
 +
-+extern const CRightHandedSet g_IdentityRHSet;            // 0x01380104 (spelling of landed 006E13E0)
++namespace { extern const CRightHandedSet DEFAULT_RHSET; }   // 0x01380104, file static of tcd_particle_emitter.obj (Ego_r.pdb, FableWin.pdb, Ego_d.pdb)
 +
 +CThing* FABLE_FASTCALL CTCDParticleEmitter::Create(long start_id, long end_id, float blend, const C3DVector& pos, bool force)
 +{
@@ -180,7 +180,7 @@ index 4c769e7..4f9836e 100644
 +    if (map_no > 0) {
 +        long def_global_index = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("PARTICLE_EMITTER_NORMAL");
 +        pthing = CThing::Create(def_global_index, 4, map_no, true);
-+        CRightHandedSet axes = g_IdentityRHSet;
++        CRightHandedSet axes = DEFAULT_RHSET;
 +        pthing->GetPhysicsTC()->ConstructFromParams(CTCParamsPhysicsBase(pos, axes));   // +0x60; take the header's accessor if the member is not reachable
 +        CTCDParticleEmitter* ptcd = 0;
 +        pthing->GetTCDriver(&ptcd);
