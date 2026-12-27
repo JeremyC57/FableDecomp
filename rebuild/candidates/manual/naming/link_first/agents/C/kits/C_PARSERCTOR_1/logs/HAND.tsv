@@ -1,0 +1,5 @@
+owner	old	new	target
+00404720	??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z	??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z	00404720
+00ae8d50	?Load@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	?Load@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	00ae8d50
+00404720	??0CBase@N_0099a2d0@@QAE@XZ	??0CBaseClass@@QAE@XZ	0099a2d0
+00404720	?g_emptyLiteral_0129aaf4@@3PADA	?NullChar@CCharString@@1DB	0129aaf4
