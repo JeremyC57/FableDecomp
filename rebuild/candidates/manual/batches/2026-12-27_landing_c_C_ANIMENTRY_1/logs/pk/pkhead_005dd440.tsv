@@ -1,0 +1,13 @@
+# leaf ?TransferBinaryIn@CAnimationSet@@QAEXAAVCMemoryDataInputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIVCountedPointerAnimComponentMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CIVCountedPointerAnimComponentMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CAnimationEntry@@QAE@XZ
+NEQ	NEQ	00450bba	b,c	pickany	18	26	n	n	??1CAnimationEntry@@QAE@XZ
+NEQ	NEQ	005e39e0	a	strong	62	105	y	y	?resize@CAnimVector@@QAEXIABUCAnimPair@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??1CAnimPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$PersistRead@K@@YAKPAVCMemoryDataInputStream@@@Z
+NOADDR	NOADDR	-	-	pickany	121	-	n	n	??$PersistTransferBinaryIn@J@@YAXPAVCMemoryDataInputStream@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CAnimPair@@QAE@XZ

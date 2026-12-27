@@ -1,0 +1,20 @@
+orphan check: 16 symbols to census (--symbols)
+orphan check: 45095 landed candidate objects
+orphan check: preprocessor cache 49649 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 45094 hits (4555 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??$__adjust_heap@PAU?$pair@KVCAnimationEntry@@@std@@HU12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@HHU10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__make_heap@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@U12@H@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__partial_sort@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@000V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__pop_heap@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@H@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@00U10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_partition@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$sort_heap@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$swap@U?$pair@KVCAnimationEntry@@@std@@@std@@YIXAAU?$pair@KVCAnimationEntry@@@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@AAVCThing@@PAVCCreatureActionBase@@J@Z: 7 landed objects define or reference it, 7 not cleared
+  ??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z: 14 landed objects define or reference it, 14 not cleared
+  ??1CAnimationEntry@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??4CAnimationEntry@@QAEAAV0@ABV0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Insert@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEXABKABVCAnimationEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@CAnimationSet@@QAEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?resize@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared

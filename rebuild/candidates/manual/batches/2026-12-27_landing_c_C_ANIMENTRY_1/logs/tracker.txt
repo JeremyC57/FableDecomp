@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	00450bba	split_fixable	->	agree_pdb	1	??1CAnimationEntry@@QAE@XZ
+MOVE	004b7980	split_fixable	->	agree_pdb	1	??8CDefString@@QBE_NABVCCharString@@@Z
+MOVE	005dcf70	agree_unverified	->	agree_pdb	1	?Remove@CAnimationSet@@QAEXABVCCharString@@@Z
+MOVE	005e0e20	split_fixable	->	agree_pdb	1	??4?$pair@KVCAnimationEntry@@@std@@QAEAAU01@ABU01@@Z
+MOVE	005e1020	agree_unverified	->	agree_descriptive	1	??$swap@U?$pair@KVCAnimationEntry@@@std@@@std@@YIXAAU?$pair@KVCAnimationEntry@@@0@0@Z
+MOVE	005e18b0	split_unknown	->	agree_std	1	??$__copy@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@H@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	005e2100	split_unknown	->	agree_descriptive	1	??$__unguarded_partition@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z
+MOVE	005e39e0	split_unknown	->	agree_std	1	?resize@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXIABU?$pair@KVCAnimationEntry@@@2@@Z
+MOVE	005e3c60	agree_unverified	->	agree_pdb	1	?resize@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXI@Z
+MOVE	009d49b0	split_fixable	->	agree_pdb	1	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z
+MOVE	0129aaf4	split_fixable	->	agree_pdb	1	
+MOVE	013ca828	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

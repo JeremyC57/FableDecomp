@@ -1,0 +1,4 @@
+00843a80 no-home debt copy changed: ??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+00843a80 no-home debt copy changed: ?Release@CIVCountedPointeeBase@@QBEJXZ
+0084aac0 no-home debt copy changed: ??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+0084aac0 no-home debt copy changed: ?Release@CIVCountedPointeeBase@@QBEJXZ

@@ -1,0 +1,4 @@
+# leaf ??$fill@PAU?$pair@KVCAnimationEntry@@@std@@U12@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0ABU10@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CIVCountedPointer@VCAnimComponentMap@@@@QAEAAV0@ABV0@@Z
+NEQ	NEQ	00471a09	b,c	pickany	73	70	n	n	??4CAnimationEntry@@QAEAAV0@ABV0@@Z
+EQ	EQ	005e0e20	b,c	pickany	79	79	n	n	??4?$pair@KVCAnimationEntry@@@std@@QAEAAU01@ABU01@@Z

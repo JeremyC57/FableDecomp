@@ -292005,6 +292005,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/5e/STL_swap_005e1020.cpp'
         TestSource = '00/5e/STL_swap_005e1020_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '005e1020_TEST PASS'
     }
     [pscustomobject]@{
@@ -292069,6 +292070,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/5e/STL_unguardedpartition_005e2100.cpp'
         TestSource = '00/5e/STL_unguardedpartition_005e2100_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '005e2100_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,240 +1,78 @@
-// Behaviour test for 0x005E32F0: std::vector::_M_fill_insert(pair<unsigned long, CAnimationEntry>* position, unsigned int n, const pair& x) -- STLport insert of n copies of a CRC-keyed animation entry: slide the tail inside the spare capacity, or grow through _M_insert_overflow
-// A copy of the source model and logic (compiled separately from src/005e32f0.cpp) with test stand-ins for the callees.
-#include "fable_compiler.h"
+// Behaviour test for 0x005E32F0, vector<pair<unsigned long, CAnimationEntry> >::_M_fill_insert(position, n, value). It links the row's object.
+// With room the entries from the position on move up and n copies come in, also when the value stands in the vector itself; without room
+// _M_insert_overflow gets position, value, n and "not at the end". Every component map ends with one count for each entry that holds it.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#include <new>
-#if !defined(_MSC_VER)
-#define __fastcall
-#define __forceinline inline
-#define __declspec(x)
-#define __cdecl
-#define __fastcall
-#define __int64 long long
-#endif
 
-class CAnimComponentMap { public:                                 // intrusively counted (CIVCountedPointeeBase): vptr, count at +4
-    virtual void v00();
-    virtual void Delete();                                 // slot 1 (+0x04): destroy on the last reference
-    long IVRefCount;                                       // +0x04
-};
+#pragma comment(linker, "/alternatename:@Insert@20=?_M_fill_insert@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXPAU?$pair@KVCAnimationEntry@@@2@IABU32@@Z")
+#pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAEXPAU?$pair@KVCAnimationEntry@@@2@ABU32@ABU__false_type@2@I_N@Z=@Overflow@28")
 
-template <class T> class CIVCountedPointer { public:              // one word: the intrusively counted object
-    T* Object;
-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++Object->IVRefCount;
-    }
-    FABLE_FORCEINLINE void Release()
-    {
-        T* object = Object;
-        if (object) {
-            if (--object->IVRefCount == 0)
-                object->Delete();
-            Object = 0;
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+struct Components { void** Table; long Count; int Deleted; };
+struct Entry { unsigned long Key; long BankIndex, AnimName, GroupName; Components* Parts; };
+static int g_bad;
+static void __fastcall NotCalled(Components*) { g_bad = 1; }
+static void __fastcall Delete(Components* parts) { if (parts->Count != 0) g_bad = 1; ++parts->Deleted; }
+static void* g_table[] = { (void*)&NotCalled, (void*)&Delete };
+static Components g_parts[40];
+static void Fresh() { g_bad = 0; for (int i = 0; i < 40; ++i) { Components c = { g_table, 0, 0 }; g_parts[i] = c; } }
+// entry number id with this key; it holds one count of component map number id (id 39: an entry without one)
+static Entry Make(unsigned long key, int id)
+{
+    Entry e = { key, 100 + id, 200 + id, 300 + id, id == 39 ? 0 : &g_parts[id] };
+    if (e.Parts) ++e.Parts->Count;
+    return e;
+}
+static bool Is(const Entry& e, unsigned long key, int id)
+{
+    return e.Key == key && e.BankIndex == 100 + id && e.AnimName == 200 + id && e.GroupName == 300 + id && e.Parts == (id == 39 ? 0 : &g_parts[id]);
+}
+static bool Held(int id, long count, int deleted) { return g_parts[id].Count == count && g_parts[id].Deleted == deleted; }
+static bool Untouched(const void* p, unsigned n) { for (unsigned i = 0; i < n; ++i) if (((const unsigned char*)p)[i] != 0xCD) return false; return true; }
+struct Vector { Entry *First, *Last, *End; };
+extern "C" void __fastcall Insert(Vector* vector, int, Entry* position, unsigned n, const Entry* value);
+
+static Vector* g_vector;
+static Entry* g_position;
+static const Entry* g_value;
+static unsigned g_n;
+static int g_calls;
+extern "C" void __fastcall Overflow(Vector* vector, int, Entry* position, const Entry* value, const char*, unsigned n, int atEnd)
+{
+    ++g_calls;
+    if (vector != g_vector || position != g_position || value != g_value || n != g_n || (atEnd & 0xFF) != 0) g_bad = 1;
+}
+
+static int Run()
+{
+    for (int size = 0; size < 6; ++size) for (int at = 0; at <= size; ++at) for (unsigned n = 0; n < 5; ++n) for (int inside = -1; inside < size; ++inside) for (int room = 0; room < 2; ++room) {
+        Entry e[12]; Fresh(); std::memset(e, 0xCD, sizeof e);
+        for (int i = 0; i < size; ++i) e[1 + i] = Make(60 + i, i == 1 ? 39 : i);
+        Entry other = Make(99, 20);
+        Vector v = { &e[1], &e[1 + size], &e[1 + size + n - (n && !room ? 1 : 0)] };
+        const Entry* value = inside < 0 ? &other : &e[1 + inside];
+        unsigned long key = inside < 0 ? 99 : 60 + inside; int id = inside < 0 ? 20 : inside == 1 ? 39 : inside;
+        g_vector = &v; g_position = &e[1 + at]; g_value = value; g_n = n; g_calls = 0;
+        Insert(&v, 0, &e[1 + at], n, value);
+        bool full = n && !room; int now = size + (full ? 0 : (int)n);
+        if (g_calls != (full ? 1 : 0) || v.First != &e[1] || v.Last != &e[1 + now]) return 1;
+        int held[40] = { 0 }; held[20] = 1;
+        for (int i = 0; i < now; ++i) {
+            int from = full || i < at ? i : i < at + (int)n ? -1 : i - (int)n, who = from < 0 ? id : from == 1 ? 39 : from;
+            if (!Is(e[1 + i], from < 0 ? key : 60 + from, who)) return 2;
+            ++held[who];
         }
+        for (int i = 0; i < 39; ++i) if (!Held(i, held[i], 0)) return 3;
+        if (!Untouched(&e[0], sizeof e[0]) || !Untouched(&e[1 + now], sizeof e[0])) return 4;
     }
-    ~CIVCountedPointer() { Release(); }
-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
-    {
-        if (Object != other.Object) {
-            Release();
-            Object = other.Object;
-            if (Object)
-                ++Object->IVRefCount;
-        }
-        return *this;
-    }
-};
-
-class CDefString { public:                                        // one word: the def string table position
-    long TablePos;                                         // +0x00
-};
-
-class CAnimationEntry { public:                                   // Ego_r.pdb, 0x10 bytes
-    long                                 BankIndex;        // +0x00
-    CDefString                           AnimName;         // +0x04
-    CDefString                           GroupName;        // +0x08
-    CIVCountedPointer<CAnimComponentMap> Components;       // +0x0c
-};
-
-namespace std {
-template <class _T1, class _T2> struct pair {              // STLport 4.6 pair: explicit memberwise copy constructor
-    _T1 first;
-    _T2 second;
-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }
-};
-
-struct __false_type { __false_type() { } };
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-
-template <class _T1, class _T2> FABLE_FORCEINLINE void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-
-#pragma auto_inline(off)
-template <class _InputIter, class _ForwardIter>
-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
-{                                                                                 // 0x005E16F0
-    _ForwardIter __cur = __result;
-    for (; __first != __last; ++__first, ++__cur)
-        _Construct(&*__cur, *__first);
-    return __cur;
-}
-template <class _ForwardIter, class _Size, class _Tp>
-__declspec(noinline) _ForwardIter __fastcall __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
-{                                                                                 // 0x005E1740
-    _ForwardIter __cur = __first;
-    for (; __n > 0; --__n, ++__cur)
-        _Construct(&*__cur, __x);
-    return __cur;
-}
-template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
-__declspec(noinline) _BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result, const random_access_iterator_tag&, _Distance*)
-{                                                                                 // 0x005E0E70
-    for (_Distance __n = __last - __first; __n > 0; --__n)
-        *--__result = *--__last;
-    return __result;
-}
-template <class _ForwardIter, class _Tp>
-__declspec(noinline) void __fastcall fill(_ForwardIter __first, _ForwardIter __last, const _Tp& __val)
-{                                                                                 // 0x005E1820
-    for (; __first != __last; ++__first)
-        *__first = __val;
-}
-#pragma auto_inline(on)
-
-template <class _ForwardIter, class _Size, class _Tp>
-FABLE_FORCEINLINE _ForwardIter uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
-{
-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
-}
-
-template <class _Tp>
-FABLE_FORCEINLINE _Tp* __copy_backward_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
-{
-    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
-}
-
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-};
-
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-};
-
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
-};
-
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector : protected _Vector_base<_Tp, _Alloc> {
-public:
-    typedef unsigned int size_type;
-    typedef _Tp* pointer;
-    typedef __false_type _TrivialAss;
-    typedef __false_type _IsPODType;
-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
-                            bool __atend = false);                               // 0x005E31F0
-    void _M_fill_insert(pointer __position, size_type __n, const _Tp& __x);
-};
-
-template <class _Tp, class _Alloc>
-void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, size_type __n, const _Tp& __x)
-{
-    if (__n != 0) {
-        if (size_type(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {
-            _Tp __x_copy = __x;
-            const size_type __elems_after = this->_M_finish - __position;
-            pointer __old_finish = this->_M_finish;
-            if (__elems_after > __n) {
-                __uninitialized_copy(this->_M_finish - __n, this->_M_finish, this->_M_finish, _IsPODType());
-                this->_M_finish += __n;
-                __copy_backward_ptrs(__position, __old_finish - __n, __old_finish, _TrivialAss());
-                fill(__position, __position + __n, __x_copy);
-            } else {
-                uninitialized_fill_n(this->_M_finish, __n - __elems_after, __x_copy);
-                this->_M_finish += __n - __elems_after;
-                __uninitialized_copy(__position, __old_finish, this->_M_finish, _IsPODType());
-                this->_M_finish += __elems_after;
-                fill(__position, __old_finish, __x_copy);
-            }
-        } else
-            _M_insert_overflow(__position, __x, _IsPODType(), __n);
-    }
-}
-
-template void vector<pair<unsigned long, CAnimationEntry> >::_M_fill_insert(pair<unsigned long, CAnimationEntry>*, unsigned int, const pair<unsigned long, CAnimationEntry>&);
-}
-
-// ---- test stand-ins ----
-static int g_deletes = 0, g_overflowCalls = 0;
-static unsigned int g_overflowN = 0;
-static void* g_overflowPos = 0;
-void CAnimComponentMap::v00() { }
-void CAnimComponentMap::Delete() { ++g_deletes; }
-
-namespace std {
-template <class _Tp, class _Alloc>
-void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp&, const __false_type&, size_type __fill_len, bool)
-{
-    ++g_overflowCalls; g_overflowPos = (void*)__position; g_overflowN = __fill_len;
-}
-}
-
-typedef std::pair<unsigned long, CAnimationEntry> CAnimPair;
-struct TestVector : public std::vector<CAnimPair> {
-    void Init(CAnimPair* storage, unsigned int count, unsigned int capacity)
-    {
-        this->_M_start = storage; this->_M_finish = storage + count; this->_M_end_of_storage._M_data = storage + capacity;
-    }
-    CAnimPair* Begin() { return this->_M_start; }
-    unsigned int Size() { return (unsigned int)(this->_M_finish - this->_M_start); }
-};
-
-static int Fail() { std::printf("005e32f0_TEST FAIL\n"); return 1; }
-static bool Keys(TestVector& v, const unsigned long* want, unsigned int n)
-{
-    if (v.Size() != n) return false;
-    for (unsigned int i = 0; i < n; ++i)
-        if (v.Begin()[i].first != want[i] || v.Begin()[i].second.BankIndex != (long)want[i] * 10) return false;
-    return true;
+    return 0;
 }
 
 int main()
 {
-    CAnimComponentMap comp; comp.IVRefCount = 1;
-    CAnimPair* storage = (CAnimPair*)std::malloc(12 * sizeof(CAnimPair));
-    for (unsigned int i = 0; i < 5; ++i) {
-        storage[i].first = i; storage[i].second.BankIndex = (long)i * 10;
-        storage[i].second.AnimName.TablePos = 1; storage[i].second.GroupName.TablePos = 2;
-        storage[i].second.Components.Object = 0;
-    }
-    CAnimPair* x = (CAnimPair*)std::malloc(sizeof(CAnimPair));
-    x->first = 99; x->second.BankIndex = 990; x->second.AnimName.TablePos = 7; x->second.GroupName.TablePos = 8;
-    x->second.Components.Object = &comp; ++comp.IVRefCount;
-
-    TestVector v; v.Init(storage, 5, 12);
-    v._M_fill_insert(v.Begin() + 1, 2, *x);                 // elems_after 4 > n 2: copy_backward + fill
-    const unsigned long k1[] = { 0, 99, 99, 1, 2, 3, 4 };
-    if (!Keys(v, k1, 7) || comp.IVRefCount != 4 || v.Begin()[1].second.Components.Object != &comp) return Fail();
-    v._M_fill_insert(v.Begin() + 5, 3, *x);                 // elems_after 2 <= n 3: fill_n + copy + fill
-    const unsigned long k2[] = { 0, 99, 99, 1, 2, 99, 99, 99, 3, 4 };
-    if (!Keys(v, k2, 10) || comp.IVRefCount != 7 || v.Begin()[9].second.Components.Object != 0) return Fail();
-    if (v.Begin()[7].second.AnimName.TablePos != 7 || v.Begin()[8].second.GroupName.TablePos != 2) return Fail();
-    v._M_fill_insert(v.Begin() + 3, 0, *x);                 // n == 0: nothing
-    if (!Keys(v, k2, 10) || g_overflowCalls != 0) return Fail();
-    v._M_fill_insert(v.Begin() + 2, 3, *x);                 // 2 spare < 3: grow through _M_insert_overflow
-    if (g_overflowCalls != 1 || g_overflowN != 3 || g_overflowPos != (void*)(v.Begin() + 2) || !Keys(v, k2, 10)) return Fail();
-    if (g_deletes != 0 || comp.IVRefCount != 7) return Fail();
-    std::free(x); std::free(storage);
+    int failed = Run();
+    if (failed || g_bad) { std::printf("005e32f0_TEST FAIL at %d, bad call %d\n", failed, g_bad); return 1; }
     std::printf("005e32f0_TEST PASS\n");
     return 0;
 }

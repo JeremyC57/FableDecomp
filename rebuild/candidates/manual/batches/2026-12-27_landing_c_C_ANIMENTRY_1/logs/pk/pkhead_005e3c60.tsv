@@ -1,0 +1,11 @@
+# leaf ?resize@CAnimationPairVector@@QAEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	?DecRefToZero@@YA_NAAJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CAnimComponentMap@@QAEXXZ
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIVCountedPointer_AnimComponentMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CIVCountedPointer_AnimComponentMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CAnimationEntry@@QAE@XZ
+NEQ	NEQ	00450bba	b,c	pickany	18	26	n	n	??1CAnimationEntry@@QAE@XZ
+NEQ	NEQ	005e39e0	a	strong	21	105	y	y	?resize@CAnimationPairVector@@QAEXKABUSAnimationPair@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??1SAnimationPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0SAnimationPair@@QAE@XZ

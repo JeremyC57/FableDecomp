@@ -16,6 +16,7 @@
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
 #define FABLE_RETAIL_STLP_HEAP
 #define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
+#define FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CIVCountedPointer.h"

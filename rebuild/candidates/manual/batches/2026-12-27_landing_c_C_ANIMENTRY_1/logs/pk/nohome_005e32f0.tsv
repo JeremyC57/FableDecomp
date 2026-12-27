@@ -1,0 +1,15 @@
+??$_Construct@U?$pair@KVCAnimationEntry@@@std@@U12@@std@@YAXPAU?$pair@KVCAnimationEntry@@@0@ABU10@@Z
+??$__copy_backward_ptrs@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@@std@@YAPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABU__false_type@0@@Z
+??$uninitialized_fill_n@PAU?$pair@KVCAnimationEntry@@@std@@IU12@@std@@YAPAU?$pair@KVCAnimationEntry@@@0@PAU10@IABU10@@Z
+??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@ABV0@@Z
+??0?$pair@KVCAnimationEntry@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+??1?$pair@KVCAnimationEntry@@@std@@QAE@XZ
+??4?$CIVCountedPointer@VCAnimComponentMap@@@@QAEAAV0@ABV0@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

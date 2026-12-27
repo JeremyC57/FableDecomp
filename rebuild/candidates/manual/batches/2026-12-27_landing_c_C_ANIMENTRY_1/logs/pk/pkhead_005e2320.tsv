@@ -1,0 +1,10 @@
+# leaf ??$__make_heap@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@U12@H@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@0PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+EQ	EQ	00471954	b,c	pickany	38	38	n	n	??0CAnimationEntry@@QAE@ABV0@@Z
+NEQ	NEQ	00450bba	b,c	pickany	29	26	n	n	??1CAnimationEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??0?$pair@KVCAnimationEntry@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??1?$pair@KVCAnimationEntry@@@std@@QAE@XZ

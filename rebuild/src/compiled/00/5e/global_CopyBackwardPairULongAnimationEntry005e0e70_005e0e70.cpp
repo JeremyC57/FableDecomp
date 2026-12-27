@@ -19,6 +19,8 @@
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN_FORCEINLINE
+#define FABLE_RETAIL_CANIMATIONENTRY_SIZE_BODIES
 #include "stlport/fable_containers.h"
 #include "engine/CAnimationEntry.h"
 typedef std::pair<unsigned long, CAnimationEntry> CEntryPair;

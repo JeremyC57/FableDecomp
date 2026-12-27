@@ -3876,7 +3876,6 @@ _wcsrchr	00bfedb2	009a5340
 ??$__find_if@USEntryIterator@@UCEntryNameIs@@@std@@YI?AUSEntryIterator@@U1@0UCEntryNameIs@@ABUinput_iterator_tag@@@Z	004b91f0	004b1670
 ?insert@CEntryList@@QAE?AUSEntryIterator@@U2@ABUSEntry@@@Z	004b99e0	004b1670
 ?Die@CComponent@NUISystem@@UAEXXZ	00530720	00536a30
-?resize@CAnimationPairVector@@QAEXKABUSAnimationPair@@@Z	005e39e0	005e3c60
 ?CullNullFollowers@CTCRegionFollower@@IAEXXZ	006aecf0	006aee40
 ?GetNextExperienceFallbackMultiplier@CTCHeroExperience@@ABEJXZ	006d7430	006d74b0
 ??0CProng@@QAE@ABU0@@Z	006eff60	006ec380
@@ -4629,7 +4628,6 @@ __imp__GetSysColor@4	01440374	009a5490
 ?_M_erase@CScriptedBrushMap@@QAEXPAUSRbNode@@@Z	0043020a	00506940
 ??_7CVertexShaderConstantLayout@@6B@	0129a06c	0098d490
 ?KillParticles@CTCHeroMorph@@QAEXXZ	0071c260	0071de80
-?resize@CAnimVector@@QAEXIABUCAnimPair@@@Z	005e39e0	005dd440
 __allrem	00bfec30	00937b10
 ??4CCountedPointer@@QAEAAU0@ABU0@@Z	00704580	00cfd6c0
 ??1CIsThingConscious@NScript@@UAE@XZ	00ef7ab0	00f1a990
@@ -8765,11 +8763,9 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DeallocateUnusedMemory@?$CArray@U?$SPair@KVCAnimationEntry@@@@@@QAEXXZ	005e3920	005dedc0
 ?g_DefaultAnimComponents@@3VCAnimComponentMap@@A	013b8c30	005e0300
 ?__unguarded_linear_insert@@YIXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@U1@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@Z	005e07f0	005e0fa0
-??4?$pair@KVCAnimationEntry@@@@QAEAAU0@ABU0@@Z	005e0e20	005e1020
 ?swap@@YIXAAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@0@Z	005e0760	005e19d0
 ??$__unguarded_linear_insert@PAU?$pair@KVCAnimationEntry@@@std@@U12@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@U10@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z	005e10b0	005e1ac0
 ??$__linear_insert@PAVCCharString@@V1@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@0V1@U?$less@VCCharString@@@0@@Z	005e1a40	005e20c0
-?swap@@YIXAAU?$pair@KVCAnimationEntry@@@@0@Z	005e1020	005e2100
 ?UnguardedLinearInsert_005e07f0@@YIXPAUSPriorityEntry@@U1@VCContextSensitivePriorityCompare@@@Z	005e07f0	005e26e0
 ?__linear_insert@@YIXPAUSPriorityEntry@@0U1@VCContextSensitivePriorityCompare@@@Z	005e26e0	005e2e00
 ??$__copy_backward@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@H@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	005e0e70	005e32f0
@@ -26279,13 +26275,6 @@ _kRadiansPerHz	012bed78	00c6c000
 ??1CCompressorZlib@@UAE@XZ	00a3acc0	0051f480
 ?InternalCompress@CCompressorZlib@@QAEKPBXKAAV?$CArray@E@@@Z	00a3add0	0051f480
 ?InternalDecompress@CCompressorZlib@@QAEKPBXKPAXK@Z	00a3ab00	0051f480
-??$__copy@Urandom_access_iterator_tag@NErase005dcf70@@@NErase005dcf70@@YIPAUEntry@0@PAU10@00ABUrandom_access_iterator_tag@0@H@Z	005e18b0	005dcf70
-??0CCharString@NErase005dcf70@@QAE@ABU01@@Z	0099ec30	005dcf70
-??1CCharString@NErase005dcf70@@QAE@XZ	0099eae0	005dcf70
-??8CDefString@NErase005dcf70@@QBE_NABUCCharString@1@@Z	004b7980	005dcf70
-?Empty@NErase005dcf70@@3QBDB	0129aaf4	005dcf70
-?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z	009d49b0	005dcf70
-?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A	013ca828	005dcf70
 ??4?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QAEAAV0@ABV0@@Z	0069c380	00697c60
 ??RCApplyAdditionalImpulseIfInCombatAndTooClose@@QBEXPAVCThing@@@Z	00727220	00727500
 ??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008ce040	0072caa0
@@ -48737,3 +48726,9 @@ __real@3f666666	0125fedc	006e11f0
 ??_GCTCActionUseBed@@UAEPAXI@Z	004dac1a	004dac1a
 ?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z	00696830	00693c70
 ?DeleteData@?$CCountedPointer@VCAnimationEntry@@@@SIXPAX@Z	00696560	00696830
+?Remove@CAnimationSet@@QAEXABVCCharString@@@Z	005dcf70	005dcf70
+?resize@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXIABU?$pair@KVCAnimationEntry@@@2@@Z	005e39e0	005dd440
+??$swap@U?$pair@KVCAnimationEntry@@@std@@@std@@YIXAAU?$pair@KVCAnimationEntry@@@0@0@Z	005e1020	005e1020
+?Insert@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEXABKABVCAnimationEntry@@@Z	005e38c0	005e38c0
+?resize@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXI@Z	005e3c60	005e3c60
+??_GCCreatureAction_SheatheItemToInventory@@UAEPAXI@Z	006a08f0	006a08f0

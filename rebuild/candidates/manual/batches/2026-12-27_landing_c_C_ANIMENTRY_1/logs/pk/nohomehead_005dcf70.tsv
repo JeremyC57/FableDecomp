@@ -1,0 +1,11 @@
+??0CCharString@NErase005dcf70@@QAE@PBDH@Z
+??0CCharString@NErase005dcf70@@QAE@XZ
+??0random_access_iterator_tag@NErase005dcf70@@QAE@XZ
+??4Entry@NErase005dcf70@@QAEAAU01@ABU01@@Z
+?Begin@Manager@NErase005dcf70@@QBEPAUEntry@2@XZ
+?Destroy@Entry@NErase005dcf70@@QAEXXZ
+?GetString@CDefString@NErase005dcf70@@QBE?AUCCharString@2@XZ
+?Size@CCharString@NErase005dcf70@@QBEHXZ
+?Start@Buffer@NErase005dcf70@@QAEPADXZ
+?Text@CCharString@NErase005dcf70@@QBEPBDXZ
+?Text@CDefStringTable@NErase005dcf70@@QAEPBDH@Z

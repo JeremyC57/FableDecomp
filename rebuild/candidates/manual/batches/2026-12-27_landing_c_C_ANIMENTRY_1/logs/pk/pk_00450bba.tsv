@@ -1,0 +1,6 @@
+# leaf ??1CAnimationEntry@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCAnimationEntry@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$destroy@VCAnimationEntry@@@?A0x0e3d9d77@@YAXPAVCAnimationEntry@@@Z

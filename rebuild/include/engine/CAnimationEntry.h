@@ -14,7 +14,30 @@
 #include "engine/CVectorMap.h"
 #include "fable_string.h"
 #include "stlport/fable_map.h"
+#ifdef FABLE_RETAIL_CANIMATIONENTRY_SIZE_BODIES
+// One switch for the two functions of the class that Fable.exe has from a size-optimised file: the destructor 0x00450BBA and the
+// assignment 0x00471A09. A row that brings only the destructor and calls or expands another assignment takes _DTOR_SIZE_BODY alone.
+#if !defined(FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN) || !defined(FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN_FORCEINLINE)
+#error FABLE_RETAIL_CANIMATIONENTRY_SIZE_BODIES needs FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN and FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN_FORCEINLINE
+#endif
+#define FABLE_RETAIL_CANIMATIONENTRY_SEAT_ASSIGN_PASS27
+#define FABLE_RETAIL_CANIMATIONENTRY_ASSIGN_SIZE_BODY
+#define FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY
+#endif
 class CAnimComponentMap;
+#ifdef FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY
+// The member Components released in one level, whatever form of CIVCountedPointer::Release the row has chosen for its other pointers: only so
+// does the size-mode inliner expand it in the two functions, as in Fable.exe. The meaning is CIVCountedPointer.h's.
+#if defined(FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES) || defined(FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22) \
+    || defined(FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_IN_STATIC) || defined(FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT)
+#define FABLE_CANIMATIONENTRY_RELEASE_COMPONENTS if (Object) { Object->Release(); Object = 0; }   // the pointee deletes itself
+#else
+#define FABLE_CANIMATIONENTRY_RELEASE_COMPONENTS if (Object) { CIVCountedPointeeBase* object = Object; if (object->Release() == 0) object->Delete(); Object = 0; }
+#endif
+template<> FABLE_FORCEINLINE void CIVCountedPointer<CAnimComponentMap>::Release() { FABLE_CANIMATIONENTRY_RELEASE_COMPONENTS }
+template<> FABLE_FORCEINLINE CIVCountedPointer<CAnimComponentMap>::~CIVCountedPointer() { Release(); }
+#undef FABLE_CANIMATIONENTRY_RELEASE_COMPONENTS
+#endif
 class CMemoryDataInputStream;
 class CAnimationEntry {
 public:
@@ -79,6 +102,9 @@ public:
     // 0x00451C89 (retail 0x00450BBA, 26 bytes: the Components pointer's release). Declaration only: no layout change.
     ~CAnimationEntry();                                        // 0x00450BBA
 #endif
+#ifdef FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY
+    ~CAnimationEntry();                                        // 0x00450BBA, body below
+#endif
     long                                   BankIndex;     // +0x00
     CDefString                             AnimName;      // +0x04
     CDefString                             GroupName;     // +0x08
@@ -98,6 +124,24 @@ inline CAnimationEntry& CAnimationEntry::operator=(const CAnimationEntry& other)
     GroupName = other.GroupName;
     Components = other.Components;
     return *this;
+}
+#pragma optimize("", on)
+#endif
+#ifdef FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY
+// Opt-in (home 0x00450BBA). The destructor is written in the header (animation_set.hpp line 80 in FableWin.pdb, 0x019F5FC4). Fable.exe
+// has it from a size-optimised TU (0x00450BBA), hence optimize("s") here: scaffolding, not retail, so that a row's pick-any copy equals its
+// home. No row-head optimize pragma before this include.
+#pragma optimize("s", on)
+inline CAnimationEntry::~CAnimationEntry() {}
+#pragma optimize("", on)
+#endif
+#ifdef FABLE_RETAIL_STLP_DESTROY_PAIR_ULONG_CANIMATIONENTRY_SIZE_BODY
+// Opt-in (row 0x005DCF70 CAnimationSet::Remove). Fidelity: scaffolding, not retail; as the block below, for the one-element destroy: the
+// same STLport body under optimize("s"), so the row's pick-any copy of the pair's deleting destructor equals its home 0x00451C83.
+// Include stlport/fable_containers.h first, with FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY.
+#pragma optimize("s", on)
+namespace std {
+template<> inline void _Destroy<pair<unsigned long,CAnimationEntry> >(pair<unsigned long,CAnimationEntry>* p) { p->~pair<unsigned long,CAnimationEntry>(); }
 }
 #pragma optimize("", on)
 #endif

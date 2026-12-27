@@ -1,0 +1,7 @@
+selection	2	2	same
+size	68	68	same
+value	0	0	same
+bytes	faa210c042160512d82d6668d20437277c94eb72	faa210c042160512d82d6668d20437277c94eb72	same
+relocs	1	1	same
+  reloc	+28	type 20	?resize@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXIABU?$pair@KVCAnimationEntry@@@2@@Z
+IDENTICAL

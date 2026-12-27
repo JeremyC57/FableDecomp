@@ -1,0 +1,17 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13713 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 47162 landed candidate objects
+orphan check: preprocessor cache 51241 hits, 508 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 47123 hits (4587 of them thin rows read from their unit), 39 compiled ($S/orphan_cache)
+  ??$__copy@Urandom_access_iterator_tag@NErase005dcf70@@@NErase005dcf70@@YIPAUEntry@0@PAU10@00ABUrandom_access_iterator_tag@0@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCharString@NErase005dcf70@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCharString@NErase005dcf70@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4?$pair@KVCAnimationEntry@@@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??8CDefString@NErase005dcf70@@QBE_NABUCCharString@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Empty@NErase005dcf70@@3QBDB: 0 landed objects define or reference it, 0 not cleared
+  ?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_partition@@YIPAU?$pair@KVCAnimationEntry@@@@PAU1@0U1@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CAnimVector@@QAEXIABUCAnimPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CAnimationPairVector@@QAEXKABUSAnimationPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?swap@@YIXAAU?$pair@KVCAnimationEntry@@@@0@Z: 0 landed objects define or reference it, 0 not cleared

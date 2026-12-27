@@ -1,0 +1,12 @@
+??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@ABV0@@Z
+??0?$pair@KVCAnimationEntry@@@std@@QAE@ABU01@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+??1?$pair@KVCAnimationEntry@@@std@@QAE@XZ
+??4?$CIVCountedPointer@VCAnimComponentMap@@@@QAEAAV0@ABV0@@Z
+??R?$CKeyPairCompareLess@KVCAnimationEntry@@@@QBE_NABU?$pair@KVCAnimationEntry@@@std@@0@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
