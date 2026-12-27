@@ -1,0 +1,421 @@
+01238c6c ??_7CThingPointer@@6B@ slots 1  bases: CBaseIntelligentPointer
+     0 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z [no row]
+01264a8c ??_7CGameCameraBase@@6B@ slots 25  bases: CAIGameCameraBase
+     0 006fdd60 ?Update@CGameCameraBase@@UAEXXZ
+     1 006fd5e0 (no name) [no row]
+     2 006fd4e0 ?PreparePrimitivesForRendering@CGameCameraBase@@UBEXABVCEnginePrimitivePrepareInfo@@@Z
+    24 006fe780 (no name) [no row]
+01231574 ??_7CDisplayEngine@@6B@ slots 3  bases: CBaseClassNonCopyable > CBaseClass
+     0 00437070 ??_GCDisplayEngine@@UAEPAXI@Z
+     1 00435190 (no name) [no row]
+     2 004354a0 ?UninitEngine@CDisplayEngine_Methods@@QAEXXZ
+01231cc4 ??_7CPlayer@@6B@ slots 2  bases: CInitBaseClass > CBaseClass
+     0 0044be30 ??_GCPlayer@@UAEPAXI@Z
+01236804 ??_7CTCInGameMenu@@6B@ slots 28  bases: CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 004861c3 ?CTCInGameMenu_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+     4 0047d60d ?OnCreate@CTCInGameMenu@@UAEXXZ
+    11 0047d1ac ?DrawPreparePrimitivesForRendering@CTCInGameMenu@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+    21 0048616c (no name) [no row]
+    22 00486172 ?GetClassTypeName@CTCInGameMenu@@UBE?AVCCharString@@XZ
+    26 0047e9ae (no name) [no row]
+0123f234 ??_7CTCActionUseReadable@@6B@ slots 32  bases: CTCActionUseBase > CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 004dc021 ?CTCActionUseReadable_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+     1 007e8160 ?OnSerialise@CTCActionUseReadable@@UAEXAAVCPersistContext@@_N@Z
+     4 007e8140 ?OnCreate@CTCActionUseReadable@@UAEXXZ
+    22 004da9fb ?GetClassTypeName@CTCActionUseReadable@@UBE?AVCCharString@@XZ
+    23 004daa0b (no name) [no row]
+    28 007e80c0 (no name) [no row]
+0123f784 ??_7CTCActionUseBed@@6B@ slots 32  bases: CTCActionUseBase > CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 004dac1a ?CTCActionUseBed_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+     1 007ebe50 (no name) [no row]
+    22 004dac07 ?GetClassTypeName@CTCActionUseBed@@UBE?AVCCharString@@XZ
+    23 004dac17 (no name) [no row]
+    26 007ec710 ?GlobalUpdate@CTCActionUseBed@@UAEX_N@Z
+    28 007ebea0 (no name) [no row]
+0125589c ??_7CTCQuestCompletionUI@@6B@ slots 28  bases: CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 005e9800 ?CTCQuestCompletionUI_scalar_deleting_destructor@@YIPAXPAVCTCQuestCompletionUI@@HI@Z
+     1 005e8220 (no name) [no row]
+     4 005e3de0 ?OnCreate@CTCQuestCompletionUI@@UAEXXZ
+    11 005e3f00 (no name) [no row]
+    12 005e49e0 (no name) [no row]
+    21 005e9720 (no name) [no row]
+    22 005e9730 ?GetClassTypeName@CTCQuestCompletionUI@@UBE?AVCCharString@@XZ
+    23 005e9750 (no name) [no row]
+    26 005e78f0 (no name) [no row]
+0125be98 ??_7CInputProcessGameBase@@6B@ slots 9  bases: CAInputProcess > CBaseClassNonCopyable > CBaseClass
+     0 00687df0 ?CInputProcessGameBase_scalar_deleting_destructor@@YIPAXPAUCInputProcessGameBase@@HI@Z
+     1 00687a70 ?AddToInterface@CInputProcessGameBase@@UAE_NAAVCInputProcessManager@@@Z [no row]
+     8 00687db0 ?IsInputEventToBeSentToThisInputProcess@CInputProcessGameBase@@MBE_NABVCInputEvent@@@Z
+0126009c ??_7CGameScriptInterfaceBase@@6B@ slots 917  bases: CBaseClassNonCopyable > CBaseClass
+    917 slots differ from .?AVCBaseClassNonCopyable@@
+01260f0c ??_7CGameScriptInterface@@6B@ slots 918  bases: CGameScriptInterfaceBase > CBaseClassNonCopyable > CBaseClass
+    918 slots differ from .?AVCGameScriptInterfaceBase@@
+01264b7c ??_7CReactionFrequencyTraits_PeriodicFrequency@@6B@ slots 5  bases: CReactionFrequencyTraits
+     0 006ffb10 ?CalculateWeight@CReactionFrequencyTraits_PeriodicFrequency@@UAEMPBVCThingAICreature@@@Z
+     1 006fedb0 ?LogReaction@CReactionFrequencyTraits_PeriodicFrequency@@UAEXABVCThingAICreature@@_N@Z
+     2 00701a30 ?GetType@CReactionFrequencyTraits_PeriodicFrequency@@UBE?AW4EReactionFrequencyType@@XZ
+     3 006ffc30 ?TransferBinaryIn@CReactionFrequencyTraits_PeriodicFrequency@@UAEXAAVCMemoryDataInputStream@@@Z
+     4 006fedd0 ?TransferBinaryOut@CReactionFrequencyTraits_PeriodicFrequency@@UBEXAAVCDataOutputStream@@@Z
+0123117c ??_7CStartupDefinitionManager@@6B@ slots 3  bases: CDefinitionManager > CResourceList > CFailedAllocationHandler
+     0 00433d19 ??_GCStartupDefinitionManager@@UAEPAXI@Z
+     2 0043368b (no name) [no row]
+0123c6d4 ??_7CInterestingToVillagersDef@@6B@ slots 25  bases: CSubDefClassBase > CDefClassBase > CDefPointeeBase > CResource > CIVCountedPointeeBase
+     0 004d89ca (no name) [no row]
+    18 004de916 ?Transfer@CInterestingToVillagersDef_Methods@@QAEXPAVCPersistContext@@@Z
+    19 004e0e0a ?Copy@CInterestingToVillagersDef@@UAEXPBVCDefClassBase@@@Z
+    20 004d4fe6 ?CInterestingToVillagersDef_GetSizeofClass@@YIHXZ
+0123db94 ??_7CCarriedReadableDef@@6B@ slots 25  bases: CSubDefClassBase > CDefClassBase > CDefPointeeBase > CResource > CIVCountedPointeeBase
+     0 004d92c6 (no name) [no row]
+    18 007e1e30 ?Transfer@CCarriedReadableDef@@UAEXAAVCPersistContext@@@Z
+    19 004e157c ?CCarriedReadableDef_Copy@@YIXPAVCCarriedReadableDef@@PAXPBVCDefClassBase@@@Z
+    20 004d5ee4 ?GetSizeofClass@CCarriedReadableDef@@UAEKXZ
+012409b4 ??_7CTCPlot@@6B@ slots 28  bases: CTCDiceGame > CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 004db461 ?CTCPlot_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+    21 004db44b (no name) [no row]
+    22 004db451 ?GetClassTypeName@CTCPlot@@UBE?AVCCharString@@XZ
+0124167c ??_7CTCCreatureItemLevitationHero@@6B@ slots 32  bases: CTCCreatureItemLevitationBase > CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 004e09e4 ?CTCCreatureItemLevitationHero_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+    22 004de75a ?GetClassTypeName@CTCCreatureItemLevitationHero@@UBE?AVCCharString@@XZ
+    28 004de76a (no name) [no row]
+    29 004de771 (no name) [no row]
+    30 004de76d (no name) [no row]
+    31 007f8540 ?LeafUpdate@CTCCreatureItemLevitationHero@@MAEXXZ
+0124185c ??_7CBossDef@@6B@ slots 25  bases: CSubDefClassBase > CDefClassBase > CDefPointeeBase > CResource > CIVCountedPointeeBase
+     0 004e0d62 ?CBossDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+    18 004e7ee0 (no name) [no row]
+    19 004e2c03 ?Copy@CBossDef@@UAEXPBVCDefClassBase@@@Z
+    20 004de8f1 ?GetSizeofClass@CBossDef@@UAEKXZ
+01241eac ??_7CTCSingleUserActionPoints@@6B@ slots 29  bases: CTCUserActionPointBase > CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 004e037c ?CTCSingleUserActionPoints_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+     4 007fe990 ?OnCreate@CTCSingleUserActionPoints@@UAEXXZ
+    21 004e0368 (no name) [no row]
+    22 004e036c ?GetClassTypeName@CTCSingleUserActionPoints@@UBE?AVCCharString@@XZ
+    28 007feaf0 ?IsActionPointIndexBlocked@CTCSingleUserActionPoints@@UBE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@J@Z
+01241f24 ??_7CTCNamedUserActionPoints@@6B@ slots 29  bases: CTCUserActionPointBase > CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 004e241c ?CTCNamedUserActionPoints_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+     4 007ff2f0 ?OnCreate@CTCNamedUserActionPoints@@UAEXXZ
+    21 004e03bb (no name) [no row]
+    22 004e03bf ?GetClassTypeName@CTCNamedUserActionPoints@@UBE?AVCCharString@@XZ
+    28 007ff0c0 ?IsActionPointIndexBlocked@CTCNamedUserActionPoints@@UBE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@J@Z
+01241f9c ??_7CShopDef@@6B@ slots 25  bases: CSubDefClassBase > CDefClassBase > CDefPointeeBase > CResource > CIVCountedPointeeBase
+     0 004e26d5 ?CShopDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+    18 004ecb4d ?Transfer@CShopDef@@UAEXAAVCPersistContext@@@Z
+    19 004e980e ?Copy@CShopDef@@UAEXPBVCDefClassBase@@@Z
+    20 004e0701 ?CShopDef_GetSizeofClass@@YIHXZ
+01242264 ??_7CTCGatherPointBuilding@@6B@ slots 31  bases: CTCGatherPointBase > CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 004e290e ?CTCGatherPointBuilding_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+    22 004e0b13 ?GetClassTypeName@CTCGatherPointBuilding@@UBE?AVCCharString@@XZ
+    28 007ffd40 ?IsPointInside@CTCGatherPointBuilding@@MBE_NABVC3DVector@@@Z
+    29 007ffd50 ?Init@CTCGatherPointBuilding@@MAEXXZ
+012422e4 ??_7CTCGatherPointRadialArea@@6B@ slots 31  bases: CTCGatherPointBase > CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 004e2947 ?CTCGatherPointRadialArea_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+    22 004e0b3b ?GetClassTypeName@CTCGatherPointRadialArea@@UBE?AVCCharString@@XZ
+    28 007ffd60 (no name) [no row]
+    30 007ffe80 ?vfunc_1@CTCGatherPointRadialArea@@UAEXPAVCPersistContext@@@Z
+0124265c ??_7CMultiStaticMeshDef@@6B@ slots 25  bases: CSubDefClassBase > CDefClassBase > CDefPointeeBase > CResource > CIVCountedPointeeBase
+     0 004e3210 ?CMultiStaticMeshDef_scalar_deleting_destructor@@YIPAXPAVCMultiStaticMeshDef@@HE@Z
+    18 004ede1b ?Transfer@CMultiStaticMeshDef@@UAEXAAVCPersistContext@@@Z
+    19 004eb6c8 ?Copy@CMultiStaticMeshDef@@UAEXPBVCDefClassBase@@@Z
+    20 004e1533 (no name) [no row]
+012427a4 ??_7CSoundAtmospheresDef@@6B@ slots 25  bases: CSubDefClassBase > CDefClassBase > CDefPointeeBase > CResource > CIVCountedPointeeBase
+     0 004e32f9 ?CSoundAtmospheresDef_scalar_deleting_destructor@@YIPAXPAVCSoundAtmospheresDef@@HE@Z
+    18 004ec153 (no name) [no row]
+    19 004e3fd0 ?Copy@CSoundAtmospheresDef@@UAEXPBVCDefClassBase@@@Z
+    20 004e1765 (no name) [no row]
+01242bcc ??_7CHeroMorphDef@@6B@ slots 25  bases: CSubDefClassBase > CDefClassBase > CDefPointeeBase > CResource > CIVCountedPointeeBase
+     0 004e422f ?CHeroMorphDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+    18 004e77e9 (no name) [no row]
+    19 004e6f06 ?Copy@CHeroMorphDef@@UAEXPBVCDefClassBase@@@Z
+    20 004e377f (no name) [no row]
+012431f4 ??_7CTCSearchableContainer@@6B@ slots 28  bases: CTCContainerRewardHero > CTCContainer > CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 004e48da ?CTCSearchableContainer_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+     1 00812370 ?OnSerialise@CTCSearchableContainer@@MAEXAAVCPersistContext@@_N@Z
+    22 004e48c7 ?GetClassTypeName@CTCSearchableContainer@@UBE?AVCCharString@@XZ
+    23 004e48d7 (no name) [no row]
+01243974 ??_7CObjectAugmentationsDef@@6B@ slots 25  bases: CSubDefClassBase > CDefClassBase > CDefPointeeBase > CResource > CIVCountedPointeeBase
+     0 004ecae1 ?CObjectAugmentationsDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+    18 004ec53f (no name) [no row]
+    19 004ec16f ?Copy@CObjectAugmentationsDef@@UAEXPBVCDefClassBase@@@Z
+    20 004ebbec ?CObjectAugmentationsDef_GetSizeofClass@@YIHXZ
+012439dc ??_7CCardPositionsDef@@6B@|??_7CCardPositionsDef@N004ebdf1@@6B@ slots 25  bases: CParentDefClassBase > CDefClassBase > CDefPointeeBase > CResource > CIVCountedPointeeBase
+     0 004ebe96 ?CCardPositionsDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+    18 004ebf22 ?Transfer@CCardPositionsDef@@UAEXAAVCPersistContext@@@Z [no row]
+    19 004ebebc ?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z
+    20 004ebe16 ?GetSizeofClass@CCardPositionsDef@@UAEKXZ
+01246044 ??_7CUIInterface@@6B@ slots 3  bases: 
+     0 0052e360 ??_GCUIInterface@@UAEPAXI@Z
+     1 00bfea08 __purecall
+     2 00bfea08 __purecall
+012554fc ??_7CTCWeapon@@6B@ slots 28  bases: CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 005dae20 ?CTCWeapon_scalar_deleting_destructor@@YIPAXPAVCTCWeapon@@HI@Z
+     1 005da9b0 (no name) [no row]
+     4 005da6e0 (no name) [no row]
+     8 005dae10 (no name) [no row]
+     9 005da4f0 (no name) [no row]
+    21 005dade0 (no name) [no row]
+    22 005dadf0 ?GetClassTypeName@CTCWeapon@@UBE?AVCCharString@@XZ
+0125c7e0 ??_7CView3DBase@NDisplayView@@6B@ slots 5  bases: CViewBase@NDisplayView
+     2 0069edc0 ?SetVWindow@CView3DBase@NDisplayView@@UAEXABVC2DBoxF@@@Z
+     3 0069e980 ?Render@CView3DBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z
+     4 00bfea08 __purecall
+0125c7f8 ??_7CView3DThirdPerson@NDisplayView@@6B@ slots 5  bases: CView3DBase@NDisplayView > CViewBase@NDisplayView
+     4 0069e8f0 ?GetCamera@CView3DThirdPerson@NDisplayView@@UAE?AVCCamera@@ABVCInterpolationInfo@@@Z
+0125c818 ??_7CPhysicsSnapshot@@6B@|??_7CTCParamsPhysicsBase@@6B@ slots 1  bases: CTCParamsBase > CBaseClassNonCopyable > CBaseClass
+     0 006a0730 ??_GCTCParamsPhysicsBase@@UAEPAXI@Z
+0125d110 ??_7CInputProcessControlSpirit@@6B@ slots 9  bases: CInputProcessGameBase > CAInputProcess > CBaseClassNonCopyable > CBaseClass
+     0 006a91d0 ?CInputProcessControlSpirit_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+     2 006a9180 ?Init@CInputProcessControlSpirit@@UAEXXZ
+     4 006a9170 ?ProcessInput@CInputProcessControlSpirit@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+0125d4e4 ??_7CIDrawEnvironment@@6B@ slots 2  bases: CBaseClassNonCopyable > CBaseClass
+     0 006b2ad0 ??_GCIDrawEnvironment@@UAEPAXI@Z
+     1 00bfea08 __purecall
+0125d53c ??_7CEnvironment@@6B@ slots 6  bases: CIDrawEnvironment > CBaseClassNonCopyable > CBaseClass
+     0 006b7360 ?CEnvironment_scalar_deleting_destructor@@YIPAXPAVCEnvironment@@HI@Z
+     1 006b7350 (no name) [no row]
+     2 006b7310 ?PeekWindDirection@CEnvironment@@UBEABVC3DVector@@XZ
+     3 006b7320 ?PeekWindSpeed@CEnvironment@@UBEMXZ
+     4 006b7330 ?PeekSunVector@CEnvironment@@UBEABVC3DVector@@XZ
+     5 006b7340 ?PeekMoonVector@CEnvironment@@UBEABVC3DVector@@XZ
+01264d3c ??_7CTCDayOrNightOnlySupport@@6B@ slots 28  bases: CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 00702bf0 ?ScalarDeletingDestructor@CTCDayOrNightOnlySupport@@QAEPAXI@Z
+     6 00702b10 ?OnInitialActivate@CTCDayOrNightOnlySupport@@UAEXXZ
+    21 00702bc0 (no name) [no row]
+    22 00702bd0 ?GetClassTypeName@CTCDayOrNightOnlySupport@@UBE?AVCCharString@@XZ
+01265520 ??_7CScriptConversation@@6B@|??_7CScriptConversation@NTCScriptedControl@@6B@ slots 2  bases: CBaseObject > CBaseClass
+     0 00718840 ?CScriptConversation_scalar_deleting_destructor@@YIPAXPAVCScriptConversation@@HI@Z
+0126580c ??_7CActionTalkedTo@@6B@ slots 6  bases: CActionBase@CTCScriptedControl > CBaseClassNonCopyable > CBaseClass
+     0 007190c0 ?CActionTalkedTo_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+     1 00713240 ?Update@CActionTalkedTo@@QAEXXZ
+     4 00718d90 ?GetActionName@CActionTalkedTo@NTCScriptedControl@@UBE?AVCCharString@@XZ
+012659a8 ??_7CActionTalkBase@NTCScriptedControl@@6B@ slots 7  bases: CActionBase@CTCScriptedControl > CBaseClassNonCopyable > CBaseClass
+     0 0071a530 ?CActionTalkBase_scalar_deleting_destructor@@YIPAXPAUCActionTalkBase@@HI@Z
+     1 00716de0 ?Update@CActionTalkBase@NTCScriptedControl@@UAEXXZ
+     2 00717710 ?OnActivate@CActionTalkBase@NTCScriptedControl@@UAEXXZ [no row]
+     3 00714d30 ?OnAdd@CActionTalkBase@NTCScriptedControl@@UAEXXZ [no row]
+     5 00714e00 ?OnCleanup@CActionTalkBase@NTCScriptedControl@@UAEXXZ [no row]
+     6 00bfea08 __purecall
+012659fc ??_7CActionOverheadTalkToThing@NTCScriptedControl@@6B@ slots 7  bases: CActionTalkBase@NTCScriptedControl > CActionBase@CTCScriptedControl > CBaseClassNonCopyable > CBaseClass
+     0 0071a5a0 ?CActionOverheadTalkToThing_scalar_deleting_destructor@@YIPAXPAUCActionOverheadTalkToThing@@HI@Z
+     1 00717450 ?Update@CActionOverheadTalkToThing@NTCScriptedControl@@UAEXXZ
+     4 0071a500 ?GetTypeAsString@CActionOverheadTalkToThing_Methods@@QAE?AVCCharString@@XZ
+     6 00714f60 ?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ
+01265abc ??_7CTCEmoteIcon@@6B@ slots 28  bases: CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 0071b100 ?CTCEmoteIcon_scalar_deleting_destructor@@YIPAXPAVCTCEmoteIcon@@HI@Z
+     4 0071ab10 ?OnCreate@CTCEmoteIcon@@UAEXXZ
+     8 0071b0c0 (no name) [no row]
+     9 0071af30 ?FrameUpdate@CTCEmoteIcon@@UAEXXZ
+    11 0071ae90 ?DrawPreparePrimitivesForRendering@CTCEmoteIcon@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+    21 0071b0d0 (no name) [no row]
+    22 0071b0e0 ?GetClassTypeName@CTCEmoteIcon@@UBE?AVCCharString@@XZ
+    27 0071b040 ?HandleMessage@CTCEmoteIcon@@UAEXABVCMessageBase@NTCMessages@@@Z
+01230ba0 ??_7CDefPointeeBase@@6B@ slots 10  bases: CResource > CIVCountedPointeeBase
+     0 0042d9a0 ??_GCDefPointeeBase@@UAEPAXI@Z
+01230bcc ??_7CDefClassBase@@6B@ slots 25  bases: CDefPointeeBase > CResource > CIVCountedPointeeBase
+     0 0042dab0 ??_GCDefClassBase@@UAEPAXI@Z
+     2 009ace90 ?UnloadResource@CDefClassBase@@UAE_NXZ [no row]
+    10 0042da10 ?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ
+    11 0042da20 ?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z
+    12 0042da30 ?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z
+    13 0042da40 ?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z
+    14 0042da60 ?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z
+    15 0042da50 ?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z
+    16 0042da70 ?IsParentDef@CDefClassBase@@UBE_NXZ
+    17 0042da80 ?PostTransfer@CDefClassBase@@UAEXXZ
+    18 00bfea08 __purecall
+    19 00bfea08 __purecall
+    20 00bfea08 __purecall
+    21 009acab0 ?InternalSaveBinary@CDefClassBase@@UAEXAAVCDataOutputStream@@@Z
+    22 009acb20 ?InternalLoadBinary@CDefClassBase@@UAEXAAVCDataInputStream@@@Z
+    23 0042da90 ?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z
+    24 0042daa0 ?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
+0123981c ??_7C3DPositionInterpolator@@6B@ slots 1  bases: CBaseClass
+     0 004c20f0 ??_GC3DPositionInterpolator@@UAEPAXI@Z
+0125c1f4 ??_7CAIGameCameraBase@@6B@ slots 25  bases: 
+     0 00bfea08 __purecall
+     1 00bfea08 __purecall
+     2 00697030 ?PreparePrimitivesForRendering@CAIGameCameraBase@@UBEXABVCEnginePrimitivePrepareInfo@@@Z
+     3 00697040 ?IsPosInViewingFrustrum@CAIGameCameraBase@@UBE_NABVC3DVector@@@Z
+     4 00697050 ?Is2DAreaInViewingFrustrum@CAIGameCameraBase@@UBE_NABVC3DVector@@M@Z
+     5 00697060 ?IsVolumeInViewingFrustrum@CAIGameCameraBase@@UBE_NABVC3DVector@@M@Z
+     6 00697070 ?IsLineOfSightToPos@CAIGameCameraBase@@UBE_NABVC3DVector@@@Z
+     7 00697080 ?GetControlAngleXY@CAIGameCameraBase@@UBEMXZ
+     8 006970a0 ?SetChangeInControlDirection@CAIGameCameraBase@@UAEXXZ
+     9 006970c0 ?GetCameraManager@CAIGameCameraBase@@UAE_NPAPAVCGameCameraManager@@@Z
+    10 006970b0 ?GetCameraManager@CAIGameCameraBase@@UBE_NPAPBVCGameCameraManager@@@Z
+    11 0069c1b0 ?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ
+    12 006970d0 ?IsFreeLookMode@CAIGameCameraBase@@UBE_NXZ
+    13 006970e0 ?IsOverridingMainAngleXY@CAIGameCameraBase@@UBE_NXZ
+    14 006970f0 ?ScriptEnd@CAIGameCameraBase@@UAEXXZ
+    15 00697100 ?ScriptStart@CAIGameCameraBase@@UAEXXZ
+    16 00697110 ?ScriptMoveToPosAndLookAtPos@CAIGameCameraBase@@UAEXABVC3DVector@@0M@Z
+    17 00697120 ?ScriptMoveToPosAndLookAtThing@CAIGameCameraBase@@UAEXABVCThingGameObject@@ABVC3DVector@@M@Z
+    18 00697130 ?ScriptMoveToThingAndLookAtPos@CAIGameCameraBase@@UAEXABVCThingGameObject@@ABVC3DVector@@1M_N@Z
+    19 00697140 ?ScriptMoveToThingAndLookAtThing@CAIGameCameraBase@@UAEXABVCThingGameObject@@0ABVC3DVector@@M_N@Z
+    20 00697150 ?ScriptSetRotationSpeed@CAIGameCameraBase@@UAEXM@Z
+    21 00697160 ?SetDebugCameraType@CAIGameCameraBase@@UAEXJ@Z
+    22 00697170 ?SetLookaroundVector@CAIGameCameraBase@@UAEXABVC3DVector@@@Z
+    23 00697180 ?CyclePlayerViewType@CAIGameCameraBase@@UAEXXZ
+    24 006971a0 ??_GCAIGameCameraBase@@UAEPAXI@Z
+0122f598 ??_7CEnginePrimitiveHandle@@6B@ slots 1  bases: CBaseClass
+     0 0041c500 ??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+0122e0fc ??_7CMemoryFile@@6B@ slots 16  bases: CAFile > CBaseClassNonCopyable > CBaseClass
+     0 004120c0 ??_GCMemoryFile@@UAEPAXI@Z
+     1 009e94a0 ?Open@CMemoryFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+     2 009e9390 ?Close@CMemoryFile@@UAEXXZ [no row]
+     3 009e9220 (no name) [no row]
+     4 009e95f0 ?Write@CMemoryFile@@UAEXPBXJPAVCASuspendableProcess@@@Z
+     5 009e90c0 ?SetPosition@CMemoryFile@@UAEXJ@Z
+     6 009e9140 ?MovePosition@CMemoryFile@@UAEXJ@Z
+     7 00412050 ?GetPosition@CMemoryFile@@UBEJXZ
+     8 009e9730 ?SetLength@CMemoryFile@@UAEXJ@Z
+     9 00412060 ?GetLength@CMemoryFile@@UBEJXZ
+    10 00405d30 ?IsOpen@CMemoryFile@@UBE_NXZ
+    11 00412070 ?GetPathname@CMemoryFile@@UBE?AVCWideString@@XZ
+    14 009e97f0 ?Clone@CMemoryFile@@UBEPAVCAFile@@XZ
+0125b6d0 ??_7CReactionMatch@@6B@ slots 5  bases: 
+     0 00677520 ??_ECReactionMatch@@UAEPAXI@Z/??_GCReactionMatch@@UAEPAXI@Z [no row]
+     1 00bfea08 __purecall
+     2 00bfea08 __purecall
+     3 00bfea08 __purecall
+     4 00bfea08 __purecall
+01231784 ??_7CInputTypeBase@@6B@ slots 8  bases: 
+     0 004455d0 (no name) [no row]
+     1 00bfea08 __purecall
+     2 00bfea08 __purecall
+     3 00bfea08 __purecall
+     4 00bfea08 __purecall
+     5 00bfea08 __purecall
+     6 00bfea08 __purecall
+     7 00bfea08 __purecall
+0124c4b4 ??_7CTCPhotojournalCapture@@6B@ slots 29  bases: CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 0055de40 ??_GCTCPhotojournalCapture@@UAEPAXI@Z
+     4 0055cfa0 ?OnCreate@CTCPhotojournalCapture@@UAEXXZ
+    11 0055d5d0 ?DrawPreparePrimitivesForRendering@CTCPhotojournalCapture@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+    21 0055de00 (no name) [no row]
+    22 0055de10 ?GetClassTypeName@CTCPhotojournalCapture@@UBE?AVCCharString@@XZ
+    26 0055d4d0 ?GlobalUpdate@CTCPhotojournalCapture@@QAEXJ@Z
+    28 0055de30 (no name) [no row]
+0125a0ec ??_7CTCRegionDisplay@@6B@ slots 28  bases: CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 0063a230 ??_GCTCRegionDisplay@@UAEPAXI@Z
+     8 0063a220 (no name) [no row]
+    21 0063a1f0 (no name) [no row]
+    22 0063a200 ?GetClassTypeName@CTCRegionDisplay@@UBE?AVCCharString@@XZ
+    26 006399b0 (no name) [no row]
+0125fc54 ??_7CTCTrophy@@6B@ slots 28  bases: CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 006dfb40 (no name) [no row]
+     1 006ddbf0 ?OnSerialise@CTCTrophy@@UAEXAAVCPersistContext@@_N@Z
+     4 006dda20 ?OnCreate@CTCTrophy@@UAEXXZ
+     8 006dfa40 (no name) [no row]
+     9 006df480 (no name) [no row]
+    21 006dfa10 (no name) [no row]
+    22 006dfa20 ?GetClassTypeName@CTCTrophy@@UBE?AVCCharString@@XZ
+    23 006dd750 (no name) [no row]
+    26 006deee0 (no name) [no row]
+0122ed30 ??_7CNetworkServer@@6B@ slots 2  bases: CInitBaseClass > CBaseClass
+     0 00415e67 ??_GCNetworkServer@@UAEPAXI@Z
+01238050 ??_7CInputProcessJumpingAndRolling@@6B@ slots 9  bases: CInputProcessGameBase > CAInputProcess > CBaseClassNonCopyable > CBaseClass
+     0 0048d390 ??_ECInputProcessJumpingAndRolling@@UAEPAXI@Z [no row]
+     2 006a4010 ?Init@CInputProcessJumpingAndRolling@@UAEXXZ
+     4 006a4700 ?ProcessInput@CInputProcessJumpingAndRolling@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+     6 006a40b0 ?Update@CInputProcessJumpingAndRolling@@UAEXAAVCProcessedInput@@@Z
+0123e0c4 ??_7CTCVolumeContainmentTrackerDef@@6B@ slots 25  bases: CSubDefClassBase > CDefClassBase > CDefPointeeBase > CResource > CIVCountedPointeeBase
+     0 004d94ec ??_GCTCVolumeContainmentTrackerDef@@UAEPAXI@Z
+    18 004df32c (no name) [no row]
+    19 004e1897 ?Copy@CTCVolumeContainmentTrackerDef@@UAEXPBVCDefClassBase@@@Z
+    20 004d6332 ?GetSizeofClass@CTCVolumeContainmentTrackerDef@@UAEKXZ
+0123e584 ??_7CFireheartMinigameDef@@6B@ slots 25  bases: CSubDefClassBase > CDefClassBase > CDefPointeeBase > CResource > CIVCountedPointeeBase
+     0 004d9845 ?CFireheartMinigameDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+    18 004df6f4 ?Transfer@CFireheartMinigameDef@@UAEXAAVCPersistContext@@@Z
+    19 004e19dd ?Copy@CFireheartMinigameDef@@UAEXPBVCDefClassBase@@@Z
+    20 004d665a ?GetSizeofClass@CFireheartMinigameDef@@UAEKXZ
+0124007c ??_7CTCVillageMember@@6B@ slots 28  bases: CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 004dc63d ?CTCVillageMember_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+     1 007ee3d0 ?OnSerialise@CTCVillageMember@@UAEXAAVCPersistContext@@_N@Z
+     4 007ee370 (no name) [no row]
+     6 007ee5a0 ?OnInitialActivate@CTCVillageMember@@UAEXXZ
+    14 007ee4d0 (no name) [no row]
+    21 004daf17 (no name) [no row]
+    22 004daf1b ?GetClassTypeName@CTCVillageMember@@UBE?AVCCharString@@XZ
+    23 004daf2b (no name) [no row]
+0124176c ??_7CTCParticleAttacher@@6B@ slots 28  bases: CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 004e0bda ?CTCParticleAttacher_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+     6 007f8b50 (no name) [no row]
+    21 004de823 (no name) [no row]
+    22 004de829 ?GetClassTypeName@CTCParticleAttacher@@UBE?AVCCharString@@XZ
+    27 007f8b60 ?HandleMessage@CTCParticleAttacher@@UAEXABVCMessageBase@NTCMessages@@@Z
+01242ad4 ??_7CTCNymph@@6B@ slots 28  bases: CTCBase > CBaseClassNonCopyable > CBaseClass
+     0 004e339f ?CTCNymph_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+     6 0080fd90 ?OnInitialActivate@CTCNymph@@UAEXXZ
+     8 004e339c (no name) [no row]
+     9 0080fad0 ?FrameUpdate@CTCNymph@@UAEXXZ
+    21 004e3386 (no name) [no row]
+    22 004e338c ?GetClassTypeName@CTCNymph@@UBE?AVCCharString@@XZ
+01244284 ??_7CIDrawWorldMap@@6B@ slots 12  bases: 
+     0 00bfea08 __purecall
+     1 00bfea08 __purecall
+     2 00bfea08 __purecall
+     3 00bfea08 __purecall
+     4 00bfea08 __purecall
+     5 00bfea08 __purecall
+     6 00bfea08 __purecall
+     7 00bfea08 __purecall
+     8 00bfea08 __purecall
+     9 00bfea08 __purecall
+    10 00bfea08 __purecall
+    11 004fa550 ??_GCIDrawWorldMap@@UAEPAXI@Z
+01245c44 ??_7CThingManager@@6B@ slots 4  bases: CClassFactory > CBaseClassNonCopyable > CBaseClass
+     0 0052c610 ??_GCThingManager@@UAEPAXI@Z
+     2 005202f0 ?OnCreateClass@CThingManager@@MAEXAAVCClass@@@Z
+     3 005215f0 ?OnDeleteClass@CThingManager@@MAEXAAVCClass@@@Z
+0125ad94 ??_7CCombatAction_GenericResponseToDecapitation@@6B@ slots 81  bases: CCombatActionBase > CCreatureActionBase > CBaseObject > CBaseClass
+     0 0066a710 ??_GCCombatAction_GenericResponseToDecapitation@@UAEPAXI@Z
+     4 00865e20 ?FinishAction@CCombatAction_GenericResponseToDecapitation@@UAEXXZ
+    11 0066a780 ?Clone@CCombatAction_GenericResponseToDecapitation@@EBEPAVCCreatureActionBase@@XZ
+    12 00867010 ?Initialise@CCombatAction_GenericResponseToDecapitation@@UAEXXZ [no row]
+0125b6e8 ??_7CReactionMatch_SecondaryAxisMRShifted@@6B@ slots 5  bases: CReactionMatch
+     0 0067a450 ??_GCReactionMatch_SecondaryAxisMRShifted@@UAEPAXI@Z
+     1 00700180 ?Match@CReactionMatch_SecondaryAxisMRShifted@@UAEMABVCOpinionSet@@@Z
+     2 006775a0 ?GetMatchType@CReactionMatch_SecondaryAxisMRShifted@@UBE?AW4EReactionMatchType@@XZ
+     3 006ff040 ?TransferBinaryIn@CReactionMatch_SecondaryAxisMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z
+     4 006feb50 ?TransferBinaryOut@CReactionMatch_SecondaryAxisMRShifted@@UBEXAAVCDataOutputStream@@@Z
+0125b700 ??_7CReactionMatch_SecondaryAxisCentredMRShifted@@6B@ slots 5  bases: CReactionMatch
+     0 0067a470 ??_GCReactionMatch_SecondaryAxisCentredMRShifted@@UAEPAXI@Z
+     1 00700200 ?Match@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEMABVCOpinionSet@@@Z
+     2 00677610 ?GetMatchType@CReactionMatch_SecondaryAxisCentredMRShifted@@UBE?AW4EReactionMatchType@@XZ
+     3 006ff2c0 ?TransferBinaryIn@CReactionMatch_SecondaryAxisCentredMRShifted@@UAEXAAVCMemoryDataInputStream@@@Z
+     4 006febc0 ?TransferBinaryOut@CReactionMatch_SecondaryAxisCentredMRShifted@@UBEXAAVCDataOutputStream@@@Z
+0125be8c ??_7CMessageEvent@@6B@ slots 2  bases: CBaseObject > CBaseClass
+     0 006872b0 ??_ECMessageEvent@@UAEPAXI@Z [no row]
+0125bf6c ??_7CCombatAction_GenericBreakOffDrain@@6B@ slots 81  bases: CCombatActionBase > CCreatureActionBase > CBaseObject > CBaseClass
+     0 00690e10 ??_GCCombatAction_GenericBreakOffDrain@@UAEPAXI@Z
+    11 00690e30 ?Clone@CCombatAction_GenericBreakOffDrain@@UBEPAVCCreatureActionBase@@XZ
+    12 00867820 (no name) [no row]
+    47 00690df0 ?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ
+01260f00 ??_7CScriptGameResourceObjectMovie@@6B@ slots 2  bases: CScriptGameResourceObjectMovieBase > CScriptGameResourceObjectBase > CBaseObject > CBaseClass
+     0 006e7c90 ??_ECScriptGameResourceObjectMovie@@UAEPAXI@Z [no row]
+01261d74 ??_7CCombatSequenceGeneric@@6B@ slots 20  bases: CCombatSequenceBase
+     0 006f1750 ?CCombatSequenceGeneric_scalar_deleting_destructor@@YIPAXPAUCCombatSequenceGeneric@@HI@Z
+     1 006f0750 ?OnCreate@CCombatSequenceGeneric@@UAEXXZ
+     2 008b0700 ?GetName@CCombatSequenceGeneric@@UBE?AVCCharString@@XZ
+     3 008b0670 ?GetCombatSequenceType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceType@@XZ
+     4 008b0680 ?GetCombatSequenceInterruptionType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceInterruptionType@@XZ
+    12 008b07e0 ?IsValid@CCombatSequenceGeneric@@UBE_NXZ
+    13 008b0690 ?IsToPreferSequenceWhenValid@CCombatSequenceGeneric@@UBE_NXZ
+    14 008b06b0 ?IsSequenceWithActions@CCombatSequenceGeneric@@UBE_NXZ
+    15 008b0660 ?GetZone@CCombatSequenceGeneric@@MBEKXZ
+    16 008b06e0 ?GetFramesToPredictTargetPosition@CCombatSequenceGeneric@@MBEJXZ
+    17 008b0830 ?OnStart@CCombatSequenceGeneric@@MAEXXZ
+    18 008b0870 ?OnStop@CCombatSequenceGeneric@@MAEXXZ
+    19 008b0b60 ?OnCreateSpecial@CCombatSequenceGeneric@@UAEXABV?$map@VCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@ZU?$less@VCCharString@@@std@@V
+01264b64 ??_7CReactionFrequencyTraits_LinearTime@@6B@ slots 5  bases: CReactionFrequencyTraits
+     0 006ff9c0 ?CalculateWeight@CReactionFrequencyTraits_LinearTime@@UAEMPBVCThingAICreature@@@Z
+     1 006fecf0 ?LogReaction@CReactionFrequencyTraits_LinearTime@@UAEXABVCThingAICreature@@_N@Z
+     2 00701a20 ?GetType@CReactionFrequencyTraits_LinearTime@@UBE?AW4EReactionFrequencyType@@XZ
+     3 006ffa40 ?TransferBinaryIn@CReactionFrequencyTraits_LinearTime@@UAEXAAVCMemoryDataInputStream@@@Z
+     4 006fed00 (no name) [no row]
+01264b94 ??_7CReactionFrequencyTraits_ControlledCount@@6B@ slots 5  bases: CReactionFrequencyTraits
+     0 006ffe10 ?CalculateWeight@CReactionFrequencyTraits_ControlledCount@@UAEMPBVCThingAICreature@@@Z
+     1 006feed0 ?LogReaction@CReactionFrequencyTraits_ControlledCount@@UAEXABVCThingAICreature@@_N@Z
+     2 00701a40 ?GetType@CReactionFrequencyTraits_ControlledCount@@UBE?AW4EReactionFrequencyType@@XZ
+     3 006fff00 ?TransferBinaryIn@CReactionFrequencyTraits_ControlledCount@@UAEXAAVCMemoryDataInputStream@@@Z
+     4 006fef30 ?TransferBinaryOut@CReactionFrequencyTraits_ControlledCount@@UBEXAAVCDataOutputStream@@@Z

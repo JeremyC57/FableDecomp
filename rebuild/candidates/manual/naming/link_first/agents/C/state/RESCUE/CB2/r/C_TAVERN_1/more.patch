@@ -83,15 +83,16 @@ index cfd9bb1..57c5f9d 100644
      long                LastFramePointerMoved;                           // +0x31c
 diff --git a/b/rebuild/include/engine/CTCTavernGameCardSorting.h b/rebuild/include/engine/CTCTavernGameCardSorting.h
 new file mode 100644
-index 0000000..ca3c6b5
+index 0000000..3a97bee
 --- /dev/null
 +++ b/rebuild/include/engine/CTCTavernGameCardSorting.h
-@@ -0,0 +1,31 @@
+@@ -0,0 +1,32 @@
 +#ifndef FABLE_ENGINE_CTCTAVERNGAMECARDSORTING_H
 +#define FABLE_ENGINE_CTCTAVERNGAMECARDSORTING_H
 +// CTCTavernGameCardSorting (account C, 2026-12-27, row 0x007D5AD0, whose object writes the class table 0x0126F5B4, 62 slots): the card game against the clock, on the
 +// engine header of its base. Members and names: Ego_r.pdb, FableWin.pdb; retail offsets +0x318 / +0x31C (constructor 0x007D5AD0). The overrides stand at the slots of the
 +// table; no new slot. The includer sets the CTCTAVERNGAMECARDBASE switches of engine/CTCTavernGameCardBase.h that its table needs. Declarations only.
++// engine/card_sorting_types.h is the older view of this class, on a CTCTavernGameCardBase of its own; a file includes one of the two, never both.
 +#include "rebuild_abi.h"
 +#include "engine/CTCTavernGameCardBase.h"
 +class CTCTavernGameCardSorting : public CTCTavernGameCardBase {

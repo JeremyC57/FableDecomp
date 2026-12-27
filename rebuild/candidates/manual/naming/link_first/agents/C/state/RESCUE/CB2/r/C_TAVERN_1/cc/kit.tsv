@@ -1,5 +1,6 @@
 005e9b20	?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z
 005eb080	?SetStateAfterOK@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@@Z
+005eb180	?SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@1@@Z
 005eb9e0	?FrameUpdate@CTCTavernGame@@UAEXXZ
 005ec0f0	?EnterGame@CTCTavernGame@@UAEXXZ
 007d5ad0	??0CTCTavernGameCardSorting@@QAE@AAVCThing@@@Z

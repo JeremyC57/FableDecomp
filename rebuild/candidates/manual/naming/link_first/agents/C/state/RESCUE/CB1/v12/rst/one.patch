@@ -1,0 +1,47 @@
+diff --git a/rebuild/tests/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60_test.cpp b/rebuild/tests/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60_test.cpp
+index af5c143131..54de9825de 100644
+--- a/rebuild/tests/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60_test.cpp
++++ b/rebuild/tests/00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_FindAdjacentFaces_00ac9a60_test.cpp
+@@ -28,6 +28,8 @@
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_JOINADJACENTFACES
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_METHODS
+ #define FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_INITIALISE
++#define FABLE_RETAIL_CQUADRIC_MEMBERS
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+ 
+ #include "engine/QuadricOptimiserTypes.h"
+ #include "engine/COptimisedPrimitive.h"
+@@ -162,6 +164,33 @@ template<class T> struct TestArrayStorage : public std::vector<T> {
+         }
+     }
+ };
++// The row's object is the unit of 0x00ACA830 and holds Initialise as well. This test never calls Initialise, so its callees only have to exist.
++static void notCalled() { assert(!"a callee of Initialise was called"); }
++void COptimisedPrimitive::ComputeContraction(CVertexPairContraction&) { notCalled(); }
++void COptimisedPrimitive::ComputeSelfContraction(CVertexPairContraction&) { notCalled(); }
++void COptimisedPrimitive::ComputeVertexCost(COptimisedVertex&) { notCalled(); }
++void COptimisedPrimitive::FindFaceTextureTangents(COptimisedFace&) { notCalled(); }
++void COptimisedPrimitive::MeasureSegments() { notCalled(); }
++void COptimisedPrimitive::PaintSegments() { notCalled(); }
++void CQuadric::Initialise(const C3DVector&, const C3DVector&, float) { notCalled(); }
++namespace std {
++template<> CCountedPointer<CVertexPairContraction>& map<pair<long,long>,CCountedPointer<CVertexPairContraction> >::operator[](const pair<long,long>&)
++{
++    notCalled();
++    static CCountedPointer<CVertexPairContraction> none;
++    return none;
++}
++template<> CContractionReference& map<unsigned long,CContractionReference>::operator[](const unsigned long&)
++{
++    notCalled();
++    static CContractionReference none;
++    return none;
++}
++}
++typedef std::map<std::pair<long,long>,CCountedPointer<CVertexPairContraction> > PairMap;
++typedef std::map<unsigned long,CContractionReference> ReferenceMap;
++CCountedPointer<CVertexPairContraction>& (PairMap::*emitPairMap)(const std::pair<long,long>&) = &PairMap::operator[];
++CContractionReference& (ReferenceMap::*emitReferenceMap)(const unsigned long&) = &ReferenceMap::operator[];
+ static unsigned scenario, accepted, rejected;
+ namespace {
+ typedef COptimisedPrimitive Mesh;

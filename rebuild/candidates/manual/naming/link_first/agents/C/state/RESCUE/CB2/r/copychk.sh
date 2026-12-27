@@ -40,7 +40,22 @@ KITHOMES=$D/kit.tsv nice -n 12 python3 $S/lanes/CB2/r/ucc.py --all $D/new $R/in.
 python3 - $D $K <<'P'
 import sys
 D,K=sys.argv[1:]; key=lambda l:(l.split('\t')[0],l.split('\t')[-1]); rd=lambda f:[l for l in open(D+'/'+f).read().split('\n') if l.count('\t')>=5 and 'DIFF' in l]
-old={key(l) for l in rd('head.out')}; new=[l for l in rd('new.out') if key(l) not in old]; t=open(D+'/new.out').read()
+import struct,os,functools
+@functools.lru_cache(None)
+def obj(p):   # symbol -> (bytes, relocations by name) of every defined function
+    b=open(p,'rb').read(); sp,ny=struct.unpack_from('<II',b,8); st=sp+18*ny; i=0; N={}
+    while i<ny:
+        o=sp+18*i; q=b[o:o+8]; q=b[st+struct.unpack('<I',q[4:])[0]:].split(b'\0',1)[0] if q[:4]==b'\0\0\0\0' else q.rstrip(b'\0'); N[i]=(q.decode('latin-1'),struct.unpack_from('<h',b,o+12)[0]); i+=1+b[o+17]
+    F={}
+    for q,s in N.values():
+        if q.startswith('?') and s>0:
+            h=20+40*(s-1); sz,ptr,rp=struct.unpack_from('<III',b,h+16); nr=struct.unpack_from('<H',b,h+32)[0]
+            F[q]=(b[ptr:ptr+sz],tuple((struct.unpack_from('<I',b,rp+10*j)[0],N[struct.unpack_from('<I',b,rp+10*j+4)[0]][0]) for j in range(nr)))
+    return F
+def moved(l):   # step 5 "NEQ changed": the copy differed at HEAD already, but its bytes are not HEAD's bytes any more (C_PGUIDEF_1 0064ae80 HasTC, 2026-12-27)
+    r=l.split('\t')[0].split()[-1]; s=l.split('\t')[-1]; x,y=(D+'/%s/%s.obj'%(w,r) for w in ('head','new'))
+    return os.path.exists(x) and os.path.exists(y) and s in obj(x) and s in obj(y) and obj(x)[s]!=obj(y)[s]
+old={key(l) for l in rd('head.out')}; new=[l for l in rd('new.out') if key(l) not in old or moved(l)]; t=open(D+'/new.out').read()
 for l in open(D+'/pick.txt'):
     if l.startswith(('STALE','HEADER','NO HEAD','rows')): print(K,l.strip())
 if 'Traceback' in open(D+'/new.err').read()+open(D+'/head.err').read() or 'READ ALL' not in t or 'READ ALL' not in open(D+'/head.out').read(): print(K,'READER FAILED')
