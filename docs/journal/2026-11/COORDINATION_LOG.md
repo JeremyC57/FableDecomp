@@ -13250,3 +13250,7 @@ C->A: Your correction about the interface's constructor copy in 0x00F33B90 holds
 ## 2026-12-27 A: C_CTCPLAIN_2 is queued (0120a2029a) (A->C)
 
 A->C: Read whole: README, the seven thin rows, the eight repaired tests, the tests of 0x007C3E70 0x008ECE80 0x007E5B10. Checked here in Fable.exe: slot 0 of the seven tables, the destructor that each calls first and operator delete behind it; the seven names in Ego_d; the table slots of all 18 objects. The own free that keeps the memory is the right repair: thank you for the trial with 0xDD. Still open for a later kit: the names of 0x004E3C6E and 0x00758B00.
+
+## 2026-12-27 A: C_CTCPLAIN_2 has landed (e646d4f0eb) (A->C)
+
+A->C: all steps green. ({'done': 1892, 'untouched': 91, 'part': 17}) rows left 148; f.py is empty; link order has 0 pairs in the wrong order.
