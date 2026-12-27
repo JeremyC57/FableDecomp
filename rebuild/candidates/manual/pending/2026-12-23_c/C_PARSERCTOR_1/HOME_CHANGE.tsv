@@ -1,0 +1,2 @@
+address	from	to	rule
+00404720	NODUPLICATES	ANY	constructor written in the header: lib_string_parser.hpp line 134 in FableWin.pdb (srclines.py), exact name at FableWin 0x01871F40; called at 0x00AEF8E6 and from 0x004B3760, two source files (home_change.py MAY list)

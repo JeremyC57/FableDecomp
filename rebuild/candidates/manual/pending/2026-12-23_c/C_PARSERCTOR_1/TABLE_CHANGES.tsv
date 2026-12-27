@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??0CBase@N_0099a2d0@@QAE@XZ	0099a2d0	00404720	respell_batch C_PARSERCTOR_1: every binder of this spelling is respelt (00404720)
+delete	?g_emptyLiteral_0129aaf4@@3PADA	0129aaf4	00404720	respell_batch C_PARSERCTOR_1: every binder of this spelling is respelt (00404720)
+add	?Load@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	00ae8d50	00ae8d50	respell_batch C_PARSERCTOR_1: the PDB spelling, bound by 00ae8d50
