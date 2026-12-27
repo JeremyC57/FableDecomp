@@ -1,17 +1,20 @@
-#pragma optimize("s",on)
-// CCarriedReadableDef::Copy  0x004e157c
-#include "engine/CCarriedReadableDef.h"  // retyped onto the PDB layout; byte parity re-verified
-class CDefClassBase { public: int dummy; 
-    CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
-};
+// CCarriedReadableDef::Copy(const CDefClassBase*) -- copies the base part and the two strings
+// Leaf: ?Copy@CCarriedReadableDef@@UAEXPBVCDefClassBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E157C, 31 bytes, compiled for size, slot 19 of the class table 0x0123DB94 (RTTI .?AVCCarriedReadableDef@@).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Callee: CDefClassBase::operator= 0x00431F10.
+// Shape: the sister rows write `*this = *other`. Here VC7.1 calls the compiler's operator= for that line (a 5-byte jump); Fable.exe has the copies in place, so they are written out.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCARRIEDREADABLEDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCARRIEDREADABLEDEF_TYPED
+#include "engine/CCarriedReadableDef.h"
+#pragma optimize("s", on)
 
-
-// base Copy(other) — stdcall callee taking other on the stack (cleans its own arg)
-
-void __fastcall CCarriedReadableDef_Copy(CCarriedReadableDef* self, void* /*edx*/, CDefClassBase const* other)
+void CCarriedReadableDef::Copy(const CDefClassBase* other)
 {
-    ((CDefClassBase*)(self))->operator=(*(const CDefClassBase*)(other));
-    const CCarriedReadableDef* o = (const CCarriedReadableDef*)other;
-    self->TitleTextTag_TablePos = o->TitleTextTag_TablePos;
-    self->BodyTextTag_TablePos = o->BodyTextTag_TablePos;
+    const CCarriedReadableDef* source = static_cast<const CCarriedReadableDef*>(other);
+    CDefClassBase::operator=(*source);
+    TitleTextTag = source->TitleTextTag;
+    BodyTextTag = source->BodyTextTag;
 }

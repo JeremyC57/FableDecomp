@@ -89,6 +89,9 @@ public:
     CSkeletalMorphs SkeletalMorphs;                     // +0x38
     CParticleMorphs ParticleMorphs;                     // +0x48
     CParticleMorphs IdleParticleMorphs;                 // +0x58
+#ifdef FABLE_RETAIL_CHEROMORPHDEF_ALLOC
+    static CDefClassBase* FABLE_FASTCALL Alloc();       // 0x004E4219. Opt-in (rows 0x004E4219 0x004E373B 0x004E424B 0x004E422F)
+#endif
 #ifdef FABLE_RETAIL_CHEROMORPHDEF_ASSIGN_DECL
     // Opt-in (row 0x004E6F0B, landed as a definition of its own): the declaration of CHeroMorphDef::operator=. No layout change.
     CHeroMorphDef& operator=(const CHeroMorphDef&);

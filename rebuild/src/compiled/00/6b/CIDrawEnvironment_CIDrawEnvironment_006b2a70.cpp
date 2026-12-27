@@ -1,25 +1,24 @@
-// CIDrawEnvironment::CIDrawEnvironment() -- base CBase() then this class's vtable
+// CIDrawEnvironment::CIDrawEnvironment() -- the constructor that the compiler makes: the base, then the class table
 // Leaf: ??0CIDrawEnvironment@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B2A70, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CBaseClassNonCopyable::CBaseClassNonCopyable ; mov dword ptr [esi],offset CIDrawEnvironment::`vftable' ; mov eax,esi ; pop esi ; ret
-// Default constructor of a polymorphic class with no members of its own to initialise: the base
-// constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x0125D4E4
-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
-// bodies of this shape.
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
-    CBaseClassNonCopyable();                           // 0x0099A2F0
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006B2A70, 18 bytes. Nothing in Fable.exe calls it. Class table stored: 0x0125D4E4 (RTTI .?AVCIDrawEnvironment@@).
+// Name: FableWin.pdb and Ego_d.pdb.
+// The table has two slots: the destructor and PeekInterpolatedParams, pure.
+// Callee: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0.
+#define FABLE_RETAIL_CIDRAWENVIRONMENT_BASE
+#include "engine/CIDrawEnvironment.h"
+namespace {   // Fidelity: scaffolding, not retail (never called): two derived classes. The first names the class table under the command line's setting, so the deleting destructor
+              // 0x006B2AD0 is compiled for speed and has the destructor expanded (it calls 0x0099A300 itself); the second is compiled for size and makes VC7.1 write the constructor; novtable: no table of its own.
+class CNamed : public CIDrawEnvironment {
+public:
+    CNamed() { }
+    virtual const CIDrawEnvironmentParams& PeekInterpolatedParams() const;
 };
-
-class CIDrawEnvironment : public CBaseClassNonCopyable { public:
-    CIDrawEnvironment();
+class __declspec(novtable) CDrawn : public CIDrawEnvironment {
+public:
+    CDrawn();
+    virtual const CIDrawEnvironmentParams& PeekInterpolatedParams() const;
 };
-
-CIDrawEnvironment::CIDrawEnvironment()
-    : CBaseClassNonCopyable()
-{
+#pragma optimize("s", on)
+CDrawn::CDrawn() { }
+#pragma optimize("", on)
 }

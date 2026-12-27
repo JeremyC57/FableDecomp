@@ -1,0 +1,23 @@
+# leaf ?_M_fill_insert@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXPAVCMultiStaticMeshEntryDef@@IABV3@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CSubDefClassBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	25	-	n	n	?FirstUse@?A0xa3844d87@@YAXPAVCSubDefClassBase@@ABV2@@Z
+EQ	EQ	004eb864	a,b,c	pickany	57	57	y	y	??0CMultiStaticMeshEntryDef@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??4CSubDefClassBase@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CMultiStaticMeshEntryDef@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCMultiStaticMeshEntryDef@@V1@@std@@YAXPAVCMultiStaticMeshEntryDef@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	0044f620	c	pickany	36	36	n	n	??_GCSubDefClassBase@@UAEPAXI@Z
+EQ	EQ	004eb831	a,b,c	pickany	51	51	y	y	??4CMultiStaticMeshEntryDef@@QAEAAV0@ABV0@@Z
+EQ	EQ	004eb8a1	b,c	pickany	34	34	n	y	??_GCMultiStaticMeshEntryDef@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_copy@PAVCMultiStaticMeshEntryDef@@PAV1@@std@@YAPAVCMultiStaticMeshEntryDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??$fill@PAVCMultiStaticMeshEntryDef@@V1@@std@@YAXPAVCMultiStaticMeshEntryDef@@0ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__copy_backward@PAVCMultiStaticMeshEntryDef@@PAV1@H@std@@YAPAVCMultiStaticMeshEntryDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?ElementUse@?A0xa3844d87@@YAXPAVCMultiStaticMeshEntryDef@@ABV2@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$__copy_backward_ptrs@PAVCMultiStaticMeshEntryDef@@PAV1@@std@@YAPAVCMultiStaticMeshEntryDef@@PAV1@00ABU__false_type@0@@Z

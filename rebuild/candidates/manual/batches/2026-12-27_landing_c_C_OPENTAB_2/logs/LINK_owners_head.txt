@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+00488020.obj : error LNK2005: "public: virtual __thiscall CPlayer::~CPlayer(void)" (??1CPlayer@@UAE@XZ) already defined in 0044be30.obj
+004d9861.obj : error LNK2005: "public: __thiscall CFireheartMinigameDef::CFireheartMinigameDef(void)" (??0CFireheartMinigameDef@@QAE@XZ) already defined in 004d6638.obj
+004e2154.obj : error LNK2005: "public: __thiscall CVillageDef::CVillageDef(void)" (??0CVillageDef@@QAE@XZ) already defined in 004dff04.obj
+006b2ad0.obj : error LNK2005: "public: __thiscall CIDrawEnvironment::CIDrawEnvironment(void)" (??0CIDrawEnvironment@@QAE@XZ) already defined in 006b2a70.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_OPENTAB_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

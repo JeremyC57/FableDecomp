@@ -1,0 +1,16 @@
+# leaf ?Alloc@CMultiStaticMeshDef@@SIPAVCDefClassBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCMultiStaticMeshEntryDef@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCMultiStaticMeshEntryDef@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCMultiStaticMeshEntryDef@@V1@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCMultiStaticMeshEntryDef@@@std@@QAEXPAVCMultiStaticMeshEntryDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCMultiStaticMeshEntryDef@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCMultiStaticMeshEntryDef@@V1@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@ABV?$allocator@VCMultiStaticMeshEntryDef@@@1@PAVCMultiStaticMeshEntryDef@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@ABV?$allocator@VCMultiStaticMeshEntryDef@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAE@ABV?$allocator@VCMultiStaticMeshEntryDef@@@1@@Z
+EQ	EQ	004e1516	a,b,c	pickany	29	29	y	y	??0CMultiStaticMeshDef@@QAE@XZ
+EQ	EQ	004e3210	b,c	pickany	44	44	n	y	??_GCMultiStaticMeshDef@@UAEPAXI@Z

@@ -58,13 +58,22 @@ FABLE_STATIC_ASSERT(sizeof(CIDrawEnvironmentParams::CThemeChannel) == 0x1f0);
 FABLE_STATIC_ASSERT(offsetof(CIDrawEnvironmentParams, ScreenEffectParams) == 0x60);
 FABLE_STATIC_ASSERT(sizeof(CIDrawEnvironmentParams) == 0xc0);
 #endif
+#ifdef FABLE_RETAIL_CIDRAWENVIRONMENT_BASE
+// Opt-in (row 0x006B2A70): the base of the class, by RTTI and both PDBs. The constructor and the destructor are the compiler's own.
+#include "engine/CBaseClassNonCopyable.h"
+class CIDrawEnvironment : public CBaseClassNonCopyable {
+public:
+#else
 class CIDrawEnvironment {
 public:
     virtual ~CIDrawEnvironment();                                        // slot 0
+#endif
     virtual const CIDrawEnvironmentParams& PeekInterpolatedParams() const = 0;   // slot 1
+#ifndef FABLE_RETAIL_CIDRAWENVIRONMENT_BASE   // both PDBs introduce these four in CEnvironment, and the class table 0x0125D4E4 has two slots
     virtual const C3DVector& PeekWindDirection() const = 0;              // slot 2
     virtual float PeekWindSpeed() const = 0;                             // slot 3
     virtual const C3DVector& PeekSunVector() const = 0;                  // slot 4
     virtual const C3DVector& PeekMoonVector() const = 0;                 // slot 5
+#endif
 };
 #endif // FABLE_ENGINE_CIDRAWENVIRONMENT_H

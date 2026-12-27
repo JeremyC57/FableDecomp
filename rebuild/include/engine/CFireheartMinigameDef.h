@@ -16,6 +16,9 @@ class CCharStringData;
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF330 NOTES).
 // Needs (defined by the including row, above its first #include): FABLE_RETAIL_DEF_CLASS_BASE.
 #include "engine/CSubDefClassBase.h"
+#ifdef FABLE_RETAIL_CFIREHEARTMINIGAMEDEF_TYPED
+#include "fable_string.h"
+#endif
 class CDefClassBase;
 class CPersistContext;
 #pragma pack(push, 1)
@@ -26,20 +29,29 @@ public:
     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D665A ?GetSizeofClass@CFireheartMinigameDef@@UAEKXZ
 public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
+#ifdef FABLE_RETAIL_CFIREHEARTMINIGAMEDEF_TYPED
+    // Opt-in (rows 0x004D982F 0x004D6638 0x004D9861 0x004D9845): the two strings with their type (Ego_r.pdb: CCharString), and Alloc. No layout change.
+    static CDefClassBase* FABLE_FASTCALL Alloc();            // 0x004D982F
+    CCharString      MoonFX;                                 // +0x28
+    CCharString      SunFX;                                  // +0x2c
+#else
     CCharStringData* MoonFX_PStringData;                     // +0x28 CCharString::PStringData
     CCharStringData* SunFX_PStringData;                      // +0x2c CCharString::PStringData
+#endif
     unsigned long    QuitText;                               // +0x30
     unsigned long    YesText;                                // +0x34
     unsigned long    NoText;                                 // +0x38
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CFireheartMinigameDef) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CFireheartMinigameDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CFireheartMinigameDef, MoonFX_PStringData) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CFireheartMinigameDef, SunFX_PStringData) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CFireheartMinigameDef, QuitText) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CFireheartMinigameDef, YesText) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CFireheartMinigameDef, NoText) == 0x38);
+FABLE_STATIC_ASSERT_AT(36, sizeof(CFireheartMinigameDef) == 0x3c);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CFireheartMinigameDef, _pad_0x25) == 0x25);
+#ifndef FABLE_RETAIL_CFIREHEARTMINIGAMEDEF_TYPED
+FABLE_STATIC_ASSERT_AT(38, offsetof(CFireheartMinigameDef, MoonFX_PStringData) == 0x28);
+FABLE_STATIC_ASSERT_AT(39, offsetof(CFireheartMinigameDef, SunFX_PStringData) == 0x2c);
+#endif
+FABLE_STATIC_ASSERT_AT(40, offsetof(CFireheartMinigameDef, QuitText) == 0x30);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CFireheartMinigameDef, YesText) == 0x34);
+FABLE_STATIC_ASSERT_AT(42, offsetof(CFireheartMinigameDef, NoText) == 0x38);
 #else
 #pragma pack(push, 1)
 class CFireheartMinigameDef {
