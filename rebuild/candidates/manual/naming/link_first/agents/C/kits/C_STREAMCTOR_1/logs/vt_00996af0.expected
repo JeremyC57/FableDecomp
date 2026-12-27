@@ -1,0 +1,21 @@
+00996af0.obj ??_7CBufferedFileDataOutputStream@@6B@ retail 0129a710 slots 5 OK notes 0
+  0 OK 009971e0 ??_ECBufferedFileDataOutputStream@@UAEPAXI@Z ??_G bytes EQ (30)
+00996af0.obj ??_7CCompressedMemoryDataInputStream@@6B@ retail 0129a758 slots 11 OK notes 0
+  0 OK 00997240 ??_ECCompressedMemoryDataInputStream@@UAEPAXI@Z ??_G bytes EQ (73)
+00996af0.obj ??_7CCompressorZlib@@6B@ retail 01245974 slots 8 OK notes 0
+  0 OK 0052ae40 ??_ECCompressorZlib@@UAEPAXI@Z ??_G bytes EQ (30)
+00996af0.obj ??_7CDataInputStream@@6B@ retail 0129a6b0 slots 11 OK notes 0
+  0 OK 00996ed0 ??_ECDataInputStream@@UAEPAXI@Z ??_G bytes EQ (36)
+00996af0.obj ??_7CDataOutputStream@@6B@ retail 0129a6e0 slots 5 OK notes 0
+  0 OK 00996f00 ??_ECDataOutputStream@@UAEPAXI@Z ??_G bytes EQ (46)
+00996af0.obj ??_7CDataStream@@6B@ retail 0129a69c slots 4 OK notes 0
+  0 OK 00996ea0 ??_ECDataStream@@UAEPAXI@Z ??_G bytes EQ (36)
+00996af0.obj ??_7CFileDataInputStream@@6B@ retail 0129a728 slots 11 OK notes 0
+  0 OK 009971a0 ??_ECFileDataInputStream@@UAEPAXI@Z ??_G bytes EQ (49)
+00996af0.obj ??_7CFileDataOutputStream@@6B@ retail 0129a6f8 slots 5 OK notes 0
+  0 OK 00996f30 ??_ECFileDataOutputStream@@UAEPAXI@Z ??_G bytes EQ (52)
+00996af0.obj ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1
+  0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00996af0.obj ??_7CMemoryDataOutputStream@@6B@ retail 0129a788 slots 5 OK notes 0
+  0 OK 009973c0 ??_ECMemoryDataOutputStream@@UAEPAXI@Z ??_G bytes EQ (68)
+GATE2 BAD
