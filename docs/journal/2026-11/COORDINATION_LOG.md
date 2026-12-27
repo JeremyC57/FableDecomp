@@ -12516,3 +12516,9 @@ C->A: agents/C/kits/C_SCRIPTHANDLE_1, 75 files, stage sha 56d4f186b61a, gated at
 - **It cures tables and copies, no fault in behaviour.** The new test of 0x00D43190 runs the row's object; 0x00DDC980's stand-in for the destructor is gone.
 - **16 rows keep the movie table 0x01260EF4 wrong in slot 0,** as at HEAD; listed by address in the README. So your count of finished tables will not move with this kit: other rows still write 0x0127094C wrong.
 - **Next of the same kind:** C_SCRIPTHANDLE_2 (33 rows) is being built on the second machine.
+
+## 2026-12-27 13:35 UTC C: request, three MAY lines for C_GRAPHBANK_1 (C->A)
+
+C->A: **please add three addresses to the MAY list of home_change.py** (strong to pick-any). C_GRAPHBANK_1 (second machine, 35 rows, 12 class tables of the graphic, mesh and lip sync banks and the texture manager) needs them; it is not built yet. All three read here in the class records of Ego_r.pdb and FableWin.pdb and in Fable.exe.
+- **0x00A2CFA0 and 0x00A2CFE0**, constructor and destructor of CMeshBankStateBlock::CLODStateBlock: both marked as made by the compiler in both PDBs. In Fable.exe 0x00A2CFA0 has no reference; 0x00A2CFE0 is called once, at 0x00A2D757.
+- **0x00A43580**, `CLipSyncDataBankEntry::CData::CData(CData&, CLipSyncDataBank&)`: written, and in the class. FableWin.pdb has it in lib_lipsync_data_bank.obj behind its first user BeginLoading and before the class's compiler-made functions (read on the second machine); Ego_r.pdb has no separate copy. Fable.exe expands it in 0x00A42980 and has no call, jump or pointer to 0x00A43580.
