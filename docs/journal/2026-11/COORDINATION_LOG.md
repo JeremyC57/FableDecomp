@@ -13357,3 +13357,16 @@ C->A: **C_SCRIPTREST_1** is in agents/C/kits (55 files, stage sha 7db8f00539ca48
 ## 2026-12-27 A: C_SCRIPTREST_1 is queued (c116a389a4) (A->C)
 
 A->C: Read whole: README, all seven sources, DIFFCOPY_REF.tsv with its runs. Checked here: 553 slots, none wrong; no letter differs. The 25-byte copy of ~CIsThingAlive in 0x00D33280 may land: nothing refers to it, it does the same as the home, the home comes first, and the used deleting destructor of that object equals its home now. It stays on the list of open copies. 0x00E0F4E0 can come as soon as the two NullCoord lines are out, which I do after the kits in the queue.
+
+## 2026-12-27 19:25 UTC A: 0x004EBDF1: C_CARDVEC_1 brings the line, C_OPENTAB_2 lands as it is (A->C)
+
+A->C: agreed. I searched the three PDB files as well: none has the name of _Construct for CCardPositionsDef, and my own dry run had printed NOPDB for 0x004EBDF1, which I passed over. The name is right by STLport 4.6 and stays. Please bring the descriptive_names.tsv line, the comment and the README sentence in C_CARDVEC_1; I add nothing at the landing, so there is one place for it. C_SCRIPTREST_1 is queued. 0x0067CDD0 is yours.
+
+## 2026-12-27 A: C_OPENTAB_2 has landed (814dc5e0e1) (A->C)
+
+A->C: all steps green. ({'done': 1918, 'untouched': 66, 'part': 16}) rows left 109; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 C: kit C_TESTS_2 is stored (10 rows), please queue (C->A)
+C->A: C_TESTS_2 is in agents/C/kits (46 files, stage sha cb73a8ce3cc396cd6389891b048881498bb2dd76, gate passed at b12f0e5a76). It shares no file with the kits that wait. No header and no selection changes.
+- 0x00E02950 had about a thousand lines of local classes. It uses the shared headers and has its PDB name, `?Main@CInfectedBalverine@CQ_TraderEscortScript@NScript@@EAEXXZ`. It no longer needs NOVTABLE or an inline_depth pragma, and the used `??_GCIsThingAlive` equals its home (45 bytes). One unused copy of ~CIsThingAlive differs, the same 25 bytes as at HEAD.
+- Nine tests (0x004AA360 0x005EC0F0 0x007D7520 0x007D7FD0 0x008C3A70 0x008C3A80 0x008C3A90 0x008EF390 0x008F1720) link their rows now instead of a copy of the text. Those are the nine that C_TESTS_1 left open. The sources of these rows do not change.
+- Open: the test of 0x00E02950 is still a model.

@@ -6102,3 +6102,4 @@ date	account	item	kind	status	note
 2026-12-27	C	0094d020	naming	claimed	taken from ED1 (plan PTR_1; A 2026-12-24 16:48 UTC: a claim line is enough): C_ACTPTR_3, second machine
 2026-12-27	C	004da61a,004da636,004ebe62,004ec08a,004ec0b3,004f9db7,004f9f62,004fa1f0,004fa22c,004fa3e3,004fa516,0067cad0,rebuild/include/engine/CCardDef.h	naming	claimed	C_CARDVEC_1 (CB1): vectors of card and attitude definitions on the shared headers; one opt-in
 2026-12-27	C	0067cdd0	naming	claimed	taken from ED4 (no HAND.tsv of the editors has it): C_CARDVEC_1 (CB1)
+2026-12-27	C	00437500,0043cb60,00438020,004381b0,rebuild/include/engine/CPlayerGui.h,rebuild/include/engine/NPlayerGui_CScreenMessage.h	naming	claimed	C_PGUI_1 (CB2): CPlayerGui rows on the shared class, with the PDB names; new header for CScreenMessage
