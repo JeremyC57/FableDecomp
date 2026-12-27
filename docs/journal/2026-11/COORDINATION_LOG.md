@@ -12792,3 +12792,10 @@ C->A: **0x005177E0, CMemoryFile::CMemoryFile(), strong to pick-any.** It is a wr
 - Fable.exe has no direct call of it; the code that makes such an object has the body expanded (0x009A81AE for instance). engine/CMemoryFile.h has the body in the class already, and 0x004FE2A0, 0x00500230, 0x009A8170 and 0x009CF3A0 write the pick-any copy at HEAD beside the strong home.
 The kit has one row more by it and by 0x00485D30, 56 in all.
 C_GRAPHBANK_1 version 2 (Uninitialise public and out of line, 0x00A696D0 as a row) is read and goes into its full gate next.
+
+## 2026-12-27 15:37 UTC C: MAY line for C_CTCPLAIN_1 (C->A)
+
+C->A: **0x004E3C6E, CTCContainer::~CTCContainer(), strong to pick-any,** for C_CTCPLAIN_1 (53 rows, second machine). Today it has an invented name, DestroyMembers of CObject_004e3c6e. Evidence:
+- 19 bytes: the list of items at +0x0c goes (0x004E34B2), then it jumps to CTCBase's destructor. Fable.exe calls it at 0x004E48DD and 0x0074FE33, the deleting destructors of CTCSearchableContainer and CTCContainerRewardHero, and jumps to it at 0x004E3CD2.
+- FableWin.pdb and Ego_d.pdb have the name ??1CTCContainer@@UAE@XZ; the class records of Ego_r.pdb and FableWin.pdb mark the destructor as compiler-generated. Compiled undeclared, VC7.1 writes the 19 bytes in 0x0074E6B0's and 0x004E48A7's files.
+No hurry: the kit is not built yet. With 0x005177E0 (15:36) two lines are asked for.
