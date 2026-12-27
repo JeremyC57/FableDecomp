@@ -68,14 +68,14 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_BANKFILE_1 | D2 | LANDED e7b5839dd6 |
 | (research) | D2 | all 53 engine lines measured, causes and kits in `research/ENGINE_PLAN.md` |
 | C_LEVELWAD_1 | D2 | LANDED b45427705c |
-| C_ANIMPHYS_1 | D2 | 31 rows; built at 22b17f47e9, second pre-check passed; coordinator reads the sha next |
-| C_INPUTCON_1 | D2 | 17 rows; building. 009ed190 stays here (C_R3HDR_0 of CB4 drops it) |
-| C_FILEFONT_1 | D2 | 13 rows (the CWADFile part went to C_CWADFILE_1); agreed; waits for A's MAY line of 009a4140. 00a0a920: thin row of 00a0afe0 |
-| C_CWADFILE_1 | D2 | 22 rows, taken over from CB2 (base: `state/RESCUE/CB2`, wad.patch and extra/C_CWADFILE_1); carry over by hand, C_BANKFILE_1 changed its headers |
+| C_ANIMPHYS_1 | D2 | 31 rows; second build runs (own switch in C3DAnimFileXLoader.h, two comments); first stage 302e5cf14c read |
+| C_INPUTCON_1 | D2 | 17 rows; stage ea532defbe read; one rebuild: 00a5ffd0 takes IDirectInput8W from engine/DirectInputDevice8.h |
+| C_FILEFONT_1 | D2 | 13 rows; MAY line 009a4140 is in (4e41016744); queued behind those two. 00a0a920: thin row of 00a0afe0 |
+| C_CWADFILE_1 | D2 | 22 rows, taken over from CB2; trial equal, tests pass; queued behind C_FILEFONT_1 |
 | C_GRAPHBANK_1 C_NAVSOUND_1 | D2 | planned; 00a2d650, 00a01800, 009febc0 are ours |
 | C_SCRIPTPRED_1 | D1 | 14 rows, agreed; A's seven pairs are in (31e8d179ee): build next. First try a switch that only declares the destructor |
-| (slot 0 research) | D1 | handle class first, one proven row to C; kits 5 and 6 wait for it |
-| C_SCRIPTSPAWN_1 | D1 | 10 rows; building at a1caccb669; also deletes reloc_bindings line ??_7CSpawnedFuncPhase3@@6B@ at 012e15d0 (C agreed) |
+| (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
+| C_SCRIPTSPAWN_1 | D1 | 10 rows; stage a320ae5d86 read; back once: 00d167c0 00d16bb0 00d16dc0 00e38f80 on the shared script headers, or the measured reason |
 
 - Both builders started on 2026-12-27. Order of the owner in this session: when a builder ends, start a new one on what is left of `RESTART_SCRIPT.tsv` and `RESTART_ENGINE.tsv`, so that two keep working, until the lists are done or the owner stops it. A successor goes on from `STATE_D1.md` / `STATE_D2.md` in its lane.
 - Drafts of kits that wait: `drafts_wait/KIT` (inputs of the builders). Tools of this round: `tools/calltgt.sh`, `tools/thinof.sh`, `tools/gate1.sh`.
