@@ -1,0 +1,11 @@
+address	field	old	new
+00440d60	Module	_unattributed	std::vector<C2DVector>
+004dd2d7	Module	_global	std::_Rb_tree
+004dd301	Module	_global	std::_Rb_tree
+004dd3c4	Module	_global	std::_Rb_tree
+004df8ad	Module	std::map<EObjectAugmentationType,CDefString,std::less<EObjectAugmentationType>,std::allocator<std::pair<EObjectAugmentationType const,CDefString>>>	std::map<EObjectAugmentationType, CDefString>
+004df92a	Module	std::map<T_004df92a>	std::map<EOpinionAttitudeType, float>
+004e26f1	Module	CDefPointeeBase_Derived_004e26f1	CShopDef
+004eb98f	Module	std	std::_Rb_tree
+004ebab0	Module	std::map<EObjectAugmentationType,CObjectAugmentationParticleSet,std::less<EObjectAugmentationType>,std::allocator<std::pair<EObjectAugmentationType const,CObjectAugmentationParticleSet>>>	std::map<EObjectAugmentationType, CObjectAugmentationParticleSet>
+004ebdf1	Module	CCardPositionsDef	std

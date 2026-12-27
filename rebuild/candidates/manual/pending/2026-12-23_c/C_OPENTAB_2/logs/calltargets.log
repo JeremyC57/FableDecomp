@@ -1,0 +1,4 @@
+stand-in 004dd2d7 -> 004db97b ??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugm | home self ?Alloc_64ByteStruct@@YIPAPAXPAPAXPAX1@Z
+stand-in 004dd301 -> 004db9c8 ??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@ | home self ?Alloc_24ByteStruct_6@@YIPAPAXPAPAXPAX1@Z
+stand-in 004dd3c4 -> 004dbaaf ??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@V?$alloc | home self ?Alloc_24ByteStruct_8@@YIPAPAXPAPAXPAX1@Z
+CALLTARGETS C_OPENTAB_2: 203 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
