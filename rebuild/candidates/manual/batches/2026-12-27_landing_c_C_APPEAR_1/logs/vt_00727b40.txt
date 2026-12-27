@@ -1,0 +1,9 @@
+00727b40.obj ??_7CAGraphicAppearanceComponent@NGraphicAppearance@@6B@ retail 0125a170 slots 5 OK notes 0
+00727b40.obj ??_7CTCRandomAppearanceMorph@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@ retail 01266520 slots 5 OK notes 0
+  BOUND 01266520 from the landed bindings; stored by the instruction at 00727b50, 0072801f
+  BASE CAGraphicAppearanceComponent@NGraphicAppearance@@ at offset 12 by the type descriptor
+00727b40.obj ??_7CTCRandomAppearanceMorph@@6BCTCAppearanceMorphBase@@@ retail 0126653c slots 30 OK notes 0
+  BOUND 0126653c from the landed bindings; stored by the instruction at 00727b4a, 00728019
+  BASE CTCAppearanceMorphBase@@ at offset 0 by the type descriptor
+  0 OK 00728590 ??_ECTCRandomAppearanceMorph@@UAEPAXI@Z ??_G by name
+GATE2 OK

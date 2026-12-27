@@ -1,10 +1,6 @@
-// Leaf: ?ScalarDeletingDestructor@CMessageOnMeshReplaced@@QAEPAXI@Z
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-#include "engine/CBaseClass.h"
-struct CMessageOnMeshReplaced : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CMessageOnMeshReplaced::ScalarDeletingDestructor(unsigned flags) {
-    CBaseClass::~CBaseClass();             // 0x0099A2E0
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// NTCMessages::CMessageOnMeshReplaced's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+// Leaf: ??_GCMessageOnMeshReplaced@NTCMessages@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007A6BE0, 30 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Unit: include-only row (Option S) of 0x007A69F0, whose file writes the class table; the compiler makes this function with it.
+#include "../src/compiled/00/7a/NGraphicAppearanceCTCGraphicAppearanceReplaceableMesh_ReplaceMeshByIndex_007a69f0.cpp"

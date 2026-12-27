@@ -1,0 +1,16 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 39978 landed candidate objects
+orphan check: preprocessor cache 43614 hits, 3 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39975 hits (3639 of them thin rows read from their unit), 3 compiled ($S/orphan_cache)
+  ??0CMessageOnMeshReplaced@NTCMessages@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ: 5 landed objects define or reference it, 5 not cleared
+  ??_GCMessageOnMeshReplaced@NTCMessages@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCLook@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCPhysicsRigidBody@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCProjectileTrap@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCRandomAppearanceMorph@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCSimpleAppearanceMorph@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMeshesUsed@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared

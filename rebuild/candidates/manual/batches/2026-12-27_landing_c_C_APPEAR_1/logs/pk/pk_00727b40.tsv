@@ -1,0 +1,16 @@
+# leaf ??1CTCRandomAppearanceMorph@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCAppearanceMorphBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+EQ	EQ	0071ee70	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@QAEXPAPAVCPrimitive@NGraphicAppearance@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCPrimitive@NGraphicAppearance@@@std@@YAXPAPAVCPrimitive@NGraphicAppearance@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAVCPrimitive@NGraphicAppearance@@PAV12@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCPrimitive@NGraphicAppearance@@PAV12@@std@@YAXPAPAVCPrimitive@NGraphicAppearance@@00@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCPrimitive@NGraphicAppearance@@@std@@YAXPAPAVCPrimitive@NGraphicAppearance@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+EQ	EQ	00728590	b,c	pickany	30	30	n	y	??_GCTCRandomAppearanceMorph@@UAEPAXI@Z

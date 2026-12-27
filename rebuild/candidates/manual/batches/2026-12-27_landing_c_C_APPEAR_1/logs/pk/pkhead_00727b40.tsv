@@ -1,0 +1,8 @@
+# leaf ??1CTCRandomAppearanceMorph@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCAppearanceMorphBase@@UAE@XZ
+EQ	EQ	0071ee70	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@QAEXPAPAVCPrimitive@NGraphicAppearance@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+EQ	EQ	00728590	b,c	pickany	30	30	n	y	??_GCTCRandomAppearanceMorph@@UAEPAXI@Z

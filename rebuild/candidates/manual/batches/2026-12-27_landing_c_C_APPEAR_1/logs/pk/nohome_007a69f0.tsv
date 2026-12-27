@@ -1,0 +1,16 @@
+??$GetTC@VCTCPhysicsBase@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCPhysicsBase@@@Z
+??1CMessageBase@NTCMessages@@UAE@XZ
+??1CMessageOnMeshReplaced@NTCMessages@@UAE@XZ
+??A?$CArray@VCEngineGraphic@@@@QBEABVCEngineGraphic@@I@Z
+??C?$CDefPointer@$$CBVCReplaceableMeshDef@@@@QBEPBVCReplaceableMeshDef@@XZ
+?Get@?$CDefPointer@$$CBVCReplaceableMeshDef@@@@QBEPBVCReplaceableMeshDef@@XZ
+?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+?SetMainGraphic@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEngineGraphic@@@Z
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

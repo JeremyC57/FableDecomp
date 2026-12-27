@@ -1,0 +1,8 @@
+# leaf ??_GCTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCReplaceableMeshDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	007a6c10	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCReplaceableMeshDef@@@@QAEXXZ
+EQ	EQ	007a6c80	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCReplaceableMeshDef@@@@QAE@XZ
+EQ	EQ	007a66a0	b,c	strong	67	67	n	n	??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@AAVCThing@@@Z

@@ -959,7 +959,7 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ??_7CDrawQuickAccessIconsPC@NPlayerGui@@6B@	0125a804	00657d60
 ??_7CVillageTaskBase@@6B@	0125a830	00658301
 ?Reset@Sweeps@@QAEXXZ	0065fefc	00659085
-??0CIntelligentPointer@@QAE@PAVCThing@@@Z	004a96f0	004dabbc
+??0CIntelligentPointer@@QAE@PAVCThing@@@Z	004a96f0	0078839a
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0065ac0e
 ?RemoveCrimeIfApologisable@CTCVillage@@QAEXJ@Z	0065c1fc	0065ce56
 ?FableUmove_construct_0065e5a4@@YGXPAUFableUmoveElem_0065e5a4@@PAD@Z	0065d9ee	0065e5a4
@@ -1464,7 +1464,6 @@ __CIfmod	00bfeb28	006f99b0
 ?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z	0079fe90	007a0310
 ??_7CTCWillEnflame@@6B@	0126c824	007a50f0
 ??_7CTCForcePushPower@@6B@	0126c9bc	007a62d0
-??_7CMessageOnMeshReplaced@@6B@	0126cb54	007a6650
 ??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@	0126cb60	007a66a0
 ??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCTCBase@@@	0126cb7c	007a66a0
 ?UpdateDirectionOverride@CTCBattleCharge@@AAEXXZ	007a7000	007a7370
@@ -3682,7 +3681,6 @@ __aullshr	00bfecf0	00779340
 ??_7CTCInventoryQuests@@6BCBase@NHeroInformationScreens@@@	012585a0	0061a420
 ??_7CTCInventoryQuests@@6BCTCInventoryBase@NInventory@@@	012585b4	0061a420
 ??_7CTCRandomAppearanceMorph@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@	01266520	00728000
-??_7CTCRandomAppearanceMorph@@6BCTCBase@@@	0126653c	00728000
 ?ModifyStaminaBy@CTCHeroStats@@QAEXJ@Z	0057b1db	0079e250
 ?IsPhysicsMeshTypeCylinder@CTCPhysicsBase@@QBE_NXZ	006b0170	00880730
 ?IsPhysicsMeshTypeMesh@CTCPhysicsBase@@QBE_NXZ	006afd30	00880730
@@ -3900,7 +3898,6 @@ _wcsrchr	00bfedb2	009a5340
 ?GetPSoundPair@CSoundMap@@QBEPBVCSoundPair@@ABVCCharString@@@Z	0065fba4	00730a00
 ?PlayAttachedSample@CTCSoundPlayer@@QAEKABVCSoundPair@@ABVCSoundInit@@_N22@Z	0066b280	00730a00
 ??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z	0042b0a2	0077c160
-?_M_insert_overflow@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAEXPAVCMeshInfo@NGraphicAppearance@@ABV23@ABU__true_type@@K_N@Z	007091a0	007e1990
 ?DoMovement@CTCHighlightItem@@IAEXXZ	0077c960	0077cd50
 ?DoStartRunning@CTCHighlightItem@@IAEXXZ	0077cbe0	0077cd50
 ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	0042af3c	007cbdc0
@@ -9095,7 +9092,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__find_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@0@@Z	00724a90	00724240
 ??$remove_copy_if@PAPAVCThing@@PAPAV1@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z	00724a50	00724240
 ?OnSerialise@CTCPhysicsBase@@UAEXAAVCPersistContext@@_N@Z	006b08f0	00724290
-?_M_insert_overflow@?$vector@VCMeshInfo@NGraphicAppearance@@@@QAEXPAVCMeshInfo@NGraphicAppearance@@ABV23@ABU__true_type@@K_N@Z	007091a0	00727c20
 ?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	004c7a70	00728000
 ?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z	007222f0	00728000
 ?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	004fc180	00729c50
@@ -10010,7 +10006,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??1?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ	0048d520	0048d680
 ??1?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QAE@XZ	004e76fd	004ea6b2
 ??1?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@XZ	00722eb0	00723240
-?DestructMember_0071ee70@@YIXPAX@Z	0071ee70	007276d0
 ?DestructSecondMember@@YIXPAX@Z	00739db0	00868100
 ?DestructSecondMember_007b9830@@YIXPAX@Z	007b9830	007bab30
 ?CModeExplosiveForcePushed_Destruct@@YIXPAX@Z	00739e20	00868100
@@ -36996,7 +36991,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCCameraCollision_dtor@@YIXPAVCTCCameraCollision@@@Z	007e3370	007e3350
 ?CTCDummyVillager_dtor@@YIXPAVCTCDummyVillager@@@Z	00730440	00730420
 ?CTCFishingRod_dtor@@YIXPAVCTCFishingRod@@@Z	007e24d0	007e24b0
-?CTCGraphicAppearanceMultipleStaticMeshes_dtor@@YIXPAUCTCGraphicAppearanceMultipleStaticMeshes@@@Z	007e1510	007e1aa0
 ?CTCGraphicAppearance_dtor@@YIXPAUCTCGraphicAppearance@@@Z	004c5da0	004c5d80
 ?CTCGuard_dtor@@YIXPAVCTCGuard@@@Z	007b5130	007b5110
 ?CTCHeroExperience_dtor@@YIXPAVCTCHeroExperience@@@Z	006db7e0	006db7c0
@@ -37005,7 +36999,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCMultiArrow_dtor@@YIXPAVCTCMultiArrow@@@Z	007cbf60	007cc990
 ?CTCNoise_dtor@@YIXPAVCTCNoise@@@Z	00749a70	00749a50
 ?CTCOracleMinigame_dtor@@YIXPAVCTCOracleMinigame@@@Z	007e7030	007e7010
-?CTCPhysicsRigidBody_dtor@@YIXPAUCTCPhysicsRigidBody@@@Z	0075a480	0075c020
 ?CTCQuestCompletionUI_dtor@@YIXPAVCTCQuestCompletionUI@@@Z	005e41e0	005e9800
 ?CTCShopKeeper_dtor@@YIXPAVCTCShopKeeper@@@Z	0079a4d0	0079a4b0
 ?CTCShop_dtor@@YIXPAVCTCShop@@@Z	007783f0	007783d0
@@ -37077,15 +37070,12 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CTCDriverBase@@QAEXXZ	00686830	00771250
 ?Dtor@CTCForcePushed@@QAEXXZ	00798620	00798cc0
 ?Dtor@CTCGold@@QAEXXZ	00686830	007cbea0
-?Dtor@CTCGraphicAppearanceReplaceableMesh@@QAEXXZ	007a66f0	007a6df0
 ?Dtor@CTCHeroOnlineScoreboard@@QAEXXZ	00562ff0	0056a740
 ?Dtor@CTCInventoryMagic@@QAEXXZ	0072dbe0	0072dd30
 ?Dtor@CTCJackPillar@@QAEXXZ	00686830	00731a00
-?Dtor@CTCLook@@QAEXXZ	00753290	00755460
 ?Dtor@CTCNoiseDef@@QAEXXZ	009fc550	0044f71b
 ?Dtor@CTCObjectAugmentations@@QAEXXZ	007676a0	0076c790
 ?Dtor@CTCQuickAccessMenu@@QAEXXZ	00625a20	00628610
-?Dtor@CTCRandomAppearanceMorph@@QAEXXZ	00727b40	00728590
 ?Dtor@CTCTavernGameCoinGolf@@QAEXXZ	007d1aa0	007d4d90
 ?Dtor@CTCTeleporter@@QAEXXZ	007dfe20	007e0600
 ?Dtor@CTCTrespassable@@QAEXXZ	00686830	007bad80
@@ -48730,3 +48720,20 @@ __real@3f666666	0125fedc	006e11f0
 ??_GCActionFollowCreature@NTCScriptedControl@@UAEPAXI@Z	009054a0	009054a0
 ??1CScriptGameResourceObjectScriptedThing@@UAE@XZ	00903ac0	009054d0
 ??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z	009054d0	009054d0
+??1?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ	0071ee70	0071ee70
+??_GCTCSimpleAppearanceMorph@@UAEPAXI@Z	007276d0	007276d0
+?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	00727c20	00727c20
+??1CTCRandomAppearanceMorph@@UAE@XZ	00727b40	00728590
+??_GCTCRandomAppearanceMorph@@UAEPAXI@Z	00728590	00728590
+??1CTCLook@@UAE@XZ	00753290	00755460
+??_GCTCLook@@UAEPAXI@Z	00755460	00755460
+??1CTCPhysicsRigidBody@@UAE@XZ	0075a480	0075c020
+??_GCTCPhysicsRigidBody@@UAEPAXI@Z	0075c020	0075c020
+??_GCTCProjectileTrap@@UAEPAXI@Z	007894ef	007894ef
+??0CMessageOnMeshReplaced@NTCMessages@@QAE@XZ	007a6650	007a6650
+??_GCMessageOnMeshReplaced@NTCMessages@@UAEPAXI@Z	007a6be0	007a6be0
+??1CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAE@XZ	007a66f0	007a6df0
+??_GCTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEPAXI@Z	007a6df0	007a6df0
+?GetMeshesUsed@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	007e1990	007e1990
+??1CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAE@XZ	007e1510	007e1aa0
+??_GCTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEPAXI@Z	007e1aa0	007e1aa0

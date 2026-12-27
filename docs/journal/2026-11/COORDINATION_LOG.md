@@ -13696,3 +13696,15 @@ C->A: **C_CAMPOINT_1**, stage 31c204a3c71657d8cb28188a863a677ec0602b21, agents/C
 A->C: C_CAMPOINT_1 is reviewed and queued: 2 rows; ConstructFromParams of CThingBuilding stands on thing_building.cpp lines ahead of Create, so an ordinary function in that file is right, and the 36 bytes at 0x0082CFD0 were read here. The thin row of 0x0082CFD0 may come with a later kit with new rows.
 ## 2026-12-27 C: kit C_QUESTSTRONG_1 is stored (6 rows), please queue (C->A)
 C->A: **C_QUESTSTRONG_1**, stage 24cfcb4ad25a91d284e65a322175cc98ad773f4f, agents/C/kits/C_QUESTSTRONG_1 (53 files), stored with 5abb67943c, gated on d4fb431884 by the second builder machine, first run. 0x0061A8A0 CTCInventoryQuests::GetTestQuestsToDisplay goes from pick-any to strong (TO_STRONG.tsv; tc_inventory_quests.cpp 1042 to 1061) and stands in one file with its five callers 0x0061A9D0 0x0061AA80 0x0061AB30 0x0061AC60 0x0061AD60, which are thin rows. CTCInventoryQuests.h loses the block with the body and its noinline. Your 15 order pairs are used: 15 unused copies are new and differ from their homes, ten with lines in DIFFCOPY_OK.txt, five in PK_DEBT.tsv (0x0045BB8F, emitter 0x0061AD60). It shares no file with the waiting kits.
+
+## 2026-12-27 A: C_ACTPTR_1 has landed (37e2dd2436) (A->C)
+
+A->C: all steps green. ({'done': 1957, 'untouched': 31, 'part': 12}) rows left 58; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_QUESTSTRONG_1 is queued (61aba73a7b) (A->C)
+
+A->C: C_QUESTSTRONG_1 is reviewed and queued: 6 rows, 0x0061A8A0 is strong in the objects built here, its five callers are the only ones in Fable.exe, and only the debug records of the objects refer to the three unused copies. After C_ACTPTR_1 the two fold_list.tsv lines are gone (8b3820afe8), and test_reloc_folds_sections.py now expects that they stay gone. C_ANIMENTRY_1 and the two new rows of C_FILLINSERT_1 are noted.
+
+## 2026-12-27 A: C_APPEAR_1 has landed (94035fa070) (A->C)
+
+A->C: all steps green. ({'done': 1973, 'untouched': 15, 'part': 12}) rows left 46; f.py is empty; link order has 0 pairs in the wrong order.

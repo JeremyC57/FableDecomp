@@ -1,160 +1,41 @@
-#include "fable_compiler.h"
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#define __stdcall
-#define __cdecl
-#define __int64 long long
-#endif
-#include <cstdio>
-#include <cstring>
-class CTCBase;
-class CThing;
-
-class CBaseClass {                                  // vtable 0x01231710
-public:
-    virtual void v000();
-    CBaseClass();                                   // 0x0099A2D0
-    ~CBaseClass();                                  // 0x0099A2E0
-};
-namespace NTCMessages {
-class CMessageBase : public CBaseClass {
-public:
-    virtual void v000();
-};
-class CMessageOnMeshReplaced : public CMessageBase {   // vtable 0x0126CB54
-public:
-    virtual void v000();
-};
-}
-
-#pragma pack(push, 2)
-class CEngineGraphic {                              // 14 bytes
-public:
-    unsigned long BankIndex;                        // +0x00
-    float AnimStep;                                 // +0x04
-    float RenderSizeX;                              // +0x08
-    bool AdditiveAlpha;                             // +0x0C
-    unsigned char Type;                             // +0x0D
-};
-#pragma pack(pop)
-
-class CReplaceableMeshDef {
-public:
-    unsigned char _pad00[0x28];
-    CEngineGraphic* Meshes;                         // +0x28 CReplaceableMeshes (first word: the graphic array)
-};
-
-class CTCPhysicsBase {                              // interface 2
-public:
-    void CreatePPhysicsMeshInfo(const CEngineGraphic& graphic);   // 0x006B08E0
-};
-
-namespace NGraphicAppearance {
-class CTCGraphicAppearance {
-public:
-    unsigned char _pad00[0x44];
-    CEngineGraphic MainGraphic;                     // +0x44
-    void SetAsChanged(unsigned long reasons);       // 0x004BF9E0
-};
-}
-
-struct CInterfaceMap {                              // CVectorMap<ETCInterfaceType, CTCBase*> {first, last}
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);           // 0x0040F020
-};
-
-class CThing {
-public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];                 // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                     // +0x44
-    unsigned char _pad4c[0x64 - 0x4c];
-    NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance;   // +0x64
-    void SendMessageW(const NTCMessages::CMessageBase& message);       // 0x004C7820
-    FABLE_FORCEINLINE bool HasTC(long type) const
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
-            return true;
-        return false;
-    }
-    FABLE_FORCEINLINE CTCBase* GetTC(long type)
-    {
-        long key = type;
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::SEntry* it = map->LowerBound(&key);
-        CInterfaceMap::SEntry* end = map->last;
-        return (it == end || type < it->type ? end : it)->component;
-    }
-    FABLE_FORCEINLINE CTCPhysicsBase* GetPhysicsTC()
-    {
-        CTCPhysicsBase* physics;
-        if (HasTC(2))
-            physics = (CTCPhysicsBase*)GetTC(2);
-        return physics;
-    }
-};
-
-namespace NGraphicAppearance {
-class CTCGraphicAppearanceReplaceableMesh {
-public:
-    virtual void v00();
-    CThing* ParentThing;                            // +0x04 (CTCBase)
-    unsigned char _pad08[0x10 - 0x08];
-    bool Replaced;                                  // +0x10
-    unsigned long MeshIndex;                        // +0x14
-    void* PrimHandle;                               // +0x18 CPrimitive*
-    const CReplaceableMeshDef* PDef;                // +0x1C CDefPointer<const CReplaceableMeshDef>::Object
-    void ReplaceMeshByIndex(unsigned long index);
-};
-
-void CTCGraphicAppearanceReplaceableMesh::ReplaceMeshByIndex(unsigned long index)
-{
-    MeshIndex = index;
-    Replaced = true;
-    const CEngineGraphic& mesh = PDef->Meshes[index];
-    ParentThing->PTCGraphicAppearance->MainGraphic = mesh;
-    ParentThing->PTCGraphicAppearance->SetAsChanged(4);
-    ParentThing->GetPhysicsTC()->CreatePPhysicsMeshInfo(mesh);
-    ParentThing->SendMessageW(NTCMessages::CMessageOnMeshReplaced());
-}
-}
-
-// ---- test stubs for the retail callees ----
-static unsigned long g_changed; static const CEngineGraphic* g_physicsMesh; static int g_messages, g_ctors, g_dtors;
-CBaseClass::CBaseClass() { ++g_ctors; }
-CBaseClass::~CBaseClass() { ++g_dtors; }
-void CBaseClass::v000() {}
-void NTCMessages::CMessageBase::v000() {}
-void NTCMessages::CMessageOnMeshReplaced::v000() {}
-void CTCPhysicsBase::CreatePPhysicsMeshInfo(const CEngineGraphic& g) { g_physicsMesh = &g; }
-void NGraphicAppearance::CTCGraphicAppearance::SetAsChanged(unsigned long r) { g_changed = r; }
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
-{ SEntry* it = first; while (it != last && it->type < *type) ++it; return it; }
-void CThing::SendMessageW(const NTCMessages::CMessageBase&) { ++g_messages; }
-void NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::v00() {}
-
+// Behaviour test for 0x007A69F0: NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::ReplaceMeshByIndex(unsigned long index) -- the mesh of that index becomes the main graphic and the physics
+// It links the row's own object. Expected from the code of Fable.exe: the index is kept and the flag set; the graphic of that index (14 bytes) becomes the main graphic, which is then marked as changed (4); the physics component gets the same graphic, and the thing the message.
+// The callees are stand-ins that note their turn.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[1024]; static char g_object[0x300], g_thing[0x100], g_graphic[0x80];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+static void Log(const char* what, const void* where) { sprintf(g_log + strlen(g_log), "%s+%x ", what, (unsigned)((const char*)where - g_object)); }      // with the offset in the object
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void* Table0[];
+#pragma comment(linker, "/alternatename:_Table0=??_7CMessageOnMeshReplaced@NTCMessages@@6B@")
+extern "C" void __fastcall Function(void* object, void* edx, unsigned long index);
+struct Entry { long type; void* component; }; static char g_graphics[4][14], g_physics[4]; static int g_index;
+extern "C" void __fastcall SetAsChanged(void* graphic, void*, unsigned long reasons) { Log("changed"); CHECK(graphic == g_graphic && reasons == 4 && !memcmp(g_graphic + 0x44, g_graphics[g_index], 14)); }
+#pragma comment(linker, "/alternatename:?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z=@SetAsChanged@12")
+extern "C" void __fastcall SetPhysicsMesh(void* physics, void*, const void* graphic) { Log("physics"); CHECK(physics == g_physics && graphic == g_graphics[g_index]); }
+#pragma comment(linker, "/alternatename:?SetPhysicsMeshInfoFromGraphic@CTCPhysicsBase@@QAEXABVCEngineGraphic@@@Z=@SetPhysicsMesh@12")
+extern "C" void __fastcall Send(void* thing, void*, void* message) { Log("send"); CHECK(thing == g_thing && At<void**>(message, 0) == Table0); }
+#pragma comment(linker, "/alternatename:?SendMessageW@CThing@@QAEXABVCMessageBase@NTCMessages@@@Z=@Send@12")
+extern "C" void* __fastcall Created(void* message) { Log("message"); return message; }
+#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@Created@4")
+extern "C" void __fastcall Gone(void* message) { Log("gone"); }
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@Gone@4")
+#pragma comment(linker, "/alternatename:@Function@12=?ReplaceMeshByIndex@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAEXK@Z")
+extern "C" void __cdecl Unused() { CHECK(false); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:?GetType@CMessageBase@NTCMessages@@UBEKXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ=_Unused")
+void operator delete(void*) { CHECK(false); }
 int main()
 {
-    int ok = 1;
-    CEngineGraphic meshes[3];
-    for (int i = 0; i < 3; ++i) { meshes[i].BankIndex = 100 + i; meshes[i].AnimStep = 0.5f * i; meshes[i].RenderSizeX = 2.0f;
-                                  meshes[i].AdditiveAlpha = i == 2; meshes[i].Type = (unsigned char)(7 + i); }
-    CReplaceableMeshDef def; def.Meshes = meshes;
-    NGraphicAppearance::CTCGraphicAppearance appearance; std::memset(&appearance, 0, sizeof(appearance));
-    CTCPhysicsBase physics;
-    CInterfaceMap::SEntry e; e.type = 2; e.component = (CTCBase*)&physics;
-    CThing owner; std::memset(&owner, 0, sizeof(owner));
-    owner.m_interfaces.first = &e; owner.m_interfaces.last = &e + 1; owner.m_presentBits[0] = 1u << 2;
-    owner.PTCGraphicAppearance = &appearance;
-    NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh rm; rm.ParentThing = &owner; rm.PDef = &def; rm.Replaced = false; rm.MeshIndex = 0;
-    rm.ReplaceMeshByIndex(2);
-    if (!rm.Replaced || rm.MeshIndex != 2 || appearance.MainGraphic.BankIndex != 102 || appearance.MainGraphic.AnimStep != 1.0f) ok = 0;
-    if (!appearance.MainGraphic.AdditiveAlpha || appearance.MainGraphic.Type != 9 || appearance.MainGraphic.RenderSizeX != 2.0f) ok = 0;
-    if (g_changed != 4 || g_physicsMesh != &meshes[2] || g_messages != 1 || g_ctors != 1 || g_dtors != 1) ok = 0;
-    if (!ok) { std::printf("007a69f0_TEST FAIL\n"); return 1; }
-    std::printf("007a69f0_TEST PASS\n");
-    return 0;
+    static Entry entries[3] = { { 1, 0 }, { 2, g_physics }, { 5, 0 } }; At<unsigned long>(g_thing, 0x20) = 0x26; At<void*>(g_thing, 0x44) = entries; At<void*>(g_thing, 0x48) = entries + 3;      // the component 2 is the physics
+    At<void*>(g_thing, 0x64) = g_graphic; static char def[0x34]; At<void*>(def, 0x28) = g_graphics; for (int i = 0; i < 4 * 14; ++i) ((char*)g_graphics)[i] = (char)(i + 1);
+    for (g_index = 0; g_index < 4; ++g_index) {
+        memset(g_object, 0xAB, sizeof g_object); At<void*>(g_object, 4) = g_thing; At<void*>(g_object, 0x1C) = def; memset(g_graphic, 0xEE, sizeof g_graphic);
+        Function(g_object, 0, g_index); EXPECT("changed physics message send gone "); CHECK(At<long>(g_object, 0x14) == g_index && At<unsigned char>(g_object, 0x10) == 1 && (unsigned char)g_graphic[0x43] == 0xEE && (unsigned char)g_graphic[0x52] == 0xEE);
+    }
+    printf(g_fails ? "007a69f0_TEST FAIL\n" : "007a69f0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

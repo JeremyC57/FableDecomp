@@ -1,0 +1,5 @@
+??1?$_Vector_base@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+??1?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+??1CTCAppearanceMorphBase@@UAE@XZ
+?deallocate@?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@QAEXPAPAVCPrimitive@NGraphicAppearance@@I@Z

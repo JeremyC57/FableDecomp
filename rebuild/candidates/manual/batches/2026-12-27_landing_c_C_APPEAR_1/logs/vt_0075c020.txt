@@ -1,0 +1,3 @@
+0075c020.obj ??_7CTCPhysicsRigidBody@@6B@ retail 0126996c slots 98 OK notes 0
+  0 OK 0075c020 ??_ECTCPhysicsRigidBody@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

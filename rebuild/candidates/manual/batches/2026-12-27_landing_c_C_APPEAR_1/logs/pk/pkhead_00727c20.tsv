@@ -1,0 +1,7 @@
+# leaf ?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAU?$vector@VCMeshInfo@NGraphicAppearance@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??0CMeshInfo@NGraphicAppearance@@QAE@JM_N@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QBEPAVCMeshMorphSet@CTCAppearanceMorphBase@@XZ
+NEQ	NEQ	007091a0	a	pickany	41	219	y	y	?_M_insert_overflow@?$vector@VCMeshInfo@NGraphicAppearance@@@@QAEXPAVCMeshInfo@NGraphicAppearance@@ABV23@ABU__true_type@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@?$vector@VCMeshInfo@NGraphicAppearance@@@@QAEXABVCMeshInfo@NGraphicAppearance@@@Z

@@ -1,0 +1,23 @@
+moves 20 expected 20
+
+MOVE	007091a0	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@IAEXPAVCMeshInfo@NGraphicAppearance@@ABV34@ABU__false_type@2@I_N@Z
+MOVE	0071ee70	split_unknown	->	agree_pdb	1	??1?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ
+MOVE	007276d0	agree_unverified	->	agree_pdb	1	??_GCTCSimpleAppearanceMorph@@UAEPAXI@Z
+MOVE	00727b40	split_fixable	->	agree_pdb	1	??1CTCRandomAppearanceMorph@@UAE@XZ
+MOVE	00727c20	rtti_identified	->	agree_pdb	1	?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+MOVE	00728590	agree_unverified	->	agree_pdb	1	??_GCTCRandomAppearanceMorph@@UAEPAXI@Z
+MOVE	00753290	split_fixable	->	agree_pdb	1	??1CTCLook@@UAE@XZ
+MOVE	00755460	agree_unverified	->	agree_pdb	1	??_GCTCLook@@UAEPAXI@Z
+MOVE	0075a480	split_fixable	->	agree_pdb	1	??1CTCPhysicsRigidBody@@UAE@XZ
+MOVE	0075c020	agree_unverified	->	agree_pdb	1	??_GCTCPhysicsRigidBody@@UAEPAXI@Z
+MOVE	007894ef	agree_unverified	->	agree_pdb	1	??_GCTCProjectileTrap@@UAEPAXI@Z
+MOVE	007a6650	agree_descriptive	->	agree_pdb	1	??0CMessageOnMeshReplaced@NTCMessages@@QAE@XZ
+MOVE	007a66f0	split_fixable	->	agree_pdb	1	??1CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAE@XZ
+MOVE	007a6be0	agree_unverified	->	agree_pdb	1	??_GCMessageOnMeshReplaced@NTCMessages@@UAEPAXI@Z
+MOVE	007a6df0	agree_unverified	->	agree_pdb	1	??_GCTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEPAXI@Z
+MOVE	007e1510	split_fixable	->	agree_pdb	1	??1CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAE@XZ
+MOVE	007e1990	agree_unverified	->	agree_pdb	1	?GetMeshesUsed@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+MOVE	007e1aa0	agree_unverified	->	agree_pdb	1	??_GCTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEPAXI@Z
+MOVE	0126653c	split_fixable	->	agree_pdb	1	
+MOVE	0126cb54	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

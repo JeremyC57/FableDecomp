@@ -1,0 +1,3 @@
+00753290 no-home debt copy changed: ?IsDead@CThing@@QBE_NXZ
+007a66f0 no-home debt copy changed: ?IsDead@CThing@@QBE_NXZ
+007e1510 no-home debt copy changed: ?IsDead@CThing@@QBE_NXZ

@@ -1,0 +1,14 @@
+# leaf ??0CTCLook@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CPackedVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCLookDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCAppearanceDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@UCAnimEntryLite@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCAnimEntryLite@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@USTurningAnim@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@USTurningAnim@@@@QAE@ABU?$CAllocator@USTurningAnim@@@@PAUSTurningAnim@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@USTurningAnim@@@@QAE@ABU?$CAllocator@USTurningAnim@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVector@USTurningAnim@@@@QAE@XZ
+EQ	EQ	00755460	b,c	pickany	30	30	n	y	??_GCTCLook@@UAEPAXI@Z

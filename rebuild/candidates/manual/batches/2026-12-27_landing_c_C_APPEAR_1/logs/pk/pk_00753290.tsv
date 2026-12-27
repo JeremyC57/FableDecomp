@@ -1,0 +1,20 @@
+# leaf ??1CTCLook@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@XZ
+EQ	EQ	00754c80	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCLookDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCAppearanceDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@std@@QAEXPAU?$pair@MPBVCAnimationEntry@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@MPBVCAnimationEntry@@@std@@@std@@YAXPAU?$pair@MPBVCAnimationEntry@@@0@@Z
+EQ	EQ	00754ef0	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCLookDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCAppearanceDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$pair@MPBVCAnimationEntry@@@std@@U12@V?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@MPBVCAnimationEntry@@@std@@@std@@YAXPAU?$pair@MPBVCAnimationEntry@@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@MPBVCAnimationEntry@@@std@@V?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAU?$pair@MPBVCAnimationEntry@@@std@@U12@@std@@YAXPAU?$pair@MPBVCAnimationEntry@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@MPBVCAnimationEntry@@@std@@@std@@YAXPAU?$pair@MPBVCAnimationEntry@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@U?$pair@MPBVCAnimationEntry@@@std@@V?$allocator@U?$pair@MPBVCAnimationEntry@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	00755460	b,c	pickany	30	30	n	y	??_GCTCLook@@UAEPAXI@Z

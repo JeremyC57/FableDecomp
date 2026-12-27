@@ -1,13 +1,21 @@
-// CCountedPointer<CUnprovenPointee_0071ee70>::~CCountedPointer() -- release one counted pointer
-// Leaf: ??1?$CCountedPointer@VCUnprovenPointee_0071ee70@@@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0071EE70, 53 bytes. Callees: the count block's DeleteFunc (indirect), operator delete 0x00BFE9BC.
-//
-// The shared count block's RefCount drops by one; at zero its DeleteFunc runs on the block's Data and the block is
-// freed. Data and then Info are cleared (the destructor's Data-first order, engine/CCountedPointer.h: retail emits one
-// ~CCountedPointer COMDAT per T). The catalog's "Release" placeholder and the earlier _Dest_val label name this body; the
-// order of the two stores is the destructor's, not ReleaseData's (Info first).
-// T unresolved: no typed caller with PDB evidence names the pointee, so a stand-in pointee class carries it (CUnproven<Kind>_<addr>, EXTRA_RULES 2026-10-28).
-// Matching: `this` in ecx; DeleteFunc is __fastcall (Data in ecx); the block goes back through operator delete.
+// CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>::~CCountedPointer() -- the count goes down by one; at zero the data and the count block are deleted
+// Leaf: ??1?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0071EE70, 53 bytes.
+// Name: FableWin.pdb and Ego_d.pdb.
+// Callees: the DeleteFunc of the count block (indirect), operator delete 0x00BFE9BC.
+// Pointee: the member PMeshMorphSet of CTCSimpleAppearanceMorph (class records of Ego_r.pdb and FableWin.pdb); its deleting destructor 0x007276D0 is the only caller
+//   in Fable.exe.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_VT_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_CONSTRUCT
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CCHARSTRING
+#include "stlport/fable_map.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CArray.h"
+#include "engine/CTCAppearanceMorphBase.h"
 #include "engine/CCountedPointer.h"
-class CUnprovenPointee_0071ee70;
-template CCountedPointer<CUnprovenPointee_0071ee70>::~CCountedPointer();
+
+template CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>::~CCountedPointer();

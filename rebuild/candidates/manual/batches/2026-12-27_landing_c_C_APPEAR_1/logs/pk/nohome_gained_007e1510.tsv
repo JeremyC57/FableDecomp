@@ -1,0 +1,7 @@
+??$__destroy@PAPAVCPrimitive@NGraphicAppearance@@PAV12@@std@@YAXPAPAVCPrimitive@NGraphicAppearance@@00@Z
+??$__destroy_aux@PAPAVCPrimitive@NGraphicAppearance@@@std@@YAXPAPAVCPrimitive@NGraphicAppearance@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCPrimitive@NGraphicAppearance@@PAV12@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@QAE@XZ
+?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+?IsDead@CThing@@QBE_NXZ
