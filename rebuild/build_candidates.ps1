@@ -93099,7 +93099,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e1cac0'
-        Module = 'CSpawnedFunc1<NScript::CQ_WizardBattleScript'
+        Module = 'CSpawnedFunc1<NScript::CQ_WizardBattleScript,CScriptThing&>'
         Source = '00/e1/CSpawnedFunc1NScriptCQWizardBattleScript_SuspendableProcess_00e1cac0.cpp'
         TestSource = '00/e1/CSpawnedFunc1NScriptCQWizardBattleScript_SuspendableProcess_00e1cac0_test.cpp'
         PassPattern = 'PASS_00e1cac0'
@@ -252259,7 +252259,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00eeed20'
-        Module = 'CTestTheInventoryScript'
+        Module = 'NScript::CTestTheInventoryScript'
         Source = '00/ee/CTestTheInventoryScript_TestForLampOff_00eeed20.cpp'
         TestSource = '00/ee/CTestTheInventoryScript_TestForLampOff_00eeed20_test.cpp'
         PassPattern = '00eeed20_TEST PASS'

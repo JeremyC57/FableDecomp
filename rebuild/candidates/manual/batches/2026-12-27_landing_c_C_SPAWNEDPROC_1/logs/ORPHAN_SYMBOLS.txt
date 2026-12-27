@@ -1,0 +1,11 @@
+??_7?$CSpawnedFunc0@UCTestTheInventoryScript@@@@6B@	012f59ac
+??_7?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@6B@	012ccba4
+??_7?$CSpawnedFunc0@VCTestTheInventoryScript@NScript@@@@6B@	012f59ac
+??_7?$CSpawnedFunc0@VCV_AssassinAttacksScript@NScript@@@@6B@	012e35c4
+??_7?$CSpawnedFunc0@VCV_ExposeMayorScript@NScript@@@@6B@	012e96e0
+??_7?$CSpawnedFunc0@VCV_FishingCompetitionScript@NScript@@@@6B@	012ea48c
+??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@VCScriptThing@@@@6B@	012e11cc
+??_7CSpawnedFunc1@@6B@	012e0088
+?SuspendableProcess@CSpawnedFunc1@@QAEXXZ	00e1cac0
+?TestForLampOff@CTestTheInventoryScript@@QAEXXZ	00eeed20
+?TestForLampOn@CTestTheInventoryScript@@QAEXXZ	00eeec00

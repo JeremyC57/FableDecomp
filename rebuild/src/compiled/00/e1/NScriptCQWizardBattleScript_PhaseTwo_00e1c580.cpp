@@ -10,163 +10,36 @@
 // Layout (retail = Ego_r.pdb - 0x14): MissionFailed +0x4c, MazeConversation +0x58, Maze +0x5c.
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
-//   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
-#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
-#include "fable_compiler.h"
-#define VEC_DTOR
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const char* text);           // 0x0099EFE0
-};
-class CWideString { public:
-    void* PStringData;
-    CWideString(const unsigned short* text);            // 0x0099B6B0
-    ~CWideString();                                     // 0x0099B510
-};
-extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
-void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
-class CCPPointerInfo { public:                                 // CCountedPointer's shared block
-    long RefCount;
-    void (__fastcall* DeleteFunc)(void* data);          // destroys the pointee
-    void* Data;
-};
-template <class T> class CCountedPointer { public:
-    T*              Data;
-    CCPPointerInfo* Info;
-    CCountedPointer() : Data(0), Info(0) {}
-    CCountedPointer(const CCountedPointer& o) : Data(o.Data), Info(o.Info) { if (Info) ++Info->RefCount; }
-    ~CCountedPointer()
-    {
-        if (Info) {
-            --Info->RefCount;
-            if (Info->RefCount == 0) {
-                Info->DeleteFunc(Info->Data);
-                delete Info;
-            }
-        }
-        Data = 0;
-        Info = 0;
-    }
-};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-#include "engine/C3DVector.h"
-struct CScriptThingImpl;
-#include "engine/fable_slot_types.h"
-class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C
-    
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 78
-#include "engine/CScriptThingSlots.h"
-    CCountedPointer<CScriptThingImpl> PImp;             // +0x04 Data, +0x08 Info
-#ifdef THING_INLINE_COPY
-    CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) {}
-#else
-    CScriptThing(const CScriptThing& other);            // 0x004ABE90
-#endif
-    CScriptThing() {}
-    ~CScriptThing() {}
-};
-namespace std {
-template<class T> inline void _Destroy(T* first, T* last)
-{
-    for (; first != last; ++first)
-        first->~T();
-}
-template<class T> class allocator { };
-template<class T, class A = allocator<T> > class vector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-#ifndef VEC_DTOR
-#define VEC_DTOR FABLE_FORCEINLINE
-#endif
-    VEC_DTOR ~vector()
-    {
-        _Destroy(_M_start, _M_finish);
-        if (_M_start)
-            free(_M_start);
-    }
-    T* erase(T* first, T* last);                        // 0x008AC9D0 for CScriptThing
-    void clear() { erase(_M_start, _M_finish); }
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    T& operator[](unsigned int n) { return _M_start[n]; }
-};
-}
+//   class-keyed); the class is the one of engine/CQ_WizardBattleScript.h.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 0x0126008C
-    virtual ~CScriptGameResourceObjectBase() {}
-};
-class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C
-    CCountedPointer<void> PImp;                         // +0x08
-    CScriptGameResourceObjectScriptedThingBase() {}
-public:
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 29
-#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
-};
-class CRGBColour { public:                                     // D3DCOLOR byte order
-    unsigned char B, G, R, A;
-    FABLE_FORCEINLINE CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-};
-// Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
-//   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
-//   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
-#include "engine/CSpawnedFuncBase.h"
-template <class T, class A> struct CSpawnedFunc1 : CSpawnedFuncBase {
-    void (T::*Func)(A&);                                // +0x34
-    T* PClass;                                          // +0x38
-    A* Arg;                                             // +0x3c
-    FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(A&), A& arg)
-        : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Arg(&arg) {}
-    virtual void SuspendableProcess() { (PClass->*Func)(*Arg); }
-};
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+#include "engine/EScriptAIPriority.h"
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/CRGBColour.h"
+#include "engine/EHeroAbility.h"
+#include "engine/CScriptThing.h"
+#include "stlport/fable_containers.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CSpawnedFunc1.h"
+#include "engine/CQ_WizardBattleScript.h"
+inline CScriptThing::CScriptThing() { }
 extern "C" int __cdecl rand();
 bool __fastcall IsDistanceBetweenThingsOver(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE3EA
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-class CScriptBase { public:                                    // retail 0x40 bytes
-    unsigned char _body[0x40];
-    bool IsActiveThreadTerminating();                   // 0x00CB7940
-    void AddSpawnedFunction(CSpawnedFuncBase* func, const CCharString& regionName);   // 0x00CB7E50
-    FABLE_FORCEINLINE void SpawnFunction(CSpawnedFuncBase* func, const char* regionName = "") { AddSpawnedFunction(func, CCharString(regionName)); }
-};
-namespace NScript {
-class CQ_WizardBattleScript : public CScriptBase {
-public:
-    CGameScriptInterface* Game;                         // +0x40
-    void*                 PMasterData;                  // +0x44
-    bool VillagersTurnOnHero;                           // +0x48
-    bool VillagersChased;                               // +0x49
-    bool FightersStart;                                 // +0x4a
-    bool MissionSucceeded;                              // +0x4b
-    bool MissionFailed;                                 // +0x4c
-    bool MissionOver;                                   // +0x4d
-    bool QuestStartScreenShown;                         // +0x4e
-    bool MazeDefeated;                                  // +0x4f
-    long MazePhase;                                     // +0x50
-    long NumberOfScreamersAlive;                        // +0x54
-    long MazeConversation;                              // +0x58
-    CScriptThing Maze;                                  // +0x5c
-    CScriptThing TopOfLighthouse;                       // +0x68
-    CScriptThing MiddleOfLighthouse;                    // +0x74
-    void PhaseTwo();
-    void MonitorMazePhases(CScriptThing& maze);         // 0x00E1CAE0
-};
-} // namespace NScript
 using NScript::CQ_WizardBattleScript;
 
 void NScript::CQ_WizardBattleScript::PhaseTwo()
 {
-    SpawnFunction(new CSpawnedFunc1<CQ_WizardBattleScript, CScriptThing>("MonitorMazePhases", 0, this, &NScript::CQ_WizardBattleScript::MonitorMazePhases, Maze));
+    AddSpawnedFunction(new CSpawnedFunc1<CQ_WizardBattleScript, CScriptThing&>("MonitorMazePhases", 0, this, &NScript::CQ_WizardBattleScript::MonitorMazePhases, Maze), CCharString(""));
     CScriptThing thing;
     CScriptGameResourceObjectScriptedThingBase object;
     Game->GiveThingBestEnemyTarget(Maze, Game->GetHero());

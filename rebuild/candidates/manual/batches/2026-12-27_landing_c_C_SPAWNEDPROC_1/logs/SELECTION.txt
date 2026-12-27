@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00e1cac0 NODUPLICATES -> ANY NOT STATED (template) ?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ
+SELECTION_CHANGE summary: 38 rows measured, 37 unchanged, 1 changed, 0 not measured

@@ -20,10 +20,10 @@
 // Layout: Ego_r.pdb CAT_BanditAlly (0x2C, the retail new size): CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14,
 //   PMasterData +0x18, BanditHired +0x1c, BanditFollowing +0x1d, BanditTeleported +0x1e, BanditSwitchedAllegience +0x1f,
 //   BanditRemovedFromBowerstonePosh +0x20, ResetInvalidRegionTimer +0x21, BanditHealthBarID +0x24, InvalidRegionTimer +0x28.
-//   CSpawnedFuncBase (0x34) is modelled locally as in the landed CAT_Sentry::Init 0x00F08E90 (engine/CSpawnedFuncBase.h
-//   flattens the vptr into a data member and has no constructor).
-// Shape: the landed CAT_Sentry::Init 0x00F08E90 spawn block (real CSpawnedFunc1 template, __forceinline ctor, inline copy of
+//   CSpawnedFuncBase (0x34) and CSpawnedFunc1 are the ones of the shared headers.
+// Shape: the landed CAT_Sentry::Init 0x00F08E90 spawn block (inline copy of
 //   Me into the by-value argument, out-of-line ~CScriptThing); the conditional-temporary flags are homed in the frame here.
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "fable_compiler.h"
 namespace NScript { class CPredicateBase; }
 class CCharString { public:
@@ -60,14 +60,8 @@ FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(Time
 //   0x34 bytes, vtable 0x012C2F9C).
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
 #include "engine/CSpawnedFuncBase.h"
-template <class TClass, class TPar1> class CSpawnedFunc1 : public CSpawnedFuncBase { public:   // 0x48 bytes
-    void (TClass::*Func)(TPar1);                       // +0x34
-    TClass* PClass;                                    // +0x38
-    TPar1   Par1;                                      // +0x3c
-    FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, TClass* pclass, void (TClass::*func)(TPar1), TPar1 par1)
-        : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) { }
-    virtual void SuspendableProcess();
-};
+#define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
+#include "engine/CSpawnedFunc1.h"
 #include "engine/CScriptBase.h"                        // retail 0x40, vtable 0x012C1648
 // CEntityScriptBase stays local with CScriptThing (engine/CEntityScriptBase.h includes engine/CScriptThing.h); retail
 //   vtable 0x012C3224, 7 slots, the only one this row needs being the dtor.

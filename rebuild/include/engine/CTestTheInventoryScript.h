@@ -22,6 +22,12 @@ public:
     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game); // 0x00EEEE40
     virtual void RegisterMain();                            // slot 1  0x00EEE9D0
     virtual void Main();                                    // slot 2  0x00EEEA90
+#ifdef FABLE_RETAIL_CTESTTHEINVENTORYSCRIPT_LAMP_THREADS
+    // Opt-in (rows 0x00EEEA90 and 0x00EEED20): Ego_r.pdb and FableWin.pdb ?TestForLampOn@ / ?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ,
+    // the two thread functions. Declarations only.
+    void TestForLampOn();                                   // 0x00EEEC00
+    void TestForLampOff();                                  // 0x00EEED20
+#endif
     bool IgnoreNextLoad;                          // +0x48 (Ego_r.pdb +0x5c; FableWin.pdb bool)
 };
 }

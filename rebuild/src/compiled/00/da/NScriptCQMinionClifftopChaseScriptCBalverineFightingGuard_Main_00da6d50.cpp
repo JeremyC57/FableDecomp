@@ -24,6 +24,7 @@
 //   depth 1 around the statement); the new-expression's name temporaries are conditional (flags 7).
 // Naming wave 35: identity reg 00da368c "BalverineFightingGuard" in 00da34b0; Alloc 00da4b80; vtable 012d7490 slot 1; PDB ?Main@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CBalverineFightingGuard::Main (wave3/labels_alloc.tsv); PDB ?Main@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CBalverineFightingGuard@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic); outer stand-in CQ_MinionClifftopChaseScript moved into NScript); same bytes.
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "fable_compiler.h"
 namespace NScript { class CPredicateBase; }
 #define FABLE_RETAIL_CCHARSTRING
@@ -97,14 +98,8 @@ class CGameScriptInterface { public:
 //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
 #include "engine/CSpawnedFuncBase.h"
-template <class T, class P1> struct CSpawnedFunc1 : CSpawnedFuncBase {   // 0x48 bytes
-    void (T::*Func)(P1);                               // +0x34
-    T* PClass;                                         // +0x38
-    P1 Par1;                                           // +0x3c
-    FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1), const P1 par1)
-        : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) {}
-    virtual void SuspendableProcess() { (PClass->*Func)(Par1); }
-};
+#define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
+#include "engine/CSpawnedFunc1.h"
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #define FABLE_RETAIL_NSCRIPT
@@ -161,6 +156,11 @@ private:
 };
 }
 
+// Scaffolding, not retail: the shared constructor of this one thread class, its body word for word, with the by-value argument const. This row's local
+// CScriptThing has a second, inline copy constructor for things that are not const; the plain template takes that one for the member copy, which
+// Fable.exe calls (0x004ABE90), and the function is 9 bytes longer.
+template <> inline CSpawnedFunc1<NScript::CQ_MinionClifftopChaseScript, CScriptThing>::CSpawnedFunc1(const CCharString& name, unsigned long id, NScript::CQ_MinionClifftopChaseScript* pclass, void (NScript::CQ_MinionClifftopChaseScript::*func)(CScriptThing), const CScriptThing par1)
+    : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) { }
 void NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::Main()
 {
     {

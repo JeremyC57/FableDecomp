@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	00e1cac0	agree_descriptive	->	agree_pdb	1	?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ
+MOVE	00eeec00	split_fixable	->	agree_pdb	1	?TestForLampOn@CTestTheInventoryScript@NScript@@QAEXXZ
+MOVE	00eeed20	split_fixable	->	agree_pdb	1	?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ
+MOVE	012ccba4	split_fixable	->	agree_pdb	1	
+MOVE	012e0088	split_fixable	->	agree_pdb	1	
+MOVE	012e11cc	agree_unverified	->	agree_pdb	1	
+MOVE	012e35c4	split_fixable	->	agree_pdb	1	
+MOVE	012e96e0	split_fixable	->	agree_pdb	1	
+MOVE	012ea48c	split_fixable	->	agree_pdb	1	
+MOVE	012f59ac	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
