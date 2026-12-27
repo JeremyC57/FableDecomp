@@ -1,0 +1,71 @@
+action	symbol	target	witness	note
+delete	??0CLevitatedItemList@@QAE@ABUSAllocator@@@Z	004ab470	004de6b6	respell_batch C_OPENTAB_3: every binder of this spelling is respelt (004de6b6)
+delete	??0CTCEmoteIcon@@QAE@PAVCThing@@@Z	0071afe0	004d3c61	respell_batch C_OPENTAB_3: every binder of this spelling is respelt (004d3c61,0071afe0)
+delete	?CTCEmoteIcon_dtor@@YIXPAVCTCEmoteIcon@@@Z	0071b120	0071b100	respell_batch C_OPENTAB_3: every binder of this spelling is respelt (0071b100)
+delete	?DestructMember_00414ea0@@YIXPAX@Z	00414ea0	004e241c	respell_batch C_OPENTAB_3: every binder of this spelling is respelt (004e241c)
+delete	?Dtor@CTCDayOrNightOnlySupport@@QAEXXZ	00686830	00702bf0	respell_batch C_OPENTAB_3: every binder of this spelling is respelt (00702bf0)
+delete	?GetCurrentMessageText@CActionTalkBase@NTCScriptedControl@@QAE?AVCWideString@@XZ	00713290	00717450	respell_batch C_OPENTAB_3: every binder of this spelling is respelt (00717450)
+delete	?SetEmoteText@CTCEmoteIcon@@QAEXJABVCWideString@@MM@Z	0071ac70	00714f60	respell_batch C_OPENTAB_3: every binder of this spelling is respelt (00714f60,00717450,0071ac70)
+delete	?SetEmoteText@CTCEmoteIcon@@QAEXW4EEmotePriority@@ABVCWideString@@MM@Z	0071ac70	00864580	respell_batch C_OPENTAB_3: every binder of this spelling is respelt (00864580)
+delete	?erase@CParticleVector@@QAEPAUCParticlePointer@@PAU2@0@Z	004ac0f0	007f8b60	respell_batch C_OPENTAB_3: every binder of this spelling is respelt (007f8b60)
+delete	?for_each@@YI?AVCKillParticle@@PAUCParticlePointer@@0V1@@Z	007f8760	007f8b60	respell_batch C_OPENTAB_3: every binder of this spelling is respelt (007f8b60)
+rewitness	?resize@CVector3D@@QAEXIABVC3DVector@@@Z	0075c040	00b18110	respell_batch C_OPENTAB_3: the witness is respelt; 2 binders remain
+add	??0?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z	004ab470	004ab470	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004ab470
+add	??0CTCEmoteIcon@@AAE@AAVCThing@@@Z	0071afe0	004d3c61	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004d3c61
+add	?GetClassTypeName@CTCActionUseReadable@@UBE?AVCCharString@@XZ	004da9fb	004da9fb	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004da9fb
+add	?IsComponentSerialisable@CTCActionUseReadable@@UBE_NXZ	004daa0b	004daa0b	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004daa0b
+add	?GetInterfaceType@CTCVillageMember@@UBE?AW4ETCInterfaceType@@XZ	004daf17	004daf17	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004daf17
+add	?GetClassTypeName@CTCVillageMember@@UBE?AVCCharString@@XZ	004daf1b	004daf1b	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004daf1b
+add	?GetInterfaceType@CTCDiceGame@@UBE?AW4ETCInterfaceType@@XZ	004db401	004db401	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004db401
+add	?GetClassTypeName@CTCDiceGame@@UBE?AVCCharString@@XZ	004db407	004db407	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004db407
+add	??_GCTCDiceGame@@UAEPAXI@Z	004db417	004db417	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004db417
+add	?GetInterfaceType@CTCPlot@@UBE?AW4ETCInterfaceType@@XZ	004db44b	004db44b	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004db44b
+add	?GetClassTypeName@CTCPlot@@UBE?AVCCharString@@XZ	004db451	004db451	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004db451
+add	??_GCTCPlot@@UAEPAXI@Z	004db461	004db461	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004db461
+add	??_GCTCActionUseReadable@@UAEPAXI@Z	004dc021	004dc021	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004dc021
+add	??_GCTCVillageMember@@UAEPAXI@Z	004dc63d	004dc63d	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004dc63d
+add	?GetInterfaceType@CTCCreatureItemLevitationBase@@UBE?AW4ETCInterfaceType@@XZ	004de6e5	004de6e5	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004de6e5
+add	?HasFrameUpdate@CTCCreatureItemLevitationBase@@UBE_NXZ	004de6e9	004de6e9	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004de6e9
+add	?LeafUpdate@CTCCreatureItemLevitationBase@@MAEXXZ	004de6ec	004de6ec	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004de6ec
+add	?GetClassTypeName@CTCCreatureItemLevitationHero@@UBE?AVCCharString@@XZ	004de75a	004de75a	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004de75a
+add	?GetLeafType@CTCCreatureItemLevitationHero@@UBE?AW4ELevitationLeaves@CTCCreatureItemLevitationBase@@XZ	004de76a	004de76a	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004de76a
+add	?GetMaxNumItems@CTCCreatureItemLevitationHero@@MBEJXZ	004de76d	004de76d	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004de76d
+add	?DropItems@CTCCreatureItemLevitationHero@@MAEXXZ	004de771	004de771	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004de771
+add	?GetInterfaceType@CTCParticleAttacher@@UBE?AW4ETCInterfaceType@@XZ	004de823	004de823	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004de823
+add	?GetClassTypeName@CTCParticleAttacher@@UBE?AVCCharString@@XZ	004de829	004de829	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004de829
+add	?GetInterfaceType@CTCSingleUserActionPoints@@UBE?AW4ETCInterfaceType@@XZ	004e0368	004e0368	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e0368
+add	?GetClassTypeName@CTCSingleUserActionPoints@@UBE?AVCCharString@@XZ	004e036c	004e036c	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e036c
+add	??_GCTCSingleUserActionPoints@@UAEPAXI@Z	004e037c	004e037c	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e037c
+add	?GetInterfaceType@CTCNamedUserActionPoints@@UBE?AW4ETCInterfaceType@@XZ	004e03bb	004e03bb	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e03bb
+add	?GetClassTypeName@CTCNamedUserActionPoints@@UBE?AVCCharString@@XZ	004e03bf	004e03bf	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e03bf
+add	??_GCTCCreatureItemLevitationBase@@UAEPAXI@Z	004e0968	004e0968	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e0968
+add	??_GCTCCreatureItemLevitationHero@@UAEPAXI@Z	004e09e4	004e09e4	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e09e4
+add	?GetClassTypeName@CTCGatherPointBuilding@@UBE?AVCCharString@@XZ	004e0b13	004e0b13	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e0b13
+add	?GetClassTypeName@CTCGatherPointRadialArea@@UBE?AVCCharString@@XZ	004e0b3b	004e0b3b	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e0b3b
+add	??_GCTCParticleAttacher@@UAEPAXI@Z	004e0bda	004e0bda	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e0bda
+add	??_GCTCNamedUserActionPoints@@UAEPAXI@Z	004e241c	004e241c	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e241c
+add	??_GCTCGatherPointBuilding@@UAEPAXI@Z	004e290e	004e290e	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e290e
+add	??_GCTCGatherPointRadialArea@@UAEPAXI@Z	004e2947	004e2947	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e2947
+add	?GetInterfaceType@CTCNymph@@UBE?AW4ETCInterfaceType@@XZ	004e3386	004e3386	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e3386
+add	?GetClassTypeName@CTCNymph@@UBE?AVCCharString@@XZ	004e338c	004e338c	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e338c
+add	?HasFrameUpdate@CTCNymph@@UBE_NXZ	004e339c	004e339c	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e339c
+add	??_GCTCNymph@@UAEPAXI@Z	004e339f	004e339f	respell_batch C_OPENTAB_3: the PDB spelling, bound by 004e339f
+add	?GetInterfaceType@CTCDayOrNightOnlySupport@@UBE?AW4ETCInterfaceType@@XZ	00702bc0	00702bc0	respell_batch C_OPENTAB_3: the PDB spelling, bound by 00702bc0
+add	?GetClassTypeName@CTCDayOrNightOnlySupport@@UBE?AVCCharString@@XZ	00702bd0	00702bd0	respell_batch C_OPENTAB_3: the PDB spelling, bound by 00702bd0
+add	??_GCTCDayOrNightOnlySupport@@UAEPAXI@Z	00702bf0	00702bf0	respell_batch C_OPENTAB_3: the PDB spelling, bound by 00702bf0
+add	?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ	00714f60	00714f60	respell_batch C_OPENTAB_3: the PDB spelling, bound by 00714f60
+add	?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ	00713290	00717450	respell_batch C_OPENTAB_3: the PDB spelling, bound by 00717450
+add	?Update@CActionOverheadTalkToThing@NTCScriptedControl@@UAEXXZ	00717450	00717450	respell_batch C_OPENTAB_3: the PDB spelling, bound by 00717450
+add	?OnCreate@CTCEmoteIcon@@UAEXXZ	0071ab10	0071ab10	respell_batch C_OPENTAB_3: the PDB spelling, bound by 0071ab10
+add	?DrawPreparePrimitivesForRendering@CTCEmoteIcon@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	0071ae90	0071ae90	respell_batch C_OPENTAB_3: the PDB spelling, bound by 0071ae90
+add	?FrameUpdate@CTCEmoteIcon@@UAEXXZ	0071af30	0071af30	respell_batch C_OPENTAB_3: the PDB spelling, bound by 0071af30
+add	?HandleMessage@CTCEmoteIcon@@UAEXABVCMessageBase@NTCMessages@@@Z	0071b040	0071b040	respell_batch C_OPENTAB_3: the PDB spelling, bound by 0071b040
+add	?GetInterfaceType@CTCEmoteIcon@@UBE?AW4ETCInterfaceType@@XZ	0071b0d0	0071b0d0	respell_batch C_OPENTAB_3: the PDB spelling, bound by 0071b0d0
+add	?GetClassTypeName@CTCEmoteIcon@@UBE?AVCCharString@@XZ	0071b0e0	0071b0e0	respell_batch C_OPENTAB_3: the PDB spelling, bound by 0071b0e0
+add	??_GCTCEmoteIcon@@UAEPAXI@Z	0071b100	0071b100	respell_batch C_OPENTAB_3: the PDB spelling, bound by 0071b100
+add	??1CTCEmoteIcon@@UAE@XZ	0071b120	0071b100	respell_batch C_OPENTAB_3: the PDB spelling, bound by 0071b100
+add	?OnInitialActivate@CTCParticleAttacher@@UAEXXZ	007f8b50	007f8b50	respell_batch C_OPENTAB_3: the PDB spelling, bound by 007f8b50
+add	?HandleMessage@CTCParticleAttacher@@UAEXABVCMessageBase@NTCMessages@@@Z	007f8b60	007f8b60	respell_batch C_OPENTAB_3: the PDB spelling, bound by 007f8b60
+add	?IsPointInside@CTCGatherPointRadialArea@@MBE_NABVC3DVector@@@Z	007ffd60	007ffd60	respell_batch C_OPENTAB_3: the PDB spelling, bound by 007ffd60
+add	?OnSerialiseLeaf@CTCGatherPointRadialArea@@MAEXAAVCPersistContext@@@Z	007ffe80	007ffe80	respell_batch C_OPENTAB_3: the PDB spelling, bound by 007ffe80
+add	?OnInitialActivate@CTCNymph@@UAEXXZ	0080fd90	0080fd90	respell_batch C_OPENTAB_3: the PDB spelling, bound by 0080fd90
