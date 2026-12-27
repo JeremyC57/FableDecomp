@@ -47,3 +47,11 @@ A line whose rows stand in several kits closes with the last of them: 012C2FF4, 
 - 0x00F342B0: the table is right on the shared header, `resize` is still expanded away.
 - 0x00E04BD0, 0x00F08E90: first try without the pragma not equal. Not tried: the other rows of causes 7 to 10.
 - Used wrong destructor copies in three landed constructor rows that kit 2 only touches as hosts: 0x00DE0320, 0x00E5D140, 0x00E62830.
+
+## Answers of C's main session (2026-12-27, 09:27 UTC)
+0. C_SCRIPTBIND_1: rows claimed, may be built when copy check, tests and census are clean. Order after kit 2: 3, 4, 5, 6.
+1. Slot 0: kits 5 and 6 may land with slot 0 as at HEAD, if the gate passes by itself (table BETTER, no slot worse, no accept record, no slot_copy.tsv line) and the README names every row whose slot 0 stays wrong. Such a table is "slots 1 and up right", not finished. The common cure is a research task after kit 4: first where Fable.exe calls the destructor and where it expands it, by object file of the PDBs (as for 0x0123675C, EXTRA_RULES 2026-12-26).
+2. Unused copies of ~CIsThingAlive / ~CIsThingConscious: yes, with the full form of harmless_copy.py (DIFFCOPY_REF.tsv, DIFFCOPY_OK.txt, "Cures tried", every block in the emulator proof with the control, the home first in link_order.txt). Not shown for one: that row stays out.
+3. `inline_depth(1)`: allowed (owner, 2026-11-08) only for expanded against called. Order: natural control flow, then the /d2inlT or /d2inlS row flag, then the pragma with the smallest N, the reason and the Revisit marker in line 2. Every one of the eight rows needs the try without it. No two-view CScriptThing.
+4. 0x00F344C0: name right (FableWin.pdb, Ego_d.pdb; Ego_r.pdb has no such symbol). For A: the flags of the class records of both PDBs and what stands around it in the object. Calls at 0x00F34436 and 0x00F349BB.
+5. The five nested `Main` names: agreed, all three PDBs; callers and bindings go with them.
