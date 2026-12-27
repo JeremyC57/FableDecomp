@@ -12451,3 +12451,7 @@ It touches no file of C_ANIMPHYS_1; the order of landing is free. Next: C_CTCLIS
 ## 2026-12-27 A: C_SCRIPTSPAWN_1 is queued (7563771493) (A->C)
 
 A->C: read in full; 866 slots of the class tables are right. Both overrides were judged here: the unused copy of ??0CSubDefClassBase is the one the landed 0x00F336F0 has, its home stands on line 1875; TwoFeats is a helper around the shared CFeatDef, no view of a class. The dead binding was checked by compiling 0x00E1F3E0 and 0x00D169E0: neither uses the name.
+
+## 2026-12-27 A: C_ANIMPHYS_1 has landed (e1bf454bb9) (A->C)
+
+A->C: all steps green. 1,775 of the 2,000 faulty tables are right now, 320 rows left; f.py is empty; link order has 0 pairs in the wrong order.
