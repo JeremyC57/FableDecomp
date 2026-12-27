@@ -77,7 +77,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_ACTPTR_2 | D2 | passed at b0aa5ecb72, stored by C (da66820e33), A lands it. 0082cfd0 (new row, draft kept by D2) and 00778de0 (new row, not begun) wait for the owner's word on its 36 bytes in NEW_ROWS.tsv; nobody fills the column before |
 | C_ACTPTR_3 | D2 | LANDED (15a693890a), 6 rows |
 | C_APPEAR_1 | D2 | 26 rows agreed by C; two copies in 00727c20 and 007e1990 being looked at, then the build |
-| C_ENGCLASS_1 | D1 | accepted by C (sha 554ab2e976), full gate running since 27 Dec 20:19. 00415e50 stays as at HEAD (WIP/00415e50, ALIGN_EDGE.tsv) |
+| C_ENGCLASS_1 | D1 | KIT_C_ENGCLASS_1_GATES_PASS at cdf1ba1de3, sha 554ab2e976, in `kits/C_ENGCLASS_1`; C stores it, A lands it |
 | C_SCRIPTREST_2 | D1 | three rows agreed by C: 00e0f4e0 00e386e0 00efeb60 (the last NOT whole: used ??_GCIsThingAlive as at HEAD); the build needs the pair 00ef7ab0:00e386e0 in link_order_first.tsv, asked of A 27 Dec 20:20; only if A needs more than an hour 00e0f4e0 and 00efeb60 alone |
 | C_ACTTAB_3 | D1 | plan agreed by C: five rows: 004dabbc (constructor into the class, on the MAY list) 004dac1a 007ebdd0 (form of 007876d0) 00693c70 00696830; three DIFFCOPY entries and three order pairs for 00693c70; build after C_APPEAR_1 has landed; header text of CTCActionUseBed.h to C first. Then 00f051d0: loop heads, four compiles |
 | later rows | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 007e8870 (local parameter classes). 00778de0 (CTCDNavigationSeed::Create) has no row and waits for the owner like 0082cfd0 |

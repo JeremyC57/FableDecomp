@@ -1,6 +1,6 @@
 # C_ENGCLASS_1: whole class tables for a memory file, a camera force model, a particle parameter, an AI state group and switchable navigation
 
-Account C kit, made on C's second machine. 7 rows, 7 new tests, one new header and two shared headers with declarations behind switches that are off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at 10fda43a34, gated at GATEDSHA.
+Account C kit, made on C's second machine. 7 rows, 7 new tests, one new header and two shared headers with declarations behind switches that are off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at 10fda43a34, gated at cdf1ba1de3.
 
 **On top: what needs reading**
 
