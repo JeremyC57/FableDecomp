@@ -1,0 +1,57 @@
+diff --git a/rebuild/tests/00/a2/C3DAnimationInfo_C3DAnimationInfo_00a25970_test.cpp b/rebuild/tests/00/a2/C3DAnimationInfo_C3DAnimationInfo_00a25970_test.cpp
+index ddf2469..ec89b9c 100644
+--- a/rebuild/tests/00/a2/C3DAnimationInfo_C3DAnimationInfo_00a25970_test.cpp
++++ b/rebuild/tests/00/a2/C3DAnimationInfo_C3DAnimationInfo_00a25970_test.cpp
+@@ -3,6 +3,11 @@
+ #define FABLE_RETAIL_CSIMPLEMEMORYPOOL
+ #define FABLE_RETAIL_CSIMPLEMEMORYPOOL_ALLOCATED_SIZE
+ #define FABLE_RETAIL_CSIMPLEMEMORYPOOL_COMPLETE_ENUM_PASS23
++#define FABLE_RETAIL_CSIMPLEMEMORYPOOL_RESET
++#define FABLE_RETAIL_CSIMPLEMEMORYPOOL_FREEALL
++#define FABLE_RETAIL_CSIMPLEMEMORYPOOL_COMPLETE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_ALIGNED
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_GFPISNULL_CCOUNTEDPOINTER
+ #define FABLE_RETAIL_GFPSIZEOF_CIVCOUNTEDPOINTER
+@@ -24,6 +29,7 @@
+ #include "engine/C3DAnimation2.h"
+ #include "engine/CBankFileAsyncData.h"
+ #include "engine/CSimpleMemoryPool.h"
++#include "engine/CMemoryAllocator.h"
+ #include "engine/CQuaternion.h"
+ #ifndef FABLE_MESH_CHECK_ADDRESS
+ #define FABLE_MESH_CHECK_ADDRESS 0x00a25970
+@@ -72,10 +78,9 @@ CQuaternion C3DAnimation2::GetRotationAtTime(float) const { abort(); return CQua
+ void C3DAnimation2::GetDeltaMovement(CMatrix3x4&,float,float) const { abort(); }
+ void C3DAnimation2::RelocateData(long,void*,void*,long) { abort(); }
+ bool C3DAnimation2::CanRelocateData(long) const { abort(); return false; }
+-CSimpleMemoryPool::CSimpleMemoryPool(unsigned long capacity,unsigned long growth)
+-    : FirstMemoryBlock(0),Capacity(capacity),GrowthGranularity(growth) {}
+-CSimpleMemoryPool::CMemoryBlock::~CMemoryBlock() {}
+-void CSimpleMemoryPool::ClearMemoryBlocks() { FirstMemoryBlock=0; }
++// The pool's own functions come from the row's file, which holds the whole pool. No test here lets it allocate or free a block.
++void* __fastcall CMemoryAllocator::AllocateAligned(unsigned long, long) { abort(); return 0; }
++void __fastcall CMemoryAllocator::DeallocateAligned(void*) { abort(); }
+ 
+ unsigned long CBankFileAsyncData::Sizeof() const { ++fileCalls; return 31; }
+ CMeshDataBankEntry::CMeshDataBankEntry(unsigned long i, CMeshDataBank* bank) : Bank(bank), Index(i) {}
+@@ -192,13 +197,12 @@ _Rb_global<_Dummy>::_Rebalance(_Rb_tree_node_base* __x, _Rb_tree_node_base*& __r
+ 
+ int main() {
+     for (unsigned i=0;i<128;++i) {
+-        CSimpleMemoryPool::CMemoryBlock blocks[2];
+-        blocks[0].NextBlock=&blocks[1]; blocks[1].NextBlock=0;
+-        blocks[0].BlockSize=0xffe00000UL+i*0x10000UL; blocks[1].BlockSize=i*9263UL;
+-        firstBlock=i%3==0?0:(i%3==1?blocks+1:blocks);
++        CSimpleMemoryPool::CMemoryBlock tail(0,i*9263UL), head(0,0xffe00000UL+i*0x10000UL);
++        head.NextBlock=&tail;
++        firstBlock=i%3==0?0:(i%3==1?&tail:&head);
+         unsigned long animationSize=sizeof(C3DAnimation2);
+-        if(firstBlock) animationSize+=blocks[1].BlockSize;
+-        if(firstBlock==blocks) animationSize+=blocks[0].BlockSize;
++        if(firstBlock) animationSize+=tail.BlockSize;
++        if(firstBlock==&head) animationSize+=head.BlockSize;
+         C3DAnimationInfo::CAnimationData payload(0);
+         CCountedPointer<C3DAnimation2> sample(new C3DAnimation2);
+         if(sample->Sizeof()!=animationSize) return 1;

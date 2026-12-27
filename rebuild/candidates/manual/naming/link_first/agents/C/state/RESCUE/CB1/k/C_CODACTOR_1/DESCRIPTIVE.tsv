@@ -1,3 +1,0 @@
-action	address	symbol	basis	note
-add	00c3cea0	??0CCodaEnvironment@@QAE@XZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, CodaContext.obj: the same name and the same 25 bytes, relocations masked; CCodaContext::Create 0x00C3DFD0 passes it on for its array of environments; no PDB name
-add	00c3d970	??0CCoda3DSource@@QAE@XZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, CodaContext.obj: the same name and the same 18 bytes, relocations masked; CCodaContext::Create 0x00C3DFD0 passes it on for its array of 3D sources; no PDB name

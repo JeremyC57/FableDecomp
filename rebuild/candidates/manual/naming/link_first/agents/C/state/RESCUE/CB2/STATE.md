@@ -392,3 +392,42 @@ RESUMED 10:31: job C_R3PLAIN_1, _3, then R4_NAMES_01 03 07 08 02 (BUILDER_BRIEF_
 00:22 OTHTAB_1 BK STOP: Flags line of 00a44740 -> '/O2 /Oy /W3'; flagline.py has the build tool's rule now; requeued first
 00:28 THINGTAB_2 landed 658aaeb441, folders removed; OTHTAB_1 rebuild since 00:25:51 (flags line + comments)
 00:39 OTHTAB_1 rd.py completed (scaffold, dinput names, VT_GONE, tests, comments)
+00:49 OTHTAB_1 PRE6 STOP header policy: 00ab5d00 has a local CInputManagerDX -> use engine/CInputManagerDX.h; CNavigatorFlyer dtor undeclared under _CREATE (both PDBs COMPGEN); then rebuild
+00:50 OTHTAB_1 fixed + requeued first; hp.py knows new kit headers
+01:11 OTHTAB_1 built; DESCRIPTIVE line as 'replace'; p6now running
+01:12 NEW ORDER (main): /tmp/claude-0/s/912842151751/scratchpad/lanes/FAMILY_KITS.md; order: OTHTAB_1, STREAMCTOR_1, AISTATE_3, _5, _1, _2, C_SIMPLEPOOL_1 (add rows of the same state groups with name draft/open table CB1/OPEN_TABLES_NO_DRAFT.tsv only if they use a changed header; tell main each added row first), then inventory screens E4_INVSTAT_1 (+005be119, tables 0125301c 01253034 01253dbc 0123a3e0 01253fe0 01253ff4), opinions C_OPINIONVEC_1 (+012361dc 01233ff4 0125ea44), particle components, surface cache; later statics, GUI defs. NOT: shot defs, hero stats/combat abilities, CTC lists (CB1)
+01:13 idea for main: 17 open state-group constructors (008ff1f8 008ff247 008ff94e 008ff98e 008ff9c0 00900b81 009019aa 009019ea 0090233c 00902c55 00900bef + 0090110e 0090151a 009015b9 009182xx 00919a40 00927c00..) into C_AISTATE_2 (28 rows); almost all COMPGEN in both PDBs
+01:22 OTHTAB_1 PRE6 OK 01:22:44; shaseq 117 running
+01:30 OTHTAB_1: comment 00704a80, OPEN_CALLERS +0044f71b, README items; STREAMCTOR_1 (desccheck.py fix) + AISTATE_3 (0090010e /Os edit) requeued
+01:35 STREAMCTOR_1: HAND0/try.out/prekit.ok=5 written, requeued
+01:42 OTHTAB_1 sha 93b45b20d458b3850f17ecab8998badbe67cabee (146 files) sent to main; wait for yes
+01:44 r/C_AIS2ADD: 12 rows drafted for AISTATE_2 (10 thin, 008ff1f8 on header + 008ff22b thin), all EQUAL; wait for main's OK
+01:46 main: OTHTAB_1 accepted with 4 corrections (CNavigatorManager.h comment+const, 009fc690 TU comment, README names 012aca94/012ae004), objcmp proof into logs/, 7b, new sha, gate WITHOUT waiting. AISTATE_2 may take the 11 ctors; maylist.py -> send missing homes with flags+places; send exact row list for further ones
+01:49 OTHTAB_1 corrected, new sha e2247ee851616328919f7f31705a71f4af06b5da, objcmp 13 rows same; GATE started
+01:49 emu proof of the 4 unused ??_GCAIStateGroupBase copies: all same, all mistakes found (extra/C_AISTATE_3/logs/control); asked main for DIFFCOPY_OK lines
+01:50 main: yes to DIFFCOPY_OK lines for the 4 copies in C_AISTATE_3, conditions a-e must be RUN: (a) 6b on built objects lists each as pre-existing outside copy; (b) whole objects before/after; (c) done, flag bit set/not set, calls same; README: unused copies stay as at HEAD, open work, no rows/claims
+01:52 sent main: 00900bef (ask A, MAY), 21 further rows for AISTATE_2 (8 ctors 8 ??_G 008ff22b 00901596 00901635 008fda24 00927be0). Next: draft them in r/C_AIS2ADD
+01:53 main: 21 rows + ShopkeeperWatchPlayer.h claimed; 00900bef: draft undeclared, NO BUILD of AISTATE_2 before A's answer; unwind rows join; unequal rows -> tell main; still to name: headers Gaze.h GazeAtWork.h (edits)
+01:56 00900bef on A's MAY list (head 7cae5108d7); README of AISTATE_2 must cite 0090295a AND 0090310e (call 00903111). C_BANK_CLASS_1 landed: check shared files
+01:56 AIS2ADD: 7 ctors (0090110e 0090151a 009015b9 00918230 009182b0 009182d0 00927c00) + 10 thin rows equal, tables full OK; 008fda24+008fda12(new) = WorkBase<> thin of 008ffe18; 00919a40 + 0091a570 OUT (used differing ??1WorkBase copy 19 v 5 bytes)
+01:56 STREAMCTOR_1 built: PRE6 stops only at step 6 (expected), 34 vt results = recorded; shaseq running; README next
+02:05 OTHTAB_1 GATES PASS at ac4d79a0f4; STREAMCTOR_1 refok PRE6 OK, shaseq again
+02:07 OTHTAB_1 stored 8047b60a16, queued with A. OPEN TABLE 0128FF0C (BuyFromSeller): stays open, reason: object holds a used differing copy of ??1?$CAIStateGroup_WorkBase (19 v 5 bytes, /O2 v /Os); do not try blindly. AISTATE_2: 008fda12+4 headers claimed; 1-PDB note for 008fda12/24 in README; ??_G + template members need no MAY line; send main 00901596 00901635 00927be0 only if selchange shows change (flags, callers)
+02:08 STREAMCTOR_1 sha 942da7a19a sent to main; wait for yes
+02:09 main: STREAMCTOR_1 yes to gate after 3 corrections: no script writes PRE6 OK but pre6 (refok.sh -> logs/refok.txt REFOK line), README ## Landing + PRE6 sentence, hsim3.sh/hchk.sh paths out. If gate stops: send output, change nothing
+02:10 STREAMCTOR_1 corrected (sha same), GATE started; AISTATE_3 GO runs
+02:14 drafts C_AIS1ADD (10 rows: 008fda5d 008fdb27 00902f71 00902fb9 00902f9d 008ffd1e 008ffed8 009033a4 009033e4 009034b5 + header CreatureUseCoverBase; tables 012898DC 01289A4C 0128D31C full OK) for C_AISTATE_1; generator tmp/ais1add.py; ask main
+02:14 AISTATE_3 prekit stop read: only 008fda24's stand-in _ForwardTarget_008fd288 (HEAD debt, cured by _2) -> prekit.ok 1, GO queued
+02:15 main yes: 10 rows into AISTATE_1 (do not build before A's answer on 00902fb9); 00902f71 leaves C_R4NAMES_01; README: _CTOR_DECL goes, old comment wrong, show includers unchanged
+02:16 008fda12 already in C_AISTATE_3 (thin of 00902556): removed from C_AIS2ADD; 008fda24 stays there. tools/swdep.py KIT = dependencies between the AISTATE kits; _3 and _1/_5 independent, 00900b81 (_2) hangs on 009028e3 (_5). GO C_AISTATE_5 queued.
+02:18 C_AIS2ADD (30 rows) merged into C_AISTATE_2 (in.txt; CAIStateGroupBase.h in inc only until _3 is stored: then delete it there); next: HOME_CHANGE from selchange, README texts, list of 901596 901635 927be0 to main
+02:18 00902fb9 on A's MAY list since head 09016bc325: C_AISTATE_1 may build (HOME_CHANGE line, README done)
+02:20 C_AISTATE_2 README source + heads + lists done (rd.py; rd.before_add.py = old). WorkBase<> ??0/??1: Ego_d.pdb has them too (raw search), so two name sets, not 'one PDB'. MAY pending: 00901596 00901635 00927be0. C_AISTATE_1: MazeBase.h/TrollBase.h dropped (no effect); headers now LightHomeCandle + CreatureUseCoverBase; SizeDeletingDtor.h only included
+02:21 STREAMCTOR_1 GATE PASS
+02:22 STREAMCTOR_1 stored d37be77489, queued with A; keep r/C_STREAMCTOR_1 until landed
+02:22 C_SIMPLEPOOL_1 moved into the present form (r/C_SIMPLEPOOL_1: 13 rows + 00a25970 test only; tests 14 PASS), GO queued after _5, _1
+02:23 A: 00901596 00901635 00927be0 on MAY list (head f4e340e5db); README _2 has the second proof (00918f90 calls 00918150)
+02:23 started draft r/C_INVSCREEN_1 (ED4 INVSTAT edits applied: 22 rows + CTCInventoryItem.h); then 005be119 name + ctors 005bff07 0059eb0c 005c39f0 (tables 01253DBC 01253034/0125301C 01253FF4/01253FE0/0123A3E0)
+02:25 INVSCREEN: 005c39f0 + 0059eb0c EQUAL on shared headers (gen $L/tmp/inv1.py); next 005bff07 base ctor, tables, 005be119, caller 004d3075
+02:26 INVSCREEN: 005bff07 EQUAL, all six tables full; next: thin rows 005cc512 005b320f 005c2d16, 005be119, Alloc 004d3075; then copychk, claims to main
+02:27 INVSCREEN: 005be119 EQUAL on shared classes; now heads, thin rows, Alloc

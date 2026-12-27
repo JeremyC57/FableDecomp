@@ -1,3 +1,0 @@
-address	from	to	rule
-00c3cea0	NODUPLICATES	ANY	GameCODA library records (EXTRA_RULES 2026-12-26): the library has the constructor written in the class body (??0CCodaEnvironment@@QAE@XZ in CodaContext.obj, selection 2, bytes equal over the whole length); on the MAY list
-00c3d970	NODUPLICATES	ANY	GameCODA library records (EXTRA_RULES 2026-12-26): the type record of the constructors is 0x103, compiler-generated (??0CCoda3DSource@@QAE@XZ in CodaContext.obj, selection 2, bytes equal over the whole length); on the MAY list

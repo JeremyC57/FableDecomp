@@ -1,0 +1,16 @@
+## NThingShot::CTCShotDefinitionMultiArrow bases [('NThingShot::CTCShotDefinitionBase', 0)]
+   publ static   CTCBase *Alloc(CThing &)
+   publ static   CCharString StatGetClassTypeName()
+   publ virtual   CCharString GetClassTypeName() const
+   publ -  art CTCShotDefinitionMultiArrow(const NThingShot::CTCShotDefinitionMultiArrow &)
+   publ -   CTCShotDefinitionMultiArrow(CThing &)
+   publ virtual   long GetWeaponTrailGraphic() const
+   publ virtual   float GetShotDamage() const
+   publ -   bool IsStraightArrow() const
+   publ -   void SetStraightArrow(bool)
+   prot virtual   void InitMovement()
+   prot virtual   void UpdateMovement()
+   prot virtual   void InitAttachedEffects()
+   publ virtual  art ~CTCShotDefinitionMultiArrow()
+   publ -  art NThingShot::CTCShotDefinitionMultiArrow &operator=(const NThingShot::CTCShotDefinitionMultiArrow &)
+   publ intro 0 art __vecDelDtor(unsigned int)

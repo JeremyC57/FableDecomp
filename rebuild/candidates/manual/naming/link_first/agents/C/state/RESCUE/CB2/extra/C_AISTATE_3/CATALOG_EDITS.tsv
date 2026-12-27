@@ -1,3 +1,4 @@
 address	field	old	new
 009000bc	CompilerFlags	/O2 /Oy /W3 /Os	/O2 /Oy /W3
 009000f2	CompilerFlags	/O2 /Oy /W3 /Os	/O2 /Oy /W3
+0090010e	CompilerFlags	/O2 /Oy /W3 /Os	/O2 /Oy /W3

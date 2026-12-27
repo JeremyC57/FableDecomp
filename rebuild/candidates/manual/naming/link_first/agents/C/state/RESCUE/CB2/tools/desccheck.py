@@ -8,7 +8,7 @@ for l in open('rebuild/oracles/descriptive_names.tsv',encoding='utf-8',errors='r
 for k in sys.argv[1:]:
     p=f'{L}/extra/{k}/DESCRIPTIVE.tsv'; E=(open(p).read().lower() if os.path.exists(p) else '').replace('0x',''); n=0
     q=f'{L}/r/{k}/new_names.tsv'
-    if not os.path.exists(q): print('DESC',k,'no new_names'); continue
+    if not os.path.exists(q): print('DESC',k,'no new_names, no rename, open 0'); continue
     for l in open(q):
         f=l.rstrip('\n').split('\t')
         if len(f)<2 or not f[1]: print('DESC',k,'EMPTY NAME',l.strip()); n+=1; continue

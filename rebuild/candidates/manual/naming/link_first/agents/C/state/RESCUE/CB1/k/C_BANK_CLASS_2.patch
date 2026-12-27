@@ -1,4 +1,5 @@
 diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBankProcessor.h
+index 5a2a35c85d..82861cc447 100644
 --- a/rebuild/include/libpk/CBankProcessor.h
 +++ b/rebuild/include/libpk/CBankProcessor.h
 @@ -1,20 +1,11 @@
@@ -32,6 +33,7 @@ diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBan
   CBankData*m_pData;void*m_pManager;CLoadLog*m_pLog;
  #endif
 diff --git a/rebuild/include/libpk/CCustomDriver.h b/rebuild/include/libpk/CCustomDriver.h
+index 0e89b4eee2..d44ff61dce 100644
 --- a/rebuild/include/libpk/CCustomDriver.h
 +++ b/rebuild/include/libpk/CCustomDriver.h
 @@ -16,11 +16,7 @@
@@ -93,6 +95,7 @@ diff --git a/rebuild/include/libpk/CCustomDriver.h b/rebuild/include/libpk/CCust
      virtual long CopyData(void* buffer);                        // slot 2: 0x00C1E210
      virtual long IsStreamed();                                  // slot 3: 0x00C1E1E0
 diff --git a/rebuild/include/libpk/CDriverGroup.h b/rebuild/include/libpk/CDriverGroup.h
+index ed08fce14c..785992b244 100644
 --- a/rebuild/include/libpk/CDriverGroup.h
 +++ b/rebuild/include/libpk/CDriverGroup.h
 @@ -4,24 +4,20 @@
@@ -125,6 +128,7 @@ diff --git a/rebuild/include/libpk/CDriverGroup.h b/rebuild/include/libpk/CDrive
      void AddDriver(CDriver* driver);
      void RemoveDriver(CDriver* driver);
 diff --git a/rebuild/include/libpk/CLoadLog.h b/rebuild/include/libpk/CLoadLog.h
+index c90a712c90..73aff39753 100644
 --- a/rebuild/include/libpk/CLoadLog.h
 +++ b/rebuild/include/libpk/CLoadLog.h
 @@ -1,7 +1,7 @@
@@ -136,201 +140,8 @@ diff --git a/rebuild/include/libpk/CLoadLog.h b/rebuild/include/libpk/CLoadLog.h
  #include "libpk/CLoadMessageList.h"
  class CLoadLog {                                         // 0x34 bytes; its list is a member: neither the constructor nor the destructor stores a table of the log
  public:
-diff --git a/rebuild/include/libpk/CScriptHost.h b/rebuild/include/libpk/CScriptHost.h
-deleted file mode 100644
---- a/rebuild/include/libpk/CScriptHost.h
-+++ /dev/null
-@@ -1,189 +0,0 @@
--#ifndef FABLE_LIBPK_CSCRIPTHOST_H
--#define FABLE_LIBPK_CSCRIPTHOST_H
--#ifdef FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
--#define FABLE_RETAIL_CSEGMENTFILE_PASS23
--#include "libpk/CSegmentFile.h"
--#include "rebuild_abi.h"
--// Descriptive names: no original libpk PDB/RTTI. Native C16F00 reads
--// serialized32-bit lookup records, source+8 and bank flags+48/priority+4c.
--struct CLoadMessage {
-- bool Error;
-- CString Text;
-- unsigned long Sequence;
--};
--class CLoadLog:public PKCTRList<CLoadMessage> {
--public:
-- CLoadLog();
-- virtual ~CLoadLog();
-- virtual int IsEqual(const void*,const void*)const;
-- virtual int IsLess(const void*,const void*)const;
-- virtual int IsKeyEqual(const void*,const void*)const;
-- virtual int IsKeyLess(const void*,const void*)const;
-- virtual void TransferAllFrom(PKCTRList<CLoadMessage>*);
-- virtual CLoadMessage* FindByKey(const unsigned long&);
-- CString& AddError();
--#ifdef FABLE_RETAIL_CLOADLOG_MESSAGE_PASS23
-- CString& AddMessage(); // NativeC307E0 non-error message; same actual record/list family.
--#endif
-- bool IsOk()const;
--#ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
-- void SetSourceName(const char*); // Native direct C308A0 binding.
--#endif
-- PKCTRRedblackTree Tree;
-- bool Valid;
--};
--#ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
--class CNamedSet;
--struct SBankRequest {
--#ifdef FABLE_RETAIL_SOUND_BANK_API_PASS33
-- SBankRequest() : CriteriaTriggers(0), NumberTriggers(0), Chunk(4096) {}
-- CLockPair_00c10100* CriteriaTriggers;
-- CLockPair_00c10100* NumberTriggers;
-- unsigned long Chunk;
--#else
-- CNamedSet* CriteriaTriggers;void* NumberTriggers;unsigned long Chunk;
--#endif
-- bool SampleNameTriggers,NamedTriggers,Option76,Option74,Option75,EnableBothExtra;
--};
--#else
--struct SBankRequest { fable_u32 Unknown0,Unknown4,Chunk; };
--#endif
--struct SLookupEntry { fable_i32 Key,Length,Offset; };
--#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
--// NE3 opt-in (kit NE3_SOUND_PARAMS_1): the bank's driver groups, class table 012B23F0 at host +0x74. A view for the calls through its slots: 8 Remove,
--// 9 Add, 11 GetFirst, 17 FindByKey (takes the address of the group's number, 00C0E950). GEN5's keyed-list kits bring the shared class.
--struct CDriverGroup;
--class CDriverGroupList : public PKCTRList<CDriverGroup> {
--public:
-- CDriverGroupList();
-- virtual ~CDriverGroupList();
-- virtual int IsEqual(const void*,const void*) const;
-- virtual int IsLess(const void*,const void*) const;
-- virtual int IsKeyEqual(const void*,const void*) const;
-- virtual int IsKeyLess(const void*,const void*) const;
-- virtual void TransferAllFrom(PKCTRList<CDriverGroup>*);
-- virtual CDriverGroup* FindByKey(const unsigned long&);
-- unsigned char Unrecovered08[8];
--};
--#endif
--// Existing descriptive CScriptHost spelling is retained consistently. Native
--// type012b25a8 is an audio host/bank with seven slots; owned component interiors
--// outside this function's used fields remain opaque. No invented inheritance.
--#ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
--#include "libpk/CCustomDriver.h"
--// Descriptive: 012B2350 and the typed list at host +0x50.
--// The key passed to slot 17 is the address of a sample pointer.
--class CDriverList : public PKCTRList<CDriver> {
--public:
-- CDriverList();
-- virtual ~CDriverList();
-- virtual int IsEqual(const void*,const void*) const;
-- virtual int IsLess(const void*,const void*) const;
-- virtual int IsKeyEqual(const void*,const void*) const;
-- virtual int IsKeyLess(const void*,const void*) const;
-- virtual void TransferAllFrom(PKCTRList<CDriver>*);
-- virtual CDriver* FindByKey(CSample* const&);
-- unsigned char Unrecovered08[8];
--};
--#endif
--class CScriptHost {
--public:
-- CScriptHost(void* owner);
-- virtual void Post();
-- virtual long GetEventCount();
-- virtual void* GetEventByIndex(unsigned long);
-- virtual void ClearEvents();
-- virtual long GetQueuedEvent(long,long*,long*);
-- virtual bool TryActivate(void*);
-- virtual ~CScriptHost();
-- void* Payload;
-- void* Owner;
--#ifdef FABLE_RETAIL_SOUND_BANK_API_PASS33
-- CLockPair_00c10100 Locks;
--#ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
-- CSample** Samples;
-- unsigned long SampleCapacity,SampleCount;
-- unsigned char Unrecovered38[0x10];
--#else
-- unsigned char Unrecovered2c[0x1c];
--#endif
-- unsigned long GetAlignment() const;
-- void Lock();
-- void Unlock();
--#else
--#ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
-- unsigned char Unrecovered0c[0x20];
--#ifdef FABLE_RETAIL_MEMORY_SAMPLE_PASS33
-- CPtrArray<CSample*> Samples;
--#else
-- CSample** Samples;
-- unsigned long SampleCapacity,SampleCount;
--#endif
-- unsigned char Unrecovered38[0x10];
--#else
-- unsigned char Unrecovered0c[0x3c];
--#endif
--#endif
-- long Deferred,HighestPriority;
--#ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
-- CDriverList Drivers;
--#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
-- unsigned char Unrecovered60[0x14];
-- CDriverGroupList Groups;                       // +74
-- unsigned char Unrecovered84[0x20];
--#else
-- unsigned char Unrecovered60[0x44];
--#endif
-- void DeleteAllScripts();
-- void ClearAll();
-- void PurgeUnreferencedOwners();
--#else
--#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
-- unsigned char Unrecovered50[0x24];
-- CDriverGroupList Groups;                       // +74
-- unsigned char Unrecovered84[0x20];
--#else
-- unsigned char Unrecovered50[0x54];
--#endif
--#endif
--#ifdef FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
-- struct CSample* CreateMemorySample(const struct CAudioFormat&, void*, unsigned int);
--#ifdef FABLE_RETAIL_SCRIPT_HOST_PLAY_STRUCT_PASS33
-- // C32X and the 00C0E870 owner both spell the packed parameter record as a struct.
-- struct CDriver* CreateDriver(struct CSample*, const struct CSoundPlayParameters&);
--#else
-- struct CDriver* CreateDriver(struct CSample*, const class CSoundPlayParameters&);
--#endif
-- void DeleteDriver(struct CDriver*);
-- void DestroyOwner(struct CSample*);
--#endif
--#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
-- CDriverGroup* CreateGroup(unsigned long number);   // 00C0E8E0
-- void DeleteGroup(CDriverGroup* group);             // 00C0EB20
-- void DeleteAllGroups();                            // 00C0EB40
-- CDriverGroup* FindGroup(unsigned long number);     // 00C0E950
--#endif
-- void QueueEvent(long key,long offset,long length);
--#ifdef FABLE_RETAIL_CSCRIPTHOST_CREATESAMPLE
-- // NF65 overlay opt-in (row 0x00C2E190 CBankProcessor::AddSample): the landed self row's spelling
-- // ?CreateSample@CScriptHost@@QAEPAUCSample@@PBUCAudioFormat@@K@Z (0x00C0E700: `new` of a 0x24-byte sample from the format and the data
-- // offset; descriptive, libpk has no PDB). The includer defines CAudioFormat. Declaration only.
-- struct CSample* CreateSample(const struct CAudioFormat* format, unsigned long dataOffset);   // 0x00C0E700
--#endif
--};
--long __fastcall ReadBankInfoCount(CSegmentFile* file);
--// ECX is not consumed by native C16F00. The conventional source has an
--// unused first fastcall argument; this does not assert an original source API.
--#ifndef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
--void __fastcall ReadDeferredBank(void*,void*,CLoadLog*,CScriptHost*,const SBankRequest*);
--#endif
--FABLE_STATIC_ASSERT_AT(55, sizeof(CLoadMessage)==12);
--FABLE_STATIC_ASSERT_AT(56, sizeof(CLoadLog)==52);
--FABLE_STATIC_ASSERT_AT(57, offsetof(CLoadLog,Valid)==0x30);
--FABLE_STATIC_ASSERT_AT(58, sizeof(CScriptHost)==0xa4);
--FABLE_STATIC_ASSERT_AT(59, sizeof(SLookupEntry)==12);
--FABLE_STATIC_ASSERT_AT(60, offsetof(SBankRequest,Chunk)==8);
--FABLE_STATIC_ASSERT_AT(61, offsetof(CScriptHost,Deferred)==0x48);
--FABLE_STATIC_ASSERT_AT(62, offsetof(CScriptHost,HighestPriority)==0x4c);
--#endif
--#endif
 diff --git a/rebuild/include/libpk/CSoundSystemVisitors.h b/rebuild/include/libpk/CSoundSystemVisitors.h
+index 38d0cf692b..ff7bf3993c 100644
 --- a/rebuild/include/libpk/CSoundSystemVisitors.h
 +++ b/rebuild/include/libpk/CSoundSystemVisitors.h
 @@ -4,18 +4,14 @@
@@ -356,6 +167,7 @@ diff --git a/rebuild/include/libpk/CSoundSystemVisitors.h b/rebuild/include/libp
  #ifdef FABLE_RETAIL_CDRIVERVISITOR_CLASSES
  // The visitor that a sound bank sends over its drivers (kit C_BANK_CLASS_1, 2026-12-23). DESCRIPTIVE like the others.
 diff --git a/rebuild/include/libpk/CStreamSoundBank.h b/rebuild/include/libpk/CStreamSoundBank.h
+index a810c21e4d..8804580a51 100644
 --- a/rebuild/include/libpk/CStreamSoundBank.h
 +++ b/rebuild/include/libpk/CStreamSoundBank.h
 @@ -71,8 +71,8 @@ public:
@@ -381,6 +193,7 @@ diff --git a/rebuild/include/libpk/CStreamSoundBank.h b/rebuild/include/libpk/CS
  struct CAudioFormat;
  class CStreamSoundBank : public LHA::CBank {
 diff --git a/rebuild/include/libpk/PKCCustomDrivers.h b/rebuild/include/libpk/PKCCustomDrivers.h
+index f917e54c2c..7feb79a09d 100644
 --- a/rebuild/include/libpk/PKCCustomDrivers.h
 +++ b/rebuild/include/libpk/PKCCustomDrivers.h
 @@ -2,11 +2,7 @@
@@ -406,6 +219,7 @@ diff --git a/rebuild/include/libpk/PKCCustomDrivers.h b/rebuild/include/libpk/PK
  FABLE_STATIC_ASSERT_AT(22, sizeof(PKCCustomDrivers)==12);
  #endif
 diff --git a/rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0eef0.cpp b/rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0eef0.cpp
+index 9caf8bdb2a..2573cd2eaa 100644
 --- a/rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0eef0.cpp
 +++ b/rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0eef0.cpp
 @@ -5,13 +5,13 @@
@@ -426,6 +240,7 @@ diff --git a/rebuild/src/compiled/00/c0/CLandscapeBackgroundPatch_vectordeleting
  void DeleteDriver(CDriver* driver) { delete driver; }
  }
 diff --git a/rebuild/src/compiled/00/c0/CScriptHost_ClearEvents_00c0ea10.cpp b/rebuild/src/compiled/00/c0/CScriptHost_ClearEvents_00c0ea10.cpp
+index 7cd7899a87..da763dc07d 100644
 --- a/rebuild/src/compiled/00/c0/CScriptHost_ClearEvents_00c0ea10.cpp
 +++ b/rebuild/src/compiled/00/c0/CScriptHost_ClearEvents_00c0ea10.cpp
 @@ -2,7 +2,7 @@
@@ -438,6 +253,7 @@ diff --git a/rebuild/src/compiled/00/c0/CScriptHost_ClearEvents_00c0ea10.cpp b/r
  #include "libpk/CStreamSoundBank.h"
  
 diff --git a/rebuild/src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp b/rebuild/src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp
+index 09e63f526a..8dc4112ab4 100644
 --- a/rebuild/src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp
 +++ b/rebuild/src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp
 @@ -3,7 +3,7 @@
@@ -450,6 +266,7 @@ diff --git a/rebuild/src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp b/
  #include "libpk/CStreamSoundBank.h"
  
 diff --git a/rebuild/src/compiled/00/c0/CScriptHost_CreateSample_00c0e700.cpp b/rebuild/src/compiled/00/c0/CScriptHost_CreateSample_00c0e700.cpp
+index aa096aa6dd..875a8c2a7c 100644
 --- a/rebuild/src/compiled/00/c0/CScriptHost_CreateSample_00c0e700.cpp
 +++ b/rebuild/src/compiled/00/c0/CScriptHost_CreateSample_00c0e700.cpp
 @@ -3,7 +3,7 @@
@@ -462,6 +279,7 @@ diff --git a/rebuild/src/compiled/00/c0/CScriptHost_CreateSample_00c0e700.cpp b/
  #include "libpk/CStreamSoundBank.h"
  
 diff --git a/rebuild/src/compiled/00/c0/CScriptHost_GetQueuedEvent_00c0e6b0.cpp b/rebuild/src/compiled/00/c0/CScriptHost_GetQueuedEvent_00c0e6b0.cpp
+index 4c586509b1..1fe91baf7e 100644
 --- a/rebuild/src/compiled/00/c0/CScriptHost_GetQueuedEvent_00c0e6b0.cpp
 +++ b/rebuild/src/compiled/00/c0/CScriptHost_GetQueuedEvent_00c0e6b0.cpp
 @@ -2,7 +2,7 @@
@@ -474,6 +292,7 @@ diff --git a/rebuild/src/compiled/00/c0/CScriptHost_GetQueuedEvent_00c0e6b0.cpp 
  #include "libpk/CStreamSoundBank.h"
  
 diff --git a/rebuild/src/compiled/00/c0/CScriptHost_Post_00c0e970.cpp b/rebuild/src/compiled/00/c0/CScriptHost_Post_00c0e970.cpp
+index 696d0a1728..562140a2b0 100644
 --- a/rebuild/src/compiled/00/c0/CScriptHost_Post_00c0e970.cpp
 +++ b/rebuild/src/compiled/00/c0/CScriptHost_Post_00c0e970.cpp
 @@ -2,7 +2,7 @@
@@ -486,6 +305,7 @@ diff --git a/rebuild/src/compiled/00/c0/CScriptHost_Post_00c0e970.cpp b/rebuild/
  #include "libpk/CStreamSoundBank.h"
  #include "libpk/CSoundSystemOwner.h"
 diff --git a/rebuild/src/compiled/00/c0/CScriptHost_QueueEvent_00c0e9e0.cpp b/rebuild/src/compiled/00/c0/CScriptHost_QueueEvent_00c0e9e0.cpp
+index c68321e9e4..8a5890ed99 100644
 --- a/rebuild/src/compiled/00/c0/CScriptHost_QueueEvent_00c0e9e0.cpp
 +++ b/rebuild/src/compiled/00/c0/CScriptHost_QueueEvent_00c0e9e0.cpp
 @@ -2,7 +2,7 @@
@@ -497,7 +317,24 @@ diff --git a/rebuild/src/compiled/00/c0/CScriptHost_QueueEvent_00c0e9e0.cpp b/re
  #define FABLE_RETAIL_BANK_CLASS
  #include "libpk/CStreamSoundBank.h"
  
+diff --git a/rebuild/src/compiled/00/c0/CTCMapwho_OnDie_00c0ead0.cpp b/rebuild/src/compiled/00/c0/CTCMapwho_OnDie_00c0ead0.cpp
+index 43e30668f9..2fb38927f9 100644
+--- a/rebuild/src/compiled/00/c0/CTCMapwho_OnDie_00c0ead0.cpp
++++ b/rebuild/src/compiled/00/c0/CTCMapwho_OnDie_00c0ead0.cpp
+@@ -1,8 +1,6 @@
+-// CTCMapwho::OnDie @ 0x00c0ead0
+-// Static/free style: pointer param on stack, ret 4 (stdcall).
+-//
+-// Landed inline notes (they annotated the code this port replaced; kept for the record):
+-//   cdecl free function @ 0xbfe9bc
++// CStreamSoundBank::DeleteDriver(CDriver* driver) -- deletes a driver: its destructor, then the memory; a null pointer is let through
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0EAD0, 29 bytes (`ret 4`).
++// Callees: CDriver::~CDriver 0x00C1E260 (takes the driver out of the bank's list), operator delete 0x00BFE9BC.
+ //
+ // Body ported onto the shared headers from the Codex pass 33 unit respell/00c0ead0 (naming pass, 2026-12-14). The comments above are the landed
+ // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
 diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetCount_00c0f150.cpp b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetCount_00c0f150.cpp
+index 40bc86da2d..4933670e89 100644
 --- a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetCount_00c0f150.cpp
 +++ b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetCount_00c0f150.cpp
 @@ -10,7 +10,7 @@
@@ -510,6 +347,7 @@ diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetCo
  
  template <class T> long PKCTRList<T>::GetCount()
 diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetFirst_00c0f110.cpp b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetFirst_00c0f110.cpp
+index 141b6f7520..a7d60a4cb6 100644
 --- a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetFirst_00c0f110.cpp
 +++ b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetFirst_00c0f110.cpp
 @@ -10,7 +10,7 @@
@@ -522,6 +360,7 @@ diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetFi
  
  template <class T> T* PKCTRList<T>::GetFirst()
 diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetItemByIndex_00c0f130.cpp b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetItemByIndex_00c0f130.cpp
+index b6fc294f36..6bcecbbb26 100644
 --- a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetItemByIndex_00c0f130.cpp
 +++ b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetItemByIndex_00c0f130.cpp
 @@ -10,7 +10,7 @@
@@ -534,6 +373,7 @@ diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetIt
  
  template <class T> T* PKCTRList<T>::GetItemByIndex(long index)
 diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetLast_00c0f120.cpp b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetLast_00c0f120.cpp
+index 5f9f5a4f75..f82eba7dad 100644
 --- a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetLast_00c0f120.cpp
 +++ b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetLast_00c0f120.cpp
 @@ -10,7 +10,7 @@
@@ -546,6 +386,7 @@ diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetLa
  
  template <class T> T* PKCTRList<T>::GetLast()
 diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_Reserve_00c0f140.cpp b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_Reserve_00c0f140.cpp
+index 81ce6d317c..dc3d60ea4e 100644
 --- a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_Reserve_00c0f140.cpp
 +++ b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_Reserve_00c0f140.cpp
 @@ -10,7 +10,7 @@
@@ -558,6 +399,7 @@ diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_Reser
  
  template <class T> void PKCTRList<T>::Reserve(long count)
 diff --git a/rebuild/src/compiled/00/c0/unattributed_Call00c0f6e0_00c0f6e0.cpp b/rebuild/src/compiled/00/c0/unattributed_Call00c0f6e0_00c0f6e0.cpp
+index 6c2cb516f9..638a27f5a1 100644
 --- a/rebuild/src/compiled/00/c0/unattributed_Call00c0f6e0_00c0f6e0.cpp
 +++ b/rebuild/src/compiled/00/c0/unattributed_Call00c0f6e0_00c0f6e0.cpp
 @@ -1,6 +1,6 @@
@@ -569,6 +411,7 @@ diff --git a/rebuild/src/compiled/00/c0/unattributed_Call00c0f6e0_00c0f6e0.cpp b
  #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
  
 diff --git a/rebuild/src/compiled/00/c0/unattributed_Call00c0f8e0_00c0f8e0.cpp b/rebuild/src/compiled/00/c0/unattributed_Call00c0f8e0_00c0f8e0.cpp
+index 6d2e567332..92f7e4398c 100644
 --- a/rebuild/src/compiled/00/c0/unattributed_Call00c0f8e0_00c0f8e0.cpp
 +++ b/rebuild/src/compiled/00/c0/unattributed_Call00c0f8e0_00c0f8e0.cpp
 @@ -1,7 +1,7 @@
@@ -581,6 +424,7 @@ diff --git a/rebuild/src/compiled/00/c0/unattributed_Call00c0f8e0_00c0f8e0.cpp b
  #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
  
 diff --git a/rebuild/src/compiled/00/c0/unattributed_Call00c0fae0_00c0fae0.cpp b/rebuild/src/compiled/00/c0/unattributed_Call00c0fae0_00c0fae0.cpp
+index 76d54bc058..5f86cfd685 100644
 --- a/rebuild/src/compiled/00/c0/unattributed_Call00c0fae0_00c0fae0.cpp
 +++ b/rebuild/src/compiled/00/c0/unattributed_Call00c0fae0_00c0fae0.cpp
 @@ -1,6 +1,6 @@
@@ -592,6 +436,7 @@ diff --git a/rebuild/src/compiled/00/c0/unattributed_Call00c0fae0_00c0fae0.cpp b
  #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
  
 diff --git a/rebuild/src/compiled/00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0a1b0_00c0a1b0.cpp b/rebuild/src/compiled/00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0a1b0_00c0a1b0.cpp
+index 50e1582925..f3b3111d44 100644
 --- a/rebuild/src/compiled/00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0a1b0_00c0a1b0.cpp
 +++ b/rebuild/src/compiled/00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0a1b0_00c0a1b0.cpp
 @@ -2,7 +2,7 @@
@@ -604,6 +449,7 @@ diff --git a/rebuild/src/compiled/00/c0/unattributed_TransferAllFromCItemCollect
  #include "libpk/PKCTRKeyedList.h"
  
 diff --git a/rebuild/src/compiled/00/c0/unattributed_TryActivate00c0e600_00c0e600.cpp b/rebuild/src/compiled/00/c0/unattributed_TryActivate00c0e600_00c0e600.cpp
+index c2c00f8190..4078a7089a 100644
 --- a/rebuild/src/compiled/00/c0/unattributed_TryActivate00c0e600_00c0e600.cpp
 +++ b/rebuild/src/compiled/00/c0/unattributed_TryActivate00c0e600_00c0e600.cpp
 @@ -3,7 +3,7 @@
@@ -615,7 +461,37 @@ diff --git a/rebuild/src/compiled/00/c0/unattributed_TryActivate00c0e600_00c0e60
  #define FABLE_RETAIL_BANK_CLASS
  #include "libpk/CStreamSoundBank.h"
  #include "libpk/PKCProtectionInstance.h"
+diff --git a/rebuild/src/compiled/00/c1/CAIStateGroupBase_PeekThingSearchTools_00c1e260.cpp b/rebuild/src/compiled/00/c1/CAIStateGroupBase_PeekThingSearchTools_00c1e260.cpp
+index 535517cea2..e8cd96c9e0 100644
+--- a/rebuild/src/compiled/00/c1/CAIStateGroupBase_PeekThingSearchTools_00c1e260.cpp
++++ b/rebuild/src/compiled/00/c1/CAIStateGroupBase_PeekThingSearchTools_00c1e260.cpp
+@@ -1,10 +1,6 @@
+-// CAIStateGroupBase::PeekThingSearchTools  @ 0x00c1e260
+-// __fastcall, returns CThingSearchTools*
+-//
+-// Landed inline notes (they annotated the code this port replaced; kept for the record):
+-//   The callee is a subobject at (field4->field4) + 0x50. Its vptr is at its own
+-//   offset 0; we call vtable slot 8 (0x20), passing the outer 'this' as the arg.
+-//   vtable literal written into this->vptr
++// CDriver::~CDriver() -- takes the driver out of the list of drivers of its bank
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1E260, 25 bytes. Stores the class's own table 0x012B33F0, then calls slot 8 (Remove) of the list at
++//   +0x50 (m_drivers) of the bank, which it reaches through its sample: m_pSample (+4), m_pHost (+4 of the sample).
+ //
+ // Body ported onto the shared headers from the Codex pass 33 unit respell/00c1e260 (naming pass, 2026-12-14). The comments above are the landed
+ // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+diff --git a/rebuild/src/compiled/00/c1/CAnimation_IsFinished_00c1d810.cpp b/rebuild/src/compiled/00/c1/CAnimation_IsFinished_00c1d810.cpp
+index c2325fc72a..adbdff130d 100644
+--- a/rebuild/src/compiled/00/c1/CAnimation_IsFinished_00c1d810.cpp
++++ b/rebuild/src/compiled/00/c1/CAnimation_IsFinished_00c1d810.cpp
+@@ -1,3 +1,6 @@
++// CStreamedSample::GetReadLength() -- how many bytes are read for the sample: the bytes of its first block that stand before it, and its own length
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1D810, 13 bytes.
++// Callee: CSample::GetStreamBlockPrefix 0x00C1E9C0. The length is the first word of the format, +8 of the sample.
+ //
+ // Body ported onto the shared headers from the Codex pass 33 unit respell/00c1d810 (naming pass, 2026-12-14). The comments above are the landed
+ // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
 diff --git a/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1d7f0.cpp b/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1d7f0.cpp
+index 0e79c13c5e..e4058c8979 100644
 --- a/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1d7f0.cpp
 +++ b/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1d7f0.cpp
 @@ -6,16 +6,16 @@
@@ -640,6 +516,7 @@ diff --git a/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1d7f0.cpp b/r
  #include "libpk/CStreamBlockReader.h"
  
 diff --git a/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1ea80.cpp b/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1ea80.cpp
+index 37390bdb8e..eee19553e5 100644
 --- a/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1ea80.cpp
 +++ b/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1ea80.cpp
 @@ -8,16 +8,16 @@
@@ -664,6 +541,7 @@ diff --git a/rebuild/src/compiled/00/c1/CMap_GetMemoryFootprint_00c1ea80.cpp b/r
  #include "libpk/CStreamBlockReader.h"
  
 diff --git a/rebuild/src/compiled/00/c1/CPtrArray_Remove_00c1ebf0.cpp b/rebuild/src/compiled/00/c1/CPtrArray_Remove_00c1ebf0.cpp
+index 077042694c..5808bbb2b6 100644
 --- a/rebuild/src/compiled/00/c1/CPtrArray_Remove_00c1ebf0.cpp
 +++ b/rebuild/src/compiled/00/c1/CPtrArray_Remove_00c1ebf0.cpp
 @@ -17,15 +17,15 @@
@@ -686,6 +564,7 @@ diff --git a/rebuild/src/compiled/00/c1/CPtrArray_Remove_00c1ebf0.cpp b/rebuild/
  
  template<class T> void CPtrArray<T>::Remove(T entry)
 diff --git a/rebuild/src/compiled/00/c1/CScriptOwnerThing_IsUnreferenced_00c1ea20.cpp b/rebuild/src/compiled/00/c1/CScriptOwnerThing_IsUnreferenced_00c1ea20.cpp
+index 8b499e6c15..ba338e7654 100644
 --- a/rebuild/src/compiled/00/c1/CScriptOwnerThing_IsUnreferenced_00c1ea20.cpp
 +++ b/rebuild/src/compiled/00/c1/CScriptOwnerThing_IsUnreferenced_00c1ea20.cpp
 @@ -1,6 +1,6 @@
@@ -719,6 +598,7 @@ diff --git a/rebuild/src/compiled/00/c1/CScriptOwnerThing_IsUnreferenced_00c1ea2
  bool CSample::IsUnreferenced() const
  {
 diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_PlayEvent_00c12e50.cpp b/rebuild/src/compiled/00/c1/CSoundEventManager_PlayEvent_00c12e50.cpp
+index 6045503ac4..90a4ceafe5 100644
 --- a/rebuild/src/compiled/00/c1/CSoundEventManager_PlayEvent_00c12e50.cpp
 +++ b/rebuild/src/compiled/00/c1/CSoundEventManager_PlayEvent_00c12e50.cpp
 @@ -8,7 +8,7 @@
@@ -731,6 +611,7 @@ diff --git a/rebuild/src/compiled/00/c1/CSoundEventManager_PlayEvent_00c12e50.cp
  #define FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
  #define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
 diff --git a/rebuild/src/compiled/00/c1/CUnprovenPointerArrayCUnprovenPointerElement00C1EB30_Expand_00c1eb30.cpp b/rebuild/src/compiled/00/c1/CUnprovenPointerArrayCUnprovenPointerElement00C1EB30_Expand_00c1eb30.cpp
+index 78585f38d2..0ca30020e9 100644
 --- a/rebuild/src/compiled/00/c1/CUnprovenPointerArrayCUnprovenPointerElement00C1EB30_Expand_00c1eb30.cpp
 +++ b/rebuild/src/compiled/00/c1/CUnprovenPointerArrayCUnprovenPointerElement00C1EB30_Expand_00c1eb30.cpp
 @@ -11,15 +11,15 @@
@@ -753,6 +634,7 @@ diff --git a/rebuild/src/compiled/00/c1/CUnprovenPointerArrayCUnprovenPointerEle
  
  #include <string.h>
 diff --git a/rebuild/src/compiled/00/c1/CVtable012b33a4_CVtable012b33a4_00c1e080.cpp b/rebuild/src/compiled/00/c1/CVtable012b33a4_CVtable012b33a4_00c1e080.cpp
+index 1fa9deef1f..56d888b23a 100644
 --- a/rebuild/src/compiled/00/c1/CVtable012b33a4_CVtable012b33a4_00c1e080.cpp
 +++ b/rebuild/src/compiled/00/c1/CVtable012b33a4_CVtable012b33a4_00c1e080.cpp
 @@ -19,15 +19,15 @@
@@ -775,6 +657,7 @@ diff --git a/rebuild/src/compiled/00/c1/CVtable012b33a4_CVtable012b33a4_00c1e080
  
  #ifdef _MSC_VER
 diff --git a/rebuild/src/compiled/00/c1/CVtable012b33a4_CopyData_00c1e090.cpp b/rebuild/src/compiled/00/c1/CVtable012b33a4_CopyData_00c1e090.cpp
+index 85de0d3f53..021c04c402 100644
 --- a/rebuild/src/compiled/00/c1/CVtable012b33a4_CopyData_00c1e090.cpp
 +++ b/rebuild/src/compiled/00/c1/CVtable012b33a4_CopyData_00c1e090.cpp
 @@ -13,15 +13,15 @@
@@ -797,6 +680,7 @@ diff --git a/rebuild/src/compiled/00/c1/CVtable012b33a4_CopyData_00c1e090.cpp b/
  
  #include <string.h>
 diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1d9a0_00c1d9a0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1d9a0_00c1d9a0.cpp
+index 8f39f98871..4687cadc3e 100644
 --- a/rebuild/src/compiled/00/c1/gapscan_sub00c1d9a0_00c1d9a0.cpp
 +++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1d9a0_00c1d9a0.cpp
 @@ -9,15 +9,15 @@
@@ -819,6 +703,7 @@ diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1d9a0_00c1d9a0.cpp b/rebui
  
  long CSample::GetHeaderSize()
 diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0c0_00c1e0c0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1e0c0_00c1e0c0.cpp
+index 36f2cecc77..457820075a 100644
 --- a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0c0_00c1e0c0.cpp
 +++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1e0c0_00c1e0c0.cpp
 @@ -9,15 +9,15 @@
@@ -841,6 +726,7 @@ diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0c0_00c1e0c0.cpp b/rebui
  
  long CMemorySample::IsStreamed()
 diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0d0_00c1e0d0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1e0d0_00c1e0d0.cpp
+index 8f00d867bd..8e39c61def 100644
 --- a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0d0_00c1e0d0.cpp
 +++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1e0d0_00c1e0d0.cpp
 @@ -10,15 +10,15 @@
@@ -863,6 +749,7 @@ diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0d0_00c1e0d0.cpp b/rebui
  
  long CMemorySample::IsCompressed()
 diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0e0_00c1e0e0.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1e0e0_00c1e0e0.cpp
+index 237cf4748a..74758de112 100644
 --- a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0e0_00c1e0e0.cpp
 +++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1e0e0_00c1e0e0.cpp
 @@ -9,15 +9,15 @@
@@ -885,6 +772,7 @@ diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1e0e0_00c1e0e0.cpp b/rebui
  
  long CSample::GetStreamPosition()
 diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1ea50_00c1ea50.cpp b/rebuild/src/compiled/00/c1/gapscan_sub00c1ea50_00c1ea50.cpp
+index 6023b036b9..ea2cdb232c 100644
 --- a/rebuild/src/compiled/00/c1/gapscan_sub00c1ea50_00c1ea50.cpp
 +++ b/rebuild/src/compiled/00/c1/gapscan_sub00c1ea50_00c1ea50.cpp
 @@ -9,15 +9,15 @@
@@ -907,6 +795,7 @@ diff --git a/rebuild/src/compiled/00/c1/gapscan_sub00c1ea50_00c1ea50.cpp b/rebui
  
  long CSample::ReadIntoBuffer(CSoundEventManager*,CStreamBuffer*)
 diff --git a/rebuild/src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp b/rebuild/src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp
+index 2f1282179b..1a4535f16d 100644
 --- a/rebuild/src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp
 +++ b/rebuild/src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp
 @@ -3,6 +3,6 @@
@@ -918,6 +807,7 @@ diff --git a/rebuild/src/compiled/00/c1/global_LoadBankFile_00c174a0.cpp b/rebui
  // TU: the unit of OpenBankFile 0x00C17640, included below (no code of its own; Option S).
  #include "../src/compiled/00/c1/global_OpenBankFile_00c17640.cpp"
 diff --git a/rebuild/src/compiled/00/c1/global_OpenBankFile_00c17640.cpp b/rebuild/src/compiled/00/c1/global_OpenBankFile_00c17640.cpp
+index ee7dcadb45..a5b99ba1cc 100644
 --- a/rebuild/src/compiled/00/c1/global_OpenBankFile_00c17640.cpp
 +++ b/rebuild/src/compiled/00/c1/global_OpenBankFile_00c17640.cpp
 @@ -5,7 +5,7 @@
@@ -930,6 +820,7 @@ diff --git a/rebuild/src/compiled/00/c1/global_OpenBankFile_00c17640.cpp b/rebui
  #define FABLE_RETAIL_BANK_CLASS
  #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 diff --git a/rebuild/src/compiled/00/c1/global_ProcessBankEntry_00c16d90.cpp b/rebuild/src/compiled/00/c1/global_ProcessBankEntry_00c16d90.cpp
+index be21ca4fb3..eac86866d4 100644
 --- a/rebuild/src/compiled/00/c1/global_ProcessBankEntry_00c16d90.cpp
 +++ b/rebuild/src/compiled/00/c1/global_ProcessBankEntry_00c16d90.cpp
 @@ -3,6 +3,6 @@
@@ -941,6 +832,7 @@ diff --git a/rebuild/src/compiled/00/c1/global_ProcessBankEntry_00c16d90.cpp b/r
  // TU: the unit of OpenBankFile 0x00C17640, included below (no code of its own; Option S).
  #include "../src/compiled/00/c1/global_OpenBankFile_00c17640.cpp"
 diff --git a/rebuild/src/compiled/00/c1/global_ReadBankInfoCount_00c16e10.cpp b/rebuild/src/compiled/00/c1/global_ReadBankInfoCount_00c16e10.cpp
+index 3e56fe8078..b52cb789fb 100644
 --- a/rebuild/src/compiled/00/c1/global_ReadBankInfoCount_00c16e10.cpp
 +++ b/rebuild/src/compiled/00/c1/global_ReadBankInfoCount_00c16e10.cpp
 @@ -15,7 +15,7 @@
@@ -953,6 +845,7 @@ diff --git a/rebuild/src/compiled/00/c1/global_ReadBankInfoCount_00c16e10.cpp b/
  #include "libpk/CBankProcessor.h"
  #include "libpk/CSegmentFile.h"
 diff --git a/rebuild/src/compiled/00/c1/global_ReadDeferredBank_00c16f00.cpp b/rebuild/src/compiled/00/c1/global_ReadDeferredBank_00c16f00.cpp
+index 6af47e940f..6334e3ef7a 100644
 --- a/rebuild/src/compiled/00/c1/global_ReadDeferredBank_00c16f00.cpp
 +++ b/rebuild/src/compiled/00/c1/global_ReadDeferredBank_00c16f00.cpp
 @@ -3,6 +3,6 @@
@@ -964,6 +857,7 @@ diff --git a/rebuild/src/compiled/00/c1/global_ReadDeferredBank_00c16f00.cpp b/r
  // TU: the unit of OpenBankFile 0x00C17640, included below (no code of its own; Option S).
  #include "../src/compiled/00/c1/global_OpenBankFile_00c17640.cpp"
 diff --git a/rebuild/src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp b/rebuild/src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp
+index 63ac573c24..50a1a5c6c7 100644
 --- a/rebuild/src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp
 +++ b/rebuild/src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp
 @@ -3,6 +3,6 @@
@@ -975,6 +869,7 @@ diff --git a/rebuild/src/compiled/00/c1/global_ReadMetadataBank_00c17400.cpp b/r
  // TU: the unit of OpenBankFile 0x00C17640, included below (no code of its own; Option S).
  #include "../src/compiled/00/c1/global_OpenBankFile_00c17640.cpp"
 diff --git a/rebuild/src/compiled/00/c1/global_RunProcessor_00c16ce0.cpp b/rebuild/src/compiled/00/c1/global_RunProcessor_00c16ce0.cpp
+index c83557c37b..8e7e52082f 100644
 --- a/rebuild/src/compiled/00/c1/global_RunProcessor_00c16ce0.cpp
 +++ b/rebuild/src/compiled/00/c1/global_RunProcessor_00c16ce0.cpp
 @@ -3,6 +3,6 @@
@@ -985,7 +880,19 @@ diff --git a/rebuild/src/compiled/00/c1/global_RunProcessor_00c16ce0.cpp b/rebui
 +// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was RunProcessor, and its mangled name held the bank's older descriptive class name.
  // TU: the unit of OpenBankFile 0x00C17640, included below (no code of its own; Option S).
  #include "../src/compiled/00/c1/global_OpenBankFile_00c17640.cpp"
+diff --git a/rebuild/src/compiled/00/c1/global_operatornew_00c1eb10.cpp b/rebuild/src/compiled/00/c1/global_operatornew_00c1eb10.cpp
+index a4fb8273c1..9d075620e1 100644
+--- a/rebuild/src/compiled/00/c1/global_operatornew_00c1eb10.cpp
++++ b/rebuild/src/compiled/00/c1/global_operatornew_00c1eb10.cpp
+@@ -1,3 +1,6 @@
++// CSample::~CSample() -- takes the sample out of the pointer array of its bank
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1EB10, 19 bytes. Stores the class's own table 0x012B3404, then removes itself from the array at +0x2C
++//   (m_samples) of the bank m_pHost (+4).
+ //
+ // Body ported onto the shared headers from the Codex pass 33 unit respell/00c1eb10 (naming pass, 2026-12-14). The comments above are the landed
+ // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
 diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_AddEventTrigger_00c2e7a0.cpp b/rebuild/src/compiled/00/c2/CBankProcessor_AddEventTrigger_00c2e7a0.cpp
+index cae5272a0a..17a692c884 100644
 --- a/rebuild/src/compiled/00/c2/CBankProcessor_AddEventTrigger_00c2e7a0.cpp
 +++ b/rebuild/src/compiled/00/c2/CBankProcessor_AddEventTrigger_00c2e7a0.cpp
 @@ -26,7 +26,7 @@
@@ -998,6 +905,7 @@ diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_AddEventTrigger_00c2e7a0.
  //   and PKCAutoDeleteArray have no shared header (CBankProcessor.h only forward-declares CEventRecord) and stay local. The trigger ctor now
  //   binds ??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z (was ??0CEventTriggerRef@@QAE@PAUCItemDispatcher@@VCString@@_N@Z).
 diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_AddNumberTriggers_00c2e4d0.cpp b/rebuild/src/compiled/00/c2/CBankProcessor_AddNumberTriggers_00c2e4d0.cpp
+index 63351e8ce3..13bae59e6a 100644
 --- a/rebuild/src/compiled/00/c2/CBankProcessor_AddNumberTriggers_00c2e4d0.cpp
 +++ b/rebuild/src/compiled/00/c2/CBankProcessor_AddNumberTriggers_00c2e4d0.cpp
 @@ -18,7 +18,7 @@
@@ -1010,6 +918,7 @@ diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_AddNumberTriggers_00c2e4d
  //   models are gone. InsertDriver now binds ?InsertDriver@CEventTriggerRef@@QAEJKPAX@Z (was ...QAEXKPAUCDriver@@@Z).
  #define FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23
 diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_AddSampleNameTriggers_00c2e610.cpp b/rebuild/src/compiled/00/c2/CBankProcessor_AddSampleNameTriggers_00c2e610.cpp
+index 567ea596ac..8b850aacae 100644
 --- a/rebuild/src/compiled/00/c2/CBankProcessor_AddSampleNameTriggers_00c2e610.cpp
 +++ b/rebuild/src/compiled/00/c2/CBankProcessor_AddSampleNameTriggers_00c2e610.cpp
 @@ -16,7 +16,7 @@
@@ -1022,6 +931,7 @@ diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_AddSampleNameTriggers_00c
  #include "libpk/CBankProcessor.h"
  
 diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e0c0.cpp b/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e0c0.cpp
+index ddb7fe8f97..9c0d06e24f 100644
 --- a/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e0c0.cpp
 +++ b/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e0c0.cpp
 @@ -1,6 +1,6 @@
@@ -1033,6 +943,7 @@ diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e0c0.c
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2E0C0, oracle length 120 bytes. Built under /EHsc.
  // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; mov eax,[a] ; mov edx,[c] ; push ebx ; push esi ; mov esi,ecx ; mov ecx,[b] ; mov [esi+4],ecx ; lea ecx,[esi+0Ch] ; mov [esp+8],esi ; mov [esi],eax ; mov [esi+8],edx ; call CDriverMap::CDriverIndexMap ; xor ebx,ebx ; lea ecx,[esi+3Ch] ; mov [esp+14h],ebx ; call CSampleMap::CSampleMap ; mov ecx,[esp+0Ch] ; mov [esi+6Ch],ebx ; mov [esi+70h],ebx ; mov [esi+74h],bl ; ... ; mov [esi+7Ah],bl ; mov eax,esi ; pop esi ; pop ebx ; mov fs:[0],ecx ; add esp,10h ; ret 0Ch
 diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e140.cpp b/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e140.cpp
+index bc9b882ccb..d32ffcd311 100644
 --- a/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e140.cpp
 +++ b/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e140.cpp
 @@ -15,13 +15,13 @@
@@ -1052,6 +963,7 @@ diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_CBankProcessor_00c2e140.c
      CDriverIndexMap     m_drivers;                   // +0x0c
      CSampleIndexMap     m_samples;                   // +0x3c
 diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_Load_00c2eb00.cpp b/rebuild/src/compiled/00/c2/CBankProcessor_Load_00c2eb00.cpp
+index 879ff225c1..57fd03ee8f 100644
 --- a/rebuild/src/compiled/00/c2/CBankProcessor_Load_00c2eb00.cpp
 +++ b/rebuild/src/compiled/00/c2/CBankProcessor_Load_00c2eb00.cpp
 @@ -14,7 +14,7 @@
@@ -1064,6 +976,7 @@ diff --git a/rebuild/src/compiled/00/c2/CBankProcessor_Load_00c2eb00.cpp b/rebui
  // CBankProcessor (was the local CBankProcessor / CBankData / CLoadLog models).
  #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 diff --git a/rebuild/src/compiled/00/c3/CGameScriptInterface_EntitySetAsOpinionSource_00c308a0.cpp b/rebuild/src/compiled/00/c3/CGameScriptInterface_EntitySetAsOpinionSource_00c308a0.cpp
+index 55b6932ffd..7b477293b4 100644
 --- a/rebuild/src/compiled/00/c3/CGameScriptInterface_EntitySetAsOpinionSource_00c308a0.cpp
 +++ b/rebuild/src/compiled/00/c3/CGameScriptInterface_EntitySetAsOpinionSource_00c308a0.cpp
 @@ -3,19 +3,19 @@
@@ -1093,6 +1006,7 @@ diff --git a/rebuild/src/compiled/00/c3/CGameScriptInterface_EntitySetAsOpinionS
      }
  }
 diff --git a/rebuild/src/compiled/00/c3/CIndexMap00c3ab50_Add_00c3ab50.cpp b/rebuild/src/compiled/00/c3/CIndexMap00c3ab50_Add_00c3ab50.cpp
+index 088f0ade3c..59a4b05533 100644
 --- a/rebuild/src/compiled/00/c3/CIndexMap00c3ab50_Add_00c3ab50.cpp
 +++ b/rebuild/src/compiled/00/c3/CIndexMap00c3ab50_Add_00c3ab50.cpp
 @@ -13,13 +13,12 @@
@@ -1112,6 +1026,7 @@ diff --git a/rebuild/src/compiled/00/c3/CIndexMap00c3ab50_Add_00c3ab50.cpp b/reb
  struct SIndexNode_00c3ab50 {                           // 8 bytes
      void* m_pValue;                                         // +0x00
 diff --git a/rebuild/src/compiled/00/c3/CSampleIndexMap_Add_00c3b0e0.cpp b/rebuild/src/compiled/00/c3/CSampleIndexMap_Add_00c3b0e0.cpp
+index d5b940957c..221753c450 100644
 --- a/rebuild/src/compiled/00/c3/CSampleIndexMap_Add_00c3b0e0.cpp
 +++ b/rebuild/src/compiled/00/c3/CSampleIndexMap_Add_00c3b0e0.cpp
 @@ -13,7 +13,7 @@
@@ -1124,6 +1039,7 @@ diff --git a/rebuild/src/compiled/00/c3/CSampleIndexMap_Add_00c3b0e0.cpp b/rebui
  //   was the CMessageLog_00c3b0e0 / local CString stand-ins.
  // agentNF57 (q10484): the class is the bank processor's sample map, which libpk/CBankProcessor.h already names CSampleIndexMap
 diff --git a/rebuild/src/compiled/00/c3/unattributed_Call00c30be0_00c30be0.cpp b/rebuild/src/compiled/00/c3/unattributed_Call00c30be0_00c30be0.cpp
+index 31cd2e4036..b135748fa0 100644
 --- a/rebuild/src/compiled/00/c3/unattributed_Call00c30be0_00c30be0.cpp
 +++ b/rebuild/src/compiled/00/c3/unattributed_Call00c30be0_00c30be0.cpp
 @@ -1,6 +1,6 @@
@@ -1134,7 +1050,401 @@ diff --git a/rebuild/src/compiled/00/c3/unattributed_Call00c30be0_00c30be0.cpp b
  #define FABLE_RETAIL_ITEM_ADAPTERS
  #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
  
+diff --git a/rebuild/tests/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40_test.cpp b/rebuild/tests/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40_test.cpp
+index 8f23e6d478..1a23f279e0 100644
+--- a/rebuild/tests/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40_test.cpp
++++ b/rebuild/tests/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40_test.cpp
+@@ -1,48 +1,143 @@
+-// behaviour test for 0x00C0EB40 CStreamSoundBank::DeleteAllWatchers: delete the first Watcher of the list until the list is empty
++// Behaviour test for 0x00C0EB40: the first group of the bank is deleted until its list is empty; an empty list deletes nothing. It runs the row's own code.
+ #include <cstdio>
+-
+-struct CWatcher { int m_id; };
+-
+-struct CWatcherList {
+-    CWatcher* m_items[8];
+-    int m_count;
+-    CWatcherList() : m_count(0) { }
+-    virtual ~CWatcherList() { }
+-    virtual void Remove(CWatcher* item)
+-    {
+-        for (int i = 0; i < m_count; ++i)
+-            if (m_items[i] == item) { for (int j = i + 1; j < m_count; ++j) m_items[j - 1] = m_items[j]; --m_count; return; }
+-    }
+-    virtual void Add(CWatcher* item) { m_items[m_count++] = item; }
+-    virtual CWatcher* GetFirst() { return m_count ? m_items[0] : 0; }
+-};
+-
+-static int g_deleted = 0, g_lastId = -1;
+-
+-struct CStreamSoundBank {
+-    CWatcherList m_watchers;
+-    void DeleteWatcher(CWatcher* item) { m_watchers.Remove(item); ++g_deleted; g_lastId = item->m_id; }   // stand-in for the out-of-line delete
+-    void DeleteAllWatchers();
+-};
+-
+-void CStreamSoundBank::DeleteAllWatchers()
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); if (!same) std::printf("[%s] ", g_log); g_log[0] = 0; return same; }
++static char* g_base = 0; static void At(const char* what, const void* where) { char s[64]; std::sprintf(s, "%s:%lx", what, (unsigned long)((const char*)where - g_base)); Log(s); }
++static const void* g_a[8]; static long g_n[8]; static int g_nLocks = 0; static void* g_freed = 0; static int g_nFreed = 0; static size_t g_size = 0; static long g_mode[4]; static int g_nMode = 0; static void* g_allocator = &g_base;
++void* __cdecl operator new(size_t size) { g_size = size; return std::calloc(1, size); }
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++PKCTRMorphable::PKCTRMorphable(long mode) { Implementation = reinterpret_cast<PKCContainer_00c17b70*>(std::calloc(1, 0x80)); g_mode[g_nMode++ & 3] = mode; }
++struct SBox { void* items[16]; long count; };
++#define THEBOX (reinterpret_cast<SBox*>(Implementation))
++PKCTRMorphable::~PKCTRMorphable() { At("~list", this); }
++int PKCTRMorphable::IsArray() { return 0; }  int PKCTRMorphable::IsTree() { return 0; }  void PKCTRMorphable::MorphToArray(void* owner) { At("array", owner); }  void PKCTRMorphable::MorphToTree(void* owner) { At("tree", owner); }  void PKCTRMorphable::Reserve(long) { }
++void PKCTRMorphable::Add(void*, void* item) { THEBOX->items[THEBOX->count++] = item; }
++void PKCTRMorphable::Remove(void*, void* item)
++{
++    for (long i = 0; i < THEBOX->count; ++i)
++        if (THEBOX->items[i] == item) { for (long j = i + 1; j < THEBOX->count; ++j) THEBOX->items[j - 1] = THEBOX->items[j]; --THEBOX->count; return; }
++}
++void* PKCTRMorphable::Find(void*, const void*) { return 0; }  void* PKCTRMorphable::FindByKey(void*, const void*) { return 0; }  void* PKCTRMorphable::GetItemByIndex(long index) { return index < THEBOX->count ? THEBOX->items[index] : 0; }
++long PKCTRMorphable::GetCount() { return THEBOX->count; }  void* PKCTRMorphable::GetFirst() { return THEBOX->count ? THEBOX->items[0] : 0; }  void* PKCTRMorphable::GetLast() { return 0; }
++void PKCTRMorphable::ForEach(void* visitor) { for (long i = 0; i < THEBOX->count; ++i) { } }
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, 0x80)); }
++PKCTRRedblackTree::~PKCTRRedblackTree() { At("~list", this); }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 0; }  void PKCTRRedblackTree::MorphToArray(void* owner) { At("array", owner); }  void PKCTRRedblackTree::MorphToTree(void* owner) { At("tree", owner); }  void PKCTRRedblackTree::Reserve(long) { }
++void PKCTRRedblackTree::Add(void*, void* item) { (reinterpret_cast<SBox*>(PAllocator))->items[(reinterpret_cast<SBox*>(PAllocator))->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
+ {
+-    CWatcher* item = m_watchers.GetFirst();
+-    while (item) {
+-        DeleteWatcher(item);
+-        item = m_watchers.GetFirst();
+-    }
++    for (long i = 0; i < (reinterpret_cast<SBox*>(PAllocator))->count; ++i)
++        if ((reinterpret_cast<SBox*>(PAllocator))->items[i] == item) { for (long j = i + 1; j < (reinterpret_cast<SBox*>(PAllocator))->count; ++j) (reinterpret_cast<SBox*>(PAllocator))->items[j - 1] = (reinterpret_cast<SBox*>(PAllocator))->items[j]; --(reinterpret_cast<SBox*>(PAllocator))->count; return; }
+ }
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }  void* PKCTRRedblackTree::GetItemByIndex(long index) { return index < (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[index] : 0; }
++long PKCTRRedblackTree::GetCount() { return (reinterpret_cast<SBox*>(PAllocator))->count; }  void* PKCTRRedblackTree::GetFirst() { return (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }
++void PKCTRRedblackTree::ForEach(void* visitor) { for (long i = 0; i < (reinterpret_cast<SBox*>(PAllocator))->count; ++i) { } }
++template <class T> void PKCTRList<T>::MorphToArray() { m_pImpl->MorphToArray(this); }
++template <class T> void PKCTRList<T>::MorphToTree() { m_pImpl->MorphToTree(this); }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRKeyedList<T, V, Getter>::FindByKey(const V& key) { for (long i = 0; i < this->GetCount(); ++i) if (!std::memcmp(&(this->GetItemByIndex(i)->*Getter)(), &key, sizeof(V))) return this->GetItemByIndex(i);  return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& key) { for (long i = 0; i < this->GetCount(); ++i) if (!std::memcmp(&(this->GetItemByIndex(i)->*Getter)(), &key, sizeof(V))) return this->GetItemByIndex(i);  return 0; }
+ 
++void CStreamSoundBank::RemoveDeferredTriggerTable() { }
++static CDriverGroup* g_deleted[8]; static int g_nDeleted = 0;
++void CStreamSoundBank::DeleteGroup(CDriverGroup* group) { m_groups.Remove(group); g_deleted[g_nDeleted++] = group; }     // the real one runs the destructor, which leaves the list
++CStreamSoundBank::CStreamSoundBank(CSoundSystem* system) : m_bufferedSamples(1), m_drivers(1), m_deferredTriggers(1), m_groups(0) { Log("bank"); m_pStream = 0; m_pSystem = system; }
++CStreamSoundBank::~CStreamSoundBank() { At("~bank", this); }
++void CStreamSoundBank::DeleteMe() { }
++unsigned int CStreamSoundBank::GetAudioDriverCount() { return 0; }
++LHA::CDriver* CStreamSoundBank::GetAudioDriver(unsigned int) { return 0; }
++int CStreamSoundBank::GetDeferredTriggerParams(unsigned int, unsigned int&, unsigned int&) { return 0; }
++bool CStreamSoundBank::SetBinaryLocation(const unsigned short*) { return false; }
++void CStreamSoundBank::DeleteAllDrivers() { At("drivers", this); }
++void CStreamSoundBank::DeleteAllSamples() { At("samples", this); }
++CDriver* CStreamSoundBank::GetDriver(unsigned long index) { Log("driver"); return m_drivers.GetItemByIndex((long)index); }
++unsigned long CStreamSoundBank::GetAlignment() const { Log("alignment"); return 0x300; }
++void CStreamSoundBank::Lock() { Log("bank.Lock"); }
++void CStreamSoundBank::Unlock() { Log("bank.Unlock"); }
++CItemDispatcher::CItemDispatcher() : m_items(7), m_names(7) { At("items", this); g_nMode = 0; }
++CItemDispatcher::~CItemDispatcher() { At("~items", this); }
++CSample::CSample(CStreamSoundBank* bank, const CAudioFormat& format) { Log("sample"); m_pHost = bank; g_a[7] = &format; }
++CSample::~CSample() { Log("~sample"); }
++long CSample::ReadIntoBuffer(CSoundEventManager*, CStreamBuffer*) { return 0; }
++long CSample::GetHeaderSize() { return 0; }
++long CSample::GetStreamPosition() { return 0; }
++CStreamedSample::CStreamedSample(CStreamSoundBank* bank, unsigned long position, const CAudioFormat& format) : CSample(bank, format), m_position(position) { Log("streamed"); }
++CStreamedSample::~CStreamedSample() { Log("~CStreamedSample"); }
++long CStreamedSample::ReadIntoBuffer(CSoundEventManager*, CStreamBuffer*) { return 0; }
++long CStreamedSample::CopyData(void*) { return 0; }
++long CStreamedSample::IsStreamed() { return 0; }
++long CStreamedSample::IsCompressed() { return 0; }
++long CStreamedSample::GetStreamPosition() { return 0; }
++CBufferedSample::CBufferedSample(CStreamSoundBank* bank, unsigned long position, long headerSize, long compressed, const CAudioFormat& format) : CSample(bank, format), m_compressed(compressed), m_headerSize(headerSize), m_position(position) { Log("buffered"); }
++CBufferedSample::~CBufferedSample() { Log("~CBufferedSample"); }
++long CBufferedSample::CopyData(void*) { return 0; }
++long CBufferedSample::IsStreamed() { return 0; }
++long CBufferedSample::IsCompressed() { return 0; }
++long CBufferedSample::GetHeaderSize() { return 0; }
++long CBufferedSample::GetStreamPosition() { return 0; }
++unsigned long CStreamedSample::GetAlignedPosition() { return 0x1a00; }
++unsigned long CStreamedSample::GetFirstBlock() { return 11; }
++unsigned long CStreamedSample::GetBlockCount() { return 22; }
++unsigned long CStreamedSample::GetReadLength() { return 33; }
++CSoundPlayParameters::CSoundPlayParameters() { }
++CDriver::CDriver(CSample* sample, const CSoundPlayParameters& params) : m_pSample(sample) { Log("play"); g_a[6] = &params; }
++CDriver::~CDriver() { }
++int CDriver::CalculateNumBytesToHold16BitData() { return 0; }
++int CDriver::SyncLoad16BitData(void*, unsigned int&, unsigned int&) { return 0; }
++int CDriver::GetNumChannels() { return 0; }
++int CDriver::GetSampleRate() { return 0; }
++float CDriver::GetApproxDurationInSecs() { return 0; }
++LHA::CBank::~CBank() { }
++static CStreamSoundBank* NewBank()      // a bank as its members see it: the lists are built, the rest is zero
++{
++    CStreamSoundBank* bank = static_cast<CStreamSoundBank*>(std::calloc(1, sizeof(CStreamSoundBank))); g_base = (char*)bank;
++    new (&bank->m_bufferedSamples) CBufferedSampleList(1); new (&bank->m_drivers) CDriverList(1); new (&bank->m_deferredTriggers) CDeferredTriggerList(1); new (&bank->m_groups) CDriverGroupList(0); g_nMode = 0;
++    return bank;
++}
++static CDriver* AddDriver(CStreamSoundBank* bank) { CDriver* driver = static_cast<CDriver*>(std::calloc(1, sizeof(CDriver))); bank->m_drivers.Add(driver); return driver; }
++static int Check()
++{
++    CStreamSoundBank* bank = NewBank(); CDriverGroup* group[3];
++    bank->DeleteAllGroups();
++    if (g_nDeleted != 0) return 1;
++    for (int i = 0; i < 3; ++i) { group[i] = static_cast<CDriverGroup*>(std::calloc(1, sizeof(CDriverGroup))); bank->m_groups.Add(group[i]); }
++    AddDriver(bank);
++    bank->DeleteAllGroups();
++    if (g_nDeleted != 3 || bank->m_groups.GetCount() != 0) return 2;
++    if (g_deleted[0] != group[0] || g_deleted[1] != group[1] || g_deleted[2] != group[2]) return 3;
++    if (bank->m_drivers.GetCount() != 1) return 4;      // the other lists stay
++    return 0;
++}
+ int main()
+ {
+-    CWatcher items[3] = { { 1 }, { 2 }, { 3 } };
+-    CStreamSoundBank host;
+-    host.DeleteAllWatchers();
+-    if (g_deleted != 0) { std::printf("00c0eb40_TEST FAIL\n"); return 1; }
+-    for (int i = 0; i < 3; ++i) host.m_watchers.Add(&items[i]);
+-    host.DeleteAllWatchers();
+-    if (g_deleted != 3 || g_lastId != 3 || host.m_watchers.m_count != 0) { std::printf("00c0eb40_TEST FAIL\n"); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c0eb40 FAIL step %d\n", step); return 1; }
+     std::printf("00c0eb40_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/c0/CScriptHost_PurgeUnreferencedOwners_00c0ec90_test.cpp b/rebuild/tests/00/c0/CScriptHost_PurgeUnreferencedOwners_00c0ec90_test.cpp
+index 35177d18a0..8764b401fb 100644
+--- a/rebuild/tests/00/c0/CScriptHost_PurgeUnreferencedOwners_00c0ec90_test.cpp
++++ b/rebuild/tests/00/c0/CScriptHost_PurgeUnreferencedOwners_00c0ec90_test.cpp
+@@ -1,54 +1,152 @@
+-// behaviour test for 0x00C0EC90 CStreamSoundBank::DeleteUnreferencedSamples: while purging is on, destroy the first unreferenced owner until none is left
++// Behaviour test for 0x00C0EC90: while the bank's +0x48 is set, the samples without a reference are deleted, the first one first; the others keep their order. It runs the row's own code.
+ #include <cstdio>
+-
+-struct CScriptOwnerThing {
+-    bool m_unreferenced;
+-    bool IsUnreferenced() const { return m_unreferenced; }   // stand-in for 0x00C1EA20
+-};
+-
+-static int g_destroyed = 0;
+-
+-struct CStreamSoundBank {
+-    CScriptOwnerThing** m_owners;
+-    unsigned long m_ownersCapacity;
+-    unsigned long m_ownerCount;
+-    long m_purge;
+-    void DeleteSample(CScriptOwnerThing* owner)               // stand-in for 0x00C0EC10: unlink from the array
+-    {
+-        ++g_destroyed;
+-        for (unsigned long i = 0; i < m_ownerCount; ++i)
+-            if (m_owners[i] == owner) { for (unsigned long j = i + 1; j < m_ownerCount; ++j) m_owners[j - 1] = m_owners[j]; --m_ownerCount; return; }
+-    }
+-    void DeleteUnreferencedSamples();
+-};
+-
+-void CStreamSoundBank::DeleteUnreferencedSamples()
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include "../src/compiled/00/c0/CScriptHost_PurgeUnreferencedOwners_00c0ec90.cpp"
++static char g_log[512]; static void Log(const char* what) { std::strcat(g_log, what); std::strcat(g_log, " "); }
++static int Said(const char* what) { int same = !std::strcmp(g_log, what); if (!same) std::printf("[%s] ", g_log); g_log[0] = 0; return same; }
++static char* g_base = 0; static void At(const char* what, const void* where) { char s[64]; std::sprintf(s, "%s:%lx", what, (unsigned long)((const char*)where - g_base)); Log(s); }
++static const void* g_a[8]; static long g_n[8]; static int g_nLocks = 0; static void* g_freed = 0; static int g_nFreed = 0; static size_t g_size = 0; static long g_mode[4]; static int g_nMode = 0; static void* g_allocator = &g_base;
++void* __cdecl operator new(size_t size) { g_size = size; return std::calloc(1, size); }
++void __cdecl operator delete(void* block) { g_freed = block; ++g_nFreed; }
++int PKCContainer_00c17b70::IsArray() { return 0; }  int PKCContainer_00c17b70::IsTree() { return 0; }  void PKCContainer_00c17b70::MorphToArray(void*) { }  void PKCContainer_00c17b70::MorphToTree(void*) { }  void PKCContainer_00c17b70::Reserve(long) { }
++void PKCContainer_00c17b70::Add(void*, void*) { }  void PKCContainer_00c17b70::Remove(void*, void*) { }  void* PKCContainer_00c17b70::Find(void*, const void*) { return 0; }  void* PKCContainer_00c17b70::FindByKey(void*, const void*) { return 0; }
++void* PKCContainer_00c17b70::GetItemByIndex(long) { return 0; }  long PKCContainer_00c17b70::GetCount() { return 0; }  void* PKCContainer_00c17b70::GetFirst() { return 0; }  void* PKCContainer_00c17b70::GetLast() { return 0; }  void PKCContainer_00c17b70::ForEach(void*) { }
++PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
++PKCTRMorphable::PKCTRMorphable(long mode) { Implementation = reinterpret_cast<PKCContainer_00c17b70*>(std::calloc(1, 0x80)); g_mode[g_nMode++ & 3] = mode; }
++struct SBox { void* items[16]; long count; };
++#define THEBOX (reinterpret_cast<SBox*>(Implementation))
++PKCTRMorphable::~PKCTRMorphable() { At("~list", this); }
++int PKCTRMorphable::IsArray() { return 0; }  int PKCTRMorphable::IsTree() { return 0; }  void PKCTRMorphable::MorphToArray(void* owner) { At("array", owner); }  void PKCTRMorphable::MorphToTree(void* owner) { At("tree", owner); }  void PKCTRMorphable::Reserve(long) { }
++void PKCTRMorphable::Add(void*, void* item) { THEBOX->items[THEBOX->count++] = item; }
++void PKCTRMorphable::Remove(void*, void* item)
+ {
+-    if (m_purge) {
+-        for (;;) {
+-            CScriptOwnerThing* found = 0;
+-            for (unsigned long i = 0; !found && i < m_ownerCount; ++i) {
+-                CScriptOwnerThing* owner = m_owners[i];
+-                if (owner->IsUnreferenced())
+-                    found = owner;
+-            }
+-            if (!found)
+-                break;
+-            DeleteSample(found);
+-        }
+-    }
++    for (long i = 0; i < THEBOX->count; ++i)
++        if (THEBOX->items[i] == item) { for (long j = i + 1; j < THEBOX->count; ++j) THEBOX->items[j - 1] = THEBOX->items[j]; --THEBOX->count; return; }
+ }
++void* PKCTRMorphable::Find(void*, const void*) { return 0; }  void* PKCTRMorphable::FindByKey(void*, const void*) { return 0; }  void* PKCTRMorphable::GetItemByIndex(long index) { return index < THEBOX->count ? THEBOX->items[index] : 0; }
++long PKCTRMorphable::GetCount() { return THEBOX->count; }  void* PKCTRMorphable::GetFirst() { return THEBOX->count ? THEBOX->items[0] : 0; }  void* PKCTRMorphable::GetLast() { return 0; }
++void PKCTRMorphable::ForEach(void* visitor) { for (long i = 0; i < THEBOX->count; ++i) { } }
++PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { g_allocator = allocator; PAllocator = reinterpret_cast<PKCTRAllocator*>(std::calloc(1, 0x80)); }
++PKCTRRedblackTree::~PKCTRRedblackTree() { At("~list", this); }
++int PKCTRRedblackTree::IsArray() { return 0; }  int PKCTRRedblackTree::IsTree() { return 0; }  void PKCTRRedblackTree::MorphToArray(void* owner) { At("array", owner); }  void PKCTRRedblackTree::MorphToTree(void* owner) { At("tree", owner); }  void PKCTRRedblackTree::Reserve(long) { }
++void PKCTRRedblackTree::Add(void*, void* item) { (reinterpret_cast<SBox*>(PAllocator))->items[(reinterpret_cast<SBox*>(PAllocator))->count++] = item; }
++void PKCTRRedblackTree::Remove(void*, void* item)
++{
++    for (long i = 0; i < (reinterpret_cast<SBox*>(PAllocator))->count; ++i)
++        if ((reinterpret_cast<SBox*>(PAllocator))->items[i] == item) { for (long j = i + 1; j < (reinterpret_cast<SBox*>(PAllocator))->count; ++j) (reinterpret_cast<SBox*>(PAllocator))->items[j - 1] = (reinterpret_cast<SBox*>(PAllocator))->items[j]; --(reinterpret_cast<SBox*>(PAllocator))->count; return; }
++}
++void* PKCTRRedblackTree::Find(void*, const void*) { return 0; }  void* PKCTRRedblackTree::FindByKey(void*, const void*) { return 0; }  void* PKCTRRedblackTree::GetItemByIndex(long index) { return index < (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[index] : 0; }
++long PKCTRRedblackTree::GetCount() { return (reinterpret_cast<SBox*>(PAllocator))->count; }  void* PKCTRRedblackTree::GetFirst() { return (reinterpret_cast<SBox*>(PAllocator))->count ? (reinterpret_cast<SBox*>(PAllocator))->items[0] : 0; }  void* PKCTRRedblackTree::GetLast() { return 0; }
++void PKCTRRedblackTree::ForEach(void* visitor) { for (long i = 0; i < (reinterpret_cast<SBox*>(PAllocator))->count; ++i) { } }
++template <class T> void PKCTRList<T>::MorphToArray() { m_pImpl->MorphToArray(this); }
++template <class T> void PKCTRList<T>::MorphToTree() { m_pImpl->MorphToTree(this); }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T* item) { m_pImpl->Remove(this, item); }
++template <class T> void PKCTRList<T>::Add(T* item) { m_pImpl->Add(this, item); }
++template <class T> void PKCTRList<T>::ForEach(void* visitor) { m_pImpl->ForEach(visitor); }
++template <class T> T* PKCTRList<T>::GetFirst() { return static_cast<T*>(m_pImpl->GetFirst()); }
++template <class T> T* PKCTRList<T>::GetLast() { return static_cast<T*>(m_pImpl->GetLast()); }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long index) { return static_cast<T*>(m_pImpl->GetItemByIndex(index)); }
++template <class T> void PKCTRList<T>::Reserve(long count) { m_pImpl->Reserve(count); }
++template <class T> long PKCTRList<T>::GetCount() { return m_pImpl->GetCount(); }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRKeyedList<T, V, Getter>::FindByKey(const V& key) { for (long i = 0; i < this->GetCount(); ++i) if (!std::memcmp(&(this->GetItemByIndex(i)->*Getter)(), &key, sizeof(V))) return this->GetItemByIndex(i);  return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void*, const void*) const { return 0; }
++template <class T, class V, const V& (T::*Getter)() const> void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>*) { }
++template <class T, class V, const V& (T::*Getter)() const> T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& key) { for (long i = 0; i < this->GetCount(); ++i) if (!std::memcmp(&(this->GetItemByIndex(i)->*Getter)(), &key, sizeof(V))) return this->GetItemByIndex(i);  return 0; }
+ 
++void CStreamSoundBank::RemoveDeferredTriggerTable() { }
++static CSample* g_deleted[8]; static int g_nDeleted = 0;
++bool CSample::IsUnreferenced() const { return m_references == 0; }
++void CStreamSoundBank::DeleteSample(CSample* sample)    // the real one deletes the sample's drivers and the sample, whose destructor leaves the array
++{
++    g_deleted[g_nDeleted++] = sample;
++    for (unsigned long i = 0; i < (unsigned long)m_samples.m_count; ++i)
++        if (m_samples.m_data[i] == sample) { for (unsigned long j = i + 1; j < (unsigned long)m_samples.m_count; ++j) m_samples.m_data[j - 1] = m_samples.m_data[j]; --m_samples.m_count; return; }
++}
++CStreamSoundBank::CStreamSoundBank(CSoundSystem* system) : m_bufferedSamples(1), m_drivers(1), m_deferredTriggers(1), m_groups(0) { Log("bank"); m_pStream = 0; m_pSystem = system; }
++CStreamSoundBank::~CStreamSoundBank() { At("~bank", this); }
++void CStreamSoundBank::DeleteMe() { }
++unsigned int CStreamSoundBank::GetAudioDriverCount() { return 0; }
++LHA::CDriver* CStreamSoundBank::GetAudioDriver(unsigned int) { return 0; }
++int CStreamSoundBank::GetDeferredTriggerParams(unsigned int, unsigned int&, unsigned int&) { return 0; }
++bool CStreamSoundBank::SetBinaryLocation(const unsigned short*) { return false; }
++void CStreamSoundBank::DeleteAllGroups() { At("groups", this); }
++void CStreamSoundBank::DeleteAllDrivers() { At("drivers", this); }
++void CStreamSoundBank::DeleteAllSamples() { At("samples", this); }
++CDriver* CStreamSoundBank::GetDriver(unsigned long index) { Log("driver"); return m_drivers.GetItemByIndex((long)index); }
++unsigned long CStreamSoundBank::GetAlignment() const { Log("alignment"); return 0x300; }
++void CStreamSoundBank::Lock() { Log("bank.Lock"); }
++void CStreamSoundBank::Unlock() { Log("bank.Unlock"); }
++CItemDispatcher::CItemDispatcher() : m_items(7), m_names(7) { At("items", this); g_nMode = 0; }
++CItemDispatcher::~CItemDispatcher() { At("~items", this); }
++CSample::CSample(CStreamSoundBank* bank, const CAudioFormat& format) { Log("sample"); m_pHost = bank; g_a[7] = &format; }
++CSample::~CSample() { Log("~sample"); }
++long CSample::ReadIntoBuffer(CSoundEventManager*, CStreamBuffer*) { return 0; }
++long CSample::GetHeaderSize() { return 0; }
++long CSample::GetStreamPosition() { return 0; }
++CStreamedSample::CStreamedSample(CStreamSoundBank* bank, unsigned long position, const CAudioFormat& format) : CSample(bank, format), m_position(position) { Log("streamed"); }
++CStreamedSample::~CStreamedSample() { Log("~CStreamedSample"); }
++long CStreamedSample::ReadIntoBuffer(CSoundEventManager*, CStreamBuffer*) { return 0; }
++long CStreamedSample::CopyData(void*) { return 0; }
++long CStreamedSample::IsStreamed() { return 0; }
++long CStreamedSample::IsCompressed() { return 0; }
++long CStreamedSample::GetStreamPosition() { return 0; }
++CBufferedSample::CBufferedSample(CStreamSoundBank* bank, unsigned long position, long headerSize, long compressed, const CAudioFormat& format) : CSample(bank, format), m_compressed(compressed), m_headerSize(headerSize), m_position(position) { Log("buffered"); }
++CBufferedSample::~CBufferedSample() { Log("~CBufferedSample"); }
++long CBufferedSample::CopyData(void*) { return 0; }
++long CBufferedSample::IsStreamed() { return 0; }
++long CBufferedSample::IsCompressed() { return 0; }
++long CBufferedSample::GetHeaderSize() { return 0; }
++long CBufferedSample::GetStreamPosition() { return 0; }
++unsigned long CStreamedSample::GetAlignedPosition() { return 0x1a00; }
++unsigned long CStreamedSample::GetFirstBlock() { return 11; }
++unsigned long CStreamedSample::GetBlockCount() { return 22; }
++unsigned long CStreamedSample::GetReadLength() { return 33; }
++CSoundPlayParameters::CSoundPlayParameters() { }
++CDriver::CDriver(CSample* sample, const CSoundPlayParameters& params) : m_pSample(sample) { Log("play"); g_a[6] = &params; }
++CDriver::~CDriver() { }
++int CDriver::CalculateNumBytesToHold16BitData() { return 0; }
++int CDriver::SyncLoad16BitData(void*, unsigned int&, unsigned int&) { return 0; }
++int CDriver::GetNumChannels() { return 0; }
++int CDriver::GetSampleRate() { return 0; }
++float CDriver::GetApproxDurationInSecs() { return 0; }
++LHA::CBank::~CBank() { }
++static CStreamSoundBank* NewBank()      // a bank as its members see it: the lists are built, the rest is zero
++{
++    CStreamSoundBank* bank = static_cast<CStreamSoundBank*>(std::calloc(1, sizeof(CStreamSoundBank))); g_base = (char*)bank;
++    new (&bank->m_bufferedSamples) CBufferedSampleList(1); new (&bank->m_drivers) CDriverList(1); new (&bank->m_deferredTriggers) CDeferredTriggerList(1); new (&bank->m_groups) CDriverGroupList(0); g_nMode = 0;
++    return bank;
++}
++static CDriver* AddDriver(CStreamSoundBank* bank) { CDriver* driver = static_cast<CDriver*>(std::calloc(1, sizeof(CDriver))); bank->m_drivers.Add(driver); return driver; }
++static int Check()
++{
++    CStreamSoundBank* bank = NewBank(); CSample* sample[5]; CSample* array[5];
++    for (int i = 0; i < 5; ++i) { sample[i] = array[i] = static_cast<CSample*>(std::calloc(1, sizeof(CSample))); sample[i]->m_references = (unsigned short)(i == 1 || i == 4); }
++    bank->m_samples.m_data = array; bank->m_samples.m_count = 5; bank->m_bDeferred = 0;
++    bank->DeleteUnreferencedSamples();                  // the flag is off
++    if (g_nDeleted != 0 || bank->m_samples.m_count != 5) return 1;
++    bank->m_bDeferred = 1;
++    bank->DeleteUnreferencedSamples();
++    if (g_nDeleted != 3 || bank->m_samples.m_count != 2 || array[0] != sample[1] || array[1] != sample[4]) return 2;
++    if (g_deleted[0] != sample[0] || g_deleted[1] != sample[2] || g_deleted[2] != sample[3]) return 3;
++    bank->DeleteUnreferencedSamples();                  // nothing left to delete
++    if (g_nDeleted != 3) return 4;
++    return 0;
++}
+ int main()
+ {
+-    CScriptOwnerThing o[5] = { { true }, { false }, { true }, { true }, { false } };
+-    CScriptOwnerThing* arr[5] = { &o[0], &o[1], &o[2], &o[3], &o[4] };
+-    CStreamSoundBank host; host.m_owners = arr; host.m_ownersCapacity = 5; host.m_ownerCount = 5; host.m_purge = 0;
+-    host.DeleteUnreferencedSamples();                               // purging off
+-    if (g_destroyed != 0 || host.m_ownerCount != 5) { std::printf("00c0ec90_TEST FAIL\n"); return 1; }
+-    host.m_purge = 1;
+-    host.DeleteUnreferencedSamples();
+-    if (g_destroyed != 3 || host.m_ownerCount != 2 || arr[0] != &o[1] || arr[1] != &o[4]) { std::printf("00c0ec90_TEST FAIL\n"); return 1; }
++    int step = Check();
++    if (step) { std::printf("00c0ec90 FAIL step %d\n", step); return 1; }
+     std::printf("00c0ec90_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
 diff --git a/rebuild/tests/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0_test.cpp b/rebuild/tests/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0_test.cpp
+index 98cff3030c..aa5a2d57f5 100644
 --- a/rebuild/tests/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0_test.cpp
 +++ b/rebuild/tests/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0_test.cpp
 @@ -5,14 +5,13 @@
@@ -1210,3 +1520,35 @@ diff --git a/rebuild/tests/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c09
  #endif
          active->m_pHelper=expectedHost;
          unsigned saved=posts;
+diff --git a/rebuild/tests/01/21/global_Unwind01213c1a_01213c1a_test.cpp b/rebuild/tests/01/21/global_Unwind01213c1a_01213c1a_test.cpp
+index 0dbb06bd7f..661ed740c9 100644
+--- a/rebuild/tests/01/21/global_Unwind01213c1a_01213c1a_test.cpp
++++ b/rebuild/tests/01/21/global_Unwind01213c1a_01213c1a_test.cpp
+@@ -85,12 +85,12 @@ int  CNamedIndex::IsKeyEqual(const void*,const void*)const{abort();}
+ int  CNamedIndex::IsKeyLess(const void*,const void*)const{abort();}
+ void  CNamedIndex::TransferAllFrom(PKCTRList<CItem>*){abort();}
+ CItem* CNamedIndex::FindByKey(const unsigned long&){abort();}
+-int  CLoadLog::IsEqual(const void*,const void*)const{abort();}
+-int  CLoadLog::IsLess(const void*,const void*)const{abort();}
+-int  CLoadLog::IsKeyEqual(const void*,const void*)const{abort();}
+-int  CLoadLog::IsKeyLess(const void*,const void*)const{abort();}
+-void  CLoadLog::TransferAllFrom(PKCTRList<CLoadMessage>*){abort();}
+-CLoadMessage*  CLoadLog::FindByKey(const unsigned long&){abort();}
++template<> int  PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence>::IsEqual(const void*,const void*)const{abort();}
++template<> int  PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence>::IsLess(const void*,const void*)const{abort();}
++template<> int  PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence>::IsKeyEqual(const void*,const void*)const{abort();}
++template<> int  PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence>::IsKeyLess(const void*,const void*)const{abort();}
++template<> void  PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence>::TransferAllFrom(PKCTRList<CLoadMessage>*){abort();}
++template<> CLoadMessage*  PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence>::FindByKey(const unsigned long&){abort();}
+ 
+ static CBankProcessor*Processor;static CBankData*Data;static CLoadLog*Log;static CNamedSet*Registry;
+ static SDriverRecord*DriverRecords;static SSampleHeader*Samples;static CLoadMessage*Messages;
+@@ -135,7 +135,7 @@ long CEventTriggerRef::InsertDriver(unsigned long position,void*driver){assert(t
+ void*CIndexMap_00c3abd0::Get(unsigned long n){assert(this==&Processor->m_drivers&&n==DriverRecords[Current].m_number&&Phase==0);++MapCalls;return Kind()==0?0:&DriverTokens[Current];}
+ CBankProcessor::CBankProcessor(CBankData*d,void*manager,CLoadLog*log):m_pData(d),m_pManager(manager),m_pLog(log),m_pCriteriaTriggers(0),m_pNumberTriggers(0),m_bSampleNameTriggers(false),m_bNamedTriggers(false){}
+ CBankProcessor::~CBankProcessor(){}
+-CLoadLog::CLoadLog():PKCTRList<CLoadMessage>(&Tree),Tree(0),Valid(true){}CLoadLog::~CLoadLog(){}
++CLoadLog::CLoadLog():m_messages(0),Valid(true){}CLoadLog::~CLoadLog(){}
+ CIndexMap_00c3abd0::CIndexMap_00c3abd0():PKCTRList<SIndexNode_00c3abd0>(&Tree),Tree(0){}
+ CNamedIndex::CNamedIndex():PKCTRList<CItem>(0){}
+ PKCContainer_00c17b70::~PKCContainer_00c17b70(){}

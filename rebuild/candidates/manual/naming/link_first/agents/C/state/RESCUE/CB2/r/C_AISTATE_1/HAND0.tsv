@@ -43,3 +43,8 @@
 00902604	?CAIStateGroup_RockTroll_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_RockTroll@@UAEPAXI@Z	00902604
 008fdc43	@FableDestVal_008fdc43@4	??1CAIStateGroup_LightHomeCandle@@UAE@XZ	008fdc43
 008fddaa	@FableDestVal_008fddaa@4	??1CAIStateGroup_TrollBase@@UAE@XZ	008fddaa
+008fda5d		??0CAIStateGroup_MoveGoodsBase@@QAE@XZ	008fda5d
+008fdb27		??0CAIStateGroup_Clean@@QAE@XZ	008fdb27
+008ffd1e	?CAIStateGroup_MoveGoodsBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MoveGoodsBase@@UAEPAXI@Z	008ffd1e
+008ffed8	?CAIStateGroup_Clean_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_Clean@@UAEPAXI@Z	008ffed8
+00902f9d	?CAIStateGroup_CreatureUseCoverBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_CreatureUseCoverBase@@MAEPAXI@Z	00902f9d

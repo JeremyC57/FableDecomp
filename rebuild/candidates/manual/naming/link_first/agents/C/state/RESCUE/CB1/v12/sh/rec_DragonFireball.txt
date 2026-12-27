@@ -1,0 +1,10 @@
+## NThingShot::CTCShotDefinitionDragonFireball bases [('NThingShot::CTCShotDefinitionBase', 0)]
+   publ static   CTCBase *Alloc(CThing &)
+   publ static   CCharString StatGetClassTypeName()
+   publ virtual   CCharString GetClassTypeName() const
+   publ -  art CTCShotDefinitionDragonFireball(const NThingShot::CTCShotDefinitionDragonFireball &)
+   publ -   CTCShotDefinitionDragonFireball(CThing &)
+   prot virtual   void InitMovement()
+   publ virtual  art ~CTCShotDefinitionDragonFireball()
+   publ -  art NThingShot::CTCShotDefinitionDragonFireball &operator=(const NThingShot::CTCShotDefinitionDragonFireball &)
+   publ intro 0 art __vecDelDtor(unsigned int)

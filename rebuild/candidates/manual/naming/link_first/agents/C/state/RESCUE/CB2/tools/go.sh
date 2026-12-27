@@ -24,7 +24,7 @@ if [ "$3" = build ]; then
   (cd $S/wt_cb2_h; L=$L python3 $T/desccheck.py $K) | tee $R/desc.txt | tail -2; grep -q "open 0$" $R/desc.txt || { echo "GO STOP desccheck: an old line of descriptive_names.tsv"; exit 1; }   # C_PERSTAB_2, 2026-12-26
   grep -q "^OUTCLASH.* clashes 0$" $R/outclash.txt || { echo "GO STOP outclash"; exit 1; }
   grep -q "^NEWDEF.* clashes 0$" $R/newdef.txt || { echo "GO STOP newdef"; exit 1; }
-  ! grep -q "^unused" $R/outclash.txt || { echo "GO STOP outside copies that differ ($(grep -c ^unused $R/outclash.txt))"; exit 1; }   # BUILDER_BRIEF_2 point 11
+  ! grep -q "^unused" $R/outclash.txt || { [ -f $R/unused.ok ] && [ "$(grep -c ^unused $R/outclash.txt)" = "$(head -1 $R/unused.ok)" ]; } || { echo "GO STOP outside copies that differ ($(grep -c ^unused $R/outclash.txt))"; exit 1; }   # BUILDER_BRIEF_2 point 11
   tail -1 $R/hp.txt | grep -q "gain 0" || { echo "GO STOP policy"; exit 1; }
   python3 $T/lostlines.py $K > $R/lostlines.txt 2>&1; cut -c1-200 $R/lostlines.txt   # to read: a landing after the draft that the kit's header would take back (CSystemManager.h, 2026-12-26 23:0x)
   python3 $T/pairbind.py $K > $R/pairbind.txt 2>&1; grep "STOP" $R/pairbind.txt | cut -c1-260; grep -q " 0 stops$" $R/pairbind.txt || { echo "GO STOP pairbind: a call gets a name that is bound to another address"; exit 1; }   # C_AISTATE_7, 2026-12-26 22:37

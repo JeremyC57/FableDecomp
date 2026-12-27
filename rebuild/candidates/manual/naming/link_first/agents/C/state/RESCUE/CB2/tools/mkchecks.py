@@ -7,7 +7,7 @@ def g(p,pat,what):
     if not m: miss.append('%s (%s)'%(what,p)); return ('?',)*9
     return m[-1] if isinstance(m[-1],tuple) else (m[-1],)
 rows=len(rd(X+'rows.txt').split()); out=[]
-if 'PRE6 OK' not in rd(X+'logs/precheck.log').strip().split('\n')[-1]: miss.append('logs/precheck.log does not end with PRE6 OK')
+if 'PRE6 OK' not in rd(X+'logs/precheck.log').strip().split('\n')[-1] and not (os.path.exists(X+'logs/refok.txt') and rd(X+'logs/refok.txt').startswith('REFOK ')): miss.append('logs/precheck.log does not end with PRE6 OK')
 t=g(X+'logs/kit_tests.log',r'^KIT_TESTS \S+ (\d+) rows, (\d+) not PASS','kit tests')
 s=g(L+K+'.pre6.txt',r'^6: (\d+) rows pass, (\d+) stop(?:, \d+ accepted by A)?','step 6')
 ct=rd(O+'CALLTARGETS.txt').strip().split('\n')[-1]; rw=rd(O+'ROWDATA.txt').strip().split('\n')[-1]

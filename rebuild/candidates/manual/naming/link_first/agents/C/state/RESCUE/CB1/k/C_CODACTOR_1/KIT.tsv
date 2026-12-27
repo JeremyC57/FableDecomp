@@ -1,8 +1,0 @@
-address	family	kind	side	route	target_spelling	owner_rows	flags
-00c3cea0	C_CODACTOR_1	self	self	hand_port	??0CCodaEnvironment@@QAE@XZ	00c3cea0	
-00c3d970	C_CODACTOR_1	self	self	hand_port	??0CCoda3DSource@@QAE@XZ	00c3d970	
-00c3db80	C_CODACTOR_1	self	self	hand_port	?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z	00c3db80	
-00c42d60	C_CODACTOR_1	binder	binder	hand_port	??0CCodaSource@@QAE@XZ	00c3d970	
-012b5a84	C_CODACTOR_1	binder	binder	hand_port	??_7CCodaEnvironment@@6B@	00c3cea0	
-012b5ab0	C_CODACTOR_1	binder	binder	hand_port	??_7CCoda3DSource@@6B@	00c3d970	
-01215000	C_CODACTOR_1	self	self	hand_port	?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z	01215000	

@@ -1,8 +1,6 @@
-// CTCMapwho::OnDie @ 0x00c0ead0
-// Static/free style: pointer param on stack, ret 4 (stdcall).
-//
-// Landed inline notes (they annotated the code this port replaced; kept for the record):
-//   cdecl free function @ 0xbfe9bc
+// CStreamSoundBank::DeleteDriver(CDriver* driver) -- deletes a driver: its destructor, then the memory; a null pointer is let through
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0EAD0, 29 bytes (`ret 4`).
+// Callees: CDriver::~CDriver 0x00C1E260 (takes the driver out of the bank's list), operator delete 0x00BFE9BC.
 //
 // Body ported onto the shared headers from the Codex pass 33 unit respell/00c0ead0 (naming pass, 2026-12-14). The comments above are the landed
 // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).

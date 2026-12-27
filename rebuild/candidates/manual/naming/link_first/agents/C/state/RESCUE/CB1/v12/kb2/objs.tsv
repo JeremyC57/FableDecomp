@@ -25,6 +25,10 @@
 00c09db0	LOOK	same 19 of 21 :: ADDED ?EmitCSoundSystemList@?A0x22a8ef8f@@YAXXZ .text
 00c0a160	LOOK	same 19 of 21 :: ADDED ?EmitCSoundSystemList@?A0xe3afadfa@@YAXXZ .text
 00c0a1b0	EQUAL	same 1 of 1
+00c0a220	EQUAL	same 1 of 1
+00c0a240	EQUAL	same 1 of 1
+00c0a250	EQUAL	same 11 of 11
+00c0a300	EQUAL	same 11 of 11
 00c0a470	LOOK	same 19 of 21 :: ADDED ?EmitCSoundSystemList@?A0x811e5148@@YAXXZ .text
 00c0a530	LOOK	same 19 of 21 :: GONE  ?EmitCSoundSystemList@?A0xb39c0d38@@YAXXZ .text
 00c0a550	EQUAL	same 1 of 1
@@ -153,7 +157,7 @@
 00c16d90	EQUAL	same 34 of 34
 00c16e10	EQUAL	same 5 of 5
 00c16f00	EQUAL	same 34 of 34
-00c17260	LOOK	same 4 of 6 :: DIFF  .text$x .text$x 18 18
+00c17260	EQUAL	same 6 of 6
 00c172f0	EQUAL	same 6 of 6
 00c17400	EQUAL	same 34 of 34
 00c174a0	EQUAL	same 34 of 34
@@ -464,7 +468,7 @@
 01211de8	LOOK	same 33 of 34 :: DIFF  .sxdata .sxdata 32 32
 01211df3	LOOK	same 33 of 34 :: DIFF  .sxdata .sxdata 32 32
 01211dfe	LOOK	same 33 of 34 :: DIFF  .sxdata .sxdata 32 32
-01211e13	LOOK	same 3 of 6 :: DIFF  .sxdata .sxdata 8 8
+01211e13	LOOK	same 5 of 6 :: DIFF  .sxdata .sxdata 8 8
 01211e25	LOOK	same 5 of 6 :: DIFF  .sxdata .sxdata 8 8
 01211e30	LOOK	same 5 of 6 :: DIFF  .sxdata .sxdata 8 8
 01211e45	LOOK	same 33 of 34 :: DIFF  .sxdata .sxdata 32 32

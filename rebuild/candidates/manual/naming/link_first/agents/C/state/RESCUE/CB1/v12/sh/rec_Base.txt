@@ -1,0 +1,61 @@
+## NThingShot::CTCShotDefinitionBase bases [('CTCBase', 0)]
+   publ static   ETCInterfaceType StatGetInterfaceType()
+   publ virtual   ETCInterfaceType GetInterfaceType() const
+   publ -  art CTCShotDefinitionBase(const NThingShot::CTCShotDefinitionBase &)
+   publ -   CTCShotDefinitionBase(CThing &)
+   publ virtual   ~CTCShotDefinitionBase()
+   publ virtual   void OnRemove()
+   publ virtual   void OnKill()
+   publ -   void Update()
+   publ -   void Init(CDefPointer<CThingShotDef const >, CThing *, CThing *, const C3DVector &, float, float, float, const CDefPointer<CMeleeCombatAbilityDef const > &)
+   publ -   void Init(CDefPointer<CThingShotDef const >, CThing *, CThing *, const CThing *, float, float, float, const CDefPointer<CMeleeCombatAbilityDef const > &)
+   publ intro 128  void OnCollision(ECollideType, const C3DVector &, const C3DVector &, CThing *)
+   publ intro 132  void OnHitByMelee(CThing &, CThing *, const C3DVector &, const C3DVector &, bool, bool)
+   publ intro 136  bool GetStatToModifyOnHit(EHeroExperienceStatCategory &)
+   publ -   bool IsToDie() const
+   publ -   bool IsKnockDown() const
+   publ -   bool IsDecapitate() const
+   publ -   bool IsAbleToBeDeflected() const
+   publ -   bool IsBlockable() const
+   publ -   void SetKnockDown(bool)
+   publ -   void SetDecapitate(bool)
+   publ -   void SetCanBeDeflected(bool)
+   publ intro 140  float GetShotDamage() const
+   publ -   float GetShotBuildupTime() const
+   publ -   void SetInitialVelocityOverride(float)
+   publ -   const CThing *GetPTargetThing() const
+   publ -   CThing *GetPShooter() const
+   publ -   CThing *GetPWeapon() const
+   publ -   CThing *GetPEffect() const
+   publ -   CThing *GetPBestCollisionThing() const
+   publ -   const CDefPointer<CThingShotDef const > &GetPShotDef() const
+   publ -   void SetBestCollisionType(ECollideType)
+   publ -   void AddThingToAvoid(const CThing &)
+   publ intro 144  long GetWeaponTrailGraphic() const
+   publ -   bool CanBeHitByMeleeStrike() const
+   publ -   void SetMultiArrowShotType(bool)
+   publ -   bool IsMultiArrowShotType() const
+   prot intro 148  void InitMovement()
+   prot intro 152  void InitAttachedEffects()
+   prot intro 156  void UpdateMovement()
+   prot intro 160  void UpdateFacingDirection()
+   prot intro 164  void UpdateCollision(bool &)
+   prot intro 168  void UpdateEffects()
+   prot intro 172  void UpdateCreatureAwarenessOfMe()
+   prot intro 176  void OnSubShotTrigger()
+   prot intro 180  void OnPassingTarget()
+   prot intro 184  bool IsNegatedHit() const
+   prot intro 188  bool IsCreateParticleEffectOnHit() const
+   prot -   void OnCollisionProper(bool &)
+   prot -   bool HasPassedTarget() const
+   prot -   bool IsToLeaveObjectBehind() const
+   prot -   const CThingShotDef &GetShotDef() const
+   prot -   float GetInitialVelocity() const
+   prot -   long GetShotAccuracyPercentage() const
+   prot -   float GetDamageMultiplier() const
+   prot -   void SetDieInSeconds(float)
+   prot -   C3DVector GetShootAtPos() const
+   prot -   void SetShootAtPos(C3DVector &)
+   prot -   const CDefPointer<CMeleeCombatAbilityDef const > &GetCombatAbilityDef() const
+   publ -  art NThingShot::CTCShotDefinitionBase &operator=(const NThingShot::CTCShotDefinitionBase &)
+   publ intro 0 art __vecDelDtor(unsigned int)

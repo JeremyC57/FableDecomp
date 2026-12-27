@@ -5,6 +5,7 @@ import sys,re
 p=sys.argv[1]; t=open(p).read(); s='- Full gate, all steps, on this stage: GATES_PASS on %s (`logs/land_check.log`).\n'%sys.argv[2]
 t=re.sub(r'- Full gate, all steps, on this stage: GATES_PASS[^\n]*\n','',t); m=re.search(r'- \*\*Selection change \(step 7d\)[^\n]*\n',t)
 if m is None and '/extra/' in p: raise SystemExit   # an extra README that only holds the lines for respell_batch.py --harmless (C_STREAMTAB_1)
-open(p,'w').write(t[:m.end()]+s+t[m.end():])
+if m is None: raise SystemExit('README without a Selection change line: gate line by hand')   # 2026-12-27: open(..,'w') first had emptied the README of C_STREAMCTOR_1
+n=t[:m.end()]+s+t[m.end():]; open(p,'w').write(n)
 P
 done; python3 $S/research/selreadme.py $X; bash $L/tools/hashes.sh $K | tail -1

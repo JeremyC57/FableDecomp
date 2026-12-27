@@ -1,11 +1,27 @@
+008fda24	_Forward	??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ	008fda24
 008fe477	@FableDestVal_008fe477@4	??1CAIStateGroup_VersusEnemyBase@@UAE@XZ	008fe477
 008fe616		??0CAIStateGroup_ServeFood@@QAE@XZ	008fe616
 008fe65c		??0CAIStateGroup_ServeFoodAtTavern@@QAE@XZ	008fe65c
+008ff22b	?CAIStateGroup_UsesSeat_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_UsesSeat@@UAEPAXI@Z	008ff22b
 008ffaf4	?CAIStateGroup_VillageTaskPickCrops_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z	008ffaf4
+0090110e		??0CAIStateGroup_OpinionReactionRoot@@QAE@XZ	0090110e
+00901152	?CAIStateGroup_OpinionReactionRoot_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_OpinionReactionRoot@@UAEPAXI@Z	00901152
 00901338	?CAIStateGroup_IceTrollIcicleAttack_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z	00901338
 00901422	?CAIStateGroup_VersusEnemyBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_VersusEnemyBase@@UAEPAXI@Z	00901422
 00901466	?CAIStateGroup_VersusScorpionKing_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_VersusScorpionKing@@UAEPAXI@Z	00901466
+0090151a		??0CAIStateGroup_StealStealableItem@@QAE@XZ	0090151a
+0090157a	?CAIStateGroup_StealStealableItem_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_StealStealableItem@@UAEPAXI@Z	0090157a
+00901596	??1CAggregate_00901596@@QAE@XZ	??1CAIStateGroup_StealStealableItem@@UAE@XZ	00901596
+009015b9		??0CAIStateGroup_RecoverStealableItem@@QAE@XZ	009015b9
+00901619	?CAIStateGroup_RecoverStealableItem_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_RecoverStealableItem@@UAEPAXI@Z	00901619
+00901635	??1CAggregate_00901635@@QAE@XZ	??1CAIStateGroup_RecoverStealableItem@@UAE@XZ	00901635
 00901a18		??0CAIStateGroup_ServeFoodAtHome@@QAE@XZ	00901a18
 00902873		??0CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAE@XZ	00902873
 00902b86	?CAIStateGroup_VersusRockTroll_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_VersusRockTroll@@UAEPAXI@Z	00902b86
 009030b9		??0CAIStateGroup_JackOfBladesStage3@@QAE@XZ	009030b9
+009182b0		??0CAIStateGroup_GazeAtHome@@QAE@XZ	009182b0
+00918f30	?CAIStateGroup_GazeOutside_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_GazeOutside@@HI@Z	??_GCAIStateGroup_GazeOutside@@UAEPAXI@Z	00918f30
+00918f70	?CAIStateGroup_GazeAtHome_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_GazeAtHome@@HI@Z	??_GCAIStateGroup_GazeAtHome@@UAEPAXI@Z	00918f70
+00918f90	?CAIStateGroup_GazeAtWork_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_GazeAtWork@@HI@Z	??_GCAIStateGroup_GazeAtWork@@UAEPAXI@Z	00918f90
+00927be0	?_Dest_val@@YIXPAUSymPair@@PAX@Z	??1CAIStateGroup_GazeAtWork@@UAE@XZ	00927be0
+00927da0	?ScalarDeletingDestructor@CAIStateGroup_ShopkeeperWatchPlayer@@QAEPAXI@Z	??_GCAIStateGroup_ShopkeeperWatchPlayer@@UAEPAXI@Z	00927da0

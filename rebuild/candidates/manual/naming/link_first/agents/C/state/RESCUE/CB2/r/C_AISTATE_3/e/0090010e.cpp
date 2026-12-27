@@ -1,5 +1,5 @@
 // CAIStateGroup_WanderAroundShops::~CAIStateGroup_WanderAroundShops() -- the implicit destructor: PrettyThing (CIntelligentPointer<CThing> +0x1C), Shop (+0x14), then the base ~CAIStateGroupBase (tail jump 0x008FD288); no vtable store.
-// Flags: /Os
+// Flags: /O2 /Oy /W3
 // Leaf: ??1CAIStateGroup_WanderAroundShops@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0090010E, 27 bytes. Its only caller is the deleting destructor 0x009000F2 (call at +3); both PDBs flag
 //   ~CAIStateGroup_WanderAroundShops `public virtual compiler-generated` (NF470 / NF471 / NF472).
