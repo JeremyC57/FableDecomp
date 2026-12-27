@@ -1,130 +1,26 @@
-// CPlayerGui::PeekGuiDef() -- the player GUI definition; loaded by name on first use
-// Leaf: ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
-// Name: Ego_r.pdb and FableWin.pdb, public static.
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00438570.
-// Callees: CCharString(const char*, long) 0x0099EBF0, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDef<CPlayerGuiDef>(name, out)
-//   0x0043FF30, ~CCharString 0x0099EAE0. Static: CPlayerGui::PGuiDef 0x013B878C.
-// Unit: Ego_r.pdb and FableWin.pdb have PeekGuiDef in player_gui.obj as an ordinary function, and Fable.exe holds it expanded in the three functions below; so they stand in
-//   one file with it, and their rows 0x00438770, 0x00438990 and 0x00438A20 are thin rows of this one.
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CWIDESTRING
-#define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27
-#define FABLE_RETAIL_CPLAYERGUI_ABILITYBUTTONS_DRAW
-#define FABLE_RETAIL_CPLAYERGUI
-#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
-#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
-#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
-#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
-#define FABLE_RETAIL_CTEXTURE
-#define FABLE_RETAIL_SCOPED_PTR
-#define FABLE_RETAIL_SCOPED_PTR_RESET
-#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
-#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
-#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
-#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
-#define FABLE_RETAIL_CDEFINITIONMANAGER
-#define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23
-#define FABLE_RETAIL_CDRAWQUESTINFO_HP28_GUIMODE
-#include "stlport/fable_containers.h"
-#include "engine/CPlayerGui.h"
-#include "engine/CPlayerGuiDef.h"
-#include "engine/CGameDefinitionManager.h"
-#include "engine/NPlayerGui_CStatBar.h"
-#include "engine/NPlayerGui_CCrimeStatBar.h"
-#include "engine/NPlayerGui_CMultiStatBar.h"
-#include "engine/NPlayerGui_CAutoPickupBar.h"
-#include "engine/NPlayerGui_CDrawQuestInfo.h"
-
-void CPlayerGui::UpdateTimer(const CInterpolationInfo::CInterpolationInfoSet& set, float opening_time, float closing_time, EPlayerGuiMode& mode, float& timer) const
-{
-    switch ((long)mode) {
-    case 2:
-        timer += set.GTPredictedTimeSinceLastRenderFrame / opening_time;
-        break;
-    case 3:
-        timer -= set.GTPredictedTimeSinceLastRenderFrame / closing_time;
-        break;
-    }
-    if (timer <= 0.0f) {
-        mode = (EPlayerGuiMode)1;
-        timer = 0.0f;
-    } else if (timer >= 1.0f) {
-        mode = (EPlayerGuiMode)0;
-        timer = 1.0f;
-    }
-}
-
-const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
-{
-    if (PGuiDef.IsNull())
-        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
-    return *PGuiDef;
-}
-
-// 0x00438770
-namespace NPlayerGui { 
-class CScreenMessage {
-public:
-    void Update();
-private:
-    CWideString Text;                                       // +0x00
-    long        FramesToShowFor;                            // +0x04
-    long        NumberOfCharactersShowing;                  // +0x08
-    long        LinesInText;                                // +0x0C
-};
-}
-using NPlayerGui::CScreenMessage;
-
-void NPlayerGui::CScreenMessage::Update()
-{
-    --FramesToShowFor;
-    NumberOfCharactersShowing += CPlayerGui::PeekGuiDef().NumberOfCharactersScreenMessageAddsPerFrame;
-    long length = Text.GetLength();
-    if (NumberOfCharactersShowing < 0)
-        NumberOfCharactersShowing = 0;
-    else if (NumberOfCharactersShowing > length)
-        NumberOfCharactersShowing = length;
-}
-
-// 0x00438990
-void CPlayerGui::RenderUpdateGuiTimers(const CInterpolationInfo::CInterpolationInfoSet& set) const
-{
-    UpdateTimer(set, 0.5f, 0.5f, GuiMode, FadeInTimer);
-    const CPlayerGuiDef& def = PeekGuiDef();
-    float opening_time = def.SecondsForStatsBarsToAppear;
-    float closing_time = def.SecondsForStatsBarsToDisappear;
-    UpdateTimer(set, opening_time, closing_time, PMoney->GuiMode, PMoney->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PRenown->GuiMode, PRenown->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PMorality->GuiMode, PMorality->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PExperience->GuiMode, PExperience->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PCrime->GuiMode, PCrime->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PStatUpdates->GuiMode, PStatUpdates->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PAutoPickups->GuiMode, PAutoPickups->FadeInTimer);
-    if (PDrawQuestInfo->GuiMode != 1) {
-        UpdateTimer(set, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, PDrawQuestInfo->GuiMode, PDrawQuestInfo->FadeInTimer);
-        if (PDrawQuestInfo->MiniMode) {
-            EPlayerGuiMode mode = (EPlayerGuiMode)2;
-            UpdateTimer(set, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, mode, PDrawQuestInfo->MiniModeTimer);
-        }
-    }
-}
-
-long CPlayerGui::GetAbilityButton(long index)
-{
-    if (index >= 0 && (unsigned long)index < PeekGuiDef().AbilityButtons.size())
-        return AbilityButtons[index];
-    return 0;
-}
-
-// 0x00438A20
-void CPlayerGui::SetAbilityButton(long index, long button)
-{
-    if (index >= 0 && (unsigned long)index < PeekGuiDef().AbilityButtons.size())
-        AbilityButtons[index] = button;
-}
+// CPlayerGui::UpdateTimer  (retail 0x00437500)
+// Float literals (NF418, 2026-11-25): retail's merged __real@ pool constants were modelled as data: CPlayerGui_UpdateTimer_00437500_Upper (table ?CPlayerGui_UpdateTimer_00437500_Upper@@3MB -> 0x0122DEDC) -> 0.0f. Spelled at the use
+//   site; VC7.1 references a plain float literal through __real@<bits> (COMDAT, exe-wide merged), e.g. `return 0.0f;` -> fld [__real@00000000].
+//
+// Genuine C++ decompilation.  VC7.1 `cl /c /O2 /Oy /W3` compiles this to the
+// exact retail bytes; the only masked bytes are the two `fcomp disp32` operands
+// (the upper/lower threshold float globals), which are relocation-masked in
+// parity.
+//
+// ABI: the retail body reads every argument from the stack ([esp+4]..[esp+14h])
+// with no register this/edx and closes with `ret 14h` (5 dword args popped),
+// i.e. a __stdcall free helper.  The `sub eax,2 / je / dec eax / jne` entry
+// guard and the shared `fstp [pTimer]` tail are the classic MSVC codegen for a
+// switch(*pMode) over the two adjacent cases 2 and 3.  The trailing clamp is
+// two float compares against the extern threshold globals.
+//
+// Params (byte layout inferred from the disasm):
+//   [esp+04] const float* pRate     (fld [pRate])
+//   [esp+08] float        stepUp    (fdiv divisor, case 2 add branch)
+//   [esp+0C] float        stepDown  (fdiv divisor, case 3 subr branch)
+//   [esp+10] int*         pMode     (switch selector; also written on clamp)
+//   [esp+14] float*       pTimer    (accumulator; fld/fstp [pTimer])
+//
+// The two masked absolute float constants are the comparison thresholds
+// (g_Upper == 1.0f trigger, g_Lower == 0.0f floor).
+#include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"

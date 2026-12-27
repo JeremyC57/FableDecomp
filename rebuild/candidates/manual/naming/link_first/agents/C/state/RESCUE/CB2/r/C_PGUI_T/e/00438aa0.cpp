@@ -1,159 +1,22 @@
-// CPlayerGui::PeekGuiDef() -- the player GUI definition; loaded by name on first use
-// Leaf: ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
-// Name: Ego_r.pdb and FableWin.pdb, public static.
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00438570.
-// Callees: CCharString(const char*, long) 0x0099EBF0, CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDef<CPlayerGuiDef>(name, out)
-//   0x0043FF30, ~CCharString 0x0099EAE0. Static: CPlayerGui::PGuiDef 0x013B878C.
-// Unit: Ego_r.pdb and FableWin.pdb have PeekGuiDef in player_gui.obj as an ordinary function, and Fable.exe holds it expanded in the three functions below; so they stand in
-//   one file with it, and their rows 0x00438770, 0x00438990 and 0x00438A20 are thin rows of this one.
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CWIDESTRING
-#define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27
-#define FABLE_RETAIL_CPLAYERGUI_ABILITYBUTTONS_DRAW
-#define FABLE_RETAIL_CPLAYERGUI
-#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
-#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
-#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
-#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
-#define FABLE_RETAIL_CTEXTURE
-#define FABLE_RETAIL_SCOPED_PTR
-#define FABLE_RETAIL_SCOPED_PTR_RESET
-#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
-#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
-#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
-#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
-#define FABLE_RETAIL_CDEFINITIONMANAGER
-#define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_CFONTBANK
-#define FABLE_RETAIL_CDISPLAYMANAGER
-#define FABLE_RETAIL_CPIXELFORMAT
-#define FABLE_RETAIL_CSURFACE
-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
-#define FABLE_RETAIL_NPLAYERGUI_CDRAWSTATUPDATES
-#define FABLE_RETAIL_CSUBTITLERENDERER_CLEAR
-#define FABLE_RETAIL_PLAYERGUI_FORMAT_STRING_PASS32
-#define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23
-#define FABLE_RETAIL_CDRAWQUESTINFO_HP28_GUIMODE
-#include "stlport/fable_containers.h"
-#include "engine/CPlayerGui.h"
-#include "engine/CPlayerGuiDef.h"
-#include "engine/CGameDefinitionManager.h"
-#include "engine/NPlayerGui_CScreenMessage.h"
-#include "engine/NPlayerGui_CDrawStatUpdates.h"
-#include "engine/CDisplayManager.h"
-extern CDisplayManager* GPDisplayManager;                  // 0x013B8390
-#include "engine/CFontBank.h"
-#include "engine/CFontManager.h"
-#include "engine/CMainGameComponent.h"
-#include "engine/NPlayerGui_CStatBar.h"
-#include "engine/NPlayerGui_CCrimeStatBar.h"
-#include "engine/NPlayerGui_CMultiStatBar.h"
-#include "engine/NPlayerGui_CAutoPickupBar.h"
-#include "engine/NPlayerGui_CDrawQuestInfo.h"
-
-void CPlayerGui::UpdateTimer(const CInterpolationInfo::CInterpolationInfoSet& set, float opening_time, float closing_time, EPlayerGuiMode& mode, float& timer) const
-{
-    switch ((long)mode) {
-    case 2:
-        timer += set.GTPredictedTimeSinceLastRenderFrame / opening_time;
-        break;
-    case 3:
-        timer -= set.GTPredictedTimeSinceLastRenderFrame / closing_time;
-        break;
-    }
-    if (timer <= 0.0f) {
-        mode = (EPlayerGuiMode)1;
-        timer = 0.0f;
-    } else if (timer >= 1.0f) {
-        mode = (EPlayerGuiMode)0;
-        timer = 1.0f;
-    }
-}
-
-const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
-{
-    if (PGuiDef.IsNull())
-        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
-    return *PGuiDef;
-}
-
-// 0x00438770
-void NPlayerGui::CScreenMessage::Update()
-{
-    --FramesToShowFor;
-    NumberOfCharactersShowing += CPlayerGui::PeekGuiDef().NumberOfCharactersScreenMessageAddsPerFrame;
-    long length = Text.GetLength();
-    if (NumberOfCharactersShowing < 0)
-        NumberOfCharactersShowing = 0;
-    else if (NumberOfCharactersShowing > length)
-        NumberOfCharactersShowing = length;
-}
-
-// 0x00438990
-void CPlayerGui::RenderUpdateGuiTimers(const CInterpolationInfo::CInterpolationInfoSet& set) const
-{
-    UpdateTimer(set, 0.5f, 0.5f, GuiMode, FadeInTimer);
-    const CPlayerGuiDef& def = PeekGuiDef();
-    float opening_time = def.SecondsForStatsBarsToAppear;
-    float closing_time = def.SecondsForStatsBarsToDisappear;
-    UpdateTimer(set, opening_time, closing_time, PMoney->GuiMode, PMoney->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PRenown->GuiMode, PRenown->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PMorality->GuiMode, PMorality->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PExperience->GuiMode, PExperience->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PCrime->GuiMode, PCrime->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PStatUpdates->GuiMode, PStatUpdates->FadeInTimer);
-    UpdateTimer(set, opening_time, closing_time, PAutoPickups->GuiMode, PAutoPickups->FadeInTimer);
-    if (PDrawQuestInfo->GuiMode != 1) {
-        UpdateTimer(set, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, PDrawQuestInfo->GuiMode, PDrawQuestInfo->FadeInTimer);
-        if (PDrawQuestInfo->MiniMode) {
-            EPlayerGuiMode mode = (EPlayerGuiMode)2;
-            UpdateTimer(set, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, mode, PDrawQuestInfo->MiniModeTimer);
-        }
-    }
-}
-
-long CPlayerGui::GetAbilityButton(long index)
-{
-    if (index >= 0 && (unsigned long)index < PeekGuiDef().AbilityButtons.size())
-        return AbilityButtons[index];
-    return 0;
-}
-
-// 0x00438A20
-void CPlayerGui::SetAbilityButton(long index, long button)
-{
-    if (index >= 0 && (unsigned long)index < PeekGuiDef().AbilityButtons.size())
-        AbilityButtons[index] = button;
-}
-
-void CPlayerGui::AddScreenMessage(const CWideString& text)
-{
-    C2DBoxF area = GPDisplayManager->GetVVisibleTelevisionScreenArea();
-    float margin = GFAXToVX(PeekGuiDef().ScreenMessageTextPos.X);
-    if (area.TLX < margin)
-        area.TLX = margin;
-    CFontBank* font = PFontManager->GetFont(PeekGuiDef().ScreenMessageFont).Data;
-    CWideString formatted;
-    FormatStringForArea(area, *font, text, formatted);
-    ScreenMessages.push_back(NPlayerGui::CScreenMessage(formatted, (long)(CMainGameComponent::GetConstantFPS() * PeekGuiDef().NumberOfSecondsScreenMessageStaysOnScreen), PeekGuiDef().NumberOfCharactersScreenMessageAddsPerFrame));
-}
-
-void CPlayerGui::InitialActivate()
-{
-    SubtitleRenderer.Clear(false);
-    PDrawQuestInfo->Clear();
-    PMoney->ValueInitialised = false;
-    PRenown->ValueInitialised = false;
-    PMorality->ValueInitialised = false;
-    PExperience->ValueInitialised = false;
-    PCrime->ValueInitialised = false;
-    AbilityButtonsAlpha.resize(PeekGuiDef().AbilityButtons.size(), 1.0f);
-    QuickAccessButtonsAlpha.resize(PeekGuiDef().AbilityButtons.size(), 1.0f);
-    PDrawStatUpdates->SetAsInitialised(false);
-    OldDrawGui = true;
-}
+// Leaf: ?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z
+// CPlayerGui::AddScreenMessage(const CWideString& text) -- word-wrap a message into the visible screen area (left edge pushed in to the GUI def's message margin) with the def's message font, and queue it on the screen-message list with its display time (frames-per-second x the def's seconds) and reveal speed
+// Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
+// Names (NF223, 2026-11-22): the font comes from CFontManager::GetFont (engine/CFontManager.h; FableWin.pdb / Ego_r.pdb ?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z, the self leaf of 0x009E2C80; was a local CFontBankManager stand-in cast from PFontManager); the temporary is engine/CCountedPointer.h (was a local CCountedPointer / CCPPointerInfo model).
+// Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00438AA0, length 528 bytes, `ret 4`.
+// Callees: CDisplayManager::GetVVisibleTelevisionScreenArea 0x009BECE0 (g_pDisplayManager 0x013B8390, hidden result),
+// the lazily loaded "PLAYER_GUI_PC" def (CCharString 0x0099EBF0, CGameDefinitionManager::Get 0x0044C6B0, GetDef<T>
+// 0x0043FF30, ~CCharString 0x0099EAE0; global 0x013B878C), GFAXToVX 0x009E1DA0 (__fastcall float, the float on the stack; actual-to-virtual X `K * x / width`, Ego_r / FableWin ?GFAXToVX@@YIMM@Z, the first of GFAXToVX / GFAYToVY / GFVXToAX / GFVYToAY = 0x009E1DA0 / 0x009E1DD0 / 0x009E1E10 / 0x009E1E40), the font bank's
+// GetFont 0x009E2C80 (bank 0x013B838C, CCountedPointer by hidden pointer; count-block destroy +4 and operator delete
+// 0x00BFE9BC), CWideString() 0x0099AED0 / (const CWideString&) 0x0099B720 / ~CWideString 0x0099B510,
+// CPlayerGui::FormatStringForArea 0x00437D10 (static __fastcall), __ftol2 0x00BFEA70, NPlayerGui::CScreenMessage ctor
+// 0x00438020, malloc 0x00BFEA0E (the MSVCR71.DLL import thunk; the inlined STLport list push_back allocates its node with malloc). Global: frames per second 0x01375550.
+// Layout: retail CPlayerGui ScreenMessages (STLport list, node pointer) at +0x328; CScreenMessage is 0x10 bytes (Text,
+// FramesToShowFor, NumberOfCharactersShowing, LinesInText) as the landed CScreenMessage::Update 0x00438770; the GUI
+// def's message margin +0x8e0, font name +0x8f8, display seconds +0x908 and characters per frame +0x90c (members of Ego_r.pdb).
+// Shape: the message is a temporary passed straight to the inline push_back (retail keeps the ctor's eax as the source);
+// the insert reads the old tail into a local before linking; the font counted pointer is a temporary whose dtor does not
+// clear its words; the margin clamp is `if (area.TLX < margin) area.TLX = margin;`.
+// CPlayerGui::PeekGuiDef (home 0x00438570) as Fable.exe holds it expanded here; without linkage, so that this object defines no second PeekGuiDef.
+#include "../src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp"

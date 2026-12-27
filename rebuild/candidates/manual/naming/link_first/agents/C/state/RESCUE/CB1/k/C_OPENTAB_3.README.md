@@ -174,7 +174,7 @@ The class tables in the objects of the rows. "Slots" is the length in Fable.exe 
 
 - 0x0071AB20 of CTCEmoteIcon keeps its own classes: it needs another spelling of the squared length in engine/C3DVector.h.
 - CTCInGameMenu and CTCQuestCompletionUI are not in this kit. Their destructors are written functions.
-- **Old names in rows outside the kit.** Their bindings stay valid; they get the right name when they are rows of a kit: 0x00714F60 and 0x00717450 call 0x0071AC70 with a `long` for the priority, 0x00864580 with an `EEmotePriority` outside the class; 0x00B18110 and 0x00B18390 call 0x0075C040 as `CVector3D::resize`.
+- **Old names in rows outside the kit.** Their bindings stay valid; they get the right name when they are rows of a kit: 0x00714F60 and 0x00717450 call 0x0071AC70 with a `long` for the priority, 0x00864580 (`NCreatureAI::StopSpeaking`) calls it with a local enum outside the class (`W4EEmotePriority@@`, a binding line of its own); 0x00B18110 and 0x00B18390 call 0x0075C040 as `CVector3D::resize`.
 - **0x007F8890** (CTCNymph) calls 0x007F8760 too, at 0x007F8B2A. It is not in this kit.
 
 ## Landing

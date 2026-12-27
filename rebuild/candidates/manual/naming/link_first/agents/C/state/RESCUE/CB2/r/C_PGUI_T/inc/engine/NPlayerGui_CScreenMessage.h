@@ -13,6 +13,8 @@ public:
     CScreenMessage(const CWideString& text, long frames_to_show_for, long number_of_characters_showing);   // 0x00438020
     CWideString GetText() const;                                         // 0x004380A0
     void Update();                                                       // 0x00438770
+    bool IsStillShowingText() const { return FramesToShowFor > 0; }
+    long GetNumberOfLines() const { return LinesInText; }
     bool IsHardCoded() const;                                            // 0x004381B0
 private:
     CWideString Text;                                                    // +0x00

@@ -1,0 +1,6 @@
+#!/bin/bash
+# ctlobj.sh FOLDER ADDR MUTANT.cpp...: runs FOLDER/test/ADDR.cpp with each mutant's object in place of the row's; every line must NOT end in PASS (a control that passes is printed as CONTROL PASSES)
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; D=$L/v12/${1:?}; a=${2:?}; shift 2; T=$S/wt_coord; H=$(ls -d $L/v12/kt/head_*); export TT=${TT:-$S/wt_cb4_t}
+p=$(grep -A8 "Address = '$a'" $T/rebuild/build_candidates.ps1 | grep -o "PassPattern = '[^']*'" | head -1 | cut -d"'" -f2); w=$S/cb1tmp/ctl_$a; mkdir -p $w; cp $D/test/$a.cpp $w/X_${a}_test.cpp
+for m in "$@"; do o=$w/$(basename $m .cpp).obj; rm -f $o; (cd $H; FABLE_ROOT=$H FABLE_REPO=$H python3 -I tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py $m $o -I$D/inc -I$H/rebuild/include 2>&1 | grep -v "^rc=0" | grep error | head -5); [ -f $o ] || { echo "$a $(basename $m) NO OBJECT"; continue; }
+r=$(cd $TT; PASSTEXT="$p" ROWOBJ=$o FABLE_ROOT=$TT FABLE_REPO=$TT timeout 200 python3 $L/t/onetest2.py $w/w $D/tt2/rebuild/include $w/X_${a}_test.cpp 2>&1 | grep -v "LNK\|^Z:" | tail -n 2 | tr "\n" " "); echo "$r" | grep -q "PASS *$" && echo "$a $(basename $m) CONTROL PASSES" || echo "$a $(basename $m) fails as wanted: $r"; done

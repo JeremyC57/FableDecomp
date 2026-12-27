@@ -802,3 +802,18 @@ RULE (main, 27 Dec): tests ask nothing of freed memory (_msize or content of a f
 - C_TESTS_2 stored by main (9fdc1b8987). Finished.
 - C_PGUI_1 (new name of the CPlayerGui kit): main YES as a draft (claims 00437500 0043cb60 00438020 004381b0 + CPlayerGui.h + NPlayerGui_CScreenMessage.h; 0064560d stays A's unless it needs no edit). Header text to main BEFORE the build; mutable = conclusion, said in the comment; header check over all readers; no new inline_depth; used copies = homes.
 - C_PGUI_T: 00438aa0 0043a380 EQUAL too (engine/CDisplayManager.h needs CDISPLAYMANAGER/CPIXELFORMAT/CSURFACE switches; windows.h+d3d9.h there hangs cl)
+- C_PGUI_T: 0043a080 compiles in the shared classes with real std::list, few bytes off (t_5)
+- C_PGUI_T: ALL EQUAL in one text (e/0043a080.cpp): 00437500 00438020 004381b0 00438570 004387f0 00438aa0 0043a080 0043a380; next: final text, thin rows, copies v homes
+- C_PGUI_1: enumerators PLAYER_GUI_OPEN 0/CLOSED 1/OPENING 2/CLOSING 3 from both PDBs (tools/enumrec.py) go into the shared enum; f/ = final text
+- C_SHAPES_1 third build PRE6 OK 19:33:16; shaseq 27 next
+- C_SHAPES_1 sha ccfbc61905, README final
+- C_SHAPES_1 sha sent; C_PGUI_T: 0043cb60 EQUAL as thin row of 0043b570; next thin rows + copychk
+- C_SHAPES_1 ACCEPTED ccfbc61905; full gate started (see gates.out).
+- LATER (next time 006e11f0 is staged by anyone): its line "// +0x60; take the header's accessor if the member is not reachable" -> only "+0x60" (main, 2026-12-27; not now, it changes the sha).
+- C_PGUI_1: before the sha run lanes/CB1/t/pdbname.py over the "Name:" lines; r/C_PGUI_1 holds the final texts and headers (from C_PGUI_T).
+- C_SHAPES_1 full gate PASSED at 2103b300c3 (19:45); reported to main
+- 19:50 C_PGUI_1 header text sent to main (r/C_PGUI_1/headers.txt; one switch FABLE_RETAIL_PLAYER_GUI_UNIT; hdreqd 481 readers 0 outside). BUILD ONLY AFTER MAIN'S ANSWER. Next: thin-row trials, tests (r/C_PGUI_1/mkb.py -> b/, gen -> et/), chain.sh
+- main ACCEPTED C_PGUI_1 headers (one switch FABLE_RETAIL_PLAYER_GUI_UNIT). Build allowed after: (1) bytes + copies repeated with the final headers, 12 linking tests on trial objects each with a FAILING control; (2) README evidence for IsStillShowingText / GetNumberOfLines (0x0043A210..0x0043A21F in Update) and "448 readers / QuestInfo public data = open work, own kit"; (3) lanes/CB1/t/pdbname.py over "Name:" lines, local classes that stay named with rows; (4) in.txt rows in p7_inflight ED1/ED4: compare A's plan, tell main.
+- OLD BUILD FOLDERS: send main the list of LANDED kits, main checks and deletes (owner's yes, given to main). I delete none myself. C_SHAPES_1 being stored by main.
+- 12 tests PASS on trial objects (11 linked, 0043cb60 on the shared header: its object needs an unnamed-namespace string), 46 controls all caught (ctl.out, ctl2_, cb.py). chain started
+- main's 4 points done; pdbname clean; rd.py+mkreadme.py written; next: build when load < 16
