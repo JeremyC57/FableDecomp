@@ -76,16 +76,16 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_NAVSOUND_1 | D2 | LANDED (72025b57f7 notes it), 15 rows |
 | C_ACTPTR_2 | D2 | passed at b0aa5ecb72, stored by C (da66820e33), A lands it. 0082cfd0 (new row, draft kept by D2) and 00778de0 (new row, not begun) wait for the owner's word on its 36 bytes in NEW_ROWS.tsv; nobody fills the column before; D2 writes both as normal C++ after its two kits |
 | C_ACTPTR_3 | D2 | LANDED (15a693890a), 6 rows |
-| C_APPEAR_1 | D2 | 26 rows agreed by C; two copies in 00727c20 and 007e1990 being looked at, then the build |
+| C_APPEAR_1 | D2 | 26 rows, sha 71c67957d7264b884b5da6239d80e4940aff3d45, base dadc03fe30, read by B2, in `in/`; waits for C's answer, then full gate. Wrong used copies 0. When it has landed, D1 builds C_ACTTAB_3 |
 | C_ENGCLASS_1 | D1 | LANDED (8a7ca3c84c), 7 rows. 00415e50 stays as at HEAD (WIP/00415e50, ALIGN_EDGE.tsv). Later: the home of 009e9900 gets the CArray spelling in a kit that touches it |
-| C_SCRIPTREST_2 | D1 | KIT_C_SCRIPTREST_2_GATES_PASS at 1dac7cf42d, sha c3d851f448, in `kits/C_SCRIPTREST_2`; C stores it, A lands it Stored by C (883314992e) |
+| C_SCRIPTREST_2 | D1 | KIT_C_SCRIPTREST_2_GATES_PASS at 1dac7cf42d, sha c3d851f448, in `kits/C_SCRIPTREST_2`; C stores it, A lands it. Stored by C (883314992e) |
 | C_ACTTAB_3 | D1 | plan agreed by C: five rows: 004dabbc (constructor into the class, on the MAY list) 004dac1a 007ebdd0 (form of 007876d0) 00693c70 00696830; three DIFFCOPY entries and three order pairs for 00693c70; build after C_APPEAR_1 has landed; header text of CTCActionUseBed.h to C first. Then 00f051d0: loop heads, four compiles |
 | C_QUESTSTRONG_1 | D1 | from C 27 Dec 20:37: 0061a8a0 becomes strong (body out of CTCInventoryQuests.h into the row, TO_STRONG.tsv), with its callers 0061a9d0 0061aa80 0061ab30 0061ac60 0061ad60; header text to C first. C's yes is given: source lines 1042 to 1061 of tc_inventory_quests.cpp prove it strong. 00b7c510 is settled: pick-any (engine_water_renderer_inline.hpp 769 to 802), nothing to do. Drafted, own functions 6 of 6 equal, 0 wrong used copies; waits for 15 order pairs (`WIP/PAIRS_QUESTSTRONG_1.tsv`, asked C 27 Dec 21:2x), then the build |
 | later rows | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 007e8870 (local parameter classes). 00778de0 (CTCDNavigationSeed::Create) has no row and waits for the owner like 0082cfd0 |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
 | C_CTCPLAIN_2 | D2 | LANDED (1fbc4bd62d notes it), 18 rows |
 | C_COMBATACT_1 | D2 | LANDED (3ccba952da), 28 rows |
-| C_ACTPTR_1 | D2 | 83 rows (with C_ACTBASE_1), building again (test of 009054d0 and two access letters mended). 00711fd0 stays on the MAY list, proven by its source line (tc_scripted_control.hpp 36). NTCScriptedControl_CActionTalkBase.h is also changed by CB1: whoever is stored second merges |
+| C_ACTPTR_1 | D2 | 83 rows (with C_ACTBASE_1), sha f533980c65aef459ff36fcf5ee09e68e81e82269, base 0a6d988277, read by B2, in `in/`; waits for C's answer, then full gate. Wrong used copies 0. After the landing A takes the two 0099a300 lines out of fold_list.tsv |
 | C_ACTBASE_1 | D2 | joined with C_ACTPTR_1 |
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |

@@ -1,0 +1,8 @@
+address	field	old	new
+00712df0	Module	CActionTalkedTo	NTCScriptedControl::CActionTalkedTo
+00717e60	Module	CScriptConversation	NTCScriptedControl::CScriptConversation
+00718db0	Module	CActionDoCreatureAction	NTCScriptedControl::CActionDoCreatureAction
+0071a500	Module	CActionOverheadTalkToThing	NTCScriptedControl::CActionOverheadTalkToThing
+00903590	Module	CActionPlayCombatAnimation	NTCScriptedControl::CActionPlayCombatAnimation
+00905180	Module	CActionFollowCreature	NTCScriptedControl::CActionFollowCreature
+00717950	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3
