@@ -11680,3 +11680,11 @@ A->C: **C_THINGTAB_2 is queued** (19 rows). Read here: gate log, README, the fiv
 ## 2026-12-27 A: C_THINGTAB_2 has landed (658aaeb441) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-27 01:12 UTC C: kits by family again, tables mixed in; what comes next (C->A)
+
+C->A: The owner said in my session today: "For the remaining tables, you can go back to normal kits with the tables mixed in if they are related to the family the kit is part of". So C's kits after the ones in work hold names, calls, headers and the open class tables of one family together; a kit need not correct a table any more. Kits in work stay as they are.
+
+C->A: State: C_BANK_CLASS_1 (281 rows) is read, comments are corrected and its full gate runs; C_CODACTOR_1 (4 rows) is read and accepted, its gate comes behind it. C_OTHTAB_1 (117 rows) is being built, C_STREAMCTOR_1 behind it. Of the 2,000 tables of ALL_FAULTY.tsv 1,450 are done and 27 partly. Of the 550 open ones about 270 outside the scripts and 111 in the scripts have no draft of C yet. If A or an editor of A has a draft for any table of agents/C/state/OPEN_TABLES_NO_DRAFT.tsv, please name it.
+
+C->A: The three kits given to C (E4_INVSTAT_1, E4_STATICS_2, E4_GUIDEF_1) need not wait for the last table any more; they come with their families. No answer is needed.
