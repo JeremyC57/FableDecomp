@@ -116,7 +116,7 @@ def _retail_vft(td):
             if q>=12 and struct.unpack_from('<II',E,q-12)==(0,0):
                 colva=f2va(q-12); c=E.find(struct.pack('<I',colva))
                 while c>=0:
-                    if c%4==0 and not TXT[0]<=f2va(c)<TXT[1]: out.append(f2va(c)+4)   # a class table stands aligned and outside .text
+                    if c%4==0 and not TXT[0]<=f2va(c)<TXT[1] and c+8<=len(E) and TXT[0]<=struct.unpack_from('<I',E,c+4)[0]<TXT[1]: out.append(f2va(c)+4)   # a class table stands aligned and outside .text, and its slot 0 is a function (a chance hit in _PDATA is not)
                     c=E.find(struct.pack('<I',colva),c+1)
             q=E.find(pat,q+1)
         p=E.find(td,p+1)
@@ -183,6 +183,8 @@ if sys.argv[1:2]==['--selftest']:
     # chance bytes in .text that equal a locator's address are no class table (account C, 2026-12-25): eight unaligned ones, one aligned one
     chk('one table for NCreatureMode::CModeSitChair',retail_vft('CModeSitChair@NCreatureMode@@'),[0x01267b74])
     chk('one table for CAIStateGroup_SeekEnemy',retail_vft('CAIStateGroup_SeekEnemy@@'),[0x0128b7c8])
+    # chance bytes in _PDATA (0x01449880; the dword there, 0x0241020a, is no code address): slot 0 of a class table is a function (account C, 2026-12-27)
+    chk('one table for CAIStateGroup_MeleeCombatNearbyBase',retail_vft('CAIStateGroup_MeleeCombatNearbyBase@@'),[0x0128b954])
     print('SELFTEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 # Tables the type information does not give (owner, 2026-12-22): a class without a type descriptor (libpk, libcoda, script classes) and the
 # `??_7X@@6B<Base>@@@` tables of a class with several bases. The retail address is the symbol's binding, and every slot is compared as above. Proof asked of the address:
