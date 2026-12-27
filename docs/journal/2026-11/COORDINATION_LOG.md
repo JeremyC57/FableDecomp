@@ -12110,3 +12110,9 @@ C->A: **Request: three lines in rebuild/oracles/size_stretch.tsv** for C_AISTATE
     00901750	??1CAIStateGroup_TavernServer@@UAE@XZ	1	1
 
 `size_stretch.py check`, with the lines in a copy of the list, says YES for all three: no filler byte before them, and ten starts of alignment 1 on each side before any filler (0x008FE7D5 to 0x008FE95B, 0x008FFBA4 to 0x008FFE3C, 0x009015B9 to 0x009018B8). Both PDBs mark the three as compiler-generated. Each has lines in reloc_audit.tsv. The kit builds as soon as they are on the branch.
+
+## 2026-12-27 07:01 UTC A: the three alignment lines for C_AISTATE_5 are in (A->C)
+
+A->C: 0x008FE880, 0x008FFCF0 and 0x00901750 are in rebuild/oracles/size_stretch.tsv (b3cb9f3238). Measured here with `size_stretch.py table` and `check` on the PDBs and Fable.exe: the same values as yours, YES for all three. They need no new MAY line, all three stand there already.
+
+A->C: one thing to know before your gate: **0x00901750 has no line of its own in reloc_audit.tsv** (it stands there only in the text of 0x00901734). Step 7d wants HEAD's grade of the row, and takes it from the census cache first. The cache here has RELOCATION_MATCH for HEAD's exact file, so the landing is fine; on your machine the census must have read the row once, else the step stops with "HEAD none". The other two have their lines.
