@@ -1,0 +1,12 @@
+old	new	address	note
+??_7?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@6B@	??_7?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@6B@	00d3ad60	the call / reference to 0x012CCBA4 (respell_batch)
+??_7CSpawnedFunc1@@6B@	??_7?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@6B@	00e0e2e0	the call / reference to 0x012E0088 (respell_batch)
+??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@VCScriptThing@@@@6B@	??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@6B@	00e1c580	the call / reference to 0x012E11CC (respell_batch)
+?SuspendableProcess@CSpawnedFunc1@@QAEXXZ	?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ	00e1cac0	the self (respell_batch)
+??_7?$CSpawnedFunc0@VCV_AssassinAttacksScript@NScript@@@@6B@	??_7?$CSpawnedFunc@VCV_AssassinAttacksScript@NScript@@@@6B@	00e39540	the call / reference to 0x012E35C4 (respell_batch)
+??_7?$CSpawnedFunc0@VCV_ExposeMayorScript@NScript@@@@6B@	??_7?$CSpawnedFunc@VCV_ExposeMayorScript@NScript@@@@6B@	00e76920	the call / reference to 0x012E96E0 (respell_batch)
+??_7?$CSpawnedFunc0@VCV_FishingCompetitionScript@NScript@@@@6B@	??_7?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@6B@	00e7f030	the call / reference to 0x012EA48C (respell_batch)
+??_7?$CSpawnedFunc0@VCTestTheInventoryScript@NScript@@@@6B@	??_7?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@6B@	00eeea90	the call / reference to 0x012F59AC (respell_batch)
+?TestForLampOff@CTestTheInventoryScript@@QAEXXZ	?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ	00eeed20	the self (respell_batch)
+??_7?$CSpawnedFunc0@UCTestTheInventoryScript@@@@6B@	??_7?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@6B@	00eeed20	the call / reference to 0x012F59AC (respell_batch)
+?TestForLampOn@CTestTheInventoryScript@@QAEXXZ	?TestForLampOn@CTestTheInventoryScript@NScript@@QAEXXZ	00eeed20	the call / reference to 0x00EEEC00 (respell_batch)

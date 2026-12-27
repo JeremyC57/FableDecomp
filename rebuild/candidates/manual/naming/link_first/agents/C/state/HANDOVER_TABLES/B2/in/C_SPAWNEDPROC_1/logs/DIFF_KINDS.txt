@@ -1,0 +1,845 @@
+# C_SPAWNEDPROC_1: every changed line against c689aaf94e: 37 source files, 1256 lines. X is the class the row declares.
+# lines	files	pattern
+64	19	- };
+31	9	- (empty line)
+26	22	+ (empty line)
+24	24	+ #define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+23	11	- public:
+17	17	+ #define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+16	16	+ #define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
+13	13	+ #include "fable_string.h"
+13	9	- namespace NScript {
+13	7	- }
+12	12	+ #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+11	11	+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+11	11	+ #define FABLE_RETAIL_NSCRIPT
+11	10	- #define FABLE_RETAIL_NSCRIPT
+10	10	+ #define FABLE_RETAIL_BASE_OBJECT
+10	10	+ #include "engine/CSpawnedFunc1.h"
+10	10	- #include "engine/CSpawnedFuncBase.h"
+9	9	+ #define FABLE_RETAIL_CCHARSTRING
+9	9	+ #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+9	9	+ #include "engine/CGameScriptInterfaceBase.h"
+9	9	+ #include "engine/CScriptThing.h"
+9	9	- #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+8	8	+ #define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
+7	7	+ #include "engine/CCountedPointer.h"
+7	7	- } // ...
+6	6	+ #include "engine/CSpawnedFunc.h"
+6	6	- #include "engine/CScriptBase.h"
+6	4	- {
+5	5	- #include "engine/CGameScriptInterface.h"
+4	4	+ #include "engine/CSpawnedFunc2.h"
+4	4	- #include "engine/CCountedPointer.h" // ...
+4	4	- #include "fable_compiler.h"
+4	4	- virtual void SuspendableProcess();
+4	2	- virtual ~X();
+3	3	+ #include "stlport/fable_containers.h"
+3	2	- #define FABLE_SLOT_FIRST 1
+3	3	- private:
+3	3	- virtual void Main(); // ...
+3	2	- virtual ~X(); // ...
+2	2	+ #define FABLE_RETAIL_CTESTTHEINVENTORYSCRIPT_LAMP_THREADS
+2	2	+ #include "engine/CQ_WizardBattleScript.h"
+2	2	+ #include "engine/CScriptBase.h"
+2	2	+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+2	2	+ #include "engine/CTestTheInventoryScript.h"
+2	2	+ #include "engine/EScriptAIPriority.h"
+2	2	+ namespace NScript {
+2	2	- #define FABLE_RETAIL_BASE_OBJECT
+2	2	- #define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+2	2	- #define FABLE_SLOT_LAST 29
+2	2	- #include "engine/CBaseObject.h" // ...
+2	2	- #include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+2	2	- #include "engine/fable_slot_types.h"
+2	2	- struct CScriptThingImpl;
+2	2	- virtual void SuspendableProcess() = 0;
+1	1	+ #define FABLE_RETAIL_CQ_FIREHEARTSCRIPT_PRISONER
+1	1	+ #define FABLE_RETAIL_CQ_UNDEADRISINGSCRIPT_CUNDEADRISINGZOMBIEATTACKERBOSS
+1	1	+ #define FABLE_RETAIL_CV_ASSASSINATTACKSSCRIPT_WATCHFORQUESTCOMPLETE
+1	1	+ #define FABLE_RETAIL_CV_FISHINGCOMPETITIONSCRIPT_CFISHCOMPORGANISER_ALLOC_INCLASS
+1	1	+ #define FABLE_RETAIL_CV_FISHINGCOMPETITIONSCRIPT_ENDCOMPETITION
+1	1	+ #define FABLE_RETAIL_CWIDESTRING
+1	1	+ #define FABLE_RETAIL_PHASE1_ARCHER_PASS26
+1	1	+ #define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+1	1	+ #include "engine/CEntityScriptBase.h"
+1	1	+ #include "engine/CIsThingConscious.h"
+1	1	+ #include "engine/CQ_FireHeartScript.h"
+1	1	+ #include "engine/CQ_UndeadRisingScript.h"
+1	1	+ #include "engine/CRGBColour.h"
+1	1	+ #include "engine/CV_AssassinAttacksScript.h"
+1	1	+ #include "engine/CV_ExposeMayorScript.h"
+1	1	+ #include "engine/CV_FishermanScript.h"
+1	1	+ #include "engine/CV_GhostGrannyNecklaceScript.h"
+1	1	+ #include "engine/EHeroAbility.h"
+1	1	+ #include "engine/NScript_CV_FishingCompetitionScript.h"
+1	1	+ #include "engine/fable_script_def_global.h"
+1	1	+ #include "stlport/fable_map.h"
+1	1	+ protected:
+1	1	+ virtual void Main(); // ...
+1	1	- #define FABLE_SLOT_LAST 78
+1	1	- #define VEC_DTOR
+1	1	- #include "engine/CBaseClass.h" // ...
+1	1	- #include "engine/CCountedPointer.h"
+1	1	- #include "engine/CEntityScriptBase.h"
+1	1	- #include "engine/CLevelScriptBase.h"
+1	1	- #include "engine/CPredicateBase.h"
+1	1	- #include "engine/CScriptBase.h" // ...
+1	1	- #include "engine/CScriptThing.h"
+1	1	- #include "engine/CScriptThingSlots.h"
+1	1	- #include "engine/CSpawnedFunc1.h" // ...
+1	1	- #include "engine/fable_script_def_global.h" // ...
+1	1	- #include "fable_string.h" // ...
+1	1	- #include "rebuild_abi.h"
+1	1	- #include "stlport/fable_containers.h"
+1	1	- class CCPPointerInfo;
+1	1	- class CCharStringData;
+1	1	- class CEM_FlashLightPoint;
+1	1	- class CFishCompOrganiser;
+1	1	- class CFisherman;
+1	1	- class CQ_SunnyvaleMasterData;
+1	1	- namespace std {
+1	1	- public: // ...
+1	1	- struct CUndeadRisingZombieAttackerBoss; // ...
+1	1	- virtual CPredicateBase* Clone() const; // ...
+1	1	- virtual CScriptBase* GetParentScript() const = 0; // ...
+1	1	- virtual CScriptThing & GetHero(void); // ...
+1	1	- virtual bool StartScriptingEntity(CScriptThing const &, CScriptGameResourceObjectScriptedThingBase &, EScriptAIPriority); // ...
+1	1	- virtual bool operator()() const; // ...
+1	1	- virtual float GetHealth(CScriptThing const &) const; // ...
+1	1	- virtual void GiveThingBestEnemyTarget(CScriptThing const &, CScriptThing const &) const; // ...
+1	1	- virtual void Init();
+1	1	- virtual void Init(); // ...
+1	1	- virtual void Main() = 0; // ...
+1	1	- virtual void NewScriptFrame(void) const; // ...
+1	1	- virtual void OnInterrupted(); // ...
+1	1	- virtual void OnPersist(CPersistContext&); // ...
+1	1	- virtual void OnPredicateFail();
+1	1	- virtual void OnPredicateFail(); // ...
+1	1	- virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006();
+1	1	- virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016();
+1	1	- virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024();
+1	1	- virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032();
+1	1	- virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040();
+1	1	- virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048();
+1	1	- virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056();
+1	1	- virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064();
+1	1	- virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069();
+1	1	- virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078();
+1	1	- virtual void v079(); virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086();
+1	1	- virtual void v087(); virtual void v088(); virtual void v089(); virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094();
+1	1	- virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100(); virtual void v101(); virtual void v102();
+1	1	- virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110();
+1	1	- virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118();
+1	1	- virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126();
+1	1	- virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134();
+1	1	- virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142();
+1	1	- virtual void v143(); virtual void v144(); virtual void v145(); virtual void v146(); virtual void v147(); virtual void v148(); virtual void v149(); virtual void v150();
+1	1	- virtual void v151(); virtual void v152(); virtual void v153(); virtual void v154(); virtual void v155(); virtual void v156(); virtual void v157(); virtual void v158();
+1	1	- virtual void v159(); virtual void v160(); virtual void v161(); virtual void v162(); virtual void v163(); virtual void v164(); virtual void v165(); virtual void v166();
+1	1	- virtual void v167(); virtual void v168(); virtual void v169(); virtual void v170(); virtual void v171(); virtual void v172(); virtual void v173(); virtual void v174();
+1	1	- virtual void v175(); virtual void v176(); virtual void v177(); virtual void v178(); virtual void v179(); virtual void v180(); virtual void v181(); virtual void v182();
+1	1	- virtual void v183(); virtual void v184(); virtual void v185(); virtual void v186(); virtual void v187(); virtual void v188(); virtual void v189(); virtual void v190();
+1	1	- virtual void v191(); virtual void v192(); virtual void v193(); virtual void v194(); virtual void v195(); virtual void v196(); virtual void v197(); virtual void v198();
+1	1	- virtual void v199(); virtual void v200(); virtual void v201(); virtual void v202(); virtual void v203(); virtual void v204(); virtual void v205(); virtual void v206();
+1	1	- virtual void v207(); virtual void v208(); virtual void v209(); virtual void v210(); virtual void v211(); virtual void v212(); virtual void v213(); virtual void v214();
+1	1	- virtual void v215(); virtual void v216(); virtual void v217(); virtual void v218(); virtual void v219(); virtual void v220(); virtual void v221(); virtual void v222();
+1	1	- virtual void v223(); virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228(); virtual void v229(); virtual void v230();
+1	1	- virtual void v231(); virtual void v232(); virtual void v233(); virtual void v234(); virtual void v235(); virtual void v236(); virtual void v237(); virtual void v238();
+1	1	- virtual void v239(); virtual void v240(); virtual void v241(); virtual void v242(); virtual void v243(); virtual void v244(); virtual void v245(); virtual void v246();
+1	1	- virtual void v247(); virtual void v248(); virtual void v249(); virtual void v250(); virtual void v251(); virtual void v252(); virtual void v253(); virtual void v254();
+1	1	- virtual void v255(); virtual void v256(); virtual void v257(); virtual void v258(); virtual void v259(); virtual void v260(); virtual void v261(); virtual void v262();
+1	1	- virtual void v263();
+1	1	- virtual void v265(); virtual void v266(); virtual void v267(); virtual void v268(); virtual void v269(); virtual void v270(); virtual void v271(); virtual void v272();
+1	1	- virtual void v273(); virtual void v274(); virtual void v275(); virtual void v276(); virtual void v277(); virtual void v278(); virtual void v279(); virtual void v280();
+1	1	- virtual void v281(); virtual void v282(); virtual void v283(); virtual void v284(); virtual void v285(); virtual void v286(); virtual void v287(); virtual void v288();
+1	1	- virtual void v289(); virtual void v290(); virtual void v291(); virtual void v292(); virtual void v293(); virtual void v294(); virtual void v295(); virtual void v296();
+1	1	- virtual void v297(); virtual void v298(); virtual void v299(); virtual void v300(); virtual void v301(); virtual void v302(); virtual void v303(); virtual void v304();
+1	1	- virtual void v305(); virtual void v306(); virtual void v307(); virtual void v308(); virtual void v309(); virtual void v310(); virtual void v311(); virtual void v312();
+1	1	- virtual void v313(); virtual void v314(); virtual void v315(); virtual void v316(); virtual void v317(); virtual void v318(); virtual void v319(); virtual void v320();
+1	1	- virtual void v321(); virtual void v322(); virtual void v323(); virtual void v324(); virtual void v325(); virtual void v326(); virtual void v327(); virtual void v328();
+1	1	- virtual void v329(); virtual void v330(); virtual void v331(); virtual void v332(); virtual void v333(); virtual void v334(); virtual void v335(); virtual void v336();
+1	1	- virtual void v337(); virtual void v338(); virtual void v339(); virtual void v340(); virtual void v341(); virtual void v342(); virtual void v343(); virtual void v344();
+1	1	- virtual void v345(); virtual void v346(); virtual void v347(); virtual void v348(); virtual void v349(); virtual void v350(); virtual void v351(); virtual void v352();
+1	1	- virtual void v353(); virtual void v354(); virtual void v355(); virtual void v356(); virtual void v357(); virtual void v358(); virtual void v359(); virtual void v360();
+1	1	- virtual void v361(); virtual void v362(); virtual void v363(); virtual void v364(); virtual void v365(); virtual void v366(); virtual void v367(); virtual void v368();
+1	1	- virtual void v369(); virtual void v370(); virtual void v371(); virtual void v372(); virtual void v373(); virtual void v374(); virtual void v375(); virtual void v376();
+1	1	- virtual void v377(); virtual void v378(); virtual void v379(); virtual void v380(); virtual void v381(); virtual void v382(); virtual void v383(); virtual void v384();
+1	1	- virtual void v385(); virtual void v386(); virtual void v387(); virtual void v388(); virtual void v389(); virtual void v390(); virtual void v391(); virtual void v392();
+1	1	- virtual void v393(); virtual void v394(); virtual void v395(); virtual void v396(); virtual void v397(); virtual void v398(); virtual void v399(); virtual void v400();
+1	1	- virtual void v401(); virtual void v402(); virtual void v403(); virtual void v404(); virtual void v405(); virtual void v406(); virtual void v407(); virtual void v408();
+1	1	- virtual void v409(); virtual void v410(); virtual void v411(); virtual void v412(); virtual void v413(); virtual void v414(); virtual void v415(); virtual void v416();
+1	1	- virtual void v417(); virtual void v418(); virtual void v419(); virtual void v420(); virtual void v421(); virtual void v422(); virtual void v423(); virtual void v424();
+1	1	- virtual void v425(); virtual void v426(); virtual void v427(); virtual void v428(); virtual void v429(); virtual void v430(); virtual void v431(); virtual void v432();
+1	1	- virtual void v433(); virtual void v434(); virtual void v435(); virtual void v436(); virtual void v437(); virtual void v438(); virtual void v439(); virtual void v440();
+1	1	- virtual void v441(); virtual void v442(); virtual void v443(); virtual void v444(); virtual void v445(); virtual void v446(); virtual void v447(); virtual void v448();
+1	1	- virtual void v449(); virtual void v450();
+1	1	- virtual ~X() { } // ...
+1	1	- virtual ~X() {}
+
+# lines that fit no pattern, in full: 665
+00ce1af0	- template <class T, class A1, class A2> struct CSpawnedFunc2 : CSpawnedFuncBase {   // vtable 0x012C36B8
+00ce1af0	-     void (T::*Func)(A1, A2);                            // +0x34
+00ce1af0	-     T* PClass;                                          // +0x38
+00ce1af0	-     A1 Arg1;                                            // +0x3c
+00ce1af0	-     A2 Arg2;                                            // +0x40
+00ce1af0	-     CSpawnedFunc2(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(A1, A2), A1 a1, A2 a2)
+00ce1af0	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Arg1(a1), Arg2(a2) { }
+00ce1af0	-     virtual void SuspendableProcess() { (PClass->*Func)(Arg1, Arg2); }
+00ce1c70	- // Leaf: SuspendableProcess
+00ce1c70	+ // Leaf: ?SuspendableProcess@?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEXXZ
+00ce1c70	- //   StopRunning +0x05. Local polymorphic model (engine/CSpawnedFuncBase.h flattens the vptr).
+00ce1c70	- class CCharString {                                       // one pointer to the shared string data
+00ce1c70	-     void* PStringData;                                    // +0x00
+00ce1c70	-     CCharString();                                        // 0x0099E4B0
+00ce1c70	-     CCharString(const CCharString& other);                // 0x0099EC30
+00ce1c70	-     ~CCharString();                                       // 0x0099EAE0
+00ce1c70	- namespace NScript { class CPredicateBase; }
+00ce1c70	+ //   StopRunning +0x05.
+00ce1c70	- // The 0x14-byte process base: CASuspendableProcess (vptr, Running +4, StopRunning +5, TerminateUsingExceptions +6,
+00ce1c70	- // TimeProcessSliceStarted +8, TimesliceLength +0xC) plus the dword at +0x10 its (bool, long, float) ctor 0x00A44740 zeroes.
+00ce1c70	- class CScriptProcessBase {
+00ce1c70	-     bool Running;                                         // +0x04
+00ce1c70	-     bool StopRunning;                                     // +0x05
+00ce1c70	-     bool TerminateUsingExceptions;                        // +0x06
+00ce1c70	-     float TimeProcessSliceStarted;                        // +0x08
+00ce1c70	-     float TimesliceLength;                                // +0x0C
+00ce1c70	-     unsigned long ProcessState;                           // +0x10
+00ce1c70	-     CScriptProcessBase(bool running, long stackSize, float timesliceFraction);   // 0x00A44740
+00ce1c70	- class CSpawnedFuncBase : public CScriptProcessBase {      // Ego_r.pdb: 0x34 bytes
+00ce1c70	-     unsigned long ID;                                     // +0x14
+00ce1c70	-     long LastScriptFrame;                                 // +0x18
+00ce1c70	-     long CurrentScriptFrame;                              // +0x1C
+00ce1c70	-     CCharString Name;                                     // +0x20
+00ce1c70	-     CCharString AssociatedRegionName;                     // +0x24
+00ce1c70	-     bool FuncPaused;                                      // +0x28
+00ce1c70	-     bool Interrupted;                                     // +0x29
+00ce1c70	-     CCountedPointer<const NScript::CPredicateBase> PPredicate;   // +0x2C
+00ce1c70	-     CSpawnedFuncBase(const CCharString& name, unsigned long id);
+00ce1c70	- template <class T, class P1, class P2> class CSpawnedFunc2 : public CSpawnedFuncBase {   // Ego_r.pdb: 0x44 bytes
+00ce1c70	-     void (T::*Func)(P1, P2);                              // +0x34
+00ce1c70	-     T* PClass;                                            // +0x38
+00ce1c70	-     P1 Par1;                                              // +0x3C
+00ce1c70	-     P2 Par2;                                              // +0x40
+00ce1c70	- template <class T, class P1, class P2> void CSpawnedFunc2<T, P1, P2>::SuspendableProcess()
+00ce1c70	-     (PClass->*Func)(Par1, Par2);
+00ce1c70	-     StopRunning = true;
+00ce1c70	+ class CHeroBoastsScript : public CScriptBase { };
+00ce1c70	- namespace NScript { class CHeroBoastsScript { public: void Boast(long n, CCharString text); }; }
+00ce3d70	- // Leaf: SuspendableProcess
+00ce3d70	+ // Leaf: ?SuspendableProcess@?$CSpawnedFunc1@VCHeroBoastsScript@NScript@@VCCharString@@@@UAEXXZ
+00ce3d70	- //   CASuspendableProcess flag. Local polymorphic model (engine/CSpawnedFuncBase.h flattens the vptr).
+00ce3d70	+ //   CASuspendableProcess flag.
+00ce3d70	- class CCharString {                                       // one pointer to the shared string data
+00ce3d70	-     void* PStringData;                                    // +0x00
+00ce3d70	-     CCharString();                                        // 0x0099E4B0
+00ce3d70	-     CCharString(const CCharString& other);                // 0x0099EC30
+00ce3d70	-     ~CCharString();                                       // 0x0099EAE0
+00ce3d70	- namespace NScript { class CPredicateBase; }
+00ce3d70	- // The 0x14-byte process base: CASuspendableProcess (vptr, Running +4, StopRunning +5, TerminateUsingExceptions +6,
+00ce3d70	- // TimeProcessSliceStarted +8, TimesliceLength +0xC) plus the dword at +0x10 its (bool, long, float) ctor 0x00A44740 zeroes.
+00ce3d70	- class CScriptProcessBase {
+00ce3d70	-     bool Running;                                         // +0x04
+00ce3d70	-     bool StopRunning;                                     // +0x05
+00ce3d70	-     bool TerminateUsingExceptions;                        // +0x06
+00ce3d70	-     float TimeProcessSliceStarted;                        // +0x08
+00ce3d70	-     float TimesliceLength;                                // +0x0C
+00ce3d70	-     unsigned long ProcessState;                           // +0x10
+00ce3d70	-     CScriptProcessBase(bool running, long stackSize, float timesliceFraction);   // 0x00A44740
+00ce3d70	- class CSpawnedFuncBase : public CScriptProcessBase {      // Ego_r.pdb: 0x34 bytes
+00ce3d70	-     unsigned long ID;                                     // +0x14
+00ce3d70	-     long LastScriptFrame;                                 // +0x18
+00ce3d70	-     long CurrentScriptFrame;                              // +0x1C
+00ce3d70	-     CCharString Name;                                     // +0x20
+00ce3d70	-     CCharString AssociatedRegionName;                     // +0x24
+00ce3d70	-     bool FuncPaused;                                      // +0x28
+00ce3d70	-     bool Interrupted;                                     // +0x29
+00ce3d70	-     CCountedPointer<const NScript::CPredicateBase> PPredicate;   // +0x2C
+00ce3d70	-     CSpawnedFuncBase(const CCharString& name, unsigned long id);
+00ce3d70	- template <class T, class P1> class CSpawnedFunc1 : public CSpawnedFuncBase {   // Ego_r.pdb: 0x40 bytes
+00ce3d70	-     void (T::*Func)(P1);                                  // +0x34
+00ce3d70	-     T* PClass;                                            // +0x38
+00ce3d70	-     P1 Par1;                                              // +0x3C
+00ce3d70	- template <class T, class P1> void CSpawnedFunc1<T, P1>::SuspendableProcess()
+00ce3d70	-     (PClass->*Func)(Par1);
+00ce3d70	-     StopRunning = true;
+00ce3d70	+ class CHeroBoastsScript : public CScriptBase { };
+00ce3d70	- namespace NScript { class CHeroBoastsScript { public: void Boast(CCharString text); }; }
+00ce6be0	- template <class T, class P1, class P2> class CSpawnedFunc2 : public CSpawnedFuncBase {   // FableWin.pdb CSpawnedFunc2<T,P1,P2>; no shared header
+00ce6be0	-     CSpawnedFunc2(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1, P2), P1 par1, P2 par2)
+00ce6be0	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1), Par2(par2) { }
+00ce6be0	-     virtual void SuspendableProcess() { (PClass->*Func)(Par1, Par2); }  // slot 4
+00ce6be0	-     void (T::*Func)(P1, P2);                                             // +0x34
+00ce6be0	-     T* PClass;                                                           // +0x38
+00ce6be0	-     P1 Par1;                                                             // +0x3C
+00ce6be0	-     P2 Par2;                                                             // +0x40
+00d0edb0	- template <class T, class P1, class P2> class CSpawnedFunc2 : public CSpawnedFuncBase {   // FableWin.pdb CSpawnedFunc2<T,P1,P2>; no shared header
+00d0edb0	-     CSpawnedFunc2(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1, P2), P1 par1, P2 par2)
+00d0edb0	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1), Par2(par2) { }
+00d0edb0	-     virtual void SuspendableProcess() { (PClass->*Func)(Par1, Par2); }  // slot 4
+00d0edb0	-     void (T::*Func)(P1, P2);                                             // +0x34
+00d0edb0	-     T* PClass;                                                           // +0x38
+00d0edb0	-     P1 Par1;                                                             // +0x3C
+00d0edb0	-     P2 Par2;                                                             // +0x40
+00d3ad60	- // NumberOfProphets +0x78 (Ego_r.pdb less 0x14 and 4 per map); CSpawnedFunc0<CQ_FireHeartScript> is 0x3C bytes (the
+00d3ad60	+ // NumberOfProphets +0x78 (Ego_r.pdb less 0x14 and 4 per map); CSpawnedFunc<CQ_FireHeartScript> is 0x3C bytes (the
+00d3ad60	- class CCharString { public:
+00d3ad60	-     void* PStringData;
+00d3ad60	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+00d3ad60	-     CCharString(const CCharString& other);
+00d3ad60	-     ~CCharString();                                     // 0x0099EAE0
+00d3ad60	+ using NScript::CQ_FireHeartScript;
+00d3ad60	- void* __cdecl operator new(unsigned int size);          // 0x00BFEA1A
+00d3ad60	- // Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
+00d3ad60	- //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
+00d3ad60	- //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+00d3ad60	- template <class T> struct CSpawnedFunc0 : CSpawnedFuncBase {
+00d3ad60	-     void (T::*Func)();                                  // +0x34
+00d3ad60	-     T* PClass;                                          // +0x38
+00d3ad60	-     CSpawnedFunc0(const CCharString& name, unsigned long id, T* pclass, void (T::*func)())
+00d3ad60	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass) {}
+00d3ad60	-     virtual void SuspendableProcess() { (PClass->*Func)(); }
+00d3ad60	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00d3ad60	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00d3ad60	- class CQ_FireHeartScript : public CScriptBase { public:
+00d3ad60	-     void* GSI;                                          // +0x40
+00d3ad60	-     void* PMasterData;                                  // +0x44
+00d3ad60	-     bool  QuestStartScreenShown;                        // +0x48
+00d3ad60	-     bool  MissionSucceeded;                             // +0x49
+00d3ad60	-     bool  MissionFailed;                                // +0x4a
+00d3ad60	-     unsigned char _maps04c[0x18];                       // +0x4c .. +0x64 (CutsceneFlags, csargs: 12-byte maps)
+00d3ad60	-     long  FreedProphets;                                // +0x64
+00d3ad60	-     long  KilledProphets;                               // +0x68
+00d3ad60	-     long  StartNumberOfSuns;                            // +0x6c
+00d3ad60	-     long  NumberOfRounds;                               // +0x70
+00d3ad60	-     long  NumberOfPatterns;                             // +0x74
+00d3ad60	-     long  NumberOfProphets;                             // +0x78
+00d3ad60	-     void CheckCompletion();
+00d3ad60	-     void PlayCutscene(CCharString name);                // 0x00D39330
+00d3ad60	-     void StartRound();                                  // 0x00D39960
+00d3ad60	- void CQ_FireHeartScript::CheckCompletion()
+00d3ad60	+ void NScript::CQ_FireHeartScript::CheckCompletion()
+00d3ad60	-     AddSpawnedFunction(new CSpawnedFunc0<CQ_FireHeartScript>("StartRound", 0, this, &CQ_FireHeartScript::StartRound),
+00d3ad60	+     AddSpawnedFunction(new CSpawnedFunc<CQ_FireHeartScript>("StartRound", 0, this, &CQ_FireHeartScript::StartRound),
+00da6d50	- template <class T, class P1> struct CSpawnedFunc1 : CSpawnedFuncBase {   // 0x48 bytes
+00da6d50	-     void (T::*Func)(P1);                               // +0x34
+00da6d50	-     T* PClass;                                         // +0x38
+00da6d50	-     P1 Par1;                                           // +0x3c
+00da6d50	-     FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1), const P1 par1)
+00da6d50	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) {}
+00da6d50	-     virtual void SuspendableProcess() { (PClass->*Func)(Par1); }
+00da6d50	+ // Scaffolding, not retail: the shared constructor of this one thread class, its body word for word, with the by-value argument const. This row's local
+00da6d50	+ // CScriptThing has a second, inline copy constructor for things that are not const; the plain template takes that one for the member copy, which
+00da6d50	+ // Fable.exe calls (0x004ABE90), and the function is 9 bytes longer.
+00da6d50	+ template <> inline CSpawnedFunc1<NScript::CQ_MinionClifftopChaseScript, CScriptThing>::CSpawnedFunc1(const CCharString& name, unsigned long id, NScript::CQ_MinionClifftopChaseScript* pclass, void (NScript::CQ_MinionClifftopChaseScript::*func)(CScriptThing), const CScriptThing par1)
+00da6d50	+     : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) { }
+00da7830	- template <class T, class P1> struct CSpawnedFunc1 : CSpawnedFuncBase {   // 0x48 bytes
+00da7830	-     void (T::*Func)(P1);                               // +0x34
+00da7830	-     T* PClass;                                         // +0x38
+00da7830	-     P1 Par1;                                           // +0x3c
+00da7830	-     FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1), const P1 par1)
+00da7830	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) {}
+00da7830	-     virtual void SuspendableProcess() { (PClass->*Func)(Par1); }
+00da7830	+ // Scaffolding, not retail: the shared constructor of this one thread class, its body word for word, with the by-value argument const. This row's local
+00da7830	+ // CScriptThing has a second, inline copy constructor for things that are not const; the plain template takes that one for the member copy, which
+00da7830	+ // Fable.exe calls (0x004ABE90), and the function is 5 bytes longer.
+00da7830	+ template <> inline CSpawnedFunc1<NScript::CQ_MinionClifftopChaseScript, CScriptThing>::CSpawnedFunc1(const CCharString& name, unsigned long id, NScript::CQ_MinionClifftopChaseScript* pclass, void (NScript::CQ_MinionClifftopChaseScript::*func)(CScriptThing), const CScriptThing par1)
+00da7830	+     : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) { }
+00e0e2e0	- //   Main a private virtual (?Main@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ); the local CEntityScriptBase carries the retail slot list of vtable 0x012C3224
+00e0e2e0	- //   (engine/CEntityScriptBase.h). Was: ?Main@CUndeadRisingZombieAttackerBoss@@QAEXXZ over a global CQ_UndeadRisingScript with a row-local Add (0x00CB7E50 is
+00e0e2e0	+ //   Main a private virtual (?Main@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ); CEntityScriptBase is the one of engine/CEntityScriptBase.h (vtable 0x012C3224).
+00e0e2e0	+ //   Was: ?Main@CUndeadRisingZombieAttackerBoss@@QAEXXZ over a global CQ_UndeadRisingScript with a row-local Add (0x00CB7E50 is
+00e0e2e0	- //   PMasterData +0x18, StartPos (C3DVector) +0x1c, MaxHealth +0x28 (descriptive names for the last two). CQ_UndeadRisingScript
+00e0e2e0	+ //   PMasterData +0x18, StartPos (C3DVector) +0x1c, initial_health +0x28 (descriptive names for the last two). CQ_UndeadRisingScript
+00e0e2e0	- class CCharString { public:
+00e0e2e0	-     void* PStringData;
+00e0e2e0	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+00e0e2e0	-     ~CCharString();                                     // 0x0099EAE0
+00e0e2e0	- CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+00e0e2e0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00e0e2e0	- class CIsThingConscious : public CPredicateBase { public:      // vtable 0x012C2FE8 (engine/CIsThingConscious.h; the destructor inline here)
+00e0e2e0	-     CScriptThing Thing;                                 // +0x04
+00e0e2e0	-     CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+00e0e2e0	+ using NScript::CQ_UndeadRisingScript;
+00e0e2e0	- struct CCountedPointerWords {
+00e0e2e0	-     void* Data;
+00e0e2e0	-     void* Info;
+00e0e2e0	-     CCountedPointerWords() : Data(0), Info(0) { }
+00e0e2e0	- enum EScriptEntityMoveType { };
+00e0e2e0	- class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 0x10 bytes
+00e0e2e0	-     CCountedPointerWords PImp;                          // +0x08
+00e0e2e0	-     CScriptGameResourceObjectScriptedThingBase() : CBaseObject(), PImp() { }
+00e0e2e0	-     bool IsValid() const;                                 // 0x00CD23B9
+00e0e2e0	-     void Release();                                     // 0x00CD2770
+00e0e2e0	+ inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+00e0e2e0	+ inline NScript::CIsThingConscious::~CIsThingConscious() { }
+00e0e2e0	- enum EScriptAIPriority { SCRIPT_AI_PRIORITY_3 = 3 };
+00e0e2e0	- struct GameCalls {                                       // CGameScriptInterface, retail vtable 0x01260F0C
+00e0e2e0	- // Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
+00e0e2e0	- //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
+00e0e2e0	- //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+00e0e2e0	- class CQ_UndeadRisingScript : public CScriptBase { public:   // Ego_r.pdb / FableWin.pdb NScript::CQ_UndeadRisingScript
+00e0e2e0	-     unsigned char _pad40[0x51 - 0x40];
+00e0e2e0	-     bool          BossCutscenePlayed;                   // +0x51
+00e0e2e0	-     void LookAfterHealth(CScriptThing thing);           // 0x00E0DBB0
+00e0e2e0	- using NScript::CQ_UndeadRisingScript;
+00e0e2e0	- typedef void (CQ_UndeadRisingScript::*SpawnedThingCallback)(CScriptThing);
+00e0e2e0	- struct CSpawnedFunc1 : CSpawnedFuncBase {               // CSpawnedFunc1<CQ_UndeadRisingScript, CScriptThing>, vtable 0x012E0088
+00e0e2e0	-     SpawnedThingCallback   Func;                        // +0x34
+00e0e2e0	-     CQ_UndeadRisingScript* PClass;                      // +0x38
+00e0e2e0	-     CScriptThing           Par1;                        // +0x3c
+00e0e2e0	-     FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, SpawnedThingCallback func, CQ_UndeadRisingScript* owner, CScriptThing par1)
+00e0e2e0	-         : CSpawnedFuncBase(name, id), Func(func), PClass(owner), Par1(par1) { }
+00e0e2e0	- void* __cdecl operator new(unsigned int bytes);         // 0x00BFEA1A
+00e0e2e0	- class CScriptBase; class CPersistContext;
+00e0e2e0	- class CEntityScriptBase { public:   // global PDB class (Game / Me are declared on the entity in this row's model)
+00e0e2e0	-     bool IsActiveThreadTerminating() const;   // 0x00F35B30 (Ego_r.pdb CEntityScriptBase, const)
+00e0e2e0	-     void SetPredicate(const NScript::CPredicateBase& predicate);   // 0x00F35B10 (Ego_r.pdb CEntityScriptBase)
+00e0e2e0	- struct CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss : public CEntityScriptBase {
+00e0e2e0	-     GameCalls*             Game;                        // +0x04
+00e0e2e0	-     CScriptThing           Me;                          // +0x08
+00e0e2e0	-     CQ_UndeadRisingScript* ParentClass;                 // +0x14
+00e0e2e0	-     void*                  PMasterData;                 // +0x18
+00e0e2e0	-     C3DVector              StartPos;                    // +0x1c
+00e0e2e0	-     float                  MaxHealth;                   // +0x28
+00e0e2e0	- void CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss::Main()
+00e0e2e0	+ void NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss::Main()
+00e0e2e0	-     ParentClass->AddSpawnedFunction(new CSpawnedFunc1(CCharString("ParentClass.") + CCharString("LookAfterHealth"), 0,
+00e0e2e0	-                                        &CQ_UndeadRisingScript::LookAfterHealth, ParentClass, Me), CCharString(""));
+00e0e2e0	+     ParentClass->AddSpawnedFunction(new CSpawnedFunc1<CQ_UndeadRisingScript, CScriptThing>(CCharString("ParentClass.") + CCharString("LookAfterHealth"), 0,
+00e0e2e0	+                                        ParentClass, &CQ_UndeadRisingScript::LookAfterHealth, Me), CCharString(""));
+00e0e2e0	-     while (!Game->StartScriptingEntity(Me, handle, SCRIPT_AI_PRIORITY_3)) {
+00e0e2e0	+     while (!Game->StartScriptingEntity(Me, handle, SCRIPT_AI_PRIORITY_HIGH)) {
+00e0e2e0	-     if (Game->GetHealth(Me) < MaxHealth * 0.5f) {
+00e0e2e0	+     if (Game->GetHealth(Me) < initial_health * 0.5f) {
+00e0e2e0	-         handle.MoveToPosition(StartPos, 0.0f, (EScriptEntityMoveType)0, true, true);
+00e0e2e0	-         while (Game->GetHealth(Me) < MaxHealth) {
+00e0e2e0	+         handle.MoveToPosition(initial_position, 0.0f, ENTITY_MOVE_WALK, true, true);
+00e0e2e0	+         while (Game->GetHealth(Me) < initial_health) {
+00e1c580	- //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+00e1c580	+ //   class-keyed); the class is the one of engine/CQ_WizardBattleScript.h.
+00e1c580	- class CCharString { public:
+00e1c580	-     void* PStringData;
+00e1c580	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+00e1c580	-     CCharString(const CCharString& other);              // 0x0099EC30
+00e1c580	-     ~CCharString();                                     // 0x0099EAE0
+00e1c580	-     const CCharString& operator=(const char* text);           // 0x0099EFE0
+00e1c580	- class CWideString { public:
+00e1c580	-     void* PStringData;
+00e1c580	-     CWideString(const unsigned short* text);            // 0x0099B6B0
+00e1c580	-     ~CWideString();                                     // 0x0099B510
+00e1c580	- extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+00e1c580	- void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+00e1c580	- class CCPPointerInfo { public:                                 // CCountedPointer's shared block
+00e1c580	-     long RefCount;
+00e1c580	-     void (__fastcall* DeleteFunc)(void* data);          // destroys the pointee
+00e1c580	-     void* Data;
+00e1c580	- template <class T> class CCountedPointer { public:
+00e1c580	-     T*              Data;
+00e1c580	-     CCPPointerInfo* Info;
+00e1c580	-     CCountedPointer() : Data(0), Info(0) {}
+00e1c580	-     CCountedPointer(const CCountedPointer& o) : Data(o.Data), Info(o.Info) { if (Info) ++Info->RefCount; }
+00e1c580	-     ~CCountedPointer()
+00e1c580	-         if (Info) {
+00e1c580	-             --Info->RefCount;
+00e1c580	-             if (Info->RefCount == 0) {
+00e1c580	-                 Info->DeleteFunc(Info->Data);
+00e1c580	-                 delete Info;
+00e1c580	-         Data = 0;
+00e1c580	-         Info = 0;
+00e1c580	- class CScriptThing : public CBaseClass { public:                      // 12 bytes, vtable 0x01238C8C
+00e1c580	-     CCountedPointer<CScriptThingImpl> PImp;             // +0x04 Data, +0x08 Info
+00e1c580	- #ifdef THING_INLINE_COPY
+00e1c580	-     CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) {}
+00e1c580	- #else
+00e1c580	-     CScriptThing(const CScriptThing& other);            // 0x004ABE90
+00e1c580	- #endif
+00e1c580	-     CScriptThing() {}
+00e1c580	-     ~CScriptThing() {}
+00e1c580	- template<class T> inline void _Destroy(T* first, T* last)
+00e1c580	-     for (; first != last; ++first)
+00e1c580	-         first->~T();
+00e1c580	- template<class T> class allocator { };
+00e1c580	- template<class T, class A = allocator<T> > class vector {
+00e1c580	-     T* _M_start;
+00e1c580	-     T* _M_finish;
+00e1c580	-     T* _M_end_of_storage;
+00e1c580	-     vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+00e1c580	- #ifndef VEC_DTOR
+00e1c580	- #define VEC_DTOR FABLE_FORCEINLINE
+00e1c580	- #endif
+00e1c580	-     VEC_DTOR ~vector()
+00e1c580	-         _Destroy(_M_start, _M_finish);
+00e1c580	-         if (_M_start)
+00e1c580	-             free(_M_start);
+00e1c580	-     T* erase(T* first, T* last);                        // 0x008AC9D0 for CScriptThing
+00e1c580	-     void clear() { erase(_M_start, _M_finish); }
+00e1c580	-     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+00e1c580	-     T& operator[](unsigned int n) { return _M_start[n]; }
+00e1c580	- class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 0x0126008C
+00e1c580	- class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C
+00e1c580	-     CCountedPointer<void> PImp;                         // +0x08
+00e1c580	-     CScriptGameResourceObjectScriptedThingBase() {}
+00e1c580	- class CRGBColour { public:                                     // D3DCOLOR byte order
+00e1c580	-     unsigned char B, G, R, A;
+00e1c580	-     FABLE_FORCEINLINE CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
+00e1c580	- // Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
+00e1c580	- //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
+00e1c580	- //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+00e1c580	- template <class T, class A> struct CSpawnedFunc1 : CSpawnedFuncBase {
+00e1c580	-     void (T::*Func)(A&);                                // +0x34
+00e1c580	-     T* PClass;                                          // +0x38
+00e1c580	-     A* Arg;                                             // +0x3c
+00e1c580	-     FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(A&), A& arg)
+00e1c580	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Arg(&arg) {}
+00e1c580	-     virtual void SuspendableProcess() { (PClass->*Func)(*Arg); }
+00e1c580	+ inline CScriptThing::CScriptThing() { }
+00e1c580	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00e1c580	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00e1c580	- class CScriptBase { public:                                    // retail 0x40 bytes
+00e1c580	-     unsigned char _body[0x40];
+00e1c580	-     bool IsActiveThreadTerminating();                   // 0x00CB7940
+00e1c580	-     void AddSpawnedFunction(CSpawnedFuncBase* func, const CCharString& regionName);   // 0x00CB7E50
+00e1c580	-     FABLE_FORCEINLINE void SpawnFunction(CSpawnedFuncBase* func, const char* regionName = "") { AddSpawnedFunction(func, CCharString(regionName)); }
+00e1c580	- class CQ_WizardBattleScript : public CScriptBase {
+00e1c580	-     CGameScriptInterface* Game;                         // +0x40
+00e1c580	-     void*                 PMasterData;                  // +0x44
+00e1c580	-     bool VillagersTurnOnHero;                           // +0x48
+00e1c580	-     bool VillagersChased;                               // +0x49
+00e1c580	-     bool FightersStart;                                 // +0x4a
+00e1c580	-     bool MissionSucceeded;                              // +0x4b
+00e1c580	-     bool MissionFailed;                                 // +0x4c
+00e1c580	-     bool MissionOver;                                   // +0x4d
+00e1c580	-     bool QuestStartScreenShown;                         // +0x4e
+00e1c580	-     bool MazeDefeated;                                  // +0x4f
+00e1c580	-     long MazePhase;                                     // +0x50
+00e1c580	-     long NumberOfScreamersAlive;                        // +0x54
+00e1c580	-     long MazeConversation;                              // +0x58
+00e1c580	-     CScriptThing Maze;                                  // +0x5c
+00e1c580	-     CScriptThing TopOfLighthouse;                       // +0x68
+00e1c580	-     CScriptThing MiddleOfLighthouse;                    // +0x74
+00e1c580	-     void PhaseTwo();
+00e1c580	-     void MonitorMazePhases(CScriptThing& maze);         // 0x00E1CAE0
+00e1c580	-     SpawnFunction(new CSpawnedFunc1<CQ_WizardBattleScript, CScriptThing>("MonitorMazePhases", 0, this, &NScript::CQ_WizardBattleScript::MonitorMazePhases, Maze));
+00e1c580	+     AddSpawnedFunction(new CSpawnedFunc1<CQ_WizardBattleScript, CScriptThing&>("MonitorMazePhases", 0, this, &NScript::CQ_WizardBattleScript::MonitorMazePhases, Maze), CCharString(""));
+00e1cac0	- // CSpawnedFunc1<...>::SuspendableProcess @ 0x00e566d0
+00e1cac0	- // push esi; mov esi,ecx; mov eax,[esi+0x3c]; mov ecx,[esi+0x38]; push eax; call [esi+0x34]; mov byte[esi+5],1; pop esi; ret
+00e1cac0	- // Invoke the bound member (this->f34) on target this->f38 with arg this->f3c, then flag started.
+00e1cac0	- struct CSpawnTarget { void Invoke(void *arg); };
+00e1cac0	- typedef void (CSpawnTarget::*SpawnPMF)(void*);
+00e1cac0	- struct CSpawnedFunc1 {
+00e1cac0	-     char pad00[5];
+00e1cac0	-     unsigned char m_started;      // +0x5
+00e1cac0	-     char pad06[0x34-6];
+00e1cac0	-     SpawnPMF m_fn;                // +0x34
+00e1cac0	-     CSpawnTarget *m_target;       // +0x38
+00e1cac0	-     void *m_arg;                  // +0x3c
+00e1cac0	-     void SuspendableProcess();
+00e1cac0	- void CSpawnedFunc1::SuspendableProcess()
+00e1cac0	-     (m_target->*m_fn)(m_arg);
+00e1cac0	-     m_started = 1;
+00e1cac0	+ // CSpawnedFunc1<NScript::CQ_WizardBattleScript,CScriptThing &>::SuspendableProcess() -- the spawned script thread: call the bound `void (T::*)(CScriptThing&)` member on the stored object
+00e1cac0	+ //   with the stored reference Par1, then set StopRunning
+00e1cac0	+ // Leaf: ?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ
+00e1cac0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00E1CAC0, 19 bytes: slot 4 of vtable 0x012E11CC (no RTTI), whose slot 0 is 0x00E1CD20; the landed
+00e1cac0	+ //   CQ_WizardBattleScript::PhaseTwo 0x00E1C580 stores the table. Name: FableWin.pdb.
+00e1cac0	+ // Shape: engine/CSpawnedFunc1.h's in-class slot 4 body, emitted out of line by an explicit instantiation of the member; T is
+00e1cac0	+ //   complete with single inheritance, so Func is the 4-byte member pointer (`mov ecx,PClass ; call Func`).
+00e1cac0	+ template void CSpawnedFunc1<NScript::CQ_WizardBattleScript, CScriptThing&>::SuspendableProcess();
+00e39540	- // CV_AssassinAttacksScript::WatchForQuestComplete @ 0x00E39650 (CSpawnedFunc0 vtable 0x012E35C4).
+00e39540	+ // CV_AssassinAttacksScript::WatchForQuestComplete @ 0x00E39650 (CSpawnedFunc vtable 0x012E35C4).
+00e39540	- //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+00e39540	+ //   class-keyed); the class is the one of engine/CV_AssassinAttacksScript.h.
+00e39540	- void* __cdecl operator new(unsigned int size);          // 0x00BFEA1A
+00e39540	- // Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
+00e39540	- //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
+00e39540	- //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+00e39540	- template <class T> struct CSpawnedFunc0 : CSpawnedFuncBase {
+00e39540	-     void (T::*Func)();                                  // +0x34
+00e39540	-     T* PClass;                                          // +0x38
+00e39540	-     CSpawnedFunc0(const CCharString& name, unsigned long id, T* pclass, void (T::*func)())
+00e39540	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass) {}
+00e39540	-     virtual void SuspendableProcess() { (PClass->*Func)(); }
+00e39540	- // agentNF60: AssassinAttackRegionNames / Limits (+0x3cc / +0x3d8, local CRetailVector stand-ins) -> AssassinLocationName / AssassinRegionKillCount (std::vector) through operator[].
+00e39540	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00e39540	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00e39540	- struct RegionData {
+00e39540	-     CCharString name;                                   // +0x00
+00e39540	-     long        count;                                  // +0x04
+00e39540	-     long        max;                                    // +0x08
+00e39540	-     bool        assassinActive;                         // +0x0c
+00e39540	- enum AA_LocationIdentifier { AA_LOCATION_NONE = 0 };
+00e39540	- class CV_AssassinAttacksScript : public CScriptBase {
+00e39540	-     void*                 GSI;                          // +0x40
+00e39540	-     void*                 PMasterData;                  // +0x44
+00e39540	-     AA_LocationIdentifier RegionIndex;                  // +0x48
+00e39540	-     long                  AssassinObjectCount;          // +0x4c
+00e39540	-     bool                  Activated;                    // +0x50
+00e39540	-     CCharString           RegionOfMostRecentKill;       // +0x54
+00e39540	-     RegionData            RegionInfo[5];                // +0x58
+00e39540	-     std::vector<long>   RegionKillCounts;             // +0xa8
+00e39540	-     bool                  QuestComplete;                // +0xb4
+00e39540	-     bool                  RewardsGiven;                 // +0xb5
+00e39540	-     bool                  GivenQuestCard;               // +0xb6
+00e39540	-     void Init();
+00e39540	-     void WatchForQuestComplete();                       // 0x00E39650
+00e39540	-     AddSpawnedFunction(new CSpawnedFunc0<CV_AssassinAttacksScript>("WatchForQuestComplete", 0, this,
+00e39540	+     AddSpawnedFunction(new CSpawnedFunc<CV_AssassinAttacksScript>("WatchForQuestComplete", 0, this,
+00e76920	- //   is declared on the global CEntityScriptBase the entity derives from (the landed SetPredicate rows' empty-base model; the vptr /
+00e76920	- //   Game / Me fields stay on the entity: empty-base layout, bytes unchanged); was CV_ExposeMayorScript::CEM_FlashLightPoint::IsActiveThreadTerminating (non-const).
+00e76920	+ //   is declared on the global CEntityScriptBase the entity derives from (engine/CEntityScriptBase.h); was CV_ExposeMayorScript::CEM_FlashLightPoint::IsActiveThreadTerminating (non-const).
+00e76920	- // 376 Pause (+0x5e0). Spawned threads: CSpawnedFunc0<CV_ExposeMayorScript> (vtable 0x012E96E0, CheckLampSlot 0x00E76CA0)
+00e76920	+ // 376 Pause (+0x5e0). Spawned threads: CSpawnedFunc<CV_ExposeMayorScript> (vtable 0x012E96E0, CheckLampSlot 0x00E76CA0)
+00e76920	- //   Was `?Main@CEM_FlashLightPoint@CV_ExposeMayorScript@NScript@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic); method declaration made private virtual in place); same bytes.
+00e76920	+ //   Was `?Main@CEM_FlashLightPoint@CV_ExposeMayorScript@NScript@@QAEXXZ`; the PDB member, a private virtual, since then.
+00e76920	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00e76920	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00e76920	- class CCharString { public:
+00e76920	-     void* PStringData;
+00e76920	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+00e76920	-     CCharString(const CCharString& other);
+00e76920	-     ~CCharString();                                     // 0x0099EAE0
+00e76920	- CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+00e76920	- // Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
+00e76920	- //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
+00e76920	- //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+00e76920	- template <class T> struct CSpawnedFunc0 : CSpawnedFuncBase {
+00e76920	-     void (T::*Func)();                                  // +0x34
+00e76920	-     T* PClass;                                          // +0x38
+00e76920	-     CSpawnedFunc0(const CCharString& name, unsigned long id, T* pclass, void (T::*func)())
+00e76920	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass) {}
+00e76920	-     virtual void SuspendableProcess() { (PClass->*Func)(); }
+00e76920	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00e76920	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00e76920	- class CEntityScriptBase {
+00e76920	-     bool IsActiveThreadTerminating() const;             // 0x00F35B30
+00e76920	- class CV_ExposeMayorScript : public CScriptBase { public:
+00e76920	-     unsigned char _pad40[0x48 - 0x40];
+00e76920	-     long  Path;                                         // +0x48 PATH_ID
+00e76920	-     long  StageNumber;                                  // +0x4c STAGE_IN_PATH
+00e76920	-     bool  HeroFlashedLightsCorrectly;                   // +0x50
+00e76920	-     bool  PrisonerTalkedAboutLamp;                      // +0x51
+00e76920	-     bool  ResetLamp;                                    // +0x52
+00e76920	-     unsigned char _pad53[0x9c - 0x53];
+00e76920	-     float MaxFlashDistFromStables;                      // +0x9c
+00e76920	-     void CheckLampSlot();                               // 0x00E76CA0
+00e76920	-     void HeroFlashesLamp(long slot);                    // 0x00E76E90
+00e76920	+ using NScript::CV_ExposeMayorScript;
+00e76920	+ // The nested entity class, which the script's header only declares (Ego_r.pdb, 0x1c bytes)
+00e76920	-         CGameScriptInterface*  Game;                        // +0x04
+00e76920	-     CScriptThing           Me;                          // +0x08
+00e76920	-     CV_ExposeMayorScript*  ParentClass;                 // +0x14
+00e76920	-     void*                  PMasterData;                 // +0x18
+00e76920	+     CV_ExposeMayorScript* ParentClass;                  // +0x14
+00e76920	+     CQ_SunnyvaleMasterData* PMasterData;                // +0x18
+00e76920	- void CV_ExposeMayorScript::CEM_FlashLightPoint::Main()
+00e76920	+ void NScript::CV_ExposeMayorScript::CEM_FlashLightPoint::Main()
+00e76920	-         new CSpawnedFunc0<CV_ExposeMayorScript>(CCharString("ParentClass.") + CCharString("CheckLampSlot"), 0,
+00e76920	+         new CSpawnedFunc<CV_ExposeMayorScript>(CCharString("ParentClass.") + CCharString("CheckLampSlot"), 0,
+00e7bd60	- // Shape (family L139, landed 0x00E0DAA0): `#pragma inline_depth(1)`; the CSpawnedFunc1 ctor must be __forceinline (a plain
+00e7bd60	- //   inline ctor stays a call at depth 1), its member copy of Me is the out-of-line 0x004ABE90; the region name is SpawnFunction's
+00e7bd60	- //   default CCharString argument (SpawnFunction is a source-level forceinline helper with no retail symbol).
+00e7bd60	- class CCharString {
+00e7bd60	-     CCharStringData* PStringData;
+00e7bd60	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+00e7bd60	-     ~CCharString();                                     // 0x0099EAE0
+00e7bd60	- CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+00e7bd60	- void* __cdecl operator new(unsigned int bytes);         // 0x00BFEA1A (MSVCR71)
+00e7bd60	- void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+00e7bd60	+ // Shape (family L139, landed 0x00E0DAA0): `#pragma inline_depth(1)`, so the member copy of Me in the expanded CSpawnedFunc1 constructor is the
+00e7bd60	+ //   out-of-line 0x004ABE90.
+00e7bd60	- inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }   // out of line 0x004ABE90
+00e7bd60	- inline CScriptThing::~CScriptThing() { }                // out of line 0x004AA840
+00e7bd60	- template <class T, class P1> class CSpawnedFunc1 : public CSpawnedFuncBase {
+00e7bd60	-     void (T::*Func)(P1);                                // +0x34
+00e7bd60	-     T* PClass;                                          // +0x38
+00e7bd60	-     P1 Par1;                                            // +0x3c
+00e7bd60	-     FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1), P1 par1)
+00e7bd60	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) { }
+00e7bd60	-     virtual void SuspendableProcess() { (PClass->*Func)(Par1); }
+00e7bd60	- class CV_FishermanScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00e7bd60	-     bool IntroPlayed;                                   // +0x48
+00e7bd60	-     bool HeroHasSavedFishermanFromWasps;                // +0x49
+00e7bd60	-     long WaspsAlive;                                    // +0x4c
+00e7bd60	-     bool FishermanMustRunAway;                          // +0x50
+00e7bd60	-     bool QuestCardGiven;                                // +0x51
+00e7bd60	-     long FishermanTasks;                                // +0x54
+00e7bd60	-     FABLE_FORCEINLINE void SpawnFunction(CSpawnedFuncBase* func, const CCharString& regionName = CCharString("")) { AddSpawnedFunction(func, regionName); }
+00e7bd60	-     void NPCAttitudeProcess(CScriptThing thing);        // 0x00E7C010
+00e7bd60	- class CV_FishermanScript::CFisherman : public CEntityScriptBase {
+00e7bd60	-     CV_FishermanScript*     ParentClass;                // +0x14
+00e7bd60	-     CQ_SunnyvaleMasterData* PMasterData;                // +0x18
+00e7bd60	+ using NScript::CV_FishermanScript;
+00e7bd60	- void CV_FishermanScript::CFisherman::Init()
+00e7bd60	+ void NScript::CV_FishermanScript::CFisherman::Init()
+00e7bd60	-     ParentClass->SpawnFunction(new CSpawnedFunc1<CV_FishermanScript, CScriptThing>(CCharString("ParentClass.") + CCharString("NPCAttitudeProcess"), 0, ParentClass, &CV_FishermanScript::NPCAttitudeProcess, Me));
+00e7bd60	+     ParentClass->AddSpawnedFunction(new CSpawnedFunc1<CV_FishermanScript, CScriptThing>(CCharString("ParentClass.") + CCharString("NPCAttitudeProcess"), 0, ParentClass, &CV_FishermanScript::NPCAttitudeProcess, Me), CCharString(""));
+00e7f030	- //   member-function pointer). Vtable: CSpawnedFunc0<CV_FishingCompetitionScript> 0x012EA48C.
+00e7f030	+ //   member-function pointer). Vtable: CSpawnedFunc<CV_FishingCompetitionScript> 0x012EA48C.
+00e7f030	- //   CheckCompletion 0x00D3AD60): MissionFailed +0x4a; CSpawnedFunc0 0x3c bytes (base 0x34, Func +0x34, PClass +0x38).
+00e7f030	+ //   CheckCompletion 0x00D3AD60): MissionFailed +0x4a; CSpawnedFunc 0x3c bytes (base 0x34, Func +0x34, PClass +0x38).
+00e7f030	- class CCharString { public:
+00e7f030	-     void* PStringData;
+00e7f030	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+00e7f030	-     CCharString(const CCharString& other);
+00e7f030	-     ~CCharString();                                     // 0x0099EAE0
+00e7f030	- CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+00e7f030	- void* __cdecl operator new(unsigned int size);          // 0x00BFEA1A
+00e7f030	+ using NScript::CV_FishingCompetitionScript;
+00e7f030	- // Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
+00e7f030	- //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
+00e7f030	- //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+00e7f030	- template <class T> struct CSpawnedFunc0 : CSpawnedFuncBase {   // vtable 0x012EA48C for CV_FishingCompetitionScript
+00e7f030	-     void (T::*Func)();                                  // +0x34
+00e7f030	-     T* PClass;                                          // +0x38
+00e7f030	-     CSpawnedFunc0(const CCharString& name, unsigned long id, T* pclass, void (T::*func)())
+00e7f030	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass) {}
+00e7f030	-     virtual void SuspendableProcess() { (PClass->*Func)(); }
+00e7f030	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00e7f030	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00e7f030	- class CV_FishingCompetitionScript : public CScriptBase { public:
+00e7f030	-     void* GSI;                                          // +0x40
+00e7f030	-     void* PMasterData;                                  // +0x44
+00e7f030	-     bool  QuestStartScreenShown;                        // +0x48
+00e7f030	-     bool  MissionSucceeded;                             // +0x49
+00e7f030	-     bool  MissionFailed;                                // +0x4a
+00e7f030	-     void EndCompetition();                              // 0x00E7F140
+00e7f030	- class CV_FishingCompetitionScript::CFishCompOrganiser {
+00e7f030	-     void*                        Game;                  // +0x04
+00e7f030	-     CScriptThing                 Me;                    // +0x08
+00e7f030	-     CV_FishingCompetitionScript* ParentClass;           // +0x14
+00e7f030	- void CV_FishingCompetitionScript::CFishCompOrganiser::OnPredicateFail()
+00e7f030	+ void NScript::CV_FishingCompetitionScript::CFishCompOrganiser::OnPredicateFail()
+00e7f030	-         ParentClass->MissionFailed = true;
+00e7f030	+         ParentClass->OrganiserKilled = true;
+00e7f030	-             new CSpawnedFunc0<CV_FishingCompetitionScript>(CCharString("ParentClass.") + CCharString("EndCompetition"), 0,
+00e7f030	+             new CSpawnedFunc<CV_FishingCompetitionScript>(CCharString("ParentClass.") + CCharString("EndCompetition"), 0,
+00e8cb40	+ // Leaf: ?CreateBandit@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ
+00e8cb40	- //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+00e8cb40	- class CCharString { public:
+00e8cb40	-     void* PStringData;
+00e8cb40	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+00e8cb40	-     ~CCharString();                                     // 0x0099EAE0
+00e8cb40	+ //   class-keyed); the class is the one of engine/CV_GhostGrannyNecklaceScript.h.
+00e8cb40	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00e8cb40	- // Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
+00e8cb40	- //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
+00e8cb40	- //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+00e8cb40	- template <class T, class A> struct CSpawnedFunc1 : CSpawnedFuncBase {   // retail 0x48 bytes
+00e8cb40	-     void (T::*Func)(A);                                 // +0x34
+00e8cb40	-     T* PClass;                                          // +0x38
+00e8cb40	-     A Arg;                                              // +0x3c
+00e8cb40	-     FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(A), A arg)
+00e8cb40	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Arg(arg) {}
+00e8cb40	-     virtual void SuspendableProcess() { (PClass->*Func)(Arg); }
+00e8cb40	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00e8cb40	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00e8cb40	- class CScriptBase { public:                                     // retail 0x40 bytes
+00e8cb40	-     unsigned char _body[0x40];
+00e8cb40	-     bool IsActiveThreadTerminating();                                                 // 0x00CB7940
+00e8cb40	-     void AddSpawnedFunction(CSpawnedFuncBase* func, const CCharString& regionName);   // 0x00CB7E50
+00e8cb40	-     FABLE_FORCEINLINE void SpawnFunction(CSpawnedFuncBase* func, const char* regionName = "") { AddSpawnedFunction(func, CCharString(regionName)); }
+00e8cb40	- class CV_GhostGrannyNecklaceScript : public CScriptBase {
+00e8cb40	-     CGameScriptInterface* Game;                          // +0x40
+00e8cb40	-     void* PMasterData;                                   // +0x44
+00e8cb40	-     bool WifeNeededForCutscene;                          // +0x48
+00e8cb40	-     bool HeroKnowsAboutNecklace;                         // +0x49
+00e8cb40	-     bool NecklaceReturned;                               // +0x4a
+00e8cb40	-     bool BanditKilled;                                   // +0x4b
+00e8cb40	-     void CreateBandit();
+00e8cb40	-     void CheckBanditDead(CScriptThing bandit);           // 0x00E8CF40
+00e8cb40	-             SpawnFunction(new CSpawnedFunc1<CV_GhostGrannyNecklaceScript, CScriptThing>("CheckBanditDead", 0, this, &NScript::CV_GhostGrannyNecklaceScript::CheckBanditDead, bandit));
+00e8cb40	+             AddSpawnedFunction(new CSpawnedFunc1<CV_GhostGrannyNecklaceScript, CScriptThing>("CheckBanditDead", 0, this, &NScript::CV_GhostGrannyNecklaceScript::CheckBanditDead, bandit), CCharString(""));
+00eeea90	- //   CSpawnedFunc0<CTestTheInventoryScript> vtable 0x012F59AC.
+00eeea90	+ //   CSpawnedFunc<CTestTheInventoryScript> vtable 0x012F59AC.
+00eeea90	- //   Was `?Main@CTestTheInventoryScript@@UAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
+00eeea90	- class CCharString { public:
+00eeea90	-     void* PStringData;
+00eeea90	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+00eeea90	-     CCharString(const CCharString& other);
+00eeea90	-     ~CCharString();                                     // 0x0099EAE0
+00eeea90	- // Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
+00eeea90	- //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
+00eeea90	- //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+00eeea90	+ //   Was `?Main@CTestTheInventoryScript@@UAEXXZ`; the PDB member since then.
+00eeea90	- template <class T> struct CSpawnedFunc0 : CSpawnedFuncBase {
+00eeea90	-     void (T::*Func)();                                  // +0x34
+00eeea90	-     T* PClass;                                          // +0x38
+00eeea90	-     CSpawnedFunc0(const CCharString& name, unsigned long id, T* pclass, void (T::*func)())
+00eeea90	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass) {}
+00eeea90	-     virtual void SuspendableProcess() { (PClass->*Func)(); }
+00eeea90	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00eeea90	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00eeea90	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00eeea90	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00eeea90	- class CTestTheInventoryScript : public CScriptBase {
+00eeea90	-     CGameScriptInterface* GSI;                          // +0x40
+00eeea90	-     unsigned char         _pad44[4];
+00eeea90	-     bool                  TestFlag;                     // +0x48 (descriptive)
+00eeea90	-     void TestForLampOn();                               // 0x00EEEC00
+00eeea90	-     TestFlag = false;
+00eeea90	-     while (!GSI->MsgIsLevelLoaded("Empty")) {
+00eeea90	-         GSI->NewScriptFrame();
+00eeea90	+     IgnoreNextLoad = false;
+00eeea90	+     while (!Game->MsgIsLevelLoaded("Empty")) {
+00eeea90	+         Game->NewScriptFrame();
+00eeea90	-     AddSpawnedFunction(new CSpawnedFunc0<CTestTheInventoryScript>("TestForLampOn", 0, this,
+00eeea90	+     AddSpawnedFunction(new CSpawnedFunc<CTestTheInventoryScript>("TestForLampOn", 0, this,
+00eeea90	-     GSI->NewScriptFrame();
+00eeea90	+     Game->NewScriptFrame();
+00eeea90	-     GSI->NewScriptFrame();
+00eeea90	+     Game->NewScriptFrame();
+00eeea90	-     GSI->ActivateQuest("QuestNotInScripts");
+00eeea90	+     Game->ActivateQuest("QuestNotInScripts");
+00eeed20	- // Leaf: ?TestForLampOff@CTestTheInventoryScript@@QAEXXZ
+00eeed20	+ // Leaf: ?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ
+00eeed20	- //   "" @ 0x0122D70E. CSpawnedFunc0<CTestTheInventoryScript> vtable 0x012F59AC.
+00eeed20	+ //   "" @ 0x0122D70E. CSpawnedFunc<CTestTheInventoryScript> vtable 0x012F59AC.
+00eeed20	- class CCharString { public:
+00eeed20	-     void* PStringData;
+00eeed20	-     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+00eeed20	-     CCharString(const CCharString& other);
+00eeed20	-     ~CCharString();                                     // 0x0099EAE0
+00eeed20	+ using NScript::CTestTheInventoryScript;
+00eeed20	- void* __cdecl operator new(unsigned int size);          // 0x00BFEA1A
+00eeed20	- // Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
+00eeed20	- //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
+00eeed20	- //   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+00eeed20	- template <class T> struct CSpawnedFunc0 : CSpawnedFuncBase {
+00eeed20	-     void (T::*Func)();                                  // +0x34
+00eeed20	-     T* PClass;                                          // +0x38
+00eeed20	-     CSpawnedFunc0(const CCharString& name, unsigned long id, T* pclass, void (T::*func)())
+00eeed20	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass) {}
+00eeed20	-     virtual void SuspendableProcess() { (PClass->*Func)(); }
+00eeed20	- // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+00eeed20	- //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+00eeed20	- // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00eeed20	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+00eeed20	- struct CTestTheInventoryScript : CScriptBase {
+00eeed20	-     CGameScriptInterface* GSI;                          // +0x40
+00eeed20	-     void TestForLampOff();
+00eeed20	-     void TestForLampOn();                               // 0x00EEEC00
+00eeed20	- void CTestTheInventoryScript::TestForLampOff()
+00eeed20	+ void NScript::CTestTheInventoryScript::TestForLampOff()
+00eeed20	-     while (GSI->IsHeroHandLampLit()) {
+00eeed20	-         GSI->NewScriptFrame();
+00eeed20	+     while (Game->IsHeroHandLampLit()) {
+00eeed20	+         Game->NewScriptFrame();
+00eeed20	-     GSI->ShowOnScreenMessage("You've turned the lamp off. I can't describe how happy that makes me.", 3.0f);
+00eeed20	-     GSI->Pause(3.0f);
+00eeed20	-     AddSpawnedFunction(new CSpawnedFunc0<CTestTheInventoryScript>("TestForLampOn", 0, this,
+00eeed20	+     Game->ShowOnScreenMessage("You've turned the lamp off. I can't describe how happy that makes me.", 3.0f);
+00eeed20	+     Game->Pause(3.0f);
+00eeed20	+     AddSpawnedFunction(new CSpawnedFunc<CTestTheInventoryScript>("TestForLampOn", 0, this,
+00f05f30	- //   CSpawnedFuncBase (0x34) is modelled locally as in the landed CAT_Sentry::Init 0x00F08E90 (engine/CSpawnedFuncBase.h
+00f05f30	- //   flattens the vptr into a data member and has no constructor).
+00f05f30	- // Shape: the landed CAT_Sentry::Init 0x00F08E90 spawn block (real CSpawnedFunc1 template, __forceinline ctor, inline copy of
+00f05f30	+ //   CSpawnedFuncBase (0x34) and CSpawnedFunc1 are the ones of the shared headers.
+00f05f30	+ // Shape: the landed CAT_Sentry::Init 0x00F08E90 spawn block (inline copy of
+00f05f30	- template <class TClass, class TPar1> class CSpawnedFunc1 : public CSpawnedFuncBase { public:   // 0x48 bytes
+00f05f30	-     void (TClass::*Func)(TPar1);                       // +0x34
+00f05f30	-     TClass* PClass;                                    // +0x38
+00f05f30	-     TPar1   Par1;                                      // +0x3c
+00f05f30	-     FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, TClass* pclass, void (TClass::*func)(TPar1), TPar1 par1)
+00f05f30	-         : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) { }
+CTestTheInventoryScript.h	(header) see README

@@ -73,7 +73,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_FILEFONT_1 | D2 | LANDED 568427b6b8 |
 | C_CWADFILE_1 | D2 | LANDED ef0014969c |
 | C_GRAPHBANK_1 | D2 | version 2 LANDED 871759669c (gate at 0c7aad990f, sha 92dae733cf, 36 rows) |
-| C_NAVSOUND_1 | D2 | passed at a7156b8ee1 (second version, sha e5fa05ef93), stored by C (936d04b13b), A lands it |
+| C_NAVSOUND_1 | D2 | LANDED (72025b57f7 notes it), 15 rows |
 | C_ACTPTR_2 | D2 | agreed by C with four header switches: 00715710 007158f0 00778d60 (new name CTCDNavigationSeed::Construct, proven) 00779d20 0080c250 0082d920 00833800; after C_ACTBASE_1; open question to D2: where 00718630 00719150 00719cb0 007e7e40 of the older plan went |
 | C_ACTPTR_3 | D2 | agreed as own kit, after the whole tables, plan to be written: 00845350 008455c0 008c4cb0 0094d020 00956ce0 00977820 |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
@@ -84,10 +84,12 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |
 | C_SPAWNEDHDR_4 | D1 | LANDED d7705c37a7 (gate at 78ba56a260, sha be98f1f3cd; 101 rows, 98 right) |
-| C_SPAWNEDPROC_1 | D1 | agreed by C: 37 rows (with 00d3ad60 00e0e2e0 00da6d50 00da7830 00ce1c70 00ce3d70 00f05f30); header CTestTheInventoryScript.h (LAMP_THREADS) claimed; built after _4 is in; draft `research/spk` in lane CB3; local classes of the family: `SPAWNED_LOCALS.tsv` |
+| C_SPAWNEDPROC_1 | D1 | built at c689aaf94e, 37 rows and includer 00eeee40, sha 3602e5cbf4, read by me, with C for reading (in/C_SPAWNEDPROC_1) |
 | C_THINGDTOR_1 | D1 | LANDED (d1cae12243), 12 rows |
-| C_SCRIPTBASE_1 | D1 | agreed by C: 00cb8110 00cbd4f0 00eff930 00eeef70 00effcd0; being built |
+| C_SCRIPTBASE_1 | D1 | built at 24f5090763, 4 rows and includer 00effcd0, sha 4bef14c3f4, read by me, with C for reading (in/C_SCRIPTBASE_1) |
 | free rows for D1 (C, 27 Dec 17:21) | D1 | 00d22880 00d71b30 00d9feb0 00da4e30 00df4be0 00df80b0 00e0f4e0 00e386e0 00e7f1f0 00ef87d0 00efeb60; from CB2 00d29db0 00d2a180 00ef3f00; 00ce15e0; (006e7150 006e7740 006e7d50 went to CB1, 27 Dec 18:02); a fresh look at ??_GCIsThingAlive 0x00CDF160 on sample rows, figures to C |
+| C_SCRIPTREST_1 (plan) | D1 | with C for a yes: 00e0f4e0 (clean; one declaration in NScript_CQ_WaspBossScript.h behind a switch), 00d33280 (clean), 00ce15e0 and 00df4be0 (tables right, the movie handle's ??_G, home 006e7bd0, stays wrong) |
+| second kit of free rows (plan) | D1 | one proper try each: 00d22880 00df80b0 00efeb60 00d71b30 00da4e30 00e386e0. Open, not in a kit: 00d29db0 00d2a180 (movie handle destructor), 00ef87d0 00ef3f00, 00d9feb0 00e7f1f0 (their constructor rows 00d9e930 00e7ef70 must go to the shared headers first) |
 | C_SCRIPTPRED_1 | D1 | KIT_C_SCRIPTPRED_1_GATES_PASS at c6c8d4fc65, sha 5bcb5a795d, in `kits/C_SCRIPTPRED_1`; C stores it, A lands it |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
 | C_SCRIPTSPAWN_1 | D1 | LANDED 447e579f59 |
