@@ -1,0 +1,6 @@
+00decad0.obj ??_7?$CEntityScriptBinding@VCQ_SecretPassageScript@NScript@@@@6B@ retail 012ddd2c slots 2 OK notes 0
+  BOUND 012ddd2c from the landed bindings; stored by the instruction at 00decb13, 00decb76, 00decbda
+00decad0.obj ??_7?$CSpawnedFunc@VCQ_SecretPassageScript@NScript@@@@6B@ retail 012ddc54 slots 7 OK notes 0
+  BOUND 012ddc54 from the landed bindings; stored by the instruction at 00deca51, 00decfb4, 00ded031
+  0 OK 00decab0 ??_E?$CSpawnedFunc@VCQ_SecretPassageScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

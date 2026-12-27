@@ -1,5 +1,5 @@
 // CQ_SecretPassageScript::DoMission() -- wait until KrakenChamber is loaded, show the quest start screen once, spawn the WatchForLeaving and BossBlockingPrisonPassage threads, turn teleporting off, run PhaseOne and end the mission unless it failed
-// Leaf: DoMission
+// Leaf: ?DoMission@CQ_SecretPassageScript@NScript@@QAEXXZ
 // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
 //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00DEFF60, 531 bytes (544 with int3 padding).
@@ -25,6 +25,7 @@ class CCharString { public:                                     // 4 bytes: the 
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "engine/CGameScriptInterface.h"
 // Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
 //   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :

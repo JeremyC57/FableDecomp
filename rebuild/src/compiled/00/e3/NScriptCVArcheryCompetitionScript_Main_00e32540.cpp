@@ -9,6 +9,7 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "engine/CV_ArcheryCompetitionScript.h"
 #include "engine/CQ_SunnyvaleMasterData.h"
 #include "engine/CGameScriptInterfaceBase.h"

@@ -1,0 +1,5 @@
+00dd2660.obj ??_7?$CSpawnedFunc@VCQ_OrchardFarmRaidGoodScript@NScript@@@@6B@ retail 012db850 slots 7 OK notes 0
+  BOUND 012db850 from the landed bindings; stored by the instruction at 00dd2601
+  0 OK 00dd2660 ??_E?$CSpawnedFunc@VCQ_OrchardFarmRaidGoodScript@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012db86c starts here, stored by the instruction at 00dd26f6
+GATE2 OK

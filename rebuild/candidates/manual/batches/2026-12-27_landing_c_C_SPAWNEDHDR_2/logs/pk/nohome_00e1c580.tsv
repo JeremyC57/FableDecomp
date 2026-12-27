@@ -1,0 +1,10 @@
+??$_Destroy@VCScriptThing@@@std@@YAXPAVCScriptThing@@0@Z
+??0?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ
+??0?$CCountedPointer@X@@QAE@XZ
+??0?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_WizardBattleScript@NScript@@P823@AEXAAVCScriptThing@@@Z2@Z
+??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+??0CRGBColour@@QAE@EEEE@Z
+??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ
+??1?$CCountedPointer@X@@QAE@XZ
+??1CScriptGameResourceObjectBase@@UAE@XZ
+?SpawnFunction@CScriptBase@@QAEXPAVCSpawnedFuncBase@@PBD@Z

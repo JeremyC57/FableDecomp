@@ -1,0 +1,6 @@
+00e32540.obj ??_7?$CEntityScriptBinding@VCV_ArcheryCompetitionScript@NScript@@@@6B@ retail 012e30c8 slots 2 OK notes 0
+  BOUND 012e30c8 from the landed bindings; stored by the instruction at 00e32595, 00e325f8, 00e3265c
+00e32540.obj ??_7?$CSpawnedFunc@VCV_ArcheryCompetitionScript@NScript@@@@6B@ retail 012e2fe8 slots 7 OK notes 0
+  BOUND 012e2fe8 from the landed bindings; stored by the instruction at 00e324e1, 00e32abc, 00e32b39
+  0 OK 00e374a0 ??_E?$CSpawnedFunc@VCV_ArcheryCompetitionScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

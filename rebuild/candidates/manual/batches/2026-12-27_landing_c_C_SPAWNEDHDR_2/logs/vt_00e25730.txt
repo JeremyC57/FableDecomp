@@ -1,0 +1,4 @@
+00e25730.obj ??_7?$CSpawnedFunc@VCQR_EscortTrader_ManagerScript@NScript@@@@6B@ retail 012e1d5c slots 7 OK notes 0
+  BOUND 012e1d5c from the landed bindings; stored by the instruction at 00e256d1
+  0 OK 00e25730 ??_E?$CSpawnedFunc@VCQR_EscortTrader_ManagerScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK
