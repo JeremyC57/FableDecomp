@@ -1,59 +1,30 @@
-// CTCDCameraPoint::Construct(const C3DVector& position) -- place the owning thing's physics component at the position with the identity axes: build a CTCParamsPhysicsBase(position, CRightHandedSet(Up (0,0,1), Forward (0,1,0))) on the stack and hand it to the physics component's virtual ConstructFromParams
+// CTCDCameraPoint::Construct(const C3DVector& position) -- the physics component of the thing gets physics parameters of the position and the default axes (up is
+//   Z, forward is Y)
 // Leaf: ?Construct@CTCDCameraPoint@@AAEXABVC3DVector@@@Z
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007E8870, 127 bytes, thiscall, `ret 4`.
-// Identity (proven): CTCDCameraPoint::Construct(const C3DVector&), private (Ego_r.pdb and FableWin.pdb both hold
-//   ?Construct@CTCDCameraPoint@@AAEXABVC3DVector@@@Z); evidence: it sits between CTCDCameraPoint vtable 0x0123EC3C (RTTI .?AVCTCDCameraPoint@@) slot 29 0x007E8860 and slot 1 (Persist) 0x007E88F0, and its one caller is CTCDCameraPoint::Create(long, const C3DVector&) 0x007E8980 (Ego_r.pdb Construct 0x007E34B0, Create 0x007E3520)
-// Label: the manifest's bare "Construct" is kept as the leaf; the landed 0x00778D60 "CTCDCameraPoint::Construct" is really CTCDNavigationSeed::Construct (it follows CTCDNavigationSeed slot 29 0x00778D50, vtable 0x0123B944 .?AVCTCDNavigationSeed@@); this address is the camera point's.
-// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable() 0x0099A2F0 (??0CBaseClassNonCopyable@@IAE@XZ) and
-//   CBaseClassNonCopyable::~CBaseClassNonCopyable() 0x0099A300 (??1CBaseClassNonCopyable@@MAE@XZ), both catalog-bound and
-//   PDB-confirmed; the physics component's slot 3 (+0x0C) is CTCPhysicsBase::ConstructFromParams(const CTCParamsBase&)
-//   (?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z, Ego_r.pdb), called through the vtable.
-// Body: the CTCParamsPhysicsBase constructor is inline here (base ctor call + vtable 0x0125C818 store + the 36-byte
-//   Position/Rhs copy), its implicit destructor collapses to the base destructor call.
-// Layout: `this` is the engine CTCBase header (ParentThing +0x04); retail CThing PhysicsTC +0x60 (Ego_r.pdb +0x70; the
-//   landed CThingVillage::Create 0x0083B7F0 and CThingAICreature::Create 0x00833800 read it there); the params object is
-//   vptr + Position + CRightHandedSet (0x28 bytes). The physics component is the engine CTCPhysicsBase header dispatched
-//   through a method-only adapter (the landed CThingVillage::Create model).
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CCLASS
-#include "engine/CTCBase.h"
-#include "engine/CTCPhysicsBase.h"
-
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007E8870, 127 bytes.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Class: it stands behind CreateAdditionalTCs 0x007E8860, slot 29 of the class table 0x0123EC3C; its only caller is 0x007E8980. CTCDNavigationSeed::Construct has
+//   the same bytes at 0x00778D60.
+// Class table in the object: 0x0125C818 (CTCParamsPhysicsBase), the parameters on the stack.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCDCAMERAPOINT_CONSTRUCT
+#define FABLE_RETAIL_CTCPARAMSPHYSICSBASE_INLINE_CTOR
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CRIGHTHANDEDSET_DEFAULT_IDENTITY
+#include "fable_string.h"
 #include "engine/C3DVector.h"
-class CRightHandedSet { public:
-    C3DVector Up;                               // +0x00
-    C3DVector Forward;                          // +0x0c
-    CRightHandedSet(const C3DVector& up, const C3DVector& forward) : Up(up), Forward(forward) {}
-    CRightHandedSet(const CRightHandedSet& o) : Up(o.Up), Forward(o.Forward) {}
-};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseClassNonCopyable : public CBaseClass {
-protected:
-    CBaseClassNonCopyable();                    // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();           // 0x0099A300
-};
-class CTCParamsBase : public CBaseClassNonCopyable {
-};
-class CTCParamsPhysicsBase : public CTCParamsBase {   // vtable 0x0125C818, 0x28 bytes
-public:
-    C3DVector       Position;                   // +0x04
-    CRightHandedSet Rhs;                        // +0x10
-    CTCParamsPhysicsBase(const C3DVector& position, const CRightHandedSet& rhs) : Position(position), Rhs(rhs) {}
-};
-struct CTCPhysicsMethods {                      // method-only adapter over the engine CTCPhysicsBase
-    virtual void Slot0(); virtual void Slot1(); virtual void Slot2();
-    virtual void ConstructFromParams(const CTCParamsBase& params);    // slot 3 (+0x0C)
-};
+#include "engine/CRightHandedSet.h"
 #include "engine/CThing.h"
-class CTCDCameraPoint : public CTCBase {
-private:
-    void Construct(const C3DVector& position);
-};
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CTCParamsPhysicsBase.h"
+#include "engine/CTCDCameraPoint.h"
 
 void CTCDCameraPoint::Construct(const C3DVector& position)
 {
-    ::CTCPhysicsBase* physics = ParentThing->GetPhysicsTC();
-    CTCParamsPhysicsBase params(position, CRightHandedSet(C3DVector(0.0f, 0.0f, 1.0f), C3DVector(0.0f, 1.0f, 0.0f)));
-    reinterpret_cast<CTCPhysicsMethods*>(physics)->ConstructFromParams(params);
+    GetParentThing().GetPhysicsTC()->ConstructFromParams(CTCParamsPhysicsBase(position, CRightHandedSet()));
 }

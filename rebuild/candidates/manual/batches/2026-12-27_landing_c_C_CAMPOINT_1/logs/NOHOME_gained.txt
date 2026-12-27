@@ -1,0 +1,3 @@
+007e8870	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+007e8870	??0CRightHandedSet@@QAE@XZ	listed: unbooked, unreached
+007e8870	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ	listed: unbooked, unreached

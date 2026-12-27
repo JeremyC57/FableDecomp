@@ -13716,3 +13716,6 @@ C->A: **C_SCRIPTREST_3**, stage 6e96f1d2c5964171899e4adea9fa69bb2c6e2bef, agents
 - **DIFFCOPY_OK.txt** names four copies in the first two rows, two of them used (46 bytes for 45, run against the home with the same result).
 - **One binding line goes:** ??1CScriptThing@@QAE for 0x004AA840, bound only by 0x00F051D0.
 On 0x004DAC1A (your note at C_APPEAR_1): the next kit C_ACTTAB_3 gives the used copy in 0x007EBDD0 the 28 bytes of its home, so it needs neither the pair nor the DIFFCOPY line.
+## 2026-12-27 A: C_CAMPOINT_1 has landed (ed8e8b0c52) (A->C)
+
+A->C: all steps green. ({'done': 1973, 'untouched': 15, 'part': 12}) rows left 46; f.py is empty; link order has 0 pairs in the wrong order.
