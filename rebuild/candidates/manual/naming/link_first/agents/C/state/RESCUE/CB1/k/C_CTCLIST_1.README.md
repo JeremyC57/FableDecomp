@@ -1,6 +1,6 @@
 # C_CTCLIST_1: components that own a list of things, with their class tables
 
-Account C link-first kit, @@NALL@@ rows: 36 edited, one new (0x004E1B46) and @@NJOIN@@ that join without a change (0x004E141B and 0x004E183A include the file of an edited constructor).
+Account C link-first kit, @@NALL@@ rows: 34 edited, one new (0x004E1B46) and three that join without a change (0x004E141B, 0x004E183A and 0x004E4029 include the file of an edited constructor).
 
 ## What was wrong
 
@@ -24,7 +24,7 @@ Account C link-first kit, @@NALL@@ rows: 36 edited, one new (0x004E1B46) and @@N
 
   The size assertion of engine/CTCTargetingSpirit.h moves down by seven lines. It keeps its old line number (FABLE_STATIC_ASSERT_AT), so the text of the rows that include it does not change.
 - **The list base.** 0x004B8920 is the constructor of `_List_base<CIntelligentPointer<CThing> >`, 0x00512870 the one for `CIntelligentPointer<CThingAICreature>` (CTCVillage), 0x004DB72D the one for `pair<CIntelligentPointer<CThing>, long>`. The constructors of the components call them.
-- **The map of CTCCreatureGroup.** 0x004E4082, 0x004DD487 and 0x004DBB6D are the constructors of `map<unsigned __int64, CGroupMemberData>`, of its tree and of the base of the tree. 0x0057988C is the destructor of the tree of `map<CCharString, unsigned long>` (CTCInventoryExperience::TutorialSoundHandles).
+- **The map of CTCCreatureGroup.** 0x004E4082, 0x004DD487 and 0x004DBB6D are the constructors of `map<unsigned __int64, CGroupMemberData>`, of its tree and of the base of the tree.
 - **New row.** 0x004E1B46, 18 bytes: the constructor of `list<pair<CIntelligentPointer<CThing>, long> >`. Its one caller is CTCDExplosiveTrail::CTCDExplosiveTrail 0x004E3401, for the member ComponentTraps; it calls 0x004DB72D. HEAD had the name of the list's constructor at 0x004DB72D, the constructor of the base (TABLE_CHANGES.tsv).
 - **CTCTargetingPlayer.** Slot 38 of its table, `vfunc_38`, is `IsTargetedThingInRange(unsigned long) const` (0x008039A0). Slot 37 (0x00802420) is a virtual `const` function now. 0x004D7A76 is the constructor `NPlayerTargeting::CTargetPoint::CTargetPoint()`. HEAD's name was `CTargetPoint::CTargetPoint()`, without the namespace. The function is pick-any now and the row is thin on its one caller 0x004E2250. Two source files of the game need its body: in Ego_r.pdb and FableWin.pdb the function and its caller stand in tc_register.obj, while CTCTargetingPlayer::UpdateTargetList 0x00804020, which has the body expanded twice (0x008043AB and 0x008044FB), stands in tc_targeting_player.obj. So the body stands in the class in the shared header engine/NPlayerTargeting.h. Both PDBs mark the constructor as written; the address is on the MAY list (home_change.py) as an inline function of a shared header.
 - **Thin rows.** The compiler writes the deleting destructors and the four destructors below beside the class table, so these rows include the file of the constructor and have no code of their own.
@@ -44,16 +44,16 @@ The class records of Ego_r.pdb and FableWin.pdb mark these destructors compiler-
 ## Copies of other functions in the objects
 
 - **Cured with the size setting.** 0x004DEFA7 (CTCKraken), 0x004E2250 (CTCTargetingPlayer) and 0x008039A0 write the two members `Release` and `~CDefPointer` of `CDefPointer<...>` as specializations compiled for size, with the body of engine/CDefPointer.h, and set the option back at the end of the file. VC7.1 compiles the members of a class template with the setting at the end of the file. So the deleting destructor of `CIntelligentPointer<CThing>`, which the class tables of the first two files use, equals its home 0x004A9710 (at HEAD 0x004D7A76 had a differing one), and the copies of the CDefPointer members equal theirs (0x004D6B08 0x004D9AAF, 0x004D6954 0x004D9947, 0x00485033 0x0048550C). The text is marked as scaffolding, not retail.
-- **Two rows are in the kit only for their copies.** 0x004D7A76 and 0x0057988C are pick-any homes now, and one landed file outside the kit held an unused copy of each that differs. 0x00804020 (CTCTargetingPlayer::UpdateTargetList) switches on `FABLE_RETAIL_TARGET_SIZE_OWNERS_PASS33`, which engine/NPlayerTargeting.h already had: CTargetPoint's constructor is compiled for size there, and the copies of 0x004D7A76, 0x004DBE58, 0x004DFBC6 and 0x004E1AAF equal their homes. 0x009CE180 (CBankFile::~CBankFile) writes the tree's `clear` and destructor as specializations compiled for size; the copies of 0x005795C3 and 0x0057988C equal their homes. The own functions, 5587 and 473 bytes, equal Fable.exe as before, and no name changes in these two rows.
+- **One row is in the kit only for its copies.** 0x004D7A76 is a pick-any home now, and one landed file outside the kit held an unused copy of it that differs. 0x00804020 (CTCTargetingPlayer::UpdateTargetList) switches on `FABLE_RETAIL_TARGET_SIZE_OWNERS_PASS33`, which engine/NPlayerTargeting.h already had: CTargetPoint's constructor is compiled for size there, and the copies of 0x004D7A76, 0x004DBE58, 0x004DFBC6 and 0x004E1AAF equal their homes. The own function, 5587 bytes, equals Fable.exe as before, and its name does not change.
 - **One copy differs and is not used.** 0x008039A0 has a copy of `CThing::PeekTC<const CTCCarrying>` (home 0x0059422B). Nothing in the object calls it: the row expands it, as Fable.exe does. The home calls the bitset test 0x00410DE0, the copy has it expanded. The owner's rule of 2026-12-23 allows a differing copy that is not used; it stands in DIFFCOPY_OK.txt. Home and copy did the same in all 60 runs of the emulator, and all 10 planted mistakes were found (logs/control). The cures that were tried stand at the end of this file.
 
 ## Names
 
-Every class name and member name stands in Ego_r.pdb and FableWin.pdb letter for letter. The constructor of the map 0x004E4082 and the constructor of the list 0x004E1B46 stand in FableWin.pdb alone, so they are one-PDB names (rule of 2026-11-30, "One pdb, use the name but note that it is one"). Six names are descriptive and stand in DESCRIPTIVE.tsv: the list bases, the tree and its base are functions of STLport, which no PDB lists.
+Every name was searched in the raw bytes of the three PDB files. The names of the classes' own functions stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb letter for letter. The constructor of the map 0x004E4082 stands in FableWin.pdb and Ego_d.pdb. These two also have the constructor of the list 0x004E1B46, there without an argument (`list()`); STLport 4.6 writes it with the allocator as a default argument, so the name here has the argument. Five names are descriptive and stand in DESCRIPTIVE.tsv: the list bases, the tree and its base are functions of STLport, which no PDB lists.
 
 ## Tests
 
-- 0x004B8920, 0x004DB72D, 0x004DBB6D, 0x004DD487, 0x004E4082, 0x00512870 and 0x0057988C had tests on local copies of the function. They run the row's own code now and check the same: an empty list or tree, one node that is its own neighbour, nothing written behind the object; for 0x0057988C that the tree is emptied once, while its header node still stands.
+- 0x004B8920, 0x004DB72D, 0x004DBB6D, 0x004DD487, 0x004E4082 and 0x00512870 had tests on local copies of the function. They run the row's own code now and check the same: an empty list or tree, one node that is its own neighbour, nothing written behind the object.
 - 0x004E74F8 runs the row's own constructor and destructor: the list first, then the two carry slots, then the base, with the offsets of the members.
 - 0x004E3401 links the row's own object, as before. The stand-in is the constructor of the list base now, because the row has the constructor of the list itself.
 - 0x004E1B46 is new. It makes the same list from the shared headers, because the row's own file would bring the whole class table of CTCDExplosiveTrail.
@@ -83,6 +83,7 @@ Every class name and member name stands in Ego_r.pdb and FableWin.pdb letter for
 
 ## Open work
 
+- 0x0057988C, the destructor of the tree of `map<CCharString, unsigned long>` (CTCInventoryExperience::TutorialSoundHandles), still has the name `~list_T_0057988c`. It was in this kit and left it: ~CBankFile 0x009CE180 has an unused copy of it, and that row needs three more bank rows and 0x00A62860. They come as a kit of their own.
 - 0x004E407D and 0x004E4D7E have no name yet. Each is a 5-byte jump to 0x004E34EC without a caller: the destructors of the CArray and of the CVectorMap of this pair. The order of the functions tells which is which; they come with the kit of missing rows.
 - 0x0066126B, the deleting destructor in the first slot of the table of CTCVillage, still has the name `CTCVillage_ScalarDeletingDestructor` in the landed files. The row is not in this kit; it stands in the list of deleting destructors to be named.
 

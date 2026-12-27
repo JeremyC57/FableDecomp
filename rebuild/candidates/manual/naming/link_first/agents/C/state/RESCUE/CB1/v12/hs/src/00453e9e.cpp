@@ -1,7 +1,7 @@
 // CCombatAbilityBlockHeavyWeaponAttackDef::CCombatAbilityBlockHeavyWeaponAttackDef() -- the block-def base built for interface type 3 and weapon class 2, then this class's vtable
 // Leaf: ??0CCombatAbilityBlockHeavyWeaponAttackDef@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00453E9E, 22 bytes, thiscall, plain `ret`, returns this.
-// Identity (proven): stores vtable 0x01232F3C (RTTI .?AVCCombatAbilityBlockHeavyWeaponAttackDef@@ : CCombatAbilityBlockDefBase ...); FableWin.pdb ??0CCombatAbilityBlockHeavyWeaponAttackDef@@QAE@XZ;
+// Identity (proven): stores vtable 0x01232F3C (RTTI .?AVCCombatAbilityBlockHeavyWeaponAttackDef@@ : CCombatAbilityBlockDefBase ...); FableWin.pdb and Ego_d.pdb ??0CCombatAbilityBlockHeavyWeaponAttackDef@@QAE@XZ;
 //   the four block attack defs sit in a row (0x00453E6A..0x00453EB8) right after their landed base constructor.
 // Callees: CCombatAbilityBlockDefBase::CCombatAbilityBlockDefBase(ECombatAbilityInterfaceType, EWeaponClass) 0x00453E2D.
 // Shape (family K093, representative 0x00453E6A): the two constants pushed right to left, the base call, the vtable store.

@@ -1,7 +1,7 @@
 // CAIStateGroup_StealStealableItem::IsStillValid() const -- false when item stealing is switched off for the creature, or when it was hit, killed or kill-locked
 // Leaf: ?IsStillValid@CAIStateGroup_StealStealableItem@@UBE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009643D0, 279 bytes with the two switch tables. Slot 5 of class table 0x0128CC60 (RTTI .?AVCAIStateGroup_StealStealableItem@@).
-// Name: Ego_r.pdb and FableWin.pdb. Callees: the component lookup CVectorMap::LowerBound 0x004365B0 (PeekTC, twice), CEventBase::GetType (slot 1).
+// Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb. Callees: the component lookup CVectorMap::LowerBound 0x004365B0 (PeekTC, twice), CEventBase::GetType (slot 1).
 // Class (account C, 2026-12-27): on the shared headers. Before, a local class derived from the state group and local models of the scratchpad and the events.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTCBASE

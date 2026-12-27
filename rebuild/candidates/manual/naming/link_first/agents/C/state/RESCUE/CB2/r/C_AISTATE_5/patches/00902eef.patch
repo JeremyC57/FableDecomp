@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupSummonerLightningAttack_CAIStateGroupSummonerLightningAttack_00902eef.cpp b/rebuild/src/compiled/00/90/CAIStateGroupSummonerLightningAttack_CAIStateGroupSummonerLightningAttack_00902eef.cpp
-index fcf9bdc..9c3ae0b 100644
+index fcf9bdc..6e7bba5 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupSummonerLightningAttack_CAIStateGroupSummonerLightningAttack_00902eef.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupSummonerLightningAttack_CAIStateGroupSummonerLightningAttack_00902eef.cpp
 @@ -1,78 +1,6 @@
@@ -83,7 +83,7 @@ index fcf9bdc..9c3ae0b 100644
 -};
 -void KillOne(CAIStateGroup_SummonerLightningAttack* p) { p->CAIStateGroup_SummonerLightningAttack::~CAIStateGroup_SummonerLightningAttack(); }
 \ No newline at end of file
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00902EEF, 40 bytes, thiscall, `ret`; both PDBs mark it compiler-generated. Name: FableWin.pdb.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00902EEF, 40 bytes, thiscall, `ret`; both PDBs mark it compiler-generated. Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 +// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10, CAIStateGroupBase::~CAIStateGroupBase 0x008FD288. Caller: the deleting destructor 0x00902ED3.
 +// Unit (account C, 2026-12-26): the file of CAIStateGroup_SummonerLightningAttack::Alloc 0x00902EBD, whose object writes this function (no code of its own).
 +#include "../src/compiled/00/90/CAIStateGroupSummonerLightningAttack_Alloc_00902ebd.cpp"

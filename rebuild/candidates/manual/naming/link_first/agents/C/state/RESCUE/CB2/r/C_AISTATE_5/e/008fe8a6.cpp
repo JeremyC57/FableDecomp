@@ -1,7 +1,7 @@
 // CAIStateGroup_SkillPractice::CAIStateGroup_SkillPractice() -- base CAIStateGroup_ApprenticeHero(), then this class's own vtable
 // Leaf: ??0CAIStateGroup_SkillPractice@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008FE8A6, 18 bytes, thiscall, `ret`.
-// Identity: stores own vtable 0x0128AF1C (RTTI .?AVCAIStateGroup_SkillPractice@@, base chain CAIStateGroup_ApprenticeHero : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_SkillPractice@@QAE@XZ.
+// Identity: stores own vtable 0x0128AF1C (RTTI .?AVCAIStateGroup_SkillPractice@@, base chain CAIStateGroup_ApprenticeHero : CAIStateGroupBase : CBaseClass); FableWin.pdb and Ego_d.pdb ??0CAIStateGroup_SkillPractice@@QAE@XZ.
 // Callees: CAIStateGroup_ApprenticeHero::CAIStateGroup_ApprenticeHero 0x008FE862 (??0CAIStateGroup_ApprenticeHero@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_ApprenticeHero vtable).
 // Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass); no member is touched, so none is modelled.
 // Shape: a polymorphic class with no members of its own to initialise.

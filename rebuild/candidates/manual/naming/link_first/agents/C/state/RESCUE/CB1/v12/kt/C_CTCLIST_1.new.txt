@@ -36,4 +36,3 @@
 0065b400.obj ??_7CTCVillage@@6B@ retail 0125a9ac slots 28 OK notes 0
 0075fc40.obj ??_7CTCCameraPointScriptedSpline@@6B@ retail 0126a0bc slots 36 OK notes 0
 00804020.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
-009ce180.obj ??_7CBankFile@@6B@ retail 0129b54c slots 6 BAD notes 0

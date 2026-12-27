@@ -1,7 +1,7 @@
 // CPlayerInventoryDef::GetSizeofClass() -- 0x70
 // Leaf: ?GetSizeofClass@CPlayerInventoryDef@@UAEKXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00459B53, 4 bytes.
-// Name: FableWin.pdb (one PDB). Slot 20 of the class table 0x01235274.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Slot 20 of the class table 0x01235274.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE

@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/95/CAIStateGroupOpinionReactionRoot_GetDebugText_0095ede0.cpp b/rebuild/src/compiled/00/95/CAIStateGroupOpinionReactionRoot_GetDebugText_0095ede0.cpp
-index 3b885f7..0da5cfd 100644
+index 3b885f7..1b5c794 100644
 --- a/rebuild/src/compiled/00/95/CAIStateGroupOpinionReactionRoot_GetDebugText_0095ede0.cpp
 +++ b/rebuild/src/compiled/00/95/CAIStateGroupOpinionReactionRoot_GetDebugText_0095ede0.cpp
 @@ -1,5 +1,20 @@
@@ -12,7 +12,7 @@ index 3b885f7..0da5cfd 100644
 +// CAIStateGroup_OpinionReactionRoot::GetDebugText() const -- the name of the current reaction, for the debug display
 +// Leaf: ?GetDebugText@CAIStateGroup_OpinionReactionRoot@@UBEPBVCCharString@@XZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x0095EDE0, 14 bytes. Slot 6 of class table 0x0128C984 (RTTI .?AVCAIStateGroup_OpinionReactionRoot@@).
-+// Name: Ego_r.pdb and FableWin.pdb. Data: Behaviours 0x013BB748 (79 entries of 40 bytes; Fable.exe reads the member Name, +0x20, at 0x013BB768).
++// Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb. Data: Behaviours 0x013BB748 (79 entries of 40 bytes; Fable.exe reads the member Name, +0x20, at 0x013BB768).
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CAISTATEGROUPBASE
 +#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS

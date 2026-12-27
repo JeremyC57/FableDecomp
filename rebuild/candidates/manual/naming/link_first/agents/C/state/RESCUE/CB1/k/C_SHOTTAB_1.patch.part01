@@ -477,7 +477,7 @@ index 2e486d8131..4e8aa8bd5d 100644
 +    return new CTCShotDefinitionDragonFireball(thing);
 +}
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_CTCShotDefinitionDragonFireball_004d5575.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_CTCShotDefinitionDragonFireball_004d5575.cpp
-index 50085adacc..6137584e4e 100644
+index 50085adacc..aa534a595f 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_CTCShotDefinitionDragonFireball_004d5575.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_CTCShotDefinitionDragonFireball_004d5575.cpp
 @@ -1,26 +1,13 @@
@@ -495,7 +495,7 @@ index 50085adacc..6137584e4e 100644
 +// NThingShot::CTCShotDefinitionDragonFireball::CTCShotDefinitionDragonFireball(CThing& thing) -- the base's constructor, then the class's own table
 +// Leaf: ??0CTCShotDefinitionDragonFireball@NThingShot@@QAE@AAVCThing@@@Z
 +// Retail: Fable.exe 0x004D5575, 24 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: NThingShot::CTCShotDefinitionBase::CTCShotDefinitionBase 0x007BF460.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionDragonFireball.h"
@@ -557,7 +557,7 @@ index 1735ed14dd..61d25ae33b 100644
  #pragma optimize("s", on)
  CCharString NThingShot::CTCShotDefinitionDragonFireball::GetClassTypeName() const
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_StatGetClassTypeName_004d5562.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_StatGetClassTypeName_004d5562.cpp
-index b39ea8c0ab..1c5e3bf6dc 100644
+index b39ea8c0ab..4cb2f63908 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_StatGetClassTypeName_004d5562.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_StatGetClassTypeName_004d5562.cpp
 @@ -1,34 +1,10 @@
@@ -594,7 +594,7 @@ index b39ea8c0ab..1c5e3bf6dc 100644
 -};
 -}
 +// Retail: Fable.exe 0x004D5562, 19 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: CCharString::CCharString 0x0099EBF0.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionDragonFireball.h"
@@ -602,7 +602,7 @@ index b39ea8c0ab..1c5e3bf6dc 100644
  namespace {
  // Fidelity: scaffolding, not retail: takes the address of the in-class StatGetClassTypeName so this object emits it out of line as a
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_scalardeletingdestructor_004d8e70.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_scalardeletingdestructor_004d8e70.cpp
-index e7edcc15e7..5016c6d02f 100644
+index e7edcc15e7..3ce0cc82d4 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_scalardeletingdestructor_004d8e70.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_scalardeletingdestructor_004d8e70.cpp
 @@ -1,11 +1,7 @@
@@ -622,7 +622,7 @@ index e7edcc15e7..5016c6d02f 100644
 +//   (NThingShot::CTCShotDefinitionBase::~CTCShotDefinitionBase 0x007BF2B0), frees it if bit 0 of the flags is set, returns it
 +// Leaf: ??_GCTCShotDefinitionDragonFireball@NThingShot@@UAEPAXI@Z
 +// Retail: Fable.exe 0x004D8E70, 28 bytes. Slot 0 of the class table 0x0123D0CC (CTCShotDefinitionDragonFireball).
-+// Name: FableWin.pdb and Ego_d.pdb.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 +// The compiler writes this function together with the class table; the row therefore compiles the file of the constructor, which writes the table.
 +#include "../src/compiled/00/4d/NThingShotCTCShotDefinitionDragonFireball_CTCShotDefinitionDragonFireball_004d5575.cpp"
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_Alloc_004dcb3c.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_Alloc_004dcb3c.cpp
@@ -811,7 +811,7 @@ index a9f36edf60..86f1cecb66 100644
  }
 -}
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_IsCreateParticleEffectOnHit_004db1a3.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_IsCreateParticleEffectOnHit_004db1a3.cpp
-index 65a4f030a7..5a46c8b17c 100644
+index 65a4f030a7..d083508a5c 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_IsCreateParticleEffectOnHit_004db1a3.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_IsCreateParticleEffectOnHit_004db1a3.cpp
 @@ -1,15 +1,11 @@
@@ -828,7 +828,7 @@ index 65a4f030a7..5a46c8b17c 100644
 -};
 -bool CTCShotDefinitionDrainLife::IsCreateParticleEffectOnHit() const
 +// Retail: Fable.exe 0x004DB1A3, 3 bytes. Slot 43 of the class table 0x012403F4 (CTCShotDefinitionDrainLife).
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionDrainLife.h"
 +
@@ -838,7 +838,7 @@ index 65a4f030a7..5a46c8b17c 100644
  }
 -}
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_IsNegatedHit_004db1a0.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_IsNegatedHit_004db1a0.cpp
-index 8eff38bb6b..aa33e63757 100644
+index 8eff38bb6b..ac21cd5de5 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_IsNegatedHit_004db1a0.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_IsNegatedHit_004db1a0.cpp
 @@ -1,15 +1,11 @@
@@ -855,7 +855,7 @@ index 8eff38bb6b..aa33e63757 100644
 -};
 -bool CTCShotDefinitionDrainLife::IsNegatedHit() const
 +// Retail: Fable.exe 0x004DB1A0, 3 bytes. Slot 42 of the class table 0x012403F4 (CTCShotDefinitionDrainLife).
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionDrainLife.h"
 +
@@ -865,7 +865,7 @@ index 8eff38bb6b..aa33e63757 100644
  }
 -}
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_StatGetClassTypeName_004d554f.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_StatGetClassTypeName_004d554f.cpp
-index 7e0e0bab70..e07dfc22a4 100644
+index 7e0e0bab70..1c69353e03 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_StatGetClassTypeName_004d554f.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_StatGetClassTypeName_004d554f.cpp
 @@ -1,34 +1,10 @@
@@ -902,7 +902,7 @@ index 7e0e0bab70..e07dfc22a4 100644
 -};
 -}
 +// Retail: Fable.exe 0x004D554F, 19 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: CCharString::CCharString 0x0099EBF0.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionDrainLife.h"
@@ -976,7 +976,7 @@ index 1ca08d46a8..d4b5141616 100644
 +    return new CTCShotDefinitionFireballSpell(thing);
 +}
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionFireballSpell_CTCShotDefinitionFireballSpell_004dcae9.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionFireballSpell_CTCShotDefinitionFireballSpell_004dcae9.cpp
-index 7217980f5c..7443185958 100644
+index 7217980f5c..9801ad702b 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionFireballSpell_CTCShotDefinitionFireballSpell_004dcae9.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionFireballSpell_CTCShotDefinitionFireballSpell_004dcae9.cpp
 @@ -1,26 +1,13 @@
@@ -994,7 +994,7 @@ index 7217980f5c..7443185958 100644
 +// NThingShot::CTCShotDefinitionFireballSpell::CTCShotDefinitionFireballSpell(CThing& thing) -- the base's constructor, then the class's own table
 +// Leaf: ??0CTCShotDefinitionFireballSpell@NThingShot@@QAE@AAVCThing@@@Z
 +// Retail: Fable.exe 0x004DCAE9, 24 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: NThingShot::CTCShotDefinitionProjectile::CTCShotDefinitionProjectile 0x004DC991.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionFireballSpell.h"
@@ -1097,7 +1097,7 @@ index 94312c357c..1ff1f85cdf 100644
  }
 -}
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionFireballSpell_StatGetClassTypeName_004d553c.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionFireballSpell_StatGetClassTypeName_004d553c.cpp
-index ed37b9441f..4f80e377d3 100644
+index ed37b9441f..2327c2c87a 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionFireballSpell_StatGetClassTypeName_004d553c.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionFireballSpell_StatGetClassTypeName_004d553c.cpp
 @@ -1,34 +1,10 @@
@@ -1134,7 +1134,7 @@ index ed37b9441f..4f80e377d3 100644
 -};
 -}
 +// Retail: Fable.exe 0x004D553C, 19 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: CCharString::CCharString 0x0099EBF0.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionFireballSpell.h"
@@ -1299,7 +1299,7 @@ index ca26f6f978..a4365fda70 100644
  #pragma optimize("s", on)
  CCharString NThingShot::CTCShotDefinitionForcePushBall::GetClassTypeName() const
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionForcePushBall_StatGetClassTypeName_004d5529.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionForcePushBall_StatGetClassTypeName_004d5529.cpp
-index 6fa9d8907c..58a8892a55 100644
+index 6fa9d8907c..f7a98e1064 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionForcePushBall_StatGetClassTypeName_004d5529.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionForcePushBall_StatGetClassTypeName_004d5529.cpp
 @@ -1,34 +1,10 @@
@@ -1336,7 +1336,7 @@ index 6fa9d8907c..58a8892a55 100644
 -};
 -}
 +// Retail: Fable.exe 0x004D5529, 19 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: CCharString::CCharString 0x0099EBF0.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionForcePushBall.h"
@@ -1344,7 +1344,7 @@ index 6fa9d8907c..58a8892a55 100644
  namespace {
  // Fidelity: scaffolding, not retail: takes the address of the in-class StatGetClassTypeName so this object emits it out of line as a
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionForcePushBall_scalardeletingdestructor_004deb67.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionForcePushBall_scalardeletingdestructor_004deb67.cpp
-index d366558173..09579513a8 100644
+index d366558173..ea740a9de3 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionForcePushBall_scalardeletingdestructor_004deb67.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionForcePushBall_scalardeletingdestructor_004deb67.cpp
 @@ -1,11 +1,7 @@
@@ -1364,7 +1364,7 @@ index d366558173..09579513a8 100644
 +//   (NThingShot::CTCShotDefinitionProjectile::~CTCShotDefinitionProjectile 0x004DC9D2), frees it if bit 0 of the flags is set, returns it
 +// Leaf: ??_GCTCShotDefinitionForcePushBall@NThingShot@@UAEPAXI@Z
 +// Retail: Fable.exe 0x004DEB67, 28 bytes. Slot 0 of the class table 0x01240FAC (CTCShotDefinitionForcePushBall).
-+// Name: FableWin.pdb and Ego_d.pdb.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 +// The compiler writes this function together with the class table; the row therefore compiles the file of the constructor, which writes the table.
 +#include "../src/compiled/00/4d/NThingShotCTCShotDefinitionForcePushBall_CTCShotDefinitionForcePushBall_004dcab9.cpp"
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionMultiArrow_Alloc_004d53bb.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionMultiArrow_Alloc_004d53bb.cpp
@@ -1413,7 +1413,7 @@ index 17f935749d..d37e24c1ee 100644
  }
 -}
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionMultiArrow_StatGetClassTypeName_004d53db.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionMultiArrow_StatGetClassTypeName_004d53db.cpp
-index 5f73e5bb50..5d6619deed 100644
+index 5f73e5bb50..d20f352977 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionMultiArrow_StatGetClassTypeName_004d53db.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionMultiArrow_StatGetClassTypeName_004d53db.cpp
 @@ -1,34 +1,10 @@
@@ -1450,7 +1450,7 @@ index 5f73e5bb50..5d6619deed 100644
 -};
 -}
 +// Retail: Fable.exe 0x004D53DB, 19 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: CCharString::CCharString 0x0099EBF0.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionMultiArrow.h"
@@ -1583,7 +1583,7 @@ index b643121a22..a3481571f2 100644
  #pragma optimize("s", on)
  CCharString NThingShot::CTCShotDefinitionNymphFun::GetClassTypeName() const
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionNymphFun_StatGetClassTypeName_004d5401.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionNymphFun_StatGetClassTypeName_004d5401.cpp
-index ce7740b738..0661a5dc10 100644
+index ce7740b738..44ce1c8939 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionNymphFun_StatGetClassTypeName_004d5401.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionNymphFun_StatGetClassTypeName_004d5401.cpp
 @@ -1,34 +1,10 @@
@@ -1620,7 +1620,7 @@ index ce7740b738..0661a5dc10 100644
 -};
 -}
 +// Retail: Fable.exe 0x004D5401, 19 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: CCharString::CCharString 0x0099EBF0.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionNymphFun.h"
@@ -1694,7 +1694,7 @@ index 4344edeff2..c6535206a0 100644
 +    return new CTCShotDefinitionProjectilePredictive(thing);
 +}
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_CTCShotDefinitionProjectilePredictive_004dca91.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_CTCShotDefinitionProjectilePredictive_004dca91.cpp
-index a68252dd64..fdf7ad49ab 100644
+index a68252dd64..adf7e755c8 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_CTCShotDefinitionProjectilePredictive_004dca91.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_CTCShotDefinitionProjectilePredictive_004dca91.cpp
 @@ -1,26 +1,13 @@
@@ -1712,7 +1712,7 @@ index a68252dd64..fdf7ad49ab 100644
 +// NThingShot::CTCShotDefinitionProjectilePredictive::CTCShotDefinitionProjectilePredictive(CThing& thing) -- the base's constructor, then the class's own table
 +// Leaf: ??0CTCShotDefinitionProjectilePredictive@NThingShot@@QAE@AAVCThing@@@Z
 +// Retail: Fable.exe 0x004DCA91, 24 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: NThingShot::CTCShotDefinitionProjectile::CTCShotDefinitionProjectile 0x004DC991.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionProjectilePredictive.h"
@@ -1779,7 +1779,7 @@ index dc46f400c0..934d0f9ff8 100644
  #pragma optimize("s", on)
  CCharString NThingShot::CTCShotDefinitionProjectilePredictive::GetClassTypeName() const
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_StatGetClassTypeName_004d54da.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_StatGetClassTypeName_004d54da.cpp
-index 33f8347cf0..14bae86cf7 100644
+index 33f8347cf0..765b60b384 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_StatGetClassTypeName_004d54da.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_StatGetClassTypeName_004d54da.cpp
 @@ -1,34 +1,10 @@
@@ -1816,7 +1816,7 @@ index 33f8347cf0..14bae86cf7 100644
 -};
 -}
 +// Retail: Fable.exe 0x004D54DA, 19 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: CCharString::CCharString 0x0099EBF0.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionProjectilePredictive.h"
@@ -1824,7 +1824,7 @@ index 33f8347cf0..14bae86cf7 100644
  namespace {
  // Fidelity: scaffolding, not retail: takes the address of the in-class StatGetClassTypeName so this object emits it out of line as a
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_scalardeletingdestructor_004deb2b.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_scalardeletingdestructor_004deb2b.cpp
-index 2e9574480e..544fb56278 100644
+index 2e9574480e..c9cffc803d 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_scalardeletingdestructor_004deb2b.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_scalardeletingdestructor_004deb2b.cpp
 @@ -1,11 +1,7 @@
@@ -1844,7 +1844,7 @@ index 2e9574480e..544fb56278 100644
 +//   (NThingShot::CTCShotDefinitionProjectile::~CTCShotDefinitionProjectile 0x004DC9D2), frees it if bit 0 of the flags is set, returns it
 +// Leaf: ??_GCTCShotDefinitionProjectilePredictive@NThingShot@@UAEPAXI@Z
 +// Retail: Fable.exe 0x004DEB2B, 28 bytes. Slot 0 of the class table 0x01240EF4 (CTCShotDefinitionProjectilePredictive).
-+// Name: FableWin.pdb and Ego_d.pdb.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 +// The compiler writes this function together with the class table; the row therefore compiles the file of the constructor, which writes the table.
 +#include "../src/compiled/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_CTCShotDefinitionProjectilePredictive_004dca91.cpp"
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_Alloc_004dea57.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_Alloc_004dea57.cpp
@@ -2059,7 +2059,7 @@ index 0e84deadae..3d19e009bc 100644
  #pragma optimize("s", on)
  CCharString NThingShot::CTCShotDefinitionProjectile::GetClassTypeName() const
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_StatGetClassTypeName_004d53a8.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_StatGetClassTypeName_004d53a8.cpp
-index 5a6eb3de99..06d50b095a 100644
+index 5a6eb3de99..b13b4d0216 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_StatGetClassTypeName_004d53a8.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_StatGetClassTypeName_004d53a8.cpp
 @@ -1,34 +1,10 @@
@@ -2096,7 +2096,7 @@ index 5a6eb3de99..06d50b095a 100644
 -};
 -}
 +// Retail: Fable.exe 0x004D53A8, 19 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: CCharString::CCharString 0x0099EBF0.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionProjectilePredictive.h"
@@ -2104,7 +2104,7 @@ index 5a6eb3de99..06d50b095a 100644
  namespace {
  // Fidelity: scaffolding, not retail: takes the address of the in-class StatGetClassTypeName so this object emits it out of line as a
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_scalardeletingdestructor_004dea77.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_scalardeletingdestructor_004dea77.cpp
-index 646f65b400..50d4ec542f 100644
+index 646f65b400..af04b3c86a 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_scalardeletingdestructor_004dea77.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_scalardeletingdestructor_004dea77.cpp
 @@ -1,11 +1,7 @@
@@ -2124,7 +2124,7 @@ index 646f65b400..50d4ec542f 100644
 +//   (NThingShot::CTCShotDefinitionProjectile::~CTCShotDefinitionProjectile 0x004DC9D2), frees it if bit 0 of the flags is set, returns it
 +// Leaf: ??_GCTCShotDefinitionProjectile@NThingShot@@UAEPAXI@Z
 +// Retail: Fable.exe 0x004DEA77, 28 bytes. Slot 0 of the class table 0x01240CCC (CTCShotDefinitionProjectile).
-+// Name: FableWin.pdb and Ego_d.pdb.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 +// The compiler writes this function together with the class table; the row therefore compiles the file of the constructor, which writes the table.
 +#include "../src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_CTCShotDefinitionProjectile_004dc991.cpp"
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionQueenHornetShot_Alloc_004d5414.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionQueenHornetShot_Alloc_004d5414.cpp
@@ -2167,7 +2167,7 @@ index bc6801b650..66a6e84267 100644
 +    return new CTCShotDefinitionQueenHornetShot(thing);
 +}
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionQueenHornetShot_StatGetClassTypeName_004d5434.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionQueenHornetShot_StatGetClassTypeName_004d5434.cpp
-index d5e130e481..f67eeba241 100644
+index d5e130e481..adad0a57a0 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionQueenHornetShot_StatGetClassTypeName_004d5434.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionQueenHornetShot_StatGetClassTypeName_004d5434.cpp
 @@ -1,34 +1,10 @@
@@ -2204,7 +2204,7 @@ index d5e130e481..f67eeba241 100644
 -};
 -}
 +// Retail: Fable.exe 0x004D5434, 19 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: CCharString::CCharString 0x0099EBF0.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionSpreadShotProjectile.h"
@@ -2251,7 +2251,7 @@ index cc31425d35..63230d194e 100644
 +    return new CTCShotDefinitionSpreadShotProjectile(thing);
 +}
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_CTCShotDefinitionSpreadShotProjectile_004dca3a.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_CTCShotDefinitionSpreadShotProjectile_004dca3a.cpp
-index dbcb3f629a..bba56e91b7 100644
+index dbcb3f629a..2007c81a8b 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_CTCShotDefinitionSpreadShotProjectile_004dca3a.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_CTCShotDefinitionSpreadShotProjectile_004dca3a.cpp
 @@ -1,26 +1,13 @@
@@ -2269,7 +2269,7 @@ index dbcb3f629a..bba56e91b7 100644
 +// NThingShot::CTCShotDefinitionSpreadShotProjectile::CTCShotDefinitionSpreadShotProjectile(CThing& thing) -- the base's constructor, then the class's own table
 +// Leaf: ??0CTCShotDefinitionSpreadShotProjectile@NThingShot@@QAE@AAVCThing@@@Z
 +// Retail: Fable.exe 0x004DCA3A, 24 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: NThingShot::CTCShotDefinitionProjectile::CTCShotDefinitionProjectile 0x004DC991.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionSpreadShotProjectile.h"
@@ -2336,7 +2336,7 @@ index 0e994c3f47..1cc8350e8e 100644
  #pragma optimize("s", on)
  CCharString NThingShot::CTCShotDefinitionSpreadShotProjectile::GetClassTypeName() const
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_StatGetClassTypeName_004d53ee.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_StatGetClassTypeName_004d53ee.cpp
-index bd7b54639f..e5e6d6fb41 100644
+index bd7b54639f..762d9c9dfc 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_StatGetClassTypeName_004d53ee.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_StatGetClassTypeName_004d53ee.cpp
 @@ -1,34 +1,10 @@
@@ -2373,7 +2373,7 @@ index bd7b54639f..e5e6d6fb41 100644
 -};
 -}
 +// Retail: Fable.exe 0x004D53EE, 19 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: CCharString::CCharString 0x0099EBF0.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionSpreadShotProjectile.h"
@@ -2381,7 +2381,7 @@ index bd7b54639f..e5e6d6fb41 100644
  namespace {
  // Fidelity: scaffolding, not retail: takes the address of the in-class StatGetClassTypeName so this object emits it out of line as a
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_scalardeletingdestructor_004deab3.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_scalardeletingdestructor_004deab3.cpp
-index 9e42af4679..0276c4b60a 100644
+index 9e42af4679..f339a9302c 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_scalardeletingdestructor_004deab3.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_scalardeletingdestructor_004deab3.cpp
 @@ -1,11 +1,7 @@
@@ -2401,7 +2401,7 @@ index 9e42af4679..0276c4b60a 100644
 +//   (NThingShot::CTCShotDefinitionProjectile::~CTCShotDefinitionProjectile 0x004DC9D2), frees it if bit 0 of the flags is set, returns it
 +// Leaf: ??_GCTCShotDefinitionSpreadShotProjectile@NThingShot@@UAEPAXI@Z
 +// Retail: Fable.exe 0x004DEAB3, 28 bytes. Slot 0 of the class table 0x01240D84 (CTCShotDefinitionSpreadShotProjectile).
-+// Name: FableWin.pdb and Ego_d.pdb.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 +// The compiler writes this function together with the class table; the row therefore compiles the file of the constructor, which writes the table.
 +#include "../src/compiled/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_CTCShotDefinitionSpreadShotProjectile_004dca3a.cpp"
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_Alloc_004d8e14.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_Alloc_004d8e14.cpp
@@ -2447,7 +2447,7 @@ index beac7f6482..10c0811a65 100644
 +    return new CTCShotDefinitionTearInGround(thing);
 +}
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_CTCShotDefinitionTearInGround_004d5500.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_CTCShotDefinitionTearInGround_004d5500.cpp
-index f84cc76f45..1edea3487d 100644
+index f84cc76f45..251fcd604c 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_CTCShotDefinitionTearInGround_004d5500.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_CTCShotDefinitionTearInGround_004d5500.cpp
 @@ -1,26 +1,13 @@
@@ -2465,7 +2465,7 @@ index f84cc76f45..1edea3487d 100644
 +// NThingShot::CTCShotDefinitionTearInGround::CTCShotDefinitionTearInGround(CThing& thing) -- the base's constructor, then the class's own table
 +// Leaf: ??0CTCShotDefinitionTearInGround@NThingShot@@QAE@AAVCThing@@@Z
 +// Retail: Fable.exe 0x004D5500, 24 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: NThingShot::CTCShotDefinitionBase::CTCShotDefinitionBase 0x007BF460.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionTearInGround.h"
@@ -2527,7 +2527,7 @@ index b59c606a7f..04bad7b3a9 100644
  #pragma optimize("s", on)
  CCharString NThingShot::CTCShotDefinitionTearInGround::GetClassTypeName() const
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_StatGetClassTypeName_004d54ed.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_StatGetClassTypeName_004d54ed.cpp
-index 2ff5741b12..ddbbc4c1cd 100644
+index 2ff5741b12..5c4e3e0ece 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_StatGetClassTypeName_004d54ed.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_StatGetClassTypeName_004d54ed.cpp
 @@ -1,34 +1,10 @@
@@ -2564,7 +2564,7 @@ index 2ff5741b12..ddbbc4c1cd 100644
 -};
 -}
 +// Retail: Fable.exe 0x004D54ED, 19 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: CCharString::CCharString 0x0099EBF0.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionTearInGround.h"
@@ -2572,7 +2572,7 @@ index 2ff5741b12..ddbbc4c1cd 100644
  namespace {
  // Fidelity: scaffolding, not retail: takes the address of the in-class StatGetClassTypeName so this object emits it out of line as a
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_scalardeletingdestructor_004d8e34.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_scalardeletingdestructor_004d8e34.cpp
-index 771a63a1c3..869deeaabb 100644
+index 771a63a1c3..439ea35a53 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_scalardeletingdestructor_004d8e34.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_scalardeletingdestructor_004d8e34.cpp
 @@ -1,11 +1,7 @@
@@ -2592,7 +2592,7 @@ index 771a63a1c3..869deeaabb 100644
 +//   (NThingShot::CTCShotDefinitionBase::~CTCShotDefinitionBase 0x007BF2B0), frees it if bit 0 of the flags is set, returns it
 +// Leaf: ??_GCTCShotDefinitionTearInGround@NThingShot@@UAEPAXI@Z
 +// Retail: Fable.exe 0x004D8E34, 28 bytes. Slot 0 of the class table 0x0123CF9C (CTCShotDefinitionTearInGround).
-+// Name: FableWin.pdb and Ego_d.pdb.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 +// The compiler writes this function together with the class table; the row therefore compiles the file of the constructor, which writes the table.
 +#include "../src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_CTCShotDefinitionTearInGround_004d5500.cpp"
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_Alloc_004d8dd8.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_Alloc_004d8dd8.cpp
@@ -2635,7 +2635,7 @@ index c9bc071d18..87ef328dfd 100644
 +    return new CTCShotDefinitionThrowPredictive(thing);
 +}
 diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_CTCShotDefinitionThrowPredictive_004d54b2.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_CTCShotDefinitionThrowPredictive_004d54b2.cpp
-index 40838af084..e654e626c7 100644
+index 40838af084..8931db232f 100644
 --- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_CTCShotDefinitionThrowPredictive_004d54b2.cpp
 +++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_CTCShotDefinitionThrowPredictive_004d54b2.cpp
 @@ -1,29 +1,13 @@
@@ -2653,7 +2653,7 @@ index 40838af084..e654e626c7 100644
 +// NThingShot::CTCShotDefinitionThrowPredictive::CTCShotDefinitionThrowPredictive(CThing& thing) -- the base's constructor, then the class's own table
 +// Leaf: ??0CTCShotDefinitionThrowPredictive@NThingShot@@QAE@AAVCThing@@@Z
 +// Retail: Fable.exe 0x004D54B2, 24 bytes.
-+// Name: FableWin.pdb (the name list of one PDB).
++// Name: FableWin.pdb and Ego_d.pdb.
 +// Calls: NThingShot::CTCShotDefinitionThrow::CTCShotDefinitionThrow 0x004D545A.
 +#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
 +#include "engine/NThingShot_CTCShotDefinitionThrowPredictive.h"
@@ -2680,3 +2680,5 @@ index 40838af084..e654e626c7 100644
 -}
 \ No newline at end of file
 +}
+diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca.cpp
+index 611a9c4f51..ba6c4a1657 100644

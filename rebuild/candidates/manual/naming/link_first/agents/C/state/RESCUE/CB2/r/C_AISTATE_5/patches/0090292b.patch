@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_IsCombatStateGroup_0090292b.cpp b/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_IsCombatStateGroup_0090292b.cpp
-index e26e665..fb7ee57 100644
+index e26e665..683ca0e 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_IsCombatStateGroup_0090292b.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_IsCombatStateGroup_0090292b.cpp
 @@ -1,4 +1,17 @@
@@ -11,7 +11,7 @@ index e26e665..fb7ee57 100644
 +// CAIStateGroup_HoverWanderAroundThing::IsCombatStateGroup() const -- returns false
 +// Leaf: ?IsCombatStateGroup@CAIStateGroup_HoverWanderAroundThing@@UBE_NXZ
 +#pragma optimize("s",on)
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x0090292B, 3 bytes; slot 20 of the class table 0x0128D1BC (RTTI .?AVCAIStateGroup_HoverWanderAroundThing@@). Name: Ego_r.pdb, FableWin.pdb.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0090292B, 3 bytes; slot 20 of the class table 0x0128D1BC (RTTI .?AVCAIStateGroup_HoverWanderAroundThing@@). Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 +// Class (account C, 2026-12-26): engine/CAIStateGroup_HoverWanderAroundThing.h with the class's own virtual functions; before, a free function.
 +#define FABLE_RETAIL_CAISTATEGROUPBASE
 +#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS

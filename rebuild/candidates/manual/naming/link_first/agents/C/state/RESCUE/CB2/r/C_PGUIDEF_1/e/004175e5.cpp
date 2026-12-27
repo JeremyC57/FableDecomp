@@ -45,7 +45,7 @@ using boost::scoped_ptr;
 
 // NF174 (q5222): +0x14 is the text bank, the shared engine/CCountedPointer.h CCountedPointer<NGameText::CDataBank> (NGameText_CDataBank.h:
 //   CMainGameComponent::GetTextBank() reads the counted pointer at +0x14); its release is the out-of-line destructor COMDAT 0x00403750
-//   ??1?$CCountedPointer@VCDataBank@NGameText@@@@QAE@XZ (FableWin.pdb; the landed 0x00418B7A / 0x0042F50B bind it; declaration-only
+//   ??1?$CCountedPointer@VCDataBank@NGameText@@@@QAE@XZ (FableWin.pdb and Ego_d.pdb; the landed 0x00418B7A / 0x0042F50B bind it; declaration-only
 //   dtor, FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY), followed by `Data = 0`, the HEAD row's Clear() sequence (Release(); Data = 0)
 //   kept as is with the release spelled as that destructor. Not Reset(0): this TU's Reset<CDataBank> is the out-of-line 0x00403E40
 //   (bound by the landed 0x00416832), which this site does not call. Was the local CCountedPointer403750 stand-in binding
@@ -96,7 +96,7 @@ public:
 
 class CDeviceResetCallback;
 class CDisplayManager { public:
-    void RemoveDeviceResetCallback(CDeviceResetCallback*a0);   // 0x009BF5A0 (Ego_r.pdb ?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z)
+    void RemoveDeviceResetCallback(CDeviceResetCallback*a0);   // 0x009BF5A0 (Ego_r.pdb and FableWin.pdb and Ego_d.pdb ?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z)
 };
 class CLSocketServer {
 };

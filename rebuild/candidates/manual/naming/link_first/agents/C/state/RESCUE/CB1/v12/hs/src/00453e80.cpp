@@ -1,7 +1,7 @@
 // CCombatAbilityBlockUnarmedAttackDef::GetSizeofClass() -- 0x58
 // Leaf: ?GetSizeofClass@CCombatAbilityBlockUnarmedAttackDef@@UAEKXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00453E80, 4 bytes.
-// Name: FableWin.pdb (one PDB). Slot 20 of the class table of the class.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Slot 20 of the class table of the class.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE

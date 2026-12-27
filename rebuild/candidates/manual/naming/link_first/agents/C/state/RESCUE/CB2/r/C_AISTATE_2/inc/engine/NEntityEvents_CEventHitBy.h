@@ -21,7 +21,7 @@ class CEventHitBy:public CEventHitBase {public:CEventHitBy(const CHitParameters&
 class CEventHitBySpecialAbility:public CEventHitBase {public:CEventHitBySpecialAbility(const CHitParameters&,EHeroAbility);
  static EEventType FABLE_FASTCALL StatGetType(){return (EEventType)27;}
  virtual EEventType GetType()const;
-#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBYSPECIALABILITY_ISABILITYAGGRESSIVE   // opt-in (account C, 2026-12-27, rows 0x009643D0, 0x00965520): Ego_r.pdb / FableWin.pdb ?IsAbilityAggressive@CEventHitBySpecialAbility@NEntityEvents@@QBE_NXZ, inline in Fable.exe
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBYSPECIALABILITY_ISABILITYAGGRESSIVE   // opt-in (account C, 2026-12-27, rows 0x009643D0, 0x00965520): FableWin.pdb / Ego_d.pdb ?IsAbilityAggressive@CEventHitBySpecialAbility@NEntityEvents@@QBE_NXZ, inline in Fable.exe
  bool IsAbilityAggressive()const{return Aggressive;}
 #endif
 #ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_ISFLOURISH

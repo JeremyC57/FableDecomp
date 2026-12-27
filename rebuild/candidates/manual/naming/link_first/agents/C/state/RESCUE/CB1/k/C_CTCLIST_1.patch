@@ -1724,43 +1724,8 @@ index 7ea44f8be2..81d33f0188 100644
 +#include "engine/CIntelligentPointer.h"
 +#include "stlport/fable_containers.h"
 +template std::_List_base<CIntelligentPointer<CThingAICreature> , std::allocator<CIntelligentPointer<CThingAICreature> > >::_List_base(const std::allocator<CIntelligentPointer<CThingAICreature> >&);
-diff --git a/rebuild/src/compiled/00/57/std_list_T_0057988c_dtor_0057988c.cpp b/rebuild/src/compiled/00/57/std_list_T_0057988c_dtor_0057988c.cpp
-index eaf3d70234..a7e2b5ec62 100644
---- a/rebuild/src/compiled/00/57/std_list_T_0057988c_dtor_0057988c.cpp
-+++ b/rebuild/src/compiled/00/57/std_list_T_0057988c_dtor_0057988c.cpp
-@@ -1,19 +1,12 @@
--// std::list<T_0057988c>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x005795C3) then free the sentinel node
--// Leaf: ??1list_T_0057988c@std@@
--// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/57/CActiveFile_OnReadFinished_0057988c.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x005795C3) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
--// Retail: Fable.exe (TLC, VC7.1) @ 0x0057988C, 23 bytes.
-+// std::_Rb_tree<CCharString, pair<const CCharString, unsigned long>, ..>::~_Rb_tree() -- clears every node (0x005795C3, a call), then frees the header node
-+// Leaf: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x0057988C, 23 bytes, thiscall, compiled for size.
-+// Type: the map CTCInventoryExperience::TutorialSoundHandles (Ego_r.pdb), destroyed by ~CTCInventoryExperience 0x0057846F. The 5-byte jump 0x00579B23 is the destructor of the map.
-+// Callees: _Rb_tree::clear 0x005795C3, free 0x00BFEA14. Form of the landed 0x004517A4.
- #pragma optimize("s", on)
--extern "C" void __cdecl free(void*);
--namespace std {
--struct list_T_0057988c {
--    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
--    void clear();                                    // 0x005795C3 (_List_base::clear, out of line)
--    ~list_T_0057988c();
--};
--}
--std::list_T_0057988c::~list_T_0057988c()
--{
--    clear();
--    if (_M_node)
--        free(_M_node);
--}
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_STLP_MAP
-+#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
-+#include "fable_string.h"
-+#include "stlport/fable_map.h"
-+template std::_Rb_tree<CCharString, std::pair<const CCharString, unsigned long>, std::_Select1st<std::pair<const CCharString, unsigned long> >, std::less<CCharString>, std::allocator<std::pair<const CCharString, unsigned long> > >::~_Rb_tree();
 diff --git a/rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b400.cpp b/rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b400.cpp
-index 907badbd80..40b58f0204 100644
+index 907badbd80..07e7427baf 100644
 --- a/rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b400.cpp
 +++ b/rebuild/src/compiled/00/65/CTCVillage_CTCVillage_0065b400.cpp
 @@ -34,6 +34,7 @@ class CThingAICreature;
@@ -1786,6 +1751,15 @@ index 907badbd80..40b58f0204 100644
  typedef std::list<CIntelligentPointer<CThingObject> > CObjectList; // _List_base ctor 0x0065F1DF
  typedef std::list<CIntelligentPointer<CThingTrackNode> > CTrackNodeList; // _List_base ctor 0x0065F211
  typedef std::list<CCountedPointer<CVillageTaskTorch> > CTorchTaskList; // _List_base ctor 0x0065F243
+@@ -73,7 +71,7 @@ struct CVillageDefPointer {
+ #include "engine/C3DVector.h"
+ 
+ class CTCVillage : public CTCBase {
+-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++// Virtual functions as retail declares them (class records of Ego_r.pdb and FableWin.pdb).
+ public:
+     virtual ETCInterfaceType GetInterfaceType() const;
+     virtual CCharString GetClassTypeName() const;
 diff --git a/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_Destroy_0075fc40.cpp b/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_Destroy_0075fc40.cpp
 index 8323f05947..30914f2303 100644
 --- a/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_Destroy_0075fc40.cpp
@@ -2160,34 +2134,6 @@ index 1ac098bf25..ba094ccac3 100644
  #define FABLE_RETAIL_CBASEOBJECT_ORIGINAL_ACCESS
  #define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
  #define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
-diff --git a/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009ce180.cpp b/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009ce180.cpp
-index ffc20067a4..0ce6fb5d6c 100644
---- a/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009ce180.cpp
-+++ b/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009ce180.cpp
-@@ -158,6 +158,23 @@ public:
-     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
-     _Rep_type _M_t;
- };
-+// Fidelity: scaffolding, not retail. The two functions of the symbol trees with their text above, compiled for size as their homes 0x005795C3 and 0x0057988C are;
-+// ~CBankFile, which is compiled for speed, expands both.
-+#pragma optimize("s", on)
-+typedef _Rb_tree<CCharString, pair<const CCharString, unsigned long>, _Select1st<pair<const CCharString, unsigned long> >, less<CCharString>,
-+    allocator<pair<const CCharString, unsigned long> > > TSymbolTree;
-+template <> inline void TSymbolTree::clear()
-+{
-+    if (_M_node_count != 0) {
-+        _M_erase(_M_root());
-+        _M_leftmost() = this->_M_header._M_data;
-+        _M_root() = 0;
-+        _M_rightmost() = this->_M_header._M_data;
-+        _M_node_count = 0;
-+    }
-+}
-+template <> inline TSymbolTree::~_Rb_tree() { clear(); }
-+#pragma optimize("", on)
- } // namespace std
- template <class T> class CArray : public std::vector<T> { };   // Fable's CArray over the STLport vector
- template <class K, class V> class CKeyPairCompareLess { public: };
 diff --git a/rebuild/tests/00/4b/std_list_T_0x8_004b8920_list_004b8920_test.cpp b/rebuild/tests/00/4b/std_list_T_0x8_004b8920_list_004b8920_test.cpp
 index 387781c9b4..5d7c745679 100644
 --- a/rebuild/tests/00/4b/std_list_T_0x8_004b8920_list_004b8920_test.cpp
@@ -2613,43 +2559,6 @@ index fc3064f543..bdc482ff7f 100644
 +    // An empty list is one node that points to itself in both directions; the base is that one pointer.
 +    bool ok = sizeof(TBase) == 4 && node != 0 && node->_M_next == node && node->_M_prev == node && *((unsigned long*)g_storage + 1) == 0xABABABABUL;
 +    printf(ok ? "00512870_TEST PASS\n" : "00512870_TEST FAIL\n");
-+    return ok ? 0 : 1;
-+}
-diff --git a/rebuild/tests/00/57/std_list_T_0057988c_dtor_0057988c_test.cpp b/rebuild/tests/00/57/std_list_T_0057988c_dtor_0057988c_test.cpp
-index c3947ca1c1..09b788da18 100644
---- a/rebuild/tests/00/57/std_list_T_0057988c_dtor_0057988c_test.cpp
-+++ b/rebuild/tests/00/57/std_list_T_0057988c_dtor_0057988c_test.cpp
-@@ -1,6 +1,26 @@
--#include <cstdio>
--#include <cstdlib>
--static int g_cleared = 0; static void* g_freed = 0;
--static void MyFree(void* p) { g_freed = p; std::free(p); }
--namespace std { struct list_T_0057988c { void* _M_node; void clear() { ++g_cleared; } ~list_T_0057988c() { clear(); if (_M_node) MyFree(_M_node); } }; }
--int main() { void* n = std::malloc(8); { std::list_T_0057988c l; l._M_node = n; } bool ok = g_cleared == 1 && g_freed == n; { std::list_T_0057988c l; l._M_node = 0; } ok = ok && g_cleared == 2 && g_freed == n; std::printf(ok ? "0057988c_TEST PASS\n" : "0057988c_TEST FAIL\n"); return ok ? 0 : 1; }
-+// Behaviour test for 0x0057988C: the destructor of the tree empties it and frees the header node
-+#include "../src/compiled/00/57/std_list_T_0057988c_dtor_0057988c.cpp"
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+typedef std::pair<const CCharString, unsigned long> TValue;
-+typedef std::_Rb_tree<CCharString, TValue, std::_Select1st<TValue>, std::less<CCharString>, std::allocator<TValue> > TTree;
-+
-+// The function that removes the nodes, 0x005795C3, is another row: here it notes the tree and that the header node still stands.
-+static int g_cleared;
-+static void* g_tree;
-+static void* g_header;
-+template<> void TTree::clear() { ++g_cleared; g_tree = this; g_header = *(void**)this; }
-+
-+int main()
-+{
-+    static double storage[4];
-+    std::less<CCharString> compare;
-+    std::allocator<TValue> allocator;
-+    TTree* tree = new (storage) TTree(compare, allocator);
-+    void* header = *(void**)tree;
-+    tree->~TTree();
-+    bool ok = header != 0 && g_cleared == 1 && g_tree == tree && g_header == header;
-+    printf(ok ? "0057988c_TEST PASS\n" : "0057988c_TEST FAIL\n");
 +    return ok ? 0 : 1;
 +}
 diff --git a/rebuild/tests/00/75/CTCCameraPointScriptedSpline_Destroy_0075fc40_test.cpp b/rebuild/tests/00/75/CTCCameraPointScriptedSpline_Destroy_0075fc40_test.cpp

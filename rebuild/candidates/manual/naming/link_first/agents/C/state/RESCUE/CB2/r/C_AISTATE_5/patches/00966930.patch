@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_InitStateGroup_00966930.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_InitStateGroup_00966930.cpp
-index f50841c..5640ab7 100644
+index f50841c..335879c 100644
 --- a/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_InitStateGroup_00966930.cpp
 +++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_InitStateGroup_00966930.cpp
 @@ -1,83 +1,57 @@
@@ -18,7 +18,7 @@ index f50841c..5640ab7 100644
 -// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 +// CAIStateGroup_TavernServer::InitStateGroup(const CWorld&, CThingAICreature&) -- caches the creature's walk speed, clears the jug, bar, table, pub and tankard pointers and the serving, bar and action point indices
 +// Leaf: ?InitStateGroup@CAIStateGroup_TavernServer@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00966930, length 352 bytes (`ret 8`, an `and esp,-8` aligned frame); slot 13 of the class table 0x0128CD14. Name: Ego_r.pdb, FableWin.pdb.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00966930, length 352 bytes (`ret 8`, an `and esp,-8` aligned frame); slot 13 of the class table 0x0128CD14. Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 +// Callees: the creature's virtual slot 79 (+0x13C), CThingCreatureBase::GetMaxWalkingSpeed(const C3DVector&); CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor
 +//   0x00A01B10/0x00A01B90/0x00A01B50/0x00A01C10 (temporaries: CIntelligentPointer<CThingObject> 0x0125A858, CIntelligentPointer<CThingBuilding> 0x01244344).
 +// Class (account C, 2026-12-26): engine/CAIStateGroup_TavernServer.h with typed members and the class's own virtual functions; before, a local class held it.

@@ -1,5 +1,5 @@
 diff --git a/rebuild/include/engine/CAFile.h b/rebuild/include/engine/CAFile.h
-index cba52d4..e489701 100644
+index cba52d4..f097e37 100644
 --- a/rebuild/include/engine/CAFile.h
 +++ b/rebuild/include/engine/CAFile.h
 @@ -25,6 +25,12 @@ class __declspec(novtable) CAFile : public CBaseClassNonCopyable {
@@ -7,7 +7,7 @@ index cba52d4..e489701 100644
  class CAFile : public CBaseClassNonCopyable {
  #endif
 +#ifdef FABLE_RETAIL_CAFILE_DEBUGREADONLYDRIVES
-+    // Opt-in (kit C_STATICS_2, rows 0x01223D40 0x0122A4F0): Ego_r.pdb and FableWin.pdb `dynamic initializer for 'CAFile::DebugReadOnlyDrives'', the
++    // Opt-in (kit C_STATICS_2, rows 0x01223D40 0x0122A4F0): Ego_r.pdb, FableWin.pdb and Ego_d.pdb `dynamic initializer for 'CAFile::DebugReadOnlyDrives'', the
 +    // private static set<char> that ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z copies to.
 +private:
 +    static std::set<char> DebugReadOnlyDrives;                             // 0x013BCA04
@@ -16,7 +16,7 @@ index cba52d4..e489701 100644
  #ifdef FABLE_RETAIL_CAFILE_INLINE_CTOR
      CAFile() { }        // 0x00415C10; opt-in: both PDBs of the game flag it as written, not compiler-generated
 diff --git a/rebuild/include/engine/CCRCSymbolMap.h b/rebuild/include/engine/CCRCSymbolMap.h
-index 69c5591..b785227 100644
+index 69c5591..4e17f67 100644
 --- a/rebuild/include/engine/CCRCSymbolMap.h
 +++ b/rebuild/include/engine/CCRCSymbolMap.h
 @@ -13,6 +13,11 @@ public:
@@ -24,7 +24,7 @@ index 69c5591..b785227 100644
  class CCRCSymbolMap : public CBaseClassNonCopyable {
  public:
 +#ifdef FABLE_RETAIL_CCRCSYMBOLMAP_CTOR
-+    // Opt-in (kit C_STATICS_2, rows 0x0121A630 0x01228DD0): ??0CCRCSymbolMap@@QAE@XZ and ??1CCRCSymbolMap@@UAE@XZ (Ego_r.pdb / FableWin.pdb), out of line.
++    // Opt-in (kit C_STATICS_2, rows 0x0121A630 0x01228DD0): ??0CCRCSymbolMap@@QAE@XZ and ??1CCRCSymbolMap@@UAE@XZ (Ego_r.pdb, FableWin.pdb, Ego_d.pdb), out of line.
 +    CCRCSymbolMap();                                                       // 0x00A38500
 +    virtual ~CCRCSymbolMap();                                              // 0x004D1D50
 +#endif

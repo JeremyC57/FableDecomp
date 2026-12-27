@@ -5,6 +5,8 @@ S='/tmp/claude-0/s/912842151751/scratchpad'; L=S+'/lanes/CB2'; G='/home/user/Fab
 PDB=[]
 for f in ('egor_pdb_names.tsv','fablewin_pdb_names.tsv','egod_carved_names.tsv'):
     PDB.append({t for l in open(G+f,errors='replace') if l[0]!='#' for t in l.rstrip('\n').split('\t') if t[:1] in '?_@'})
+import sys; sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import pdbraw   # the raw files: ghidra_out's lists leave publics out, and egod_carved_names.tsv holds only names that stand in neither of the other two (2026-12-27)
+PDB=[p|set(pdbraw.pub(n)) for p,n in zip(PDB,pdbraw.N)]
 sets=lambda n:''.join('RWD'[i] if n in s else '-' for i,s in enumerate(PDB))
 P,_m=pickle.load(open(sorted(glob.glob(L+'/r/pairs_*.pkl'),key=os.path.getmtime)[-1],'rb'))
 for K in sys.argv[1:]:

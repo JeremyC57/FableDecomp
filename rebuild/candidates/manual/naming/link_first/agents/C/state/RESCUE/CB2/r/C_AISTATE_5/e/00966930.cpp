@@ -1,6 +1,6 @@
 // CAIStateGroup_TavernServer::InitStateGroup(const CWorld&, CThingAICreature&) -- caches the creature's walk speed, clears the jug, bar, table, pub and tankard pointers and the serving, bar and action point indices
 // Leaf: ?InitStateGroup@CAIStateGroup_TavernServer@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00966930, length 352 bytes (`ret 8`, an `and esp,-8` aligned frame); slot 13 of the class table 0x0128CD14. Name: Ego_r.pdb, FableWin.pdb.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00966930, length 352 bytes (`ret 8`, an `and esp,-8` aligned frame); slot 13 of the class table 0x0128CD14. Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 // Callees: the creature's virtual slot 79 (+0x13C), CThingCreatureBase::GetMaxWalkingSpeed(const C3DVector&); CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor
 //   0x00A01B10/0x00A01B90/0x00A01B50/0x00A01C10 (temporaries: CIntelligentPointer<CThingObject> 0x0125A858, CIntelligentPointer<CThingBuilding> 0x01244344).
 // Class (account C, 2026-12-26): engine/CAIStateGroup_TavernServer.h with typed members and the class's own virtual functions; before, a local class held it.

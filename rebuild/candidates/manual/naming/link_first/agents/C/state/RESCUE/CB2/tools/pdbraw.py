@@ -16,15 +16,26 @@ def _read(p):
         if t==0x110E: x=sym[o+14:o+2+l].split(b'\0',1)[0].decode('latin-1'); D[x]=D.get(x,0)+1
         o+=2+l
     assert o==len(sym),'symbol records broke off'; return D,T
+def _carve(p):   # Ego_d.pdb: its stream directory reaches 144 publics only, so the records are taken from the raw bytes, each checked by its length field; a name cut by the end of a page is joined with the next page when that page goes on, else it lands in CUT
+    import re; f=open(p,'rb'); m=mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ); D={}; T={'cut':[]}; ps=struct.unpack_from('<I',m,32)[0]
+    for q in re.finditer(rb'\x0e\x11[\x00-\x0f]\0\0\0',m):
+        o=q.start()-2; l=struct.unpack_from('<H',m,o)[0]
+        if not 14<=l<4100: continue
+        b=m[o+14:o+2+l]; e=b.find(b'\0')
+        if e>0 and l+2==(14+e+1+3)//4*4 and all(32<c<127 for c in b[:e]): x=b[:e].decode(); D[x]=D.get(x,0)+1
+        elif o//ps!=(o+1+l)//ps: x=m[o+14:(o//ps+1)*ps]; T['cut'].append(x.decode('latin-1'))
+    return D,T
+def cut(x):   # a record of Ego_d.pdb that the end of a page cuts and whose first part (at least 24 letters) fits the name
+    pub(N[2]); return any(len(c)>=24 and x.startswith(c) for c in pickle.load(open(C%'Ego_d','rb'))[1]['cut'])
 def pub(n):
     if n not in _P:
         c=C%n[:-4]
-        if not os.path.exists(c): pickle.dump(_read(B+n),open(c,'wb'))
+        if not os.path.exists(c): pickle.dump((_carve if n=='Ego_d.pdb' else _read)(B+n),open(c,'wb'))
         _P[n]=pickle.load(open(c,'rb'))[0]
     return _P[n]
 def sets(x): return [n for n in N if x in pub(n)]
 if __name__=='__main__':
     a=sys.argv[1:]; a=[l.split()[0] for l in open(a[1]) if l.strip()] if a[:1]==['-f'] else a
     if not a:
-        for n in N: pub(n); print(n,{hex(t):c for t,c in pickle.load(open(C%n[:-4],'rb'))[1].items()},len(pub(n)))
-    for x in a: print(x,' '.join(sets(x)) or 'NONE',sep='\t')
+        for n in N: pub(n); print(n,{t if t=='cut' else hex(t):len(c) if t=='cut' else c for t,c in pickle.load(open(C%n[:-4],'rb'))[1].items()},len(pub(n)))
+    for x in a: print(x,' '.join(sets(x)) or 'NONE','cut in Ego_d' if 'Ego_d.pdb' not in sets(x) and cut(x) else '',sep='\t')

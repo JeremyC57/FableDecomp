@@ -43,7 +43,7 @@ index 37e3230..ce59cb3 100644
 +//   file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupMeleeCombatNearby_Alloc_00902db9.cpp"
 diff --git a/rebuild/src/compiled/00/8f/global_Destval_008fe477.cpp b/rebuild/src/compiled/00/8f/global_Destval_008fe477.cpp
-index 7ca1bb4..c0616e4 100644
+index 7ca1bb4..868c647 100644
 --- a/rebuild/src/compiled/00/8f/global_Destval_008fe477.cpp
 +++ b/rebuild/src/compiled/00/8f/global_Destval_008fe477.cpp
 @@ -1,26 +1,6 @@
@@ -76,7 +76,7 @@ index 7ca1bb4..c0616e4 100644
 \ No newline at end of file
 +// CAIStateGroup_VersusEnemyBase::~CAIStateGroup_VersusEnemyBase() -- compiler-generated: the item pointer at +0x14, then the base class
 +// Leaf: ??1CAIStateGroup_VersusEnemyBase@@UAE@XZ
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x008FE477, 19 bytes, thiscall, `ret`; both PDBs mark it compiler-generated. Name: FableWin.pdb.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FE477, 19 bytes, thiscall, `ret`; both PDBs mark it compiler-generated. Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 +// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10, CAIStateGroupBase::~CAIStateGroupBase 0x008FD288 (tail jump).
 +// Unit (account C, 2026-12-26): the file of CAIStateGroup_VersusRockTroll::Alloc 0x00902E75, whose object writes this function (no code of its own).
 +#include "../src/compiled/00/90/CAIStateGroupVersusRockTroll_Alloc_00902e75.cpp"
@@ -444,12 +444,15 @@ index f79e604..95ae5e3 100644
 +//   file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupMeleeCombatNearby_Alloc_00902db9.cpp"
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby2_CAIStateGroupMeleeCombatNearby2_008ff98e.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby2_CAIStateGroupMeleeCombatNearby2_008ff98e.cpp
-index dec20d3..f749788 100644
+index dec20d3..8525cf0 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby2_CAIStateGroupMeleeCombatNearby2_008ff98e.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby2_CAIStateGroupMeleeCombatNearby2_008ff98e.cpp
-@@ -3,30 +3,7 @@
+@@ -1,32 +1,9 @@
+ // CAIStateGroup_MeleeCombatNearby2::CAIStateGroup_MeleeCombatNearby2() -- base CAIStateGroup_MeleeCombatNearbyBase(), then this class's own vtable
+ // Leaf: ??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x008FF98E, 18 bytes, thiscall, `ret`.
- // Identity: stores own vtable 0x0128B99C (RTTI .?AVCAIStateGroup_MeleeCombatNearby2@@, base chain CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ.
+-// Identity: stores own vtable 0x0128B99C (RTTI .?AVCAIStateGroup_MeleeCombatNearby2@@, base chain CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ.
++// Identity: stores own vtable 0x0128B99C (RTTI .?AVCAIStateGroup_MeleeCombatNearby2@@, base chain CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb and Ego_d.pdb ??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ.
  // Callees: CAIStateGroup_MeleeCombatNearbyBase::CAIStateGroup_MeleeCombatNearbyBase 0x008FF94E (??0CAIStateGroup_MeleeCombatNearbyBase@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_MeleeCombatNearbyBase vtable).
 -// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass); no member is touched, so none is modelled.
 -// Shape: a polymorphic class with no members of its own to initialise.
@@ -504,12 +507,15 @@ index 13632a2..09c207b 100644
 +//   file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupMeleeCombatNearby2_Alloc_0090236e.cpp"
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_CAIStateGroupMeleeCombatNearbyAttackWhenVeryClos_008ff9c0.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_CAIStateGroupMeleeCombatNearbyAttackWhenVeryClos_008ff9c0.cpp
-index b01747e..72296cc 100644
+index b01747e..d0c5e70 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_CAIStateGroupMeleeCombatNearbyAttackWhenVeryClos_008ff9c0.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_CAIStateGroupMeleeCombatNearbyAttackWhenVeryClos_008ff9c0.cpp
-@@ -3,30 +3,7 @@
+@@ -1,32 +1,9 @@
+ // CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose::CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose() -- base CAIStateGroup_MeleeCombatNearbyBase(), then this class's own vtable
+ // Leaf: ??0CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@QAE@XZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x008FF9C0, 18 bytes, thiscall, `ret`.
- // Identity: stores own vtable 0x0128B9E4 (RTTI .?AVCAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@, base chain CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@QAE@XZ.
+-// Identity: stores own vtable 0x0128B9E4 (RTTI .?AVCAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@, base chain CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@QAE@XZ.
++// Identity: stores own vtable 0x0128B9E4 (RTTI .?AVCAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@, base chain CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb and Ego_d.pdb ??0CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@QAE@XZ.
  // Callees: CAIStateGroup_MeleeCombatNearbyBase::CAIStateGroup_MeleeCombatNearbyBase 0x008FF94E (??0CAIStateGroup_MeleeCombatNearbyBase@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_MeleeCombatNearbyBase vtable).
 -// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass); no member is touched, so none is modelled.
 -// Shape: a polymorphic class with no members of its own to initialise.
@@ -603,7 +609,7 @@ index 7759f12..2504210 100644
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupVillageTaskPickCrops_Alloc_009023f8.cpp"
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskPickCrops_scalardeletingdestructor_008ffaf4.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskPickCrops_scalardeletingdestructor_008ffaf4.cpp
-index 6b92a18..b7a1cbe 100644
+index 6b92a18..d36fd83 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskPickCrops_scalardeletingdestructor_008ffaf4.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupVillageTaskPickCrops_scalardeletingdestructor_008ffaf4.cpp
 @@ -1,18 +1,5 @@
@@ -628,7 +634,7 @@ index 6b92a18..b7a1cbe 100644
 \ No newline at end of file
 +// CAIStateGroup_VillageTaskPickCrops::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
 +// Leaf: ??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x008FFAF4, 38 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128BADC (RTTI .?AVCAIStateGroup_VillageTaskPickCrops@@). Name: FableWin.pdb.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FFAF4, 38 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128BADC (RTTI .?AVCAIStateGroup_VillageTaskPickCrops@@). Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 +// Unit (account C, 2026-12-25): the file of CAIStateGroup_VillageTaskPickCrops::Alloc 0x009023F8, whose object emits the class table and with it this function (no code of its own).
 +#include "../src/compiled/00/90/CAIStateGroupVillageTaskPickCrops_Alloc_009023f8.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourCrowdBase_CAIStateGroupMinionBehaviourCrowdBase_009009ea.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourCrowdBase_CAIStateGroupMinionBehaviourCrowdBase_009009ea.cpp
@@ -851,7 +857,7 @@ index 14608d8..8895582 100644
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_Alloc_00902b32.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_scalardeletingdestructor_00901338.cpp b/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_scalardeletingdestructor_00901338.cpp
-index 2b2828b..118cc19 100644
+index 2b2828b..a1c9426 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_scalardeletingdestructor_00901338.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_scalardeletingdestructor_00901338.cpp
 @@ -1,18 +1,5 @@
@@ -876,7 +882,7 @@ index 2b2828b..118cc19 100644
 \ No newline at end of file
 +// CAIStateGroup_IceTrollIcicleAttack::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
 +// Leaf: ??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00901338, 38 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128CAEC (RTTI .?AVCAIStateGroup_IceTrollIcicleAttack@@). Name: FableWin.pdb.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00901338, 38 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128CAEC (RTTI .?AVCAIStateGroup_IceTrollIcicleAttack@@). Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 +// Unit (account C, 2026-12-25): the file of CAIStateGroup_IceTrollIcicleAttack::Alloc 0x00902B32, whose object emits the class table and with it this function (no code of its own).
 +#include "../src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_Alloc_00902b32.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp
@@ -942,7 +948,7 @@ index 134c1fd..278ff83 100644
 +CAIStateGroup_VersusEnemyBaseScaffold::CAIStateGroup_VersusEnemyBaseScaffold() { }
  }
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_scalardeletingdestructor_00901422.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_scalardeletingdestructor_00901422.cpp
-index fd71267..9d8df28 100644
+index fd71267..cf109d7 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_scalardeletingdestructor_00901422.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_scalardeletingdestructor_00901422.cpp
 @@ -1,9 +1,5 @@
@@ -958,7 +964,7 @@ index fd71267..9d8df28 100644
 \ No newline at end of file
 +// CAIStateGroup_VersusEnemyBase::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
 +// Leaf: ??_GCAIStateGroup_VersusEnemyBase@@UAEPAXI@Z
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00901422, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128CBA4 (RTTI .?AVCAIStateGroup_VersusEnemyBase@@). Name: Ego_d.pdb.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00901422, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128CBA4 (RTTI .?AVCAIStateGroup_VersusEnemyBase@@). Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 +// Unit (account C, 2026-12-26): the file of CAIStateGroup_VersusRockTroll::Alloc 0x00902E75, whose object writes this function (no code of its own).
 +#include "../src/compiled/00/90/CAIStateGroupVersusRockTroll_Alloc_00902e75.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusScorpionKing_CAIStateGroupVersusScorpionKing_0090143e.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusScorpionKing_CAIStateGroupVersusScorpionKing_0090143e.cpp
@@ -1032,7 +1038,7 @@ index 58de5a2..f6c70d1 100644
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupVersusScorpionKing_Alloc_00902ba2.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusScorpionKing_scalardeletingdestructor_00901466.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusScorpionKing_scalardeletingdestructor_00901466.cpp
-index 919e059..a6f9af0 100644
+index 919e059..ae8c694 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupVersusScorpionKing_scalardeletingdestructor_00901466.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupVersusScorpionKing_scalardeletingdestructor_00901466.cpp
 @@ -1,15 +1,5 @@
@@ -1054,7 +1060,7 @@ index 919e059..a6f9af0 100644
 \ No newline at end of file
 +// CAIStateGroup_VersusScorpionKing::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
 +// Leaf: ??_GCAIStateGroup_VersusScorpionKing@@UAEPAXI@Z
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00901466, 38 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128CBE4 (RTTI .?AVCAIStateGroup_VersusScorpionKing@@). Name: Ego_d.pdb.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00901466, 38 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128CBE4 (RTTI .?AVCAIStateGroup_VersusScorpionKing@@). Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 +// Unit (account C, 2026-12-26): the file of CAIStateGroup_VersusScorpionKing::Alloc 0x00902BA2, whose object writes this function (no code of its own).
 +#include "../src/compiled/00/90/CAIStateGroupVersusScorpionKing_Alloc_00902ba2.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupStealStealableItem_CAIStateGroupStealStealableItem_0090151a.cpp b/rebuild/src/compiled/00/90/CAIStateGroupStealStealableItem_CAIStateGroupStealStealableItem_0090151a.cpp
@@ -1404,12 +1410,15 @@ index 1bf0dc3..13d2237 100644
 +//   file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupEatAtTavern_Alloc_00902c83.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupEatAtTavern_CAIStateGroupEatAtTavern_009019ea.cpp b/rebuild/src/compiled/00/90/CAIStateGroupEatAtTavern_CAIStateGroupEatAtTavern_009019ea.cpp
-index 74df48d..bc18223 100644
+index 74df48d..04ada3d 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupEatAtTavern_CAIStateGroupEatAtTavern_009019ea.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupEatAtTavern_CAIStateGroupEatAtTavern_009019ea.cpp
-@@ -3,30 +3,7 @@
+@@ -1,32 +1,9 @@
+ // CAIStateGroup_EatAtTavern::CAIStateGroup_EatAtTavern() -- base CAIStateGroup_EatAtTable(), then this class's own vtable
+ // Leaf: ??0CAIStateGroup_EatAtTavern@@QAE@XZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x009019EA, 18 bytes, thiscall, `ret`.
- // Identity: stores own vtable 0x0128CEB4 (RTTI .?AVCAIStateGroup_EatAtTavern@@, base chain CAIStateGroup_EatAtTable : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_EatAtTavern@@QAE@XZ.
+-// Identity: stores own vtable 0x0128CEB4 (RTTI .?AVCAIStateGroup_EatAtTavern@@, base chain CAIStateGroup_EatAtTable : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_EatAtTavern@@QAE@XZ.
++// Identity: stores own vtable 0x0128CEB4 (RTTI .?AVCAIStateGroup_EatAtTavern@@, base chain CAIStateGroup_EatAtTable : CAIStateGroupBase : CBaseClass); FableWin.pdb and Ego_d.pdb ??0CAIStateGroup_EatAtTavern@@QAE@XZ.
  // Callees: CAIStateGroup_EatAtTable::CAIStateGroup_EatAtTable 0x009019AA (??0CAIStateGroup_EatAtTable@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_EatAtTable vtable).
 -// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass); no member is touched, so none is modelled.
 -// Shape: a polymorphic class with no members of its own to initialise.
@@ -1511,12 +1520,15 @@ index cfc4e3a..dbb134e 100644
  
  CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionSitAtWork::Alloc()
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_CAIStateGroupMeleeCombatNearby_0090233c.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_CAIStateGroupMeleeCombatNearby_0090233c.cpp
-index 73e035d..6b97543 100644
+index 73e035d..85c3180 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_CAIStateGroupMeleeCombatNearby_0090233c.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_CAIStateGroupMeleeCombatNearby_0090233c.cpp
-@@ -3,30 +3,7 @@
+@@ -1,32 +1,9 @@
+ // CAIStateGroup_MeleeCombatNearby::CAIStateGroup_MeleeCombatNearby() -- base CAIStateGroup_MeleeCombatNearbyBase(), then this class's own vtable
+ // Leaf: ??0CAIStateGroup_MeleeCombatNearby@@QAE@XZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x0090233C, 18 bytes, thiscall, `ret`.
- // Identity: stores own vtable 0x0128D05C (RTTI .?AVCAIStateGroup_MeleeCombatNearby@@, base chain CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_MeleeCombatNearby@@QAE@XZ.
+-// Identity: stores own vtable 0x0128D05C (RTTI .?AVCAIStateGroup_MeleeCombatNearby@@, base chain CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_MeleeCombatNearby@@QAE@XZ.
++// Identity: stores own vtable 0x0128D05C (RTTI .?AVCAIStateGroup_MeleeCombatNearby@@, base chain CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb and Ego_d.pdb ??0CAIStateGroup_MeleeCombatNearby@@QAE@XZ.
  // Callees: CAIStateGroup_MeleeCombatNearbyBase::CAIStateGroup_MeleeCombatNearbyBase 0x008FF94E (??0CAIStateGroup_MeleeCombatNearbyBase@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_MeleeCombatNearbyBase vtable).
 -// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass); no member is touched, so none is modelled.
 -// Shape: a polymorphic class with no members of its own to initialise.
@@ -1634,12 +1646,15 @@ index 19d0a3f..a2b70e2 100644
  
  CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_IceTrollIcicleAttack::Alloc()
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_CAIStateGroupVersusRockTroll_00902b74.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_CAIStateGroupVersusRockTroll_00902b74.cpp
-index 62e6387..0da84f1 100644
+index 62e6387..f5af714 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_CAIStateGroupVersusRockTroll_00902b74.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_CAIStateGroupVersusRockTroll_00902b74.cpp
-@@ -3,30 +3,9 @@
+@@ -1,32 +1,11 @@
+ // CAIStateGroup_VersusRockTroll::CAIStateGroup_VersusRockTroll() -- base CAIStateGroup_VersusEnemyBase(), then this class's own vtable
+ // Leaf: ??0CAIStateGroup_VersusRockTroll@@QAE@XZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x00902B74, 18 bytes, thiscall, `ret`.
- // Identity: stores own vtable 0x0128D21C (RTTI .?AVCAIStateGroup_VersusRockTroll@@, base chain CAIStateGroup_VersusEnemyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_VersusRockTroll@@QAE@XZ.
+-// Identity: stores own vtable 0x0128D21C (RTTI .?AVCAIStateGroup_VersusRockTroll@@, base chain CAIStateGroup_VersusEnemyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_VersusRockTroll@@QAE@XZ.
++// Identity: stores own vtable 0x0128D21C (RTTI .?AVCAIStateGroup_VersusRockTroll@@, base chain CAIStateGroup_VersusEnemyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb and Ego_d.pdb ??0CAIStateGroup_VersusRockTroll@@QAE@XZ.
  // Callees: CAIStateGroup_VersusEnemyBase::CAIStateGroup_VersusEnemyBase 0x009013FA (??0CAIStateGroup_VersusEnemyBase@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_VersusEnemyBase vtable).
 -// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass); no member is touched, so none is modelled.
  // Shape: a polymorphic class with no members of its own to initialise.
@@ -1672,7 +1687,7 @@ index 62e6387..0da84f1 100644
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupVersusRockTroll_Alloc_00902e75.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_scalardeletingdestructor_00902b86.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_scalardeletingdestructor_00902b86.cpp
-index 5cdbdbe..989208b 100644
+index 5cdbdbe..312fa24 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_scalardeletingdestructor_00902b86.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupVersusRockTroll_scalardeletingdestructor_00902b86.cpp
 @@ -1,9 +1,5 @@
@@ -1688,7 +1703,7 @@ index 5cdbdbe..989208b 100644
 \ No newline at end of file
 +// CAIStateGroup_VersusRockTroll::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
 +// Leaf: ??_GCAIStateGroup_VersusRockTroll@@UAEPAXI@Z
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00902B86, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128D21C (RTTI .?AVCAIStateGroup_VersusRockTroll@@). Name: Ego_d.pdb.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00902B86, 28 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128D21C (RTTI .?AVCAIStateGroup_VersusRockTroll@@). Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb.
 +// Unit (account C, 2026-12-26): the file of CAIStateGroup_VersusRockTroll::Alloc 0x00902E75, whose object writes this function (no code of its own).
 +#include "../src/compiled/00/90/CAIStateGroupVersusRockTroll_Alloc_00902e75.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusScorpionKing_Alloc_00902ba2.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusScorpionKing_Alloc_00902ba2.cpp
@@ -1723,12 +1738,15 @@ index be5889f..b3dfd45 100644
  #include "engine/CAIStateGroup_VersusEnemyBase.h"
  #include "engine/CAIStateGroup_VersusScorpionKing.h"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_CAIStateGroupEatAtHome_00902c55.cpp b/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_CAIStateGroupEatAtHome_00902c55.cpp
-index 16b27ea..a5721cd 100644
+index 16b27ea..8c25cc0 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_CAIStateGroupEatAtHome_00902c55.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_CAIStateGroupEatAtHome_00902c55.cpp
-@@ -3,30 +3,7 @@
+@@ -1,32 +1,9 @@
+ // CAIStateGroup_EatAtHome::CAIStateGroup_EatAtHome() -- base CAIStateGroup_EatAtTable(), then this class's own vtable
+ // Leaf: ??0CAIStateGroup_EatAtHome@@QAE@XZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x00902C55, 18 bytes, thiscall, `ret`.
- // Identity: stores own vtable 0x0128D25C (RTTI .?AVCAIStateGroup_EatAtHome@@, base chain CAIStateGroup_EatAtTable : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_EatAtHome@@QAE@XZ.
+-// Identity: stores own vtable 0x0128D25C (RTTI .?AVCAIStateGroup_EatAtHome@@, base chain CAIStateGroup_EatAtTable : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_EatAtHome@@QAE@XZ.
++// Identity: stores own vtable 0x0128D25C (RTTI .?AVCAIStateGroup_EatAtHome@@, base chain CAIStateGroup_EatAtTable : CAIStateGroupBase : CBaseClass); FableWin.pdb and Ego_d.pdb ??0CAIStateGroup_EatAtHome@@QAE@XZ.
  // Callees: CAIStateGroup_EatAtTable::CAIStateGroup_EatAtTable 0x009019AA (??0CAIStateGroup_EatAtTable@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_EatAtTable vtable).
 -// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass); no member is touched, so none is modelled.
 -// Shape: a polymorphic class with no members of its own to initialise.
@@ -2518,7 +2536,7 @@ index 00a1211..0ca3442 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/96/CAIStateGroupStealStealableItem_IsStillValid_009643d0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupStealStealableItem_IsStillValid_009643d0.cpp
-index 223d3ba..0d149aa 100644
+index 223d3ba..469f30d 100644
 --- a/rebuild/src/compiled/00/96/CAIStateGroupStealStealableItem_IsStillValid_009643d0.cpp
 +++ b/rebuild/src/compiled/00/96/CAIStateGroupStealStealableItem_IsStillValid_009643d0.cpp
 @@ -1,40 +1,71 @@
@@ -2535,7 +2553,7 @@ index 223d3ba..0d149aa 100644
 +// CAIStateGroup_StealStealableItem::IsStillValid() const -- false when item stealing is switched off for the creature, or when it was hit, killed or kill-locked
 +// Leaf: ?IsStillValid@CAIStateGroup_StealStealableItem@@UBE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x009643D0, 279 bytes with the two switch tables. Slot 5 of class table 0x0128CC60 (RTTI .?AVCAIStateGroup_StealStealableItem@@).
-+// Name: Ego_r.pdb and FableWin.pdb. Callees: the component lookup CVectorMap::LowerBound 0x004365B0 (PeekTC, twice), CEventBase::GetType (slot 1).
++// Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb. Callees: the component lookup CVectorMap::LowerBound 0x004365B0 (PeekTC, twice), CEventBase::GetType (slot 1).
 +// Class (account C, 2026-12-27): on the shared headers. Before, a local class derived from the state group and local models of the scratchpad and the events.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CTCBASE
@@ -2633,7 +2651,7 @@ index 223d3ba..0d149aa 100644
 +    return true;
 +}
 diff --git a/rebuild/src/compiled/00/96/CAIStateGroupRecoverStealableItem_IsStillValid_00965520.cpp b/rebuild/src/compiled/00/96/CAIStateGroupRecoverStealableItem_IsStillValid_00965520.cpp
-index ba44692..61bfae5 100644
+index ba44692..0fba20d 100644
 --- a/rebuild/src/compiled/00/96/CAIStateGroupRecoverStealableItem_IsStillValid_00965520.cpp
 +++ b/rebuild/src/compiled/00/96/CAIStateGroupRecoverStealableItem_IsStillValid_00965520.cpp
 @@ -1,40 +1,71 @@
@@ -2650,7 +2668,7 @@ index ba44692..61bfae5 100644
 +// CAIStateGroup_RecoverStealableItem::IsStillValid() const -- false when item recovery is switched off for the creature, or when it was hit, killed or kill-locked
 +// Leaf: ?IsStillValid@CAIStateGroup_RecoverStealableItem@@UBE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00965520, 279 bytes with the two switch tables. Slot 5 of class table 0x0128CC9C (RTTI .?AVCAIStateGroup_RecoverStealableItem@@).
-+// Name: Ego_r.pdb and FableWin.pdb. Callees: the component lookup CVectorMap::LowerBound 0x004365B0 (PeekTC, twice), CEventBase::GetType (slot 1).
++// Name: Ego_r.pdb, FableWin.pdb, Ego_d.pdb. Callees: the component lookup CVectorMap::LowerBound 0x004365B0 (PeekTC, twice), CEventBase::GetType (slot 1).
 +// Class (account C, 2026-12-27): on the shared headers. Before, a local class derived from the state group and local models of the scratchpad and the events.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CTCBASE

@@ -1,10 +1,13 @@
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby2_CAIStateGroupMeleeCombatNearby2_008ff98e.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby2_CAIStateGroupMeleeCombatNearby2_008ff98e.cpp
-index dec20d3..f749788 100644
+index dec20d3..8525cf0 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby2_CAIStateGroupMeleeCombatNearby2_008ff98e.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearby2_CAIStateGroupMeleeCombatNearby2_008ff98e.cpp
-@@ -3,30 +3,7 @@
+@@ -1,32 +1,9 @@
+ // CAIStateGroup_MeleeCombatNearby2::CAIStateGroup_MeleeCombatNearby2() -- base CAIStateGroup_MeleeCombatNearbyBase(), then this class's own vtable
+ // Leaf: ??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x008FF98E, 18 bytes, thiscall, `ret`.
- // Identity: stores own vtable 0x0128B99C (RTTI .?AVCAIStateGroup_MeleeCombatNearby2@@, base chain CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ.
+-// Identity: stores own vtable 0x0128B99C (RTTI .?AVCAIStateGroup_MeleeCombatNearby2@@, base chain CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ.
++// Identity: stores own vtable 0x0128B99C (RTTI .?AVCAIStateGroup_MeleeCombatNearby2@@, base chain CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase : CBaseClass); FableWin.pdb and Ego_d.pdb ??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ.
  // Callees: CAIStateGroup_MeleeCombatNearbyBase::CAIStateGroup_MeleeCombatNearbyBase 0x008FF94E (??0CAIStateGroup_MeleeCombatNearbyBase@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_MeleeCombatNearbyBase vtable).
 -// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass); no member is touched, so none is modelled.
 -// Shape: a polymorphic class with no members of its own to initialise.

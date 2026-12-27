@@ -1,0 +1,3579 @@
+-    void SpendExperience(EHeroTrainableStatType stat, long amount);
+-    bool IsAbleToBreakDownDoors() const;
+-    long GetRoughExperienceLevel() const;
+-    float GetSoundRadiusMultiplier() const;
+-    float GetVisibilityMultiplier() const;
+-    long GetTrainableStatMaxLevel(EHeroTrainableStatType stat) const;
+-    long GetCostToUpgradeTrainableStat(EHeroTrainableStatType stat) const;
+-    float GetMeleeStrikeAnimationSpeedMultiplier() const;
+-    long GetShotAccuracyPercentage() const;
+-    float GetAttackVariationMultiplier() const;
+-    void OnRegionLoad();
+-    const CComboMultiplierData& GetActiveComboMultiplierData() const;   // 0x006D72D0
+-    long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+-    long GetExperiencePickupMultiplierForParam(float param) const
+-    {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+-        if (multiplier < 1)
+-            multiplier = 1;
+-        return multiplier;
+-    }
+-    long GetExperiencePickUpMultiplier() const { return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam); }
+-    long GetExperienceFallbackMultiplier() const;
+-    long GetExperienceMultiplierFallbackIndex() const;
+-    void OnComboMultiplierDecrease();
+-};
++// CTCHeroExperience::GetRoughExperienceLevel() const -- the number of level thresholds that the experience has reached
++// Leaf: ?GetRoughExperienceLevel@CTCHeroExperience@@QBEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D64B0, 56 bytes, thiscall, plain `ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_CREATOR_UPDATE_PASS29
++#define FABLE_RETAIL_CHEROEXPERIENCEDEF_LEVELTITLES
++#include "stlport/fable_containers.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CHeroExperienceDef.h"
+ 
+ long CTCHeroExperience::GetRoughExperienceLevel() const
+ {
+@@ -222,4 +19,4 @@ long CTCHeroExperience::GetRoughExperienceLevel() const
+         if (TotalExperiencePoints < PDef->ExperienceLevelThresholds[level])
+             break;
+     return level;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetRunningNumHits_006d63a0.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetRunningNumHits_006d63a0.cpp
+index 2a96ebae7f..98e8270a08 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetRunningNumHits_006d63a0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetRunningNumHits_006d63a0.cpp
+@@ -1,42 +1,24 @@
+-// CTCHeroExperience::GetRunningNumHits() const -- how many hits the hero has landed towards the next combo multiplier step: the fractional part of the current multiplier scaled back to hits
++// CTCHeroExperience::GetRunningNumHits() const -- the hits counted toward the next multiplier
+ // Leaf: ?GetRunningNumHits@CTCHeroExperience@@QBEJXZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006D63A0, 77 bytes, thiscall, `ret`.
+-// Identity (proven): caller 0x00899D3E is CGameScriptInterface::GetPlayerCreatureCombatMultiplierRunningNumHits, and the
+-//   Ego_r.pdb donor order of CTCHeroExperience (ApplyPenaltyForDeath, IsFlourishPending, IsAbleToBreakDownDoors,
+-//   SetAsFlourished, GetRunningNumHits, ...) matches retail (landed ApplyPenaltyForDeath 0x006D6340,
+-//   IsAbleToBreakDownDoors 0x006D6370, then this row); ?GetRunningNumHits@CTCHeroExperience@@QBEJXZ is the long() const.
+-//   The other callers 0x006D73DB / 0x006D80B2 are CTCHeroExperience code. Label correction: the catalog label
+-//   "CEngine::GetEditorAnimation" is propagated (that PDB function takes a CWideString).
+-// Callees: _ftol 0x00BFEA70 (twice). Float pool: 1.0f 0x0122DED8, 0.0f 0x0122DEDC, 4.0f 0x0123088C.
+-// Layout: engine/CTCHeroExperience.h (ExperienceMultiplierParam +0x30, PDef_Object +0x54, the landed
+-//   GetActiveComboMultiplierData 0x006D72D0 pattern); CHeroExperienceDef::ExperienceMultiplierParamPerUnitComboMultiplier
+-//   +0x64 (retail offset, Ego_r name).
+-// Shape: both the multiplier (param / perUnit + 1) and the hit count (fraction / perUnit * 4) DIVIDE by the per-unit
+-//   param held in a named float local. VC7.1 turns the two divisions by one register value into a single reciprocal
+-//   (`fld [def+64h] ; fdivr 1.0`, the divisor already on the x87 stack) kept for both products. A reciprocal written
+-//   by hand (`1.0f / def->x`, inline helper, named or reference local) or two divisions by the member itself give
+-//   `fld 1.0 ; fdiv [def+64h]`.
+-#define CTCHeroExperience CTCHeroExperienceLayout
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D63A0, 77 bytes, thiscall, plain `ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Calls: __ftol2.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_STATVECTORS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS
++#include "engine/ETCInterfaceType.h"
+ #include "engine/CTCHeroExperience.h"
+-#undef CTCHeroExperience
+-
+-class CHeroExperienceDef {                              // retail offsets, Ego_r names
+-public:
+-    unsigned char _pad00[0x64];                         // def base, vectors, SoundIntensityThresholds, ComboMultiplierMap
+-    float ExperienceMultiplierParamPerUnitComboMultiplier;      // +0x64
+-};
+-
+-class CTCHeroExperience : public CTCHeroExperienceLayout {
+-public:
+-    long GetRunningNumHits() const;
+-};
++#include "engine/CHeroExperienceDef.h"
+ 
+ long CTCHeroExperience::GetRunningNumHits() const
+ {
+-    float perUnit = ((const CHeroExperienceDef*)PDef_Object)->ExperienceMultiplierParamPerUnitComboMultiplier;
++    float perUnit = PDef->ExperienceMultiplierParamPerUnitComboMultiplier;
+     float multiplier = ExperienceMultiplierParam / perUnit + 1.0f;
+     float fraction = multiplier - (long)multiplier;
+     if (fraction < 0.0f)
+         fraction = 0.0f;
+     return (long)(fraction / perUnit * 4.0f);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetSoundRadiusMultiplier_006d65e0.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetSoundRadiusMultiplier_006d65e0.cpp
+index f8e8557dec..4005094e52 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetSoundRadiusMultiplier_006d65e0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetSoundRadiusMultiplier_006d65e0.cpp
+@@ -1,233 +1,22 @@
+-// CTCHeroExperience::GetSoundRadiusMultiplier() const -- the stats def's sound-distance multiplier for the hero's stealth level (trainable stat 5), the level clamped to the table's last entry
+-// Leaf: GetSoundRadiusMultiplier
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D65E0, length 61 bytes (+ int3 padding).
+-// Shape: PHeroStatsDef (+0x5c) -> SoundDistanceMultiplierPerStealthLevel (+0x120), TrainableStatLevels (+0x24)[5] (`[ecx+14h]`).
+-// Min(const T&, const T&) returns a reference to one of two frame slots (`size-1` at [esp], the level at [esp+4], `lea` of the
+-// chosen slot then one load). The table's operator[] goes through an iterator object (`*(Begin() + i)`), which is what makes
+-// the first-element pointer be re-read AFTER the select (`mov ecx,[edx+120h]`); a plain `_Myfirst[i]` loads it early.
+-// Model: CTCHeroExperience in its retail layout (VC7.1 release containers, 12-byte vectors): CTCBase +0..+9, FishingLevel +0xc,
+-// TotalExperiencePoints +0x10, ExperiencePointsAvailableToSpend +0x14, StatExperiencePoints +0x18, TrainableStatLevels +0x24,
+-// ExperienceMultiplierParam +0x30, LastExperienceMultiplierParam +0x34, ExperienceAttenuationTimer +0x38, AbleToGainExperience
+-// +0x3c, Pickups +0x40, ExperienceSpentOnStats +0x44, AttackHistory +0x50, PDef +0x54, PHeroCombatDef +0x58 (counted
+-// CDefPointer), PHeroStatsDef +0x5c. engine/CTCHeroExperience.h carries the Ego_r.pdb debug-STL layout (TrainableStatLevels
+-// +0x28, PDef +0x70, ...), which disagrees with the retail offsets from +0x24 on, so the class is modelled locally (as the
+-// landed 0x006D8CA0 Copy and 0x006D6850 GetCategoryTrainableStatIsIn do). The def classes carry Ego_r.pdb member names at
+-// their retail offsets; only the members the bodies read are placed. CTCCombat_Calls / CWorld_Calls: engine/CTCCombat.h and
+-// engine/CWorld.h hold those classes' data layouts; only calls are needed here, so they are call-only structs.
+-struct CTCBaseComponent;
+-
+-struct CInterfaceMap {
+-    struct SEntry { long type; CTCBaseComponent* component; };
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const long* type);       // 0x0040F020
+-};
+-
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];             // +0x20
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad4c[0x20];
+-    unsigned long ThingTypeFlags;               // +0x6c (bit 3: creature)
+-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
+-            if (it == map->last || interfaceType < it->type)
+-                it = map->last;
+-            *ppOut = (T*)it->component;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CThingCreatureBase : public CThing { public:
+-    bool IsChild() const;                       // 0x00661F70
+-};
+-
+-struct CTCCombat_Calls {
+-    void SetMeleeFlourishValid(bool valid);     // 0x00733E10
+-};
+-
+-struct CWorld_Calls {
+-    static long __fastcall GetFrame();          // 0x0049D870
+-};
+-extern long g_FramesPerSecond;                  // 0x01375550
+-
+-template<class T> inline const T& Min(const T& left, const T& right) { return (right < left) ? right : left; }
+-
+-template<class T> struct CRetailVector {
+-    T* _Myfirst;
+-    T* _Mylast;
+-    T* _Myend;
+-    T* begin() const { return _Myfirst; }
+-    T* end() const { return _Mylast; }
+-    unsigned long size() const { return _Mylast - _Myfirst; }
+-    struct iterator {
+-        T* p;
+-        explicit iterator(T* q) : p(q) { }
+-        iterator operator+(long n) const { return iterator(p + n); }
+-        T& operator*() const { return *p; }
+-    };
+-    iterator Begin() const { return iterator(_Myfirst); }
+-    T& operator[](unsigned long i) const { return *(Begin() + i); }
+-};
+-
+-struct CRetailList { void* _Myhead; };
+-
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1
+-    long m_count;                               // +0x04
+-};
+-
+-template<class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_count; }
+-    ~CDefPointer()
+-    {
+-        if (Object)
+-            if (--Object->m_count == 0)
+-                Object->Destroy();
+-    }
+-    T* operator->() const { return Object; }
+-    bool IsValid() const { return Object != 0; }
+-};
+-
+-class CFloatRange { public:
+-    float HighValue;
+-    float LowValue;
+-};
+-
+-class CTCHeroExperience;
+-class CHeroAbilityStatWeight { public:
+-    unsigned char StatWeights[0xc];
+-    float GetParameter(const CTCHeroExperience& experience) const;   // 0x00851BD0
+-};
+-
+-class CAttackHistoryCombo { public:
+-    CRetailVector<long> AttackCombo;            // +0x00
+-    float Multiplier;                           // +0x0c
+-    bool IsComboSuccess(const CRetailList& history) const;   // 0x006D7080
+-};
+-
+-class CComboMultiplierData { public:
+-    unsigned char ComboMultiplier[0xc];
+-    float ExperienceMultiplierNumSecondsForAttenuation;     // +0x0c
+-    float ExperienceMultiplierParamDecayDeltaPerSecond;     // +0x10
+-};
+-
+-class CHeroExperienceDef { public:
+-    unsigned char _base[0x28];
+-    CRetailVector<long> ExperienceLevelThresholds;          // +0x28
+-    CRetailVector<long> HeroLevelTitles;                    // +0x34
+-    CRetailVector<long> FallbackMultipliers;                // +0x40
+-    unsigned char SoundIntensityThresholds[0xc];            // +0x4c
+-    unsigned char ComboMultiplierMap[0xc];                  // +0x58
+-    float ExperienceMultiplierParamPerUnitComboMultiplier;  // +0x64
+-    float ExperienceMultiplierRegionChangeMultiplier;       // +0x68
+-    unsigned char ComboMultiplierIncrease[0xc];             // +0x6c
+-    unsigned char ComboMultiplierLock[0xc];                 // +0x78
+-    unsigned char ComboMultiplierLost[0xc];                 // +0x84
+-    unsigned char ComboMultiplierRunningHitsIncrease[0xc];  // +0x90
+-    unsigned char StatIncreasePerHitType[0xc];              // +0x9c
+-    CRetailVector<CAttackHistoryCombo> AttackHistoryCombos; // +0xa8
+-};
+-
+-class CHeroCombatDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x44];
+-    CFloatRange RangedAccuracyPercentWithStats;             // +0x4c
+-    CHeroAbilityStatWeight RangedAccuracyWeighting;         // +0x54
+-    unsigned char _pad60[0x90];
+-    CFloatRange MeleeStrikeAnimationSpeedFractionWithStats; // +0xf0
+-    CHeroAbilityStatWeight MeleeStrikeAnimationSpeedWeighting;  // +0xf8
+-};
+-
+-class CAbilityTrackLevelDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceCost;                        // +0x3c
+-    long AbilityUnlocked;                       // +0x40
+-    long Description;                           // +0x44
+-};
+-
+-class CAbilityTrackDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceStat;                        // +0x3c
+-    CRetailVector<CAbilityTrackLevelDef> Abilities;   // +0x40
+-    long MaxedOutDescription;                   // +0x4c
+-};
+-
+-class CHeroStatsDef { public:
+-    unsigned char _pad00[0xfc];
+-    CRetailVector<CAbilityTrackDef> StatLevels;             // +0xfc
+-    CRetailVector<float> MaxHitPointsPerHealthLevel;        // +0x108
+-    CRetailVector<long> MaxStaminaPointsPerMagicPowerLevel; // +0x114
+-    CRetailVector<float> SoundDistanceMultiplierPerStealthLevel;   // +0x120
+-    CRetailVector<float> VisibilityMultiplierPerStealthLevel;      // +0x12c
+-};
+-
+-enum EHeroExperienceStatCategory { HERO_EXPERIENCE_STAT_CATEGORY_NULL };
+-enum EHeroTrainableStatType { HERO_TRAINABLE_STAT_NULL };
+-
+-class CTCHeroExperience {
+-public:
+-    virtual void v00();
+-    CThing* ParentThing;                                    // +0x04
+-    bool ToBeRemoved;                                       // +0x08
+-    bool IsInGlobalUpdateTCs;                               // +0x09
+-    long FishingLevel;                                      // +0x0c
+-    long TotalExperiencePoints;                             // +0x10
+-    long ExperiencePointsAvailableToSpend;                  // +0x14
+-    CRetailVector<long> StatExperiencePoints;               // +0x18
+-    CRetailVector<long> TrainableStatLevels;                // +0x24
+-    float ExperienceMultiplierParam;                        // +0x30
+-    float LastExperienceMultiplierParam;                    // +0x34
+-    long ExperienceAttenuationTimer;                        // +0x38
+-    bool AbleToGainExperience;                              // +0x3c
+-    CRetailList Pickups;                                    // +0x40
+-    CRetailVector<long> ExperienceSpentOnStats;             // +0x44
+-    CRetailList AttackHistory;                              // +0x50
+-    CHeroExperienceDef* PDef;                               // +0x54
+-    CDefPointer<CHeroCombatDef> PHeroCombatDef;             // +0x58
+-    CHeroStatsDef* PHeroStatsDef;                           // +0x5c
+-
+-    EHeroExperienceStatCategory GetCategoryTrainableStatIsIn(EHeroTrainableStatType stat) const
+-    {
+-        return (EHeroExperienceStatCategory)PHeroStatsDef->StatLevels[stat].ExperienceStat;
+-    }
+-    void SpendExperience(EHeroExperienceStatCategory category, long amount);
+-    void SpendExperience(EHeroTrainableStatType stat, long amount);
+-    bool IsAbleToBreakDownDoors() const;
+-    long GetRoughExperienceLevel() const;
+-    float GetSoundRadiusMultiplier() const;
+-    float GetVisibilityMultiplier() const;
+-    long GetTrainableStatMaxLevel(EHeroTrainableStatType stat) const;
+-    long GetCostToUpgradeTrainableStat(EHeroTrainableStatType stat) const;
+-    long GetTrainableStatLevel(EHeroTrainableStatType stat) const { return TrainableStatLevels[stat]; }
+-    float GetMeleeStrikeAnimationSpeedMultiplier() const;
+-    long GetShotAccuracyPercentage() const;
+-    float GetAttackVariationMultiplier() const;
+-    void OnRegionLoad();
+-    const CComboMultiplierData& GetActiveComboMultiplierData() const;   // 0x006D72D0
+-    long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+-    long GetExperiencePickupMultiplierForParam(float param) const
+-    {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+-        if (multiplier < 1)
+-            multiplier = 1;
+-        return multiplier;
+-    }
+-    long GetExperiencePickUpMultiplier() const { return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam); }
+-    long GetExperienceFallbackMultiplier() const;
+-    long GetExperienceMultiplierFallbackIndex() const;
+-    void OnComboMultiplierDecrease();
+-};
++// CTCHeroExperience::GetSoundRadiusMultiplier() const -- the multiplier for the stealth level
++// Leaf: ?GetSoundRadiusMultiplier@CTCHeroExperience@@QBEMXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D65E0, 61 bytes, thiscall, plain `ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Calls: GetTrainableStatLevel 0x006D6520.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_BLOCK_THRESHOLDS
++#define FABLE_RETAIL_CHEROCOMBATDEF_BLOCK_THRESHOLDS
++#define FABLE_RETAIL_CHEROSTATSDEF_VECTORS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CHeroStatsDef.h"
+ 
+ float CTCHeroExperience::GetSoundRadiusMultiplier() const
+ {
+     return PHeroStatsDef->SoundDistanceMultiplierPerStealthLevel[
+-        Min(GetTrainableStatLevel((EHeroTrainableStatType)5), (long)PHeroStatsDef->SoundDistanceMultiplierPerStealthLevel.size() - 1)];
+-}
+\ No newline at end of file
++        std::min(GetTrainableStatLevel(HERO_STAT_SKILL_STEALTH), (long)PHeroStatsDef->SoundDistanceMultiplierPerStealthLevel.size() - 1)];
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetTotalStatLevel_006d6660.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetTotalStatLevel_006d6660.cpp
+index 809e33ca1c..9abba9aa92 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetTotalStatLevel_006d6660.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetTotalStatLevel_006d6660.cpp
+@@ -1,63 +1,17 @@
+-// CTCHeroExperience::GetTotalStatLevel(EHeroExperienceStatCategory category) const -- sum the trainable stat levels of every stat whose ability track belongs to the category
+-// Shape: the def is read through PHeroStatsDef-> at each use (no statsDef local): VC7.1 then loads TrainableStatLevels'
+-// begin into ebx at entry (ebx pushed in the prologue, reused as the 0x50 stride offset) as retail; with a named def
+-// pointer it takes edx and shrink-wraps the ebx save into the loop branch.
+-// Leaf: GetTotalStatLevel
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D6660, length 115 bytes (+13 int3 padding), `ret 4`.
+-// Shape: `for (i = 0; i < TrainableStatLevels.size() && i < tracks.size(); ++i)`
+-// (the separate `if (i >= tracks.size()) break;` form duplicates the epilogue); STLport `*(begin() + i)` element access (0x50-byte tracks,
+-// size by signed division); the stats def is read once through the CDefPointer before the loop.
+-// Layout: local model (engine/CTCHeroExperience.h is the PDB layout with 16-byte vectors); retail TrainableStatLevels +0x24,
+-// PHeroStatsDef +0x5c; CHeroStatsDef::StatLevels +0xfc (vector<CAbilityTrackDef>, 0x50 bytes each, ExperienceStat +0x3c,
+-// Abilities +0x40).
+-enum EHeroExperienceStatCategory { HERO_STAT_CATEGORY_NONE };
+-class CAbilityTrackLevelDef { public: unsigned char _body[0x48]; };
+-template <class T> struct CRetailVector {       // STLport vector (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    const T* begin() const { return _M_start; }
+-    const T* end() const { return _M_finish; }
+-    unsigned int size() const { return (unsigned int)(end() - begin()); }
+-    const T& operator[](unsigned int n) const { return *(begin() + n); }
+-};
+-class CAbilityTrackDef { public:                       // 0x50 bytes in retail
+-    unsigned char _base00[0x3c];
+-    EHeroExperienceStatCategory ExperienceStat;            // +0x3c
+-    CRetailVector<CAbilityTrackLevelDef> Abilities;         // +0x40
+-    long MaxedOutDescription;                               // +0x4c
+-};
+-class CHeroStatsDef { public:
+-    unsigned char _pad00[0xfc];
+-    CRetailVector<CAbilityTrackDef> StatLevels;             // +0xfc
+-};
+-template <class T> class CDefPointer { public:
+-    T* Object;
+-    const T* operator->() const { return Object; }
+-};
+-class CThing;
+-class CTCHeroExperience {
+-public:
+-    virtual ~CTCHeroExperience();
+-    CThing*             ParentThing;            // +0x04
+-    unsigned char       _base08[0x4];
+-    long                FishingLevel;           // +0x0c
+-    long                TotalExperiencePoints;  // +0x10
+-    long                ExperiencePointsAvailableToSpend;   // +0x14
+-    CRetailVector<long> StatExperiencePoints;   // +0x18
+-    CRetailVector<long> TrainableStatLevels;    // +0x24
+-    float               ExperienceMultiplierParam;          // +0x30
+-    float               LastExperienceMultiplierParam;      // +0x34
+-    long                ExperienceAttenuationTimer;         // +0x38
+-    bool                AbleToGainExperience;               // +0x3c
+-    void*               Pickups;                // +0x40
+-    CRetailVector<long> ExperienceSpentOnStats; // +0x44
+-    void*               AttackHistory;          // +0x50
+-    CDefPointer<void>   PDef;                   // +0x54
+-    CDefPointer<void>   PHeroCombatDef;         // +0x58
+-    CDefPointer<CHeroStatsDef> PHeroStatsDef;   // +0x5c
+-    long GetTotalStatLevel(EHeroExperienceStatCategory category) const;
+-};
++// CTCHeroExperience::GetTotalStatLevel(EHeroExperienceStatCategory category) const -- the sum of the levels of the stats in the category
++// Leaf: ?GetTotalStatLevel@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D6660, 115 bytes, thiscall, `ret 4`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_STATVECTORS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_TOTALSTAT
++#define FABLE_RETAIL_CHEROSTATSDEF_STATLEVELS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CHeroStatsDef.h"
+ 
+ long CTCHeroExperience::GetTotalStatLevel(EHeroExperienceStatCategory category) const
+ {
+@@ -67,4 +21,4 @@ long CTCHeroExperience::GetTotalStatLevel(EHeroExperienceStatCategory category)
+             total += TrainableStatLevels[i];
+     }
+     return total;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetTotalStatMaxLevel_006d66e0.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetTotalStatMaxLevel_006d66e0.cpp
+index f413c8fcea..85f58fa030 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetTotalStatMaxLevel_006d66e0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetTotalStatMaxLevel_006d66e0.cpp
+@@ -1,58 +1,17 @@
+-// CTCHeroExperience::GetTotalStatMaxLevel(EHeroExperienceStatCategory category) const -- sum, over the stats-def ability tracks of the category, of each track's maximum level (ability count - 1, never below 0)
+-// Leaf: GetTotalStatMaxLevel
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D66E0, length 144 bytes, `ret 4`.
+-// Shape: index loop over the def's StatLevels (0x50-byte tracks; STLport size by signed division re-evaluated each pass, the
+-// element walked by a strength-reduced pointer); the level count is the track's Abilities size (0x48-byte entries) minus one,
+-// clamped with `if (n < 0) n = 0;`; the stats def is read once through the CDefPointer.
+-// Layout: retail PHeroStatsDef +0x5c; CHeroStatsDef::StatLevels +0xfc; CAbilityTrackDef ExperienceStat +0x3c, Abilities +0x40.
+-enum EHeroExperienceStatCategory { HERO_STAT_CATEGORY_NONE };
+-class CAbilityTrackLevelDef { public: unsigned char _body[0x48]; };
+-template <class T> struct CRetailVector {       // STLport vector (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    const T* begin() const { return _M_start; }
+-    const T* end() const { return _M_finish; }
+-    unsigned int size() const { return (unsigned int)(end() - begin()); }
+-    const T& operator[](unsigned int n) const { return *(begin() + n); }
+-};
+-class CAbilityTrackDef { public:                       // 0x50 bytes in retail
+-    unsigned char _base00[0x3c];
+-    EHeroExperienceStatCategory ExperienceStat;            // +0x3c
+-    CRetailVector<CAbilityTrackLevelDef> Abilities;         // +0x40
+-    long MaxedOutDescription;                               // +0x4c
+-};
+-class CHeroStatsDef { public:
+-    unsigned char _pad00[0xfc];
+-    CRetailVector<CAbilityTrackDef> StatLevels;             // +0xfc
+-};
+-template <class T> class CDefPointer { public:
+-    T* Object;
+-    const T* operator->() const { return Object; }
+-};
+-class CThing;
+-class CTCHeroExperience {
+-public:
+-    virtual ~CTCHeroExperience();
+-    CThing*             ParentThing;            // +0x04
+-    unsigned char       _base08[0x4];
+-    long                FishingLevel;           // +0x0c
+-    long                TotalExperiencePoints;  // +0x10
+-    long                ExperiencePointsAvailableToSpend;   // +0x14
+-    CRetailVector<long> StatExperiencePoints;   // +0x18
+-    CRetailVector<long> TrainableStatLevels;    // +0x24
+-    float               ExperienceMultiplierParam;          // +0x30
+-    float               LastExperienceMultiplierParam;      // +0x34
+-    long                ExperienceAttenuationTimer;         // +0x38
+-    bool                AbleToGainExperience;               // +0x3c
+-    void*               Pickups;                // +0x40
+-    CRetailVector<long> ExperienceSpentOnStats; // +0x44
+-    void*               AttackHistory;          // +0x50
+-    CDefPointer<void>   PDef;                   // +0x54
+-    CDefPointer<void>   PHeroCombatDef;         // +0x58
+-    CDefPointer<CHeroStatsDef> PHeroStatsDef;   // +0x5c
+-    long GetTotalStatMaxLevel(EHeroExperienceStatCategory category) const;
+-};
++// CTCHeroExperience::GetTotalStatMaxLevel(EHeroExperienceStatCategory category) const -- the sum of the highest levels of the stats in the category
++// Leaf: ?GetTotalStatMaxLevel@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D66E0, 144 bytes, thiscall, `ret 4`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_STATVECTORS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_TOTALSTAT
++#define FABLE_RETAIL_CHEROSTATSDEF_STATLEVELS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CHeroStatsDef.h"
+ 
+ long CTCHeroExperience::GetTotalStatMaxLevel(EHeroExperienceStatCategory category) const
+ {
+@@ -68,4 +27,4 @@ long CTCHeroExperience::GetTotalStatMaxLevel(EHeroExperienceStatCategory categor
+         }
+     }
+     return total;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetVisibilityMultiplier_006d6620.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetVisibilityMultiplier_006d6620.cpp
+index 664bbac80d..aceedfddc3 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetVisibilityMultiplier_006d6620.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetVisibilityMultiplier_006d6620.cpp
+@@ -1,232 +1,22 @@
+-// CTCHeroExperience::GetVisibilityMultiplier() const -- the stats def's visibility multiplier for the hero's stealth level (trainable stat 5), the level clamped to the table's last entry
+-// Leaf: GetVisibilityMultiplier
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D6620, length 61 bytes (+ int3 padding). Manifest label
+-// "GetSoundRadiusMultiplier" is propagated from the twin 0x006D65E0; the Ego_r.pdb has ?GetVisibilityMultiplier@CTCHeroExperience@@QBEMXZ
+-// and this body reads VisibilityMultiplierPerStealthLevel (+0x12c), the table after SoundDistanceMultiplierPerStealthLevel.
+-// Shape: identical to 0x006D65E0 (reference-returning Min over two frame slots, iterator-object operator[]).
+-// Model: CTCHeroExperience in its retail layout (VC7.1 release containers, 12-byte vectors): CTCBase +0..+9, FishingLevel +0xc,
+-// TotalExperiencePoints +0x10, ExperiencePointsAvailableToSpend +0x14, StatExperiencePoints +0x18, TrainableStatLevels +0x24,
+-// ExperienceMultiplierParam +0x30, LastExperienceMultiplierParam +0x34, ExperienceAttenuationTimer +0x38, AbleToGainExperience
+-// +0x3c, Pickups +0x40, ExperienceSpentOnStats +0x44, AttackHistory +0x50, PDef +0x54, PHeroCombatDef +0x58 (counted
+-// CDefPointer), PHeroStatsDef +0x5c. engine/CTCHeroExperience.h carries the Ego_r.pdb debug-STL layout (TrainableStatLevels
+-// +0x28, PDef +0x70, ...), which disagrees with the retail offsets from +0x24 on, so the class is modelled locally (as the
+-// landed 0x006D8CA0 Copy and 0x006D6850 GetCategoryTrainableStatIsIn do). The def classes carry Ego_r.pdb member names at
+-// their retail offsets; only the members the bodies read are placed. CTCCombat_Calls / CWorld_Calls: engine/CTCCombat.h and
+-// engine/CWorld.h hold those classes' data layouts; only calls are needed here, so they are call-only structs.
+-struct CTCBaseComponent;
+-
+-struct CInterfaceMap {
+-    struct SEntry { long type; CTCBaseComponent* component; };
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const long* type);       // 0x0040F020
+-};
+-
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];             // +0x20
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad4c[0x20];
+-    unsigned long ThingTypeFlags;               // +0x6c (bit 3: creature)
+-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
+-            if (it == map->last || interfaceType < it->type)
+-                it = map->last;
+-            *ppOut = (T*)it->component;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CThingCreatureBase : public CThing { public:
+-    bool IsChild() const;                       // 0x00661F70
+-};
+-
+-struct CTCCombat_Calls {
+-    void SetMeleeFlourishValid(bool valid);     // 0x00733E10
+-};
+-
+-struct CWorld_Calls {
+-    static long __fastcall GetFrame();          // 0x0049D870
+-};
+-extern long g_FramesPerSecond;                  // 0x01375550
+-
+-template<class T> inline const T& Min(const T& left, const T& right) { return (right < left) ? right : left; }
+-
+-template<class T> struct CRetailVector {
+-    T* _Myfirst;
+-    T* _Mylast;
+-    T* _Myend;
+-    T* begin() const { return _Myfirst; }
+-    T* end() const { return _Mylast; }
+-    unsigned long size() const { return _Mylast - _Myfirst; }
+-    struct iterator {
+-        T* p;
+-        explicit iterator(T* q) : p(q) { }
+-        iterator operator+(long n) const { return iterator(p + n); }
+-        T& operator*() const { return *p; }
+-    };
+-    iterator Begin() const { return iterator(_Myfirst); }
+-    T& operator[](unsigned long i) const { return *(Begin() + i); }
+-};
+-
+-struct CRetailList { void* _Myhead; };
+-
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1
+-    long m_count;                               // +0x04
+-};
+-
+-template<class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_count; }
+-    ~CDefPointer()
+-    {
+-        if (Object)
+-            if (--Object->m_count == 0)
+-                Object->Destroy();
+-    }
+-    T* operator->() const { return Object; }
+-    bool IsValid() const { return Object != 0; }
+-};
+-
+-class CFloatRange { public:
+-    float HighValue;
+-    float LowValue;
+-};
+-
+-class CTCHeroExperience;
+-class CHeroAbilityStatWeight { public:
+-    unsigned char StatWeights[0xc];
+-    float GetParameter(const CTCHeroExperience& experience) const;   // 0x00851BD0
+-};
+-
+-class CAttackHistoryCombo { public:
+-    CRetailVector<long> AttackCombo;            // +0x00
+-    float Multiplier;                           // +0x0c
+-    bool IsComboSuccess(const CRetailList& history) const;   // 0x006D7080
+-};
+-
+-class CComboMultiplierData { public:
+-    unsigned char ComboMultiplier[0xc];
+-    float ExperienceMultiplierNumSecondsForAttenuation;     // +0x0c
+-    float ExperienceMultiplierParamDecayDeltaPerSecond;     // +0x10
+-};
+-
+-class CHeroExperienceDef { public:
+-    unsigned char _base[0x28];
+-    CRetailVector<long> ExperienceLevelThresholds;          // +0x28
+-    CRetailVector<long> HeroLevelTitles;                    // +0x34
+-    CRetailVector<long> FallbackMultipliers;                // +0x40
+-    unsigned char SoundIntensityThresholds[0xc];            // +0x4c
+-    unsigned char ComboMultiplierMap[0xc];                  // +0x58
+-    float ExperienceMultiplierParamPerUnitComboMultiplier;  // +0x64
+-    float ExperienceMultiplierRegionChangeMultiplier;       // +0x68
+-    unsigned char ComboMultiplierIncrease[0xc];             // +0x6c
+-    unsigned char ComboMultiplierLock[0xc];                 // +0x78
+-    unsigned char ComboMultiplierLost[0xc];                 // +0x84
+-    unsigned char ComboMultiplierRunningHitsIncrease[0xc];  // +0x90
+-    unsigned char StatIncreasePerHitType[0xc];              // +0x9c
+-    CRetailVector<CAttackHistoryCombo> AttackHistoryCombos; // +0xa8
+-};
+-
+-class CHeroCombatDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x44];
+-    CFloatRange RangedAccuracyPercentWithStats;             // +0x4c
+-    CHeroAbilityStatWeight RangedAccuracyWeighting;         // +0x54
+-    unsigned char _pad60[0x90];
+-    CFloatRange MeleeStrikeAnimationSpeedFractionWithStats; // +0xf0
+-    CHeroAbilityStatWeight MeleeStrikeAnimationSpeedWeighting;  // +0xf8
+-};
+-
+-class CAbilityTrackLevelDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceCost;                        // +0x3c
+-    long AbilityUnlocked;                       // +0x40
+-    long Description;                           // +0x44
+-};
+-
+-class CAbilityTrackDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceStat;                        // +0x3c
+-    CRetailVector<CAbilityTrackLevelDef> Abilities;   // +0x40
+-    long MaxedOutDescription;                   // +0x4c
+-};
+-
+-class CHeroStatsDef { public:
+-    unsigned char _pad00[0xfc];
+-    CRetailVector<CAbilityTrackDef> StatLevels;             // +0xfc
+-    CRetailVector<float> MaxHitPointsPerHealthLevel;        // +0x108
+-    CRetailVector<long> MaxStaminaPointsPerMagicPowerLevel; // +0x114
+-    CRetailVector<float> SoundDistanceMultiplierPerStealthLevel;   // +0x120
+-    CRetailVector<float> VisibilityMultiplierPerStealthLevel;      // +0x12c
+-};
+-
+-enum EHeroExperienceStatCategory { HERO_EXPERIENCE_STAT_CATEGORY_NULL };
+-enum EHeroTrainableStatType { HERO_TRAINABLE_STAT_NULL };
+-
+-class CTCHeroExperience {
+-public:
+-    virtual void v00();
+-    CThing* ParentThing;                                    // +0x04
+-    bool ToBeRemoved;                                       // +0x08
+-    bool IsInGlobalUpdateTCs;                               // +0x09
+-    long FishingLevel;                                      // +0x0c
+-    long TotalExperiencePoints;                             // +0x10
+-    long ExperiencePointsAvailableToSpend;                  // +0x14
+-    CRetailVector<long> StatExperiencePoints;               // +0x18
+-    CRetailVector<long> TrainableStatLevels;                // +0x24
+-    float ExperienceMultiplierParam;                        // +0x30
+-    float LastExperienceMultiplierParam;                    // +0x34
+-    long ExperienceAttenuationTimer;                        // +0x38
+-    bool AbleToGainExperience;                              // +0x3c
+-    CRetailList Pickups;                                    // +0x40
+-    CRetailVector<long> ExperienceSpentOnStats;             // +0x44
+-    CRetailList AttackHistory;                              // +0x50
+-    CHeroExperienceDef* PDef;                               // +0x54
+-    CDefPointer<CHeroCombatDef> PHeroCombatDef;             // +0x58
+-    CHeroStatsDef* PHeroStatsDef;                           // +0x5c
+-
+-    EHeroExperienceStatCategory GetCategoryTrainableStatIsIn(EHeroTrainableStatType stat) const
+-    {
+-        return (EHeroExperienceStatCategory)PHeroStatsDef->StatLevels[stat].ExperienceStat;
+-    }
+-    void SpendExperience(EHeroExperienceStatCategory category, long amount);
+-    void SpendExperience(EHeroTrainableStatType stat, long amount);
+-    bool IsAbleToBreakDownDoors() const;
+-    long GetRoughExperienceLevel() const;
+-    float GetSoundRadiusMultiplier() const;
+-    float GetVisibilityMultiplier() const;
+-    long GetTrainableStatMaxLevel(EHeroTrainableStatType stat) const;
+-    long GetCostToUpgradeTrainableStat(EHeroTrainableStatType stat) const;
+-    long GetTrainableStatLevel(EHeroTrainableStatType stat) const { return TrainableStatLevels[stat]; }
+-    float GetMeleeStrikeAnimationSpeedMultiplier() const;
+-    long GetShotAccuracyPercentage() const;
+-    float GetAttackVariationMultiplier() const;
+-    void OnRegionLoad();
+-    const CComboMultiplierData& GetActiveComboMultiplierData() const;   // 0x006D72D0
+-    long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+-    long GetExperiencePickupMultiplierForParam(float param) const
+-    {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+-        if (multiplier < 1)
+-            multiplier = 1;
+-        return multiplier;
+-    }
+-    long GetExperiencePickUpMultiplier() const { return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam); }
+-    long GetExperienceFallbackMultiplier() const;
+-    long GetExperienceMultiplierFallbackIndex() const;
+-    void OnComboMultiplierDecrease();
+-};
++// CTCHeroExperience::GetVisibilityMultiplier() const -- the multiplier for the stealth level
++// Leaf: ?GetVisibilityMultiplier@CTCHeroExperience@@QBEMXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D6620, 61 bytes, thiscall, plain `ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Calls: GetTrainableStatLevel 0x006D6520.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_BLOCK_THRESHOLDS
++#define FABLE_RETAIL_CHEROCOMBATDEF_BLOCK_THRESHOLDS
++#define FABLE_RETAIL_CHEROSTATSDEF_VECTORS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CHeroStatsDef.h"
+ 
+ float CTCHeroExperience::GetVisibilityMultiplier() const
+ {
+     return PHeroStatsDef->VisibilityMultiplierPerStealthLevel[
+-        Min(GetTrainableStatLevel((EHeroTrainableStatType)5), (long)PHeroStatsDef->VisibilityMultiplierPerStealthLevel.size() - 1)];
+-}
+\ No newline at end of file
++        std::min(GetTrainableStatLevel(HERO_STAT_SKILL_STEALTH), (long)PHeroStatsDef->VisibilityMultiplierPerStealthLevel.size() - 1)];
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_IsAbleToBreakDownDoors_006d6370.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_IsAbleToBreakDownDoors_006d6370.cpp
+index 43327e058c..274c0b52e8 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_IsAbleToBreakDownDoors_006d6370.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_IsAbleToBreakDownDoors_006d6370.cpp
+@@ -1,224 +1,28 @@
+-// CTCHeroExperience::IsAbleToBreakDownDoors() const -- a creature hero that is a child cannot break down doors; anything else can
+-// Leaf: IsAbleToBreakDownDoors
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D6370, length 23 bytes.
+-// Callees: CThingCreatureBase::IsChild() const @ 0x00661F70.
+-// Shape: the creature test is bit 3 of the owner's type flags (+0x6c, `test byte ptr [ecx+6Ch],8`); `return !IsChild()` on a
+-// bool call result is VC7.1's `neg al ; sbb eax,eax ; inc eax`; the fall-through is `mov al,1`.
+-// Model: CTCHeroExperience in its retail layout (VC7.1 release containers, 12-byte vectors): CTCBase +0..+9, FishingLevel +0xc,
+-// TotalExperiencePoints +0x10, ExperiencePointsAvailableToSpend +0x14, StatExperiencePoints +0x18, TrainableStatLevels +0x24,
+-// ExperienceMultiplierParam +0x30, LastExperienceMultiplierParam +0x34, ExperienceAttenuationTimer +0x38, AbleToGainExperience
+-// +0x3c, Pickups +0x40, ExperienceSpentOnStats +0x44, AttackHistory +0x50, PDef +0x54, PHeroCombatDef +0x58 (counted
+-// CDefPointer), PHeroStatsDef +0x5c. engine/CTCHeroExperience.h carries the Ego_r.pdb debug-STL layout (TrainableStatLevels
+-// +0x28, PDef +0x70, ...), which disagrees with the retail offsets from +0x24 on, so the class is modelled locally (as the
+-// landed 0x006D8CA0 Copy and 0x006D6850 GetCategoryTrainableStatIsIn do). The def classes carry Ego_r.pdb member names at
+-// their retail offsets; only the members the bodies read are placed. CTCCombat_Calls / CWorld_Calls: engine/CTCCombat.h and
+-// engine/CWorld.h hold those classes' data layouts; only calls are needed here, so they are call-only structs.
+-struct CTCBaseComponent;
+-
+-struct CInterfaceMap {
+-    struct SEntry { long type; CTCBaseComponent* component; };
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const long* type);       // 0x0040F020
+-};
+-
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];             // +0x20
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad4c[0x20];
+-    unsigned long ThingTypeFlags;               // +0x6c (bit 3: creature)
+-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
+-            if (it == map->last || interfaceType < it->type)
+-                it = map->last;
+-            *ppOut = (T*)it->component;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CThingCreatureBase : public CThing { public:
+-    bool IsChild() const;                       // 0x00661F70
+-};
+-
+-struct CTCCombat_Calls {
+-    void SetMeleeFlourishValid(bool valid);     // 0x00733E10
+-};
+-
+-struct CWorld_Calls {
+-    static long __fastcall GetFrame();          // 0x0049D870
+-};
+-extern long g_FramesPerSecond;                  // 0x01375550
+-
+-template<class T> struct CRetailVector {
+-    T* _Myfirst;
+-    T* _Mylast;
+-    T* _Myend;
+-    T* begin() const { return _Myfirst; }
+-    T* end() const { return _Mylast; }
+-    unsigned long size() const { return _Mylast - _Myfirst; }
+-    T& operator[](unsigned long i) const { return _Myfirst[i]; }
+-};
+-
+-struct CRetailList { void* _Myhead; };
+-
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1
+-    long m_count;                               // +0x04
+-};
+-
+-template<class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_count; }
+-    ~CDefPointer()
+-    {
+-        if (Object)
+-            if (--Object->m_count == 0)
+-                Object->Destroy();
+-    }
+-    T* operator->() const { return Object; }
+-    bool IsValid() const { return Object != 0; }
+-};
+-
+-class CFloatRange { public:
+-    float HighValue;
+-    float LowValue;
+-};
+-
+-class CTCHeroExperience;
+-class CHeroAbilityStatWeight { public:
+-    unsigned char StatWeights[0xc];
+-    float GetParameter(const CTCHeroExperience& experience) const;   // 0x00851BD0
+-};
+-
+-class CAttackHistoryCombo { public:
+-    CRetailVector<long> AttackCombo;            // +0x00
+-    float Multiplier;                           // +0x0c
+-    bool IsComboSuccess(const CRetailList& history) const;   // 0x006D7080
+-};
+-
+-class CComboMultiplierData { public:
+-    unsigned char ComboMultiplier[0xc];
+-    float ExperienceMultiplierNumSecondsForAttenuation;     // +0x0c
+-    float ExperienceMultiplierParamDecayDeltaPerSecond;     // +0x10
+-};
+-
+-class CHeroExperienceDef { public:
+-    unsigned char _base[0x28];
+-    CRetailVector<long> ExperienceLevelThresholds;          // +0x28
+-    CRetailVector<long> HeroLevelTitles;                    // +0x34
+-    CRetailVector<long> FallbackMultipliers;                // +0x40
+-    unsigned char SoundIntensityThresholds[0xc];            // +0x4c
+-    unsigned char ComboMultiplierMap[0xc];                  // +0x58
+-    float ExperienceMultiplierParamPerUnitComboMultiplier;  // +0x64
+-    float ExperienceMultiplierRegionChangeMultiplier;       // +0x68
+-    unsigned char ComboMultiplierIncrease[0xc];             // +0x6c
+-    unsigned char ComboMultiplierLock[0xc];                 // +0x78
+-    unsigned char ComboMultiplierLost[0xc];                 // +0x84
+-    unsigned char ComboMultiplierRunningHitsIncrease[0xc];  // +0x90
+-    unsigned char StatIncreasePerHitType[0xc];              // +0x9c
+-    CRetailVector<CAttackHistoryCombo> AttackHistoryCombos; // +0xa8
+-};
+-
+-class CHeroCombatDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x44];
+-    CFloatRange RangedAccuracyPercentWithStats;             // +0x4c
+-    CHeroAbilityStatWeight RangedAccuracyWeighting;         // +0x54
+-    unsigned char _pad60[0x90];
+-    CFloatRange MeleeStrikeAnimationSpeedFractionWithStats; // +0xf0
+-    CHeroAbilityStatWeight MeleeStrikeAnimationSpeedWeighting;  // +0xf8
+-};
+-
+-class CAbilityTrackLevelDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceCost;                        // +0x3c
+-    long AbilityUnlocked;                       // +0x40
+-    long Description;                           // +0x44
+-};
+-
+-class CAbilityTrackDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceStat;                        // +0x3c
+-    CRetailVector<CAbilityTrackLevelDef> Abilities;   // +0x40
+-    long MaxedOutDescription;                   // +0x4c
+-};
+-
+-class CHeroStatsDef { public:
+-    unsigned char _pad00[0xfc];
+-    CRetailVector<CAbilityTrackDef> StatLevels;             // +0xfc
+-    CRetailVector<float> MaxHitPointsPerHealthLevel;        // +0x108
+-    CRetailVector<long> MaxStaminaPointsPerMagicPowerLevel; // +0x114
+-    CRetailVector<float> SoundDistanceMultiplierPerStealthLevel;   // +0x120
+-    CRetailVector<float> VisibilityMultiplierPerStealthLevel;      // +0x12c
+-};
+-
+-enum EHeroExperienceStatCategory { HERO_EXPERIENCE_STAT_CATEGORY_NULL };
+-enum EHeroTrainableStatType { HERO_TRAINABLE_STAT_NULL };
+-
+-class CTCHeroExperience {
+-public:
+-    virtual void v00();
+-    CThing* ParentThing;                                    // +0x04
+-    bool ToBeRemoved;                                       // +0x08
+-    bool IsInGlobalUpdateTCs;                               // +0x09
+-    long FishingLevel;                                      // +0x0c
+-    long TotalExperiencePoints;                             // +0x10
+-    long ExperiencePointsAvailableToSpend;                  // +0x14
+-    CRetailVector<long> StatExperiencePoints;               // +0x18
+-    CRetailVector<long> TrainableStatLevels;                // +0x24
+-    float ExperienceMultiplierParam;                        // +0x30
+-    float LastExperienceMultiplierParam;                    // +0x34
+-    long ExperienceAttenuationTimer;                        // +0x38
+-    bool AbleToGainExperience;                              // +0x3c
+-    CRetailList Pickups;                                    // +0x40
+-    CRetailVector<long> ExperienceSpentOnStats;             // +0x44
+-    CRetailList AttackHistory;                              // +0x50
+-    CHeroExperienceDef* PDef;                               // +0x54
+-    CDefPointer<CHeroCombatDef> PHeroCombatDef;             // +0x58
+-    CHeroStatsDef* PHeroStatsDef;                           // +0x5c
+-
+-    EHeroExperienceStatCategory GetCategoryTrainableStatIsIn(EHeroTrainableStatType stat) const
+-    {
+-        return (EHeroExperienceStatCategory)PHeroStatsDef->StatLevels[stat].ExperienceStat;
+-    }
+-    void SpendExperience(EHeroExperienceStatCategory category, long amount);
+-    void SpendExperience(EHeroTrainableStatType stat, long amount);
+-    bool IsAbleToBreakDownDoors() const;
+-    long GetRoughExperienceLevel() const;
+-    float GetSoundRadiusMultiplier() const;
+-    float GetVisibilityMultiplier() const;
+-    long GetTrainableStatMaxLevel(EHeroTrainableStatType stat) const;
+-    long GetCostToUpgradeTrainableStat(EHeroTrainableStatType stat) const;
+-    float GetMeleeStrikeAnimationSpeedMultiplier() const;
+-    long GetShotAccuracyPercentage() const;
+-    float GetAttackVariationMultiplier() const;
+-    void OnRegionLoad();
+-    const CComboMultiplierData& GetActiveComboMultiplierData() const;   // 0x006D72D0
+-    long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+-    long GetExperiencePickupMultiplierForParam(float param) const
+-    {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+-        if (multiplier < 1)
+-            multiplier = 1;
+-        return multiplier;
+-    }
+-    long GetExperiencePickUpMultiplier() const { return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam); }
+-    long GetExperienceFallbackMultiplier() const;
+-    long GetExperienceMultiplierFallbackIndex() const;
+-    void OnComboMultiplierDecrease();
+-};
++// CTCHeroExperience::IsAbleToBreakDownDoors() const -- a creature that is no child, or any other thing
++// Leaf: ?IsAbleToBreakDownDoors@CTCHeroExperience@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D6370, 23 bytes, thiscall, plain `ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Calls: CThingCreatureBase::IsChild 0x00661F70.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ISCHILD
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_BREAKDOORS
++#include "engine/CThingCreatureBase.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCHeroExperience.h"
+ 
+ bool CTCHeroExperience::IsAbleToBreakDownDoors() const
+ {
+-    CThing* thing = ParentThing;
+-    if (thing->ThingTypeFlags & 8)
+-        return !static_cast<CThingCreatureBase*>(thing)->IsChild();
++    const CThing& thing = GetParentThing();
++    if (thing.GetTypeFlags() & 8)
++        return !static_cast<const CThingCreatureBase&>(thing).IsChild();
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_OnComboMultiplierDecrease_006d7e70.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_OnComboMultiplierDecrease_006d7e70.cpp
+index 62aa044ff0..d8407ec0da 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_OnComboMultiplierDecrease_006d7e70.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_OnComboMultiplierDecrease_006d7e70.cpp
+@@ -1,244 +1,40 @@
+-// CTCHeroExperience::OnComboMultiplierDecrease() -- tells the owner's combat TC (interface 0x30) that the melee flourish is no longer valid
++// CTCHeroExperience::OnComboMultiplierDecrease() -- the flourish is lost
+ // Leaf: ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ
+-// Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D7E70, length 80 bytes.
+-// Callees: CVectorMap<ETCInterfaceType,..>::LowerBound @ 0x0040F020 (the owner's interface map at +0x44), CTCCombat::
+-// SetMeleeFlourishValid(bool) @ 0x00733E10.
+-// Shape: inline CThing::GetInterface(&combat, 0x30) with an UNINITIALISED out pointer -- the presence test is bit 16 of word 1
+-// (`test dword ptr [eax+24h],10000h`), and the bit-clear path calls with the stale frame slot (`mov eax,[esp]`). The final
+-// `push 0 ; mov ecx,eax ; call ; pop ecx ; ret` is tail-duplicated into both arms.
+-// Model: CTCHeroExperience in its retail layout (VC7.1 release containers, 12-byte vectors): CTCBase +0..+9, FishingLevel +0xc,
+-// TotalExperiencePoints +0x10, ExperiencePointsAvailableToSpend +0x14, StatExperiencePoints +0x18, TrainableStatLevels +0x24,
+-// ExperienceMultiplierParam +0x30, LastExperienceMultiplierParam +0x34, ExperienceAttenuationTimer +0x38, AbleToGainExperience
+-// +0x3c, Pickups +0x40, ExperienceSpentOnStats +0x44, AttackHistory +0x50, PDef +0x54, PHeroCombatDef +0x58 (counted
+-// CDefPointer), PHeroStatsDef +0x5c. engine/CTCHeroExperience.h carries the Ego_r.pdb debug-STL layout (TrainableStatLevels
+-// +0x28, PDef +0x70, ...), which disagrees with the retail offsets from +0x24 on, so the class is modelled locally (as the
+-// landed 0x006D8CA0 Copy and 0x006D6850 GetCategoryTrainableStatIsIn do). The def classes carry Ego_r.pdb member names at
+-// their retail offsets; only the members the bodies read are placed. CTCCombat / CWorld_Calls: engine/CTCCombat.h and
+-// engine/CWorld.h hold those classes' data layouts; only calls are needed here, so they are call-only structs.
+-struct CTCBaseComponent;
+-
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];             // +0x20
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad54[0x18];
+-    unsigned long ThingTypeFlags;               // +0x6c (bit 3: creature)
+-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)((CTCBaseComponent*)it->second);
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CThingCreatureBase : public CThing { public:
+-    bool IsChild() const;                       // 0x00661F70
+-};
+-
+-class CTCCombat { public:
+-public:
+-    void SetMeleeFlourishValid(bool);   // 0x00733E10
+-};
+-
+-struct CIteratorTag { CIteratorTag() { } };
+-long* __fastcall Find(long* first, long* last, const long& value, const CIteratorTag& tag);   // 0x006BCC10
+-float __cdecl FloatLerpDummy();
+-
+-struct CWorld_Calls {
+-    static long __fastcall GetFrame();          // 0x0049D870
+-};
+-extern long g_FramesPerSecond;                  // 0x01375550
+-
+-template<class T> inline const T& Min(const T& left, const T& right) { return (right < left) ? right : left; }
+-
+-template<class T> struct CRetailVector {
+-    T* _Myfirst;
+-    T* _Mylast;
+-    T* _Myend;
+-    T* begin() const { return _Myfirst; }
+-    T* end() const { return _Mylast; }
+-    unsigned long size() const { return _Mylast - _Myfirst; }
+-    struct iterator {
+-        T* p;
+-        explicit iterator(T* q) : p(q) { }
+-        iterator operator+(long n) const { return iterator(p + n); }
+-        T& operator*() const { return *p; }
+-    };
+-    iterator Begin() const { return iterator(_Myfirst); }
+-    T& operator[](unsigned long i) const { return *(Begin() + i); }
+-};
+-
+-struct CRetailList { void* _Myhead; };
+-
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1
+-    long m_count;                               // +0x04
+-};
+-
+-template<class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_count; }
+-    ~CDefPointer()
+-    {
+-        if (Object)
+-            if (--Object->m_count == 0)
+-                Object->Destroy();
+-    }
+-    T* operator->() const { return Object; }
+-    CDefPointer& operator=(const CDefPointer& other);
+-    bool IsValid() const { return Object != 0; }
+-};
+-
+-class CFloatRange { public:
+-    float HighValue;
+-    float LowValue;
+-};
+-
+-class CTCHeroExperience;
+-class CHeroAbilityStatWeight { public:
+-    unsigned char StatWeights[0xc];
+-    float GetParameter(const CTCHeroExperience& experience) const;   // 0x00851BD0
+-};
+-
+-class CAttackHistoryCombo { public:
+-    CRetailVector<long> AttackCombo;            // +0x00
+-    float Multiplier;                           // +0x0c
+-    bool IsComboSuccess(const CRetailList& history) const;   // 0x006D7080
+-};
+-
+-class CComboMultiplierData { public:
+-    unsigned char ComboMultiplier[0xc];
+-    float ExperienceMultiplierNumSecondsForAttenuation;     // +0x0c
+-    float ExperienceMultiplierParamDecayDeltaPerSecond;     // +0x10
+-};
+-
+-class CHeroExperienceDef { public:
+-    unsigned char _base[0x28];
+-    CRetailVector<long> ExperienceLevelThresholds;          // +0x28
+-    CRetailVector<long> HeroLevelTitles;                    // +0x34
+-    CRetailVector<long> FallbackMultipliers;                // +0x40
+-    unsigned char SoundIntensityThresholds[0xc];            // +0x4c
+-    unsigned char ComboMultiplierMap[0xc];                  // +0x58
+-    float ExperienceMultiplierParamPerUnitComboMultiplier;  // +0x64
+-    float ExperienceMultiplierRegionChangeMultiplier;       // +0x68
+-    unsigned char ComboMultiplierIncrease[0xc];             // +0x6c
+-    unsigned char ComboMultiplierLock[0xc];                 // +0x78
+-    unsigned char ComboMultiplierLost[0xc];                 // +0x84
+-    unsigned char ComboMultiplierRunningHitsIncrease[0xc];  // +0x90
+-    unsigned char StatIncreasePerHitType[0xc];              // +0x9c
+-    CRetailVector<CAttackHistoryCombo> AttackHistoryCombos; // +0xa8
+-};
+-
+-class CHeroCombatDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x44];
+-    CFloatRange RangedAccuracyPercentWithStats;             // +0x4c
+-    CHeroAbilityStatWeight RangedAccuracyWeighting;         // +0x54
+-    unsigned char _pad60[0x90];
+-    CFloatRange MeleeStrikeAnimationSpeedFractionWithStats; // +0xf0
+-    CHeroAbilityStatWeight MeleeStrikeAnimationSpeedWeighting;  // +0xf8
+-};
+-
+-class CAbilityTrackLevelDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceCost;                        // +0x3c
+-    long AbilityUnlocked;                       // +0x40
+-    long Description;                           // +0x44
+-};
+-
+-class CAbilityTrackDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceStat;                        // +0x3c
+-    CRetailVector<CAbilityTrackLevelDef> Abilities;   // +0x40
+-    long MaxedOutDescription;                   // +0x4c
+-};
+-
+-class CHeroStatsDef { public:
+-    unsigned char _pad00[0xfc];
+-    CRetailVector<CAbilityTrackDef> StatLevels;             // +0xfc
+-    CRetailVector<float> MaxHitPointsPerHealthLevel;        // +0x108
+-    CRetailVector<long> MaxStaminaPointsPerMagicPowerLevel; // +0x114
+-    CRetailVector<float> SoundDistanceMultiplierPerStealthLevel;   // +0x120
+-    CRetailVector<float> VisibilityMultiplierPerStealthLevel;      // +0x12c
+-};
+-
+-enum EHeroExperienceStatCategory { HERO_EXPERIENCE_STAT_CATEGORY_NULL };
+-enum EHeroTrainableStatType { HERO_TRAINABLE_STAT_NULL };
+-
+-class CTCHeroExperience {
+-public:
+-    virtual void v00();
+-    CThing* ParentThing;                                    // +0x04
+-    bool ToBeRemoved;                                       // +0x08
+-    bool IsInGlobalUpdateTCs;                               // +0x09
+-    long FishingLevel;                                      // +0x0c
+-    long TotalExperiencePoints;                             // +0x10
+-    long ExperiencePointsAvailableToSpend;                  // +0x14
+-    CRetailVector<long> StatExperiencePoints;               // +0x18
+-    CRetailVector<long> TrainableStatLevels;                // +0x24
+-    float ExperienceMultiplierParam;                        // +0x30
+-    float LastExperienceMultiplierParam;                    // +0x34
+-    long ExperienceAttenuationTimer;                        // +0x38
+-    bool AbleToGainExperience;                              // +0x3c
+-    CRetailList Pickups;                                    // +0x40
+-    CRetailVector<long> ExperienceSpentOnStats;             // +0x44
+-    CRetailList AttackHistory;                              // +0x50
+-    CHeroExperienceDef* PDef;                               // +0x54
+-    CDefPointer<CHeroCombatDef> PHeroCombatDef;             // +0x58
+-    CHeroStatsDef* PHeroStatsDef;                           // +0x5c
+-
+-    CDefPointer<CHeroCombatDef> GetPHeroCombatDef() const { return PHeroCombatDef; }
+-
+-    EHeroExperienceStatCategory GetCategoryTrainableStatIsIn(EHeroTrainableStatType stat) const
+-    {
+-        return (EHeroExperienceStatCategory)PHeroStatsDef->StatLevels[stat].ExperienceStat;
+-    }
+-    void SpendExperience(EHeroExperienceStatCategory category, long amount);
+-    void SpendExperience(EHeroTrainableStatType stat, long amount);
+-    bool IsAbleToBreakDownDoors() const;
+-    long GetRoughExperienceLevel() const;
+-    float GetSoundRadiusMultiplier() const;
+-    float GetVisibilityMultiplier() const;
+-    long GetTrainableStatMaxLevel(EHeroTrainableStatType stat) const;
+-    long GetCostToUpgradeTrainableStat(EHeroTrainableStatType stat) const;
+-    long GetTrainableStatLevel(EHeroTrainableStatType stat) const { return TrainableStatLevels[stat]; }
+-    float GetMeleeStrikeAnimationSpeedMultiplier() const;
+-    long GetShotAccuracyPercentage() const;
+-    float GetAttackVariationMultiplier() const;
+-    void OnRegionLoad();
+-    const CComboMultiplierData& GetActiveComboMultiplierData() const;   // 0x006D72D0
+-    long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+-    long GetExperiencePickupMultiplierForParam(float param) const
+-    {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+-        if (multiplier < 1)
+-            multiplier = 1;
+-        return multiplier;
+-    }
+-    long GetExperiencePickUpMultiplier() const { return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam); }
+-    long GetExperienceFallbackMultiplier() const;
+-    long GetExperienceMultiplierFallbackIndex() const;
+-    private:
+-    void OnComboMultiplierDecrease();
+-    public:
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D7E70, 80 bytes, thiscall, plain `ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Calls: CTCCombat::SetMeleeFlourishValid 0x00733E10, CVectorMap::lower_bound 0x0040F020.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_MULTISTRIKE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_COMBODECREASE
++#define FABLE_RETAIL_CTCCOMBAT
++#define FABLE_RETAIL_COMBAT_SETSTRUCK_PASS29
++#define FABLE_RETAIL_CCOMBATABILITY
++#define FABLE_RETAIL_CCOMBATABILITYDATA
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MULTIMAP_CONSTFIND
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/ECombatAbilityDataType.h"
++#include "engine/ECombatAbilityInterfaceType.h"
++#include "engine/EWeaponClass.h"
++#include "engine/CHitParameters.h"
++#include "engine/CTCCombat.h"
++#include "engine/CTCHeroExperience.h"
+ 
+ void CTCHeroExperience::OnComboMultiplierDecrease()
+ {
+     CTCCombat* combat;
+-    ParentThing->GetInterface(&combat, 0x30);
++    GetParentThing().GetTC(TCI_COMBAT, &combat);
+     combat->SetMeleeFlourishValid(false);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_OnCreate_006d6ee0.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_OnCreate_006d6ee0.cpp
+index 642cdf42c3..2141ee5c34 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_OnCreate_006d6ee0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_OnCreate_006d6ee0.cpp
+@@ -1,89 +1,29 @@
+-// CTCHeroExperience::OnCreate() -- fetch the hero-experience sub-def of the parent thing's def into PDef and, for a hero thing (CThing +0x6c bit 3), take its hero-combat def into PHeroCombatDef
+-// Leaf: OnCreate
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D6EE0, length 115 bytes (+13 int3 padding). Vtable 0x0125F6C4 slot 4 (the
+-// catalog's "vfunc_4"; slot 4 of the CTCBase vtable is OnCreate).
+-// Callees: CDefClassBase::GetSubDef<CHeroExperienceDef>(CDefPointer*) @ 0x006DAA90 (manifest names a propagated instantiation),
+-// the thing's hero-combat def getter @ 0x00663340 (CDefPointer by hidden pointer; manifest "CEventKilledCreature" ctor is a
+-// propagated label), the def's slot 1 on release.
+-// Shape: the temporary def pointer is assigned through CDefPointer::operator= (identity test, release + clear, AddRef) and then
+-// destroyed by its dtor, which has a null test and calls the def's inline ReleaseTemporary() whose DecRef/GetRefCount live on
+-// the ref-count base at +4 (`mov esi,[eax+4] ; mov ecx,eax ; add eax,4 ; dec esi ...`).
+-// Layout: retail PDef +0x54, PHeroCombatDef +0x58 (engine/CTCHeroExperience.h has the PDB offsets +0x70/+0x74); CThing def +0x70,
+-// CThing flag byte +0x6c.
+-struct CRefCounted {
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1
+-};
+-struct CDefObject : CDefVirtual, CRefCounted {
+-    void ReleaseTemporary()
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) {}
+-    ~CDefPointer() { if (Object) Object->ReleaseTemporary(); }
+-    CDefPointer& operator=(const CDefPointer& o)
+-    {
+-        if (Object != o.Object) {
+-            typename CDefNonConst<T>::Type* object = Object;
+-            if (object) {
+-                if (--object->m_count == 0)
+-                    object->Destroy();
+-                Object = 0;
+-            }
+-            Object = o.Object;
+-            if (Object)
+-                ++Object->m_count;
+-        }
+-        return *this;
+-    }
+-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
+-};
+-class CHeroExperienceDef : public CDefObject { public:};
+-class CHeroCombatDef : public CDefObject { public:};
+-// Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x006DAA90 ??$GetSubDef@VCHeroExperienceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroExperienceDef@@@@@Z (was ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCHeroExperienceDef@@@@@Z)
+-class CDefClassBase : public CDefObject { public:
+-    template <class T1> bool GetSubDef(CDefPointer<T1 const>*) const;  // 0x006DAA90
+-};
+-class CThing {
+-public:
+-    unsigned char _pad00[0x6c];
+-    unsigned char _flags6c_0 : 3;
+-    unsigned char IsHeroThing : 1;              // +0x6c bit 3
+-    unsigned char _pad6d[0x70 - 0x6d];
+-    CDefPointer<CDefClassBase> PDef;            // +0x70
+-};
+-class CThingCreatureBase : public CThing { public:   // Ego_r.pdb owner of 0x00663340
+-    CDefPointer<const CHeroCombatDef> GetPHeroCombatDef() const;   // 0x00663340 (Ego_r.pdb)
+-};
+-class CTCHeroExperience {
+-public:
+-    virtual ~CTCHeroExperience();
+-    CThing*       ParentThing;                  // +0x04
+-    unsigned char _pad08[0x54 - 0x08];
+-    CDefPointer<CHeroExperienceDef> PDef;       // +0x54
+-    CDefPointer<const CHeroCombatDef>     PHeroCombatDef;   // +0x58
+-    virtual void OnCreate();
+-};
++// CTCHeroExperience::OnCreate() -- takes the experience definition of the thing and, for a creature, its combat definition
++// Leaf: ?OnCreate@CTCHeroExperience@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D6EE0, 115 bytes, thiscall, plain `ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Slot 4 of the class table 0x0125F6C4. Calls: CDefClassBase::GetSubDef<CHeroExperienceDef> 0x006DAA90, CThingCreatureBase::GetPHeroCombatDef 0x00663340.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_HEROCOMBATDEF
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CHeroExperienceDef.h"
+ 
+ void CTCHeroExperience::OnCreate()
+ {
+-    ParentThing->PDef->GetSubDef(reinterpret_cast<CDefPointer<CHeroExperienceDef const>*>(&PDef));
+-    if (ParentThing->IsHeroThing)
+-        PHeroCombatDef = static_cast<CThingCreatureBase*>(ParentThing)->GetPHeroCombatDef();
+-}
+\ No newline at end of file
++    GetParentThing().PeekBaseDef().GetSubDef(&PDef);
++    if (GetParentThing().GetTypeFlags() & 8)
++        PHeroCombatDef = static_cast<CThingCreatureBase&>(GetParentThing()).GetPHeroCombatDef();
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_OnRegionLoad_006d7570.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_OnRegionLoad_006d7570.cpp
+index 608107050a..5786bb5287 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_OnRegionLoad_006d7570.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_OnRegionLoad_006d7570.cpp
+@@ -1,254 +1,28 @@
+-// CTCHeroExperience::OnRegionLoad() -- when the hero has a combat def, scales the experience-multiplier param by the def's region-change multiplier and restarts the attenuation timer from the active combo data
+-// Leaf: OnRegionLoad
+-// Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D7570, length 76 bytes (+ int3 padding).
+-// Callees: CTCHeroExperience::GetActiveComboMultiplierData() const @ 0x006D72D0 (manifest "BSTInterval_FindNode" is propagated),
+-// __ftol2 @ 0x00BFEA70, the def's virtual slot 1 on release; the frames-per-second global @ 0x01375550.
+-// Shape: `GetPHeroCombatDef().IsValid()` -- an inline getter returning the counted CDefPointer BY VALUE: the temporary's add-ref
+-// (null-tested), `setne bl` for the validity, and the temporary's release (null-tested, slot 1 at zero) all happen before
+-// the branch. Then `ExperienceMultiplierParam *= PDef->ExperienceMultiplierRegionChangeMultiplier` (+0x54 -> +0x68, `fld def ;
+-// fmul member` = member * def) and `ExperienceAttenuationTimer = (long)(fps * data.ExperienceMultiplierNumSecondsForAttenuation)`
+-// (`fild` of the global, `fmul [eax+0Ch]`, __ftol2).
+-// Model: CTCHeroExperience in its retail layout (VC7.1 release containers, 12-byte vectors): CTCBase +0..+9, FishingLevel +0xc,
+-// TotalExperiencePoints +0x10, ExperiencePointsAvailableToSpend +0x14, StatExperiencePoints +0x18, TrainableStatLevels +0x24,
+-// ExperienceMultiplierParam +0x30, LastExperienceMultiplierParam +0x34, ExperienceAttenuationTimer +0x38, AbleToGainExperience
+-// +0x3c, Pickups +0x40, ExperienceSpentOnStats +0x44, AttackHistory +0x50, PDef +0x54, PHeroCombatDef +0x58 (counted
+-// CDefPointer), PHeroStatsDef +0x5c. engine/CTCHeroExperience.h carries the Ego_r.pdb debug-STL layout (TrainableStatLevels
+-// +0x28, PDef +0x70, ...), which disagrees with the retail offsets from +0x24 on, so the class is modelled locally (as the
+-// landed 0x006D8CA0 Copy and 0x006D6850 GetCategoryTrainableStatIsIn do). The def classes carry Ego_r.pdb member names at
+-// their retail offsets; only the members the bodies read are placed. CTCCombat_Calls / CWorld_Calls: engine/CTCCombat.h and
+-// engine/CWorld.h hold those classes' data layouts; only calls are needed here, so they are call-only structs.
+-struct CTCBaseComponent;
+-
+-struct CInterfaceMap {
+-    struct SEntry { long type; CTCBaseComponent* component; };
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const long* type);       // 0x0040F020
+-};
+-
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];             // +0x20
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad4c[0x20];
+-    unsigned long ThingTypeFlags;               // +0x6c (bit 3: creature)
+-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
+-            if (it == map->last || interfaceType < it->type)
+-                it = map->last;
+-            *ppOut = (T*)it->component;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CThingCreatureBase : public CThing { public:
+-    bool IsChild() const;                       // 0x00661F70
+-};
+-
+-struct CTCCombat_Calls {
+-    void SetMeleeFlourishValid(bool valid);     // 0x00733E10
+-};
+-
+-struct CIteratorTag { CIteratorTag() { } };
+-long* __fastcall Find(long* first, long* last, const long& value, const CIteratorTag& tag);   // 0x006BCC10
+-float __cdecl FloatLerpDummy();
+-
+-struct CWorld_Calls {
+-    static long __fastcall GetFrame();          // 0x0049D870
+-};
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+-};
+-
+-template<class T> inline const T& Min(const T& left, const T& right) { return (right < left) ? right : left; }
+-
+-template<class T> struct CRetailVector {
+-    T* _Myfirst;
+-    T* _Mylast;
+-    T* _Myend;
+-    T* begin() const { return _Myfirst; }
+-    T* end() const { return _Mylast; }
+-    unsigned long size() const { return _Mylast - _Myfirst; }
+-    struct iterator {
+-        T* p;
+-        explicit iterator(T* q) : p(q) { }
+-        iterator operator+(long n) const { return iterator(p + n); }
+-        T& operator*() const { return *p; }
+-    };
+-    iterator Begin() const { return iterator(_Myfirst); }
+-    T& operator[](unsigned long i) const { return *(Begin() + i); }
+-};
+-
+-struct CRetailList { void* _Myhead; };
+-
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1
+-    long m_count;                               // +0x04
+-};
+-
+-template<class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_count; }
+-    ~CDefPointer()
+-    {
+-        if (Object)
+-            if (--Object->m_count == 0)
+-                Object->Destroy();
+-    }
+-    T* operator->() const { return Object; }
+-    CDefPointer& operator=(const CDefPointer& other);
+-    bool IsValid() const { return Object != 0; }
+-};
+-
+-class CFloatRange { public:
+-    float HighValue;
+-    float LowValue;
+-};
+-
+-class CTCHeroExperience;
+-class CHeroAbilityStatWeight { public:
+-    unsigned char StatWeights[0xc];
+-    float GetParameter(const CTCHeroExperience& experience) const;   // 0x00851BD0
+-};
+-
+-class CAttackHistoryCombo { public:
+-    CRetailVector<long> AttackCombo;            // +0x00
+-    float Multiplier;                           // +0x0c
+-    bool IsComboSuccess(const CRetailList& history) const;   // 0x006D7080
+-};
+-
+-class CComboMultiplierData { public:
+-    unsigned char ComboMultiplier[0xc];
+-    float ExperienceMultiplierNumSecondsForAttenuation;     // +0x0c
+-    float ExperienceMultiplierParamDecayDeltaPerSecond;     // +0x10
+-};
+-
+-class CHeroExperienceDef { public:
+-    unsigned char _base[0x28];
+-    CRetailVector<long> ExperienceLevelThresholds;          // +0x28
+-    CRetailVector<long> HeroLevelTitles;                    // +0x34
+-    CRetailVector<long> FallbackMultipliers;                // +0x40
+-    unsigned char SoundIntensityThresholds[0xc];            // +0x4c
+-    unsigned char ComboMultiplierMap[0xc];                  // +0x58
+-    float ExperienceMultiplierParamPerUnitComboMultiplier;  // +0x64
+-    float ExperienceMultiplierRegionChangeMultiplier;       // +0x68
+-    unsigned char ComboMultiplierIncrease[0xc];             // +0x6c
+-    unsigned char ComboMultiplierLock[0xc];                 // +0x78
+-    unsigned char ComboMultiplierLost[0xc];                 // +0x84
+-    unsigned char ComboMultiplierRunningHitsIncrease[0xc];  // +0x90
+-    unsigned char StatIncreasePerHitType[0xc];              // +0x9c
+-    CRetailVector<CAttackHistoryCombo> AttackHistoryCombos; // +0xa8
+-};
+-
+-class CHeroCombatDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x44];
+-    CFloatRange RangedAccuracyPercentWithStats;             // +0x4c
+-    CHeroAbilityStatWeight RangedAccuracyWeighting;         // +0x54
+-    unsigned char _pad60[0x90];
+-    CFloatRange MeleeStrikeAnimationSpeedFractionWithStats; // +0xf0
+-    CHeroAbilityStatWeight MeleeStrikeAnimationSpeedWeighting;  // +0xf8
+-};
+-
+-class CAbilityTrackLevelDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceCost;                        // +0x3c
+-    long AbilityUnlocked;                       // +0x40
+-    long Description;                           // +0x44
+-};
+-
+-class CAbilityTrackDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceStat;                        // +0x3c
+-    CRetailVector<CAbilityTrackLevelDef> Abilities;   // +0x40
+-    long MaxedOutDescription;                   // +0x4c
+-};
+-
+-class CHeroStatsDef { public:
+-    unsigned char _pad00[0xfc];
+-    CRetailVector<CAbilityTrackDef> StatLevels;             // +0xfc
+-    CRetailVector<float> MaxHitPointsPerHealthLevel;        // +0x108
+-    CRetailVector<long> MaxStaminaPointsPerMagicPowerLevel; // +0x114
+-    CRetailVector<float> SoundDistanceMultiplierPerStealthLevel;   // +0x120
+-    CRetailVector<float> VisibilityMultiplierPerStealthLevel;      // +0x12c
+-};
+-
+-enum EHeroExperienceStatCategory { HERO_EXPERIENCE_STAT_CATEGORY_NULL };
+-enum EHeroTrainableStatType { HERO_TRAINABLE_STAT_NULL };
+-
+-class CTCHeroExperience {
+-public:
+-    virtual void v00();
+-    CThing* ParentThing;                                    // +0x04
+-    bool ToBeRemoved;                                       // +0x08
+-    bool IsInGlobalUpdateTCs;                               // +0x09
+-    long FishingLevel;                                      // +0x0c
+-    long TotalExperiencePoints;                             // +0x10
+-    long ExperiencePointsAvailableToSpend;                  // +0x14
+-    CRetailVector<long> StatExperiencePoints;               // +0x18
+-    CRetailVector<long> TrainableStatLevels;                // +0x24
+-    float ExperienceMultiplierParam;                        // +0x30
+-    float LastExperienceMultiplierParam;                    // +0x34
+-    long ExperienceAttenuationTimer;                        // +0x38
+-    bool AbleToGainExperience;                              // +0x3c
+-    CRetailList Pickups;                                    // +0x40
+-    CRetailVector<long> ExperienceSpentOnStats;             // +0x44
+-    CRetailList AttackHistory;                              // +0x50
+-    CHeroExperienceDef* PDef;                               // +0x54
+-    CDefPointer<CHeroCombatDef> PHeroCombatDef;             // +0x58
+-    CHeroStatsDef* PHeroStatsDef;                           // +0x5c
+-
+-    CDefPointer<CHeroCombatDef> GetPHeroCombatDef() const { return PHeroCombatDef; }
+-
+-    EHeroExperienceStatCategory GetCategoryTrainableStatIsIn(EHeroTrainableStatType stat) const
+-    {
+-        return (EHeroExperienceStatCategory)PHeroStatsDef->StatLevels[stat].ExperienceStat;
+-    }
+-    void SpendExperience(EHeroExperienceStatCategory category, long amount);
+-    void SpendExperience(EHeroTrainableStatType stat, long amount);
+-    bool IsAbleToBreakDownDoors() const;
+-    long GetRoughExperienceLevel() const;
+-    float GetSoundRadiusMultiplier() const;
+-    float GetVisibilityMultiplier() const;
+-    long GetTrainableStatMaxLevel(EHeroTrainableStatType stat) const;
+-    long GetCostToUpgradeTrainableStat(EHeroTrainableStatType stat) const;
+-    long GetTrainableStatLevel(EHeroTrainableStatType stat) const { return TrainableStatLevels[stat]; }
+-    float GetMeleeStrikeAnimationSpeedMultiplier() const;
+-    long GetShotAccuracyPercentage() const;
+-    float GetAttackVariationMultiplier() const;
+-    void OnRegionLoad();
+-private:
+-    const CComboMultiplierData& GetActiveComboMultiplierData() const;   // 0x006D72D0
+-public:
+-    long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+-    long GetExperiencePickupMultiplierForParam(float param) const
+-    {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+-        if (multiplier < 1)
+-            multiplier = 1;
+-        return multiplier;
+-    }
+-    long GetExperiencePickUpMultiplier() const { return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam); }
+-    long GetExperienceFallbackMultiplier() const;
+-    long GetExperienceMultiplierFallbackIndex() const;
+-    void OnComboMultiplierDecrease();
+-};
++// CTCHeroExperience::OnRegionLoad() -- lowers the multiplier for the new region and starts its timer again
++// Leaf: ?OnRegionLoad@CTCHeroExperience@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D7570, 76 bytes, thiscall, plain `ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Calls: GetActiveComboMultiplierData 0x006D72D0, __ftol2.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_ONREGIONLOAD
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_GETPHEROCOMBATDEF
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_MULTISTRIKE
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CHeroExperienceDef.h"
++#include "engine/CMainGameComponent.h"
+ 
+ void CTCHeroExperience::OnRegionLoad()
+ {
+-    if (GetPHeroCombatDef().IsValid()) {
++    if (!GetPHeroCombatDef().IsNull()) {
+         ExperienceMultiplierParam *= PDef->ExperienceMultiplierRegionChangeMultiplier;
+         ExperienceAttenuationTimer = (long)(CMainGameComponent::GetConstantFPS() * GetActiveComboMultiplierData().ExperienceMultiplierNumSecondsForAttenuation);
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_SetAsHit_006d80e0.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_SetAsHit_006d80e0.cpp
+index 1eab103f8e..f36dd32337 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_SetAsHit_006d80e0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_SetAsHit_006d80e0.cpp
+@@ -1,107 +1,44 @@
+-// CTCHeroExperience::SetAsHit() -- the hero was hit: the combo multiplier drops (flourish invalidated, the "lost" sound when it was above one), the attenuation timer rearms and the param falls back to the current fallback multiplier's start
++// CTCHeroExperience::SetAsHit() -- the hero was hit: the flourish is lost, the "multiplier lost" sound plays, and the multiplier falls back
+ // Leaf: ?SetAsHit@CTCHeroExperience@@QAEXXZ
+-// Name (2026-12-24): 0x006D7640 is the anonymous-namespace PlayCombatMultiplierSound(CThing&, const map<long, CDefString>&, long) of both PDBs; the map type comes from stlport/fable_map.h.
+-// Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D80E0, length 134 bytes (+ int3 padding), thiscall plain `ret`. Ego_r.pdb
+-// `?SetAsHit@CTCHeroExperience@@QAEXXZ`; single caller 0x0083A44B in CThingGameObject::OnHit (0x00839940), which fetches
+-// the hero's experience component (interface 0x68) first. The manifest label "CTCHeroExperience_OnComboHit" is wrong.
+-// Callees: OnComboMultiplierDecrease() @ 0x006D7E70 (landed), __ftol2 @ 0x00BFEA70 (x3), the file-local
+-// PlayCombatMultiplierSound(CThing&, const map<long, CDefString>&, long) @ 0x006D7640 (this chunk, `__fastcall`),
+-// GetActiveComboMultiplierData() const @ 0x006D72D0, GetExperienceFallbackMultiplierForMultiplier(long) const
+-// @ 0x006D73D0 (this chunk). Constants: 1.0 (double) @ 0x01237F00; the integer frame rate @ 0x01375550.
+-// Layout: CTCHeroExperience retail (ParentThing +0x04, ExperienceMultiplierParam +0x30, ExperienceAttenuationTimer +0x38,
+-// PDef +0x54); CHeroExperienceDef retail: ExperienceMultiplierParamPerUnitComboMultiplier +0x64, ComboMultiplierLost
+-// map<long, CDefString> +0x84 (as in the landed 0x006D7F20); CComboMultiplierData NumSecondsForAttenuation +0x0C.
+-// Shape: the inline GetExperiencePickUpMultiplier (`(long)(param / perUnit + 1.0)` clamped to 1) of the landed 0x006D7F20
+-// into a named local -- the clamp then folds into the `> 1` test (calling the accessor twice keeps a second clamp), then the timer as in AddSuccessfulStrikeOfType, then the param set through the
+-// inline GetExperienceMultiplierParamForMultiplier(GetExperienceFallbackMultiplier()) = `(fallback - 1) * perUnit`.
+-enum EDamageAttribute { EDamageAttribute_Force32 = 0x7fffffff };
+-
+-class CThing;
+-
+-class CDefString;
+-#include "stlport/fable_map.h"
+-typedef std::map<long, CDefString> CComboMultiplierSounds;   // 0xC bytes
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D80E0, 134 bytes, thiscall, plain `ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Calls: OnComboMultiplierDecrease 0x006D7E70, PlayCombatMultiplierSound 0x006D7640 (anonymous namespace), GetActiveComboMultiplierData 0x006D72D0,
++//   GetExperienceFallbackMultiplierForMultiplier 0x006D73D0, __ftol2.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CATTACKHISTORYCOMBO
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_PICKUP_MULTIPLIER
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_FALLBACKMULTIPLIER
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_FALLBACKMULTIPLIER_INLINE
++#define FABLE_RETAIL_CHEROEXPERIENCEDEF_TRANSFER
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_MULTISTRIKE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_COMBODECREASE
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CHeroExperienceDef.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CMainGameComponent.h"
+ 
+ namespace {
+-void __fastcall PlayCombatMultiplierSound(CThing& thing, const std::map<long, CDefString>& sounds, long multiplier);   // 0x006D7640
++void FABLE_FASTCALL PlayCombatMultiplierSound(CThing& thing, const std::map<long, CDefString>& sounds, long multiplier);   // 0x006D7640
+ }
+ 
+-class CComboMultiplierData {
+-public:
+-    unsigned char ComboMultiplier[0xC];                     // +0x00 map<EDamageAttribute, float>
+-    float ExperienceMultiplierNumSecondsForAttenuation;     // +0x0C
+-    float ExperienceMultiplierParamDecayDeltaPerSecond;     // +0x10
+-};
+-
+-class CHeroExperienceDef {
+-public:
+-    unsigned char _base[0x64];                              // CDefClassBase, level/title/fallback vectors, maps
+-    float ExperienceMultiplierParamPerUnitComboMultiplier;  // +0x64
+-    float ExperienceMultiplierRegionChangeMultiplier;       // +0x68
+-    CComboMultiplierSounds ComboMultiplierIncrease;         // +0x6C
+-    CComboMultiplierSounds ComboMultiplierLock;             // +0x78
+-    CComboMultiplierSounds ComboMultiplierLost;             // +0x84
+-};
+-
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+-};
+-
+-class CTCHeroExperience {
+-public:
+-    virtual void v00();
+-    CThing* ParentThing;                                    // +0x04
+-    bool ToBeRemoved;                                       // +0x08
+-    bool IsInGlobalUpdateTCs;                               // +0x09
+-    long FishingLevel;                                      // +0x0C
+-    long TotalExperiencePoints;                             // +0x10
+-    long ExperiencePointsAvailableToSpend;                  // +0x14
+-    long* StatExperiencePoints[3];                          // +0x18
+-    long* TrainableStatLevels[3];                           // +0x24
+-    float ExperienceMultiplierParam;                        // +0x30
+-    float LastExperienceMultiplierParam;                    // +0x34
+-    long ExperienceAttenuationTimer;                        // +0x38
+-    bool AbleToGainExperience;                              // +0x3C
+-    void* Pickups;                                          // +0x40
+-    long* ExperienceSpentOnStats[3];                        // +0x44
+-    void* AttackHistory;                                    // +0x50
+-    CHeroExperienceDef* PDef;                               // +0x54
+-
+-    long GetExperiencePickupMultiplierForParam(float param) const
+-    {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+-        if (multiplier < 1)
+-            multiplier = 1;
+-        return multiplier;
+-    }
+-    long GetExperiencePickUpMultiplier() const { return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam); }
+-    float GetExperienceMultiplierParamForMultiplier(long multiplier) const
+-    {
+-        return (multiplier - 1) * PDef->ExperienceMultiplierParamPerUnitComboMultiplier;
+-    }
+-    long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+-    long GetExperienceFallbackMultiplier() const { return GetExperienceFallbackMultiplierForMultiplier(GetExperiencePickUpMultiplier()); }
+-private:
+-    const CComboMultiplierData& GetActiveComboMultiplierData() const;   // 0x006D72D0
+-public:
+-    private:
+-    void OnComboMultiplierDecrease();
+-    public:
+-                       // 0x006D7E70
+-    void SetAsHit();
+-};
+-
+ void CTCHeroExperience::SetAsHit()
+ {
+     OnComboMultiplierDecrease();
+     long multiplier = GetExperiencePickUpMultiplier();
+     if (multiplier > 1)
+-        PlayCombatMultiplierSound(*ParentThing, PDef->ComboMultiplierLost, multiplier);
++        PlayCombatMultiplierSound(GetParentThing(), PDef->ComboMultiplierLost, multiplier);
+     ExperienceAttenuationTimer = (long)(CMainGameComponent::GetConstantFPS() * GetActiveComboMultiplierData().ExperienceMultiplierNumSecondsForAttenuation);
+     ExperienceMultiplierParam = GetExperienceMultiplierParamForMultiplier(GetExperienceFallbackMultiplier());
+ }
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_SetExperienceStatus_006d8b50.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_SetExperienceStatus_006d8b50.cpp
+index 938b0cef4a..c88e564799 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_SetExperienceStatus_006d8b50.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_SetExperienceStatus_006d8b50.cpp
+@@ -1,43 +1,19 @@
+-// CTCHeroExperience::SetExperienceStatus(const vector<long>& status) -- restore the experience totals, the per-stat experience points and the trainable stat levels from a flat status vector, then refresh the abilities of all 10 stats and signal the level change
+-// Leaf: SetExperienceStatus
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D8B50, length 159 bytes (+1 int3 padding), `ret 4`.
+-// Ego_r.pdb: ?SetExperienceStatus@CTCHeroExperience@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@@Z
+-// Callees: CTCHeroExperience::UpdateAbilitiesForStat(EHeroTrainableStatType, bool) @ 0x006D8170 (stats 0..9, false),
+-// CTCHeroExperience::OnStatLevelChange(bool) @ 0x006D83B0 (false).
+-// Shape: status[0]/[1] are the totals; one running index (starting at 2, stepped after `++i` in each for header) feeds both copy loops (VC turns it into `+8` and a
+-// scaled byte offset); STLport `*(begin() + n)` access with the sizes re-read each pass.
+-// Layout: retail TotalExperiencePoints +0x10, ExperiencePointsAvailableToSpend +0x14, StatExperiencePoints +0x18,
+-// TrainableStatLevels +0x24 (12-byte vectors).
+-enum EHeroTrainableStatType { HERO_TRAINABLE_STAT_NONE };
+-template <class T> struct CRetailVector {       // STLport vector (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    T* begin() { return _M_start; }
+-    T* end() { return _M_finish; }
+-    const T* begin() const { return _M_start; }
+-    const T* end() const { return _M_finish; }
+-    unsigned int size() const { return (unsigned int)(end() - begin()); }
+-    T& operator[](unsigned int n) { return *(begin() + n); }
+-    const T& operator[](unsigned int n) const { return *(begin() + n); }
+-};
+-class CThing;
+-class CTCHeroExperience {
+-public:
+-    virtual ~CTCHeroExperience();
+-    CThing*             ParentThing;            // +0x04
+-    unsigned char       _base08[0x4];
+-    long                FishingLevel;           // +0x0c
+-    long                TotalExperiencePoints;  // +0x10
+-    long                ExperiencePointsAvailableToSpend;   // +0x14
+-    CRetailVector<long> StatExperiencePoints;   // +0x18
+-    CRetailVector<long> TrainableStatLevels;    // +0x24
+-    private: void UpdateAbilitiesForStat(EHeroTrainableStatType stat, bool b);   // 0x006D8170
+-    void OnStatLevelChange(bool b); public:                                     // 0x006D83B0
+-    void SetExperienceStatus(const CRetailVector<long>& status);
+-};
++// CTCHeroExperience::SetExperienceStatus(const std::vector<long>& status) -- the totals, the points and the levels from the list, then the abilities
++// Leaf: ?SetExperienceStatus@CTCHeroExperience@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D8B50, 159 bytes, thiscall, `ret 4`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Calls: UpdateAbilitiesForStat 0x006D8170, OnStatLevelChange 0x006D83B0.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_STATVECTORS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_UPGRADESTAT
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCHeroExperience.h"
+ 
+-void CTCHeroExperience::SetExperienceStatus(const CRetailVector<long>& status)
++void CTCHeroExperience::SetExperienceStatus(const std::vector<long>& status)
+ {
+     TotalExperiencePoints = status[0];
+     ExperiencePointsAvailableToSpend = status[1];
+@@ -46,7 +22,7 @@ void CTCHeroExperience::SetExperienceStatus(const CRetailVector<long>& status)
+         StatExperiencePoints[i] = status[index];
+     for (unsigned int i = 0; i < TrainableStatLevels.size(); ++i, ++index)
+         TrainableStatLevels[i] = status[index];
+-    for (long stat = 0; stat < 10; ++stat)
++    for (long stat = 0; stat < NUMBER_OF_TRAINABLE_HERO_STATS; ++stat)
+         UpdateAbilitiesForStat((EHeroTrainableStatType)stat, false);
+     OnStatLevelChange(false);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6590.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6590.cpp
+index d03351529a..3125393815 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6590.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6590.cpp
+@@ -1,224 +1,15 @@
+-// CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory, long) -- subtracts the amount from the category's experience pool; an overdraft is returned to the spendable pool and the category pool is zeroed
++// CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, long amount) -- pays from the points of the category, the rest from the free points
+ // Leaf: ?SpendExperience@CTCHeroExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z
+-// re-read `mov eax,[ecx+18h] ; lea ; mov edx,[eax]`), ours tests the reloaded value (`test edx,edx ; jge`). Everything else matches.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D6590, length 40 bytes.
+-// Tried: this natural form (42v40, best), a `long& points` reference local (46v40: `shl edx,2 ; add` addressing, the branch
+-// hoisted), `if ((v[c] -= amount) < 0)` (55v40: the subtraction through registers). Next: lane gap: compiler-build flag reuse
+-// (the lane cl.exe 13.10.4035 does not reuse the flags of a memory `sub` across the reload).
+-// Model: CTCHeroExperience in its retail layout (VC7.1 release containers, 12-byte vectors): CTCBase +0..+9, FishingLevel +0xc,
+-// TotalExperiencePoints +0x10, ExperiencePointsAvailableToSpend +0x14, StatExperiencePoints +0x18, TrainableStatLevels +0x24,
+-// ExperienceMultiplierParam +0x30, LastExperienceMultiplierParam +0x34, ExperienceAttenuationTimer +0x38, AbleToGainExperience
+-// +0x3c, Pickups +0x40, ExperienceSpentOnStats +0x44, AttackHistory +0x50, PDef +0x54, PHeroCombatDef +0x58 (counted
+-// CDefPointer), PHeroStatsDef +0x5c. engine/CTCHeroExperience.h carries the Ego_r.pdb debug-STL layout (TrainableStatLevels
+-// +0x28, PDef +0x70, ...), which disagrees with the retail offsets from +0x24 on, so the class is modelled locally (as the
+-// landed 0x006D8CA0 Copy and 0x006D6850 GetCategoryTrainableStatIsIn do). The def classes carry Ego_r.pdb member names at
+-// their retail offsets; only the members the bodies read are placed. CTCCombat_Calls / CWorld_Calls: engine/CTCCombat.h and
+-// engine/CWorld.h hold those classes' data layouts; only calls are needed here, so they are call-only structs.
+-// Shape: the vector's operator[] is STLport's `*(begin() + n)` through an inline begin() accessor (`_SweepBegin1()`): the element
+-//   address is formed from the accessor's returned pointer plus the scaled index as retail; `first[n]` folds the index into the
+-//   load and recolours the registers (the GOTCHAS wave-25 rule, confirmed on the RTM compiler).
+-struct CTCBaseComponent;
+-
+-struct CInterfaceMap {
+-    struct SEntry { long type; CTCBaseComponent* component; };
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const long* type);       // 0x0040F020
+-};
+-
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];             // +0x20
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad4c[0x20];
+-    unsigned long ThingTypeFlags;               // +0x6c (bit 3: creature)
+-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
+-            if (it == map->last || interfaceType < it->type)
+-                it = map->last;
+-            *ppOut = (T*)it->component;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CThingCreatureBase : public CThing { public:
+-    bool IsChild() const;                       // 0x00661F70
+-};
+-
+-struct CTCCombat_Calls {
+-    void SetMeleeFlourishValid(bool valid);     // 0x00733E10
+-};
+-
+-struct CWorld_Calls {
+-    static long __fastcall GetFrame();          // 0x0049D870
+-};
+-extern long g_FramesPerSecond;                  // 0x01375550
+-
+-template<class T> struct CRetailVector {
+-    T* _Myfirst;
+-    T* _Mylast;
+-    T* _Myend;
+-    T* begin() const { return _Myfirst; }
+-    T* end() const { return _Mylast; }
+-    unsigned long size() const { return _Mylast - _Myfirst; }
+-    T* _SweepBegin1() const { return _Myfirst; }
+-    T& operator[](unsigned long i) const { return *(_SweepBegin1() + i); }
+-};
+-
+-struct CRetailList { void* _Myhead; };
+-
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1
+-    long m_count;                               // +0x04
+-};
+-
+-template<class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_count; }
+-    ~CDefPointer()
+-    {
+-        if (Object)
+-            if (--Object->m_count == 0)
+-                Object->Destroy();
+-    }
+-    T* operator->() const { return Object; }
+-    bool IsValid() const { return Object != 0; }
+-};
+-
+-class CFloatRange { public:
+-    float HighValue;
+-    float LowValue;
+-};
+-
+-class CTCHeroExperience;
+-class CHeroAbilityStatWeight { public:
+-    unsigned char StatWeights[0xc];
+-    float GetParameter(const CTCHeroExperience& experience) const;   // 0x00851BD0
+-};
+-
+-class CAttackHistoryCombo { public:
+-    CRetailVector<long> AttackCombo;            // +0x00
+-    float Multiplier;                           // +0x0c
+-    bool IsComboSuccess(const CRetailList& history) const;   // 0x006D7080
+-};
+-
+-class CComboMultiplierData { public:
+-    unsigned char ComboMultiplier[0xc];
+-    float ExperienceMultiplierNumSecondsForAttenuation;     // +0x0c
+-    float ExperienceMultiplierParamDecayDeltaPerSecond;     // +0x10
+-};
+-
+-class CHeroExperienceDef { public:
+-    unsigned char _base[0x28];
+-    CRetailVector<long> ExperienceLevelThresholds;          // +0x28
+-    CRetailVector<long> HeroLevelTitles;                    // +0x34
+-    CRetailVector<long> FallbackMultipliers;                // +0x40
+-    unsigned char SoundIntensityThresholds[0xc];            // +0x4c
+-    unsigned char ComboMultiplierMap[0xc];                  // +0x58
+-    float ExperienceMultiplierParamPerUnitComboMultiplier;  // +0x64
+-    float ExperienceMultiplierRegionChangeMultiplier;       // +0x68
+-    unsigned char ComboMultiplierIncrease[0xc];             // +0x6c
+-    unsigned char ComboMultiplierLock[0xc];                 // +0x78
+-    unsigned char ComboMultiplierLost[0xc];                 // +0x84
+-    unsigned char ComboMultiplierRunningHitsIncrease[0xc];  // +0x90
+-    unsigned char StatIncreasePerHitType[0xc];              // +0x9c
+-    CRetailVector<CAttackHistoryCombo> AttackHistoryCombos; // +0xa8
+-};
+-
+-class CHeroCombatDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x44];
+-    CFloatRange RangedAccuracyPercentWithStats;             // +0x4c
+-    CHeroAbilityStatWeight RangedAccuracyWeighting;         // +0x54
+-    unsigned char _pad60[0x90];
+-    CFloatRange MeleeStrikeAnimationSpeedFractionWithStats; // +0xf0
+-    CHeroAbilityStatWeight MeleeStrikeAnimationSpeedWeighting;  // +0xf8
+-};
+-
+-class CAbilityTrackLevelDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceCost;                        // +0x3c
+-    long AbilityUnlocked;                       // +0x40
+-    long Description;                           // +0x44
+-};
+-
+-class CAbilityTrackDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceStat;                        // +0x3c
+-    CRetailVector<CAbilityTrackLevelDef> Abilities;   // +0x40
+-    long MaxedOutDescription;                   // +0x4c
+-};
+-
+-class CHeroStatsDef { public:
+-    unsigned char _pad00[0xfc];
+-    CRetailVector<CAbilityTrackDef> StatLevels;             // +0xfc
+-    CRetailVector<float> MaxHitPointsPerHealthLevel;        // +0x108
+-    CRetailVector<long> MaxStaminaPointsPerMagicPowerLevel; // +0x114
+-    CRetailVector<float> SoundDistanceMultiplierPerStealthLevel;   // +0x120
+-    CRetailVector<float> VisibilityMultiplierPerStealthLevel;      // +0x12c
+-};
+-
+-enum EHeroExperienceStatCategory { HERO_EXPERIENCE_STAT_CATEGORY_NULL };
+-enum EHeroTrainableStatType { HERO_TRAINABLE_STAT_NULL };
+-
+-class CTCHeroExperience {
+-public:
+-    virtual void v00();
+-    CThing* ParentThing;                                    // +0x04
+-    bool ToBeRemoved;                                       // +0x08
+-    bool IsInGlobalUpdateTCs;                               // +0x09
+-    long FishingLevel;                                      // +0x0c
+-    long TotalExperiencePoints;                             // +0x10
+-    long ExperiencePointsAvailableToSpend;                  // +0x14
+-    CRetailVector<long> StatExperiencePoints;               // +0x18
+-    CRetailVector<long> TrainableStatLevels;                // +0x24
+-    float ExperienceMultiplierParam;                        // +0x30
+-    float LastExperienceMultiplierParam;                    // +0x34
+-    long ExperienceAttenuationTimer;                        // +0x38
+-    bool AbleToGainExperience;                              // +0x3c
+-    CRetailList Pickups;                                    // +0x40
+-    CRetailVector<long> ExperienceSpentOnStats;             // +0x44
+-    CRetailList AttackHistory;                              // +0x50
+-    CHeroExperienceDef* PDef;                               // +0x54
+-    CDefPointer<CHeroCombatDef> PHeroCombatDef;             // +0x58
+-    CHeroStatsDef* PHeroStatsDef;                           // +0x5c
+-
+-    EHeroExperienceStatCategory GetCategoryTrainableStatIsIn(EHeroTrainableStatType stat) const
+-    {
+-        return (EHeroExperienceStatCategory)PHeroStatsDef->StatLevels[stat].ExperienceStat;
+-    }
+-    void SpendExperience(EHeroExperienceStatCategory category, long amount);
+-    void SpendExperience(EHeroTrainableStatType stat, long amount);
+-    bool IsAbleToBreakDownDoors() const;
+-    long GetRoughExperienceLevel() const;
+-    float GetSoundRadiusMultiplier() const;
+-    float GetVisibilityMultiplier() const;
+-    long GetTrainableStatMaxLevel(EHeroTrainableStatType stat) const;
+-    long GetCostToUpgradeTrainableStat(EHeroTrainableStatType stat) const;
+-    float GetMeleeStrikeAnimationSpeedMultiplier() const;
+-    long GetShotAccuracyPercentage() const;
+-    float GetAttackVariationMultiplier() const;
+-    void OnRegionLoad();
+-    const CComboMultiplierData& GetActiveComboMultiplierData() const;   // 0x006D72D0
+-    long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+-    long GetExperiencePickupMultiplierForParam(float param) const
+-    {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+-        if (multiplier < 1)
+-            multiplier = 1;
+-        return multiplier;
+-    }
+-    long GetExperiencePickUpMultiplier() const { return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam); }
+-    long GetExperienceFallbackMultiplier() const;
+-    long GetExperienceMultiplierFallbackIndex() const;
+-    void OnComboMultiplierDecrease();
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D6590, 40 bytes, thiscall, `ret 8`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_STATVECTORS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_SPENDEXPERIENCE
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCHeroExperience.h"
+ 
+ void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, long amount)
+ {
+@@ -227,4 +18,4 @@ void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, lo
+         ExperiencePointsAvailableToSpend += StatExperiencePoints[category];
+         StatExperiencePoints[category] = 0;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6f60.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6f60.cpp
+index b10bf12ff3..eabcb9f436 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6f60.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_SpendExperience_006d6f60.cpp
+@@ -1,224 +1,21 @@
+-// CTCHeroExperience::SpendExperience(EHeroTrainableStatType, long) -- spends experience on the category the trainable stat belongs to (GetCategoryTrainableStatIsIn + the category overload, both inlined)
++// CTCHeroExperience::SpendExperience(EHeroTrainableStatType stat, long amount) -- pays from the points of the category of the stat
+ // Leaf: ?SpendExperience@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z
+-// overload); the category lookup (PHeroStatsDef +0x5c -> StatLevels +0xfc, 0x50-byte records, ExperienceStat at +0x3c) matches.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D6F60, length 59 bytes (+ int3 padding).
+-// Tried: this natural form (61v59, best), the `long& points` local (69v59). Next: lane gap: compiler-build flag reuse (see 0x006D6590).
+-// Model: CTCHeroExperience in its retail layout (VC7.1 release containers, 12-byte vectors): CTCBase +0..+9, FishingLevel +0xc,
+-// TotalExperiencePoints +0x10, ExperiencePointsAvailableToSpend +0x14, StatExperiencePoints +0x18, TrainableStatLevels +0x24,
+-// ExperienceMultiplierParam +0x30, LastExperienceMultiplierParam +0x34, ExperienceAttenuationTimer +0x38, AbleToGainExperience
+-// +0x3c, Pickups +0x40, ExperienceSpentOnStats +0x44, AttackHistory +0x50, PDef +0x54, PHeroCombatDef +0x58 (counted
+-// CDefPointer), PHeroStatsDef +0x5c. engine/CTCHeroExperience.h carries the Ego_r.pdb debug-STL layout (TrainableStatLevels
+-// +0x28, PDef +0x70, ...), which disagrees with the retail offsets from +0x24 on, so the class is modelled locally (as the
+-// landed 0x006D8CA0 Copy and 0x006D6850 GetCategoryTrainableStatIsIn do). The def classes carry Ego_r.pdb member names at
+-// their retail offsets; only the members the bodies read are placed. CTCCombat_Calls / CWorld_Calls: engine/CTCCombat.h and
+-// engine/CWorld.h hold those classes' data layouts; only calls are needed here, so they are call-only structs.
+-// Shape: the vector's operator[] is STLport's `*(begin() + n)` through an inline begin() accessor (`_SweepBegin1()`): the element
+-//   address is formed from the accessor's returned pointer plus the scaled index as retail; `first[n]` folds the index into the
+-//   load and recolours the registers (the GOTCHAS wave-25 rule, confirmed on the RTM compiler).
+-struct CTCBaseComponent;
+-
+-struct CInterfaceMap {
+-    struct SEntry { long type; CTCBaseComponent* component; };
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const long* type);       // 0x0040F020
+-};
+-
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];             // +0x20
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad4c[0x20];
+-    unsigned long ThingTypeFlags;               // +0x6c (bit 3: creature)
+-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
+-            if (it == map->last || interfaceType < it->type)
+-                it = map->last;
+-            *ppOut = (T*)it->component;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-
+-class CThingCreatureBase : public CThing { public:
+-    bool IsChild() const;                       // 0x00661F70
+-};
+-
+-struct CTCCombat_Calls {
+-    void SetMeleeFlourishValid(bool valid);     // 0x00733E10
+-};
+-
+-struct CWorld_Calls {
+-    static long __fastcall GetFrame();          // 0x0049D870
+-};
+-extern long g_FramesPerSecond;                  // 0x01375550
+-
+-template<class T> struct CRetailVector {
+-    T* _Myfirst;
+-    T* _Mylast;
+-    T* _Myend;
+-    T* begin() const { return _Myfirst; }
+-    T* end() const { return _Mylast; }
+-    unsigned long size() const { return _Mylast - _Myfirst; }
+-    T* _SweepBegin1() const { return _Myfirst; }
+-    T& operator[](unsigned long i) const { return *(_SweepBegin1() + i); }
+-};
+-
+-struct CRetailList { void* _Myhead; };
+-
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1
+-    long m_count;                               // +0x04
+-};
+-
+-template<class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_count; }
+-    ~CDefPointer()
+-    {
+-        if (Object)
+-            if (--Object->m_count == 0)
+-                Object->Destroy();
+-    }
+-    T* operator->() const { return Object; }
+-    bool IsValid() const { return Object != 0; }
+-};
+-
+-class CFloatRange { public:
+-    float HighValue;
+-    float LowValue;
+-};
+-
+-class CTCHeroExperience;
+-class CHeroAbilityStatWeight { public:
+-    unsigned char StatWeights[0xc];
+-    float GetParameter(const CTCHeroExperience& experience) const;   // 0x00851BD0
+-};
+-
+-class CAttackHistoryCombo { public:
+-    CRetailVector<long> AttackCombo;            // +0x00
+-    float Multiplier;                           // +0x0c
+-    bool IsComboSuccess(const CRetailList& history) const;   // 0x006D7080
+-};
+-
+-class CComboMultiplierData { public:
+-    unsigned char ComboMultiplier[0xc];
+-    float ExperienceMultiplierNumSecondsForAttenuation;     // +0x0c
+-    float ExperienceMultiplierParamDecayDeltaPerSecond;     // +0x10
+-};
+-
+-class CHeroExperienceDef { public:
+-    unsigned char _base[0x28];
+-    CRetailVector<long> ExperienceLevelThresholds;          // +0x28
+-    CRetailVector<long> HeroLevelTitles;                    // +0x34
+-    CRetailVector<long> FallbackMultipliers;                // +0x40
+-    unsigned char SoundIntensityThresholds[0xc];            // +0x4c
+-    unsigned char ComboMultiplierMap[0xc];                  // +0x58
+-    float ExperienceMultiplierParamPerUnitComboMultiplier;  // +0x64
+-    float ExperienceMultiplierRegionChangeMultiplier;       // +0x68
+-    unsigned char ComboMultiplierIncrease[0xc];             // +0x6c
+-    unsigned char ComboMultiplierLock[0xc];                 // +0x78
+-    unsigned char ComboMultiplierLost[0xc];                 // +0x84
+-    unsigned char ComboMultiplierRunningHitsIncrease[0xc];  // +0x90
+-    unsigned char StatIncreasePerHitType[0xc];              // +0x9c
+-    CRetailVector<CAttackHistoryCombo> AttackHistoryCombos; // +0xa8
+-};
+-
+-class CHeroCombatDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x44];
+-    CFloatRange RangedAccuracyPercentWithStats;             // +0x4c
+-    CHeroAbilityStatWeight RangedAccuracyWeighting;         // +0x54
+-    unsigned char _pad60[0x90];
+-    CFloatRange MeleeStrikeAnimationSpeedFractionWithStats; // +0xf0
+-    CHeroAbilityStatWeight MeleeStrikeAnimationSpeedWeighting;  // +0xf8
+-};
+-
+-class CAbilityTrackLevelDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceCost;                        // +0x3c
+-    long AbilityUnlocked;                       // +0x40
+-    long Description;                           // +0x44
+-};
+-
+-class CAbilityTrackDef { public:
+-    unsigned char _base[0x3c];
+-    long ExperienceStat;                        // +0x3c
+-    CRetailVector<CAbilityTrackLevelDef> Abilities;   // +0x40
+-    long MaxedOutDescription;                   // +0x4c
+-};
+-
+-class CHeroStatsDef { public:
+-    unsigned char _pad00[0xfc];
+-    CRetailVector<CAbilityTrackDef> StatLevels;             // +0xfc
+-    CRetailVector<float> MaxHitPointsPerHealthLevel;        // +0x108
+-    CRetailVector<long> MaxStaminaPointsPerMagicPowerLevel; // +0x114
+-    CRetailVector<float> SoundDistanceMultiplierPerStealthLevel;   // +0x120
+-    CRetailVector<float> VisibilityMultiplierPerStealthLevel;      // +0x12c
+-};
+-
+-enum EHeroExperienceStatCategory { HERO_EXPERIENCE_STAT_CATEGORY_NULL };
+-enum EHeroTrainableStatType { HERO_TRAINABLE_STAT_NULL };
+-
+-class CTCHeroExperience {
+-public:
+-    virtual void v00();
+-    CThing* ParentThing;                                    // +0x04
+-    bool ToBeRemoved;                                       // +0x08
+-    bool IsInGlobalUpdateTCs;                               // +0x09
+-    long FishingLevel;                                      // +0x0c
+-    long TotalExperiencePoints;                             // +0x10
+-    long ExperiencePointsAvailableToSpend;                  // +0x14
+-    CRetailVector<long> StatExperiencePoints;               // +0x18
+-    CRetailVector<long> TrainableStatLevels;                // +0x24
+-    float ExperienceMultiplierParam;                        // +0x30
+-    float LastExperienceMultiplierParam;                    // +0x34
+-    long ExperienceAttenuationTimer;                        // +0x38
+-    bool AbleToGainExperience;                              // +0x3c
+-    CRetailList Pickups;                                    // +0x40
+-    CRetailVector<long> ExperienceSpentOnStats;             // +0x44
+-    CRetailList AttackHistory;                              // +0x50
+-    CHeroExperienceDef* PDef;                               // +0x54
+-    CDefPointer<CHeroCombatDef> PHeroCombatDef;             // +0x58
+-    CHeroStatsDef* PHeroStatsDef;                           // +0x5c
+-
+-    EHeroExperienceStatCategory GetCategoryTrainableStatIsIn(EHeroTrainableStatType stat) const
+-    {
+-        return (EHeroExperienceStatCategory)PHeroStatsDef->StatLevels[stat].ExperienceStat;
+-    }
+-    void SpendExperience(EHeroExperienceStatCategory category, long amount);
+-    void SpendExperience(EHeroTrainableStatType stat, long amount);
+-    bool IsAbleToBreakDownDoors() const;
+-    long GetRoughExperienceLevel() const;
+-    float GetSoundRadiusMultiplier() const;
+-    float GetVisibilityMultiplier() const;
+-    long GetTrainableStatMaxLevel(EHeroTrainableStatType stat) const;
+-    long GetCostToUpgradeTrainableStat(EHeroTrainableStatType stat) const;
+-    float GetMeleeStrikeAnimationSpeedMultiplier() const;
+-    long GetShotAccuracyPercentage() const;
+-    float GetAttackVariationMultiplier() const;
+-    void OnRegionLoad();
+-    const CComboMultiplierData& GetActiveComboMultiplierData() const;   // 0x006D72D0
+-    long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+-    long GetExperiencePickupMultiplierForParam(float param) const
+-    {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 0.5);
+-        if (multiplier < 1)
+-            multiplier = 1;
+-        return multiplier;
+-    }
+-    long GetExperiencePickUpMultiplier() const { return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam); }
+-    long GetExperienceFallbackMultiplier() const;
+-    long GetExperienceMultiplierFallbackIndex() const;
+-    void OnComboMultiplierDecrease();
+-};
+-
+-void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, long amount)
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D6F60, 59 bytes, thiscall, `ret 8`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// The overload for the category (0x006D6590) and GetCategoryTrainableStatIsIn (0x006D6850) are expanded.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_BLOCK_THRESHOLDS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_CATEGORY_BODY
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_SPENDEXPERIENCE
++#define FABLE_RETAIL_CHEROSTATSDEF_STATLEVELS
++#define FABLE_RETAIL_CHEROCOMBATDEF_BLOCK_THRESHOLDS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCHeroExperience.h"
++
++inline void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, long amount)
+ {
+     StatExperiencePoints[category] -= amount;
+     if (StatExperiencePoints[category] < 0) {
+@@ -230,4 +27,4 @@ void CTCHeroExperience::SpendExperience(EHeroExperienceStatCategory category, lo
+ void CTCHeroExperience::SpendExperience(EHeroTrainableStatType stat, long amount)
+ {
+     SpendExperience(GetCategoryTrainableStatIsIn(stat), amount);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_UpdateAbilitiesForStat_006d8170.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_UpdateAbilitiesForStat_006d8170.cpp
+index 4b4c7fa257..fdd6e17e25 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_UpdateAbilitiesForStat_006d8170.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_UpdateAbilitiesForStat_006d8170.cpp
+@@ -1,184 +1,66 @@
+-// CTCHeroExperience::UpdateAbilitiesForStat(EHeroTrainableStatType stat, bool silent) -- after a trainable stat changes, refresh what it drives: for stat 1 the creature's max health (per-level table + the hero stats' extra max health), for stat 9 the hero stats' max stamina (per-level table + extra max stamina); unless silent, the gain in the maximum is also added to the current value
++// CTCHeroExperience::UpdateAbilitiesForStat(EHeroTrainableStatType stat, bool silent) -- the new maximum of health or stamina after a stat change
+ // Leaf: ?UpdateAbilitiesForStat@CTCHeroExperience@@AAEXW4EHeroTrainableStatType@@_N@Z
+-//
+-// Retail 0x006D8170, 383 bytes (+17 int3 padding, `ret 8`). Ego_r.pdb `?UpdateAbilitiesForStat@CTCHeroExperience@@AAEXW4EHeroTrainableStatType@@_N@Z`;
+-// called for every stat by the landed UpdateAbilitiesForAllStats 0x006D8AD0.
+-// Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound const @ 0x004365B0 (stat 1: the extra-health lookup goes through a
+-// const thing) and non-const @ 0x0040F020 (stat 9), CThingPhysical::SetMaxHealth(float, bool) @ 0x006A5260,
+-// CThingPhysical::ModifyHealth(float, bool) (virtual slot 59, +0xEC), CTCHeroStats::SetMaxStamina(long) @ 0x0057A730,
+-// CTCHeroStats::ModifyStaminaBy(long) @ 0x0057B1DB; float pool 0.0f @ 0x0122DEDC.
+-// Shape: the level index is STLport `min(level, (long)table.size() - 1)` returning a reference (the size temporary is homed in
+-// the dead `stat` slot, as is the new max health later); the increase is clamped at zero; HasTC(4) is `test byte ptr
+-// [thing+20h],10h`. Stat 1 reads the extra health through the const out-parameter GetInterface (component in eax; a returned
+-// GetTC lands it in ecx and rotates every later register), stat 9 through HasTC + the end/hit ternary GetTC; ExtraMaxStamina is
+-// read into a named local before the level lookup (ebx, pushed at entry). Same-TU `auto_inline(off)` LowerBound stand-ins
+-// (both overloads) let the stat-9 key share the dead argument slot with the size temporary.
+-// Layout: retail CTCHeroExperience TrainableStatLevels +0x24, PHeroStatsDef +0x5c (landed model, engine header has PDB offsets);
+-// CHeroStatsDef MaxHitPointsPerHealthLevel +0x108, MaxStaminaPointsPerMagicPowerLevel +0x114 (as the landed 0x006D64B0 model);
+-// retail CTCHeroStats (PDB -8): MaxStamina +0x5c, ExtraMaxHealth +0x8c, ExtraMaxStamina +0x90; CThingPhysical MaxHealth +0xb0.
+-// Layout (supersedes any local-model note above): engine/CTCHeroStats.h now has the retail STLport 4.6 offsets, so the data
+-//   members come from the shared header; the class below keeps only the declarations this body needs.
+-#include "fable_compiler.h"
+-#define CTCHeroStats CTCHeroStatsDonor
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D8170, 385 bytes, thiscall, `ret 8`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Calls: CThingPhysical::SetMaxHealth 0x006A5260, ModifyHealth (slot 59), CTCHeroStats::SetMaxStamina 0x0057A730, ModifyStaminaBy 0x0057B1DB.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHMODIFIERS
++#define FABLE_RETAIL_CTHINGPHYSICAL_MAXHEALTH
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_STATVECTORS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_UPGRADESTAT
++#define FABLE_RETAIL_CHEROSTATSDEF_VECTORS
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_EXTRAMAX
++#define FABLE_RETAIL_CTCHEROSTATS_STAMINA
++#define FABLE_RETAIL_CTCHEROSTATS_MODIFYSTAMINA
++#define FABLE_RETAIL_HUD_STAMINA_PASS30
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CThingPhysical.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CHeroStatsDef.h"
+ #include "engine/CTCHeroStats.h"
+-#undef CTCHeroStats
+-class CTCBase;
+-// agentNF15: the stand-in CInterfaceMap struct is the explicit specialisation of CVectorMap<ETCInterfaceType, CTCBase*> (the landed
+-//   0x0074EE90 idiom); 0x0040F020 is its LowerBound (NF14 / established spelling).
+-enum ETCInterfaceType { };
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class C> class CVectorMap;
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
+-    typedef std::pair<ETCInterfaceType, CTCBase*> value_type;
+-    value_type* _M_start;                                   // +0x00 (the STLport vector)
+-    value_type* _M_finish;                                  // +0x04
+-    const value_type* LowerBound(const ETCInterfaceType& key) const;   // 0x004365B0
+-    value_type* LowerBound(const ETCInterfaceType& key);    // 0x0040F020
+-};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-#pragma auto_inline(off)
+-// Same-TU stand-ins for CVectorMap::LowerBound 0x0040F020 / const 0x004365B0 (STLport lower_bound over the 8-byte
+-// {type, component} entries): VC7.1 then knows the key's address does not escape.
+-// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
+-inline __declspec(noinline) CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key)
+-{
+-    value_type* it = _M_start;
+-    int len = int(_M_finish - _M_start);
+-    while (len > 0) {
+-        int half = len / 2;
+-        value_type* middle = it + half;
+-        if (middle->first < key) {
+-            it = middle + 1;
+-            len = len - half - 1;
+-        } else
+-            len = half;
+-    }
+-    return it;
+-}
+-inline __declspec(noinline) const CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key) const
+-{
+-    const value_type* it = _M_start;
+-    int len = int(_M_finish - _M_start);
+-    while (len > 0) {
+-        int half = len / 2;
+-        const value_type* middle = it + half;
+-        if (middle->first < key) {
+-            it = middle + 1;
+-            len = len - half - 1;
+-        } else
+-            len = half;
+-    }
+-    return it;
+-}
+-#pragma auto_inline(on)
+-class CThing { public:
+-    virtual void _v00(); virtual void _v01(); virtual void _v02(); virtual void _v03(); virtual void _v04();
+-    virtual void _v05(); virtual void _v06(); virtual void _v07(); virtual void _v08(); virtual void _v09();
+-    virtual void _v10(); virtual void _v11(); virtual void _v12(); virtual void _v13(); virtual void _v14();
+-    virtual void _v15(); virtual void _v16(); virtual void _v17(); virtual void _v18(); virtual void _v19();
+-    virtual void _v20(); virtual void _v21(); virtual void _v22(); virtual void _v23(); virtual void _v24();
+-    virtual void _v25(); virtual void _v26(); virtual void _v27(); virtual void _v28(); virtual void _v29();
+-    virtual void _v30(); virtual void _v31(); virtual void _v32(); virtual void _v33(); virtual void _v34();
+-    virtual void _v35(); virtual void _v36(); virtual void _v37(); virtual void _v38(); virtual void _v39();
+-    virtual void _v40(); virtual void _v41(); virtual void _v42(); virtual void _v43(); virtual void _v44();
+-    virtual void _v45(); virtual void _v46(); virtual void _v47(); virtual void _v48(); virtual void _v49();
+-    virtual void _v50(); virtual void _v51(); virtual void _v52(); virtual void _v53(); virtual void _v54();
+-    virtual void _v55(); virtual void _v56(); virtual void _v57(); virtual void _v58();
+-    virtual void ModifyHealth(float amount, bool flag);     // slot 59 (+0xEC): CThingPhysical::ModifyHealth @ 0x006A68F0
+-    unsigned char _pad04[0x20 - 0x04];
+-    unsigned long m_presentBits[9];                         // +0x20 interface-present bitset
+-    CInterfaceMap m_interfaces;                             // +0x44
+-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+-    template<class T> FABLE_FORCEINLINE T* GetTC(long type)
+-    {
+-        ETCInterfaceType key = (ETCInterfaceType)type;
+-        CInterfaceMap* map = &m_interfaces;
+-        CInterfaceMap::value_type* it = map->LowerBound(key);
+-        return (T*)((it == map->_M_finish || type < it->first) ? map->_M_finish : it)->second;
+-    }
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(const T** ppOut, long type) const
+-    {
+-        if (m_presentBits[type >> 5] & (1UL << (type & 31))) {
+-            ETCInterfaceType key = (ETCInterfaceType)type;
+-            const CInterfaceMap* map = &m_interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound(key);
+-            *ppOut = (const T*)((it == map->_M_finish || type < it->first) ? map->_M_finish : it)->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-class CThingPhysical : public CThing { public:
+-    unsigned char _pad4c[0xb0 - 0x4c];
+-    float MaxHealth;                                        // +0xb0
+-    void SetMaxHealth(float health, bool flag);             // 0x006A5260
+-};
+-class CTCHeroStats : public CTCHeroStatsDonor {
+- public:
+-    void SetMaxStamina(long maxStamina);                    // 0x0057A730
+-    void ModifyStaminaBy(long amount);                      // 0x0057B1DB
+-};
+-
+-template <class T> inline const T& Min(const T& a, const T& b) { return b < a ? b : a; }   // STLport min
+-template <class T> struct CRetailVector {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    T& operator[](unsigned long i) const { return _M_start[i]; }
+-};
+-class CHeroStatsDef { public:
+-    unsigned char _pad00[0x108];
+-    CRetailVector<float> MaxHitPointsPerHealthLevel;        // +0x108
+-    CRetailVector<long>  MaxStaminaPointsPerMagicPowerLevel;   // +0x114
+-};
+-enum EHeroTrainableStatType { HERO_TRAINABLE_STAT_HEALTH = 1, HERO_TRAINABLE_STAT_MAGIC_POWER = 9 };
+-
+-class CTCHeroExperience {
+-public:
+-    virtual void v00();
+-    CThingPhysical* ParentThing;                            // +0x04
+-    bool ToBeRemoved;                                       // +0x08
+-    bool IsInGlobalUpdateTCs;                               // +0x09
+-    unsigned char _pad0c[0x24 - 0x0c];
+-    CRetailVector<long> TrainableStatLevels;                // +0x24
+-    unsigned char _pad30[0x5c - 0x30];
+-    CHeroStatsDef* PHeroStatsDef;                           // +0x5c
+-    private: void UpdateAbilitiesForStat(EHeroTrainableStatType stat, bool silent); public:
+-};
+ 
+ void CTCHeroExperience::UpdateAbilitiesForStat(EHeroTrainableStatType stat, bool silent)
+ {
+-    if (stat == HERO_TRAINABLE_STAT_HEALTH) {
+-        CThingPhysical* creature = ParentThing;
++    if (stat == HERO_STAT_STRENGTH_HEALTH) {
++        CThingPhysical& creature = (CThingPhysical&)GetParentThing();
+         float extra = 0.0f;
+-        const CThing* thing = creature;
+-        const CTCHeroStats* heroStats;
+-        if (thing->GetInterface(&heroStats, 4))
+-            extra = heroStats->ExtraMaxHealth;
+-        const long& level = Min(TrainableStatLevels[1], (long)PHeroStatsDef->MaxHitPointsPerHealthLevel.size() - 1);
+-        float maxHealth = PHeroStatsDef->MaxHitPointsPerHealthLevel[level] + extra;
+-        float increase = maxHealth - creature->MaxHealth;
++        const CTCHeroStats* hero_stats;
++        if (creature.PeekTC(TCI_HERO_STATS, &hero_stats))
++            extra = hero_stats->GetExtraMaxHealth();
++        float max_health = PHeroStatsDef->MaxHitPointsPerHealthLevel[std::min(TrainableStatLevels[HERO_STAT_STRENGTH_HEALTH], (long)PHeroStatsDef->MaxHitPointsPerHealthLevel.size() - 1)] + extra;
++        float increase = max_health - creature.GetMaxHealth();
+         if (increase < 0.0f)
+             increase = 0.0f;
+-        creature->SetMaxHealth(maxHealth, false);
++        creature.SetMaxHealth(max_health, false);
+         if (!silent)
+-            creature->ModifyHealth(increase, false);
+-    } else if (stat == HERO_TRAINABLE_STAT_MAGIC_POWER) {
+-        CThing* thing = ParentThing;
+-        if (thing->HasTC(4)) {
+-            CTCHeroStats* stats = thing->GetTC<CTCHeroStats>(4);
+-            long extra = stats->ExtraMaxStamina;
+-            const long& level = Min(TrainableStatLevels[9], (long)PHeroStatsDef->MaxStaminaPointsPerMagicPowerLevel.size() - 1);
+-            long maxStamina = PHeroStatsDef->MaxStaminaPointsPerMagicPowerLevel[level] + extra;
+-            long increase = maxStamina - stats->MaxStamina;
++            creature.ModifyHealth(increase, false);
++    } else if (stat == HERO_STAT_WILL_MAGIC_POWER) {
++        CTCHeroStats* hero_stats;
++        if (GetParentThing().GetTC(TCI_HERO_STATS, &hero_stats)) {
++            long extra = hero_stats->GetExtraMaxStamina();
++            long max_stamina = PHeroStatsDef->MaxStaminaPointsPerMagicPowerLevel[std::min(TrainableStatLevels[HERO_STAT_WILL_MAGIC_POWER], (long)PHeroStatsDef->MaxStaminaPointsPerMagicPowerLevel.size() - 1)] + extra;
++            long increase = max_stamina - hero_stats->GetMaxStamina();
+             if (increase < 0)
+                 increase = 0;
+-            stats->SetMaxStamina(maxStamina);
++            hero_stats->SetMaxStamina(max_stamina);
+             if (!silent)
+-                stats->ModifyStaminaBy(increase);
++                hero_stats->ModifyStaminaBy(increase);
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6d/CTCHeroExperience_UpdateComboMultiplier_006d7f20.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_UpdateComboMultiplier_006d7f20.cpp
+index 74d89da395..5f44ac43c9 100644
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_UpdateComboMultiplier_006d7f20.cpp
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_UpdateComboMultiplier_006d7f20.cpp
+@@ -1,116 +1,80 @@
+-// CTCHeroExperience::UpdateComboMultiplier(bool) -- after a combo-multiplier change: re-enables the melee flourish on a rise, records the best multiplier, reports it to the scoreboard and plays the lock / increase / running-hits sound
++// CTCHeroExperience::UpdateComboMultiplier(bool) -- the multiplier has changed: flourish, best multiplier, scoreboard, and the sound for a locked or a higher multiplier
+ // Leaf: ?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z
+-// Name (2026-12-24): 0x006D7640 is the anonymous-namespace PlayCombatMultiplierSound(CThing&, const map<long, CDefString>&, long) of both PDBs; the map type comes from stlport/fable_map.h.
+-// Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D7F20, 435 bytes (+ int3 padding), `ret 4` (the bool parameter is unused;
+-// its slot homes the interface-lookup keys).
+-// Callees: __ftol2 0x00BFEA70, CVectorMap::LowerBound 0x0040F020 (inline lookups CTCCombat 0x30, CTCHeroStats 4,
+-// CTCHeroOnlineScoreboard 0x10D), CTCCombat::SetMeleeFlourishValid 0x00733E10, UpdateScoreForActivity 0x0055F3B0,
+-// CTCHeroExperience::GetExperienceFallbackMultiplierForMultiplier 0x006D73D0, the __fastcall PlayCombatMultiplierSound
+-// (CThing&, const map<long,CDefString>&, long) 0x006D7640, and 0x006D63A0 (a `long () const` member computing a count from
+-// the multiplier param; PDB name not pinned, modelled as GetRunningNumHits from the RunningHitsIncrease sound it feeds).
+-// Shape: the current and last pickup multipliers are the inline GetExperiencePickupMultiplierForParam over the two params
+-// (VC7.1 CSEs the shared `1 / PerUnitComboMultiplier` reciprocal: `fld 1.0 ; fdiv [def+64h]`); the multiplier is kept in a
+-// frame word for the scoreboard fild. The fallback comparison uses the inline GetExperienceFallbackMultiplier (the pickup
+-// multiplier recomputed after the calls); the three sounds are an if / else-if / else chain with the call in every arm.
+-// Model: CTCHeroExperience in its retail layout (12-byte STLport vectors, 4-byte lists; engine/CTCHeroExperience.h has the
+-// Ego_r.pdb debug-STL offsets), as in the landed 0x006D64B0. CTCHeroStats::MaximumMultiplier is +0x98 (PDB +0xA0, retail
+-// CTCHeroStats sits 8 below the PDB as in the landed 0x0057B327).
+-// Layout (supersedes any local-model note above): engine/CTCHeroStats.h now has the retail STLport 4.6 offsets, so the data
+-//   members come from the shared header; the class below keeps only the declarations this body needs.
+-#define CTCHeroStats CTCHeroStatsDonor
+-#include "engine/CTCHeroStats.h"
+-#undef CTCHeroStats
+-struct CTCBaseComponent;
+-
+-class CTCBase;
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006D7F20, 435 bytes, thiscall, `ret 4`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Calls: CTCCombat::SetMeleeFlourishValid 0x00733E10, CTCHeroOnlineScoreboard::UpdateScoreForActivity 0x0055F3B0, GetExperienceFallbackMultiplierForMultiplier 0x006D73D0 (twice),
++//   PlayCombatMultiplierSound 0x006D7640 (anonymous namespace), GetRunningNumHits 0x006D63A0, CVectorMap::lower_bound 0x0040F020, __ftol2. The argument is not used.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CATTACKHISTORYCOMBO
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_PICKUP_MULTIPLIER
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_FALLBACKMULTIPLIER
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_FALLBACKMULTIPLIER_INLINE
++#define FABLE_RETAIL_CHEROEXPERIENCEDEF_TRANSFER
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_MULTISTRIKE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_COMBODECREASE
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTCCOMBAT
++#define FABLE_RETAIL_COMBAT_SETSTRUCK_PASS29
++#define FABLE_RETAIL_CCOMBATABILITY
++#define FABLE_RETAIL_CCOMBATABILITYDATA
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_STLP_MULTIMAP_CONSTFIND
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CHeroExperienceDef.h"
++#include "engine/CTCHeroExperience.h"
+ #include "engine/CThing.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CTCCombat { public: void SetMeleeFlourishValid(bool valid); };   // 0x00733E10
+-class CTCHeroStats : public CTCHeroStatsDonor {
+- public:
+-};
+-class CTCHeroOnlineScoreboard { public: enum EOnlineScoreboardActivity { };   /* NF35: nested enum, Ego_r + FableWin ?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z */
+-    void UpdateScoreForActivity(EOnlineScoreboardActivity activity, float score, bool onlyIfBetter); };   // 0x0055F3B0
+-
+-class CDefString;
+-#include "stlport/fable_map.h"
+-typedef std::map<long, CDefString> CComboMultiplierSounds;   // 0xC bytes
+-
+-class CHeroExperienceDef { public:
+-    unsigned char _base[0x64];
+-    float ExperienceMultiplierParamPerUnitComboMultiplier;  // +0x64
+-    float ExperienceMultiplierRegionChangeMultiplier;       // +0x68
+-    CComboMultiplierSounds ComboMultiplierIncrease;         // +0x6c
+-    CComboMultiplierSounds ComboMultiplierLock;             // +0x78
+-    CComboMultiplierSounds ComboMultiplierLost;             // +0x84
+-    CComboMultiplierSounds ComboMultiplierRunningHitsIncrease;  // +0x90
+-};
++#include "engine/ECombatAbilityDataType.h"
++#include "engine/ECombatAbilityInterfaceType.h"
++#include "engine/EWeaponClass.h"
++#include "engine/CHitParameters.h"
++#include "engine/CTCCombat.h"
++#include "engine/CTCHeroStats.h"
++#include "engine/CTCHeroOnlineScoreboard.h"
+ 
+ namespace {
+-void __fastcall PlayCombatMultiplierSound(CThing& thing, const std::map<long, CDefString>& sounds, long multiplier);   // 0x006D7640
++void FABLE_FASTCALL PlayCombatMultiplierSound(CThing& thing, const std::map<long, CDefString>& sounds, long multiplier);   // 0x006D7640
+ }
+ 
+-class CTCHeroExperience {
+-public:
+-    virtual void v00();
+-    CThing* ParentThing;                                    // +0x04
+-    bool ToBeRemoved;                                       // +0x08
+-    bool IsInGlobalUpdateTCs;                               // +0x09
+-    long FishingLevel;                                      // +0x0c
+-    long TotalExperiencePoints;                             // +0x10
+-    long ExperiencePointsAvailableToSpend;                  // +0x14
+-    long* StatExperiencePoints[3];                          // +0x18
+-    long* TrainableStatLevels[3];                           // +0x24
+-    float ExperienceMultiplierParam;                        // +0x30
+-    float LastExperienceMultiplierParam;                    // +0x34
+-    long ExperienceAttenuationTimer;                        // +0x38
+-    bool AbleToGainExperience;                              // +0x3c
+-    void* Pickups;                                          // +0x40
+-    long* ExperienceSpentOnStats[3];                        // +0x44
+-    void* AttackHistory;                                    // +0x50
+-    CHeroExperienceDef* PDef;                               // +0x54
+-
+-    long GetExperiencePickupMultiplierForParam(float param) const
+-    {
+-        long multiplier = (long)(param / PDef->ExperienceMultiplierParamPerUnitComboMultiplier + 1.0);
+-        if (multiplier < 1)
+-            multiplier = 1;
+-        return multiplier;
+-    }
+-    long GetExperiencePickUpMultiplier() const { return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam); }
+-    long GetLastExperiencePickupMultiplier() const { return GetExperiencePickupMultiplierForParam(LastExperienceMultiplierParam); }
+-    long GetExperienceFallbackMultiplierForMultiplier(long multiplier) const;   // 0x006D73D0
+-    long GetExperienceFallbackMultiplier() const { return GetExperienceFallbackMultiplierForMultiplier(GetExperiencePickUpMultiplier()); }
+-    long GetRunningNumHits() const;                         // 0x006D63A0
+-    private: void UpdateComboMultiplier(bool); public:
+-};
+-
+ void CTCHeroExperience::UpdateComboMultiplier(bool)
+ {
+     long multiplier = GetExperiencePickUpMultiplier();
+-    long lastMultiplier = GetLastExperiencePickupMultiplier();
+-    if (multiplier > lastMultiplier) {
++    long last_multiplier = GetLastExperiencePickupMultiplier();
++    if (multiplier > last_multiplier) {
+         CTCCombat* combat;
+-        ParentThing->GetTC(TCI_COMBAT, &combat);
++        GetParentThing().GetTC(TCI_COMBAT, &combat);
+         combat->SetMeleeFlourishValid(true);
+     }
+     CTCHeroStats* stats;
+-    if (ParentThing->GetTC(TCI_HERO_STATS, &stats)) {
++    if (GetParentThing().GetTC(TCI_HERO_STATS, &stats)) {
+         if (multiplier > stats->MaximumMultiplier)
+             stats->MaximumMultiplier = multiplier;
+     }
+     CTCHeroOnlineScoreboard* scoreboard;
+-    ParentThing->GetTC(TCI_HERO_ONLINE_SCOREBOARD, &scoreboard);
+-    scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)2, (float)multiplier, false);
+-    long fallback = GetExperienceFallbackMultiplier();
+-    if (fallback > GetExperienceFallbackMultiplierForMultiplier(lastMultiplier))
+-        PlayCombatMultiplierSound(*ParentThing, PDef->ComboMultiplierLock, fallback);
+-    else if (multiplier > lastMultiplier)
+-        PlayCombatMultiplierSound(*ParentThing, PDef->ComboMultiplierIncrease, multiplier);
+-    else
+-        PlayCombatMultiplierSound(*ParentThing, PDef->ComboMultiplierRunningHitsIncrease, GetRunningNumHits());
++    GetParentThing().GetTC(TCI_HERO_ONLINE_SCOREBOARD, &scoreboard);
++    scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)2, (float)multiplier, false);   // OSA_MULTIPLIER
++    long fallback_multiplier = GetExperienceFallbackMultiplier();
++    if (fallback_multiplier > GetExperienceFallbackMultiplierForMultiplier(last_multiplier))
++        PlayCombatMultiplierSound(GetParentThing(), PDef->ComboMultiplierLock, fallback_multiplier);
++    else if (multiplier > last_multiplier)
++        PlayCombatMultiplierSound(GetParentThing(), PDef->ComboMultiplierIncrease, multiplier);
++    else {
++        const long num_hits = GetRunningNumHits();
++        PlayCombatMultiplierSound(GetParentThing(), PDef->ComboMultiplierRunningHitsIncrease, num_hits);
++    }
+ }
+diff --git a/rebuild/src/compiled/00/70/CThingObject_OnHit_007039a0.cpp b/rebuild/src/compiled/00/70/CThingObject_OnHit_007039a0.cpp
+index 25a6cef41e..f781d678ed 100644
+--- a/rebuild/src/compiled/00/70/CThingObject_OnHit_007039a0.cpp
++++ b/rebuild/src/compiled/00/70/CThingObject_OnHit_007039a0.cpp
+@@ -4,7 +4,8 @@
+ //   door -> alarm + shopkeeper witness) and docks morality, else a "BARREL" def posts vandalism or incomprehension; a damageable object
+ //   that is not a door the hitter cannot break down, nor a door of a village in limbo, gets a CTCWobble component.
+ // Leaf: ?OnHit@CThingObject@@MAEXAAVCHitParameters@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x007039A0, 1848 bytes (protected virtual, `ret 4`).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007039A0, 1848 bytes, thiscall, `ret 4`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+ // Callees: CThingGameObject::OnHit 0x00839940, CBaseIntelligentPointer::GetPItem 0x00A01B50, CHitParameters::IsMeleeStrike 0x00868860,
+ //   CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound 0x0040F020 / const 0x004365B0, NThingShot::CTCShotDefinitionBase::OnHitByMelee
+ //   (vtable slot 29, [eax+74h]), CTCVillageMember::GetPVillage 0x007EE540, CTCDoor::PostVandalismCrimeIfDestroyed 0x007305F0,
+@@ -64,20 +65,13 @@
+ #include "engine/CTCBuyableHouse.h"
+ #include "engine/CTCShop.h"
+ #include "engine/CTCVillage.h"
++#include "engine/CHeroStatsDef.h"
+ #include "engine/CTCHeroStats.h"
+ #include "engine/CTCHeroExperience.h"
+ #include "engine/CGameDefinitionManager.h"
+ #include "engine/CDefString.h"
+ #include "engine/CTCHeroOpinionDeedLog.h"
+ 
+-// CHeroStatsDef: no shared header; Ego_r.pdb MoralityChangeOnVandalism (PDB +0x100; retail +0xEC: four STLport vectors 4 bytes smaller
+-// each; OnHit `mov eax,[edx+0ECh]`). Partial model.
+-class CHeroStatsDef {
+-    unsigned char _pad_0x00[0xec];
+-public:
+-    long MoralityChangeOnVandalism;                                     // +0xec
+-};
+-
+ template<class T> bool __fastcall IS_THING_ALIVE(const T& thing);       // 0x0040DCE0 <CThing*>, 0x005C05C0 <CThingCreatureBase*>
+ 
+ void CThingObject::OnHit(CHitParameters& params)
+@@ -111,7 +105,7 @@ void CThingObject::OnHit(CHitParameters& params)
+                         CTCShop* shop;
+                         if (HasTC(TCI_DOOR) && PeekTC(TCI_OWNED_ENTITY, &owned) && owned->GetPOwner()
+                             && owned->GetPOwner()->PeekTC(TCI_VILLAGE_MEMBER, &ownerMember) && ownerMember->GetPVillage()
+-                            && owned->GetPOwner()->GetTC(&shop) && IS_THING_ALIVE(shop->GetShopKeeper())) {
++                            && owned->GetPOwner()->GetTC(TCI_SHOP, &shop) && IS_THING_ALIVE(shop->GetShopKeeper())) {
+                             shop->SetAlarm(true);
+                             log->PostDeed(OPINION_DEED_TYPE_CRIME_VANDALISM, GetPos(), this, (CThingAICreature*)shop->GetShopKeeper(), (EOpinionPostDeedType)0x13, true, false, 0, false, 0);
+                         } else {
+diff --git a/rebuild/src/compiled/00/73/CTCCombat_SetMeleeFlourishValid_00733e10.cpp b/rebuild/src/compiled/00/73/CTCCombat_SetMeleeFlourishValid_00733e10.cpp
+index 2fae24b7af..c29b7f96c1 100644
+--- a/rebuild/src/compiled/00/73/CTCCombat_SetMeleeFlourishValid_00733e10.cpp
++++ b/rebuild/src/compiled/00/73/CTCCombat_SetMeleeFlourishValid_00733e10.cpp
+@@ -1,110 +1,52 @@
+-// CTCCombat::SetMeleeFlourishValid(bool valid) -- when the flourish becomes valid for a creature whose hero-combat def allows it, count up and announce it once ("FLOURISH_AVAILABLE" on the thing's sound component); otherwise reset the counter; the block-counter timer is always reset
+-// Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00733E10, 208 bytes (`ret 4`).
+-// Callees: CThing::GetHeroCombatDef() const @ 0x00663340 (CDefPointer by hidden pointer into the `push ecx` word; manifest
+-// "CEventKilledCreature" is propagated), CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020, CCharString(const char*,
+-// long) @ 0x0099EBF0, CTCSoundPlayer::PlaySound(const CCharString&, bool, long, long, long) @ 0x0066BD00 (catalog "CSoundInfo::
+-// PlaySound"), ~CCharString @ 0x0099EAE0, the def's virtual slot 1 on the last release. Literal "FLOURISH_AVAILABLE" @ 0x012670E8.
+-// Layout: local model -- engine/CTCCombat.h has PDB offsets; retail (three 12-byte vectors): ParentCreature +0x24, CurrentAbility
+-// Index +0x44 (PDB +0x4c, as the landed GetPMeleeFlourishAbility 0x00733480), BlockCounterTimer +0x50 (PDB +0x58); CHeroCombatDef
+-// flag at +0xe1, read as MeleeFlourishUsable (Ego_r.pdb +0xfd, the retail def sitting 0x1c lower -- inferred, not proven);
+-// CThing sound component = interface 0x10 (bit 16 of the +0x20 word).
+-// Shape: the def flag folds into a bool preset false, declared first so it lands in bl (`xor bl,bl` before the call); the
+-// lookup key and the block-scoped name string both live in the dead `valid` argument slot; `++index == 0` (`inc ; jne`) gates the
+-// announcement; the def pointer's dtor is null-tested and calls the def's inline ReleaseTemporary() over its ref-count base
+-// at +4 (`mov esi,[eax+4] ; mov ecx,eax ; add eax,4 ; dec esi ; mov edx,esi ; test edx,edx`).
+-#include "fable_compiler.h"
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);         // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-struct CRefCounted {
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                             // slot 1
+-};
+-class CHeroCombatDef : public CDefVirtual, public CRefCounted { public:
+-    unsigned char _pad08[0xe1 - 0x08];
+-    bool MeleeFlourishUsable;                           // +0xe1
+-    void ReleaseTemporary()
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    ~CDefPointer()
+-    {
+-        if (Object)
+-            Object->ReleaseTemporary();
+-    }
+-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
+-};
+-class CTCSoundPlayer { public:
+-public:
+-    unsigned long PlayAttachedCriteria(const CCharString&, bool, bool, bool, long);   // 0x0066BD00
+-};
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];                     // +0x20 interface-present bitset
+-    CInterfaceMap m_interfaces;                         // +0x44
+-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+-    FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
+-    {
+-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-        CInterfaceMap* map = &m_interfaces;
+-        CInterfaceMap::value_type* it = map->LowerBound(type);
+-        if (it == map->end() || interfaceType < it->first)
+-            it = map->end();
+-        return it->second;
+-    }
+-};
+-class CThingCreatureBase : public CThing { public:   // Ego_r.pdb owner of 0x00663340
+-    CDefPointer<const CHeroCombatDef> GetPHeroCombatDef() const;   // 0x00663340 (Ego_r.pdb)
+-};
+-class CTCCombat { public:
+-    virtual void v00();
+-    CThing* ParentThing;                                // +0x04 (CTCBase)
+-    unsigned char _pad08[0x24 - 0x08];
+-    CThingCreatureBase* ParentCreature;                 // +0x24 (Ego_r.pdb CThingCreatureBase*)
+-    unsigned char _pad28[0x44 - 0x28];
+-    long CurrentAbilityIndex;                           // +0x44 (PDB +0x4c)
+-    unsigned char _pad48[0x50 - 0x48];
+-    long BlockCounterTimer;                             // +0x50 (PDB +0x58)
+-    void SetMeleeFlourishValid(bool valid);
+-};
++// CTCCombat::SetMeleeFlourishValid(bool valid) -- counts the flourishes up and announces the first one with a sound; otherwise takes the count back; ends the block counter
++// Leaf: ?SetMeleeFlourishValid@CTCCombat@@QAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00733E10, 208 bytes, thiscall, `ret 4`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Calls: CThingCreatureBase::GetPHeroCombatDef 0x00663340, CTCSoundPlayer::PlayAttachedCriteria 0x0066BD00.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_HEROCOMBATDEF
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_FIRE_RANGED_WEAPON
++#define FABLE_RETAIL_COMBAT_SETSTRUCK_PASS29
++#define FABLE_RETAIL_CTCCOMBAT
++#define FABLE_RETAIL_CTCSOUNDPLAYER
++#define FABLE_RETAIL_STLP_MULTIMAP_PASS22_ATMOS_ITERATION
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCBase.h"
++#include "engine/CDefPointer.h"
++#include "engine/CHeroCombatDef.h"
++#include "engine/CTCSoundPlayer.h"
++#include "engine/ECombatAbilityInterfaceType.h"
++#include "engine/EWeaponClass.h"
++#include "engine/ECombatAbilityDataType.h"
++#include "engine/CTCCombat.h"
+ 
+ void CTCCombat::SetMeleeFlourishValid(bool valid)
+ {
+     bool usable = false;
+-    CDefPointer<const CHeroCombatDef> def = ParentCreature->GetPHeroCombatDef();
+-    if (def.Object && def->MeleeFlourishUsable)
++    CDefPointer<const CHeroCombatDef> phero_combat_def = ParentCreature->GetPHeroCombatDef();
++    if (!phero_combat_def.IsNull() && phero_combat_def->MeleeFlourishUsable)
+         usable = true;
+     if (valid && usable) {
+-        if (++CurrentAbilityIndex == 0 && ParentThing->HasTC(0x10)) {
+-            CTCSoundPlayer* sound = (CTCSoundPlayer*)ParentThing->GetTC(0x10);
+-            {
+-                CCharString name("FLOURISH_AVAILABLE", -1);
+-                sound->PlayAttachedCriteria(name, true, 1, 0, -1);
+-            }
++        if (++CurrentAbilityIndex == 0) {
++            CTCSoundPlayer* ptc_sound;
++            if (GetParentThing().GetTC(&ptc_sound))
++                ptc_sound->PlayAttachedCriteria("FLOURISH_AVAILABLE", true, true, false, -1);
+         }
+     } else {
+         CurrentAbilityIndex = -1;
+     }
+     BlockCounterTimer = -1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/74/CTCHearabilityManager_GetSoundRadiusWithModifiers_007475c0.cpp b/rebuild/src/compiled/00/74/CTCHearabilityManager_GetSoundRadiusWithModifiers_007475c0.cpp
+index ffcfec8b9e..adeedc15bb 100644
+--- a/rebuild/src/compiled/00/74/CTCHearabilityManager_GetSoundRadiusWithModifiers_007475c0.cpp
++++ b/rebuild/src/compiled/00/74/CTCHearabilityManager_GetSoundRadiusWithModifiers_007475c0.cpp
+@@ -1,47 +1,38 @@
+-// CTCHearabilityManager::GetSoundRadiusWithModifiers() const -- the hero-experience sound-radius multiplier (interface 0x68, else 1) times the base sound radius of the thing's interface-4 component (+0xA8), or the multiplier alone when that component is absent
+-// Leaf: GetSoundRadiusWithModifiers
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007475C0, length 150 bytes (+10 int3 padding), returns float on the x87 stack.
+-// Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x004365B0 (inlined interface lookups),
+-// CTCHeroExperience::GetSoundRadiusMultiplier() const @ 0x006D65E0.
+-// Shape: two inlined GetInterface lookups through one templated `__forceinline` accessor (bit 8 of CThing +0x2C = interface
+-// 0x68, `test ch,1`; bit 4 of +0x20 = interface 4); the multiplier is a float local preset to 1.0f whose frame word the first
+-// lookup key reuses; `fld mult ; fmul [c+0A8h]` is `c->radius * mult`.
+-// Layout: CTCBase ParentThing +0x04; CThing component bitset +0x20, interface map +0x44. The interface-4 component's float
+-// at +0xA8 is its base sound radius (descriptive).
+-class CTCBase;
++// CTCStealth::GetAudibilityMultiplier() const -- how far the thing is heard: the multiplier for the stealth level, times the one in the stats of the hero
++// Leaf: ?GetAudibilityMultiplier@CTCStealth@@QBEMXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007475C0, 150 bytes, thiscall, plain `ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. The only caller is CTCStealth::UpdateHearability 0x007479B0, and CTCStealth::GetVisibilityMultiplier 0x00747660 follows; no PDB file has a class CTCHearabilityManager.
++// Calls: CTCHeroExperience::GetSoundRadiusMultiplier 0x006D65E0, CVectorMap::lower_bound 0x004365B0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_STATVECTORS
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
+ #include "engine/CThing.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
++#include "engine/CTCBase.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CTCHeroStats.h"
++#include "engine/C3DVector.h"
++#include "engine/CTCStealth.h"
+ 
+-class CTCHeroExperience {
+-public:
+-    float GetSoundRadiusMultiplier() const;     // 0x006D65E0
+-};
+-class CTCSoundSource {                          // interface 4
+-public:
+-    unsigned char _pad00[0xa8];
+-    float BaseSoundRadius;                      // +0xa8
+-};
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();
+-    CThing* ParentThing;                        // +0x04
+-};
+-class CTCHearabilityManager : public CTCBase {
+-public:
+-    float GetSoundRadiusWithModifiers() const;
+-};
+-
+-float CTCHearabilityManager::GetSoundRadiusWithModifiers() const
++float CTCStealth::GetAudibilityMultiplier() const
+ {
+     float multiplier = 1.0f;
+     const CTCHeroExperience* experience;
+-    if (ParentThing->PeekTC(TCI_HERO_EXPERIENCE, &experience))
++    if (GetParentThing().PeekTC(TCI_HERO_EXPERIENCE, &experience))
+         multiplier = experience->GetSoundRadiusMultiplier();
+-    const CTCSoundSource* source;
+-    if (ParentThing->PeekTC(TCI_HERO_STATS, &source))
+-        return source->BaseSoundRadius * multiplier;
++    const CTCHeroStats* stats;
++    if (GetParentThing().PeekTC(TCI_HERO_STATS, &stats))
++        return stats->SoundRadiusMultiplier * multiplier;
+     return multiplier;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/74/CTCStealth_UpdateHearability_007479b0.cpp b/rebuild/src/compiled/00/74/CTCStealth_UpdateHearability_007479b0.cpp
+index 1b5540cf51..4ba82d4499 100644
+--- a/rebuild/src/compiled/00/74/CTCStealth_UpdateHearability_007479b0.cpp
++++ b/rebuild/src/compiled/00/74/CTCStealth_UpdateHearability_007479b0.cpp
+@@ -1,124 +1,65 @@
+-// CTCStealth::UpdateHearability() -- unless sneaking (or without a stealth def), a moving owner can be heard from the def's base distance scaled by its pace (running / walking / creeping multiplier) and the hearability modifiers; a SIMPLE_NOISE of that radius is made at the owner and handed the owner
++// CTCStealth::UpdateHearability() -- the distance from which the thing is heard: 0 while it sneaks or stands still, else by its speed; a noise of that distance is made
+ // Leaf: ?UpdateHearability@CTCStealth@@AAEXXZ
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007479B0, 331 bytes (plain `ret`).
+-// Callees: CThing::GetPos 0x004C73D0 (x3); the owner's virtual speed getters slot 80 (+0x140, running) and slot 79
+-//          (+0x13c, walking), each taking the position; CTCStealth::GetHearabilityModifier 0x007475C0 (name descriptive; manifest
+-//          "CTCHearabilityManager::GetSoundRadiusWithModifiers"); CCharString(const char*, long) 0x0099EBF0 ("SIMPLE_NOISE"
+-//          0x01268A5C) / ~CCharString 0x0099EAE0; CTCBase::GetDefinitions 0x006869D0; CDefinitionManager::
+-//          GetDefGlobalIndexFromName 0x009AD410; CThingNoise::Create(long, const C3DVector&, float) 0x008385B0 (__fastcall);
+-//          CThingNoise::SetCreator(const CThing&) 0x008386E0. Global: DELTA_NOTIONAL_ZERO 1e-4f 0x0129BA3C.
+-// Layout: Ego_r.pdb CTCStealth (retail = PDB here): ParentThing +0x04, Sneaking +0x0f, DistanceCanBeHeardFrom +0x14, PDef +0x1c;
+-//          CStealthDef (descriptive): base hearing distance +0x28, running / walking / creeping multipliers +0x2c/+0x30/+0x34;
+-//          retail CThing PhysicsTC +0x60 (Position +0x0c, OldPosition +0x18), dead flag +0x91 bit 0.
+-// Shape: the frame movement's squared length is summed Z, Y, X (statement order, as the landed UpdateEffects 0x007C2480); each
+-//          pace limit is a named float (`r * r` from the x87 stack); the noise def name is an unnamed temporary.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007479B0, 331 bytes, thiscall, plain `ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Calls: CThing::GetPos 0x004C73D0, CTCStealth::GetAudibilityMultiplier 0x007475C0, CTCBase::GetDefinitionManager 0x006869D0, CDefinitionManager::GetDefGlobalIndexFromName 0x009AD410,
++//   CThingNoise::Create 0x008385B0, CThingNoise::SetCreator 0x008386E0; CThingCreatureBase::GetMaxWalkingSpeed (slot 79) and GetMaxJoggingSpeed (slot 80).
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE_LASTPOSITION
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CSTEALTHDEF_SUBDEF
++#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
++#include "fable_string.h"
+ #include "engine/C3DVector.h"
+-extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                             // 0x0099EAE0
+-};
+-class CDefinitionManager { public:
+-    long GetDefGlobalIndexFromName(const CCharString& name) const;   // 0x009AD410
+-};
+-class CGameDefinitionManager : public CDefinitionManager
+-{
+-};
+-class CTCPhysicsBase { public:
+-    unsigned char _pad00[0x0c];
+-    C3DVector     Position;                     // +0x0c
+-    C3DVector     OldPosition;                  // +0x18
+-};
+-#define FILL10(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3(); \
+-    virtual void v##n##4(); virtual void v##n##5(); virtual void v##n##6(); virtual void v##n##7(); \
+-    virtual void v##n##8(); virtual void v##n##9();
+-class CThing {
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    FILL10(1) FILL10(2) FILL10(3) FILL10(4) FILL10(5) FILL10(6)
+-    virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
+-    virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78();
+-    virtual float GetWalkSpeed(const C3DVector& pos);   // slot 79 (+0x13c)
+-    virtual float GetRunSpeed(const C3DVector& pos);    // slot 80 (+0x140)
+-    unsigned char _pad04[0x60 - 0x04];
+-    CTCPhysicsBase* PhysicsTC;                  // +0x60
+-    unsigned char _pad64[0x91 - 0x64];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    const C3DVector& GetPos() const;       // 0x004C73D0
+-};
+-class CThingNoise : public CThing { public:
+-    static CThingNoise* __fastcall Create(long defIndex, const C3DVector& pos, float radius);   // 0x008385B0
+-    void SetCreator(const CThing& creator);     // 0x008386E0 ?SetCreator@CThingNoise@@QAEXABVCThing@@@Z
+-};
+-class CStealthDef { public:
+-    unsigned char _pad00[0x28];
+-    float BaseHearingDistance;                  // +0x28
+-    float RunningMultiplier;                    // +0x2c
+-    float WalkingMultiplier;                    // +0x30
+-    float CreepingMultiplier;                   // +0x34
+-};
+-class CTCBase
+-{
+-protected:
+-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
+-};
++#include "engine/CThingCreatureBase.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingNoise.h"
++#include "engine/CTCStealth.h"
++#include "engine/CStealthDef.h"
++#include "engine/CGameDefinitionManager.h"
+ 
+-class CTCStealth : public CTCBase { public:
+-    void*   __vftable;                          // +0x00
+-    CThing* ParentThing;                        // +0x04 (CTCBase)
+-    unsigned char _pad08[4];
+-    bool Viewable;                              // +0x0c
+-    bool Smellable;                             // +0x0d
+-    bool Hearable;                              // +0x0e
+-    bool Sneaking;                              // +0x0f
+-    bool SneakingToggleSet;                     // +0x10
+-    float DistanceCanBeHeardFrom;               // +0x14
+-    float MaxSneakingSpeed;                     // +0x18
+-    CStealthDef* PDef;                          // +0x1c CDefPointer<CStealthDef const>
+-    float GetHearabilityModifier();             // 0x007475C0
+-    private:
+-    void UpdateHearability();
+-    public:
+-};
++extern const float DELTA_NOTIONAL_ZERO;                                  // 0x0129BA3C
+ 
+ void CTCStealth::UpdateHearability()
+ {
+     DistanceCanBeHeardFrom = 0.0f;
+-    if (Sneaking || !PDef)
++    if (Sneaking || PDef.IsNull())
+         return;
+-    CThing* owner = ParentThing;
+-    CTCPhysicsBase* physics = owner->PhysicsTC;
+-    C3DVector movement(physics->Position.X - physics->OldPosition.X, physics->Position.Y - physics->OldPosition.Y,
+-                       physics->Position.Z - physics->OldPosition.Z);
+-    float speedSquared = movement.Z * movement.Z;
+-    speedSquared += movement.Y * movement.Y;
+-    speedSquared += movement.X * movement.X;
+-    if (speedSquared > DELTA_NOTIONAL_ZERO) {
+-        DistanceCanBeHeardFrom = PDef->BaseHearingDistance;
++    const CThingCreatureBase& creature = static_cast<const CThingCreatureBase&>(GetParentThing());
++    C3DVector movement = creature.GetPhysicsTC()->GetPosition() - creature.GetPhysicsTC()->GetLastPosition();
++    float speed_squared = movement.GetSquaredMagnitude();
++    if (speed_squared > DELTA_NOTIONAL_ZERO) {
++        DistanceCanBeHeardFrom = PDef->DistanceMovementCanBeHeardFrom;
+         float multiplier;
+-        float runSpeed = owner->GetRunSpeed(owner->GetPos()) + DELTA_NOTIONAL_ZERO;
+-        if (speedSquared > runSpeed * runSpeed)
+-            multiplier = PDef->RunningMultiplier;
++        float jogging_speed = creature.GetMaxJoggingSpeed(creature.GetPos()) + DELTA_NOTIONAL_ZERO;
++        if (speed_squared > jogging_speed * jogging_speed)
++            multiplier = PDef->RunningNoiseMultiplier;
+         else {
+-            float walkSpeed = owner->GetWalkSpeed(owner->GetPos()) + DELTA_NOTIONAL_ZERO;
+-            if (speedSquared > walkSpeed * walkSpeed)
+-                multiplier = PDef->WalkingMultiplier;
++            float walking_speed = creature.GetMaxWalkingSpeed(creature.GetPos()) + DELTA_NOTIONAL_ZERO;
++            if (speed_squared > walking_speed * walking_speed)
++                multiplier = PDef->JoggingNoiseMultiplier;
+             else
+-                multiplier = PDef->CreepingMultiplier;
++                multiplier = PDef->WalkingNoiseMultiplier;
+         }
+         DistanceCanBeHeardFrom *= multiplier;
+-        DistanceCanBeHeardFrom *= GetHearabilityModifier();
+-        long defIndex;
+-        {
+-            CCharString noiseName("SIMPLE_NOISE");
+-            defIndex = GetDefinitionManager().GetDefGlobalIndexFromName(noiseName);
+-        }
+-        CThingNoise* noise = CThingNoise::Create(defIndex, ParentThing->GetPos(), DistanceCanBeHeardFrom);
+-        if (noise && !(noise->m_flags91 & 1))
+-            noise->SetCreator(*ParentThing);
++        DistanceCanBeHeardFrom *= GetAudibilityMultiplier();
++        const long noise_def_index = GetDefinitionManager().GetDefGlobalIndexFromName("SIMPLE_NOISE");
++        CThingNoise* pnoise = CThingNoise::Create(noise_def_index, GetParentThing().GetPos(), DistanceCanBeHeardFrom);
++        if (pnoise && !pnoise->IsDead())
++            pnoise->SetCreator(GetParentThing());
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_Initialise_0078b410.cpp b/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_Initialise_0078b410.cpp
+index 34905ab70b..62a235c52a 100644
+--- a/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_Initialise_0078b410.cpp
++++ b/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_Initialise_0078b410.cpp
+@@ -1,173 +1,66 @@
+-// CCreatureAction_HeroLoadRangedWeapon::Initialise() -- base Initialise; for a hero with an experience component (0x68)
+-// and a carrying component, register a loading-speed haste multiplier for this action: the primary weapon's ability def
+-// gives the multiplier range, the hero's stats def the ability level (adding a CTCHaste when missing)
++// CCreatureAction_HeroLoadRangedWeapon::Initialise() -- the hero's skill sets the speed at which the ranged weapon is loaded
+ // Leaf: ?Initialise@CCreatureAction_HeroLoadRangedWeapon@@UAEXXZ
+-// Inline-budget: FABLE_FORCEINLINE CTCHaste::SetActionSpeedMultiplier (NF61 overlay opt-in FABLE_RETAIL_CTCHASTE_SETACTIONSPEEDMULTIPLIER_FORCEINLINE):
+-//   retail expands it here; VC7.1 calls it out of line in this caller, also under /d2inlS20 (469 v 493 bytes).
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+-// Layout: CThing interface bitset +0x20, map +0x44, def +0x70; CWeaponDef multiplier max +0xbc / min +0xc0; the stats def's
+-//   ability table at +0x9c; CTCHaste multipliers map at +0x18.
+-// Shape: the 0x68 / 0x46 lookups are const (LowerBound 0x004365B0), the 0x8C one non-const (0x0040F020); the stats def is
+-//   returned by value; the ability def pointer is declared before the single `stats && GetSubDef` test (that order gives
+-//   retail's slots and the zero register); CDefPointer's destructor nulls the pointer after the release.
+-// NF61 (round 7, q10577): CTCHaste is now the shared engine/CTCHaste.h (FABLE_RETAIL_CTCHASTE: Ego_r.pdb std::map<void*,float>
+-//   Multipliers +0x18 and the inline SetActionSpeedMultiplier, expanded here as in the landed 0x006A02B0 / 0x008C7280), CCharString
+-//   fable_string.h and ETCInterfaceType engine/ETCInterfaceType.h; the local CTCHaste / CHasteMap / CHasteMultiplier / CCharString /
+-//   empty-enum models are gone. The insert binds NF58's _Rb_tree<void*, pair<void* const, float>, ...>::insert_unique 0x00580D21 and
+-//   the recalculation ?UpdateActionSpeedMultiplier@CTCHaste@@AAEXXZ (0x00800020). The stats def's +0x9c weighting is the shared
+-//   engine/CHeroAbilityStatWeight.h (Ego_r.pdb ?GetParameter@CHeroAbilityStatWeight@@QBEMABVCTCHeroExperience@@@Z 0x00851BD0, the
+-//   spelling its landed self and caller 0x006D6EA0 use; was the stand-in CAbilityTable::GetAbilityMultiplier). The local CThing / def /
+-//   action views stay.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0078B410, 493 bytes, thiscall, plain `ret`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Calls: CCreatureActionBase::Initialise 0x00694D10, CTCCarrying::GetThingInPrimarySlot 0x006A1440, CDefClassBase::GetSubDef<CWeaponDef> 0x0042B1A6,
++//   CHeroAbilityStatWeight::GetParameter 0x00851BD0, CThing::AddTC 0x004C9D60, CTCHaste::UpdateActionSpeedMultiplier 0x00800020.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_HEROCOMBATDEF
++#define FABLE_RETAIL_CTHINGOBJECT_CREATE
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ACCESSORS
++#define FABLE_RETAIL_CCREATUREACTION_HEROLOADRANGEDWEAPON_CLASS
++#define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
++#define FABLE_RETAIL_FIRE_RANGED_WEAPON
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_CWEAPONDEF_RELOADSPEEDRANGE
+ #define FABLE_RETAIL_CTCHASTE
+ #define FABLE_RETAIL_CTCHASTE_SETACTIONSPEEDMULTIPLIER_FORCEINLINE
+-#include "fable_compiler.h"
+ #include "fable_string.h"
+ #include "engine/ETCInterfaceType.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingObject.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_HeroLoadRangedWeapon.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CTCCarrying.h"
++#include "engine/CHeroCombatDef.h"
++#include "engine/EWeaponClass.h"
++#include "engine/CWeaponDef.h"
+ #include "engine/CTCHaste.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CDefPointeeBase { public:
+-    virtual void v000();
+-    virtual void DestroyDef() const;                  // slot 1
+-    void Release() const
+-    {
+-        if (--m_refCount == 0)
+-            DestroyDef();
+-    }
+-    mutable long m_refCount;                          // +4
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template<class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) {}
+-    ~CDefPointer()
+-    {
+-        if (Object) {
+-            Object->Release();
+-            Object = 0;
+-        }
+-    }
+-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
+-};
+-#include "engine/CHeroAbilityStatWeight.h"
+-class CHeroCombatDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x9c - 8];
+-    CHeroAbilityStatWeight Abilities;                 // +0x9c (engine/CHeroAbilityStatWeight.h; GetParameter 0x00851BD0)
+-};
+-class CWeaponDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0xbc - 8];
+-    float MaxMultiplier;                              // +0xbc
+-    float MinMultiplier;                              // +0xc0
+-};
+-class CDefClassBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                           // slot 1
+-    long m_refCount;                                  // +0x04
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0042B1A6 GetSubDef<CWeaponDef> (Ego_r.pdb member template)
+-};
+-struct CDefClassReference {                           // a counted CDefClassBase reference (AddRef / Release)
+-    CDefClassBase* m_p;
+-    CDefClassReference(CDefClassBase* p) : m_p(p) { if (m_p) ++m_p->m_refCount; }
+-    ~CDefClassReference() { if (m_p && --m_p->m_refCount == 0) m_p->Destroy(); }
+-    CDefClassBase* operator->() const { return m_p; }
+-};
+-class CTCParamsBase;
+-class CThing {
+-public:
+-    unsigned char  _pad00[0x20];
+-    unsigned long  m_presentBits[9];                  // +0x20 interface-present bitset
+-    CInterfaceMap  m_interfaces;                      // +0x44
+-    unsigned char  _pad54[0x1c];
+-    CDefClassBase* m_pDef;                            // +0x70
+-    CTCBase* AddTC(const CCharString& name, bool activate, const CTCParamsBase* params);   // 0x004C9D60
+-    template <class T> FABLE_FORCEINLINE bool GetInterface(const T** ppOut, long interfaceType) const
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            const CInterfaceMap* map = &m_interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (const T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-    template <class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-class CTCCarrying { public:                                  // interface 0x46
+-    CThing* GetThingInPrimarySlot() const;            // 0x006A1440
+-};
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-class CThingCreatureBase : public CThing { public:
+-    CDefPointer<const CHeroCombatDef> GetPHeroCombatDef() const;   // 0x00663340 Ego_r.pdb ?GetPHeroCombatDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCHeroCombatDef@@@@XZ
+-};
+-class CCreatureActionBase { public:                          // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _pad04[4];
+-    CIntelligentPointer<CThing> PCreature;                // +0x08
+-    unsigned char _pad10[0xa8 - 0x10];
+-    virtual void Initialise();                        // 0x00694D10 ?Initialise@CCreatureActionBase@@UAEXXZ (virtual in Ego_r / FableWin; called qualified here)
+-    CThingCreatureBase* GetCreature() const { return (CThingCreatureBase*)PCreature.GetPItem(); }
+-};
+-class CCreatureAction_HeroLoadRangedWeapon : public CCreatureActionBase { public:
+-    CIntelligentPointer<CThing> PRangedWeapon;            // +0xa8
+-    CIntelligentPointer<CThing> PAmmo;                    // +0xb0
+-    virtual void Initialise();                        // ?Initialise@CCreatureAction_HeroLoadRangedWeapon@@UAEXXZ (Ego_r / FableWin)
+-};
+ 
+ void CCreatureAction_HeroLoadRangedWeapon::Initialise()
+ {
+     CCreatureActionBase::Initialise();
+-    const CTCHeroExperience* experience;
+-    if (((const CThing*)GetCreature())->GetInterface(&experience, 0x68)) {
+-        const CTCCarrying* carrying;
+-        if (((const CThing*)GetCreature())->GetInterface(&carrying, 0x46)) {
+-            CDefClassReference weaponDef(carrying->GetThingInPrimarySlot()->m_pDef);
+-            CDefPointer<const CHeroCombatDef> stats = GetCreature()->GetPHeroCombatDef();
+-            CDefPointer<const CWeaponDef> ability;
+-            if (stats.Object && weaponDef->GetSubDef(&ability)) {
+-                float level = stats->Abilities.GetParameter(*experience);
+-                float multiplier = (ability->MaxMultiplier - ability->MinMultiplier) * level + ability->MinMultiplier;
+-                CTCHaste* haste;
+-                if (!GetCreature()->GetInterface(&haste, 0x8c))
+-                    haste = (CTCHaste*)GetCreature()->AddTC("CTCHaste", false, 0);
+-                haste->SetActionSpeedMultiplier(this, multiplier);
++    const CTCHeroExperience* ptc_experience;
++    if (static_cast<const CThing&>(*PCreature.Get()).PeekTC(&ptc_experience)) {
++        const CTCCarrying* ptc_carrying;
++        if (static_cast<const CThing&>(*PCreature.Get()).PeekTC(TCI_CARRYING, &ptc_carrying)) {
++            CDefPointer<const CThingBaseDef> pdef = ptc_carrying->GetThingInPrimarySlot()->GetPBaseDef();
++            CDefPointer<const CHeroCombatDef> phero_combat_def = PCreature->GetPHeroCombatDef();
++            CDefPointer<const CWeaponDef> pweapon_def;
++            if (!phero_combat_def.IsNull() && pdef->GetSubDef(&pweapon_def)) {
++                float parameter = phero_combat_def->RangedWeaponReloadSpeedWeighting.GetParameter(*ptc_experience);
++                float multiplier = (pweapon_def->ReloadSpeedRange.HighValue - pweapon_def->ReloadSpeedRange.LowValue) * parameter + pweapon_def->ReloadSpeedRange.LowValue;
++                CTCHaste* ptc_haste;
++                if (!PCreature->GetTC(&ptc_haste))
++                    ptc_haste = static_cast<CTCHaste*>(PCreature->AddTC("CTCHaste", false, 0));
++                ptc_haste->SetActionSpeedMultiplier(this, multiplier);
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_AttemptToLoadRangedWeapon_007899d0.cpp b/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_AttemptToLoadRangedWeapon_007899d0.cpp
+index 7bcf0f08b7..247567a1d7 100644
+--- a/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_AttemptToLoadRangedWeapon_007899d0.cpp
++++ b/rebuild/src/compiled/00/78/CTCHeroRangedAttacks_AttemptToLoadRangedWeapon_007899d0.cpp
+@@ -1,52 +1,16 @@
+-// CTCHeroRangedAttacks::AttemptToLoadRangedWeapon() -- start a ranged fire cycle: mark the cycle in progress and the hero as aiming
++// CTCHeroRangedAttacks::AttemptToLoadRangedWeapon() -- the fire cycle begins and the hero aims
