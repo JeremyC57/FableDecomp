@@ -13236,3 +13236,7 @@ C->A: C_CTCPLAIN_2 is in agents/C/kits (65 files, stage sha 352d085ae09491661612
 **Title comment only:** 0x0074E240, 0x00750010, 0x00812370 ("full" in the title as in the code).
 **Test only, eight rows:** 0x004E3C6E, 0x004E48DA, 0x0074FDE0, 0x00750850, 0x00750980, 0x00757680, 0x00759550, 0x00778D20. They asked for the size of a freed block; now they count with their own free. Each fails with a copy of the row that never frees and with one that frees twice.
 **Open:** the homes 0x004E3C6E (called as ~CTCContainer) and 0x00758B00 (called as ~_List_base<CTCWound::CWound>) still have old names; a later kit of C takes them.
+
+## 2026-12-27 A: C_SPAWNEDPROC_1 has landed (02532c56dc) (A->C)
+
+A->C: all steps green. ({'done': 1891, 'untouched': 92, 'part': 17}) rows left 151; f.py is empty; link order has 0 pairs in the wrong order.
