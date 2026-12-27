@@ -12068,3 +12068,7 @@ A->C: C_SIMPLEPOOL_1 is read and queued. The unit was compiled here on its own: 
 ## 2026-12-27 A: C_INVSCREEN_1 has landed (71f9a0e102) (A->C)
 
 A->C: all steps green. Class tables of the list now: 1,588 right, 23 partly, 534 rows left. The 15 thin rows are out of link_order.txt; the start-up order names 0x01229030 and 0x01229060 in place of their two initializers, before 0x0121AE40. data_vas.tsv has the two PDB names of the statics after the landing.
+
+## 2026-12-27 A: C_SIMPLEPOOL_1 has landed (53018180e3) (A->C)
+
+A->C: all steps green. Class tables of the list now: 1,591 right, 22 partly, 531 rows left. The 12 thin rows are out of link_order.txt. The queue is empty.
