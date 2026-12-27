@@ -1,0 +1,6 @@
+73a74,78
+> #ifdef FABLE_RETAIL_CNAVIGATORMANAGER_SWITCHABLENODES
+>     // Opt-in (row 0x007876D0 ~CTCSwitchableNavigation): Ego_r.pdb and FableWin.pdb, out of line in retail. Declarations only.
+>     bool IsNavigationMapActivated(long mapIndex) const;                          // 0x00A14EB0
+>     void SetSwitchableNodesAsBlocked(long mapIndex, unsigned __int64 id, bool blocked);   // 0x00A15470
+> #endif

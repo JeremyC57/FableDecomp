@@ -1,0 +1,2 @@
+== C_CTCTAB_2 59 objects, 1 pairs
+   0042af3c ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z | strong copy v pickany home (HEAD had it: strong) | 007744a0

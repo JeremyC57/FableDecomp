@@ -1,0 +1,10 @@
+address	module	name	manifest_name_now	manifest_module_now
+004db60e	std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >	_List_base	ListNode_InitSelfLinked_10	_global
+004db674	std::_List_base<CAnimInit>	_List_base	ListNode_InitSelfLinked_34	_global
+004db68f	std::_List_base<CAnimInit>	~_List_base	~list	std::list<T_004db68f>
+004df9a0	std::map<void*, float>	map	map	std::map<T_004df9a0>
+004e1bbb	std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >	~_List_base	StdList_Dtor_004e1bbb	_global
+007099e0	std::vector<CEngineTextureDecal>	~vector	Destroy_CRetailVector_007099e0	_unattributed
+0070a7f0	std::_List_base<CTCTextureDecal::CEntry>	~_List_base	StdList_Clear_0070a7f0	_global
+00780000	std::_List_base<CTCHeroGuide::CQuestReward>	~_List_base	StdList_Clear_00780000	_global
+007f59c0	CTCTargetingBase	OnInitialActivate	OnInitialActivate	CTCTargetingAI

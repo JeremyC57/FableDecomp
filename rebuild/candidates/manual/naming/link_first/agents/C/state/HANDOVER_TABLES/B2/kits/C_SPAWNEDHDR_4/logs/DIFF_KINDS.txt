@@ -1,0 +1,10 @@
+# C_SPAWNEDHDR_4: every changed line against 92fa40b96f: 101 source files, 106 lines. X is the class the row declares.
+# lines	files	pattern
+101	101	+ #define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+
+# lines that fit no pattern, in full: 5
+00eeed20	- // Leaf: ?TestForLampOff@CTestTheInventoryScript
+00eeed20	+ // Leaf: ?TestForLampOff@CTestTheInventoryScript@@QAEXXZ
+00f01eb0	+ // Leaf: ?DoMission@CQ_CinemaTestScript@NScript@@QAEXXZ
+00f0f680	- // Leaf: ProcessInitialSpyExtraction
+00f0f680	+ // Leaf: ?ProcessInitialSpyExtraction@CQ_AmbushTradersScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z

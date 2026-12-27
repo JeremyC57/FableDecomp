@@ -1,0 +1,2 @@
+source	address	unit	reason
+C_SCRIPTSPAWN_1	0x0044C0C0	pick-any debt (copy)	unreferenced pick-any NEQ copy ??0CSubDefClassBase@@QAE@XZ gained by row 0x00F344C0 (only its own .debug$F / associative sections refer to it), emitted by 1 row(s): 00f344c0, comdat_cmp IDENTICAL to landed 0x00F336F0's copy; booked by respell_batch --pk-debt (coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt

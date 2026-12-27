@@ -1,0 +1,44 @@
+address	head_leaf	new_leaf	map_old	map_new
+004fdab0	?SetAsUsingWAD@CWorldMap@@QAEXABVCWideString@@@Z	?SetAsUsingWAD@CWorldMap@@QAEXABVCWideString@@@Z
+00502170	?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z	?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z	?OpenFileReadWrite@CBankFileAsync@@QAEXABVCWideString@@KK@Z	?OpenFileReadWrite@CBankFileAsync@@UAEXABVCWideString@@KK@Z
+0050b420	??0CWADBank@@QAE@XZ	??0CWADBank@@QAE@XZ	??0CBase_009d5f80@@QAE@XZ	??0CBankFileAsync@@QAE@XZ
+0050f070	?CWADBank_scalar_deleting_destructor@@YIPAXPAVCWADBank@@HI@Z	??_GCWADBank@@UAEPAXI@Z
+0050f2b0	?Reset@?$CCountedPointer@VCWADBank@@@@QAEXPAVCWADBank@@@Z	?Reset@?$CCountedPointer@VCWADBank@@@@QAEXPAVCWADBank@@@Z
+0057988c	??1list_T_0057988c@std@@QAE@XZ	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ	?clear@list_T_0057988c@std@@QAEXXZ	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXXZ
+009c85a0	??0CDataBank@NGameText@@QAE@XZ	??0CDataBank@NGameText@@QAE@XZ
+009c87c0	??1CDataBank@NGameText@@UAE@XZ	??1CDataBank@NGameText@@UAE@XZ	??1CBankSecondaryBase@@UAE@XZ	??1CResourceBank@@UAE@XZ
+009c87c0	??1CDataBank@NGameText@@UAE@XZ	??1CDataBank@NGameText@@UAE@XZ	??_7CDataBank@NGameText@@6BCBankSecondaryBase@@@	??_7CDataBank@NGameText@@6BCResourceBank@@@
+009cb730	??_ECDataBank@NGameText@@WBGE@AEPAXI@Z	??_ECDataBank@NGameText@@WBGE@AEPAXI@Z
+009cb840	?ScalarDeletingDestructor@CDataBank@@QAEPAXI@Z	??_GCDataBank@NGameText@@UAEPAXI@Z	?Dtor@CDataBank@@QAEXXZ	??1CDataBank@NGameText@@UAE@XZ
+009cc300	?EntrySetUpdate@CBankFile_Retail@@QAE_NK_N@Z	?EntrySetUpdate@CBankFile@@QAE_NK_N@Z
+009cc9f0	?PrepareDataForInclusion@CBankFile@@QAEXJABU?$CSourcePointer@VCCharString@@@@JV?$CCountedPointer@UCBankEntryInfo@@@@PAUCDataWriter@@J@Z	?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+009cd480	??0CBankFile@@QAE@XZ	??0CBankFile@@QAE@XZ
+009ce180	??1CBankFile@@UAE@XZ	??1CBankFile@@UAE@XZ
+009d47a0	??_GCBankFile@@UAEPAXI@Z	??_GCBankFile@@UAEPAXI@Z
+009d5260	??0CBankFileAsyncEntry@@AAE@AAVCBankFileAsync@@K@Z	??0CBankFileAsyncEntry@@AAE@AAVCBankFileAsync@@K@Z
+009d58d0	?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z	??0CBase@@QAE@XZ	??0CBaseClassNonCopyable@@IAE@XZ
+009d5f80	??0CBankFileAsync@@QAE@XZ	??0CBankFileAsync@@QAE@XZ
+009d6490	??1CBankFileAsync@@UAE@XZ	??1CBankFileAsync@@UAE@XZ	??0CCriticalSectionLock@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
+009d6490	??1CBankFileAsync@@UAE@XZ	??1CBankFileAsync@@UAE@XZ	?RebalanceForErase@@YAPAUSRbTreeNode@@PAU1@AAPAU1@11@Z	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+009d6490	??1CBankFileAsync@@UAE@XZ	??1CBankFileAsync@@UAE@XZ	?_M_erase@CPointerSet@@QAEXPAUSRbTreeNode@@@Z	?_M_erase@?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@AAEXPAU?$_Rb_tree_node@PAVCBankFileAsyncData@@@2@@Z
+009d6490	??1CBankFileAsync@@UAE@XZ	??1CBankFileAsync@@UAE@XZ	?clear@CDisposalList@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCBankFileAsyncData@@@@V?$allocator@V?$CCountedPointer@VCBankFileAsyncData@@@@@std@@@std@@QAEXXZ
+009d6fa0	??_GCBankFileAsyncEntry@@UAEPAXI@Z	??_GCBankFileAsyncEntry@@UAEPAXI@Z
+009d81a0	??_GCBankFileAsync@@UAEPAXI@Z	??_GCBankFileAsync@@UAEPAXI@Z
+009fcca0	??_GCBankStateBlock@@UAEPAXI@Z	??_GCBankStateBlock@@UAEPAXI@Z
+00a5f110	??0CStreamingFontDataBankEntry@@QAE@JJJ@Z	??0CStreamingFontDataBankEntry@@QAE@KKPAVCStreamingFontDataBank@@@Z
+00a5f290	??0CStreamingFontDataBank@@QAE@XZ	??0CStreamingFontDataBank@@QAE@XZ	??0CBankFile@N_009d5f80@@QAE@XZ	??0CBankFileAsync@@QAE@XZ
+00a5f3a0	??1CStreamingFontDataBank@@UAE@XZ	??1CStreamingFontDataBank@@UAE@XZ
+00a5f430	?NotifyEntryAdded@CStreamingFontDataBank@@MAEXKKABV?$CArray@D@@@Z	?NotifyEntryAdded@CStreamingFontDataBank@@MAEXKKABV?$CArray@D@@@Z
+00a5f800	??_GCStreamingFontDataBankEntry@@UAEPAXI@Z	??_GCStreamingFontDataBankEntry@@UAEPAXI@Z
+00a5fa30	??_GCStreamingFontDataBank@@UAEPAXI@Z	??_GCStreamingFontDataBank@@UAEPAXI@Z
+00a62000	?CShaderDataBank_PrepareDataForInclusion@@YIXPAVCShaderDataBank@@PAXJ111PAURefBlock@@11@Z	?PrepareDataForInclusion@CShaderDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+00a62020	??0CShaderDataBank@@QAE@XZ	??0CShaderDataBank@@QAE@XZ
+00a620d0	??1CShaderDataBank@@UAE@XZ	??1CShaderDataBank@@UAE@XZ
+00a62860	??_GCShaderDataBank@@UAEPAXI@Z	??_GCShaderDataBank@@UAEPAXI@Z
+00a63420	?CFontDataBank_PrepareDataForInclusion@@YIXPAVCFontDataBank@@HJJJJUCountedPtr@@JJ@Z	?PrepareDataForInclusion@CFontDataBank@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCountedPointer@VCBankStateBlock@@@@AAVCDataOutputStream@@2@Z
+00a63440	??0CFontDataBankEntry@@QAE@JJJ@Z	??0CFontDataBankEntry@@QAE@KKPAVCFontDataBank@@@Z
+00a63630	??0CFontDataBank@@QAE@XZ	??0CFontDataBank@@QAE@XZ
+00a63680	??1CFontDataBank@@UAE@XZ	??1CFontDataBank@@UAE@XZ
+00a636c0	?NotifyEntryAdded@CFontDataBank@@MAEXKKABV?$CArray@D@@@Z	?NotifyEntryAdded@CFontDataBank@@MAEXKKABV?$CArray@D@@@Z
+00a63970	??_GCFontDataBankEntry@@UAEPAXI@Z	??_GCFontDataBankEntry@@UAEPAXI@Z
+00a63b30	??_GCFontDataBank@@UAEPAXI@Z	??_GCFontDataBank@@UAEPAXI@Z

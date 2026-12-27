@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	??_7?$CSpawnedFunc0@UCTestTheInventoryScript@@@@6B@	012f59ac	00eeed20	respell_batch C_SPAWNEDPROC_1: every binder of this spelling is respelt (00eeed20)
+delete	??_7?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@6B@	012ccba4	00d3ad60	respell_batch C_SPAWNEDPROC_1: every binder of this spelling is respelt (00d3ad60)
+delete	??_7?$CSpawnedFunc0@VCTestTheInventoryScript@NScript@@@@6B@	012f59ac	00eeea90	respell_batch C_SPAWNEDPROC_1: every binder of this spelling is respelt (00eeea90)
+delete	??_7?$CSpawnedFunc0@VCV_AssassinAttacksScript@NScript@@@@6B@	012e35c4	00e39540	respell_batch C_SPAWNEDPROC_1: every binder of this spelling is respelt (00e39540)
+delete	??_7?$CSpawnedFunc0@VCV_ExposeMayorScript@NScript@@@@6B@	012e96e0	00e76920	respell_batch C_SPAWNEDPROC_1: every binder of this spelling is respelt (00e76920)
+delete	??_7?$CSpawnedFunc0@VCV_FishingCompetitionScript@NScript@@@@6B@	012ea48c	00e7f030	respell_batch C_SPAWNEDPROC_1: every binder of this spelling is respelt (00e7f030)
+delete	??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@VCScriptThing@@@@6B@	012e11cc	00e1c580	respell_batch C_SPAWNEDPROC_1: every binder of this spelling is respelt (00e1c580)
+delete	??_7CSpawnedFunc1@@6B@	012e0088	00e0e2e0	respell_batch C_SPAWNEDPROC_1: every binder of this spelling is respelt (00e0e2e0)
+delete	?TestForLampOn@CTestTheInventoryScript@@QAEXXZ	00eeec00	00eeed20	respell_batch C_SPAWNEDPROC_1: every binder of this spelling is respelt (00eeed20)
+add	??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@6B@	012e11cc	00e1c580	respell_batch C_SPAWNEDPROC_1: the PDB spelling, bound by 00e1c580
+add	?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ	00e1cac0	00e1cac0	respell_batch C_SPAWNEDPROC_1: the PDB spelling, bound by 00e1cac0

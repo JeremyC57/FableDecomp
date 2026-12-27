@@ -1,0 +1,3 @@
+rebuild/include/engine/CCombatAction_Guildmaster_FollowersInto.h
+rebuild/include/engine/CCombatAction_RecoverFromDazed.h
+rebuild/include/engine/CCombatAction_WillHealRelease.h

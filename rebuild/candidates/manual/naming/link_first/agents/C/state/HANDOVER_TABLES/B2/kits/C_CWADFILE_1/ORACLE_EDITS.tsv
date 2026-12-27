@@ -1,0 +1,2 @@
+address	field	old	new
+00a39cc0	name	CWADFile::Open	CWADFile::InternalOpen

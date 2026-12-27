@@ -1,0 +1,7 @@
+address	head_table	emitter	emitter_table
+004e7cc3	??_7CTCInventoryClothing@@6BCTCInventoryBase@@@	004e7cc3	??_7CTCInventoryClothing@@6BCTCInventoryBase@NInventory@@@
+0057832d	??_7CTCInventoryExperience@@6BCTCInventoryBase@@@	0057832d	??_7CTCInventoryExperience@@6BCTCInventoryBase@NInventory@@@
+00606d20	??_7CTCInventoryMap@@6BCTCInventoryBase@@@	00606d20	??_7CTCInventoryMap@@6BCTCInventoryBase@NInventory@@@
+006dff30	??_7CIntelligentPointerEmitter@@6B@	006dff30	??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@
+006dff30	??_7CIntelligentPointerThing@@6B@	006dff30	??_7?$CIntelligentPointer@VCThing@@@@6B@
+00784b30	??_7CIntelligentPointerThing@@6B@	00784b30	??_7?$CIntelligentPointer@VCThing@@@@6B@

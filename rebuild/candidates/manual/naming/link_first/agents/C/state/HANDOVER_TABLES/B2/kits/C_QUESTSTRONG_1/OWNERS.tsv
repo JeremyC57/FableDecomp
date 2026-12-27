@@ -1,0 +1,7 @@
+address	leaf
+0061a8a0	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z
+0061a9d0	?MoveToNextTestQuest@CTCInventoryQuests@@QAEXXZ
+0061aa80	?MoveToPreviousTestQuest@CTCInventoryQuests@@QAEXXZ
+0061ab30	?ActivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ
+0061ac60	?DeactivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ
+0061ad60	?DrawActiveTestQuests@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

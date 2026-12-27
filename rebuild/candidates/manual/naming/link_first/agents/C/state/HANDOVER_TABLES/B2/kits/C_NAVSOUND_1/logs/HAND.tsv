@@ -1,0 +1,5 @@
+owner	old	new	target
+00a22330	??_GCSB_Derived_00a22330@@UAEPAXI@Z	??_GCSBCCorridor@@UAEPAXI@Z	00a22330
+00a873c0	??0CSBAgents@@QAE@PAX0@Z	??0CSBAgents@@QAE@ABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@PBVCSteeringAgent@@@Z	00a873c0
+00aab810	??0CActiveSoundInfo@@QAE@PAX00@Z	??0CActiveSoundInfo@@QAE@PBVCASoundBank@@JM@Z	00aab810
+00aac7d0	?CActiveSoundInfo_scalar_deleting_destructor@@YIPAXPAUCActiveSoundInfo@@HI@Z	??_GCActiveSoundInfo@@UAEPAXI@Z	00aac7d0

@@ -1,0 +1,3 @@
+00414f30	??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z	RELOCATION_MATCH	??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z
+00a5fda0	??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00a673a0	?SetHasInputFocus@CMouse@@UAEX_N@Z	MATCH	?SetHasInputFocus@CMouse@@UAEX_N@Z

@@ -1,0 +1,4 @@
+owner	old	new	target
+009be1b0	?Dtor@CXMVPlayer@@QAEXXZ	??1CXMVPlayer@@UAE@XZ	009bdb40
+009be1b0	?ScalarDeletingDestructor@CXMVPlayer@@QAEPAXI@Z	??_GCXMVPlayer@@UAEPAXI@Z	009be1b0
+00ab7a50	?GetFontMaxHeight@@YIMPAUCStaticFontBank@@@Z	?GetFontMaxHeight@CStaticFontBank@@UBEMXZ	00ab7a50

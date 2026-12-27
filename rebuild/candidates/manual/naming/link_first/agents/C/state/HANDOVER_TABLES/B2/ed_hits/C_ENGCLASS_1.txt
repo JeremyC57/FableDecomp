@@ -1,0 +1,9 @@
+004d483f | editor: ED1 | C: claimed taken from ED1: the constructor goes with 007876d0 and 004d486f (second machine, D1); two  | WIP: ED1/TABDTOR_1/MODEL.tsv ED1/TABDTOR_1/NOHOME_BOOK.tsv ED1/TABDTOR_1/edits.patch ED1/TABDTOR_1/rows.txt ED1/TABDTOR_1/rows64.txt ED1/TABDTOR_1/rows68.txt ED1/TABDTOR_2/NOHOME_BOOK_all.tsv
+004d486f | editor: ED3 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: ED1/TABDTOR_1/NOHOME_BOOK.tsv ED1/TABDTOR_2/NOHOME_BOOK_all.tsv
+007876d0 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
+00850410 | editor: ED2 | C: claimed given by A: rows of ED2's list of differing copies, for the cure work of C | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00900241 | editor: ED3 | C: claimed given by A: ADDED_BASES.tsv, faulty tables of abstract bases | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+009e99c0 | editor: - | C: claimed given by A from B's hand-over: B_HOTNAMES_1 (agents/B/state/HANDOVER_2026-12-23/B_HOTNAMES | WIP: ED4/DOUBLE_NAMES/functions_3.tsv
+00b0f310 | editor: - | C: claimed name fixes of reader R4 without header edits, kits R4_NAMES_01 to _09 | WIP: ED4/DOUBLE_NAMES/variables.tsv
+0090027f | editor: - | C: none | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_objects.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+rows 8 hits 8

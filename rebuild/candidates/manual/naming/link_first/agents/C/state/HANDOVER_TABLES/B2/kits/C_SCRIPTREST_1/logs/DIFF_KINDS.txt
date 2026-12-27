@@ -1,0 +1,429 @@
+# C_SCRIPTREST_1: every changed line against b0aa5ecb72: 7 source files, 585 lines. X is the class the row declares.
+# lines	files	pattern
+38	6	- };
+21	6	- public:
+16	4	- (empty line)
+14	6	- }
+7	6	- namespace NScript {
+7	4	- {
+4	4	- #define FABLE_RETAIL_BASE_OBJECT
+4	4	- #define FABLE_RETAIL_NSCRIPT
+4	4	- class CScriptDataBase;
+4	2	- private:
+4	1	- protected:
+4	4	- virtual CScriptBase* GetParentScript() const;
+4	4	- virtual void OnPredicateFail();
+4	2	- virtual ~X();
+3	3	- #include "engine/CCountedPointer.h"
+3	3	- #include "engine/CScriptThing.h"
+3	3	- class CQ_SunnyvaleMasterData;
+3	3	- virtual void Init();
+2	2	+ #define FABLE_RETAIL_BASE_OBJECT
+2	2	+ #define FABLE_RETAIL_CCHARSTRING
+2	2	+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+2	2	+ #define FABLE_RETAIL_NSCRIPT
+2	2	+ #include "../src/compiled/00/d9/NScriptCQMinionCampScriptCBriarRose_CBriarRose_00d9e930.cpp"
+2	2	+ #include "../src/compiled/00/e7/NScriptCVFishingCompetitionScriptCFishCompOrganiser_CFishCompOrganiser_00e7ef70.cpp"
+2	2	+ #include "engine/C3DVector.h"
+2	2	+ #include "fable_compiler.h"
+2	2	+ #include "fable_string.h"
+2	2	+ (empty line)
+2	2	+ {
+2	2	- #define FABLE_SLOT_FIRST 1
+2	2	- #define FABLE_SLOT_LAST 29
+2	2	- #include "engine/CBaseClass.h"
+2	2	- #include "engine/CBaseClass.h" // ...
+2	2	- #include "engine/CBaseObject.h" // ...
+2	2	- #include "engine/CEntityScriptBase.h"
+2	2	- #include "engine/CLevelScriptBase.h"
+2	2	- #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+2	2	- #include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
+2	2	- #include "engine/CTimer.h"
+2	2	- #include "engine/fable_slot_types.h"
+2	2	- class CPersistContext;
+2	2	- class CScriptBase;
+2	2	- class CScriptThing;
+2	2	- virtual CScriptBase* GetParentScript() const = 0;
+2	2	- virtual void Main() = 0;
+2	2	- virtual void Main();
+2	2	- virtual void OnInterrupted();
+2	2	- virtual void OnPersist(CPersistContext&);
+2	2	- virtual ~X(); // ...
+1	1	+ #define FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CBRIARROSE_CTOR
+1	1	+ #define FABLE_RETAIL_CV_FISHINGCOMPETITIONSCRIPT_CFISHCOMPORGANISER_ALLOC_INCLASS
+1	1	+ #define FABLE_RETAIL_STLP_MAP
+1	1	+ #include "engine/CCountedPointer.h"
+1	1	+ #include "engine/CEntityScriptBase.h"
+1	1	+ #include "engine/CGameScriptInterfaceBase.h"
+1	1	+ #include "engine/CQ_MinionCampScript.h"
+1	1	+ #include "engine/CScriptThing.h"
+1	1	+ #include "engine/NScript_CV_FishingCompetitionScript.h"
+1	1	+ }
+1	1	- #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
+1	1	- #include "engine/CGameScriptInterface.h"
+1	1	- class CBriarRose; // ...
+1	1	- class CCharStringData;
+1	1	- class CFishCompOrganiser;
+1	1	- class CGameScriptInterfaceBase;
+1	1	- namespace std {
+1	1	- public: // ...
+1	1	- virtual long NewTimer(); // ...
+1	1	- virtual void v000();
+1	1	- virtual void v001();
+1	1	- virtual void v002();
+1	1	- virtual void v003();
+1	1	- virtual void v004();
+1	1	- virtual void v005();
+1	1	- virtual void v006();
+1	1	- virtual void v007();
+1	1	- virtual void v008();
+1	1	- virtual void v009();
+1	1	- virtual void v010();
+1	1	- virtual void v011();
+1	1	- virtual void v012();
+1	1	- virtual void v013();
+1	1	- virtual void v014();
+1	1	- virtual void v015();
+1	1	- virtual void v016();
+1	1	- virtual void v017();
+1	1	- virtual void v018();
+1	1	- virtual void v019();
+1	1	- virtual void v020();
+1	1	- virtual void v021();
+1	1	- virtual void v022();
+1	1	- virtual void v023();
+1	1	- virtual void v024();
+1	1	- virtual void v025();
+1	1	- virtual void v026();
+1	1	- virtual void v027();
+1	1	- virtual void v028();
+1	1	- virtual void v029();
+1	1	- virtual void v030();
+1	1	- virtual void v031();
+1	1	- virtual void v032();
+1	1	- virtual void v033();
+1	1	- virtual void v034();
+1	1	- virtual void v035();
+1	1	- virtual void v036();
+1	1	- virtual void v037();
+1	1	- virtual void v038();
+1	1	- virtual void v039();
+1	1	- virtual void v040();
+1	1	- virtual void v041();
+1	1	- virtual void v042();
+1	1	- virtual void v043();
+1	1	- virtual void v044();
+1	1	- virtual void v045();
+1	1	- virtual void v046();
+1	1	- virtual void v047();
+1	1	- virtual void v048();
+1	1	- virtual void v049();
+1	1	- virtual void v050();
+1	1	- virtual void v051();
+1	1	- virtual void v052();
+1	1	- virtual void v053();
+1	1	- virtual void v054();
+1	1	- virtual void v055();
+1	1	- virtual void v056();
+1	1	- virtual void v057();
+1	1	- virtual void v058();
+1	1	- virtual void v059();
+1	1	- virtual void v060();
+1	1	- virtual void v061();
+1	1	- virtual void v062();
+1	1	- virtual void v063();
+1	1	- virtual void v064();
+1	1	- virtual void v065();
+1	1	- virtual void v066();
+1	1	- virtual void v067();
+1	1	- virtual void v068();
+1	1	- virtual void v069();
+1	1	- virtual void v070();
+1	1	- virtual void v071();
+1	1	- virtual void v072();
+1	1	- virtual void v073();
+1	1	- virtual void v074();
+1	1	- virtual void v075();
+1	1	- virtual void v076();
+1	1	- virtual void v077();
+1	1	- virtual void v078();
+1	1	- virtual void v079();
+1	1	- virtual void v080();
+1	1	- virtual void v081();
+1	1	- virtual void v082();
+1	1	- virtual void v083();
+1	1	- virtual void v084();
+1	1	- virtual void v085();
+1	1	- virtual void v086();
+1	1	- } // ...
+
+# lines that fit no pattern, in full: 269
+00d9e930	- // Shape: the landed CVtable_012efee8 constructor (0x00EB2000) pattern: Game (= parent->+0x40) is the base
+00d9e930	- // constructor's last argument and a plain initialiser stored before the base vtable; ParentClass is a plain
+00d9e930	+ // Shape: the landed CVtable_012efee8 constructor (0x00EB2000) pattern: Game (= the quest's Game, +0x40) is the base
+00d9e930	+ // constructor's first argument and a plain initialiser stored before the base vtable; ParentClass is a plain
+00d9e930	+ // Model: engine/CQ_MinionCampScript.h (its switch _CBRIARROSE_CTOR declares this constructor); every class is the shared one.
+00d9e930	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00d9e930	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00d9e930	- inline CScriptThing::CScriptThing() : CBaseClass(), PImp() { }
+00d9e930	+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+00d9e930	+ // Retail expands these at this row's sites: defined inline after the headers.
+00d9e930	+ inline CScriptThing::CScriptThing() { }
+00d9e930	- inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+00d9e930	- class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 0x10 bytes
+00d9e930	-     CCountedPointer<CScriptThing> PImp;                // +0x08 Data, +0x0c Info
+00d9e930	-     CScriptGameResourceObjectScriptedThingBase() : CBaseObject(), PImp() { }
+00d9e930	- class CGameScriptInterfaceBase { public:                        // the game-script timer service behind the global at 0x0143E8F8
+00d9e930	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00d9e930	- // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+00d9e930	- //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+00d9e930	- inline CTimer::CTimer() : TimerIndex(pDSTGame->NewTimer()) { }
+00d9e930	- class CQ_MinionCampScript {
+00d9e930	-     unsigned char _pad00[0x40];
+00d9e930	-     void*         m_pInterface;               // +0x40 CGameScriptInterfaceBase*
+00d9e930	- using NScript::CQ_MinionCampScript;
+00d9e930	- class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+00d9e930	-     void*        Game;                        // +0x04 (a plain initialiser: stored before the vtable)
+00d9e930	-     CScriptThing Me;                          // +0x08
+00d9e930	-     CEntityScriptBase(const CScriptThing& thing, void* game) : Game(game), Me(thing) { }
+00d9e930	- class CQ_MinionCampScript::CBriarRose : public CEntityScriptBase { // vtable 0x012D6D0C
+00d9e930	-     CQ_MinionCampScript* ParentClass;                // +0x14 CQ_MinionCampScript*
+00d9e930	-     void*         PMasterData;                // +0x18 CQ_SunnyvaleMasterData*
+00d9e930	-     CScriptGameResourceObjectScriptedThingBase seh_me;   // +0x1c
+00d9e930	-     CScriptThing  MyDestination;              // +0x2c
+00d9e930	-     CScriptThing  Target;                     // +0x38
+00d9e930	-     long          NumHitsBetweenForcePushes;  // +0x44
+00d9e930	-     CTimer        SpeechTimer;                // +0x48
+00d9e930	-     bool          IsPlayingChantAnim;         // +0x4c
+00d9e930	-     private: virtual void Main(); public:
+00d9e930	-     private: virtual void Init(); public:
+00d9e930	-     private: virtual void OnPredicateFail(); public:
+00d9e930	-     CBriarRose(CQ_MinionCampScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00d9e930	+ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+00d9e930	+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00d9e930	+ NScript::CQ_MinionCampScript::CBriarRose::CBriarRose(CQ_MinionCampScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00d9e930	+     : CEntityScriptBase(*parent.Game, me), ParentClass(parent)
+00d9e930	+     PMasterData = (CQ_SunnyvaleMasterData*)data;
+00d9e930	- NScript::CQ_MinionCampScript::CBriarRose::CBriarRose(CQ_MinionCampScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00d9e930	-     : CEntityScriptBase(me, parent.m_pInterface), ParentClass((&parent)), seh_me(), MyDestination(), Target(),
+00d9e930	-       SpeechTimer()
+00d9e930	-     PMasterData = ((void*)data);
+00d9feb0	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00d9feb0	+ // Shape: the compiler writes the deleting destructor beside the class table, in the file with the constructor: the landed row 0x00D9E930,
+00d9feb0	+ //   included below with no code of its own (Option S: one retail compiland).
+00d9feb0	- class CQ_MinionCampScript {
+00d9feb0	-     class CBriarRose {
+00d9feb0	-         CBriarRose(CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&);   // ??0CBriarRose@CQ_MinionCampScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d9feb0	- // TU emitter: the PDB constructor (??0CBriarRose@CQ_MinionCampScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z) defined with an empty body emits the vtable and with it this
+00d9feb0	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00d9feb0	- NScript::CQ_MinionCampScript::CBriarRose::CBriarRose(CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&) { }
+00d9fed0	- void operator delete(void* p);                          // 0x00BFE9BC
+00d9fed0	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00d9fed0	- inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00d9fed0	- inline CScriptThing::~CScriptThing() {}
+00d9fed0	- class CQ_MinionCampScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00d9fed0	-     class CBriarRose : public CEntityScriptBase {
+00d9fed0	-         CQ_MinionCampScript*    ParentClass;                            // +0x14
+00d9fed0	-         CQ_SunnyvaleMasterData* PMasterData;                            // +0x18
+00d9fed0	-         CScriptGameResourceObjectScriptedThingBase seh_me;              // +0x1c
+00d9fed0	-         CScriptThing            MyDestination;                          // +0x2c
+00d9fed0	-         CScriptThing            Target;                                 // +0x38
+00d9fed0	-         long                    NumHitsBetweenForcePushes;              // +0x44
+00d9fed0	-         CTimer                  SpeechTimer;                            // +0x48
+00d9fed0	-         bool                    IsPlayingChantAnim;                     // +0x4c
+00d9fed0	-         CBriarRose(CQ_MinionCampScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00d9fed0	- CQ_MinionCampScript::CBriarRose::CBriarRose(CQ_MinionCampScript& parent, CScriptDataBase* data, const CScriptThing& me)   // 0x00D9E930
+00d9fed0	-     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+00d9fed0	-     PMasterData = (CQ_SunnyvaleMasterData*)data;
+00d9fed0	+ // Shape: the compiler writes the implicit destructor in the file with the constructor: the landed row 0x00D9E930, included below with no code
+00d9fed0	+ //   of its own (Option S: one retail compiland).
+00e7ef70	- // Callees: CScriptThing::CScriptThing(const CScriptThing&) @ 0x004ABE90, CBaseIntelligentPointer::CBaseIntelligentPointer
+00e7ef70	+ // Callees: CScriptThing::CScriptThing(const CScriptThing&) @ 0x004ABE90, CBaseObject::CBaseObject (of the handles)
+00e7ef70	- extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+00e7ef70	+ // Model: engine/NScript_CV_FishingCompetitionScript.h (its switch _CFISHCOMPORGANISER_ALLOC_INCLASS declares the class and this constructor); every class is the shared one.
+00e7ef70	+ NScript::CV_FishingCompetitionScript::CFishCompOrganiser::CFishCompOrganiser(CV_FishingCompetitionScript& parent, CScriptDataBase* data, const CScriptThing& me)
+00e7ef70	+     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+00e7ef70	+     PMasterData = (CQ_SunnyvaleMasterData*)data;
+00e7ef70	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00e7ef70	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00e7ef70	- inline CScriptThing::~CScriptThing() { }
+00e7ef70	- inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+00e7ef70	- class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 0x10 bytes
+00e7ef70	-     CCountedPointer<CScriptThing> PImp;                // +0x08 Data, +0x0c Info
+00e7ef70	-     CScriptGameResourceObjectScriptedThingBase() : CBaseObject(), PImp() { }
+00e7ef70	- class CCharString { public:
+00e7ef70	-     void* m_pStringData;
+00e7ef70	-     CCharString();                            // 0x0099E4B0
+00e7ef70	- struct _Rb_tree_node_base {
+00e7ef70	-     char                _M_color;             // +0x00
+00e7ef70	-     _Rb_tree_node_base* _M_parent;            // +0x04
+00e7ef70	-     _Rb_tree_node_base* _M_left;              // +0x08
+00e7ef70	-     _Rb_tree_node_base* _M_right;             // +0x0c
+00e7ef70	- template <unsigned int NodeSize> struct _Rb_tree_base {
+00e7ef70	-     _Rb_tree_node_base* _M_header;
+00e7ef70	-     _Rb_tree_base() : _M_header(0) { _M_header = (_Rb_tree_node_base*)malloc(NodeSize); }
+00e7ef70	- template <unsigned int NodeSize> struct CRetailMap : _Rb_tree_base<NodeSize> {   // STLport map/_Rb_tree (12 bytes in retail)
+00e7ef70	-     unsigned long _M_node_count;
+00e7ef70	-     unsigned char _M_key_compare;
+00e7ef70	-     CRetailMap() : _M_node_count(0) { _M_empty_initialize(); }
+00e7ef70	-     void _M_empty_initialize()
+00e7ef70	-         this->_M_header->_M_color = 0;
+00e7ef70	-         this->_M_header->_M_parent = 0;
+00e7ef70	-         this->_M_header->_M_left = this->_M_header;
+00e7ef70	-         this->_M_header->_M_right = this->_M_header;
+00e7ef70	- template <class T> struct allocator { allocator() { } };
+00e7ef70	- template <class T, class A> struct _STLP_alloc_proxy : A {
+00e7ef70	-     T _M_data;
+00e7ef70	-     _STLP_alloc_proxy(const A& a, T p) : A(a), _M_data(p) { }
+00e7ef70	- template <class T> struct _Vector_base {
+00e7ef70	-     T* _M_start;
+00e7ef70	-     T* _M_finish;
+00e7ef70	-     _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
+00e7ef70	-     _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) { }
+00e7ef70	- template <class T> struct CRetailVector : _Vector_base<T> {   // STLport vector<T>: three pointers (12 bytes in retail)
+00e7ef70	-     CRetailVector() : _Vector_base<T>(allocator<T>()) { }
+00e7ef70	- class CEntityScriptBase { public:                    // vtable 0x012C3224, 0x14 bytes
+00e7ef70	-     CGameScriptInterfaceBase* Game;           // +0x04 (a plain initialiser: stored before the vtable)
+00e7ef70	-     CScriptThing Me;                          // +0x08
+00e7ef70	-     CEntityScriptBase(const CScriptThing& thing, CGameScriptInterfaceBase* game) : Game(game), Me(thing) { }
+00e7ef70	- class CV_FishingCompetitionScript {           // the owning quest script (CLevelScriptBase<CQ_SunnyvaleMasterData>: Game at +0x40)
+00e7ef70	-     unsigned char _pad00[0x40];
+00e7ef70	-     CGameScriptInterfaceBase* Game;           // +0x40
+00e7ef70	- class CV_FishingCompetitionScript::CFishCompOrganiser : public CEntityScriptBase {   // vtable 0x012EA620
+00e7ef70	-     CV_FishingCompetitionScript* ParentClass; // +0x14
+00e7ef70	-     CQ_SunnyvaleMasterData* PMasterData;      // +0x18
+00e7ef70	-     CScriptGameResourceObjectScriptedThingBase seh_Hero;        // +0x1c
+00e7ef70	-     CScriptGameResourceObjectScriptedThingBase seh_Organiser;   // +0x2c
+00e7ef70	-     CRetailMap<0x18> csargs;                  // +0x3c map<CCharString, CCharString>
+00e7ef70	-     bool          CommentHitByHero;           // +0x48
+00e7ef70	-     long          Conversation;               // +0x4c
+00e7ef70	-     long          FishingRodsInGame;          // +0x50
+00e7ef70	-     long          FishTypesInGame;            // +0x54
+00e7ef70	-     long          FishingPrizes;              // +0x58
+00e7ef70	-     CCharString   CompetitionEntry;           // +0x5c
+00e7ef70	-     CRetailVector<CCharString> RodDef;        // +0x60
+00e7ef70	-     CRetailVector<CCharString> FishDef;       // +0x6c
+00e7ef70	-     private: virtual void Main(); public:
+00e7ef70	-     private: virtual void OnPredicateFail(); public:
+00e7ef70	-     CFishCompOrganiser(CV_FishingCompetitionScript& parent, CScriptDataBase* masterData, const CScriptThing& me);
+00e7ef70	- NScript::CV_FishingCompetitionScript::CFishCompOrganiser::CFishCompOrganiser(CV_FishingCompetitionScript& parent, CScriptDataBase* masterData, const CScriptThing& me)
+00e7ef70	-     : CEntityScriptBase(me, parent.Game), ParentClass(&parent), seh_Hero(), seh_Organiser()
+00e7ef70	-     PMasterData = (CQ_SunnyvaleMasterData*)masterData;
+00e7f1f0	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00e7f1f0	+ // Shape: the compiler writes the deleting destructor beside the class table, in the file with the constructor: the landed row 0x00E7EF70,
+00e7f1f0	+ //   included below with no code of its own (Option S: one retail compiland).
+00e7f1f0	- class CV_FishingCompetitionScript {
+00e7f1f0	-     class CFishCompOrganiser {
+00e7f1f0	-         CFishCompOrganiser(CV_FishingCompetitionScript&, CScriptDataBase*, const CScriptThing&);   // ??0CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e7f1f0	- // TU emitter: the PDB constructor (??0CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z) defined with an empty body emits the vtable and with it this
+00e7f1f0	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00e7f1f0	- NScript::CV_FishingCompetitionScript::CFishCompOrganiser::CFishCompOrganiser(CV_FishingCompetitionScript&, CScriptDataBase*, const CScriptThing&) { }
+00e7f210	- extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+00e7f210	- void operator delete(void* p);                          // 0x00BFE9BC
+00e7f210	- class CCharString { public:
+00e7f210	-     ~CCharString();                                                      // 0x0099EAE0
+00e7f210	-     bool operator<(const CCharString&) const;
+00e7f210	-     CCharStringData* PStringData;
+00e7f210	- // STLport 4.6 stl/_alloc.h, stl/_construct.h, stl/_pair.h, stl/_function_base.h, stl/_vector.h, stl/_tree.h (the members
+00e7f210	- // this row needs; the malloc-backed allocator of this build: deallocate = free 0x00BFEA14)
+00e7f210	- struct __false_type { __false_type() { } };
+00e7f210	- template <class _Tp> class allocator {
+00e7f210	-     typedef _Tp value_type;
+00e7f210	-     allocator() { }
+00e7f210	-     allocator(const allocator<_Tp>&) { }
+00e7f210	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+00e7f210	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00e7f210	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00e7f210	-     _Value _M_data;
+00e7f210	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+00e7f210	- template <class _ForwardIterator>
+00e7f210	- inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+00e7f210	-     for ( ; __first != __last; ++__first)
+00e7f210	-         _Destroy(&*__first);
+00e7f210	- template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last) { __destroy_aux(__first, __last, __false_type()); }
+00e7f210	- template <class _Tp, class _Alloc>
+00e7f210	- class _Vector_base {
+00e7f210	-     typedef _Alloc allocator_type;
+00e7f210	-     ~_Vector_base() { if (_M_start != 0) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+00e7f210	-     _Tp* _M_start;
+00e7f210	-     _Tp* _M_finish;
+00e7f210	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+00e7f210	- template <class _Tp, class _Alloc = allocator<_Tp> >
+00e7f210	- class vector : protected _Vector_base<_Tp, _Alloc> {
+00e7f210	-     ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+00e7f210	- template <class _T1, class _T2> struct pair {
+00e7f210	-     typedef _T1 first_type;
+00e7f210	-     typedef _T2 second_type;
+00e7f210	-     _T1 first;
+00e7f210	-     _T2 second;
+00e7f210	- template <class _Arg1, class _Arg2, class _Result> struct binary_function {
+00e7f210	-     typedef _Arg1 first_argument_type;
+00e7f210	-     typedef _Arg2 second_argument_type;
+00e7f210	-     typedef _Result result_type;
+00e7f210	- template <class _Tp> struct less : public binary_function<_Tp, _Tp, bool> {
+00e7f210	-     bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+00e7f210	- template <class _Pair> struct _Select1st {
+00e7f210	-     const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+00e7f210	- struct _Rb_tree_node_base {
+00e7f210	-     typedef bool _Color_type;
+00e7f210	-     typedef _Rb_tree_node_base* _Base_ptr;
+00e7f210	-     _Color_type _M_color;
+00e7f210	-     _Base_ptr   _M_parent;
+00e7f210	-     _Base_ptr   _M_left;
+00e7f210	-     _Base_ptr   _M_right;
+00e7f210	- template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+00e7f210	-     _Value _M_value_field;
+00e7f210	- template <class _Tp, class _Alloc> struct _Rb_tree_base {
+00e7f210	-     typedef _Rb_tree_node<_Tp> _Node;
+00e7f210	-     typedef _Alloc allocator_type;
+00e7f210	-     ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+00e7f210	-     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+00e7f210	- template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+00e7f210	- class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+00e7f210	-     typedef _Rb_tree_node_base* _Base_ptr;
+00e7f210	-     typedef _Rb_tree_node<_Value>* _Link_type;
+00e7f210	-     typedef unsigned int size_type;
+00e7f210	-     size_type _M_node_count;
+00e7f210	-     _Compare _M_key_compare;
+00e7f210	-     _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+00e7f210	-     _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+00e7f210	-     _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+00e7f210	-     void _M_erase(_Link_type __x);                                       // 0x009AA830 (_tree.c)
+00e7f210	-     ~_Rb_tree() { clear(); }
+00e7f210	-     void clear()
+00e7f210	-         if (_M_node_count != 0) {
+00e7f210	-             _M_erase(_M_root());
+00e7f210	-             _M_leftmost() = this->_M_header._M_data;
+00e7f210	-             _M_root() = 0;
+00e7f210	-             _M_rightmost() = this->_M_header._M_data;
+00e7f210	-             _M_node_count = 0;
+00e7f210	- template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+00e7f210	- class map {
+00e7f210	-     typedef _Key key_type;
+00e7f210	-     typedef pair<const _Key, _Tp> value_type;
+00e7f210	-     typedef _Compare key_compare;
+00e7f210	-     typedef _Rb_tree<key_type, value_type, _Select1st<value_type>, key_compare, _Alloc> _Rep_type;
+00e7f210	-     _Rep_type _M_t;
+00e7f210	- class CV_FishingCompetitionScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00e7f210	-     class CFishCompOrganiser : public CEntityScriptBase {
+00e7f210	-         CFishCompOrganiser(CV_FishingCompetitionScript& parent, CScriptDataBase* data, const CScriptThing& me);
+00e7f210	-         CV_FishingCompetitionScript*               ParentClass;          // +0x14
+00e7f210	-         CQ_SunnyvaleMasterData*                    PMasterData;          // +0x18
+00e7f210	-         CScriptGameResourceObjectScriptedThingBase seh_Hero;             // +0x1c
+00e7f210	-         CScriptGameResourceObjectScriptedThingBase seh_Organiser;        // +0x2c
+00e7f210	-         std::map<CCharString, CCharString>         csargs;               // +0x3c
+00e7f210	-         bool                                       CommentHitByHero;     // +0x48
+00e7f210	-         long                                       Conversation;         // +0x4c
+00e7f210	-         long                                       FishingRodsInGame;    // +0x50
+00e7f210	-         long                                       FishTypesInGame;      // +0x54
+00e7f210	-         long                                       FishingPrizes;        // +0x58
+00e7f210	-         CCharString                                CompetitionEntry;     // +0x5c
+00e7f210	-         std::vector<CCharString>                   RodDef;               // +0x60
+00e7f210	-         std::vector<CCharString>                   FishDef;              // +0x6c
+00e7f210	- CV_FishingCompetitionScript::CFishCompOrganiser::CFishCompOrganiser(CV_FishingCompetitionScript& parent, CScriptDataBase* data,
+00e7f210	-                                                                     const CScriptThing& me)   // 0x00E7EF70
+00e7f210	-     : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
+00e7f210	-     PMasterData = (CQ_SunnyvaleMasterData*)data;
+00e7f210	- FABLE_STATIC_ASSERT(sizeof(NScript::CV_FishingCompetitionScript::CFishCompOrganiser) == 0x78);
+00e7f210	+ // Shape: the compiler writes the implicit destructor in the file with the constructor: the landed row 0x00E7EF70, included below with no code
+00e7f210	+ //   of its own (Option S: one retail compiland).

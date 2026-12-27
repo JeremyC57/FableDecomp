@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	??0CScriptThingStored@@QAE@ABUCScriptThingParam@@@Z	004abe90	00f081e0	respell_batch C_SCRIPTSLOTS_1: every binder of this spelling is respelt (00f081e0)
+delete	??1CScriptThingParam@@UAE@XZ	004aa840	00f081e0	respell_batch C_SCRIPTSLOTS_1: every binder of this spelling is respelt (00f081e0)
+delete	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@UCScriptThingParam@@@@6B@	012f7ebc	00f081e0	respell_batch C_SCRIPTSLOTS_1: every binder of this spelling is respelt (00f081e0)
+delete	??_7CScriptThingParam@@6B@	01238c8c	00f081e0	respell_batch C_SCRIPTSLOTS_1: every binder of this spelling is respelt (00f081e0)
+delete	?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingParam@@@Z	00f07b80	00f081e0	respell_batch C_SCRIPTSLOTS_1: every binder of this spelling is respelt (00f081e0)
+add	?Main@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d8f6d0	00d8f6d0	respell_batch C_SCRIPTSLOTS_1: the PDB spelling, bound by 00d8f6d0
+add	?OnPredicateFail@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ	00e0d6a0	00e0d6a0	respell_batch C_SCRIPTSLOTS_1: the PDB spelling, bound by 00e0d6a0
+add	?Main@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@EAEXXZ	00e1bc70	00e1bc70	respell_batch C_SCRIPTSLOTS_1: the PDB spelling, bound by 00e1bc70

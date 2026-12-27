@@ -1,0 +1,6 @@
+old	new	address	note
+?g_ZeroVector@@3VC3DVector@@A	?NullCoord@CScriptThing@@1VC3DVector@@A	00e0f4e0	the call / reference to 0x0143E8E0 (respell_batch)
+??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ	00efeb60	the call / reference to 0x0099A430 (respell_batch)
+??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@	00efeb60	the call / reference to 0x0126008C (respell_batch)
+??_7CScriptThingInline@@6B@	??_7CScriptThing@@6B@	00efeb60	the call / reference to 0x01238C8C (respell_batch)
+?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	00efeb60	the call / reference to 0x007E74D0 (respell_batch)

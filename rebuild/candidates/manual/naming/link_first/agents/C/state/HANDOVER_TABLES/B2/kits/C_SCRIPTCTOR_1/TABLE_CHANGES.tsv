@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	??0CScriptBaseNative@@QAE@XZ	00cb8110	00ed76e0	respell_batch C_SCRIPTCTOR_1: every binder of this spelling is respelt (00ed76e0)
+delete	??_7CScriptThingConstructorView@@6B@	01238c8c	00ed76e0	respell_batch C_SCRIPTCTOR_1: every binder of this spelling is respelt (00ed76e0)
+delete	??_7CVtable_012c3224@@6B@	012c3224	00eb2000	respell_batch C_SCRIPTCTOR_1: every binder of this spelling is respelt (00def6a0,00eb2000)
+delete	?g_pGameScriptInterface@@3PAUGameCalls@@A	0143e8f8	00d907b0	respell_batch C_SCRIPTCTOR_1: every binder of this spelling is respelt (00d907b0,00d90b30)
+delete	?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A	0143e8f8	00ed76e0	respell_batch C_SCRIPTCTOR_1: every binder of this spelling is respelt (00ed76e0)

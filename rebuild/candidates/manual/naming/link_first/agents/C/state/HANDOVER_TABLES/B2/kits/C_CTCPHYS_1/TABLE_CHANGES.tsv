@@ -1,0 +1,32 @@
+action	symbol	target	witness	note
+delete	??1CBase_00686830@@QAE@XZ	00686830	006b14f0	respell_batch C_CTCPHYS_1: every binder of this spelling is respelt (006b14f0)
+delete	?CTCPhysicsBase_dtor@@YIXPAVCTCPhysicsBase@@@Z	006b14f0	006b14d0	respell_batch C_CTCPHYS_1: every binder of this spelling is respelt (006b14d0)
+delete	?CTCPhysicsControlled_dtor@@YIXPAUCTCPhysicsControlled@@@Z	00723f90	00725ef0	respell_batch C_CTCPHYS_1: every binder of this spelling is respelt (00725ef0)
+delete	?CTCPhysicsNavigator_Notify@@YIHPAXHPBUVec3@@@Z	006b0c10	00726750	respell_batch C_CTCPHYS_1: every binder of this spelling is respelt (00726750)
+delete	?CTCPhysicsNavigator_dtor@@YIXPAUCTCPhysicsNavigator@@@Z	00723f90	00727200	respell_batch C_CTCPHYS_1: every binder of this spelling is respelt (00727200)
+delete	?Dtor@CTCPhysicsLight@@QAEXXZ	006b14f0	00723450	respell_batch C_CTCPHYS_1: every binder of this spelling is respelt (00723450)
+delete	?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z	008e5480	008e55e0	respell_batch C_CTCPHYS_1: every binder of this spelling is respelt (008e5480,008e55e0)
+delete	?HasSphereSphereCollidedAt@CTCPhysicsBase@@QBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z	008803e0	00880730	respell_batch C_CTCPHYS_1: every binder of this spelling is respelt (00880510,00880730)
+delete	?HasSphereSphereCollidedAt@CTCPhysicsBase_Methods@@QAE_NPAU1@ABVC3DVector@@1@Z	008803e0	00880800	respell_batch C_CTCPHYS_1: every binder of this spelling is respelt (00880800)
+delete	?SetThingStandingOn@CTCPhysicsBase@@QAEXPAV1@@Z	006af6d0	00723630	respell_batch C_CTCPHYS_1: every binder of this spelling is respelt (00723630,00725290,008e55e0)
+add	?SetThingStandingOn@CTCPhysicsBase@@QBEXPBV1@@Z	006af6d0	006af6d0	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 006af6d0
+add	?DrawGetPhysicsDebugInfo@CTCPhysicsBase@@UBE_NAAVCThingPhysicalDebugInfo@@@Z	006afbf0	006afbf0	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 006afbf0
+add	?OnDroppedFromUpdateList@CTCPhysicsBase@@UAEXXZ	006b0150	006b0150	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 006b0150
+add	?GetRHSet@CTCPhysicsBase@@UBE?AVCRightHandedSet@@M@Z	006b1450	006b1450	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 006b1450
+add	??_GCTCPhysicsBase@@UAEPAXI@Z	006b14d0	006b14d0	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 006b14d0
+add	??1CTCPhysicsBase@@UAE@XZ	006b14f0	006b14d0	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 006b14d0
+add	??_GCTCPhysicsLight@@UAEPAXI@Z	00723450	00723450	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 00723450
+add	?IsOnAnyStationarySurface@CTCPhysicsStandard@@UBE_NXZ	00723a60	00723a60	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 00723a60
+add	?ResetMovementState@CTCPhysicsControlled@@UAEXXZ	00724fc0	00724fc0	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 00724fc0
+add	?ApplyControlledImpulse@CTCPhysicsControlled@@UAEXABVC3DVector@@@Z	00725250	00725250	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 00725250
+add	?UpdateOnSurface@CTCPhysicsControlled@@EAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z	00725290	00725290	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 00725290
+add	??_GCTCPhysicsControlled@@UAEPAXI@Z	00725ef0	00725ef0	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 00725ef0
+add	??1CTCPhysicsStandard@@UAE@XZ	00723f90	00725ef0	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 00725ef0
+add	?SetPosition@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z	00726750	00726750	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 00726750
+add	?ApplyControlledImpulse@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z	00726780	00726780	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 00726780
+add	??_GCTCPhysicsNavigator@@UAEPAXI@Z	00727200	00727200	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 00727200
+add	?HasSphereSphereCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z	008803e0	008803e0	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 008803e0
+add	?HasSphereSphereCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z	00880510	00880510	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 00880510
+add	?HasCollidedWithThingAt@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z	00880800	00880800	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 00880800
+add	?GetOnSurfaceParameters@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AA_N1AAVC3DVector@@AAPAVCTCPhysicsBase@@@Z	008e5480	008e5480	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 008e5480
+add	?UpdateOnSurface@CTCPhysicsStandard@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z	008e55e0	008e55e0	respell_batch C_CTCPHYS_1: the PDB spelling, bound by 008e55e0

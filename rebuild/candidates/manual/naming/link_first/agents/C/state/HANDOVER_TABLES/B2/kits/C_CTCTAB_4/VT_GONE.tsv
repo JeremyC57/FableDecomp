@@ -1,0 +1,5 @@
+address	head_table	emitter	emitter_table
+0071e130	??_7CMessageOnMorphChanged@@6B@	0071e130	??_7CMessageOnMorphChanged@NTCMessages@@6B@
+0071b800	??_7CMessageOnMorphChanged@@6B@	0071e130	??_7CMessageOnMorphChanged@NTCMessages@@6B@
+004cb750	??_7CMessageClearPrimitives@@6B@	004c8cf0	??_7CMessageClearPrimitives@NTCMessages@@6B@
+005d8c90	??_7CMessageOnPickup@@6B@	005d8d50	??_7CMessageOnPickup@NTCMessages@@6B@

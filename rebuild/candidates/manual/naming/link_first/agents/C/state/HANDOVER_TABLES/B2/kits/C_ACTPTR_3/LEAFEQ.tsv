@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+00845350	?Initialise@CCreatureAction_ShowTrophy@@UAEXXZ	?Initialise@CCreatureAction_ShowTrophy@@UAEXXZ	??_7CIntelligentThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+008455c0	?PerformAction@CCreatureAction_ShowTrophy@@UAEXXZ	?PerformAction@CCreatureAction_ShowTrophy@@UAEXXZ	??_7CIntelligentThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+008c4cb0	?Initialise@CCreatureAction_WaspQueenDeath@@UAEXXZ	?Initialise@CCreatureAction_WaspQueenDeath@@UAEXXZ	??_7CIntelligentThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+0094d020	?Update@CAIStateGroup_GameMaster@@MAEXXZ	?Update@CAIStateGroup_GameMaster@@MAEXXZ	??_7CBuildingPointer@@6B@	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@
+00956ce0	?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ	?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ
+00977820	?GetBetterTeleportPos@CAIStateGroupGuildmasterMethods@@QAE_NAAVC3DVector@@@Z	?GetBetterTeleportPos@CAIStateGroup_Guildmaster@@IAE_NAAVC3DVector@@@Z	??_7CThingPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@

@@ -1,0 +1,7 @@
+address	from	to	rule
+00711fd0	NODUPLICATES	ANY	written in the class: FableWin.pdb has it in tc_scripted_control.obj directly behind the constructor of the class (41, 42); ten class tables of Fable.exe point to it, nothing calls it
+00717e60	NODUPLICATES	ANY	compiler-generated constructor (the class records in Ego_r.pdb and FableWin.pdb mark it so); Fable.exe expands it in 0x00714D30
+00903610	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in script_resource_object_scripted_thing.obj, the file of its only users (function 31); Fable.exe expands it and never calls it
+00903660	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in script_resource_object_scripted_thing.obj, the file of its only users (function 10); Fable.exe expands it and never calls it
+00905130	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in script_resource_object_scripted_thing.obj, the file of its only users (function 37); Fable.exe expands it and never calls it
+009036a0	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in script_resource_object_scripted_thing.obj, the file of its only users (function 65); Fable.exe expands it and never calls it

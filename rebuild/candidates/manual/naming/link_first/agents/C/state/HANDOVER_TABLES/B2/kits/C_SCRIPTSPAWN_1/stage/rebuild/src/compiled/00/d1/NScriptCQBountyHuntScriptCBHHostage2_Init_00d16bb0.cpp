@@ -1,0 +1,56 @@
+// NScript::CQ_BountyHuntScript::CBH_Hostage2::Init() -- bounty-hunt hostage 2 setup: disable opinion reaction 34, mark the thing scared and a villager-hostage opinion source, then spawn the parent's WatchForHostage2Killed watcher on it
+// Inline-budget: #pragma inline_depth(0) around the constructor of CSpawnedFunc1 only -- Fable.exe calls the copy 0x004ABE90 and the destructor 0x004AA840 of CScriptThing inside that constructor, which it expands here, and expands the same copy at the call; the natural form and the row flags (/d2inlS1-40 and /d2inlT14-200, every value tried on 0x00D16BB0) do not give the function. Revisit: inline-depth (docs/pipeline/INLINE_DEPTH_REVISIT.md)
+// Leaf: ?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00D16BB0, length 336 bytes (plain `ret`; vtable slot 2 = Init of the entity
+//          script contract). Same TU family and model as the landed CAT_Phase3Archer::Init @ 0x00D169E0.
+// Callees: the game interface's slots 617 EntitySetOpinionReactionEnabled, 496 EntitySetAsScared, 622 EntitySetAsOpinionSource (cgsi_slots_aligned.tsv), CCharString(const char*, long) @ 0x0099EBF0 /
+//          operator+ @ 0x0099F570 / ~CCharString @ 0x0099EAE0, operator new @ 0x00BFEA1A (0x48-byte CSpawnedFunc1<CQ_BountyHuntScript,
+//          CScriptThing>, vtable 0x012CA5E0), CSpawnedFuncBase ctor @ 0x00CDD450, CScriptThing copy ctor @ 0x004ABE90 / ~CScriptThing
+//          @ 0x004AA840, the parent script's Add(CSpawnedFuncBase*, const CCharString&) @ 0x00CB7E50 (manifest
+//          "CGuiVarTransferStruct::Add" is propagated); the function of the thread is 0x00D16D00.
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_ENTITY_INIT_WATCHERS_PASS33
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_STLP_VECTOR
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
+#include "engine/CEntityScriptBase.h"
+#include "stlport/fable_containers.h"
+#include "engine/CSpawnedFuncBase.h"
+#define FABLE_RETAIL_CQ_BOUNTYHUNTSCRIPT_HOSTAGE2
+#include "engine/CQ_BountyHuntScript.h"
+#include "engine/CSpawnedFunc1.h"
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+template<> FABLE_FORCEINLINE CSpawnedFunc1<NScript::CQ_BountyHuntScript, CScriptThing>::CSpawnedFunc1(
+    const CCharString& name, unsigned long id, NScript::CQ_BountyHuntScript* pclass,
+    void (NScript::CQ_BountyHuntScript::*func)(CScriptThing), CScriptThing par1)
+    : CSpawnedFuncBase(name,id), Func(func), PClass(pclass), Par1(par1) { }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+inline CScriptThing::~CScriptThing() {}
+
+void NScript::CQ_BountyHuntScript::CBH_Hostage2::Init()
+{
+    Game.EntitySetOpinionReactionEnabled(Me, (EOpinionReactionType)34, false);
+    Game.EntitySetAsScared(Me, true);
+    Game.EntitySetAsOpinionSource(Me, "OPINION_SOURCE_VILLAGER_HOSTAGE");
+    ParentClass.AddSpawnedFunction(
+        new CSpawnedFunc1<CQ_BountyHuntScript, CScriptThing>(
+            CCharString("ParentClass.") + CCharString("WatchForHostage2Killed"),
+            0, &ParentClass, &CQ_BountyHuntScript::WatchForHostage2Killed, Me), CCharString(""));
+}

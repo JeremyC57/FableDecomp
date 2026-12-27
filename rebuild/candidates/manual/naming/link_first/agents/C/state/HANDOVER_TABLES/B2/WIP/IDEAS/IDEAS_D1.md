@@ -1,0 +1,14 @@
+# Second ideas, 2026-12-27 (D1)
+## CPredicate_And 00ef6f40 00ef6fe0 00ef7060: closed, own functions equal in every form, a used copy always wrong
+- pa0 (shared header, ~And declared only one level down): ??_G of And2 / And3 / And4 / And5 wrong in turn.
+- pa1 (thin rows of 00ef6de0, template class And5): only ??_G of And3 (home 00ef5b80) of the ??_G copies in 7060; also ??_GCIsThingAlive in 6fe0, and the Clones.
+- pa2 (thin rows of 00ef87d0): the object does not write the copy constructors.
+- pa3 (copy constructor in the class, the one of And3 declared only; 6fe0, 7060): ??_G of And3 stays wrong.
+- Cause: home of ??_G And4 (00ef6e40) has ~And3 and ~And2 expanded, which stores the table of And3; so the unit writes ??_G And3 too, with ~And2 expanded (75 bytes). Its home 00ef5b80 (53 bytes) calls ~And2 00ef5b50: written in another object. One text cannot give both.
+## 00efeb60 (751 bytes; drafts 813 / 1,074): Fable.exe expands ~scripted and ~balv at the return in the first wait loop only, calls 007e74d0 / 004aa840 at the other five ends; ~CIsThingAlive is called (00e241b0)
+1. ~CScriptThing inline, ~CIsThingAlive only declared. 2. as 1, the last NewScriptFrame as the third part of a `for`. 3. as 1, the returns inside the loops in `do { if (...) return; } while (0)` (landed 00ef5cb0). 4. as 1, the returns behind the loops in that form. 5. waits as `for (;;)` with break (landed 00d17090). 6. the best of these with the release body of the counted pointer as a member (ReleaseData).
+Results (six compiles, all on the shared headers, no used copy differs in any): 1: 1,074. 2: **856**, everything equal to Fable.exe but one: the return behind the first wait is expanded too. 3: 1,074. 4: 967. 2+4: 856. 2+6 (ReleaseData, a name of FableWin.pdb): 856. Open: what makes the second exit a call. Best source: bm2/src/00efeb60.cpp; needs the switch `class CBalvMarker;` in CBenTestScriptsScript.h (fd2/hdr).
+## 00ef3f00 (547 bytes; drafts 555 / 651): expanded at the return in the wait loop only, called at the other two ends; the filter's ~CIsThingConscious expanded with ~CScriptThing called
+1. NewScriptFrame as the third part of a `for`. 2. as 1, the filter a named local in its own block (HEAD of 00efeb60). 3. decided by the figures.
+Results (four compiles): 1: 734, all three ends expanded. 2: the same. 3 (draft + ~CIsThingConscious __forceinline): 715. 4 (1 + the same): 798. ??_GCIsThingConscious (home 00cddb10, 45 bytes, used) 30 bytes in 1 and 2, 104 in 3 and 4.
+Cause: Fable.exe has ~CIsThingConscious expanded with ~CScriptThing CALLED in it (in Main and in ??_G), and ~CScriptThing EXPANDED at the first exit of the same function. With the body of ~CScriptThing in sight VC7.1 calls ~CIsThingConscious, or (forced) expands both. Only a limit of depth gives both; a new pragma is not allowed. Closed; two compiles not used.

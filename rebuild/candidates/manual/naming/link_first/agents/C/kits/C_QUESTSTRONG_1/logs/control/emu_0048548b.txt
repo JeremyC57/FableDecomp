@@ -1,0 +1,2 @@
+0048548b  27/24  same  90 runs  blocks home 5/5 copy 5/5    ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ
+   mistakes found 2 of 2

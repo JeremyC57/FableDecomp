@@ -1,0 +1,4 @@
+action	address	symbol	basis	note
+delete	004e48c3	?GetInterfaceType@CTCSearchableContainer@@UBE?AW4ETCInterfaceType@@XZ	the row has its real name now	was:?GetInterfaceType@CTCSearchableContainer@@UBE?AW4ETCInterfaceType@@XZ
+delete	00750010	?Persist@CTCChest@@UAEXPAVCPersistContext@@_N@Z	the row has its real name now	was:?Persist@CTCChest@@UAEXPAVCPersistContext@@_N@Z
+delete	00758b00	?dtor_00758b00@@YIXPAUTreeList@@@Z	the row has its real name now	was:?dtor_00758b00@@YIXPAUTreeList@@@Z

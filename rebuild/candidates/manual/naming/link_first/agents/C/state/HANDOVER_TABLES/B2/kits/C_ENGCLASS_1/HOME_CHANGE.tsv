@@ -1,0 +1,2 @@
+address	from	to	rule
+004d483f	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in tc_register.obj (function 1346) between StatGetClassTypeName and GetInterfaceType, GetClassTypeName, the deleting destructor (1347 to 1350), and tc_switchable_navigation.obj has the destructor and no constructor (MAY list, A 2026-12-27)

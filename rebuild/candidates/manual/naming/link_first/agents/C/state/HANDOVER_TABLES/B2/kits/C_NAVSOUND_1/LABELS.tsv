@@ -1,0 +1,3 @@
+address	name	evidence
+00a22330	CSBCCorridor::`scalar deleting destructor'	Ego_r.pdb, FableWin.pdb and Ego_d.pdb: ??_GCSBCCorridor@@UAEPAXI@Z; slot 0 of the class table 0x0129CCB0
+00b2e340	CCountedPointer<CGraphicBankStateBlock>::CCountedPointer	FableWin.pdb: ??0?$CCountedPointer@VCGraphicBankStateBlock@@@@QAE@PAVCGraphicBankStateBlock@@@Z; the Leaf line of the row; the count block stores 0x00B2DE90, the DeleteData of the same class

@@ -1,0 +1,79 @@
+address	head_leaf	new_leaf	map_old	map_new
+004d3a03	??0CTCCameraPointShapeActivationBase@@QAE@AAVCThing@@@Z	??0CTCCameraPointShapeActivationBase@@QAE@AAVCThing@@@Z
+004d3a3e	?CTCCameraPointShapeActivationBase_scalar_deleting_destructor@@YIPAXPAUCTCCameraPointShapeActivationBase@@HI@Z	??_GCTCCameraPointShapeActivationBase@@MAEPAXI@Z	?g_CTCCameraPointShapeActivationBase_vftable@@3QAXA	??_7CTCCameraPointShapeActivationBase@@6B@
+004d3a73	??0CTCCameraPointFixedPoint@@QAE@AAVCThing@@@Z	??0CTCCameraPointFixedPoint@@QAE@AAVCThing@@@Z
+004d3ab5	??0CTCCameraPointFixedDolly@@QAE@AAVCThing@@@Z	??0CTCCameraPointFixedDolly@@QAE@AAVCThing@@@Z
+004d3af4	??0CTCCameraPointTrack@@QAE@AAVCThing@@@Z	??0CTCCameraPointTrack@@QAE@AAVCThing@@@Z
+004d3b41	??0CTCCameraPointGeneralCase@@QAE@AAVCThing@@@Z	??0CTCCameraPointGeneralCase@@QAE@AAVCThing@@@Z
+004d3b9f	??0CTCCameraPointDead@@QAE@AAVCThing@@@Z	??0CTCCameraPointDead@@QAE@AAVCThing@@@Z
+004d3f10	??0CTCDNone@@QAE@AAVCThing@@@Z	??0CTCDNone@@QAE@AAVCThing@@@Z
+004d41f6	??0CTCDNavigationSeed@@QAE@AAVCThing@@@Z	??0CTCDNavigationSeed@@QAE@AAVCThing@@@Z
+004d4260	??0CTCDInternalMarker@@QAE@AAVCThing@@@Z	??0CTCDInternalMarker@@QAE@AAVCThing@@@Z
+004d42b2	??0CTCDRegionEntrance@@QAE@AAVCThing@@@Z	??0CTCDRegionEntrance@@QAE@AAVCThing@@@Z
+004d812a	??0CTCDCameraPoint@@QAE@AAVCThing@@@Z	??0CTCDCameraPoint@@QAE@AAVCThing@@@Z
+004d8177	?CTCDCameraPoint_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCDCameraPoint@@UAEPAXI@Z
+004d8193	??0CTCCameraPointBuilding@@QAE@AAVCThing@@@Z	??0CTCCameraPointBuilding@@QAE@AAVCThing@@@Z
+004d81ca	?CTCCameraPointBuilding_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCCameraPointBuilding@@UAEPAXI@Z
+004d8203	?CTCCameraPointFixedPoint_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointFixedPoint@@HI@Z	??_GCTCCameraPointFixedPoint@@UAEPAXI@Z	?g_CTCCameraPointFixedPoint_vftable@@3QAXA	??_7CTCCameraPointShapeActivationBase@@6B@
+004d8242	?CTCCameraPointFixedDolly_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointFixedDolly@@HI@Z	??_GCTCCameraPointFixedDolly@@UAEPAXI@Z	?g_CTCCameraPointFixedDolly_vftable@@3QAXA	??_7CTCCameraPointShapeActivationBase@@6B@
+004d8281	?CTCCameraPointTrack_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointTrack@@HI@Z	??_GCTCCameraPointTrack@@UAEPAXI@Z	?g_CTCCameraPointTrack_vftable@@3QAXA	??_7CTCCameraPointShapeActivationBase@@6B@
+004d82c0	?CTCCameraPointGeneralCase_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointGeneralCase@@HI@Z	??_GCTCCameraPointGeneralCase@@UAEPAXI@Z	?g_CTCCameraPointGeneralCase_vftable@@3QAXA	??_7CTCCameraPointShapeActivationBase@@6B@
+004d82ff	?CTCCameraPointDead_scalar_deleting_destructor@@YIPAXPAUCTCCameraPointDead@@HI@Z	??_GCTCCameraPointDead@@UAEPAXI@Z	?g_CTCCameraPointDead_vftable@@3QAXA	??_7CTCCameraPointShapeActivationBase@@6B@
+004d83bd	?CTCDNone_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCDNone@@UAEPAXI@Z
+004d85aa	?CTCDNavigationSeed_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCDNavigationSeed@@UAEPAXI@Z
+004d85e3	?CTCDInternalMarker_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCDInternalMarker@@UAEPAXI@Z
+004d861c	?CTCDRegionEntrance_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCDRegionEntrance@@UAEPAXI@Z
+004daea9	??0CTCInventoryItem@@QAE@AAVCThing@@@Z	??0CTCInventoryItem@@QAE@AAVCThing@@@Z
+004db024	??0CTCSmashableBarrier@@QAE@AAVCThing@@@Z	??0CTCSmashableBarrier@@QAE@AAVCThing@@@Z	??0CTCCameraCollision@@QAE@PAVCThing@@@Z	??0CTCSmashableBase@@IAE@AAVCThing@@@Z
+004dc5e4	?CTCInventoryItem_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCInventoryItem@@UAEPAXI@Z
+004dc6ba	??0CTCSmashableWindow@@QAE@AAVCThing@@@Z	??0CTCSmashableWindow@@QAE@AAVCThing@@@Z	??0CTCCameraCollision@@QAE@PAVCThing@@@Z	??0CTCSmashableBase@@IAE@AAVCThing@@@Z
+004dc6e2	?CTCSmashableWindow_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCSmashableWindow@@UAEPAXI@Z
+004dc71b	?CTCSmashableBarrier_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCSmashableBarrier@@UAEPAXI@Z
+004e079c	??0CTCDHeroSuit@@QAE@AAVCThing@@@Z	??0CTCDHeroSuit@@QAE@AAVCThing@@@Z
+004e2747	?CTCDHeroSuit_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCDHeroSuit@@UAEPAXI@Z	?CTCDHeroSuit_Destruct@@YIXPAX@Z	??1CTCDHeroSuit@@UAE@XZ
+004e30e7	??0CTCDExplosion@@QAE@AAVCThing@@@Z	??0CTCDExplosion@@QAE@AAVCThing@@@Z
+004e3401	??0CTCDExplosiveTrail@@QAE@AAVCThing@@@Z	??0CTCDExplosiveTrail@@QAE@AAVCThing@@@Z	??0CTrapList@@QAE@ABUSTrapAllocator@@@Z	??0?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@1@@Z
+004e3ec5	?CTCDExplosion_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCDExplosion@@UAEPAXI@Z	?CTCDExplosion_Destruct@@YIXPAX@Z	??1CTCDExplosion@@UAE@XZ
+004e4029	?CTCDExplosiveTrail_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCDExplosiveTrail@@UAEPAXI@Z
+004e5c2f	??0CTCCreatureGroup@@QAE@AAVCThing@@@Z	??0CTCCreatureGroup@@QAE@AAVCThing@@@Z	??0CGroupMemberMap@@QAE@XZ	??0?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@3@@std@@QAE@XZ
+004e5f18	??0CTCCreatureGroupTag@@QAE@AAVCThing@@@Z	??0CTCCreatureGroupTag@@QAE@AAVCThing@@@Z
+004e75bd	?CTCCreatureGroup_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCCreatureGroup@@UAEPAXI@Z	?CTCCreatureGroup_Destruct@@YIXPAX@Z	??1CTCCreatureGroup@@UAE@XZ
+004e764a	?CTCCreatureGroupTag_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCCreatureGroupTag@@UAEPAXI@Z	?CTCCreatureGroupTag_Destruct@@YIXPAX@Z	??1CTCCreatureGroup@@UAE@XZ
+004e7cc3	??0CTCInventoryClothing@@QAE@AAVCThing@@@Z	??0CTCInventoryClothing@@QAE@AAVCThing@@@Z	??0CSuitPartMap@@QAE@XZ	??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ
+004e7cc3	??0CTCInventoryClothing@@QAE@AAVCThing@@@Z	??0CTCInventoryClothing@@QAE@AAVCThing@@@Z	??0CTCInventoryBase@@QAE@PAVCThing@@@Z	??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z
+004e7cc3	??0CTCInventoryClothing@@QAE@AAVCThing@@@Z	??0CTCInventoryClothing@@QAE@AAVCThing@@@Z	??_7CTCInventoryClothing@@6BCTCInventoryBase@@@	??_7CTCInventoryClothing@@6BCTCInventoryBase@NInventory@@@
+004e7d7b	?CTCInventoryClothing_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCInventoryClothing@@UAEPAXI@Z
+0057832d	??0CTCInventoryExperience@@QAE@AAVCThing@@@Z	??0CTCInventoryExperience@@QAE@AAVCThing@@@Z	??0CTCInventoryBase@@QAE@PAVCThing@@@Z	??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z
+0057832d	??0CTCInventoryExperience@@QAE@AAVCThing@@@Z	??0CTCInventoryExperience@@QAE@AAVCThing@@@Z	??_7CTCInventoryExperience@@6BCTCInventoryBase@@@	??_7CTCInventoryExperience@@6BCTCInventoryBase@NInventory@@@
+0057846f	??1CTCInventoryExperience@@UAE@XZ	??1CTCInventoryExperience@@UAE@XZ
+0057a28b	?ScalarDeletingDestructor@CTCInventoryExperience@@QAEPAXI@Z	??_GCTCInventoryExperience@@UAEPAXI@Z	?Dtor@CTCInventoryExperience@@QAEXXZ	??1CTCInventoryExperience@@UAE@XZ
+005d9380	?OnCreate@CTCInventoryItem_Methods@@QAEXXZ	?OnCreate@CTCInventoryItem@@UAEXXZ
+005d9bf0	?Persist@CTCInventoryItem_Persist@@QAEXPAVCPersistContext@@_N@Z	?OnSerialise@CTCInventoryItem@@UAEXAAVCPersistContext@@_N@Z
+00606d20	??0CTCInventoryMap@@QAE@AAVCThing@@@Z	??0CTCInventoryMap@@QAE@AAVCThing@@@Z	??0CTCInventoryBase@@QAE@AAVCThing@@@Z	??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z
+00606d20	??0CTCInventoryMap@@QAE@AAVCThing@@@Z	??0CTCInventoryMap@@QAE@AAVCThing@@@Z	??_7CTCInventoryMap@@6BCTCInventoryBase@@@	??_7CTCInventoryMap@@6BCTCInventoryBase@NInventory@@@
+00606f80	??1CTCInventoryMap@@UAE@XZ	??1CTCInventoryMap@@UAE@XZ
+0061a220	?vfunc_0@CTCInventoryQuests@@UAE?AVCWideString@@XZ	?GetScreenName@CTCInventoryQuests@@UBE?AVCWideString@@XZ
+0061a420	??0CTCInventoryQuests@@QAE@AAVCThing@@@Z	??0CTCInventoryQuests@@QAE@AAVCThing@@@Z
+0061a500	??1CTCInventoryQuests@@UAE@XZ	??1CTCInventoryQuests@@UAE@XZ
+00625090	?CTCInventoryQuests_scalar_deleting_destructor@@YIPAXPAVCTCInventoryQuests@@HI@Z	??_GCTCInventoryQuests@@UAEPAXI@Z	?CTCInventoryQuests_dtor@@YIXPAVCTCInventoryQuests@@@Z	??1CTCInventoryQuests@@UAE@XZ
+006dff30	??0CTCDParticleEmitter@@QAE@AAVCThing@@@Z	??0CTCDParticleEmitter@@QAE@AAVCThing@@@Z	??_7CIntelligentPointerEmitter@@6B@	??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@
+006dff30	??0CTCDParticleEmitter@@QAE@AAVCThing@@@Z	??0CTCDParticleEmitter@@QAE@AAVCThing@@@Z	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+006e1e40	?CTCDParticleEmitter_scalar_deleting_destructor@@YIPAXPAVCTCDParticleEmitter@@HI@Z	??_GCTCDParticleEmitter@@UAEPAXI@Z	?CTCDParticleEmitter_dtor@@YIXPAVCTCDParticleEmitter@@@Z	??1CTCDParticleEmitter@@UAE@XZ
+0075cc60	??0CTCCameraPointScripted@@QAE@AAVCThing@@@Z	??0CTCCameraPointScripted@@QAE@AAVCThing@@@Z
+0075d8f0	?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@QAE_NXZ	?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@UAE_NXZ
+0075d9a0	?vfunc_17@CTCCameraPointBuilding@@QBE_NAAVCCharString@@@Z	?Validate@CTCCameraPointBuilding@@UBE_NAAVCCharString@@@Z
+0075dd10	??0CTCCameraPointScriptedSpline@@QAE@AAVCThing@@@Z	??0CTCCameraPointScriptedSpline@@QAE@AAVCThing@@@Z
+0075f290	?CTCCameraPointScripted_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointScripted@@HI@Z	??_GCTCCameraPointScripted@@UAEPAXI@Z
+0075fc20	?CTCCameraPointScriptedSpline_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointScriptedSpline@@HI@Z	??_GCTCCameraPointScriptedSpline@@UAEPAXI@Z	?CTCCameraPointScriptedSpline_dtor@@YIXPAVCTCCameraPointScriptedSpline@@@Z	??1CTCCameraPointScriptedSpline@@UAE@XZ
+00778fa0	??0CTCDRegionExit@@QAE@AAVCThing@@@Z	??0CTCDRegionExit@@QAE@AAVCThing@@@Z
+007795a0	??1CTCDRegionExit@@UAE@XZ	??1CTCDRegionExit@@UAE@XZ
+00779990	?ScalarDeletingDestructor@CTCDRegionExit@@QAEPAXI@Z	??_GCTCDRegionExit@@UAEPAXI@Z	?Dtor@CTCDRegionExit@@QAEXXZ	??1CTCDRegionExit@@UAE@XZ
+0077c3e0	??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@AAVCThing@@@Z	??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@AAVCThing@@@Z	?RegisterComponent@CTCGraphicAppearance@@QAEXPAVCAGraphicAppearanceComponent@NGraphicAppearance@@@Z	?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z
+0077c440	??1CTCGraphicAppearanceSprite@NGraphicAppearance@@UAE@XZ	??1CTCGraphicAppearanceSprite@NGraphicAppearance@@UAE@XZ
+0077c7e0	??_GCTCGraphicAppearanceSprite@NGraphicAppearance@@UAEPAXI@Z	??_GCTCGraphicAppearanceSprite@NGraphicAppearance@@UAEPAXI@Z
+00784b30	??0CTCCreatureGroupBoastingCrowd@@QAE@AAVCThing@@@Z	??0CTCCreatureGroupBoastingCrowd@@QAE@AAVCThing@@@Z	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+00784bd0	??1CTCCreatureGroupBoastingCrowd@@UAE@XZ	??1CTCCreatureGroupBoastingCrowd@@UAE@XZ
+00784ce0	?ScalarDeletingDestructor@CTCCreatureGroupBoastingCrowd@@QAEPAXI@Z	??_GCTCCreatureGroupBoastingCrowd@@UAEPAXI@Z	?Dtor@CTCCreatureGroupBoastingCrowd@@QAEXXZ	??1CTCCreatureGroupBoastingCrowd@@UAE@XZ
+007e88f0	?Persist@CTCDCameraPoint@@UAEXPAVCPersistContext@@_N@Z	?OnSerialise@CTCDCameraPoint@@UAEXAAVCPersistContext@@_N@Z
+007eebe0	??0CTCSmashableBase@@IAE@AAVCThing@@@Z	??0CTCSmashableBase@@IAE@AAVCThing@@@Z
+007eef60	?ScalarDeletingDestructor@CTCSmashableBase@@QAEPAXI@Z	??_GCTCSmashableBase@@UAEPAXI@Z	?Dtor@CTCSmashableBase@@QAEXXZ	??1CTCSmashableBase@@UAE@XZ

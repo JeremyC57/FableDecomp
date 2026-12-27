@@ -1,0 +1,2 @@
+address	field	old	new
+00a5fda0	name	_global::Move_CountedPointer_00a5fda0	std::__copy<CCountedPointer<CJoystick> *, CCountedPointer<CJoystick> *, int>

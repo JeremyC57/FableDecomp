@@ -1,0 +1,172 @@
+0122e5c8 {'??_7CConsoleVariable@@6B@'}
+     slots 5 OK badnames 0  1 00413c50
+     slots 1 BAD badnames 1 SHORT 1 009ed190
+0122e638 {'??_7CConsoleCommandBase_Retail@@6B@', '??_7CConsoleCommandBase@@6B@'}
+     slots 6 OK badnames 0  5 00413c50 00414f90 00414fc0 00419d90 006bbc30
+     slots 1 BAD badnames 1 SHORT 2 00414f30 009ed190
+0122eccc {'??_7CAFile@@6B@'}
+     slots 16 OK badnames 0  3 00415c10 009cc9f0 00a5b710
+     slots 1 BAD badnames 0 SHORT 1 00a5b760
+012724d4 {'??_7CCachedFile@@6B@'}
+     slots 16 OK badnames 0  4 00821a80 00826380 00a5b710 00a7af60
+     slots 1 BAD badnames 0 SHORT 1 00a5b590
+     slots 2 BAD badnames 1 SHORT 1 00a5b760
+0129a574 {'??_7CASoundManager@@6B@'}
+     slots 54 OK badnames 0  1 00991880
+     slots 1 BAD badnames 0 SHORT 2 00991910 009937b0
+0129a7cc {'??_7CInitBaseClass@@6B@'}
+     slots 2 OK badnames 0  3 0099a310 0099a410 0099a490
+     slots 1 BAD badnames 1 SHORT 1 00a0a920
+0129ab38 {'??_7CFontBank@@6B@'}
+     slots 6 OK badnames 0  2 009a0b00 009a1090
+     slots 1 BAD badnames 0 SHORT 2 009a0b30 00ab7a70
+     slots 6 BAD badnames 1  2 009a3c20 00ab8e10
+     slots 1 BAD badnames 1 SHORT 1 009a4140
+0129b3bc {'??_7CXMVPlayer@@6B@'}
+     slots 1 BAD badnames 1 SHORT 1 009bdb00
+     slots 3 BAD badnames 2  1 009bdb40
+0129b4d4 {'??_7CDataBank@NGameText@@6BCBankFileAsync@@@'}
+     slots 1 BAD badnames 0 SHORT 3 009c85a0 009c87c0 009cb730
+0129b860 {'??_7CMovableResource@@6B@'}
+     slots 4 OK badnames 0  44 009d5110 009d5d30 009d5df0 009d61f0 00a2f190 00a4eec0 00a752f0 00a90790 00ac2070 00ae0630 00ae3670 00ae6070 00b513b0 00b564e0 00b621a0 00b67920 00b71880 00b8da80 00babe60 00bb6730 00bb99a0 00bbbbc0 00bc2280 00bc5420 00bd9ed0 00bdd210 00bddda0 00bdde80 00bddfb0 00bdf720 00bdfd80 00be6090 00be8d90 00beaaa0 00beb4d0 00bf3a40 00bf5d30 00bf73a0 00bf8c60 00bf8d10 00bfaae0 00bfb590 00bfd480 00bfde20
+     slots 1 BAD badnames 1 SHORT 1 00a4ee10
+     slots 4 BAD badnames 1  1 00bd9fd0
+0129b880 {'??_7CBankFileAsyncEntry@@6B@'}
+     slots 1 BAD badnames 1  1 009d5260
+     slots 4 BAD badnames 4  1 009d58d0
+     slots 1 OK badnames 0  1 009d6fa0
+0129b8d4 {'??_7CBankFileAsync@@6B@'}
+     slots 1 BAD badnames 1 SHORT 1 009d5f80
+     slots 1 BAD badnames 0 SHORT 1 009d6490
+0129b928 {'??_7MicroThreadInfo@MicroThread@@6B@'}
+     slots 3 OK badnames 0  1 009d85f0
+     slots 3 BAD badnames 1  1 009d88d0
+0129c3e4 {'??_7CGenericVar@@6B@'}
+     slots 1 BAD badnames 1 SHORT 2 009ea150 009efdf0
+     slots 6 OK badnames 0  6 009ea230 009ebdd0 009edfe0 009ee0a0 009ee100 009efa50
+     slots 1 BAD badnames 0 SHORT 1 009ea6c0
+0129c4e0 {'??_7?$CConsoleCommand@VCConsole@@@@6B@'}
+     slots 6 OK badnames 0  2 00414f90 00414fc0
+     slots 1 BAD badnames 0 SHORT 1 009ed190
+0129c82c {'??_7BankState@@6B@', '??_7CBankStateBlock@@6B@'}
+     slots 1 BAD badnames 0 SHORT 4 009fcca0 00a2d650 00a620d0 00a62860
+     slots 4 BAD badnames 1  1 009febc0
+     slots 4 OK badnames 0  12 00a00920 00a2d710 00a3a360 00a5ee70 00a5f290 00a5f3a0 00a61f70 00a63320 00a63630 00a63680 00b2d330 00b43b30
+     slots 1 BAD badnames 1 SHORT 1 00a63b30
+0129c878 {'??_7CGraphicInfoFrame@@6B@'}
+     slots 1 OK badnames 0  5 009fdb80 00a004d0 00a00750 00a00c80 00a00f50
+     slots 2 BAD badnames 1 SHORT 1 00a016f0
+0129c888 {'??_7CGraphicBankStateBlock@@6B@'}
+     slots 1 BAD badnames 1 SHORT 1 009fea20
+     slots 4 OK badnames 0  2 00a00920 00b2d330
+     slots 2 BAD badnames 2 SHORT 1 00b2c4e0
+0129c8cc {'??_7CGraphicDataBank@@6BCBankFileAsync@@@'}
+     slots 1 BAD badnames 0 SHORT 1 009fea20
+     slots 26 BAD badnames 14  1 009febc0
+0129c998 {'??_7CSystemFont@@6B@'}
+     slots 2 OK badnames 0  2 00a0a8f0 00a0afe0
+     slots 1 BAD badnames 0 SHORT 1 00a0a920
+0129ca10 {'??_7CAInputProcess@@6B@'}
+     slots 2 BAD badnames 2 SHORT 1 00a0d290
+     slots 9 OK badnames 0  2 00a0d3d0 00a0d410
+0129ca38 {'??_7CInputProcessManager@@6B@'}
+     slots 1 BAD badnames 1  1 00a0d4a0
+     slots 2 BAD badnames 1  1 00a0d810
+     slots 1 OK badnames 0  1 00a0d950
+0129cc1c {'??_7CSB@@6B@'}
+     slots 1 BAD badnames 0 SHORT 2 00a19d00 00a22330
+     slots 5 OK badnames 0  6 00a20870 00a208a0 00a208d0 00a20920 00a211e0 00a88920
+0129ce7c {'??_7CMeshBankStateBlock@@6B@'}
+     slots 1 BAD badnames 0 SHORT 1 00a2d650
+0129ce94 {'??_7CMeshDataBank@@6B@'}
+     slots 22 OK badnames 0  1 00a27030
+     slots 1 BAD badnames 0 SHORT 1 00a27350
+0129cf8c {'??_7CWADFile@@6B@'}
+     slots 2 BAD badnames 1 SHORT 4 00a39b40 00a39b70 00a39c80 00a39d80
+0129d3a4 {'??_7CData@CLipSyncDataBankEntry@@6B@'}
+     slots 10 BAD badnames 3  1 00a42980
+     slots 1 BAD badnames 1 SHORT 1 00a43580
+0129d498 {'??_7C3DSkeletalMorph@@6B@'}
+     slots 1 OK badnames 0  1 00a44e80
+     slots 2 BAD badnames 1  1 00a44eb0
+0129d4a4 {'??_7CNavigatorBase@@6B@'}
+     slots 1 BAD badnames 1 SHORT 1 00a47110
+     slots 20 OK badnames 0  1 00a47180
+0129d534 {'??_7C3DAnimation2@@6BCMovableResource@@@'}
+     slots 1 BAD badnames 1 SHORT 1 00a4ee10
+     slots 4 BAD badnames 1  1 00a4eec0
+0129d548 {'??_7C3DAnimation2@@6BC3DAnimationStats@@@'}
+     slots 1 BAD badnames 0 SHORT 1 00a4ee10
+     slots 7 BAD badnames 3  1 00a4eec0
+0129d5b4 {'??_7CStreamingFontDataBankEntry@@6B@'}
+     slots 1 BAD badnames 0 SHORT 2 00a5f110 00a5f800
+     slots 4 OK badnames 0  1 00a5f150
+     slots 2 BAD badnames 1 SHORT 1 00a5f430
+0129d5cc {'??_7CStreamingFontDataBank@@6B@'}
+     slots 1 BAD badnames 0 SHORT 3 00a5f290 00a5f3a0 00a5fa30
+0129d620 {'??_7CInputManagerDX@@6B@'}
+     slots 1 BAD badnames 0 SHORT 1 00a5ffd0
+     slots 3 OK badnames 0  1 00a60050
+0129d630 {'??_7CShaderBankStateBlock@@6B@'}
+     slots 4 OK badnames 0  1 00a61f70
+     slots 1 BAD badnames 1 SHORT 1 00a62020
+0129d644 {'??_7CShaderDataBank@@6B@'}
+     slots 1 BAD badnames 1 SHORT 1 00a62020
+     slots 1 BAD badnames 0 SHORT 2 00a620d0 00a62860
+0129da70 {'??_7CFontDataBankEntry@@6B@'}
+     slots 1 BAD badnames 0 SHORT 3 00a63440 00a636c0 00a63970
+     slots 4 OK badnames 0  1 00a63480
+0129da84 {'??_7CFontDataBank@@6B@'}
+     slots 1 BAD badnames 1 SHORT 1 00a63630
+     slots 1 BAD badnames 0 SHORT 2 00a63680 00a63b30
+0129dbc4 {'??_7CMouse@@6B@'}
+     slots 1 BAD badnames 0 SHORT 1 00a66f20
+     slots 18 BAD badnames 1  1 00a66f80
+0129dc24 {'??_7CManagedTextureData@@6B@'}
+     slots 1 BAD badnames 1 SHORT 1 00a69980
+     slots 2 BAD badnames 2 SHORT 1 00a6a540
+     slots 10 OK badnames 0  1 00a6a670
+     slots 2 BAD badnames 0 SHORT 1 00a6b5b0
+0129dc50 {'??_7CPreallocTexturePool@@6B@'}
+     slots 1 BAD badnames 1 SHORT 2 00a6a330 00a6a360
+     slots 1 BAD badnames 0 SHORT 1 00a6bfc0
+0129dc68 {'??_7CPhysicsMesh@@6B@'}
+     slots 2 OK badnames 0  1 00a6d550
+     slots 1 BAD badnames 0 SHORT 1 00a6da40
+0129de70 {'??_7CIPhysicsFacesSegmentBase@@6B@'}
+     slots 1 BAD badnames 1 SHORT 2 00a85f90 00a86cd0
+     slots 5 OK badnames 0  4 00a85ff0 00a86b10 00a86b30 00a86f60
+     slots 4 BAD badnames 0 SHORT 1 00a87140
+0129dea4 {'??_7CPhysicsFacesSegmentLeaf@@6B@', '??_7CPhysicsFacesSegmentLeaf_Retail@@6B@'}
+     slots 5 OK badnames 0  4 00a85ff0 00a86b10 00a86b30 00a86f60
+     slots 1 BAD badnames 1 SHORT 1 00a86cd0
+     slots 4 BAD badnames 4 SHORT 1 00a87140
+0129debc {'??_7CSBAgents@@6B@'}
+     slots 1 BAD badnames 1 SHORT 1 00a873c0
+     slots 5 OK badnames 0  1 00a88920
+0129e144 {'??_7C3DAnimFileXAllocationSizeChunk@@6B@'}
+     slots 11 OK badnames 0  1 00aa4530
+     slots 1 BAD badnames 0 SHORT 1 00aa4710
+0129e194 {'??_7C3DAnimFileXSequenceChunk@@6B@'}
+     slots 11 BAD badnames 7  1 00aa46b0
+     slots 1 BAD badnames 0 SHORT 2 00aa4710 00aa49f0
+0129e674 {'??_7CActiveSoundInfo@@6B@'}
+     slots 2 BAD badnames 1 SHORT 1 00aab810
+     slots 1 OK badnames 0  5 00aac5e0 00aacb10 00aacb50 00aacda0 00aacef0
+0129ead4 {'??_7CStaticFontBank@@6B@'}
+     slots 1 BAD badnames 0 SHORT 2 00ab7a70 00ab9990
+     slots 6 BAD badnames 1  1 00ab8e10
+0129efbc {'??_7CMapFilenames@C3DMeshFileEngineMaterialChunk@@6B@'}
+     slots 1 BAD badnames 1 SHORT 1 00ac5190
+     slots 2 OK badnames 0  2 00ac53f0 00ac5770
+0129efc8 {'??_7C3DMeshFileEngineMaterialChunk@@6B@'}
+     slots 11 BAD badnames 1  1 00ac53f0
+     slots 9 BAD badnames 8 SHORT 1 00ac56f0
+0129f048 {'??_7C3DOptimisedMeshBase@@6B@'}
+     slots 1 BAD badnames 0 SHORT 1 00ac6ae0
+     slots 1 BAD badnames 1 SHORT 1 00aced20
+     slots 2 BAD badnames 1 SHORT 1 00ad88c0
+0129dc5c {'??_7CTextureManager@@6B@'}
+     slots 1 BAD badnames 1  1 00a6a360
+0129c938 {'??_7CGraphicDataBank@@6BCResourceBank@@@'}
+     slots 1 OK badnames 0  2 009fea20 009febc0

@@ -1,0 +1,1336 @@
+# C_CTCTAB_4: every changed line against 708b09973c: 61 source files, 2029 lines. X is the class the row declares.
+# lines	files	pattern
+114	51	- (empty line)
+108	53	- };
+63	34	- }
+40	31	- {
+37	19	- virtual void v00();
+32	21	- public:
+22	22	+ #define FABLE_RETAIL_CTCBASE
+20	20	- class CThing;
+18	11	+ (empty line)
+17	17	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+17	17	- #define FABLE_RETAIL_CTCBASE
+16	16	- #define FABLE_RETAIL_DEF_CLASS_BASE
+16	16	- virtual CCharString GetClassTypeName() const; // ...
+16	16	- virtual ETCInterfaceType GetInterfaceType() const; // ...
+15	15	- #define FABLE_RETAIL_CTCACTIONUSEBASE_DTOR
+15	15	- #include "engine/CTCActionUseBase.h"
+12	6	+ public:
+11	10	- virtual ~X(); // ...
+8	8	- #include "engine/CBaseClass.h" // ...
+7	7	+ #define FABLE_RETAIL_VT_CTCACTIONUSEBASE
+7	7	+ #include "engine/CTCActionUseBase.h"
+6	6	+ #define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEBASE
+6	6	+ #include "engine/CTCCarriedActionUseBase.h"
+6	6	+ #include "fable_string.h"
+6	4	+ }
+5	4	+ virtual bool HasFrameUpdate() const;
+5	4	+ virtual void FrameUpdate();
+4	4	+ #define FABLE_RETAIL_CTHING
+4	4	+ #include "../src/compiled/00/71/CTCHeroMorph_ApplyChanges_0071e130.cpp"
+4	4	+ #include "engine/CThing.h"
+4	4	+ protected:
+4	4	+ virtual CCharString GetClassTypeName() const;
+4	4	+ virtual bool IsComponentSerialisable() const;
+4	3	+ virtual void OnInitialActivate();
+4	3	+ {
+4	4	- virtual void v00(); // ...
+3	3	+ #define FABLE_RETAIL_CCHARSTRING
+3	3	+ #include "engine/CTCBase.h"
+3	3	+ #include "engine/ETCInterfaceType.h"
+3	3	+ #include "engine/NTCMessages_CMessageBase.h"
+3	3	+ virtual ETCInterfaceType GetInterfaceType() const;
+3	3	+ virtual unsigned long GetType() const; // ...
+3	3	+ virtual void DoMorphUpdate(); // ...
+3	3	- #include "engine/CBaseClass.h"
+3	3	- #include "engine/CIntelligentPointer.h"
+3	3	- class CTCBase;
+3	2	- namespace NGraphicAppearance {
+3	3	- protected:
+3	2	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+3	2	- virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+3	2	- virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+3	3	- virtual ~X();
+2	2	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+2	2	+ #define FABLE_RETAIL_CCREATUREACTION_USEWALLMOUNT_CLASS
+2	2	+ #define FABLE_RETAIL_CCREATUREACTION_USEWALLMOUNT_IMPLICIT_DTOR
+2	2	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+2	2	+ #define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+2	2	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+2	2	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+2	2	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+2	2	+ #define FABLE_RETAIL_CTHING_SENDMESSAGEW
+2	2	+ #define FABLE_RETAIL_VT_CTCAPPEARANCEMORPHBASE // ...
+2	2	+ #define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEFISH
+2	2	+ #include "../src/compiled/00/4c/CThing_SetInLimbo_004c8cf0.cpp"
+2	2	+ #include "../src/compiled/00/5d/CTCInventoryItem_AddToInventory_005d8d50.cpp"
+2	2	+ #include "../src/compiled/00/71/CTCHeroMorph_CTCHeroMorph_0071e180.cpp"
+2	2	+ #include "../src/compiled/00/77/CTCDExperienceOrb_CTCDExperienceOrb_00779ca0.cpp"
+2	2	+ #include "../src/compiled/00/77/NGraphicAppearanceCTCGraphicAppearanceStaticMeshFadeOutOnProximity_CTCGraphicAppearanceStaticMeshFadeOutOnProximity_0077be40.cpp"
+2	2	+ #include "engine/CCreatureAction_UseWallMount.h"
+2	2	+ #include "engine/CTCAppearanceMorphBase.h"
+2	2	+ #include "engine/CTCCarriedActionUseFish.h"
+2	2	+ #include "engine/CThingCreatureBase.h"
+2	2	+ virtual CTCAppearanceMorphBase::CMeshMorphSet* GetMeshTextureMorphs() const; // ...
+2	2	+ virtual void Copy(const CTCBase&);
+2	2	+ virtual void OnCreate();
+2	2	+ virtual void OnKill();
+2	2	+ virtual void OnRemove();
+2	2	+ virtual void OnSerialise(CPersistContext &, bool);
+2	2	+ virtual void OnSerialise(CPersistContext&, bool);
+2	2	+ virtual ~X();
+2	2	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+2	2	- #define FABLE_RETAIL_CTHING
+2	2	- #include "fable_compiler.h"
+2	2	- class CBaseObject;
+2	2	- class CBaseObjectPointer;
+2	2	- class CCreatureActionBase;
+2	2	- class CThingPlayerCreature;
+2	2	- struct CMessage;
+2	1	- virtual void OnActionUse(CThing& user); // ...
+2	1	- virtual void OnAppearanceDraw();
+2	2	- virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+1	1	+ #define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT_INLINE
+1	1	+ #define FABLE_RETAIL_CCLASS
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY // ...
+1	1	+ #define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+1	1	+ #define FABLE_RETAIL_CDEFPOINTER_RESET
+1	1	+ #define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+1	1	+ #define FABLE_RETAIL_CEXPERIENCEDEF_PASS22
+1	1	+ #define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_CONSTRUCT
+1	1	+ #define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET // ...
+1	1	+ #define FABLE_RETAIL_CTCCARRIEDACTIONUSEFISHINGROD_PASS22
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYITEM
+1	1	+ #define FABLE_RETAIL_CTCSMFADE_PASS22
+1	1	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+1	1	+ #define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+1	1	+ #define FABLE_RETAIL_CTHING_STATEACCESS
+1	1	+ #define FABLE_RETAIL_VT_CTCACTIONUSEACTIVATEQUEST
+1	1	+ #define FABLE_RETAIL_VT_CTCACTIONUSEWINDOW
+1	1	+ #define FABLE_RETAIL_VT_CTCBULLETTIME // ...
+1	1	+ #define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEEXPRESSION
+1	1	+ #define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEFISHINGROD
+1	1	+ #define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEREAD
+1	1	+ #define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSESHOW
+1	1	+ #define FABLE_RETAIL_VT_CTCDEXPERIENCEORB // ...
+1	1	+ #define FABLE_RETAIL_VT_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCESTATICMESHFADEOUTONPROXIMITY
+1	1	+ #include "../src/compiled/00/4d/CTCActionUseActivateQuest_CTCActionUseActivateQuest_004db1c2.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCActionUsePickUp_CTCActionUsePickUp_004daa54.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCActionUsePutInInventory_CTCActionUsePutInInventory_004daaa4.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCActionUseSearch_CTCActionUseSearch_004daaf4.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCActionUseStartExtrapolationMorph_CTCActionUseStartExtrapolationMorph_004dab94.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCActionUseSwitch_CTCActionUseSwitch_004dae81.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCActionUseWindow_CTCActionUseWindow_004dab44.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCCarriedActionUseDropGenericBox_CTCCarriedActionUseDropGenericBox_004dacd5.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCCarriedActionUseExpression_CTCCarriedActionUseExpression_004db085.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCCarriedActionUseFish_CTCCarriedActionUseFish_004dadcd.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCCarriedActionUseFishingRod_CTCCarriedActionUseFishingRod_004db265.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCCarriedActionUseGiveBeer_CTCCarriedActionUseGiveBeer_004dad2a.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCCarriedActionUseLamp_CTCCarriedActionUseLamp_004dac82.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCCarriedActionUseRead_CTCCarriedActionUseRead_004db366.cpp"
+1	1	+ #include "../src/compiled/00/4d/CTCCarriedActionUseShow_CTCCarriedActionUseShow_004dad7a.cpp"
+1	1	+ #include "../src/compiled/00/6e/CTCTalk_CTCTalk_006e27e0.cpp"
+1	1	+ #include "../src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d110.cpp"
+1	1	+ #include "../src/compiled/00/7f/CTCSoundAtmosphere_CTCSoundAtmosphere_007f5370.cpp"
+1	1	+ #include "engine/CArray.h"
+1	1	+ #include "engine/CCountedPointer.h"
+1	1	+ #include "engine/CCreatureAction_SheatheItemToInventory.h"
+1	1	+ #include "engine/CEngineTextureMorph.h"
+1	1	+ #include "engine/CExperienceDef.h"
+1	1	+ #include "engine/CIntelligentPointer.h"
+1	1	+ #include "engine/CSubDefClassBase.h"
+1	1	+ #include "engine/CTCActionUseActivateQuest.h"
+1	1	+ #include "engine/CTCActionUsePickUp.h"
+1	1	+ #include "engine/CTCActionUsePutInInventory.h"
+1	1	+ #include "engine/CTCActionUseSearch.h"
+1	1	+ #include "engine/CTCActionUseStartExtrapolationMorph.h"
+1	1	+ #include "engine/CTCActionUseSwitch.h"
+1	1	+ #include "engine/CTCActionUseWindow.h"
+1	1	+ #include "engine/CTCCarriedActionUseDropGenericBox.h"
+1	1	+ #include "engine/CTCCarriedActionUseExpression.h"
+1	1	+ #include "engine/CTCCarriedActionUseFishingRod.h"
+1	1	+ #include "engine/CTCCarriedActionUseGiveBeer.h"
+1	1	+ #include "engine/CTCCarriedActionUseLamp.h"
+1	1	+ #include "engine/CTCCarriedActionUseRead.h"
+1	1	+ #include "engine/CTCCarriedActionUseShow.h"
+1	1	+ #include "engine/CTCCarriedActionUseWallMount.h"
+1	1	+ #include "engine/CTCDExperienceOrb.h"
+1	1	+ #include "engine/CTCInventoryItem.h"
+1	1	+ #include "engine/NGraphicAppearance_CTCGraphicAppearanceStaticMeshFadeOutOnProximity.h"
+1	1	+ #include "rebuild_abi.h"
+1	1	+ #include "stlport/fable_containers.h"
+1	1	+ #include "stlport/fable_map.h"
+1	1	+ class CPersistContext;
+1	1	+ namespace NGraphicAppearance {
+1	1	+ namespace NTCMessages {
+1	1	+ private:
+1	1	+ public: // ...
+1	1	+ virtual CCharString GetClassTypeName() const = 0;
+1	1	+ virtual ETCInterfaceType GetInterfaceType() const = 0;
+1	1	+ virtual bool IsCopyable() const;
+1	1	+ virtual bool IsDriver() const;
+1	1	+ virtual bool IsFreeForDeletion() const;
+1	1	+ virtual bool IsSerialisableForHeroState() const;
+1	1	+ virtual bool IsSerialiseCreatable() const;
+1	1	+ virtual bool Validate(CCharString &) const;
+1	1	+ virtual float GetGain(const CCharString &) = 0;
+1	1	+ virtual void BulletTimeFrameUpdate();
+1	1	+ virtual void ConstructFromParams(const CTCParamsBase &);
+1	1	+ virtual void Copy(const X &);
+1	1	+ virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+1	1	+ virtual void GlobalUpdate(bool);
+1	1	+ virtual void HandleMessage(const NTCMessages::CMessageBase &);
+1	1	+ virtual void InitialActivate();
+1	1	+ virtual void OnDie();
+1	1	+ virtual void OnLevelUnload();
+1	1	+ virtual void OnSetInLimbo(bool);
+1	1	+ virtual void RenderUpdate(float);
+1	1	+ virtual ~X(); // ...
+1	1	- #define FABLE_RETAIL_CDEFPOINTER_RESET
+1	1	- #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE
+1	1	- #include "engine/CDefPointer.h"
+1	1	- #include "engine/CSubDefClassBase.h"
+1	1	- #include "engine/CTCBase.h"
+1	1	- #include "engine/CTCDriverBase.h"
+1	1	- #include "engine/CThing.h"
+1	1	- #include "engine/CThing.h" // ...
+1	1	- #include "engine/CVectorMap.h"
+1	1	- #include "engine/NGraphicAppearance_CTCGraphicAppearance.h" // ...
+1	1	- class CAGraphicAppearanceComponent;
+1	1	- class CASoundBank;
+1	1	- class CGraphicAppearanceDrawInfo;
+1	1	- class CMeshInfo;
+1	1	- class CPrimitive;
+1	1	- namespace NTCMessages {
+1	1	- struct CPrimitive;
+1	1	- struct CTCHeroMorph_Retail;
+1	1	- virtual CCharString GetClassTypeName() const;
+1	1	- virtual ETCInterfaceType GetInterfaceType() const;
+1	1	- virtual bool IsAppearanceSentEveryRenderFrame(); // ...
+1	1	- virtual bool OnAppearanceDraw(CTCGraphicAppearance& appearance, const CGraphicAppearanceDrawInfo& info) = 0; // ...
+1	1	- virtual bool OnAppearanceDraw(CTCGraphicAppearance& appearance, const CGraphicAppearanceDrawInfo& info);
+1	1	- virtual void Destroy(); // ...
+1	1	- virtual void GetMeshesUsed(std::vector<CMeshInfo, std::allocator<CMeshInfo> >& meshes) const; // ...
+1	1	- virtual void GetTexturesUsed(std::vector<long, std::allocator<long> >& textures) const; // ...
+1	1	- virtual void HandleMessage(CMessage* message); // ...
+1	1	- virtual void OnAppearanceClear() = 0; // ...
+1	1	- virtual void OnAppearanceClear();
+1	1	- virtual void OnInLimboChanged_slot14(bool inLimbo); // ...
+1	1	- virtual void OnParentInLimbo_slot16(bool inLimbo); // ...
+1	1	- virtual void v01(); // ...
+1	1	- virtual void v12(); virtual void v13();
+1	1	- virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+1	1	- virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+1	1	- virtual void v24(); virtual void v25(); virtual void v26();
+
+# lines that fit no pattern, in full: 1109
+004c6fb0	- // CMessageBase::CMessageBase() -- base CBase() then this class's vtable
+004c6fb0	+ // NTCMessages::CMessageBase::CMessageBase() -- the constructor of CBaseClass 0x0099A2D0, then this class's table; returns this
+004c6fb0	- // Naming (PLAN3 kit V01): the class is NTCMessages::CMessageBase (RTTI .?AVCMessageBase@NTCMessages@@ at vtable 0x012398F8; Ego_r.pdb / FableWin.pdb
+004c6fb0	- //   ??0CMessageBase@NTCMessages@@QAE@XZ and ??_7CMessageBase@NTCMessages@@6B@); was the global-scope stand-in CMessageBase.
+004c6fb0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C6FB0, oracle length 18 bytes.
+004c6fb0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004c6fb0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004c6fb0	- //
+004c6fb0	- // Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset CMessageBase::`vftable' ; mov eax,esi ; pop esi ; ret
+004c6fb0	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+004c6fb0	- // constructor @ 0x0099A2D0 runs, then the compiler stores this class's vtable (0x012398F8
+004c6fb0	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
+004c6fb0	- // bodies of this shape.
+004c6fb0	+ // Naming (PLAN3 kit V01): the class is NTCMessages::CMessageBase (RTTI .?AVCMessageBase@NTCMessages@@ at the class table 0x012398F8); the name stands in FableWin.pdb and Ego_d.pdb.
+004c6fb0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C6FB0, 18 bytes. The class records in Ego_r.pdb and FableWin.pdb mark the constructor as compiler-generated. No code in Fable.exe calls it; 0x0071E130 has it in line.
+004c6fb0	+ // TU: VC7.1 writes the function as a copy that a link may pick from any object. The file of 0x0071E130 makes a message derived from the class; it is included with no code of its own.
+004c6fb0	- struct CMessageBase : CBaseClass {
+004c6fb0	-     CMessageBase();
+004c6fb0	- NTCMessages::CMessageBase::CMessageBase()
+004c6fb0	-     : CBaseClass()
+004c7000	- // Leaf: ?ScalarDeletingDestructor@CMessageBase@@QAEPAXI@Z
+004c7000	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+004c7000	- struct CMessageBase : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+004c7000	- void __cdecl operator delete(void* p);
+004c7000	- void* CMessageBase::ScalarDeletingDestructor(unsigned flags) {
+004c7000	-     CBaseClass::~CBaseClass();             // 0x0099A2E0
+004c7000	-     if (flags & 1) ::operator delete(this);
+004c7000	-     return this;
+004c7000	+ // NTCMessages::CMessageBase::`scalar deleting destructor'(unsigned int flags) -- the base destructor CBaseClass::~CBaseClass 0x0099A2E0, then operator delete when bit 0 of flags is set; returns this
+004c7000	+ // Leaf: ??_GCMessageBase@NTCMessages@@UAEPAXI@Z
+004c7000	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C7000, slot 0 of the class table 0x012398F8 of NTCMessages::CMessageBase and in no other slot.
+004c7000	+ // TU: VC7.1 writes the function beside the class table. The file of 0x0071E130 stores the table; that file is included with no code of its own.
+004c7820	- // CThing::SendMessageW(CMessage* message) -- forbid adding components, pass a message to every live thing component, then permit adding components again
+004c7820	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004C7820, 73 bytes. Callees: CTCBase virtual slot 27 (+0x6c) on each
+004c7820	- // component not marked ToBeRemoved. (The `W` is the windows.h SendMessage macro baked into the original name.)
+004c7820	+ // CThing::SendMessageW(const NTCMessages::CMessageBase& message) -- forbid adding components, pass a message to every live thing component, then permit adding components again
+004c7820	+ // Leaf: ?SendMessageW@CThing@@QAEXABVCMessageBase@NTCMessages@@@Z
+004c7820	+ // Name: Ego_r.pdb and FableWin.pdb (was ?SendMessageW@CThing@@QAEXPAUCMessage@@@Z). The `W` is the windows.h SendMessage macro baked into the original name.
+004c7820	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004C7820, 73 bytes. Callees: CTCBase virtual slot 27 (+0x6c, HandleMessage) on each component not marked ToBeRemoved.
+004c7820	- struct SComponentPair {                              // pair<ETCInterfaceType, CTCBase*>
+004c7820	-     long     first;
+004c7820	-     CTCBase* second;
+004c7820	- class CTCBase { public:
+004c7820	-     void* ParentThing;                               // +0x04
+004c7820	-     bool  ToBeRemoved;                               // +0x08
+004c7820	- class CThing { public:
+004c7820	-     void*           __vftable;                       // +0x00
+004c7820	-     unsigned char   _pad04[0x44 - 0x04];
+004c7820	-     SComponentPair* m_componentsFirst;               // +0x44 Components
+004c7820	-     SComponentPair* m_componentsLast;                // +0x48
+004c7820	-     unsigned char   _pad4c[0x93 - 0x4c];
+004c7820	-     unsigned char   NotPausedDuringCutscenes : 1;    // +0x93 bit 0 (PDB +0xa3)
+004c7820	-     unsigned char   DeathPersistent : 1;             // bit 1
+004c7820	-     unsigned char   KillOnLevelUnload : 1;           // bit 2
+004c7820	-     unsigned char   ActivatedScript : 1;             // bit 3
+004c7820	-     unsigned char   LevelIsUnloading : 1;            // bit 4
+004c7820	-     unsigned char   IsAffectedByBulletTimeOverride : 1; // bit 5
+004c7820	-     unsigned char   AddingTCsPermitted : 1;          // bit 6
+004c7820	-     void SendMessageW(CMessage* message);
+004c7820	- void CThing::SendMessageW(CMessage* message)
+004c7820	+ void CThing::SendMessageW(const NTCMessages::CMessageBase& message)
+004c7820	-     for (SComponentPair* it = m_componentsFirst; it != m_componentsLast; ++it) {
+004c7820	+     for (CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> >::value_type* it = Components.begin(); it != Components.end(); ++it) {
+004c8cf0	- // Leaf: SetInLimbo
+004c8cf0	+ // Leaf: ?SetInLimbo@CThing@@QAEX_N@Z
+004c8cf0	- //          0x01239A8C NTCMessages::CMessageClearPrimitives), CThing::SendMessageW(CMessage*) 0x004C7820.
+004c8cf0	+ //          0x01239A8C NTCMessages::CMessageClearPrimitives), CThing::SendMessageW(const NTCMessages::CMessageBase&) 0x004C7820.
+004c8cf0	- struct SComponentPair {                              // pair<ETCInterfaceType, CTCBase*>
+004c8cf0	-     long     first;
+004c8cf0	-     CTCBase* second;
+004c8cf0	- class CTCBase { public:
+004c8cf0	-     void* ParentThing;                               // +0x04
+004c8cf0	-     bool  ToBeRemoved;                               // +0x08
+004c8cf0	- class CMessageClearPrimitives : public CBaseClass { public:             // vtable 0x01239A8C
+004c8cf0	-     CMessageClearPrimitives() { }
+004c8cf0	+ class CMessageClearPrimitives : public CMessageBase { public:             // vtable 0x01239A8C
+004c8cf0	+     CMessageClearPrimitives() { }                          // 0x004CB750, in line here
+004c8cf0	- class CThing { public:
+004c8cf0	-     unsigned char   _pad04[0x44 - 0x04];
+004c8cf0	-     SComponentPair* m_componentsFirst;               // +0x44 Components
+004c8cf0	-     SComponentPair* m_componentsLast;                // +0x48
+004c8cf0	-     unsigned char   _pad4c[0x91 - 0x4c];
+004c8cf0	-     unsigned char   Dead : 1;                        // +0x91
+004c8cf0	-     unsigned char   CreatedByOwnerThingCreation : 1;
+004c8cf0	-     unsigned char   IncludeInThingScans : 1;
+004c8cf0	-     unsigned char   Activated : 1;
+004c8cf0	-     unsigned char   GloballyLoaded : 1;
+004c8cf0	-     unsigned char   InLimbo : 1;                     // bit 5
+004c8cf0	-     unsigned char   KillLocked : 1;
+004c8cf0	-     unsigned char   CreatedBySerialisation : 1;
+004c8cf0	-     unsigned char   _pad92;
+004c8cf0	-     unsigned char   NotPausedDuringCutscenes : 1;    // +0x93
+004c8cf0	-     unsigned char   DeathPersistent : 1;
+004c8cf0	-     unsigned char   KillOnLevelUnload : 1;
+004c8cf0	-     unsigned char   ActivatedScript : 1;
+004c8cf0	-     unsigned char   LevelIsUnloading : 1;
+004c8cf0	-     unsigned char   IsAffectedByBulletTimeOverride : 1;
+004c8cf0	-     unsigned char   AddingTCsPermitted : 1;          // bit 6
+004c8cf0	-     protected: void UpdateThingScanInclusion(); public:                 // 0x004C8C00
+004c8cf0	-     void SendMessageW(CMessage* message);            // 0x004C7820
+004c8cf0	-     void SetInLimbo(bool inLimbo);
+004c8cf0	-         for (SComponentPair* it = m_componentsFirst; it != m_componentsLast; ++it) {
+004c8cf0	+         for (CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> >::value_type* it = Components.begin(); it != Components.end(); ++it) {
+004c8cf0	-                 tc->OnParentInLimbo_slot16(inLimbo);
+004c8cf0	+                 tc->OnSetInLimbo(inLimbo);
+004c8cf0	-         OnInLimboChanged_slot14(inLimbo);
+004c8cf0	-         NTCMessages::CMessageClearPrimitives message;
+004c8cf0	-         SendMessageW((CMessage*)&message);
+004c8cf0	+         OnSetInLimbo(inLimbo);
+004c8cf0	+         SendMessageW(NTCMessages::CMessageClearPrimitives());
+004cb750	- // CMessageClearPrimitives::CMessageClearPrimitives() -- base CBase() then this class's vtable
+004cb750	- // Leaf: ??0CMessageClearPrimitives@@QAE@XZ
+004cb750	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004CB750, oracle length 18 bytes.
+004cb750	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004cb750	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004cb750	- //
+004cb750	- // Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset CMessageClearPrimitives::`vftable' ; mov eax,esi ; pop esi ; ret
+004cb750	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+004cb750	- // constructor @ 0x0099A2D0 runs, then the compiler stores this class's vtable (0x01239A8C
+004cb750	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
+004cb750	- // bodies of this shape.
+004cb750	+ // NTCMessages::CMessageClearPrimitives::CMessageClearPrimitives() -- the constructor of CBaseClass 0x0099A2D0, then this class's table; returns this
+004cb750	+ // Leaf: ??0CMessageClearPrimitives@NTCMessages@@QAE@XZ
+004cb750	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004CB750, 18 bytes; stores the class table 0x01239A8C. No code in Fable.exe calls it; 0x004C8CF0 has it in line.
+004cb750	+ // Name: FableWin.pdb. The class is NTCMessages::CMessageClearPrimitives (RTTI .?AVCMessageClearPrimitives@NTCMessages@@ at the class table).
+004cb750	+ // TU: the constructor is written in the class, so VC7.1 writes it as a copy that a link may pick from any object. The file of 0x004C8CF0 makes the message; it is included with no code of its own.
+004cb750	- struct CMessageClearPrimitives : CBaseClass {
+004cb750	-     CMessageClearPrimitives();
+004cb750	- CMessageClearPrimitives::CMessageClearPrimitives()
+004cb750	-     : CBaseClass()
+004cb780	- // Leaf: ?ScalarDeletingDestructor@CMessageClearPrimitives@@QAEPAXI@Z
+004cb780	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+004cb780	- struct CMessageClearPrimitives : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+004cb780	- void __cdecl operator delete(void* p);
+004cb780	- void* CMessageClearPrimitives::ScalarDeletingDestructor(unsigned flags) {
+004cb780	-     CBaseClass::~CBaseClass();             // 0x0099A2E0
+004cb780	-     if (flags & 1) ::operator delete(this);
+004cb780	-     return this;
+004cb780	+ // NTCMessages::CMessageClearPrimitives::`scalar deleting destructor'(unsigned int flags) -- the base destructor CBaseClass::~CBaseClass 0x0099A2E0, then operator delete when bit 0 of flags is set; returns this
+004cb780	+ // Leaf: ??_GCMessageClearPrimitives@NTCMessages@@UAEPAXI@Z
+004cb780	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004CB780, slot 0 of the class table 0x01239A8C of NTCMessages::CMessageClearPrimitives and in no other slot.
+004cb780	+ // TU: VC7.1 writes the function beside the class table. 0x004C8CF0 makes the message on the stack and stores the table; its file is included with no code of its own.
+004daa54	- #pragma optimize("s",on)
+004daa54	- class CTCActionUseBase { public:
+004daa54	-     CTCActionUseBase(CThing& argument);            // 0x004DA939
+004daa54	- struct CTCActionUsePickUp : CTCActionUseBase {
+004daa54	-     CTCActionUsePickUp(CThing& argument);
+004daa54	+ class CCharString; class CThing;
+004daa54	+ #pragma optimize("s",on)
+004daaa4	- #pragma optimize("s",on)
+004daaa4	- class CTCActionUseBase { public:
+004daaa4	-     CTCActionUseBase(CThing& argument);            // 0x004DA939
+004daaa4	- struct CTCActionUsePutInInventory : CTCActionUseBase {
+004daaa4	-     CTCActionUsePutInInventory(CThing& argument);
+004daaa4	+ class CCharString; class CThing;
+004daaa4	+ #pragma optimize("s",on)
+004daaf4	- #pragma optimize("s",on)
+004daaf4	- class CTCActionUseBase { public:
+004daaf4	-     CTCActionUseBase(CThing& argument);            // 0x004DA939
+004daaf4	- struct CTCActionUseSearch : CTCActionUseBase {
+004daaf4	-     CTCActionUseSearch(CThing& argument);
+004daaf4	+ class CCharString; class CThing;
+004daaf4	+ #pragma optimize("s",on)
+004dab44	- #pragma optimize("s",on)
+004dab44	- class CTCActionUseBase { public:
+004dab44	-     CTCActionUseBase(CThing& argument);            // 0x004DA939
+004dab44	- class CTCActionUseWindow : public CTCActionUseBase { public:
+004dab44	-     CTCActionUseWindow(CThing& argument);
+004dab44	+ class CCharString; class CThing;
+004dab44	+ #pragma optimize("s",on)
+004dab94	- #pragma optimize("s",on)
+004dab94	- class CTCActionUseBase { public:
+004dab94	-     CTCActionUseBase(CThing& argument);            // 0x004DA939
+004dab94	- struct CTCActionUseStartExtrapolationMorph : CTCActionUseBase {
+004dab94	-     CTCActionUseStartExtrapolationMorph(CThing& argument);
+004dab94	+ class CCharString; class CThing;
+004dab94	+ #pragma optimize("s",on)
+004dac82	- #pragma optimize("s",on)
+004dac82	- class CTCCarriedActionUseBase { public:
+004dac82	-     CTCCarriedActionUseBase(CThing& argument);            // 0x004DAC61
+004dac82	- struct CTCCarriedActionUseLamp : CTCCarriedActionUseBase {
+004dac82	-     CTCCarriedActionUseLamp(CThing& argument);
+004dac82	+ class CCharString; class CThing;
+004dac82	+ #pragma optimize("s",on)
+004dacd5	- #pragma optimize("s",on)
+004dacd5	- class CTCCarriedActionUseBase { public:
+004dacd5	-     CTCCarriedActionUseBase(CThing& argument);            // 0x004DAC61
+004dacd5	- struct CTCCarriedActionUseDropGenericBox : CTCCarriedActionUseBase {
+004dacd5	-     CTCCarriedActionUseDropGenericBox(CThing& argument);
+004dacd5	+ class CCharString; class CThing;
+004dacd5	+ #pragma optimize("s",on)
+004dad2a	- #pragma optimize("s",on)
+004dad2a	- class CTCCarriedActionUseGive { public:
+004dad2a	-     CTCCarriedActionUseGive(CThing& argument);            // 0x004DACFD
+004dad2a	- struct CTCCarriedActionUseGiveBeer : CTCCarriedActionUseGive {
+004dad2a	-     CTCCarriedActionUseGiveBeer(CThing& argument);
+004dad2a	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004dad2a	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004dad2a	+ #pragma optimize("s",on)
+004dad7a	- #pragma optimize("s",on)
+004dad7a	- class CTCCarriedActionUseBase { public:
+004dad7a	-     CTCCarriedActionUseBase(CThing& argument);            // 0x004DAC61
+004dad7a	- struct CTCCarriedActionUseShow : CTCCarriedActionUseBase {
+004dad7a	-     CTCCarriedActionUseShow(CThing& argument);
+004dad7a	+ class CCharString; class CThing;
+004dad7a	+ #pragma optimize("s",on)
+004dadcd	- #pragma optimize("s",on)
+004dadcd	- class CTCCarriedActionUseBase { public:
+004dadcd	-     CTCCarriedActionUseBase(CThing& argument);            // 0x004DAC61
+004dadcd	- struct CTCCarriedActionUseFish : CTCCarriedActionUseBase {
+004dadcd	-     CTCCarriedActionUseFish(CThing& argument);
+004dadcd	+ class CCharString; class CThing;
+004dadcd	+ #pragma optimize("s",on)
+004dae81	- #pragma optimize("s",on)
+004dae81	- class CTCActionUseBase { public:
+004dae81	-     CTCActionUseBase(CThing& argument);            // 0x004DA939
+004dae81	- struct CTCActionUseSwitch : CTCActionUseBase {
+004dae81	-     CTCActionUseSwitch(CThing& argument);
+004dae81	+ class CCharString; class CThing;
+004dae81	+ #pragma optimize("s",on)
+004db085	- #pragma optimize("s",on)
+004db085	- class CTCCarriedActionUseBase { public:
+004db085	-     CTCCarriedActionUseBase(CThing& argument);            // 0x004DAC61
+004db085	- struct CTCCarriedActionUseExpression : CTCCarriedActionUseBase {
+004db085	-     CTCCarriedActionUseExpression(CThing& argument);
+004db085	+ class CCharString; class CThing;
+004db085	+ #pragma optimize("s",on)
+004db1c2	- #pragma optimize("s",on)
+004db1c2	- class CTCActionUseBase { public:
+004db1c2	-     CTCActionUseBase(CThing& argument);            // 0x004DA939
+004db1c2	- class CTCActionUseActivateQuest : public CTCActionUseBase { public:
+004db1c2	-     CTCActionUseActivateQuest(CThing& argument);
+004db1c2	+ class CCharString; class CThing;
+004db1c2	+ #pragma optimize("s",on)
+004db265	- #pragma optimize("s",on)
+004db265	- class CTCCarriedActionUseBase { public:
+004db265	-     CTCCarriedActionUseBase(CThing& argument);            // 0x004DAC61
+004db265	- struct CTCCarriedActionUseFishingRod : CTCCarriedActionUseBase {
+004db265	-     CTCCarriedActionUseFishingRod(CThing& argument);
+004db265	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004db265	+ #pragma optimize("s",on)
+004db366	+ class CCharString; class CPersistContext; class CThing;
+004db366	- class CTCCarriedActionUseBase { public:                            // 0x14 bytes, vtable 0x0123F894
+004db366	-     unsigned char _body[0x10];                              // CTCBase + PActionUseDef + Usable
+004db366	-     CTCCarriedActionUseBase(CThing& owner);                 // 0x004DAC61
+004db366	- template<class T>
+004db366	- class CDefPointer { public:
+004db366	-     const T* m_pDef;
+004db366	-     CDefPointer() : m_pDef(0) { }
+004db366	- struct CTCCarriedActionUseRead : CTCCarriedActionUseBase {  // vtable 0x01240834
+004db366	-     CDefPointer<CCarriedReadableDef> PDef;                  // +0x14
+004db366	-     bool                             AlreadyRead;           // +0x18
+004db366	-     CTCCarriedActionUseRead(CThing& owner);
+004dc082	- // CTCActionUsePickUp::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCActionUsePickUp (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dc082	+ // CTCActionUsePickUp::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dc082	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC082, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCActionUsePickUp vtable 0x0123F2BC (rtti-vtables.tsv).
+004dc082	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dc082	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dc082	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCActionUsePickUp : CTCActionUseBase.
+004dc082	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dc082	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dc082	- #pragma optimize("s", on)
+004dc082	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DAA54, whose file writes the class table and with it this function; it has no code of its own.
+004dc082	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC082; the callees are named by the unit.
+004dc082	- class CTCActionUsePickUp : public CTCActionUseBase {
+004dc082	-     CTCActionUsePickUp(CThing& thing) : CTCActionUseBase(thing) { }
+004dc082	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dc082	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dc082	- namespace {
+004dc082	- void* MakeOne(CThing& thing)
+004dc082	-     return new CTCActionUsePickUp(thing);
+004dc0f4	- // CTCActionUsePutInInventory::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCActionUsePutInInventory (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dc0f4	+ // CTCActionUsePutInInventory::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dc0f4	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC0F4, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCActionUsePutInInventory vtable 0x0123F3CC (rtti-vtables.tsv).
+004dc0f4	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dc0f4	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dc0f4	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCActionUsePutInInventory : CTCActionUseBase.
+004dc0f4	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dc0f4	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dc0f4	- #pragma optimize("s", on)
+004dc0f4	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DAAA4, whose file writes the class table and with it this function; it has no code of its own.
+004dc0f4	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC0F4; the callees are named by the unit.
+004dc0f4	- class CTCActionUsePutInInventory : public CTCActionUseBase {
+004dc0f4	-     CTCActionUsePutInInventory(CThing& thing) : CTCActionUseBase(thing) { }
+004dc0f4	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dc0f4	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dc0f4	- namespace {
+004dc0f4	- void* MakeOne(CThing& thing)
+004dc0f4	-     return new CTCActionUsePutInInventory(thing);
+004dc166	- // CTCActionUseSearch::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCActionUseSearch (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dc166	+ // CTCActionUseSearch::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dc166	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC166, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCActionUseSearch vtable 0x0123F4DC (rtti-vtables.tsv).
+004dc166	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dc166	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dc166	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCActionUseSearch : CTCActionUseBase.
+004dc166	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dc166	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dc166	- #pragma optimize("s", on)
+004dc166	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DAAF4, whose file writes the class table and with it this function; it has no code of its own.
+004dc166	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC166; the callees are named by the unit.
+004dc166	- class CTCActionUseSearch : public CTCActionUseBase {
+004dc166	-     CTCActionUseSearch(CThing& thing) : CTCActionUseBase(thing) { }
+004dc166	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dc166	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dc166	- namespace {
+004dc166	- void* MakeOne(CThing& thing)
+004dc166	-     return new CTCActionUseSearch(thing);
+004dc1d8	- // CTCActionUseWindow::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCActionUseWindow (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dc1d8	+ // CTCActionUseWindow::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dc1d8	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC1D8, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCActionUseWindow vtable 0x0123F5EC (rtti-vtables.tsv).
+004dc1d8	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dc1d8	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dc1d8	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCActionUseWindow : CTCActionUseBase.
+004dc1d8	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dc1d8	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dc1d8	- #pragma optimize("s", on)
+004dc1d8	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DAB44, whose file writes the class table and with it this function; it has no code of its own.
+004dc1d8	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC1D8; the callees are named by the unit.
+004dc1d8	- class CTCActionUseWindow : public CTCActionUseBase {
+004dc1d8	-     CTCActionUseWindow(CThing& thing) : CTCActionUseBase(thing) { }
+004dc1d8	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dc1d8	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dc1d8	- namespace {
+004dc1d8	- void* MakeOne(CThing& thing)
+004dc1d8	-     return new CTCActionUseWindow(thing);
+004dc24a	- // CTCActionUseStartExtrapolationMorph::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCActionUseStartExtrapolationMorph (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dc24a	+ // CTCActionUseStartExtrapolationMorph::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dc24a	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC24A, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCActionUseStartExtrapolationMorph vtable 0x0123F6FC (rtti-vtables.tsv).
+004dc24a	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dc24a	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dc24a	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCActionUseStartExtrapolationMorph : CTCActionUseBase.
+004dc24a	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dc24a	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dc24a	- #pragma optimize("s", on)
+004dc24a	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DAB94, whose file writes the class table and with it this function; it has no code of its own.
+004dc24a	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC24A; the callees are named by the unit.
+004dc24a	- class CTCActionUseStartExtrapolationMorph : public CTCActionUseBase {
+004dc24a	-     CTCActionUseStartExtrapolationMorph(CThing& thing) : CTCActionUseBase(thing) { }
+004dc24a	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dc24a	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dc24a	- namespace {
+004dc24a	- void* MakeOne(CThing& thing)
+004dc24a	-     return new CTCActionUseStartExtrapolationMorph(thing);
+004dc2f5	- // CTCCarriedActionUseLamp::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCCarriedActionUseLamp (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dc2f5	+ // CTCCarriedActionUseLamp::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dc2f5	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC2F5, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCCarriedActionUseLamp vtable 0x0123F91C (rtti-vtables.tsv).
+004dc2f5	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dc2f5	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dc2f5	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCCarriedActionUseLamp : CTCCarriedActionUseBase : CTCActionUseBase.
+004dc2f5	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dc2f5	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dc2f5	- #pragma optimize("s", on)
+004dc2f5	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DAC82, whose file writes the class table and with it this function; it has no code of its own.
+004dc2f5	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC2F5; the callees are named by the unit.
+004dc2f5	- class CTCCarriedActionUseBase : public CTCActionUseBase {                  // RTTI base of CTCCarriedActionUseLamp (local model: no engine header)
+004dc2f5	-     CTCCarriedActionUseBase(CThing& thing);
+004dc2f5	- class CTCCarriedActionUseLamp : public CTCCarriedActionUseBase {
+004dc2f5	-     CTCCarriedActionUseLamp(CThing& thing) : CTCCarriedActionUseBase(thing) { }
+004dc2f5	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dc2f5	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dc2f5	- namespace {
+004dc2f5	- void* MakeOne(CThing& thing)
+004dc2f5	-     return new CTCCarriedActionUseLamp(thing);
+004dc367	- // CTCCarriedActionUseDropGenericBox::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCCarriedActionUseDropGenericBox (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dc367	+ // CTCCarriedActionUseDropGenericBox::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dc367	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC367, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCCarriedActionUseDropGenericBox vtable 0x0123FA2C (rtti-vtables.tsv).
+004dc367	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dc367	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dc367	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCCarriedActionUseDropGenericBox : CTCCarriedActionUseBase : CTCActionUseBase.
+004dc367	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dc367	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dc367	- #pragma optimize("s", on)
+004dc367	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DACD5, whose file writes the class table and with it this function; it has no code of its own.
+004dc367	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC367; the callees are named by the unit.
+004dc367	- class CTCCarriedActionUseBase : public CTCActionUseBase {                  // RTTI base of CTCCarriedActionUseDropGenericBox (local model: no engine header)
+004dc367	-     CTCCarriedActionUseBase(CThing& thing);
+004dc367	- class CTCCarriedActionUseDropGenericBox : public CTCCarriedActionUseBase {
+004dc367	-     CTCCarriedActionUseDropGenericBox(CThing& thing) : CTCCarriedActionUseBase(thing) { }
+004dc367	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dc367	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dc367	- namespace {
+004dc367	- void* MakeOne(CThing& thing)
+004dc367	-     return new CTCCarriedActionUseDropGenericBox(thing);
+004dc3d9	- // CTCCarriedActionUseGiveBeer::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCCarriedActionUseGiveBeer (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dc3d9	+ // CTCCarriedActionUseGiveBeer::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dc3d9	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC3D9, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCCarriedActionUseGiveBeer vtable 0x0123FB3C (rtti-vtables.tsv).
+004dc3d9	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dc3d9	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dc3d9	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCCarriedActionUseGiveBeer : CTCCarriedActionUseGive : CTCCarriedActionUseBase : CTCActionUseBase.
+004dc3d9	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dc3d9	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dc3d9	- #pragma optimize("s", on)
+004dc3d9	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DAD2A, whose file writes the class table and with it this function; it has no code of its own.
+004dc3d9	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC3D9; the callees are named by the unit.
+004dc3d9	- class CTCCarriedActionUseBase : public CTCActionUseBase {                  // RTTI base of CTCCarriedActionUseGiveBeer (local model: no engine header)
+004dc3d9	-     CTCCarriedActionUseBase(CThing& thing);
+004dc3d9	- class CTCCarriedActionUseGive : public CTCCarriedActionUseBase {                  // RTTI base of CTCCarriedActionUseGiveBeer (local model: no engine header)
+004dc3d9	-     CTCCarriedActionUseGive(CThing& thing);
+004dc3d9	- class CTCCarriedActionUseGiveBeer : public CTCCarriedActionUseGive {
+004dc3d9	-     CTCCarriedActionUseGiveBeer(CThing& thing) : CTCCarriedActionUseGive(thing) { }
+004dc3d9	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dc3d9	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dc3d9	- namespace {
+004dc3d9	- void* MakeOne(CThing& thing)
+004dc3d9	-     return new CTCCarriedActionUseGiveBeer(thing);
+004dc44b	- // CTCCarriedActionUseShow::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCCarriedActionUseShow (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dc44b	+ // CTCCarriedActionUseShow::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dc44b	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC44B, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCCarriedActionUseShow vtable 0x0123FC4C (rtti-vtables.tsv).
+004dc44b	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dc44b	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dc44b	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCCarriedActionUseShow : CTCCarriedActionUseBase : CTCActionUseBase.
+004dc44b	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dc44b	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dc44b	- #pragma optimize("s", on)
+004dc44b	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DAD7A, whose file writes the class table and with it this function; it has no code of its own.
+004dc44b	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC44B; the callees are named by the unit.
+004dc44b	- class CTCCarriedActionUseBase : public CTCActionUseBase {                  // RTTI base of CTCCarriedActionUseShow (local model: no engine header)
+004dc44b	-     CTCCarriedActionUseBase(CThing& thing);
+004dc44b	- class CTCCarriedActionUseShow : public CTCCarriedActionUseBase {
+004dc44b	-     CTCCarriedActionUseShow(CThing& thing) : CTCCarriedActionUseBase(thing) { }
+004dc44b	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dc44b	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dc44b	- namespace {
+004dc44b	- void* MakeOne(CThing& thing)
+004dc44b	-     return new CTCCarriedActionUseShow(thing);
+004dc4bd	- // CTCCarriedActionUseFish::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCCarriedActionUseFish (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dc4bd	+ // CTCCarriedActionUseFish::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dc4bd	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC4BD, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCCarriedActionUseFish vtable 0x0123FD5C (rtti-vtables.tsv).
+004dc4bd	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dc4bd	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dc4bd	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCCarriedActionUseFish : CTCCarriedActionUseBase : CTCActionUseBase.
+004dc4bd	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dc4bd	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dc4bd	- #pragma optimize("s", on)
+004dc4bd	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DADCD, whose file writes the class table and with it this function; it has no code of its own.
+004dc4bd	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC4BD; the callees are named by the unit.
+004dc4bd	- class CTCCarriedActionUseBase : public CTCActionUseBase {                  // RTTI base of CTCCarriedActionUseFish (local model: no engine header)
+004dc4bd	-     CTCCarriedActionUseBase(CThing& thing);
+004dc4bd	- class CTCCarriedActionUseFish : public CTCCarriedActionUseBase {
+004dc4bd	-     CTCCarriedActionUseFish(CThing& thing) : CTCCarriedActionUseBase(thing) { }
+004dc4bd	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dc4bd	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dc4bd	- namespace {
+004dc4bd	- void* MakeOne(CThing& thing)
+004dc4bd	-     return new CTCCarriedActionUseFish(thing);
+004dc5ab	- // CTCActionUseSwitch::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCActionUseSwitch (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dc5ab	+ // CTCActionUseSwitch::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dc5ab	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC5AB, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCActionUseSwitch vtable 0x0123FF7C (rtti-vtables.tsv).
+004dc5ab	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dc5ab	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dc5ab	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCActionUseSwitch : CTCActionUseBase.
+004dc5ab	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dc5ab	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dc5ab	- #pragma optimize("s", on)
+004dc5ab	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DAE81, whose file writes the class table and with it this function; it has no code of its own.
+004dc5ab	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC5AB; the callees are named by the unit.
+004dc5ab	- class CTCActionUseSwitch : public CTCActionUseBase {
+004dc5ab	-     CTCActionUseSwitch(CThing& thing) : CTCActionUseBase(thing) { }
+004dc5ab	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dc5ab	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dc5ab	- namespace {
+004dc5ab	- void* MakeOne(CThing& thing)
+004dc5ab	-     return new CTCActionUseSwitch(thing);
+004dc805	- // CTCCarriedActionUseExpression::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCCarriedActionUseExpression (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dc805	+ // CTCCarriedActionUseExpression::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dc805	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC805, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCCarriedActionUseExpression vtable 0x0124026C (rtti-vtables.tsv).
+004dc805	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dc805	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dc805	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCCarriedActionUseExpression : CTCCarriedActionUseBase : CTCActionUseBase.
+004dc805	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dc805	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dc805	- #pragma optimize("s", on)
+004dc805	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DB085, whose file writes the class table and with it this function; it has no code of its own.
+004dc805	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DC805; the callees are named by the unit.
+004dc805	- class CTCCarriedActionUseBase : public CTCActionUseBase {                  // RTTI base of CTCCarriedActionUseExpression (local model: no engine header)
+004dc805	-     CTCCarriedActionUseBase(CThing& thing);
+004dc805	- class CTCCarriedActionUseExpression : public CTCCarriedActionUseBase {
+004dc805	-     CTCCarriedActionUseExpression(CThing& thing) : CTCCarriedActionUseBase(thing) { }
+004dc805	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dc805	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dc805	- namespace {
+004dc805	- void* MakeOne(CThing& thing)
+004dc805	-     return new CTCCarriedActionUseExpression(thing);
+004dcb79	- // CTCActionUseActivateQuest::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCActionUseActivateQuest (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dcb79	+ // CTCActionUseActivateQuest::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dcb79	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DCB79, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCActionUseActivateQuest vtable 0x012404AC (rtti-vtables.tsv).
+004dcb79	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dcb79	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dcb79	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCActionUseActivateQuest : CTCActionUseBase.
+004dcb79	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dcb79	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dcb79	- #pragma optimize("s", on)
+004dcb79	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DB1C2, whose file writes the class table and with it this function; it has no code of its own.
+004dcb79	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DCB79; the callees are named by the unit.
+004dcb79	- class CTCActionUseActivateQuest : public CTCActionUseBase {
+004dcb79	-     CTCActionUseActivateQuest(CThing& thing) : CTCActionUseBase(thing) { }
+004dcb79	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dcb79	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dcb79	- namespace {
+004dcb79	- void* MakeOne(CThing& thing)
+004dcb79	-     return new CTCActionUseActivateQuest(thing);
+004dcc44	- // CTCCarriedActionUseFishingRod::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CTCCarriedActionUseFishingRod (it only runs ~CTCActionUseBase 0x004DA967), then operator delete when bit 0 of flags is set; returns this
+004dcc44	+ // CTCCarriedActionUseFishingRod::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dcc44	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DCC44, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCCarriedActionUseFishingRod vtable 0x01240634 (rtti-vtables.tsv).
+004dcc44	- // Names (agentNF20, 2026-11-11; was a free __fastcall stand-in calling a *_Destruct / C3DAnimationBlendState stand-in): the destructor it
+004dcc44	- //   calls is ??1CTCActionUseBase@@UAE@XZ 0x004DA967 (FableWin.pdb; shared engine/CTCActionUseBase.h, opt-in FABLE_RETAIL_CTCACTIONUSEBASE_DTOR),
+004dcc44	- //   operator delete 0x00BFE9BC. Hierarchy (ghidra_out/rtti_bases.tsv): CTCCarriedActionUseFishingRod : CTCCarriedActionUseBase : CTCActionUseBase.
+004dcc44	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dcc44	- //   No class between it and CTCActionUseBase adds a member with a destructor; local models: no engine header.
+004dcc44	- #pragma optimize("s", on)
+004dcc44	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DB265, whose file writes the class table and with it this function; it has no code of its own.
+004dcc44	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DCC44; the callees are named by the unit.
+004dcc44	- class CTCCarriedActionUseBase : public CTCActionUseBase {                  // RTTI base of CTCCarriedActionUseFishingRod (local model: no engine header)
+004dcc44	-     CTCCarriedActionUseBase(CThing& thing);
+004dcc44	- class CTCCarriedActionUseFishingRod : public CTCCarriedActionUseBase {
+004dcc44	-     CTCCarriedActionUseFishingRod(CThing& thing) : CTCCarriedActionUseBase(thing) { }
+004dcc44	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dcc44	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dcc44	- namespace {
+004dcc44	- void* MakeOne(CThing& thing)
+004dcc44	-     return new CTCCarriedActionUseFishingRod(thing);
+004dcd88	- // CTCCarriedActionUseRead::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CTCCarriedActionUseRead 0x004DCDA4, then operator delete when bit 0 of flags is set; returns this
+004dcd88	+ // CTCCarriedActionUseRead::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+004dcd88	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004DCD88, 28 bytes, thiscall, `ret 4`; slot 0 of the CTCCarriedActionUseRead vtable 0x01240834
+004dcd88	- //   (rtti-vtables.tsv; RTTI .?AVCTCCarriedActionUseRead@@ : CTCCarriedActionUseBase : CTCActionUseBase).
+004dcd88	- // Names (agentNF20, 2026-11-11; was the free stand-in CTCCarriedActionUseRead_ScalarDeletingDestructor calling
+004dcd88	- //   CTCCarriedActionUseRead_Destruct): the destructor it calls is Ego_r.pdb / FableWin.pdb ??1CTCCarriedActionUseRead@@UAE@XZ 0x004DCDA4
+004dcd88	- //   (landed; it destroys the class's own member, then tail-jumps ~CTCActionUseBase 0x004DA967), operator delete 0x00BFE9BC.
+004dcd88	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction.
+004dcd88	- //   Local models: no engine header (CTCCarriedActionUseBase, the class); CTCActionUseBase is the shared header (opt-in
+004dcd88	- //   FABLE_RETAIL_CTCACTIONUSEBASE_DTOR for its constructor declaration).
+004dcd88	- #pragma optimize("s", on)
+004dcd88	+ // Unit: Option S thin row (owner ruling 2026-11-24) of 0x004DB366, whose file writes the class table and with it this function; it has no code of its own.
+004dcd88	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DCD88; the callees are named by the unit.
+004dcd88	- class CTCCarriedActionUseBase : public CTCActionUseBase {                  // RTTI base of CTCCarriedActionUseRead (local model: no engine header)
+004dcd88	-     CTCCarriedActionUseBase(CThing& thing);
+004dcd88	- class CTCCarriedActionUseRead : public CTCCarriedActionUseBase {
+004dcd88	-     CTCCarriedActionUseRead(CThing& thing) : CTCCarriedActionUseBase(thing) { }
+004dcd88	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+004dcd88	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+004dcd88	- namespace {
+004dcd88	- void* MakeOne(CThing& thing)
+004dcd88	-     return new CTCCarriedActionUseRead(thing);
+005d8c90	- // CMessageOnPickup::CMessageOnPickup() -- base CBase() then this class's vtable
+005d8c90	- // Leaf: ??0CMessageOnPickup@@QAE@XZ
+005d8c90	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x005D8C90, oracle length 18 bytes.
+005d8c90	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+005d8c90	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+005d8c90	- //
+005d8c90	- // Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset CMessageOnPickup::`vftable' ; mov eax,esi ; pop esi ; ret
+005d8c90	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+005d8c90	- // constructor @ 0x0099A2D0 runs, then the compiler stores this class's vtable (0x012554E0
+005d8c90	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
+005d8c90	- // bodies of this shape.
+005d8c90	+ // NTCMessages::CMessageOnPickup::CMessageOnPickup() -- the constructor of CBaseClass 0x0099A2D0, then this class's table; returns this
+005d8c90	+ // Leaf: ??0CMessageOnPickup@NTCMessages@@QAE@XZ
+005d8c90	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005D8C90, 18 bytes; stores the class table 0x012554E0. No code in Fable.exe calls it; 0x005D8D50 has it in line.
+005d8c90	+ // Name: FableWin.pdb. The class is NTCMessages::CMessageOnPickup (RTTI .?AVCMessageOnPickup@NTCMessages@@ at the class table).
+005d8c90	+ // TU: the constructor is written in the class, so VC7.1 writes it as a copy that a link may pick from any object. The file of 0x005D8D50 makes the message; it is included with no code of its own.
+005d8c90	- struct CMessageOnPickup : CBaseClass {
+005d8c90	-     CMessageOnPickup();
+005d8c90	- CMessageOnPickup::CMessageOnPickup()
+005d8c90	-     : CBaseClass()
+005d8d50	- // 0x012554E0; its implicit destructor stores no vtable), CThing::SendMessage(CMessageBase*) @ 0x004C7820, CTCInventoryBase virtual slot 80
+005d8d50	+ // 0x012554E0; its implicit destructor stores no vtable), CThing::SendMessageW(const NTCMessages::CMessageBase&) @ 0x004C7820, CTCInventoryBase virtual slot 80
+005d8d50	- class CMessageOnPickup : public CBaseClass { public:             // vtable 0x012554E0
+005d8d50	+ class CMessageOnPickup : public CMessageBase { public:             // vtable 0x012554E0
+005d8d50	+     CMessageOnPickup() { }                                 // 0x005D8C90, in line here
+005d8d50	-     void SendMessage(CBaseClass* message);             // 0x004C7820
+005d8d50	+     void SendMessageW(const NTCMessages::CMessageBase& message);   // 0x004C7820
+005d8d50	-         ParentThing->SendMessage(&message);
+005d8d50	+         ParentThing->SendMessageW(message);
+005d9f50	- // Leaf: ?ScalarDeletingDestructor@CMessageOnPickup@@QAEPAXI@Z
+005d9f50	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+005d9f50	- struct CMessageOnPickup : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
+005d9f50	- void __cdecl operator delete(void* p);
+005d9f50	- void* CMessageOnPickup::ScalarDeletingDestructor(unsigned flags) {
+005d9f50	-     CBaseClass::~CBaseClass();             // 0x0099A2E0
+005d9f50	-     if (flags & 1) ::operator delete(this);
+005d9f50	-     return this;
+005d9f50	+ // NTCMessages::CMessageOnPickup::`scalar deleting destructor'(unsigned int flags) -- the base destructor CBaseClass::~CBaseClass 0x0099A2E0, then operator delete when bit 0 of flags is set; returns this
+005d9f50	+ // Leaf: ??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z
+005d9f50	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005D9F50, slot 0 of the class table 0x012554E0 of NTCMessages::CMessageOnPickup and in no other slot.
+005d9f50	+ // TU: VC7.1 writes the function beside the class table. 0x005D8D50 makes the message on the stack and stores the table; its file is included with no code of its own.
+006e27e0	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+006e27e0	- class CCharString { public:
+006e27e0	-     void* m_pData;
+006e27e0	-     CCharString();                           // 0x0099E4B0
+006e27e0	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+006e27e0	- class CTCTalk : public CTCBase { public:                   // vtable 0x0125FFEC
+006e27e0	+ class CTCTalk : public CTCBase {
+006e27e0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+006e4690	- //   The deleting destructor is emitted with the vtable, i.e. in a TU that constructs the class: MakeOne is that
+006e4690	- //   construction, nothing more.
+006e4690	- // Model: local -- no engine header for this class; the bases are sized to the retail layout.
+006e4690	- class CBaseClassNonCopyable : public CBaseClass { // vtable 0x0129A7C4
+006e4690	-     CBaseClassNonCopyable();                      // 0x0099A2F0 (FableWin.pdb ??0CBaseClassNonCopyable@@IAE@XZ)
+006e4690	- class CCharString {
+006e4690	-     CCharString();                                // 0x0099E4B0
+006e4690	-     ~CCharString();                               // 0x0099EAE0
+006e4690	-     void* PStringData;
+006e4690	- enum EConversationAttitude { };
+006e4690	- class CTCBase : public CBaseClassNonCopyable {    // Ego_r.pdb 12 bytes
+006e4690	-     CTCBase();
+006e4690	-     unsigned char _base[8];
+006e4690	- class CTCTalk : public CTCBase {
+006e4690	-     long SpeechSample;                            // +0x0c
+006e4690	-     long SampleStartedFrame;                      // +0x10
+006e4690	-     long SampleDurationFrames;                    // +0x14
+006e4690	-     EConversationAttitude Attitude;               // +0x18
+006e4690	-     float MimeStartTime;                          // +0x1c
+006e4690	-     float SampleLoadedTime;                       // +0x20
+006e4690	-     CASoundBank* PSpeechBank;                     // +0x24
+006e4690	-     unsigned long SampleID;                       // +0x28
+006e4690	-     long LastTextIndex;                           // +0x2c
+006e4690	-     CCharString LastNarrator;                     // +0x30
+006e4690	-     bool IsPureAISpeaker;                         // +0x34
+006e4690	-     bool LipSynching;                             // +0x35
+006e4690	-     bool UseLipSynching;                          // +0x36
+006e4690	-     CCharString DialogueVoice;                    // +0x38
+006e4690	- // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+006e4690	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+006e4690	- namespace {
+006e4690	- void* MakeOne()
+006e4690	-     return new CTCTalk;
+006e4690	+ // TU: VC7.1 writes the function beside the class table. The file of the constructor 0x006E27E0 stores the table; that file is included with no code of its own.
+0071b800	- // CMessageOnMorphChanged::CMessageOnMorphChanged() -- base CBase() then this class's vtable
+0071b800	- // Leaf: ??0CMessageOnMorphChanged@@QAE@XZ
+0071b800	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071B800, oracle length 18 bytes.
+0071b800	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+0071b800	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+0071b800	- //
+0071b800	- // Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset CMessageOnMorphChanged::`vftable' ; mov eax,esi ; pop esi ; ret
+0071b800	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+0071b800	- // constructor @ 0x0099A2D0 runs, then the compiler stores this class's vtable (0x01265BB0
+0071b800	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
+0071b800	- // bodies of this shape.
+0071b800	+ // NTCMessages::CMessageOnMorphChanged::CMessageOnMorphChanged() -- the constructor of CBaseClass 0x0099A2D0, then this class's table; returns this
+0071b800	+ // Leaf: ??0CMessageOnMorphChanged@NTCMessages@@QAE@XZ
+0071b800	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071B800, 18 bytes; stores the class table 0x01265BB0. No code in Fable.exe calls it; 0x0071E130 has it in line.
+0071b800	+ // Name: FableWin.pdb. The class is NTCMessages::CMessageOnMorphChanged (RTTI .?AVCMessageOnMorphChanged@NTCMessages@@ at the class table).
+0071b800	+ // TU: the constructor is written in the class, so VC7.1 writes it as a copy that a link may pick from any object. The file of 0x0071E130 makes the message; it is included with no code of its own.
+0071b800	- struct CMessageOnMorphChanged : CBaseClass {
+0071b800	-     CMessageOnMorphChanged();
+0071b800	- CMessageOnMorphChanged::CMessageOnMorphChanged()
+0071b800	-     : CBaseClass()
+0071e130	- // CTCHeroMorph::ApplyChanges() -- when the morph changed: tells the hero thing (CMessageOnMorphChanged), rebuilds the texture morphs and flags the graphic appearance
+0071e130	- // Leaf: ApplyChanges
+0071e130	+ // CTCHeroMorph::DoMorphUpdate() -- when the morph changed: tells the hero thing (CMessageOnMorphChanged), rebuilds the texture morphs and flags the graphic appearance
+0071e130	+ // Leaf: ?DoMorphUpdate@CTCHeroMorph@@MAEXXZ
+0071e130	- //          CThing::SendMessage(CMessageBase*) @ 0x004C7820, CTCHeroMorph::UpdateTextureMorphs() @ 0x0071DE80,
+0071e130	+ //          CThing::SendMessageW(CMessageBase*) @ 0x004C7820, CTCHeroMorph::UpdateTextureMorphs() @ 0x0071DE80,
+0071e130	- struct CMessageOnMorphChanged : CBaseClass {       // NTCMessages::CMessageOnMorphChanged
+0071e130	+ class CMessageOnMorphChanged : public CMessageBase {       // class table 0x01265BB0
+0071e130	-     void SendMessage(CBaseClass* message);         // 0x004C7820
+0071e130	+     void SendMessageW(const NTCMessages::CMessageBase& message);         // 0x004C7820
+0071e130	- struct CTCHeroMorph_Retail {
+0071e130	-     void*         __vftable;                  // +0x00
+0071e130	+ class CTCHeroMorph { public:                  // the class table pointer at +0x00
+0071e130	-     void ApplyChanges();
+0071e130	+     void UpdateTextureMorphs();               // 0x0071DE80
+0071e130	- // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+0071e130	- //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+0071e130	- //   0x0071DE80 ?UpdateTextureMorphs@CTCHeroMorph@@AAEXXZ (was ?UpdateTextureMorphs@CTCHeroMorph_Retail@@QAEXXZ)
+0071e130	- class CTCHeroMorph { public: private: void UpdateTextureMorphs(); public: friend struct ::CTCHeroMorph_Retail; };
+0071e130	- void CTCHeroMorph_Retail::ApplyChanges()
+0071e130	+ void CTCHeroMorph::DoMorphUpdate()
+0071e130	-             CMessageOnMorphChanged message;
+0071e130	-             ParentThing->SendMessage(&message);
+0071e130	+             NTCMessages::CMessageOnMorphChanged message;
+0071e130	+             ParentThing->SendMessageW(message);
+0071e130	-         reinterpret_cast<CTCHeroMorph*>(this)->UpdateTextureMorphs();
+0071e130	+         UpdateTextureMorphs();
+0071e180	- // Retry 10: RELOCATION_MATCH -- CMeshMorphSet modelled as two STLport vectors (_M_end_of_storage an _STLP_alloc_proxy with its own ctor); six plain zero stores put the `push eax ; mov ecx,edi` for Reset after the sixth store.
+0071e180	+ // CMeshMorphSet is the shared class (engine/CTCAppearanceMorphBase.h): two arrays, six plain zero stores put the `push eax ; mov ecx,edi` for Reset after the sixth store.
+0071e180	- template <class P> struct CAllocProxy {              // STLport _STLP_alloc_proxy: the end-of-storage pointer with its own ctor
+0071e180	-     P p;
+0071e180	-     CAllocProxy(P v) : p(v) { }
+0071e180	- template <class T> struct CRetailVector {            // STLport _Vector_base, 12 bytes
+0071e180	-     T* _M_start;
+0071e180	-     T* _M_finish;
+0071e180	-     CAllocProxy<T*> _M_end_of_storage;
+0071e180	-     CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+0071e180	- struct CMeshMorphSet {                               // CTCAppearanceMorphBase::CMeshMorphSet, 24 bytes: two vectors
+0071e180	-     CRetailVector<long> Morphs;
+0071e180	-     CRetailVector<long> Weights;
+0071e180	-     CMeshMorphSet() { }
+0071e180	- struct CCountedPointerMeshMorphSet {                 // CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>
+0071e180	-     CMeshMorphSet* Data;
+0071e180	-     void*          Info;
+0071e180	-     CCountedPointerMeshMorphSet() : Data(0), Info(0) {}
+0071e180	-     void Reset(CMeshMorphSet* p);                    // 0x007222F0
+0071e180	- class CTCHeroMorph : public CTCBase { public:                      // vtable 0x01265CF4
+0071e180	-     CCountedPointerMeshMorphSet PMeshMorphSet;       // +0x0C
+0071e180	+ class CCharString; class CPersistContext;
+0071e180	+ class CTCHeroMorph : public CTCAppearanceMorphBase {               // vtable 0x01265CF4
+0071e180	+     CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet> PMeshMorphSet;   // +0x0C
+0071e180	-     : CTCBase(thing), FrameTattoosChanged(0), FrameHeroBecameIdle(0), IdleParticlesAdded(false), Changed(false),
+0071e180	+     : CTCAppearanceMorphBase(thing), FrameTattoosChanged(0), FrameHeroBecameIdle(0), IdleParticlesAdded(false), Changed(false),
+0071ee30	- class CTCBase {
+0071ee30	- class CTCAppearanceMorphBase { public:
+0071ee30	-     void* vftable;
+0071ee30	+ // CTCAppearanceMorphBase::`scalar deleting destructor'(unsigned int flags) -- the base destructor CTCBase::~CTCBase 0x00686830, then operator delete when bit 0 of flags is set; returns this
+0071ee30	+ // Leaf: ??_GCTCAppearanceMorphBase@@UAEPAXI@Z
+0071ee30	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071EE30, slot 0 of the class table 0x01265B34 of CTCAppearanceMorphBase and in no other slot.
+0071ee30	+ // TU: VC7.1 writes the function beside the class table. The file of 0x0071E180 stores the table; that file is included with no code of its own.
+0071ee30	- void operator delete(void*);
+0071ee30	- void* __fastcall CTCAppearanceMorphBase_scalar_deleting_destructor(CTCAppearanceMorphBase* morph, int edx_unused, unsigned int flags)
+0071ee30	-     ((CTCBase*)(morph))->CTCBase::~CTCBase();
+0071ee30	-     if (flags & 1)
+0071ee30	-         operator delete(morph);
+0071ee30	-     return morph;
+0071ee50	- struct CMessageOnMorphChanged {
+0071ee50	-     void* vftable;
+0071ee50	+ // NTCMessages::CMessageOnMorphChanged::`scalar deleting destructor'(unsigned int flags) -- the base destructor CBaseClass::~CBaseClass 0x0099A2E0, then operator delete when bit 0 of flags is set; returns this
+0071ee50	+ // Leaf: ??_GCMessageOnMorphChanged@NTCMessages@@UAEPAXI@Z
+0071ee50	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071EE50, slot 0 of the class table 0x01265BB0 of NTCMessages::CMessageOnMorphChanged and in no other slot.
+0071ee50	+ // TU: VC7.1 writes the function beside the class table. 0x0071E130 makes the message on the stack and stores the table; its file is included with no code of its own.
+0071ee50	- void operator delete(void*);
+0071ee50	- void* __fastcall CMessageOnMorphChanged_scalar_deleting_destructor(CMessageOnMorphChanged* message, int edx_unused, unsigned int flags)
+0071ee50	-     ((CBaseClass*)(message))->CBaseClass::~CBaseClass();
+0071ee50	-     if (flags & 1)
+0071ee50	-         operator delete(message);
+0071ee50	-     return message;
+007223b0	- class CTCHeroMorph { public:
+007223b0	-     void* vftable;
+007223b0	+ // CTCHeroMorph::`scalar deleting destructor'(unsigned int flags) -- ~CTCHeroMorph 0x007223D0, then operator delete when bit 0 of flags is set; returns this
+007223b0	+ // Leaf: ??_GCTCHeroMorph@@UAEPAXI@Z
+007223b0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007223B0, slot 0 of the class table 0x01265CF4 of CTCHeroMorph and in no other slot.
+007223b0	+ // TU: VC7.1 writes the function beside the class table. The file of the constructor 0x0071E180 stores the table; that file is included with no code of its own.
+007223b0	- void __fastcall CTCHeroMorph_dtor(CTCHeroMorph* morph);
+007223b0	- void operator delete(void*);
+007223b0	- void* __fastcall CTCHeroMorph_scalar_deleting_destructor(CTCHeroMorph* morph, int edx_unused, unsigned int flags)
+007223b0	-     CTCHeroMorph_dtor(morph);
+007223b0	-     if (flags & 1)
+007223b0	-         operator delete(morph);
+007223b0	-     return morph;
+007223d0	- class CTCBase { public:
+007223d0	-     CThing* ParentThing;                                    // +0x04
+007223d0	-     bool ToBeRemoved;                                       // +0x08
+007223d0	-     bool IsInGlobalUpdateTCs;                               // +0x09
+007223d0	- class CTCHeroMorph : public CTCBase { public:                             // vtable 0x01265CF4
+007223d0	+ class CTCHeroMorph : public CTCAppearanceMorphBase {                      // vtable 0x01265CF4
+00779ca0	- class CTCDriverBase { public:
+00779ca0	-     unsigned char _body[0x8];                // CTCBase: ParentThing +4, flags +8/+9
+00779ca0	-     CTCDriverBase(CThing& parent);           // 0x00771200
+00779ca0	- struct CIndexM1 { long v; CIndexM1() : v(-1) {} };
+00779ca0	- struct CZeroWord { long v; CZeroWord() : v(0) {} };
+00779ca0	- class CTCDExperienceOrb : public CTCDriverBase { public:
+00779ca0	-     long          m_target;                  // +0x0c
+00779ca0	-     CIndexM1      m_index10;                 // +0x10
+00779ca0	-     CIndexM1      m_index14;                 // +0x14
+00779ca0	-     long          LifeTimer;               // +0x18 (not initialised)
+00779ca0	-     bool          m_firstUpdate;             // +0x1c
+00779ca0	-     bool          m_collected;               // +0x1d
+00779ca0	-     CTCDExperienceOrb(CThing& parent);
+00779ca0	+ // TU: the destructor 0x00779CD0 is in the same file. Only then the deleting destructor 0x0077ACE0 beside the class table 0x0126ABFC takes it in line (93 bytes), as Fable.exe has it.
+00779ca0	-     , m_target(0)
+00779ca0	-     , m_firstUpdate(true)
+00779ca0	-     , m_collected(false)
+00779ca0	+     , ExperiencePoints(-1)
+00779ca0	+     , CombinationImmunityTimer(-1)
+00779ca0	+     , DecayOverTime(true)
+00779ca0	+     , PickedUp(false)
+00779ca0	+ CTCDExperienceOrb::~CTCDExperienceOrb()
+00779ca0	+     PDef.Reset(0);
+00779cd0	+ // TU: the function stands in the file of the constructor 0x00779CA0; that file is included with no code of its own.
+00779cd0	- class CExperienceDef : public CSubDefClassBase {             // RTTI CExperienceDef : CSubDefClassBase : CDefClassBase
+00779cd0	- class CTCDExperienceOrb : public CTCDriverBase {
+00779cd0	-     CTCDExperienceOrb(CThing&);
+00779cd0	-     CDefPointer<const CExperienceDef> PDef;                                // +0x0c
+00779cd0	-     long                              ExperiencePoints;                    // +0x10
+00779cd0	-     long                              CombinationImmunityTimer;            // +0x14
+00779cd0	-     long                              LifeTimer;                           // +0x18
+00779cd0	-     bool                              DecayOverTime;                       // +0x1c
+00779cd0	-     bool                              PickedUp;                            // +0x1d
+00779cd0	- FABLE_STATIC_ASSERT(sizeof(CTCDExperienceOrb) == 0x20);
+00779cd0	- CTCDExperienceOrb::~CTCDExperienceOrb()
+00779cd0	-     PDef.Reset(0);
+0077ace0	+ // TU: VC7.1 writes the function beside the class table. The file of the constructor 0x00779CA0 stores the table; that file is included with no code of its own.
+0077ace0	- class CDefPointeeBase { public:
+0077ace0	-     long RefCount;                          // +0x04
+0077ace0	- struct CDefPointer {                        // CDefPointer<CExperienceDef const>
+0077ace0	-     CDefPointeeBase* Object;
+0077ace0	-     CDefPointer() : Object(0) { }
+0077ace0	-     FABLE_FORCEINLINE void Release()
+0077ace0	-         CDefPointeeBase* object = Object;
+0077ace0	-         if (object) {
+0077ace0	-             if (--object->RefCount == 0)
+0077ace0	-                 object->Destroy();
+0077ace0	-             Object = 0;
+0077ace0	-     FABLE_FORCEINLINE CDefPointer& operator=(int)
+0077ace0	-         Release();
+0077ace0	-         Object = 0;
+0077ace0	-         return *this;
+0077ace0	-     FABLE_FORCEINLINE ~CDefPointer() { Release(); }
+0077ace0	- class CTCBase { public:
+0077ace0	-     CTCBase(CThing* parent);                // 0x00686800
+0077ace0	-     CThing* ParentThing;                    // +0x04
+0077ace0	-     bool ToBeRemoved;                       // +0x08
+0077ace0	-     bool IsInGlobalUpdateTCs;               // +0x09
+0077ace0	- class CTCDExperienceOrb : public CTCBase { public:
+0077ace0	-     CDefPointer PDef;                       // +0x0c
+0077ace0	-     long ExperiencePoints;                  // +0x10
+0077ace0	-     long CombinationImmunityTimer;          // +0x14
+0077ace0	-     long LifeTimer;                         // +0x18
+0077ace0	-     bool DecayOverTime;                     // +0x1c
+0077ace0	-     bool PickedUp;                          // +0x1d
+0077ace0	-     CTCDExperienceOrb(CThing* parent) : CTCBase(parent) { }
+0077ace0	-     FABLE_FORCEINLINE virtual ~CTCDExperienceOrb() { PDef = 0; }
+0077ace0	- CTCDExperienceOrb* CreateExperienceOrb(CThing* parent)
+0077ace0	-     return new CTCDExperienceOrb(parent);
+0077be40	- // Layout: engine/CTCBase.h flattens the vptr into void* and supplies no constructor/destructor/accessor API. The local actual polymorphic chain is needed for target constructor/vtable/MI behavior; ParentThing+4 and flags+8 agree with that header and PDB. For nonvirtual queries only these inherited data offsets are used.
+0077be40	- // Layout: no target header. Real RTTI multiple inheritance supplies secondary vptr+12 and PrimHandle+16; CThing is quarantined, local named PTCGraphicAppearance view preserves+0x64.
+0077be40	- // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+0077be40	- //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+0077be40	- //   0x004BD390 ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z (was ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCAGraphicAppearanceComponent@2@@Z)
+0077be40	- namespace NGraphicAppearance { class CAGraphicAppearanceComponent { public: CAGraphicAppearanceComponent() {} virtual ~CAGraphicAppearanceComponent() {} virtual void OnAppearanceClear() {} }; class CTCGraphicAppearance { public: void RegisterComponent(NGraphicAppearance::CAGraphicAppearanceComponent&); void RemoveTintColour(void*); void ClearHighlighted(void*); }; class CPrimitive; }
+0077be40	+ // TU: the destructor 0x0077BE80 stands behind this constructor in Fable.exe. With both in one file the deleting destructor 0x0077C2A0 beside the class
+0077be40	+ //   table 0x0126AE04 takes the destructor in line (76 bytes), as Fable.exe has it.
+0077be40	-  class CBaseClassNonCopyable:public CBaseClass { protected: virtual ~CBaseClassNonCopyable();   // 0x0099A300 ??1CBaseClassNonCopyable@@MAE@XZ (Ego_r / FableWin protected virtual; naming wave 25)
+0077be40	+ class CTCGraphicAppearance { public:
+0077be40	+     void RegisterComponent(CAGraphicAppearanceComponent& component);     // 0x004BD390
+0077be40	+     void UnregisterComponent(CAGraphicAppearanceComponent& component);   // 0x004C0000
+0077be40	- class CTCBase:public CBaseClassNonCopyable { public: CTCBase(CThing&); CThing* ParentThing; bool ToBeRemoved,IsInGlobalUpdateTCs; };
+0077be40	- namespace NGraphicAppearance { class CTCGraphicAppearanceStaticMeshFadeOutOnProximity:public CTCBase,public CAGraphicAppearanceComponent { public: CPrimitive* PrimHandle; CTCGraphicAppearanceStaticMeshFadeOutOnProximity(CThing&); };
+0077be40	- CTCGraphicAppearanceStaticMeshFadeOutOnProximity::CTCGraphicAppearanceStaticMeshFadeOutOnProximity(CThing& thing):CTCBase(thing),PrimHandle(0) { ParentThing->GetTCGraphicAppearance()->RegisterComponent(*(this)); } }
+0077be40	+ CTCGraphicAppearanceStaticMeshFadeOutOnProximity::CTCGraphicAppearanceStaticMeshFadeOutOnProximity(CThing& thing)
+0077be40	+     : CTCBase(thing), PrimHandle(0)
+0077be40	+     ParentThing->GetTCGraphicAppearance()->RegisterComponent(*this);
+0077be40	+ CTCGraphicAppearanceStaticMeshFadeOutOnProximity::~CTCGraphicAppearanceStaticMeshFadeOutOnProximity()
+0077be40	+     if (!ParentThing->IsDead())
+0077be40	+         ParentThing->GetTCGraphicAppearance()->UnregisterComponent(*this);
+0077be80	- // NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::~CTCGraphicAppearanceStaticMeshFadeOutOnProximity() -- the appearance component's destructor: its two vtables, unless the parent thing is dead unregister the component from the parent's graphic appearance TC, then the CAGraphicAppearanceComponent part and ~CTCBase
+0077be80	+ // NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::~CTCGraphicAppearanceStaticMeshFadeOutOnProximity() -- unless the parent thing is dead the component leaves the thing's graphic appearance; then the base destructors
+0077be80	- // Flags: none
+0077be80	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0077BE80, 55 bytes, thiscall, tail `jmp ~CTCBase' 0x00686830.
+0077be80	- // Identity (proven, two sources): it stores vtable 0x0126AE04 first and 0x0126ADEC at +0xC, both RTTI
+0077be80	- //   .?AVCTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@ (rtti-vtables.tsv; rtti_bases: CTCBase +0, NGraphicAppearance::CAGraphicAppearanceComponent
+0077be80	- //   +0xC); Ego_r.pdb / FableWin.pdb ??1CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAE@XZ. No caller: the scalar deleting destructor
+0077be80	- //   (slot 0 of 0x0126AE04, landed) expands the same body inline, as for the landed ReplaceableMesh pair 0x007A66F0 / 0x007A6DF0.
+0077be80	- //   The catalog label "~CTCGraphicAppearanceAnimatedMesh" is propagated across the four byte-identical bodies 0x0077B290 /
+0077be80	- //   0x0077B9F0 / 0x0077BE80 / 0x0077C440; the vtable stores name the class.
+0077be80	- //   rtti_bases: it derives from CTCBase directly, not from CTCGraphicAppearanceStaticMesh.
+0077be80	- // Callees: ?UnregisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z 0x004C0000 (the
+0077be80	- //   CAGraphicAppearanceComponent subobject: `push edi' = this+0xC), ??1CTCBase@@UAE@XZ 0x00686830 (tail). The
+0077be80	- //   CAGraphicAppearanceComponent dtor is inline and empty (FableWin ??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ,
+0077be80	- //   non-virtual): only its vtable store 0x0125A170 remains.
+0077be80	- // Layout: Ego_r.pdb CTCGraphicAppearanceStaticMeshFadeOutOnProximity (no STL member, so retail's), the component base +0xC, then the members below.
+0077be80	- //   engine/CThing.h (PTCGraphicAppearance +0x64, Dead bit 0 of +0x91, the inline IsDead / GetTCGraphicAppearance accessors),
+0077be80	- //   engine/NGraphicAppearance_CTCGraphicAppearance.h (FABLE_RETAIL_CTCGRAPHICAPPEARANCE adds the UnregisterComponent declaration,
+0077be80	- //   chunk 750 overlay) over engine/CTCBase.h (FABLE_RETAIL_CTCBASE). No header exists for the component classes (local models,
+0077be80	- //   the CAGraphicAppearanceComponent vtable from the landed 0x007A66F0).
+0077be80	- // Shape: the landed ReplaceableMesh / CTCLook destructor body `if (!ParentThing->IsDead())
+0077be80	- //   ParentThing->GetTCGraphicAppearance()->UnregisterComponent(*this);'.
+0077be80	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0077BE80, 55 bytes, thiscall, tail `jmp` to ~CTCBase 0x00686830; it stores the class tables 0x0126AE04 and 0x0126ADEC.
+0077be80	+ // Name: Ego_r.pdb and FableWin.pdb. Callees: CTCGraphicAppearance::UnregisterComponent 0x004C0000, ~CTCBase 0x00686830.
+0077be80	+ // TU: the file of the constructor 0x0077BE40 defines the destructor too; that file is included with no code of its own.
+0077be80	- namespace std { template <class _Tp> class allocator; template <class _Tp, class _Alloc> class vector; }
+0077be80	- class CAGraphicAppearanceComponent { public:                // vtable 0x0125A170 (5 slots)
+0077be80	-     ~CAGraphicAppearanceComponent() { }                     // FableWin ??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+0077be80	- class CTCGraphicAppearanceStaticMeshFadeOutOnProximity : public CTCBase, public CAGraphicAppearanceComponent {   // vtables 0x0126AE04 / 0x0126ADEC
+0077be80	-     CTCGraphicAppearanceStaticMeshFadeOutOnProximity(CThing& thing);
+0077be80	-     CPrimitive*                         PrimHandle;         // +0x10
+0077be80	- CTCGraphicAppearanceStaticMeshFadeOutOnProximity::~CTCGraphicAppearanceStaticMeshFadeOutOnProximity()
+0077be80	-     if (!ParentThing->IsDead())
+0077be80	-         ParentThing->GetTCGraphicAppearance()->UnregisterComponent(*this);
+0077c2a0	- // NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::`scalar deleting destructor'(unsigned int) -- this class's two vtables (primary 0x0126AE04, CAGraphicAppearanceComponent-side 0x0126ADEC at +0xc); unless the owner thing is dead (bit 0 of +0x91) the component unregisters itself from the owner's CTCGraphicAppearance (+0x64); the CAGraphicAppearanceComponent vtable, ~CTCBase, and operator delete for flag bit 0
+0077c2a0	+ // NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::`scalar deleting destructor'(unsigned int flags) -- the compiler's own function of the class: the destructor in line, then operator delete when bit 0 of flags is set
+0077c2a0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0077C2A0, length 76 bytes (manifest label "CTCGraphicAppearanceStaticMesh::`vector_deleting_destructor'"
+0077c2a0	- // is propagated across the three byte-identical graphic-appearance component bodies 0x0077BD20 / 0x0077C2A0 / 0x0077C7E0; the vtable stores name the class).
+0077c2a0	- // Callees: NGraphicAppearance::CTCGraphicAppearance::UnregisterComponent @ 0x004C0000 (takes the CAGraphicAppearanceComponent
+0077c2a0	- // subobject: `push edi` = this+0xc), CTCBase::~CTCBase @ 0x00686830 (manifest "~CChunkedFileChunk" is propagated), operator delete @ 0x00BFE9BC.
+0077c2a0	- // Shape: CTCBase (vptr, ParentThing +4, two bools +8/+9) is the primary base, CAGraphicAppearanceComponent (vptr only, vtable
+0077c2a0	- // 0x0125A170) the secondary one at +0xc. The derived destructor must be `__forceinline virtual` and the TU must instantiate the
+0077c2a0	- // class through `new T(thing)` (an inline constructor), else VC7.1 emits the ??_G as `call ??1 ; delete`. The secondary base's
+0077c2a0	- // destructor is inline and empty, so only its vtable store survives (after the unregister call, before ~CTCBase).
+0077c2a0	- // Local models: no engine headers exist for these classes; CThing is reduced to the two members the body reads;
+0077c2a0	- // engine/CTCBase.h is a flattened POD (vptr as a data member), so the polymorphic CTCBase is modelled locally.
+0077c2a0	- void __cdecl operator delete(void* block);                  // 0x00BFE9BC
+0077c2a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0077C2A0, 76 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0126AE04.
+0077c2a0	+ // Name: Ego_r.pdb and FableWin.pdb. Callees: CTCGraphicAppearance::UnregisterComponent 0x004C0000, ~CTCBase 0x00686830, operator delete 0x00BFE9BC.
+0077c2a0	+ // TU: VC7.1 emits the function as a pick-any COMDAT beside the class table. The file of the constructor 0x0077BE40 stores the table and defines the destructor; that file is included with no code of its own.
+0077c2a0	- class CTCGraphicAppearance { public:
+0077c2a0	-     void UnregisterComponent(CAGraphicAppearanceComponent& component);   // 0x004C0000
+0077c2a0	- class CTCBase { public:
+0077c2a0	-     CThing* ParentThing;                                    // +0x04
+0077c2a0	-     bool ToBeRemoved;                                       // +0x08
+0077c2a0	-     bool IsInGlobalUpdateTCs;                               // +0x09
+0077c2a0	-     CTCBase(CThing* thing);                                 // 0x00686800
+0077c2a0	- class CAGraphicAppearanceComponent { public:                       // vtable 0x0125A170
+0077c2a0	-     ~CAGraphicAppearanceComponent() { }
+0077c2a0	- struct CTCGraphicAppearanceStaticMeshFadeOutOnProximity : CTCBase, CAGraphicAppearanceComponent {   // vtables 0x0126AE04 / 0x0126ADEC
+0077c2a0	-     CPrimitive* PrimHandle;                                 // +0x10
+0077c2a0	-     CTCGraphicAppearanceStaticMeshFadeOutOnProximity(CThing* thing) : CTCBase(thing), PrimHandle(0) { }
+0077c2a0	-     FABLE_FORCEINLINE virtual ~CTCGraphicAppearanceStaticMeshFadeOutOnProximity()
+0077c2a0	-         if (!ParentThing->IsDead())
+0077c2a0	-             ParentThing->GetTCGraphicAppearance()->UnregisterComponent(*this);
+0077c2a0	- // The factory only exists to instantiate the class (and with it the deleting destructor) in this TU.
+0077c2a0	- CTCBase* MakeFadeOutMesh(CThing* thing)
+0077c2a0	-     return new NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity(thing);
+0079d110	+ class CCharString; enum ETCInterfaceType;
+0079d110	+ // Fidelity: scaffolding, not retail. The constructor and the deleting destructor of this pointer class compiled for size, as their homes 0x00655318 and 0x006548A5 are.
+0079d110	+ // The functions below still expand the constructor and the destructor.
+0079d110	+ #pragma optimize("s", on)
+0079d110	+ template <> inline CIntelligentPointer<NParticleEngine::CParticleEmitter>::CIntelligentPointer(NParticleEngine::CParticleEmitter* item) : CBaseIntelligentPointer() { SetPItem(item); }
+0079d110	+ FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<NParticleEngine::CParticleEmitter>) == 8);
+0079d110	+ #pragma optimize("", on)
+0079d110	- class CTCBase { public:
+0079d110	-     CThing* ParentThing;                        // +0x04
+0079d110	-     bool ToBeRemoved;                           // +0x08
+0079d110	-     bool IsInGlobalUpdateTCs;                   // +0x09
+0079d110	-     CWorld& GetWorld() const;   // 0x00686A70
+0079d110	- class CTCBulletTime : public CTCBase { public:
+0079d110	+ class CTCBulletTime : public CTCBase {
+0079d110	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0079d360	+ namespace NParticleEngine { class CParticleEmitter; }
+0079d360	+ // Fidelity: scaffolding, not retail. The constructor and the deleting destructor of this pointer class compiled for size, as their homes 0x00655318 and 0x006548A5 are.
+0079d360	+ // The constructor below still expands them.
+0079d360	+ #pragma optimize("s", on)
+0079d360	+ template <> inline CIntelligentPointer<NParticleEngine::CParticleEmitter>::CIntelligentPointer(NParticleEngine::CParticleEmitter* pointer) { SetPointer(pointer); }
+0079d360	+ FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<NParticleEngine::CParticleEmitter>) == 8);
+0079d360	+ #pragma optimize("", on)
+0079dc90	- class CTCBulletTime { public:
+0079dc90	-     void* vftable;
+0079dc90	+ // CTCBulletTime::`scalar deleting destructor'(unsigned int flags) -- ~CTCBulletTime 0x0079D110, then operator delete when bit 0 of flags is set; returns this
+0079dc90	+ // Leaf: ??_GCTCBulletTime@@UAEPAXI@Z
+0079dc90	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0079DC90, slot 0 of the class table 0x0126C49C of CTCBulletTime and in no other slot.
+0079dc90	+ // TU: VC7.1 writes the function beside the class table. The file of 0x0079D110 stores the table; that file is included with no code of its own.
+0079dc90	- void __fastcall CTCBulletTime_dtor(CTCBulletTime* time);
+0079dc90	- void operator delete(void*);
+0079dc90	- void* __fastcall CTCBulletTime_scalar_deleting_destructor(CTCBulletTime* time, int edx_unused, unsigned int flags)
+0079dc90	-     CTCBulletTime_dtor(time);
+0079dc90	-     if (flags & 1)
+0079dc90	-         operator delete(time);
+0079dc90	-     return time;
+007edcd0	- // CTCCarriedActionUseFish::vfunc_32(CThingCreatureBase* user) -- using a carried fish: when it targets a wall mount, a live user declares the holder a criminal (wall-mount theft); otherwise the holder sheathes the fish back into the inventory (kind 100)
+007edcd0	- // Leaf: ?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z
+007edcd0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+007edcd0	- //
+007edcd0	- // Retail 0x007EDCD0, 139 bytes (`ret 4`). Vtable 0x0123FD5C (CTCCarriedActionUseFish) slot 32.
+007edcd0	- // Callees: CTCCarriedActionUseFish::IsWallMountTargeted(const CThing&) const @ 0x007EDB80 (Ego_r + FableWin: protected const),
+007edcd0	- // CCreatureAction_DeclarePlayerACriminal::CCreatureAction_DeclarePlayerACriminal(CThingCreatureBase*,
+007edcd0	- // CThingPlayerCreature*) @ 0x00843610, CThingCreatureBase::SetCurrentAction @ 0x006644F0,
+007edcd0	- // ~CBaseIntelligentPointer @ 0x00A01C10 (the criminal pointer at action +0xa8),
+007edcd0	- // ~CCreatureActionBase @ 0x00693EF0, CCreatureAction_SheatheItemToInventory::
+007edcd0	- // CCreatureAction_SheatheItemToInventory(CThingCreatureBase&, CCreatureActionBase*, long) @ 0x0069FFD0
+007edcd0	- // and its destructor @ 0x0048C950 (an out-of-line COMDAT copy; manifest label "_Dest_val<..>" is
+007edcd0	- // propagated across the identical body).
+007edcd0	- // Shape: two 0xb0-byte action temporaries passed straight from their constructors; the live test
+007edcd0	- // is the inline IsThingAlive on the raw pointer (null, then dead bit +0x91 & 1); the criminal is
+007edcd0	- // the parent thing (this +4) and the sheathe action is given to the parent thing too; the parent is a
+007edcd0	- // named local in each arm (edi, overwriting the dead `this`).
+007edcd0	+ // CTCCarriedActionUseFish::OnActionUseInHand(CThing& user) -- aimed at a wall mount, a live creature user gets the action of mounting the fish; otherwise the holder puts the fish away into the inventory
+007edcd0	+ // Leaf: ?OnActionUseInHand@CTCCarriedActionUseFish@@UAEXAAVCThing@@@Z
+007edcd0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007EDCD0, 139 bytes (`ret 4`); slot 32 of the class table 0x0123FD5C.
+007edcd0	+ // Name: Ego_r.pdb, FableWin.pdb and the class table (was ?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z).
+007edcd0	+ // Callees: CTCCarriedActionUseFish::IsWallMountTargeted 0x007EDB80, CCreatureAction_UseWallMount::CCreatureAction_UseWallMount 0x00843610 (class table
+007edcd0	+ // 0x0127498C, as in OnActionUse 0x007EDBE0), CThingCreatureBase::SetCurrentAction 0x006644F0, ~CBaseIntelligentPointer 0x00A01C10, ~CCreatureActionBase
+007edcd0	+ // 0x00693EF0, CCreatureAction_SheatheItemToInventory::CCreatureAction_SheatheItemToInventory 0x0069FFD0 and its destructor 0x0048C950.
+007edcd0	+ // Shape: two actions of 0xB0 bytes, each passed straight from its constructor.
+007edcd0	- class CThingCreatureBase { public:
+007edcd0	-     unsigned char _pad00[0x91];
+007edcd0	-     unsigned char m_stateFlags;                     // +0x91 (bit 0 = dead)
+007edcd0	-     bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
+007edcd0	- inline bool IsThingAlive(const CThingCreatureBase* thing)
+007edcd0	+ void CTCCarriedActionUseFish::OnActionUseInHand(CThing& user)
+007edcd0	-     return thing && !(thing->m_stateFlags & 1);
+007edcd0	+     if (IsWallMountTargeted(user)) {
+007edcd0	+         CThingCreatureBase* creature = static_cast<CThingCreatureBase*>(&user);
+007edcd0	+         if (creature && !creature->IsDead())
+007edcd0	+             creature->SetCurrentAction(CCreatureAction_UseWallMount(*creature, GetParentThing()));
+007edcd0	+     } else {
+007edcd0	+         CThingCreatureBase& holder = static_cast<CThingCreatureBase&>(GetParentThing());
+007edcd0	+         holder.SetCurrentAction(CCreatureAction_SheatheItemToInventory(holder, 0, 100));
+007edcd0	- class CCreatureActionBase { public:                        // retail sizeof 0xa8
+007edcd0	-     unsigned char _pad04[0xa8 - 0x04];
+007edcd0	- class CCreatureAction_DeclarePlayerACriminal : public CCreatureActionBase { public:
+007edcd0	-     CIntelligentPointer<CThingPlayerCreature> PCriminal;   // +0xa8
+007edcd0	-     CCreatureAction_DeclarePlayerACriminal(CThingCreatureBase* owner, CThingPlayerCreature* criminal);   // 0x00843610
+007edcd0	- class CCreatureAction_SheatheItemToInventory : public CCreatureActionBase { public:   // retail sizeof 0xb0
+007edcd0	-     unsigned char PNextAction[8];                   // +0xa8 CCountedPointer<CCreatureActionBase>
+007edcd0	-     CCreatureAction_SheatheItemToInventory(CThingCreatureBase& owner, CCreatureActionBase* next, long kind);   // 0x0069FFD0 (Ego_r + FableWin: reference; respelt, agent DEF8 runs/sheathe1)
+007edcd0	-     ~CCreatureAction_SheatheItemToInventory();      // 0x0048C950 (out-of-line copy)
+007edcd0	- struct CTCCarriedActionUseFish {
+007edcd0	-     CThingCreatureBase* ParentThing;                // +0x04 (CTCBase)
+007edcd0	-     bool IsWallMountTargeted(const CThing& user) const;   // 0x007EDB80
+007edcd0	-     void vfunc_32(CThingCreatureBase* user);
+007edcd0	- void CTCCarriedActionUseFish::vfunc_32(CThingCreatureBase* user)
+007edcd0	-     if (IsWallMountTargeted((const CThing&)*user))   // the local CThingCreatureBase model does not derive the CThing view
+007edcd0	-         if (IsThingAlive(user))
+007edcd0	-             CThingCreatureBase* holder = ParentThing;
+007edcd0	-             user->SetCurrentAction(CCreatureAction_DeclarePlayerACriminal(user, (CThingPlayerCreature*)holder));
+007edcd0	-     else
+007edcd0	-         CThingCreatureBase* holder = ParentThing;
+007edcd0	-         holder->SetCurrentAction(CCreatureAction_SheatheItemToInventory(*holder, 0, 100));
+007eddf0	- // CTCCarriedActionUseWallMount::OnActionUse(CThing& user) [Ego_r.pdb; was vfunc_28(CThingCreatureBase*)] -- run the base use hook; a live user declares the holder a criminal, otherwise the holder's interface-0x1a component is notified
+007eddf0	- // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+007eddf0	- // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
+007eddf0	- //
+007eddf0	- // Retail 0x007EDDF0, 158 bytes (`ret 4`). Vtable 0x0123FE6C (CTCCarriedActionUseWallMount) slot 28.
+007eddf0	- // Callees: the base hook @ 0x007EAB90 (empty `ret 4` in another TU),
+007eddf0	- // CCreatureAction_DeclarePlayerACriminal::CCreatureAction_DeclarePlayerACriminal(CThingCreatureBase*,
+007eddf0	- // CThingPlayerCreature*) @ 0x00843610, CThingCreatureBase::SetCurrentAction @ 0x006644F0,
+007eddf0	- // ~CBaseIntelligentPointer @ 0x00A01C10, ~CCreatureActionBase @ 0x00693EF0,
+007eddf0	- // CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020, the interface-0x1a component's
+007eddf0	- // member @ 0x005D8E50 (manifest "CChunkCollectionIndicator::OnPredicateFail", propagated; no arguments).
+007eddf0	- // Shape: as the landed-shape UseFish 0x007EDCD0 (IsThingAlive on the raw pointer, the holder a named
+007eddf0	- // local in edi, the 0xb0-byte action a temporary); the other arm tests the holder's bit 26 of
+007eddf0	- // bitset word 0 (`test dword [eax+20h],4000000h`) and calls the component straight off the
+007eddf0	- // GetInterface result (`mov ecx,[eax+4]`).
+007eddf0	+ // CTCCarriedActionUseWallMount::OnActionUse(CThing& user) -- base OnActionUse; a live creature user gets the action of using the wall mount; otherwise the holder's inventory item goes back into the inventory
+007eddf0	+ // Leaf: ?OnActionUse@CTCCarriedActionUseWallMount@@UAEXAAVCThing@@@Z
+007eddf0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007EDDF0, 158 bytes (`ret 4`); slot 28 of the class table 0x0123FE6C.
+007eddf0	+ // Callees: CTCActionUseBase::OnActionUse 0x007EAB90, CCreatureAction_UseWallMount::CCreatureAction_UseWallMount 0x00843610 (class table 0x0127498C, as in
+007eddf0	+ // CTCCarriedActionUseFish::OnActionUse 0x007EDBE0; the old text named it after CCreatureAction_DeclarePlayerACriminal), CThingCreatureBase::SetCurrentAction 0x006644F0,
+007eddf0	+ // ~CBaseIntelligentPointer 0x00A01C10, ~CCreatureActionBase 0x00693EF0, CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020,
+007eddf0	+ // CTCInventoryItem::ReturnToInventory 0x005D8E50.
+007eddf0	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+007eddf0	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+007eddf0	- struct CTCInterface1A {
+007eddf0	- class CThingCreatureBase { public:
+007eddf0	-     unsigned char _pad0[0x20];
+007eddf0	-     unsigned long m_presentBits[9];                         // +0x20 interface-present bitset
+007eddf0	-     CInterfaceMap m_interfaces;                             // +0x44
+007eddf0	-     unsigned char _pad54[0x3d];
+007eddf0	-     unsigned char m_stateFlags;                             // +0x91 (bit 0 = dead)
+007eddf0	-     unsigned long HasInterface(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+007eddf0	-     CTCBase* GetInterface(long interfaceType)
+007eddf0	-         ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+007eddf0	-         CInterfaceMap* map = &m_interfaces;
+007eddf0	-         CInterfaceMap::value_type* it = map->LowerBound(type);
+007eddf0	-         if (it == map->end() || interfaceType < it->first)
+007eddf0	-             it = map->end();
+007eddf0	-         return it->second;
+007eddf0	+ void CTCCarriedActionUseWallMount::OnActionUse(CThing& user)
+007eddf0	+     CTCCarriedActionUseBase::OnActionUse(user);
+007eddf0	+     CThingCreatureBase* creature = static_cast<CThingCreatureBase*>(&user);
+007eddf0	+     if (creature && !creature->IsDead())
+007eddf0	+         creature->SetCurrentAction(CCreatureAction_UseWallMount(*creature, GetParentThing()));
+007eddf0	+     else {
+007eddf0	+         CTCInventoryItem* item;
+007eddf0	+         if (ParentThing->GetTC(&item))
+007eddf0	+             item->ReturnToInventory();
+007eddf0	-     bool SetCurrentAction(const CCreatureActionBase& action);     // 0x006644F0
+007eddf0	- inline bool IsThingAlive(const CThingCreatureBase* thing)
+007eddf0	-     return thing && !(thing->m_stateFlags & 1);
+007eddf0	- class CCreatureActionBase { public:                        // retail sizeof 0xa8
+007eddf0	-     unsigned char _pad04[0xa8 - 0x04];
+007eddf0	- class CCreatureAction_DeclarePlayerACriminal : public CCreatureActionBase { public:
+007eddf0	-     CIntelligentPointer<CThingPlayerCreature> PCriminal;   // +0xa8
+007eddf0	-     CCreatureAction_DeclarePlayerACriminal(CThingCreatureBase* owner, CThingPlayerCreature* criminal);   // 0x00843610
+007eddf0	- class CTCActionUseBase { public:                 // Ego_r.pdb base of CTCCarriedActionUseBase (row-local view: the one member called)
+007eddf0	- class CTCCarriedActionUseBase : public CTCActionUseBase { public:
+007eddf0	-     CThingCreatureBase* ParentThing;                // +0x04 (CTCBase)
+007eddf0	- struct CTCCarriedActionUseWallMount : CTCCarriedActionUseBase {
+007eddf0	- // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+007eddf0	- //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+007eddf0	- //   0x005D8E50 ?ReturnToInventory@CTCInventoryItem@@QAEXXZ (was ?Notify@CTCInterface1A@@QAEXXZ)
+007eddf0	- class CTCInventoryItem { public: void ReturnToInventory(); };
+007eddf0	- void CTCCarriedActionUseWallMount::OnActionUse(CThing& thing)
+007eddf0	-     CThingCreatureBase* user = (CThingCreatureBase*)&thing;
+007eddf0	-     CTCCarriedActionUseBase::OnActionUse(thing);
+007eddf0	-     if (IsThingAlive(user))
+007eddf0	-         CThingCreatureBase* holder = ParentThing;
+007eddf0	-         user->SetCurrentAction(CCreatureAction_DeclarePlayerACriminal(user, (CThingPlayerCreature*)holder));
+007eddf0	-     else if (ParentThing->HasInterface(0x1a))
+007eddf0	-         reinterpret_cast<CTCInventoryItem*>(((CTCInterface1A*)ParentThing->GetInterface(0x1a)))->ReturnToInventory();
+007f5370	+ class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; enum ETCInterfaceType;
+007f5370	+ namespace NTCMessages { class CMessageBase; }
+007f5370	- template<class T>class CDefPointer{public:CDefPointeeBase* Object;CDefPointer(ENullDef=ENullDef_DescriptiveNull):Object(0){}CDefPointer(const CDefPointer& other):Object(other.Object){if(Object)Object->AddRef();}CDefPointer(T* object):Object((CDefPointeeBase*)object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CDefPointer(){if(Object){Object->Release();Object=0;}}CDefPointer& operator=(const CDefPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
+007f5370	+ template<class T>class CDefPointer{public:CDefPointeeBase* Object;CDefPointer(ENullDef=ENullDef_DescriptiveNull):Object(0){}CDefPointer(const CDefPointer& other):Object(other.Object){if(Object)Object->AddRef();}CDefPointer(T* object):Object((CDefPointeeBase*)object){if(Object)Object->AddRef();}~CDefPointer();/* out of line: 0x004D9B0F */CDefPointer& operator=(const CDefPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
+007f5370	- class CThing;class CGameDefinitionManager;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;CTCBase(CThing&);virtual ~CTCBase();virtual void UnknownCTCSlot1(){}virtual void UnknownCTCSlot2(){}virtual void UnknownCTCSlot3(){}virtual void OnCreate();protected:const CGameDefinitionManager& GetDefinitionManager()const;};
+007f5370	- class CSoundAtmospheresDef;class CTCSoundAtmosphere:public CTCBase{public:float TimeUntilNextUpdate;CDefPointer<const CSoundAtmospheresDef> PDef;CTCSoundAtmosphere(CThing&);};CTCSoundAtmosphere::CTCSoundAtmosphere(CThing& thing):CTCBase(thing){TimeUntilNextUpdate=0.0f;}
+007f5370	+ class CThing;class CGameDefinitionManager;class CTCBase:public CBaseClassNonCopyable{
+007f5370	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007f5370	+ public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;CTCBase(CThing&);protected:const CGameDefinitionManager& GetDefinitionManager()const;};
+007f5370	+ class CSoundAtmospheresDef;class CTCSoundAtmosphere:public CTCBase{
+007f5370	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007f5370	+ public:float TimeUntilNextUpdate;CDefPointer<const CSoundAtmospheresDef> PDef;CTCSoundAtmosphere(CThing&);};CTCSoundAtmosphere::CTCSoundAtmosphere(CThing& thing):CTCBase(thing){TimeUntilNextUpdate=0.0f;}
+007f5620	- // Shape: VC7.1 emits the deleting destructor with the vtable, i.e. in a TU that constructs the class: MakeOne is that construction
+007f5620	- //   (the inline constructor is the emission vehicle). Local model: no engine header; the base is the shared engine/CTCBase.h.
+007f5620	+ // TU: VC7.1 writes the function beside the class table. The file of the constructor 0x007F5370 stores the table; that file is included with no code of its own.
+007f5620	- class CTCSoundAtmosphere : public CTCBase {
+007f5620	-     CTCSoundAtmosphere(CThing& thing) : CTCBase(thing) { }
+007f5620	- // LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXAAVCThing@@@Z that 37 landed rows
+007f5620	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+007f5620	- namespace {
+007f5620	- void* MakeOne(CThing& thing)
+007f5620	-     return new CTCSoundAtmosphere(thing);
+CTCActionUseActivateQuest.h	(header) see README
+CTCActionUseWindow.h	(header) see README
+CTCAppearanceMorphBase.h	(header) see README
+CTCBulletTime.h	(header) see README
+CTCCarriedActionUseExpression.h	(header) see README
+CTCCarriedActionUseFish.h	(header) see README
+CTCCarriedActionUseFishingRod.h	(header) see README
+CTCCarriedActionUseRead.h	(header) see README
+CTCCarriedActionUseShow.h	(header) see README
+CTCDExperienceOrb.h	(header) see README
+NGraphicAppearance_CTCGraphicAppearanceStaticMeshFadeOutOnProximity.h	(header) see README
+CTCActionUsePickUp.h	(header) see README
+CTCActionUsePutInInventory.h	(header) see README
+CTCActionUseSearch.h	(header) see README
+CTCActionUseStartExtrapolationMorph.h	(header) see README
+CTCActionUseSwitch.h	(header) see README
+CTCCarriedActionUseDropGenericBox.h	(header) see README
+CTCCarriedActionUseGiveBeer.h	(header) see README
+CTCCarriedActionUseLamp.h	(header) see README

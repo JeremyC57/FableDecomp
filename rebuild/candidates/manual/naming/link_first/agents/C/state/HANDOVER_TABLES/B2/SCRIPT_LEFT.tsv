@@ -1,0 +1,10 @@
+row	function	forms tried on the shared headers	bytes (Fable.exe)	cause if known
+00d71b30	CHTG_Prisoner::Main	(1) natural; (2) IsAlive and GetName expanded	1469; 1437 (1453)	not known
+00efeb60	CBalvMarker::Main	(1) natural locals, with or without a block round them; (2) ~CScriptThing inline	813; 1074 (751)	Fable.exe expands the destructors of handle and thing at the first exit only, the natural text at more exits
+00ef3f00	CLeader::Main	(1) natural locals; (2) a block round them; (3) ~CScriptThing inline; (4) text of the debug build; (5) as 4 with 202 flag values; (6) as 4 with inline_depth(0) round ~CIsThingConscious and the novtable base	555; 555; 651; 544; none equal; 547 equal (547)	form 6: the used ??_GCIsThingConscious becomes wrong, 39 for 45; HEAD has no wrong used copy. Draft: WIP_00ef3f00
+00ef87d0	CUndeadFellow::Main	(1) copy constructor declared only; (2) without inline_depth regions; (3) copy inline; (4) without regions	983; 1047; 1019; 1100 (1003)	not known
+00df80b0	CTC_BanditFollower::Main	see MOVIE_LEFT.tsv	1970; 2054 (2004)	movie handle
+00edf3a0	CTH_ThunderBoy::Main	(1) natural, body of 0x006E7AB0 visible	1350 (own function not equal)	movie handle
+00edfa00	CTH_ThunderGirl::Main	(1) natural, body of 0x006E7AB0 visible	1350 (own function not equal)	movie handle
+00f051d0	CAT_Phase3Guard::Main	(1) donor text, copy constructor inline; (2) implicit copy constructor; (3) as 2 with the header switches CALLED_THING_COPY and NOVTABLE; (4) as 2 with __forceinline on the CIsThingAlive constructor; (5) as 2 and as 4 with 202 flag values	1240; 1240; 1224 equal; 1240; none equal (1224)	form 3 is in C_SCRIPTREST_3; ??_GCIsThingAlive stays 30 for 45, as at HEAD
+00da4e30	CMagicBarrier::Main	(1) natural exits; (2) forced ~CScriptThing and assignment, inline_depth regions as at HEAD; (3) as 2 without the region round ~CIsThingAlive	1134; 1389 equal; 1384 (1389)	form 2 is in C_SCRIPTREST_3; ??_GCIsThingAlive 46 for 45 (39 at HEAD), same behaviour: it calls ~CPredicateBase, the home has it expanded

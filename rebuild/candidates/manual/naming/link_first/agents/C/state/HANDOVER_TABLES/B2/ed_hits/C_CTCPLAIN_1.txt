@@ -1,0 +1,54 @@
+004d37c6 | editor: ED1 | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED1/ALLRS6/HAND.tsv ED1/OWN_2/list.txt ED1/OWN_2/rows.txt ED4/DOUBLE_NAMES/functions_1.tsv ED4/DOUBLE_NAMES/functions_2.tsv ED4/own_pdb_rows.tsv
+004d3e13 | editor: ED1 | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED1/ALLRS6/HAND.tsv ED1/CALLS_1/WHY.tsv ED4/DOUBLE_NAMES/functions_1.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+004e3c6e | editor: - | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED1/ALLRS6/HAND.tsv ED1/ALLRS6/modck_all.txt ED1/CONTAINER/a_004e3c6e.cpp ED1/DTOR_1/dd.txt ED1/DTOR_1/dtors.tsv ED4/DOUBLE_NAMES/functions_1.tsv ED4/own_pdb_rows.tsv
+004e48a7 | editor: ED1 | C: claimed C_CTCPLAIN_1 (D2), added rows | WIP: ED1/CONTAINER/d_004e48a7.cpp ED1/DEL_1/cand.txt ED1/DTOR_1/cand.txt ED1/DTOR_1/dd.txt ED1/DTOR_1/dtors.tsv
+004e48c3 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
+004e48da | editor: ED1 | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED1/ALLRS6/HAND.tsv ED1/ALLRS6/modck_all.txt ED1/CALLS_4/WHY.tsv ED1/CONTAINER/c_004e48da.cpp ED1/DEL_1/cand.txt ED1/DEL_1/rows.txt ED1/DTOR_1/dd.txt ED1/DTOR_1/dtors.tsv ED4/DOUBLE_NAMES/functions_1.tsv
+0074e240 | editor: ED1 | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED1/ALLRS6/HAND.tsv ED1/CALLS_4/E1_CALLS_4.tsv ED1/CALLS_4/HAND.tsv ED1/CALLS_4/WHY.tsv ED3/HDR_kit_rows.tsv ED3/HDR_objects.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+0074e6b0 | editor: ED3 | C: claimed given by A: ADDED_BASES.tsv, faulty tables of abstract bases | WIP: ED1/ALLRS6/HAND.tsv ED4/DOUBLE_NAMES/functions_2.tsv ED4/own_pdb_rows.tsv
+0074fe30 | editor: ED1 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: ED1/ALLRS6/HAND.tsv ED1/CALLS_4/WHY.tsv ED1/CONTAINER/b_0074fe30.cpp ED4/DOUBLE_NAMES/functions_1.tsv
+00750010 | editor: - | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_objects.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+007508d0 | editor: - | C: claimed rows with a wrong or short class table (ALL_FAULTY.tsv, A 20:13 UTC): cured by class famil | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00750980 | editor: ED2 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: -
+00750be0 | editor: - | C: claimed given by A from B's hand-over: B_HOTNAMES_1 (agents/B/state/HANDOVER_2026-12-23/B_HOTNAMES | WIP: ED2/CURE_TABLE.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+00750cd0 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00750e20 | editor: ED3 | C: claimed given by A from B's hand-over: B_HOTNAMES_1 (agents/B/state/HANDOVER_2026-12-23/B_HOTNAMES | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+007512a0 | editor: ED3 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00757680 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00758b00 | editor: ED1 | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED1/ALLRS6/HAND.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+00759550 | editor: ED3 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: ED1/TABDTOR_1/NOHOME_BOOK.tsv ED1/TABDTOR_2/NOHOME_BOOK_all.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+0076e620 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: ED1/ALLRS6/HAND.tsv ED4/DOUBLE_NAMES/functions_2.tsv
+00778ae0 | editor: ED1 | C: claimed given by A (log, A 20:13 UTC, point 3 and 4: every row that still stands under A may be ta | WIP: ED1/DTOR_1/E1_OWNDTOR_1.tsv ED1/DTOR_1/MODEL.tsv ED1/DTOR_1/NOHOME_BOOK.tsv ED1/DTOR_1/cand.txt ED1/DTOR_1/dd.txt ED1/DTOR_1/dtors.tsv ED1/DTOR_1/edits.patch ED1/DTOR_1/rows.txt ED1/DTOR_1/rows34.txt
+00778d00 | editor: ED2 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: ED1/DTOR_1/NOHOME_BOOK.tsv ED1/DTOR_1/dd.txt ED1/DTOR_1/dtors.tsv
+00778d20 | editor: - | C: claimed C_CTCPLAIN_1 (second machine, D2): components directly on CTCBase with their whole class t | WIP: ED1/DTOR_1/dd.txt ED1/DTOR_1/dtors.tsv
+0077c920 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: ED3/VT_rows.tsv
+0077cde0 | editor: - | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED3/VT_rows.tsv ED4/DOUBLE_NAMES/functions_2.tsv ED4/own_pdb_rows.tsv
+0077d140 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: ED3/VT_rows.tsv
+007934d0 | editor: ED2 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: -
+0079c200 | editor: ED3 | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED3/E3_CTCTAB_1/KIT.tsv ED3/E3_CTCTAB_1/MODEL.tsv ED3/E3_CTCTAB_1/rows.txt ED3/VT_rows.tsv
+0079c240 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
+0079c570 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
+0079e990 | editor: - | C: claimed rows with a wrong or short class table (ALL_FAULTY.tsv, A 20:13 UTC): cured by class famil | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+0079f510 | editor: ED2 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+007a5460 | editor: ED3 | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED3/E3_CTCTAB_1/KIT.tsv ED3/E3_CTCTAB_1/MODEL.tsv ED3/E3_CTCTAB_1/rows.txt ED3/VT_rows.tsv
+007a54a0 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
+007a62d0 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
+007b0150 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: ED3/VT_rows.tsv
+007b06c0 | editor: ED3 | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED3/E3_CTCTAB_1/KIT.tsv ED3/E3_CTCTAB_1/MODEL.tsv ED3/E3_CTCTAB_1/rows.txt ED3/VT_rows.tsv
+007b6610 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: ED3/VT_rows.tsv
+007bb800 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
+007c30e0 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
+007dfb20 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+007e5970 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
+00812370 | editor: ED1 | C: claimed C_CTCPLAIN_1 (second machine, D2): component classes on the shared headers; opt-in switche | WIP: ED1/ALLRS6/HAND.tsv ED1/CALLS_4/E1_CALLS_4.tsv ED1/CALLS_4/HAND.tsv ED1/CALLS_4/groups.txt ED1/CALLS_4/rows.txt ED4/DOUBLE_NAMES/functions_2.tsv
+008ec850 | editor: ED1 | C: claimed C_DEL1_1 (CB3): first part of ED1/DEL_1 with parents; 004de8c2 out of DTOR_2, 007b7bc0 007 | WIP: ED1/DEL_1/cand.txt ED1/DEL_3/pairs.txt ED1/DEL_3/trial1.patch ED1/TABDTOR_1/rows64.txt ED1/TABDTOR_1/rows68.txt ED1/TABDTOR_2/NOHOME_BOOK_all.tsv ED1/TABDTOR_2/edits.patch ED1/TABDTOR_2/rows_all.txt
+009002c9 | editor: - | C: claimed given by A: ADDED_BASES.tsv, faulty tables of abstract bases | WIP: ED3/HDR_kit_rows.tsv ED3/HDR_order.txt ED3/HDR_text_differs.tsv
+rows 54 hits 45
+
+Name edits planned by the editors, against the built objects:
+004d3e13 ED1/ALLRS6/HAND.tsv OLD ??0CTCWeaponTrail@@QAE@J@Z False NEW ??0CTCWeaponTrail@@QAE@PAVCThing@@@Z False
+00758b00 ED1/ALLRS6/HAND.tsv OLD ?dtor_00758b00@@YIXPAUTreeList@@@Z False NEW ??1CWoundList@@QAE@XZ False
+004e48da ED1/ALLRS6/HAND.tsv OLD ?CTCSearchableContainer_Destruct@@YIXPAX@Z False NEW ?DestroyMembers@CObject_004e3c6e@@QAEXXZ False
+0074fe30 ED1/ALLRS6/HAND.tsv OLD ?CTCContainerRewardHero_dtor@@YIXPAVCTCContainerRewardHero@@@Z False NEW ?DestroyMembers@CObject_004e3c6e@@QAEXXZ False
+planned name pairs 8 done as planned 4
+double names in rows of the kit 18 still there 0

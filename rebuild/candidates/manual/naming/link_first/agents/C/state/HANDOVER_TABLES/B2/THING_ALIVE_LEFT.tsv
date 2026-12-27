@@ -1,0 +1,232 @@
+row	kind	size of ??_GCIsThingAlive at HEAD (retail 45)	tried	result
+00ce0600	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (795 bytes), ??_G 30; the same, regions kept: own function changes (795 bytes), ??_G 30
+00ce15e0	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 45; the same, regions kept: own function equal, ??_G 45
+00cfbdf0	destructor expanded in the own function	46	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 46; the same, regions kept: own function equal, ??_G 46
+00d04ae0	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (3623 bytes), ??_G 30; the same, regions kept: own function changes (3623 bytes), ??_G 30
+00d08b40	destructor expanded in the own function	46	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 46; the same, regions kept: own function equal, ??_G 46
+00d0b3e0	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (3818 bytes), ??_G 30; the same, regions kept: own function changes (3818 bytes), ??_G 30
+00d11930	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (4072 bytes), ??_G 30; the same, regions kept: own function equal, ??_G 30
+00d1f610	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (773 bytes), ??_G 30; the same, regions kept: own function changes (773 bytes), ??_G 30
+00d1fa00	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (571 bytes), ??_G 39; the same, regions kept: own function changes (571 bytes), ??_G 39
+00d21040	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (2758 bytes), ??_G 45; the same, regions kept: own function changes (2758 bytes), ??_G 45
+00d22880	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 45; the same, regions kept: own function equal, ??_G 45
+00d2d1a0	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (626 bytes), ??_G 46; the same, regions kept: own function changes (626 bytes), ??_G 46
+00d33280	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 45; the same, regions kept: own function equal, ??_G 45
+00d38f70	destructor expanded in the own function	46	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (939 bytes), ??_G 30; the same, regions kept: own function equal, ??_G 46
+00d701c0	destructor expanded in the own function	46	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (848 bytes), ??_G 30; the same, regions kept: own function equal, ??_G 46
+00d706e0	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (4755 bytes), ??_G 30; the same, regions kept: own function changes (4755 bytes), ??_G 30
+00d71b30	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 45; the same, regions kept: own function equal, ??_G 45
+00d7dd80	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 39; the same, regions kept: own function equal, ??_G 39
+00d81c50	destructor expanded in the own function	46	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 46; the same, regions kept: own function equal, ??_G 46
+00d82640	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (3260 bytes), ??_G 30; the same, regions kept: own function changes (3260 bytes), ??_G 30
+00d83dc0	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 39; the same, regions kept: own function equal, ??_G 39
+00d83fa0	destructor expanded in the own function	46	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 46; the same, regions kept: own function equal, ??_G 46
+00d85b40	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (1112 bytes), ??_G 39; the same, regions kept: own function changes (1112 bytes), ??_G 39
+00d88540	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 39; the same, regions kept: own function equal, ??_G 39
+00d8bcd0	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (6343 bytes), ??_G 30; the same, regions kept: own function changes (6343 bytes), ??_G 30
+00d92940	destructor expanded in the own function	46	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (4826 bytes), ??_G 30; the same, regions kept: own function equal, ??_G 46
+00d93c30	destructor expanded in the own function	46	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (7386 bytes), ??_G 30; the same, regions kept: own function equal, ??_G 46
+00d95910	destructor expanded in the own function	46	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (6222 bytes), ??_G 30; the same, regions kept: own function equal, ??_G 46
+00d973d0	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (9821 bytes), ??_G 30; the same, regions kept: own function changes (9821 bytes), ??_G 30
+00d9f6c0	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (1736 bytes), ??_G 39; the same, regions kept: own function changes (1736 bytes), ??_G 39
+00da4e30	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 46; the same, regions kept: own function equal, ??_G 46
+00da5490	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (780 bytes), ??_G 30; the same, regions kept: own function changes (780 bytes), ??_G 30
+00da6d50	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 45; the same, regions kept: own function equal, ??_G 45
+00da71e0	destructor expanded in the own function	46	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 46; the same, regions kept: own function equal, ??_G 46
+00da7830	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 45; the same, regions kept: own function equal, ??_G 45
+00da9c70	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 45; the same, regions kept: own function equal, ??_G 45
+00daa260	destructor expanded in the own function	46	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 46; the same, regions kept: own function equal, ??_G 46
+00daa700	destructor expanded in the own function	46	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 46; the same, regions kept: own function equal, ??_G 46
+00dcdc50	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (468 bytes), ??_G 30; the same, regions kept: own function changes (468 bytes), ??_G 30
+00dce230	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (2589 bytes), ??_G 30; the same, regions kept: own function changes (2589 bytes), ??_G 30
+00dd4ad0	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (3483 bytes), ??_G 30; the same, regions kept: own function changes (3483 bytes), ??_G 30
+00dd6a60	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (6494 bytes), ??_G 30; the same, regions kept: own function changes (6494 bytes), ??_G 30
+00de2610	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (4436 bytes), ??_G 30; the same, regions kept: own function changes (4436 bytes), ??_G 30
+00de3ce0	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 46; the same, regions kept: own function equal, ??_G 46
+00de4cb0	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (6778 bytes), ??_G 30; the same, regions kept: own function changes (6797 bytes), ??_G 30
+00de6c20	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (5534 bytes), ??_G 30; the same, regions kept: own function changes (5534 bytes), ??_G 30
+00de9690	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (3412 bytes), ??_G 30; the same, regions kept: own function changes (3412 bytes), ??_G 30
+00dea3f0	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (3076 bytes), ??_G 30; the same, regions kept: own function changes (3078 bytes), ??_G 30
+00dee2e0	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (3118 bytes), ??_G 45; the same, regions kept: own function changes (3118 bytes), ??_G 45
+00df80b0	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 45; the same, regions kept: own function equal, ??_G 45
+00dfb320	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 45; the same, regions kept: own function equal, ??_G 45
+00e0f4e0	destructor expanded in the own function	39	yes	plain base class with virtual destructor, inline_depth regions away: own function equal, ??_G 45; the same, regions kept: own function equal, ??_G 45
+00e17840	destructor expanded in the own function	30	yes	plain base class with virtual destructor, inline_depth regions away: own function changes (2515 bytes), ??_G 30; the same, regions kept: own function changes (2515 bytes), ??_G 30
+00e241b0	destructor expanded in the own function	30	no	home of ??1CIsThingAlive
+00e24760	destructor expanded in the own function	30	no	CPredicate_And in the row
+00e247a0	destructor expanded in the own function	30	no	CPredicate_And in the row
+00e25f70	own function calls ??1CIsThingAlive	30	yes	body of ~CIsThingAlive visible: own function changes (2117 bytes), ??_G 98, ??1 73
+00e26e30	own function calls ??1CIsThingAlive	30	no	
+00e27e90	own function calls ??1CIsThingAlive	30	no	
+00e2a320	own function calls ??1CIsThingAlive	30	no	
+00e2c100	own function calls ??1CIsThingAlive	30	no	
+00e33ea0	own function calls ??1CIsThingAlive	30	no	
+00e37e40	own function calls ??1CIsThingAlive	30	no	
+00e383a0	own function calls ??1CIsThingAlive	30	no	
+00e3bb70	own function calls ??1CIsThingAlive	30	no	
+00e3eb10	own function calls ??1CIsThingAlive	30	no	
+00e40420	own function calls ??1CIsThingAlive	30	no	
+00e40e80	own function calls ??1CIsThingAlive	30	yes	body of ~CIsThingAlive visible: own function equal, ??_G 30, ??1 84
+00e44ea0	own function calls ??1CIsThingAlive	30	no	
+00e49020	own function calls ??1CIsThingAlive	30	no	
+00e49980	own function calls ??1CIsThingAlive	30	no	
+00e4a060	own function calls ??1CIsThingAlive	30	no	
+00e4a280	own function calls ??1CIsThingAlive	30	no	
+00e4aa00	own function calls ??1CIsThingAlive	30	no	
+00e4b5b0	own function calls ??1CIsThingAlive	30	no	
+00e4e800	own function calls ??1CIsThingAlive	30	no	
+00e58d40	own function calls ??1CIsThingAlive	30	no	
+00e5b3b0	own function calls ??1CIsThingAlive	30	no	
+00e5fd40	own function calls ??1CIsThingAlive	30	no	
+00e6ad20	own function calls ??1CIsThingAlive	30	yes	body of ~CIsThingAlive visible: own function equal, ??_G 30, ??1 84
+00e6af20	own function calls ??1CIsThingAlive	30	no	
+00e6ea30	own function calls ??1CIsThingAlive	30	no	
+00e6f1c0	own function calls ??1CIsThingAlive	30	no	
+00e6f710	own function calls ??1CIsThingAlive	30	no	
+00e6fc40	own function calls ??1CIsThingAlive	30	no	
+00e70460	own function calls ??1CIsThingAlive	30	no	
+00e70bc0	own function calls ??1CIsThingAlive	30	no	
+00e71450	own function calls ??1CIsThingAlive	30	no	
+00e71980	own function calls ??1CIsThingAlive	30	no	
+00e71f10	own function calls ??1CIsThingAlive	30	no	
+00e72630	own function calls ??1CIsThingAlive	30	no	
+00e73410	own function calls ??1CIsThingAlive	30	no	
+00e73930	own function calls ??1CIsThingAlive	30	no	
+00e740c0	own function calls ??1CIsThingAlive	30	no	
+00e74d70	own function calls ??1CIsThingAlive	30	no	
+00e7bb30	own function calls ??1CIsThingAlive	30	no	
+00e7c010	own function calls ??1CIsThingAlive	30	yes	body of ~CIsThingAlive visible: own function equal, ??_G 30, ??1 84
+00e7c8e0	own function calls ??1CIsThingAlive	30	no	
+00e7e020	destructor expanded in the own function	30	no	CPredicate_And in the row
+00e7e060	destructor expanded in the own function	30	no	CPredicate_And in the row
+00e801a0	own function calls ??1CIsThingAlive	30	no	
+00e82950	own function calls ??1CIsThingAlive	30	no	
+00e84b80	own function calls ??1CIsThingAlive	30	no	
+00e86e60	own function calls ??1CIsThingAlive	30	no	
+00e87030	own function calls ??1CIsThingAlive	30	no	
+00e8b020	own function calls ??1CIsThingAlive	30	no	
+00e8bef0	own function calls ??1CIsThingAlive	30	no	
+00e8dfa0	own function calls ??1CIsThingAlive	30	no	
+00e8ef80	own function calls ??1CIsThingAlive	30	no	
+00e90be0	own function calls ??1CIsThingAlive	30	yes	body of ~CIsThingAlive visible: own function changes (4910 bytes), ??_G 45, ??1 25
+00e93120	own function calls ??1CIsThingAlive	30	no	
+00e95e80	own function calls ??1CIsThingAlive	30	no	
+00e998f0	own function calls ??1CIsThingAlive	30	no	
+00e9a5c0	own function calls ??1CIsThingAlive	30	no	
+00e9e420	own function calls ??1CIsThingAlive	30	no	
+00ea0090	own function calls ??1CIsThingAlive	30	no	
+00ea0b10	own function calls ??1CIsThingAlive	30	no	
+00ea36b0	own function calls ??1CIsThingAlive	30	no	
+00ea59e0	own function calls ??1CIsThingAlive	30	no	
+00ea8f40	own function calls ??1CIsThingAlive	30	no	
+00eaafe0	own function calls ??1CIsThingAlive	30	yes	body of ~CIsThingAlive visible: own function equal, ??_G 30, ??1 84
+00eabb30	own function calls ??1CIsThingAlive	30	no	
+00eac5b0	own function calls ??1CIsThingAlive	30	no	
+00eacf00	own function calls ??1CIsThingAlive	30	no	
+00ead800	own function calls ??1CIsThingAlive	30	no	
+00eadbb0	own function calls ??1CIsThingAlive	30	no	
+00eaef30	own function calls ??1CIsThingAlive	30	no	
+00eb2140	own function calls ??1CIsThingAlive	30	no	
+00eb3f40	own function calls ??1CIsThingAlive	30	no	
+00eb55d0	own function calls ??1CIsThingAlive	30	no	
+00eb7b00	own function calls ??1CIsThingAlive	30	yes	body of ~CIsThingAlive visible: own function changes (3318 bytes), ??_G 45, ??1 25
+00eb8900	own function calls ??1CIsThingAlive	30	no	
+00eb9980	own function calls ??1CIsThingAlive	30	no	
+00ebcf70	own function calls ??1CIsThingAlive	30	no	
+00ebe620	own function calls ??1CIsThingAlive	30	no	
+00ebfd10	own function calls ??1CIsThingAlive	30	no	
+00ec0ba0	own function calls ??1CIsThingAlive	30	no	
+00ec1ef0	own function calls ??1CIsThingAlive	30	no	
+00ec42f0	own function calls ??1CIsThingAlive	30	no	
+00ec46b0	own function calls ??1CIsThingAlive	30	no	
+00ec5010	own function calls ??1CIsThingAlive	30	no	
+00ec5de0	own function calls ??1CIsThingAlive	30	no	
+00ec68a0	own function calls ??1CIsThingAlive	30	no	
+00ec8300	own function calls ??1CIsThingAlive	30	yes	body of ~CIsThingAlive visible: own function changes (6442 bytes), ??_G 98, ??1 73
+00ec9d30	own function calls ??1CIsThingAlive	30	no	
+00ecb0e0	own function calls ??1CIsThingAlive	30	no	
+00ecbdf0	own function calls ??1CIsThingAlive	30	no	
+00eccad0	own function calls ??1CIsThingAlive	30	no	
+00ecd530	own function calls ??1CIsThingAlive	30	no	
+00ecd9e0	own function calls ??1CIsThingAlive	30	no	
+00ece7f0	own function calls ??1CIsThingAlive	30	no	
+00ecf7f0	own function calls ??1CIsThingAlive	30	no	
+00ed17d0	own function calls ??1CIsThingAlive	30	yes	body of ~CIsThingAlive visible: own function changes (4321 bytes), ??_G 39, ??1 14
+00ed54d0	own function calls ??1CIsThingAlive	30	no	
+00ed5f50	own function calls ??1CIsThingAlive	30	no	
+00ed7320	own function calls ??1CIsThingAlive	30	no	
+00ed8680	own function calls ??1CIsThingAlive	30	no	
+00ed94d0	own function calls ??1CIsThingAlive	30	no	
+00ed9790	own function calls ??1CIsThingAlive	30	no	
+00edc980	own function calls ??1CIsThingAlive	30	no	
+00edcb80	own function calls ??1CIsThingAlive	30	no	
+00edf3a0	own function calls ??1CIsThingAlive	30	no	
+00edfa00	own function calls ??1CIsThingAlive	30	no	
+00ee06b0	own function calls ??1CIsThingAlive	30	no	
+00ee0a20	own function calls ??1CIsThingAlive	30	no	
+00ee0c50	own function calls ??1CIsThingAlive	30	no	
+00ee1500	own function calls ??1CIsThingAlive	30	no	
+00ee1e40	own function calls ??1CIsThingAlive	30	no	
+00ee2490	own function calls ??1CIsThingAlive	30	no	
+00ee3140	own function calls ??1CIsThingAlive	30	yes	body of ~CIsThingAlive visible: own function changes (1430 bytes), ??_G 30, ??1 73
+00ee36a0	own function calls ??1CIsThingAlive	30	no	
+00ee3b20	own function calls ??1CIsThingAlive	30	no	
+00ee3ee0	own function calls ??1CIsThingAlive	30	no	
+00ee3fc0	own function calls ??1CIsThingAlive	30	no	
+00ee76f0	own function calls ??1CIsThingAlive	30	no	
+00ee7a20	own function calls ??1CIsThingAlive	30	no	
+00eed6b0	own function calls ??1CIsThingAlive	30	no	
+00eed8b0	own function calls ??1CIsThingAlive	30	no	
+00eedc20	own function calls ??1CIsThingAlive	30	no	
+00ef12f0	own function calls ??1CIsThingAlive	30	no	
+00ef1690	own function calls ??1CIsThingAlive	30	no	
+00ef1e10	own function calls ??1CIsThingAlive	30	yes	body of ~CIsThingAlive visible: own function changes (384 bytes), ??_G 45, ??1 25
+00ef2150	own function calls ??1CIsThingAlive	30	no	
+00ef2290	own function calls ??1CIsThingAlive	30	no	
+00ef25e0	own function calls ??1CIsThingAlive	30	no	
+00ef29e0	own function calls ??1CIsThingAlive	30	no	
+00ef2ba0	own function calls ??1CIsThingAlive	30	no	
+00ef3000	own function calls ??1CIsThingAlive	30	no	
+00ef3200	own function calls ??1CIsThingAlive	30	no	
+00ef34a0	own function calls ??1CIsThingAlive	30	no	
+00ef3840	own function calls ??1CIsThingAlive	30	no	
+00ef3aa0	own function calls ??1CIsThingAlive	30	no	
+00ef4320	own function calls ??1CIsThingAlive	30	no	
+00ef45b0	own function calls ??1CIsThingAlive	30	no	
+00ef54a0	own function calls ??1CIsThingAlive	30	no	
+00ef5670	own function calls ??1CIsThingAlive	30	no	
+00ef5840	own function calls ??1CIsThingAlive	30	no	
+00ef5b50	own function calls ??1CIsThingAlive	30	yes	body of ~CIsThingAlive visible: own function changes (61 bytes), ??_G 45, ??1 25
+00ef5bc0	destructor expanded in the own function	30	no	CPredicate_And in the row
+00ef5c00	destructor expanded in the own function	30	no	CPredicate_And in the row
+00ef5c40	destructor expanded in the own function	30	no	CPredicate_And in the row
+00ef5cb0	own function calls ??1CIsThingAlive	30	no	
+00ef5ff0	own function calls ??1CIsThingAlive	30	no	
+00ef6d50	own function calls ??1CIsThingAlive	30	no	
+00ef6d90	own function calls ??1CIsThingAlive	30	no	
+00ef6de0	own function calls ??1CIsThingAlive	30	no	
+00ef6f00	destructor expanded in the own function	30	no	CPredicate_And in the row
+00ef6f40	destructor expanded in the own function	30	no	CPredicate_And in the row
+00ef6fa0	destructor expanded in the own function	30	no	CPredicate_And in the row
+00ef7020	destructor expanded in the own function	30	no	CPredicate_And in the row
+00ef7060	destructor expanded in the own function	30	no	CPredicate_And in the row
+00ef70b0	destructor expanded in the own function	30	no	CPredicate_And in the row
+00ef7100	destructor expanded in the own function	30	no	CPredicate_And in the row
+00ef7160	destructor expanded in the own function	30	no	CPredicate_And in the row
+00ef71e0	own function calls ??1CIsThingAlive	30	no	
+00ef7600	own function calls ??1CIsThingAlive	30	no	
+00ef7800	own function calls ??1CIsThingAlive	30	no	
+00ef7b50	destructor expanded in the own function	30	no	CPredicate_And in the row
+00ef7b90	destructor expanded in the own function	30	no	CPredicate_And in the row
+00ef7be0	own function calls ??1CIsThingAlive	30	no	
+00ef80a0	own function calls ??1CIsThingAlive	30	yes	body of ~CIsThingAlive visible: own function equal, ??_G 30, ??1 84
+00ef87d0	own function calls ??1CIsThingAlive	30	no	
+00ef8d30	own function calls ??1CIsThingAlive	30	no	
+00efeb60	own function calls ??1CIsThingAlive	30	no	
+00f000e0	own function calls ??1CIsThingAlive	30	no	
+00f00c90	own function calls ??1CIsThingAlive	30	no	
+00f04cc0	own function calls ??1CIsThingAlive	30	no	
+00f051d0	own function calls ??1CIsThingAlive	30	no	
+00f063b0	own function calls ??1CIsThingAlive	30	no	
+00f0a960	own function calls ??1CIsThingAlive	30	no	
+00f0d630	own function calls ??1CIsThingAlive	30	no	

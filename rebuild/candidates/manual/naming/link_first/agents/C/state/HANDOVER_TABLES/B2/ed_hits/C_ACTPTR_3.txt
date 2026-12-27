@@ -1,0 +1,7 @@
+00845350 | editor: ED1 | C: claimed given by A (log, A 20:13 UTC, point 3 and 4: every row that still stands under A may be ta | WIP: ED1/CCPY_1/LEFT.tsv ED4/DOUBLE_NAMES/variables.tsv
+008455c0 | editor: ED1 | C: claimed given by A (log, A 20:13 UTC, point 3 and 4: every row that still stands under A may be ta | WIP: ED1/CCPY_1/LEFT.tsv ED4/DOUBLE_NAMES/variables.tsv
+008c4cb0 | editor: ED1 | C: claimed given by A (log, A 20:13 UTC, point 3 and 4: every row that still stands under A may be ta | WIP: ED1/CCPY_1/LEFT.tsv ED4/DOUBLE_NAMES/variables.tsv
+0094d020 | editor: ED1 | C: claimed ED1's plans PTR_1, PTR_2, SETPTR_1 as a whole (A 16:48 UTC); right element types and class | WIP: ED1/PTR_1/rows.txt ED4/DOUBLE_NAMES/variables.tsv
+00956ce0 | editor: ED2 | C: claimed given by A: rows of ED2's list of differing copies, for the cure work of C | WIP: -
+00977820 | editor: ED1 | C: claimed given by A (log, A 20:13 UTC, point 3 and 4: every row that still stands under A may be ta | WIP: ED1/ALLRS6/HAND.tsv ED1/CALLS_4/WHY.tsv ED1/CCPY_1/LEFT.tsv ED4/DOUBLE_NAMES/variables.tsv
+rows 6 hits 6

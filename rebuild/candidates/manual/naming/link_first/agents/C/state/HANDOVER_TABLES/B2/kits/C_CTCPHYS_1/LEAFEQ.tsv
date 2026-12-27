@@ -1,0 +1,20 @@
+address	head_leaf	new_leaf	map_old	map_new
+006af790	?ResetInterpolation@CTCPhysicsBase_Methods@@QAEXXZ	?ResetInterpolation@CTCPhysicsBase@@UAEXXZ
+006b0150	?ClearGraphicPersistenceFlags@CTCPhysicsBase_Methods@@QAEXXZ	?OnDroppedFromUpdateList@CTCPhysicsBase@@UAEXXZ
+006b0730	??0CTCPhysicsBase@@QAE@AAVCThing@@@Z	??0CTCPhysicsBase@@QAE@AAVCThing@@@Z
+006b14d0	?CTCPhysicsBase_scalar_deleting_destructor@@YIPAXPAVCTCPhysicsBase@@HI@Z	??_GCTCPhysicsBase@@UAEPAXI@Z	?CTCPhysicsBase_dtor@@YIXPAVCTCPhysicsBase@@@Z	??1CTCPhysicsBase@@UAE@XZ
+006b14f0	??1CSharedOwner_006b14f0@@QAE@XZ	??1CTCPhysicsBase@@UAE@XZ	??1CBase_00686830@@QAE@XZ	??1CTCBase@@UAE@XZ
+00723400	??0CTCPhysicsLight@@QAE@AAVCThing@@@Z	??0CTCPhysicsLight@@QAE@AAVCThing@@@Z
+00723450	?ScalarDeletingDestructor@CTCPhysicsLight@@QAEPAXI@Z	??_GCTCPhysicsLight@@UAEPAXI@Z	?Dtor@CTCPhysicsLight@@QAEXXZ	??1CTCPhysicsBase@@UAE@XZ
+00723a60	?CTCPhysicsStandard_IsOnAnyStationarySurface@@YI_NPAUCTCPhysicsStandard@@@Z	?IsOnAnyStationarySurface@CTCPhysicsStandard@@UBE_NXZ
+00723f90	??1CTCPhysicsStandard@@UAE@XZ	??1CTCPhysicsStandard@@UAE@XZ
+00723fd0	??0CTCPhysicsStandard@@QAE@AAVCThing@@@Z	??0CTCPhysicsStandard@@QAE@AAVCThing@@@Z
+00724de0	??_GCTCPhysicsStandard@@UAEPAXI@Z	??_GCTCPhysicsStandard@@UAEPAXI@Z
+00724f50	??0CTCPhysicsControlled@@QAE@AAVCThing@@@Z	??0CTCPhysicsControlled@@QAE@AAVCThing@@@Z
+00724fc0	?ClearMovement@CTCPhysicsControlled@@QAEXXZ	?ResetMovementState@CTCPhysicsControlled@@UAEXXZ
+00725290	?UpdateOnSurface@CTCPhysicsControlled@@QAEXABU?$vector@PAVCThing@@@@AAVC3DVector@@@Z	?UpdateOnSurface@CTCPhysicsControlled@@EAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z	?SetThingStandingOn@CTCPhysicsBase@@QAEXPAV1@@Z	?SetThingStandingOn@CTCPhysicsBase@@QBEXPBV1@@Z
+00725ef0	?CTCPhysicsControlled_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsControlled@@HI@Z	??_GCTCPhysicsControlled@@UAEPAXI@Z	?CTCPhysicsControlled_dtor@@YIXPAUCTCPhysicsControlled@@@Z	??1CTCPhysicsStandard@@UAE@XZ
+007266c0	??0CTCPhysicsNavigator@@QAE@AAVCThing@@@Z	??0CTCPhysicsNavigator@@QAE@AAVCThing@@@Z
+00726780	?AddImpulse@CTCPhysicsNavigator_Methods@@QAEXABVC3DVector@@@Z	?ApplyControlledImpulse@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+00727200	?CTCPhysicsNavigator_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsNavigator@@HI@Z	??_GCTCPhysicsNavigator@@UAEPAXI@Z	?CTCPhysicsNavigator_dtor@@YIXPAUCTCPhysicsNavigator@@@Z	??1CTCPhysicsStandard@@UAE@XZ
+008e5480	?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z	?GetOnSurfaceParameters@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AA_N1AAVC3DVector@@AAPAVCTCPhysicsBase@@@Z

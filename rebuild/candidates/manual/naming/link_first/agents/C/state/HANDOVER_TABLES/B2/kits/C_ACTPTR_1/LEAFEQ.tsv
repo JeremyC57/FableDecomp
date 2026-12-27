@@ -1,0 +1,80 @@
+address	head_leaf	new_leaf	map_old	map_new
+00711fa0	??0CActionBase@CTCScriptedControl@@QAE@XZ	??0CActionBase@CTCScriptedControl@@QAE@XZ
+00711fd0	?vfunc_2@CClass_00711fd0@@UAEXXZ	?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ
+00712bb0	?Update@CActionDoCreatureAction_Methods@@QAEXXZ	?Update@CActionDoCreatureAction@NTCScriptedControl@@UAEXXZ
+00712df0	??0CActionTalkedTo@@QAE@PAVCThing@@PAVCBaseObject@@@Z	??0CActionTalkedTo@NTCScriptedControl@@QAE@AAVCThing@@AAVCScriptConversation@1@@Z	??_7CActionTalkedTo@@6B@	??_7CActionTalkedTo@NTCScriptedControl@@6B@
+00713140	??0CActionDoCreatureAction@NTCScriptedControl@@QAE@ABVCCreatureActionBase@@@Z	??0CActionDoCreatureAction@NTCScriptedControl@@QAE@ABVCCreatureActionBase@@@Z
+00713180	??0CActionSummonerLightningAttackTarget@NTCScriptedControl@@QAE@ABVCThing@@@Z	??0CActionSummonerLightningAttackTarget@NTCScriptedControl@@QAE@ABVCThing@@@Z
+00713200	??0CActionPickUpGenericBox@NTCScriptedControl@@QAE@AAVCThing@@@Z	??0CActionPickUpGenericBox@NTCScriptedControl@@QAE@AAVCThing@@@Z
+00714d30	?OnAdd@CActionTalkBase@NTCScriptedControl@@UAEXXZ	?OnAdd@CActionTalkBase@NTCScriptedControl@@UAEXXZ	??0CActionTalkedTo@NTCScriptedControl@@QAE@PAVCThing@@PAVCBaseObject@@@Z	??0CActionTalkedTo@NTCScriptedControl@@QAE@AAVCThing@@AAVCScriptConversation@1@@Z
+00716790	??0CActionFireProjectileWeapon@NTCScriptedControl@@QAE@ABVCThing@@@Z	??0CActionFireProjectileWeapon@NTCScriptedControl@@QAE@ABVCThing@@@Z
+00717950	??0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z	??0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z	?DefaultCameraTagsNeedInitialising@CActionTalkBase@NTCScriptedControl@@2_NA	?FirstTimeInit@?1???0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z@4_NA
+00717aa0	??0CActionTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@PBD1W4ETextGroupSelectionMethod@@_N33@Z	??0CActionTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@PBD1W4ETextGroupSelectionMethod@@_N33@Z
+00717bc0	??0CActionOverheadTalkToThing@NTCScriptedControl@@QAE@PAVCThing@@PBDJ@Z	??0CActionOverheadTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@PBDW4ETextGroupSelectionMethod@@@Z	??4CSubtitledMessageArray@@QAEAAU0@ABU0@@Z	??4?$vector@VCSubtitledMessage@@V?$allocator@VCSubtitledMessage@@@std@@@std@@QAEAAV01@ABV01@@Z
+00717bc0	??0CActionOverheadTalkToThing@NTCScriptedControl@@QAE@PAVCThing@@PBDJ@Z	??0CActionOverheadTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@PBDW4ETextGroupSelectionMethod@@@Z	?GetMessagesFromTextName@@YIXPAUCSubtitledMessageArray@@PBD1J@Z	?GetMessagesFromTextName@CSubtitledMessage@@SIXAAV?$CArray@VCSubtitledMessage@@@@PBD1W4ETextGroupSelectionMethod@@@Z
+00717c50	??0CActionTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@KPBDW4ETextGroupSelectionMethod@@_N33@Z	??0CActionTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@KPBDW4ETextGroupSelectionMethod@@_N33@Z
+00717d40	??0CActionTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@PBD1ABVCCharString@@22_N3@Z	??0CActionTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@PBD1ABVCCharString@@22_N3@Z
+00717e60	??0CScriptConversation@@QAE@XZ	??0CScriptConversation@NTCScriptedControl@@QAE@XZ	??_7CScriptConversation@@6B@	??_7CScriptConversation@NTCScriptedControl@@6B@
+007185b0	?CActionBase_scalar_deleting_destructor@@YIPAXPAUCActionBase@@HI@Z	??_GCActionBase@CTCScriptedControl@@UAEPAXI@Z	?CActionBase_dtor@@YIXPAUCActionBase@@@Z	??1CBaseClassNonCopyable@@MAE@XZ
+007185d0	??0CActionTurnToFacePosition@NTCScriptedControl@@QAE@ABVC3DVector@@M@Z	??0CActionTurnToFacePosition@NTCScriptedControl@@QAE@ABVC3DVector@@M@Z
+00718630	?CActionTurnToFacePosition_scalar_deleting_destructor@@YIPAXPAUCActionTurnToFacePosition@@HI@Z	??_GCActionTurnToFacePosition@NTCScriptedControl@@UAEPAXI@Z	?CActionTurnToFacePosition_dtor@@YIXPAUCActionTurnToFacePosition@@@Z	??1CBaseClassNonCopyable@@MAE@XZ
+00718840	?CScriptConversation_scalar_deleting_destructor@@YIPAXPAVCScriptConversation@@HI@Z	??_GCScriptConversation@NTCScriptedControl@@UAEPAXI@Z	?CScriptConversation_dtor@@YIXPAVCScriptConversation@@@Z	??1CBaseObject@@MAE@XZ
+007190c0	?CActionTalkedTo_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCActionTalkedTo@NTCScriptedControl@@UAEPAXI@Z	?CActionTalkedTo_Destruct@@YIXPAX@Z	??1CBaseClassNonCopyable@@MAE@XZ
+007190f0	?CActionDoCreatureAction_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCActionDoCreatureAction@NTCScriptedControl@@UAEPAXI@Z	?CActionDoCreatureAction_Destruct@@YIXPAX@Z	??1CBaseClassNonCopyable@@MAE@XZ
+00719120	??_GCActionSummonerLightningAttackTarget@NTCScriptedControl@@UAEPAXI@Z	??_GCActionSummonerLightningAttackTarget@NTCScriptedControl@@UAEPAXI@Z	??1CActionBase@CTCScriptedControl@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+00719120	??_GCActionSummonerLightningAttackTarget@NTCScriptedControl@@UAEPAXI@Z	??_GCActionSummonerLightningAttackTarget@NTCScriptedControl@@UAEPAXI@Z	??1CActionTurnToFacePosition@NTCScriptedControl@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+00719150	?CActionPickUpGenericBox_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCActionPickUpGenericBox@NTCScriptedControl@@UAEPAXI@Z	?CActionPickUpGenericBox_Destruct@@YIXPAX@Z	??1CBaseClassNonCopyable@@MAE@XZ
+00719470	??4?$vector@U?$pair@MW4EConversationAttitude@@@std@@V?$allocator@U?$pair@MW4EConversationAttitude@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	??4?$vector@U?$pair@MW4EConversationAttitude@@@std@@V?$allocator@U?$pair@MW4EConversationAttitude@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+00719540	??4?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	??4?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+00719b30	??4?$vector@U?$pair@MVCCharString@@@std@@V?$allocator@U?$pair@MVCCharString@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	??4?$vector@U?$pair@MVCCharString@@@std@@V?$allocator@U?$pair@MVCCharString@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+00719cb0	?CActionFireProjectileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCActionFireProjectileWeapon@NTCScriptedControl@@UAEPAXI@Z	?CActionFireProjectileWeapon_Destruct@@YIXPAX@Z	??1CBaseClassNonCopyable@@MAE@XZ
+00719e80	??4CSubtitledMessage@@QAEAAV0@ABV0@@Z	??4CSubtitledMessage@@QAEAAV0@ABV0@@Z
+0071a160	??4?$vector@VCSubtitledMessage@@V?$allocator@VCSubtitledMessage@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$vector@VCSubtitledMessage@@V?$allocator@VCSubtitledMessage@@@std@@@std@@QAEAAV01@ABV01@@Z
+0071a430	??1CActionTalkBase@NTCScriptedControl@@UAE@XZ	??1CActionTalkBase@NTCScriptedControl@@UAE@XZ	??1CActionBase@CTCScriptedControl@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+0071a530	?CActionTalkBase_scalar_deleting_destructor@@YIPAXPAUCActionTalkBase@@HI@Z	??_GCActionTalkBase@NTCScriptedControl@@UAEPAXI@Z	?CActionTalkBase_dtor@@YIXPAUCActionTalkBase@@@Z	??1CActionTalkBase@NTCScriptedControl@@UAE@XZ
+0071a550	?CActionTalkToThing_scalar_deleting_destructor@@YIPAXPAUCActionTalkToThing@@HI@Z	??_GCActionTalkToThing@NTCScriptedControl@@UAEPAXI@Z	?CActionTalkToThing_dtor@@YIXPAUCActionTalkToThing@@@Z	??1CActionTalkToThing@NTCScriptedControl@@UAE@XZ
+0071a5a0	?CActionOverheadTalkToThing_scalar_deleting_destructor@@YIPAXPAUCActionOverheadTalkToThing@@HI@Z	??_GCActionOverheadTalkToThing@NTCScriptedControl@@UAEPAXI@Z	?CActionOverheadTalkToThing_dtor@@YIXPAUCActionOverheadTalkToThing@@@Z	??1CActionTalkBase@NTCScriptedControl@@UAE@XZ
+007e71d0	??0CActionMoveTo@NTCScriptedControl@@QAE@ABVC3DVector@@W4EMovementType@@M_N2@Z	??0CActionMoveTo@NTCScriptedControl@@QAE@ABVC3DVector@@W4EMovementType@@M_N2@Z
+007e7e40	?CActionMoveTo_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCActionMoveTo@NTCScriptedControl@@UAEPAXI@Z	??1CBaseClassNonCopyable@@QAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+009034f0	??0CActionPlayAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1J1J11111@Z	??0CActionPlayAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1J1J11111@Z
+00903590	??0CActionPlayCombatAnimation@@QAE@ABVCCharString@@_N1111@Z	??0CActionPlayCombatAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1111@Z	??_7CActionPlayCombatAnimation@@6B@	??_7CActionPlayCombatAnimation@NTCScriptedControl@@6B@
+00903610	??0CActionWait@NTCScriptedControl@@QAE@J@Z	??0CActionWait@NTCScriptedControl@@QAE@J@Z
+00903660	??0CActionStopScripting@NTCScriptedControl@@QAE@XZ	??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+009036a0	??0CActionDropGenericBox@@QAE@XZ	??0CActionDropGenericBox@NTCScriptedControl@@QAE@XZ	??_7CActionDropGenericBox@@6B@	??_7CActionDropGenericBox@NTCScriptedControl@@6B@
+00903710	??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z	??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z
+009037e0	?IsFollowingThing@CScriptGameResourceObjectScriptedThing@@UBE_NXZ	?IsFollowingThing@CScriptGameResourceObjectScriptedThing@@UBE_NXZ
+009039d0	??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@AAVCThing@@JW4EScriptAIPriority@@@Z	??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@AAVCThing@@JW4EScriptAIPriority@@@Z
+00903ac0	??1CScriptGameResourceObjectScriptedThing@@UAE@XZ	??1CScriptGameResourceObjectScriptedThing@@UAE@XZ
+00903ca0	?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z	?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
+00903d60	?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z	?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
+009040f0	?IsFollowActionRunning@CScriptGameResourceObjectScriptedThing@@UBE_NABVCScriptThing@@@Z	?IsFollowActionRunning@CScriptGameResourceObjectScriptedThing@@UBE_NABVCScriptThing@@@Z
+00904310	?ClearCommands@CScriptGameResourceObjectScriptedThing@@UAEXXZ	?ClearCommands@CScriptGameResourceObjectScriptedThing@@UAEXXZ
+00904380	?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThing@@UAEXXZ	?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThing@@UAEXXZ
+00904430	?Wait@CScriptGameResourceObjectScriptedThing@@UAEXM@Z	?Wait@CScriptGameResourceObjectScriptedThing@@UAEXM@Z
+00904540	?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptGameResourceObjectScriptedThingBase@@@Z	?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptGameResourceObjectScriptedThingBase@@@Z
+009046a0	?Speak@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z	?Speak@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z
+00904780	?Speak@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	?Speak@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z
+00904860	?AskHeroQuestion@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z	?AskHeroQuestion@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z
+00904940	?PerformExpression@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@ABVCCharString@@@Z	?PerformExpression@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@ABVCCharString@@@Z
+009049f0	?PlayAnimation@CScriptGameResourceObjectScriptedThing@@UAEXABVCCharString@@_N111111@Z	?PlayAnimation@CScriptGameResourceObjectScriptedThing@@UAEXABVCCharString@@_N111111@Z
+00904af0	?PlayCombatAnimation@CScriptGameResourceObjectScriptedThing@@UAEXABVCCharString@@_N11111@Z	?PlayCombatAnimation@CScriptGameResourceObjectScriptedThing@@UAEXABVCCharString@@_N11111@Z
+00904bd0	?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThing@@UAEXABVCCharString@@J_N111111@Z	?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThing@@UAEXABVCCharString@@J_N111111@Z
+00904e20	?DropGenericBox@CScriptGameResourceObjectScriptedThing@@UAEXXZ	?DropGenericBox@CScriptGameResourceObjectScriptedThing@@UAEXXZ
+00904ee0	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThing@@UBE_NXZ	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThing@@UBE_NXZ
+00904f60	?UnsheatheWeapons@CScriptGameResourceObjectScriptedThing@@UAEXXZ	?UnsheatheWeapons@CScriptGameResourceObjectScriptedThing@@UAEXXZ
+00905070	?CActionPlayAnimation_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCActionPlayAnimation@NTCScriptedControl@@UAEPAXI@Z	?CActionPlayAnimation_Destruct@@YIXPAX@Z	??1CBaseClassNonCopyable@@MAE@XZ
+009050a0	?CActionPlayCombatAnimation_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCActionPlayCombatAnimation@NTCScriptedControl@@UAEPAXI@Z	?CActionPlayCombatAnimation_Destruct@@YIXPAX@Z	??1CBaseClassNonCopyable@@MAE@XZ
+009050d0	?CActionWait_scalar_deleting_destructor@@YIPAXPAUCActionWait@@HI@Z	??_GCActionWait@NTCScriptedControl@@UAEPAXI@Z	?CActionWait_dtor@@YIXPAUCActionWait@@@Z	??1CBaseClassNonCopyable@@MAE@XZ
+009050f0	?CActionStopScripting_scalar_deleting_destructor@@YIPAXPAUCActionStopScripting@@HI@Z	??_GCActionStopScripting@NTCScriptedControl@@UAEPAXI@Z	?CActionStopScripting_dtor@@YIXPAUCActionStopScripting@@@Z	??1CBaseClassNonCopyable@@MAE@XZ
+00905110	?CActionDropGenericBox_scalar_deleting_destructor@@YIPAXPAUCActionDropGenericBox@@HI@Z	??_GCActionDropGenericBox@NTCScriptedControl@@UAEPAXI@Z	?CActionDropGenericBox_dtor@@YIXPAUCActionDropGenericBox@@@Z	??1CBaseClassNonCopyable@@MAE@XZ
+00905130	??0CActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@QAE@ABVCScriptThing@@@Z	??0CActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@QAE@AAVCThing@@@Z
+00905180	??0CActionFollowCreature@@QAE@PAVCThing@@J_N@Z	??0CActionFollowCreature@NTCScriptedControl@@QAE@AAVCThing@@M_N@Z	??_7CActionFollowCreature@@6B@	??_7CActionFollowCreature@NTCScriptedControl@@6B@
+009051f0	??0CActionMoveTo@NTCScriptedControl@@QAE@AAVCThing@@W4EMovementType@@M_N22222@Z	??0CActionMoveTo@NTCScriptedControl@@QAE@AAVCThing@@W4EMovementType@@M_N22222@Z
+00905290	??0CActionMoveTo@NTCScriptedControl@@QAE@ABVCThing@@W4EMovementType@@_N2@Z	??0CActionMoveTo@NTCScriptedControl@@QAE@ABVCThing@@W4EMovementType@@_N2@Z
+00905320	?IsNull@CScriptGameResourceObjectScriptedThing@@UBE_NXZ	?IsNull@CScriptGameResourceObjectScriptedThing@@UBE_NXZ
+00905360	??0CActionPerformExpression@NTCScriptedControl@@QAE@PAVCThing@@ABVCCharString@@JJ@Z	??0CActionPerformExpression@NTCScriptedControl@@QAE@PAVCThing@@ABVCCharString@@JJ@Z
+00905440	??_GCActionPerformExpression@NTCScriptedControl@@UAEPAXI@Z	??_GCActionPerformExpression@NTCScriptedControl@@UAEPAXI@Z	??1CActionBase@CTCScriptedControl@@UAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+00905470	?CActionWaitForThingToFinishPerformingTasks_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@UAEPAXI@Z	?CActionWaitForThingToFinishPerformingTasks_Destruct@@YIXPAX@Z	??1CBaseClassNonCopyable@@MAE@XZ
+009054a0	?CActionFollowCreature_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCActionFollowCreature@NTCScriptedControl@@UAEPAXI@Z	?CActionFollowCreature_Destruct@@YIXPAX@Z	??1CBaseClassNonCopyable@@MAE@XZ
+009054d0	?CScriptGameResourceObjectScriptedThing_scalar_deleting_destructor@@YIPAXPAVCScriptGameResourceObjectScriptedThing@@HI@Z	??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z	?CScriptGameResourceObjectScriptedThing_dtor@@YIXPAVCScriptGameResourceObjectScriptedThing@@@Z	??1CScriptGameResourceObjectScriptedThing@@UAE@XZ
+0099a300	??1CBaseClassNonCopyable@@MAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ

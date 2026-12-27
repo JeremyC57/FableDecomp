@@ -1,0 +1,3 @@
+00cb8110 | editor: - | C: claimed rows with a wrong or short class table (ALL_FAULTY.tsv, A 20:13 UTC): cured by class famil | WIP: ED4/DOUBLE_NAMES/functions_3.tsv
+00eeef70 | editor: - | C: claimed C_SCRIPTBASE_1 (B2/D1): 0x00EEEF70 takes the shared body of CScriptThing::IsAlive; 0x00EFF | WIP: ED2/CURE_TABLE.tsv
+rows 5 hits 2

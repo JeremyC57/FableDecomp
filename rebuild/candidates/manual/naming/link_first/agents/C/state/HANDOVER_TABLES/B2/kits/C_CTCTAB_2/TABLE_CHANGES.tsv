@@ -1,0 +1,74 @@
+action	symbol	target	witness	note
+delete	??0CHasteMultiplierMap@@QAE@XZ	004df9a0	004e0c61	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (004e0c61)
+delete	??0CRetailList_CAnimInit@@QAE@ABUCRetailAllocator@@@Z	004db674	004de839	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (004de839)
+delete	??0CRetailList_node0x10@N_004db60e@@QAE@ABUCRetailAllocator@@@Z	004db60e	004e3cd7	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (004e3cd7)
+delete	??1?$vector@VCConversation@@U?$allocator@VCConversation@@@std@@@std@@QAE@XZ	00440c40	007e5920	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (007e5920)
+delete	??1CThemeChannelVector@@QAE@XZ	007099e0	00709b10	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (00709b10)
+delete	?CActiveFile_Helper_004dfb5e@@YIXPAUCActiveFile@@@Z	004dfb5e	004e1bbb	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (004e1bbb)
+delete	?CTCCreatureOpinionOfHero_dtor@@YIXPAVCTCCreatureOpinionOfHero@@@Z	006866f0	006866d0	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (006866d0)
+delete	?CTCDoor_dtor@@YIXPAVCTCDoor@@@Z	00731330	00731310	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (00731310)
+delete	?CTCOverheadDisplay_dtor@@YIXPAVCTCOverheadDisplay@@@Z	007b80b0	007b8090	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (007b8090)
+delete	?CTCPerceiveThing_dtor@@YIXPAVCTCPerceiveThing@@@Z	007462f0	007462d0	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (007462d0)
+delete	?CTCScriptedControl_dtor@@YIXPAVCTCScriptedControl@@@Z	00719c70	00719c50	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (00719c50)
+delete	?DestructFirstMember_00440c40@@YIXPAX@Z	00440c40	007dd1c0	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (007dd1c0)
+delete	?DestructFirstMember_005142e0@@YIXPAX@Z	005142e0	006d58f0	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (006d58f0,007bb630)
+delete	?DestructFirstMember_007099e0@@YIXPAX@Z	007099e0	0070b320	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (0070b320)
+delete	?DestructMember_004db68f@@YIXPAX@Z	004db68f	004e0c3b	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (004e0c3b)
+delete	?DestructMember_004e1bbb@@YIXPAX@Z	004e1bbb	004e4913	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (004e4913)
+delete	?DestructMember_00780000@@YIXPAX@Z	00780000	00780310	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (00780310)
+delete	?DestructSecondMember_0070a7f0@@YIXPAX@Z	0070a7f0	0070b320	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (0070b320)
+delete	?DestructSecondMember_0075f2b0@@YIXPAX@Z	0075f2b0	007dd1c0	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (007dd1c0)
+delete	?GetSubDef@CDefClassBase@@QAE_NPAPAUCSubDef@@@Z	007ea960	007f59c0	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (007f59c0)
+delete	?OnInitialActivate@CTCTargetingAI@@QAEXXZ	007f59c0	008026a0	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (007f59c0,008026a0)
+delete	?OnInitialActivate@CTCTargetingBase@@QAEXXZ	007f59c0	007f98e0	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (007f98e0)
+delete	?UpdateAnimation@CTCDoor_Methods@@QAEXXZ	007308f0	007311f0	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (007311f0)
+delete	?UpdateOpenStatusTriggerTypePerson@CTCDoor_Methods@@QAEXXZ	00730f90	007311f0	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (007311f0)
+delete	?_M_erase@CCharStringSet@@QAEXPAU_Rb_tree_node_base@@@Z	004aba70	00709b10	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (00709b10)
+delete	?_Rb_tree_004dd4b1@map_T_004df9a0@std@@QAEXPAD0@Z	004dd4b1	004df9a0	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (004df9a0)
+delete	?clear@list_T_004db68f@std@@QAEXXZ	004da3e7	004db68f	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (004db68f)
+delete	?dtor_004e1bbb@@YIXPAUCActiveFile@@@Z	004e1bbb	004e1bbb	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (004e1bbb)
+delete	?dtor_0070a7f0@@YIXPAUTreeList@@@Z	0070a7f0	0070a7f0	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (0070a7f0)
+delete	?dtor_00780000@@YIXPAUTreeList@@@Z	00780000	00780000	respell_batch C_CTCTAB_2: every binder of this spelling is respelt (00780000)
+add	??_GCTCCarryable@@UAEPAXI@Z	004d833e	004d833e	respell_batch C_CTCTAB_2: the PDB spelling, bound by 004d833e
+add	??_GCTCStealableItemLocation@@UAEPAXI@Z	004d8998	004d8998	respell_batch C_CTCTAB_2: the PDB spelling, bound by 004d8998
+add	??0?$_List_base@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@1@@Z	004db60e	004db60e	respell_batch C_CTCTAB_2: the PDB spelling, bound by 004db60e
+add	??0?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@ABV?$allocator@VCAnimInit@@@1@@Z	004db674	004db674	respell_batch C_CTCTAB_2: the PDB spelling, bound by 004db674
+add	??1?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@XZ	004db68f	004db68f	respell_batch C_CTCTAB_2: the PDB spelling, bound by 004db68f
+add	?clear@?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXXZ	004da3e7	004db68f	respell_batch C_CTCTAB_2: the PDB spelling, bound by 004db68f
+add	??0?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@ABU?$less@PAX@1@ABV?$allocator@U?$pair@QAXM@std@@@1@@Z	004dd4b1	004df9a0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 004df9a0
+add	??0?$map@PAXMU?$less@PAX@std@@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@XZ	004df9a0	004df9a0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 004df9a0
+add	??_GCTCAnimatingObject@@UAEPAXI@Z	004e0c3b	004e0c3b	respell_batch C_CTCTAB_2: the PDB spelling, bound by 004e0c3b
+add	?clear@?$_List_base@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAEXXZ	004dfb5e	004e1bbb	respell_batch C_CTCTAB_2: the PDB spelling, bound by 004e1bbb
+add	??1?$_List_base@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAE@XZ	004e1bbb	004e1bbb	respell_batch C_CTCTAB_2: the PDB spelling, bound by 004e1bbb
+add	??_GCTCHaste@@UAEPAXI@Z	004e2b68	004e2b68	respell_batch C_CTCTAB_2: the PDB spelling, bound by 004e2b68
+add	??_GCTCEntityEvents@@UAEPAXI@Z	004e4913	004e4913	respell_batch C_CTCTAB_2: the PDB spelling, bound by 004e4913
+add	??_GCTCHeroStats@@UAEPAXI@Z	005814c9	005814c9	respell_batch C_CTCTAB_2: the PDB spelling, bound by 005814c9
+add	??1CTCCreatureOpinionOfHero@@UAE@XZ	006866f0	006866d0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 006866d0
+add	??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z	006866d0	006866d0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 006866d0
+add	??_GCTCRegionFollower@@UAEPAXI@Z	006af080	006af080	respell_batch C_CTCTAB_2: the PDB spelling, bound by 006af080
+add	??_GCTCFollowed@@UAEPAXI@Z	006d58f0	006d58f0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 006d58f0
+add	??1?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAE@XZ	007099e0	007099e0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007099e0
+add	??1?$_List_base@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@XZ	0070a7f0	0070a7f0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 0070a7f0
+add	??_GCTCTextureDecal@@UAEPAXI@Z	0070b320	0070b320	respell_batch C_CTCTAB_2: the PDB spelling, bound by 0070b320
+add	??1CTCScriptedControl@@UAE@XZ	00719c70	00719c50	respell_batch C_CTCTAB_2: the PDB spelling, bound by 00719c50
+add	??_GCTCScriptedControl@@UAEPAXI@Z	00719c50	00719c50	respell_batch C_CTCTAB_2: the PDB spelling, bound by 00719c50
+add	??_GCTCSmokeGenerator@@UAEPAXI@Z	00723240	00723240	respell_batch C_CTCTAB_2: the PDB spelling, bound by 00723240
+add	?OnInitialActivate@CTCDoor@@UAEXXZ	007306c0	007306c0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007306c0
+add	?FrameUpdate@CTCDoor@@UAEXXZ	007311f0	007311f0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007311f0
+add	?UpdateAnimation@CTCDoor@@IAEXXZ	007308f0	007311f0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007311f0
+add	?UpdateOpenStatusTriggerTypePerson@CTCDoor@@IAEXXZ	00730f90	007311f0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007311f0
+add	??1CTCDoor@@UAE@XZ	00731330	00731310	respell_batch C_CTCTAB_2: the PDB spelling, bound by 00731310
+add	??_GCTCDoor@@UAEPAXI@Z	00731310	00731310	respell_batch C_CTCTAB_2: the PDB spelling, bound by 00731310
+add	??_GCTCJackShield@@UAEPAXI@Z	00731a50	00731a50	respell_batch C_CTCTAB_2: the PDB spelling, bound by 00731a50
+add	??1CTCPerceiveThing@@UAE@XZ	007462f0	007462d0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007462d0
+add	??_GCTCPerceiveThing@@UAEPAXI@Z	007462d0	007462d0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007462d0
+add	??1?$_List_base@VCQuestReward@CTCHeroGuide@@V?$allocator@VCQuestReward@CTCHeroGuide@@@std@@@std@@QAE@XZ	00780000	00780000	respell_batch C_CTCTAB_2: the PDB spelling, bound by 00780000
+add	??_GCTCHeroGuide@@UAEPAXI@Z	00780310	00780310	respell_batch C_CTCTAB_2: the PDB spelling, bound by 00780310
+add	??1CTCOverheadDisplay@@UAE@XZ	007b80b0	007b8090	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007b8090
+add	??_GCTCOverheadDisplay@@UAEPAXI@Z	007b8090	007b8090	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007b8090
+add	??_GCTCTrespasser@@UAEPAXI@Z	007bb630	007bb630	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007bb630
+add	??_GCTCCreatureFlyOnSpline@@UAEPAXI@Z	007dd1c0	007dd1c0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007dd1c0
+add	??_GCTCDeadShotInThingTracker@@UAEPAXI@Z	007e3570	007e3570	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007e3570
+add	??_GCTCBetting@@UAEPAXI@Z	007e5920	007e5920	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007e5920
+add	?OnInitialActivate@CTCTargetingBase@@UAEXXZ	007f59c0	007f59c0	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007f59c0
+add	??_GCTCTargetingBase@@UAEPAXI@Z	007f5d00	007f5d00	respell_batch C_CTCTAB_2: the PDB spelling, bound by 007f5d00

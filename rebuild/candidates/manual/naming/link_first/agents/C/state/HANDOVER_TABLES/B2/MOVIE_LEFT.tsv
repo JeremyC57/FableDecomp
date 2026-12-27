@@ -1,0 +1,200 @@
+# When the deleting destructor of the movie handle (home 0x006E7BD0, 87 bytes) comes out right, 27 Dec 2026 (D1, CB2). All movie rows rest until whole script files are built.
+# 1. Some function of the object calls ~Movie (0x006E7B80) out of line, and 2. the class text shows the body of ~CCountedPointer (0x006E7AB0). The body then changes what VC7.1 expands in the own function.
+# Condition 2 is an inference from CB2's ten rows: 0x00DEB000 calls ~Movie twice in Fable.exe and has the 46-byte copy all the same while 0x006E7AB0 is only declared.
+row	calls of 0x006E7AB0 in Fable.exe	calls of 0x006E7B80 in Fable.exe	group	size of ??_GCScriptGameResourceObjectMovieBase at HEAD (retail 87)	tried	result
+006e7630	0	0	neither is called	30	no	
+00ce15e0	1	0	only ~CCountedPointer is called	not in the object	yes	with SCOPED_MOVIE_PASS33: ??_G right, own function not equal (937 bytes); the same with the handle in a local struct: not equal (937 bytes); never-called helper that destroys one movie handle: ??_G 87 and ~Movie 66 right, but the own function calls ~Movie instead of expanding it (937 bytes for 954): helper behind
+00ce7670	0	0	neither is called	46	no	
+00cf18d0	11	0	only ~CCountedPointer is called	46	no	
+00cf2b70	11	0	only ~CCountedPointer is called	46	no	
+00cf3d20	11	0	only ~CCountedPointer is called	46	no	
+00cf68c0	6	0	only ~CCountedPointer is called	46	no	
+00cfce90	4	0	only ~CCountedPointer is called	46	no	
+00cff9a0	1	0	only ~CCountedPointer is called	46	no	
+00d01630	4	0	only ~CCountedPointer is called	46	no	
+00d04ae0	6	0	only ~CCountedPointer is called	46	no	
+00d05910	0	0	neither is called	46	no	
+00d059b0	0	0	neither is called	46	no	
+00d05a60	4	0	only ~CCountedPointer is called	46	no	
+00d05fe0	0	0	neither is called	46	no	
+00d06080	0	0	neither is called	46	no	
+00d06130	4	0	only ~CCountedPointer is called	46	no	
+00d067a0	3	0	only ~CCountedPointer is called	46	no	
+00d07490	4	0	only ~CCountedPointer is called	46	no	
+00d07e50	6	0	only ~CCountedPointer is called	46	no	
+00d09010	9	0	only ~CCountedPointer is called	46	no	
+00d0a830	2	0	only ~CCountedPointer is called	46	no	
+00d0c410	5	0	only ~CCountedPointer is called	46	no	
+00d0d910	9	0	only ~CCountedPointer is called	46	no	
+00d0f640	1	0	only ~CCountedPointer is called	46	no	
+00d11930	5	0	only ~CCountedPointer is called	46	no	
+00d13580	2	0	only ~CCountedPointer is called	46	no	
+00d17f20	2	0	only ~CCountedPointer is called	46	no	
+00d18df0	2	0	only ~CCountedPointer is called	46	no	
+00d19bd0	2	0	only ~CCountedPointer is called	46	no	
+00d1a740	1	0	only ~CCountedPointer is called	46	no	
+00d1b200	7	0	only ~CCountedPointer is called	46	no	
+00d1fd30	2	0	only ~CCountedPointer is called	46	no	
+00d21b40	2	0	only ~CCountedPointer is called	46	no	
+00d22880	1	0	only ~CCountedPointer is called	not in the object	yes	with SCOPED_MOVIE_PASS33: ??_G right, own function not equal (1694 bytes); the same with the handle in a local struct: not equal (1742 bytes); never-called helper that destroys one movie handle: ??_G 87 and ~Movie 66 right, but the own function calls ~Movie instead of expanding it (1694 bytes for 1711): helper behind
+00d22f30	7	0	only ~CCountedPointer is called	46	no	
+00d24a40	4	0	only ~CCountedPointer is called	46	no	
+00d27050	1	0	only ~CCountedPointer is called	46	no	
+00d29880	1	0	only ~CCountedPointer is called	46	no	
+00d29db0	1	0	only ~CCountedPointer is called	not in the object	yes	with SCOPED_MOVIE_PASS33: ??_G right, own function not equal (946 bytes); the same with the handle in a local struct: not equal (928 bytes)
+00d2a180	1	0	only ~CCountedPointer is called	not in the object	yes	with SCOPED_MOVIE_PASS33: ??_G right, own function not equal (1576 bytes); the same with the handle in a local struct: not equal (1568 bytes)
+00d2d930	4	0	only ~CCountedPointer is called	46	no	
+00d2ed20	3	0	only ~CCountedPointer is called	46	no	
+00d30030	2	0	only ~CCountedPointer is called	46	no	
+00d321c0	1	0	only ~CCountedPointer is called	46	no	
+00d32630	1	1	both are called	46	yes	the declared-only ~CCountedPointer line taken away: ??_G right (87 bytes), own function not equal (621 bytes)
+00d3d150	3	3	both are called	46	no	
+00d3e2e0	4	4	both are called	46	no	
+00d496f0	1	0	only ~CCountedPointer is called	46	no	
+00d49a20	1	0	only ~CCountedPointer is called	46	no	
+00d4dea0	4	5	both are called	46	no	
+00d50c60	2	2	both are called	46	no	
+00d55e90	1	0	only ~CCountedPointer is called	46	no	
+00d56790	1	3	both are called	46	no	
+00d58490	2	6	both are called	46	no	
+00d5ae70	2	7	both are called	46	no	
+00d5e0c0	1	7	both are called	46	no	
+00d62480	4	11	both are called	46	no	
+00d6d080	1	0	only ~CCountedPointer is called	46	no	
+00d6d670	1	2	both are called	46	no	
+00d706e0	4	1	both are called	46	yes	the declared-only ~CCountedPointer line taken away: ??_G right (87 bytes), own function not equal (4771 bytes)
+00d732f0	1	0	only ~CCountedPointer is called	not in the object	no	
+00d77690	2	3	both are called	46	no	
+00d7aa30	1	0	only ~CCountedPointer is called	46	no	
+00d7b510	1	3	both are called	46	yes	the declared-only ~CCountedPointer line taken away: ??_G right (87 bytes), own function not equal (3507 bytes)
+00d7c470	1	0	only ~CCountedPointer is called	46	no	
+00d7fc70	1	0	only ~CCountedPointer is called	46	no	
+00d823a0	1	0	only ~CCountedPointer is called	46	no	
+00d848d0	1	0	only ~CCountedPointer is called	46	no	
+00d872d0	1	0	only ~CCountedPointer is called	46	no	
+00d886b0	1	5	both are called	46	no	
+00d89ad0	1	0	only ~CCountedPointer is called	46	no	
+00d8abf0	3	2	both are called	46	no	
+00d8bcd0	5	14	both are called	46	no	
+00d92940	2	3	both are called	46	no	
+00da2ca0	1	0	only ~CCountedPointer is called	46	no	
+00db6c60	1	4	both are called	46	no	
+00dbf2d0	1	0	only ~CCountedPointer is called	46	no	
+00dc0ff0	1	0	only ~CCountedPointer is called	46	no	
+00dc4d70	2	3	both are called	46	no	
+00dc5f80	2	2	both are called	46	no	
+00dc93f0	4	1	both are called	46	yes	the declared-only ~CCountedPointer line taken away: ??_G right (87 bytes), own function not equal (4536 bytes)
+00dd03d0	1	2	both are called	46	no	
+00dd1af0	1	2	both are called	46	no	
+00dd4ad0	1	2	both are called	46	yes	the declared-only ~CCountedPointer line taken away: ??_G right (87 bytes), own function not equal (3450 bytes)
+00dd6a60	5	4	both are called	46	no	
+00ddd430	2	0	only ~CCountedPointer is called	46	no	
+00ddf090	2	4	both are called	46	no	
+00de2610	4	4	both are called	46	no	
+00de4cb0	3	7	both are called	46	no	
+00de6c20	2	11	both are called	46	no	
+00de8370	0	4	only the destructor is called	46	no	
+00dea3f0	2	4	both are called	46	no	
+00deb000	1	2	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00dee2e0	1	5	both are called	46	no	
+00df0750	1	0	only ~CCountedPointer is called	46	no	
+00df0b70	1	0	only ~CCountedPointer is called	46	no	
+00df2d30	1	0	only ~CCountedPointer is called	46	no	
+00df3e50	1	0	only ~CCountedPointer is called	46	no	
+00df4be0	1	0	only ~CCountedPointer is called	not in the object	yes	with SCOPED_MOVIE_PASS33: ??_G right, own function not equal (515 bytes); the same with the handle in a local struct: not equal (515 bytes); Main inline in the class form: ??_G 46, not equal (592); never-called helper that destroys one movie handle: ??_G 87 and ~Movie 66 right, but the own function calls ~Movie instead of expanding it (515 bytes for 531): helper before, behind, and with optimize("s"); with Main in the class form, so that it is compiled first, the own function has other bytes in five more forms (539 to 595)
+00df5000	1	0	only ~CCountedPointer is called	46	no	
+00df80b0	2	1	both are called	46	yes	equal only with the declared-only switch (then ??_G 46); without it, and with SCOPED_MOVIE_PASS33: ??_G right, 1970 bytes; Main inline in the class form: ??_G 46, 2054 bytes
+00df9e00	1	0	only ~CCountedPointer is called	46	no	
+00dfded0	1	0	only ~CCountedPointer is called	46	no	
+00e06440	1	1	both are called	46	yes	the declared-only ~CCountedPointer line taken away: ??_G right (87 bytes), own function not equal (4580 bytes)
+00e0a820	1	0	only ~CCountedPointer is called	46	no	
+00e12330	1	0	only ~CCountedPointer is called	46	no	
+00e12f20	2	0	only ~CCountedPointer is called	46	no	
+00e137b0	2	0	only ~CCountedPointer is called	46	no	
+00e18630	1	0	only ~CCountedPointer is called	46	no	
+00e19d80	4	3	both are called	46	no	
+00e1cd40	2	0	only ~CCountedPointer is called	46	no	
+00e1d7b0	1	0	only ~CCountedPointer is called	46	no	
+00e292c0	1	0	only ~CCountedPointer is called	not in the object	no	
+00e295e0	1	0	only ~CCountedPointer is called	46	no	
+00e2a320	1	2	both are called	46	no	
+00e2a900	1	0	only ~CCountedPointer is called	46	no	
+00e3bb70	4	6	both are called	46	no	
+00e3eb10	1	2	both are called	46	no	
+00e40e80	11	14	both are called	46	no	
+00e44ea0	2	19	both are called	46	no	
+00e50fd0	3	14	both are called	46	no	
+00e54e90	2	5	both are called	46	no	
+00e58d40	1	14	both are called	46	no	
+00e5b3b0	1	7	both are called	46	no	
+00e5fd40	3	2	both are called	46	no	
+00e63890	2	0	only ~CCountedPointer is called	46	no	
+00e64fb0	5	15	both are called	46	no	
+00e6ea30	0	2	only the destructor is called	30	no	
+00e6fc40	1	1	both are called	46	no	
+00e71980	0	2	only the destructor is called	30	no	
+00e72630	1	1	both are called	46	no	
+00e776f0	1	3	both are called	46	no	
+00e78100	1	0	only ~CCountedPointer is called	46	no	
+00e78630	4	8	both are called	46	no	
+00e799f0	3	6	both are called	46	no	
+00e801a0	2	3	both are called	46	no	
+00e87030	2	9	both are called	46	no	
+00e8a2b0	1	0	only ~CCountedPointer is called	46	no	
+00e90be0	2	7	both are called	46	no	
+00e96660	1	0	only ~CCountedPointer is called	not in the object	no	
+00e97070	3	4	both are called	46	no	
+00e9aeb0	1	0	only ~CCountedPointer is called	46	no	
+00e9bbc0	1	0	only ~CCountedPointer is called	46	no	
+00e9cfd0	2	1	both are called	46	no	
+00ea2720	1	0	only ~CCountedPointer is called	46	no	
+00ea36b0	1	5	both are called	46	no	
+00ea8f40	1	9	both are called	46	no	
+00eaafe0	4	4	both are called	46	no	
+00eabb30	4	4	both are called	46	no	
+00eac5b0	4	4	both are called	46	no	
+00eacf00	4	4	both are called	46	no	
+00eadbb0	4	5	both are called	46	no	
+00eaf1e0	1	3	both are called	46	no	
+00eaf810	2	5	both are called	46	no	
+00eb10c0	2	2	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00eb15c0	2	3	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00eb19c0	2	2	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00eb23e0	3	3	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00eb2900	2	3	both are called	46	no	
+00eb2dc0	2	3	both are called	46	no	
+00eb3280	2	3	both are called	46	no	
+00eb3740	2	2	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00eb40c0	2	4	both are called	46	no	
+00eb4760	1	2	both are called	46	no	
+00eb4f80	2	2	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00eb5750	2	4	both are called	46	yes	the declared-only ~CCountedPointer line taken away: ??_G right (87 bytes), own function not equal (1434 bytes)
+00eb5d50	2	3	both are called	46	no	
+00eb8900	1	5	both are called	46	no	
+00eb9980	1	25	both are called	46	no	
+00ebcf70	5	2	both are called	46	no	
+00ece7f0	4	9	both are called	46	no	
+00ed17d0	1	15	both are called	46	no	
+00ed2bb0	2	0	only ~CCountedPointer is called	46	no	
+00ed5830	1	4	both are called	46	no	
+00ed8680	1	2	both are called	46	no	
+00edd170	1	19	both are called	46	no	
+00edf3a0	2	1	both are called	46	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00edfa00	2	1	both are called	46	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00ee1e40	1	5	both are called	46	no	
+00ee2db0	1	0	only ~CCountedPointer is called	46	no	
+00ee76f0	1	0	only ~CCountedPointer is called	46	no	
+00ee8390	1	0	only ~CCountedPointer is called	46	no	
+00eea020	1	0	only ~CCountedPointer is called	46	no	
+00eea460	1	0	only ~CCountedPointer is called	46	no	
+00eeaef0	0	5	only the destructor is called	30	no	
+00efa4f0	1	3	both are called	46	no	
+00efc500	2	1	both are called	not in the object	yes	CB2, 27 Dec, two forms: 0x006E7AB0 only declared: own function equal, ~Movie 25 bytes for 66, ??_G 46; its body visible: both copies right, own function not equal
+00efdc40	4	4	both are called	46	no	
+00f00c90	0	2	only the destructor is called	30	no	
+00f01480	1	0	only ~CCountedPointer is called	46	no	
+00f02210	1	0	only ~CCountedPointer is called	46	no	
+00f0a960	1	3	both are called	46	yes	the declared-only ~CCountedPointer line taken away: ??_G right (87 bytes), own function not equal (1968 bytes)
+00f0bb10	1	0	only ~CCountedPointer is called	46	no	
+00f0fb70	2	9	both are called	46	no	
+00f170c0	1	2	both are called	46	no	

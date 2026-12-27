@@ -1,0 +1,6 @@
+address	field	old	new
+0071e130	name	CTCHeroMorph::ApplyChanges	CTCHeroMorph::DoMorphUpdate
+007edcd0	name	CTCCarriedActionUseFish::vfunc_32	CTCCarriedActionUseFish::OnActionUseInHand
+0071b800	name	CMessageOnMorphChanged::CMessageOnMorphChanged	NTCMessages::CMessageOnMorphChanged::CMessageOnMorphChanged
+004cb750	name	CMessageClearPrimitives::CMessageClearPrimitives	NTCMessages::CMessageClearPrimitives::CMessageClearPrimitives
+005d8c90	name	CMessageOnPickup::CMessageOnPickup	NTCMessages::CMessageOnPickup::CMessageOnPickup

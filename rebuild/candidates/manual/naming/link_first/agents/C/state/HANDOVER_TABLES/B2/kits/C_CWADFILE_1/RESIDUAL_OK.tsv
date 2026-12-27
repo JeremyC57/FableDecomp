@@ -1,0 +1,3 @@
+symbol	reason
+??0CWADFile@@QAE@PAVCBankFileAsync@@@Z	respell_batch: the text census greps `CWADFile::CWADFile`, which also matches 4 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A39B40
+??0CWADFile@@QAE@PAVCBankFileAsync@@ABVCWideString@@W4FileAccessType@@K@Z	respell_batch: the text census greps `CWADFile::CWADFile`, which also matches 4 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A39D80

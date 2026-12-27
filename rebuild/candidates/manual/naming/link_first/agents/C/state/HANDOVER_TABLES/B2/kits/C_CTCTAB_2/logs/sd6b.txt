@@ -1,0 +1,4 @@
+== C_CTCTAB_2 59 objects, rc 0 missing 
+strong-definition pre-check: 59 row objects, 128 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+new-self check (S2_CST-2): 53 new selves (0 homes define no copy, 0 anonymous-namespace), 3057 candidate objects read (24 landed compiled, 0 not compilable), 2 define the self: 2 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies list
+SD6BDONE

@@ -1,0 +1,4 @@
+action	address	symbol	basis	note
+delete	0071b800	??0CMessageOnMorphChanged@@QAE@XZ	the row has its real name now (FableWin.pdb)	was:??0CMessageOnMorphChanged@@QAE@XZ
+delete	004cb750	??0CMessageClearPrimitives@@QAE@XZ	the row has its real name now (FableWin.pdb)	was:??0CMessageClearPrimitives@@QAE@XZ
+delete	005d8c90	??0CMessageOnPickup@@QAE@XZ	the row has its real name now (FableWin.pdb)	was:??0CMessageOnPickup@@QAE@XZ

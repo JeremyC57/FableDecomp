@@ -1,0 +1,6 @@
+address	name	evidence
+00712df0	NTCScriptedControl::CActionTalkedTo::CActionTalkedTo	Ego_r.pdb, FableWin.pdb and Ego_d.pdb: ??0CActionTalkedTo@NTCScriptedControl@@QAE@AAVCThing@@AAVCScriptConversation@1@@Z; stores the class table 0x0126580C (RTTI .?AVCActionTalkedTo@NTCScriptedControl@@)
+00717e60	NTCScriptedControl::CScriptConversation::CScriptConversation	FableWin.pdb and Ego_d.pdb: ??0CScriptConversation@NTCScriptedControl@@QAE@XZ; stores the class table 0x01265520 (RTTI .?AVCScriptConversation@NTCScriptedControl@@)
+0071a500	NTCScriptedControl::CActionOverheadTalkToThing::GetActionName	FableWin.pdb and Ego_d.pdb: ?GetActionName@CActionOverheadTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ; slot 4 of the class table 0x012659FC
+00903590	NTCScriptedControl::CActionPlayCombatAnimation::CActionPlayCombatAnimation	Ego_r.pdb, FableWin.pdb and Ego_d.pdb: ??0CActionPlayCombatAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1111@Z; stores the class table 0x0128D728 (RTTI .?AVCActionPlayCombatAnimation@NTCScriptedControl@@)
+00905180	NTCScriptedControl::CActionFollowCreature::CActionFollowCreature	Ego_r.pdb, FableWin.pdb and Ego_d.pdb: ??0CActionFollowCreature@NTCScriptedControl@@QAE@AAVCThing@@M_N@Z; stores the class table 0x0128D838 (RTTI .?AVCActionFollowCreature@NTCScriptedControl@@)

@@ -1,0 +1,4 @@
+address	name	evidence
+00d8f6d0	NScript::CQ_HobbeCaveScript::CHobbeLarder::Main	slot 1 of the CHobbeLarder table 0x012D5998; Ego_r.pdb and FableWin.pdb
+00e0d6a0	NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss::OnPredicateFail	slot 5 of the CUndeadRisingZombieAttackerBoss table 0x012DFFDC; Ego_r.pdb and FableWin.pdb
+00e1bc70	NScript::CQ_WizardBattleScript::CInitialScreamerPoint::Main	slot 1 of the CInitialScreamerPoint table 0x012E10CC; Ego_r.pdb and FableWin.pdb

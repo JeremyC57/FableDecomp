@@ -1,0 +1,20 @@
+004dabbc | editor: ED3 | C: claimed given by A (no editor of A has an open edit in them): names found by R4 | WIP: ED4/DOUBLE_NAMES/functions_1.tsv
+00727580 | editor: - | C: claimed given by A: ADDED_BASES.tsv, faulty tables of abstract bases | WIP: ED4/own_pdb_rows.tsv
+00727c20 | editor: - | C: claimed given by A from B's hand-over: B_CALLERNAMES_5 (agents/B/state/HANDOVER_2026-12-23/B_CALLE | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00728000 | editor: - | C: claimed name fixes of reader R2 without header edits, kits R2_PLAIN_1 to _6 | WIP: ED4/DOUBLE_NAMES/functions_1.tsv ED4/DOUBLE_NAMES/variables.tsv
+00728590 | editor: ED2 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: -
+00753170 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: ED3/VT_rows.tsv
+00753290 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
+00755460 | editor: ED3 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: ED3/VT_rows.tsv
+0075a480 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+0075aa80 | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
+0075c020 | editor: ED3 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00787ddc | editor: ED3 | C: claimed given by A from B: class table rows of ED3 (name_risk/research/editors/ROWS_TABLES_B.tsv,  | WIP: -
+007a6650 | editor: - | C: claimed second machine (D2): neighbours of C_ACTPTR_1, C_APPEAR_1 and C_COMBATACT_1 | WIP: ED4/DOUBLE_NAMES/variables.tsv
+007a66a0 | editor: ED1 | C: claimed given by A: ED1's SIG_1 to SIG_4 as a whole (never built), 00857520 from CALLS_4, and the  | WIP: ED1/SIG_1/ROWS_FOR_MAIN.tsv ED1/SIG_1/kit1_rows.txt ED1/SIG_1/plan.tsv ED4/DOUBLE_NAMES/functions_1.tsv
+007a69f0 | editor: ED2 | C: claimed given by A: rows of ED2's list of differing copies, for the cure work of C | WIP: -
+007a6df0 | editor: ED3 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: -
+007e14c0 | editor: ED1 | C: claimed given by A: ED1's SIG_1 to SIG_4 as a whole (never built), 00857520 from CALLS_4, and the  | WIP: ED1/SIG_1/ROWS_FOR_MAIN.tsv ED1/SIG_1/kit1_rows.txt ED1/SIG_1/plan.tsv ED4/DOUBLE_NAMES/functions_1.tsv
+007e1990 | editor: - | C: claimed given by A from B's hand-over: B_CALLERNAMES_5 (agents/B/state/HANDOVER_2026-12-23/B_CALLE | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+007e1aa0 | editor: ED3 | C: claimed given by A: the deleting destructors of agents/C/plans/SDD_NAMES.tsv that A held, and ED1' | WIP: -
+rows 26 hits 19

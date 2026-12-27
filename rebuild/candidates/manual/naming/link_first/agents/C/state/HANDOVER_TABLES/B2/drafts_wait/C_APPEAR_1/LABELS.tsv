@@ -1,0 +1,2 @@
+address	name	evidence
+007a6650	NTCMessages::CMessageOnMeshReplaced::CMessageOnMeshReplaced	FableWin.pdb: ??0CMessageOnMeshReplaced@NTCMessages@@QAE@XZ, function 14 of tc_graphic_appearance_replaceable_mesh.obj; stores the class table 0x0126CB54

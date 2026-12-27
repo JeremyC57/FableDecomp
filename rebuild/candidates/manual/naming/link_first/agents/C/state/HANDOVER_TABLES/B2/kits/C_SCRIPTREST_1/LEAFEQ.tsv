@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d33280	?Main@CSwordVoid@CQ_EndGameBossBattleScript@NScript@@EAEXXZ	?Main@CSwordVoid@CQ_EndGameBossBattleScript@NScript@@EAEXXZ
+00d9e930	??0CBriarRose@CQ_MinionCampScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CBriarRose@CQ_MinionCampScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d9feb0	??_GCBriarRose@CQ_MinionCampScript@NScript@@UAEPAXI@Z	??_GCBriarRose@CQ_MinionCampScript@NScript@@UAEPAXI@Z
+00d9fed0	??1CBriarRose@CQ_MinionCampScript@NScript@@UAE@XZ	??1CBriarRose@CQ_MinionCampScript@NScript@@UAE@XZ
+00e7ef70	??0CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	??0CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e7f1f0	??_GCFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UAEPAXI@Z	??_GCFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UAEPAXI@Z
+00e7f210	??1CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UAE@XZ	??1CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@UAE@XZ
