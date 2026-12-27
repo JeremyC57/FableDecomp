@@ -1,0 +1,18 @@
+# leaf ?GetBetterTeleportPos@CAIStateGroupGuildmasterMethods@@QAE_NAAVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+EQ	EQ	00c46e90	b	pickany	22	22	n	n	?GetLength@C2DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	?Distance2D@@YAMABVC3DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CThingPointer@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CThingPointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CThingPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?IS_THING_ALIVE@@YA_NABQAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Brain@CAIStateGroupGuildmasterMethods@@QBEPAVCAIBrain@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupGuildmasterMethods@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Enemy@CAIStateGroupGuildmasterMethods@@QAEAAVCBaseIntelligentPointer@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?LastTeleportMarker@CAIStateGroupGuildmasterMethods@@QAEAAUCThingPointer@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Markers@CAIStateGroupGuildmasterMethods@@QAEAAUCThingPointerVector@@XZ
+EQ	EQ	004a9710	t	pickany	30	30	n	y	??_GCThingPointer@@UAEPAXI@Z

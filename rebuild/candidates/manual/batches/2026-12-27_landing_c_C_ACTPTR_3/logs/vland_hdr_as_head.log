@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00845350   RELOCATION_MATCH PASS   Initialise
+0094d020   RELOCATION_MATCH PASS   Update
+
+WINS: 2
+  00845350 RELOCATION_MATCH CCreatureAction_ShowTrophy::?Initialise@CCreatureAction_ShowTrophy@@UAEXXZ
+  0094d020 RELOCATION_MATCH CAIStateGroup_GameMaster::?Update@CAIStateGroup_GameMaster@@MAEXXZ
+addr       parity           behav  name
+008455c0   RELOCATION_MATCH PASS   PerformAction
+00956ce0   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 2
+  008455c0 RELOCATION_MATCH CCreatureAction_ShowTrophy::?PerformAction@CCreatureAction_ShowTrophy@@UAEXXZ
+  00956ce0 RELOCATION_MATCH CAIStateGroup_BriarRoseWillUse::?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ
+addr       parity           behav  name
+008c4cb0   RELOCATION_MATCH PASS   Initialise
+00977820   RELOCATION_MATCH PASS   GetBetterTeleportPos
+
+WINS: 2
+  008c4cb0 RELOCATION_MATCH CCreatureAction_WaspQueenDeath::?Initialise@CCreatureAction_WaspQueenDeath@@UAEXXZ
+  00977820 RELOCATION_MATCH CAIStateGroup_Guildmaster::?GetBetterTeleportPos@CAIStateGroup_Guildmaster@@IAE_NAAVC3DVector@@@Z

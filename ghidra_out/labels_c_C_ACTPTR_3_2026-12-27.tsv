@@ -1,0 +1,2 @@
+address	name	evidence
+00977820	CAIStateGroup_Guildmaster::GetBetterTeleportPos	Ego_r.pdb and FableWin.pdb: ?GetBetterTeleportPos@CAIStateGroup_Guildmaster@@IAE_NAAVC3DVector@@@Z

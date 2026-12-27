@@ -1,198 +1,84 @@
-// CAIStateGroup_GameMaster::Update() -- adopt the work building as the tavern; when not yet seated walk to a seat, attach to the table's game; then, while the hero is not following, keep the TABLE_GAME mode in step with the game state and either offer the hero a game or run the base behaviour; terminate when anything fails
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Grade: RELOCATION_MATCH -- levers: out-parameter GetInterface for the village member (merges the HasTC test), named
-//   interaction target, shared ChooseAction() tail via continue, named item in CIntelligentPointer operator=
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0094D020, 1040 bytes, plain ret.
-// Callees: CBaseIntelligentPointer ctor 0x00A01B10 / GetPItem 0x00A01B50 / SetPItem 0x00A01B90 / dtor 0x00A01C10
-//   (CIntelligentPointer<CThingBuilding> vtable 0x01244344), AIAction_DoNothing 0x0097E200, Terminate 0x008FCF40,
-//   CAIStateGroup_GoToPub::WalktoSeatAndSit 0x00949580, IS_THING_ALIVE<CIntelligentPointer<CThingObject> > 0x0078B2A0 (__fastcall),
-//   CVectorMap::LowerBound 0x0040F020 / const 0x004365B0 (same-TU stand-ins), CTCTavernGame::RegisterGameMaster 0x0094D430,
-//   CTCVillageMember::GetPVillage 0x007EE540, GetPlayerManager 0x008FCF90, CPlayerManager::GetMainPlayer 0x00449970,
-//   CPlayer::GetPControlledCreature 0x00487DC0, CTCFollowed::IsFollower 0x006D4D70, CTCRegionFollower::IsRegionFollower 0x006AEB60,
-//   CTCCreatureModeManager::AddMode 0x0073AE10 / RemoveMode 0x0073ABA0, CWorld::GetFrame 0x0049D870,
-//   OfferPlayerAGame 0x0094CE60, the group's virtual slots 14 (+0x38) and 15 (+0x3c), the hero component's slot 33 (+0x84).
-// Layout: CAIStateGroup_GameMaster derives CAIStateGroup_GoToPub (Ego_r.pdb): PPub +0x14, PTable +0x24,
-//   ActionPointIndex +0x64, Sitting +0x70, HandsOffMode +0xa0, TimeNextReactToPlayer +0xa8; retail CThingAICreature
-//   WorkBuilding +0x170 (landed 0x0094C900). Modelled locally (flattened bases, no engine header for the group).
-// Name fix (agentNF7 2026-11-10): the local CInterfaceMap stand-in replaced by the shared CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<...> > (engine/CVectorMap.h), so LowerBound binds the PDB spelling (0x0040F020 / const 0x004365B0).
-
-#include "fable_compiler.h"
-class CTCBase;
-class CBaseObject { };
-class CThing;
-class CThingBuilding;
-#include "engine/ETCInterfaceType.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;   // LowerBound 0x0040F020 / const 0x004365B0
-#pragma auto_inline(off)
-// (the CVectorMap LowerBound bodies are the shared header's same-TU noinline templates)
-#pragma auto_inline(on)
-
+// CAIStateGroup_GameMaster::Update() -- takes the work building as the pub, walks to the seat, joins the game of the table, then runs the table until this creature
+//   follows the hero or an action fails
+// Leaf: ?Update@CAIStateGroup_GameMaster@@MAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0094D020, 1035 bytes.
+// Name: Ego_r.pdb and FableWin.pdb.
+// Slot 12 of the class table 0x0128BFC4.
+// Callees: CAIStateGroup_GoToPub::WalktoSeatAndSit 0x00949580, CTCTavernGame::RegisterGameMaster 0x0094D430, CTCVillageMember::GetPVillage 0x007EE540,
+//   CTCFollowed::IsFollower 0x006D4D70, CTCRegionFollower::IsRegionFollower 0x006AEB60, CTCCreatureModeManager::AddMode 0x0073AE10 and RemoveMode 0x0073ABA0,
+//   OfferPlayerAGame 0x0094CE60.
+// GetSeat and ChooseAction are virtual (slots 14 and 15). CVectorMap::LowerBound is the const one 0x004365B0 for the village member, the followers and the region
+//   followers, else 0x0040F020.
+// Class table in the object: CIntelligentPointer<CThingBuilding> 0x01244344, of the pointer value that an assignment makes.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEALACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
+#define FABLE_RETAIL_CAISTATEGROUP_GOTOPUB
+#define FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_WALKTOSEATANDSIT
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
+#define FABLE_RETAIL_CTHINGAICREATURE_WORKBUILDING
+#define FABLE_RETAIL_CTCTAVERNGAME
+#define FABLE_RETAIL_CTCTAVERNGAME_REGISTERGAMEMASTER
+#define FABLE_RETAIL_GOTOPUB_DRINK_PASS27
+#define FABLE_RETAIL_CTCTAVERNGAMEMASTER_SETGAME
+#define FABLE_RETAIL_CTCREGIONFOLLOWER
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CIntelligentPointer.h"
-struct CBuildingPointer : CBaseIntelligentPointer {          // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
-    virtual void v00();
-    FABLE_FORCEINLINE CBuildingPointer(CThingBuilding* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    FABLE_FORCEINLINE CBuildingPointer& operator=(const CBuildingPointer& other) { CBaseObject* item = other.CBaseIntelligentPointer::GetPItem(); SetPItem(item); return *this; }
-    FABLE_FORCEINLINE CThingBuilding* GetPItem() const { return (CThingBuilding*)CBaseIntelligentPointer::GetPItem(); }
-};
-class CThingObject;
-template <class T> bool __fastcall IS_THING_ALIVE(const T& p);   // 0x0078B2A0 = ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingObject@@@@@@ (FableWin.pdb; PTable is CIntelligentPointer<CThingObject>, Ego_r.pdb)
+#include "engine/ThingAlive.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CWorld.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CThingObject.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CPlayer.h"
+#include "engine/CPlayerManager.h"
+#include "engine/CTCTavernGame.h"
+#include "engine/CTCTavernGameMaster.h"
+#include "engine/CTCVillageMember.h"
+#include "engine/CTCFollowed.h"
+#include "engine/CTCRegionFollower.h"
+#include "engine/CTCTargetingBase.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CAIStateGroup_GameMaster.h"
 
-class CThing : public CBaseObject {
-public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad1[0x91 - 0x54];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    FABLE_FORCEINLINE unsigned long HasTC(long interfaceType) const
-    {
-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
-    }
-    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
-    {
-        long type = interfaceType;
-        CInterfaceMap* map = &m_interfaces;
-        const CInterfaceMap::value_type* it = map->LowerBound(reinterpret_cast<const ETCInterfaceType&>(type));
-        return (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-    }
-    template<class T> FABLE_FORCEINLINE T* GetTCConst(long interfaceType) const
-    {
-        long type = interfaceType;
-        const CInterfaceMap* map = &m_interfaces;
-        const CInterfaceMap::value_type* it = map->LowerBound(reinterpret_cast<const ETCInterfaceType&>(type));
-        return (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(reinterpret_cast<const ETCInterfaceType&>(type));
-            *ppOut = (T*)(it == map->end() || interfaceType < it->first ? map->end() : it)->second;
-            return true;
-        }
-        return false;
-    }
-};
-FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (p.GetPItem() != 0) {
-        if (!(static_cast<CThing*>(p.GetPItem())->m_flags91 & 1))
-            return true;
-    }
-    return false;
-}
-class CThingAICreature : public CThing {
-public:
-    unsigned char _pad2[0x170 - sizeof(CThing)];
-    CBuildingPointer WorkBuilding;              // +0x170
-};
-class CTCTavernGame { public:                          // interface 0xcf
-    unsigned char _pad[0x20];
-    bool GameInProgress;                        // +0x20
-    void RegisterGameMaster(CThingAICreature* gameMaster);   // 0x0094D430 (Ego_r.pdb ?RegisterGameMaster@CTCTavernGame@@QAEXPAVCThingAICreature@@@Z)
-};
-struct CTCGameMaster {                          // interface 0xd2
-    unsigned char _pad[0x0c];
-    CTCTavernGame* PTavernGame;                 // +0x0c
-};
-class CTCCreatureModeManager { public:                 // interface 0x31
-    bool AddMode(unsigned long mode);           // 0x0073AE10 (Ego_r.pdb ?AddMode@CTCCreatureModeManager@@QAE_NK@Z)
-    void RemoveMode(unsigned long mode);        // 0x0073ABA0 (Ego_r.pdb ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z)
-};
-class CTCFollowed { public:                            // interface 0xbc
-    bool IsFollower(const CThing* thing) const; // 0x006D4D70 (Ego_r.pdb ?IsFollower@CTCFollowed@@QBE_NPBVCThing@@@Z; landed binding)
-};
-class CTCRegionFollower { public:                      // interface 0x7a
-    bool IsRegionFollower(const CThing* thing) const;   // 0x006AEB60 (Ego_r.pdb ?IsRegionFollower@CTCRegionFollower@@QBE_NPBVCThing@@@Z)
-};
-class CTCVillage;
-class CTCVillageMember { public:                       // interface 0x23
-    CTCVillage* GetPVillage() const;            // 0x007EE540 (Ego_r.pdb ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ)
-};
-struct CTCHeroControl {                         // interface 0x08
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32();
-    virtual CThing* GetInteractionTarget();    // slot 33 (+0x84)
-};
-class CThingPlayerCreature : public CThing { };
-class CPlayer {
-public:
-    CThingPlayerCreature* GetPControlledCreature() const;   // 0x00487DC0 (Ego_r.pdb; 65 landed bindings)
-};
-class CPlayerManager {
-public:
-    CPlayer& GetMainPlayer();                   // 0x00449970 (Ego_r.pdb ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ)
-};
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThingAICreature* PCreature;                // +0x18
-};
-class CWorld {
-public:
-    static long __fastcall GetFrame();          // 0x0049D870 (Ego_r.pdb ?GetFrame@CWorld@@SIJXZ)
-};
-enum EAIActionReturn { AI_ACTION_DONE };
-
-class CAIStateGroupBase { public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-protected:
-    virtual bool GetSeat();                     // slot 14 (+0x38)
-    virtual bool ChooseAction();                // slot 15 (+0x3c)
-public:
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-    FABLE_FORCEINLINE CThingAICreature* GetCreature() const { return PBrain->PCreature; }
-    void Terminate();                           // 0x008FCF40
-protected:
-    CPlayerManager& GetPlayerManager() const;   // 0x008FCF90 (Ego_r.pdb ?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ)
-    EAIActionReturn AIAction_DoNothing();       // 0x0097E200 (Ego_r.pdb ?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ)
-public:
-};
-struct CAIStateGroup_GoToPub : CAIStateGroupBase {
-    CBuildingPointer PPub;                      // +0x14
-    CBaseIntelligentPointer PBar;               // +0x1c
-    CIntelligentPointer<CThingObject> PTable;   // +0x24
-    unsigned char _pad2c[0x64 - 0x2c];
-    long ActionPointIndex;                      // +0x64
-    long NextFramePub;                          // +0x68
-    long FrameLeavePub;                         // +0x6c
-    bool Sitting;                               // +0x70
-    unsigned char _pad71[0xa0 - 0x71];
-    bool HandsOffMode;                          // +0xa0
-    bool UnderScriptControl;                    // +0xa1
-    unsigned char _pada2[2];
-    long TimeBeforeAskingForBeer;               // +0xa4
-protected:
-    bool WalktoSeatAndSit(bool run);            // 0x00949580 (Ego_r.pdb ?WalktoSeatAndSit@CAIStateGroup_GoToPub@@IAE_N_N@Z)
-public:
-};
-struct CAIStateGroup_GameMaster : CAIStateGroup_GoToPub {
-    long TimeNextReactToPlayer;                 // +0xa8
-    bool WasAllowedToFollowPlayer;              // +0xac
-protected:
-    bool OfferPlayerAGame();                    // 0x0094CE60 (Ego_r.pdb ?OfferPlayerAGame@CAIStateGroup_GameMaster@@IAE_NXZ)
-    virtual void Update();                      // Ego_r.pdb ?Update@CAIStateGroup_GameMaster@@MAEXXZ
-};
+inline CThingBuilding* CThingAICreature::GetWorkBuilding() const { return WorkBuilding.Get(); }
 
 void CAIStateGroup_GameMaster::Update()
 {
-    PPub = CBuildingPointer(GetCreature()->WorkBuilding.GetPItem());
-    if (!IS_THING_ALIVE(static_cast<const CBaseIntelligentPointer&>(PPub))) {
+    PPub = GetCreature().GetWorkBuilding();
+    if (!IS_THING_ALIVE(PPub)) {
         Terminate();
         return;
     }
@@ -206,22 +92,19 @@ void CAIStateGroup_GameMaster::Update()
             Terminate();
             return;
         }
-        if (!IS_THING_ALIVE<CIntelligentPointer<CThingObject> >(PTable)) {
+        if (!IS_THING_ALIVE(PTable)) {
             Terminate();
             return;
         }
         CTCTavernGame* game;
-        CThing* table = static_cast<CThing*>(PTable.GetPItem());
-        if (table->HasTC(0xcf))
-            game = table->GetTC<CTCTavernGame>(0xcf);
-        game->RegisterGameMaster(GetCreature());
-        CTCGameMaster* master;
-        if (GetCreature()->HasTC(0xd2))
-            master = GetCreature()->GetTC<CTCGameMaster>(0xd2);
-        master->PTavernGame = game;
+        PTable->GetTC(TCI_TAVERN_GAME, &game);
+        game->RegisterGameMaster(&GetCreature());
+        CTCTavernGameMaster* master;
+        GetCreature().GetTC(TCI_TAVERN_GAME_MASTER, &master);
+        master->SetGame(game);
     }
-    CTCVillageMember* member;
-    if (!GetCreature()->GetInterface(&member, 0x23)) {
+    const CTCVillageMember* member;
+    if (!GetCreature().PeekTC(TCI_VILLAGE_MEMBER, &member)) {
         Terminate();
         return;
     }
@@ -233,45 +116,37 @@ void CAIStateGroup_GameMaster::Update()
     do {
         CThing* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
         if (hero) {
-            if (hero->HasTC(0xbc)) {
-                CTCFollowed* followed = hero->GetTCConst<CTCFollowed>(0xbc);
-                if (followed->IsFollower(GetCreature()))
-                    break;
-            }
-            if (hero->HasTC(0x7a)) {
-                CTCRegionFollower* regionFollower = hero->GetTCConst<CTCRegionFollower>(0x7a);
-                if (regionFollower->IsRegionFollower(GetCreature()))
-                    break;
-            }
+            const CTCFollowed* followed;
+            if (hero->PeekTC(&followed) && followed->IsFollower(&GetCreature()))
+                break;
+            const CTCRegionFollower* region_follower;
+            if (hero->PeekTC(&region_follower) && region_follower->IsRegionFollower(&GetCreature()))
+                break;
         }
         CTCTavernGame* game = 0;
-        if (!IS_THING_ALIVE(static_cast<const CBaseIntelligentPointer&>(PTable)))
+        if (!IS_THING_ALIVE(PTable))
             break;
-        CThing* table = static_cast<CThing*>(PTable.GetPItem());
-        if (table->HasTC(0xcf) && (game = table->GetTC<CTCTavernGame>(0xcf)) != 0 && game->GameInProgress) {
+        if (PTable->GetTC(TCI_TAVERN_GAME, &game) && game && game->IsGameBeingPlayed()) {
             if (!HandsOffMode) {
                 HandsOffMode = true;
-                CTCCreatureModeManager* modes;
-                if (GetCreature()->HasTC(0x31))
-                    modes = GetCreature()->GetTC<CTCCreatureModeManager>(0x31);
-                modes->AddMode(0x2d);
+                CTCCreatureModeManager* mode_manager;
+                GetCreature().GetTC(TCI_ENTITY_MODE_MANAGER, &mode_manager);
+                mode_manager->AddMode(0x2d);
             }
         } else if (HandsOffMode) {
             HandsOffMode = false;
-            CTCCreatureModeManager* modes;
-            if (GetCreature()->HasTC(0x31))
-                modes = GetCreature()->GetTC<CTCCreatureModeManager>(0x31);
-            modes->RemoveMode(0x2d);
+            CTCCreatureModeManager* mode_manager;
+            GetCreature().GetTC(TCI_ENTITY_MODE_MANAGER, &mode_manager);
+            mode_manager->RemoveMode(0x2d);
         }
-        if (!game->GameInProgress && CWorld::GetFrame() > TimeNextReactToPlayer) {
+        if (!game->IsGameBeingPlayed() && CWorld::GetFrame() > TimeNextReactToPlayer) {
             CThing* player = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
             if (!player)
                 break;
-            CTCHeroControl* control;
-            if (player->HasTC(8))
-                control = player->GetTC<CTCHeroControl>(8);
-            CThing* target = control->GetInteractionTarget();
-            if (target == GetCreature()) {
+            CTCTargetingBase* targeting;
+            player->GetTC(TCI_TARGETING, &targeting);
+            CThing* target = targeting->GetPTargetedThing();
+            if (target == &GetCreature()) {
                 result = OfferPlayerAGame();
                 continue;
             }
