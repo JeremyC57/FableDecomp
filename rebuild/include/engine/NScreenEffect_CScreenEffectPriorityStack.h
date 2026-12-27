@@ -32,6 +32,10 @@ public:
  struct CScreenFilterEntry;
  struct CThingGraphicArgPasser;
  typedef std::vector<CThingGraphicArgPasser> ThingGraphicArgPassers;
+#ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_CTOR
+ // Opt-in (row 0x006B84B0): the constructor of both PDBs. Declaration only.
+ CScreenEffectPriorityStack();                                                                     // 0x00881370
+#endif
  virtual ~CScreenEffectPriorityStack();
  void* InsertRadialBlurEntry(float,const CEnvironmentSpellEffectInterface::CRadialBlurParams&,const CEnvironmentSpellEffectInterface::CRadialBlurPositionParams&,ScreenEffectPriority);
  void ScreenFilterSetFlags(const ThingGraphicArgPassers&,void*);

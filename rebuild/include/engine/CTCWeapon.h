@@ -38,6 +38,23 @@ long GetExplosionType()const;void IncrementNumThingsKilled(CThing*);
 #endif
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_WEAPON; }
+#ifdef FABLE_RETAIL_CTCWEAPON_LIFETIME
+#if !defined(FABLE_RETAIL_CTCWEAPON_MEMBERS) || !defined(FABLE_RETAIL_CTCWEAPON_ONCREATE) || !defined(FABLE_RETAIL_CTCWEAPON_VSLOTS) || !defined(FABLE_RETAIL_CTCWEAPON_VSLOTS3)
+#error "FABLE_RETAIL_CTCWEAPON_LIFETIME needs the class with its members and virtuals: _MEMBERS, _ONCREATE, _VSLOTS and _VSLOTS3"
+#endif
+#ifdef FABLE_RETAIL_RANGED_COMBAT_FIXTURE_PASS27
+#error "FABLE_RETAIL_CTCWEAPON_LIFETIME declares the private constructor of the PDBs; FABLE_RETAIL_RANGED_COMBAT_FIXTURE_PASS27 declares it public"
+#endif
+    // Opt-in (rows 0x005DA6A0 0x005DAE20 0x004D3C91 0x005DADE0 0x005DADF0): the other functions of the class record of Ego_r.pdb and FableWin.pdb. Class table 0x012554FC.
+    // The constructor is private in both; the destructor, the copy constructor and the assignment are the compiler's own, so they are not declared.
+    virtual ETCInterfaceType GetInterfaceType() const;       // slot 21 0x005DADE0
+    static CTCBase* __fastcall Alloc(CThing& thing);         // 0x004D3C91
+    static CCharString __fastcall StatGetClassTypeName() { return CCharString("CTCWeapon", -1); }
+    virtual CCharString GetClassTypeName() const;            // slot 22 0x005DADF0
+private:
+    CTCWeapon(CThing& thing);                                // 0x005DA6A0
+public:
+#endif
 #ifdef FABLE_RETAIL_RANGED_COMBAT_FIXTURE_PASS27
     CTCWeapon(CThing&);
 #endif

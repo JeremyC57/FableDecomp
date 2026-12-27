@@ -76,6 +76,10 @@ public:
     // Declaration only.
     void RadialBlurFadeOut(float time, void* handle);                    // 0x006B82E0
 #endif
+#ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_CTOR
+    // Opt-in (row 0x006B4900): the constructor of both PDBs. Declaration only.
+    CEnvironmentSpellEffectInterpolator(CEnvironmentSpellEffectInterface* spell_interface, CEnvironment* environment);   // 0x006B84B0
+#endif
 private:
     CEnvironment* Environment;                                           // +0x00
     CEnvironmentSpellEffectInterface* SpellInterface;                    // +0x04

@@ -1,0 +1,27 @@
+moves 24 expected 24
+
+MOVE	0047df8a	split_unknown	->	agree_pdb	1	??0CTCInGameMenu@@QAE@AAVCThing@@@Z
+MOVE	004857bc	split_unknown	->	agree_descriptive	1	??0?$_Rb_tree_base@U?$pair@$$CBVCWideString@@_N@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@1@@Z
+MOVE	00485ac5	split_unknown	->	agree_descriptive	1	??0?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@ABU?$less@VCWideString@@@1@ABV?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@1@@Z
+MOVE	00486055	split_fixable	->	agree_pdb	1	??0?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@XZ
+MOVE	004861c3	agree_unverified	->	agree_pdb	1	??_GCTCInGameMenu@@UAEPAXI@Z
+MOVE	004d3c91	split_fixable	->	agree_pdb	1	?Alloc@CTCWeapon@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004d559d	split_fixable	->	agree_pdb	1	?Alloc@CTCInGameMenu@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	005da6a0	agree_unverified	->	agree_pdb	1	??0CTCWeapon@@AAE@AAVCThing@@@Z
+MOVE	005dae20	agree_unverified	->	agree_pdb	1	??_GCTCWeapon@@UAEPAXI@Z
+MOVE	005dae40	split_fixable	->	agree_pdb	1	??1CTCWeapon@@UAE@XZ
+MOVE	005e41e0	split_fixable	->	agree_pdb	1	??1CTCQuestCompletionUI@@UAE@XZ
+MOVE	005e9800	agree_unverified	->	agree_pdb	1	??_GCTCQuestCompletionUI@@UAEPAXI@Z
+MOVE	00640030	split_fixable	->	agree_pdb	1	?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ
+MOVE	0069e870	split_unknown	->	split_fixable	2	?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@IAEXABVCCamera@@@Z
+MOVE	006a91d0	rtti_identified	->	agree_pdb	1	??_GCInputProcessControlSpirit@@UAEPAXI@Z
+MOVE	006b3350	split_unknown	->	agree_pdb	1	?BuildThemes@CEnvironment@@AAEXXZ
+MOVE	006b6840	split_pdb_multi	->	split_fixable	2	??0?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@ABV01@@Z
+MOVE	006b6f50	split_unknown	->	agree_descriptive	1	??$__destroy_aux@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@YIXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@0ABU__false_type@0@@Z
+MOVE	006b7360	rtti_identified	->	agree_pdb	1	??_GCEnvironment@@UAEPAXI@Z
+MOVE	006b7380	split_fixable	->	agree_pdb	1	??1CEnvironment@@UAE@XZ
+MOVE	006b84b0	split_fixable	->	agree_pdb	1	??0CEnvironmentSpellEffectInterpolator@@QAE@PAVCEnvironmentSpellEffectInterface@@PAVCEnvironment@@@Z
+MOVE	008864a0	split_fixable	->	agree_pdb	1	??0CBlendedEnvironmentTheme@NEnvironmentInternal@@QAE@XZ
+MOVE	00887330	split_unknown	->	agree_pdb	1	?SetTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJ@Z
+MOVE	00888260	split_fixable	->	agree_pdb	1	?GetBlendedTheme@CEnvironmentThemeSetDay@NEnvironmentInternal@@QBEXAAVCBlendedEnvironmentTheme@2@M@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

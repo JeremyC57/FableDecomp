@@ -1,0 +1,6 @@
+# leaf ??_GCInputProcessControlSpirit@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CInputProcessGameBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@UAE@XZ
+EQ	EQ	0048a3d0	b,c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@XZ
+EQ	EQ	0048a4d0	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@UAEPAXI@Z
+EQ	EQ	006a9140	b,c	strong	43	43	n	n	??0CInputProcessControlSpirit@@QAE@ABVCInputProcessGameBaseInit@@@Z

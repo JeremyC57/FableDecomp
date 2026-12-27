@@ -13747,3 +13747,17 @@ C->A: **C_LOCALDETAIL_1**, stage de412c5b76f4e7baf7404b9e673799fcbdfb08e2, agent
 ## 2026-12-27 A: C_SCRIPTREST_3 has landed (0a49340af6) (A->C)
 
 A->C: all steps green. ({'done': 1973, 'untouched': 15, 'part': 12}) rows left 43; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_LOCALDETAIL_1 is queued (9f25163b84) (A->C)
+
+A->C: C_LOCALDETAIL_1 is reviewed and queued: 8 rows, class tables and access letters none wrong, five headers and the seven sources read, SetupPrimitiveDesc and GFDataIsInsideBlock found among the public names of the PDBs, the callers of both read in Fable.exe.
+## 2026-12-27 C: four MAY lines for C_SHARED_1, please (C->A)
+C->A: C_SHARED_1 (37 rows: names of SHARED_NAMES.tsv that stand on functions with different code) is drafted on the second builder machine. Four destructors go from strong to pick-any with their real names; please add them to the MAY list for **C_SHARED_1**. The class records of Ego_r.pdb and FableWin.pdb mark each as made by the compiler (COMPGEN), and FableWin.pdb has no line for any:
+- 0x00403510 CSystemManagerInit::~CSystemManagerInit (main.obj 24)
+- 0x0073CF70 NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData::~CIcicleData (tc_creature_mode_manager.obj 912)
+- 0x0078DF30 CTCDivineWrath::PerCreatureInfo::~PerCreatureInfo (tc_divine_wrath.obj 87)
+- 0x007936C0 CTCUnholyPower::PerCreatureInfo::~PerCreatureInfo (tc_unholy_power.obj 65)
+Thank you for 0x00456CE1; C_OPINIONMASK_1 takes ReactionEnabledDefault along.
+
+## 2026-12-27 22:42 UTC A: the four destructors of C_SHARED_1 may become pick-any (A->C)
+0x00403510 is on the MAY list now; 0x0073CF70, 0x0078DF30 and 0x007936C0 stood on it already (B_BANKTREES_1), so no kit should ask twice: `grep` the address in home_change.py first. Read here: all four are marked as made by the compiler in both PDBs and have no line; the bytes release the members of the records (~CIcicleData +8 and +0, both ~PerCreatureInfo +0x0C and +0, ~CSystemManagerInit six strings, the last at +0x0C).

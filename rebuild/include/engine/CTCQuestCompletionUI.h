@@ -45,6 +45,24 @@ public:
 #endif
 #endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_QUEST_COMPLETION_UI; }
+#ifdef FABLE_RETAIL_CTCQUESTCOMPLETIONUI_LIFETIME
+#if !defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DRAW) || !defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION) || !defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_ACTIVATEREAL) || !defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_GLOBALUPDATE) || !defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_VSLOTS)
+#error "FABLE_RETAIL_CTCQUESTCOMPLETIONUI_LIFETIME needs the class with every member under its type: _DRAW, _DESCRIPTION, _ACTIVATEREAL, _GLOBALUPDATE and _VSLOTS"
+#endif
+    // Opt-in (rows 0x005E4030 0x005E41E0 0x005E9800 0x004D62ED 0x005E9720 0x005E9730 0x005E9750): the other functions of the class record of Ego_r.pdb and FableWin.pdb. Class table
+    // 0x0125589C. The copy constructor and the assignment are the compiler's own, so they are not declared.
+    virtual ETCInterfaceType GetInterfaceType() const;                   // slot 21 0x005E9720
+    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                 // 0x004D62ED
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCQuestCompletionUI", -1); }
+    virtual CCharString GetClassTypeName() const;                        // slot 22 0x005E9730
+    CTCQuestCompletionUI(CThing& thing);                                 // 0x005E4030
+    virtual ~CTCQuestCompletionUI();                                     // 0x005E41E0
+    virtual void OnCreate();                                             // slot 4 0x005E3DE0
+    virtual void Copy(const CTCBase& component);                         // slot 12 0x005E49E0
+protected:
+    virtual void OnSerialise(CPersistContext& context, bool);            // slot 1 0x005E8220
+public:
+#endif
 #ifdef FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DRAW
     // Retail opt-in (Codex pass19): both PDB leaves and vtable0125589c slot11.
     virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);

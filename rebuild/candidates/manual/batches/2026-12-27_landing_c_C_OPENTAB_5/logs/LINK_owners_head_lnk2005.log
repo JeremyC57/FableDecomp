@@ -1,0 +1,2 @@
+00887a30.obj : error LNK2005: "public: void __thiscall NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::SetDefaultThemeWeight(float,bool)" (?SetDefaultThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXM_N@Z) already defined in 00886430.obj
+00887b00.obj : error LNK2005: "public: void __thiscall NEnvironmentInternal::CEnvironmentThemePriorityStackEntry::SetDefaultThemeWeight(float,bool)" (?SetDefaultThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXM_N@Z) already defined in 00886430.obj

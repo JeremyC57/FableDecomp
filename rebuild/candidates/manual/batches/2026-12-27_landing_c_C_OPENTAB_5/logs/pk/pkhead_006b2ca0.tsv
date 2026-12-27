@@ -1,0 +1,14 @@
+# leaf ?UpdateSunAndMoonPositions@CEnvironment@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFCos@@YINM@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFSin@@YINM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??GC3DVector@@QBE?BV0@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetIdentity@CMatrix3x4@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	?SetYRotate@CMatrix3x4@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	?SetZRotate@CMatrix3x4@@QAEXM@Z

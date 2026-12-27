@@ -1,0 +1,13 @@
+# leaf ?_M_insert_overflow@?$vector@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@@std@@IAEXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@ABV34@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@@std@@IAEXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@00@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@QAEPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@QAEXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@V12@@std@@YAXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_fill_n@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@IV12@@std@@YIPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@IABV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@YAXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_M_clear@?$vector@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@@std@@IAEXXZ
+EQ	EQ	006b6e10	a,b,c	pickany	46	46	y	y	??$__uninitialized_copy@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z

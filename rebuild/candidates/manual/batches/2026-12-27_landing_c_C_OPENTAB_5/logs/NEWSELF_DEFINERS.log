@@ -1,0 +1,36 @@
+orphan check: 32 symbols to census (--symbols)
+orphan check: 45328 landed candidate objects
+orphan check: preprocessor cache 49467 hits, 58 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 45324 hits (4197 of them thin rows read from their unit), 4 compiled ($S/orphan_cache)
+  ??$__destroy_aux@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@YIXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@0ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@_N@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@ABU?$less@VCWideString@@@1@ABV?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@U?$pair@$$CBVCWideString@@_N@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??0CEnvironmentSpellEffectInterpolator@@QAE@PAVCEnvironmentSpellEffectInterface@@PAVCEnvironment@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCInGameMenu@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCWeapon@@AAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CEnvironment@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCInGameMenu@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCWeapon@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnvironment@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCInputProcessControlSpirit@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCInGameMenu@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCQuestCompletionUI@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCWeapon@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CTCInGameMenu@@SIPAVCTCBase@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CTCWeapon@@SIPAVCTCBase@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BuildThemes@CEnvironment@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetInterfaceType@CTCInGameMenu@@UBE?AW4ETCInterfaceType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetInterfaceType@CTCQuestCompletionUI@@UBE?AW4ETCInterfaceType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetInterfaceType@CTCWeapon@@UBE?AW4ETCInterfaceType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsComponentSerialisable@CTCQuestCompletionUI@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInit@CViewBase@NDisplayView@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessTransitions@CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Render@CViewBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RestoreDefaultTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaultThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXM_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetVWindow@CViewBase@NDisplayView@@UAEXABVC2DBoxF@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@IAEXABVCCamera@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@std@@@std@@IAEXPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@ABV34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared

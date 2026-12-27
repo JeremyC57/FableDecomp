@@ -1,0 +1,6 @@
+# leaf ??1CTCWeapon@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCWeaponDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCWeaponDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+EQ	EQ	005da6a0	b,c	strong	52	52	n	n	??0CTCWeapon@@AAE@AAVCThing@@@Z
+EQ	EQ	005dae20	b,c	pickany	30	30	n	n	??_GCTCWeapon@@UAEPAXI@Z

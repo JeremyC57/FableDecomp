@@ -94393,7 +94393,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00486055'
-        Module = 'std::map<T_00486055>'
+        Module = 'std::map<CWideString, bool>'
         Source = '00/48/std_map_T_00486055_map_00486055.cpp'
         TestSource = '00/48/std_map_T_00486055_map_00486055_test.cpp'
         PassPattern = '00486055_TEST PASS'
@@ -125004,7 +125004,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004857bc'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<pair<const CWideString, bool> >'
         Source = '00/48/global_ListNodeAllocateCircularNode_004857bc.cpp'
         TestSource = '00/48/global_ListNodeAllocateCircularNode_004857bc_test.cpp'
         PassPattern = 'ALLOC22_004857bc_PASS'
@@ -125502,7 +125502,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00485ac5'
-        Module = '_global'
+        Module = 'std::_Rb_tree<CWideString, pair<const CWideString, bool> >'
         Source = '00/48/global_ListNodeInitializeCircular_00485ac5.cpp'
         TestSource = '00/48/global_ListNodeInitializeCircular_00485ac5_test.cpp'
         PassPattern = 'LISTINIT_00485ac5_PASS'
@@ -166469,7 +166469,7 @@ $catalog = @(
         Module = 'CTCWeapon'
         Source = '00/5d/CTCWeapon_CTCWeapon_005dae40.cpp'
         TestSource = '00/5d/CTCWeapon_CTCWeapon_005dae40_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Oa'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '005dae40_TEST PASS'
     }
     [pscustomobject]@{
@@ -193532,7 +193532,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00887330'
-        Module = 'CEnvironmentThemePriorityStackEntry'
+        Module = 'NEnvironmentInternal::CEnvironmentThemePriorityStackEntry'
         Source = '00/88/CBrainBehaviourSet00887330_Init_00887330.cpp'
         TestSource = '00/88/CBrainBehaviourSet00887330_Init_00887330_test.cpp'
         PassPattern = '00887330_TEST PASS'
@@ -235357,7 +235357,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0069e870'
-        Module = 'CView3DBase'
+        Module = 'NDisplayView::CView3DBase'
         Source = '00/69/CView3DBase_UpdateCameraMovementInfo_0069e870.cpp'
         TestSource = '00/69/CView3DBase_UpdateCameraMovementInfo_0069e870_test.cpp'
         PassPattern = '0069e870_TEST PASS'

@@ -38,6 +38,66 @@ template<> vector<CCharString>::~vector();
 template<> vector<CWideString>::~vector();
 }
 #endif
+#ifdef FABLE_RETAIL_CTCINGAMEMENU_LIFETIME
+// Opt-in (rows 0x0047DF8A 0x0047E07F 0x004861C3 0x004D559D 0x0048616C 0x00486172): the whole class by the class records of Ego_r.pdb and FableWin.pdb, with every member under its type.
+// Offsets: 12-byte STLport vectors, as the constructor 0x0047DF8A writes them. Class table 0x01236804. The copy constructor and the assignment are the compiler's own, so they are not
+// declared. Needs FABLE_RETAIL_CWIDESTRING, FABLE_RETAIL_DEF_CLASS_BASE, FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE and FABLE_RETAIL_STLP_MAP.
+#include "stlport/fable_map.h"
+#include "engine/CDateAndTime.h"
+#include "engine/CDefPointer.h"
+#include "engine/CEnginePrimitiveHandle.h"
+class CInventoryDef;
+class CPlayerGuiDef;
+class C2DVector;
+namespace NUISystem { class CComponent; class CYesNo; }
+class CTCInGameMenu : public CTCBase {
+public:
+    enum EScreenType { SCREEN_IN_GAME_MENU = 0, SCREEN_RETURN_TO_GAME = 1, SCREEN_SAVE_GAME = 2, SCREEN_LOAD_GAME = 3, SCREEN_OPTIONS = 4 };
+    static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_IN_GAME_MENU; }
+    virtual ETCInterfaceType GetInterfaceType() const;               // slot 21 0x0048616C
+    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);             // 0x004D559D
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCInGameMenu", -1); }
+    virtual CCharString GetClassTypeName() const;                    // slot 22 0x00486172
+    CTCInGameMenu(CThing& thing);                                    // 0x0047DF8A
+    virtual ~CTCInGameMenu();                                        // 0x0047E07F
+    virtual void OnCreate();                                         // 0x0047D60D
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 0x0047D1AC
+    virtual void GlobalUpdate(bool);                                 // slot 26 0x0047E9AE
+private:
+    bool InGameMenuOpen;                                             // +0x0c
+    CDefPointer<const CInventoryDef> PDef;                           // +0x10
+    long GlobalDefIndex;                                             // +0x14
+    EScreenType ActiveScreen;                                        // +0x18
+    long ItemCount;                                                  // +0x1c
+    long ItemHighlightIndex;                                         // +0x20
+    long ItemTopIndex;                                               // +0x24
+    std::vector<CWideString> FileNames;                              // +0x28
+    std::vector<CDateAndTime> FileTimes;                             // +0x34
+    std::vector<CEnginePrimitiveHandle> PrimitiveHandles;            // +0x40
+    std::vector<CEnginePrimitiveHandle> MenuPrimitiveHandles;        // +0x4c
+    std::vector<NUISystem::CComponent*> Components;                  // +0x58
+    long LoadGameIndex;                                              // +0x64
+    double CurStartPauseTime;                                        // +0x68
+    double AccumulativePausedTime;                                   // +0x70
+    std::vector<CCharString> FileRegionNames;                        // +0x78
+    std::vector<CCharString> FileRegionMiniMapNames;                 // +0x84
+    std::vector<long> FilePlayTimes;                                 // +0x90
+    double LastRenderTime;                                           // +0xa0
+    bool OpenInventory;                                              // +0xa8
+    NUISystem::CYesNo* m_pOKDialog;                                  // +0xac
+    NUISystem::CYesNo* PVideoOptionsNotAcceptedDialog;               // +0xb0
+    NUISystem::CYesNo* PVideoOptionsChangedDialog;                   // +0xb4
+    long SaveGameToLoad;                                             // +0xb8
+    double VideoChangesTimer;                                        // +0xc0
+    long SaveGameIndex;                                              // +0xc8
+    long FramesToWaitToSave;                                         // +0xcc
+    NUISystem::CComponent* PSaveInProgress;                          // +0xd0
+    double SaveInProgressTime;                                       // +0xd8
+    std::map<CWideString, bool> Signatures;                          // +0xe0
+    NUISystem::CComponent* PMousePointer;                            // +0xec
+    NUISystem::CYesNo* PYesNo;                                       // +0xf0
+};
+#else
 class CTCInGameMenu : public CTCBase {
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_IN_GAME_MENU; }
@@ -207,6 +267,7 @@ public:
 public:
 #endif
 };
+#endif
 FABLE_STATIC_ASSERT_AT(127, sizeof(CTCInGameMenu) == 0xf8);
 #endif
 #else

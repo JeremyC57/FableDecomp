@@ -1,23 +1,29 @@
-// CTCQuestCompletionUI::IsComponentSerialisable() const -- returns true
+// CTCQuestCompletionUI::IsComponentSerialisable() const -- true
 // Leaf: ?IsComponentSerialisable@CTCQuestCompletionUI@@UBE_NXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x005E9750, thiscall, `ret`.
-// Identity: slot 23 of CTCQuestCompletionUI's vtable 0x0125589C (defined here: the slot holds this body in 1 vtable(s), all of CTCQuestCompletionUI or derived); the Xbox 360 Test PDB virtual order (third source) aligned on 16 TLC-named slots of that vtable puts IsComponentSerialisable(void) at this slot; Ego_r/FableWin name set: ?IsComponentSerialisable@CTCQuestCompletionUI@@UBE_NXZ; `ret` matches the signature.
-// Header: engine/CTCQuestCompletionUI.h (opt-ins as in the landed row CTCQuestCompletionUI_DrawPreparePrimitivesForRendering_005e3f00.cpp).
-#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_VSLOTS
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CDEFSTRINGTABLE
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005E9750, 3 bytes, slot 23 of the class table 0x0125589C.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DRAW
-#define FABLE_RETAIL_CUSERPROFILEMANAGER_UIBACKGROUND
+#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
+#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_ACTIVATEREAL
+#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_GLOBALUPDATE
+#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_VSLOTS
+#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_LIFETIME
+#include "fable_string.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCQuestCompletionUI.h"
-#include "engine/CEnginePrimitivePrepareInfo.h"
-#include "engine/NUISystem_CUIMiscThingsDef.h"
-#include "engine/CDefPointer.h"
-#include "engine/NUISystem_CManager.h"
-#include "engine/CUserProfileManager.h"
-#include "engine/GFGetTime.h"
+
 bool CTCQuestCompletionUI::IsComponentSerialisable() const
 {
     return true;

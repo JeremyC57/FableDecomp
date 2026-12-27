@@ -1,0 +1,4 @@
+# leaf ??1CTCWeapon@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCWeaponDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?DestroyOne@@YAXPAVCTCWeapon@@@Z

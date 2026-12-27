@@ -33,8 +33,10 @@ struct CIDrawEnvironmentParams {
         // ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ and ??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ, out of line in retail at
         // 0x006B5FB0 (landed; zeroes the three texture sets) and 0x006B5B80 (landed; frees them last to first). RenderUpdate's
         // ThemeChannels.resize(6) builds its value temporary with both (0x006B4383 / 0x006B4399). Declarations only.
+#ifndef FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_THEMECHANNEL_IMPLICIT   // opt-in (row 0x006B4900): both are the compiler's own by both PDBs
         CThemeChannel();                                                 // 0x006B5FB0
         ~CThemeChannel();                                                // 0x006B5B80
+#endif
 #endif
     };
     float Time;                                                          // +0x00
@@ -53,10 +55,10 @@ struct CIDrawEnvironmentParams {
     CIDrawEnvironmentScreenEffectParams ScreenEffectParams;              // +0x60
 #endif
 };
-FABLE_STATIC_ASSERT(sizeof(CIDrawEnvironmentParams::CThemeChannel) == 0x1f0);
+FABLE_STATIC_ASSERT_AT(56, sizeof(CIDrawEnvironmentParams::CThemeChannel) == 0x1f0);
 #ifdef FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_SCREENEFFECTS
-FABLE_STATIC_ASSERT(offsetof(CIDrawEnvironmentParams, ScreenEffectParams) == 0x60);
-FABLE_STATIC_ASSERT(sizeof(CIDrawEnvironmentParams) == 0xc0);
+FABLE_STATIC_ASSERT_AT(58, offsetof(CIDrawEnvironmentParams, ScreenEffectParams) == 0x60);
+FABLE_STATIC_ASSERT_AT(59, sizeof(CIDrawEnvironmentParams) == 0xc0);
 #endif
 #ifdef FABLE_RETAIL_CIDRAWENVIRONMENT_BASE
 // Opt-in (row 0x006B2A70): the base of the class, by RTTI and both PDBs. The constructor and the destructor are the compiler's own.

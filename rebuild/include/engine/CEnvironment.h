@@ -41,8 +41,25 @@ class CGameDefinitionManager;
 #ifdef FABLE_RETAIL_CENVIRONMENT_SUNLIGHTATTENUATOR
 #include "engine/CRGBFloatColour.h"
 #endif
+#ifdef FABLE_RETAIL_CENVIRONMENT_LIFETIME
+// Opt-in (rows 0x006B4900 0x006B7360 0x006B7380): the constructor with what it stands on. By RTTI and both PDBs the class derives from CIDrawEnvironment, holds the
+// definitions by reference and the two spell-effect objects in boost::scoped_ptr; the destructor is the compiler's own in both, so it is not declared and stores no class table.
+#if !defined(FABLE_RETAIL_CENVIRONMENT_VIRTUALS) || !defined(FABLE_RETAIL_CENVIRONMENT_THEMESTACKS) || !defined(FABLE_RETAIL_CENVIRONMENT_UPDATE) || !defined(FABLE_RETAIL_CENVIRONMENT_TICKSTATES)
+#error "FABLE_RETAIL_CENVIRONMENT_LIFETIME needs the virtuals and the typed members: _VIRTUALS, _THEMESTACKS, _UPDATE and _TICKSTATES"
+#endif
+#if defined(FABLE_RETAIL_CENVIRONMENT_THEMEINDEX) || defined(FABLE_RETAIL_CENVIRONMENT_SPELLEFFECTINTERPOLATOR) || defined(FABLE_RETAIL_CENVIRONMENT_SPELLEFFECTINTERFACE)
+#error "the inline functions of these switches read the plain pointer members, which FABLE_RETAIL_CENVIRONMENT_LIFETIME types as the PDBs do"
+#endif
+#include "boost/scoped_ptr.h"
+#include "engine/CEnvironmentSpellEffectInterface.h"
+#include "engine/CEnvironmentSpellEffectInterpolator.h"
+#endif
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_CENVIRONMENT_LIFETIME
+class CEnvironment : public CIDrawEnvironment {
+#else
 class CEnvironment {
+#endif
 public:
 #ifdef FABLE_RETAIL_CREATEFISH_PASS29
     float GetSnowStrength() const;
@@ -67,8 +84,8 @@ public:
         C3DVector ShadowVector;                                                  // +0xc00
         bool      OverrideWindDirection;                                         // +0xc0c
         C3DVector OldWindDirection;                                              // +0xc0d
-        float     OldWindSpeed;                                                  // +0xc19
-        unsigned char _pad_0xc1d[0x3];                                           // +0xc1d
+        unsigned char _pad_0xc19[0x3];                                           // +0xc19
+        float     OldWindSpeed;                                                  // +0xc1c, 15 bytes behind OldWindDirection as in both PDBs (written at 0x006B2B44 and 0x006B4A2D)
     };
 #ifndef FABLE_RETAIL_CENVIRONMENT
     void Update(float time);                                     // 0x006B3FF0
@@ -197,8 +214,13 @@ public:
     // Opt-in (chunk 2051, row 0x004A6E30 CWorld::Init): Ego_r.pdb ??0CEnvironment@@QAE@ABVCGameDefinitionManager@@@Z, retail 0x006B4900. Declaration only.
     CEnvironment(const CGameDefinitionManager& definitions);                         // 0x006B4900
 #endif
+#ifndef FABLE_RETAIL_CENVIRONMENT_LIFETIME
     virtual ~CEnvironment();                                                         // slot 0  0x006B7380
+#endif
 private:
+#ifdef FABLE_RETAIL_CENVIRONMENT_LIFETIME
+    void BuildThemes();                                                              // 0x006B3350; ?BuildThemes@CEnvironment@@AAEXXZ in both PDBs
+#endif
     virtual const struct CIDrawEnvironmentParams& PeekInterpolatedParams() const;   // slot 1  0x006B7350
 public:
     virtual const class C3DVector& PeekWindDirection() const;                       // slot 2  0x006B7310
@@ -218,7 +240,11 @@ public:
 #else
     void*                                __vftable;          // +0x00 vptr, or first dword of a flattened base subobject
 #endif
+#ifdef FABLE_RETAIL_CENVIRONMENT_LIFETIME
+    const CGameDefinitionManager&        DefinitionManager;  // +0x04
+#else
     CGameDefinitionManager*              DefinitionManager;  // +0x04
+#endif
     float                                SunlightAttenuatorAngleFadeStart; // +0x08
     float                                SunlightAttenuatorAngleFadeEnd; // +0x0c
     long                                 RegionTheme;        // +0x10
@@ -277,8 +303,13 @@ public:
 #else
     unsigned char                        ThemeSet[0xc];      // +0x1954 CEnvironmentThemeResourcePallette
 #endif
+#ifdef FABLE_RETAIL_CENVIRONMENT_LIFETIME
+    boost::scoped_ptr<CEnvironmentSpellEffectInterface> SpellEffectInterface;        // +0x1960
+    boost::scoped_ptr<CEnvironmentSpellEffectInterpolator> SpellEffectInterpolator;  // +0x1964
+#else
     CEnvironmentSpellEffectInterface*    SpellEffectInterface_ptr; // +0x1960 scoped_ptr<CEnvironmentSpellEffectInterface>::ptr
     CEnvironmentSpellEffectInterpolator* SpellEffectInterpolator_ptr; // +0x1964 scoped_ptr<CEnvironmentSpellEffectInterpolator>::ptr
+#endif
 #ifdef FABLE_RETAIL_CENVIRONMENT_UPDATE
     CIntelligentPointer<CThing>          PRainSplashParticle; // +0x1968
 #else
@@ -291,7 +322,9 @@ FABLE_STATIC_ASSERT_AT(258, sizeof(CEnvironment) == 0x1970);
 #ifndef FABLE_RETAIL_CENVIRONMENT_VIRTUALS
 FABLE_STATIC_ASSERT_AT(260, offsetof(CEnvironment, __vftable) == 0x0);
 #endif
+#ifndef FABLE_RETAIL_CENVIRONMENT_LIFETIME   // a reference has no offsetof
 FABLE_STATIC_ASSERT_AT(262, offsetof(CEnvironment, DefinitionManager) == 0x4);
+#endif
 FABLE_STATIC_ASSERT_AT(263, offsetof(CEnvironment, SunlightAttenuatorAngleFadeStart) == 0x8);
 FABLE_STATIC_ASSERT_AT(264, offsetof(CEnvironment, SunlightAttenuatorAngleFadeEnd) == 0xc);
 FABLE_STATIC_ASSERT_AT(265, offsetof(CEnvironment, RegionTheme) == 0x10);
@@ -314,8 +347,13 @@ FABLE_STATIC_ASSERT_AT(281, offsetof(CEnvironment, GameTickState) == 0x54);
 FABLE_STATIC_ASSERT_AT(282, offsetof(CEnvironment, PrevGameTickState) == 0xc74);
 FABLE_STATIC_ASSERT_AT(283, offsetof(CEnvironment, InterpolatedEnvironmentParams) == 0x1894);
 FABLE_STATIC_ASSERT_AT(284, offsetof(CEnvironment, ThemeSet) == 0x1954);
+#ifdef FABLE_RETAIL_CENVIRONMENT_LIFETIME
+FABLE_STATIC_ASSERT(offsetof(CEnvironment, SpellEffectInterface) == 0x1960);
+FABLE_STATIC_ASSERT(offsetof(CEnvironment, SpellEffectInterpolator) == 0x1964);
+#else
 FABLE_STATIC_ASSERT_AT(285, offsetof(CEnvironment, SpellEffectInterface_ptr) == 0x1960);
 FABLE_STATIC_ASSERT_AT(286, offsetof(CEnvironment, SpellEffectInterpolator_ptr) == 0x1964);
+#endif
 FABLE_STATIC_ASSERT_AT(287, offsetof(CEnvironment, PRainSplashParticle) == 0x1968);
 
 #if defined(FABLE_RETAIL_CENVIRONMENT_UPDATE) || defined(FABLE_RETAIL_CENVIRONMENT_TICKSTATES)

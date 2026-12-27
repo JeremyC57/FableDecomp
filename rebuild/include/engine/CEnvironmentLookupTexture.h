@@ -13,6 +13,11 @@
 namespace NEnvironmentInternal {
 #pragma pack(push, 1)
 struct CEnvironmentLookupTexture {
+#ifdef FABLE_RETAIL_CENVIRONMENTLOOKUPTEXTURE_LIFETIME
+    // Opt-in (row 0x006B3350, which holds one on the stack): the constructor, a declaration only, and the destructor with its body, which the row expands.
+    CEnvironmentLookupTexture(CWideString file_name);        // 0x00885F50
+    ~CEnvironmentLookupTexture() { delete[] Data; }
+#endif
     // Ego_r 008C5650 and FableWin 02A4AB20. Retail 008860D0 uses Pitch and Data.
     CRGBFloatColour LookupFloatColour(long column, long row) const;
     long  Width;                                             // +0x00
@@ -22,11 +27,11 @@ struct CEnvironmentLookupTexture {
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CEnvironmentLookupTexture) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentLookupTexture, Width) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentLookupTexture, Height) == 0x4);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentLookupTexture, Pitch) == 0x8);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentLookupTexture, Data) == 0xc);
+FABLE_STATIC_ASSERT_AT(25, sizeof(CEnvironmentLookupTexture) == 0x10);
+FABLE_STATIC_ASSERT_AT(26, offsetof(CEnvironmentLookupTexture, Width) == 0x0);
+FABLE_STATIC_ASSERT_AT(27, offsetof(CEnvironmentLookupTexture, Height) == 0x4);
+FABLE_STATIC_ASSERT_AT(28, offsetof(CEnvironmentLookupTexture, Pitch) == 0x8);
+FABLE_STATIC_ASSERT_AT(29, offsetof(CEnvironmentLookupTexture, Data) == 0xc);
 
 }
 #endif // FABLE_ENGINE_CENVIRONMENTLOOKUPTEXTURE_H

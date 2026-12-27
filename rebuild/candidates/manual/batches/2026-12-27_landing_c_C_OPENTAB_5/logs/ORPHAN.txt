@@ -1,0 +1,38 @@
+orphan check: 33 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13718 live self addresses added)
+orphan check: 33 symbols lose their last address
+orphan check: 10927 landed candidate objects
+orphan check: preprocessor cache 11665 hits, 287 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 10927 hits (1025 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CBaseObject@N_0099a2f0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CBlendedEnvironmentTheme@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAE@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CScreenEffectOwner_006b84b0@@QAE@JPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSignatureMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCBase_Calls@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCInGameMenu@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCWeapon@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CEnvironmentSpellEffectSubState@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?BuildThemes@CEnvironment@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?BuildThemes@CEnvironmentNativeView@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CEnvironment_dtor@@YIXPAVCEnvironment@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnvironment_scalar_deleting_destructor@@YIPAXPAVCEnvironment@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CInputProcessControlSpirit_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInGameMenu_Alloc@@YIPAVCTCInGameMenu@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInGameMenu_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCQuestCompletionUI_dtor@@YIXPAVCTCQuestCompletionUI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCQuestCompletionUI_scalar_deleting_destructor@@YIPAXPAVCTCQuestCompletionUI@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWeapon_Alloc@@YIPAVCTCWeapon@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWeapon_dtor@@YIXPAVCTCWeapon@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWeapon_scalar_deleting_destructor@@YIPAXPAVCTCWeapon@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Ctor@CTCInGameMenu@@QAEPAV1@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBlendedTheme@CEnvironmentThemeSetDay@@QAEXPAUCBlendedEnvironmentTheme@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDisplayEngine@CView3DBase@NDisplayView@@QAEPAUCDisplayEngine@2@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateCircularNode@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_00485ac5@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_Initialize_Circular@ListNodeOwner_00485ac5@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOnlyTheme@CEnvironmentThemePriorityStackEntry@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOnlyTheme@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateCameraMovementInfo@CView3DBase@@QAEXABVCCamera@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_00485ac5@map_T_00486055@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$CPODVector@PAVCComponent@NUISystem@@@@QAEPAPAVCComponent@NUISystem@@PAPAV23@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_00486055@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
