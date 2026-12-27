@@ -80,7 +80,9 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_SCRIPTREST_3 | D1 | 00f051d0 (header switch, scoped, with Inline-budget line) and 00da4e30: drafted, own functions equal, wrong used copies 2 for 6 at HEAD. C's yes 27 Dec 21:32: flag scan of 00da4e30 first, README says both rows are not whole; built after C_QUESTSTRONG_1 |
 | 0x00751790 (lead) | open | very likely CTCLook::InitialiseConsoleVariables, no row; then g_bLookConstructedOnce 013bad59 is its static `initialised`. Would need a new row: open work, not now (C) |
 | NEWROWS_1 (drafts) | D2 | `drafts_wait/NEWROWS_1` with NOTES.md. C, 27 Dec 21:32: only 0082cfd0 and 00778de0 may become rows, after the owner's word on the bytes column. 00778e40, 007e8980, 007e89e0 and 00751790 get NO row now (A's list of about 33,000 functions nothing refers to; the owner decides later): open work, no further drafts. 007e8870, and 0082d920 if possible, go into a small kit now |
-| C_IPRIM_3, C_BILLBOARD_1, C_CLOTHSIM_1, C_PRIMHOMES_1 | D2 | from C 27 Dec 21:32, drafts of CB2 of 24 Dec in `../TO_B2`; in this order, after the small kit; today's rules, header texts to C first |
+| C_IPRIM_3, C_BILLBOARD_1, C_CLOTHSIM_1, C_PRIMHOMES_1 | D2 | NOT to be built: landed on 26 Dec in C_PRIMTAB_2 and C_PRIMTAB_3 |
+| C_LOCALDETAIL_1 | D2 | proposed to C 27 Dec: what is left of C_PRIMHOMES_1: 00bf9bc0 00bf9cc0 00bfaba0 00b98da0, perhaps 00b991d0 00b9ab30 |
+| C_CAMPOINT_1 | D2 | 007e8870, and 0082d920 if it can go without a row for 0082cfd0; header texts with C 27 Dec |
 | C_ENGCLASS_1 | D1 | LANDED (8a7ca3c84c), 7 rows. 00415e50 stays as at HEAD (WIP/00415e50, ALIGN_EDGE.tsv). Later: the home of 009e9900 gets the CArray spelling in a kit that touches it |
 | C_SCRIPTREST_2 | D1 | LANDED (ca8a895e8e), 3 rows; 00efeb60 is not whole |
 | C_ACTTAB_3 | D1 | plan agreed by C: five rows: 004dabbc (constructor into the class, on the MAY list) 004dac1a 007ebdd0 (form of 007876d0) 00693c70 00696830; three DIFFCOPY entries and three order pairs for 00693c70; build after C_APPEAR_1 has landed; header text of CTCActionUseBed.h to C first. Then 00f051d0: loop heads, four compiles |
