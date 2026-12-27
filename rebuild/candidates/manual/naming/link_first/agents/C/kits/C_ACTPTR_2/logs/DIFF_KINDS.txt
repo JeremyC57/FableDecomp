@@ -1,0 +1,616 @@
+# C_ACTPTR_2: every changed line against cfd95fbdfe: 7 source files, 833 lines. X is the class the row declares.
+# lines	files	pattern
+50	7	- };
+26	7	- public:
+14	4	- (empty line)
+11	6	- virtual void v00();
+10	7	- protected:
+9	7	- virtual ~X(); // ...
+7	7	+ #define FABLE_RETAIL_CTCBASE
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSBASE
+7	7	+ #define FABLE_RETAIL_CTHING
+7	7	+ #include "engine/CRightHandedSet.h"
+7	7	+ #include "engine/CTCParamsPhysicsBase.h"
+7	7	+ #include "engine/CTCPhysicsBase.h"
+7	3	- }
+6	6	+ #define FABLE_RETAIL_CCHARSTRING
+6	6	+ #include "fable_string.h"
+5	5	+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+5	5	+ #define FABLE_RETAIL_CRIGHTHANDEDSET_DEFAULT_IDENTITY
+5	5	+ #define FABLE_RETAIL_CTCPARAMSPHYSICSBASE_INLINE_CTOR
+5	5	+ #define FABLE_RETAIL_CTHING_STATEACCESS
+5	5	+ (empty line)
+5	5	- virtual void v00(); virtual void v01(); virtual void v02();
+4	4	- private:
+4	3	- {
+3	3	+ #define FABLE_RETAIL_C3DVECTOR
+3	3	+ #include "engine/CThing.h"
+3	2	+ }
+3	3	- virtual void ConstructFromParams(CTCParamsBase* params); // ...
+2	2	+ #define FABLE_RETAIL_CCLASS
+2	2	+ #define FABLE_RETAIL_CRIGHTHANDEDSET_RIGHT_COMPONENTS
+2	2	+ #define FABLE_RETAIL_CTCBASE_REGISTRY
+2	2	+ #define FABLE_RETAIL_CTCBASE_REGISTRY_LOOKUP
+2	2	+ #define FABLE_RETAIL_CTCCREATURENAVIGATION
+2	2	+ #define FABLE_RETAIL_CTCCREATURENAVIGATION_NAVIGABLE
+2	2	+ #define FABLE_RETAIL_CTCPARAMSPHYSICSBASE_CTOR_BODY
+2	2	+ #define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+2	2	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+2	2	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+2	2	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+2	2	+ #define FABLE_RETAIL_NSCRIPT
+2	2	+ #include "engine/C2DVector.h"
+2	2	+ #include "engine/CTCCreatureNavigation.h"
+2	2	+ #include "engine/NTCScriptedControl_CActionFollowCreature.h"
+2	2	+ #include "stlport/fable_containers.h"
+2	2	- #include "engine/CVectorMap.h"
+2	2	- #include "fable_compiler.h"
+2	2	- class CTCBase;
+2	2	- virtual void ConstructFromParams(const CTCParamsBase& params); // ...
+2	2	- virtual void SetPushableByHero(bool pushable); // ...
+1	1	+ #define FABLE_RETAIL_CCLASSFACTORY
+1	1	+ #define FABLE_RETAIL_CTCDEXPERIENCEORB_CONSTRUCT
+1	1	+ #define FABLE_RETAIL_CTCDEXPLOSION_CONSTRUCT
+1	1	+ #define FABLE_RETAIL_CTCDNAVIGATIONSEED_CONSTRUCT
+1	1	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_FORCERESEND
+1	1	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+1	1	+ #define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_SETMAINGRAPHIC
+1	1	+ #define FABLE_RETAIL_CTCSTEALTH_SNEAKTOGGLE
+1	1	+ #define FABLE_RETAIL_CTCSTEALTH_STATTYPE
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATURE
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATURE_CONSTRUCT
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATURE_CTOR
+1	1	+ #define FABLE_RETAIL_CTHINGBUILDING
+1	1	+ #define FABLE_RETAIL_CTHINGBUILDING_CREATE
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+1	1	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT_LEVELSCRIPT
+1	1	+ #define FABLE_RETAIL_CTHING_OPERATORNEW
+1	1	+ #define FABLE_RETAIL_CWORLD
+1	1	+ #define FABLE_RETAIL_GROUP_ACTION_NAVIGATION
+1	1	+ #include "engine/C3DVector.h"
+1	1	+ #include "engine/CCountedPointer.h"
+1	1	+ #include "engine/CTCDExperienceOrb.h"
+1	1	+ #include "engine/CTCDExplosion.h"
+1	1	+ #include "engine/CTCDNavigationSeed.h"
+1	1	+ #include "engine/CTCStealth.h"
+1	1	+ #include "engine/CThingAICreature.h"
+1	1	+ #include "engine/CThingBuilding.h"
+1	1	+ #include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+1	1	+ namespace NCreatureMode {
+1	1	- #define FABLE_RETAIL_CCHARSTRING
+1	1	- #define FABLE_RETAIL_CTHING
+1	1	- #define FABLE_RETAIL_CTHING_STATEACCESS
+1	1	- #define FABLE_RETAIL_NSCRIPT
+1	1	- #include "engine/C3DVector.h"
+1	1	- #include "engine/CScriptThing.h"
+1	1	- #include "engine/CThing.h"
+1	1	- #undef V10
+1	1	- class CThing;
+1	1	- class CThingAICreatureInit;
+1	1	- class CThingPhysical;
+1	1	- virtual CCharString GetName() const; // ...
+1	1	- virtual CCharString GetTCName(); // ...
+1	1	- virtual CThing* GetThing() const; // ...
+1	1	- virtual bool IsAlive() const; // ...
+1	1	- virtual bool IsPushableByHero(); // ...
+1	1	- virtual const CBoundingBox& GetBounds(); // ...
+1	1	- virtual const CRightHandedSet& GetRHS(); // ...
+1	1	- virtual void OnActivate(); // ...
+1	1	- virtual void OnCleanup(); // ...
+1	1	- virtual void v##n##5(); virtual void v##n##6(); virtual void v##n##7(); virtual void v##n##8(); virtual void v##n##9();
+1	1	- virtual void v000();
+1	1	- virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+1	1	- virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008();
+1	1	- virtual void v008(); virtual void v009(); virtual void v010();
+1	1	- virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016();
+1	1	- virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
+1	1	- virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021();
+1	1	- virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027();
+1	1	- virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030();
+1	1	- virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035();
+1	1	- virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038();
+1	1	- virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043();
+1	1	- virtual void v039(); virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046();
+1	1	- virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051();
+1	1	- virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054();
+1	1	- virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059();
+1	1	- virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060(); virtual void v061(); virtual void v062();
+1	1	- virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067();
+1	1	- virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069(); virtual void v070();
+1	1	- virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074();
+1	1	- virtual void v071();
+1	1	- virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v080();
+1	1	- virtual void v081(); virtual void v082();
+1	1	- virtual void v21();
+1	1	- virtual void v70(); virtual void v71();
+1	1	- virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78();
+1	1	- virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83();
+1	1	- virtual ~X();
+1	1	- } // ...
+
+# lines that fit no pattern, in full: 485
+00715710	- // NTCScriptedControl::CActionFollowCreature::OnActivate() -- make the creature able to move, swap its physics component for a navigator (keeping the old one), start sneaking behind a sneaking target, and remember/clear the pushable flag
+00715710	- // Layout: CActionFollowCreature offsets are the PDB's (+0xC PTargetThing, +0x18 PTCOldPhysics, +0x25/+0x26); +8 is the base's activated flag;
+00715710	- // the creature is re-read through the owning control at +4 (its +4), as in the landed CActionLeadCreature::OnActivate 0x007122D0.
+00715710	+ // NTCScriptedControl::CActionFollowCreature::OnActivate() -- frees the creature to move, gives it the physics of a navigator, sneaks when the target sneaks, and lets
+00715710	+ //   nobody push it
+00715710	- // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00715710	- // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
+00715710	- // PDB spelling (sweep 3): the class lives in namespace NTCScriptedControl with the Ego_r CActionBase member PTCScript (+0x04);
+00715710	- //   OnActivate is its virtual (?OnActivate@CActionFollowCreature@NTCScriptedControl@@UAEXXZ) and 0x00713D50 is the private
+00715710	- //   SetAsSneaking (?SetAsSneaking@CActionFollowCreature@NTCScriptedControl@@AAEX_N@Z, was an invented global SetSneaking).
+00715710	- //   Same bytes.
+00715710	- // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+00715710	- //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+00715710	- class CCharString {
+00715710	-     void* PStringData;
+00715710	-     CCharString(const char* text, long length = -1);     // 0x0099EBF0
+00715710	-     ~CCharString();                                  // 0x0099EAE0
+00715710	-     bool operator!=(const char* text) const;         // 0x0099E960
+00715710	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00715710, 468 bytes.
+00715710	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00715710	+ // Slot 2 of the class table 0x0128D838.
+00715710	+ // Callees: NCreatureMode::IsAbleToMove 0x0085F3E0, NCreatureMode::RemoveMovementBlockingModes 0x0085F600, CTCBase::Clone 0x00686FA0, CThing::AddTC 0x004C9D60,
+00715710	+ //   SetAsSneaking 0x00713D50.
+00715710	+ // Class table in the object: 0x0125C818 (CTCParamsPhysicsBase), the parameters on the stack.
+00715710	- struct CBoundingBox { C3DVector Min, Max; };
+00715710	- class CBaseClassNonCopyable {
+00715710	-     protected: CBaseClassNonCopyable(); public:                         // 0x0099A2F0
+00715710	- class CPhysicsSnapshot : public CBaseClassNonCopyable {   // vtable 0x0125C818
+00715710	-     C3DVector Position;
+00715710	-     CBoundingBox Bounds;
+00715710	-     FABLE_FORCEINLINE CPhysicsSnapshot(const C3DVector& position, const CBoundingBox& bounds) : Position(position), Bounds(bounds) { }
+00715710	- class CTCPhysicsBase { public:
+00715710	-     char _pad04[0xc - 0x4];
+00715710	-     C3DVector Position;                              // +0x0C
+00715710	- class CTCStealth { public: char _pad[0xf]; bool Sneaking; };   // interface 0x36
+00715710	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+00715710	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+00715710	- class CThing { public:
+00715710	-     void*               __vftable;                   // +0x00
+00715710	-     unsigned char       _pad04[0x20 - 0x04];
+00715710	-     unsigned long       UsingComponents[9];          // +0x20 bitset<274>
+00715710	-     CInterfaceMap       Components;                  // +0x44
+00715710	-     unsigned char       _pad54[0xc];
+00715710	-     CTCPhysicsBase*     PPhysics;                    // +0x60
+00715710	-     void AddTC(const CCharString& name, bool b, const CPhysicsSnapshot& snapshot);   // 0x004C9D60
+00715710	-     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+00715710	-         if (UsingComponents[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+00715710	-             ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+00715710	-             const CInterfaceMap* map = &Components;
+00715710	-             const CInterfaceMap::value_type* it = map->LowerBound(type);
+00715710	-             if (it == map->end() || interfaceType < it->first)
+00715710	-                 it = map->end();
+00715710	-             *ppOut = (T*)it->second;
+00715710	-             return true;
+00715710	-         return false;
+00715710	- // Naming (NF439 gen, 2026-11-25): callee 0x0085F3E0 binds its PDB spelling ?IsAbleToMove@NCreatureMode@@YI_NABVCThing@@@Z (T1 target; was the free stand-in ?IsAbleToMove@@YI_NPAVCThing@@@Z).
+00715710	- namespace NCreatureMode { bool __fastcall IsAbleToMove(CThing const& creature); }
+00715710	- // Naming (NF439 gen, 2026-11-25): callee 0x0085F600 binds its PDB spelling ?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z (T1 target; was the free stand-in ?RemoveMovementBlockingModes@@YIXPAVCThing@@@Z).
+00715710	- namespace NCreatureMode { void __fastcall RemoveMovementBlockingModes(CThing& creature); }
+00715710	- class CScriptThing { public:
+00715710	-     long _a, _b;
+00715710	- class CTCScriptedControl { public: void* __vftable; CThing* ParentThing; };   // CTCBase: ParentThing +0x04
+00715710	+ bool FABLE_FASTCALL IsAbleToMove(const CThing& thing);                 // 0x0085F3E0
+00715710	+ void FABLE_FASTCALL RemoveMovementBlockingModes(CThing& thing);        // 0x0085F600
+00715710	- class CActionFollowCreature {
+00715710	-     CTCScriptedControl* PTCScript;                   // +0x04 (Ego_r CActionBase)
+00715710	-     bool Activated;                                  // +0x08
+00715710	-     CScriptThing PTargetThing;                       // +0x0C
+00715710	-     CTCPhysicsBase* PTCOldPhysics;                   // +0x18
+00715710	-     bool Sneaking;                                   // +0x1C
+00715710	-     float FollowRange;                               // +0x20
+00715710	-     bool AddedStealthTC;                             // +0x24
+00715710	-     bool AvoidDynamicObstacles;                      // +0x25
+00715710	-     bool PreviousPushableByHero;                     // +0x26
+00715710	-     bool Running;                                    // +0x27
+00715710	-     void SetAsSneaking(bool sneaking);               // 0x00713D50 (Ego_r ?SetAsSneaking@CActionFollowCreature@NTCScriptedControl@@AAEX_N@Z)
+00715710	- // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00715710	- //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+00715710	- //   0x00686FA0 ?Clone@CTCBase@@QAEPAV1@XZ (was ?Clone@CTCPhysicsBase@@QAEPAV1@XZ)
+00715710	- class CTCBase { public: CTCBase* Clone(); };
+00715710	- void NTCScriptedControl::CActionFollowCreature::OnActivate()
+00715710	+ void CActionFollowCreature::OnActivate()
+00715710	-     Activated = true;
+00715710	-     if (!NCreatureMode::IsAbleToMove(*(PTCScript->ParentThing)))
+00715710	-         NCreatureMode::RemoveMovementBlockingModes(*(PTCScript->ParentThing));
+00715710	+     CTCScriptedControl::CActionBase::OnActivate();
+00715710	+     if (!NCreatureMode::IsAbleToMove(GetParentThing()))
+00715710	+         NCreatureMode::RemoveMovementBlockingModes(GetParentThing());
+00715710	-     CTCPhysicsBase* physics = PTCScript->ParentThing->PPhysics;
+00715710	-     if (physics->GetName() != "CTCPhysicsNavigator") {
+00715710	-         PTCOldPhysics = reinterpret_cast<CTCPhysicsBase*>(reinterpret_cast<CTCBase*>(physics)->Clone());
+00715710	-         C3DVector position = physics->Position;
+00715710	-         CBoundingBox bounds = physics->GetBounds();
+00715710	-         CPhysicsSnapshot snapshot(position, bounds);
+00715710	-         CCharString navigatorName("CTCPhysicsNavigator");
+00715710	-         PTCScript->ParentThing->AddTC(navigatorName, true, snapshot);
+00715710	+     CTCPhysicsBase* ptc_physics = GetParentThing().GetPhysicsTC();
+00715710	+     if (ptc_physics->GetClassTypeName() != "CTCPhysicsNavigator") {
+00715710	+         PTCOldPhysics = ptc_physics->Clone();
+00715710	+         C3DVector old_position = ptc_physics->GetPosition();
+00715710	+         CRightHandedSet old_rhs = ptc_physics->GetRHSet();
+00715710	+         CTCParamsPhysicsBase tc_params(old_position, old_rhs);
+00715710	+         GetParentThing().AddTC("CTCPhysicsNavigator", true, &tc_params);
+00715710	-     CTCStealth* stealth;
+00715710	-     if (PTargetThing.IsAlive() && PTargetThing.GetThing()->GetInterface(&stealth, 0x36) && stealth->Sneaking)
+00715710	+     const CTCStealth* ptc_stealth;
+00715710	+     if (PTargetThing.IsAlive() && PTargetThing.GetPThing()->PeekTC(&ptc_stealth) && ptc_stealth->IsSneaking())
+00715710	-         PreviousPushableByHero = PTCScript->ParentThing->PPhysics->IsPushableByHero();
+00715710	-         PTCScript->ParentThing->PPhysics->SetPushableByHero(false);
+00715710	+         PreviousPushableByHero = GetParentThing().GetPhysicsTC()->IsPushableByHero();
+00715710	+         GetParentThing().GetPhysicsTC()->SetAsPushableByHero(false);
+007158f0	- // NTCScriptedControl::CActionFollowCreature::OnCleanup() -- restore the creature's original physics component (re-added at the current position/orientation, then the saved component deleted), stop sneaking, restore hero-pushability when dynamic obstacles were not avoided, and clear the navigation's ignored thing
+007158f0	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+007158f0	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+007158f0	- // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
+007158f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007158F0, length 372 bytes (plain `ret`).
+007158f0	- // Callees: the physics component's virtual slot 72 (+0x120, the current right-handed set), CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0 /
+007158f0	- //          ~CBaseClassNonCopyable @ 0x0099A300 (CTCParamsPhysicsBase, vtable 0x0125C818, inline ctor), the saved component's virtual slot 22
+007158f0	- //          (+0x58, its name by value) and deleting destructor (slot 0), CThing::AddTC @ 0x004C9D60, ~CCharString @ 0x0099EAE0,
+007158f0	- //          CActionFollowCreature::SetAsSneaking @ 0x00713D50, the physics component's slot 84 (+0x150, pushable-by-hero
+007158f0	- //          flag as a long), CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface, 7 = CTCCreatureNavigation, the masked
+007158f0	- //          byte test `test cl,cl ; jns`), CTCCreatureNavigation::SetPThingToNotAvoid @ 0x006CBE30.
+007158f0	- // Shape: the landed CCreatureAction_UseObject::FinishAction (0x0069F2B0) body: position and orientation copied into named
+007158f0	- //          locals (C3DVector user copy ctor) and again into the inline-constructed params; the creature is a named local so
+007158f0	- //          it is fetched before the pushes; the name is a by-value temporary; `delete` through the virtual deleting
+007158f0	- //          destructor, pointer cleared; the pushable flag is a bool parameter (widened through edx); the navigation lookup is
+007158f0	- //          the out-parameter GetInterface (masked byte test `test cl,cl ; jns`, component through eax).
+007158f0	- // Layout: Ego_r.pdb NTCScriptedControl::CActionBase {vptr, PTCScript +4 (CTCBase: ParentThing +4), Activated +8,
+007158f0	- //          Terminated +9}; CActionFollowCreature PTargetThing +0xc, PTCOldPhysics +0x18, Sneaking +0x1c, FollowRange +0x20,
+007158f0	- //          AddedStealthTC +0x24, AvoidDynamicObstacles +0x25, PreviousPushableByHero +0x26, Running +0x27. CThing +0x60 is
+007158f0	- //          the physics component (position +0xc).
+007158f0	- // PDB spelling (sweep 3): CActionFollowCreature is class-keyed, OnCleanup virtual and SetAsSneaking private, as Ego_r spells
+007158f0	- //   them (?SetAsSneaking@CActionFollowCreature@NTCScriptedControl@@AAEX_N@Z; was QAE). Same bytes.
+007158f0	+ // NTCScriptedControl::CActionFollowCreature::OnCleanup() -- the old physics comes back at the present position, sneaking ends, pushing and avoiding are as before
+007158f0	+ // Leaf: ?OnCleanup@CActionFollowCreature@NTCScriptedControl@@UAEXXZ
+007158f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007158F0, 372 bytes.
+007158f0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+007158f0	+ // Slot 5 of the class table 0x0128D838.
+007158f0	+ // Callees: CThing::AddTC 0x004C9D60, SetAsSneaking 0x00713D50, CTCCreatureNavigation::SetPThingToNotAvoid 0x006CBE30.
+007158f0	+ // Class table in the object: 0x0125C818 (CTCParamsPhysicsBase), the parameters on the stack.
+007158f0	- class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
+007158f0	- class CCharString { public:
+007158f0	-     void* PStringData;
+007158f0	-     ~CCharString();                                   // 0x0099EAE0
+007158f0	- struct CBaseClassNonCopyable {
+007158f0	-     CBaseClassNonCopyable();                          // 0x0099A2F0 ??0CBaseClassNonCopyable@@IAE@XZ
+007158f0	- class CTCParamsBase : public CBaseClassNonCopyable { public: };
+007158f0	- class CTCParamsPhysicsBase : public CTCParamsBase { public:         // vtable 0x0125C818, 0x28 bytes
+007158f0	-     C3DVector       Position;                         // +0x04
+007158f0	-     CRightHandedSet Rhs;                              // +0x10
+007158f0	-     CTCParamsPhysicsBase(const C3DVector& position, const CRightHandedSet& rhs) : Position(position), Rhs(rhs) { }
+007158f0	- #define V10(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3(); virtual void v##n##4(); \
+007158f0	- struct CPhysicsComponent {
+007158f0	-     V10(0) V10(1) V10(2) V10(3) V10(4) V10(5) V10(6)  // slots 0..69
+007158f0	-     unsigned char _pad04[0x08];
+007158f0	-     C3DVector Position;                               // +0x0c
+007158f0	- struct CSavedPhysicsComponent {                       // the saved CTCBase
+007158f0	-     V10(0) V10(1)                                     // slots 1..20
+007158f0	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+007158f0	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+007158f0	- class CTCCreatureNavigation { public:                  // interface 7
+007158f0	-     void SetPThingToNotAvoid(const CThing* thing); // 0x006CBE30
+007158f0	- class CThing { public:
+007158f0	-     unsigned char _pad0[0x20];
+007158f0	-     unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+007158f0	-     CInterfaceMap m_interfaces;                 // +0x44
+007158f0	-     unsigned char _pad9[0xc];
+007158f0	-     CPhysicsComponent* m_pPhysics;              // +0x60
+007158f0	-     CPhysicsComponent* GetPhysics() const { return m_pPhysics; }
+007158f0	-     FABLE_FORCEINLINE unsigned long HasTC(long interfaceType) const
+007158f0	-         return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
+007158f0	-     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+007158f0	-         if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+007158f0	-             ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+007158f0	-             CInterfaceMap* map = &m_interfaces;
+007158f0	-             CInterfaceMap::value_type* it = map->LowerBound(type);
+007158f0	-             if (it == map->end() || interfaceType < it->first)
+007158f0	-                 it = map->end();
+007158f0	-             *ppOut = (T*)it->second;
+007158f0	-             return true;
+007158f0	-         return false;
+007158f0	-     CTCBase* AddTC(const CCharString&, bool, const CTCParamsBase*);   // 0x004C9D60
+007158f0	- class CTCScriptedControl { public:                     // a CTCBase
+007158f0	-     CThing* ParentThing;                        // +0x04
+007158f0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+007158f0	- class CActionFollowCreature {
+007158f0	-     CTCScriptedControl* PTCScript;              // +0x04
+007158f0	-     bool Activated;                             // +0x08
+007158f0	-     bool Terminated;                            // +0x09
+007158f0	-     CScriptThing PTargetThing;                  // +0x0c
+007158f0	-     CSavedPhysicsComponent* PTCOldPhysics;      // +0x18
+007158f0	-     bool Sneaking;                              // +0x1c
+007158f0	-     float FollowRange;                          // +0x20
+007158f0	-     bool AddedStealthTC;                        // +0x24
+007158f0	-     bool AvoidDynamicObstacles;                 // +0x25
+007158f0	-     bool PreviousPushableByHero;                // +0x26
+007158f0	-     bool Running;                               // +0x27
+007158f0	-     void SetAsSneaking(bool sneaking);          // 0x00713D50 (Ego_r ...@NTCScriptedControl@@AAEX_N@Z: private)
+007158f0	-         C3DVector position = PTCScript->ParentThing->m_pPhysics->Position;
+007158f0	-         CRightHandedSet rhs = PTCScript->ParentThing->GetPhysics()->GetRHS();
+007158f0	-         CTCParamsPhysicsBase params(position, rhs);
+007158f0	-         CThing* creature = PTCScript->ParentThing;
+007158f0	-         creature->AddTC(PTCOldPhysics->GetTCName(), true, &params);
+007158f0	+         C3DVector old_position = GetParentThing().GetPhysicsTC()->GetPosition();
+007158f0	+         CRightHandedSet old_rhs = GetParentThing().GetPhysicsTC()->GetRHSet();
+007158f0	+         CTCParamsPhysicsBase tc_params(old_position, old_rhs);
+007158f0	+         GetParentThing().AddTC(PTCOldPhysics->GetClassTypeName(), true, &tc_params);
+007158f0	-         PTCScript->ParentThing->m_pPhysics->SetPushableByHero(PreviousPushableByHero);
+007158f0	-     CTCCreatureNavigation* navigation;
+007158f0	-     if (PTCScript->ParentThing->GetInterface(&navigation, 7))
+007158f0	-         navigation->SetPThingToNotAvoid(0);
+007158f0	+         GetParentThing().GetPhysicsTC()->SetAsPushableByHero(PreviousPushableByHero);
+007158f0	+     CTCCreatureNavigation* ptc_navigation;
+007158f0	+     if (GetParentThing().GetTC(&ptc_navigation))
+007158f0	+         ptc_navigation->SetPThingToNotAvoid(0);
+00778d60	- // CTCDCameraPoint::Construct(const C3DVector& position) -- construct the thing's physics from a CTCParamsPhysicsBase holding the position and the default (up/forward) right-handed set
+00778d60	- // Leaf: ?Construct@CTCDCameraPoint@@QAEXABVC3DVector@@@Z
+00778d60	- // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00778d60	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00778D60, length 127 bytes (`ret 4`). A byte twin sits at 0x0080C250.
+00778d60	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0 and its dtor @ 0x0099A300 (the manifest's "CBase::CBase"
+00778d60	- // labels), CTCPhysicsBase::ConstructFromParams(CTCParamsBase*) (slot 3, +0xC). Vtable 0x0125C818 = CTCParamsPhysicsBase.
+00778d60	- // Layout: Ego_r.pdb CTCParamsPhysicsBase (0x28): Position +4, Rhs +0x10 (CRightHandedSet: two C3DVectors, here (0,0,1) and
+00778d60	- // (0,1,0)). The owner thing is the def component's +4 word and its physics component sits at the retail CThing +0x60.
+00778d60	- // The position member is copied by C3DVector's user copy ctor (the implicit copy picks other registers).
+00778d60	- // Shape: CBaseClassNonCopyable is the polymorphic root (its ctor stores a vtable), so the vptr is shared at +0; the params object is a stack local built by an inline ctor over the out-of-line non-copyable base (position copied
+00778d60	- // as three dwords, then the vtable store, then the set's six constant floats); its implicit dtor calls the base dtor only.
+00778d60	- // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+00778d60	- //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+00778d60	+ // CTCDNavigationSeed::Construct(const C3DVector& position) -- the physics component of the thing gets physics parameters of the position and the default axes (up is
+00778d60	+ //   Z, forward is Y)
+00778d60	+ // Leaf: ?Construct@CTCDNavigationSeed@@AAEXABVC3DVector@@@Z
+00778d60	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00778D60, 127 bytes.
+00778d60	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00778d60	+ // Class: it stands between CreateAdditionalTCs 0x00778D50, slot 29 of the class table 0x0123B944, and its caller at 0x00778DE0. CTCDCameraPoint::Construct has the
+00778d60	+ //   same bytes at 0x007E8870.
+00778d60	+ // Class table in the object: 0x0125C818 (CTCParamsPhysicsBase), the parameters on the stack.
+00778d60	- class CRightHandedSet { public:
+00778d60	-     C3DVector Up;                               // +0x00
+00778d60	-     C3DVector Forward;                          // +0x0c
+00778d60	-     CRightHandedSet() : Up(0.0f, 0.0f, 1.0f), Forward(0.0f, 1.0f, 0.0f) {}
+00778d60	- struct CBaseClassNonCopyable {                  // polymorphic: its out-of-line ctor/dtor store vtables 0x0129A7C4 / 0x01231710
+00778d60	-     protected: CBaseClassNonCopyable(); public:                    // 0x0099A2F0
+00778d60	- class CTCParamsBase : public CBaseClassNonCopyable { public:
+00778d60	- class CTCParamsPhysicsBase : public CTCParamsBase { public:   // vtable 0x0125C818, 0x28 bytes
+00778d60	-     C3DVector Position;                         // +0x04
+00778d60	-     CRightHandedSet Rhs;                        // +0x10
+00778d60	-     CTCParamsPhysicsBase(const C3DVector& position) : Position(position) {}
+00778d60	- class CTCPhysicsBase { public:
+00778d60	- class CTCDCameraPoint { public:
+00778d60	-     CThing* Owner;                              // +0x04
+00778d60	-     void Construct(const C3DVector& position);
+00778d60	- void CTCDCameraPoint::Construct(const C3DVector& position)
+00778d60	+ void CTCDNavigationSeed::Construct(const C3DVector& position)
+00778d60	-     CTCPhysicsBase* physics = Owner->GetPhysicsTC();
+00778d60	-     CTCParamsPhysicsBase params(position);
+00778d60	-     physics->ConstructFromParams(&params);
+00778d60	+     GetParentThing().GetPhysicsTC()->ConstructFromParams(CTCParamsPhysicsBase(position, CRightHandedSet()));
+00779d20	- // CTCDExperienceOrb::Construct(const C3DVector& position) -- place the orb's physics at the position (default facing), then give its graphic appearance the graphic of the thing's appearance def and flag the appearance for update
+00779d20	+ // CTCDExperienceOrb::Construct(const C3DVector& position) -- physics at the position with the default axes, then the graphic of the appearance definition for the
+00779d20	+ //   graphic component
+00779d20	- // Link-first (strong-copy rows, 2026-12-22): GetSubDef<CAppearanceDef> 0x0042B0A2 is the shared template of engine/CDefinitionManager.h under its PDB
+00779d20	- //   name, body visible, where the row defined its own strong CThingBaseDef / CDefClassBase member; the def classes come from the shared headers.
+00779d20	- // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00779d20	- // Grade: RELOCATION_MATCH -- the real GetSubDef<CAppearanceDef> body (0x0042B0A2) in the TU lets the out pointer share the dead position slot; the physics TC is the call's object expression through an inline CThing::GetPhysicsTC() accessor (loaded into edi before the params temporary)
+00779d20	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00779D20, 239 bytes (`ret 4`, 0x28-byte frame = the physics params object).
+00779d20	- // Callees: CBaseClassNonCopyable ctor @ 0x0099A2F0 / dtor ~CBaseClassNonCopyable @ 0x0099A300 (the CTCParamsPhysicsBase temporary,
+00779d20	- // vtable 0x0125C818), the physics TC's virtual slot 3 ConstructFromParams (+0x0c), CDefClassBase::GetSubDef<CAppearanceDef>
+00779d20	- // @ 0x0042B0A2 (byte-twin label "GetSubDef<CAbilityDef>"), the defs' virtual slot 1 on the last release.
+00779d20	- // Layout: CThing PhysicsTC +0x60, PTCGraphicAppearance +0x64, PDef +0x70 (retail); CTCParamsPhysicsBase (Ego_r.pdb, as the landed
+00779d20	- // ctor 0x006A06E0): Position +0x04, Rhs +0x10 (Up 0,0,1 / Forward 0,1,0 here); CAppearanceDef Graphic +0x25 (packed);
+00779d20	- // retail CTCGraphicAppearance Graphic +0x44 (CEngineGraphic, 14 bytes, pack(2)), the update-flag byte +0x59.
+00779d20	- // Shape: the physics TC is read into a named local before the params temporary is built inline (base ctor, vtable, a
+00779d20	- // memberwise position copy, immediate Rhs stores) and destroyed through the base dtor (no user dtor); the def lookup is the
+00779d20	- // hand-written add-ref/GetSubDef/release on the thing's def with the out pointer zeroed between the load and its null test
+00779d20	- // (GOTCHAS chunk 166), the out pointer homed in the dead `position` slot; the graphic is a 3-dword + word struct copy.
+00779d20	- // GetSubDef is a CDefClassBase template instantiated in this TU, so its real body is defined here (auto_inline off,
+00779d20	- // noinline): name temp -> virtual slot 14 index lookup -> definition manager GetDef -> ref-counted assignment to *out.
+00779d20	- // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+00779d20	- //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+00779d20	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00779D20, 239 bytes.
+00779d20	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00779d20	+ // Callees: CDefinitionManager::GetPDefFromGlobalIndex 0x009ADA10, in GetSubDef<CAppearanceDef> 0x0042B0A2.
+00779d20	+ // Class table in the object: 0x0125C818 (CTCParamsPhysicsBase), the parameters on the stack.
+00779d20	- class CRightHandedSet { public:
+00779d20	-     C3DVector Up;
+00779d20	-     C3DVector Forward;
+00779d20	-     CRightHandedSet() : Up(0.0f, 0.0f, 1.0f), Forward(0.0f, 1.0f, 0.0f) { }
+00779d20	- struct CBaseClassNonCopyable {
+00779d20	-     protected: CBaseClassNonCopyable(); public:                            // 0x0099A2F0
+00779d20	- class CTCParamsBase : public CBaseClassNonCopyable { public: };
+00779d20	- class CTCParamsPhysicsBase : public CTCParamsBase { public:           // vtable 0x0125C818
+00779d20	-     C3DVector       Position;                           // +0x04
+00779d20	-     CRightHandedSet Rhs;                                // +0x10
+00779d20	-     CTCParamsPhysicsBase(const C3DVector& position) : Position(position) { }
+00779d20	- class CTCPhysicsBase { public:
+00779d20	- struct CTCGraphicAppearance {
+00779d20	-     unsigned char  _pad00[0x44];
+00779d20	-     CEngineGraphic Graphic;                             // +0x44
+00779d20	-     unsigned char  _pad52[0x59 - 0x52];
+00779d20	-     unsigned char  UpdateFlags;                         // +0x59
+00779d20	- class CThing { public:
+00779d20	-     unsigned char         _pad00[0x60];
+00779d20	-     CTCPhysicsBase*       PhysicsTC;                    // +0x60
+00779d20	-     CTCPhysicsBase* GetPhysicsTC() const { return PhysicsTC; }
+00779d20	-     CTCGraphicAppearance* PTCGraphicAppearance;         // +0x64
+00779d20	-     unsigned char         _pad68[0x70 - 0x68];
+00779d20	-     CDefPointer<const CThingBaseDef> PBaseDef;             // +0x70
+00779d20	-     CDefPointer<const CThingBaseDef> GetPBaseDef() const { return PBaseDef; }
+00779d20	- class CTCDExperienceOrb { public:
+00779d20	-     CThing* ParentThing;                                // +0x04 (CTCBase)
+00779d20	-     void Construct(const C3DVector& position);
+00779d20	-     ParentThing->GetPhysicsTC()->ConstructFromParams(&CTCParamsPhysicsBase(position));
+00779d20	-     CThing* thing = ParentThing;
+00779d20	-     CTCGraphicAppearance* appearance = thing->PTCGraphicAppearance;
+00779d20	+     GetParentThing().GetPhysicsTC()->ConstructFromParams(CTCParamsPhysicsBase(position, CRightHandedSet()));
+00779d20	+     CThing& thing = GetParentThing();
+00779d20	+     NGraphicAppearance::CTCGraphicAppearance* appearance = thing.GetTCGraphicAppearance();
+00779d20	-     thing->GetPBaseDef()->GetSubDef(&def);
+00779d20	+     thing.GetPBaseDef()->GetSubDef(&def);
+00779d20	-         appearance->Graphic = def->Graphic;
+00779d20	-         appearance->UpdateFlags |= 2;
+00779d20	+         appearance->SetMainGraphic(def->Graphic);
+00779d20	+         appearance->SetForceResendEveryRenderFrame(true);
+0080c250	- // CTCDExplosion::Construct(const C3DVector& position) -- construct the thing's physics from a CTCParamsPhysicsBase holding the position and the default (up/forward) right-handed set
+0080c250	+ // CTCDExplosion::Construct(const C3DVector& position) -- the physics component of the thing gets physics parameters of the position and the default axes (up is Z,
+0080c250	+ //   forward is Y)
+0080c250	- // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+0080c250	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0080C250, length 127 bytes (`ret 4`); byte twin of 0x00778D60 (the real
+0080c250	- // CTCDCameraPoint::Construct, called from the camera-point TU). Identity (FINDINGS chunk 399): its only callers are the two
+0080c250	- // landed CTCDExplosion::Create overloads 0x0080C460 / 0x0080C500 (Ego_r-exact leaves `?Create@CTCDExplosion@@SIPAVCThing@@J
+0080c250	- // ABVC3DVector@@@Z` / `...0@Z`), which call it on the thing's +0x5C def component, and Ego_r.pdb has the private
+0080c250	- // `?Construct@CTCDExplosion@@AAEXABVC3DVector@@@Z`; the catalog's CTCDCameraPoint name was a byte-twin propagation (no
+0080c250	- // identical-code folding in retail: two bodies, two classes).
+0080c250	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0 and its dtor @ 0x0099A300 (the manifest's "CBase::CBase"
+0080c250	- // labels), CTCPhysicsBase::ConstructFromParams(CTCParamsBase*) (slot 3, +0xC). Vtable 0x0125C818 = CTCParamsPhysicsBase.
+0080c250	- // Layout: Ego_r.pdb CTCParamsPhysicsBase (0x28): Position +4, Rhs +0x10 (CRightHandedSet: two C3DVectors, here (0,0,1) and
+0080c250	- // (0,1,0)). The owner thing is the def component's +4 word and its physics component sits at the retail CThing +0x60.
+0080c250	- // The position member is copied by C3DVector's user copy ctor (the implicit copy picks other registers).
+0080c250	- // Shape: CBaseClassNonCopyable is the polymorphic root (its ctor stores a vtable), so the vptr is shared at +0; the params object is a stack local built by an inline ctor over the out-of-line non-copyable base (position copied
+0080c250	- // as three dwords, then the vtable store, then the set's six constant floats); its implicit dtor calls the base dtor only.
+0080c250	- // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+0080c250	- //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+0080c250	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0080C250, 127 bytes.
+0080c250	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+0080c250	+ // Class: only the two functions CTCDExplosion::Create, 0x0080C460 and 0x0080C500, call it.
+0080c250	+ // Class table in the object: 0x0125C818 (CTCParamsPhysicsBase), the parameters on the stack.
+0080c250	- class CRightHandedSet { public:
+0080c250	-     C3DVector Up;                               // +0x00
+0080c250	-     C3DVector Forward;                          // +0x0c
+0080c250	-     CRightHandedSet() : Up(0.0f, 0.0f, 1.0f), Forward(0.0f, 1.0f, 0.0f) {}
+0080c250	- struct CBaseClassNonCopyable {                  // polymorphic: its out-of-line ctor/dtor store vtables 0x0129A7C4 / 0x01231710
+0080c250	-     protected: CBaseClassNonCopyable(); public:                    // 0x0099A2F0
+0080c250	- class CTCParamsBase : public CBaseClassNonCopyable { public:
+0080c250	- class CTCParamsPhysicsBase : public CTCParamsBase { public:   // vtable 0x0125C818, 0x28 bytes
+0080c250	-     C3DVector Position;                         // +0x04
+0080c250	-     CRightHandedSet Rhs;                        // +0x10
+0080c250	-     CTCParamsPhysicsBase(const C3DVector& position) : Position(position) {}
+0080c250	- class CTCPhysicsBase { public:
+0080c250	- class CTCDExplosion {
+0080c250	-     CThing* Owner;                              // +0x04 (CTCBase::ParentThing)
+0080c250	-     void Construct(const C3DVector& position);
+0080c250	-     CTCPhysicsBase* physics = Owner->GetPhysicsTC();
+0080c250	-     CTCParamsPhysicsBase params(position);
+0080c250	-     physics->ConstructFromParams(&params);
+0080c250	+     GetParentThing().GetPhysicsTC()->ConstructFromParams(CTCParamsPhysicsBase(position, CRightHandedSet()));
+0082d920	- // CThingBuilding::Create(long defIndex, const C3DVector& position, long a3, const CCharString& scriptName) -- static factory: allocate a building, construct it from the parameters, place its physics at the position with the default facing and run the activation sequence; null on any failure
+0082d920	+ // CThingBuilding::Create(def_index, position, creation_type, script_name) -- allocates and builds a building, gives it its physics and activates it; null when a step
+0082d920	+ //   fails
+0082d920	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+0082d920	- // Retail: Fable.exe (TLC, VC7.1) @ 0x0082D920, 153 bytes (+7 int3), static __fastcall `ret 8` (defIndex in ecx, the
+0082d920	- //   position in edx, a3 and the script name on the stack), 0x40-byte frame (the CRightHandedSet and the physics params).
+0082d920	- // Identity: Ego_r.pdb name set ?Create@CThingBuilding@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z; the Alloc it calls
+0082d920	- //   (0x0052AC10, landed CThingBuilding::Alloc) names the class. The catalog label "Create" is unqualified.
+0082d920	- // Callees: CThingBuilding::Alloc() 0x0052AC10 (static __fastcall), CThingGameObject::ConstructFromParams 0x008388D0
+0082d920	- //   (landed, eight arguments -- CThingBuilding::ConstructFromParams(long, const C3DVector&, long, const CCharString&)
+0082d920	- //   is inline: a4 = 1, both creators 0, final flag true), CTCParamsPhysicsBase(const C3DVector&, const
+0082d920	- //   CRightHandedSet&) 0x006A06E0, the physics TC's virtual slot 3 ConstructFromParams (+0x0c), ~CBaseClassNonCopyable
+0082d920	- //   0x0099A300 (the params temporary), CThing::DoActivationSequence 0x004C9CA0.
+0082d920	- // Layout: retail CThing PhysicsTC +0x60 (as the landed CTCDExperienceOrb::Construct 0x00779D20).
+0082d920	- // Shape: `T* b = Alloc(); T* result = 0; if (b && b->ConstructFromParams(...)) { b->GetPhysicsTC()->
+0082d920	- //   ConstructFromParams(CTCParamsPhysicsBase(position, CRightHandedSet())); if (b->DoActivationSequence()) result = b; }
+0082d920	- //   return result;` (as the landed CThingDeadCreature::Create 0x00835C80) -- the zero result lives in ebp and serves
+0082d920	- //   every zero push/store, so the TC's vtable spills to the dead argument slot; the default facing (Up 0,0,1 / Forward
+0082d920	- //   0,1,0) is built inline in the frame, the TC read before the params temporary.
+0082d920	- // Levers: the params constructor is the header-inline body VC7.1 did not inline, here a same-TU noinline stand-in (an
+0082d920	- //   external declaration schedules the facing stores before the argument pushes); `result = 0` is declared after the
+0082d920	- //   Alloc call (else the `xor ebp,ebp` moves above it).
+0082d920	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0082D920, 153 bytes.
+0082d920	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+0082d920	+ // Callees: CThingBuilding::Alloc 0x0052AC10, CThingGameObject::ConstructFromParams 0x008388D0, CTCParamsPhysicsBase::CTCParamsPhysicsBase 0x006A06E0,
+0082d920	+ //   CThing::DoActivationSequence 0x004C9CA0.
+0082d920	+ // Class table in the object: 0x0125C818 (CTCParamsPhysicsBase), the parameters on the stack.
+0082d920	- class CRightHandedSet {
+0082d920	-     C3DVector Up;
+0082d920	-     C3DVector Forward;
+0082d920	-     CRightHandedSet() { Up.X = 0.0f; Up.Y = 0.0f; Up.Z = 1.0f; Forward.X = 0.0f; Forward.Y = 1.0f; Forward.Z = 0.0f; }
+0082d920	- class CBaseClassNonCopyable {
+0082d920	-     CBaseClassNonCopyable();                            // 0x0099A2F0 (protected, Ego_r / FableWin ??0CBaseClassNonCopyable@@IAE@XZ; kit N1_TCP, was public)
+0082d920	- class CTCParamsBase : public CBaseClassNonCopyable { };
+0082d920	- class CTCParamsPhysicsBase : public CTCParamsBase {     // vtable 0x0125C818
+0082d920	-     C3DVector       Position;                           // +0x04
+0082d920	-     CRightHandedSet Rhs;                                // +0x10
+0082d920	-     __declspec(noinline) CTCParamsPhysicsBase(const C3DVector& position, const CRightHandedSet& rhs)   // 0x006A06E0
+0082d920	-         : Position(position), Rhs(rhs) { }
+0082d920	- class CTCPhysicsBase {
+0082d920	- class CThingGameObject : public CThing {
+0082d920	-     // NF75 (round 7, land1117fu q10920): Ego_r.pdb ?ConstructFromParams@CThingGameObject@@IAE_NJABVC3DVector@@JKABVCCharString@@PAVCThingPhysical@@2_N@Z
+0082d920	-     //   (protected, the position by const reference; engine/CThingGameObject.h FABLE_RETAIL_CTHINGGAMEOBJECT_LEVELSCRIPT declares the same),
+0082d920	-     //   as the landed self row 0x008388D0 defines it; was a public declaration taking the position by pointer (same bytes).
+0082d920	-     bool ConstructFromParams(long defIndex, const C3DVector& pos, long a3, unsigned long a4, const CCharString& scriptName,
+0082d920	-                              CThingPhysical* creator, CThingPhysical* originalCreator, bool a8);   // 0x008388D0
+0082d920	- class CThingBuilding : public CThingGameObject {
+0082d920	-     static CClass* __fastcall Alloc();                  // 0x0052AC10
+0082d920	-     bool ConstructFromParams(long defIndex, const C3DVector& position, long a3, const CCharString& scriptName)
+0082d920	-         return CThingGameObject::ConstructFromParams(defIndex, position, a3, 1, scriptName, 0, 0, true);
+0082d920	-     static CThingBuilding* __fastcall Create(long defIndex, const C3DVector& position, long a3, const CCharString& scriptName);
+0082d920	- CThingBuilding* __fastcall CThingBuilding::Create(long defIndex, const C3DVector& position, long a3, const CCharString& scriptName)
+0082d920	+ CThingBuilding* FABLE_FASTCALL CThingBuilding::Create(long def_index, const C3DVector& position, long creation_type, const CCharString& script_name)
+0082d920	-     if (building && building->ConstructFromParams(defIndex, position, a3, scriptName)) {
+0082d920	+     if (building && building->ConstructFromParams(def_index, position, creation_type, script_name)) {
+00833800	- // CThingAICreature::Create(long defIndex, const C3DVector& position, long creationType, const CThingAICreatureInit& init) -- static factory: allocate and construct an AI creature, remember its initial position, construct it from the parameters, place its physics with the default facing and run the activation sequence; null on any failure
+00833800	+ // CThingAICreature::Create(def_index, position, creation_type, init) -- allocates and builds an AI creature, gives it its physics and activates it; null when a step
+00833800	+ //   fails
+00833800	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00833800	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00833800, 197 bytes (+11 int3), static __fastcall `ret 8` (defIndex in ecx, the
+00833800	- //   position in edx, the creation type and the init block on the stack), 0x40-byte frame.
+00833800	- // Identity: Ego_r.pdb name set ?Create@CThingAICreature@@SIPAV1@JABVC3DVector@@JABVCThingAICreatureInit@@@Z; the
+00833800	- //   constructor and ConstructFromParams it calls are landed CThingAICreature rows. The catalog label "Create" is
+00833800	- //   unqualified.
+00833800	- // Callees: CThing::operator new(unsigned int, bool) 0x004C7380 (static __fastcall; 0x1D8 bytes, flag false),
+00833800	- //   CThingAICreature::CThingAICreature() 0x00831F80, CThingAICreature::ConstructFromParams(long, const C3DVector&, long,
+00833800	- //   const CThingAICreatureInit&) 0x00830360, CTCParamsPhysicsBase(const C3DVector&, const CRightHandedSet&) 0x006A06E0,
+00833800	- //   the physics TC's virtual slot 3 ConstructFromParams (+0x0c), ~CBaseClassNonCopyable 0x0099A300 (the params
+00833800	- //   temporary), CThing::DoActivationSequence 0x004C9CA0.
+00833800	- // Layout: retail CThing PhysicsTC +0x60; CThingCreatureBase InitialPos +0xe8 (Ego_r.pdb +0x104 less the retail 0x1c,
+00833800	- //   as PDef +0xe0 in the landed ConstructFromParams); sizeof(CThingAICreature) 0x1d8.
+00833800	- // Shape: as the sibling CThingBuilding::Create 0x0082D920 -- `T* c = new (false) T; T* result = 0; if (c) { c->InitialPos
+00833800	- //   = position; if (c->ConstructFromParams(...)) { c->GetPhysicsTC()->ConstructFromParams(CTCParamsPhysicsBase(position,
+00833800	- //   CRightHandedSet())); if (c->DoActivationSequence()) result = c; } } return result;` -- `new (false)` through the
+00833800	- //   protected static operator new (null-tested before the constructor, no placement delete so no EH frame); the zero
+00833800	- //   result in ebp; the params constructor a same-TU noinline stand-in (the header-inline body VC7.1 did not inline).
+00833800	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00833800, 197 bytes.
+00833800	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00833800	+ // Callees: CThing::operator new 0x004C7380, CThingAICreature::CThingAICreature 0x00831F80, CThingAICreature::ConstructFromParams 0x00830360,
+00833800	+ //   CTCParamsPhysicsBase::CTCParamsPhysicsBase 0x006A06E0, CThing::DoActivationSequence 0x004C9CA0.
+00833800	+ // Class table in the object: 0x0125C818 (CTCParamsPhysicsBase), the parameters on the stack.
+00833800	- class CRightHandedSet {
+00833800	-     C3DVector Up;
+00833800	-     C3DVector Forward;
+00833800	-     CRightHandedSet() { Up.X = 0.0f; Up.Y = 0.0f; Up.Z = 1.0f; Forward.X = 0.0f; Forward.Y = 1.0f; Forward.Z = 0.0f; }
+00833800	- class CCharString {
+00833800	-     void* PStringData;
+00833800	- class CBaseClassNonCopyable {
+00833800	-     CBaseClassNonCopyable();                            // 0x0099A2F0 (protected, Ego_r / FableWin ??0CBaseClassNonCopyable@@IAE@XZ; kit N1_TCP, was public)
+00833800	- class CTCParamsBase : public CBaseClassNonCopyable { };
+00833800	- class CTCParamsPhysicsBase : public CTCParamsBase {     // vtable 0x0125C818
+00833800	-     C3DVector       Position;                           // +0x04
+00833800	-     CRightHandedSet Rhs;                                // +0x10
+00833800	-     __declspec(noinline) CTCParamsPhysicsBase(const C3DVector& position, const CRightHandedSet& rhs)   // 0x006A06E0
+00833800	-         : Position(position), Rhs(rhs) { }
+00833800	- class CTCPhysicsBase {
+00833800	- class CClass {
+00833800	- class CThing : public CClass {
+00833800	-     static void* __fastcall operator new(unsigned int size, bool flag);   // 0x004C7380 (null when the manager refuses); protected in retail (Ego_r ??2CThing@@KIPAXI_N@Z)
+00833800	-     unsigned char   _pad04[0x5c];
+00833800	-     CTCPhysicsBase* PhysicsTC;                          // +0x60
+00833800	-     CTCPhysicsBase* GetPhysicsTC() const { return PhysicsTC; }
+00833800	-     bool DoActivationSequence();                        // 0x004C9CA0
+00833800	- class CThingCreatureBase : public CThing {
+00833800	-     unsigned char _pad64[0xe8 - 0x64];
+00833800	-     C3DVector     InitialPos;                           // +0xe8
+00833800	- class CThingAICreature : public CThingCreatureBase {
+00833800	-     unsigned char _padf4[0x1d8 - 0xf4];
+00833800	-     CThingAICreature();                                 // 0x00831F80
+00833800	-     bool ConstructFromParams(long defIndex, const C3DVector& position, long creationType, const CThingAICreatureInit& init);
+00833800	-    // 0x00830360
+00833800	-     static CThingAICreature* __fastcall Create(long defIndex, const C3DVector& position, long creationType, const CThingAICreatureInit& init);
+00833800	- CThingAICreature* __fastcall CThingAICreature::Create(long defIndex, const C3DVector& position, long creationType, const CThingAICreatureInit& init)
+00833800	+ CThingAICreature* FABLE_FASTCALL CThingAICreature::Create(long def_index, const C3DVector& position, long creation_type, const CThingAICreatureInit& init)
+00833800	-         if (creature->ConstructFromParams(defIndex, position, creationType, init)) {
+00833800	+         if (creature->ConstructFromParams(def_index, position, creation_type, init)) {
+CTCDExperienceOrb.h	(header) see README
+CTCDExplosion.h	(header) see README
+CTCDNavigationSeed.h	(header) see README
+CThingBuilding.h	(header) see README

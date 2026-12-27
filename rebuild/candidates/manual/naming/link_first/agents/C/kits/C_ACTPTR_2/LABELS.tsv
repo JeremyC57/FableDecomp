@@ -1,0 +1,2 @@
+address	name	evidence
+00778d60	CTCDNavigationSeed::Construct	Ego_r.pdb, FableWin.pdb and Ego_d.pdb: ?Construct@CTCDNavigationSeed@@AAEXABVC3DVector@@@Z; between CreateAdditionalTCs 0x00778D50 (slot 29 of the class table 0x0123B944) and its caller at 0x00778DE0; CTCDCameraPoint::Construct is 0x007E8870
