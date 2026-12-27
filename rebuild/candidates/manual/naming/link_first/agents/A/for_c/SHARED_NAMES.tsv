@@ -1,0 +1,67 @@
+name	addresses	bodies	in_a_pdb	direct_calls_in_Fable.exe
+?GetMagnitudeAndNormalise@C3DVector@@QAEMXZ	00a14480 00c258d0	differ	yes	18 3
+?remove@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	0065de8a 0076d7b0	differ	yes	18 2
+?Destroy@Pair@@QAEXXZ	00591f62 0070d510 0073cf70 0073dec0 0078df30 007936c0 00a3f470	differ	no	3 1 0 0 0 0 0
+?resize@CRetailVector_elem56@@QAEXKABUSElement56@@@Z	00f34c50 00f35450	differ	no	2 2
+?resize@CArrayPair@@QAEXIABUPair@@@Z	00470a28 00475e92 00656f6d	differ	no	1 1 1
+?Run@T@@QAEXXZ	006d5ac0 008fcf30	differ	no	1 1
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	004b7630 005b157d 007ca500 00c2dca0 00c30a90 00c4ceb0 00c55660 00c6e1d0 00c6ecb0 00cdbd00 00ea5130	differ	no	0 2 0 0 0 0 0 0 0 0 0
+?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z	004ebace 006a3f80 00722070 007442d0	differ	no	2 0 0 0
+?f@@YIPAHPAXHH@Z	00a98600 00b840a0	differ	no	0 2
+?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUAllocT@@HPAU1@@Z	005790fc 005ba7f9	differ	no	0 1
+?pair_long_long_____Cons_val@@YIXPAUMyPair@@0@Z	004b8330 00755c60	differ	no	0 0
+?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	00440d40 007cbc20	differ	no	0 0
+?VecDel@T@@QAEPAXI@Z	00428d39 0053e880 00c5edf0 00cd2ccc 00ecca10	differ	no	0 0 0 0 0
+?OnInitialActivate@@YIXPAVCTCVillage@@@Z	005e3d70 006bf720 007220c0 007442f0 0081e1d0 0086e070 00af3c10 00cbe030	differ	no	0 0 0 0 0 0 0 0
+?GetCellBoundingBox@@YADKK@Z	00580133 005b1975 005baeac 005cbfc1 005d847a	differ	no	0 0 0 0 0
+?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	009aad20 009d31b0	differ	no	0 0
+?FindInTreeRange@@YI?AUSTreeIterator@@U1@0ABJ@Z	0052e0a0 00535320	differ	no	0 0
+?Dest_val@@YIXPAUHost@@@Z	00403510 004404b0	differ	no	0 0
+?TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z	005e3d50 006bf700	differ	no	0 0
+?clear@CRetailList_CountedPointer@@QAEXXZ	005356a0 007a3910	equal	no	29 5
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	004a9730 006a2ba0 0080dec0 0080e1a0	equal	yes	19 0 0 0
+?sal_levelToGain@@YAMH@Z	00c54ae0 00c5c130	equal	no	2 3
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	005f9f14 005f9f37	equal	no	3 2
+?SetAsSubString@CCharString@@QAEXPBDJ@Z	0099ef40 009a0880	equal	yes	5 0
+?LowerBound@?$CVectorMap@VCCharString@@UCScriptBindingPtr@@V?$CCompareString@UCScriptBindingPtr@@@@@@QAEPAU?$pair@VCCharString@@UCScriptBindingPtr@@@std@@ABVCCharString@@@Z	00cba190 00cba1f0	equal	no	2 2
+?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	0041c7e0 00ad01f0	equal	no	4 0
+??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z	0050f410 006d4d10	equal	yes	4 0
+??0?$CSTLportVector@USHandle@@@@QAE@K@Z	00a6b680 00b2ec80	equal	no	1 2
+??0?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	004ad460 00a2d050	equal	yes	3 0
+?Init@T@@QAEPAU1@H@Z	008ac5a0 00cd2d28	equal	no	1 1
+??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	005157f0 00517810	equal	yes	2 0
+??1CThingComponentSet@@QAE@XZ	00450ba0 00a7dad0 00a7daf0	equal	yes	2 0 0
+?UnInitialise@CGraphicFrame@@QAEXXZ	0041c150 0041c700 00a00b90	equal	yes	0 0 2
+?RemoveAllInputProcesses@CInputProcessManager@@QAEXXZ	00a0d530 00a0d5f0	equal	yes	2 0
+?SetMiniMapRegionExitTextOffsetX@@YIPAVCRegion@@PAV1@@Z	005ba222 00cd2410	equal	no	0 1
+??1?$pair@VCCharString@@VC3DMeshVolume@@@std@@QAE@XZ	00a6f390 00a70130	equal	yes	1 0
+??1CRetailTree_erase00569a80@@QAE@XZ	0056a320 0056a5c0	equal	no	0 0
+??1CRetailTree_erase006efc30@@QAE@XZ	006f19a0 006f2350	equal	no	0 0
+??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ	004b86b0 006fb460	equal	yes	0 0
+??$swap@VC3DVector@@@std@@YIXAAVC3DVector@@0@Z	008e2db0 008e3150	equal	yes	0 0
+?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	0042fc66 00655230 00cd23da	equal	no	0 0 0
+??1CDualArrayRecord@@QAE@XZ	007f3de0 0090ba20	equal	no	0 0
+??1CRetailTree_erase009d7430@@QAE@XZ	009d7b80 009d7e50	equal	no	0 0
+??1CRetailTree_erase009d3e80@@QAE@XZ	009d4330 009d4710	equal	no	0 0
+??1CRetailTree_erase0098d120@@QAE@XZ	0098d910 0098dbe0	equal	no	0 0
+??1CRetailTree_erase004ae490@@QAE@XZ	004ae6c0 004ae710 004ae760	equal	no	0 0 0
+??0CObjectAugmentationSoundSet@@QAE@XZ	00765cc0 00768fa0	equal	yes	0 0
+?push_back@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAEXABVCLipSyncPhoneme@@@Z	00a4a8c0 00a4ab10	equal	no	0 0
+??0?$CIntelligentPointer@VCThing@@@@QAE@XZ	004b6830 006c4ce0	equal	yes	0 0
+??0?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@ABV01@@Z	00711cb0 00711d70	equal	yes	0 0
+??1CRetailTree_erase00817280@@QAE@XZ	00817af0 00817fb0	equal	no	0 0
+??1CRetailTree_erase009b40f0@@QAE@XZ	009b6010 009b6f80	equal	no	0 0
+??1CSubTitle@@QAE@XZ	009bde90 009bdfa0	equal	yes	0 0
+??0?$pair@V?$CIntelligentPointer@VCThing@@@@H@std@@QAE@ABV?$CIntelligentPointer@VCThing@@@@ABH@Z	004cbb80 0080def0	equal	no	0 0
+?Clear@CScopedMemoryHandle@@QAEXXZ	00a03870 00a8d190	equal	yes	0 0
+??1CRetailTree_erase009aa7c0@@QAE@XZ	009ab700 009ac200	equal	no	0 0
+??1CRetailTree_erase009aa880@@QAE@XZ	009ab7c0 009ac3c0	equal	no	0 0
+?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	0044c160 0044f6a0 00676ad0 00a7bf70	equal	no	0 0 0 0
+??$swap@U?$pair@_K_N@std@@@std@@YIXAAU?$pair@_K_N@0@0@Z	00a7d520 00a7ef90	equal	no	0 0
+?NamedCountedPointerSizeof@SNamedCountedPointer@@QBEKXZ	00a0a550 00a0a610	equal	no	0 0
+?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ	00405f40 004347d0 00c46ed0	equal	yes	0 0 0
+??1CRetailTree_erase00b97580@@QAE@XZ	00b97d90 00b98040	equal	no	0 0
+??1CRetailTree_erase008b1d40@@QAE@XZ	008b27d0 008b2c60	equal	no	0 0
+??1CRetailTree_erase008b1d80@@QAE@XZ	008b2860 008b2cf0	equal	no	0 0
+??1CRetailTree_erase008b1dc0@@QAE@XZ	008b28f0 008b2d80	equal	no	0 0
+??1CRetailTree_erase00824870@@QAE@XZ	00825880 00825f70	equal	no	0 0
