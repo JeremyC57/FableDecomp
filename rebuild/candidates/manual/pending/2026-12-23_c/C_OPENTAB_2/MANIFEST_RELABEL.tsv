@@ -1,0 +1,11 @@
+address	module	name	manifest_name_now	manifest_module_now
+00440d60	std::vector<C2DVector>	~vector	ReleaseFirstMember_00440d60	_unattributed
+004dd2d7	std::_Rb_tree	_Rb_tree	TextureFormat_Handler_07	_global
+004dd301	std::_Rb_tree	_Rb_tree	TextureFormat_Handler_08	_global
+004dd3c4	std::_Rb_tree	_Rb_tree	TextureFormat_Handler_11	_global
+004df8ad	std::map<EObjectAugmentationType, CDefString>	map	map	std::map<EObjectAugmentationType,CDefString,std::less<EObjectAugmentationType>,std::allocator<std::pair<EObjectAugmentationType const,CDefString>>>
+004df92a	std::map<EOpinionAttitudeType, float>	map	map	std::map<T_004df92a>
+004e26f1	CShopDef	~CShopDef	~CDefPointeeBase_Derived_004e26f1	CDefPointeeBase_Derived_004e26f1
+004eb98f	std::_Rb_tree	~_Rb_tree	~list	std::list<T_004eb98f>
+004ebab0	std::map<EObjectAugmentationType, CObjectAugmentationParticleSet>	map	map	std::map<EObjectAugmentationType,CObjectAugmentationParticleSet,std::less<EObjectAugmentationType>,std::allocator<std::pair<EObjectAugmentationType const,CObjectAugmentationParticleSet>>>
+004ebdf1	std	_Construct	CCardPositionsDef	CCardPositionsDef
