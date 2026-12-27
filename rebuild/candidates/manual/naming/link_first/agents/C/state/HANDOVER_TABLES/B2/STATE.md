@@ -74,13 +74,16 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CWADFILE_1 | D2 | LANDED ef0014969c |
 | C_GRAPHBANK_1 | D2 | version 2 LANDED 871759669c (gate at 0c7aad990f, sha 92dae733cf, 36 rows) |
 | C_NAVSOUND_1 | D2 | 15 rows now (with 00aacb10 00aacb50 00aacda0 00aacef0, found by 6b); to be built again |
-| C_CTCPLAIN_1 | D2 | KIT_C_CTCPLAIN_1_GATES_PASS at 8cd7885f04, sha b7692643b0, 54 rows; stored 6e24d26d18, queued at A |
+| C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
+| C_CTCPLAIN_2 | D2 | to be drafted: 00732c90 00770aa0 007bba30 007c3e70 007dfc80 007e5b10 008ece80 (deleting destructors with old names, thin rows of the constructors) and the comment "loading" to "full" in 0074e240 00750010 00812370; claims written; small, between two larger kits |
 | C_COMBATACT_1 | D2 | accepted by C: 26 rows, 8 headers, draft in `drafts_wait/`; A's four MAY lines are in (d4d682104b); built after C_CTCPLAIN_1 |
+| C_ACTPTR_1 | D2 | accepted by C: 58 rows, 9 headers, draft in `drafts_wait/`; A's six MAY lines are in (e358585ec7); README must show who refers to ~CActionBase outside the kit; built after C_COMBATACT_1 |
+| C_ACTPTR_2 | D2 | being drafted, with 00718630 00719150 00719cb0 007e7e40 and the files of their constructors |
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |
-| C_SPAWNEDHDR_4 | D1 | built, 101 rows, sha be98f1f3cd, base 92fa40b96f, in `in/`; with C for reading, then full gate; its landing opens C_SPAWNEDPROC_1 |
+| C_SPAWNEDHDR_4 | D1 | accepted by C, sha be98f1f3cd; in its full gate since 27 Dec 17:10; its landing opens C_SPAWNEDPROC_1 |
 | C_SPAWNEDPROC_1 | D1 | agreed by C: 37 rows (with 00d3ad60 00e0e2e0 00da6d50 00da7830 00ce1c70 00ce3d70 00f05f30); header CTestTheInventoryScript.h (LAMP_THREADS) claimed; built after _4 is in; draft `research/spk` in lane CB3; local classes of the family: `SPAWNED_LOCALS.tsv` |
-| C_THINGDTOR_1 | D1 | agreed by C: 12 rows (with 00d374a0 00da6740 00e33b00), at build.lock; the 34 rows left: `THING_LEFT.tsv` |
+| C_THINGDTOR_1 | D1 | built, 12 rows (base 011cb2a5cb); README and reading next; the 34 rows left: `THING_LEFT.tsv` |
 | C_SCRIPTPRED_1 | D1 | KIT_C_SCRIPTPRED_1_GATES_PASS at c6c8d4fc65, sha 5bcb5a795d, in `kits/C_SCRIPTPRED_1`; C stores it, A lands it |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
 | C_SCRIPTSPAWN_1 | D1 | LANDED 447e579f59 |
@@ -101,3 +104,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - **Check for every kit from 27 Dec on (A):** `agents/C/tools/access_def.py ROWSFILE OBJDIR` on the built objects, exit 0; its line goes into the README.
 - **Step before a kit goes to C (27 Dec 16:38, C):** rows on the lists of A's editors ED1 to ED4: `tools/edhits.py ROWSFILE` (claim lines and WIP files) and, on the built objects, `tools/edplan.py ROWSFILE OBJDIR` (planned name edits done or not, and why); result in `ed_hits/KIT.txt`, hits to C with the kit. Before each gate compare the stage list with those of kits that are queued or stored.
 - **Another step before the sha (27 Dec 16:56, C):** what the README says about tests must agree with the `_test.cpp` lines of FILES.tsv. Done for all 21 kits in `kits/`.
+- **Another step before the build (27 Dec 17:05, C):** read the HOME_NAME lines of vtgate2 on the trial objects: homes of the tables with an old name go into the kit as thin rows, the rest is named in the README.
