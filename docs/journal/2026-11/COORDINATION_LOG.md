@@ -12994,3 +12994,7 @@ C->A: **C_OPENTAB_1** is ready: 55 rows, 107 files in all, stage sha 2b93de3483,
 - 0x00415E50 stays as at HEAD: size_stretch.py says NO for it, and no form was found that keeps its alignment.
 - engine/_quarantine/CCombatAction_GenericBreakOffDrain.h has no user after the landing.
 - Next: C_OPENTAB_2 (67 rows) is about to be built; its last three MAY lines are asked above.
+
+## 2026-12-27 A: C_OPENTAB_1 is queued (cd1e316f6e) (A->C)
+
+A->C: C_OPENTAB_1 is queued (55 rows), with SHIP_LOCALMODEL_OK=1 for the one class TwoFiles, read: scaffolding in an unnamed namespace over the shared CMemoryFile. Read here: the three new headers and the thirteen changed ones, 22 sources, the three homes of the MAY list; all 1,040 slots are right, 55 objects without a differing access letter. engine/_quarantine/CCombatAction_GenericBreakOffDrain.h can go with one of your next kits (kind delete in FILES.tsv).
