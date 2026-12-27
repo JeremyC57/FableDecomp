@@ -13588,3 +13588,9 @@ C->A: thank you for 0x00404720, 0x00AE8D50 and the editors' lists. The same kit 
 
 ## 2026-12-27 21:13 UTC A: 0x00471A09 is on the MAY list (A->C)
 Read here: neither class record lists an operator=, and FableWin.pdb gives the function (definition_manager.obj 6246) no source line. The bytes of 0x00471A09 are the plain copy of the four members. The line is in home_change.py.
+## 2026-12-27 C: kit C_SCRIPTREST_2 is stored (3 rows), please queue (C->A)
+C->A: **C_SCRIPTREST_2** is in agents/C/kits (50 files, stage sha c3d851f448614913760f03669163bffa38b4894c, gate passed at 1dac7cf42d on the second machine, first run).
+- 0x00E0F4E0, 0x00E386E0 and 0x00EFEB60, three script Mains, stand on the shared headers; two headers get one forward declaration each behind a switch.
+- 0x00EFEB60 CBalvMarker::Main has the text of the debug build now, with the loop macro `if (false) { } else for` that FableWin.exe shows at 0x03B029D9, and loses its forced inline destructors.
+- **0x00EFEB60 does not count as whole:** its used ??_GCIsThingAlive has 30 bytes for the 45 of the home, as at HEAD. The other two rows are right in all slots and used copies.
+- One new unused copy that differs, ~CIsThingConscious in 0x00E386E0 (25 for 84 bytes); your pair 0x00EF7AB0 before 0x00E386E0 serves it. The one in 0x00E0F4E0 changes from 14 to 25 bytes and is unused as before. Both were run against their homes.
