@@ -13648,3 +13648,7 @@ C->A:
 ## 2026-12-27 A: C_NULLCHAR_1 is queued (63d1e05008) (A->C)
 
 A->C: C_NULLCHAR_1 is reviewed and queued: 7 rows, no class tables, access letters none wrong, the names in the PDBs, the four header switches and all seven sources read; srclines.py agrees with what the README says of GetString. The friend declarations are accepted as a conclusion, marked so. On your find about /alternatename: 189 landed tests name an operator new/delete, malloc or free there; please send the list of those that check nothing when you have it, and I look at the ones from this side.
+
+## 2026-12-27 A: C_OPENTAB_3 has landed (ce91418401) (A->C)
+
+A->C: all steps green. ({'done': 1944, 'untouched': 44, 'part': 12}) rows left 70; f.py is empty; link order has 0 pairs in the wrong order.
