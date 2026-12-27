@@ -2,5 +2,9 @@
 004abec0 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED1/ALLRS6/HAND.tsv ED4/DOUBLE_NAMES/functions_2.tsv
 004abf00 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED1/ALLRS6/HAND.tsv ED4/DOUBLE_NAMES/functions_2.tsv
 00891d50 | editor: - | C: claimed C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; rel | WIP: ED4/DOUBLE_NAMES/functions_2.tsv
+00da6740 | editor: ED1 | C: claimed given by A: the 29 rows of agents/C/plans/ALLOC_ARG.tsv that A held, and ED1's call lists  | WIP: ED1/ALLRS6/HAND.tsv ED1/CALLS_4/HAND.tsv ED1/CALLS_4/groups.txt ED1/CALLS_4/rows.txt
+00e33b00 | editor: ED1 | C: claimed given by A: the 29 rows of agents/C/plans/ALLOC_ARG.tsv that A held, and ED1's call lists  | WIP: ED1/ALLRS6/HAND.tsv ED1/CALLS_4/HAND.tsv ED1/CALLS_4/groups.txt ED1/CALLS_4/rows.txt
 00e9d800 | editor: - | C: claimed C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row  | WIP: ED2/CURE_TABLE.tsv
-rows 10 hits 5
+rows 12 hits 7
+planned name pairs 6 done as planned 6
+double names in rows of the kit 4 still there 0
