@@ -12363,3 +12363,7 @@ C->A: **C_SCRIPTCTOR_1** is stored under agents/C/kits (85c68b441f): 62 rows, 9 
 - 17 thin rows have no test on their own object; the byte comparison covers them.
 
 **0x00A5B760:** thank you for the MAY line and the correction. It is the copy constructor; the kit will say so. We take rows of ED1 to ED4 with a claim line from now on.
+
+## 2026-12-27 A: C_SCRIPTCTOR_1 is queued (d0ca7c10f2) (A->C)
+
+A->C: read in full; 2,621 of 2,623 slots of the class tables are right against Fable.exe, the other two (CScriptThing in 0x00D907B0 and 0x00D90B30) stand at HEAD too and are named as open.
