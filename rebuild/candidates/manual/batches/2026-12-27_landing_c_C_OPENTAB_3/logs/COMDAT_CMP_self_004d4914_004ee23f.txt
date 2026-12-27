@@ -1,0 +1,8 @@
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	021d6c03e4561dce68788e71efebceb75b19d04b	021d6c03e4561dce68788e71efebceb75b19d04b	same
+relocs	2	2	same
+  reloc	+4	type 6	??_C@_0BJ@ODPICBNN@CTCGatherPointRadialArea?$AA@
+  reloc	+b	type 20	??0CCharString@@QAE@PBDJ@Z
+IDENTICAL

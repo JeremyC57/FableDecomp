@@ -1,28 +1,25 @@
-#pragma optimize("s",on)
-// CTCSingleUserActionPoints::CTCSingleUserActionPoints(CThing&) -- base CTCUserActionPointBase(argument) then this class's vtable
+// CTCSingleUserActionPoints::CTCSingleUserActionPoints(CThing&) -- the component of a thing
 // Leaf: ??0CTCSingleUserActionPoints@@QAE@AAVCThing@@@Z
-// Respelled 2026-11-16: CTCUserActionPointBase(CThing&) (0x007FEC60, as Ego_r.pdb and FableWin.pdb spell it); this constructor too (FableWin.pdb).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E0350, oracle length 24 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push dword ptr [esp+8] ; mov esi,ecx ; call CTCUserActionPointBase::CTCUserActionPointBase ; mov dword ptr [esi],offset CTCSingleUserActionPoints::`vftable' ; mov eax,esi ; pop esi ; ret 4
-// One-argument constructor of a polymorphic class that only forwards the argument to its base
-// constructor @ 0x007FEC60; the compiler then stores this class's vtable (0x01241EAC, named
-// through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
-class CThing;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E0350, 24 bytes, `ret 4`, compiled for size. Class table: 0x01241EAC (RTTI .?AVCTCSingleUserActionPoints@@).
+// Name: FableWin.pdb and Ego_d.pdb.
+// Callee: CTCUserActionPointBase::CTCUserActionPointBase 0x007FEC60. The deleting destructor is the compiler's own; its row is this source.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE
+#define FABLE_RETAIL_SINGLE_USER_ACTION_POINTS_CREATE
+#define FABLE_RETAIL_SIT_ROUND_CAMPFIRE_PASS27
+#define FABLE_RETAIL_VISITED_CTCUSERACTIONPOINTBASE_PASS32
+#define FABLE_RETAIL_CTCSINGLEUSERACTIONPOINTS_VTABLE
+#define FABLE_RETAIL_CTCSINGLEUSERACTIONPOINTS_FACTORY
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#pragma optimize("s", on)
+#include "engine/CTCUserActionPointBase.h"
 
-struct CTCUserActionPointBase {
-    virtual void v00();
-    CTCUserActionPointBase(CThing& argument);            // 0x007FEC60
-};
-
-class CTCSingleUserActionPoints : public CTCUserActionPointBase { public:
-    virtual void v00();
-    CTCSingleUserActionPoints(CThing& argument);
-};
-
-CTCSingleUserActionPoints::CTCSingleUserActionPoints(CThing& argument)
-    : CTCUserActionPointBase(argument)
+CTCSingleUserActionPoints::CTCSingleUserActionPoints(CThing& thing)
+    : CTCUserActionPointBase(thing)
 {
 }

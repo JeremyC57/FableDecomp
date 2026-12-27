@@ -1,29 +1,20 @@
-#pragma optimize("s",on)
-// CTCDayOrNightOnlySupport::Alloc(CThing& thing) -- the registry factory: a new CTCDayOrNightOnlySupport for `thing` (operator new(0x10) 0x00BFEA1A, null-checked, then
-//   the constructor 0x00702AA0), returned as its CTCBase
+// CTCDayOrNightOnlySupport::Alloc(CThing&) -- the factory of the component for the registry
 // Leaf: ?Alloc@CTCDayOrNightOnlySupport@@SIPAVCTCBase@@AAVCThing@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D4927, oracle length 29 bytes.
-// Retail bytes:  push esi ; push 0x10 ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCDayOrNightOnlySupport::CTCDayOrNightOnlySupport ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
-// Identity: Ego_r.pdb and FableWin.pdb ?Alloc@CTCDayOrNightOnlySupport@@SIPAVCTCBase@@AAVCThing@@@Z (public static __fastcall); its only retail reference is
-//   CTCBase::RegisterTCs 0x004EE23F, whose landed row already binds this spelling here (reloc_bindings.tsv). The constructor is
-//   ??0CTCDayOrNightOnlySupport@@QAE@AAVCThing@@@Z (Ego_r + FableWin name sets), 0x00702AA0, whose landed row already defines that spelling.
-// Naming (NF460, queue nf453 line for 0x00702AA0; NF456 b4 recipe): re-authored on the shared engine/CTCBase.h as the 0x004D393C pattern, same bytes
-//   (CTCBase is the first base, so the upcast needs no adjustment). Was the generated free function CTCDayOrNightOnlySupport_Alloc(CThing*) returning CTCDayOrNightOnlySupport*, calling the
-//   constructor as (CThing*).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D4927, 29 bytes, static, the thing in ecx, compiled for size: operator new 0x00BFEA1A, then the constructor 0x00702AA0.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CQUESTMANAGER_SECTIONNAMES_PASS29
+#define FABLE_RETAIL_QUEST_SECTION_OVERFLOW_PASS29
+#define FABLE_RETAIL_CTCDAYORNIGHTONLYSUPPORT_LIFETIME
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCDayOrNightOnlySupport.h"
+#pragma optimize("s", on)
 
-class CTCDayOrNightOnlySupport : public CTCBase {
-public:
-    CTCDayOrNightOnlySupport(CThing& thing);                    // 0x00702AA0
-    static CTCBase* __fastcall Alloc(CThing& thing);
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
-private:
-    unsigned char Members[0x10 - 0xC];              // the class's own members (not modelled); sizeof(CTCDayOrNightOnlySupport) = 0x10
-};
-
-CTCBase* __fastcall CTCDayOrNightOnlySupport::Alloc(CThing& thing)
+CTCBase* FABLE_FASTCALL CTCDayOrNightOnlySupport::Alloc(CThing& thing)
 {
     return new CTCDayOrNightOnlySupport(thing);
 }

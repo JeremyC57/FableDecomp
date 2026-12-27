@@ -24,6 +24,9 @@ public:
 #else
     virtual ~CGenericVar();
 #endif
+#if defined(FABLE_RETAIL_CGENERICVAR_READFROMPARSERAS) && !defined(FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29)
+    bool ReadFromParser(class CStringParser& parser);                      // 0x00A64360, all three PDBs (public)
+#endif
     float GetFloat() const { return ValFloat; }
 #ifdef FABLE_RETAIL_CGENERICVAR_GETULONG
     // Opt-in (agent DEF, 2026-12-06, rows 0x009EAA50 / 0x009EAA80 / 0x009EAAB0 / 0x009EAB10, the CConsole colour commands): the public accessor
@@ -51,6 +54,15 @@ public:
     bool GetBool() const { return ValBool; }
 #endif
 protected:
+#ifdef FABLE_RETAIL_CGENERICVAR_READFROMPARSERAS
+    // Opt-in (rows 0x00A64230, 0x00A64360): the five protected readers, one per type, as all three PDBs have them. ReadFromParserAsString is
+    // expanded in 0x00A64360; its own copy 0x00A64190 has no row yet. It needs FABLE_RETAIL_CSTRINGPARSER_READQUOTED. All are declarations only.
+    bool ReadFromParserAsFloat(class CStringParser& parser);               // 0x00A641A0
+    bool ReadFromParserAsBool(class CStringParser& parser);                // 0x00A64230
+    bool ReadFromParserAsSLONG(class CStringParser& parser);               // 0x00A640D0
+    bool ReadFromParserAsULONG(class CStringParser& parser);               // 0x00A64130
+    bool ReadFromParserAsString(class CStringParser& parser);
+#endif
     EGenericVarType Type;
     CCharString ValString;
     long ValSLONG;

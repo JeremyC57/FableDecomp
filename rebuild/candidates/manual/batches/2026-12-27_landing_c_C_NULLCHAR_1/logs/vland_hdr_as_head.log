@@ -1,0 +1,23 @@
+addr       parity           behav  name
+007020d0   RELOCATION_MATCH PASS   TransferBinaryIn
+009eb590   RELOCATION_MATCH PASS   ConsoleConsoleListContainingString
+00a64360   RELOCATION_MATCH PASS   ReadFromParser
+
+WINS: 3
+  007020d0 RELOCATION_MATCH COpinionSet::?TransferBinaryIn@COpinionSet@@QAEXAAVCMemoryDataInputStream@@@Z
+  009eb590 RELOCATION_MATCH CConsole::?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  00a64360 RELOCATION_MATCH CGenericVar::?ReadFromParser@CGenericVar@@QAE_NAAVCStringParser@@@Z
+addr       parity           behav  name
+00887830   RELOCATION_MATCH PASS   BlendTextureSets
+00a63db0   RELOCATION_MATCH PASS   ReadFromParserAsBool
+
+WINS: 2
+  00887830 RELOCATION_MATCH NEnvironmentInternal::CBlendedEnvironmentTheme::?BlendTextureSets@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXABUCIDrawEnvironmentTextureSet@@0AAU3@M@Z
+  00a63db0 RELOCATION_MATCH CGenericVarRef::?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z
+addr       parity           behav  name
+009eb2c0   RELOCATION_MATCH PASS   SetHelpBarString
+00a64230   RELOCATION_MATCH PASS   ReadFromParserAsBool
+
+WINS: 2
+  009eb2c0 RELOCATION_MATCH CConsole::?SetHelpBarString@CConsole@@AAEXXZ
+  00a64230 RELOCATION_MATCH CGenericVar::?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z

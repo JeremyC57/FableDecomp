@@ -1,26 +1,22 @@
-#pragma optimize("s",on)
-// CTCParticleAttacher::Alloc(CThing& thing) -- the registry factory: a new CTCParticleAttacher for `thing` (operator new(0x1c) 0x00BFEA1A, null-checked, then
-//   the constructor 0x004DE7FD), returned as its CTCBase
+// CTCParticleAttacher::Alloc(CThing&) -- the factory of the component for the registry
 // Leaf: ?Alloc@CTCParticleAttacher@@SIPAVCTCBase@@AAVCThing@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E0BBD, oracle length 29 bytes.
-// Retail bytes:  push esi ; push 0x1c ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCParticleAttacher::CTCParticleAttacher ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
-// Identity: Ego_r.pdb and FableWin.pdb ?Alloc@CTCParticleAttacher@@SIPAVCTCBase@@AAVCThing@@@Z (public static __fastcall); the constructor is
-//   ??0CTCParticleAttacher@@QAE@AAVCThing@@@Z (0x004DE7FD, landed). (Landed earlier as a generated free function CTCParticleAttacher_Alloc(CThing*) returning CTCParticleAttacher*;
-//   re-authored 2026-11-16 on the shared engine/CTCBase.h, same bytes: CTCBase is the first base, so the upcast needs no adjustment.)
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E0BBD, 29 bytes, static, the thing in ecx, compiled for size: operator new 0x00BFEA1A, then the constructor 0x004DE7FD.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_CTCPARTICLEATTACHER_LIFETIME
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCParticleAttacher.h"
+#pragma optimize("s", on)
 
-class CTCParticleAttacher : public CTCBase {
-public:
-    CTCParticleAttacher(CThing& thing);                        // 0x004DE7FD
-    static CTCBase* __fastcall Alloc(CThing& thing);
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
-private:
-    unsigned char Members[0x1c - 0xC];              // the class's own members (not modelled); sizeof(CTCParticleAttacher) = 0x1c
-};
-
-CTCBase* __fastcall CTCParticleAttacher::Alloc(CThing& thing)
+CTCBase* FABLE_FASTCALL CTCParticleAttacher::Alloc(CThing& thing)
 {
     return new CTCParticleAttacher(thing);
 }

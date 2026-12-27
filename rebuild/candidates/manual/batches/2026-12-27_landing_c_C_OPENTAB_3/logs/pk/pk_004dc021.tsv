@@ -1,0 +1,7 @@
+# leaf ??_GCTCActionUseReadable@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCReadableDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	004d6984	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCReadableDef@@@@QAEXXZ
+EQ	EQ	004d9977	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCReadableDef@@@@QAE@XZ
+EQ	EQ	004da9d7	b,c	strong	36	36	n	n	??0CTCActionUseReadable@@QAE@AAVCThing@@@Z
+EQ	EQ	004dc03d	a,b,c	pickany	40	40	y	y	??1CTCActionUseReadable@@UAE@XZ

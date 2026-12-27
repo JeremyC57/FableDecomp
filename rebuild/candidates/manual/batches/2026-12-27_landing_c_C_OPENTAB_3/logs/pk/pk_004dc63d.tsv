@@ -1,0 +1,8 @@
+# leaf ??_GCTCVillageMember@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCVillageMemberDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	004d69d4	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCVillageMemberDef@@@@QAEXXZ
+EQ	EQ	004d99a7	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCVillageMemberDef@@@@QAE@XZ
+EQ	EQ	004daee9	b,c	strong	46	46	n	n	??0CTCVillageMember@@QAE@AAVCThing@@@Z
+EQ	EQ	004dc659	a,b,c	pickany	40	40	y	y	??1CTCVillageMember@@UAE@XZ

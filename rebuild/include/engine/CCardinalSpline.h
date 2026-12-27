@@ -21,6 +21,11 @@ public:
  bool GetEndPointsConnected() const { return EndPointsConnected; }
  void SetEndPointsConnected(bool value) { EndPointsConnected=value; }
 #endif
+#ifdef FABLE_RETAIL_CCARDINALSPLINE_SETCONTROLPOINTSIZE
+ // Opt-in (row 0x0080FD90 CTCNymph::OnInitialActivate): Ego_r.pdb and FableWin.pdb ?SetControlPointSize@CCardinalSpline@@QAEXJ@Z, expanded there (the call of
+ // vector::resize 0x0075C040 at 0x0080FDF0). Body only: no layout change.
+ void SetControlPointSize(long size){ControlPoints.resize(size);}
+#endif
  float GetTension()const{return Tension;}
  void SetTension(const float t){Tension=t;}
  long GetControlPointCount()const{return ControlPoints.size();}

@@ -1,0 +1,19 @@
+# leaf ??1CTCNymph@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CNymphDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CNymphDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CSplinePointVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CSplinePointVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CCardinalSpline@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CCardinalSpline@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	004d67a6	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+NEQ	NEQ	004a9710	c	pickany	28	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	004d6915	c	pickany	28	28	n	n	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	??0CTCNymph@@QAE@PAVCThing@@@Z
+EQ	EQ	004e339f	b,c	pickany	28	28	n	n	??_GCTCNymph@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?CreateNymph@@YAPAVCTCNymph@@PAVCThing@@@Z

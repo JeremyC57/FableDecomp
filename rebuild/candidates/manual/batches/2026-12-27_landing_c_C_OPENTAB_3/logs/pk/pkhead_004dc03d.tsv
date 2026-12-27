@@ -1,0 +1,6 @@
+# leaf ??1CTCActionUseReadable@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QAEXXZ
+EQ	EQ	004d9977	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCReadableDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CTCActionUseReadable@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	36	-	n	n	?Make_004dc03d@@YAPAVCTCActionUseReadable@@XZ
+EQ	EQ	004dc021	b,c	pickany	28	28	n	n	??_GCTCActionUseReadable@@UAEPAXI@Z

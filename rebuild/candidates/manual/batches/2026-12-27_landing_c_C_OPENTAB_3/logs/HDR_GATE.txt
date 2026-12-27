@@ -1,0 +1,6 @@
+NOTE	rebuild/tests/00/4d/CTCDiceGame_GetClassTypeName_004db407_test.cpp: gains SHARED_HEADER_AVAILABLE CTCDiceGame (engine/CTCDiceGame.h)
+NOTE	rebuild/tests/00/4d/CTCPlot_GetClassTypeName_004db451_test.cpp: gains SHARED_HEADER_AVAILABLE CTCPlot (engine/CTCPlot.h)
+NOTE	rebuild/tests/00/4d/CTCCreatureItemLevitationBase_CTCCreatureItemLevitationBase_004de6ed_test.cpp: gains SHARED_HEADER_AVAILABLE CTCCreatureItemLevitationBase (engine/CTCCreatureItemLevitationBase.h)
+NOTE	rebuild/tests/00/4d/CTCCreatureItemLevitationHero_GetClassTypeName_004de75a_test.cpp: gains SHARED_HEADER_AVAILABLE CTCCreatureItemLevitationHero (engine/CTCCreatureItemLevitationHero.h)
+NOTE	rebuild/tests/00/4e/CTCGatherPointBuilding_GetClassTypeName_004e0b13_test.cpp: gains SHARED_HEADER_AVAILABLE CTCGatherPointBuilding (engine/CTCGatherPointBuilding.h)
+NOTE	rebuild/tests/00/4e/CTCGatherPointRadialArea_GetClassTypeName_004e0b3b_test.cpp: gains SHARED_HEADER_AVAILABLE CTCGatherPointRadialArea (engine/CTCGatherPointRadialArea.h)

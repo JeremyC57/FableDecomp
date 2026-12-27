@@ -1,0 +1,22 @@
+# leaf ?DetachParticles@CTCParticleAttacher@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CKillParticle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??4CBaseIntelligentPointer@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??RCKillParticle@@QBEXAAV?$CIntelligentPointer@VCThing@@@@@Z
+EQ	EQ	007f8760	a,b,c	pickany	58	58	y	y	??$for_each@PAV?$CIntelligentPointer@VCThing@@@@VCKillParticle@@@std@@YI?AVCKillParticle@@PAV?$CIntelligentPointer@VCThing@@@@0V1@@Z
+NEQ	NEQ	004a9760	b,c	pickany	15	26	n	n	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$__destroy_aux@PAV?$CIntelligentPointer@VCThing@@@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0ABU__false_type@0@@Z
+NEQ	NEQ	004aa610	b	pickany	35	60	n	n	??$__copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$__destroy@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__copy_ptrs@PAV?$CIntelligentPointer@VCThing@@@@PAV1@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAV?$CIntelligentPointer@VCThing@@@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0@Z
+NEQ	NEQ	004ac0f0	a,b,c	pickany	95	77	y	y	?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?clear@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ

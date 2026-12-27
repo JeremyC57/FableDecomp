@@ -1,0 +1,4 @@
+# leaf ??_GCTCCreatureItemLevitationHero@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+EQ	EQ	004de6ed	a,b,c	pickany	19	19	y	y	??1CTCCreatureItemLevitationBase@@UAE@XZ
+EQ	EQ	004de742	b,c	strong	24	24	n	n	??0CTCCreatureItemLevitationHero@@QAE@AAVCThing@@@Z

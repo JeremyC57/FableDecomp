@@ -1,27 +1,27 @@
-#pragma optimize("s",on)
+// CTCActionUseReadable::Alloc(CThing&) -- the factory of the component for the registry
 // Leaf: ?Alloc@CTCActionUseReadable@@SIPAVCTCBase@@AAVCThing@@@Z
-// CTCActionUseReadable::Alloc(CThing&) -- factory: new CTCActionUseReadable(owner)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DC004, oracle length 29 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push 0x1c ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCActionUseReadable::CTCActionUseReadable ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
-// A __fastcall factory: allocates sizeof(CTCActionUseReadable) = 0x1c bytes (operator new @ 0x00BFEA1A,
-// landed-trusted), null-checks the block and runs the constructor @ 0x004DA9D7 on it with the
-// argument, returning the new object (or null). One of 338 bodies of this shape; the class
-// is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
-class CThing;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DC004, 29 bytes, static, the thing in ecx, compiled for size: operator new 0x00BFEA1A, then the constructor 0x004DA9D7.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_VT_CTCACTIONUSEBASE
+#define FABLE_RETAIL_CTCACTIONUSEBASE_DTOR
+#define FABLE_RETAIL_CTCACTIONUSEREADABLE_PASS24
+#define FABLE_RETAIL_CTCACTIONUSEREADABLE_ONCREATE
+#define FABLE_RETAIL_CTCACTIONUSEREADABLE_LIFETIME
+#define FABLE_RETAIL_CREADABLEDEF_USEINFO_PASS24
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCActionUseReadable.h"
+#pragma optimize("s", on)
 
-class CTCBase;
-class CTCActionUseReadable { public:
-    unsigned char _body[0x1c];       // sizeof(CTCActionUseReadable) = 0x1c
-    CTCActionUseReadable(CThing& owner);                   // 0x004DA9D7
-public:
-    static CTCBase* __fastcall Alloc(CThing& owner);   // NF499: the PDB static member
-};
-
-CTCBase* __fastcall CTCActionUseReadable::Alloc(CThing& owner)
+CTCBase* FABLE_FASTCALL CTCActionUseReadable::Alloc(CThing& thing)
 {
-    return (CTCBase*)new CTCActionUseReadable(*((CThing*)&owner));
+    return new CTCActionUseReadable(thing);
 }
-// Naming (NF499 gen499 alloc): CTCActionUseReadable_Alloc -> the PDB static member CTCActionUseReadable::Alloc(CThing&) returning CTCBase*; the owner and the constructor call keep their bytes.

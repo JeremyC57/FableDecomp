@@ -1,50 +1,27 @@
-#pragma optimize("s", on)
-// CTCVillageMember::CTCVillageMember(CThing&) -- CTCBase(owner), own vtable, a null def pointer, a null PVillage pointer and a zero VillageUID
+// CTCVillageMember::CTCVillageMember(CThing&) -- the component of a thing: it belongs to no village
 // Leaf: ??0CTCVillageMember@@QAE@AAVCThing@@@Z
-// Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase (which bound ??0CTCBase@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
-//   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCVillageMember@@QAE@AAVCThing@@@Z).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DAEE9, length 46 bytes. Size TU (`push dword ptr [esp+8]`
-// pass-through, `and dword ptr [..],0` zero stores): `optimize("s",on)`.
-// Callees: CTCBase::CTCBase(CThing&) @ 0x00686800 (manifest "CEngineSubPrimitive2DClockSprite" is propagated),
-// CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) @ 0x004A96F0 (called with 0). Vtable 0x0124007C.
-// Shape: init-list members in declaration order after the vtable store: PDef (inline CDefPointer constructor),
-// PVillage(0) through the out-of-line converting constructor, VillageUID(0) as two `and` stores.
-// Layout: Ego_r.pdb CTCVillageMember (no containers, so retail = PDB): PDef +0x0C, PVillage +0x10, VillageUID +0x18,
-// sizeof 0x20 (the landed factory 0x004DC620). No engine header.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DAEE9, 46 bytes, `ret 4`, compiled for size. Class table: 0x0124007C (RTTI .?AVCTCVillageMember@@).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callee: CTCBase::CTCBase 0x00686800. The deleting destructor is the compiler's own; its row is this source.
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-class CCharString; class CPersistContext; enum ETCInterfaceType;
-class CThing;
-
-class CVillageMemberDef;
-
-struct CDefPointerVillageMemberDef {
-    const CVillageMemberDef* Object;
-    CDefPointerVillageMemberDef() : Object(0) { }
-};
-
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE   // 0x004A96F0
-#include "engine/CIntelligentPointer.h"
-class CTCVillageMember : public CTCBase {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
-    virtual void OnCreate();
-    virtual void OnKill();
-    virtual void OnInitialActivate();
-    virtual void OnSerialise(CPersistContext &, bool);
-    virtual bool IsComponentSerialisable() const;
- public:
-    CDefPointerVillageMemberDef PDef;       // +0x0C
-    CIntelligentPointer<CThing>  PVillage;   // +0x10
-    unsigned __int64            VillageUID; // +0x18
-    CTCVillageMember(CThing& thing);
-    public: virtual ~CTCVillageMember();   // its own function in retail
-};
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_CTCVILLAGEMEMBER_LIFETIME
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE   // called: 0x004A96F0
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CDefPointer.h"
+#include "engine/CVillageMemberDef.h"
+#include "engine/CTCBase.h"
+#pragma optimize("s", on)
+#include "engine/CTCVillageMember.h"
 
 CTCVillageMember::CTCVillageMember(CThing& thing)
-    : CTCBase(thing), PDef(), PVillage(0), VillageUID(0)
+    : CTCBase(thing)
+    , PVillage(0)
+    , VillageUID(0)
 {
 }

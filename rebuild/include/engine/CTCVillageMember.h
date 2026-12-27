@@ -31,7 +31,14 @@ public:
 #ifdef FABLE_RETAIL_GUARD_BRIBE_FIXTURE_PASS27
     CTCVillageMember(CThing&);
 #endif
+#ifdef FABLE_RETAIL_CTCVILLAGEMEMBER_LIFETIME
+    // Opt-in (rows 0x004DAEE9 0x004DC659 0x004DC63D 0x004DC620 0x004DAF1B 0x004D31D8): the constructor and the class name, which is written in the class. The destructor 0x004DC659 is the
+    // compiler's own (Ego_r.pdb and FableWin.pdb), so it is not declared.
+    CTCVillageMember(CThing& thing);                                     // 0x004DAEE9
+    static CCharString __fastcall StatGetClassTypeName() { return CCharString("CTCVillageMember", -1); }   // 0x004D31D8
+#else
     static CCharString __fastcall StatGetClassTypeName();                // ?StatGetClassTypeName@CTCVillageMember@@SI?AVCCharString@@XZ
+#endif
     virtual void OnCreate();                                             // ?OnCreate@CTCVillageMember@@UAEXXZ
     virtual void OnInitialActivate();                                    // ?OnInitialActivate@CTCVillageMember@@UAEXXZ
     virtual void OnKill();                                               // ?OnKill@CTCVillageMember@@UAEXXZ

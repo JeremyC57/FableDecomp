@@ -1,41 +1,29 @@
-// CTCActionUseReadable::CTCActionUseReadable(CThing& owner) -- base CTCActionUseBase(owner) out of line, this class's vtable, a null PDef and a default-constructed TextTag wide string
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DA9D7, length 36 bytes.
-// Leaf: ??0CTCActionUseReadable
-// Callees: CTCActionUseBase::CTCActionUseBase(CThing&) @ 0x004DA939 (Ego_r.pdb `??0CTCActionUseBase@@QAE@AAVCThing@@@Z`),
-// CWideString::CWideString() @ 0x0099AED0 (the manifest's "CCharString::CCharString" is the ICF-shared default constructor).
-// Vtable 0x0123F234 = CTCActionUseReadable (rtti-vtables.tsv). Ego_r.pdb CTCActionUseReadable (0x1c bytes): CDefPointer
-// <CReadableDef const> PDef +0x14, CWideString TextTag +0x18.
-// Shape: the size-optimised factory module (`push dword ptr [esp+8]` pass-through, `and dword ptr [..],0`):
-// `#pragma optimize("s", on)`. The vtable store precedes both members because both are member objects with their own
-// constructors (the def pointer's inline zeroing, the string's out-of-line constructor).
+// CTCActionUseReadable::CTCActionUseReadable(CThing&) -- the component of a thing
+// Leaf: ??0CTCActionUseReadable@@QAE@AAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DA9D7, 36 bytes, `ret 4`, compiled for size. Class table: 0x0123F234 (RTTI .?AVCTCActionUseReadable@@).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callee: CTCActionUseBase::CTCActionUseBase 0x004DA939. The deleting destructor is the compiler's own; its row is this source.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_VT_CTCACTIONUSEBASE
+#define FABLE_RETAIL_CTCACTIONUSEBASE_DTOR
+#define FABLE_RETAIL_CTCACTIONUSEREADABLE_PASS24
+#define FABLE_RETAIL_CTCACTIONUSEREADABLE_ONCREATE
+#define FABLE_RETAIL_CTCACTIONUSEREADABLE_LIFETIME
+#define FABLE_RETAIL_CREADABLEDEF_USEINFO_PASS24
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
 #pragma optimize("s", on)
-class CThing;
-struct CDefPointee;
+#include "engine/CTCActionUseReadable.h"
 
-class CWideString { public:
-    void* m_pData;
-    CWideString();                             // 0x0099AED0
-};
-
-struct CDefPointer {                           // CDefPointer<CReadableDef const>
-    CDefPointee* m_pDef;
-    CDefPointer() : m_pDef(0) { }
-};
-
-class CTCActionUseBase { public:                      // vtable 0x0123F09C; 0x14 bytes
-    virtual void v00();
-    unsigned char _body[0x10];                 // +0x04..+0x14 (ParentThing, flags, PActionUseDef, Usable)
-    CTCActionUseBase(CThing& owner);           // 0x004DA939
-};
-
-class CTCActionUseReadable : public CTCActionUseBase { public:   // vtable 0x0123F234
-    CDefPointer PDef;                          // +0x14
-    CWideString TextTag;                       // +0x18
-    virtual void v00();
-    CTCActionUseReadable(CThing& owner);
-};
-
-CTCActionUseReadable::CTCActionUseReadable(CThing& owner)
-    : CTCActionUseBase(owner)
+CTCActionUseReadable::CTCActionUseReadable(CThing& thing)
+    : CTCActionUseBase(thing)
 {
 }

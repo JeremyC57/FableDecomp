@@ -1,24 +1,24 @@
-// 009eb590 CConsole::ConsoleConsoleListContainingString
+// 009eb590 CConsole::ConsoleConsoleListContainingString(console, params) -- write the name of every registered input that holds the first parameter to the user
+// Name: ?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
 // Flags: /O2 /Oy /W3
-// Leaf: ConsoleConsoleListContainingString
-#include "fable_compiler.h"
-#include <string.h>
-namespace X_009eb590{
-#pragma pack(push,1)
-// Layout: CCharStringData retail17 bytes: text0,length4,capacity8,owned12,refs13.
-struct CCharStringData{char*Text;unsigned long Length,Capacity;bool Owned;long References;};
-#pragma pack(pop)
-extern const char EmptyString[];
-struct CCharString{CCharStringData*PStringData;CCharString();CCharString(const CCharString&);~CCharString();CCharString GetAsLowerCase()const;FABLE_FORCEINLINE operator const char*()const{if(!PStringData)return EmptyString;return PStringData->Text;}FABLE_FORCEINLINE bool Contains(const CCharString&r)const{return strstr((const char*)*this,(const char*)r)!=0;}};
-// Layout: PDB CGenericVar28, ValString+8; CConsoleInputBase8 Name+4.
-struct CGenericVar{unsigned Prefix,Type;CCharString ValString;long ValSLONG;unsigned long ValULONG;bool ValBool;float ValFloat;};
-namespace std{template<class T>struct vector{T*Start,*Finish,*Storage;};}
-struct CConsoleInputBase{unsigned Prefix;CCharString Name;};
-struct Node{unsigned Colour;Node*Parent,*Left,*Right;CCharString Key;CConsoleInputBase*Input;void*Info;};
-struct Iterator{Node*P;FABLE_FORCEINLINE Iterator&operator++(){Node*x=P;if(x->Right){x=x->Right;while(x->Left)x=x->Left;}else{Node*y=x->Parent;while(x==y->Right){x=y;y=y->Parent;}if(x->Right!=y)x=y;}P=x;return *this;}};
-// Layout: CConsole retail RegisteredConsoleInputs header at+40; PDB donor+48 differs by two preceding map sizes. No active CConsole header exists.
-struct CConsole{unsigned char Prefix[0x40];Node*Header;void SendMessageToUser(const CCharString&);static void __fastcall ConsoleConsoleListContainingString(CConsole&,const std::vector<CGenericVar>&);};
-void __fastcall CConsole::ConsoleConsoleListContainingString(CConsole&console,const std::vector<CGenericVar>&args){
- Iterator it;it.P=console.Header->Left;for(;it.P!=console.Header;++it){bool found;{CCharString text(args.Start[0].ValString);CConsoleInputBase*input=it.P->Input;found=input->Name.GetAsLowerCase().Contains(text.GetAsLowerCase());}if(found)console.SendMessageToUser(it.P->Input->Name);}
-}
+// Leaf: ?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_CONTAINS
+#define FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE
+#define FABLE_RETAIL_CGENERICVAR_GETSTRING
+#define FABLE_RETAIL_CGENERICVAR_PASS27
+#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
+#define FABLE_RETAIL_CCONSOLECOMMAND_CTORS
+#define FABLE_RETAIL_CCONSOLEINPUTBASE_FRIEND_CCONSOLE
+#define FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS
+#include "fable_string.h"
+#include "engine/CConsole.h"
+
+void FABLE_FASTCALL CConsole::ConsoleConsoleListContainingString(CConsole& console, const std::vector<CGenericVar>& params)
+{
+    for (TInputsMap::iterator it = console.RegisteredConsoleInputs.begin(); it != console.RegisteredConsoleInputs.end(); ++it) {
+        if (it->second->GetName().GetAsLowerCase().Contains(params[0].GetString().GetAsLowerCase()))
+            console.SendMessageToUser(it->second->GetName());
+    }
 }

@@ -1,0 +1,3 @@
+004db461.obj ??_7CTCPlot@@6B@ retail 012409b4 slots 28 OK notes 0
+  0 OK 004db461 ??_ECTCPlot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

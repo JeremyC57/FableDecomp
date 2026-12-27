@@ -65,6 +65,11 @@ public:
 protected:
 #endif
 private:
+#ifdef FABLE_RETAIL_CCONSOLEINPUTBASE_FRIEND_CCONSOLE
+    // Opt-in (rows 0x009EB2C0, 0x009EB590). A PDB does not record friends. In both PDBs GetHelp and GetName are protected and CConsole does not derive
+    // from this class, yet CConsole::SetHelpBarString calls GetHelp (slot 4, 0x009EB3D8) and the list command 0x009EB590 reads Name.
+    friend class CConsole;
+#endif
     CCharString Name;
 };
 class CConsoleCommandBase : public CConsoleInputBase {

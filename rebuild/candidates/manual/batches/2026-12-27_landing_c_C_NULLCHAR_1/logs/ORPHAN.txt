@@ -1,0 +1,18 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13704 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 33908 landed candidate objects
+orphan check: preprocessor cache 36516 hits, 217 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33826 hits (2825 of them thin rows read from their unit), 82 compiled ($S/orphan_cache)
+  ??0CCharString@X_009eb590@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCharString@X_009eb590@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ConsoleConsoleListContainingString@CConsole@X_009eb590@@SIXAAU12@ABU?$vector@UCGenericVar@X_009eb590@@@std@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EmptyString@@3PADA: 0 landed objects define or reference it, 0 not cleared
+  ?EmptyString@X_009eb590@@3QBDB: 0 landed objects define or reference it, 0 not cleared
+  ?FindInput@CConsole_Retail@@QAEPAVCConsoleInputBase@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAsLowerCase@CCharString@X_009eb590@@QBE?AU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReadFromParserAsBool@CGenericVar@@QAE_NAAVCStringParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SendMessageToUser@CConsole@X_009eb590@@QAEXABUCCharString@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetHelpBarString@CConsole_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_emptyText_0129aaf4@@3QBDB: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CArray@J@@QAEXKABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CArray@M@@QAEXKABM@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,11 +1,6 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x004DC03D now binds its PDB spelling ??1CTCActionUseReadable@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCActionUseReadable_Destruct@@YIXPAX@Z.
-class CTCActionUseReadable { public: virtual ~CTCActionUseReadable(); };
-void* __fastcall CTCActionUseReadable_ScalarDeletingDestructor(void* readable, int, unsigned int flags)
-{
-    reinterpret_cast<CTCActionUseReadable*>(readable)->CTCActionUseReadable::~CTCActionUseReadable();
-    if (flags & 1)
-        operator delete(readable);
-    return readable;
-}
+// CTCActionUseReadable::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123F234
+// Leaf: ??_GCTCActionUseReadable@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DC021, compiled for size.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Thin row of 0x004DA9D7: the class declares no destructor (both PDBs mark it as the compiler's), and the constructor's file holds the copy.
+#include "../src/compiled/00/4d/CTCActionUseReadable_CTCActionUseReadable_004da9d7.cpp"

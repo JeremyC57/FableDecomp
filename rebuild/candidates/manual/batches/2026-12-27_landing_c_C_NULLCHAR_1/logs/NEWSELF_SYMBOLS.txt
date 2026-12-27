@@ -1,0 +1,3 @@
+?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z
+?SetHelpBarString@CConsole@@AAEXXZ
