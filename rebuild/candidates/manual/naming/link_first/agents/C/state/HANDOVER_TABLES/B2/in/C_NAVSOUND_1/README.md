@@ -1,6 +1,6 @@
 # C_NAVSOUND_1: navigator, steering, sound and micro-thread classes with their whole class tables (7 tables)
 
-Account C kit (second builder machine): the last rows of the list of wrong class tables. 15 rows, 6 changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at 78ba56a260, gated at GATEDSHA.
+Account C kit (second builder machine): the last rows of the list of wrong class tables. 15 rows, 6 changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at 51c1225f21, gated at GATEDSHA.
 
 **On top: what needs reading**
 
@@ -51,12 +51,15 @@ Account C kit (second builder machine): the last rows of the list of wrong class
 - Copies: every copy in the fifteen objects was read against its home in Fable.exe (`stagecheck.sh`, `pk_all.py`): none differs, used or unused. The objects also have an unused 5-byte copy of `~CActiveSoundInfo`, a jump to `~CBaseClass` that VC7.1 writes by itself; Fable.exe has no such function and nothing refers to it. On the trial objects 48 functions that have a home call what Fable.exe calls.
 - Slot 0 of every table in the objects has a home row under its real name (`vtgate2.py` prints no HOME_NAME line). None of the 15 rows is planned for a name change by account A's editors (`edplan.py`: 0 pairs).
 - Header readers with the switches off: 339 rows can reach one of the six headers. Their text and that of their tests after the preprocessor is the same before and after, values of `__LINE__` included. They were not compiled.
-- Checks before the gate, with the kit applied at 78ba56a260: pre-check PASS; step 4: 15 of 15 rows; step 4c: 41 references, 0 BAD; step 4d: 15 rows, 0 differ; step 6b: exit code 0, 0 clashes; step 7b (link of the owners' new objects): 0 symbols defined twice that HEAD does not have.
+- Checks before the gate, with the kit applied at 51c1225f21: pre-check PASS; step 4: 15 of 15 rows; step 4c: 41 references, 0 BAD; step 4d: 15 rows, 0 differ; step 6b: exit code 0, 0 clashes; step 7b (link of the owners' new objects): 0 symbols defined twice that HEAD does not have.
 - Behaviour tests, `logs/kit_tests.log`: 15 rows, 0 not PASS. Each of the 15 rows has a new test that links the row's own object. The tests that the last four rows had at HEAD tested a model and not the row.
   - The constructors are compared word by word, with memory that is not zero before.
   - 0x00A22330 runs with two walls in the list: the walls and the end node are freed.
   - 0x00A19D00: C++ has no name for a deleting destructor, so the test lets the linker export it.
-  - 14 deliberate errors in 10 rows, each in a copy of a row: all 14 tests failed. The rows made by the compiler have none.
+  - **The first full gate stopped at the tests of 0x00A21F50 and 0x00A22330 (13 of 15).** The bytes of all 15 rows were right. The same two tests had passed in the pre-check a minute before, and passed in some 770 more runs of the same programs. What made them fail in the gate was not found. What is known: they asked `_msize` of blocks that were already freed, which C does not define, and so did the test of 0x009D88D0.
+  - These three tests have their own `free` now. It notes the block and leaves the memory alone, and the test asks how often each block was freed. Nothing is asked of a freed block any more. Each of the three programs, linked from the final objects and the final test files, was run 300 times with three busy loops beside it: 0 failures.
+  - All 15 tests were run once more with every freed block filled with 0xDD: all pass, so none of them reads freed memory.
+  - 14 deliberate errors in 10 rows, each in a copy of a row: all 14 tests failed. For the new `free`: copies of 0x00A21F50 and 0x009D88D0 that leave the blocks, and copies that free them twice; the three tests failed with each. The rows made by the compiler have none.
   - The call of the missing destructor is no behaviour that a test can show: HEAD's object does not link without that name.
   - The callees are stand-ins, so the tests say nothing about them.
 

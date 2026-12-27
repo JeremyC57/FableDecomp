@@ -53,16 +53,19 @@ static void CallSlot(void* object, int slot, int words)
     }
 }
 #include <malloc.h>
-static bool InUse(void* block, size_t size) { return _msize(block) == size; }       // is this block of the C heap in use?
+// The C library's free, replaced for this program: it notes the block and leaves the memory alone, so the test never asks anything of a block that is gone.
+static void* g_freed[0x1000]; static int g_frees;
+extern "C" void __cdecl free(void* block) { if (block && g_frees < 0x1000) g_freed[g_frees++] = block; }
+static int Freed(void* block) { CHECK(g_frees < 0x1000); int times = 0; for (int i = 0; i < g_frees; ++i) times += g_freed[i] == block; return times; }      // how often was this block freed?
 // Stand-ins.
 void MicroThread::MicroThreadInfo::MarkAsDead() { Log("MarkAsDead", this); }
 
 static void Test()
 {
     for (int run = 0; run < 2; ++run) {                                           // without and with a saved stack
-        char* memory = Memory(0xAB); char* stack = run ? (char*)malloc(0x123) : 0; At<char*>(memory, 8) = stack; At<char*>(memory, 0xC) = At<char*>(memory, 0x10) = stack ? stack + 0x123 : 0; CHECK(!run || InUse(stack, 0x123));
+        char* memory = Memory(0xAB); char* stack = run ? (char*)malloc(0x123) : 0; At<char*>(memory, 8) = stack; At<char*>(memory, 0xC) = At<char*>(memory, 0x10) = stack ? stack + 0x123 : 0; CHECK(!run || _msize(stack) == 0x123 && Freed(stack) == 0);
         ((MicroThread::MicroThreadDetails*)memory)->MicroThread::MicroThreadDetails::~MicroThreadDetails(); EXPECT("");
-        CHECK(!run || !InUse(stack, 0x123)); CHECK(At<unsigned char>(memory, 4) == 0xAB); void** table = *(void***)memory;
+        CHECK(!run || Freed(stack) == 1); CHECK(At<unsigned char>(memory, 4) == 0xAB); void** table = *(void***)memory;
         CallSlot(memory, 0, 0); CHECK(strcmp(g_last, "MarkAsDead") == 0); CHECK(table[1] != table[0]); g_log[0] = 0;     // slot 0 of the base class's table 0x0129B928
     }
 }

@@ -67,7 +67,10 @@ static void CheckTable(void* object, const Slot* slots)
 typedef void* (Any::*Deleting)(unsigned int);
 static Deleting SlotOf(void** table, int slot) { union { void* at; Deleting call; } u; u.at = table[slot]; return u.call; }
 #include <malloc.h>
-static bool InUse(void* block, size_t size) { return _msize(block) == size; }       // is this block of the C heap in use?
+// The C library's free, replaced for this program: it notes the block and leaves the memory alone, so the test never asks anything of a block that is gone.
+static void* g_freed[0x1000]; static int g_frees;
+extern "C" void __cdecl free(void* block) { if (block && g_frees < 0x1000) g_freed[g_frees++] = block; }
+static int Freed(void* block) { CHECK(g_frees < 0x1000); int times = 0; for (int i = 0; i < g_frees; ++i) times += g_freed[i] == block; return times; }      // how often was this block freed?
 // Stand-ins.
 void CSB::CreateLineList(std::vector<C3DVector, std::allocator<C3DVector> > &) { Log("CSB::CreateLineList", this); }
 void CSBCCorridor::CreateLineList(std::vector<C3DVector, std::allocator<C3DVector> > &) { Log("CSBCCorridor::CreateLineList", this); }
@@ -87,11 +90,11 @@ static void Test()
     for (unsigned int flag = 0; flag < 2; ++flag) {
         char* memory = Memory(0xAB); new (memory) CSBCCorridor; EXPECT("");      // 0x00A21F50
         for (int k = 4; k < 0x18; k += 4) CHECK(At<int>(memory, k) == (int)0xABABABAB);
-        char* end = At<char*>(memory, 0x18); CHECK(InUse(end, 0x20) && At<char*>(end, 0) == end && At<char*>(end, 4) == end); CHECK(At<int>(memory, 0x1C) == 0 && At<int>(memory, 0x20) == 0 && At<int>(memory, 0x24) == (int)0xABABABAB && At<int>(memory, 0x28) == (int)0xABABABAB);
+        char* end = At<char*>(memory, 0x18); CHECK(_msize(end) == 0x20 && Freed(end) == 0 && At<char*>(end, 0) == end && At<char*>(end, 4) == end); CHECK(At<int>(memory, 0x1C) == 0 && At<int>(memory, 0x20) == 0 && At<int>(memory, 0x24) == (int)0xABABABAB && At<int>(memory, 0x28) == (int)0xABABABAB);
         if (!flag) CheckTable(memory, g_slots);
         char* wall[2]; for (int i = 0; i < 2; ++i) wall[i] = (char*)calloc(1, 0x20); At<char*>(end, 0) = wall[0]; At<char*>(wall[0], 0) = wall[1]; At<char*>(wall[1], 0) = end; At<char*>(end, 4) = wall[1]; At<char*>(wall[1], 4) = wall[0]; At<char*>(wall[0], 4) = end;
         void** table = *(void***)memory; CHECK((((Any*)memory)->*SlotOf(table, 0))(flag) == memory); if (flag) EXPECT("delete "); else EXPECT("");      // 0x00A22330 with two walls in the list
-        CHECK(!InUse(end, 0x20) && !InUse(wall[0], 0x20) && !InUse(wall[1], 0x20)); CHECK(*(void***)memory != table);
+        CHECK(Freed(end) == 1 && Freed(wall[0]) == 1 && Freed(wall[1]) == 1); CHECK(*(void***)memory != table);
         static const Slot base[] = { { 3, 1, "CSB::CreateLineList" }, { 4, 0, "CSB::Reset" }, { 0, 0, 0 } }; CheckTable(memory, base);       // it leaves the class table of CSB
     }
 }
