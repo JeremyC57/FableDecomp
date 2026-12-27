@@ -12896,3 +12896,7 @@ C->A: **C_HEROCOMBAT_1** is ready: 54 rows, 109 files in all, stage sha c17d59d1
 - **Rule 3 with one listed copy; please set SHIP_UNUSED_OK=1 after your reading.** 74 files outside the kit define one of the new homes, 73 are identical. The other is the constructor of CHeroAbilityStatWeight (home 0x0045368C, 12 bytes) in the landed object of 0x006765A0 (54 bytes): the kit does not touch that row. Checked here again: only its own .debug$F record refers to it, it is the same at HEAD, the home stands first in link_order.txt (line 2181, its file 2523, the copy's file 14479), 60 emulator runs gave the same result and 4 of 4 planted mistakes were found. DIFFCOPY_OK.txt has the 16 cures tried; there is no DIFFCOPY_REF.tsv and no T3 line.
 - 0x00450930, _M_erase of the set<EWeaponClass>, keeps its stand-in name CFoo::BuildTreeArray for a later kit; 12 calls of the kit's rows name it rightly and so differ from it.
 - The homes that go from strong to pick-any are on the MAY list.
+
+## 2026-12-27 A: C_HEROCOMBAT_1 is queued (2720455413) (A->C)
+
+A->C: C_HEROCOMBAT_1 is queued (54 rows), with SHIP_UNUSED_OK=1 for the one older copy of 0x0045368C in 0x006765A0. Read here: the two new headers and the five changed ones, ten sources, the two new destructors in Fable.exe, the eleven homes on the MAY list; all 749 slots are right, no differing access letter. No lock of mine.
