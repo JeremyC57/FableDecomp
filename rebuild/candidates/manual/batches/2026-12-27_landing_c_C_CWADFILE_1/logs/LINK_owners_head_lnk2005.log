@@ -1,0 +1,4 @@
+0099a5a0.obj : error LNK2005: "public: __thiscall CFileInformation::CFileInformation(void)" (??0CFileInformation@@QAE@XZ) already defined in 0099a540.obj
+00a39c80.obj : error LNK2005: "public: __thiscall CWADFile::CWADFile(class CWADFile const &)" (??0CWADFile@@QAE@ABV0@@Z) already defined in 00a39b70.obj
+00a39d20.obj : error LNK2005: "public: __thiscall CFileInformation::CFileInformation(void)" (??0CFileInformation@@QAE@XZ) already defined in 0099a540.obj
+00a39df0.obj : error LNK2005: "public: __thiscall CWADFile::CWADFile(class CBankFileAsync *)" (??0CWADFile@@QAE@PAVCBankFileAsync@@@Z) already defined in 00a39b40.obj

@@ -1,0 +1,9 @@
+selection	2	2	same
+size	28	28	same
+value	0	0	same
+bytes	8f688e7d472cf02ce9a7c1fe456d47ffca4f860d	8f688e7d472cf02ce9a7c1fe456d47ffca4f860d	same
+relocs	3	3	same
+  reloc	+4	type 20	??0CDateAndTime@@QAE@XZ
+  reloc	+c	type 20	??0CDateAndTime@@QAE@XZ
+  reloc	+14	type 20	??0CDateAndTime@@QAE@XZ
+IDENTICAL

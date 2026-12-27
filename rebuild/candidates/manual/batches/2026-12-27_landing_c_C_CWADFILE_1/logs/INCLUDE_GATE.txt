@@ -1,0 +1,21 @@
+includer	0099a540	rebuild/src/compiled/00/99/CFileInformation_CFileInformation_0099a540.cpp	../src/compiled/00/99/CDiskFileWin32_GetFileInformation_0099a5a0.cpp	rebuild/src/compiled/00/99/CDiskFileWin32_GetFileInformation_0099a5a0.cpp	carried
+includer	00a39b70	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b70.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39d80	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39d80.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39c80	rebuild/src/compiled/00/a3/CWADFile_Clone_00a39c80.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39ba0	rebuild/src/compiled/00/a3/CWADFile_Close_00a39ba0.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39c70	rebuild/src/compiled/00/a3/CWADFile_GetAlignment_00a39c70.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39d20	rebuild/src/compiled/00/a3/CWADFile_GetFileInformation_00a39d20.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39c20	rebuild/src/compiled/00/a3/CWADFile_GetLength_00a39c20.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39c40	rebuild/src/compiled/00/a3/CWADFile_GetPathname_00a39c40.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39c10	rebuild/src/compiled/00/a3/CWADFile_GetPosition_00a39c10.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39c30	rebuild/src/compiled/00/a3/CWADFile_IsIOFinished_00a39c30.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39de0	rebuild/src/compiled/00/a3/CWADFile_IsOpen_00a39de0.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39c00	rebuild/src/compiled/00/a3/CWADFile_MovePosition_00a39c00.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39cc0	rebuild/src/compiled/00/a3/CWADFile_Open_00a39cc0.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39dc0	rebuild/src/compiled/00/a3/CWADFile_Open_00a39dc0.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39bb0	rebuild/src/compiled/00/a3/CWADFile_Read_00a39bb0.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39dd0	rebuild/src/compiled/00/a3/CWADFile_SetLength_00a39dd0.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39bf0	rebuild/src/compiled/00/a3/CWADFile_SetPosition_00a39bf0.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39be0	rebuild/src/compiled/00/a3/CWADFile_Write_00a39be0.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+includer	00a39df0	rebuild/src/compiled/00/a3/CWADFile_scalardeletingdestructor_00a39df0.cpp	../src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39b40.cpp	carried
+include_gate: 44 changed path(s), 20 includer line(s) (0 not carried, 0 flags_differ); 20 src/compiled include(s) checked in 46 file(s)

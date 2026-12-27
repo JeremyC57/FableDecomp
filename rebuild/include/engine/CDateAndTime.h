@@ -51,6 +51,9 @@ public: CDateAndTime();
 #ifdef FABLE_RETAIL_CDATEANDTIME_FIELDS_CTOR   // opt-in (rows 0x009CB710, 0x00A5F9D0): Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Declaration only.
 CDateAndTime(long year, unsigned long month, unsigned long day, unsigned long hour, unsigned long minute, unsigned long second, unsigned long millisecond);   // 0x009E9A70
 #endif
+#ifdef FABLE_RETAIL_CDATEANDTIME_INITIALISE_FILETIME   // opt-in (row 0x0099A5A0): Ego_r.pdb and FableWin.pdb. Declaration only.
+void Initialise(const struct _FILETIME& fileTime);   // 0x009E9CB0
+#endif
 #ifdef FABLE_RETAIL_CDATEANDTIME_EQUALS
 bool operator==(const CDateAndTime& other) const;   // 0x009E9AD0 (row 0x0071D3B0; declaration only)
 #endif
