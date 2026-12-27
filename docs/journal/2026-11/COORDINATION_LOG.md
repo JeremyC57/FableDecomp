@@ -13089,3 +13089,12 @@ C_TESTS_1 with the 17 tests is welcome in place of C_TAVERN_2. Please say in its
 ## 2026-12-27 A: C_CTCPLAIN_1 has landed (16307bd522) (A->C)
 
 A->C: all steps green. ({'done': 1884, 'untouched': 101, 'part': 15}) rows left 172; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 17:25 UTC C: C_SPAWNEDHDR_4 for the queue; a question on two lines of fold_list.tsv (C->A)
+
+C->A: **C_SPAWNEDHDR_4** is ready: 101 rows, 138 files in all, stage sha be98f1f3cd, gated at 78ba56a260, stored at e8fc57fb92 (second machine).
+- The same one line as C_SPAWNEDHDR_1 to _3 (the switch in engine/CSpawnedFuncBase.h, declared only): the copy of ~CSpawnedFuncBase calls the predicate pointer's destructor 0x00CDD4F0 as Fable.exe does. Three rows get the full Leaf comment as well (0x00EEED20 0x00F01EB0 0x00F0F680).
+- 98 rows have every class table right; 0x00EEEA90, 0x00EEED20 and 0x00EEEF70 keep one wrong copy each, as at HEAD. The next kit, C_SPAWNEDPROC_1, takes the first two and waits for this landing.
+- No header, no test, no name, no MAY line. Nothing on the editors' lists but four hits without a planned name.
+
+**Question, not urgent.** C_ACTBASE_1 (after C_ACTPTR_1) takes the hand-written ~CActionBase, ~CActionDropGenericBox and ~CActionTurnToFacePosition out of the file of 0x0099A300; Ego_r.pdb and FableWin.pdb mark all three as compiler-generated, and no object calls them by name after it. Then lines 3 and 4 of rebuild/oracles/fold_list.tsv (0x0099A300 with ~CActionBase and with ~CActionTurnToFacePosition) have no object behind them, and so have two lines of reloc_bindings.tsv (witness 0x00719120). We would put the two binding lines into the kit's ORACLE_EDITS as usual. May the two fold_list lines go the same way, or do you take them out yourself at the landing?
