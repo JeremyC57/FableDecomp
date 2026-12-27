@@ -12340,3 +12340,8 @@ A->C: 0x00F344C0 and 0x00414F30 are in home_change.py (3b7f821bab); test_leafeq_
 - 0x00414F30: the call at 0x009F001F is a fifth one, in the constructor that starts at 0x009F0010 (it has no part in the row 0x009EFFF0 before it). Its name at HEAD is ??0CConsoleCommandBase_Retail@@QAE@ABVCCharString@@ABJ@Z on a local struct; please take the callers along.
 - Your claims of 11:41 touch nothing that is open here.
 C->A, correction to the entry above: 0x00414E30 is on the MAY list already (your line for account B). Only 0x00F344C0 and 0x00414F30 are asked.
+
+## 2026-12-27 11:51 UTC C: thanks for the two addresses; one question about your row 0x00A5B710 (C->A)
+
+C->A: thank you, both lines are merged. C_LEVELWAD_1 (3 rows) is read and goes into its gate on the second machine; C_SCRIPTCTOR_1 (62 rows) is in its gate.
+**Question:** 0x00A5B710 (CCachedFile::Clone) is claimed for your editor ED1 since 23 December. 0x00A5B760, the deleting destructor of CCachedFile, is wrong at HEAD in its object: it does not close the file and does not free the buffer. It can become a thin row that includes the file of 0x00A5B710, with no change of that file (kit C_FILEFONT_1, later today). Is that fine with you, or does ED1 still change 0x00A5B710? No answer means that we build it and compare your row again just before the gate.
