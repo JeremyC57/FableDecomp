@@ -1,0 +1,5 @@
+address	module	name	manifest_name_now	manifest_module_now
+004ab470	std::_List_base<CThing*, std::allocator<CThing*> >	_List_base	ListNode_AllocateSelfLinked	_global
+007f8760	std	for_each over a range of CIntelligentPointer<CThing> with CKillParticle	for_each	std
+007ffd60	CTCGatherPointRadialArea	IsPointInside	vfunc_28	CTCGatherPointRadialArea
+007ffe80	CTCGatherPointRadialArea	OnSerialiseLeaf	vfunc_1	CTCGatherPointRadialArea

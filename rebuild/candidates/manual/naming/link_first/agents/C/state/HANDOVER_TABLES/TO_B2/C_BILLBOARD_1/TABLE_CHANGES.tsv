@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Dtor@CEnginePrimitiveRenderUtil@@QAEXXZ	0099a300	00b8b600	respell_batch C_BILLBOARD_1: every binder of this spelling is respelt (00b8b600)
+add	??0CEnginePrimitiveRenderUtil@@QAE@XZ	00b8b5e0	00b8b5e0	respell_batch C_BILLBOARD_1: the PDB spelling, bound by 00b8b5e0
+add	??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z	00b8b600	00b8b600	respell_batch C_BILLBOARD_1: the PDB spelling, bound by 00b8b600
+add	??_GCEngineBillboardGenerator@@UAEPAXI@Z	00b8c7a0	00b8c7a0	respell_batch C_BILLBOARD_1: the PDB spelling, bound by 00b8c7a0

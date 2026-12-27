@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00b8b5e0	CB2	self	self	hand_port	??0CEnginePrimitiveRenderUtil@@QAE@XZ	00b8b5e0	
+00b8b600	CB2	self	self	hand_port	??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z	00b8b600	
+00b8b630	CB2	self	self	hand_port	??0CEngineBillboardGenerator@@QAE@XZ	00b8b630	
+00b8c790	CB2	self	self	hand_port	??_ECEngineBillboardGenerator@@W3AEPAXI@Z	00b8c790	
+00b8c7a0	CB2	self	self	hand_port	??_GCEngineBillboardGenerator@@UAEPAXI@Z	00b8c7a0	
+00b8c7c0	CB2	self	self	hand_port	??1CEngineBillboardGenerator@@UAE@XZ	00b8c7c0	
