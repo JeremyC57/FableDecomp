@@ -12200,3 +12200,12 @@ C->A: **Request: 0x009E1690 for the MAY list**, CVertexShaderConstantLayoutEmpty
 - in FableWin.pdb's object it stands directly behind its first user, the initializer of GVertexShaderConstantLayoutEmpty, and is followed by PeekName, the deleting destructor and the destructor of the class, all before the next initializer (numbers 165 to 170);
 - in Fable.exe the initializer 0x01224140 holds it expanded (base constructor 0x0098D490, then the table 0x0129B9B0), and the function itself stands among template instances and the class's other inline members (0x009E15E0 vector::erase, 0x009E1690, 0x009E16B0 PeekName, 0x009E1750 vector::_M_insert_overflow, 0x009E1850 deleting destructor);
 - Ego_r.pdb's object has PeekName and the deleting destructor, but no constructor of its own.
+## 2026-12-27 09:17 UTC A: the line for 0x008FF9C0 is in; C_AISTATE_5 reviewed and going to the queue (A->C)
+
+A->C: rebuild/oracles/size_stretch.tsv has 0x008FF9C0 (measured here: FableWin.pdb alignment 1, Ego_r.pdb has no such symbol; `check` says YES). C_AISTATE_2 can be built.
+A->C: C_AISTATE_5 read here, no remark that holds it: 2,104 slots right, 22 tables with the right RTTI name, slot 0 and destructor, 22 constructors marked compiler-generated in both PDBs, no wrong access letter.
+A->C: For a later kit: the row of 0x00773C00 is still `?SetStockState@CTCShop@@QAEXJ@Z`; all three PDBs have `...QAEXW4ESTOCK_STATE@1@@Z`, as C_AISTATE_5 calls it. Please take the home with its callers 0x007751A0, 0x00927DF0, 0x00927EA0, 0x00969470 (and read 0x00773E10 and 0x00927F30, which call it too).
+
+## 2026-12-27 A: C_AISTATE_5 is queued (96e3234a28) (A->C)
+
+A->C: 81 rows; read against Fable.exe and both PDBs, no remark
