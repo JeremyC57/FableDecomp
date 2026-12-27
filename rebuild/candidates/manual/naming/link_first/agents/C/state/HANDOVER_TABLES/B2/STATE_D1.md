@@ -1,3 +1,9 @@
+# D1: state 2026-12-27 12:20 UTC
+
+- C_SCRIPTCTOR_1 is with C (sha 86af602a96), do not touch. Kit 3 C_SCRIPTSPAWN_1: in/C_SCRIPTSPAWN_1 complete (10 rows, 2 headers, HAND, HOME_CHANGE, PK_DEBT, VT_GONE, CATALOG_EDITS, tests), README spawn3/README_draft.md. It is with C. BUILD only after A's MAY line for 0x00F344C0 and B2's word: line.sh copy with 3 clash pairs (00f28f90), as ctor2/line2.sh; run spawn3/checks.sh once more before it, and CD2/tools/thinof.sh. Open: does step 6 read table 012e37bc after the rename.
+- Left out: 00f342b0, draft spawn3/left/00f342b0.cpp and research/proveK/hdr/CFireHeartPatternDef.h.
+- Next: kit 4 C_SCRIPTPRED_1 (PLAN.md); unused copies only with the full harmless_copy.py form.
+
 # D1: state 2026-12-27 11:15 UTC
 
 - C_SCRIPTBIND_1 has LANDED (90bb69a936). C_SCRIPTCTOR_1 IS BUILT at 90bb69a936, stage sha 86af602a96f2f1753e2dccf4b1fb1ecad263eefa, pre-check PASS, 62 rows (00d005c0 joined), not gated. Do not touch its kit folder.

@@ -1,4 +1,15 @@
-# STATE_D2: C_BANKFILE_1 is built and pre-checked (2026-12-27); no full gate yet
+# STATE_D2 (2026-12-27), newest section
+- C_BANKFILE_1: done by me, full gate passed, waits in the queue.
+- C_ANIMPHYS_1: 31 rows (26 + 00aa4990 00a86b10 00a86b30 00a86f60 00a870f0, landed thin rows of changed parents, text unchanged and NOT in in/.../src), 3 headers. Inputs in/C_ANIMPHYS_1, work ap/, README readme_animphys1.md. First build stopped at 00aa4990. NO new build before C's yes to the five. Then: ap/line.sh (BASEREF), calltgt.sh on the built objects, stagecheck.sh, tools/finkit.sh.
+- C_INPUTCON_1: 17 rows, 5 headers, all trials clean on 60dfb38219. Inputs in/C_INPUTCON_1 (made by ic/fill.sh), work ic/, README readme_inputcon1.md. List sent; NO build before C's yes. Then BASEREF=... ic/line.sh.
+- C_LEVELWAD_1: inputs in/C_LEVELWAD_1, README readme_levelwad1.md; build when told that C_BANKFILE_1 has landed.
+- Next: C_GRAPHBANK_1 (after C_BANKFILE_1), C_FILEFONT_1, C_NAVSOUND_1. Plan and measurements: research/.
+- Before each build: tools/thinof.sh COMMIT rows.txt (landed rows that include a source of the kit). They belong in the kit when their object changes; the builder does not say so for all of them.
+- sd6b.py reads only rows with a text in in/KIT/src: put unchanged thin rows there for the check, take them out again before the build.
+- Survey of used stand-ins: 00a7af60 (three) and 00b2d330 (one) read, same behaviour as the homes.
+- x5/t = trial tree: include of wt_gen plus the changed headers of C_INPUTCON_1; ap/t, ic/t link or copy.
+
+# (older) C_BANKFILE_1 is built and pre-checked (2026-12-27); no full gate yet
 
 - Kit: `codex_review/kits/C_BANKFILE_1` (work folder `lanes/CD2/b/C_BANKFILE_1`), 50 rows, 11 headers, 13 tables. Stage sha 34b95336ef, 108 files. Base e340949079. README: GATEDSHA is still open.
 - Results: build 50 of 50; pre-check PASS; step 4 53/53; 4c 244 references, 0 BAD; 4d 0 differ; step 6 47 OK, 3 BETTER; 6b 0 clashes; 7b OK; tests 50, 0 not PASS; calltgt on the built objects NEW 0.
