@@ -1,0 +1,5 @@
+00eeed20.obj ??_7?$CSpawnedFunc0@UCTestTheInventoryScript@@@@6B@ retail 012f59ac slots 7 BAD notes 0
+  BOUND 012f59ac from the landed bindings; stored by the instruction at 00eeea11, 00eeeb65, 00eeecc7
+  0 BAD 00eeea70 ??_E?$CSpawnedFunc0@UCTestTheInventoryScript@@@@UAEPAXI@Z want ??_G?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@UAEPAXI@Z
+  4 BAD 00eeea60 ?SuspendableProcess@?$CSpawnedFunc0@UCTestTheInventoryScript@@@@UAEXXZ want ?SuspendableProcess@?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@UAEXXZ
+GATE2 BAD

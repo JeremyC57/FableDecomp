@@ -1,0 +1,70 @@
+addr       parity           behav  name
+00ee57b0   RELOCATION_MATCH PASS   Main
+00ee9080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eea680   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eea680   RELOCATION_MATCH PASS   RegisterMain
+00eeae50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eebcb0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eebcb0   RELOCATION_MATCH PASS   RegisterMain
+00eec370   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eec7d0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eec7d0   RELOCATION_MATCH PASS   RegisterMain
+00eed010   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00efc880   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  00ee57b0 RELOCATION_MATCH NScript::CV_TourGuideScript::CTourGuideGuide::?Main@CTourGuideGuide@CV_TourGuideScript@NScript@@EAEXXZ
+  00ee9080 RELOCATION_MATCH CSpawnedFunc<NScript::CGlobal_WatchForHeroDeathScript>::??_G?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@UAEPAXI@Z
+  00eea680 RELOCATION_MATCH NScript::CExpression_WaitScript::?RegisterMain@CExpression_WaitScript@NScript@@UAEXXZ
+  00eeae50 RELOCATION_MATCH CSpawnedFunc<NScript::CExpression_DigScript>::??_G?$CSpawnedFunc@VCExpression_DigScript@NScript@@@@UAEPAXI@Z
+  00eebcb0 RELOCATION_MATCH NScript::CExpression_PicklockScript::?RegisterMain@CExpression_PicklockScript@NScript@@UAEXXZ
+  00eec370 RELOCATION_MATCH CSpawnedFunc<NScript::CExpression_StealScript>::??_G?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEPAXI@Z
+  00eec7d0 RELOCATION_MATCH NScript::CGlobal_OpenChestScript::?RegisterMain@CGlobal_OpenChestScript@NScript@@UAEXXZ
+  00eed010 RELOCATION_MATCH CSpawnedFunc<NScript::CGlobal_ToggleTimeDisplayScript>::??_G?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@UAEPAXI@Z
+  00efc880 RELOCATION_MATCH CSpawnedFunc<NScript::CPersonalScript_AardvarkScript>::??_G?$CSpawnedFunc@VCPersonalScript_AardvarkScript@NScript@@@@UAEPAXI@Z
+addr       parity           behav  name
+00ee8eb0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ee8eb0   RELOCATION_MATCH PASS   RegisterMain
+00ee9f80   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00ee9f80   RELOCATION_MATCH PASS   RegisterMain
+00eea720   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eeb670   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eeb670   RELOCATION_MATCH PASS   RegisterMain
+00eebd50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eec690   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eec690   RELOCATION_MATCH PASS   RegisterMain
+00eec870   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eeef70   RELOCATION_MATCH PASS   Main
+
+WINS: 8
+  00ee8eb0 RELOCATION_MATCH NScript::CGlobal_WatchForHeroDeathScript::?RegisterMain@CGlobal_WatchForHeroDeathScript@NScript@@UAEXXZ
+  00ee9f80 RELOCATION_MATCH NScript::CExpression_FollowScript::?RegisterMain@CExpression_FollowScript@NScript@@UAEXXZ
+  00eea720 RELOCATION_MATCH CSpawnedFunc<NScript::CExpression_WaitScript>::??_G?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@UAEPAXI@Z
+  00eeb670 RELOCATION_MATCH NScript::CExpression_PickpocketScript::?RegisterMain@CExpression_PickpocketScript@NScript@@UAEXXZ
+  00eebd50 RELOCATION_MATCH CSpawnedFunc<NScript::CExpression_PicklockScript>::??_G?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@UAEPAXI@Z
+  00eec690 RELOCATION_MATCH NScript::CGlobal_GiveHeroItemsFromRewardChestScript::?RegisterMain@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEXXZ
+  00eec870 RELOCATION_MATCH CSpawnedFunc<NScript::CGlobal_OpenChestScript>::??_G?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@UAEPAXI@Z
+  00eeef70 RELOCATION_MATCH NScript::CTestQuestCard1Script::?Main@CTestQuestCard1Script@NScript@@UAEXXZ
+addr       parity           behav  name
+00ee8f50   RELOCATION_MATCH PASS   Main
+00eea3c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eeadb0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eeadb0   RELOCATION_MATCH PASS   RegisterMain
+00eeb710   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eec2d0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eec2d0   RELOCATION_MATCH PASS   RegisterMain
+00eec730   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eecf70   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00eecf70   RELOCATION_MATCH PASS   RegisterMain
+00efc7e0   WARN RELOC_NAME: ??_9@$B7AE -> 00cdd440 labelled 'NScript::CQ_SunnyvaleMasterScript::vcall{8}'
+00efc7e0   RELOCATION_MATCH PASS   RegisterMain
+
+WINS: 8
+  00ee8f50 RELOCATION_MATCH NScript::CGlobal_WatchForHeroDeathScript::?Main@CGlobal_WatchForHeroDeathScript@NScript@@UAEXXZ
+  00eea3c0 RELOCATION_MATCH CSpawnedFunc<NScript::CExpression_FollowScript>::??_G?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@UAEPAXI@Z
+  00eeadb0 RELOCATION_MATCH NScript::CExpression_DigScript::?RegisterMain@CExpression_DigScript@NScript@@UAEXXZ
+  00eeb710 RELOCATION_MATCH CSpawnedFunc<NScript::CExpression_PickpocketScript>::??_G?$CSpawnedFunc@VCExpression_PickpocketScript@NScript@@@@UAEPAXI@Z
+  00eec2d0 RELOCATION_MATCH NScript::CExpression_StealScript::?RegisterMain@CExpression_StealScript@NScript@@UAEXXZ
+  00eec730 RELOCATION_MATCH CSpawnedFunc<NScript::CGlobal_GiveHeroItemsFromRewardChestScript>::??_G?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@UAEPAXI@Z
+  00eecf70 RELOCATION_MATCH NScript::CGlobal_ToggleTimeDisplayScript::?RegisterMain@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ
+  00efc7e0 RELOCATION_MATCH NScript::CPersonalScript_AardvarkScript::?RegisterMain@CPersonalScript_AardvarkScript@NScript@@UAEXXZ

@@ -1,0 +1,5 @@
+00eec2d0.obj ??_7?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@6B@ retail 012f5714 slots 7 OK notes 0
+  BOUND 012f5714 from the landed bindings; stored by the instruction at 00eec311
+  0 OK 00eec370 ??_E?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012f5730 starts here, stored by the instruction at 00eec3ef
+GATE2 OK

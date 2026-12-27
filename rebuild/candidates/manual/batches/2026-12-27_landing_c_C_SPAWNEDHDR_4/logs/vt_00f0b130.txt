@@ -1,0 +1,6 @@
+00f0b130.obj ??_7?$CSpawnedFunc@VCQ_AmbushTradersScript@NScript@@@@6B@ retail 012c6cc0 slots 7 OK notes 0
+  BOUND 012c6cc0 from the landed bindings; stored by the instruction at 00cf9591, 00f0291b, 00f02999
+  0 OK 00cf95f0 ??_E?$CSpawnedFunc@VCQ_AmbushTradersScript@NScript@@@@UAEPAXI@Z ??_G by name
+00f0b130.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK

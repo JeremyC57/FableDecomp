@@ -1,5 +1,5 @@
 // NScript::CQ_AmbushTradersScript::ProcessInitialSpyExtraction(const CScriptThing&, CScriptGameResourceObjectScriptedThingBase&) -- the spy has made contact: update the quest card, release the spy from his scripted follow, make him follow the hero with a health bar, and spawn WatchForArcherSpawnConditions
-// Leaf: ProcessInitialSpyExtraction
+// Leaf: ?ProcessInitialSpyExtraction@CQ_AmbushTradersScript@NScript@@QAEXABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z
 // Naming wave 29 (family sfbh): engine/CSpawnedFuncBase.h now carries retail's implicit destructor and the real CCharString /
 //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F0F680, length 644 bytes (padded to 656), ret 8.
@@ -37,6 +37,7 @@ class CScriptGameResourceObjectScriptedThingBase { public:    // vtable 0x012709
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "engine/CGameScriptInterface.h"
 
 // Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers

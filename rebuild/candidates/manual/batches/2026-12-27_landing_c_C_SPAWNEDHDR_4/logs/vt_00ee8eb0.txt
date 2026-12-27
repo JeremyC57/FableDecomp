@@ -1,0 +1,4 @@
+00ee8eb0.obj ??_7?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@6B@ retail 012f5484 slots 7 OK notes 0
+  BOUND 012f5484 from the landed bindings; stored by the instruction at 00ee8ef1, 00ee8f91
+  0 OK 00ee9080 ??_E?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

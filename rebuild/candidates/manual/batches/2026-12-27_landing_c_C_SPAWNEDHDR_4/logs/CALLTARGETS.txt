@@ -1,0 +1,3 @@
+stand-in 00eeec00 -> 00eeed20 ?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ | home self ?TestForLampOff@CTestTheInventoryScript@@QAEXXZ
+stand-in 00eeed20 -> 00eeec00 ?TestForLampOn@CTestTheInventoryScript@@QAEXXZ | home self ?TestForLampOn@CTestTheInventoryScript@NScript@@QAEXXZ
+CALLTARGETS C_SPAWNEDHDR_4: 1378 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

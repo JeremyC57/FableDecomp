@@ -5,6 +5,7 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "engine/CTestQuestCard1Script.h"
 #include "engine/CScriptThing.h"
 #include "engine/CGameScriptInterfaceBase.h"

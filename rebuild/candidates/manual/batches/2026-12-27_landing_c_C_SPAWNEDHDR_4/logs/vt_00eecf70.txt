@@ -1,0 +1,4 @@
+00eecf70.obj ??_7?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@6B@ retail 012f57b4 slots 7 OK notes 0
+  BOUND 012f57b4 from the landed bindings; stored by the instruction at 00eecfb1
+  0 OK 00eed010 ??_E?$CSpawnedFunc@VCGlobal_ToggleTimeDisplayScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

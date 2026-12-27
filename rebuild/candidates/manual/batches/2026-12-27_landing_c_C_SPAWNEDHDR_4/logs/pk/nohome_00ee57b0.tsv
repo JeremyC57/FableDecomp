@@ -1,0 +1,13 @@
+??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??0?$CSpawnedFunc@VCV_TourGuideScript@NScript@@@@QAE@ABVCCharString@@KPAVCV_TourGuideScript@NScript@@P823@AEXXZ@Z
+??0C3DVector@@QAE@ABV0@@Z
+??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1CScriptGameResourceObjectBase@@UAE@XZ
+??4CTimer@@QAEAAV0@J@Z
+??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?GetTime@CTimer@@QBEJXZ
+?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ

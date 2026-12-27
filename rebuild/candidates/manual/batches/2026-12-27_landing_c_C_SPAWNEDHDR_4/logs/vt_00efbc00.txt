@@ -1,0 +1,5 @@
+00efbc00.obj ??_7?$CSpawnedFunc@VCGuildSealTriggerTestScript@NScript@@@@6B@ retail 012f6be8 slots 7 OK notes 0
+  BOUND 012f6be8 from the landed bindings; stored by the instruction at 00efbc41
+  0 OK 00efc0e0 ??_E?$CSpawnedFunc@VCGuildSealTriggerTestScript@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012f6c04 starts here, stored by the instruction at 00efbcd9
+GATE2 OK
