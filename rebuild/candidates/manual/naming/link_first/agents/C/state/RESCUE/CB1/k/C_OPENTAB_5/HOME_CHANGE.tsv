@@ -1,2 +1,0 @@
-address	from	to	rule
-006b7380	NODUPLICATES	ANY	on the MAY list for C_OPENTAB_5: destructor that both PDB class records mark as made by the compiler; call 0x006B7363 in 0x006B7360

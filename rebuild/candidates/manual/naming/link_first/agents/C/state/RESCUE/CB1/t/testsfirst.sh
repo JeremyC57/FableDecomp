@@ -7,5 +7,6 @@ cmp -s <(sort $D/all.lst) <(sort $L/v12/$K.lst) || { echo "TESTS_FIRST STOP $K: 
 good() { [ -s $D/alltests.out ] && [ -z "$(find $D/src $D/inc $D/test $D/flags $D/all.lst -type f -newer $D/alltests.out 2>/dev/null | head -1)" ] && cmp -s <(sort -u $D/all.lst) <(grep -E "^[0-9a-f]{8} PASS$" $D/alltests.out | cut -c1-8 | sort -u) && ! grep -qvE "^[0-9a-f]{8} PASS$" $D/alltests.out; }
 good || { bash $L/t/alltests.sh $F $D/all.lst > $L/pm/tests_$F.out 2>&1; good || { echo "TESTS_FIRST STOP $K: not PASS on the draft objects:"; grep -vE "^[0-9a-f]{8} PASS$" $D/alltests.out | cut -c1-200 | head -40; exit 1; }; }
 s=$(python3 $L/t/localdefs.py $F | grep SHARED); [ -z "$s" ] || { echo "TESTS_FIRST STOP $K: a row defines a class that has a shared header:"; echo "$s"; exit 1; }
+python3 $L/t/units.py $F || { echo "TESTS_FIRST STOP $K: rows of one unit include different files"; exit 1; }
 python3 $L/t/altname.py $F || { echo "TESTS_FIRST STOP $K: a stand-in that the C library shadows"; exit 1; }
 echo "TESTS_FIRST $K $(wc -l < $D/all.lst) rows, all PASS on the draft objects"
