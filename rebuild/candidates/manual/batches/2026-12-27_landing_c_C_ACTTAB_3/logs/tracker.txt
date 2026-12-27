@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	004dac1a	agree_unverified	->	agree_pdb	1	??_GCTCActionUseBed@@UAEPAXI@Z
+MOVE	00696560	split_unknown	->	split_fixable	2	?DeleteData@?$CCountedPointer@UCIVRecord_00696560@@@@SIXPAX@Z
+MOVE	00696830	split_unknown	->	split_fixable	2	?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

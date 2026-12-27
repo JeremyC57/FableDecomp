@@ -1,0 +1,3 @@
+??0CTCActionUseBed@@QAE@AAVCThing@@@Z
+??_GCTCActionUseBed@@UAEPAXI@Z
+?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z

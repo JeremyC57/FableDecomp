@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/69/CCountedPointer00696560_Reset_00696830_test.cpp: new local class Info (no shared header)
+NOTE	rebuild/tests/00/7e/CTCActionUseBed_CTCActionUseBed_007ebdd0_test.cpp: new local class Def (no shared header)

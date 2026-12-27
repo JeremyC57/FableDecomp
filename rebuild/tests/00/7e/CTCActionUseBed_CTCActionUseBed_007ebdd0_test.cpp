@@ -1,90 +1,70 @@
-// Behaviour test for CTCActionUseBed::~CTCActionUseBed @ 0x007EBDD0: the order is RemoveFromGlobalTCs,
-// PThingUser, PBuilding, the action-use def release (Delete only when the count reaches zero), ~CTCBase.
-#include <cstdio>
-#include <cstring>
-
-static char g_log[16];
-static int g_n = 0;
-static void Log(char c) { if (g_n < 15) g_log[g_n++] = c; g_log[g_n] = 0; }
-
-struct CTCBase_Calls {
-    bool IsInGlobalUpdateTCs;
-    CTCBase_Calls() : IsInGlobalUpdateTCs(true) {}
-    virtual ~CTCBase_Calls() { Log('B'); }
-    void RemoveFromGlobalTCs() { IsInGlobalUpdateTCs = false; Log('R'); }
-};
-
-class CDefPointeeBase { public:
-    long m_refCount;
-    CDefPointeeBase() : m_refCount(1) {}
-    virtual ~CDefPointeeBase() {}
-    virtual void Delete() { Log('D'); }
-};
-
-template<class T>
-class CDefPointer { public:
-    T* m_pDef;
-    CDefPointer() : m_pDef(0) {}
-    ~CDefPointer()
-    {
-        T* def = m_pDef;
-        if (def != 0) {
-            if (--def->m_refCount == 0)
-                def->Delete();
-            m_pDef = 0;
-        }
-    }
-};
-
-class CTCActionUseBase : public CTCBase_Calls { public:
-    CDefPointer<CDefPointeeBase> PActionUseDef;
-};
-
-struct CBaseIntelligentPointer {
-    char m_tag;
-    CBaseIntelligentPointer() : m_tag('?') {}
-    virtual ~CBaseIntelligentPointer() { Log(m_tag); }
-};
-
-class CTCActionUseBed : public CTCActionUseBase { public:
-    CBaseIntelligentPointer PBuilding;
-    CBaseIntelligentPointer PThingUser;
-    virtual ~CTCActionUseBed() { RemoveFromGlobalTCs(); }
-};
-
+// Behaviour test for 0x007EBDD0: CTCActionUseBed::~CTCActionUseBed() -- leaves the list of the components with a global update
+// It links the row's own object. Expected from the code of Fable.exe: the component leaves the list of the global updates, both pointers go, the second first, the definition of the base part is let go, and the destructor of CTCBase comes last.
+// The callees are stand-ins that note their turn.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[1024]; static char g_object[0x300], g_thing[0x100], g_graphic[0x80];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+static void Log(const char* what, const void* where) { sprintf(g_log + strlen(g_log), "%s+%x ", what, (unsigned)((const char*)where - g_object)); }      // with the offset in the object
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void* Table0[];
+#pragma comment(linker, "/alternatename:_Table0=??_7CTCActionUseBed@@6B@")
+extern "C" void __fastcall Function(void* object);
+// A counted definition: the class table, then the count; slot 1 runs when the last one lets go.
+struct Def { void** Table; long Count; };
+static void __fastcall Wrong(void*) { CHECK(false); }
+static void __fastcall Delete(Def* def) { sprintf(g_log + strlen(g_log), "def:%ld ", def->Count); }
+static void* g_defTable[] = { (void*)Wrong, (void*)Delete, (void*)Wrong };
+extern "C" void __fastcall Remove(void* object) { Log("remove", object); CHECK(At<void**>(object, 0) == Table0); }
+#pragma comment(linker, "/alternatename:?RemoveFromGlobalTCs@CTCBase@@QAEXXZ=@Remove@4")
+extern "C" void __fastcall PointerGone(void* pointer) { Log("pointer", pointer); }
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@PointerGone@4")
+extern "C" void __fastcall BaseGone(void* object) { Log("base", object); }
+#pragma comment(linker, "/alternatename:??1CTCBase@@UAE@XZ=@BaseGone@4")
+#pragma comment(linker, "/alternatename:@Function@4=??1CTCActionUseBed@@UAE@XZ")
+extern "C" void __cdecl Unused() { CHECK(false); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:??0CTCActionUseBase@@QAE@AAVCThing@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?BulletTimeFrameUpdate@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructFromParams@CTCBase@@UAEXABVCTCParamsBase@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Copy@CTCBase@@UAEXABV1@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?DrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?FrameUpdate@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetClassTypeName@CTCActionUseBed@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetInterfaceType@CTCActionUseBase@@UBE?AW4ETCInterfaceType@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GlobalUpdate@CTCActionUseBed@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?HandleMessage@CTCBase@@UAEXABVCMessageBase@NTCMessages@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?HasFrameUpdate@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?InitialActivate@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsComponentSerialisable@CTCActionUseBed@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsCopyable@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsDriver@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsFreeForDeletion@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSerialisableForHeroState@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSerialiseCreatable@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess@CTCActionUseBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsUsableWhileThingPerformingAction@CTCActionUseBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnActionUse@CTCActionUseBed@@UAEXAAVCThing@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?OnCreate@CTCActionUseBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnDie@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnInitialActivate@CTCActionUseBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnKill@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnLevelUnload@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnRemove@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnSerialise@CTCActionUseBed@@UAEXAAVCPersistContext@@_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?OnSetInLimbo@CTCBase@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?RenderUpdate@CTCBase@@UAEXM@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Validate@CTCBase@@UBE_NAAVCCharString@@@Z=_Unused")
+void operator delete(void*) { CHECK(false); }
 int main()
 {
-    bool ok = true;
-    CDefPointeeBase def;
-    def.m_refCount = 2;
-    {
-        CTCActionUseBed bed;
-        bed.PActionUseDef.m_pDef = &def;
-        bed.PBuilding.m_tag = 'b';
-        bed.PThingUser.m_tag = 'u';
+    for (int count = 0; count < 4; ++count) {
+        memset(g_object, 0, sizeof g_object); static Def def; def.Table = g_defTable; def.Count = count; At<Def*>(g_object, 0xC) = count ? &def : 0;
+        Function(g_object); EXPECT(count == 1 ? "remove+0 pointer+2b pointer+23 def:0 base+0 " : "remove+0 pointer+2b pointer+23 base+0 "); CHECK(!count || def.Count == count - 1);
     }
-    if (std::strcmp(g_log, "RubB") != 0 || def.m_refCount != 1) ok = false;   // shared def: no Delete
-
-    g_n = 0; g_log[0] = 0;
-    {
-        CTCActionUseBed* bed = new CTCActionUseBed;
-        bed->PActionUseDef.m_pDef = &def;
-        bed->PBuilding.m_tag = 'b';
-        bed->PThingUser.m_tag = 'u';
-        CTCBase_Calls* base = bed;
-        delete base;                                 // virtual: reaches the bed destructor
-    }
-    if (std::strcmp(g_log, "RubDB") != 0 || def.m_refCount != 0) ok = false;  // last reference: Delete
-
-    g_n = 0; g_log[0] = 0;
-    {
-        CTCActionUseBed bed;                         // no def at all
-        bed.PBuilding.m_tag = 'b';
-        bed.PThingUser.m_tag = 'u';
-    }
-    if (std::strcmp(g_log, "RubB") != 0) ok = false;
-
-    if (!ok) { std::printf("007ebdd0_TEST FAIL\n"); return 1; }
-    std::printf("007ebdd0_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "007ebdd0_TEST FAIL\n" : "007ebdd0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -1,0 +1,2 @@
+stand-in 00696830 -> 00696560 ?DeleteData@?$CCountedPointer@VCAnimationEntry@@@@SIXPAX@Z | home self ?DeleteData@?$CCountedPointer@UCIVRecord_00696560@@@@SIXPAX@Z
+CALLTARGETS C_ACTTAB_3: 28 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

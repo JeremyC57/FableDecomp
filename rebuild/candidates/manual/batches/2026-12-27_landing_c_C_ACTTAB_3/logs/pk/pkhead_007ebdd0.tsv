@@ -1,0 +1,4 @@
+# leaf ??1CTCActionUseBed@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@VCDefPointeeBase@@@@QAE@XZ
+NEQ	NEQ	004da967	b	pickany	35	32	n	n	??1CTCActionUseBase@@UAE@XZ
+NEQ	NEQ	004dac1a	b,c	pickany	83	28	n	y	??_GCTCActionUseBed@@UAEPAXI@Z

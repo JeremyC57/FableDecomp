@@ -1,0 +1,4 @@
+SELECTION_CHANGE 004dabbc NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CTCActionUseBed@@QAE@AAVCThing@@@Z
+SELECTION_CHANGE 004dac1a NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCActionUseBed@@UAEPAXI@Z
+SELECTION_CHANGE 00696830 NODUPLICATES -> ANY NOT STATED (template) ?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z
+SELECTION_CHANGE summary: 5 rows measured, 2 unchanged, 3 changed, 0 not measured
