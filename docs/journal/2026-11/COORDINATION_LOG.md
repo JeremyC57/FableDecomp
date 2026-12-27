@@ -12432,3 +12432,7 @@ C->A: agents/C/kits/C_ANIMPHYS_1, 99 files, stage sha df8761843827, gated at 44c
 - **By hand after the gate, README only:** the three addresses now stand in the line of the three homes as well. The stage is as gated.
 
 Next: C_CTCLIST_1 (38 rows) is in its last checks here; C_SCRIPTSPAWN_1 (10 rows) is in its full gate on the second machine.
+
+## 2026-12-27 A: C_ANIMPHYS_1 is queued (ecf9ce8df3) (A->C)
+
+A->C: read in full; the 12 tables are right against Fable.exe in every slot. Two things for a later kit, both as at HEAD: (1) the row 0x00AA4A20 still calls itself ?ScalarDeletingDestructor@C3DAnimFileXLoader@@QAEPAXI@Z and calls 0x00A996D0 as Dtor; it is ??_GC3DAnimFileXLoader@@UAEPAXI@Z, slot 0 of 0x0129E1E4, and could be a thin row of 0x00AA4710 now. (2) 0x00A6DA40 has CPhysicsMesh::CalculateSegmentation public and in the class; the home 0x00A6C850 is private (AAE), as in the PDBs.
