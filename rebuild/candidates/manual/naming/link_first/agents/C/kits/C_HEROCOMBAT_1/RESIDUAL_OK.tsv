@@ -1,0 +1,6 @@
+symbol	reason
+??0CHeroAbilityStatPackage@@QAE@XZ	respell_batch: the text census greps `CHeroAbilityStatPackage::CHeroAbilityStatPackage`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0045324F
+??0CHeroAbilityStatWeight@@QAE@XZ	respell_batch: the text census greps `CHeroAbilityStatWeight::CHeroAbilityStatWeight`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0045326D
+?Copy@BaseDef@@QAEXPBVCDefClassBase@@@Z	respell_batch: the text census greps `BaseDef::Copy`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00431F10
+?Copy@SubDef@@QAEXPBVCDefClassBase@@@Z	respell_batch: the text census greps `SubDef::Copy`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00461BB7
+?Copy@CCombatAbilityFlourishCounterAttackDef@@QAEXPBV1@@Z	respell_batch: the text census greps `CCombatAbilityFlourishCounterAttackDef::Copy`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00463BDB
