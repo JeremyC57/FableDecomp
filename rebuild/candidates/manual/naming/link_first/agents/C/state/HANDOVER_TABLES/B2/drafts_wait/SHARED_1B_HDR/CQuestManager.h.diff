@@ -1,0 +1,20 @@
+--- x/rebuild/include/engine/CQuestManager.h
++++ t/rebuild/include/engine/CQuestManager.h
+@@ -336,6 +336,17 @@
+     // AddActivatedQuestName, a name in neither PDB (NAME_FIXES.tsv). Declaration only: no layout change.
+     bool OnQuestStartScreenDisplayed(const CCharString& questName);      // 0x004B2FE0
+ #endif
++#ifdef FABLE_RETAIL_CQUESTMANAGER_OBJECTIVE
++    // Opt-in (rows 0x004B7630, 0x004B8330): the element of Objectives, 12 bytes; Ego_r.pdb and FableWin.pdb, with the enumerators; copy and destructor are
++    // compiler-generated in both.
++    class CObjective {
++    public:
++        enum ECompletionStatus { QUEST_NOT_COMPLETED = 0, QUEST_COMPLETED = 1, QUEST_FAILED = 2 };
++        CWideString       Name;                              // +0x0
++        unsigned long     Index;                             // +0x4
++        ECompletionStatus CompletionStatus;                  // +0x8
++    };
++#endif
+     // Chunk 732 (row 0x004B05C0 TransferBoasts): the nested boast record. Ego_r.pdb layout CBoast (32 bytes): ID +0, Cost +4,
+     // Reward +8, ScriptName +0xC, Text +0x10, Title +0x14, Evil +0x18, Failed +0x19, Completed +0x1A, GroupIndex +0x1C; nested
+     // in CQuestManager (Ego_r ??0CBoast@CQuestManager@@QAE@ABV01@@Z, `V` key). The default constructor is inline in retail

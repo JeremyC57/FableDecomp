@@ -1,0 +1,15 @@
+--- x/rebuild/include/stlport/fable_algorithm.h
++++ t/rebuild/include/stlport/fable_algorithm.h
+@@ -223,7 +223,12 @@
+     while(first!=last&&!(*first==value)) ++first;
+     return first;
+ }
++#ifdef FABLE_RETAIL_STLP_FIND_INPUT_FORWARDER_EXPANDED
++// Nested opt-in (rows 0x0052D900 0x0052D940 0x0055BD50 over set<NUISystem::EEvent>): these callers expand find and call __find 0x0052DEC0 directly.
++template<class It,class T> inline It FABLE_FASTCALL find(It first,It last,const T& value) {
++#else
+ template<class It,class T> __declspec(noinline) It FABLE_FASTCALL find(It first,It last,const T& value) {
++#endif
+     return __find(first,last,value,bidirectional_iterator_tag());
+ }
+ #endif
