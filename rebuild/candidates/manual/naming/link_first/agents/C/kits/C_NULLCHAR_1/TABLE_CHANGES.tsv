@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	??0CCharString@X_009eb590@@QAE@ABU01@@Z	0099ec30	009eb590	respell_batch C_NULLCHAR_1: every binder of this spelling is respelt (009eb590)
+delete	??1CCharString@X_009eb590@@QAE@XZ	0099eae0	009eb590	respell_batch C_NULLCHAR_1: every binder of this spelling is respelt (009eb590)
+delete	?EmptyString@@3PADA	0129aaf4	00a63db0	respell_batch C_NULLCHAR_1: every binder of this spelling is respelt (00a63db0,00a64230)
+delete	?EmptyString@X_009eb590@@3QBDB	0129aaf4	009eb590	respell_batch C_NULLCHAR_1: every binder of this spelling is respelt (009eb590)
+delete	?FindInput@CConsole_Retail@@QAEPAVCConsoleInputBase@@ABVCCharString@@@Z	009eb220	009eb2c0	respell_batch C_NULLCHAR_1: every binder of this spelling is respelt (009eb2c0)
+delete	?GetAsLowerCase@CCharString@X_009eb590@@QBE?AU12@XZ	0099ed10	009eb590	respell_batch C_NULLCHAR_1: every binder of this spelling is respelt (009eb590)
+delete	?ReadFromParserAsBool@CGenericVar@@QAE_NAAVCStringParser@@@Z	00a64230	00a64360	respell_batch C_NULLCHAR_1: every binder of this spelling is respelt (00a64230,00a64360)
+delete	?SendMessageToUser@CConsole@X_009eb590@@QAEXABUCCharString@2@@Z	009eb260	009eb590	respell_batch C_NULLCHAR_1: every binder of this spelling is respelt (009eb590)
+delete	?g_emptyText_0129aaf4@@3QBDB	0129aaf4	009eb2c0	respell_batch C_NULLCHAR_1: every binder of this spelling is respelt (009eb2c0)
+delete	?resize@?$CArray@J@@QAEXKABJ@Z	004428f0	00887830	respell_batch C_NULLCHAR_1: every binder of this spelling is respelt (00887830)
+delete	?resize@?$CArray@M@@QAEXKABM@Z	00442770	007020d0	respell_batch C_NULLCHAR_1: every binder of this spelling is respelt (007020d0,00887830)
+add	?SetHelpBarString@CConsole@@AAEXXZ	009eb2c0	009eb2c0	respell_batch C_NULLCHAR_1: the PDB spelling, bound by 009eb2c0
+add	?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z	009eb220	009eb2c0	respell_batch C_NULLCHAR_1: the PDB spelling, bound by 009eb2c0
+add	?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z	00a64230	00a64230	respell_batch C_NULLCHAR_1: the PDB spelling, bound by 00a64230

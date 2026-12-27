@@ -32,7 +32,7 @@ private:
 #ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_GETSTRING
     // Opt-in (row 0x009EB2C0 CConsole::SetHelpBarString): all three PDBs ?GetString@CConsoleCommandLine@@ABE?AVCCharString@@XZ (private; CConsole is the
     // caller, so a friend). lib_console2.cpp 383-385 in FableWin.pdb: an ordinary function there; Fable.exe has it expanded in
-    // SetHelpBarString (0x009EB2C8..0x009EB2D0) and holds no copy of its own. No layout change.
+    // SetHelpBarString (0x009EB2C8..0x009EB2D0); its own copy in Fable.exe is 0x009EA4B0, which has no row yet. No layout change.
     friend class CConsole;
     CCharString GetString() const { return CurrentEntry; }
 #endif

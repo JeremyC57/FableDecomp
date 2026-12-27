@@ -1,0 +1,75 @@
+# C_TALKBASE_1: CActionTalkBase::GetText gets its name and is defined once
+
+Account C link-first kit, @@NALL@@ rows, one shared header, one name.
+
+## What was wrong
+
+0x00713290 is `NTCScriptedControl::CActionTalkBase::GetText() const` by all three PDBs. Our row had it as the free function `CCategory_GetHighlightedItemCountInCategory`. The shared header had the same function written in the class, so 0x007132C0, 0x00714F60 and 0x00717450 each carried a pick-any copy of it under its right name.
+
+## What to read
+
+Only the file of 0x00713290. It defines the four functions; the other three rows include it.
+
+| Row | Function | Number in tc_scripted_control.obj of FableWin.pdb | of Ego_r.pdb | Lines in tc_scripted_control.cpp |
+|---|---|---|---|---|
+| 0x00713290 | CActionTalkBase::GetText | 85 | 26 | 1415-1417 |
+| 0x007132C0 | CActionTalkToThing::DisplayText | 112 | 29 | 2190-2232 |
+| 0x00714F60 | CActionOverheadTalkToThing::DisplayText | 123 | 48 | 2311-2323 |
+| 0x00717450 | CActionOverheadTalkToThing::Update | 124 | 68 | 2327-2361 |
+
+## What changes
+
+- **Why one unit.** GetText was written in tc_scripted_control.cpp, not in the class: the line table of FableWin.pdb gives lines 1415 to 1417 of that file (coordinator/srclines.py), and the four functions stand in the object in the order of their lines. Fable.exe has GetText expanded in 0x007132C0 and 0x00714F60 and calls it four times in 0x00717450 (at 0x00717502, 0x00717529, 0x00717549, 0x00717568). Only a file that holds all four gives both and leaves the home strong.
+- **engine/NTCScriptedControl_CActionTalkBase.h** only declares GetText now. The three users stand in the unit; no other landed row uses it.
+- 0x007132C0 keeps its text, with one switch changed: FABLE_RETAIL_CTHING_GETTC_EXPANDED in place of FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN, which 0x00714F60 and 0x00717450 need. Its bytes stay equal.
+- CActionOverheadTalkToThing has no shared header, so its class stands in the file, as at HEAD.
+
+**On top.** Nothing was changed beside the task.
+
+## Names
+
+| Address | New | Old |
+|---|---|---|
+| 0x00713290 | `NTCScriptedControl::CActionTalkBase::GetText() const`, protected | `CCategory_GetHighlightedItemCountInCategory` |
+
+No landed row called it by the old name.
+
+## Tests
+
+- **0x00713290: new, on the right name.** It links the row's object and asks for four message indices: the text of that message copied exactly once, straight into the result, and nothing written. Four wrong objects fail (always the first message, the next message, two copies, the index reset).
+- **0x007132C0:** the same checks as at HEAD. The file holds three more functions, so the test supplies their callees; each ends the test with an error if it is reached.
+- The tests of 0x00714F60 and 0x00717450 are as at HEAD.
+
+## Proof
+
+- **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
+- **Tables.** No object of the kit holds a class table.
+- **Copies that the rows use.** @@COPIES@@
+- **Copies outside the kit (step 6b).** @@OUTSIDE@@
+- **Selection change (step 7d).** @@SELG@@
+- **Step 7b (owner link).** @@STEP7B@@
+- **Tests.** @@TESTS@@
+- **Rows that include the headers (--headers).** @@INCL@@
+- **Call targets (step 4c).** @@CALLS@@
+- **Things (ROWDATA).** @@ROWDATA@@
+- **Local models.** @@LOCALS@@
+
+**Names closed.** @@MOVES@@
+
+**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+
+**Signature check** (pdb_sig_check.py): @@SIG@@
+
+**LEFT.tsv.** @@LEFTX@@
+
+**Not checked.** The game was not run.
+
+## Open work
+
+- GetSpeechDurationSeconds was written in the .cpp file too (lines 1427 to 1429 by FableWin.pdb), and so were GetNarrator and SkipCurrentMessage (account A). The unit has GetSpeechDurationSeconds as an inline function, as 0x007132C0 has it at HEAD.
+- CActionOverheadTalkToThing has no shared header.
+
+## Landing
+
+- Queue subject: land: CActionTalkBase::GetText is a strong function under its PDB name
+- Body: @@NALL@@ rows. 0x00713290 was called CCategory_GetHighlightedItemCountInCategory. It is defined out of line in one file with its three users 0x007132C0, 0x00714F60 and 0x00717450, so no object carries a pick-any copy of it any more. The shared header only declares it.

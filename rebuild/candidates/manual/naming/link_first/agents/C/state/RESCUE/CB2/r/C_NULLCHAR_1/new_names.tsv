@@ -1,0 +1,3 @@
+009eb2c0	?SetHelpBarString@CConsole@@AAEXXZ
+009eb590	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+00a64230	?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z

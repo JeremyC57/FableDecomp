@@ -1,7 +1,7 @@
 #ifndef FABLE_ENGINE_NDISPLAYVIEW_CVIEW3DBASE_H
 #define FABLE_ENGINE_NDISPLAYVIEW_CVIEW3DBASE_H
 // NDisplayView::CView3DBase, a view with a camera (RTTI .?AVCView3DBase@NDisplayView@@ : CViewBase). Class record and data: Ego_r.pdb and FableWin.pdb, the same in
-// both. Class table of Fable.exe: 0x0125C7E0, 5 slots, slot 4 pure. The constructor has no copy of its own in Fable.exe: it stands expanded in 0x0069E940.
+// both. Class table of Fable.exe: 0x0125C7E0, 5 slots, slot 4 pure. The constructor is 0x0069E910; nothing calls it, and 0x0069E940 has it expanded.
 // CCameraMovementInfo() needs the flag constructor of CCamera (FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR).
 #include "rebuild_abi.h"
 #include "engine/NDisplayView_CViewBase.h"
@@ -12,7 +12,7 @@ class CIEngine;
 namespace NDisplayView {
 class CView3DBase : public CViewBase {
 public:
-    CView3DBase();                                                       // written in display_view_3d.cpp (FableWin.pdb line table), body in the file of 0x0069E940
+    CView3DBase();                                                       // 0x0069E910
     virtual CCamera GetCamera(const CInterpolationInfo& info) = 0;       // slot 4
     virtual void Render(const CInterpolationInfo& info, bool);           // slot 3, 0x0069E980
     virtual void SetVWindow(const C2DBoxF& window);                      // slot 2, 0x0069EDC0

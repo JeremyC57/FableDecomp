@@ -2,6 +2,7 @@
 // Name: ?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
 // Flags: /O2 /Oy /W3
 // Leaf: ConsoleConsoleListContainingString
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_CONTAINS
 #define FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE

@@ -1,0 +1,58 @@
+diff --git a/rebuild/include/engine/CAnimationEntry.h b/rebuild/include/engine/CAnimationEntry.h
+index 2f0ea7f..eecbdca 100644
+--- a/rebuild/include/engine/CAnimationEntry.h
++++ b/rebuild/include/engine/CAnimationEntry.h
+@@ -78,6 +78,9 @@ public:
+     // Opt-in (rows 0x00454404 / 0x005E2B30): Ego_r.pdb 0x00454F4A + FableWin.pdb 0x019F5FC4 ??1CAnimationEntry@@QAE@XZ, called out of line at
+     // 0x00451C89 (retail 0x00450BBA, 26 bytes: the Components pointer's release). Declaration only: no layout change.
+     ~CAnimationEntry();                                        // 0x00450BBA
++#endif
++#ifdef FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY
++    ~CAnimationEntry();                                        // 0x00450BBA, body below
+ #endif
+     long                                   BankIndex;     // +0x00
+     CDefString                             AnimName;      // +0x04
+@@ -101,6 +104,24 @@ inline CAnimationEntry& CAnimationEntry::operator=(const CAnimationEntry& other)
+ }
+ #pragma optimize("", on)
+ #endif
++#ifdef FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY
++// Opt-in (row 0x005DCF70 CAnimationSet::Remove). Fidelity: scaffolding, not retail; the destructor is the implicit one, kept from a
++// size-optimised TU (0x00450BBA). The same body under optimize("s"), so a row's pick-any copy equals its home. Needs
++// FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR; no row-head optimize pragma before this include.
++#pragma optimize("s", on)
++inline CAnimationEntry::~CAnimationEntry() {}
++#pragma optimize("", on)
++#endif
++#ifdef FABLE_RETAIL_STLP_DESTROY_PAIR_ULONG_CANIMATIONENTRY_SIZE_BODY
++// Opt-in (row 0x005DCF70 CAnimationSet::Remove). Fidelity: scaffolding, not retail; as the block below, for the one-element destroy: the
++// same STLport body under optimize("s"), so the row's pick-any copy of the pair's deleting destructor equals its home 0x00451C83.
++// Include stlport/fable_containers.h first, with FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY.
++#pragma optimize("s", on)
++namespace std {
++template<> inline void _Destroy<pair<unsigned long,CAnimationEntry> >(pair<unsigned long,CAnimationEntry>* p) { p->~pair<unsigned long,CAnimationEntry>(); }
++}
++#pragma optimize("", on)
++#endif
+ #ifdef FABLE_RETAIL_STLP_DESTROY_AUX_PAIR_ULONG_CANIMATIONENTRY_SIZE_BODY
+ // Opt-in (row 0x005E2B30 vector<pair<unsigned long, CAnimationEntry> >::reserve). Fidelity: scaffolding, not retail; the per-type form of
+ // FABLE_RETAIL_STLP_DESTROY_AUX_PAIR_LONG_CCHARSTRING_SIZE_BODY (stlport/fable_containers.h). Retail kept the 37-byte range destroy
+diff --git a/rebuild/include/engine/CAnimationSet.h b/rebuild/include/engine/CAnimationSet.h
+index e3f8e50..818c199 100644
+--- a/rebuild/include/engine/CAnimationSet.h
++++ b/rebuild/include/engine/CAnimationSet.h
+@@ -40,6 +40,14 @@ public:
+     // Opt-in (row 0x0047367A): Ego_r.pdb / FableWin.pdb ?TransferBinaryOut@CAnimationSet@@QBEXAAVCDataOutputStream@@@Z. Declaration only.
+     void TransferBinaryOut(class CDataOutputStream&) const;  // 0x005DC070
+ #endif
++#ifdef FABLE_RETAIL_CANIMATIONSET_REMOVE
++    // Opt-in (row 0x005DCF70): all three PDBs ?Remove@CAnimationSet@@QAEXABVCCharString@@@Z. Declaration only.
++    void Remove(const CCharString& name);                    // 0x005DCF70
++    // All three PDBs ?GetDefaultGroupName@CAnimationSet@@QBE?AVCCharString@@XZ, inline in retail. The form with the local `name` is a reading of the
++    // code and not from a PDB: 0x005DCFD9 gets the string of DefaultGroup, 0x005DCFE7 makes a second CCharString from it, 0x005DCFF0 destroys the first.
++    // Needs FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN for the CDefString member.
++    CCharString GetDefaultGroupName() const { CCharString name = DefaultGroup.GetString(); return name; }
++#endif
+ #ifdef FABLE_RETAIL_CANIMATIONSET_ANIMEXISTS
+     bool AnimExists(const CCharString&,const CAnimFilterBase&)const;
+ #endif
