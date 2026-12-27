@@ -1,0 +1,5 @@
+# leaf ??0CAIStateGroup_GazeOutside@@QAE@XZ  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingGameObject@@@@UAE@XZ
+EQ	EQ	00918150	a2,b,c	pickany	27	27	n	y	??1CAIStateGroup_Gaze@@UAE@XZ
+EQ	EQ	00918f30	b,c	pickany	30	30	n	y	??_GCAIStateGroup_GazeOutside@@UAEPAXI@Z

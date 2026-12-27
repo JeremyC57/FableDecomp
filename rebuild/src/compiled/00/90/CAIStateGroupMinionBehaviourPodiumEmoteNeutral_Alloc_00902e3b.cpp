@@ -15,6 +15,12 @@
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CAISTATEGROUP_MINIONBEHAVIOURCROWDBASE_R1_IMPLICIT_CTOR   // R1: the header declares the base ctor; both PDBs mark it compiler-generated
+// The deleting destructor of CIntelligentPointer<const CThing> is speed-mode code in Fable.exe (0x0048A4F0), this file is size-mode code.
+#include "engine/CIntelligentPointer.h"
+class CThing;
+#define FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
+#define FABLE_SPEED_DELETING_DTOR_ITEM const CThing
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 #include "engine/CAIStateGroup_MinionBehaviourPodiumEmoteNeutral.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::Alloc()

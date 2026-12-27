@@ -29,6 +29,10 @@ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_VillageTaskPickCrops)==0x1c);
 #include "engine/CAIStateGroupBase.h"
 class CThingAICreature;
 class CWorld;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_IMPLICIT_CTOR
+class CVillageTaskPickCrops;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -44,13 +48,19 @@ public:
     virtual void Update();                                                // slot 12 0x00940310 ?Update@CAIStateGroup_VillageTaskPickCrops@@UAEXXZ
     virtual void InitStateGroup(const CWorld&, CThingAICreature&);        // slot 13 0x00940110 ?InitStateGroup@CAIStateGroup_VillageTaskPickCrops@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_IMPLICIT_CTOR
+    CIntelligentPointer<CVillageTaskPickCrops> PTask;
+#else
     unsigned char PTask[0x8];                                // +0x14 CIntelligentPointer<CVillageTaskPickCrops>
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x009023F8 CAIStateGroup_VillageTaskPickCrops::Alloc, which tail-jumps to it): the out-of-line
     // default constructor 0x008FFAD0 ??0CAIStateGroup_VillageTaskPickCrops@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes
     // from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FFAD0), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_VillageTaskPickCrops();                                 // 0x008FFAD0
+#endif
 #endif
 };
 #pragma pack(pop)

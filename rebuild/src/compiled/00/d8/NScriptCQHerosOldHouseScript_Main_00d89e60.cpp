@@ -49,21 +49,9 @@ class CActiveEntityScriptBase;
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"                       // : CBaseClass, vtable 0x01238C8C; ~CScriptThing 0x004AA840 out of line
 
-class __declspec(novtable) CEntityScriptBindingBase { public:
-    virtual const CCharString& GetEntityScriptName() const = 0;
-};
-template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
-    typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
-    CCharString     EntityScriptName;                   // +0x04
-    T*              PParentScript;                      // +0x08
-    void (T::*Func)();                                  // +0x0c
-    TAllocFunc      ClassAllocFunc;                     // +0x10
-    bool            ClassAllocValid;                    // +0x14
-    unsigned long   Flags;                              // +0x18
-    FABLE_FORCEINLINE CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
-        : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
-    virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
-};
+#define FABLE_RETAIL_CENTITYSCRIPTBINDING_FORCEINLINE_CTOR
+// CEntityScriptBinding<T>: the shared retail template. Class table 0x012D5074: GetEntityScriptName 0x00D8A230, CreateActiveEntityScript 0x00D8A960; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#include "engine/CEntityScriptBinding.h"
 
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"

@@ -680,7 +680,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 008f6de0	008f63c0	??_GCHeightMap@@UAEPAXI@Z	differs	False
 008f7390	008f71a0	?_M_insert_overflow@?$vector@VCThemePaletteEntry@@V?$allocator@VCThemePaletteEntry@@@std@@@std@@IAEXPAVCThemePaletteEntry@@ABV3@ABU__false_type@2@I_N@Z	differs	True
 008fc430	008fadb0	??$UpdateScan@$$CBVCWorldMap@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@ABVCWorldMap@@ABVC3DVector@@JM@Z	same	True
-0090215c	008ff247	??_GCAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z	same	False
 009002c9	009025b1	??_GCAIStateGroup_SellToBuyer@@UAEPAXI@Z	same	False
 00908460	00908000	??_GCCreatureAction_TrollWhackGroundBase@@UAEPAXI@Z	same	False
 0090df60	0090d030	??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@QBE_NABVCMessageEvent@@@Z	same	False
@@ -8641,7 +8640,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004d6915	009020f6	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
 004d6915	0090210c	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
 004d6915	008ff720	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
-004d6915	008ff94e	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
+004d6915	00902db9	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
 004d6915	00902450	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
 004d6915	009025b1	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
 004d6915	0090035d	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z	same	False
@@ -11140,7 +11139,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 008fea79	0093f3c0	??_G?$CIntelligentPointer@VCVillageTaskPatrol@@@@UAEPAXI@Z	same	False
 008fea95	009023e2	??_G?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@UAEPAXI@Z	same	False
 008fea95	0093fb30	??_G?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@UAEPAXI@Z	same	False
-008feab1	008ffad0	??_G?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAEPAXI@Z	same	False
+008feab1	009023f8	??_G?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAEPAXI@Z	same	False
 008feab1	00940310	??_G?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAEPAXI@Z	same	False
 008feacd	0090240e	??_G?$CIntelligentPointer@VCVillageTaskHorn@@@@UAEPAXI@Z	same	False
 008feacd	009408d0	??_G?$CIntelligentPointer@VCVillageTaskHorn@@@@UAEPAXI@Z	same	False

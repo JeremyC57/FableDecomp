@@ -1,0 +1,4 @@
+address	head_table	emitter	emitter_table
+009c87c0	??_7CDataBank@NGameText@@6BCBankSecondaryBase@@@	009c87c0	??_7CDataBank@NGameText@@6BCResourceBank@@@
+009cb730	??_7CDataBank@NGameText@@6BCBankSecondaryBase@@@	009cb730	??_7CDataBank@NGameText@@6BCResourceBank@@@
+00a62860	??_7CBankFile@@6B@	009cd480	??_7CBankFile@@6B@

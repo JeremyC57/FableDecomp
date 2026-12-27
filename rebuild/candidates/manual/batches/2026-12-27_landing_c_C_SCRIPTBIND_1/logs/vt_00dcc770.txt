@@ -1,0 +1,6 @@
+00dcc770.obj ??_7?$CEntityScriptBinding@VCQ_OrchardFarmRaidScript@NScript@@@@6B@ retail 012db2bc slots 2 OK notes 0
+  BOUND 012db2bc from the landed bindings; stored by the instruction at 00dcc7b1, 00dcc810, 00dcc87a
+00dcc770.obj ??_7?$CSpawnedFunc@VCQ_OrchardFarmRaidScript@NScript@@@@6B@ retail 012db13c slots 7 OK notes 0
+  BOUND 012db13c from the landed bindings; stored by the instruction at 00dcc6a1, 00dccd6c, 00dccde5
+  0 OK 00dcc700 ??_E?$CSpawnedFunc@VCQ_OrchardFarmRaidScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -12,6 +12,10 @@
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 #include "engine/CAIStateGroup_EatAtTable.h"
 class CAIStateGroup_EatAtTavern : public CAIStateGroup_EatAtTable {   // RTTI : CAIStateGroup_EatAtTable
 public:

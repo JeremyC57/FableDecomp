@@ -1,0 +1,6 @@
+00e82220.obj ??_7?$CEntityScriptBinding@VCV_FisticuffsClubScript@NScript@@@@6B@ retail 012eafec slots 2 OK notes 0
+  BOUND 012eafec from the landed bindings; stored by the instruction at 00e82263, 00e822c6, 00e8232a
+00e82220.obj ??_7?$CSpawnedFunc@VCV_FisticuffsClubScript@NScript@@@@6B@ retail 012eaf28 slots 7 OK notes 0
+  BOUND 012eaf28 from the landed bindings; stored by the instruction at 00e82111, 00e82409, 00e82480
+  0 OK 00e82170 ??_E?$CSpawnedFunc@VCV_FisticuffsClubScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

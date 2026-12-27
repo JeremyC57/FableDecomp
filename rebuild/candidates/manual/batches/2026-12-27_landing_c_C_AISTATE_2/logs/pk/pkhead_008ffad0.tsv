@@ -1,0 +1,6 @@
+# leaf ??0CAIStateGroup_VillageTaskPickCrops@@QAE@XZ  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	y	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAE@XZ
+EQ	EQ	008fe9cb	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCVillageTaskPickCrops@@@@QAE@XZ
+NEQ	NEQ	008feab1	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAEPAXI@Z
+NEQ	NEQ	008ffaf4	b,c	pickany	40	38	n	y	??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z

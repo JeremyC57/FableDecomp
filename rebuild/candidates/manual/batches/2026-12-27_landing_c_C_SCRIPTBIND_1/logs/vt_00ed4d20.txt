@@ -1,0 +1,6 @@
+00ed4d20.obj ??_7?$CEntityScriptBinding@VCV_SwordInTheStoneScript@NScript@@@@6B@ retail 012f3140 slots 2 OK notes 0
+  BOUND 012f3140 from the landed bindings; stored by the instruction at 00ed4d5e, 00ed4dce
+00ed4d20.obj ??_7?$CSpawnedFunc@VCV_SwordInTheStoneScript@NScript@@@@6B@ retail 012f3030 slots 7 OK notes 0
+  BOUND 012f3030 from the landed bindings; stored by the instruction at 00ed4bd1, 00ed4fb5
+  0 OK 00ed4c30 ??_E?$CSpawnedFunc@VCV_SwordInTheStoneScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

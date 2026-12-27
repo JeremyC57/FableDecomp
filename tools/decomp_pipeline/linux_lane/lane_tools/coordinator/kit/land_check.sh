@@ -73,7 +73,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
 DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
 # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
 if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py size_stretch.py leafeq_eh.py leafeq_site.py number_symbol.py text_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py nohome_group.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py size_stretch.py leafeq_eh.py leafeq_site.py number_symbol.py text_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py nohome_group.py anon_hash.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
 [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
 # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
 T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
@@ -461,7 +461,11 @@ for r in csv.DictReader(open('$NR/TABLE_CHANGES.tsv'),delimiter='\t',quoting=csv
     if r['action']=='replace': o,n=r['symbol'].split(' -> '); m.setdefault(o,[]).append((r['target'],n))
 for l in sys.stdin:
     for tg,n in m.get(l.rstrip('\n'),[]): print(tg+'\t'+n)"; }
-    awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/nq_$a.tsv; { awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pkhead_$a.tsv | rmap; awk -F'\t' '$1=="NOADDR" && $5=="pickany"{print $NF}' $L/pk/pkhead_$a.tsv | rtgt; } | sort -u > $L/pk/nqhead_$a.tsv
+    # (account C, 2026-12-27) the ?A0x hash of an anonymous namespace follows the compile path (lv against own_head): HEAD's names are written with the
+    # new object's hash, so the comm lines below compare the same copy with itself; debt_changed.py still compares each kept copy with HEAD's own
+    ah=$(python3 $KT/anon_hash.py $o $L/own_head/$a.obj) || stop "anon_hash $a: $ah"
+    amap() { if [ -n "$ah" ]; then sed "s/?A0x${ah#* }/?A0x${ah% *}/g"; else cat; fi; }
+    awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/nq_$a.tsv; { awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pkhead_$a.tsv | rmap; awk -F'\t' '$1=="NOADDR" && $5=="pickany"{print $NF}' $L/pk/pkhead_$a.tsv | rtgt; } | amap | sort -u > $L/pk/nqhead_$a.tsv
     comm -23 $L/pk/nq_$a.tsv $L/pk/nqhead_$a.tsv > $L/pk/gained_$a.tsv
     # (N1_TOOLS3) HEAD's debt is the same copy only: each copy kept by key is comdat_cmp'd with HEAD's own (kit/debt_changed.py)
     mkdir -p $L/pk/debtcmp; comm -12 $L/pk/nq_$a.tsv $L/pk/nqhead_$a.tsv | cut -f2 | sort -u | python3 $LC/kit/debt_changed.py $NR $a $o $L/own_head/$a.obj $L/pk/debtcmp > $L/pk/changed_$a.txt || stop "debt_changed $a"
@@ -469,7 +473,7 @@ for l in sys.stdin:
       awk -F'\t' -v s="$s" '$2==s' $L/pk/nq_$a.tsv >> $L/pk/gained_$a.tsv; done < $L/pk/changed_$a.txt
     pkdebt $a $o; g=$(grep -c . $L/pk/gained_$a.tsv)
     debt=$((debt + $(grep -c . $L/pk/nq_$a.tsv) - g)); harmless $a $o; neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv)))
-    awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5=="pickany"{print $NF}' $L/pk/pkhead_$a.tsv | rmap | sort -u > $L/pk/nohomehead_$a.tsv
+    awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5=="pickany"{print $NF}' $L/pk/pkhead_$a.tsv | rmap | amap | sort -u > $L/pk/nohomehead_$a.tsv
     comm -23 $L/pk/nohome_$a.tsv $L/pk/nohomehead_$a.tsv > $L/pk/nohome_gained_$a.tsv
     # a no-home copy HEAD's object also emitted stays debt only when it is the same copy (the debt-copy check above)
     mkdir -p $L/pk/nhcmp; comm -12 $L/pk/nohome_$a.tsv $L/pk/nohomehead_$a.tsv | python3 $LC/kit/debt_changed.py $NR $a $o $L/own_head/$a.obj $L/pk/nhcmp > $L/pk/nhchanged_$a.txt || stop "debt_changed $a (no-home)"

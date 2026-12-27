@@ -1,0 +1,7 @@
+# leaf ??0CAIStateGroup_ServeFoodAtHome@@QAE@XZ  source_a=yes  
+EQ	EQ	008fd288	a2,b,c	pickany	19	19	n	y	??1CAIStateGroupBase@@UAE@XZ
+EQ	EQ	008fe616	b,c	pickany	18	18	n	n	??0CAIStateGroup_ServeFood@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAIStateGroup_ServeFood@@UAE@XZ
+EQ	EQ	008fe62d	b,c	pickany	28	28	n	n	??_GCAIStateGroup_ServeFood@@UAEPAXI@Z
+EQ	EQ	00901a2d	b,c	pickany	28	28	n	y	??_GCAIStateGroup_ServeFoodAtHome@@UAEPAXI@Z
+EQ	EQ	00902cb8	b	strong	36	36	n	n	?Alloc@CAIStateGroup_ServeFoodAtHome@@SIPAVCAIStateGroupBase@@XZ

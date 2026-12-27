@@ -1,0 +1,7 @@
+stand-in 00d55e90 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00d55e90 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00d87cb0 -> 00d890a0 ?Alloc@CSummonedCreature@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCou | home self ?Alloc@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCo
+stand-in 00dbf2d0 -> 00cdbf70 ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U? | home self ??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ
+stand-in 00dbf2d0 -> 006e7ab0 ??1CMovieImpPointer@@QAE@XZ | home self ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+stand-in 00e75ba0 -> 00e76040 ?DeclareGossipCategories@CV_ExposeMayorScript@NScript@@QAEXXZ | home self ?DeclareGossipCategories@CGameflowScript@@QAEXXZ
+CALLTARGETS C_SCRIPTBIND_1: 2722 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

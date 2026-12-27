@@ -1,0 +1,4 @@
+# leaf ?Main@CV_MurderTwistFinalScript@NScript@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CEntityScriptBindingBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0?$CEntityScriptBinding@VCV_MurderTwistFinalScript@NScript@@@@QAE@ABVCCharString@@PAVCV_MurderTwistFinalScript@NScript@@P6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@ZK@Z
+EQ	EQ	00eaed00	c	pickany	4	4	n	y	?GetEntityScriptName@?$CEntityScriptBinding@VCV_MurderTwistFinalScript@NScript@@@@UBEABVCCharString@@XZ

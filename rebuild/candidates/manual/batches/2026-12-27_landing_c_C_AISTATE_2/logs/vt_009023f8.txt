@@ -1,0 +1,5 @@
+009023f8.obj ??_7?$CIntelligentPointer@VCVillageTaskPickCrops@@@@6B@ retail 0128b0a0 slots 1 OK notes 0
+  0 OK 008feab1 ??_E?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAEPAXI@Z ??_G bytes EQ (28)
+009023f8.obj ??_7CAIStateGroup_VillageTaskPickCrops@@6B@ retail 0128badc slots 14 OK notes 0
+  0 OK 008ffaf4 ??_ECAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

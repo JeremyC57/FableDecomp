@@ -1,26 +1,6 @@
-#include "rebuild_abi.h"
-// Leaf: @FableDestVal_008fe5dd@4
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-
-// _Dest_val<std::allocator<...>,...> @ 0x008fe5dd
-// Destructor forwarder: destroys the embedded member at +0x14, then
-// tail-jumps to the base/next destructor with this in ecx. Shape:
-//   push esi; mov esi,ecx; lea ecx,[esi+0x14]; call member_dtor;
-//   mov ecx,esi; pop esi; jmp base_dtor.
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CAIStateGroupBase {
-public:
-    virtual ~CAIStateGroupBase();   // 0x008FD288
-};
-struct FableDestMember_008fe5dd;
-struct FableDestHost_008fe5dd;
-
-
-extern "C" void FABLE_FASTCALL FableDestVal_008fe5dd(FableDestHost_008fe5dd* self)
-{
-    ((CBaseIntelligentPointer*)((FableDestMember_008fe5dd*)((char*)self + 0x14)))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    ((CAIStateGroupBase*)(self))->CAIStateGroupBase::~CAIStateGroupBase();
-}
+// CAIStateGroup_EatAtTable::~CAIStateGroup_EatAtTable() -- the implicit destructor (compiler-generated in Ego_r.pdb and FableWin.pdb): the Table pointer (+0x14), then the base class
+// Leaf: ??1CAIStateGroup_EatAtTable@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008FE5DD, 19 bytes. Its callers are 0x009019CE, 0x009019FC and 0x00902C67, the deleting destructors of the class and of the two classes over it, which add nothing of their own.
+// Class (account C, 2026-12-27): the object of CAIStateGroup_EatAtTavern::Alloc 0x00902C83 writes this function together with the class table, so this row includes that
+//   file and has no code of its own.
+#include "../src/compiled/00/90/CAIStateGroupEatAtTavern_Alloc_00902c83.cpp"

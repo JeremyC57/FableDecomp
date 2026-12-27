@@ -1,0 +1,35 @@
+moves 32 expected 32
+
+MOVE	008fd8d7	split_unknown	->	agree_pdb	1	??1CAIStateGroup_MeleeCombatNearbyBase@@UAE@XZ
+MOVE	008fe477	split_unknown	->	agree_pdb	1	??1CAIStateGroup_VersusEnemyBase@@UAE@XZ
+MOVE	008fe5dd	split_unknown	->	agree_pdb	1	??1CAIStateGroup_EatAtTable@@UAE@XZ
+MOVE	008ff22b	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_UsesSeat@@UAEPAXI@Z
+MOVE	008ff972	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MeleeCombatNearbyBase@@UAEPAXI@Z
+MOVE	008ff9a4	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MeleeCombatNearby2@@UAEPAXI@Z
+MOVE	008ff9d6	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@UAEPAXI@Z
+MOVE	008ffaf4	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z
+MOVE	00901152	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_OpinionReactionRoot@@UAEPAXI@Z
+MOVE	00901338	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z
+MOVE	00901422	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_VersusEnemyBase@@UAEPAXI@Z
+MOVE	00901466	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_VersusScorpionKing@@UAEPAXI@Z
+MOVE	0090157a	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_StealStealableItem@@UAEPAXI@Z
+MOVE	00901596	split_unknown	->	agree_pdb	1	??1CAIStateGroup_StealStealableItem@@UAE@XZ
+MOVE	00901619	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_RecoverStealableItem@@UAEPAXI@Z
+MOVE	00901635	split_unknown	->	agree_pdb	1	??1CAIStateGroup_RecoverStealableItem@@UAE@XZ
+MOVE	009019ce	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_EatAtTable@@UAEPAXI@Z
+MOVE	009019fc	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_EatAtTavern@@UAEPAXI@Z
+MOVE	00902352	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MeleeCombatNearby@@UAEPAXI@Z
+MOVE	00902b86	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_VersusRockTroll@@UAEPAXI@Z
+MOVE	00902c67	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_EatAtHome@@UAEPAXI@Z
+MOVE	00918150	split_fixable	->	agree_pdb	1	??1CAIStateGroup_Gaze@@UAE@XZ
+MOVE	00918f30	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_GazeOutside@@UAEPAXI@Z
+MOVE	00918f70	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_GazeAtHome@@UAEPAXI@Z
+MOVE	00918f90	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_GazeAtWork@@UAEPAXI@Z
+MOVE	00927be0	split_unknown	->	agree_pdb	1	??1CAIStateGroup_GazeAtWork@@UAE@XZ
+MOVE	00927da0	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_ShopkeeperWatchPlayer@@UAEPAXI@Z
+MOVE	0095ede0	rtti_identified	->	agree_pdb	1	?GetDebugText@CAIStateGroup_OpinionReactionRoot@@UBEPBVCCharString@@XZ
+MOVE	009643d0	rtti_identified	->	agree_pdb	1	?IsStillValid@CAIStateGroup_StealStealableItem@@UBE_NXZ
+MOVE	00965520	rtti_identified	->	agree_pdb	1	?IsStillValid@CAIStateGroup_RecoverStealableItem@@UBE_NXZ
+MOVE	0128b0b8	split_fixable	->	agree_pdb	1	
+MOVE	013bb768	split_unknown	->	-	None	None
+addresses that gain a spelling outside EXPECTED_MOVES: 0

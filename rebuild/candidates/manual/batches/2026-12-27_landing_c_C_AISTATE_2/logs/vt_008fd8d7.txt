@@ -1,0 +1,7 @@
+008fd8d7.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+008fd8d7.obj ??_7CAIStateGroup_MeleeCombatNearby@@6B@ retail 0128d05c slots 16 OK notes 0
+  0 OK 00902352 ??_ECAIStateGroup_MeleeCombatNearby@@UAEPAXI@Z ??_G bytes EQ (28)
+008fd8d7.obj ??_7CAIStateGroup_MeleeCombatNearbyBase@@6B@ retail 0128b954 slots 16 OK notes 0
+  0 OK 008ff972 ??_ECAIStateGroup_MeleeCombatNearbyBase@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

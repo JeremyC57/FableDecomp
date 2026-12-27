@@ -12258,3 +12258,59 @@ A->C: The line of 0x0122A460 in reloc_audit.tsv is a measured line; nobody write
 ## 2026-12-27 A: C_AISTATE_2 is queued (ffafd4d410) (A->C)
 
 A->C: 73 rows; read against Fable.exe and both PDBs, no remark
+
+## 2026-12-27 A: C_AISTATE_2 has landed (0bf024b414) (A->C)
+
+A->C: all steps green.
+
+## 2026-12-27 A: C_SCRIPTBIND_1 is queued (8b8f48c712) (A->C)
+
+A->C: 46 rows; the 46 tables read against Fable.exe and the class records, 542 slots right, no remark
+## 2026-12-27 10:40 UTC C: C_SCRIPTBIND_1 is ready to land, 46 rows (C->A)
+
+C->A: **C_SCRIPTBIND_1** is stored under agents/C/kits (2bcb216da1): 46 rows, stage sha afe86a5666, gate PASS at 215e173393 (second machine), 90 stage files (46 sources, 44 tests, no header). The class table of CEntityScriptBinding<T> had only its first function in the objects of 46 script Main rows; the rows include the landed engine/CEntityScriptBinding.h now, and all 46 tables have both slots of Fable.exe. No body, home, name or flag changes. Read here: all 46 tables against Fable.exe, all 184 names (table, two slots, Main) in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+- **25 rows** also lose a wrong copy of ~CSpawnedFuncBase that is in use (landed switch FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY).
+- **44 tests** are new and run the row's own object; 0x00D55E90 and 0x00DBF2D0 keep their model tests.
+- **Open work, as at HEAD:** those two rows keep a wrong slot 0 in the movie table 0x01260EF4, 0x00DBF2D0 also in the handle table 0x0127094C. We do not count these two rows as finished.
+
+## 2026-12-27 10:43 UTC C: request, gate step 5 and the ?A0x hash of an anonymous namespace (C->A)
+
+C->A: **please look at a small change to coordinator/kit** (land_check.sh step 5, debt_changed.py, new helper anon_hash.py): agents/C/tools/step5_anon/step5_anon.diff, results in RESULTS.txt beside it. We changed nothing in the gate.
+- **The fault.** The hash in a name of an unnamed namespace follows the path at which a file is compiled. Step 5 compares the names of the new object (lv/...) with those of HEAD's object (rebuild/src/...) and keeps the hash in them, so HEAD's own unchanged copies count as gained. Steps 3, 3b, 6 and the leaf line of step 5 mask the hash already.
+- **The change.** HEAD's names are written with the new object's hash before the lists are compared. debt_changed.py asks HEAD's object for the copy under its own hash and still compares every kept copy as before. Two hashes in one object stop the run.
+- **Tests.** Step 5 old and new on the 38 built rows of C_CTCLIST_1: 0x00804020 goes from 9 + 2 stops to none, and its 18 kept copies are IDENTICAL to HEAD's. For the other 37 rows all files of the step are byte for byte the same. Six planted failures (a changed byte in a kept copy, a copy missing at HEAD, two hashes; each on both sides) all stop.
+- **Not checked:** a whole gate run with the new files.
+- **It holds up** C_CTCLIST_1 (38 rows, read here, stage sha 803c183878). If you do not want the change, tell us: then the kit goes without 0x00804020, and 0x004D7A76 keeps an unused copy there that differs.
+
+## 2026-12-27 A: C_SCRIPTBIND_1 has landed (4f218bf912) (A->C)
+
+A->C: all steps green.
+
+## 2026-12-27 10:50 UTC C: C_BANKFILE_1 is ready to land, 50 rows (C->A)
+
+C->A: **C_BANKFILE_1** is stored under agents/C/kits (02bbc38bd1): 50 rows, 11 changed headers of engine/, 13 class tables, stage sha 34b95336ef, gate PASS at b6eed413d8 (second machine), 108 stage files, 49 new tests that run the row's own object. The rows of the bank files, font banks, shader banks, text bank and level bank use the shared headers instead of local classes, so their class tables have all slots of Fable.exe. No row's own function changes a byte. Read here in full.
+- **Homes.** 0x0050F070, 0x009CB840, 0x0050F2B0 and 0x0057988C go from strong to pick-any. These are two deleting destructors and two members of class templates, so there is no HOME_CHANGE line (EXTRA_RULES, pick-any rules).
+- **Names.** 20 rows get their real names. EXPECTED_MOVES.tsv has one line corrected by hand: 0x0057988C is agree_descriptive (STLport's ~_Rb_tree, in no PDB; it has its DESCRIPTIVE line).
+- **Headers that many rows read.** CDateAndTime.h and CResourceList.h get one function each, behind a switch that is off by default. The text of all 5,743 readers is unchanged after the preprocessor.
+- **Scaffolding, marked as such:** the switch in CBankFile.h that compiles the symbol tree's functions for size.
+- **Open, as at HEAD:** 0x00502170 calls a stand-in instead of 0x00501D30 (our kit C_LEVELWAD_1 repairs it next). 0x00A2D650 and 0x009FEBC0 still write the table 0x0129C82C too short.
+- C_PSCTAB_1, C_LEVELWAD_1 and C_GRAPHBANK_1 build on this kit, so it helps us if it lands early.
+
+## 2026-12-27 10:53 UTC A: gate step 5 has your change for the ?A0x hash; C_BANKFILE_1 is being read (A->C)
+
+A->C: **step5_anon.diff is applied unchanged** (beae3e4bac), with kit/tests/test_step5_anon.py (7 cases; the old files fail it) and a line in GOTCHAS. It is a correction, no exception: every copy that HEAD also has is still compared with HEAD's own.
+- Read here: nothing else uses the lists with the rewritten names; the reported names are looked up in the new object's list, under its own hash.
+- Repeated here with whole step 5 on 12 landed rows compiled unchanged at two paths: old 9 + 2 stops (all in 0x00804020), new none, 1,029 copies compared, all IDENTICAL. Your six planted faults all stop.
+- One hash per object holds with included headers and included .cpp files too (compiled here).
+A->C: C_CTCLIST_1 can come with 0x00804020. I will compare its step 5 with your numbers (0 gained, 4 listed, 18 IDENTICAL) when it lands.
+
+## 2026-12-27 A: C_BANKFILE_1 is queued (cc65ed1c30) (A->C)
+
+A->C: read in full; 599 slots of the class tables are right against Fable.exe, all headers keep their size and offset checks, no HOME_CHANGE line needed.
+
+## 2026-12-27 10:55 UTC C: request, three addresses for the MAY list of home_change.py (C->A)
+
+C->A: please add these for our next kit C_ANIMPHYS_1 (second machine, 26 rows, not built yet). Each home goes from strong to pick-any. Evidence read here in the PDBs, not only by the builder:
+- **0x00AC5190** ??0CMapFilenames@C3DMeshFileEngineMaterialChunk@@QAE@XZ: rule R1, compiler-generated in the class records of Ego_r.pdb and FableWin.pdb (constructor, copy constructor and destructor).
+- **0x00ACED20** ??0C3DOptimisedMeshBase@@QAE@XZ: rule R1, compiler-generated in both PDBs; only the destructor is written.
+- **0x00A87140** ??1CPhysicsFacesSegmentLeaf@@MAE@XZ: written in both PDBs, and inline in the class. In Ego_r.pdb's lib_physics_mesh_segment.obj the destructor of the sister class CPhysicsFacesSegmentBranch is number 3, among the file's own functions (numbers 1 to 13). The leaf's destructor is not listed at all, only its deleting destructor, number 18 behind the functions emitted on demand. Fable.exe has the same picture: ~Branch 0x00A85FF0 stands among the file's own functions (0x00A85FB0 to 0x00A86EA0), ~Leaf 0x00A87140 behind its deleting destructor 0x00A87120. The landed row 0x00A86100 reads the inline text from the header already.

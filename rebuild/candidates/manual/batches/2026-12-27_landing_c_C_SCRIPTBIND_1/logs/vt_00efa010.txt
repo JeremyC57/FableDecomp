@@ -1,0 +1,3 @@
+00efa010.obj ??_7?$CEntityScriptBinding@VCguy_scriptScript@NScript@@@@6B@ retail 012f699c slots 2 OK notes 0
+  BOUND 012f699c from the landed bindings; stored by the instruction at 00efa049
+GATE2 OK

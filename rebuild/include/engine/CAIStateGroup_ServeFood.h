@@ -43,16 +43,16 @@ public:
     unsigned char Mode[0x4];                                 // +0x48 ServingMode
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_ServeFood) == 0x4c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, CarriedFoodItems) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, Table) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, Seat) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, ServePos_X) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, ServePos_Y) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, ServePos_Z) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, ServeRHSet) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, ServeActionPoint) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, Mode) == 0x48);
+FABLE_STATIC_ASSERT_AT(46, sizeof(CAIStateGroup_ServeFood) == 0x4c);
+FABLE_STATIC_ASSERT_AT(47, offsetof(CAIStateGroup_ServeFood, CarriedFoodItems) == 0x14);
+FABLE_STATIC_ASSERT_AT(48, offsetof(CAIStateGroup_ServeFood, Table) == 0x18);
+FABLE_STATIC_ASSERT_AT(49, offsetof(CAIStateGroup_ServeFood, Seat) == 0x1c);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CAIStateGroup_ServeFood, ServePos_X) == 0x20);
+FABLE_STATIC_ASSERT_AT(51, offsetof(CAIStateGroup_ServeFood, ServePos_Y) == 0x24);
+FABLE_STATIC_ASSERT_AT(52, offsetof(CAIStateGroup_ServeFood, ServePos_Z) == 0x28);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CAIStateGroup_ServeFood, ServeRHSet) == 0x2c);
+FABLE_STATIC_ASSERT_AT(54, offsetof(CAIStateGroup_ServeFood, ServeActionPoint) == 0x44);
+FABLE_STATIC_ASSERT_AT(55, offsetof(CAIStateGroup_ServeFood, Mode) == 0x48);
 #else
 #pragma pack(push, 1)
 struct CAIStateGroup_ServeFood {

@@ -1,0 +1,51 @@
+orphan check: 45 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13727 live self addresses added)
+orphan check: 45 symbols lose their last address
+orphan check: 3 landed candidate objects
+orphan check: 3 names no text rule can read, candidates from the symbol cache only: @FableDestVal_008fd8d7@4 @FableDestVal_008fe477@4 @FableDestVal_008fe5dd@4
+orphan check: preprocessor cache 1 hits, 2 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 3 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CAggregate_00901596@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAggregate_00901635@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerOfCrowd@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerOfThing@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_EatAtHome_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_EatAtHome_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_EatAtTable_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_EatAtTable_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_EatAtTavern_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_EatAtTavern_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_GazeAtHome_dtor@@YIXPAUCAIStateGroup_GazeAtHome@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_GazeAtHome_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_GazeAtHome@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_GazeAtWork_dtor@@YIXPAUCAIStateGroup_GazeAtWork@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_GazeAtWork_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_GazeAtWork@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_GazeOutside_dtor@@YIXPAUCAIStateGroup_GazeOutside@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_GazeOutside_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_GazeOutside@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_IceTrollIcicleAttack_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MeleeCombatNearby2_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MeleeCombatNearby2_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MeleeCombatNearbyBase_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MeleeCombatNearbyBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MeleeCombatNearby_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MeleeCombatNearby_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_OpinionReactionRoot_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_RecoverStealableItem_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_RecoverStealableItem_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_StealStealableItem_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_StealStealableItem_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_UsesSeat_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_VersusEnemyBase_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_VersusEnemyBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_VersusRockTroll_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_VersusRockTroll_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_VersusScorpionKing_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_VersusScorpionKing_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_VillageTaskPickCrops_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CAIStateGroup_ShopkeeperWatchPlayer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CAIStateGroup_ShopkeeperWatchPlayer@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_dbgtable@@3PAUElem40@@A: 0 landed objects define or reference it, 0 not cleared
+  @FableDestVal_008fd8d7@4: 0 landed objects define or reference it, 0 not cleared
+  @FableDestVal_008fe477@4: 0 landed objects define or reference it, 0 not cleared
+  @FableDestVal_008fe5dd@4: 0 landed objects define or reference it, 0 not cleared

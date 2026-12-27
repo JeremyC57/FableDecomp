@@ -266896,6 +266896,7 @@ $catalog = @(
         Module = 'CAIStateGroup_IceTrollIcicleAttack'
         Source = '00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0.cpp'
         TestSource = '00/96/CAIStateGroupIceTrollIcicleAttack_Update_009621f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT160'
         PassPattern = '009621f0_TEST PASS'
     }
     [pscustomobject]@{

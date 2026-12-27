@@ -1,0 +1,14 @@
+selection	2	2	same
+size	68	68	same
+value	0	0	same
+bytes	69e2dc4de09e0ebf25eadcbb0535883579caf9db	69e2dc4de09e0ebf25eadcbb0535883579caf9db	same
+relocs	8	8	same
+  reloc	+5	type 20	??0CAIStateGroupBase@@QAE@XZ
+  reloc	+10	type 6	??_7CAIStateGroup_MinionBehaviourCrowdBase@@6B@
+  reloc	+15	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+1b	type 6	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+  reloc	+25	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+2b	type 6	??_7?$CIntelligentPointer@VCVillageTaskCrowd@@@@6B@
+  reloc	+35	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+3b	type 6	??_7?$CIntelligentPointer@$$CBVCMessageEvent@@@@6B@
+IDENTICAL

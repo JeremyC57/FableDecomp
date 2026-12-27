@@ -1,0 +1,6 @@
+00df4240.obj ??_7?$CEntityScriptBinding@VCQ_TentacleKrakenBossFightScript@NScript@@@@6B@ retail 012de578 slots 2 OK notes 0
+  BOUND 012de578 from the landed bindings; stored by the instruction at 00df427b, 00df42e2, 00df434a
+00df4240.obj ??_7?$CSpawnedFunc@VCQ_TentacleKrakenBossFightScript@NScript@@@@6B@ retail 012de524 slots 7 OK notes 0
+  BOUND 012de524 from the landed bindings; stored by the instruction at 00df4191, 00df43ca, 00df4442
+  0 OK 00df41f0 ??_E?$CSpawnedFunc@VCQ_TentacleKrakenBossFightScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

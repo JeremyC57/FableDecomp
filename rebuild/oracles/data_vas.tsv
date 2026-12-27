@@ -5667,7 +5667,6 @@ va	section	kind	evidence
 0x013BB738	.data	bound	?TOTAL_FRAMES_TO_RUN@?A0x47506c74@@3JB (witness 0095e430)
 0x013BB740	.data	bound	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x0bc56c7d@@3VCCharString@@A (witness 01221d00)
 0x013BB748	.data	bound	?Behaviours@CAIStateGroup_OpinionReactionRoot@@0QBVCOpinionReactionBehaviour@@B (witness 01221d20)
-0x013BB768	.data	bound	?g_dbgtable@@3PAUElem40@@A (witness 0095ede0)
 0x013BC3A0	.data	bound	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x3af106f4@@3VCCharString@@A (witness 01223c60)
 0x013BC3A4	.data	bound	?TIME_TO_LEAVE_SHOUT_MESSAGE@?A0xaa8aeb7d@@3JB (witness 0096eb40)
 0x013BC3A8	.data	bound	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x42531127@@3VCCharString@@A (witness 01223c90)

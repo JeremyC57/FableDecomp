@@ -1,0 +1,3 @@
+00d2f7f0.obj ??_7?$CEntityScriptBinding@VCQ_EndGameBossBattleScript@NScript@@@@6B@ retail 012cc6a0 slots 2 OK notes 0
+  BOUND 012cc6a0 from the landed bindings; stored by the instruction at 00d2f82b, 00d2f892, 00d2f8fa
+GATE2 OK
