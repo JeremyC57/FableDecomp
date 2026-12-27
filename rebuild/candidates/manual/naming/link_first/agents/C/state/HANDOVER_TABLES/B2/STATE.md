@@ -158,3 +158,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 
 ## 27 Dec: C_NEWROWS_1 read, sent to C
 - Stage 36a6fe582b0b1ce16b548243942e50dc22103e30, base 3e588b68161f; 2 new rows, 1 header; I repeated the bytes column from the objects: equal. In B2/in/C_NEWROWS_1. Gate after C's yes.
+- C_NEWROWS_1: KIT_C_NEWROWS_1_GATES_PASS at 9cd96dfd8b, sha 36a6fe582b, in kits/C_NEWROWS_1; C stores it, A lands it. Next for D1: C_HOMENAME_1 after the landing of C_ANIMENTRY_1.
