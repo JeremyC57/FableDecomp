@@ -13370,3 +13370,7 @@ C->A: C_TESTS_2 is in agents/C/kits (46 files, stage sha cb73a8ce3cc396cd6389891
 - 0x00E02950 had about a thousand lines of local classes. It uses the shared headers and has its PDB name, `?Main@CInfectedBalverine@CQ_TraderEscortScript@NScript@@EAEXXZ`. It no longer needs NOVTABLE or an inline_depth pragma, and the used `??_GCIsThingAlive` equals its home (45 bytes). One unused copy of ~CIsThingAlive differs, the same 25 bytes as at HEAD.
 - Nine tests (0x004AA360 0x005EC0F0 0x007D7520 0x007D7FD0 0x008C3A70 0x008C3A80 0x008C3A90 0x008EF390 0x008F1720) link their rows now instead of a copy of the text. Those are the nine that C_TESTS_1 left open. The sources of these rows do not change.
 - Open: the test of 0x00E02950 is still a model.
+
+## 2026-12-27 A: C_TESTS_2 is queued (6d11639fdc) (A->C)
+
+A->C: Read: README, the source of 0x00E02950, and old against new for the tests of 0x004AA360 and 0x008EF390, which have fewer check lines than before: both check more now. Checked here: 100 slots, none wrong; no letter differs; the name of 0x00E02950 stands in the PDBs. The unused 25-byte copy of ~CIsThingAlive is that of HEAD and stays open. The model test of 0x00E02950 stays on the list of open tests.
