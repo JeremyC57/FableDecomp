@@ -1,0 +1,111 @@
+diff --git a/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520.cpp b/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520.cpp
+index 8aa59e0..aaa2dee 100644
+--- a/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520.cpp
++++ b/rebuild/src/compiled/00/7d/CTCTavernGameCardPairs_CTCTavernGameCardPairs_007d7520.cpp
+@@ -12,65 +12,50 @@
+ //   ??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z 0x008F1CD0, ??0CTCTavernGameCardSorting@@QAE@AAVCThing@@@Z 0x007D5AD0,
+ //   ??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z 0x007D7520, ??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z 0x007DB280); respelled in place
+ //   on the row's local models as one family with the three Alloc factories 0x004D5A11 / 0x004D5A44 / 0x004D5AAA (were CThing*; same bytes).
+-class CThing;
+-
+-class CPrizeScoreDef { public: float Score; long Mult; };
+-
+-struct CRefCounted {
+-    long m_count;
+-    void DecRef() { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1
+-};
+-class CTavernGameDef : public CDefVirtual, public CRefCounted { public:
+-    unsigned char _pad_0x08[0x16c];
+-    CPrizeScoreDef* PrizeScoresBegin;           // +0x174
+-    CPrizeScoreDef* PrizeScoresEnd;             // +0x178
+-    void ReleaseTemporary()
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-struct CDefPointer {
+-    CTavernGameDef* Object;
+-    CDefPointer() : Object(0) {}
+-    ~CDefPointer() { Object->ReleaseTemporary(); }
+-    CTavernGameDef* operator->() const { return Object; }
+-};
+-
+-struct CTCTavernGameCardBase {
+-    CTCTavernGameCardBase(CThing& owner);      // 0x008F1CD0
+-    virtual void v00();
+-    void GetTavernGameDef(CDefPointer* out);   // 0x005EA000
+-    unsigned char _pad_0x04[0x94];
+-    float         m_targetScore;               // +0x98
+-    unsigned char _pad_0x9c[0x264];
+-    long          NumCards;                    // +0x300
+-    unsigned char _pad_0x304[0x14];
+-};
+-
+-struct CTCTavernGameCardPairs : CTCTavernGameCardBase {
+-    void* AlternateSelectedCard;                // +0x318
+-    long  LastFramePointerMoved;                // +0x31c
+-    long  NumFramesRepeated;                    // +0x320
+-    bool  RepeatMovement;                       // +0x324
+-    long  PreviousDirection;                    // +0x328
+-    CTCTavernGameCardPairs(CThing& owner);
+-    virtual void v00();
+-};
++// Account C (2026-12-27): the local CTavernGameDef, CDefPointer and CTCTavernGameCardBase are gone; the classes come from the shared headers. Name:
++//   ?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z (Ego_r.pdb, Ego_d.pdb).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CTCTAVERNGAME
++#define FABLE_RETAIL_CTAVERNGAMEDEF_PRIZESCORES_VECTOR
++#define FABLE_RETAIL_CTCTAVERNGAME_GETDEF_OUTOFLINE
++#define FABLE_RETAIL_BLACKJACK_DEAL_PASS23
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_ECARDGAMETYPE_VALUES
++#define FABLE_RETAIL_TAVERN_PAIRS_TEST_CONSTRUCTION
++#define FABLE_RETAIL_TAVERN_PAIRS_RANDOM_PASS29
++#define FABLE_RETAIL_CTCTAVERNGAMECARDPAIRS_CARDSMAINGAME
++#define FABLE_RETAIL_CTCTAVERNGAMECARDPAIRS_ROUND_OVERRIDES
++#define FABLE_RETAIL_CTCTAVERNGAMECARDPAIRS_OVERRIDES
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_ENTERGAME
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_NEWROUND
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_ENDROUND
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_QUITMIDGAME
++#define FABLE_RETAIL_CTCTAVERNGAMECARDBASE_OVERRIDES
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CRightHandedSet.h"
++#include "engine/CTavernGameDef.h"
++#include "engine/CTCTavernGameCardBase.h"
++#include "engine/CTCTavernGameCardPairs.h"
+ 
+ CTCTavernGameCardPairs::CTCTavernGameCardPairs(CThing& owner)
+     : CTCTavernGameCardBase(owner)
+ {
+-    CDefPointer def;
+-    GetTavernGameDef(&def);
+-    m_targetScore = (def->PrizeScoresEnd - 1)->Score;
+-    NumCards = 1;
++    CDefPointer<const CTavernGameDef> def;
++    GetDef(&def);
++    TargetTime = def->PrizeScores.back().Score;
++    GameType = ECGT_ROUND_LIMIT;
+     LastFramePointerMoved = 0;
+     PreviousDirection = 0;
+ }
+\ No newline at end of file

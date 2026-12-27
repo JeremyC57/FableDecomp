@@ -1,0 +1,8 @@
+# chain.sh KIT : every check of a kit before its build, once: patches, trial of all rows, tests, copies, header readers, access, sd7, pkdok. Ends CHAIN_DONE in r/KIT/chain.out. One run per kit (lock).
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; K=$1; R=$L/r/$K; exec 7> $R/chain.lock; flock -n 7 || { echo "CHAIN $K runs already"; exit 1; }
+rm -f $R/hdreqd.txt $R/copychk.txt $R/ktest.out $R/tfin; exec > $R/chain.out 2>&1
+bash $L/tools/rehd.sh $K | tail -1; bash $L/r/trn.sh $K tfin $(cat $R/in.txt) > /dev/null 2>&1; echo "TRIAL equal $(grep -c ' EQUAL ' $R/tfin) other $(grep -c ' DIFF \| COMPILE ' $R/tfin)"
+(. $L/e.sh; export FABLE_EXE="$S/dl/game/Fable The Lost Chapters/Fable.exe"; KT_RAW=1 TT=wt_cb2_h bash $L/tools/ktest.sh $K); grep KIT_TESTS $R/ktest.out
+bash $L/r/copychk.sh $K > $R/copychk.txt 2>&1; tail -1 $R/copychk.txt; python3 $L/tools/pkdok.py $K
+bash $L/tools/hdreqd.sh $K > $R/hdreqd.txt 2>&1; tail -3 $R/hdreqd.txt
+bash $L/r/acc.sh $K > $R/acc.txt 2>&1; tail -1 $R/acc.txt; bash $L/r/sd7.sh $K > $R/sd7.txt 2>&1; tail -1 $R/sd7.txt; echo CHAIN_DONE

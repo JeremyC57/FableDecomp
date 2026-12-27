@@ -107,6 +107,8 @@ Every name stands in a PDB name list letter for letter, or is STLport's. Every n
 - About thirty rows that only read these classes (0x006D6370 to 0x006D7E70, 0x00789CC0, 0x008E7040 and others) have local copies of them. They store no class table of these classes.
 - 0x00450930, `_M_erase` of set<EWeaponClass>, still has the stand-in name `CFoo::BuildTreeArray` and a local class. The row is not in this kit.
 
+**Gate.** The full gate passed on FullDecomp-C bc115f6703; stage sha 5de3ea3b487743c8d73d16b9d7a2dcbd7bd5324e.
+
 ## Landing
 
 - Queue subject: land: hero stats and combat abilities as one family, with their 11 class tables, 57 rows

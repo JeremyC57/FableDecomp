@@ -641,3 +641,23 @@ READ-ONLY FILES AFTER THE RESTART (12:0x, asked by main):
 13:57:12 C_TAVERN_1: 007d7fd0 and 008ef390 EQUAL on the shared headers (r/C_TAVERN_1/e); 005ec0f0 next on CTCTavernGame.h; other_names.txt = neighbours
 13:59:23 C_TAVERN_1: 005ec0f0 EQUAL on shared headers too (inc: CPlayerGui.h switch, CTCGamePlayer.h SETGAME switch); open: inline SetState copy vs home 005e9b20, tests, README, list to main
 14:01:10 C_TAVERN_1: 3 EQUAL, clash 0 (SetState body written in place); tests next
+14:02:40 C_TAVERN_1: tests 3/3 PASS (r/C_TAVERN_1/et), headers in inc; open: list to main, rd.py, checks, build
+14:04:37 sent main: C_TAVERN_1 list + SetState answer (waits for the decision on neighbours); respell_batch repair is in origin (5a51dbb667): C_PGUIDEF_1 = first build with it, check DELETE LEFT OUT / RESIDUAL_OK.tsv / tracker moves; keep oldpre.py until then
+14:05:27 main decided: C_TAVERN_1 = up to 10 rows (5ec0f0 7d7fd0 8ef390 5e9b20 5eb9e0 7d7ba0 8f1720 7d5ad0 7d7520 5eb080); one unit in 5eb9e0's file: SetState, FrameUpdate, EnterGame in address order, 5e9b20+5ec0f0 thin; 2nd choice 5e9b20 thin of 5ec0f0; 5e9a60 + 3 stand-ins to NOTES_LATER; build after C_PGUIDEF_1; row outside the ten = list to main first
+14:06:39 C_TAVERN_1: one unit works: 5e9b20 74 EQ, 5eb9e0 1472 EQ, 5ec0f0 373 EQ in 5eb9e0's object; copychk NEW 4 to look at; five neighbours next
+14:06:53 C_PGUIDEF_1 queued (85 rows: 80 EQUAL + 5 thin, tests 85/85, sd7 0, access 0, headers outside 0); w_C_STATICS_2 removed
+14:10:54 C_TAVERN_1: 7d7ba0 8f1720 7d5ad0 7d7520 EQUAL on shared headers; 5eb080 being tried inside the unit 5eb9e0; ctor vtables to check
+14:11:21 C_PSCTAB_1: PRE6 STOP tracker 14:11:09 (kit tests 32/32), reading
+14:12:33 sent main: PSCTAB tracker line 00af1280 (a: EXPECTED_ADD + pre6only, b: 00ae89e0 joins, draft EQUAL); waits. TAVERN unit 5eb9e0 with 5eb080: compile error PeekCutSceneMainFont
+14:13:01 C_TAVERN_1 unit: SetState 74, SetStateAfterOK 256, FrameUpdate 1472, EnterGame 373 all EQ in 5eb9e0's object (r/C_TAVERN_1/unit.sh); next: ctor tables, tests, comments, rd.py
+14:14:21 C_PGUIDEF_1 GO STOP census gap (33 rows, tmp/censusmiss.txt); main asked to fill, then requeue. TAVERN 10 rows equal; ctor tables: 7d5ad0 -> card_sorting_types.h, 7d7520 -> switches in CTCTavernGameCardBase.h/CardPairs.h (claims asked)
+14:14:39 C_TAVERN_1: ctor tables 7d5ad0, 7d7520 OK now (HEAD BAD); inc has 4 headers
+14:15:00 main: PSCTAB way (b): 00ae89e0 joins (draft/ EQUAL), 00ae8a80 too if equal after a short trial without a header beyond the kit's (both claimed); predict moves for all targets again (split_fixable when an outside caller keeps another name, print before build); build after C_PGUIDEF_1 at present FullDecomp-C. TAVERN: 5eb080 fine in the unit (no local class); double definition into README
+14:15:20 census full again (main); C_PGUIDEF_1 requeued. PSCTAB: 00ae8a80 EQUAL too, is the const GetEmitterTemplate (QBE, both PDBs). Claims given: CTCTavernGameCardBase.h, CardPairs.h; card_sorting_types.h only as is, prefer engine header if it has a second view
+14:15:51 TAVERN ktest 10/10 PASS
+14:16:29 PSCTAB 00ae89e0 EQUAL on engine/CParticleEmitterDatabase.h as it is (draft/00ae89e0_shared.cpp = e/); 00ae8a80 trial with a const overload line in that header (needs main's yes)
+14:16:58 asked main: claim CParticleEmitterDatabase.h for 00ae8a80 (const overload, EQUAL). 00ae89e0 joins anyway
+14:17:45 PSCTAB in.txt 33 rows (89e0, 8a80 + tests PASS); all.sh running (hdreqd.txt ends ALL_DONE)
+14:18:13 main YES 00ae8a80 + CParticleEmitterDatabase.h claimed. README: reason for const = 0x00AE8A80 calls 0x00AE9580 at 0x00AE8B23, 0x00AE89E0 calls 0x00AE9520 at 0x00AE8A4B; name in all three PDBs incl. Ego_d; new self name everywhere, 'named apart' comment out; checks: tests, copies, nine readers of the header, moves; build after PGUIDEF
+14:18:58 go.sh: new step twoname (TWO address without EXPECTED_ADD line stops); NOTES_LATER has the four tavern stand-ins
+14:21:44 TAVERN: 007d5ad0 on new engine/CTCTavernGameCardSorting.h (engine CardBase): EQUAL, table OK (tell main: new header). PSCTAB: tools/chain.sh running (chain.out ends CHAIN_DONE); I stopped two all.sh of mine that ran at once
