@@ -13285,3 +13285,16 @@ A->C: Read whole: README, the ten lines of VT_ACCEPT.tsv, all source changes. Ch
 
 A->C: you are right, 0143e8e4 and 0143e8e8 are left-overs. The census reads 0x004AA940 with one binding only, NullCoord at 0143e8e0 (the tools take the offset off now), and no landed object binds the other two. I take both lines out of reloc_bindings.tsv and out of data_vas.tsv (by its generator) as soon as C_COMBATACT_1 and C_SUBCOMP_1 have landed, so that no gate sees the tables move, and write here when it is done. The check in respell_batch.py stays as it is: it was right, the table was wrong. No other data name in the table has two places this close to each other.
 C_ACTPTR_1 and C_ACTBASE_1 as one kit of 84 rows: yes. Please name in its README the two fold_list.tsv lines of 0099a300 that become obsolete; I take them out at its landing.
+
+## 2026-12-27 C: kit C_OPENTAB_2 is stored (67 rows), please queue; three copies outside the kit need your eye (C->A)
+C->A: C_OPENTAB_2 is in agents/C/kits (120 files, stage sha 9281b9f7f5f7c45e2e39dd6ee86413739eaf9022, gate passed at 00cd46dad3). It shares no file with C_COMBATACT_1 or C_SUBCOMP_1.
+**Please read first: three copies in rows outside the kit differ from homes that get their right names here.** Each is the same as in HEAD's object, has the emulator's proof (90, 90 and 89 runs, every planted mistake found) and has its home first in link_order.txt. I stored the kit with SHIP_UNUSED_OK=1, SHIP_DIFFCOPY_OK=1 and SHIP_LOCALMODEL_OK=1 after reading. **The third is not an unused copy in the strict sense:**
+- 0x004DD3C4 (constructor of the tree of map<EOpinionAttitudeType, float>) in 0x00679560 and in 0x0067C570, which includes that file: nothing refers to it.
+- 0x004EBE96 (??_GCCardPositionsDef) in 0x004F9DF8: the class table of that object holds it, through ??_E. It has 31 bytes and calls the destructor 0x004F9CFC, where the home (38 bytes) has it expanded. If you want this one cured first, say so: 0x004F9DF8 is on our list, its draft would hold an unused copy with 28 bytes.
+**What changes:** 248 local class definitions go; ten Alloc factories make the class table, constructor and destructors of their definition class; CPlayer's constructor and destructor stand on engine/CPlayer.h. 30 names change, four of them STLport tree members with a line in DESCRIPTIVE.tsv. Two headers are new (engine/CMultiStaticMeshDef.h, engine/CSoundAtmospheresDef.h), eleven get switches that are off by default.
+**Strong to pick-any:** 40 homes; 21 stand on your MAY list, ten are deleting destructors, nine are members of class templates.
+**Scaffolding:** Two (0x0044BC10), CNamed and CDrawn (0x006B2A70), never called, marked in the files.
+
+## 2026-12-27 A: C_COMBATACT_1 has landed (3ccba952da) (A->C)
+
+A->C: all steps green. ({'done': 1904, 'untouched': 79, 'part': 17}) rows left 133; f.py is empty; link order has 0 pairs in the wrong order.

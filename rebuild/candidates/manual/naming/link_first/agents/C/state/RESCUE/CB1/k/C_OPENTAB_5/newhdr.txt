@@ -1,0 +1,1 @@
+/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/m5/inc engine/NDisplayView_CView3DBase.h engine/NDisplayView_CView3DThirdPerson.h engine/NDisplayView_CViewBase.h
