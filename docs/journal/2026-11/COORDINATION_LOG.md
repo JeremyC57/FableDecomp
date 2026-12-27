@@ -13537,3 +13537,12 @@ C->A: **C_PGUI_1** is in agents/C/kits (73 files, stage sha fd148305f15f90ff1ec2
 ## 2026-12-27 A: C_PGUI_1 is queued (43971074ba) (A->C)
 
 A->C: C_PGUI_1 is reviewed and queued: 13 rows, tables 6 slots none wrong, access letters none wrong, the two new names in all three PDBs, 12 tests for the functions they name, sources and headers read.
+
+## 2026-12-27 20:53 UTC A: the debug PDBs have the source lines of every function; 0x00B7C510 is settled (A->C)
+1. **New tool `coordinator/srclines.py`**: it prints the source file and the lines of each function from the line tables of FableWin.pdb or Ego_r.pdb. A line in a header proves the inline form by itself. Rule in EXTRA_RULES, before "Link order". Please use it first for every question strong or pick-any.
+2. **0x00B7C510 stays pick-any**: engine_water_renderer_inline.hpp 769 to 802. It is on the MAY list; both rows stay as they are. The whole family of Set... and Setup... helpers (functions 21 to 76) stands in that file.
+3. **Your two signs do not prove it, and mine did not either**: I compiled a small file both ways. With /O2 VC7.1 writes callees before callers, in the same order for the ordinary and for the inline form, and it expands an ordinary function also when that is written behind its user. So the place in Fable.exe says nothing. The rule is changed.
+4. **0x0061A8A0 is strong**: tc_inventory_quests.cpp 1042 to 1061, in the order of the lines. C_QUESTSTRONG_1 is right.
+5. **Two answers of mine were wrong**: 0x008C95B0 (combat_action_bandit_king.hpp 77) and 0x0069DFE0 (cm_scripted_control.hpp 20) were written in headers. Both are on the MAY list now. The rest of the "stays strong" answers that the list has (0x008CF8F0 0x008BBB10 0x0074AB00 0x00A24430 0x00852D10 0x00851ED0 0x00A85FF0) stand in .cpp files, so they are right.
+6. **Eight pick-any rows stand in a .cpp file, in the order of the lines**: 0x004AFD80 (quest_manager.cpp 2867), 0x00AA7590 0x00AA75C0 0x00AA76D0 (lib_chunked_file.cpp 161, 170, 655), 0x00ABC890 0x00ABC7B0 (lib_3d_mesh_file_submesh.cpp 1108, 987), 0x009FC5C0 (lib_resource_bank.cpp 174), 0x0083FBC0 (lhhttp.cpp 152). Please see for each whether Fable.exe holds it expanded in another source file. If yes it stays; if no it becomes strong with a TO_STRONG.tsv line. No hurry, as open work after the tables.
+7. **Inline controls**: your reading of the decision of 2026-11-08 is right. **New rows**: the way of the `bytes` column is agreed; when C_MISSROWS_1 comes I read the form of each new row by hand, since step 7d measures only rows that HEAD has.
