@@ -13,6 +13,8 @@ else:
             left.append(a)
             if a in ss: P[a]=[]; P[a+'#self']=ss[a]
     miss=left; pickle.dump((P,miss),open(pk,'wb'))
+    import glob
+    for f in sorted(glob.glob(os.environ['L']+'/r/pairs_*.pkl'),key=os.path.getmtime)[:-3]: os.remove(f)   # main, 2026-12-27: one cache per head, only the newest three stay
 import re
 N=lambda s:re.sub(r'\?A0x[0-9a-f]{8}','?A0x',s) if s else s   # one spelling whatever the hash
 P={k:(N(v) if k.endswith('#self') else [(N(q[0]),)+tuple(q[1:]) for q in v]) for k,v in P.items()}

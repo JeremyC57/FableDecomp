@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/67/std_vectorinsertsingle_0067ef00.cpp b/rebuild/src/compiled/00/67/std_vectorinsertsingle_0067ef00.cpp
+index 1b98e51..5660f60 100644
+--- a/rebuild/src/compiled/00/67/std_vectorinsertsingle_0067ef00.cpp
++++ b/rebuild/src/compiled/00/67/std_vectorinsertsingle_0067ef00.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ?_M_fill_insert@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@IAEXPAVCDegradableInfo@@IABV3@@Z
++// Leaf: ?_M_fill_insert@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEXPAVCDegradableInfo@@IABV3@@Z
+ #define FABLE_RETAIL_GROUP_REMAP_PASS29
+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+ #define FABLE_RETAIL_STLP_VECTOR

@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
-index 7b38875..935a7d7 100644
+index 7b38875..433164b 100644
 --- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
 +++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
 @@ -1,111 +1,33 @@
@@ -21,7 +21,7 @@ index 7b38875..935a7d7 100644
 +//   0x0075BB00 and 0x00441020 byte for byte.
 +// Flags: /O2 /Oy /W3 /Gr
 +#define FABLE_RETAIL_STLP_VECTOR
-+#define FABLE_RETAIL_GROUP_REMAP_PASS29   // vector::_M_fill_insert is protected, as in the PDBs
++#define FABLE_RETAIL_GROUP_REMAP_PASS29
 +#define FABLE_RETAIL_STLP_LIST
  #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
 +#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEDEFAULTS

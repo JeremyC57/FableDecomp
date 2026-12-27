@@ -58,11 +58,16 @@ def scan(f):
                 if v not in at: continue
                 b2,L2=body(t); out.add((s,t,'%08x'%v,'/'.join(sorted(at[v]))[:120],'bytes equal' if same(b2,L2,v) else 'BYTES DIFFER'))
     return out,n
+# 2026-12-27, main: r/KIT/CALLTGT_OK.txt holds whole CALLTGT lines that main has accepted; only the exact line counts, and a line there that is not found stops too
+OK={l.rstrip('\n') for l in open(R+'CALLTGT_OK.txt') if l.strip() and l[0]!='#'} if os.path.exists(R+'CALLTGT_OK.txt') else set(); seen=set(); okd=0
 rows=open(RF).read().split(); new=0; old=0; nf=0; miss=[]
 for a in rows:
     f=pick(ND,a,'new')
     if not os.path.exists(f): miss.append(a); continue
     N,n=scan(f); nf+=n; g=pick(HD,a,'head'); H=scan(g)[0] if os.path.exists(g) else set()
     for l in sorted(N):
-        o_=l in H; old+=o_; new+=not o_; print('CALLTGT','as at HEAD' if o_ else 'NEW',a,*l)
-print('CALLTGT %s rows %d without object %d functions compared %d as at HEAD %d NEW %d'%(K,len(rows),len(miss),nf,old,new)); sys.exit(1 if new or miss else 0)
+        o_=l in H; line=' '.join(('CALLTGT','as at HEAD' if o_ else 'NEW',a)+l); ok_=not o_ and line in OK
+        old+=o_; new+=not o_ and not ok_; okd+=ok_; seen.add(line); print(line+('   (in CALLTGT_OK.txt)' if ok_ else ''))
+stale=sorted(OK-seen)
+for l in stale: print('CALLTGT_OK.txt line not found:',l)
+print('CALLTGT %s rows %d without object %d functions compared %d as at HEAD %d accepted %d NEW %d'%(K,len(rows),len(miss),nf,old,okd,new)); sys.exit(1 if new or miss or stale else 0)

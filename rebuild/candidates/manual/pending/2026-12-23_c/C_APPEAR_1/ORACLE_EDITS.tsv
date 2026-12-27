@@ -1,0 +1,3 @@
+address	field	old	new
+0071ee70	name	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>::Release	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>::~CCountedPointer
+007a6650	name	CMessageOnMeshReplaced::CMessageOnMeshReplaced	NTCMessages::CMessageOnMeshReplaced::CMessageOnMeshReplaced

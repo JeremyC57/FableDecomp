@@ -1,0 +1,70 @@
+## 00451135 obj_old
+GATE2 OK
+## 00451135 obj
+00451135.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 00451182 obj_old
+GATE2 OK
+## 00451182 obj
+GATE2 OK
+## 00451957 obj_old
+GATE2 OK
+## 00451957 obj
+00451957.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 00451998 obj_old
+GATE2 OK
+## 00451998 obj
+GATE2 OK
+## 00456cff obj_old
+GATE2 OK
+## 00456cff obj
+00456cff.obj ??_7COpinionReactionMaskDef@@6B@ retail 01233d84 slots 25 OK notes 0
+  0 OK 00456cff ??_ECOpinionReactionMaskDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 004dba62 obj_old
+GATE2 OK
+## 004dba62 obj
+GATE2 OK
+## 004dbbba obj_old
+GATE2 OK
+## 004dbbba obj
+GATE2 OK
+## 004dd383 obj_old
+GATE2 OK
+## 004dd383 obj
+GATE2 OK
+## 004dd4b1 obj_old
+GATE2 OK
+## 004dd4b1 obj
+GATE2 OK
+## 00593351 obj_old
+GATE2 OK
+## 00593351 obj
+GATE2 OK
+## 00593b3f obj_old
+GATE2 OK
+## 00593b3f obj
+GATE2 OK
+## 0059af5f obj_old
+GATE2 OK
+## 0059af5f obj
+GATE2 OK
+## 0059b06e obj_old
+GATE2 OK
+## 0059b06e obj
+GATE2 OK
+## 0059b32a obj_old
+GATE2 OK
+## 0059b32a obj
+GATE2 OK
+## 005bac2e obj_old
+GATE2 OK
+## 005bac2e obj
+GATE2 OK
+## 005bb066 obj_old
+GATE2 OK
+## 005bb066 obj
+GATE2 OK

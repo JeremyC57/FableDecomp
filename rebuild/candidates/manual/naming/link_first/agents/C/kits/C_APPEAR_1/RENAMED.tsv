@@ -1,0 +1,13 @@
+old_symbol	target
+??1?$CCountedPointer@VCUnprovenPointee_0071ee70@@@@QAE@XZ	0071ee70
+?CTCSimpleAppearanceMorph_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	007276d0
+?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAU?$vector@VCMeshInfo@NGraphicAppearance@@@@@Z	00727c20
+?ScalarDeletingDestructor@CTCRandomAppearanceMorph@@QAEPAXI@Z	00728590
+?ScalarDeletingDestructor@CTCLook@@QAEPAXI@Z	00755460
+?CTCPhysicsRigidBody_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsRigidBody@@HI@Z	0075c020
+?CTCProjectileTrap_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	007894ef
+??0CMessageOnMeshReplaced@@QAE@XZ	007a6650
+?ScalarDeletingDestructor@CMessageOnMeshReplaced@@QAEPAXI@Z	007a6be0
+?ScalarDeletingDestructor@CTCGraphicAppearanceReplaceableMesh@@QAEPAXI@Z	007a6df0
+?GetMeshesUsed@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UBEXAAU?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@@Z	007e1990
+?CTCGraphicAppearanceMultipleStaticMeshes_scalar_deleting_destructor@@YIPAXPAUCTCGraphicAppearanceMultipleStaticMeshes@@HI@Z	007e1aa0

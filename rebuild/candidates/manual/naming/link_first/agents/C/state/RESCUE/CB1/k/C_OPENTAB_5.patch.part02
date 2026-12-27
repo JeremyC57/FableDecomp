@@ -1,7 +1,3 @@
--    virtual ~CBaseClassNonCopyable();                                       // 0x0099A300
--};
--
--class CThing;
 -#define FABLE_RETAIL_CINTELLIGENTPOINTER
 -#include "engine/CIntelligentPointer.h"
 -

@@ -1,0 +1,57 @@
+diff --git a/rebuild/src/compiled/00/45/CIVPointerRecord_CIVPointerRecord_00450bba.cpp b/rebuild/src/compiled/00/45/CIVPointerRecord_CIVPointerRecord_00450bba.cpp
+index 10755f1..9044708 100644
+--- a/rebuild/src/compiled/00/45/CIVPointerRecord_CIVPointerRecord_00450bba.cpp
++++ b/rebuild/src/compiled/00/45/CIVPointerRecord_CIVPointerRecord_00450bba.cpp
+@@ -1,32 +1,20 @@
+-// CIVPointerRecord::~CIVPointerRecord() -- destructor of a record whose only non-trivial member is a CIVCountedPointer at +0x0c
+-// Leaf: ??1CIVPointerRecord@@QAE@XZ
+-// Retail: Fable.exe @ 0x00450BBA, 26 bytes; catalog label "_Dest_val<allocator<pair<EAnimComponent,CIVCountedPointer<..>>>>" is
+-// wrong (that helper takes the allocator and pointer as arguments; this is a thiscall with `ret`). Callers: 0x00451504
+-// (`add ecx,4 ; jmp` -- an owner's dtor destroying its member at +4) and the folded vector-deleting dtor 0x00451C83.
+-// Body: CIVCountedPointer release -- `if (p) { p->Release(); p = 0; }` with Release = `if (--IVRefCount == 0) slot1()`.
+-// Layout: +0x00..+0x0b trivially destructible data (unknown, folded body); +0x0c CIVCountedPointer<T> (one pointer).
+-// Opt: size TU (`and dword ptr [esi+0Ch],0`).
+-#include "fable_compiler.h"
++// CAnimationEntry::~CAnimationEntry() -- release the entry's component map
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00450BBA, length 26 bytes.
++// Name: all three PDBs have ??1CAnimationEntry@@QAE@XZ. It is written in the header: FableWin.pdb has it at 0x019F5FC4 on line 80 of animation_set.hpp.
++// Callees: virtual slot 1 (+0x04) of the component map when its count reaches zero.
++// Shape: `and dword ptr [esi+0Ch],0` for the null store marks a size-optimised translation unit; engine/CAnimationEntry.h gives the body under
++//   optimize("s"). The counted pointer's destructor is expanded.
++// Leaf: ??1CAnimationEntry@@QAE@XZ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR
++#define FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY
++#include "engine/CAnimationEntry.h"
+ #pragma optimize("s", on)
+-class CIVCountedPointeeBase { public:
+-    virtual ~CIVCountedPointeeBase();
+-    virtual void DeleteThis();                          // slot 1 (+4)
+-    unsigned long IVRefCount;                           // +0x04
+-    FABLE_FORCEINLINE void Release() { if (--IVRefCount == 0) DeleteThis(); }
+-};
+-template <class T> class CIVCountedPointer { public:
+-    T* Object;
+-    FABLE_FORCEINLINE ~CIVCountedPointer()
+-    {
+-        if (Object) {
+-            Object->Release();
+-            Object = 0;
+-        }
+-    }
+-};
+-struct CIVPointerRecord {
+-    long Data[3];                                       // +0x00
+-    CIVCountedPointer<CIVCountedPointeeBase> Pointer;   // +0x0c
+-    ~CIVPointerRecord();
+-};
+-CIVPointerRecord::~CIVPointerRecord() {}
+\ No newline at end of file
++
++// A helper that Fable.exe does not have: the call makes the compiler write the inline destructor out, which is this row.
++namespace {
++template<class T> __declspec(noinline) void destroy(T* p) { p->~T(); }
++template void destroy<CAnimationEntry>(CAnimationEntry*);
++}

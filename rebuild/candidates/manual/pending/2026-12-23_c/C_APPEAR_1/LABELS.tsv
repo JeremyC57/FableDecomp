@@ -1,0 +1,3 @@
+address	name	evidence
+0071ee70	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>::~CCountedPointer	FableWin.pdb and Ego_d.pdb: ??1?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ; only caller 0x007276D0 destroys the member PMeshMorphSet of CTCSimpleAppearanceMorph
+007a6650	NTCMessages::CMessageOnMeshReplaced::CMessageOnMeshReplaced	FableWin.pdb: ??0CMessageOnMeshReplaced@NTCMessages@@QAE@XZ, function 14 of tc_graphic_appearance_replaceable_mesh.obj; stores the class table 0x0126CB54

@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+0071ee70	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>	~CCountedPointer	Release	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>
+007a6650	NTCMessages::CMessageOnMeshReplaced	CMessageOnMeshReplaced	CMessageOnMeshReplaced	CMessageOnMeshReplaced

@@ -1,0 +1,85 @@
+diff --git a/rebuild/tests/00/45/CIVPointerRecord_CIVPointerRecord_00450bba_test.cpp b/rebuild/tests/00/45/CIVPointerRecord_CIVPointerRecord_00450bba_test.cpp
+index ef6806b..df377a4 100644
+--- a/rebuild/tests/00/45/CIVPointerRecord_CIVPointerRecord_00450bba_test.cpp
++++ b/rebuild/tests/00/45/CIVPointerRecord_CIVPointerRecord_00450bba_test.cpp
+@@ -1,40 +1,42 @@
+-// behaviour test for 0x00450BBA
+-#include "fable_compiler.h"
+-#include <stdio.h>
+-static int g_deleted = 0;
+-class CIVCountedPointeeBase { public:
+-    virtual ~CIVCountedPointeeBase() {}
+-    virtual void DeleteThis() { ++g_deleted; }
+-    unsigned long IVRefCount;
+-    FABLE_FORCEINLINE void Release() { if (--IVRefCount == 0) DeleteThis(); }
+-};
+-template <class T> class CIVCountedPointer { public:
+-    T* Object;
+-    FABLE_FORCEINLINE ~CIVCountedPointer()
+-    {
+-        if (Object) {
+-            Object->Release();
+-            Object = 0;
+-        }
+-    }
+-};
+-struct CIVPointerRecord {
+-    long Data[3];
+-    CIVCountedPointer<CIVCountedPointeeBase> Pointer;
+-    ~CIVPointerRecord();
+-};
+-CIVPointerRecord::~CIVPointerRecord() {}
++// Behaviour test for 0x00450BBA, CAnimationEntry::~CAnimationEntry(). It links the row's object.
++// The entry's component map gives back one count and is deleted at zero (virtual slot 1); the entry's pointer is null afterwards. The three words stay.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Destroy@4=??1CAnimationEntry@@QAE@XZ")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++void operator delete(void*) { Unexpected(); }
++struct Components { void** Table; long Count; int Deleted; };
++struct Entry { long BankIndex, AnimName, GroupName; Components* Parts; };
++extern "C" void __fastcall Destroy(Entry* entry);
++
++static int g_bad;
++static void __fastcall NotCalled(Components*) { g_bad = 1; }
++static void __fastcall Delete(Components* parts) { if (parts->Count != 0) g_bad = 1; ++parts->Deleted; }
++static void* g_parts[] = { (void*)&NotCalled, (void*)&Delete };
++
++// count: the map's count before; -1 = no map
++static bool Run(long count)
++{
++    Components a = { g_parts, count, 0 };
++    Entry e[3];
++    std::memset(e, 0xCD, sizeof e);
++    Entry entry = { 1, 2, 3, count < 0 ? 0 : &a }, after = { 1, 2, 3, 0 };
++    e[1] = entry;
++    Destroy(&e[1]);
++    if (g_bad || std::memcmp(&e[1], &after, sizeof after)) return false;
++    if (a.Count != (count < 0 ? count : count - 1) || a.Deleted != (count == 1 ? 1 : 0)) return false;
++    for (unsigned i = 0; i < sizeof e[0]; ++i) if (((unsigned char*)&e[0])[i] != 0xCD || ((unsigned char*)&e[2])[i] != 0xCD) return false;
++    return true;
++}
+ 
+ int main()
+ {
+-    CIVCountedPointeeBase obj; obj.IVRefCount = 2;
+-    int ok = 1;
+-    { CIVPointerRecord* r = new CIVPointerRecord; r->Pointer.Object = &obj; r->~CIVPointerRecord(); ok &= r->Pointer.Object == 0; ::operator delete(r); }
+-    ok &= obj.IVRefCount == 1 && g_deleted == 0;
+-    { CIVPointerRecord* r = new CIVPointerRecord; r->Pointer.Object = &obj; r->~CIVPointerRecord(); ::operator delete(r); }
+-    ok &= obj.IVRefCount == 0 && g_deleted == 1;
+-    { CIVPointerRecord* r = new CIVPointerRecord; r->Pointer.Object = 0; r->~CIVPointerRecord(); ok &= r->Pointer.Object == 0; ::operator delete(r); }
+-    ok &= g_deleted == 1;
+-    printf(ok ? "00450bba_TEST PASS\n" : "00450bba_TEST FAIL\n");
+-    return ok ? 0 : 1;
+-}
+\ No newline at end of file
++    static const long counts[] = { 1, 2, 7, -1 };
++    for (int i = 0; i < 4; ++i)
++        if (!Run(counts[i])) { std::printf("00450bba_TEST FAIL count %ld\n", counts[i]); return 1; }
++    std::printf("00450bba_TEST PASS\n");
++    return 0;
++}

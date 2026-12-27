@@ -1084,3 +1084,10 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 21:38 _5 build 4 was good but catmod STOP (006b6f50 class text) and used copy 006b42f0 (HEAD-identical, USED_OK.txt + README); build 5 on b6133be335 started
 21:39 main: grep tests for /alternatename of _malloc _free ??2 ??3 (library wins, checks nothing) in _5, tr and later; mend + control
 21:40 t/altname.py: stand-ins shadowed by the C library: m5 0 of 59, tr 4 mended (operator delete defined in the test; 4 controls), o7 o8 q2 tk 0
+21:41 main: 006b42f0 as at HEAD, NOT whole: top of README (copy, home 006b6d90, lengths, first differing place, identical to HEAD); tell with sha whether it is on the 'rows left' list; altname.py stays as is (CB2 uses it)
+21:45 _5 build 5 OK; chain runs. 006b42f0 is in none of the lists that hold 004f9df8 (OPEN_TABLES, STATUS, ALL_FAULTY, NODRAFT)
+21:47 _3 LANDED ce91418401. Next: list of folders to main; _5 checks
+21:49 main deleted _3's build folders. _5: no file of it changed between b6133be335 and 763321c4ef
+21:53 _5 READY sha 52f0fadf2a, sent to main; W free -> tr next
+21:55 main on _5: 006b3350 has local class CAFile -> use engine/CAFile.h; grep all for class/struct defs; README: 5 new unused copies 'new', selection sentence; rebuild on head >= 07d7b0ba4e; rebuild before tr's build
+21:58 _5: 006b3350 uses engine/CAFile.h (object identical), mkkit on cbc4887e11, build 6 started (b3.sh). README: cb1tmp/o5fill.py refills by-hand parts
