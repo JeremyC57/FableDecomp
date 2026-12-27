@@ -1,0 +1,6 @@
+00ec1910.obj ??_7?$CEntityScriptBinding@VCV_RandomPopulationSimScript@NScript@@@@6B@ retail 012f136c slots 2 OK notes 0
+  BOUND 012f136c from the landed bindings; stored by the instruction at 00ec194b, 00ec19b2, 00ec1a1a
+00ec1910.obj ??_7?$CSpawnedFunc@VCV_RandomPopulationSimScript@NScript@@@@6B@ retail 012f12ec slots 7 OK notes 0
+  BOUND 012f12ec from the landed bindings; stored by the instruction at 00ec1891, 00ec1a9a, 00ec1b12
+  0 OK 00ec18f0 ??_E?$CSpawnedFunc@VCV_RandomPopulationSimScript@NScript@@@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,4 @@
+00e96f10.obj ??_7?$CEntityScriptBinding@VCV_HeroDollsScript@NScript@@@@6B@ retail 012eceac slots 2 OK notes 0
+  BOUND 012eceac from the landed bindings; stored by the instruction at 00e96f49
+  END next table 012eceb4 starts here, stored by the instruction at 00e96fe3
+GATE2 OK

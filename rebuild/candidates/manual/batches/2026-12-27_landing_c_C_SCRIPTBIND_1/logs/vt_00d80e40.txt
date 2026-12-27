@@ -1,0 +1,3 @@
+00d80e40.obj ??_7?$CEntityScriptBinding@VCQ_HeroSoulsBriarScript@NScript@@@@6B@ retail 012d42e4 slots 2 OK notes 0
+  BOUND 012d42e4 from the landed bindings; stored by the instruction at 00d80e7e, 00d80ee1, 00d80f45
+GATE2 OK

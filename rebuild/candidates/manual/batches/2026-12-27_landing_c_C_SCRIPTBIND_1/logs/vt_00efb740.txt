@@ -1,0 +1,3 @@
+00efb740.obj ??_7?$CEntityScriptBinding@VCHitSwitchTestScript@NScript@@@@6B@ retail 012f6b88 slots 2 OK notes 0
+  BOUND 012f6b88 from the landed bindings; stored by the instruction at 00efb779
+GATE2 OK

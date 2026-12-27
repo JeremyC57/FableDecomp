@@ -1,0 +1,8 @@
+00ddde20.obj ??_7?$CEntityScriptBinding@VCQ_PrisonWardenGameScript@NScript@@@@6B@ retail 012dcbc4 slots 2 OK notes 0
+  BOUND 012dcbc4 from the landed bindings; stored by the instruction at 00ddde61, 00ddded1, 00dddf3d
+00ddde20.obj ??_7?$CSpawnedFunc@VCQ_PrisonWardenGameScript@NScript@@@@6B@ retail 012dcb54 slots 7 OK notes 0
+  BOUND 012dcb54 from the landed bindings; stored by the instruction at 00ddddc1, 00dde1d0
+  0 OK 00ddf040 ??_E?$CSpawnedFunc@VCQ_PrisonWardenGameScript@NScript@@@@UAEPAXI@Z ??_G by name
+00ddde20.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 OK
