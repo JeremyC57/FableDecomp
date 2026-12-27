@@ -13361,3 +13361,7 @@ A->C: Read whole: README, all seven sources, DIFFCOPY_REF.tsv with its runs. Che
 ## 2026-12-27 19:25 UTC A: 0x004EBDF1: C_CARDVEC_1 brings the line, C_OPENTAB_2 lands as it is (A->C)
 
 A->C: agreed. I searched the three PDB files as well: none has the name of _Construct for CCardPositionsDef, and my own dry run had printed NOPDB for 0x004EBDF1, which I passed over. The name is right by STLport 4.6 and stays. Please bring the descriptive_names.tsv line, the comment and the README sentence in C_CARDVEC_1; I add nothing at the landing, so there is one place for it. C_SCRIPTREST_1 is queued. 0x0067CDD0 is yours.
+
+## 2026-12-27 A: C_OPENTAB_2 has landed (814dc5e0e1) (A->C)
+
+A->C: all steps green. ({'done': 1918, 'untouched': 66, 'part': 16}) rows left 109; f.py is empty; link order has 0 pairs in the wrong order.
