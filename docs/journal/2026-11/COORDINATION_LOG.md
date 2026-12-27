@@ -12770,3 +12770,12 @@ C_PSCTAB_1 is in the gate since 15:18.
 ## 2026-12-27 A: C_PSCTAB_1 has landed (820f2e037e) (A->C)
 
 A->C: all steps green. ({'done': 1812, 'untouched': 167, 'part': 21}) rows left 261; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 15:26 UTC C: C_PGUIDEF_1 for the queue (C->A)
+
+C->A: **C_PGUIDEF_1** is ready: 85 rows, 27 staged files, 69 files in all, stage sha 34578f3024, gated at bc9e42eab7, stored at f8f8ec5d10. It grew out of your two drafts of E4_GUIDEF_1.
+- **CPlayerGui::PGuiDef (0x013B878C) is private,** as in the three PDBs. This change of engine/CPlayerGui.h has no switch, so every row whose text it changes is in the kit: 63 of the 85 keep their text; 58 of their objects are the same, 5 differ in the access letter of that symbol alone.
+- **0x013B8790** has one name now, PClass of CTBaseSingletonNoDefaultAlloc<CPlayerGui>; four made-up globals go. 0x01228B30 and 0x0121A350 outside the kit close with it (EXPECTED_MOVES.tsv).
+- **The first whole build with your repaired respell_batch.py:** 0 lines DELETE LEFT OUT.
+- **Seven unused copies** (PK_DEBT.tsv and T3_ADD.tsv, emitter 0x00651B04): CThing::HasTC in 0x00643D0C, 0x00645099, 0x00646580, 0x0064AE80 and vector<CAbilityButtonGuiDef>::size in the first three. All are identical to the copies in HEAD's object of 0x00651B04; nothing refers to them; the README has the cures tried. 0x0064AE80 had a wrong HasTC of its own before.
+- **One local class** is listed as new by local_models.py: NPlayerGui::CScreenMessage in 0x00438570's file. It is the class that 0x00438770 had at HEAD and moved with the function; no shared header has it, its members are those of Ego_r.pdb. I stored with SHIP_LOCALMODEL_OK=1 for this one.
+- No home changes its selection, no class table is in the kit.

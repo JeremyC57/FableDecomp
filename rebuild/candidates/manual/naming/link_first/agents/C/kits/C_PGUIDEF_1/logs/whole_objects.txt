@@ -1,0 +1,64 @@
+0x004374F0 2 sections, 57 bytes, 0 relocations, 5 symbols: the same
+0x004375E0 4 sections, 65 bytes, 0 relocations, 10 symbols: the same
+0x00437640 4 sections, 59 bytes, 0 relocations, 9 symbols: the same
+0x00437650 4 sections, 71 bytes, 0 relocations, 9 symbols: the same
+0x00437660 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x004376B0 3 sections, 81 bytes, 0 relocations, 7 symbols: the same
+0x00437800 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00437830 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00437840 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00437860 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00437870 4 sections, 59 bytes, 0 relocations, 9 symbols: the same
+0x00437880 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x004378B0 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x004378C0 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x004378D0 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x004378E0 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x004378F0 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00437900 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00437910 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00437920 4 sections, 71 bytes, 0 relocations, 9 symbols: the same
+0x00437930 4 sections, 71 bytes, 0 relocations, 9 symbols: the same
+0x00437980 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00437990 2 sections, 53 bytes, 1 relocations, 6 symbols: the same
+0x004379A0 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x004379B0 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x004379C0 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x004379D0 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x004379E0 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00437A00 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00437A10 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00437A30 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00437CD0 3 sections, 52 bytes, 0 relocations, 7 symbols: the same
+0x00437CE0 4 sections, 59 bytes, 0 relocations, 9 symbols: the same
+0x00437D00 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00437FF0 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00438000 3 sections, 56 bytes, 1 relocations, 8 symbols: the same
+0x00438FF0 5 sections, 317 bytes, 4 relocations, 13 symbols: the same
+0x00439070 112 sections, 4937 bytes, 174 relocations, 298 symbols: section 182 .text differs; section 210 .text differs; symbols differ: ?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A ?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A
+0x00439BB0 35 sections, 1417 bytes, 45 relocations, 93 symbols: the same
+0x0043A570 117 sections, 6198 bytes, 157 relocations, 249 symbols: section 227 .text differs; symbols differ: ?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A ?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A
+0x0043FA20 8 sections, 441 bytes, 2 relocations, 19 symbols: the same
+0x004405D0 117 sections, 6198 bytes, 157 relocations, 249 symbols: section 227 .text differs; symbols differ: ?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A ?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A
+0x00440CB0 117 sections, 6198 bytes, 157 relocations, 249 symbols: section 227 .text differs; symbols differ: ?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A ?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A
+0x00444F20 117 sections, 6198 bytes, 157 relocations, 249 symbols: section 227 .text differs; symbols differ: ?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A ?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A
+0x0048FAB6 32 sections, 2104 bytes, 92 relocations, 93 symbols: the same
+0x004B3A20 83 sections, 3386 bytes, 106 relocations, 195 symbols: the same
+0x00639E40 47 sections, 1892 bytes, 69 relocations, 116 symbols: the same
+0x00643CDA 122 sections, 8179 bytes, 232 relocations, 305 symbols: the same
+0x00643FE4 2 sections, 60 bytes, 0 relocations, 5 symbols: the same
+0x00644263 4 sections, 78 bytes, 0 relocations, 9 symbols: the same
+0x0064427C 4 sections, 78 bytes, 0 relocations, 9 symbols: the same
+0x00644295 4 sections, 78 bytes, 0 relocations, 9 symbols: the same
+0x00645292 122 sections, 8179 bytes, 232 relocations, 305 symbols: the same
+0x0064546F 122 sections, 8179 bytes, 232 relocations, 305 symbols: the same
+0x00645853 32 sections, 1802 bytes, 34 relocations, 73 symbols: the same
+0x00645CE9 19 sections, 810 bytes, 30 relocations, 55 symbols: the same
+0x0064619F 21 sections, 1226 bytes, 17 relocations, 49 symbols: the same
+0x00646A46 9 sections, 318 bytes, 11 relocations, 29 symbols: the same
+0x00649952 37 sections, 2309 bytes, 88 relocations, 95 symbols: the same
+0x00652FA4 122 sections, 8179 bytes, 232 relocations, 305 symbols: the same
+0x006DDD30 42 sections, 2680 bytes, 74 relocations, 118 symbols: the same
+0x00891C40 5 sections, 83 bytes, 2 relocations, 12 symbols: the same
+0x00891C60 6 sections, 93 bytes, 3 relocations, 15 symbols: the same
+WHOLEOBJ rows 63 different 5
