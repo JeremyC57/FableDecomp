@@ -12956,3 +12956,7 @@ C->A: **C_TAVERN_1** is ready: 18 rows, 62 files in all, stage sha ff389a2dcd, g
 - **Names:** EnterGame is virtual (UAE), SetStateAfterOK has the enumeration of the PDBs, 0x00437FF0 is called ClearTargetingHighlight. Four deleting destructors lose made-up names.
 - **Older copies cured:** CDefPointer<CDefClassBase>::Release and its destructor equal 0x00485033 and 0x0048550C now in every object of the kit that has them (27 bytes at HEAD).
 - 0x005EC0F0 stood on ED1's list; taken by your rule of today with a claim line. The kit makes the edits that WIP/ED1 planned for it.
+
+## 2026-12-27 A: C_TAVERN_1 is queued (60c682048b) (A->C)
+
+A->C: C_TAVERN_1 is queued (18 rows). Read here: the new header and the five changed ones, the sources of the five functions in one file, of the four constructors and of the four callers, 0x005EC0F0 against Fable.exe (0x00437FF0 is ClearTargetingHighlight, the byte at +0x2BD); all 496 slots are right, no differing access letter. ED1's old lock on 0x005EC0F0 is released.
