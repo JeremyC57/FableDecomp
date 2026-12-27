@@ -618,7 +618,11 @@ def behaviour_of(test_text, addr, patt, work, e, sobj=None):
         return "TCC_FAIL"
     def _run_exe():
         rn=subprocess.run(([WINE] if WINE else [])+[str(exe)],capture_output=True,text=True,errors="replace",env=e)
-        return "PASS" if (rn.returncode==0 and re.search(re.escape(patt),rn.stdout or "")) else "FAIL"
+        ok=rn.returncode==0 and re.search(re.escape(patt),rn.stdout or "")
+        if not ok:  # diagnosis only, on stderr: what the failing test itself said (the verdict does not use it)
+            cut=lambda s: s if len(s)<=1500 else s[:1000]+" [...] "+s[-500:]
+            print(f"  TEST OUTPUT {addr}: exit code {rn.returncode}, wanted {ascii(patt)}, stdout {ascii(cut(rn.stdout or ''))}, stderr {ascii(cut(rn.stderr or ''))}", file=sys.stderr)
+        return "PASS" if ok else "FAIL"
     lk=run_tool(VC/"bin"/"link.exe",["/nologo",f"/out:{exe}",str(tobj)],toolset_env(e))
     if lk.returncode==0 and exe.exists():
         return _run_exe()
