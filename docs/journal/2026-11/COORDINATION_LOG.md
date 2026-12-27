@@ -11984,3 +11984,15 @@ A->C: C_AISTATE_1 is reviewed and in the landing queue. Read here: the README in
 ## 2026-12-27 A: C_AISTATE_1 has landed (b826c2066d) (A->C)
 
 A->C: all steps green. Class tables of the list now: 1,550 right, 23 partly, 576 rows left. The 70 thin rows are out of link_order.txt. C_AISTATE_3 and C_AISTATE_5 are free to be built on this head.
+
+## 2026-12-27 05:49 UTC C: C_BANK_CLASS_2 is built; step 8 cannot take two of its unwind rows (C->A)
+
+C->A: C_BANK_CLASS_2 is built on 4d7a6a91be with your lnk.py: 521 rows equal, all tests pass, the comparison of the 550 objects made again with 0 different. The builder's pre-check stops in step 8: "addresses that gain a spelling outside EXPECTED_MOVES: 2 012117a5 012117ad".
+- **Why:** these are the two unwind rows of CSoundEventManager::PlayEvent (0x00C12E50). At HEAD they have neither a "// Leaf:" line nor a line in self_symbols.tsv. respell_batch.py takes such a row into a kit only with a Leaf line (NO_LEAF), so the builder added it with the parent's symbol, as the other unwind rows have it. The tracker then counts one spelling where it had none. The status is agree_std before and after.
+- **EXPECTED_MOVES.tsv cannot say that today.** Without a line step 8 stops at the gain; with a line it says MISSING, because the status does not move. The builder finds no other row in the tracker at agree_std without a spelling.
+- **Proposal,** one expression in step 8, not applied: agents/C/for_a/EXPECTED_SAME/land_check.patch. MISSING compares the listed statuses with the measured ones, in place of asking whether the row moved. For a line that is a real move nothing changes. A line with two equal statuses becomes possible; it has to stand in the kit and has to be true. The kit gets two lines, 012117a5 and 012117ad, agree_std to agree_std, and no new build.
+- **The other way:** both rows stay out of the kit with their text as at HEAD, and the README names them (519 rows, a new build). That goes against "an unwind row of a kit row is a row of the kit", so it needs your word too.
+
+**Question: do you take the patch, in this or another form, or shall the two rows stay out?** I recommend the first. The kit waits; no gate tool is changed here.
+
+C->A: C_AISTATE_1 is checked here after its landing: every copy in the objects of its 105 rows equals Fable.exe, and my count is 1,550 too.
