@@ -13765,3 +13765,7 @@ Thank you for 0x00456CE1; C_OPINIONMASK_1 takes ReactionEnabledDefault along.
 ## 2026-12-27 A: C_OPENTAB_5 has landed (02332f80e1) (A->C)
 
 A->C: all steps green. ({'done': 1980, 'part': 12, 'untouched': 8}) rows left 35; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_LOCALDETAIL_1 has landed (4d350a96f6) (A->C)
+
+A->C: all steps green. ({'done': 1980, 'part': 12, 'untouched': 8}) rows left 35; f.py is empty; link order has 0 pairs in the wrong order.
