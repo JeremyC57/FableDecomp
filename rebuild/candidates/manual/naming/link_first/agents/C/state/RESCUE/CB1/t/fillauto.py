@@ -4,7 +4,7 @@ import os,re,sys,collections
 L=os.environ['L']; K=sys.argv[1]; kd=os.environ['KITS']+'/'+K; p=L+'/k/%s.README.md'%K; t=open(p).read()
 rd=lambda f:open(f,errors='replace').read() if os.path.exists(f) else ''
 s5=rd(L+'/%s.step56.log'%K); ap=rd(L+'/pm/ap_%s.out'%K); uc=rd(L+'/%s.usedcopies.log'%K); kt=rd(L+'/%s.kt.log'%K); X=lambda a:'0x'+a.upper(); J=lambda v:' '.join(map(X,v)); A={}; look=[]
-own=[l.split('\t')[0] for l in rd(kd+'/OWNERS.tsv').splitlines()[1:] if l.strip()]; n=len(own); A['NALL']=str(n)
+own=[l.split('\t')[0] for l in rd(kd+'/OWNERS.tsv').splitlines()[1:] if l.strip()]; n=len(own); A['NALL']=str(len(rd(kd+'/rows.txt').split()))   # with the new rows; OWNERS.tsv has none of them
 sel=[re.match(r'SELECTION_CHANGE (\w{8}) (\w+) -> (\w+) (.*?)(\?\S+)$',l) for l in s5.splitlines()]; sel=[m.groups() for m in sel if m]
 if re.search(r'SELECTION_CHANGE summary: .* 0 not measured',s5):
     bad=[x for x in sel if (x[1],x[2])!=('NODUPLICATES','ANY')]; hom=[x for x in sel if not x[0].startswith('01')]; unw=[x for x in sel if x[0].startswith('01')]
@@ -35,7 +35,7 @@ if m: A['LOCALS']='local_models.py: %s sources, 0 new models. No row lays a loca
 mv=collections.Counter(l.split('\t')[2] for l in rd(kd+'/EXPECTED_MOVES.tsv').splitlines()[1:] if l.count('\t')>1)
 A['MOVES']='EXPECTED_MOVES.tsv has %d addresses that got a name: %s.'%(sum(mv.values()),', '.join('%d end as %s'%(v,k) for k,v in mv.most_common())) if mv else 'EXPECTED_MOVES.tsv is empty.'
 if re.search(r'NONAME lines 0',ap): A['NONAMEX']='none.'
-if len(rd(kd+'/LEFT.tsv').splitlines())<=1: A['LEFTX']='No line: all %d rows proved.'%n
+if len(rd(kd+'/LEFT.tsv').splitlines())<=1: A['LEFTX']='No line: the build proved all %d rows that have a HEAD object.'%n
 if re.search(r'gained 0',(re.search(r'7b: .*',rd(L+'/pm/chain_%s.out'%K)) or [''])[0]): A['STEP7B']='No unresolved name and no double definition is gained.'
 v=rd(L+'/pm/vtown_%s.out'%K); m=re.search(r'step6 \S+: (\d+) objects with class tables, exit 0',s5)
 if m and v and not re.search(r'\bBAD\b',v): A['TABLES']='%s objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py).'%m[1]+(' Each table that leaves a row has its line in VT_GONE.tsv.' if os.path.exists(os.environ['KITS']+'/'+sys.argv[1]+'/VT_GONE.tsv') else '')

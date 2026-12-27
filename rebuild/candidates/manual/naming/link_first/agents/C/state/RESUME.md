@@ -1,7 +1,7 @@
 # RESUME: account C, read this first
 
 State of 2026-12-27, 08:25 UTC. **Work goes on (owner, new chat, 27 Dec: "continue work with 2 agents").** Lane checked: compilers, checksums, five rows equal.
-Builders of this chat: CB1 = `ad37eb4469fdf3bd6` (C_SHOTTAB_1, C_HEROCOMBAT_1, C_CTCLIST_1, C_HEROEXP_1), CB2 = `a1e671b2c7328614b` (C_AISTATE_5, C_AISTATE_2, C_PSCTAB_1, C_PGUIDEF_1, C_STATICS_2). Watcher log_seen532 runs; next number 531.
+Builders of this chat: CB1 = `ad37eb4469fdf3bd6` (C_SHOTTAB_1, C_HEROCOMBAT_1, C_CTCLIST_1, C_HEROEXP_1), CB2 = `a1e671b2c7328614b` (C_AISTATE_5, C_AISTATE_2, C_PSCTAB_1, C_PGUIDEF_1, C_STATICS_2). Watcher log_seen535 runs; next number 531.
 The paragraphs below were written at the pause of 07:10; the rules and the kit table still hold.
 
 State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand finish, and then clears the chat. The working folder stays.
@@ -12,16 +12,18 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 
 **Second builder machine (owner, 27 Dec: "have your sub session start 2 agents as well, but make sure it updates its branch first"):** session_011aNt1XhjrfYtU4qDrkUzhG, branch `FullDecomp-B`, builders D1 (script tables) and D2 (engine tables). Told 08:35 UTC to merge FullDecomp-C first. Work page: agents/C/state/HANDOVER_TABLES/RESTART_2026-12-27.md. It asks for claims and readings through send_message; kits are fetched with `readkit.sh KIT b2`. Never merge FullDecomp-B into FullDecomp-C (part of a mail address stands in its history): take files only. Both run (09:05 UTC); D1 first researches all 111 script tables, the plan comes with its first kit.
 
+**Restart of 2026-12-27, 11:20 UTC:** the container came back with a disk from 04:21. The RESCUE backup of 10:27 was copied over it (lists restored_CB*.txt, old scripts in before_restore_scripts.tar). Both builders were resumed by id with their memory and make the lost hour again. Trees stood at old commits: check `git log -1` in every wt_* before use. research/rescue.py was repaired (inc/ headers, in.txt, all.txt, the coordinator's scripts); the backup runs every 30 minutes. How to restore: copy RESCUE/CBn over lanes/CBn, RESCUE/coordinator/research over research, join *.part files, RESUME.md and REFERENCE.md from agents/C/state.
+
 ## Do first
 1. Read this file, then `$S/REFERENCE.md` (rules, paths, helper scripts, backlog; long, sections 2, 3 and 7). Where they differ, this file is newer.
 2. `bash $S/research/sync.sh`, then read A's new entries since 73d5bd81e0 in the log. Check `git ls-remote -q origin refs/heads/FullDecomp-C`.
 3. Look with ListAgents whether the old builders still exist. Do not count on it: start two fresh builders with the files below. **Wait for the owner's word before resuming work.**
-4. Start the watcher for A's messages (command in REFERENCE.md section 3, next number log_seen532).
+4. Start the watcher for A's messages (command in REFERENCE.md section 3, next number log_seen535).
 
 ## Owner's orders in force
 - Kits by family, with the open tables of the same family in them (27 Dec): `$S/lanes/FAMILY_KITS.md`. Two builders, readers paused.
 - A lands. C never lands, never edits landed sources, rebuild/oracles or tools; proposals go to A under agents/C/for_a/.
-- Report the table count in closing messages, in short plain language. Count now: **1,633 of 2,000 tables done, 2,178 of 2,661 rows** (after C_SHOTTAB_1; the script counts a table as done when every listed row has changed, so tables that land with slot 0 as at HEAD have to be taken off by hand; `python3 $S/research/pe2/tcount.py`).
+- Report the table count in closing messages, in short plain language. Count now: **1,715 of 2,000 tables done, 383 rows left** (after C_BANKFILE_1; the script counts a table as done when every listed row has changed, so tables that land with slot 0 as at HEAD have to be taken off by hand; `python3 $S/research/pe2/tcount.py`).
 - No question to the owner is open.
 - The owner allowed taking the 99 name lines out of two old record files; done, findings unchanged.
 
@@ -31,17 +33,19 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 | C_BANK_CLASS_2, C_OPINIONVEC_1 | landed 27 Dec (181deea25d, c17e26e1af), compared, claims closed |
 | C_AISTATE_5 (CB2, 81 rows) | landed e059c78014, compared, claim closed |
 | C_AISTATE_2 (73 rows) | landed 0bf024b414, claim closed |
-| C_PSCTAB_1 (CB2, 31 rows) | trial 30 equal, tests passed; WAITS until C_BANKFILE_1 (B2, D2) has landed: both change engine/CResourceList.h and row 009cc9f0. Then it drops the row and puts its CResourceList switch on the new header |
+| C_PSCTAB_1 (CB2, 30 rows, without 009cc9f0) | free since C_BANKFILE_1 landed; only defines FABLE_RETAIL_CRESOURCELIST_SETRESOURCEUNLOADDELAY |
 | later: SetStockState (from A, 09:17) | home 0x00773C00 becomes ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z (all three PDBs) with callers 0x007751A0 0x00927DF0 0x00927EA0 0x00969470; read 0x00773E10 and 0x00927F30 too. No builder yet; claim first |
 | later: 0x006E2550 (from A, 09:23) | slot 0 of table 0x0125FFDC: make it a row of NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>; claimed by C; goes with a particle kit |
-| C_PGUIDEF_1 (CB2, 86 rows with 0064ae80 00643d0c 00643be2; DrawButton, DrawAbilityButton and Draw in one file) | two findings cured in the trial (protected constructor by an opt-in in CTBaseSingletonNoDefaultAlloc.h, claimed; PeekGuiDef stays strong, 3 thin rows of 0x00438570); builds after C_AISTATE_2; open work 004387F0 00438AA0 0043A080 0043A380 |
-| C_STATICS_2 (CB2, 56 rows with 0050df80: +004fe7f0 00514b50 00513880 00510da0 00512aa0 00514620 005159e0, maybe 0050df80) | A put 0x009E1690 on the MAY list (09:23); builds after C_AISTATE_2; two full gates from two root paths (wt_cb2_g, wt_cb2) |
+| C_PGUIDEF_1 (CB2, 85 rows with 0064ae80 00643d0c, WITHOUT 00643be2, which stays strong as at HEAD) | six rows share the unit of 0x00651B04 (00645099 0064ae80 00651b04 00643d0c 00646580 ...); C2DVector(position) spelling; copies 004118c0 0043cac0 as PK_DEBT lines, emitter 00651b04; built after C_STATICS_2 |
+| C_STATICS_2 (CB2, 56 rows) | first build of CB2; pairbind.py line 40 with two-lines stop and basepair.py made again; two full gates from two root paths; prekit 7 outside lines read (009d8570 open work) |
 | C_SHOTTAB_1 (CB1, 100 rows, 14 tables) | landed 06e0490ab7, compared, claim closed |
 | C_HEROCOMBAT_1 (CB1, 57 rows) | way A done; one T3_ADD line (pick-any debt) for 0045368c emitted by 006765a0 allowed 10:25 (unreferenced, home links first, read here); tool changes newrows.py, step7b.sh, ready.sh, vtleft.py accepted; build after C_CTCLIST_1 |
-| C_CTCLIST_1 (CB1, 38 rows) | read+accepted 803c183878; waits for A on gate step 5 patch (agents/C/tools/step5_anon, log 2026-12-27, b1c046fced); no -> 37 rows without 00804020 |
-| C_BANKFILE_1 (B2/D2, 50 rows) | read and accepted at 34b95336ef (copy research/bf1); gate after SCRIPTBIND; then fetch, store, hand over; C_PSCTAB_1 waits for its landing |
-| C_SCRIPTBIND_1 (B2/D1, 46 rows) | stored 2bcb216da1, queued by A 8b8f48c712; subtract 2 tables by hand (00d55e90, 00dbf2d0) |
-| C_LEVELWAD_1 (B2/D2, 2 rows 00501d30 00502170) | claimed; after C_BANKFILE_1 has landed; ask evidence for /Gr |
+| C_CTCLIST_1 (CB1, 38 rows) | read+accepted 803c183878; gate step 5 patch applied by A (beae3e4bac); kit folder lost at 11:20, built again at 4f868dd7c4; same sha -> full gate, then store |
+| C_BANKFILE_1 | landed e7b5839dd6, claim closed; lcheck still to run |
+| C_SCRIPTBIND_1 | landed 4f218bf912, claim closed; subtract 2 tables by hand (00d55e90, 00dbf2d0): 1,715 at 4f868dd7c4 (tcount says 1717, A too) |
+| C_ANIMPHYS_1 (B2/D2, 27 rows, 3 headers) | claimed, MAY lines in (5e8439ffee); builds now; A wants 0x0129DEA4 without its second name |
+| C_LEVELWAD_1 (B2/D2, 2 rows 00501d30 00502170) | claimed; free to build; ask evidence for /Gr |
+| later B2/D2 | C_GRAPHBANK_1, C_INPUTCON_1, C_FILEFONT_1, C_NAVSOUND_1: FullDecomp-B HANDOVER_TABLES/B2/research/ENGINE_PLAN.md; 0x00A5B710 is claimed by A |
 | C_SCRIPTCTOR_1 (B2/D1, 61 rows, 9 script headers, 45 tables) | claimed 10:00; in trial; A put 0x00CD4490 on the MAY list (09:57). Plan of six kits: FullDecomp-B 09a70076d2, HANDOVER_TABLES/B2/research/PLAN.md. Kit 3 needs a MAY line for 0x00F344C0 (??0CFeatDef@@QAE@XZ) |
 | C_HEROEXP_1 (CB1, 72 rows; one file with six functions: 006d6510 006d6590 006d6770 006d6850 006d6f60 006d6fa0) | drafts equal, trial again with 72 rows; 0x0064A060 left out until C_PGUIDEF_1 has landed; 0x007475C0 becomes CTCStealth::GetAudibilityMultiplier; private 0x006D73D0 with all five callers |
 

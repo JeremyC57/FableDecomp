@@ -43,10 +43,22 @@ An exit destructor has no text of its own: it includes the file that defines the
 |---|---|---|
 ANONTAB''',
 '''**The old names are gone.** `g_CStatic_009e5200_013badb4` and `g_list_013bb664` were searched in the sources, headers, tests, manifest and tables. The kit replaces every line that has one, with two exceptions that are no kit files: `rebuild/oracles/data_vas.tsv`, which the landing makes again from the bindings, and `tools/decomp_pipeline/linux_lane/lane_tools/coordinator/einit_proc/p3_pool.tsv` (lines 99 and 132), a list of work from an earlier round.''',
+'''**Six rows refer to a static map or set and to its size member at +4.** The variable has one name and one address; the reference to +4 is the same symbol with an addend. The builder takes the first line it finds for a name, so for three rows it would have bound the name to the address of the member. The kit keeps only the line of the variable itself.
+
+| Row | Variable | Bound at | Member | First line before |
+|---|---|---|---|---|
+| 0x0121F430 | `CTCAvoidRegionExit::DistMap` | 0x013BAF00 | 0x013BAF04 | right |
+| 0x01229E80 | `CTCAvoidRegionExit::DistMap` | 0x013BAF00 | 0x013BAF04 | the member |
+| 0x01223D40 | `CAFile::DebugReadOnlyDrives` | 0x013BCA04 | 0x013BCA08 | right |
+| 0x0122A4F0 | `CAFile::DebugReadOnlyDrives` | 0x013BCA04 | 0x013BCA08 | the member |
+| 0x012240C0 | `NProfileTimer::ProfilingInfo` | 0x013CA86C | 0x013CA870 | right |
+| 0x0122A7C0 | `NProfileTimer::ProfilingInfo` | 0x013CA86C | 0x013CA870 | the member |''',
 '''**0x006CC1E0 stays out.** It names `AgentLists` only in a comment; its object does not refer to 0x013D2834.''']
 TESTS='The tests of 0x0077F510 and 0x0077F650 have the new signature and names. No other test changes. Every row\'s test was run with the new text and passes.'
 COMMENTS='The heads of the static rows name the three PDBs and the object file there. 0x004CDB10 said that the PDBs have no name for the map; they have `AttitudeSymbols`.'
 OPEN='''- Rows outside the kit that still call one of its functions by another name: 0x00A399E0 (`~CCRCSymbolMap`, 0x004D1D50), 0x00B3EB90, 0x00BDB060, 0x00BDB310 and 0x00BDB5A0 (`~CVertexShaderConstantLayout`, 0x0098D710), 0x009D8570 (`_Rb_tree::_M_erase`, 0x009D8460).
+- 0x009D8570 and 0x009D8530 are the destructor and the constructor of `std::map<long, NProfileTimer::CProfilingInfo>`; both names stand in FableWin.pdb and Ego_d.pdb. Their rows have made-up names and are not in this kit.
+- Three functions without a row refer to a destructor or an operator that the kit names: 0x0090B940 jumps to 0x0090B750, 0x00A47F50 jumps to 0x00A47EF0, and the code at 0x00999968 calls 0x0099A1F0.
 - 0x00769270 is left out. Its pair is 16 bytes (long, bool, CCharString, long); a pair with `CProfilingInfo` of the PDBs (16 bytes, a double at the end) is 24. So the type in its name is wrong, and the right one is not known.
 - 0x0090AC50 declares `ListOfSocketContainers` as public in a local class. Its object does not refer to the variable, so no name is affected.
 - Functions of `std::set<signed char>` without a row: 0x005145E0 (constructor of the tree), 0x005159A0 (constructor of the set) and 0x00515A30, which calls 0x00514B50 at 0x00515A3D (by its form `set::insert`).
