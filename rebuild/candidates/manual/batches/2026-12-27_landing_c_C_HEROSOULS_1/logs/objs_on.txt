@@ -1,0 +1,1 @@
+$S/land_c_C_HEROSOULS_1/lv/00/d7/00d7dd80/00d7dd80.obj $S/land_c_C_HEROSOULS_1/lv/00/d8/00d83dc0/00d83dc0.obj $S/land_c_C_HEROSOULS_1/lv/00/d8/00d88540/00d88540.obj
