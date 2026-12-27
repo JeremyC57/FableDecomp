@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp b/rebuild/src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp
+index f0c28a9..1a008eb 100644
+--- a/rebuild/src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_CPlayerGui_0043b570.cpp
+@@ -81,6 +81,8 @@
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "engine/CPlayerGui.h"
++#include "engine/NPlayerGui_CScreenMessage.h"
++#include "engine/NPlayerGui_CScriptScreenText.h"
+ #include "engine/CPlayerGuiDef.h"
+ #include "engine/NPlayerGui_CDrawNPCName.h"
+ #include "engine/CDefinitionManager.h"
+@@ -142,8 +144,6 @@ namespace { extern CCharString GUI_FONT_NAME; }                               //
+ 
+ namespace NPlayerGui {
+ // List elements (Ego_r.pdb sizes; only the node size matters to the list constructors here).
+-class CScriptScreenText { public: unsigned char _body[0x18]; };          // Text, VPos, Colour, FontName, FrameAdded
+-class CScreenMessage { public: unsigned char _body[0x10]; };             // Text, FramesToShowFor, NumberOfCharactersShowing, LinesInText
+ // Stat bars (ctor ??0<bar>@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z; sizes from the `new` here).
+ // Illustrators: ??0<draw>@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@...@std@@@Z, sizes from the `new` here.
+ class CDrawCombatMultiplier : public CDrawBase { public: CDrawCombatMultiplier(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064E2A6

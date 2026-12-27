@@ -268,6 +268,7 @@ public:                                                                   // Gui
     std::list<long> OracleSymbols;
     std::vector<CEnginePrimitiveHandle> OraclePrimitiveHandles;
     void Clear();                                                        // 0x00647319
+    void Update();                                                       // 0x0064A32E
 private:
     CWideString Name,Text;
     std::list<CCountedPointer<CQuestInfoElement> > Elements;

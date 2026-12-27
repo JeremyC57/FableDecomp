@@ -52,12 +52,12 @@ class CDrawMeleeActionButtonEffects; class CDrawSpiritScores; class CDrawSpiritT
 class CDrawNPCName; class CDrawBase; class CStatBar; class CCrimeStatBar; class CMultiStatBar; class CAutoPickupBar;
 class CScriptScreenText; class CScreenMessage;
 }
-enum EPlayerGuiMode { };                                             // W4EPlayerGuiMode@@ (enumerators not needed here)
+enum EPlayerGuiMode { PLAYER_GUI_OPEN, PLAYER_GUI_CLOSED, PLAYER_GUI_OPENING, PLAYER_GUI_CLOSING };   // Ego_r.pdb and FableWin.pdb
 #endif
 #if defined(FABLE_RETAIL_CPLAYERGUI_GUIMODE) && !defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
 // Opt-in (chunk 898, row 0x00654438 NPlayerGui::CDrawQuestInfo::Draw reads its own EPlayerGuiMode GuiMode): the enum alone, for TUs
 // that do not take the full member list.
-enum EPlayerGuiMode { };                                             // W4EPlayerGuiMode@@ (enumerators not needed here)
+enum EPlayerGuiMode { PLAYER_GUI_OPEN, PLAYER_GUI_CLOSED, PLAYER_GUI_OPENING, PLAYER_GUI_CLOSING };   // Ego_r.pdb and FableWin.pdb
 #endif
 class CThing;class C3DVector;
 #ifdef FABLE_RETAIL_CPLAYERGUI_UPDATEMONEY
@@ -593,6 +593,9 @@ public:
     void InitialActivate();                                              // 0x0043A380
     void AddScreenMessage(const CWideString& text);                      // 0x00438AA0
 private:
+    void UpdateRenown();                                                 // 0x00439E00
+    void UpdateMorality();                                               // 0x00439F20
+    void UpdateCrime();                                                  // 0x004385F0
     void UpdateTimer(const CInterpolationInfo::CInterpolationInfoSet& set, float opening_time, float closing_time, EPlayerGuiMode& mode, float& timer) const;   // 0x00437500
     void RenderUpdateGuiTimers(const CInterpolationInfo::CInterpolationInfoSet& set) const;   // 0x004387F0
 public:
