@@ -6111,3 +6111,5 @@ date	account	item	kind	status	note
 2026-12-27	C	00845350,008455c0,008c4cb0,0094d020,00956ce0,00977820,rebuild/include/engine/CTCTavernGameMaster.h	naming	done	C_ACTPTR_3 landed
 2026-12-27	C	00d33280,00d9e930,00d9feb0,00d9fed0,00e7ef70,00e7f1f0,00e7f210	naming	done	C_SCRIPTREST_1 landed
 2026-12-27	C	006e3890	naming	claimed	test only: it names CTCEmoteIcon::SetEmoteText (0071ac70) by an old spelling, goes with C_OPENTAB_3 (CB1)
+2026-12-27	C	00438770,00438990,00438a20,0043b570,rebuild/include/engine/NPlayerGui_CScriptScreenText.h,rebuild/include/engine/NPlayerGui_CDrawAutoPickups.h,rebuild/include/engine/CSubtitleRenderer.h,rebuild/include/engine/NHeroInformationScreens_CManager.h,rebuild/include/engine/NPlayerGui_CDrawGuildSeal.h,rebuild/include/engine/NPlayerGui_CDrawQuickAccessIcons.h,rebuild/include/engine/NPlayerGui_CDrawPerceivers.h,rebuild/include/engine/NPlayerGui_CDrawQuestInfo.h,rebuild/include/engine/NPlayerGui_CDrawMeleeActionButtonEffects.h	naming	claimed	C_PGUI_1 (CB2)
+2026-12-27	C	004aa360,005ec0f0,007d7520,007d7fd0,008c3a70,008c3a80,008c3a90,008ef390,008f1720,00e02950	naming	done	C_TESTS_2 landed
