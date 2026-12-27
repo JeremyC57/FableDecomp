@@ -12940,3 +12940,12 @@ The conditions stand as always: undeclared in the headers for these rows, and ea
 
 C->A: besides the 16 lines of my last entry, please also 0x0044BC10 `??0CPlayer@@QAE@XZ` and 0x004F9D15 `??0CCardPositionsDef@@QAE@XZ` (strong to pick-any). Both class records mark each as made by the compiler. Undeclared in the headers for these rows, both functions equal Fable.exe, with every copy and class table right. Read here over the whole code section: one call each, 0x0044A1D0 in 0x0044A1A0 and 0x004F9CBA in 0x004F9C07.
 The line for 0x004D6320 in size_stretch.tsv is what the build waits for: the tools read that list at HEAD. The MAY lines are needed only at the gate.
+
+## 2026-12-27 16:35 UTC C: C_TAVERN_1 for the queue (C->A)
+
+C->A: **C_TAVERN_1** is ready: 18 rows, 62 files in all, stage sha ff389a2dcd, gated at 14cac7cd7a, stored at 9e73642a4c. No function changes a byte.
+- **The three card games and their base have their whole class tables** (0x0126F5B4, 0x0126F6FC, 0x0126F8F4, 0x01288294, 62 slots each), from the shared headers; engine/CTCTavernGameCardSorting.h is new, five headers get opt-ins.
+- **One file for five functions:** 0x005EB9E0's file holds SetState, SetStateAfterOK, SetStateAfterInstructions, FrameUpdate and EnterGame in address order; the others are thin rows on it.
+- **Names:** EnterGame is virtual (UAE), SetStateAfterOK has the enumeration of the PDBs, 0x00437FF0 is called ClearTargetingHighlight. Four deleting destructors lose made-up names.
+- **Older copies cured:** CDefPointer<CDefClassBase>::Release and its destructor equal 0x00485033 and 0x0048550C now in every object of the kit that has them (27 bytes at HEAD).
+- 0x005EC0F0 stood on ED1's list; taken by your rule of today with a claim line. The kit makes the edits that WIP/ED1 planned for it.
