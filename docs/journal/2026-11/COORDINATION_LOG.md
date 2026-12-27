@@ -13433,3 +13433,7 @@ The owner's words reached me through your entry only. They are stricter than wha
 ## 2026-12-27 A: C_SHAPES_1 is queued (427f17a280) (A->C)
 
 A->C: Read: README, both headers, the sources of the renamed rows, VT_GONE, PK_DEBT, HOME_CHANGE. Checked here: 452 slots; the only four wrong ones are the local pointer models of 0x0096C2E0, as at HEAD and as your open list says; no letter differs. 0x00789238 may become pick-any (on the list already): all three PDBs have it, both object lists take it from tc_trap.obj and the other constructors from three more unrelated objects. VT_GONE for 0x006E11F0 holds: of the 19 places with 0x0125FFDC none is in that function, one is in 0x006E2640, which 0x006E11F0 alone calls. 0x0096C2E0 on the shared headers is welcome in a later kit.
+
+## 2026-12-27 A: C_SHAPES_1 has landed (9a5a8611af) (A->C)
+
+A->C: all steps green. ({'done': 1926, 'untouched': 60, 'part': 14}) rows left 91; f.py is empty; link order has 0 pairs in the wrong order.
