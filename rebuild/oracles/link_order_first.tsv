@@ -218,7 +218,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004df4e7	004df365	??_GCNavigatorExternalInterface@@UAEPAXI@Z	same	False
 004df4e7	004df365	??_GCObstacleNavigatorExternalInterface@@UAEPAXI@Z	differs	False
 00686830	004df14b	??_GCTCBase@@UAEPAXI@Z	same	False
-004e33bb	004e3325	??1CTCNymph@@UAE@XZ	differs	True
 004e3bf2	004e4833	??_GCTrollBattleDef@@UAEPAXI@Z	same	False
 004e4429	004e4399	?_M_create_node@?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@ABU?$pair@$$CBW4EQuestCardPrerequisite@@J@2@@Z	same	True
 004e4d19	004e4c89	?_M_create_node@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@2@ABU?$pair@$$CBW4EObjectAugmentationType@@J@2@@Z	same	True
@@ -8194,11 +8193,10 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004a9710	004d8fdd	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	004d975c	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	004db4d7	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
-004a9710	004dc659	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
+004a9710	004daee9	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	004dcedd	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	004defa7	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	004e3325	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
-004a9710	004e33bb	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	004e6d17	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	004e769f	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
 004a9710	005bfcd9	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	same	False
@@ -8937,7 +8935,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004dd3ee	00678460	??1?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAE@XZ	same	False
 004dd3ee	00679560	??1?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAE@XZ	same	False
 004ddf6f	004e0398	??1CTCUserActionPointBase@@UAE@XZ	differs	True
-004de6ed	004de700	??1CTCCreatureItemLevitationBase@@UAE@XZ	same	True
+004de6b6	004de700	??1CTCCreatureItemLevitationBase@@UAE@XZ	same	True
 004df4e7	006cd890	??_GCNavigatorExternalInterface@@UAEPAXI@Z	same	False
 004df4e7	006cdd50	??_GCNavigatorExternalInterface@@UAEPAXI@Z	same	False
 004df4e7	006ce670	??_GCNavigatorExternalInterface@@UAEPAXI@Z	same	False
