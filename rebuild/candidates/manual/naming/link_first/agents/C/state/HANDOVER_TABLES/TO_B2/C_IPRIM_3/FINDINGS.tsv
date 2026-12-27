@@ -1,0 +1,3 @@
+address	source	move	note
+00baa380	tracker	rtti_identified->catalog_standin	predicted rtti_identified->agree_pdb
+00e00660	tracker	standin->agree_unverified	predicted no move

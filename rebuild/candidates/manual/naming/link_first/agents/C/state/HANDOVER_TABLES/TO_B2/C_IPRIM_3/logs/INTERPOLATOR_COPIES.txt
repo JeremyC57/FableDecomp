@@ -1,0 +1,62 @@
+Copies in the objects of the landed rows, compared with the home's object (comdat_cmp.py); the landed objects are compiled from the texts before this kit.
+"DIFFERENT" lines: see the note after them.
+
+## ??0C3DAnimationBlendState@@QAE@XZ home 004c2dd0
+004bd6e0 IDENTICAL
+004c3cd0 IDENTICAL
+0070c590 IDENTICAL
+0070d940 IDENTICAL
+0070e2a0 IDENTICAL
+0070e710 IDENTICAL
+0070fe30 IDENTICAL
+00bd6b90 IDENTICAL
+00bd6df0 IDENTICAL
+00bd92e0 IDENTICAL
+00bd94e0 IDENTICAL
+00bd9710 IDENTICAL
+00bd9830 IDENTICAL
+00bd9940 IDENTICAL
+rows without it 6
+## ??0C3DAnimationInterpolator@@QAE@XZ home 004c2e20
+004bd6e0 IDENTICAL
+004c3cd0 IDENTICAL
+00bd6b90 IDENTICAL
+00bd6df0 IDENTICAL
+00bd9250 DIFFERENT
+00bd92e0 IDENTICAL
+00bd94e0 IDENTICAL
+00bd9710 IDENTICAL
+00bd9830 IDENTICAL
+00bd9940 IDENTICAL
+rows without it 5
+## ??0C3DOrientationInterpolator@@QAE@XZ home 004c2110
+004be4e0 IDENTICAL
+004c2130 IDENTICAL
+006e1620 IDENTICAL
+00703590 IDENTICAL
+00af0380 IDENTICAL
+00b9e8c0 IDENTICAL
+00bd6b90 IDENTICAL
+00bd6df0 IDENTICAL
+00bd9250 IDENTICAL
+00bd92e0 IDENTICAL
+00bd94e0 IDENTICAL
+00bd9710 IDENTICAL
+00bd9830 IDENTICAL
+00bd9940 IDENTICAL
+rows without it 6
+## ??0C3DPositionInterpolator@@QAE@XZ home 004c20d0
+004bc0e0 IDENTICAL
+00703590 IDENTICAL
+00af0380 IDENTICAL
+00bd6b90 IDENTICAL
+00bd6df0 IDENTICAL
+00bd9250 IDENTICAL
+00bd92e0 IDENTICAL
+00bd94e0 IDENTICAL
+00bd9710 IDENTICAL
+00bd9830 IDENTICAL
+00bd9940 IDENTICAL
+rows without it 5
+
+Note: 0x00BD9250 is a row of this kit; its object is made from a new text here, and its copy is identical (checked on the built object).

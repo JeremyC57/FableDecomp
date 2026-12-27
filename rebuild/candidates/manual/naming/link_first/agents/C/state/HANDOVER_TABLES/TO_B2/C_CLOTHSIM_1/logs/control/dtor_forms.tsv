@@ -1,0 +1,28 @@
+Sizes of the four deleting destructors in the unit's object and the destructor that each one calls. Retail: 75 expanded, 30, 75 expanded, 30.
+variant	??_G MeshBase	??_G StaticMesh	??_G AnimatedMesh	??_G 2DAnimatedMesh
+order 012345	75 expanded	30 -> ~MeshBase	75 expanded	30 -> ~AnimatedMesh
+order 543210	75 expanded	30 -> ~MeshBase	75 expanded	30 -> ~AnimatedMesh
+order 013452	75 expanded	30 -> ~MeshBase	75 expanded	30 -> ~AnimatedMesh
+order 012354	75 expanded	30 -> ~MeshBase	75 expanded	30 -> ~AnimatedMesh
+order 501234	75 expanded	30 -> ~MeshBase	75 expanded	30 -> ~AnimatedMesh
+order 012543	75 expanded	30 -> ~MeshBase	75 expanded	30 -> ~AnimatedMesh
+order 012453	75 expanded	30 -> ~MeshBase	75 expanded	30 -> ~AnimatedMesh
+/Gr	75 expanded	30 -> ~MeshBase	75 expanded	30 -> ~AnimatedMesh
+/Os	28 -> ~MeshBase	28 -> ~MeshBase	28 -> ~MeshBase	28 -> ~MeshBase
+/O1	28 -> ~MeshBase	28 -> ~MeshBase	28 -> ~MeshBase	28 -> ~MeshBase
+/Ob1	30 -> ~MeshBase	30 -> ~MeshBase	30 -> ~MeshBase	30 -> ~MeshBase
+/Ob0	30 -> ~MeshBase	30 -> ~StaticMesh	30 -> ~AnimatedMesh	30 -> ~2DAnimatedMesh
+/Gr /Os	28 -> ~MeshBase	28 -> ~MeshBase	28 -> ~MeshBase	28 -> ~MeshBase
+/Oy-	77 expanded	33 -> ~MeshBase	77 expanded	33 -> ~AnimatedMesh
+/d2inlT0	75 expanded	30 -> ~MeshBase	75 expanded	30 -> ~AnimatedMesh
+/d2inlT20	30 -> ~MeshBase	30 -> ~MeshBase	30 -> ~MeshBase	30 -> ~MeshBase
+/d2inlT40	30 -> ~MeshBase	30 -> ~MeshBase	30 -> ~MeshBase	30 -> ~MeshBase
+/d2inlT80	75 expanded	30 -> ~MeshBase	75 expanded	30 -> ~AnimatedMesh
+/d2inlT200	134 expanded	30 -> ~MeshBase	134 expanded	30 -> ~AnimatedMesh
+inline_depth(0)	30 -> ~MeshBase	30 -> ~StaticMesh	30 -> ~AnimatedMesh	30 -> ~2DAnimatedMesh
+inline_depth(1)	51 expanded	30 -> ~MeshBase	30 -> ~MeshBase	30 -> ~AnimatedMesh
+inline_depth(2)	51 expanded	30 -> ~MeshBase	51 expanded	30 -> ~AnimatedMesh
+inline_depth(3)	71 expanded	30 -> ~MeshBase	51 expanded	30 -> ~AnimatedMesh
+auto_inline(off)	30 -> ~MeshBase	30 -> ~StaticMesh	30 -> ~AnimatedMesh	30 -> ~2DAnimatedMesh
+auto_inline(off) at the end of the file	51 expanded	30 -> ~MeshBase	51 expanded	30 -> ~AnimatedMesh
+25 compiles; order numbers: 0 simulation base constructor, 1 mesh base constructor, 2 mesh base destructor, 3 static, 4 animated, 5 2D animated

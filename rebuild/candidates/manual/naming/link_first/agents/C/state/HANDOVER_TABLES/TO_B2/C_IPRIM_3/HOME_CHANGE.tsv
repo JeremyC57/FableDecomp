@@ -1,0 +1,10 @@
+address	from	to	rule
+004c20d0	NODUPLICATES	ANY	inline constructor of a shared header; Fable.exe has it inline at 0x00BD92E0 (home_change.py MAY list)
+004c2110	NODUPLICATES	ANY	inline constructor of a shared header; Fable.exe has it inline at 0x00BD92E0 and 0x00B9E8C0 (home_change.py MAY list)
+004c2dd0	NODUPLICATES	ANY	inline constructor of a shared header; Fable.exe has it inline at 0x00BD92E0 (home_change.py MAY list)
+004c2e20	NODUPLICATES	ANY	inline constructor of a shared header; Fable.exe has it inline at 0x00BD92E0 (home_change.py MAY list)
+00bd92e0	NODUPLICATES	ANY	inline constructor of a shared header; Fable.exe has it inline in both factories 0x00BD6DF0 and 0x00BD6B90 (home_change.py MAY list)
+00bd94e0	NODUPLICATES	ANY	inline constructor of a shared header; Fable.exe has it inline in both factories 0x00BD6DF0 and 0x00BD6B90 (home_change.py MAY list)
+00bd9710	NODUPLICATES	ANY	inline constructor of a shared header; Fable.exe has it inline in both factories 0x00BD6DF0 and 0x00BD6B90 (home_change.py MAY list)
+00bd9830	NODUPLICATES	ANY	inline constructor of a shared header; Fable.exe has it inline in both factories 0x00BD6DF0 and 0x00BD6B90 (home_change.py MAY list)
+00bd9940	NODUPLICATES	ANY	inline constructor of a shared header; Fable.exe has it inline in both factories 0x00BD6DF0 and 0x00BD6B90 (home_change.py MAY list)
