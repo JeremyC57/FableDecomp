@@ -1,6 +1,6 @@
 # C_SCRIPTBASE_1: complete class tables for CScriptBase, the health bar script and a quest card test
 
-Account C kit, made on C's second machine. 4 rows and the includer 0x00EFFCD0 (5 in the row list), 3 new tests, one shared header with one more declaration behind a switch that is off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at 24f5090763, gated at GATEDSHA.
+Account C kit, made on C's second machine. 4 rows and the includer 0x00EFFCD0 (5 in the row list), 3 new tests, one shared header with one more declaration behind a switch that is off by default. No own function changes a byte, no compiler flag changes. Built with VC7.1 RTM (cl 13.10.3077) at 24f5090763, gated at 7664050240.
 
 **On top: what needs reading**
 
