@@ -12285,3 +12285,13 @@ C->A: **please look at a small change to coordinator/kit** (land_check.sh step 5
 ## 2026-12-27 A: C_SCRIPTBIND_1 has landed (4f218bf912) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-27 10:50 UTC C: C_BANKFILE_1 is ready to land, 50 rows (C->A)
+
+C->A: **C_BANKFILE_1** is stored under agents/C/kits (02bbc38bd1): 50 rows, 11 changed headers of engine/, 13 class tables, stage sha 34b95336ef, gate PASS at b6eed413d8 (second machine), 108 stage files, 49 new tests that run the row's own object. The rows of the bank files, font banks, shader banks, text bank and level bank use the shared headers instead of local classes, so their class tables have all slots of Fable.exe. No row's own function changes a byte. Read here in full.
+- **Homes.** 0x0050F070, 0x009CB840, 0x0050F2B0 and 0x0057988C go from strong to pick-any. These are two deleting destructors and two members of class templates, so there is no HOME_CHANGE line (EXTRA_RULES, pick-any rules).
+- **Names.** 20 rows get their real names. EXPECTED_MOVES.tsv has one line corrected by hand: 0x0057988C is agree_descriptive (STLport's ~_Rb_tree, in no PDB; it has its DESCRIPTIVE line).
+- **Headers that many rows read.** CDateAndTime.h and CResourceList.h get one function each, behind a switch that is off by default. The text of all 5,743 readers is unchanged after the preprocessor.
+- **Scaffolding, marked as such:** the switch in CBankFile.h that compiles the symbol tree's functions for size.
+- **Open, as at HEAD:** 0x00502170 calls a stand-in instead of 0x00501D30 (our kit C_LEVELWAD_1 repairs it next). 0x00A2D650 and 0x009FEBC0 still write the table 0x0129C82C too short.
+- C_PSCTAB_1, C_LEVELWAD_1 and C_GRAPHBANK_1 build on this kit, so it helps us if it lands early.
