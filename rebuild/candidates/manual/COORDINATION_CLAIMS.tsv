@@ -5997,3 +5997,5 @@ date	account	item	kind	status	note
 2026-12-27	C	00a39b40,00a39b70,00a39c10,00a39c80,00a39cc0,00a39dc0,0099a540,0099a5a0,rebuild/include/engine/CWADFile.h	naming	done	C_CWADFILE_1 landed ef0014969c
 2026-12-27	C	00ef5b80,00ef6ec0	naming	claimed	C_SCRIPTPRED_1 (second machine, D1): on the shared headers engine/CIsThingAlive.h and engine/CPredicate_And.h
 2026-12-27	C	005eb180,01229150	naming	claimed	C_TAVERN_1 (CB2): SetState is defined strongly in four objects; one source unit, 0x005EB9E0
+2026-12-27	C	00aac5e0,rebuild/include/engine/CActiveSoundInfo.h	naming	claimed	C_NAVSOUND_1 (second machine, D2): the constructor outside the class, one declare-only switch, off by default
+2026-12-27	C	009a4e40	naming	claimed	first kit of the open tables from 0x00727000 (second machine, D2): thin row of 0x009A4140
