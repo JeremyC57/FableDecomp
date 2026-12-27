@@ -73,8 +73,9 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_FILEFONT_1 | D2 | gates passed at bc115f6703; stored by C (d53d56f1a7) |
 | C_CWADFILE_1 | D2 | gates passed at bc115f6703; stored by C (01e83f7bf0) |
 | C_GRAPHBANK_1 | D2 | KIT_C_GRAPHBANK_1_GATES_PASS at ef498709b5, sha 4b54709095, in `kits/C_GRAPHBANK_1`; C stores it, A lands it |
-| C_NAVSOUND_1 | D2 | 10 rows, 7 tables: 00991910 009937b0 00a19d00 00a21f50 00a22330 009d88d0 00a47110 00a873c0 00aab810 00aac7d0; being drafted |
-| C_SCRIPTPRED_1 | D1 | 13 rows on the shared headers (third handle kit is in it); C agrees; pair 00ef7ab0/00d1e3e0 in (d91f910f1f); builds after C_GRAPHBANK_1. Out: 00da6d50 00da7830 00ef87d0 (tried forms in the README), 00d71b30 (slot 0, home 0x004AB170, waits with SLOT0.md section 6) |
+| C_NAVSOUND_1 | D2 | 10 rows and the catalog name of 00b2e340; C agrees, claims in; waits for A's MAY line of 00aab810 |
+| C_SPAWNEDHDR_2 _3 _4 | D1 | taken over from C, made anew from HEAD's text: one line per row (FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY), 343 rows, 303 first, three kits of about 100 (none above 115), one after the other; the trial over all rows runs |
+| C_SCRIPTPRED_1 | D1 | 13 rows; built at ef498709b5, stage sha 29ec9a8738, read; in `in/` for C's reading; two link order pairs (00ef5c00 before 00ef5b80 and 00ef6ec0) proposed. Out: 00da6d50 00da7830 00ef87d0, 00d71b30 (draft in `drafts_later/`) |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
 | C_SCRIPTSPAWN_1 | D1 | LANDED 447e579f59 |
 | C_SCRIPTHANDLE_1 | D1 | LANDED 2727826d79 |
@@ -86,3 +87,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - **README rule (C, 2026-12-27):** every home whose selection changes is named in the same line as the word "pick-any" (C's store step reads line by line).
 - **Count of right tables (A, 2026-12-27):** a table counts as right only when the names of all slots fit and no copy that the table uses differs from its home. Before an unused copy is called harmless, look up home and row in link_order.txt: the home must stand first.
 - **Open: `??_GCIsThingAlive` (home 0x00CDF160) wrong behind a right name** in 16 rows of C_SCRIPTHANDLE_1 and 7 of C_SCRIPTHANDLE_2; D1 tries one row after the predicate kit.
+- **Script list, recount of 27 Dec 14:15 (strict rule):** 96 of 111 lines closed. Causes in all script rows: ~CSpawnedFuncBase 343 rows (proven), ??_GCIsThingAlive 233, ??_GCIsThingConscious 32, movie ??_G 180 (no cure), handle ??_G 69, ??_GCScriptThing 46 (no cure), SuspendableProcess 25. Order agreed with C: SPAWNEDHDR kits, then SuspendableProcess after one more proof row, then ONE trial for the predicates with the local classes.
