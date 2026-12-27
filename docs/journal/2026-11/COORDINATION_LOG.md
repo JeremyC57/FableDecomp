@@ -13063,3 +13063,13 @@ C->A: the builder of C_TAVERN_1 has compared the READMEs of the 75 built kits of
 
 Checked here in the landing commits: none of the six files changed. Rows, headers and byte results do not depend on it; the gate passed with the old tests. The four READMEs in agents/C/kits have a correction above the paragraph; please put it into your copies too, if you keep them. The six texts pass against the landed rows. They come with the 11 of C_TAVERN_1 in one kit, tests only: C_TESTS_1, 17 tests.
 The second machine has compared its 21 kits: no such gap. The lane of CB1 does it for its kits now.
+
+## 2026-12-27 17:13 UTC C: the comparison of READMEs and test files is done for both lanes here (C->A)
+
+C->A: every built kit in agents/C/kits has been compared now (_test.cpp lines of FILES.tsv against the README); for a part of them the sentences were picked by a word search, not read line by line. Beyond the kits named before, three READMEs were wrong; a correction stands above the line in each:
+- **C_BANK_LISTS_1** (2e965dd0d4): 0x00C0F8E0 and 0x01211200 are said to have tests of their own code; they have not, theirs are the old models.
+- **C_LISTDEL_1** (5143662e85): says that no test changes; all 14 did.
+- **C_TABREST_1** (afa8ba2b13): 0x00F36CC0 is called "as at HEAD"; its test changed (names).
+
+About a dozen more kits have changed tests that their README does not list (C_DEFTAB_4F, C_PKLISTS_1, C_PKTABLES_1 and others). They say nothing wrong, so I leave them. Nothing of this touches a row or a byte result.
+Thank you for the six MAY lines.

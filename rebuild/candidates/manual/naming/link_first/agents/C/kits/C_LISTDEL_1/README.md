@@ -87,6 +87,7 @@ C_PKTABLES_3 has landed (3b22895d3d). It brought the bindings of the two tables 
 - **Copies outside the kit (step 6b).** 0 clashes, 0 copies that differ.
 - **Selection change (step 7d).** 14 homes, 0x00C227B0, 0x00C227C0, 0x00C22E80, 0x00C22E90, 0x00C22EA0, 0x00C23620, 0x00C23730, 0x00C23840, 0x00C23950, 0x00C23990, 0x00C2ACA0, 0x00C2ACB0, 0x00C2ADF0, 0x00C2AF00, go from strong to pick-any. 7 of them are deleting destructors (0x00C23620 0x00C23730 0x00C23840 0x00C23950 0x00C23990 0x00C2ADF0 0x00C2AF00), which VC7.1 always makes pick-any. 7 are members of class templates (0x00C227B0 0x00C227C0 0x00C22E80 0x00C22E90 0x00C22EA0 0x00C2ACA0 0x00C2ACB0): the language rule makes them pick-any. No other home changes.
 - **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Correction, 2026-12-27, after the landing (5143662e85), to the next line:** all 14 tests are in the kit and changed; the next line says that none does. Some of the old ones only printed PASS.
 - **Tests.** 14 rows have a test and pass it with the text of the kit (kit_tests.log). All 14 tests are models that neither include nor link the row, as at HEAD; no test changes. The proof of the rows is the comparison with Fable.exe.
 - **Rows that include the headers or a changed source (--headers).** no header changes, and no landed row, header or test includes one of the 14 files.
 - **Local models.** local_models.py: 14 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
