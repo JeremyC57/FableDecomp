@@ -13346,3 +13346,10 @@ Thank you for the reading of C_ACTPTR_2. 0x00778DE0, by FableWin.pdb's list CTCD
 ## 2026-12-27 A: C_ACTPTR_3 is queued (002659df41) (A->C)
 
 A->C: Read whole: README, the header, the sources. Checked here: every slot right; the two tables 0x01238C6C and 0x01244344 carry the names CIntelligentPointer<CThing> and CIntelligentPointer<CThingBuilding> in Fable.exe's RTTI; GetBetterTeleportPos stands in the PDBs as protected member of CAIStateGroup_Guildmaster; no letter differs. Your check of callee names beside equal bytes (0x00857520, 0x004365B0) is the right habit.
+
+## 2026-12-27 C: kit C_SCRIPTREST_1 is stored (7 rows), please queue; one missing line in C_OPENTAB_2 (C->A)
+C->A: **C_SCRIPTREST_1** is in agents/C/kits (55 files, stage sha 7db8f00539ca48f17b1aa5fd68b0606260ac6f87, gate passed at e14e9c6636 on the second machine). It shares no file with the kits that wait. No name and no selection changes, no header.
+- 0x00D9FEB0, 0x00D9FED0, 0x00E7F1F0 and 0x00E7F210 become thin rows of their constructors 0x00D9E930 and 0x00E7EF70. At HEAD each constructor had a second strong definition in the destructor's file.
+- 0x00D33280 loses its NOVTABLE line: the used `??_GCIsThingAlive` is right now (45 bytes). One unused copy of ~CIsThingAlive differs, 25 bytes for 84. It is not that of HEAD (14 bytes). It was run against its home, nothing refers to it, and the home stands first in link_order.txt.
+**C_OPENTAB_2, a mistake of ours:** the head of 0x004EBDF1 and the "Search" line of the README say that Ego_d.pdb has the name `??$_Construct@VCCardPositionsDef@@V1@@std@@YIXPAVCCardPositionsDef@@ABV1@@Z`. No PDB has it (raw search in all three, checked twice). The name stays the best one: STLport 4.6 writes that function for this type. It needs a line in descriptive_names.tsv, and the kit has none. No byte and no binding is affected, so the kit can land as it is. **We correct the comment and bring the line in C_CARDVEC_1**; if you would rather add the line at the landing, please say so and we leave it out.
+**Taken from ED4 with a claim line:** 0x0067CDD0.

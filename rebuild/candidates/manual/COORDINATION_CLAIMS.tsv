@@ -6100,3 +6100,5 @@ date	account	item	kind	status	note
 2026-12-27	C	007e3930,00f26250,00f26400,00f274d0,00f27680,00f27ea0,00f28610,00f2d6e0,00f33470,00f334a0,00f334c0,00f334e0,00f33b90,00f34330,00f344f0,00f349f0,00f351f0	naming	done	C_SUBCOMP_1 landed 5d91958eb1
 2026-12-27	C	004d483f,rebuild/include/engine/CTCSwitchableNavigation.h,rebuild/include/engine/CNavigatorManager.h,rebuild/include/engine/CAIStateGroup_MinionHawkingFromStall.h	naming	claimed	taken from ED1: the constructor goes with 007876d0 and 004d486f (second machine, D1); two headers get opt-ins, one is new
 2026-12-27	C	0094d020	naming	claimed	taken from ED1 (plan PTR_1; A 2026-12-24 16:48 UTC: a claim line is enough): C_ACTPTR_3, second machine
+2026-12-27	C	004da61a,004da636,004ebe62,004ec08a,004ec0b3,004f9db7,004f9f62,004fa1f0,004fa22c,004fa3e3,004fa516,0067cad0,rebuild/include/engine/CCardDef.h	naming	claimed	C_CARDVEC_1 (CB1): vectors of card and attitude definitions on the shared headers; one opt-in
+2026-12-27	C	0067cdd0	naming	claimed	taken from ED4 (no HAND.tsv of the editors has it): C_CARDVEC_1 (CB1)
