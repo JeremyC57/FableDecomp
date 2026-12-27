@@ -1,0 +1,632 @@
+# C_SCRIPTBIND_1: every changed line against 90d2c5a245: 46 source files, 894 lines. X is the class the row declares.
+# lines	files	pattern
+92	46	- };
+46	46	+ #include "engine/CEntityScriptBinding.h"
+45	45	- virtual const X& GetEntityScriptName() const = 0;
+35	35	+ #define FABLE_RETAIL_NSCRIPT
+26	13	- public:
+25	25	+ #define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY // ...
+4	4	+ #define FABLE_RETAIL_CENTITYSCRIPTBINDING_FORCEINLINE_CTOR
+1	1	- virtual const CCharString& GetEntityScriptName() const = 0;
+
+# lines that fit no pattern, in full: 620
+00cf0790	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00cf0790	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00cf0790	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00cf0790	-     CCharString     EntityScriptName;                   // +0x04
+00cf0790	-     T*              PParentScript;                      // +0x08
+00cf0790	-     void (T::*Func)();                                  // +0x0c
+00cf0790	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00cf0790	-     bool            ClassAllocValid;                    // +0x14
+00cf0790	-     unsigned long   Flags;                              // +0x18
+00cf0790	-     FABLE_FORCEINLINE CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00cf0790	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00cf0790	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00cf0790	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012C6130: GetEntityScriptName 0x00CF0B50, CreateActiveEntityScript 0x00CF66E0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00d00af0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00d00af0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00d00af0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00d00af0	-     CCharString     EntityScriptName;                   // +0x04
+00d00af0	-     T*              PParentScript;                      // +0x08
+00d00af0	-     void (T::*Func)();                                  // +0x0c
+00d00af0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00d00af0	-     bool            ClassAllocValid;                    // +0x14
+00d00af0	-     unsigned long   Flags;                              // +0x18
+00d00af0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00d00af0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00d00af0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00d00af0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012C850C: GetEntityScriptName 0x00D014B0, CreateActiveEntityScript 0x00D03160; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00d255e0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00d255e0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00d255e0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00d255e0	-     CCharString     EntityScriptName;                   // +0x04
+00d255e0	-     T*              PParentScript;                      // +0x08
+00d255e0	-     void (T::*Func)();                                  // +0x0c
+00d255e0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00d255e0	-     bool            ClassAllocValid;                    // +0x14
+00d255e0	-     unsigned long   Flags;                              // +0x18
+00d255e0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00d255e0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00d255e0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00d255e0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012CB760: GetEntityScriptName 0x00D257C0, CreateActiveEntityScript 0x00D26000; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00d2f7f0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00d2f7f0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00d2f7f0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00d2f7f0	-     CCharString     EntityScriptName;                   // +0x04
+00d2f7f0	-     T*              PParentScript;                      // +0x08
+00d2f7f0	-     void (T::*Func)();                                  // +0x0c
+00d2f7f0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00d2f7f0	-     bool            ClassAllocValid;                    // +0x14
+00d2f7f0	-     unsigned long   Flags;                              // +0x18
+00d2f7f0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00d2f7f0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00d2f7f0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00d2f7f0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012CC6A0: GetEntityScriptName 0x00D2FA30, CreateActiveEntityScript 0x00D2FEA0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00d55e90	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00d55e90	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00d55e90	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00d55e90	-     CCharString     EntityScriptName;                   // +0x04
+00d55e90	-     T*              PParentScript;                      // +0x08
+00d55e90	-     void (T::*Func)();                                  // +0x0c
+00d55e90	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00d55e90	-     bool            ClassAllocValid;                    // +0x14
+00d55e90	-     unsigned long   Flags;                              // +0x18
+00d55e90	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00d55e90	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00d55e90	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00d55e90	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012D0304: GetEntityScriptName 0x00D565B0, CreateActiveEntityScript 0x00D58300; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00d61d20	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00d61d20	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00d61d20	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00d61d20	-     CCharString     EntityScriptName;                   // +0x04
+00d61d20	-     T*              PParentScript;                      // +0x08
+00d61d20	-     void (T::*Func)();                                  // +0x0c
+00d61d20	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00d61d20	-     bool            ClassAllocValid;                    // +0x14
+00d61d20	-     unsigned long   Flags;                              // +0x18
+00d61d20	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00d61d20	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00d61d20	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00d61d20	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012D16A8: GetEntityScriptName 0x00D62260, CreateActiveEntityScript 0x00D64210; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00d66620	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00d66620	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00d66620	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00d66620	-     CCharString     EntityScriptName;                   // +0x04
+00d66620	-     T*              PParentScript;                      // +0x08
+00d66620	-     void (T::*Func)();                                  // +0x0c
+00d66620	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00d66620	-     bool            ClassAllocValid;                    // +0x14
+00d66620	-     unsigned long   Flags;                              // +0x18
+00d66620	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00d66620	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00d66620	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00d66620	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012D1D4C: GetEntityScriptName 0x00D66870, CreateActiveEntityScript 0x00D670E0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00d80e40	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00d80e40	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00d80e40	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00d80e40	-     CCharString     EntityScriptName;                   // +0x04
+00d80e40	-     T*              PParentScript;                      // +0x08
+00d80e40	-     void (T::*Func)();                                  // +0x0c
+00d80e40	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00d80e40	-     bool            ClassAllocValid;                    // +0x14
+00d80e40	-     unsigned long   Flags;                              // +0x18
+00d80e40	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00d80e40	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00d80e40	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00d80e40	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012D42E4: GetEntityScriptName 0x00D81620, CreateActiveEntityScript 0x00D82210; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00d835d0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00d835d0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00d835d0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00d835d0	-     CCharString     EntityScriptName;                   // +0x04
+00d835d0	-     T*              PParentScript;                      // +0x08
+00d835d0	-     void (T::*Func)();                                  // +0x0c
+00d835d0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00d835d0	-     bool            ClassAllocValid;                    // +0x14
+00d835d0	-     unsigned long   Flags;                              // +0x18
+00d835d0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00d835d0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00d835d0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00d835d0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012D4758: GetEntityScriptName 0x00D83CE0, CreateActiveEntityScript 0x00D844A0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00d87cb0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00d87cb0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00d87cb0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00d87cb0	-     CCharString     EntityScriptName;                   // +0x04
+00d87cb0	-     T*              PParentScript;                      // +0x08
+00d87cb0	-     void (T::*Func)();                                  // +0x0c
+00d87cb0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00d87cb0	-     bool            ClassAllocValid;                    // +0x14
+00d87cb0	-     unsigned long   Flags;                              // +0x18
+00d87cb0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00d87cb0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00d87cb0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00d87cb0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012D4E68: GetEntityScriptName 0x00D88250, CreateActiveEntityScript 0x00D89580; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00d89e60	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00d89e60	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00d89e60	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00d89e60	-     CCharString     EntityScriptName;                   // +0x04
+00d89e60	-     T*              PParentScript;                      // +0x08
+00d89e60	-     void (T::*Func)();                                  // +0x0c
+00d89e60	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00d89e60	-     bool            ClassAllocValid;                    // +0x14
+00d89e60	-     unsigned long   Flags;                              // +0x18
+00d89e60	-     FABLE_FORCEINLINE CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00d89e60	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00d89e60	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00d89e60	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012D5074: GetEntityScriptName 0x00D8A230, CreateActiveEntityScript 0x00D8A960; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00d9e5e0	+ // Leaf: ?Main@CQ_MinionCampScript@NScript@@UAEXXZ
+00d9e5e0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00d9e5e0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00d9e5e0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00d9e5e0	-     CCharString     EntityScriptName;                   // +0x04
+00d9e5e0	-     T*              PParentScript;                      // +0x08
+00d9e5e0	-     void (T::*Func)();                                  // +0x0c
+00d9e5e0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00d9e5e0	-     bool            ClassAllocValid;                    // +0x14
+00d9e5e0	-     unsigned long   Flags;                              // +0x18
+00d9e5e0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00d9e5e0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00d9e5e0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00d9e5e0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012D6D04: GetEntityScriptName 0x00D9E8A0, CreateActiveEntityScript 0x00D9FFD0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00dbf2d0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00dbf2d0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00dbf2d0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00dbf2d0	-     CCharString     EntityScriptName;                   // +0x04
+00dbf2d0	-     T*              PParentScript;                      // +0x08
+00dbf2d0	-     void (T::*Func)();                                  // +0x0c
+00dbf2d0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00dbf2d0	-     bool            ClassAllocValid;                    // +0x14
+00dbf2d0	-     unsigned long   Flags;                              // +0x18
+00dbf2d0	-     FABLE_FORCEINLINE CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00dbf2d0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00dbf2d0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00dbf2d0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012D9EC0: GetEntityScriptName 0x00DBF9D0, CreateActiveEntityScript 0x00DC0170; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00dcc770	+ // Leaf: ?Main@CQ_OrchardFarmRaidScript@NScript@@UAEXXZ
+00dcc770	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00dcc770	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00dcc770	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00dcc770	-     CCharString     EntityScriptName;                   // +0x04
+00dcc770	-     T*              PParentScript;                      // +0x08
+00dcc770	-     void (T::*Func)();                                  // +0x0c
+00dcc770	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00dcc770	-     bool            ClassAllocValid;                    // +0x14
+00dcc770	-     unsigned long   Flags;                              // +0x18
+00dcc770	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00dcc770	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00dcc770	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00dcc770	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012DB2BC: GetEntityScriptName 0x00DCD0D0, CreateActiveEntityScript 0x00DCF790; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ddde20	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00ddde20	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00ddde20	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00ddde20	-     CCharString     EntityScriptName;                   // +0x04
+00ddde20	-     T*              PParentScript;                      // +0x08
+00ddde20	-     void (T::*Func)();                                  // +0x0c
+00ddde20	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00ddde20	-     bool            ClassAllocValid;                    // +0x14
+00ddde20	-     unsigned long   Flags;                              // +0x18
+00ddde20	-     FABLE_FORCEINLINE CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00ddde20	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00ddde20	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00ddde20	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012DCBC4: GetEntityScriptName 0x00DDE220, CreateActiveEntityScript 0x00DDEEE0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00df13a0	- // Leaf: Main
+00df13a0	+ // Leaf: ?Main@CQ_SummoningTheShipScript@NScript@@UAEXXZ
+00df13a0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00df13a0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00df13a0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00df13a0	-     CCharString     EntityScriptName;                   // +0x04
+00df13a0	-     T*              PParentScript;                      // +0x08
+00df13a0	-     void (T::*Func)();                                  // +0x0c
+00df13a0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00df13a0	-     bool            ClassAllocValid;                    // +0x14
+00df13a0	-     unsigned long   Flags;                              // +0x18
+00df13a0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00df13a0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00df13a0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00df13a0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012DE194: GetEntityScriptName 0x00DF16A0, CreateActiveEntityScript 0x00DF3550; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00df4240	- // Leaf: Main
+00df4240	+ // Leaf: ?Main@CQ_TentacleKrakenBossFightScript@NScript@@UAEXXZ
+00df4240	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00df4240	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00df4240	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00df4240	-     CCharString     EntityScriptName;                   // +0x04
+00df4240	-     T*              PParentScript;                      // +0x08
+00df4240	-     void (T::*Func)();                                  // +0x0c
+00df4240	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00df4240	-     bool            ClassAllocValid;                    // +0x14
+00df4240	-     unsigned long   Flags;                              // +0x18
+00df4240	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00df4240	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00df4240	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00df4240	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012DE578: GetEntityScriptName 0x00DF4510, CreateActiveEntityScript 0x00DF4A50; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e0ea40	+ // Leaf: ?Main@CQ_WaspBossScript@NScript@@UAEXXZ
+00e0ea40	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00e0ea40	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00e0ea40	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e0ea40	-     CCharString     EntityScriptName;                   // +0x04
+00e0ea40	-     T*              PParentScript;                      // +0x08
+00e0ea40	-     void (T::*Func)();                                  // +0x0c
+00e0ea40	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e0ea40	-     bool            ClassAllocValid;                    // +0x14
+00e0ea40	-     unsigned long   Flags;                              // +0x18
+00e0ea40	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e0ea40	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00e0ea40	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e0ea40	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012E01F8: GetEntityScriptName 0x00E0F1C0, CreateActiveEntityScript 0x00E12170; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e1a990	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00e1a990	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00e1a990	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e1a990	-     CCharString     EntityScriptName;                   // +0x04
+00e1a990	-     T*              PParentScript;                      // +0x08
+00e1a990	-     void (T::*Func)();                                  // +0x0c
+00e1a990	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e1a990	-     bool            ClassAllocValid;                    // +0x14
+00e1a990	-     unsigned long   Flags;                              // +0x18
+00e1a990	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e1a990	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00e1a990	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e1a990	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012E0FCC: GetEntityScriptName 0x00E1AE40, CreateActiveEntityScript 0x00E1BF60; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e1e110	- // Leaf: Main
+00e1e110	+ // Leaf: ?Main@CQR_EscortTraderScript@NScript@@UAEXXZ
+00e1e110	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00e1e110	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00e1e110	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e1e110	-     CCharString     EntityScriptName;                   // +0x04
+00e1e110	-     T*              PParentScript;                      // +0x08
+00e1e110	-     void (T::*Func)();                                  // +0x0c
+00e1e110	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e1e110	-     bool            ClassAllocValid;                    // +0x14
+00e1e110	-     unsigned long   Flags;                              // +0x18
+00e1e110	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e1e110	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00e1e110	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e1e110	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012E1504: GetEntityScriptName 0x00E1E520, CreateActiveEntityScript 0x00E1F620; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e27920	- class __declspec(novtable) CEntityScriptBindingBase {
+00e27920	- template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {   // 0x1c bytes
+00e27920	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e27920	-     CCharString     EntityScriptName;                   // +0x04
+00e27920	-     T*              PParentScript;                      // +0x08
+00e27920	-     void (T::*Func)();                                  // +0x0c
+00e27920	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e27920	-     bool            ClassAllocValid;                    // +0x14
+00e27920	-     unsigned long   Flags;                              // +0x18
+00e27920	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e27920	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) { }
+00e27920	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e27920	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012E2090: GetEntityScriptName 0x00E27AB0, CreateActiveEntityScript 0x00E27CB0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e28de0	- class __declspec(novtable) CEntityScriptBindingBase {
+00e28de0	- template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {   // 0x1c bytes
+00e28de0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e28de0	-     CCharString     EntityScriptName;                   // +0x04
+00e28de0	-     T*              PParentScript;                      // +0x08
+00e28de0	-     void (T::*Func)();                                  // +0x0c
+00e28de0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e28de0	-     bool            ClassAllocValid;                    // +0x14
+00e28de0	-     unsigned long   Flags;                              // +0x18
+00e28de0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e28de0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) { }
+00e28de0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e28de0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012E2214: GetEntityScriptName 0x00E28F60, CreateActiveEntityScript 0x00E29110; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e54450	- class __declspec(novtable) CEntityScriptBindingBase {
+00e54450	- template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {
+00e54450	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e54450	-     CCharString     EntityScriptName;                   // +0x04
+00e54450	-     T*              PParentScript;                      // +0x08
+00e54450	-     void (T::*Func)();                                  // +0x0c
+00e54450	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e54450	-     bool            ClassAllocValid;                    // +0x14
+00e54450	-     unsigned long   Flags;                              // +0x18
+00e54450	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e54450	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) { }
+00e54450	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e54450	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012E5F2C: GetEntityScriptName 0x00E54570, CreateActiveEntityScript 0x00E546D0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e5d4f0	+ // Leaf: ?Main@CV_BodyGuardScript@NScript@@UAEXXZ
+00e5d4f0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00e5d4f0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00e5d4f0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e5d4f0	-     CCharString     EntityScriptName;                   // +0x04
+00e5d4f0	-     T*              PParentScript;                      // +0x08
+00e5d4f0	-     void (T::*Func)();                                  // +0x0c
+00e5d4f0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e5d4f0	-     bool            ClassAllocValid;                    // +0x14
+00e5d4f0	-     unsigned long   Flags;                              // +0x18
+00e5d4f0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e5d4f0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00e5d4f0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e5d4f0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012E7004: GetEntityScriptName 0x00E5D8F0, CreateActiveEntityScript 0x00E5F000; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e62a00	+ // Leaf: ?Main@CV_ChickenKickingScript@NScript@@UAEXXZ
+00e62a00	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00e62a00	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00e62a00	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e62a00	-     CCharString     EntityScriptName;                   // +0x04
+00e62a00	-     T*              PParentScript;                      // +0x08
+00e62a00	-     void (T::*Func)();                                  // +0x0c
+00e62a00	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e62a00	-     bool            ClassAllocValid;                    // +0x14
+00e62a00	-     unsigned long   Flags;                              // +0x18
+00e62a00	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e62a00	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00e62a00	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e62a00	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012E73C8: GetEntityScriptName 0x00E62D50, CreateActiveEntityScript 0x00E64020; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e75ba0	- // Leaf: Main
+00e75ba0	+ // Leaf: ?Main@CV_ExposeMayorScript@NScript@@UAEXXZ
+00e75ba0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00e75ba0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00e75ba0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e75ba0	-     CCharString     EntityScriptName;                   // +0x04
+00e75ba0	-     T*              PParentScript;                      // +0x08
+00e75ba0	-     void (T::*Func)();                                  // +0x0c
+00e75ba0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e75ba0	-     bool            ClassAllocValid;                    // +0x14
+00e75ba0	-     unsigned long   Flags;                              // +0x18
+00e75ba0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e75ba0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00e75ba0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e75ba0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012E97DC: GetEntityScriptName 0x00E76350, CreateActiveEntityScript 0x00E774E0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e7e370	+ // Leaf: ?Main@CV_FishingCompetitionScript@NScript@@UAEXXZ
+00e7e370	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00e7e370	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00e7e370	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e7e370	-     CCharString     EntityScriptName;                   // +0x04
+00e7e370	-     T*              PParentScript;                      // +0x08
+00e7e370	-     void (T::*Func)();                                  // +0x0c
+00e7e370	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e7e370	-     bool            ClassAllocValid;                    // +0x14
+00e7e370	-     unsigned long   Flags;                              // +0x18
+00e7e370	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e7e370	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00e7e370	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e7e370	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012EA57C: GetEntityScriptName 0x00E7E560, CreateActiveEntityScript 0x00E7ED60; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e82220	+ // Leaf: ?Main@CV_FisticuffsClubScript@NScript@@UAEXXZ
+00e82220	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00e82220	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00e82220	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e82220	-     CCharString     EntityScriptName;                   // +0x04
+00e82220	-     T*              PParentScript;                      // +0x08
+00e82220	-     void (T::*Func)();                                  // +0x0c
+00e82220	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e82220	-     bool            ClassAllocValid;                    // +0x14
+00e82220	-     unsigned long   Flags;                              // +0x18
+00e82220	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e82220	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00e82220	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e82220	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012EAFEC: GetEntityScriptName 0x00E824D0, CreateActiveEntityScript 0x00E83BC0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e8b9c0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00e8b9c0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00e8b9c0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e8b9c0	-     CCharString     EntityScriptName;                   // +0x04
+00e8b9c0	-     T*              PParentScript;                      // +0x08
+00e8b9c0	-     void (T::*Func)();                                  // +0x0c
+00e8b9c0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e8b9c0	-     bool            ClassAllocValid;                    // +0x14
+00e8b9c0	-     unsigned long   Flags;                              // +0x18
+00e8b9c0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e8b9c0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00e8b9c0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e8b9c0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012EBAF8: GetEntityScriptName 0x00E8BD20, CreateActiveEntityScript 0x00E8D0E0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e96f10	- class __declspec(novtable) CEntityScriptBindingBase {
+00e96f10	- template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {
+00e96f10	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e96f10	-     CCharString     EntityScriptName;                   // +0x04
+00e96f10	-     T*              PParentScript;                      // +0x08
+00e96f10	-     void (T::*Func)();                                  // +0x0c
+00e96f10	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e96f10	-     bool            ClassAllocValid;                    // +0x14
+00e96f10	-     unsigned long   Flags;                              // +0x18
+00e96f10	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e96f10	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00e96f10	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e96f10	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012ECEAC: GetEntityScriptName 0x00E96FA0, CreateActiveEntityScript 0x00E98460; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e9c4b0	- class __declspec(novtable) CEntityScriptBindingBase {
+00e9c4b0	- template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {   // 0x1c bytes
+00e9c4b0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e9c4b0	-     CCharString     EntityScriptName;                   // +0x04
+00e9c4b0	-     T*              PParentScript;                      // +0x08
+00e9c4b0	-     void (T::*Func)();                                  // +0x0c
+00e9c4b0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e9c4b0	-     bool            ClassAllocValid;                    // +0x14
+00e9c4b0	-     unsigned long   Flags;                              // +0x18
+00e9c4b0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e9c4b0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) { }
+00e9c4b0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e9c4b0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012ED5F4: GetEntityScriptName 0x00E9C8C0, CreateActiveEntityScript 0x00E9DF30; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00e9fcd0	+ // Leaf: ?Main@CV_KnotholeGladeGatesScript@NScript@@UAEXXZ
+00e9fcd0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00e9fcd0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00e9fcd0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00e9fcd0	-     CCharString     EntityScriptName;                   // +0x04
+00e9fcd0	-     T*              PParentScript;                      // +0x08
+00e9fcd0	-     void (T::*Func)();                                  // +0x0c
+00e9fcd0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00e9fcd0	-     bool            ClassAllocValid;                    // +0x14
+00e9fcd0	-     unsigned long   Flags;                              // +0x18
+00e9fcd0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00e9fcd0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00e9fcd0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00e9fcd0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012EDA1C: GetEntityScriptName 0x00E9FF60, CreateActiveEntityScript 0x00EA0F00; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ea7800	- class __declspec(novtable) CEntityScriptBindingBase {
+00ea7800	- template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {   // 0x1c bytes
+00ea7800	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00ea7800	-     CCharString     EntityScriptName;                   // +0x04
+00ea7800	-     T*              PParentScript;                      // +0x08
+00ea7800	-     void (T::*Func)();                                  // +0x0c
+00ea7800	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00ea7800	-     bool            ClassAllocValid;                    // +0x14
+00ea7800	-     unsigned long   Flags;                              // +0x18
+00ea7800	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00ea7800	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) { }
+00ea7800	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00ea7800	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012EE4AC: GetEntityScriptName 0x00EA7980, CreateActiveEntityScript 0x00EA7EF0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ea8830	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00ea8830	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00ea8830	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00ea8830	-     CCharString     EntityScriptName;                   // +0x04
+00ea8830	-     T*              PParentScript;                      // +0x08
+00ea8830	-     void (T::*Func)();                                  // +0x0c
+00ea8830	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00ea8830	-     bool            ClassAllocValid;                    // +0x14
+00ea8830	-     unsigned long   Flags;                              // +0x18
+00ea8830	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00ea8830	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00ea8830	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00ea8830	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012EE73C: GetEntityScriptName 0x00EA8C10, CreateActiveEntityScript 0x00EAD860; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00eaea20	- class __declspec(novtable) CEntityScriptBindingBase {
+00eaea20	- template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {   // 0x1c bytes
+00eaea20	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00eaea20	-     CCharString     EntityScriptName;                   // +0x04
+00eaea20	-     T*              PParentScript;                      // +0x08
+00eaea20	-     void (T::*Func)();                                  // +0x0c
+00eaea20	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00eaea20	-     bool            ClassAllocValid;                    // +0x14
+00eaea20	-     unsigned long   Flags;                              // +0x18
+00eaea20	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00eaea20	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) { }
+00eaea20	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00eaea20	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012EF9F0: GetEntityScriptName 0x00EAED00, CreateActiveEntityScript 0x00EB6370; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00eb6d70	+ // Leaf: ?Main@CV_MayorsInvitationScript@NScript@@UAEXXZ
+00eb6d70	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00eb6d70	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00eb6d70	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00eb6d70	-     CCharString     EntityScriptName;                   // +0x04
+00eb6d70	-     T*              PParentScript;                      // +0x08
+00eb6d70	-     void (T::*Func)();                                  // +0x0c
+00eb6d70	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00eb6d70	-     bool            ClassAllocValid;                    // +0x14
+00eb6d70	-     unsigned long   Flags;                              // +0x18
+00eb6d70	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00eb6d70	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00eb6d70	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00eb6d70	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012F0590: GetEntityScriptName 0x00EB70E0, CreateActiveEntityScript 0x00EB9710; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ec1910	- // Leaf: Main
+00ec1910	+ // Leaf: ?Main@CV_RandomPopulationSimScript@NScript@@UAEXXZ
+00ec1910	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00ec1910	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00ec1910	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00ec1910	-     CCharString     EntityScriptName;                   // +0x04
+00ec1910	-     T*              PParentScript;                      // +0x08
+00ec1910	-     void (T::*Func)();                                  // +0x0c
+00ec1910	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00ec1910	-     bool            ClassAllocValid;                    // +0x14
+00ec1910	-     unsigned long   Flags;                              // +0x18
+00ec1910	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00ec1910	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00ec1910	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00ec1910	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012F136C: GetEntityScriptName 0x00EC1B60, CreateActiveEntityScript 0x00EC2860; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ec3d40	- class __declspec(novtable) CEntityScriptBindingBase {
+00ec3d40	- template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {
+00ec3d40	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00ec3d40	-     CCharString     EntityScriptName;                   // +0x04
+00ec3d40	-     T*              PParentScript;                      // +0x08
+00ec3d40	-     void (T::*Func)();                                  // +0x0c
+00ec3d40	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00ec3d40	-     bool            ClassAllocValid;                    // +0x14
+00ec3d40	-     unsigned long   Flags;                              // +0x18
+00ec3d40	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00ec3d40	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) { }
+00ec3d40	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00ec3d40	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012F1654: GetEntityScriptName 0x00EC41E0, CreateActiveEntityScript 0x00EC47C0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ed10a0	+ // Leaf: ?Main@CV_SingingStonesScript@NScript@@UAEXXZ
+00ed10a0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00ed10a0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00ed10a0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00ed10a0	-     CCharString     EntityScriptName;                   // +0x04
+00ed10a0	-     T*              PParentScript;                      // +0x08
+00ed10a0	-     void (T::*Func)();                                  // +0x0c
+00ed10a0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00ed10a0	-     bool            ClassAllocValid;                    // +0x14
+00ed10a0	-     unsigned long   Flags;                              // +0x18
+00ed10a0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00ed10a0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00ed10a0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00ed10a0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012F2BE8: GetEntityScriptName 0x00ED13A0, CreateActiveEntityScript 0x00ED28C0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ed4d20	+ // Leaf: ?Main@CV_SwordInTheStoneScript@NScript@@UAEXXZ
+00ed4d20	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00ed4d20	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00ed4d20	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00ed4d20	-     CCharString     EntityScriptName;                   // +0x04
+00ed4d20	-     T*              PParentScript;                      // +0x08
+00ed4d20	-     void (T::*Func)();                                  // +0x0c
+00ed4d20	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00ed4d20	-     bool            ClassAllocValid;                    // +0x14
+00ed4d20	-     unsigned long   Flags;                              // +0x18
+00ed4d20	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00ed4d20	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00ed4d20	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00ed4d20	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012F3140: GetEntityScriptName 0x00ED5120, CreateActiveEntityScript 0x00ED5340; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00ed7830	- class __declspec(novtable) CEntityScriptBindingBase {
+00ed7830	- template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {   // 0x1c bytes
+00ed7830	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00ed7830	-     CCharString     EntityScriptName;                   // +0x04
+00ed7830	-     T*              PParentScript;                      // +0x08
+00ed7830	-     void (T::*Func)();                                  // +0x0c
+00ed7830	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00ed7830	-     bool            ClassAllocValid;                    // +0x14
+00ed7830	-     unsigned long   Flags;                              // +0x18
+00ed7830	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00ed7830	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) { }
+00ed7830	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00ed7830	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012F3478: GetEntityScriptName 0x00ED7A30, CreateActiveEntityScript 0x00ED8210; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00efa010	- class __declspec(novtable) CEntityScriptBindingBase {
+00efa010	- template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {
+00efa010	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00efa010	-     CCharString     EntityScriptName;                   // +0x04
+00efa010	-     T*              PParentScript;                      // +0x08
+00efa010	-     void (T::*Func)();                                  // +0x0c
+00efa010	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00efa010	-     bool            ClassAllocValid;                    // +0x14
+00efa010	-     unsigned long   Flags;                              // +0x18
+00efa010	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00efa010	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00efa010	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00efa010	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012F699C: GetEntityScriptName 0x00EFA0A0, CreateActiveEntityScript 0x00EFA210; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00efb1e0	- class __declspec(novtable) CEntityScriptBindingBase {
+00efb1e0	- template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {
+00efb1e0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00efb1e0	-     CCharString     EntityScriptName;                   // +0x04
+00efb1e0	-     T*              PParentScript;                      // +0x08
+00efb1e0	-     void (T::*Func)();                                  // +0x0c
+00efb1e0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00efb1e0	-     bool            ClassAllocValid;                    // +0x14
+00efb1e0	-     unsigned long   Flags;                              // +0x18
+00efb1e0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00efb1e0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00efb1e0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00efb1e0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012F6B08: GetEntityScriptName 0x00EFB270, CreateActiveEntityScript 0x00EFB460; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00efb740	- class __declspec(novtable) CEntityScriptBindingBase {
+00efb740	- template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {
+00efb740	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00efb740	-     CCharString     EntityScriptName;                   // +0x04
+00efb740	-     T*              PParentScript;                      // +0x08
+00efb740	-     void (T::*Func)();                                  // +0x0c
+00efb740	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00efb740	-     bool            ClassAllocValid;                    // +0x14
+00efb740	-     unsigned long   Flags;                              // +0x18
+00efb740	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00efb740	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00efb740	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00efb740	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012F6B88: GetEntityScriptName 0x00EFB7D0, CreateActiveEntityScript 0x00EFB9C0; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00efbca0	- class __declspec(novtable) CEntityScriptBindingBase {
+00efbca0	- template <class T> class CEntityScriptBinding : public CEntityScriptBindingBase {
+00efbca0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00efbca0	-     CCharString     EntityScriptName;                   // +0x04
+00efbca0	-     T*              PParentScript;                      // +0x08
+00efbca0	-     void (T::*Func)();                                  // +0x0c
+00efbca0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00efbca0	-     bool            ClassAllocValid;                    // +0x14
+00efbca0	-     unsigned long   Flags;                              // +0x18
+00efbca0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00efbca0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00efbca0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00efbca0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012F6C04: GetEntityScriptName 0x00EFBD30, CreateActiveEntityScript 0x00EFBF80; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00f018b0	+ // Leaf: ?Main@CQ_CinemaTestScript@NScript@@UAEXXZ
+00f018b0	- class __declspec(novtable) CEntityScriptBindingBase { public:
+00f018b0	- template <class T> struct CEntityScriptBinding : CEntityScriptBindingBase {
+00f018b0	-     typedef CCountedPointer<CEntityScriptBase> (__fastcall *TAllocFunc)(T& parent, CScriptDataBase* data, const CScriptThing& thing);
+00f018b0	-     CCharString     EntityScriptName;                   // +0x04
+00f018b0	-     T*              PParentScript;                      // +0x08
+00f018b0	-     void (T::*Func)();                                  // +0x0c
+00f018b0	-     TAllocFunc      ClassAllocFunc;                     // +0x10
+00f018b0	-     bool            ClassAllocValid;                    // +0x14
+00f018b0	-     unsigned long   Flags;                              // +0x18
+00f018b0	-     CEntityScriptBinding(const CCharString& name, T* parent, TAllocFunc alloc, unsigned long flags)
+00f018b0	-         : EntityScriptName(name), PParentScript(parent), ClassAllocFunc(alloc), ClassAllocValid(true), Flags(flags) {}
+00f018b0	-     virtual const CCharString& GetEntityScriptName() const { return EntityScriptName; }
+00f018b0	+ // CEntityScriptBinding<T>: the shared retail template. Class table 0x012F7330: GetEntityScriptName 0x00F01B50, CreateActiveEntityScript 0x00F01D20; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
