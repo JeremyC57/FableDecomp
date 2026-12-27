@@ -1,7 +1,0 @@
-00456ffe	COpinionSet COpinionSourceDef allocator less map pair	-	-	engine/COpinionSourceDef.h engine/EOpinion.h engine/EOpinionReactionType.h stlport/fable_map.h
-00471f60	CAttitudeVector COpinionDeedReactionDef	-	-	engine/CDefString.h engine/COpinionDeedReactionDef.h fable_string.h stlport/fable_containers.h
-0047200d	-	-	-	../src/compiled/00/47/COpinionDeedReactionDef_COpinionDeedReactionDef_00479574.cpp
-00472033	-	-	-	stlport/fable_containers.h
-00479574	CDefString COpinionDeedReactionDef _STLP_alloc_proxy _Vector_base allocator vector	-	-	engine/CDefString.h engine/COpinionDeedReactionDef.h fable_string.h stlport/fable_containers.h
-006c5d70	CCharString COpinionDeed COpinionDeedReaction CTCBase CTCHeroOpinionDeedLog CWitnessesSearchingDeed _List_base _List_node _List_node_base _Nonconst_traits _Rb_global _Rb_tree _Rb_tree_base _Rb_tree_base_iterator _Rb_tree_iterator _Rb_tree_node _Rb_tree_node_base _STLP_alloc_proxy _Select1st allocator less list map pair	-	-	engine/COpinionDeed.h engine/COpinionDeedReaction.h engine/CTCHeroOpinionDeedLog.h engine/CThing.h engine/EOpinionAttitudeType.h fable_string.h stlport/fable_map.h
-006c9c30	CTCHeroOpinionDeedLog	-	-	../src/compiled/00/6c/CTCHeroOpinionDeedLog_CTCHeroOpinionDeedLog_006c5d70.cpp

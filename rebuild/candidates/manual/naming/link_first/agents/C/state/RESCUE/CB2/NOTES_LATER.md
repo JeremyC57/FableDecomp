@@ -106,3 +106,10 @@ Missing rows: 0x00AF1D70 (wrapper of __copy), 0x00AF1E50 (vector<CParticleEmitte
 05:58 _3 new sha 1feba66f50 sent. LATER: MinionReactToCriminal.h _OVERRIDES #endif; _2: add rows 00918230 009182b0 009182d0 00927c00 to GAZE_CTOR_DECL comment
 missing rows kit: 0x00A5C6B0 (40 bytes, CMemoryBlock(unsigned char*, unsigned long)) and 0x00A5C700 (30, Free); byte-equal in object 00a5c570
 - 2026-12-27 main: the owner allowed taking the 99 VTG_EXTRA lines out of keep/C_AISTATE_3_old/kit/logs/vt_00918190.expected and vt_00919a40.expected; main did it (findings unchanged). a_ok.py stays withdrawn. Nothing to do for you: C_AISTATE_3 has landed without these files.
+
+## 2026-12-27, CB2 at the pause
+- Missing-rows kit, all together: 0x00A4C1D0, 0x00A4C1E0, 0x00A5C6B0, 0x00A5C700, 0x00AF1D70, 0x00AF1E50, 0x00AF1FD0 (reasons in the lines above), and the older 0x0067F590 0x0067F5A0 0x0067F6D0 0x0067F730, 0x00761B90.
+- Caller kit: 0x00AE89E0, 0x00AE8A80 keep the old names of 0x00AF1280 / 0x00AF1480 after C_PSCTAB_1.
+- engine/CAIStateGroup_MinionReactToCriminal.h: the #endif of the _OVERRIDES block stands inside FABLE_RETAIL_MINION_CRIMINAL_NATIVE_CTOR_PASS31; move it with the next kit that opens the header (neither C_AISTATE_2 nor _5 does).
+- DIFFCOPY_REF.tsv is for differing copies that code USES. ship.sh refuses SHIP_UNUSED_OK=1 for a kit that has this file; unused copies go into DIFFCOPY_OK.txt only.
+- A member or line changed in a shared header outside a switch changes the text of every landed row that includes it (gate step 4b): run tools/hdreqd.sh after each header edit.
