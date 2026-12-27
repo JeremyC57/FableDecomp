@@ -74,22 +74,22 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CWADFILE_1 | D2 | LANDED ef0014969c |
 | C_GRAPHBANK_1 | D2 | version 2 LANDED 871759669c (gate at 0c7aad990f, sha 92dae733cf, 36 rows) |
 | C_NAVSOUND_1 | D2 | LANDED (72025b57f7 notes it), 15 rows |
-| C_ACTPTR_2 | D2 | agreed by C, 8 rows: 00715710 007158f0 00778d60 (new name CTCDNavigationSeed::Construct) 00779d20 0080c250 0082d920 00833800 and the NEW thin row 0082cfd0 (CThingBuilding::ConstructFromParams, body outside the class in 0082d920's file, header only declares); four header switches; after C_ACTBASE_1. 00718630 00719150 00719cb0 007e7e40 and their constructors are in C_ACTBASE_1 |
-| C_ACTPTR_3 | D2 | plan agreed by C: 00845350 008455c0 008c4cb0 0094d020 00956ce0 00977820 (becomes ?GetBetterTeleportPos@CAIStateGroup_Guildmaster@@IAE_NAAVC3DVector@@@Z); one header, CTCTavernGameMaster.h; formal list and diff to C first |
-| talk actions, later | D2 | after CB1's C_GSITAB_1 has landed: 00712e40 00716b30 00716de0 take the real names DefaultCameraTagIndex (01380c34) and CameraLine (013bad00) of CActionTalkBase |
+| C_ACTPTR_2 | D2 | agreed by C, 7 rows: 00715710 007158f0 00778d60 (new name CTCDNavigationSeed::Construct) 00779d20 0080c250 0082d920 00833800; four header switches; after C_ACTBASE_1. The new row 0082cfd0 (CThingBuilding::ConstructFromParams, thin row of 0082d920) is OUT until the owner has said whether its 36 bytes may stand in NEW_ROWS.tsv (asked 27 Dec 18:25; nobody fills the column before) |
+| C_ACTPTR_3 | D2 | agreed by C with its header: 00845350 008455c0 008c4cb0 0094d020 00956ce0 00977820; after C_ACTPTR_2 |
+| later names | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 004e3c6e is ??1CTCContainer@@UAE@XZ, 00758b00 the ~_List_base of CTCWound::CWound (compare ED1's plans CONTAINER and DTOR_1 first) |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
-| C_CTCPLAIN_2 | D2 | built at e5f38ce309, 18 rows, sha 352d085ae0, read by me, with C for reading (in/C_CTCPLAIN_2) |
+| C_CTCPLAIN_2 | D2 | accepted by C (sha 352d085ae0), full gate running since 27 Dec 18:27 |
 | C_COMBATACT_1 | D2 | accepted by C: 26 rows, 8 headers, draft in `drafts_wait/`; A's four MAY lines are in (d4d682104b); built after C_CTCPLAIN_1 |
 | C_ACTPTR_1 | D2 | accepted by C: 59 rows (with 009054d0), 10 headers, MAY lines in (e358585ec7); built after C_COMBATACT_1 |
 | C_ACTBASE_1 | D2 | agreed by C: 25 rows (with 00712000 007e7280) on top of C_ACTPTR_1; the two binding lines go with the kit, the two lines of fold_list.tsv A takes out after the landing |
 | C_SPAWNEDHDR_2 | D1 | LANDED 10e12365a1 (gate at ac767696ae, sha 0f6500f816; 101 rows, 98 right) |
 | C_SPAWNEDHDR_3 | D1 | LANDED 3b1026f123 (gate at 1914142b2f, sha 3092ffafb7, 101 rows, 99 right) |
 | C_SPAWNEDHDR_4 | D1 | LANDED d7705c37a7 (gate at 78ba56a260, sha be98f1f3cd; 101 rows, 98 right) |
-| C_SPAWNEDPROC_1 | D1 | KIT_C_SPAWNEDPROC_1_GATES_PASS at f4bd3c1c29, sha 3602e5cbf4, in `kits/C_SPAWNEDPROC_1`; C stores it, A lands it |
+| C_SPAWNEDPROC_1 | D1 | passed at f4bd3c1c29, stored by C (bbc54e1fc2), A lands it |
 | C_THINGDTOR_1 | D1 | LANDED (d1cae12243), 12 rows |
-| C_SCRIPTBASE_1 | D1 | KIT_C_SCRIPTBASE_1_GATES_PASS at 7664050240, sha 4bef14c3f4, in `kits/C_SCRIPTBASE_1`; C stores it, A lands it |
+| C_SCRIPTBASE_1 | D1 | passed at 7664050240, stored by C (9c235154bb), A lands it |
 | free rows for D1 (C, 27 Dec 17:21) | D1 | 00d22880 00d71b30 00d9feb0 00da4e30 00df4be0 00df80b0 00e0f4e0 00e386e0 00e7f1f0 00ef87d0 00efeb60; from CB2 00d29db0 00d2a180 00ef3f00; 00ce15e0; (006e7150 006e7740 006e7d50 went to CB1, 27 Dec 18:02); a fresh look at ??_GCIsThingAlive 0x00CDF160 on sample rows, figures to C |
-| C_SCRIPTREST_1 | D1 | agreed by C: 00e0f4e0 00d33280, and 00d9e930 00e7ef70 with 00d9feb0 00e7f1f0 may join. 00ce15e0 and 00df4be0 wait until the movie handle's ??_G (home 006e7bd0) comes out right (no new wrong copy lands); D1 looks for its cause, limit 25 compiles |
+| C_SCRIPTREST_1 | D1 | six rows agreed: 00e0f4e0 00d33280 00d9e930 00d9feb0 00e7ef70 00e7f1f0, one header line. Not built before C answers: the unused ~CIsThingAlive in 00d33280 and 00e0f4e0 goes from 14 to 25 bytes, as in C_SCRIPTPRED_1. 00ce15e0 and 00df4be0 wait for the movie handle's ??_G (home 006e7bd0), limit 25 compiles |
 | second kit of free rows (plan) | D1 | one proper try each: 00d22880 00df80b0 00efeb60 00d71b30 00da4e30 00e386e0. Open, not in a kit: 00d29db0 00d2a180 (movie handle destructor), 00ef87d0 00ef3f00, 00d9feb0 00e7f1f0 (their constructor rows 00d9e930 00e7ef70 must go to the shared headers first) |
 | C_SCRIPTPRED_1 | D1 | KIT_C_SCRIPTPRED_1_GATES_PASS at c6c8d4fc65, sha 5bcb5a795d, in `kits/C_SCRIPTPRED_1`; C stores it, A lands it |
 | (slot 0 research) | D1 | handle solved (`research/SLOT0.md`): take the `_OUTOFLINE_DTOR` switch out of the row; proof row 00dc7490 repeated by the coordinator; kit proposed to C. Movie and thing open |
