@@ -1,6 +1,6 @@
 # C_OPENTAB_2: the definition classes, CPlayer and their containers from the shared headers
 
-Account C link-first kit, @@NALL@@ rows: 65 edited and two that join without a change (0x0044BE30 includes the file of 0x00488020, 0x006B2AD0 that of 0x006B2A70). The build got the two on its --model list. Part two of three; C_OPENTAB_1 is part one.
+Account C link-first kit, 67 rows: 65 edited and two that join without a change (0x0044BE30 includes the file of 0x00488020, 0x006B2AD0 that of 0x006B2A70). The build got the two on its --model list. Part two of three; C_OPENTAB_1 is part one.
 
 **Order.** stlport/fable_containers.h stands on the text of C_HEROCOMBAT_1, which has landed.
 
@@ -75,7 +75,7 @@ Account C link-first kit, @@NALL@@ rows: 65 edited and two that join without a c
 - **0x004EB98F calls `clear()` under the full name of the tree.** The destructor of the tree in map<EObjectAugmentationType, CObjectAugmentationParticleSet> calls 0x004E8212 by the name that 0x004E8212 has in self_symbols.tsv, `?clear@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@…`. That comes from the class itself: the row is a thin row of 0x004EC526.
 - **0x004D6320** stands at a multiple of 16 in Fable.exe and is compiled for size here, so its section goes from alignment 16 to 1. rebuild/oracles/size_stretch.tsv has its line.
 - **Scaffolding.** The functions that make VC7.1 write a constructor, a deleting destructor or a copy with the right setting are never called and are marked "Fidelity: scaffolding, not retail": `MakeTwo` in 0x0044BC10, `CNamed` and `CDrawn` in 0x006B2A70, `DeleteCopy` in 0x004EBE96, `MakeOne` in 0x004F9D15, `FirstUse` and `ElementUse` in 0x00472C2A and 0x004EDFDC.
-- **On top: `CNamed` in 0x006B2A70.** Fable.exe's deleting destructor 0x006B2AD0 calls `~CBaseClassNonCopyable` 0x0099A300 itself, at 0x006B2AD3. With `CDrawn` alone our copy called a separate `~CIDrawEnvironment`, which Fable.exe does not have, and --headers stopped the first build there. `CNamed` makes VC7.1 compile the deleting destructor for speed and expand the destructor in it; the call goes to 0x0099A300 now.
+- **On top: the scaffolding `CNamed` and `CDrawn` in 0x006B2A70, which 0x006B2AD0 includes.** Fable.exe's deleting destructor 0x006B2AD0 calls `~CBaseClassNonCopyable` 0x0099A300 itself, at 0x006B2AD3. With `CDrawn` alone our copy called a separate `~CIDrawEnvironment`, which Fable.exe does not have, and --headers stopped the first build there. `CNamed` makes VC7.1 compile the deleting destructor for speed and expand the destructor in it; the call goes to 0x0099A300 now. `CDrawn` is marked `__declspec(novtable)`: it writes no class table of its own, which Fable.exe does not have either.
 - **0x004E157C `CCarriedReadableDef::Copy`** writes the two copies out. The sister rows have `*this = *other`; for that line VC7.1 calls the compiler's operator= here, and Fable.exe has the copies in place.
 
 ## Names
@@ -95,9 +95,22 @@ Account C link-first kit, @@NALL@@ rows: 65 edited and two that join without a c
 | 0x004DD2D7 0x004DD301 0x004DD3C4 0x004EB98F | the constructors of their trees, and the destructor of one |
 | 0x004EBDF1 | `std::_Construct<CCardPositionsDef, CCardPositionsDef>` |
 
-- **The deleting destructors in the class tables.** The homes of all ten are rows of this kit, and all ten get the right name (HOME_NAME lines of vtgate2.py).
+- **The deleting destructors in the class tables.** The homes of all ten are rows of this kit, and all ten get the right name (vtgate2.py reads slot 0 of each of these tables as OK, with equal bytes).
 - **Search.** Every name was searched in the raw bytes of the three PDB files. 50 of the 65 edited rows stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Seven stand in FableWin.pdb and Ego_d.pdb: 0x004D6320, 0x004DF8AD, 0x004DF92A, 0x004E78D4, 0x004E793C, 0x004EBAB0 and 0x006B2A70. 0x004EBDF1 stands in Ego_d.pdb only. The other seven are instances of STLport templates (0x00472C2A 0x004DD2D7 0x004DD301 0x004DD3C4 0x004EB98F 0x004EDFDC 0x00632FF0); the PDB builds use another STL. Four of them get a line in DESCRIPTIVE.tsv, because their spelling changes: 0x004DD2D7, 0x004DD301, 0x004DD3C4 and 0x004EB98F. The head of each row names the files that have its name.
 - **0x004EBDF1 is called by its old name** in 0x004EBCA9, 0x004EBEDB and 0x004FA087, which are not in this kit. See "Open work".
+
+## Copies in other rows
+
+Three landed rows outside the kit have a copy that differs from a home of this kit. The kit does not change them, and each copy is the same as in the object at HEAD (comdat_cmp.py: IDENTICAL). They are listed now because the homes get their right names. DIFFCOPY_OK.txt has one line for each.
+
+| home | copy in | home and copy | what refers to the copy in its object |
+|---|---|---|---|
+| 0x004DD3C4, constructor of the tree of map<EOpinionAttitudeType, float> | 0x00679560, and 0x0067C570, which includes the file of 0x00679560 | the home (42 bytes) calls the constructor of the tree's base 0x004DBAAF; the copy (56 bytes) has it expanded | nothing |
+| 0x004EBE96, deleting destructor of CCardPositionsDef | 0x004F9DF8 | the home (38 bytes) has the class's destructor expanded; the copy (31 bytes) calls it at 0x004F9CFC | the class table of the same object, through `??_E` |
+
+- **Why they may stay.** Home and copy do the same: 90 runs of the emulator for the first, 89 for the second; every block ran in both, and all planted mistakes were found, 4 of 4 and 3 of 3 (logs/control). The homes stand first in link_order.txt: 0x004DD3C4 on line 6627 (its file, that of 0x004E26BC, on 7128) against 14486; 0x004EBE96 on 7644 against 7750. So the link takes the home.
+- Cures tried for 0x00679560 0x004DD3C4: `#pragma optimize("s", on)` at the end of the file. The row stays equal and this copy equals the home, but seven other copies that are equal now differ then (three `clear`, three tree destructors, one list base destructor). The trees of this class need the setting one by one; that is work of its own.
+- Cures tried for 0x004F9DF8 0x004EBE96: a draft of the row on the shared class, for size. The row stays equal; its copy is 28 bytes and still calls the destructor. The row's own function calls it too (0x004F9F3B in Fable.exe).
 
 ## Tables
 
@@ -136,25 +149,25 @@ The class tables in the objects of the edited rows. "Slots" is the length in Fab
 
 ## Proof
 
-- **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers (--headers).** @@INCL@@
-- **Call targets (step 4c).** @@CALLS@@
-- **Things (ROWDATA).** @@ROWDATA@@
-- **Local models.** @@LOCALS@@
+- **Bytes.** All 67 rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
+- **Tables.** 59 objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py). Each table that leaves a row has its line in VT_GONE.tsv.
+- **Copies that the rows use.** usedcopies.py: 0 used copies and 0 unused copies differ from their home.
+- **Copies outside the kit (step 6b).** 0 clashes. 21 files outside the kit define one of the 60 names that are new to the check: 18 hold an identical pick-any copy, and three hold a copy that differs and is as at HEAD (see "Copies in other rows").
+- **Selection change (step 7d).** 40 homes, 0x00440D60, 0x0044BC10, 0x004663AE, 0x004D5ECA, 0x004D6320, 0x004D6638, 0x004D89CA, 0x004D92C6, 0x004D9845, 0x004DD2D7, 0x004DD301, 0x004DD3C4, 0x004DE8C2, 0x004DF8AD, 0x004DF92A, 0x004DFF04, 0x004E06C3, 0x004E0D62, 0x004E0D7E, 0x004E1516, 0x004E1748, 0x004E2170, 0x004E26D5, 0x004E26F1, 0x004E3210, 0x004E32F9, 0x004E373B, 0x004E422F, 0x004E424B, 0x004E78D4, 0x004E793C, 0x004EB98F, 0x004EBAB0, 0x004EBBA3, 0x004EBDF1, 0x004EBE96, 0x004ECAE1, 0x004ECAFD, 0x004F9D15, 0x006B2A70, go from strong to pick-any. 10 of them are deleting destructors (0x004D89CA 0x004D92C6 0x004D9845 0x004E0D62 0x004E26D5 0x004E3210 0x004E32F9 0x004E422F 0x004EBE96 0x004ECAE1), which VC7.1 always makes pick-any. 9 are members of class templates (0x00440D60 0x004DD2D7 0x004DD301 0x004DD3C4 0x004DF8AD 0x004DF92A 0x004EB98F 0x004EBAB0 0x004EBDF1): the language rule makes them pick-any. 21 stand in HOME_CHANGE.tsv and on the MAY list of home_change.py (0x0044BC10 0x004663AE 0x004D5ECA 0x004D6320 0x004D6638 0x004DE8C2 0x004DFF04 0x004E06C3 0x004E0D7E 0x004E1516 0x004E1748 0x004E2170 0x004E26F1 0x004E373B 0x004E424B 0x004E78D4 0x004E793C 0x004EBBA3 0x004ECAFD 0x004F9D15 0x006B2A70). No other home changes.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Tests.** 67 rows have a test and pass it with the text of the kit (kit_tests.log).
+- **Rows that include the headers (--headers).** 34221 landed rows outside the kit include one of the 11 changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
+- **Call targets (step 4c).** 203 references to landed or bound functions, 0 to a wrong address or value. Three go to the constructors of the tree bases 0x004DB97B, 0x004DB9C8 and 0x004DBAAF, whose landed rows still have made-up names (`Alloc_64ByteStruct` and two more). CB2's calltgt.py on the 67 built objects: 489 functions compared, 24 lines, all of them these same three functions as copies in the objects. The copies have the bytes of Fable.exe and the same one call, malloc 0x00BFEA0E. Each of the three has one caller in Fable.exe, the tree constructor of this kit that calls it here: 0x004DD2DE in 0x004DD2D7, 0x004DD308 in 0x004DD301, 0x004DD3CB in 0x004DD3C4.
+- **Things (ROWDATA).** 67 rows read, 0 things compared, 0 rows differ, 0 not read.
+- **Local models.** local_models.py: 65 sources, 2 new models, OK: `Two` in 0x0044BC10 and `CNamed` in 0x006B2A70, both scaffolding. No row lays a local class over another object by a cast (viewcheck: 0).
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 35 addresses that got a name: 29 end as agree_pdb, 5 end as agree_descriptive, 1 end as agree_std.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIG@@
+**Signature check** (pdb_sig_check.py): no name with another PDB signature.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: the build proved all 67 rows that have a HEAD object.
 
 **Not checked.** The game was not run.
 
@@ -166,5 +179,5 @@ The class tables in the objects of the edited rows. "Slots" is the length in Fab
 
 ## Landing
 
-- Queue subject: land: the definition classes, CPlayer and their containers from the shared headers, @@NALL@@ rows
-- Body: @@NALL@@ rows. 248 local class definitions are gone. Ten definition factories make their class table, constructor and destructors from the shared class; CPlayer's constructor and destructor stand on engine/CPlayer.h. 30 functions get their right names, and 21 that the compiler makes in retail become pick-any.
+- Queue subject: land: the definition classes, CPlayer and their containers from the shared headers, 67 rows
+- Body: 67 rows. 248 local class definitions are gone. Ten definition factories make their class table, constructor and destructors from the shared class; CPlayer's constructor and destructor stand on engine/CPlayer.h. 30 functions get their right names, and 21 that the compiler makes in retail become pick-any.

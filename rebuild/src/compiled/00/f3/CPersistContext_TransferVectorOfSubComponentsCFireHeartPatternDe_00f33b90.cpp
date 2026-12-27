@@ -30,4 +30,5 @@
 #include "engine/CFireHeartPatternDef.h"
 #include "engine/CPersistContext.h"
 
+template <> void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Resize(long size);
 template void CPersistContext::TransferVectorOfSubComponents<CFireHeartPatternDef>(const char* name, std::vector<CFireHeartPatternDef>& value);

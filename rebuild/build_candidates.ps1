@@ -51474,7 +51474,7 @@ $catalog = @(
         Module = 'CTCTavernGameCardPairs'
         Source = '00/7d/CTCTavernGameCardPairs_scalardeletingdestructor_007d79a0.cpp'
         TestSource = '00/7d/CTCTavernGameCardPairs_scalardeletingdestructor_007d79a0_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_007d79a0_TEST PASS'
+        PassPattern = '007d79a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007d9ed0'
@@ -51488,7 +51488,7 @@ $catalog = @(
         Module = 'CTCTavernGameCardBlackjack'
         Source = '00/7d/CTCTavernGameCardBlackjack_scalardeletingdestructor_007dca70.cpp'
         TestSource = '00/7d/CTCTavernGameCardBlackjack_scalardeletingdestructor_007dca70_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_007dca70_TEST PASS'
+        PassPattern = '007dca70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007de420'
@@ -53000,7 +53000,7 @@ $catalog = @(
         Module = 'CTCTavernGameCardBase'
         Source = '00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0.cpp'
         TestSource = '00/8f/CTCTavernGameCardBase_scalardeletingdestructor_008f2ac0_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_008f2ac0_TEST PASS'
+        PassPattern = '008f2ac0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008f56a0'
@@ -80374,7 +80374,7 @@ $catalog = @(
         Module = 'CTCTavernGameCardSorting'
         Source = '00/7d/CTCTavernGameCardSorting_scalardeletingdestructor_007d5f10.cpp'
         TestSource = '00/7d/CTCTavernGameCardSorting_scalardeletingdestructor_007d5f10_test.cpp'
-        PassPattern = 'PASS_007d5f10'
+        PassPattern = '007d5f10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007e0600'
@@ -93099,7 +93099,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e1cac0'
-        Module = 'CSpawnedFunc1<NScript::CQ_WizardBattleScript'
+        Module = 'CSpawnedFunc1<NScript::CQ_WizardBattleScript,CScriptThing&>'
         Source = '00/e1/CSpawnedFunc1NScriptCQWizardBattleScript_SuspendableProcess_00e1cac0.cpp'
         TestSource = '00/e1/CSpawnedFunc1NScriptCQWizardBattleScript_SuspendableProcess_00e1cac0_test.cpp'
         PassPattern = 'PASS_00e1cac0'
@@ -151158,7 +151158,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b2e340'
-        Module = 'CCountedPointer_00b2de90'
+        Module = 'CCountedPointer<CGraphicBankStateBlock>'
         Source = '00/b2/CCountedPointer00b2de90_CCountedPointer00b2de90_00b2e340.cpp'
         TestSource = '00/b2/CCountedPointer00b2de90_CCountedPointer00b2de90_00b2e340_test.cpp'
         PassPattern = '00b2e340_TEST PASS'
@@ -176806,7 +176806,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a22330'
-        Module = '_unattributed'
+        Module = 'CSBCCorridor'
         Source = '00/a2/unattributed_ScalarDeletingDestructorCSBDerived00a22330_00a22330.cpp'
         TestSource = '00/a2/unattributed_ScalarDeletingDestructorCSBDerived00a22330_00a22330_test.cpp'
         PassPattern = '00a22330_TEST PASS'
@@ -252259,7 +252259,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00eeed20'
-        Module = 'CTestTheInventoryScript'
+        Module = 'NScript::CTestTheInventoryScript'
         Source = '00/ee/CTestTheInventoryScript_TestForLampOff_00eeed20.cpp'
         TestSource = '00/ee/CTestTheInventoryScript_TestForLampOff_00eeed20_test.cpp'
         PassPattern = '00eeed20_TEST PASS'

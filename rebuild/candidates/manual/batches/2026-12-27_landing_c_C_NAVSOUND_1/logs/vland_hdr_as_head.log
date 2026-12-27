@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00991910   RELOCATION_MATCH PASS   CASoundManager
+00a21f50   RELOCATION_MATCH PASS   CSBCCorridor
+00a873c0   RELOCATION_MATCH PASS   CSBAgents
+00aac7d0   WARN STANDIN_LEAF ??_GCActiveSoundInfo@@UAEPAXI@Z (catalog CActiveSoundInfo::`scalar_deleting_destructor'; names another function)
+00aac7d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00aacda0   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 5
+  00991910 RELOCATION_MATCH CASoundManager::??0CASoundManager@@QAE@ABUCSoundManagerInit@@_N@Z
+  00a21f50 RELOCATION_MATCH CSBCCorridor::??0CSBCCorridor@@QAE@XZ
+  00a873c0 RELOCATION_MATCH CSBAgents::??0CSBAgents@@QAE@ABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@PBVCSteeringAgent@@@Z
+  00aac7d0 RELOCATION_MATCH CActiveSoundInfo::??_GCActiveSoundInfo@@UAEPAXI@Z
+  00aacda0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@IAEXPAVCActiveSoundInfo@@ABV3@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+009937b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a22330   WARN RELOC_NAME: ??1?$_List_base@VCWall@@V?$allocator@VCWall@@@std@@@std@@QAE@XZ -> 00a21250 labelled '_global::StdList_Clear_00a21250'
+00a22330   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aab810   RELOCATION_MATCH PASS   CActiveSoundInfo
+00aacb10   RELOCATION_MATCH PASS   __uninitialized_copy
+00aacef0   RELOCATION_MATCH PASS   push_back
+
+WINS: 5
+  009937b0 RELOCATION_MATCH CASoundManager::??_GCASoundManager@@UAEPAXI@Z
+  00a22330 RELOCATION_MATCH CSBCCorridor::??_GCSBCCorridor@@UAEPAXI@Z
+  00aab810 RELOCATION_MATCH CActiveSoundInfo::??0CActiveSoundInfo@@QAE@PBVCASoundBank@@JM@Z
+  00aacb10 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCActiveSoundInfo@@PAV1@@std@@YIPAVCActiveSoundInfo@@PAV1@00ABU__false_type@0@@Z
+  00aacef0 RELOCATION_MATCH std::vector<CActiveSoundInfo>::?push_back@?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@QAEXABVCActiveSoundInfo@@@Z
+addr       parity           behav  name
+00a19d00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a47110   RELOCATION_MATCH PASS   CNavigatorBase
+00aac5e0   RELOCATION_MATCH PASS   GetActiveSampleInfo
+00aacb50   RELOCATION_MATCH PASS   __uninitialized_fill_n
+
+WINS: 4
+  00a19d00 RELOCATION_MATCH CSB::??_GCSB@@UAEPAXI@Z
+  00a47110 RELOCATION_MATCH CNavigatorBase::??0CNavigatorBase@@QAE@AAVCNavigatorManager@@KABVCNavigatorExternalInterface@@@Z
+  00aac5e0 RELOCATION_MATCH CSoundEmitterLH::?GetActiveSampleInfo@CSoundEmitterLH@@UBEXABVCASoundBank@@JAAV?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@@Z
+  00aacb50 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCActiveSoundInfo@@IV1@@std@@YIPAVCActiveSoundInfo@@PAV1@IABV1@ABU__false_type@0@@Z

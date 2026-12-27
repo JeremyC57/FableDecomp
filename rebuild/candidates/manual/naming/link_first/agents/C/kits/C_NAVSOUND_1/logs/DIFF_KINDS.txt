@@ -1,0 +1,512 @@
+# C_NAVSOUND_1: every changed line against 51c1225f21: 15 source files, 651 lines. X is the class the row declares.
+# lines	files	pattern
+39	14	- };
+38	11	- (empty line)
+23	8	- public:
+9	6	- }
+7	6	- virtual ~X();
+7	6	- {
+6	6	- #include "engine/CBaseClass.h" // ...
+5	5	+ #define FABLE_RETAIL_CACTIVESOUNDINFO_CTOR_DECL_ONLY
+5	5	+ (empty line)
+5	3	- virtual void v00();
+4	4	+ #define FABLE_RETAIL_CACTIVESOUNDINFO_LH_CTOR
+4	4	+ #include "engine/CActiveSoundInfo.h" // ...
+2	2	+ #define FABLE_RETAIL_C2DVECTOR
+2	2	+ #define FABLE_RETAIL_CSB
+2	2	+ #include "../src/compiled/00/aa/CSoundEmitterLH_GetActiveSampleInfo_00aac5e0.cpp"
+2	2	+ {
+2	2	+ }
+2	2	- #include "engine/CCountedPointer.h"
+2	1	- virtual void CreateLineList(std::vector<C3DVector>& lines); // ...
+2	1	- virtual void Reset(); // ...
+2	2	- virtual ~X() { }
+1	1	+ #define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+1	1	+ #define FABLE_RETAIL_CASOUNDMANAGER_CTOR
+1	1	+ #define FABLE_RETAIL_CASOUNDMANAGER_ENABLEFLAGS
+1	1	+ #define FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
+1	1	+ #define FABLE_RETAIL_CASOUNDMANAGER_SETTINGS
+1	1	+ #define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
+1	1	+ #define FABLE_RETAIL_CCHARSTRING
+1	1	+ #define FABLE_RETAIL_CCLASS_CTOR
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+1	1	+ #define FABLE_RETAIL_CNAVIGATORBASE
+1	1	+ #define FABLE_RETAIL_CNAVIGATORBASE_HEIGHTTHEMES
+1	1	+ #define FABLE_RETAIL_CRESOURCELIST
+1	1	+ #define FABLE_RETAIL_CRESOURCELIST_CTOR
+1	1	+ #define FABLE_RETAIL_CRESOURCELIST_SETRESOURCEUNLOADDELAY
+1	1	+ #define FABLE_RETAIL_CRESOURCE_SET_MAXIMUM_PASS33
+1	1	+ #define FABLE_RETAIL_CSBAGENTS_CTOR
+1	1	+ #define FABLE_RETAIL_CSBCCORRIDOR_CTOR
+1	1	+ #define FABLE_RETAIL_CSBIAGENTS_PROCESS_PASS28
+1	1	+ #define FABLE_RETAIL_CSB_TABLES
+1	1	+ #define FABLE_RETAIL_CSOUNDEMITTERLH_CLASS
+1	1	+ #define FABLE_RETAIL_CVECTORMAP_CTOR
+1	1	+ #define FABLE_RETAIL_CWIDESTRING
+1	1	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	+ #define FABLE_RETAIL_MICROTHREADDETAILS
+1	1	+ #define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32
+1	1	+ #define FABLE_RETAIL_STLP_LIST
+1	1	+ #define FABLE_RETAIL_VT_CNAVIGATORMANAGER
+1	1	+ #include "../src/compiled/00/99/CASoundManager_CASoundManager_00991880.cpp"
+1	1	+ #include "../src/compiled/00/a2/CSBCCorridor_CSBCCorridor_00a21f50.cpp"
+1	1	+ #include "../src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a20870.cpp"
+1	1	+ #include "engine/CASoundManager.h"
+1	1	+ #include "engine/CNavigatorBase.h"
+1	1	+ #include "engine/CNavigatorExternalInterface.h"
+1	1	+ #include "engine/CNavigatorManager.h"
+1	1	+ #include "engine/CResourceBank.h"
+1	1	+ #include "engine/CSBAgents.h"
+1	1	+ #include "engine/CSBCCorridor.h"
+1	1	+ #include "engine/CSoundEmitterLH.h"
+1	1	+ #include "engine/CSoundManagerInit.h"
+1	1	+ #include "engine/CSteeringAgent.h"
+1	1	+ #include "engine/MicroThread_MicroThreadInfo.h"
+1	1	+ #include "rebuild_abi.h"
+1	1	- #define FABLE_RETAIL_CASOUNDEMITTER_ACTIVESAMPLEINFO_ORDER
+1	1	- #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY // ...
+1	1	- #define FABLE_RETAIL_SB_CORRIDOR_PASS29
+1	1	- #define FABLE_RETAIL_STLP_LIST
+1	1	- #include "engine/CASoundEmitter.h"
+1	1	- #include "engine/CArray.h"
+1	1	- #include "engine/CBaseClassNonCopyable.h"
+1	1	- #include "engine/CWall.h"
+1	1	- #include "engine/MicroThreadSleep.h"
+1	1	- #include "fable_compiler.h"
+1	1	- #include "fable_string.h"
+1	1	- #include "stlport/fable_containers.h"
+1	1	- class C3DVector;
+1	1	- class CSoundBankEntry;
+1	1	- class CSoundBankLH;
+1	1	- class CSteeringAgent;
+1	1	- namespace std {
+1	1	- virtual CNavigatorExternalInterface* Clone() const; // ...
+1	1	- virtual ESB_TYPE GetType() = 0; // ...
+1	1	- virtual ESB_TYPE GetType(); // ...
+1	1	- virtual bool Process(const CSteeringAgent* agent) = 0; // ...
+1	1	- virtual bool Process(const CSteeringAgent* agent); // ...
+1	1	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+1	1	- virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+1	1	- virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+1	1	- virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+1	1	- virtual ~X() { } // ...
+1	1	- virtual ~X(); // ...
+
+# lines that fit no pattern, in full: 417
+00991910	- // CASoundManager::CASoundManager(const CSoundManagerInit& init, bool flag) -- sound manager base: copy the init block's settings (and the inverse of its float scale), default the flags, empty the bank vector, then create the resource bank and give its resource list the init block's memory budget with no unload delay
+00991910	+ // CASoundManager::CASoundManager(const CSoundManagerInit& init, bool exclusive) -- copies the settings of the init block and the inverse of its scale, switches sound, music and atmosphere on, then makes the resource bank and sets its memory limit
+00991910	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00991910	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00991910, length 176 bytes (173 + int3 padding), `ret 8`.
+00991910	- // Vtable 0x0129A574 (RTTI "CASoundManager"); only caller the derived manager's constructor @ 0x00A3EF00 (call
+00991910	- // 0x00A3EF14, base-constructing with its own two arguments).
+00991910	- // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, operator new @ 0x00BFEA1A (0x7C bytes),
+00991910	- // CResourceBank::CResourceBank() @ 0x009FC5F0, CCountedPointer<CResourceBank>::Reset(CResourceBank*) @ 0x00992170
+00991910	- // (manifest "CCountedPointer<CIPhysicsFacesSegmentBase const>::Reset", byte twin; as the landed CLipSyncDataBank ctor
+00991910	- // 0x00A42B80), CResourceList::SetMaximumMemory(unsigned long) @ 0x009FC520 (Ego_r ?SetMaximumMemory@CResourceList@@
+00991910	- // QAEXK@Z; the manifest's "CInputProcessGameBase::AddToInterface" is propagated); 1.0f @ 0x0122DED8.
+00991910	- // Names: the sound module is absent from the Ego PDB (as the landed CSoundBankRecord dtor 0x00992510 notes), so the
+00991910	- // class name comes from RTTI and the member / init-block names are descriptive. The manifest's
+00991910	- // "NHeroInformationScreens_CItemDisplay_ctor" is propagated.
+00991910	- // Layout: init block +0x00 -> +0x18, +0x04 -> +0x14, +0x08 -> +0x04, +0x0C -> +0x08, float +0x10 -> +0x0C (and its
+00991910	- // reciprocal -> +0x10), memory budget +0x1C; +0x1C = 1.0f, +0x20 the flag argument, +0x24..+0x26 true, the bank
+00991910	- // CCountedPointer {Data, Info} +0x28, the bank-record vector (STLport, 12 bytes) +0x30, +0x3D false. Ego_r CResourceBank:
+00991910	- // ResourceList +0x04 (CResourceList: MaximumMemory +0x28, UnloadDelay +0x34).
+00991910	- // Shape: member initialisers in declaration order (one zero register, ebx; the shared `true` in al); the new-expression's
+00991910	- // null test feeds Reset; the counted pointer's operator-> re-reads Data for each use.
+00991910	- // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+00991910	- //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+00991910	- #include <stddef.h>
+00991910	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00991910, 173 bytes.
+00991910	+ // Name: the class is in the RTTI of Fable.exe; no PDB has the sound module (Ego_r.pdb, FableWin.pdb and Ego_d.pdb searched). The names of members and arguments are descriptive, as in engine/CASoundManager.h.
+00991910	+ // Caller: the constructor of the derived manager, 0x00A3EF00.
+00991910	+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0, operator new 0x00BFEA1A, CResourceBank::CResourceBank 0x009FC5F0, CCountedPointer<CResourceBank>::Reset 0x00992170,
+00991910	+ //   CResourceList::SetMaximumMemory 0x009FC520.
+00991910	+ // Class table: 0x0129A574, 54 slots; the compiler adds a copy of the deleting destructor 0x009937B0.
+00991910	- void* __cdecl operator new(size_t size);       // 0x00BFEA1A
+00991910	- class CBaseClassNonCopyable {
+00991910	-     protected: CBaseClassNonCopyable(); public:                    // 0x0099A2F0
+00991910	- class CResourceList {
+00991910	-     void*         __vftable;                    // +0x00
+00991910	-     unsigned char Head[0x1c];                   // +0x04 CResource
+00991910	-     unsigned long ResourceCount;                // +0x20
+00991910	-     long          AllocatedMemory;              // +0x24
+00991910	-     long          MaximumMemory;                // +0x28
+00991910	-     unsigned long CurrentFrame;                 // +0x2c
+00991910	-     unsigned long DebugStatsFrame;              // +0x30
+00991910	-     unsigned long UnloadDelay;                  // +0x34
+00991910	-     unsigned long UnloadedThisFrame;            // +0x38
+00991910	-     void SetMaximumMemory(unsigned long maximum);   // 0x009FC520
+00991910	- class CResourceBank {
+00991910	-     void*         __vftable;                    // +0x00
+00991910	-     CResourceList ResourceList;                 // +0x04
+00991910	-     CResourceList LoadingQueue;                 // +0x40
+00991910	-     CResourceBank();                            // 0x009FC5F0
+00991910	- template <class T> class CSTLportVector {      // STLport vector<T>: _Vector_base layout, 12 bytes
+00991910	-     T* _M_start;
+00991910	-     T* _M_finish;
+00991910	-     T* _M_end_of_storage;
+00991910	-     CSTLportVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+00991910	- struct CSoundManagerInit {                      // descriptive: the derived manager's settings block
+00991910	-     long          Setting00;                    // +0x00
+00991910	-     long          Setting04;                    // +0x04
+00991910	-     long          Setting08;                    // +0x08
+00991910	-     long          Setting0C;                    // +0x0c
+00991910	-     float         Scale;                        // +0x10
+00991910	-     long          Setting14;                    // +0x14
+00991910	-     long          Setting18;                    // +0x18
+00991910	-     unsigned long ResourceMemory;               // +0x1c
+00991910	- class CASoundManager : public CBaseClassNonCopyable {
+00991910	-     long          Setting08;                    // +0x04
+00991910	-     long          Setting0C;                    // +0x08
+00991910	-     float         Scale;                        // +0x0c
+00991910	-     float         InverseScale;                 // +0x10
+00991910	-     long          Setting04;                    // +0x14
+00991910	-     long          Setting00;                    // +0x18
+00991910	-     float         Volume;                       // +0x1c
+00991910	-     bool          Flag;                         // +0x20
+00991910	-     bool          Unknown21[3];                 // +0x21 (not set by the constructor)
+00991910	-     bool          Enabled24;                    // +0x24
+00991910	-     bool          Enabled25;                    // +0x25
+00991910	-     bool          Enabled26;                    // +0x26
+00991910	-     CCountedPointer<CResourceBank> ResourceBank;   // +0x28
+00991910	-     CSTLportVector<CSoundBankEntry> Banks;      // +0x30
+00991910	-     bool          Unknown3C;                    // +0x3c
+00991910	-     bool          Busy;                         // +0x3d
+00991910	-     CASoundManager(const CSoundManagerInit& init, bool flag);
+00991910	- CASoundManager::CASoundManager(const CSoundManagerInit& init, bool flag)
+00991910	-     : Setting08(init.Setting08)
+00991910	-     , Setting0C(init.Setting0C)
+00991910	-     , Scale(init.Scale)
+00991910	-     , InverseScale(1.0f / init.Scale)
+00991910	-     , Setting04(init.Setting04)
+00991910	-     , Setting00(init.Setting00)
+00991910	-     , Volume(1.0f)
+00991910	-     , Flag(flag)
+00991910	-     , Enabled24(true)
+00991910	-     , Enabled25(true)
+00991910	-     , Enabled26(true)
+00991910	-     , Busy(false)
+00991910	+ CASoundManager::CASoundManager(const CSoundManagerInit& init, bool exclusive)
+00991910	+     : Setting08(init.Setting08), Setting0C(init.Setting0C), Scale(init.Scale), InverseScale(1.0f / init.Scale), Setting04(init.Setting04), EmitterLimit(init.MaxEmitters),
+00991910	+       Volume(1.0f), ExclusiveMode(exclusive), SoundEnabled(true), MusicEnabled(true), AtmosEnabled(true)
+00991910	-     ResourceBank->ResourceList.SetMaximumMemory(init.ResourceMemory);
+00991910	-     ResourceBank->ResourceList.UnloadDelay = 0;
+00991910	+     ResourceBank->GetResourceList().SetMaximumMemory(init.ResourceMemory);
+00991910	+     ResourceBank->GetResourceList().SetResourceUnloadDelay(0);
+009937b0	- // CASoundManager::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when flag bit 0 is set
+009937b0	+ // CASoundManager's deleting destructor -- the destructor, then the memory when bit 0 of the flags is set
+009937b0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x009937B0, 30 bytes, thiscall, `ret 4`.
+009937b0	- // Identity (proven, chunk c668): slot 0 of vtable 0x0129A574 (RTTI CASoundManager), calls ??1CASoundManager@@UAE@XZ 0x00991880.
+009937b0	- // Callees: CASoundManager::~CASoundManager 0x00991880 (??1CASoundManager@@UAE@XZ), operator delete 0x00BFE9BC.
+009937b0	- // Naming wave 16: landed as the free __fastcall CASoundManager_scalar_deleting_destructor
+009937b0	- //   calling CASoundManager_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+009937b0	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+009937b0	- void* __cdecl operator new(unsigned int size);       // 0x00BFEA4A
+009937b0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009937B0, 30 bytes.
+009937b0	+ // Name: the compiler's own name for slot 0 of the table; the class is in the RTTI of Fable.exe.
+009937b0	+ // Unit: include-only row (Option S) of 0x00991880, whose file defines the destructor; the compiler makes this function with the class table 0x0129A574.
+009937b0	- class CASoundManager {
+009937b0	-     CASoundManager() { }
+009937b0	- void* MakeOne_009937b0()                                 // forces the vtable (and so the scalar deleting destructor) into the object; not part of the retail body
+009937b0	-     return new CASoundManager;
+009d88d0	- // MicroThread::MicroThreadDetails::~MicroThreadDetails() -- Release owned sequence storage and destroy the base.
+009d88d0	+ // MicroThread::MicroThreadDetails::~MicroThreadDetails() -- frees the saved stack, then the MicroThreadInfo base
+009d88d0	- // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+009d88d0	- // Identity: Own deleting-dtor009d88b0 and full RTTI129b938 prove MicroThreadDetails; base RTTI129b928 MicroThreadInfo; original Stack+8 vector<unsigned char>.
+009d88d0	- #include <stdlib.h>
+009d88d0	- #ifndef _MSC_VER
+009d88d0	- #define __forceinline inline
+009d88d0	- #endif
+009d88d0	- #ifdef FABLE_PORTABLE
+009d88d0	- #endif
+009d88d0	- // Layout: no active micro-thread header; bool Dead+4 and saved-stack vector+8, confirmed by original stack-size method.
+009d88d0	- namespace MicroThread {class MicroThreadInfo {public:virtual void MarkAsDead();virtual unsigned int MicroThreadStackSize()const;virtual FABLE_FORCEINLINE ~MicroThreadInfo(){}bool Dead;};class MicroThreadDetails:public MicroThreadInfo {public:
+009d88d0	- #ifdef FABLE_PORTABLE
+009d88d0	- // Portable build: release the thread's context (a Win32 fibre; nothing on POSIX) -- engine/MicroThreadSleep.h; the matching build is unchanged.
+009d88d0	- ~MicroThreadDetails(){if(!Stack.empty())fable_portable::MicroThreadRelease(&Stack[0]);}
+009d88d0	- #endif
+009d88d0	- std::vector<unsigned char> Stack;}; }
+009d88d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009D88D0, 27 bytes.
+009d88d0	+ // Name: FableWin.pdb and Ego_d.pdb; Ego_r.pdb has the deleting destructor of the same nested class, which calls it.
+009d88d0	+ // Caller: the deleting destructor, at 0x009D88B3.
+009d88d0	+ // Class table: 0x0129B928.
+009d88d0	- void DestroyCandidate(MicroThread::MicroThreadDetails* p){p->MicroThreadDetails::~MicroThreadDetails();}
+009d88d0	+ // Fidelity: scaffolding, not retail. The compiler writes this destructor only where it is called.
+009d88d0	+ void DestroyMicroThreadDetails_009D88D0(MicroThread::MicroThreadDetails* details)
+009d88d0	+     details->MicroThread::MicroThreadDetails::~MicroThreadDetails();
+00a19d00	- // CSB::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+00a19d00	+ // CSB's deleting destructor -- the destructor, which is empty, then the memory when bit 0 of the flags is set
+00a19d00	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A19D00, oracle length 31 bytes.
+00a19d00	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00a19d00	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00a19d00	- //
+00a19d00	- // Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CSB::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+00a19d00	- // The compiler-generated deleting destructor for an empty inline `virtual ~CSB() {}`: it
+00a19d00	- // restores the class's vtable (0x0129CC1C, named through rtti-vtables.tsv), frees the object when
+00a19d00	- // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+00a19d00	- // inline destructor is re-emitted in every translation unit that needs it, which is why 72
+00a19d00	- // byte-identical copies exist; this file is the copy at this address.
+00a19d00	- class CSB { public:
+00a19d00	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A19D00, 31 bytes.
+00a19d00	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a19d00	+ // Unit: include-only row (Option S) of 0x00A20870, whose object has the class table 0x0129CC1C and this function.
+00a19d00	- // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+00a19d00	- // unit that constructs the object; this helper is that construction, nothing more.
+00a19d00	- // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+00a19d00	- //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+00a19d00	- namespace {
+00a19d00	- void* MakeOne()
+00a19d00	-     return new CSB;
+00a21f50	- // CSBCCorridor::CSBCCorridor() -- the corridor steering constraint: STLport wall list with its self-linked sentinel node, end point zeroed
+00a21f50	+ // CSBCCorridor::CSBCCorridor() -- an empty list of walls and an end point at zero
+00a21f50	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A21F50, 52 bytes, thiscall, plain `ret`.
+00a21f50	- // Identity: FableWin.pdb ??0CSBCCorridor@@QAE@XZ; vtable 0x0129CCB0 (RTTI .?AVCSBCCorridor@@, bases CSBConstraint :
+00a21f50	- //   CSBInput : CSB; slots ??_G 0x00A22330, Process 0x00A880C0, GetType 0x00A21F90 (`return 3`), CreateLineList
+00a21f50	- //   0x00A887B0, Reset 0x00A88080). The one caller is the CNavigatorBase constructor 0x00A1C8C8 (`new CSBCCorridor`,
+00a21f50	- //   operator new(0x2C) just before).
+00a21f50	- // Callees: malloc 0x00BFEA0E (the list's sentinel node, 0x20 bytes = next, prev, CWall).
+00a21f50	- // Layout (retail, 4-byte STLport list): CSB { vptr +0, CKinematic Output +4 }, CSBInput { CKinematic Input +0xC },
+00a21f50	- //   CSBConstraint { bool MoveBeforeOrientation +0x14 }, CSBCCorridor { list<CWall> Walls +0x18, C2DVector
+00a21f50	- //   CurrentEndPoint +0x1C, float BestLeft +0x24, float BestRight +0x28 } = 0x2C bytes (Ego_r's list is 12 bytes, so
+00a21f50	- //   its offsets run 8 high past +0x18).
+00a21f50	- // Shape: the base constructors are empty (only the final vptr store survives); STLport 4.x `_List_base(a) :
+00a21f50	- //   _M_node(a, 0) { _Node* n = _M_node.allocate(1); n->_M_next = n; n->_M_prev = n; _M_node._M_data = n; }` (the
+00a21f50	- //   zero store, malloc, the two self links, then the head store), then `CurrentEndPoint(0.0f, 0.0f)`.
+00a21f50	- // Label correction: catalogued as `vector<bool>::vector<bool>` (propagated); the body is CSBCCorridor's constructor.
+00a21f50	- // Copies (GEN5, 2026-12-22): the destructors of this unit's local class models are inline, as retail's deleting destructors of CSBInput / CSBConstraint prove; the pick-any copies this unit emits now equal their homes.
+00a21f50	- extern "C" void* __cdecl malloc(unsigned int size);                 // 0x00BFEA0E
+00a21f50	- class C2DVector {
+00a21f50	-     float X, Y;
+00a21f50	-     C2DVector() { }
+00a21f50	-     C2DVector(float x, float y) : X(x), Y(y) { }
+00a21f50	- class CKinematic {
+00a21f50	-     C2DVector Vector;
+00a21f50	-     CKinematic() { }
+00a21f50	- class CWall {
+00a21f50	-     C2DVector Point1;                                               // +0x00
+00a21f50	-     C2DVector Point2;                                               // +0x08
+00a21f50	-     C2DVector ToInternal;                                           // +0x10
+00a21f50	- template <class _Tp> class allocator {
+00a21f50	-     allocator() { }
+00a21f50	-     allocator(const allocator&) { }
+00a21f50	-     template <class _Tp1> allocator(const allocator<_Tp1>&) { }
+00a21f50	-     _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+00a21f50	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00a21f50	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00a21f50	-     _Value _M_data;
+00a21f50	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+00a21f50	- struct _List_node_base {
+00a21f50	-     _List_node_base* _M_next;                                       // +0x00
+00a21f50	-     _List_node_base* _M_prev;                                       // +0x04
+00a21f50	- template <class _Tp> struct _List_node : public _List_node_base {
+00a21f50	-     _Tp _M_data;                                                    // +0x08
+00a21f50	- template <class _Tp, class _Alloc> class _List_base {
+00a21f50	-     typedef _List_node<_Tp> _Node;
+00a21f50	-     _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_node;    // +0x00
+00a21f50	-     _List_base(const _Alloc& __a) : _M_node(allocator<_Node>(__a), (_Node*)0)
+00a21f50	-         _Node* __n = _M_node.allocate(1);
+00a21f50	-         __n->_M_next = __n;
+00a21f50	-         __n->_M_prev = __n;
+00a21f50	-         _M_node._M_data = __n;
+00a21f50	-     ~_List_base();
+00a21f50	- template <class _Tp, class _Alloc = allocator<_Tp> >
+00a21f50	- class list : protected _List_base<_Tp, _Alloc> {
+00a21f50	-     typedef _Alloc allocator_type;
+00a21f50	-     explicit list(const allocator_type& __a = allocator_type()) : _List_base<_Tp, _Alloc>(__a) { }
+00a21f50	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector;
+00a21f50	- class CSB {
+00a21f50	-     enum ESB_TYPE { ESB_TYPE_CCORRIDOR = 3 };
+00a21f50	-     CSB() { }
+00a21f50	-     CKinematic Output;                                              // +0x04
+00a21f50	- class CSBInput : public CSB {
+00a21f50	-     CSBInput() { }
+00a21f50	-     CKinematic Input;                                               // +0x0C
+00a21f50	- class CSBConstraint : public CSBInput {
+00a21f50	-     CSBConstraint() { }
+00a21f50	-     bool MoveBeforeOrientation;                                     // +0x14
+00a21f50	- class CSBCCorridor : public CSBConstraint {
+00a21f50	-     CSBCCorridor();
+00a21f50	-     std::list<CWall> Walls;                                        // +0x18
+00a21f50	-     C2DVector         CurrentEndPoint;                              // +0x1C
+00a21f50	-     float             BestLeft;                                     // +0x24
+00a21f50	-     float             BestRight;                                    // +0x28
+00a21f50	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A21F50, 52 bytes.
+00a21f50	+ // Name: FableWin.pdb and Ego_d.pdb.
+00a21f50	+ // Caller: CSteeringAgent::CSteeringAgent, at 0x00A1C8C8.
+00a21f50	+ // Callee: malloc 0x00BFEA0E, the end node of the list.
+00a21f50	+ // Class tables: 0x0129CCB0 (CSBCCorridor), 0x0129CC64 (CSBConstraint), 0x0129CC4C (CSBInput) and 0x0129CC1C (CSB). The compiler adds the deleting destructor 0x00A22330.
+00a22330	- // Leaf: ??_GCSB_Derived_00a22330@@UAEPAXI@Z
+00a22330	- // CSB_Derived_00a22330::`scalar deleting destructor'(unsigned int) -- the list member at +0x18 cleared out of line (@ 0x00A21250), the CSB vtable stored by the inlined base destructor, flag-tested delete
+00a22330	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A22330, oracle length 39 bytes.
+00a22330	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00a22330	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00a22330	- //
+00a22330	- // Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x18] ; call Clear ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CSB::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+00a22330	- // Scalar deleting destructor of a CSB-derived class that adds one list member: the member's
+00a22330	- // out-of-line destructor @ 0x00A21250 runs, the inlined base destructor stores the base vtable
+00a22330	- // (0x0129CC1C, rtti-vtables.tsv), and bit 0 of the flag argument selects the flag-tested operator
+00a22330	- // delete @ 0x00BFE9BC. The manifest label is propagated across the family; the derived class
+00a22330	- // is named by its base. One of 14 bodies of this shape.
+00a22330	- template <> std::_List_base<CWall, std::allocator<CWall> >::~_List_base();   // 0x00A21250
+00a22330	+ // CSBCCorridor's deleting destructor -- the list of walls emptied, then CSB, then the memory when bit 0 of the flags is set
+00a22330	+ // Leaf: ??_GCSBCCorridor@@UAEPAXI@Z
+00a22330	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A22330, 39 bytes.
+00a22330	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a22330	+ // Unit: include-only row (Option S) of 0x00A21F50, whose file writes the class table 0x0129CCB0; the compiler makes this function with it.
+00a22330	- class CSB { public:
+00a22330	-     unsigned char _body[0x14];
+00a22330	- struct CSB_Derived_00a22330 : CSB {
+00a22330	-     std::list<CWall> Walls;           // +0x18 (Ego_r.pdb CSBCCorridor::Walls)
+00a22330	- // Constructing the class emits its vtable (and with it the scalar deleting destructor); the
+00a22330	- // delete-expression then calls it through the vtable.
+00a22330	- CSB_Derived_00a22330* Create_CSB_Derived_00a22330()
+00a22330	-     return new CSB_Derived_00a22330;
+00a22330	- void Destroy_CSB_Derived_00a22330(CSB_Derived_00a22330* object)
+00a22330	-     delete object;
+00a47110	- // CNavigatorBase::CNavigatorBase(CNavigatorManager&, unsigned long, const CNavigatorExternalInterface&) -- register the navigator with its manager (CClass base), clone the external interface and create the steering agent over it
+00a47110	- // Leaf: ??0CNavigatorBase
+00a47110	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00A47110, 99 bytes (+ int3 padding; `ret 0Ch`). Vtable 0x0129D4A4.
+00a47110	- // Callees: CClass::CClass(CClassFactory&, unsigned long, bool) @ 0x00A372D0, the interface's virtual slot 24 (+0x60, clone),
+00a47110	- //   operator new @ 0x00BFEA1A (0x68 bytes), CSteeringAgent::CSteeringAgent(const CNavigatorExternalInterface*, bool) @ 0x00A1C700.
+00a47110	- // Layout = Ego_r.pdb CNavigatorBase: PInterface +0x14, OnRoute +0x18, Interrupted +0x19, NavigationManager +0x1c, SteeringAgent +0x20.
+00a47110	- // Shape: the flags and the manager are initialisers (stored right after the vtable); the cloned interface and the steering agent
+00a47110	- //   are body assignments (the null-checked `new` stores 0 on its failure path); the agent ctor re-reads PInterface.
+00a47110	- class CClassFactory { public:
+00a47110	- class CNavigatorManager : public CClassFactory { public:
+00a47110	- class CClass { public:
+00a47110	-     unsigned char _pad04[0x10];
+00a47110	-     CClass(CClassFactory& factory, unsigned long type, bool registerNow);   // 0x00A372D0
+00a47110	- class CNavigatorExternalInterface { public:
+00a47110	- void* __cdecl operator new(unsigned int size);              // 0x00BFEA1A
+00a47110	- class CSteeringAgent { public:
+00a47110	-     unsigned char _data[0x68];
+00a47110	-     CSteeringAgent(const CNavigatorExternalInterface* iface, bool b);   // 0x00A1C700
+00a47110	- class CNavigatorBase : public CClass { public:
+00a47110	-     CNavigatorExternalInterface* PInterface;                // +0x14
+00a47110	-     bool                         OnRoute;                   // +0x18
+00a47110	-     bool                         Interrupted;               // +0x19
+00a47110	-     CNavigatorManager*           NavigationManager;         // +0x1c
+00a47110	-     CSteeringAgent*              SteeringAgent;             // +0x20
+00a47110	-     CNavigatorBase(CNavigatorManager& manager, unsigned long type, const CNavigatorExternalInterface& iface);
+00a47110	+ // CNavigatorBase::CNavigatorBase(CNavigatorManager& manager, unsigned long type, const CNavigatorExternalInterface& iface) -- registers the navigator with its manager, copies the interface and makes the steering agent for it
+00a47110	+ // Leaf: ??0CNavigatorBase@@QAE@AAVCNavigatorManager@@KABVCNavigatorExternalInterface@@@Z
+00a47110	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A47110, 99 bytes.
+00a47110	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a47110	+ // Callers: at 0x00A18F51, 0x00A18F8D and 0x00A1CA82.
+00a47110	+ // Callees: CClass::CClass 0x00A372D0, CNavigatorExternalInterface::Clone (slot 24), operator new 0x00BFEA1A, CSteeringAgent::CSteeringAgent 0x00A1C700.
+00a47110	+ // Class table: 0x0129D4A4, 20 slots.
+00a873c0	- // CSBAgents::CSBAgents(void*, void*) -- root polymorphic class: vtable, first argument kept at +0xc, second unused
+00a873c0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A873C0, oracle length 18 bytes.
+00a873c0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00a873c0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00a873c0	- //
+00a873c0	- // Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CSBAgents::`vftable' ; mov [eax+0xc],ecx ; ret 8
+00a873c0	- // Two-argument constructor of a root polymorphic class (no base constructor call): installs the
+00a873c0	- // vtable (0x0X129DEBC, rtti-vtables.tsv), stores the first argument at +0xc and ignores the second (`ret 8`).
+00a873c0	- // Argument types are not recoverable; `void*` models them. One of 19 bodies.
+00a873c0	- struct CSBAgents {
+00a873c0	-     unsigned char _pad[0x8];
+00a873c0	-     void* m_first;                         // +0xc
+00a873c0	-     CSBAgents(void* first, void* /*second*/);
+00a873c0	+ // CSBAgents::CSBAgents(const std::vector<const CSteeringAgent*>& agents, const CSteeringAgent*) -- keeps the address of the list of agents; the second argument is not used
+00a873c0	+ // Leaf: ??0CSBAgents@@QAE@ABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@PBVCSteeringAgent@@@Z
+00a873c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A873C0, 18 bytes.
+00a873c0	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+00a873c0	+ // Caller: CSteeringAgent::CSteeringAgent, at 0x00A1C7D8.
+00a873c0	+ // Class tables: 0x0129DEBC (CSBAgents) and 0x0129CC1C (CSB).
+00a873c0	- CSBAgents::CSBAgents(void* first, void* /*second*/)
+00a873c0	-     : m_first(first)
+00a873c0	+ CSBAgents::CSBAgents(const std::vector<const CSteeringAgent*>& agents, const CSteeringAgent*)
+00a873c0	+     : Agents(&agents)
+00aab810	- // CActiveSoundInfo::CActiveSoundInfo(void* owner, void* sound, void* info) -- CBase, the sound at +4, own vtable, the owner at +8 and the info word at +0xc
+00aab810	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AAB810, length 41 bytes.
+00aab810	- // Callees: CBaseClass::CBaseClass @ 0x0099A2D0. Vtable 0x0129E674 = CActiveSoundInfo (rtti-vtables.tsv); the chunk
+00aab810	- // label "CVertexShaderData::CVertexShaderData" is propagated over this byte-identical constructor shell.
+00aab810	- // Shape: the SECOND argument is loaded first and stored at +4 before the vtable store (an argument-carrying
+00aab810	- // `__declspec(novtable)` intermediate base), then the first and third arguments at +8 / +0xc; `ret 0Ch`.
+00aab810	+ // CActiveSoundInfo::CActiveSoundInfo(const CASoundBank* bank, long sample, float start_time) -- keeps the sample, the bank and the start time
+00aab810	+ // Leaf: ??0CActiveSoundInfo@@QAE@PBVCASoundBank@@JM@Z
+00aab810	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AAB810, 41 bytes.
+00aab810	+ // Name: descriptive: no PDB has the sound module (Ego_r.pdb, FableWin.pdb and Ego_d.pdb searched); the class is in the RTTI of Fable.exe.
+00aab810	+ // Unit: include-only row (Option S) of 0x00AAC5E0, whose file defines this constructor; GetActiveSampleInfo expands it. Fable.exe has no call of it and no pointer to it.
+00aab810	- struct __declspec(novtable) CActiveSoundInfoBase : CBaseClass {
+00aab810	-     void* m_pSound;                           // +0x04 (second argument)
+00aab810	-     CActiveSoundInfoBase(void* sound) : CBaseClass(), m_pSound(sound) { }
+00aab810	- struct CActiveSoundInfo : CActiveSoundInfoBase {              // vtable 0x0129E674
+00aab810	-     void* m_pOwner;                           // +0x08 (first argument)
+00aab810	-     void* m_pInfo;                            // +0x0c (third argument)
+00aab810	-     CActiveSoundInfo(void* owner, void* sound, void* info);
+00aab810	- CActiveSoundInfo::CActiveSoundInfo(void* owner, void* sound, void* info)
+00aab810	-     : CActiveSoundInfoBase(sound), m_pOwner(owner), m_pInfo(info)
+00aac5e0	- // Model: the landed CSoundEmitterLH rows' class text (IsSamplePlaying 0x00AABC50 is this row's loop with `return true`; descriptive
+00aac5e0	- //   members, one spelling in every row) on the shared engine/CSoundManagerLH.h (SoundSystem +0x40). The record comes from the shared engine/CActiveSoundInfo.h with the new opt-in
+00aac5e0	- //   FABLE_RETAIL_CACTIVESOUNDINFO_LH_CTOR (its three-argument constructor, out-of-line copy 0x00AAB810; the third word is the float
+00aac5e0	- //   StartTime +0x10 of the active sound).
+00aac5e0	+ // Model: engine/CSoundEmitterLH.h, engine/CSoundManagerLH.h (SoundSystem +0x40) and engine/CActiveSoundInfo.h. The loop is that of IsSamplePlaying 0x00AABC50 with `return true`.
+00aac5e0	+ // Unit: with the constructor 0x00AAB810 of the record, which this function expands. The compiler adds the deleting destructor 0x00AAC7D0. Class table: 0x0129E674 (CActiveSoundInfo).
+00aac5e0	- class CSoundEmitterLH : public CASoundEmitter {           // vtable 0x0129E6EC
+00aac5e0	-     class CActiveSound : public CBaseClassNonCopyable {   // vtable 0x0129E67C, 0x24 bytes (descriptive members)
+00aac5e0	-         long          State;                              // +0x04
+00aac5e0	-         long          SampleID;                           // +0x08 the libpk event handle (-1 once stopped)
+00aac5e0	-         CASoundBank*  PBank;                              // +0x0C the bank PlaySample / PlaySoundEvent played from
+00aac5e0	-         float         StartTime;                          // +0x10
+00aac5e0	-         bool          Started;                            // +0x14
+00aac5e0	-         bool          Stopping;                           // +0x15
+00aac5e0	-         long          Sample;                             // +0x18 the sample index in that bank
+00aac5e0	-         CCharString   Name;                               // +0x1C
+00aac5e0	-         CSoundBankLH* PAtmos;                             // +0x20
+00aac5e0	-     CSoundManagerLH*                           PManager;      // +0x04
+00aac5e0	-     C3DVector                                  Position;      // +0x08
+00aac5e0	-     std::list<CCountedPointer<CActiveSound> >  ActiveSounds;  // +0x14
+00aac5e0	-     bool                                       Positional;    // +0x18
+00aac5e0	-     bool                                       Playing;       // +0x19
+00aac5e0	-     bool                                       Active;        // +0x1A
+00aac5e0	-     long                                       EmitterID;     // +0x1C
+00aac5e0	-     virtual void GetActiveSampleInfo(const CASoundBank& bank, long sample,
+00aac5e0	-                                      std::vector<CActiveSoundInfo, std::allocator<CActiveSoundInfo> >& infos) const;
+00aac5e0	+ // 0x00AAB810. Outside the class: the order of the functions in Fable.exe allows both places, so this one is not proven; here the home stays strong. GetActiveSampleInfo expands it.
+00aac5e0	+ CActiveSoundInfo::CActiveSoundInfo(const CASoundBank* pbank, long sample_index, float start_time)
+00aac5e0	+     : SampleIndex(sample_index), PBank(pbank), StartTime(start_time)
+00aac7d0	- struct CActiveSoundInfo {
+00aac7d0	-     void* vftable;
+00aac7d0	+ // CActiveSoundInfo's deleting destructor -- CBaseClass, then the memory when bit 0 of the flags is set
+00aac7d0	+ // Leaf: ??_GCActiveSoundInfo@@UAEPAXI@Z
+00aac7d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AAC7D0, 30 bytes.
+00aac7d0	+ // Name: the compiler's own name for slot 0 of the table; the class is in the RTTI of Fable.exe, no PDB has the sound module (Ego_r.pdb, FableWin.pdb and Ego_d.pdb searched).
+00aac7d0	+ // Unit: include-only row (Option S) of 0x00AAC5E0, whose object has the class table 0x0129E674; the compiler makes this function with it.
+00aac7d0	- void operator delete(void*);
+00aac7d0	- void* __fastcall CActiveSoundInfo_scalar_deleting_destructor(CActiveSoundInfo* info, int edx_unused, unsigned int flags)
+00aac7d0	-     ((CBaseClass*)(info))->CBaseClass::~CBaseClass();
+00aac7d0	-     if (flags & 1)
+00aac7d0	-         operator delete(info);
+00aac7d0	-     return info;
+00aacb10	- // Leaf: ??$__uninitialized_copy@
+00aacb10	+ // Leaf: ??$__uninitialized_copy@PAVCActiveSoundInfo@@PAV1@@std@@YIPAVCActiveSoundInfo@@PAV1@00ABU__false_type@0@@Z
+00aacb10	- class CActiveSoundInfo : public CBaseClass {       // vtable 0x0129E674, 16 bytes
+00aacb10	-     void* m_pSound;                                // +0x04
+00aacb10	-     void* m_pOwner;                                // +0x08
+00aacb10	-     void* m_pInfo;                                 // +0x0c
+00aacb50	- // Leaf: ??$__uninitialized_fill_n@
+00aacb50	+ // Leaf: ??$__uninitialized_fill_n@PAVCActiveSoundInfo@@IV1@@std@@YIPAVCActiveSoundInfo@@PAV1@IABV1@ABU__false_type@0@@Z
+00aacb50	- class CActiveSoundInfo : public CBaseClass {       // vtable 0x0129E674, 16 bytes
+00aacb50	-     void* m_pSound;                                // +0x04
+00aacb50	-     void* m_pOwner;                                // +0x08
+00aacb50	-     void* m_pInfo;                                 // +0x0c
+00aacda0	- // Leaf: ?_M_insert_overflow@
+00aacda0	+ // Leaf: ?_M_insert_overflow@?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@IAEXPAVCActiveSoundInfo@@ABV3@ABU__false_type@2@I_N@Z
+00aacda0	- class CActiveSoundInfo : public CBaseClass {       // vtable 0x0129E674, 16 bytes (no PDB record; landed 0x00AAB810)
+00aacda0	-     void* m_pSound;                                // +0x04
+00aacda0	-     void* m_pOwner;                                // +0x08
+00aacda0	-     void* m_pInfo;                                 // +0x0c
+00aacef0	- // Leaf: ?push_back@?$vector@VCActiveSoundInfo@@
+00aacef0	+ // Leaf: ?push_back@?$vector@VCActiveSoundInfo@@V?$allocator@VCActiveSoundInfo@@@std@@@std@@QAEXABVCActiveSoundInfo@@@Z
+00aacef0	- class CActiveSoundInfo : public CBaseClass {       // vtable 0x0129E674, 16 bytes
+00aacef0	-     void* m_pSound;                                // +0x04
+00aacef0	-     void* m_pOwner;                                // +0x08
+00aacef0	-     void* m_pInfo;                                 // +0x0c
+CASoundManager.h	(header) see README
+CActiveSoundInfo.h	(header) see README
+CSBAgents.h	(header) see README
+CSBCCorridor.h	(header) see README
+CWall.h	(header) see README
+MicroThread_MicroThreadInfo.h	(header) see README

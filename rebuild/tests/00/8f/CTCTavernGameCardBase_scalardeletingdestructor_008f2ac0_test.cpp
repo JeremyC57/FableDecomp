@@ -1,55 +1,113 @@
+// Behaviour test for 0x008F2AC0, the deleting destructor of CTCTavernGameCardBase (slot 0 of its class table 0x01288294). It links the real row object.
+// The object has two particle-effect pointers, and cards and a pack on the heap. Expected: each pointer's deleting destructor runs once with
+// flags 0, in order; the base destructor ~CTCTavernGame runs once, after them, on the same object; the object is freed only with bit 0 of
+// the flags; the object's address comes back. No other function of the row object may run (they all go to Unexpected).
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
-struct CTCTavernGameCardBase {
-    void* vftable;
-    int destroyed;
-};
+#pragma comment(linker, "/alternatename:@DeletingDestructor@12=??_GCTCTavernGameCardBase@@UAEPAXI@Z")
+#pragma comment(linker, "/alternatename:??1CTCTavernGame@@UAE@XZ=@GameDestructor@8")
+#pragma comment(linker, "/alternatename:?UpdateHighlightedCard@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?ShuffleCards@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?SelectCard@CTCTavernGameCardBase@@UAE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetRandomCard@CTCTavernGameCardBase@@UAEXAAJ0JJ@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?TurnCardsBack@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?CardsTurning@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?CardsFinishedMoving@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?CardsMoving@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?DealCards@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?DrawBetAndMoney@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetTotalWinnings@CTCTavernGame@@UAE?AVCWideString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetPlayersMoney@CTCTavernGame@@UAE?AVCWideString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetBet@CTCTavernGame@@UAE?AVCWideString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetAdditionalInfo@CTCTavernGame@@UAE?AVCWideString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetCurrentScore@CTCTavernGameCardBase@@UAE?AVCWideString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetWinPhrase@CTCTavernGame@@UAE?AVCWideString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Farewell@CTCTavernGame@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateValues@CTCTavernGame@@UAE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?ReactionAndPayout@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Betting@CTCTavernGame@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Instructions@CTCTavernGame@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Options@CTCTavernGame@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Greeting@CTCTavernGame@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?QuitMidGame@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?EndRound@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?NewRound@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?NewGame@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?LeaveGame@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?EnterGame@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?ProcessInput@CTCTavernGameCardBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@PAVCInputProcessTavernGame@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?HandleMessage@CTCBase@@UAEXABVCMessageBase@NTCMessages@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GlobalUpdate@CTCBase@@UAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsCopyable@CTCBase@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsDriver@CTCBase@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsComponentSerialisable@CTCBase@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetInterfaceType@CTCTavernGame@@UBE?AW4ETCInterfaceType@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsSerialisableForHeroState@CTCBase@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsSerialiseCreatable@CTCBase@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsFreeForDeletion@CTCBase@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Validate@CTCBase@@UBE_NAAVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnSetInLimbo@CTCBase@@UAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnLevelUnload@CTCBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnKill@CTCBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnDie@CTCBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Copy@CTCBase@@UAEXABV1@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?DrawPreparePrimitivesForRendering@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?BulletTimeFrameUpdate@CTCBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?FrameUpdate@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?HasFrameUpdate@CTCTavernGame@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?RenderUpdate@CTCBase@@UAEXM@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnInitialActivate@CTCTavernGameCardBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?InitialActivate@CTCBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnCreate@CTCBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?ConstructFromParams@CTCBase@@UAEXABVCTCParamsBase@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnRemove@CTCBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnSerialise@CTCTavernGameCardBase@@UAEXAAVCPersistContext@@_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CTCTavernGame@@QAE@AAVCThing@@@Z=_Unexpected")
 
-static int g_freed = 0;
-static CTCTavernGameCardBase* g_last_dtor = 0;
+extern "C" void* __fastcall DeletingDestructor(void* object, int edx, unsigned int flags);
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 
-void __fastcall CTCTavernGameCardBase_dtor(CTCTavernGameCardBase* card)
+static unsigned char g_object[0x318];
+static int g_games, g_frees, g_effects, g_bad;
+static void* g_freed;
+
+extern "C" void __fastcall GameDestructor(void* object, int) { ++g_games; if (object != g_object || g_effects != 2) g_bad = 1; }
+void operator delete(void* memory) { ++g_frees; g_freed = memory; if (g_games != 1) g_bad = 1; }
+
+struct Effect { void** table; long item; };
+static Effect* g_first;
+static void* __fastcall EffectDestructor(Effect* effect, int, unsigned int flags)
 {
-    g_last_dtor = card;
-    card->destroyed = 1;
+    if (effect != g_first + g_effects || flags != 0) g_bad = 1;
+    ++g_effects;
+    return effect;
+}
+static void* g_effectTable[1] = { (void*)&EffectDestructor };
+
+static void Put(int offset, void* begin, int size)
+{
+    char* first = (char*)begin; void* fields[3] = { first, first + size, first + size };
+    std::memcpy(g_object + offset, fields, sizeof fields);
 }
 
-void operator delete(void* p)
+static bool Check(unsigned int flags, int frees)
 {
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall CTCTavernGameCardBase_scalar_deleting_destructor(CTCTavernGameCardBase* card, int edx_unused, unsigned int flags)
-{
-    CTCTavernGameCardBase_dtor(card);
-    if (flags & 1)
-        operator delete(card);
-    return card;
+    std::memset(g_object, 0, sizeof g_object);
+    g_first = (Effect*)std::malloc(2 * sizeof(Effect));
+    g_first[0].table = g_first[1].table = g_effectTable;
+    Put(0x128, std::malloc(16), 16);                     // Cards
+    Put(0x134, std::malloc(8), 8);                       // Pack
+    Put(0x148, g_first, 2 * sizeof(Effect));             // ParticleEffects
+    g_games = g_frees = g_effects = g_bad = 0; g_freed = 0;
+    void* result = DeletingDestructor(g_object, 0, flags);
+    return result == g_object && !g_bad && g_effects == 2 && g_games == 1 && g_frees == frees && g_freed == (frees ? g_object : 0);
 }
 
 int main()
 {
-    CTCTavernGameCardBase a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = CTCTavernGameCardBase_scalar_deleting_destructor(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
-    }
-
-    CTCTavernGameCardBase b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = CTCTavernGameCardBase_scalar_deleting_destructor(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
-    std::printf("CLandscapeBackgroundPatch_008f2ac0_TEST PASS\n");
-    return 0;
+    if (Check(0, 0) && Check(1, 1) && Check(2, 0) && Check(3, 1)) { std::printf("008f2ac0_TEST PASS\n"); return 0; }
+    std::printf("008f2ac0_TEST FAIL games %d frees %d effects %d bad %d\n", g_games, g_frees, g_effects, g_bad);
+    return 1;
 }

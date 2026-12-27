@@ -30,6 +30,9 @@
 //   fastcall tail copy 0x0066DDF0); without them the leaf is unchanged (p14 RELOCATION_MATCH) but the copy is 254 bytes, NEQ retail 0x0066E370.
 //   Every emitted copy with a retail address is EQ under both checkers (22 table-bound + 6 by hand).
 // Headers (overlay hdr/, hdr/README.md): FABLE_RETAIL_NSHAPE_CSHAPE_GETBOUNDS, FABLE_RETAIL_NSHAPE_CBASICSHAPE_CTOR_BODY, FABLE_RETAIL_CTCSHAPEMANAGER_ADDNEWSHAPE.
+// Unit (C_SHAPES_1): this file is retail's tc_geometric_shapes object as far as it is landed: 0x00761200, 0x00761F40, 0x00762440, 0x007624E0,
+//   this function, 0x00762AB0 and 0x00762E10 in the order of their addresses. 0x00762E10 needs the bodies of both constructors in its file:
+//   with declarations only it has 305 bytes, not 311.
 // Names: CTrack modelled row-locally as the landed 0x00761F40 / 0x007650D0 rows do (no engine header). NAME_FIXES.tsv: AddNewShape 0x00762580
 //   and LEGACY_SHAPE_TYPE 0x013BAD94 landed spellings.
 #define FABLE_RETAIL_CCHARSTRING

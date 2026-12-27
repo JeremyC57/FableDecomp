@@ -1,0 +1,4 @@
+symbol	reason
+?TestForLampOn@CTestTheInventoryScript@@QAEXXZ	respell_batch: the text census greps `CTestTheInventoryScript::TestForLampOn`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00EEEC00
+?SuspendableProcess@CSpawnedFunc1@@QAEXXZ	respell_batch: the text census greps `CSpawnedFunc1::SuspendableProcess`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00E1CAC0
+?TestForLampOff@CTestTheInventoryScript@@QAEXXZ	respell_batch: the text census greps `CTestTheInventoryScript::TestForLampOff`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00EEED20

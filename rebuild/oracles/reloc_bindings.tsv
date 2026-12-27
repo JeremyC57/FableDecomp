@@ -3960,8 +3960,6 @@ _wcsrchr	00bfedb2	009a5340
 ?CreateDefaultWeapons@CThingCreatureBase@@IAEXXZ	00664680	00833a70
 ?InitialiseFromDef@CThingAICreature@@IAEXXZ	008338d0	00833a70
 ?OnCreate@CThingCreatureBase@@MAE_NXZ	00666310	00833a70
-??_7?$CSpawnedFunc0@UCTestTheInventoryScript@@@@6B@	012f59ac	00eeed20
-?TestForLampOn@CTestTheInventoryScript@@QAEXXZ	00eeec00	00eeed20
 ??0CCamera@@QAE@ABV0@@Z	0049d380	0049daa0
 ?GetFreeCamera@CPlayer@@QBE?AVCCamera@@M@Z	00487180	0049daa0
 ?IsUsingScriptedCameraMode@CGameCameraManager@@QBE_NXZ	00697ae0	0049daa0
@@ -4416,8 +4414,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ	007e7450	00cdfb00
 ??1CBaseObjectDtor@@UAE@XZ	0099a430	00ce15e0
 ??_7CScriptGameResourceObjectBaseDtor@@6B@	0126008c	00ce15e0
-?Construct@CCutsceneCastMap@@QAEXXZ	00cdbf70	00ddd030
-?Destroy@CCutsceneCastMap@@QAEXXZ	00cdbfb0	00ddd030
 ?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	007e74d0	00dc8c80
 ??_7CScriptThingInline@@6B@	01238c8c	00efeb60
 ?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z	00cd344a	00f01480
@@ -4666,7 +4662,6 @@ __imp__GetSysColor@4	01440374	009a5490
 ?AllocCopy@CAnimationVector@@QAEPAUSPair@@KPAU2@0@Z	0047197a	00471865
 ?CopyRange@@YIPAUSPair@@PAU1@00ABUSTag@@@Z	004719ce	00471865
 ?_Tidy@CAnimationVector@@QAEXXZ	00471a4f	00471865
-??_7CSpawnedFunc1@@6B@	012e0088	00e0e2e0
 ?CheckForHenchmanFiredOverride@CV_BodyGuardScript@NScript@@QAEXXZ	00e5d900	00e5d4f0
 ?FisticuffsWatch@CV_BodyGuardScript@NScript@@QAEXXZ	00e5db30	00e5d4f0
 ?HenchmanCommentary@CV_BodyGuardScript@NScript@@QAEXXZ	00e5e350	00e5d4f0
@@ -9918,7 +9913,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	00cbe2ff	00d2c530
 ?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	00f35b10	00d2c530
 ?TriggerProphetComment@CQ_FireHeartScript@NScript@@QAEXABVCCharString@@@Z	00d38400	00d38310
-??_7?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@6B@	012ccba4	00d3ad60
 ?PlayCutscene@CQ_FireHeartScript@NScript@@QAEXVCCharString@@@Z	00d39330	00d3ad60
 ?erase@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@PAV3@0@Z	008ac9d0	00d732f0
 ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	004aa900	00d73970
@@ -9953,7 +9947,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Alloc@CTraderToEscort@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e1e7a0	00e1e110
 ?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z	007e7330	00e1ee30
 ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z	008abd10	00e292c0
-??ACCutsceneCastMap@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	00cd3d2e	00ddd030
+??ACCutsceneCastMap@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z	00cd3d2e	00e12f20
 ?AskForBook@CBS_Teacher@@QAE_NJVCCharString@@@Z	00e55ce0	00e57530
 ??8CScriptThing@@QBE_NABV0@@Z	008aae20	00e6b400
 ??_7?$CEntityScriptBinding@VCV_ExposeMayorScript@NScript@@@@6B@	012e97dc	00e75ba0
@@ -9962,9 +9956,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Alloc@CEM_Sheriff@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e76470	00e75ba0
 ?Alloc@CEM_SuspiciousVillager@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e76360	00e75ba0
 ?Alloc@CHH_CellarDoor@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e76800	00e75ba0
-??_7?$CSpawnedFunc0@VCV_ExposeMayorScript@NScript@@@@6B@	012e96e0	00e76920
 ??_7?$CSpawnedFunc1@VCV_ExposeMayorScript@NScript@@J@@6B@	012e9924	00e76920
-??_7?$CSpawnedFunc0@VCV_FishingCompetitionScript@NScript@@@@6B@	012ea48c	00e7f030
 ?HasHeroEnflamedEntity@CV_MurderTwistFinalScript@NScript@@QAE_NABVCScriptThing@@@Z	00eb07d0	00eb0700
 ?resize@?$vector@VCScriptGameResourceObjectScriptedThingBase@@V?$allocator@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@QAEXIABVCScriptGameResourceObjectScriptedThingBase@@@Z	00cd3ccb	00eb6a00
 ??_7?$CEntityScriptBinding@VCV_RandomPopulationSimScript@NScript@@@@6B@	012f136c	00ec1910
@@ -15366,7 +15358,6 @@ _GVertexShaderConstantLayoutEmpty	013ca8a8	009da9f0
 ?GetData@CString@@QBEPAUCStringData@@XZ	00c0b8c0	00c0c270
 ?AddNewHeroAttacker@CQ_MinionCampScript@NScript@@QAEXABVCScriptThing@@@Z	00da0b30	00da0820
 ?IsAssignedAsHeroAttacker@CQ_MinionCampScript@NScript@@QAE_NABVCScriptThing@@@Z	00d9ec50	00da0820
-??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@VCScriptThing@@@@6B@	012e11cc	00e1c580
 ?MonitorMazePhases@CQ_WizardBattleScript@NScript@@QAEXAAVCScriptThing@@@Z	00e1cae0	00e1c580
 ??$Transfer@H@CPersistContext@@QAEXPBDAAHABH@Z	004b8d70	004b05c0
 ??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NW4EEngineInterpolationSet@@@Z	004c3120	006aa2e0
@@ -15587,7 +15578,6 @@ _mdct_butterflies@12	00c9c400	00c9c620
 ??_7CExpression_StealScript@NScript@@6B@	012f5700	00eebdc0
 ??_7CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@6B@	012f5730	00eec3e0
 ??_7CGlobal_OpenChestScript@NScript@@6B@	012f5760	00eec7a0
-??_7?$CSpawnedFunc0@VCTestTheInventoryScript@NScript@@@@6B@	012f59ac	00eeea90
 ?TestForLampOn@CTestTheInventoryScript@NScript@@QAEXXZ	00eeec00	00eeea90
 ?WatchForDecapitation@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d16fd0	00d16dc0
 ?WatchForLeaderKilled@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d17090	00d16dc0
@@ -25169,7 +25159,6 @@ __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ?_M_erase@CGroupToIndexMap@@QAEXPAUCRbNode@@@Z	004507a1	00ada240
 ?_M_insert_overflow@CBlockArray@@QAEXPAVCVertexGroupBlock@@ABV2@ABU__false_type@@K_N@Z	00adce60	00ad9b20
 ?reserve@CBlockArray@@QAEXK@Z	00adcb90	00ad9b20
-??_7?$CSpawnedFunc0@VCV_AssassinAttacksScript@NScript@@@@6B@	012e35c4	00e39540
 ?WatchForQuestComplete@CV_AssassinAttacksScript@NScript@@QAEXXZ	00e39650	00e39540
 ?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z	004afd80	004b11a0
 ?GetActiveQuestFromScriptName@CQuestManager@@QBEPAVCActiveQuest@1@ABVCCharString@@@Z	004af5b0	004b11a0
@@ -28334,7 +28323,6 @@ __imp__CompareStringA@24	0143fef4	00cb28f0
 ?g_MovieState@@3JA	013bad00	0089b110
 ?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ	006e7b80	00dc8c80
 ?ResetCells@CQ_PrisonEscapeRescueMotherScript@NScript@@QAEXXZ	00dd9a50	00dd9900
-?Construct@CScriptedThingStorage@@QAEXXZ	007e72a0	00ddd030
 ?RefreshItemData@CTCInventoryBase_Retail@@QAEXPAVCThing@@@Z	005bf414	005c30d3
 ?GetDamage@CTCWeapon@@QBEMXZ	005daaa0	005c4769
 ?GetPMeleeBlockCounterAbility@CTCCombat@@QBE?AV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@XZ	007334b0	0064be45
@@ -36291,7 +36279,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??0CCreatureAction_UseWallMount@@QAE@ABV0@@Z	0084c0f0	0084c0c0
 ??0CCreatureAction_WaspQueenDeath@@QAE@ABV0@@Z	006f8560	006f8530
 ??0CCriticalSectionLock@@QAE@PAUSCriticalSection@@_N@Z	00a62920	009c4120
-??0CDefClassBase@@QAE@XZ	0042d9e0	00f342b0
 ??0CEngineTextureMorph@@QAE@ABV0@@Z	005bb9fa	005bbc93
 ??0CMatrix4x4@@QAE@XZ	00987700	00a5cb90
 ??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@ABVC3DVector@@MMAAV5@3@Z	008e1580	00950cf0
@@ -48672,3 +48659,17 @@ _c_dfDIKeyboard	012ae004	00ab64e0
 ??_GCTCDivineWrath@@UAEPAXI@Z	007934d0	007934d0
 ??1CTCPhysicalShieldSpell@@UAE@XZ	0079e990	0079f510
 ??_GCTCPhysicalShieldSpell@@UAEPAXI@Z	0079f510	0079f510
+?Main@CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@EAEXXZ	00ddd030	00ddd030
+?Main@CAT_Sentry@CQ_AmbushTradersScript@NScript@@EAEXXZ	00f045e0	00f045e0
+?Main@CCham@CQ_ArenaScript@NScript@@EAEXXZ	00f14770	00f14770
+?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z	00f2d6e0	00f2d6e0
+?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEJXZ	00f33d00	00f33d00
+?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAE_NJ@Z	00f33d20	00f33d20
+?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ_N@Z	00f33d40	00f33d40
+?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXAAVCPersistContext@@J@Z	00f33d70	00f33d70
+?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@EAEXJ@Z	00f342b0	00f342b0
+??_GCSBCCorridor@@UAEPAXI@Z	00a22330	00a22330
+??0CActiveSoundInfo@@QAE@PBVCASoundBank@@JM@Z	00aab810	00aab810
+??_GCActiveSoundInfo@@UAEPAXI@Z	00aac7d0	00aac7d0
+??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@6B@	012e11cc	00e1c580
+?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ	00e1cac0	00e1cac0

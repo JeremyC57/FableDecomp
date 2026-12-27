@@ -15,66 +15,27 @@
 //   0x012CA4E0, "ParentClass." 0x012C9934, "NPCAttitudeProcess" 0x012EA180, "" 0x0122D70E.
 // Layout (retail = Ego_r.pdb - 0x14): HeroHasSavedFishermanFromWasps +0x49, FishermanMustRunAway +0x50; CFisherman: Game +4,
 //   Me +8, ParentClass +0x14.
-// Shape (family L139, landed 0x00E0DAA0): `#pragma inline_depth(1)`; the CSpawnedFunc1 ctor must be __forceinline (a plain
-//   inline ctor stays a call at depth 1), its member copy of Me is the out-of-line 0x004ABE90; the region name is SpawnFunction's
-//   default CCharString argument (SpawnFunction is a source-level forceinline helper with no retail symbol).
-#include "fable_compiler.h"
-class CCharStringData;
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
-void* __cdecl operator new(unsigned int bytes);         // 0x00BFEA1A (MSVCR71)
-void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
-#include "engine/CCountedPointer.h"
+// Shape (family L139, landed 0x00E0DAA0): `#pragma inline_depth(1)`, so the member copy of Me in the expanded CSpawnedFunc1 constructor is the
+//   out-of-line 0x004ABE90.
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-#include "engine/CEntityScriptBase.h"
-#include "engine/CLevelScriptBase.h"
-#include "engine/CGameScriptInterfaceBase.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
-#include "engine/CSpawnedFuncBase.h"
-
-inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }   // out of line 0x004ABE90
-inline CScriptThing::~CScriptThing() { }                // out of line 0x004AA840
-
-template <class T, class P1> class CSpawnedFunc1 : public CSpawnedFuncBase {
-public:
-    void (T::*Func)(P1);                                // +0x34
-    T* PClass;                                          // +0x38
-    P1 Par1;                                            // +0x3c
-    FABLE_FORCEINLINE CSpawnedFunc1(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1), P1 par1)
-        : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1) { }
-    virtual void SuspendableProcess() { (PClass->*Func)(Par1); }
-};
-
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CV_FishermanScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    bool IntroPlayed;                                   // +0x48
-    bool HeroHasSavedFishermanFromWasps;                // +0x49
-    long WaspsAlive;                                    // +0x4c
-    bool FishermanMustRunAway;                          // +0x50
-    bool QuestCardGiven;                                // +0x51
-    long FishermanTasks;                                // +0x54
-    FABLE_FORCEINLINE void SpawnFunction(CSpawnedFuncBase* func, const CCharString& regionName = CCharString("")) { AddSpawnedFunction(func, regionName); }
-    void NPCAttitudeProcess(CScriptThing thing);        // 0x00E7C010
-    class CFisherman;
-};
-class CV_FishermanScript::CFisherman : public CEntityScriptBase {
-public:
-    CV_FishermanScript*     ParentClass;                // +0x14
-    CQ_SunnyvaleMasterData* PMasterData;                // +0x18
-private:
-    virtual void Init();
-};
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CSpawnedFunc1.h"
+#include "engine/CV_FishermanScript.h"
+using NScript::CV_FishermanScript;
 
 #pragma inline_depth(1)
-void CV_FishermanScript::CFisherman::Init()
+
+void NScript::CV_FishermanScript::CFisherman::Init()
 {
     ParentClass->FishermanMustRunAway = false;
     Game->EntitySetAsKillable(Me, false, true);
@@ -83,6 +44,5 @@ void CV_FishermanScript::CFisherman::Init()
         Game->EntitySetFacingAngle(Me, Game->GetThingWithScriptName("MK_FI_FISHER").GetAngleXY(), true);
         Game->CloseDoor(Game->GetThingWithScriptName("FishermanHutDoor"));
     }
-    ParentClass->SpawnFunction(new CSpawnedFunc1<CV_FishermanScript, CScriptThing>(CCharString("ParentClass.") + CCharString("NPCAttitudeProcess"), 0, ParentClass, &CV_FishermanScript::NPCAttitudeProcess, Me));
+    ParentClass->AddSpawnedFunction(new CSpawnedFunc1<CV_FishermanScript, CScriptThing>(CCharString("ParentClass.") + CCharString("NPCAttitudeProcess"), 0, ParentClass, &CV_FishermanScript::NPCAttitudeProcess, Me), CCharString(""));
 }
-}   // namespace NScript

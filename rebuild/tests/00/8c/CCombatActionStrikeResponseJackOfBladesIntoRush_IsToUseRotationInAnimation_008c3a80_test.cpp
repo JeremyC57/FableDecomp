@@ -1,11 +1,16 @@
 #include <cstdio>
-bool __fastcall CCombatAction_StrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation()
+class CCombatAction_StrikeResponseJackOfBladesIntoRush { public:
+    virtual bool IsToUseRotationInAnimation() const;
+};
+bool CCombatAction_StrikeResponseJackOfBladesIntoRush::IsToUseRotationInAnimation() const
 {
     return false;
 }
 int main()
 {
-    if (CCombatAction_StrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation() == false) { std::printf("AUTO_TINY_008c3a80_TEST PASS\n"); return 0; }
+    CCombatAction_StrikeResponseJackOfBladesIntoRush action;
+    const CCombatAction_StrikeResponseJackOfBladesIntoRush* p = &action;
+    if (p->IsToUseRotationInAnimation() == false) { std::printf("AUTO_TINY_008c3a80_TEST PASS\n"); return 0; }
     std::printf("AUTO_TINY_008c3a80_TEST FAIL\n");
     return 1;
 }

@@ -1,10 +1,10 @@
-# callers.py 0xADDR.. : every E8/E9 in Fable.exe's .text that goes to ADDR, with the row that holds it (needs FABLE_EXE; cwd a tree)
-import sys,os,struct,bisect
-d=open(os.environ['FABLE_EXE'],'rb').read(); pe=struct.unpack_from('<I',d,60)[0]; n=struct.unpack_from('<H',d,pe+6)[0]; o=pe+24+struct.unpack_from('<H',d,pe+20)[0]
-va,rs,rp=struct.unpack_from('<III',d,o+12); t=d[rp:rp+rs]; base=0x400000+va
-st=sorted(int(l.split('\t')[0],16) for l in open('rebuild/oracles/self_symbols.tsv') if len(l)>8 and l[8]=='\t')
-W={int(a,16) for a in sys.argv[1:]}
-for i in range(len(t)-5):
-    if t[i] in (0xe8,0xe9):
-        x=base+i+5+struct.unpack_from('<i',t,i+1)[0]
-        if x in W: print('%08x %s at %08x row %08x'%(x,'call' if t[i]==0xe8 else 'jmp',base+i,st[bisect.bisect_right(st,base+i)-1]))
+"""callers.py ADDR..: call/jmp rel32 sites in Fable.exe to ADDR, with the landed row that holds each site (catalog start + size)"""
+import struct,sys,os,re,subprocess,bisect
+S='/tmp/claude-0/s/912842151751/scratchpad/'; b=open(S+'dl/game/Fable The Lost Chapters/Fable.exe','rb').read(); pe=struct.unpack_from('<I',b,60)[0]; n=struct.unpack_from('<H',b,pe+6)[0]; o=pe+24+struct.unpack_from('<H',b,pe+20)[0]
+sec=[(b[o+40*i:o+40*i+8].rstrip(b'\0'),)+struct.unpack_from('<IIII',b,o+40*i+8) for i in range(n)]; t=[s for s in sec if s[0]==b'.text'][0]; va=0x400000+t[2]; d=b[t[4]:t[4]+t[3]]
+rows=sorted(int(l[-12:-4],16) for l in subprocess.run(['git','-C',S+'wt_coord','ls-files','rebuild/src/compiled'],capture_output=True,text=True).stdout.split('\n') if re.search(r'_[0-9a-f]{8}\.cpp$',l))
+T={int(a,16) for a in sys.argv[1:]}
+for i in range(len(d)-5):
+    if d[i] in (0xe8,0xe9):
+        x=va+i+5+struct.unpack_from('<i',d,i+1)[0]
+        if x in T: r=rows[bisect.bisect_right(rows,va+i)-1]; print('%08x %s %08x from row %08x +0x%x next row %08x'%(va+i,'call' if d[i]==0xe8 else 'jmp',x,r,va+i-r,rows[bisect.bisect_right(rows,va+i)]))

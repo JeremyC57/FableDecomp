@@ -1,0 +1,4 @@
+# leaf ??0CActiveSoundInfo@@QAE@PAX00@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CActiveSoundInfoBase@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActiveSoundInfoBase@@UAE@XZ
+EQ	EQ	00aac7d0	b,c	pickany	30	30	n	y	??_GCActiveSoundInfo@@UAEPAXI@Z

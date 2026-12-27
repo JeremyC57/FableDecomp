@@ -9,11 +9,20 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
-#ifdef FABLE_RETAIL_SB_CORRIDOR_PASS29
+#ifdef FABLE_RETAIL_CSBCCORRIDOR_CTOR
+#ifndef FABLE_RETAIL_CSB_TABLES
+#define FABLE_RETAIL_CSB_TABLES
+#endif
+#endif
+#if defined(FABLE_RETAIL_SB_CORRIDOR_PASS29) || defined(FABLE_RETAIL_CSBCCORRIDOR_CTOR)
 #include "engine/CSBConstraint.h"
 #include "engine/CWall.h"
 class CSBCCorridor : public CSBConstraint {
 public:
+#ifdef FABLE_RETAIL_CSBCCORRIDOR_CTOR
+    // Opt-in (row 0x00A21F50): Ego_r.pdb and FableWin.pdb, public. Over the class CSB of FABLE_RETAIL_CSB_TABLES; both PDBs mark the destructor as the compiler's.
+    CSBCCorridor();                                                      // 0x00A21F50
+#endif
     virtual bool Process(const CSteeringAgent*);
     virtual ESB_TYPE GetType();
     virtual void CreateLineList(std::vector<C3DVector>&);
@@ -23,7 +32,7 @@ private:
     C2DVector CurrentEndPoint;
     float BestLeft, BestRight;
 };
-FABLE_STATIC_ASSERT(sizeof(CSBCCorridor)==0x2c);
+FABLE_STATIC_ASSERT_AT(26, sizeof(CSBCCorridor)==0x2c);
 #else
 #pragma pack(push, 1)
 struct CSBCCorridor {

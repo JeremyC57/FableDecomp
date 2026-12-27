@@ -219,3 +219,50 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - 17:31: watcher log_seen585.
 - 17:31: C_SPAWNEDHDR_4 QUEUED 377c482181. A takes the two fold_list lines out itself after C_ACTBASE_1; sources 00712000 007e7280 still spell ~CActionBase (told B2).
 - 17:33: C_THINGDTOR_1 (12) ACCEPTED e971f16d9f, gate on B2. C_SCRIPTBASE_1: header CShowTargetedThingHealthScript.h yes, claim in. ??_GCIsThingAlive: figures first (233 rows).
+- 17:33: backup pushed; next ~18:03.
+- 17:36: C_NAVSOUND_1 gate STOPPED (tests 00a21f50 00a22330 ask _msize of freed block; trigger unknown); sha void; D2 repairs 3 tests, new sha comes. C_CTCPLAIN_2 = 10 rows + 8 test repairs (yes), rebuilt. Asked A: print output of failed test.
+- 17:37: C_SCRIPTHANDLE_3 (17) ACCEPTED fbcdf16666, gate by CB2; then C_TESTS_1, C_SHAPES_1 (18 rows, 00762620 in, 00761f40 out).
+- 17:37: B2: all its drafts free of _msize on freed blocks; C_THINGDTOR_1 in the gate; a second rare one-off deviation on B2's machine known from C_SCRIPTSLOTS_1 (00cdec30), cause open.
+- 17:39: watcher log_seen586.
+- 17:40: C_SPAWNEDHDR_4 LANDED d7705c37a7, lcheck 3 named, claims done, census full; 1882/2000, 172 rows. C_SPAWNEDPROC_1 may start.
+- 17:42: C_THINGDTOR_1 STORED 51c1225f21 59=59, log entry to A. C_OPENTAB_6 = CEnvironment (11 rows) header text to read: lanes/CB1/pm/o6_headers.patch
+- 17:42: C_OPENTAB_6 (CEnvironment, 11 rows, 8 headers): headers ACCEPTED, claims in; after _2. OldWindSpeed offset wrong (+0xC19) under _UPDATE/_TICKSTATES: later.
+- 17:43: C_SCRIPTHANDLE_3 STORED 1fbc437944 58=58, log entry to A. CB2: C_TESTS_1 builds, C_SHAPES_1 behind. CB2 later: small NAME kit 00f33470 00f334a0 00f334c0 00f344f0.
+- 17:44: C_OPENTAB_6 now 12 rows (+00886430), 7 headers, all ACCEPTED incl. OldWindSpeed cure; MAY line ??1CEnvironment 006b7380 asked of A.
+- 17:44: C_SCRIPTBASE_1 (B2/D1) = 00cb8110 00cbd4f0 00eff930 00eeef70 + includer 00effcd0, claims in. ??_GCIsThingAlive: 14 landed rows (00e1e7a0 00e20600 ..) have all three copies right -> one object CAN; D1 looks for the form.
+- 17:45: D2 repaired 3+8 tests (own free counting; _heapwalk is no good model under Wine). C_NAVSOUND_1 rebuilding, C_CTCPLAIN_2 18 tests; C_ACTBASE_1 25 rows incl. 0099a300; C_ACTPTR_1 clean, waits for lock.
+- 17:49: C_TESTS_1 (17 tests) ACCEPTED ed7f4e4a86, gate by CB2; C_SHAPES_1 builds.
+- 17:51: watcher log_seen587.
+- 17:52: A queued C_THINGDTOR_1 6e3f8feffa and C_SCRIPTHANDLE_3 ae856bc491; verify_and_land.py prints TEST OUTPUT now; MAY line 006b7380 IN; A wants C_CTCPLAIN_2 before a kit with one of the eight test rows; A: 00f33b90 writes ??_7..GenericType table -> CB2's small kit.
+- 17:52: C_NAVSOUND_1 second version ACCEPTED e5fa05ef93, gate on B2. 00778d60 landed as CTCDCameraPoint::Construct, should be CTCDNavigationSeed::Construct (C_ACTPTR_2 plan).
+- 17:53: C_THINGDTOR_1 LANDED d1cae12243, lcheck 0 differing, claims done, census full.
+- 17:54: census full for C_TESTS_1 gate. New small kit C_SUBCOMP_1 (CB2): ten rows + homes 00f33470 00f334a0 00f334c0 00f344f0, claims in. C_SHAPES_1 now 19 rows (+00765810).
+- 17:55: C_SPAWNEDPROC_1 38 rows (+00eeee40); 00d33280 to D1. ??_GCIsThingAlive: 397 objects, 231 wrong; 10 curable, 160 call ~CIsThingAlive (stay, list by address); D1 cuts a good row down (<=25 compiles).
+- 17:56: watcher log_seen588.
+- 17:57: ??_GCIsThingAlive CLOSED: needs a source file with several functions (first Main expands ~CIsThingAlive, a later one calls it); 231 rows listed in B2/THING_ALIVE_LEFT.tsv (FullDecomp-B); knowledge for the whole-file form of scripts.
+- 17:58: C_TESTS_1 gate PASSED c506676432, NOT stored: ship_c.sh line 10 finds no rows (tests only); asked A (a) parser takes _test.cpp or (b) tests join next kits.
+- 17:59: C_NAVSOUND_1 STORED 936d04b13b 72=72, log entry. CB1: _5 = 36 + 13 (CEnvironment, +00887b00) = 49 rows; _3 = 111; _2 build 4 runs (CDrawn novtable).
+- 18:00: backup pushed; next ~18:30.
+- 18:00: watcher log_seen589.
+- 18:01: C_SCRIPTHANDLE_3 LANDED bd5d2b391f, lcheck 11 differing = the README's, claims done, census full; 1885 (-2 = 1883) done, 161 rows left. Waiting at A: C_NAVSOUND_1; question C_TESTS_1.
+- 18:01: NEW kit C_GSITAB_1 (CB1, ~27 rows, table 0x01260F0C 918 slots: 23 homes + 006e7740 006e7d50 006e7150 006e7180), claims in; those last rows taken from D1's plan (B2 told). After C_OPENTAB_5.
+- 18:02: C_ACTPTR_2 (B2/D2, 7 rows 00715710 007158f0 00778d60 00779d20 0080c250 0082d920 00833800; 4 header switches; 00778d60 -> Construct@CTCDNavigationSeed) YES, after C_ACTBASE_1; C_ACTPTR_3 (00845350 008455c0 008c4cb0 0094d020 00956ce0 00977820) later.
+- 18:04: watcher log_seen590.
+- 18:05: C_TESTS_1 STORED 9a5138e71a 53=53, log entry; C_NAVSOUND_1 queued 79932bdfa4. Later: 009d88d0 scaffolding into unnamed namespace. lfc/ship_c.sh = A's version, line 4 with FullDecomp-C.
+- 18:09: watcher log_seen591.
+- 18:09: C_NAVSOUND_1 LANDED 1787cd1857, 0 differing, claims done, census full; 1891 (-2 = 1889) done, 153 rows. C_TESTS_1 queued d87c19b7d3.
+- 18:12: C_SUBCOMP_1 (CB2, 16 rows, +00f26400 00f2d6e0) claims in; GONE stop of the GenericType table: asked/told A in the log, build may go, DON'T STORE before A's answer or a reasonable wait. C_SHAPES_1 25 rows (6 includers joined) builds.
+- 18:15: ACCEPTED C_SPAWNEDPROC_1 3602e5cb.., C_SCRIPTBASE_1 4bef14c3.. (rd_*), gates at B2. C_SUBCOMP_1: PRE6 stops, question to A in the log: VT_ACCEPT for ten rows. C_SHAPES_1 prekit.ok 2 lines YES (checked). C_GSITAB_1 29 rows, headers accepted, claims in (+008abba0 008a0260). C_ACTPTR_2 8 rows (+0082cfd0). D1 next C_SCRIPTREST_1: 00e0f4e0 00d33280 + 00d9feb0/00d9e930 00e7f1f0/00e7ef70; 00ce15e0 00df4be0 wait for the movie handle's ??_G.
+- 18:16: C_SUBCOMP_1: CB2's 'thin rows equal' was wrong for 00f33470 00f334a0 00f334c0 (no code in the object); they become own files, trial runs; 00f344f0 00f26400 being re-read. C_SHAPES_1 build first.
+- 18:17: C_GSITAB_1 statics: 01380c34 DefaultCameraTagIndex, 013bad00 CameraLine (3 PDBs, private); 00716b30 00712e40 keep old spellings = open, for D2's talk kit.
+- 18:17: watcher log_seen592.
+- 18:18: A's YES to ten VT_ACCEPT lines (log 18:16; conditions per row in README) -> CB2 told. C_TESTS_1 LANDED 104771e5e8. A's queue is empty.
+- 18:23: C_ACTPTR_3 (6 rows, CTCTavernGameMaster.h SetGame) list YES. NEW_ROWS bytes column: allowed by CONTRIBUTING.md 'What not to commit' (oracle TSVs hold the short spans); told B2. C_CTCPLAIN_2 built 352d085ae0, B2 reads.
+- 18:26: C_SPAWNEDPROC_1 STORED bbc54e1fc2 94=94, log entry. ACCEPTED C_CTCPLAIN_2 352d085a. C_SUBCOMP_1 17 rows (+007e3930, claim). C_SHAPES_1: 3 unforeseen moves (all better) -> EXPECTED_MOVES by hand?
+- 18:26: OPEN WITH THE OWNER: bytes column of NEW_ROWS.tsv for 0082cfd0 (36 bytes): B2's permission check stopped it, B2 asks the owner there. NOT filled here either; C_ACTPTR_2 can go without that row. C_SCRIPTREST_1 (D1, 6 rows: 00d9e930 00d9feb0 00e7ef70 00e7f1f0 00e0f4e0 00d33280) + header YES.
+- 18:27: C_SCRIPTBASE_1 STORED 9c235154bb 44=44, log entry.
+- 18:27: C_SCRIPTREST_1 six rows YES (unused ~CIsThingAlive 14->25 bytes, precedent C_SCRIPTPRED_1; DIFFCOPY entries). C_ACTPTR_2 back to 7 rows without 0082cfd0 (bytes column = owner's decision, asked).
+- 18:28: C_SCRIPTREST_1 +00d9fed0 +00e7f210 (thin rows) = 8 rows YES.
+- 18:29: C_SHAPES_1 = 27 rows (+006dfe70 006e13e0): 01380104 is anon DEFAULT_RHSET (3 PDBs; verified). If the measured move line differs: read it again.
+- 18:30: watcher log_seen593. C_OPENTAB_2 sha 9281b9f7.. being read.
+- 18:31: C_OPENTAB_2 ACCEPTED 9281b9f7.., rd_C_OPENTAB_2, gate at CB1. Store with SHIP_UNUSED_OK=1 (3 copies as at HEAD, read; 004F9DF8's one is held by its own table: say so in the log entry).

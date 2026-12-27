@@ -1,5 +1,38 @@
+diff --git a/rebuild/src/compiled/00/6d/CTCDParticleEmitter_Construct_006dfe70.cpp b/rebuild/src/compiled/00/6d/CTCDParticleEmitter_Construct_006dfe70.cpp
+index 9c0a1c9..1cff48f 100644
+--- a/rebuild/src/compiled/00/6d/CTCDParticleEmitter_Construct_006dfe70.cpp
++++ b/rebuild/src/compiled/00/6d/CTCDParticleEmitter_Construct_006dfe70.cpp
+@@ -4,8 +4,8 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006DFE70, 178 bytes, `ret 10h` (0x28-byte frame = the params temporary). Ego_r.pdb (private).
+ // Callees: CBaseClassNonCopyable ctor 0x0099A2F0 / dtor 0x0099A300 (the CTCParamsPhysicsBase temporary, vtable 0x0125C818, its
+ //   ctor ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z expanded in place); the physics TC's
+-//   CTCBase::ConstructFromParams(const CTCParamsBase&) (virtual slot 3, +0x0C). Global g_IdentityRHSet 0x01380104 (as the landed
+-//   CTCDParticleEmitter::OnCreate 0x006E13E0).
++//   CTCBase::ConstructFromParams(const CTCParamsBase&) (virtual slot 3, +0x0C). Datum `anonymous namespace'::DEFAULT_RHSET 0x01380104, a
++//   file static of tcd_particle_emitter.obj (Ego_r.pdb, FableWin.pdb, Ego_d.pdb).
+ // Shape: CTCBase::GetParentThing().GetPhysicsTC() is the call's object; the temporary binds to the const reference parameter;
+ //   the two one-bit stores merge into one read-modify-write. Layout (Ego_r.pdb): ParticleTypeID +0x10, the bool:1 group +0x44.
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -22,7 +22,7 @@
+ #include "engine/CThing.h"
+ #include "engine/CTCBase.h"
+ #include "engine/CTCPhysicsBase.h"
+-extern const CRightHandedSet g_IdentityRHSet;   // 0x01380104
++namespace { extern const CRightHandedSet DEFAULT_RHSET; }   // 0x01380104
+ class CTCParamsBase : public CBaseClassNonCopyable { };
+ class CTCParamsPhysicsBase : public CTCParamsBase {   // vtable 0x0125C818
+ public:
+@@ -47,7 +47,7 @@ class CTCDParticleEmitter : public CTCBase {
+ 
+ void CTCDParticleEmitter::Construct(long particleType, const C3DVector& position, bool independent, bool forceLoad)
+ {
+-    GetParentThing().GetPhysicsTC()->ConstructFromParams(CTCParamsPhysicsBase(position, g_IdentityRHSet));
++    GetParentThing().GetPhysicsTC()->ConstructFromParams(CTCParamsPhysicsBase(position, DEFAULT_RHSET));
+     ParticleTypeID = particleType;
+     IndependantObject = independent;
+     ForceParticleToLoad = forceLoad;
 diff --git a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp
-index 4c769e7..4f9836e 100644
+index 4c769e7..0749310 100644
 --- a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp
 +++ b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_Create_006e11f0.cpp
 @@ -1,123 +1,81 @@
@@ -169,7 +202,7 @@ index 4c769e7..4f9836e 100644
 -}
 \ No newline at end of file
 +
-+extern const CRightHandedSet g_IdentityRHSet;            // 0x01380104 (spelling of landed 006E13E0)
++namespace { extern const CRightHandedSet DEFAULT_RHSET; }   // 0x01380104, file static of tcd_particle_emitter.obj (Ego_r.pdb, FableWin.pdb, Ego_d.pdb)
 +
 +CThing* FABLE_FASTCALL CTCDParticleEmitter::Create(long start_id, long end_id, float blend, const C3DVector& pos, bool force)
 +{
@@ -180,7 +213,7 @@ index 4c769e7..4f9836e 100644
 +    if (map_no > 0) {
 +        long def_global_index = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("PARTICLE_EMITTER_NORMAL");
 +        pthing = CThing::Create(def_global_index, 4, map_no, true);
-+        CRightHandedSet axes = g_IdentityRHSet;
++        CRightHandedSet axes = DEFAULT_RHSET;
 +        pthing->GetPhysicsTC()->ConstructFromParams(CTCParamsPhysicsBase(pos, axes));   // +0x60; take the header's accessor if the member is not reachable
 +        CTCDParticleEmitter* ptcd = 0;
 +        pthing->GetTCDriver(&ptcd);
@@ -203,6 +236,38 @@ index 4c769e7..4f9836e 100644
 +    }
 +    return pthing;
 +}
+diff --git a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnCreate_006e13e0.cpp b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnCreate_006e13e0.cpp
+index de4ddd1..609e538 100644
+--- a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnCreate_006e13e0.cpp
++++ b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnCreate_006e13e0.cpp
+@@ -8,8 +8,8 @@
+ //   is a byte twin), CParticleEmitterManager::CreateEmitter(long, const C3DVector&, bool, const CRightHandedSet&) @
+ //   0x00AEB6D0, SetPEmitter @ 0x006E1080, __ftol2 @ 0x00BFEA70, operator new @ 0x00BFEA1A, CTCDParticleEmitter::CParticleCreationParameters(
+ //   long, const CRightHandedSet&) @ 0x006E25C0, CCountedPointer<CTCDParticleEmitter::CParticleCreationParameters>::Reset @ 0x006E2710.
+-// Globals: the particles-enabled flag @ 0x01375754, CMainGameComponent::GetConstantFPS() @ 0x01375550, the identity CRightHandedSet @
+-//   0x01380104 (descriptive names), 0.9f @ 0x0125FEDC.
++// Globals: the particles-enabled flag @ 0x01375754, CMainGameComponent::GetConstantFPS() @ 0x01375550, `anonymous namespace'::DEFAULT_RHSET @
++//   0x01380104 (file static of tcd_particle_emitter.obj (Ego_r.pdb, FableWin.pdb, Ego_d.pdb)), 0.9f @ 0x0125FEDC.
+ // Layout = Ego_r.pdb CTCDParticleEmitter (matches retail): ParentThing +0x04, ParticleTypeID +0x10,
+ //   FramesLeftToWaitForParticleToCreate +0x38, PCreationParameters +0x3c, the flag bits of +0x44
+ //   (WaitingForParticleToLoad 0, ForceParticleToLoad 1, IndependantObject 2).
+@@ -83,7 +83,7 @@
+ #include "engine/CTCDParticleEmitter.h"
+ #include "engine/CParticleEmitterManager.h"
+ 
+-extern const CRightHandedSet g_IdentityRHSet;
++namespace { extern const CRightHandedSet DEFAULT_RHSET; }   // 0x01380104
+ extern bool g_bParticlesEnabled;
+ 
+ void CTCDParticleEmitter::OnCreate()
+@@ -103,6 +103,6 @@ void CTCDParticleEmitter::OnCreate()
+         }
+         WaitingForParticleToLoad = true;
+         FramesLeftToWaitForParticleToCreate = long(CMainGameComponent::GetConstantFPS() * 0.9f);
+-        PCreationParameters.Reset(new CParticleCreationParameters(ParticleTypeID, g_IdentityRHSet));
++        PCreationParameters.Reset(new CParticleCreationParameters(ParticleTypeID, DEFAULT_RHSET));
+     }
+ }
 diff --git a/rebuild/src/compiled/00/75/CPersistTraitsstdpairEReactionSpeechTypelong_TransferIn_00755f40.cpp b/rebuild/src/compiled/00/75/CPersistTraitsstdpairEReactionSpeechTypelong_TransferIn_00755f40.cpp
 index c42a6eb..4b66f95 100644
 --- a/rebuild/src/compiled/00/75/CPersistTraitsstdpairEReactionSpeechTypelong_TransferIn_00755f40.cpp
@@ -301,6 +366,7 @@ index 1ea2de8..a8dfe0c 100644
 +// Leaf: ?UpdateDisplacePoints@CShape@NShape@@QAE_NABVC3DVector@@@Z
 +// Option S thin row: the body is in the unit owner 0x00762620.
 +#include "../src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp"
+
 diff --git a/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762090.cpp b/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762090.cpp
 index a764a8d..bbc64ba 100644
 --- a/rebuild/src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762090.cpp
@@ -633,6 +699,7 @@ index 6bb0c2e..5db7a2e 100644
 -}
 \ No newline at end of file
 +}
+
 diff --git a/rebuild/src/compiled/00/76/CTCShapeManager_GetInstantiationFromEnum_007624e0.cpp b/rebuild/src/compiled/00/76/CTCShapeManager_GetInstantiationFromEnum_007624e0.cpp
 index 3092bdd..50b519e 100644
 --- a/rebuild/src/compiled/00/76/CTCShapeManager_GetInstantiationFromEnum_007624e0.cpp
@@ -719,10 +786,20 @@ index 3092bdd..50b519e 100644
 +// Option S thin row: the body is in the unit owner 0x00762620.
 +#include "../src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp"
 diff --git a/rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp b/rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp
-index cc343f1..e53a8c9 100644
+index cc343f1..0031be4 100644
 --- a/rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp
 +++ b/rebuild/src/compiled/00/76/NShapeCShape_StatOnSerialise_00762620.cpp
-@@ -62,8 +62,14 @@
+@@ -30,6 +30,9 @@
+ //   fastcall tail copy 0x0066DDF0); without them the leaf is unchanged (p14 RELOCATION_MATCH) but the copy is 254 bytes, NEQ retail 0x0066E370.
+ //   Every emitted copy with a retail address is EQ under both checkers (22 table-bound + 6 by hand).
+ // Headers (overlay hdr/, hdr/README.md): FABLE_RETAIL_NSHAPE_CSHAPE_GETBOUNDS, FABLE_RETAIL_NSHAPE_CBASICSHAPE_CTOR_BODY, FABLE_RETAIL_CTCSHAPEMANAGER_ADDNEWSHAPE.
++// Unit (C_SHAPES_1): this file is retail's tc_geometric_shapes object as far as it is landed: 0x00761200, 0x00761F40, 0x00762440, 0x007624E0,
++//   this function, 0x00762AB0 and 0x00762E10 in the order of their addresses. 0x00762E10 needs the bodies of both constructors in its file:
++//   with declarations only it has 305 bytes, not 311.
+ // Names: CTrack modelled row-locally as the landed 0x00761F40 / 0x007650D0 rows do (no engine header). NAME_FIXES.tsv: AddNewShape 0x00762580
+ //   and LEGACY_SHAPE_TYPE 0x013BAD94 landed spellings.
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -62,8 +65,14 @@
  #define FABLE_RETAIL_NSHAPE_CSHAPE_STATONSERIALISE
  #define FABLE_RETAIL_NSHAPE_CSHAPE_GETBOUNDS
  #define FABLE_RETAIL_NSHAPE_CSHAPE_GETPOINTSLIST
@@ -737,7 +814,7 @@ index cc343f1..e53a8c9 100644
  #include <math.h>
  #pragma intrinsic(sqrt)
  #include "fable_string.h"
-@@ -94,6 +100,7 @@ inline NShape::CClosedShapeBase::~CClosedShapeBase()
+@@ -94,6 +103,7 @@ inline NShape::CClosedShapeBase::~CClosedShapeBase()
  {
  }
  namespace NShape {
@@ -745,7 +822,7 @@ index cc343f1..e53a8c9 100644
  class CTrack : public CShape {                                              // vtable 0x0126A288, 0x28 bytes
  public:
      CTrack(CTCShapeManager& owner, const std::vector<C3DVector>& points);  // 0x00761F40
-@@ -105,6 +112,16 @@ public:
+@@ -105,6 +115,16 @@ public:
      float TrackLength;                                                                  // +0x24
  };
  }
@@ -762,7 +839,7 @@ index cc343f1..e53a8c9 100644
  // Same-TU body: retail 0x00761F40 (see the header note).
  NShape::CTrack::CTrack(CTCShapeManager& owner, const std::vector<C3DVector>& points)
      : CShape(owner, points), TrackTraverser(0), TrackLength(0)
-@@ -128,6 +145,21 @@ NShape::CBasicShape::CBasicShape(CTCShapeManager& owner, const std::vector<C3DVe
+@@ -128,6 +148,21 @@ NShape::CBasicShape::CBasicShape(CTCShapeManager& owner, const std::vector<C3DVe
      : CClosedShapeBase(owner, pnts)
  {
  }
@@ -784,7 +861,7 @@ index cc343f1..e53a8c9 100644
  void FABLE_FASTCALL NShape::CShape::StatOnSerialise(CTCShapeManager& owner, CPersistContext& context, long shape_number, const C2DCoordI& offset, C2DBoxF& bounds)
  {
      CCharString shape_def = CCharString("Shape[") + GFIntToCharString(shape_number) + CCharString("]");
-@@ -172,3 +204,22 @@ void CTCShapeManager::InitialiseFrom(CTCShapeManager& other)
+@@ -172,3 +207,22 @@ void CTCShapeManager::InitialiseFrom(CTCShapeManager& other)
          AddNewShape(CCountedPointer<NShape::CShape>(new NShape::CBasicShape(*this, points)));
      }
  }
@@ -807,6 +884,7 @@ index cc343f1..e53a8c9 100644
 +        AddNewShape(GetInstantiationFromEnum(type, points));
 +    }
 +}
+
 diff --git a/rebuild/src/compiled/00/76/CTCShapeManager_EditUpdateDisplacement_00762e10.cpp b/rebuild/src/compiled/00/76/CTCShapeManager_EditUpdateDisplacement_00762e10.cpp
 index 1c7e15d..5c05a9a 100644
 --- a/rebuild/src/compiled/00/76/CTCShapeManager_EditUpdateDisplacement_00762e10.cpp
@@ -1260,6 +1338,28 @@ index 07c6a76..d478b0c 100644
 +namespace NShape { class CSubdivisionTriangle; }
 +typedef CCountedPointer<NShape::CSubdivisionTriangle> CTrianglePtr;
 +template CTrianglePtr* __fastcall std::__copy<CTrianglePtr*, CTrianglePtr*, int>(CTrianglePtr*, CTrianglePtr*, CTrianglePtr*, const std::random_access_iterator_tag&, int*);
+
+
+diff --git a/rebuild/src/compiled/00/76/CTCShapeManager_scalardeletingdestructor_00765810.cpp b/rebuild/src/compiled/00/76/CTCShapeManager_scalardeletingdestructor_00765810.cpp
+index c5950f4..bec2674 100644
+--- a/rebuild/src/compiled/00/76/CTCShapeManager_scalardeletingdestructor_00765810.cpp
++++ b/rebuild/src/compiled/00/76/CTCShapeManager_scalardeletingdestructor_00765810.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCShapeManager { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CTCShapeManager::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CTCShapeManager::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x00762110
++// Leaf: ??_GCTCShapeManager@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00765810, 30 bytes, slot 0 of the class table 0x0126A2A4.
++// The compiler writes it beside the class table; the file of the destructor 0x00762110 has both.
++#include "../src/compiled/00/76/CTCShapeManager_CTCShapeManager_00762110.cpp"
+
 diff --git a/rebuild/src/compiled/00/78/CHitParameters_CHitParameters_00789238.cpp b/rebuild/src/compiled/00/78/CHitParameters_CHitParameters_00789238.cpp
 index 1bfa633..90513f2 100644
 --- a/rebuild/src/compiled/00/78/CHitParameters_CHitParameters_00789238.cpp

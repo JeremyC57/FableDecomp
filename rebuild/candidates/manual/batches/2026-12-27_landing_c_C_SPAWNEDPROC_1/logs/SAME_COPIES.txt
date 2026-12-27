@@ -1,0 +1,2 @@
+SAME	0x00E1CAC0 new self (pickany) v 0x00E1C580 (pickany): ?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x00E1CAC0 new self (pickany) v 0x00E1CD20 (pickany): ?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ [comdat_cmp IDENTICAL]

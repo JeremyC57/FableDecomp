@@ -1,0 +1,4 @@
+includer	00a22330	rebuild/src/compiled/00/a2/unattributed_ScalarDeletingDestructorCSBDerived00a22330_00a22330.cpp	../src/compiled/00/a2/CSBCCorridor_CSBCCorridor_00a21f50.cpp	rebuild/src/compiled/00/a2/CSBCCorridor_CSBCCorridor_00a21f50.cpp	carried
+includer	00aab810	rebuild/src/compiled/00/aa/CActiveSoundInfo_CActiveSoundInfo_00aab810.cpp	../src/compiled/00/aa/CSoundEmitterLH_GetActiveSampleInfo_00aac5e0.cpp	rebuild/src/compiled/00/aa/CSoundEmitterLH_GetActiveSampleInfo_00aac5e0.cpp	carried
+includer	00aac7d0	rebuild/src/compiled/00/aa/CActiveSoundInfo_scalardeletingdestructor_00aac7d0.cpp	../src/compiled/00/aa/CSoundEmitterLH_GetActiveSampleInfo_00aac5e0.cpp	rebuild/src/compiled/00/aa/CSoundEmitterLH_GetActiveSampleInfo_00aac5e0.cpp	carried
+include_gate: 30 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 5 src/compiled include(s) checked in 36 file(s)

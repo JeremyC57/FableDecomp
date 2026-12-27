@@ -1,0 +1,3 @@
+007d79a0.obj : error LNK2005: "public: __thiscall CTCTavernGameCardPairs::CTCTavernGameCardPairs(class CThing &)" (??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z) already defined in 007d7520.obj
+007dca70.obj : error LNK2005: "public: __thiscall CTCTavernGameCardBlackjack::CTCTavernGameCardBlackjack(class CThing &)" (??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z) already defined in 007db280.obj
+008f2ac0.obj : error LNK2005: "public: __thiscall CTCTavernGameCardBase::CTCTavernGameCardBase(class CThing &)" (??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z) already defined in 008f1cd0.obj

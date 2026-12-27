@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??_GCSBCCorridor@@UAEPAXI@Z	00a22330	00a22330	respell_batch C_NAVSOUND_1: the PDB spelling, bound by 00a22330
+add	??0CActiveSoundInfo@@QAE@PBVCASoundBank@@JM@Z	00aab810	00aab810	respell_batch C_NAVSOUND_1: the PDB spelling, bound by 00aab810
+add	??_GCActiveSoundInfo@@UAEPAXI@Z	00aac7d0	00aac7d0	respell_batch C_NAVSOUND_1: the PDB spelling, bound by 00aac7d0

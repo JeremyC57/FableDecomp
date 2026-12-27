@@ -1,0 +1,47 @@
+addr       parity           behav  name
+004aa360   RELOCATION_MATCH PASS   TransferBinaryIn
+007d7520   RELOCATION_MATCH PASS   CTCTavernGameCardPairs
+007db280   RELOCATION_MATCH PASS   CTCTavernGameCardBlackjack
+008c3a80   MATCH            PASS   IsToUseRotationInAnimation
+008f1720   RELOCATION_MATCH PASS   EndRound
+00ae89e0   RELOCATION_MATCH PASS   GetEmitterTemplate
+
+WINS: 6
+  004aa360 RELOCATION_MATCH CPersistTraits<double>::?TransferBinaryIn@?$CPersistTraits@N@@QAEXAAVCMemoryDataInputStream@@AAN@Z
+  007d7520 RELOCATION_MATCH CTCTavernGameCardPairs::??0CTCTavernGameCardPairs@@QAE@AAVCThing@@@Z
+  007db280 RELOCATION_MATCH CTCTavernGameCardBlackjack::??0CTCTavernGameCardBlackjack@@QAE@AAVCThing@@@Z
+  008c3a80 MATCH CCombatAction_StrikeResponseJackOfBladesIntoRush::?IsToUseRotationInAnimation@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ
+  008f1720 RELOCATION_MATCH CTCTavernGameCardBase::?EndRound@CTCTavernGameCardBase@@UAEXXZ
+  00ae89e0 RELOCATION_MATCH NParticleEngine::CParticleEmitterDatabase::?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z
+addr       parity           behav  name
+005ec0f0   RELOCATION_MATCH PASS   EnterGame
+007d79a0   WARN STANDIN_LEAF ??_GCTCTavernGameCardPairs@@UAEPAXI@Z (catalog CTCTavernGameCardPairs::`scalar_deleting_destructor'; names another function)
+007d79a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007dca70   WARN STANDIN_LEAF ??_GCTCTavernGameCardBlackjack@@UAEPAXI@Z (catalog CTCTavernGameCardBlackjack::`scalar_deleting_destructor'; names another function)
+007dca70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008c3a90   MATCH            PASS   IsToCauseRecoil
+008f1cd0   RELOCATION_MATCH PASS   CTCTavernGameCardBase
+00ae8a80   RELOCATION_MATCH PASS   GetEmitterTemplate
+
+WINS: 6
+  005ec0f0 RELOCATION_MATCH CTCTavernGame::?EnterGame@CTCTavernGame@@UAEXXZ
+  007d79a0 RELOCATION_MATCH CTCTavernGameCardPairs::??_GCTCTavernGameCardPairs@@UAEPAXI@Z
+  007dca70 RELOCATION_MATCH CTCTavernGameCardBlackjack::??_GCTCTavernGameCardBlackjack@@UAEPAXI@Z
+  008c3a90 MATCH CCombatAction_StrikeResponseJackOfBladesIntoRush::?IsToCauseRecoil@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ
+  008f1cd0 RELOCATION_MATCH CTCTavernGameCardBase::??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z
+  00ae8a80 RELOCATION_MATCH NParticleEngine::CParticleEmitterDatabase::?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QBEPBVCParticleEmitter@2@J_N@Z
+addr       parity           behav  name
+007d5f10   WARN STANDIN_LEAF ??_GCTCTavernGameCardSorting@@UAEPAXI@Z (catalog CTCTavernGameCardSorting::`scalar_deleting_destructor'; names another function)
+007d5f10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007d7fd0   RELOCATION_MATCH PASS   EnterGame
+008c3a70   MATCH            PASS   IsToEvadeAllHits
+008ef390   RELOCATION_MATCH PASS   EnterGame
+008f2ac0   WARN STANDIN_LEAF ??_GCTCTavernGameCardBase@@UAEPAXI@Z (catalog CTCTavernGameCardBase::`scalar_deleting_destructor'; names another function)
+008f2ac0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  007d5f10 RELOCATION_MATCH CTCTavernGameCardSorting::??_GCTCTavernGameCardSorting@@UAEPAXI@Z
+  007d7fd0 RELOCATION_MATCH CTCTavernGameSpotTheAddition::?EnterGame@CTCTavernGameSpotTheAddition@@UAEXXZ
+  008c3a70 MATCH CCombatAction_StrikeResponseJackOfBladesIntoRush::?IsToEvadeAllHits@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ
+  008ef390 RELOCATION_MATCH CTCTavernGameCoinBase::?EnterGame@CTCTavernGameCoinBase@@UAEXXZ
+  008f2ac0 RELOCATION_MATCH CTCTavernGameCardBase::??_GCTCTavernGameCardBase@@UAEPAXI@Z

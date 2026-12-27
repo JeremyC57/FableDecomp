@@ -11534,7 +11534,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00ca7780	00cab370	??1CUnknown@@UAE@XZ	not decided	True
 00ca7780	00cac070	??1CUnknown@@UAE@XZ	not decided	True
 00ca7780	00caf230	??1CUnknown@@UAE@XZ	not decided	True
-00cb9700	00cbd4f0	??1?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@QAE@XZ	differs	False
+00cb9700	00cb8110	??1?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@QAE@XZ	differs	False
 00cbe09a	00cbf6dc	??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z	same	True
 00cd202e	01224c99	?Release@?$CDefPointer@$$CBVCScriptDef@@@@QAEXXZ	same	False
 00cd3699	00ce7670	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	same	True

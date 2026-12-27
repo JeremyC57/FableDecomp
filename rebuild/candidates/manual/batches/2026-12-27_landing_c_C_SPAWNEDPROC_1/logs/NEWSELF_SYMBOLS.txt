@@ -1,0 +1,2 @@
+?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ
+?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ

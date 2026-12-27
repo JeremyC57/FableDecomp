@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00aac7d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActiveSoundInfo@@UAEPAXI@Z
+SELECTION_CHANGE summary: 15 rows measured, 14 unchanged, 1 changed, 0 not measured

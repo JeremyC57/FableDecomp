@@ -1,0 +1,3 @@
+007d5f10.obj ??_7CTCTavernGameCardSorting@@6B@ retail 0126f5b4 slots 62 OK notes 0
+  0 OK 007d5f10 ??_ECTCTavernGameCardSorting@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

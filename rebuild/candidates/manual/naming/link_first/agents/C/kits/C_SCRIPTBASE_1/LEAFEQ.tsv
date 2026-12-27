@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00cb8110	??0CScriptBase@@QAE@XZ	??0CScriptBase@@QAE@XZ
+00cbd4f0	??_GCScriptBase@@UAEPAXI@Z	??_GCScriptBase@@UAEPAXI@Z
+00eeef70	?Main@CTestQuestCard1Script@NScript@@UAEXXZ	?Main@CTestQuestCard1Script@NScript@@UAEXXZ
+00eff930	?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ	?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ

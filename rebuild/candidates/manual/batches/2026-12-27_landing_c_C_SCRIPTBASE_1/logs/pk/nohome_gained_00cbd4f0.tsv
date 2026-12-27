@@ -1,0 +1,5 @@
+?allocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCSpawnedFuncBase@@@@@std@@@std@@QAEPAU?$_List_node@V?$CCountedPointer@VCSpawnedFuncBase@@@@@2@I@Z
+??0?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAE@XZ
+??0?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAE@XZ
+??0?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAE@XZ
+??0CRuntimeScriptedEntityPersist@NScript@@QAE@XZ

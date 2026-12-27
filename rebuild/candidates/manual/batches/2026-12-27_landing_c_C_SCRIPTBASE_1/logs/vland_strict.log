@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00eeef70   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00eeef70 RELOCATION_MATCH NScript::CTestQuestCard1Script::?Main@CTestQuestCard1Script@NScript@@UAEXXZ
+addr       parity           behav  name
+00effcd0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00effcd0 RELOCATION_MATCH NScript::CShowTargetedThingHealthScript::?Alloc@CShowTargetedThingHealthScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

@@ -1,0 +1,121 @@
+# C_GSITAB_1: CGameScriptInterface's two class tables, the constructor and 23 overrides under their right names
+
+Account C link-first kit, @@NALL@@ rows, all edited.
+
+**Claims.** Six rows (0x0089F9E0 0x0089F910 0x00890250 0x00896E60 0x0089DFF0 0x008913C0) stood with ED1, three (0x006E7150 0x006E7740 0x006E7D50) in the plan of D1; main moved them here.
+
+## What was wrong
+
+- **24 rows had a symbol that is not the function's.** 23 of them are overrides in the class table of CGameScriptInterface 0x01260F0C, so 23 of its slots had no home under the right name. The last is 0x008ABBA0, see "On top".
+- The constructor 0x006E7740 and the deleting destructors stood on local classes; no object had either of the two class tables in full.
+- The sources of HEAD had 173 class definitions of their own (nested ones included).
+
+## What to read
+
+- **24 rows have a body of more than one line, or helper text:** 0x006E7740 0x0088EA50 0x00890250 0x00890710 0x008913C0 0x00896A30 0x00896E60 0x008985A0 0x0089AC10 0x0089B110 0x0089BCD0 0x0089BD90 0x0089D970 0x0089DC70 0x0089DD30 0x0089DF10 0x0089DFF0 0x0089E4C0 0x0089F910 0x0089F9E0 0x0089FBB0 0x008A0260 0x008A03F0 0x008A1890
+- 2 rows are one function with a body of one line on the shared class.
+- 3 rows are thin: they include the constructor's file (table below).
+
+## What changes
+
+- **0x006E7740 writes both class tables,** 0x01260F0C with 918 slots and 0x0126009C with 917. Every slot has the right function (tabchk.py). Slot 308 `AddLogBookEntry` had `long` as a stand-in for the enum `CHeroLogBook::CHeroLogBookEntry::ECategory` in both shared headers; the opt-in FABLE_RETAIL_CGAMESCRIPTINTERFACE_LOGBOOK_CATEGORY gives it the enum. Rows without the opt-in keep the stand-in.
+- **The destructors of both classes and the constructor of the base are the compiler's.** The class records of Ego_r.pdb and FableWin.pdb mark them so. No row has a `??1` of either class: Fable.exe has them expanded in the deleting destructors.
+- **One file for a class.** The thin rows include the file that makes VC7.1 write their function:
+
+| file | thin rows |
+|---|---|
+| 0x006E7740 `CGameScriptInterface::CGameScriptInterface(CMainGameComponent& component, const CGameDefinitionManager& definitions, CWorld& world, CPlayerManager& players, CDisplayEngine& display)` | 0x006E7D50 0x006E7150 0x006E7180 |
+
+- 0x006E7150, the base's constructor, has no caller and no table entry in Fable.exe. It is the copy that VC7.1 leaves beside the base's class table although the derived constructor has it expanded.
+- **These headers get opt-ins,** all off by default:
+
+| header | opt-in | what it adds |
+|---|---|---|
+| engine/CGameScriptInterface.h, CGameScriptInterfaceBase.h | FABLE_RETAIL_CGAMESCRIPTINTERFACE_IMPLICIT_DTORS, ..._LOGBOOK_CATEGORY, ..._HEROSTHING | leaves the destructors to the compiler; the enum of slot 308; the member HeroSThing with its type |
+| engine/CTCTargetingAI.h | FABLE_RETAIL_CTCTARGETINGAI_CALLED_SETSCRIPTTARGETOVERRIDE, ..._CLASSTYPENAME | the declaration of 0x008ABBA0; the class name as text |
+| engine/CTCTargetingBase.h | FABLE_RETAIL_CTCTARGETINGBASE_SCRIPTOVERRIDE | the declaration of 0x007F5890 and one setter |
+| engine/CQuestManager.h | FABLE_RETAIL_CQUESTMANAGER_SETQUESTCARDOBJECTIVE, ..._CARDFROMSCRIPTNAME | two declarations |
+| engine/CMessageEventManager.h | FABLE_RETAIL_CMESSAGEEVENTMANAGER_FOREACH | the declaration of the member template ForEachMessage |
+| engine/CScriptConversationManager.h | FABLE_RETAIL_CSCRIPTCONVERSATIONMANAGER_ADDPERSONTOCONVERSATION | one declaration |
+| engine/CTCGold.h, CTCTavernTable.h, CTCDExperienceOrb.h, CTCLight.h | ..._ADDGOLD, ..._SETAVAILABLEFORUSE, ..._SETTODECAYOVERTIME, ..._ISOVERRIDDEN | one accessor with its body, expanded in Fable.exe |
+| engine/NTCScriptedControl_CActionTalkBase.h | FABLE_RETAIL_CACTIONTALKBASE_RESETLASTCAMERATAGINDEX | the static function and the two private statics that it resets |
+
+- **Two rows need the setting of their copies' homes.** 0x006E7740 ends with `#pragma optimize("s", on)`: VC7.1 compiles the members of the timer map at the end of the file, and the copies that the link keeps (0x004DD287 0x004DB948 0x004DB91F 0x004DA2AC) come from units built for size. 0x008ABBA0 uses the switch FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32 that is in engine/CIntelligentPointer.h already.
+- **The test in 0x0089DF10** reads +0x1D of CTCLight, the member Overridden. HEAD's row had called it m_on.
+
+**On top.** 0x008ABBA0 had a made-up name, `CClass_008abba0::AssignTarget_008abba0`. All three PDBs have `CTCTargetingAI::SetScriptTargetOverride(CThingCreatureBase*)`. Its two calls are 0x008A0364 in 0x008A0260 and 0x008A04B4 in 0x008A03F0; both rows are in the kit. descriptive_names.tsv has no line for it.
+
+## Names
+
+- **The 23 overrides,** by what was wrong with the symbol at HEAD:
+
+| what was wrong | rows |
+|---|---|
+| public and not virtual (`QBE` in place of `UBE`), else right | 0x008985A0 0x00890710 0x0089D970 0x0089DC70 0x0089DD30 0x0089DF10 0x0089BCD0 0x0089BD90 0x008A1890 |
+| a stand-in class (`CGameScriptInterfaceMethods` or `CGameScriptInterface_Methods`) | 0x0089F9E0 0x0089F910 0x0089FBB0 0x00896A30 0x00896E60 0x0089B110 0x008A03F0 |
+| a free function | 0x0089E4C0 0x00890250 0x00891C80 0x0089DFF0 0x008913C0 |
+| the right class and name, another type in the signature | 0x0089AC10 0x0088EA50 |
+
+- **0x0088EA50** returns `ESex` and **0x0089AC10** takes `std::list<CCharString>&`; at HEAD they had `long` and a local list class. Both symbols stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+- **0x0089F9E0 and 0x0089F910** are the two `CreateEffect`: slot 100 with one position and a float, slot 101 with three positions.
+- **Search.** Every name was searched in the raw bytes of the three PDB files. 27 rows stand in all three; 0x006E7150 and 0x006E7180 stand in FableWin.pdb and Ego_d.pdb. The deleting destructors count with their `??_E` form.
+- **The old spellings.** None of the 24 has a second user: each stands in self_symbols.tsv for its own row or in none, and reloc_bindings.tsv has only 0x0089B110's own line.
+- **ED1's planned callee names** are all used: `CTCDParticleEmitter::Create` 0x006E0970, `CTCCarrying::IsThingCarryingRangedWeapon` 0x006A1620, `CTCInventory::AddContextSensitivePreferredItem` 0x0058502D and `RemoveContextSensitivePreferredItem` 0x005829CD, `CTCCombat::AddThingToAlwaysBlock` 0x007352D0 and `RemoveThingToAlwaysBlock` 0x00734190, `CPlayer::HasMode` 0x00634160.
+- **Two data names change in 0x0089B110,** both private in all three PDBs:
+
+| address | now | at HEAD | proof in Fable.exe |
+|---|---|---|---|
+| 0x01380C34 | `long NTCScriptedControl::CActionTalkBase::DefaultCameraTagIndex` | `g_MovieCameraID` | -1 in the image; argument of `GetNextCameraTagIndex(long)` at 0x00716DA5; indexes DefaultCameraTags at 0x00716DAA to 0x00716DC0 |
+| 0x013BAD00 | `ECameraLine NTCScriptedControl::CActionTalkBase::CameraLine` | `g_MovieState` | tested for 0, 1 and 2 at 0x00712EB0 |
+
+- The class has no other static `long` and no other static enum. The row reaches both through `ResetLastCameraTagIndex()`, expanded at 0x0089B1EF.
+- **Accessors that Ego_r.pdb does not have:** `AddGold`, `SetToDecayOverTime`, `SetAvailableForUse`, `SetScriptOverrideIgnoreEverything`, `IsOverridden`, `ResetLastCameraTagIndex` and CTCTargetingAI's `StatGetClassTypeName`. They are function symbols of FableWin.pdb and Ego_d.pdb.
+- `g_pGameScriptInterfaceInstance` 0x0143E8F0 keeps its descriptive name.
+
+## Tables
+
+The class tables in the objects of the rows. "Slots" is the length in Fable.exe and in the object.
+
+| table | class | slots | rows |
+|---|---|---|---|
+| 0x01238C8C | CScriptThing | 79 | 0x0089F9E0 0x0089F910 0x0089FBB0 0x006E7740 0x006E7D50 0x006E7150 0x006E7180 |
+| 0x0123E7D8 | CIntelligentPointer<CThingCreatureBase> | 1 | 0x008ABBA0 |
+| 0x0126009C | CGameScriptInterfaceBase | 917 | 0x006E7740 0x006E7D50 0x006E7150 0x006E7180 |
+| 0x01260F0C | CGameScriptInterface | 918 | 0x006E7740 0x006E7D50 0x006E7150 0x006E7180 |
+
+## Tests
+
+- All tests are as at HEAD; the kit has no test file. The 29 test files model their functions themselves, none includes the row's source.
+
+## Proof
+
+- **Bytes.** All @@NALL@@ rows equal Fable.exe over their whole length, and every call and data reference goes to the address it has in Fable.exe.
+- **Tables.** @@TABLES@@
+- **Copies that the rows use.** @@COPIES@@
+- **Copies outside the kit (step 6b).** @@OUTSIDE@@
+- **Selection change (step 7d).** @@SELG@@
+- **Step 7b (owner link).** @@STEP7B@@
+- **Tests.** @@TESTS@@
+- **Rows that include the headers (--headers).** @@INCL@@
+- **Call targets (step 4c).** @@CALLS@@
+- **Things (ROWDATA).** @@ROWDATA@@
+- **Local models.** @@LOCALS@@
+
+**Names closed.** @@MOVES@@
+
+**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+
+**Signature check** (pdb_sig_check.py): @@SIG@@
+
+**LEFT.tsv.** @@LEFTX@@
+
+**Not checked.** The game was not run.
+
+## Open work
+
+- **0x00712E40, 0x00716B30 and 0x00716DE0** still use other spellings for the two statics (`CurrentCameraTagIndex`, `ConversationCameraSide`, `g_ConversationCameraSide`). No PDB has these names. Until the three rows change, each of the two addresses has more than one name. The right names went to account D.
+
+## Landing
+
+- Queue subject: land: CGameScriptInterface's class tables, constructor and 23 script calls under their right names, @@NALL@@ rows
+- Body: @@NALL@@ rows. The 918 slots of CGameScriptInterface and the 917 of its base now all name the right function; 23 of them had a home under another name. The rows stand on the shared classes, 173 local class definitions are gone.

@@ -1,0 +1,9 @@
+00eeee40.obj ??_7?$CLevelScriptBase@VCEmptyData@NScript@@@@6B@ retail 012c2f14 slots 5 OK notes 0
+  BOUND 012c2f14 from the landed bindings; stored by the instruction at 00cdd1d3
+  0 OK 00cdd290 ??_E?$CLevelScriptBase@VCEmptyData@NScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012c2f28 starts here, stored by the instruction at 00cdd203
+00eeee40.obj ??_7CTestTheInventoryScript@NScript@@6B@ retail 012f5998 slots 5 OK notes 0
+  BOUND 012f5998 from the landed bindings; stored by the instruction at 00eee9b6, 00eeee65
+  0 OK 00eeee80 ??_ECTestTheInventoryScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012f59ac starts here, stored by the instruction at 00eeea11
+GATE2 OK

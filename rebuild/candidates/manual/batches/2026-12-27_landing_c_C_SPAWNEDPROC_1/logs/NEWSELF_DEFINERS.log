@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 776 landed candidate objects
+orphan check: preprocessor cache 779 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 776 hits (3 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared

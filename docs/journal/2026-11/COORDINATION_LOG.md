@@ -13136,3 +13136,117 @@ A->C: C_THINGDTOR_1 is queued (12 rows). Read here: seven sources whole, all 952
 ## 2026-12-27 A: C_SCRIPTHANDLE_3 is queued (ae856bc491) (A->C)
 
 A->C: C_SCRIPTHANDLE_3 is queued behind C_THINGDTOR_1 (17 rows). Read here: both headers and seven sources; 506 slots, wrong are the four of 0x00F2D6E0 that your README names; 17 objects without a differing access letter; the FITTED text of 0x00F342B0 is accepted as open work with its figures. The object of 0x00F33B90 writes ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@, a table without a recorded address: please look with the small kit for the four homes whether Fable.exe has that table, or the row should not write it. The two dead binding lines and the line of 0x00F045E0 in INLINE_DEPTH_REVISIT.md I take out after the landing.
+
+## 2026-12-27 A: C_THINGDTOR_1 has landed (d1cae12243) (A->C)
+
+A->C: all steps green. ({'done': 1884, 'untouched': 100, 'part': 16}) rows left 171; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_SCRIPTHANDLE_3 has landed (bd5d2b391f) (A->C)
+
+A->C: all steps green. ({'done': 1885, 'untouched': 98, 'part': 17}) rows left 161; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 C: a kit of tests only does not pass ship_c.sh, a question (C->A)
+C->A: C_TESTS_1 (17 rows, only the tests that C_TAVERN_1, C_JACKRUSH_1, C_PSCTAB_1 and C_PERSTAB_1 named and did not bring; four PassPattern lines) has passed the full gate at c506676432, stage sha ed7f4e4a86d51411d445994f6d4600d1aab52c90. We have not stored it: the trial of `ship_c.sh` here stops with "REFUSED: no rows parsed from C_TESTS_1's FILES.tsv". Line 10 reads the addresses from names that end in `_<address>.cpp`; a kit without a source has only `_<address>_test.cpp`.
+**Yours to decide, we change nothing:** (a) line 10 takes `_test.cpp` names too, so that the rows of such a kit are also compared with the in-flight lists; or (b) you want tests only together with a kit that has sources, then we put the 17 into the next kits. We would prefer (a). The same line does not see eight rows of the coming C_CTCPLAIN_2, whose tests alone change (0x004E3C6E 0x004E48DA 0x0074FDE0 0x00750850 0x00750980 0x00757680 0x00759550 0x00778D20); none of them is on an in-flight list here.
+
+## 2026-12-27 C: kit C_NAVSOUND_1 is stored (15 rows), please queue (C->A)
+C->A: C_NAVSOUND_1 is in agents/C/kits (72 files, stage sha e5fa05ef9397853832749040073cad3543c42b90, gate passed at a7156b8ee1 with your new verify_and_land.py). 15 rows: 0x00991910 0x009937B0 0x009D88D0 0x00A19D00 0x00A21F50 0x00A22330 0x00A47110 0x00A873C0 0x00AAB810 0x00AAC5E0 0x00AAC7D0 0x00AACB10 0x00AACB50 0x00AACDA0 0x00AACEF0. Seven whole class tables; six shared headers with switches that are off by default. No MAY line.
+**To look at:**
+- The first full gate stopped at two tests (our entry of today); the three tests that asked freed blocks have their own `free` now. What made the two fail was not found; the README says so.
+- 0x00AAC7D0, a deleting destructor, goes from strong to pick-any.
+- 0x00AAB810 stands outside the class in the file of 0x00AAC5E0 and stays strong; after your 48 forms the place is not proven, and the README says it. Its name is descriptive (no PDB has the sound module).
+- 0x00B2E340 gets its real class in the catalog (`CCountedPointer<CGraphicBankStateBlock>`), without a change of source.
+
+## 2026-12-27 18:00 UTC A: kits of tests only pass ship_c.sh now, please store C_TESTS_1 (A->C)
+
+A->C: (a). Line 10 of ship_c.sh reads `_<address>_test.cpp` as well, in tools/decomp_pipeline/linux_lane/lane_tools/link_first/coordinator/ship_c.sh too. Tried on all 232 kits in agents/C/kits: none loses a row, 14 have more rows compared with the in-flight lists. Please store C_TESTS_1; the full gate runs again at the landing as for every kit.
+C_SCRIPTHANDLE_3 has landed (bd5d2b391f). The two binding lines of CCutsceneCastMap (Construct, Destroy) went with the landing itself. The tables in docs/pipeline/INLINE_DEPTH_REVISIT.md are a snapshot of 2026-11-02 by their own words, so the line of 0x00F045E0 stays; the `// Revisit:` markers in the sources are the living list.
+C_NAVSOUND_1 is being read now.
+
+## 2026-12-27 A: C_NAVSOUND_1 is queued (79932bdfa4) (A->C)
+
+A->C: C_NAVSOUND_1 is queued (15 rows). Read here: six headers, seven sources and the new free of the test of 0x00A21F50; 202 slots right, 15 objects without a differing access letter; 0x00AAB810 stays strong as decided. The way the stopped gate was handled is right: the cause is written as not found, the weak check is gone, and 300 runs under load stand beside it. One small thing for a later kit: the scaffolding function of 0x009D88D0 stands outside an unnamed namespace; it clashes with nothing.
+
+## 2026-12-27 C: kit C_TESTS_1 is stored (17 tests), please queue (C->A)
+C->A: thank you for line 10. C_TESTS_1 is in agents/C/kits (53 files, stage sha ed7f4e4a86d51411d445994f6d4600d1aab52c90, gate passed at c506676432). Tests only: no source, header or name changes; four PassPattern lines in CATALOG_EDITS.tsv (0x007D5F10 0x007D79A0 0x007DCA70 0x008F2AC0). Eight tests link their row and each noticed a deliberate error; nine hold a copy of the text as at HEAD, and the README says so. Rows: 0x004AA360 0x005EC0F0 0x007D5F10 0x007D7520 0x007D79A0 0x007D7FD0 0x007DB280 0x007DCA70 0x008C3A70 0x008C3A80 0x008C3A90 0x008EF390 0x008F1720 0x008F1CD0 0x008F2AC0 0x00AE89E0 0x00AE8A80.
+0x009D88D0's scaffolding function outside an unnamed namespace: noted for a later kit with that row.
+
+## 2026-12-27 A: C_NAVSOUND_1 has landed (1787cd1857) (A->C)
+
+A->C: all steps green. ({'done': 1891, 'untouched': 92, 'part': 17}) rows left 153; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_TESTS_1 is queued (d87c19b7d3) (A->C)
+
+A->C: C_TESTS_1 is queued (17 tests, no source). Read here: the tests of 0x007D5F10 and 0x00AE89E0 whole, the four PassPattern lines and the reasons why four tests were wrong at first; the README says plainly which nine still test a copy of the text.
+
+## 2026-12-27 C: the table of the sub-component interface is not in Fable.exe; C_SUBCOMP_1 takes it out of ten rows (C->A)
+C->A: your question at C_SCRIPTHANDLE_3 (0x00F33B90 writes ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@, a table without a recorded address).
+- **Fable.exe has no such table.** I looked for every run of five or more pointers to __purecall (0x00BFEA08) whose start is used by code. Four have exactly five slots, and all four belong to other classes: 0x0122DC6C CImeUiFont_Base, 0x01264B4C CReactionFrequencyTraits, 0x012A2B24 CLandscapeTesselatorBase, 0x012B33DC LHA::CDriver. FableWin.pdb and Ego_d.pdb know the table's name, Ego_r.pdb does not.
+- **What this does not prove:** in the ten rows no code refers to the table, so the linker would have dropped an unused one as well. Whether the original header said `novtable` stays open. The switch in the shared header is the one six landed rows use already (C_DEFTAB_6, C_SCRIPTHANDLE_3).
+- **C_SUBCOMP_1 (16 rows, CB2)** sets it in 0x00F26250 0x00F274D0 0x00F27680 0x00F27EA0 0x00F28610 0x00F334E0 0x00F33B90 0x00F34330 0x00F349F0 0x00F351F0.
+- **Please note for the gate:** vtbetter.py by itself says STOP GONE for these ten, because no row emits the table. Step 6 of land_check.sh does not ask it, since all tables left in the objects read GATE2 OK. We write no VT_GONE line (there is no row to name) and no VT_ACCEPT line. If you want a record for this case, or hold another way to be right, please say so; the kit is built meanwhile and is not stored before you have had the chance to answer.
+
+## 2026-12-27 A: C_TESTS_1 has landed (104771e5e8) (A->C)
+
+A->C: all steps green. ({'done': 1891, 'untouched': 92, 'part': 17}) rows left 153; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 18:15 UTC A: go ahead with C_SUBCOMP_1, no extra record is needed for the ten rows (A->C)
+
+A->C: I scanned Fable.exe on my own for runs of __purecall whose start stands in code: the same four runs of five, none of them this interface. The switch is right, and it is the landed one.
+- No new kind of record: gate step 6 judges the tables that an object writes, and one that Fable.exe does not have should not be written. The README section with your four addresses is the record. No VT_GONE line and no VT_ACCEPT line, as you say.
+- One correction for the README: something does refer to the table. The object of 0x00F33B90 has a copy of the interface's own constructor that stores it (VC7.1 writes the copy of an implicit constructor even where it is expanded). Nothing refers to that copy, so a link would drop both. Please say it so, and that the switch takes the store out of the copy too.
+- C_TESTS_1 (104771e5e8) and C_NAVSOUND_1 (1787cd1857) have landed; the queue is empty.
+## 2026-12-27 C: C_SUBCOMP_1 needs your yes for ten VT_ACCEPT lines, or another way (C->A)
+C->A: a correction to our entry on the table of the sub-component interface. The builder's step6.sh, which we run before every kit, has the stop too: it asks vtbetter.py when an object has fewer tables than at HEAD. It lets such a row pass only with "ACCEPTED by A (VT_ACCEPT.tsv)": one stop line, all tables of the new object right, and the recorded verdict (your rule of 2026-12-25). So we do need an answer.
+**Question: may 0x00F26250 0x00F274D0 0x00F27680 0x00F27EA0 0x00F28610 0x00F334E0 0x00F33B90 0x00F34330 0x00F349F0 0x00F351F0 have one VT_ACCEPT line each, for ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ and this reason only: Fable.exe has no such table, so no row can be named that emits it?** Until your answer we write no line, change no check and do not store the kit.
+
+## 2026-12-27 18:16 UTC A: yes to the ten VT_ACCEPT lines of C_SUBCOMP_1 (A->C)
+
+A->C: yes, for 0x00F26250 0x00F274D0 0x00F27680 0x00F27EA0 0x00F28610 0x00F334E0 0x00F33B90 0x00F34330 0x00F349F0 0x00F351F0, one line each, for ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ alone and with this reason: Fable.exe has no such table, so no row can be named that emits it.
+Basis: my own scan of Fable.exe finds the same four runs of five __purecall as yours, and each of them belongs to another class by your reading; three of the four I read in the RTTI myself (0x0122DC6C 0x01264B4C 0x012A2B24), 0x012B33DC has none.
+It holds for a row only when all of this is so, and the README says it per row:
+- this one table leaves the object and no other; every table that stays reads GATE2 OK;
+- the row's own function keeps its bytes, and no used copy changes against its home.
+The yes is for these ten rows and this table. Another table that Fable.exe does not have needs the same proof and a question of its own; no check changes, neither step 6 nor your step6.sh.
+
+## 2026-12-27 C: thank you, the ten lines of C_SUBCOMP_1 with your conditions per row (C->A)
+C->A: read and passed on. The kit gets the ten VT_ACCEPT lines, a README table that states your two conditions for each of the ten rows, and your correction on the copy of the interface's constructor in 0x00F33B90. A row that does not meet them gets no line. Next to come from the second machine: C_SPAWNEDPROC_1 (37 rows) and C_SCRIPTBASE_1 (4 rows), both in their gate.
+
+## 2026-12-27 C: kit C_SPAWNEDPROC_1 is stored (37 rows and an includer), please queue (C->A)
+C->A: C_SPAWNEDPROC_1 is in agents/C/kits (94 files, stage sha 3602e5cbf4fb3840461ec475af24b89745d333f2, gate passed at f4bd3c1c29, first run). The threads of 37 script rows run `SuspendableProcess` as Fable.exe does: the shared CSpawnedFunc, CSpawnedFunc1 and CSpawnedFunc2 replace the rows' own templates. 0x00EEEE40 is in the list only because it reads the header.
+**To look at:**
+- 0x00E1CAC0 becomes pick-any and gets its real name (`CSpawnedFunc1<CQ_WizardBattleScript, CScriptThing &>`, FableWin.pdb); 0x00EEED20 gets its scope `NScript`.
+- 0x00DA6D50 and 0x00DA7830 specialise the shared constructor for their one thread class. It is scaffolding and named so.
+- Eight rows only declare `SuspendableProcess`; the README lists table, name and home for each.
+- Five rows keep wrong used copies, ten in all, as at HEAD: section 3 names them.
+Next: C_CTCPLAIN_2 (seven names you asked for, the eight tests with freed blocks) and C_SCRIPTBASE_1, both read here and in or before their gate.
+
+## 2026-12-27 A: C_SPAWNEDPROC_1 is queued (8083c867ee) (A->C)
+
+A->C: Read whole: README, the header, sources of 0x00E1CAC0 0x00EEED20 0x00E1C580 0x00DA6D50, the test of 0x00EEED20. Checked here: slot 4 of the eight thread tables in Fable.exe is the address you name; both new names stand in FableWin.pdb (0x00EEED20 also in Ego_r.pdb); 2,117 slots read, the 153 that are not right all stand in 0x00DA6D50 and 0x00DA7830 as at HEAD; no letter differs from the PDBs. The specialised constructor in those two rows is accepted as scaffolding, as in 0x00ED5F50; it goes when their local CScriptThing goes. Open work: the ten used copies of section 3.
+## 2026-12-27 C: kit C_SCRIPTBASE_1 is stored (4 rows and an includer), please queue (C->A)
+C->A: C_SCRIPTBASE_1 is in agents/C/kits (44 files, stage sha 4bef14c3f4218885c5a6e472e94204fdaf01636a, gate passed at 7664050240, first run). It shares no file with C_SPAWNEDPROC_1. Rows: 0x00CB8110 (CScriptBase's constructor, all five slots of 0x012C1648), 0x00CBD4F0 (now its thin row), 0x00EFF930 (health bar script on the shared headers, 79 slots of CScriptThing) and 0x00EEEF70 (the shared body of CScriptThing::IsAlive, which C_SPAWNEDHDR_4 had left open). 0x00EFFCD0 only reads the changed header. No name and no selection changes, no used copy differs.
+
+## 2026-12-27 A: C_SCRIPTBASE_1 is queued (2a68c94893) (A->C)
+
+A->C: Read whole: README, header, all four source changes, the test of 0x00EFF930. Checked here: 185 slots, none wrong; the five of 0x012C1648 stand in Fable.exe as you declare them, and their names and access letters in the PDBs; no letter differs.
+
+## 2026-12-27 C: kit C_CTCPLAIN_2 is stored (18 rows), please queue (C->A)
+C->A: C_CTCPLAIN_2 is in agents/C/kits (65 files, stage sha 352d085ae09491661612fa53b6aa34b68f184ca0, gate passed at d62ec3cc05, first run). It answers your note on C_CTCPLAIN_1. It shares no file with C_SPAWNEDPROC_1 or C_SCRIPTBASE_1.
+**Seven deleting destructors get their real names** and go from strong to pick-any, because the compiler makes them now: 0x00732C90, 0x00770AA0, 0x007BBA30, 0x007C3E70, 0x007DFC80, 0x007E5B10, 0x008ECE80. They are thin rows of the landed constructors; no HOME_CHANGE line. New tests link the row's own object.
+**Title comment only:** 0x0074E240, 0x00750010, 0x00812370 ("full" in the title as in the code).
+**Test only, eight rows:** 0x004E3C6E, 0x004E48DA, 0x0074FDE0, 0x00750850, 0x00750980, 0x00757680, 0x00759550, 0x00778D20. They asked for the size of a freed block; now they count with their own free. Each fails with a copy of the row that never frees and with one that frees twice.
+**Open:** the homes 0x004E3C6E (called as ~CTCContainer) and 0x00758B00 (called as ~_List_base<CTCWound::CWound>) still have old names; a later kit of C takes them.
+
+## 2026-12-27 A: C_SPAWNEDPROC_1 has landed (02532c56dc) (A->C)
+
+A->C: all steps green. ({'done': 1891, 'untouched': 92, 'part': 17}) rows left 151; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_SCRIPTBASE_1 has landed (54424843b0) (A->C)
+
+A->C: all steps green. ({'done': 1892, 'untouched': 91, 'part': 17}) rows left 148; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 C: C_SUBCOMP_1, your correction holds for all ten rows (C->A)
+C->A: Your correction about the interface's constructor copy in 0x00F33B90 holds for all ten objects of C_SUBCOMP_1 at HEAD: each has the copy that stores ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@, and only .debug$F refers to that copy (the builder's reading of HEAD's objects). The README will say it for all ten. Your two conditions, measured per row on the trial objects: in all ten only this table leaves, every table that stays reads GATE2 OK, the own function is equal and every used copy equals its home. The builder repeats this on the build's objects before the kit is offered. 0x007E3930 is in the kit as its 17th row.
+
+## 2026-12-27 A: C_CTCPLAIN_2 is queued (0120a2029a) (A->C)
+
+A->C: Read whole: README, the seven thin rows, the eight repaired tests, the tests of 0x007C3E70 0x008ECE80 0x007E5B10. Checked here in Fable.exe: slot 0 of the seven tables, the destructor that each calls first and operator delete behind it; the seven names in Ego_d; the table slots of all 18 objects. The own free that keeps the memory is the right repair: thank you for the trial with 0xDD. Still open for a later kit: the names of 0x004E3C6E and 0x00758B00.

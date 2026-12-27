@@ -19,16 +19,7 @@
 #include "engine/CScriptThing.h"
 #include "engine/CScriptBase.h"
 #include "engine/CSpawnedFuncBase.h"
-template <class T, class P1, class P2> class CSpawnedFunc2 : public CSpawnedFuncBase {   // FableWin.pdb CSpawnedFunc2<T,P1,P2>; no shared header
-public:
-    CSpawnedFunc2(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(P1, P2), P1 par1, P2 par2)
-        : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Par1(par1), Par2(par2) { }
-    virtual void SuspendableProcess() { (PClass->*Func)(Par1, Par2); }  // slot 4
-    void (T::*Func)(P1, P2);                                             // +0x34
-    T* PClass;                                                           // +0x38
-    P1 Par1;                                                             // +0x3C
-    P2 Par2;                                                             // +0x40
-};
+#include "engine/CSpawnedFunc2.h"
 namespace NScript {
 class CHeroBoastsScript : public CScriptBase { };
 }

@@ -1,0 +1,106 @@
+addr       parity           behav  name
+00ce1af0   RELOCATION_MATCH PASS   Main
+00ce6be0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d2d6d0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2d6d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da7830   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00da7830   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00da7830   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00da7830   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da7830   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00da7830   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00da7830   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00da7830   RELOCATION_MATCH PASS   Main
+00e0e2e0   RELOCATION_MATCH PASS   Main
+00e1cac0   MATCH            PASS   SuspendableProcess
+00e39540   RELOCATION_MATCH PASS   Init
+00e76920   WARN SHARED_HEADER_AVAILABLE CV_ExposeMayorScript (engine/CV_ExposeMayorScript.h)
+00e76920   RELOCATION_MATCH PASS   Main
+00e8cb40   RELOCATION_MATCH PASS   CreateBandit
+00ed75c0   WARN SHARED_HEADER_AVAILABLE CV_SwordInTheStoneScript (engine/CV_SwordInTheStoneScript.h)
+00ed75c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eeed20   RELOCATION_MATCH PASS   TestForLampOff
+
+WINS: 11
+  00ce1af0 RELOCATION_MATCH NScript::CHeroBoastsScript::?Main@CHeroBoastsScript@NScript@@UAEXXZ
+  00ce6be0 RELOCATION_MATCH CSpawnedFunc2<NScript::CHeroBoastsScript,long,CCharString>::??_G?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEPAXI@Z
+  00d2d6d0 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_EndGameFocalSitesScript,CScriptThing>::??_G?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00da7830 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CCorneredGuard::?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+  00e0e2e0 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss::?Main@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ
+  00e1cac0 MATCH CSpawnedFunc1<NScript::CQ_WizardBattleScript,CScriptThing&>::?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ
+  00e39540 RELOCATION_MATCH NScript::CV_AssassinAttacksScript::?Init@CV_AssassinAttacksScript@NScript@@UAEXXZ
+  00e76920 RELOCATION_MATCH NScript::CV_ExposeMayorScript::CEM_FlashLightPoint::?Main@CEM_FlashLightPoint@CV_ExposeMayorScript@NScript@@EAEXXZ
+  00e8cb40 RELOCATION_MATCH NScript::CV_GhostGrannyNecklaceScript::?CreateBandit@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ
+  00ed75c0 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_SwordInTheStoneScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_SwordInTheStoneScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00eeed20 RELOCATION_MATCH NScript::CTestTheInventoryScript::?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ
+addr       parity           behav  name
+00ce1c70   RELOCATION_MATCH PASS   SuspendableProcess
+00d0edb0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d0edb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d3ad60   RELOCATION_MATCH PASS   CheckCompletion
+00da8480   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da8480   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e0e700   WARN SHARED_HEADER_AVAILABLE CQ_UndeadRisingScript (engine/CQ_UndeadRisingScript.h)
+00e0e700   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e2ea60   WARN SHARED_HEADER_AVAILABLE CV_AmbushScamScript (engine/CV_AmbushScamScript.h)
+00e2ea60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e54200   WARN SHARED_HEADER_AVAILABLE CV_BeardyBaldyScript (engine/CV_BeardyBaldyScript.h)
+00e54200   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e7bd60   RELOCATION_MATCH PASS   Init
+00e8d240   WARN SHARED_HEADER_AVAILABLE CV_GhostGrannyNecklaceScript (engine/CV_GhostGrannyNecklaceScript.h)
+00e8d240   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00edd000   WARN SHARED_HEADER_AVAILABLE CV_TempleOfLightScript (engine/CV_TempleOfLightScript.h)
+00edd000   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f05f30   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00f05f30   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00f05f30   WARN SHARED_HEADER_AVAILABLE CQ_AmbushTradersScript (engine/CQ_AmbushTradersScript.h)
+00f05f30   RELOCATION_MATCH PASS   Init
+
+WINS: 11
+  00ce1c70 RELOCATION_MATCH CSpawnedFunc2<NScript::CHeroBoastsScript,long,CCharString>::?SuspendableProcess@?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEXXZ
+  00d0edb0 RELOCATION_MATCH CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>::??_G?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEPAXI@Z
+  00d3ad60 RELOCATION_MATCH NScript::CQ_FireHeartScript::?CheckCompletion@CQ_FireHeartScript@NScript@@QAEXXZ
+  00da8480 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_MinionClifftopChaseScript,CScriptThing>::??_G?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00e0e700 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_UndeadRisingScript,CScriptThing>::??_G?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00e2ea60 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_AmbushScamScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_AmbushScamScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00e54200 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_BeardyBaldyScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_BeardyBaldyScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00e7bd60 RELOCATION_MATCH NScript::CV_FishermanScript::CFisherman::?Init@CFisherman@CV_FishermanScript@NScript@@EAEXXZ
+  00e8d240 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_GhostGrannyNecklaceScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_GhostGrannyNecklaceScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00edd000 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_TempleOfLightScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_TempleOfLightScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00f05f30 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::CAT_BanditAlly::?Init@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00ce3d70   RELOCATION_MATCH PASS   SuspendableProcess
+00d172e0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d172e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da6d50   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00da6d50   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00da6d50   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00da6d50   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da6d50   WARN SHARED_HEADER_AVAILABLE CPredicateBase (engine/CPredicateBase.h)
+00da6d50   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00da6d50   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00da6d50   RELOCATION_MATCH PASS   Main
+00e052d0   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e052d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e1c580   RELOCATION_MATCH PASS   PhaseTwo
+00e374c0   WARN SHARED_HEADER_AVAILABLE CV_ArcheryCompetitionScript (engine/CV_ArcheryCompetitionScript.h)
+00e374c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e6b3a0   WARN SHARED_HEADER_AVAILABLE CV_ChapelOfEvilScript (engine/CV_ChapelOfEvilScript.h)
+00e6b3a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e7c830   WARN SHARED_HEADER_AVAILABLE CV_FishermanScript (engine/CV_FishermanScript.h)
+00e7c830   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e9e0b0   WARN SHARED_HEADER_AVAILABLE CV_IntroductionToTrophiesScript (engine/CV_IntroductionToTrophiesScript.h)
+00e9e0b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eeea90   RELOCATION_MATCH PASS   Main
+
+WINS: 10
+  00ce3d70 RELOCATION_MATCH CSpawnedFunc1<NScript::CHeroBoastsScript,CCharString>::?SuspendableProcess@?$CSpawnedFunc1@VCHeroBoastsScript@NScript@@VCCharString@@@@UAEXXZ
+  00d172e0 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_BountyHuntScript,CScriptThing>::??_G?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00da6d50 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::?Main@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+  00e052d0 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_TraderEscortScript,CScriptThing>::??_G?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00e1c580 RELOCATION_MATCH NScript::CQ_WizardBattleScript::?PhaseTwo@CQ_WizardBattleScript@NScript@@QAEXXZ
+  00e374c0 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_ArcheryCompetitionScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_ArcheryCompetitionScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00e6b3a0 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_ChapelOfEvilScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_ChapelOfEvilScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00e7c830 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_FishermanScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_FishermanScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00e9e0b0 RELOCATION_MATCH CSpawnedFunc1<NScript::CV_IntroductionToTrophiesScript,CScriptThing>::??_G?$CSpawnedFunc1@VCV_IntroductionToTrophiesScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00eeea90 RELOCATION_MATCH NScript::CTestTheInventoryScript::?Main@CTestTheInventoryScript@NScript@@UAEXXZ

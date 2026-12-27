@@ -1,0 +1,90 @@
+00da7830.obj ??_7?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@6B@ retail 012d771c slots 7 OK notes 0
+  BOUND 012d771c from the landed bindings; stored by the instruction at 00da70fe, 00da7c4a, 00da820e
+  0 OK 00da8480 ??_E?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEPAXI@Z ??_G by name
+00da7830.obj ??_7CIsThingAlive@NScript@@6B@ retail 012c32f0 slots 2 BAD notes 0
+  BOUND 012c32f0 from the landed bindings; stored by the instruction at 00cdf14b, 00cdf166, 00cdf277
+  0 BAD 00cdf120 ?v00@CPredicateBase@NScript@@UAEXXZ want ??RCIsThingAlive@NScript@@UBE_NXZ
+  1 BAD 00cdf130 ??_ECIsThingAlive@NScript@@UAEPAXI@Z want ?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ
+  RETAIL_LONGER next dword 00cdf160 is a manifest function start
+00da7830.obj ??_7CPredicateBase@NScript@@6B@ retail 012c2ff4 slots 1 BAD notes 0
+  BOUND 012c2ff4 from the landed bindings; stored by the instruction at 00cddb26, 00cddb48, 00cdf176
+  0 BAD 00bfea08 ?v00@CPredicateBase@NScript@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00da7830.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 76 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 004aa8b0 ?ta0000@CScriptThing@@UBEXXZ want ?GetName@CScriptThing@@UBEABVCCharString@@XZ
+  2 BAD 004aa8d0 ?ta0001@CScriptThing@@UBEXXZ want ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ
+  3 BAD 004aa900 ?ta0010@CScriptThing@@UBEXXZ want ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+  4 BAD 004aa930 ?ta0011@CScriptThing@@UBEXXZ want ?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z
+  5 BAD 004aa940 ?ta0100@CScriptThing@@UBEXXZ want ?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ
+  6 BAD 004aa980 ?ta0101@CScriptThing@@UBEXXZ want ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ
+  7 BAD 004aa9a0 ?ta0110@CScriptThing@@UBEXXZ want ?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ
+  8 BAD 004aa9e0 ?ta0111@CScriptThing@@UBEXXZ want ?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ
+  9 BAD 004aaa10 ?ta1000@CScriptThing@@UBEXXZ want ?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ
+  10 BAD 004aaa40 ?ta1001@CScriptThing@@UBEXXZ want ?GetAngleXY@CScriptThing@@UBEMXZ
+  11 BAD 004aaa60 ?ta1010@CScriptThing@@UBEXXZ want ?GetPThing@CScriptThing@@UBEPAVCThing@@XZ
+  12 BAD 004aaa70 ?ta1011@CScriptThing@@UBEXXZ want ?GetPThingUniqueID@CScriptThing@@UBE_KXZ
+  13 BAD 004aaa90 ?ta1100@CScriptThing@@UBEXXZ want ?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ
+  14 BAD 004aaaa0 ?ta1101@CScriptThing@@UBEXXZ want ?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ
+  15 BAD 004aaab0 ?ta1110@CScriptThing@@UBEXXZ want ?IsSneaking@CScriptThing@@UBE_NXZ
+  16 BAD 004aaac0 ?ta1111@CScriptThing@@UBEXXZ want ?IsAwareOfHero@CScriptThing@@UBE_NXZ
+  17 BAD 004aaad0 ?tb00@CScriptThing@@UBEXXZ want ?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  18 BAD 004aaaf0 ?tb01@CScriptThing@@UBEXXZ want ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  19 BAD 004abe60 ?tb10@CScriptThing@@UBEXXZ want ?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ
+  20 BAD 004aab10 ?tb11@CScriptThing@@UBEXXZ want ?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  22 BAD 004aab50 ?td00000@CScriptThing@@UBEXXZ want ?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z
+  23 BAD 004aab70 ?td00001@CScriptThing@@UBEXXZ want ?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z
+  24 BAD 004aab90 ?td00010@CScriptThing@@UBEXXZ want ?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z
+  25 BAD 004aabb0 ?td00011@CScriptThing@@UBEXXZ want ?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z
+  26 BAD 004abec0 ?td00100@CScriptThing@@UBEXXZ want ?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ
+  27 BAD 004aabd0 ?td00101@CScriptThing@@UBEXXZ want ?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  28 BAD 004abf00 ?td00110@CScriptThing@@UBEXXZ want ?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ
+  29 BAD 004aabf0 ?td00111@CScriptThing@@UBEXXZ want ?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z
+  30 BAD 004abf40 ?td01000@CScriptThing@@UBEXXZ want ?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ
+  31 BAD 004aac10 ?td01001@CScriptThing@@UBEXXZ want ?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ
+  32 BAD 004aac20 ?td01010@CScriptThing@@UBEXXZ want ?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  33 BAD 004abf80 ?td01011@CScriptThing@@UBEXXZ want ?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ
+  34 BAD 004aac40 ?td01100@CScriptThing@@UBEXXZ want ?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z
+  35 BAD 004aac60 ?td01101@CScriptThing@@UBEXXZ want ?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z
+  36 BAD 004aac80 ?td01110@CScriptThing@@UBEXXZ want ?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ
+  37 BAD 004aaca0 ?td01111@CScriptThing@@UBEXXZ want ?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z
+  38 BAD 004aacc0 ?td10000@CScriptThing@@UBEXXZ want ?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ
+  39 BAD 004aace0 ?td10001@CScriptThing@@UBEXXZ want ?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ
+  40 BAD 004aad00 ?td10010@CScriptThing@@UBEXXZ want ?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ
+  41 BAD 004aad20 ?td10011@CScriptThing@@UBEXXZ want ?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z
+  42 BAD 004aad40 ?td10100@CScriptThing@@UBEXXZ want ?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z
+  43 BAD 004aad60 ?td10101@CScriptThing@@UBEXXZ want ?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z
+  44 BAD 004aad80 ?td10110@CScriptThing@@UBEXXZ want ?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z
+  45 BAD 004aada0 ?td10111@CScriptThing@@UBEXXZ want ?MsgOpenedChest@CScriptThing@@UBE_NXZ
+  46 BAD 004aadc0 ?td11000@CScriptThing@@UBEXXZ want ?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ
+  47 BAD 004aade0 ?td11001@CScriptThing@@UBEXXZ want ?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ
+  48 BAD 004aae00 ?td11010@CScriptThing@@UBEXXZ want ?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ
+  49 BAD 004aae20 ?td11011@CScriptThing@@UBEXXZ want ?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ
+  50 BAD 004aae40 ?td11100@CScriptThing@@UBEXXZ want ?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ
+  51 BAD 004aae60 ?td11101@CScriptThing@@UBEXXZ want ?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ
+  52 BAD 004aae80 ?td11110@CScriptThing@@UBEXXZ want ?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ
+  53 BAD 004aaea0 ?td11111@CScriptThing@@UBEXXZ want ?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ
+  54 BAD 004aaec0 ?te0000@CScriptThing@@UBEXXZ want ?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ
+  55 BAD 004aaee0 ?te0001@CScriptThing@@UBEXXZ want ?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z
+  56 BAD 004aaf00 ?te0010@CScriptThing@@UBEXXZ want ?MsgPerformedFlourish@CScriptThing@@UBE_NXZ
+  57 BAD 004aaf20 ?te0011@CScriptThing@@UBEXXZ want ?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ
+  58 BAD 004aaf40 ?te0100@CScriptThing@@UBEXXZ want ?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z
+  59 BAD 004aaf60 ?te0101@CScriptThing@@UBEXXZ want ?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z
+  60 BAD 004aaf80 ?te0110@CScriptThing@@UBEXXZ want ?MsgIsKicked@CScriptThing@@UBE_NXZ
+  61 BAD 004aafa0 ?te0111@CScriptThing@@UBEXXZ want ?IsUnconscious@CScriptThing@@UBE_NXZ
+  62 BAD 004aafc0 ?te1000@CScriptThing@@UBEXXZ want ?IsUsable@CScriptThing@@UBE_NXZ
+  63 BAD 004aafe0 ?te1001@CScriptThing@@UBEXXZ want ?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z
+  64 BAD 004ab000 ?te1010@CScriptThing@@UBEXXZ want ?IsOpenDoor@CScriptThing@@UBE_NXZ
+  65 BAD 004ab020 ?te1011@CScriptThing@@UBEXXZ want ?IsSummonedCreature@CScriptThing@@UBE_NXZ
+  66 BAD 004ab040 ?te1100@CScriptThing@@UBEXXZ want ?SetAsUsable@CScriptThing@@UAEX_N@Z
+  67 BAD 004ab060 ?te1101@CScriptThing@@UBEXXZ want ?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z
+  68 BAD 004ab080 ?te1110@CScriptThing@@UBEXXZ want ?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ
+  69 BAD 004ab0a0 ?te1111@CScriptThing@@UBEXXZ want ?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z
+  70 BAD 004ab0c0 ?tf00@CScriptThing@@UBEXXZ want ?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z
+  71 BAD 004ab0e0 ?tf01@CScriptThing@@UBEXXZ want ?UpdateThingAttachment@CScriptThing@@UAEXXZ
+  72 BAD 004ab0f0 ?tf10@CScriptThing@@UBEXXZ want ?IncrementScriptCounter@CScriptThing@@UAEXXZ
+  73 BAD 004ab100 ?tf11@CScriptThing@@UBEXXZ want ?DecrementScriptCounter@CScriptThing@@UAEXXZ
+  74 BAD 004ab110 ?tg@CScriptThing@@UBEXXZ want ?GetScriptCounter@CScriptThing@@UAEJXZ
+  RETAIL_LONGER next dword 004aa890 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 78, 76 emitted (our table is short)
+GATE2 BAD

@@ -1,5 +1,5 @@
 // std::__uninitialized_fill_n(CActiveSoundInfo* first, unsigned int n, const CActiveSoundInfo& x, const __false_type&) -- copy-construct n copies of x into raw storage at first and return the end
-// Leaf: ??$__uninitialized_fill_n@
+// Leaf: ??$__uninitialized_fill_n@PAVCActiveSoundInfo@@IV1@@std@@YIPAVCActiveSoundInfo@@PAV1@IABV1@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AACB50, length 54 bytes, __fastcall (first in ecx, n in edx, the
 //   value and the empty tag reference on the stack, `ret 8`), returns the end in eax.
 // Identity: called from vector<CActiveSoundInfo>::_M_insert_overflow 0x00AACDA0 (0x00AACE3A, the fill_len != 1 arm);
@@ -8,15 +8,9 @@
 //   null-tested placement copy (vtable store + three words).
 inline void* operator new(unsigned int, void* p) { return p; }
 
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-class CActiveSoundInfo : public CBaseClass {       // vtable 0x0129E674, 16 bytes
-public:
-    void* m_pSound;                                // +0x04
-    void* m_pOwner;                                // +0x08
-    void* m_pInfo;                                 // +0x0c
-    virtual ~CActiveSoundInfo();
-};
+#define FABLE_RETAIL_CACTIVESOUNDINFO_LH_CTOR
+#define FABLE_RETAIL_CACTIVESOUNDINFO_CTOR_DECL_ONLY
+#include "engine/CActiveSoundInfo.h"                   // : CBaseClass, class table 0x0129E674, 16 bytes
 
 namespace std {
 struct __false_type { __false_type() {} };

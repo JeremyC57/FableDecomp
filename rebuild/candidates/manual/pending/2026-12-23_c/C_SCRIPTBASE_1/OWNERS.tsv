@@ -1,0 +1,6 @@
+address	leaf
+00cb8110	??0CScriptBase@@QAE@XZ
+00cbd4f0	??_GCScriptBase@@UAEPAXI@Z
+00eeef70	?Main@CTestQuestCard1Script@NScript@@UAEXXZ
+00eff930	?ShowTargetedThingsHealth@CShowTargetedThingHealthScript@NScript@@QAEXXZ
+00effcd0	?Alloc@CShowTargetedThingHealthScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

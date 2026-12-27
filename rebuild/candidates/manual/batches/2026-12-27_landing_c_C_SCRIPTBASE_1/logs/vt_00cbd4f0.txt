@@ -1,0 +1,4 @@
+00cbd4f0.obj ??_7CScriptBase@@6B@ retail 012c1648 slots 5 OK notes 0
+  BOUND 012c1648 from the landed bindings; stored by the instruction at 00cb8119
+  0 OK 00cbd4f0 ??_ECScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

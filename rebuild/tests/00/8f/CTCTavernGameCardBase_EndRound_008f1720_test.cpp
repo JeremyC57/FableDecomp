@@ -72,7 +72,7 @@ class CCard { public:
 class CTCTavernGame { public:
     virtual void v00();
     unsigned char _body04[0xf0 - 0x04];         // CTCBase + CTCTavernGame members (retail 0xF0)
-    void EndRound();                            // 0x005E9AA0
+    virtual void EndRound();                            // 0x005E9AA0
 };
 
 struct CTCTavernGameCardBase : CTCTavernGame {  // vtable 0x01288294

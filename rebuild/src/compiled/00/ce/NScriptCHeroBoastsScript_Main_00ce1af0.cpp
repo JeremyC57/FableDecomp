@@ -54,15 +54,7 @@ typedef std::vector<std::pair<long, CCharString> > BoastVector;
 #define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
 #include "engine/CCountedPointer.h"                     // CCountedPointer<T> for CSpawnedFuncBase::PPredicate (header contract)
 #include "engine/CSpawnedFuncBase.h"
-template <class T, class A1, class A2> struct CSpawnedFunc2 : CSpawnedFuncBase {   // vtable 0x012C36B8
-    void (T::*Func)(A1, A2);                            // +0x34
-    T* PClass;                                          // +0x38
-    A1 Arg1;                                            // +0x3c
-    A2 Arg2;                                            // +0x40
-    CSpawnedFunc2(const CCharString& name, unsigned long id, T* pclass, void (T::*func)(A1, A2), A1 a1, A2 a2)
-        : CSpawnedFuncBase(name, id), Func(func), PClass(pclass), Arg1(a1), Arg2(a2) { }
-    virtual void SuspendableProcess() { (PClass->*Func)(Arg1, Arg2); }
-};
+#include "engine/CSpawnedFunc2.h"
 namespace NScript {
 class CQ_SunnyvaleMasterData;
 }   // namespace NScript (CScriptBase is global in retail)

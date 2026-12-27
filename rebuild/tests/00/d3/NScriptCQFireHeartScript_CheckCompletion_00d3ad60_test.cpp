@@ -1,134 +1,134 @@
-// Behaviour test for 00d3ad60: the model below is a copy of src/00d3ad60.cpp (compiled separately), driven by test doubles.
+// Behaviour test for 0x00D3AD60 CQ_FireHeartScript::CheckCompletion: runs the row's own function from the row's object. Every call in its order, what it writes into the script, each thread it starts (run through the class table in the row's object), a scene without memory, and every way out.
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
-#ifndef _MSC_VER
-#define __fastcall
-#define __stdcall
-#define __cdecl
-#define __fastcall
-#define __forceinline inline
-#define __int64 long long
-#endif
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    CCharString(const CCharString& other);
-    ~CCharString();                                     // 0x0099EAE0
-};
-
-#ifdef _MSC_VER
-void* __cdecl operator new(unsigned int size);          // 0x00BFEA1A
-#endif
-
-class CSpawnedFuncBase { public:                               // retail 0x34 bytes (CScriptProcessBase + thread state)
-    virtual ~CSpawnedFuncBase();
-    virtual void RunSuspendableProcess();
-    virtual void SuspendSuspendableProcess(bool suspend);
-    virtual void Restart();
-    virtual void SuspendableProcess() = 0;
-    unsigned char _body[0x30];                          // +0x04 .. +0x34
-    CSpawnedFuncBase(const CCharString& name, unsigned long id);   // 0x00CDD450
-};
-
-template <class T> struct CSpawnedFunc0 : CSpawnedFuncBase {
-    void (T::*Func)();                                  // +0x34
-    T* PClass;                                          // +0x38
-    CSpawnedFunc0(const CCharString& name, unsigned long id, T* pclass, void (T::*func)())
-        : CSpawnedFuncBase(name, id), Func(func), PClass(pclass) {}
-    virtual void SuspendableProcess() { (PClass->*Func)(); }
-};
-
+#include <cstdarg>
+#include <new>
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "stlport/fable_containers.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CScriptBase.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CSpawnedFuncBase.h"
+// The script and the entity as far as their names go; the row's object has the function
 namespace NScript {
-struct CScriptBase {                                    // retail 0x40 bytes (PDB 0x54: debug containers)
-    virtual void v00() {}
-    unsigned char _body[0x3c];                          // +0x04 .. +0x40 (PActiveThread at +0x2c)
-    bool IsActiveThreadTerminating();                   // 0x00CB7940
-    void AddSpawnedFunction(CSpawnedFuncBase* func, const CCharString& regionName);   // 0x00CB7E50
-};
-
-class CQ_FireHeartScript : public CScriptBase { public:
-    void* GSI;                                          // +0x40
-    void* PMasterData;                                  // +0x44
-    bool  QuestStartScreenShown;                        // +0x48
-    bool  MissionSucceeded;                             // +0x49
-    bool  MissionFailed;                                // +0x4a
-    unsigned char _maps04c[0x18];                       // +0x4c .. +0x64 (CutsceneFlags, csargs: 12-byte maps)
-    long  FreedProphets;                                // +0x64
-    long  KilledProphets;                               // +0x68
-    long  StartNumberOfSuns;                            // +0x6c
-    long  NumberOfRounds;                               // +0x70
-    long  NumberOfPatterns;                             // +0x74
-    long  NumberOfProphets;                             // +0x78
-    void CheckCompletion();
-    void PlayCutscene(CCharString name);                // 0x00D39330
-    void StartRound();                                  // 0x00D39960
-};
-
-void CQ_FireHeartScript::CheckCompletion()
+class CQ_FireHeartScript { public: void CheckCompletion(); void PlayCutscene(CCharString name); void StartRound(); };
+}
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+static void Unexpected(int line) { std::printf("unexpected call, line %d\n", line); std::exit(1); }
+#define STUB { Unexpected(__LINE__); }
+#define STUBR(x) { Unexpected(__LINE__); return x; }
+static char g_log[200][160]; static int g_lines = 0;
+static void Log(const char* format, ...) { va_list v; va_start(v, format); if (g_lines == 200) Unexpected(__LINE__); _vsnprintf(g_log[g_lines++], 159, format, v); va_end(v); }
+// Memory: every block is counted, and a scene can go without
+static int g_blocks, g_noMemory;
+void* __cdecl operator new(unsigned int size) { if (g_noMemory) return 0; ++g_blocks; return std::malloc(size); }
+void __cdecl operator delete(void* block) { if (block) { --g_blocks; std::free(block); } }
+// Strings: a cell whose first word is the text, as in the string data of the game
+static int g_strings = 0; struct SCell { const char* Text; long Rest[6]; };
+static const void* Str(const char* text) { static SCell cells[64]; static char texts[64][90]; int n = 0; while (cells[n].Text && std::strcmp(cells[n].Text, text)) ++n; if (n == 63) Unexpected(__LINE__); if (!cells[n].Text) { std::strcpy(texts[n], text); cells[n].Text = texts[n]; } return &cells[n]; }
+static const char* Text(const CCharString& s) { return (*(const SCell* const*)&s)->Text; }
+CCharString::CCharString(const char* text, long) { ++g_strings; *(const void**)this = Str(text); }
+CCharString::~CCharString() { --g_strings; }
+CCharString::CCharString(const CCharString& other) { ++g_strings; *(const void**)this = *(const void* const*)&other; }
+CBaseClass::CBaseClass() { }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+static void* g_slots[920]; static void* g_game[1] = { g_slots }; static unsigned long g_entity[0x20], g_script[0x100], g_entityWas[0x20], g_scriptWas[0x100];
+static int g_threads, g_asked, g_stopAt, g_stopFrame, g_frame, g_scene, g_lamp, g_talking, g_conversations; static float g_health; static const char* g_yes;
+static bool Is(const CCharString& a) { return g_yes && !std::strcmp(g_yes, Text(a)); }
+static void __fastcall Never() { Unexpected(__LINE__); }
+// The script and the entity: bytes that the function has written, against the last look
+static bool g_watch = true;
+static void Look()
 {
-    if (FreedProphets + KilledProphets == NumberOfProphets) {
-        if (IsActiveThreadTerminating())
-            return;
-        PlayCutscene(CCharString("CS_FIREHEART_OUTRO", -1));
-        MissionSucceeded = true;
-        return;
+    if (!g_watch) return;
+    for (int i = 0; i < 0x400; ++i) if (((unsigned char*)g_script)[i] != ((unsigned char*)g_scriptWas)[i]) Log("script +%x = %d", i, ((unsigned char*)g_script)[i]);
+    for (int j = 0; j < 0x80; ++j) if (((unsigned char*)g_entity)[j] != ((unsigned char*)g_entityWas)[j]) Log("entity +%x = %d", j, ((unsigned char*)g_entity)[j]);
+    std::memcpy(g_scriptWas, g_script, sizeof(g_script)); std::memcpy(g_entityWas, g_entity, sizeof(g_entity));
+}
+static void Set(int at, int value) { ((unsigned char*)g_script)[at] = ((unsigned char*)g_scriptWas)[at] = (unsigned char)value; }
+static bool Ends(const void* self, const void* owner) { CHECK(self == owner); Look(); ++g_asked; return g_asked == g_stopAt || (g_stopFrame && g_frame >= g_stopFrame); }
+bool CScriptBase::IsActiveThreadTerminating() { return Ends(this, g_script); }
+void NScript::CQ_FireHeartScript::PlayCutscene(CCharString name) { CHECK((void*)this == g_script); Log("PlayCutscene %s", Text(name)); }
+void NScript::CQ_FireHeartScript::StartRound() { CHECK((void*)this == g_script); Log("StartRound"); }
+CASuspendableProcess::CASuspendableProcess(bool, long, float) : StopRunning(false) { }
+CASuspendableProcess::~CASuspendableProcess() { }
+void CASuspendableProcess::SuspendableProcess() STUB
+CSuspendableProcessMicrothread::CSuspendableProcessMicrothread(bool a, long b, float c) : CASuspendableProcess(a, b, c) { }
+CSuspendableProcessMicrothread::~CSuspendableProcessMicrothread() { }
+void CSuspendableProcessMicrothread::RunSuspendableProcess() STUB
+bool CSuspendableProcessMicrothread::SuspendSuspendableProcess() STUBR(false)
+void CSuspendableProcessMicrothread::Restart() STUB
+void CSpawnedFuncBase::OnPredicateFail() STUB
+void CSpawnedFuncBase::OnInterrupted() STUB
+CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id) : CSuspendableProcessMicrothread(true, 0x40, 0.1f), ID(id), Name(Text(name)), AssociatedRegionName("") { }
+template <> CCountedPointer<const NScript::CPredicateBase>::~CCountedPointer() { }
+// A thread: function, script and argument behind the shared part; it is run through slot 4 of its table
+void CScriptBase::AddSpawnedFunction(CSpawnedFuncBase* thread, const CCharString& region)
+{
+    CHECK((void*)this == g_script); Look(); if (!thread) { CHECK(g_noMemory); Log("spawn nothing"); return; }
+    ++g_threads; CHECK(((void**)thread)[0x38 / 4] == g_script); Log("spawn %s %d '%s'", Text(thread->Name), (int)thread->ID, Text(region));
+    CHECK(!thread->StopRunning); thread->SuspendableProcess(); CHECK(thread->StopRunning);
+}
+static const char* const g_expected0[] = {   // all prophets are freed or killed
+    "PlayCutscene CS_FIREHEART_OUTRO",
+    "script +49 = 1",
+    0
+};
+static const char* const g_expected1[] = {   // one is left
+    "spawn StartRound 0 ''",
+    "StartRound",
+    0
+};
+static const char* const g_expected2[] = {   // one is left, no memory
+    "spawn nothing",
+    0
+};
+static void Reset(int scene)
+{
+    std::memset(g_entity, 0, sizeof(g_entity)); std::memset(g_script, 0, sizeof(g_script)); g_lines = g_strings = g_threads = g_asked = g_stopAt = g_stopFrame = g_frame = g_lamp = g_talking = g_conversations = g_blocks = g_noMemory = 0; g_health = 0.0f; g_yes = 0; g_scene = scene;
+    g_script[16] = (unsigned long)g_game; 
+    switch (scene) {
+    case 0: Set(0x64, 2); Set(0x68, 1); Set(0x78, 3); break;
+    case 1: Set(0x64, 1); Set(0x68, 1); Set(0x78, 3); break;
+    case 2: Set(0x64, 1); Set(0x68, 1); Set(0x78, 3); g_noMemory = 1; break;
     }
-    if (IsActiveThreadTerminating())
-        return;
-    AddSpawnedFunction(new CSpawnedFunc0<CQ_FireHeartScript>("StartRound", 0, this, &CQ_FireHeartScript::StartRound),
-                       CCharString("", -1));
+    std::memcpy(g_scriptWas, g_script, sizeof(g_script)); std::memcpy(g_entityWas, g_entity, sizeof(g_entity));
 }
-}
-
-// ---- test doubles and driver ----
-static int g_termCalls = 0, g_termAt = 1000, g_ctors = 0, g_dtors = 0, g_cutscenes = 0, g_rounds = 0, g_added = 0;
-static int g_threadsAlive = 0, g_bad = 0;
-static char g_cutscene[32], g_threadName[32];
-CCharString::CCharString(const char* text, long length) { ++g_ctors; PStringData = (void*)text; if (length != -1) g_bad = 1; }
-CCharString::CCharString(const CCharString& other) { ++g_ctors; PStringData = other.PStringData; }
-CCharString::~CCharString() { ++g_dtors; }
-CSpawnedFuncBase::CSpawnedFuncBase(const CCharString& name, unsigned long id)
+static void Gone() { CHECK(g_blocks == g_threads && g_strings == 2 * g_threads); }      // what is left belongs to the threads
+static void Run(int scene, const char* const* expected)
 {
-    ++g_threadsAlive; std::strcpy(g_threadName, (const char*)name.PStringData); if (id != 0) g_bad = 1;
+    static char all[200][160]; int lines = 0; while (expected[lines]) ++lines;
+    Reset(scene); ((NScript::CQ_FireHeartScript*)g_script)->CheckCompletion(); Look(); Gone(); int questions = g_asked;
+    CHECK(g_lines == lines); bool same = g_lines == lines; for (int n = 0; n < g_lines && n < lines; ++n) if (std::strcmp(g_log[n], expected[n])) { ++g_failed; same = false; }
+    if (!same) { for (int m = 0; m < g_lines; ++m) std::printf("LOG x|%s\n", g_log[m]); std::printf("LOG x|=\n"); }
+    int whole = g_lines; std::memcpy(all, g_log, sizeof(all));
+    for (int k = 1; k <= questions; ++k) {                                                                      // every way out
+        Reset(scene); g_stopAt = k; ((NScript::CQ_FireHeartScript*)g_script)->CheckCompletion(); Look(); CHECK(g_asked == k && g_lines <= whole); Gone();
+        for (int j = 0; j < g_lines; ++j) CHECK(!std::strcmp(all[j], g_log[j]));
+    }
 }
-CSpawnedFuncBase::~CSpawnedFuncBase() { --g_threadsAlive; }
-void CSpawnedFuncBase::RunSuspendableProcess() {}
-void CSpawnedFuncBase::SuspendSuspendableProcess(bool) {}
-void CSpawnedFuncBase::Restart() {}
-bool NScript::CScriptBase::IsActiveThreadTerminating() { ++g_termCalls; return g_termCalls > g_termAt; }
-void NScript::CScriptBase::AddSpawnedFunction(CSpawnedFuncBase* func, const CCharString& regionName)
-{
-    ++g_added;
-    if (std::strcmp((const char*)regionName.PStringData, "") != 0) g_bad = 1;
-    func->SuspendableProcess();     // runs the bound member: StartRound on the owning script
-    delete func;
-}
-void NScript::CQ_FireHeartScript::PlayCutscene(CCharString name) { ++g_cutscenes; std::strcpy(g_cutscene, (const char*)name.PStringData); }
-static NScript::CQ_FireHeartScript* g_owner = 0;
-void NScript::CQ_FireHeartScript::StartRound() { if (this == g_owner) ++g_rounds; else g_bad = 1; }
-
-static bool Run(long freed, long killed, long prophets, int termAt, int expectCut, int expectRounds, bool expectSucceeded)
-{
-    NScript::CQ_FireHeartScript s;
-    s.GSI = 0; s.PMasterData = 0; s.QuestStartScreenShown = s.MissionSucceeded = s.MissionFailed = false;
-    s.FreedProphets = freed; s.KilledProphets = killed; s.NumberOfProphets = prophets;
-    g_owner = &s; g_termCalls = 0; g_termAt = termAt; g_ctors = g_dtors = 0; g_cutscenes = g_rounds = g_added = 0;
-    g_cutscene[0] = g_threadName[0] = 0;
-    s.CheckCompletion();
-    if (g_cutscenes != expectCut || g_rounds != expectRounds || s.MissionSucceeded != expectSucceeded) return false;
-    if (expectCut && std::strcmp(g_cutscene, "CS_FIREHEART_OUTRO") != 0) return false;
-    if (expectRounds && (std::strcmp(g_threadName, "StartRound") != 0 || g_added != 1)) return false;
-    return g_ctors == g_dtors && g_threadsAlive == 0 && !g_bad;
-}
-
 int main()
 {
-    bool ok = true;
-    ok = ok && Run(3, 2, 5, 1000, 1, 0, true);     // all prophets dealt with: outro, mission succeeded
-    ok = ok && Run(3, 1, 5, 1000, 0, 1, false);    // one left: next round thread spawned
-    ok = ok && Run(5, 0, 5, 0, 0, 0, false);       // terminating: nothing
-    ok = ok && Run(0, 0, 5, 0, 0, 0, false);       // terminating: no thread
-    if (!ok) { std::printf("00d3ad60_TEST FAIL\n"); return 1; }
-    std::printf("00d3ad60_TEST PASS\n");
-    return 0;
+    for (int i = 0; i < 920; ++i) g_slots[i] = (void*)Never;
+   
+    Run(0, g_expected0);
+    Run(1, g_expected1);
+    Run(2, g_expected2);
+    std::printf(g_failed ? "00d3ad60_TEST FAIL\n" : "00d3ad60_TEST PASS\n");
+    return g_failed != 0;
 }

@@ -3,7 +3,7 @@ import os,subprocess
 L=os.environ['L']; K='C_OPENTAB_6'; subprocess.run(['python3',L+'/v12/pk/desc3.py',K,L+'/v12/o6'],check=True)
 own={q[0]:(q[1],q[2]) for q in (l.rstrip('\n').split('\t') for l in open(L+'/k/%s/HAND.tsv'%K)) if len(q)>3 and q[0]==q[3]}
 B="no PDB lists this STLport 4.6 instance (the PDB builds use another STL); "
-D={'007f8760':B+'_algo.h; FableWin.pdb and Ego_d.pdb list for_each with the same function object CKillParticle over their own vector iterator; its calls are in CTCParticleAttacher (0x007F8877, 0x007F8B2A, 0x007F8B84)'}
+D={'006b6f50':B+"_construct.h, __destroy_aux over CEnvironmentThemePriorityStack, the element of CEnvironment::PriorityStackChannels; its calls are in the vector's functions 0x006B6FF0 and 0x006B7130 and in CEnvironment::~CEnvironment 0x006B7380"}
 with open(L+'/k/%s/DESCRIPTIVE.tsv'%K,'w') as f:
     f.write('action\taddress\tsymbol\tbasis\tnote\n')
     for a in sorted(D): f.write('\t'.join(('add',a,own[a][1],'one-source:caller-binding',D[a]+'; was:'+own[a][0]))+'\n')

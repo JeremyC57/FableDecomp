@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 530 landed candidate objects
+orphan check: preprocessor cache 624 hits, 4 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 530 hits (98 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CActiveSoundInfo@@QAE@PBVCASoundBank@@JM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSBAgents@@QAE@ABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@PBVCSteeringAgent@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCActiveSoundInfo@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSBCCorridor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

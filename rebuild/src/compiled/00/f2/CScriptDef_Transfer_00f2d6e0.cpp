@@ -56,6 +56,7 @@
 // Scaffolding, not retail. Slot 1 of the two wrapper tables are the homes 0x00F35170 and 0x00F35970: declared only, so this object holds no copy of them.
 template <> void CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Resize(long size);
 template <> void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize(long size);
+template <> void CPersistContext_TransferableVectorOfSubComponents<CFireHeartPatternDef>::Resize(long size);
 
 // Compiled ahead of the row (retail 0x0049B8D0, landed): see the header comment.
 template void CPersistContext::TransferVector<CCharString>(const char*, std::vector<CCharString,std::allocator<CCharString> >&);

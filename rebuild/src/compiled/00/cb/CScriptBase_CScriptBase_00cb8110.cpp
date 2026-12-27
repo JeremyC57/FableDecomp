@@ -12,16 +12,15 @@
 // Layout: Ego_r.pdb CScriptBase (84 bytes) with STLport containers: Threads list 4 bytes (PDB 12), each CVectorMap 16
 //   (PDB 20), so LastWorldUpdateFrame +0x28, PActiveThread +0x2c, RuntimeScriptedEntityPersist +0x30, size 0x40 (PDB - 0x14).
 //   Base: Ego_r.pdb ??0CBaseClassNonCopyable@@IAE@XZ (protected) / ??1CBaseClassNonCopyable@@MAE@XZ (protected virtual).
-//   Model: no engine/CScriptBase.h exists; the STLport pieces are the ones this ctor inlines.
+//   Model: the class stays in the row. engine/CScriptBase.h has opaque containers, and its form with typed members is novtable, while this
+//   constructor stores the class table; the virtual functions are the ones of that header. The STLport pieces are the ones this constructor
+//   expands: with the shared containers (engine/CVectorMap.h) it has 73 bytes for 82.
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (_STLP_USE_MALLOC node allocator, no OOM path)
-class CBaseClassNonCopyable {
-protected:
-    CBaseClassNonCopyable();                            // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();
-};
+#include "engine/CBaseClassNonCopyable.h"
 class CCharString { public: void* m_pStringData; };
 #include "engine/CCountedPointer.h"
 class CSpawnedFuncBase;
+class CPersistContext;
 class CActiveEntityScriptBase;
 class CEntityScriptBindingBase;
 namespace std {
@@ -88,7 +87,13 @@ public:
 class CScriptBase : public CBaseClassNonCopyable {
 public:
     CScriptBase();
-    virtual ~CScriptBase();
+    virtual ~CScriptBase();                             // slot 0
+protected:
+    virtual void RegisterMain();                        // slot 1, 0x00CBD4B0
+    virtual void Main();                                // slot 2, 0x00CBD4C0
+    virtual void Init();                                // slot 3, 0x00CBD4D0
+public:
+    virtual void OnPersist(CPersistContext&);           // slot 4, 0x00CBD4E0
 protected:
     std::list<CCountedPointer<CSpawnedFuncBase> > Threads;                                    // +0x04
     CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>,

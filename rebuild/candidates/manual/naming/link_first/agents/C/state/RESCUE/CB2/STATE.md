@@ -746,3 +746,31 @@ RULE (main, 27 Dec): before a kit goes for reading: `python3 $S/research/claimch
 - 20:05 UTC main YES prekit.ok=1 + text (tools/prekitok.sh, go.sh compares text; tested with 4 wrong files). README: 00cdbf70 pick-any in one line; of the 114 landed copies how many equal the home, how many used+different. Queue again.
 - 20:20 UTC def114: 114 of 114 landed copies of 00cdbf70 equal, 76 used (in rd.py). r/C_SHAPES_1 cut again: 18 rows, inc 2 headers, HAND0 5; trial t1 runs
 - 17:45 UTC C_SCRIPTHANDLE_3 PRE6 OK 17:31; shaseq started. C_SHAPES_1: 18 rows = old minus 3 minus 00761f40 plus 00762620 (unit owner now holds 00761200 007624e0 00762e10); chain clean
+- C_SCRIPTHANDLE_3 stage ready, sha to main; tracker 0126008c split_fixable before and after
+- freed-memory rule (main): 52 tests of the three kits read, none breaks it
+- C_SCRIPTHANDLE_3 fbcdf16666 ACCEPTED, gate started 17:37:21. If a test fails: keep the folder, run the exe once by hand, tell main, no restart. LATER: NAME kit 00f33470 00f334a0 00f334c0 00f344f0 (claims first)
+- C_TESTS_1: e/ = the unchanged HEAD texts so that the copy check has objects to read; queued 17:39:30
+- C_SHAPES_1: rd.py written, extras trimmed (r/C_SHAPES_1/oldextra), queued after C_TESTS_1
+- C_SCRIPTHANDLE_3 GATED 17:42 at 8dcdab5639
+RULE (main, 27 Dec): tests ask nothing of freed memory (_msize or content of a freed block), and NO _heapwalk (under Wine it may see nothing). Form: the test has its own free/operator delete that notes the block, asks "freed exactly once"; control: a copy that never frees and one that frees twice must both fail.
+- C_SCRIPTHANDLE_3 stored and announced to A (main). C_TESTS_1 build runs, C_SHAPES_1 queued.
+- C_TESTS_1 PRE6 OK, stage ed7f4e4a86, README done (r/C_TESTS_1/fixreadme.py after rdme.sh), sha sent
+- C_TESTS_1 ACCEPTED, gate started 17:52:01
+- C_SHAPES_1: 00765810 joined (19 rows), chain again. C_TESTS_1 gate STOPPED: census/cache gap 12 rows at a7156b8ee1; main asked to fill; restart after main's word
+- C_TESTS_1 gate started again 17:54:25 (cache filled at 244b939072). C_SUBCOMP_1 after C_SHAPES_1
+- C_TESTS_1 GATED c506676432
+- C_TESTS_1: storing waits for A (script reads rows from source names only); keep the kit folder untouched. C_SUBCOMP_1: 00f26250 and 00f34330 own functions EQUAL on shared headers; copies being checked (at most ~10 compiles each)
+- C_SHAPES_1 25 rows now (6 includers of the unit joined, go.sh joins check); C_SUBCOMP_1 chain clean (14 rows), waits for C_SCRIPTHANDLE_3 landed (00f33b90 from landed text)
+- C_SUBCOMP_1 15 rows: 00f2d6e0 joined (own function EQUAL, bodies visible, resize/erase homes declared only; test has 7 more linker lines); chain
+- C_SHAPES_1: go stopped at basepair (3 variables with member relocations); 3 HAND0 lines with the variable's address added (reloc_bindings.tsv 01380104, 013bad80); build queued again. C_SUBCOMP_1: test 00f2d6e0 needs real erase stand-in, 15/15 PASS
+- C_SUBCOMP_1 16 rows (00f26400 joined): chain clean; asked main: claims 00f2d6e0 00f33b90 00f26400, and the vtbetter GONE stop of the generic table (10 rows); wait before the build
+- C_SUBCOMP_1: main wrote the claims; build queued behind C_SHAPES_1; no VT_ACCEPT/VT_GONE; step6.sh expected to stop on 10 rows (table count), told main; README On top 4 points
+- 18:20 C_SHAPES_1 GO STOP prekit: 2 NO PAIR lines (4 sites in unlanded functions 00764610 00764880 00764e30 00765690); ASKED main for prekit.ok; not written before yes
+- main YES prekit.ok C_SHAPES_1 (2 lines), written; build queued. C_SUBCOMP_1: build may run, gate waits for A (VT question). MY ERROR: 00f33470 00f334a0 00f334c0 as thin rows of 00f333b0 did not hold the functions (header declares only); own files written, on trial
+- thin rows: tools/thincheck.py (in chain.sh, line BAD/THINCHECK) reads the function of every row in the object that holds it, against Fable.exe. C_SHAPES_1: 25 of 25 equal
+- A YES (18:16): ten VT_ACCEPT lines (one table, reason: no such table in Fable.exe) + logs/vt_ADDR.expected for 00f26250 00f274d0 00f27680 00f27ea0 00f28610 00f334e0 00f33b90 00f34330 00f349f0 00f351f0; README per-row table of ten; ctor copy stores the table at HEAD (correction by A), switch takes the store out of the copy too. C_TESTS_1 landed 104771e5e8
+- C_SHAPES_1: PRE6 STOP 18:22:52 tracker, 3 UNEXPECTED (00765210 01380104 0125fedc, all better); asked main for yes to 3 hand lines (route hand.sh EXPECTED_ADD.tsv); anon names of 00762620: 013bad8c/90 confirmed by strings of 0121ee30/50. C_SUBCOMP_1: 16/16 equal; sd7 1 clash 00f334a0 v 007e3930 -> 007e3930 on shared headers EQUAL + test PASS in r/C_SUBCOMP_T; asked main for the claim
+- main YES: 3 hand moves C_SHAPES_1 (00765210 01380104 0125fedc; README On top with causes; a 4th move stops again; look for PDB name of 01380104). Claim 007e3930 written -> 17th row of C_SUBCOMP_1; README: what 007e3820 did; MAY line -> exact line to main
+- 01380104 = `anonymous namespace'::DEFAULT_RHSET (S_LDATA32 in tcd_particle_emitter.obj, type CRightHandedSet, Ego_r+FableWin; initializer FableWin+Ego_d); users 006e11f0 006e13e0 006dfe70; NOT changed, asked main; draft trial in r/C_RHSET_T
+- main: way (1): 006e13e0 006dfe70 into C_SHAPES_1 (27 rows, claims written); yes for 01380104 line VOID, send measured line; other two stand; README: file static of tcd_particle_emitter, declared only, constant data in retail / initializer in FableWin; 13 places (not 15) in Fable.exe, all in the three rows; three initializer addresses for 00762620; tests of the two rows
+- C_SUBCOMP_1: 17 rows 17 equal, sd7 0, ten rows meet A's conditions (ten.py), VT_ACCEPT.tsv + 10 .expected + README table written, build queued 18:33. C_SHAPES_1: 27 rows, DEFAULT_RHSET in 3 rows, chain running

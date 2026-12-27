@@ -1,0 +1,1 @@
+00cbd4f0.obj : error LNK2005: "public: __thiscall CScriptBase::CScriptBase(void)" (??0CScriptBase@@QAE@XZ) already defined in 00cb8110.obj

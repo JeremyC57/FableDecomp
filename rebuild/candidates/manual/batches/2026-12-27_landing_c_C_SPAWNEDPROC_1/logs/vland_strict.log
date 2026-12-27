@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00e07640   RELOCATION_MATCH PASS   Main
+00e7f030   RELOCATION_MATCH PASS   OnPredicateFail
+
+WINS: 2
+  00e07640 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CDarkwoodTrader::?Main@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ
+  00e7f030 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::?OnPredicateFail@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00e1f780   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ed5f50   RELOCATION_MATCH PASS   Main
+
+WINS: 2
+  00e1f780 RELOCATION_MATCH CSpawnedFunc1<NScript::CQR_EscortTraderScript,CScriptThing>::??_G?$CSpawnedFunc1@VCQR_EscortTraderScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+  00ed5f50 RELOCATION_MATCH NScript::CV_SwordInTheStoneScript::CSwordCrowd::?Main@CSwordCrowd@CV_SwordInTheStoneScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00e2c100   RELOCATION_MATCH PASS   Main
+00eeee40   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  00e2c100 RELOCATION_MATCH NScript::CV_AmbushScamScript::CAS_Trickster::?Main@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ
+  00eeee40 RELOCATION_MATCH NScript::CTestTheInventoryScript::?Alloc@CTestTheInventoryScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

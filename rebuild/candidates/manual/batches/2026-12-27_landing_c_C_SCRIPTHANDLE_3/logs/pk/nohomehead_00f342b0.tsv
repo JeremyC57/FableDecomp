@@ -1,0 +1,8 @@
+??0?$_Vector_base@_NV?$allocator@_N@std@@@std@@QAE@ABV?$allocator@_N@1@@Z
+??0?$allocator@_N@std@@QAE@XZ
+??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@ABV?$allocator@_N@1@@Z
+??1?$_Vector_base@_NV?$allocator@_N@std@@@std@@QAE@XZ
+??1?$vector@_NV?$allocator@_N@std@@@std@@QAE@XZ
+??1CDefClassBase@@UAE@XZ
+??1CDefPointeeBase@@UAE@XZ
+?deallocate@?$allocator@_N@std@@QAEXPA_NI@Z

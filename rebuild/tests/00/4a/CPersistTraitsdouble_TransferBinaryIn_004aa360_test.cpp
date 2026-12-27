@@ -50,13 +50,13 @@ static void InitStream(CMemoryDataInputStream& s, const unsigned char* data, lon
 #define CHECK(c) do { if (!(c)) { std::printf("%s_TEST FAIL (line %d)\n", TEST_ADDR, __LINE__); return 1; } } while (0)
 
 template <class T> struct CPersistTraits {
-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* out) const;
+    void TransferBinaryIn(CMemoryDataInputStream& stream, T& out);
 };
-template <> void CPersistTraits<double>::TransferBinaryIn(CMemoryDataInputStream* stream, double* out) const
+template <> void CPersistTraits<double>::TransferBinaryIn(CMemoryDataInputStream& stream, double& out)
 {
     LONG32 value;
-    stream->Read(&value, sizeof(value));
-    *out = (double)value;
+    stream.Read(&value, sizeof(value));
+    out = (double)value;
 }
 int main()
 {
@@ -69,17 +69,17 @@ int main()
     // fast path: enough bytes in the chunk
     InitStream(s, data, 16, 100);
     double out = 0;
-    traits.TransferBinaryIn(&s, &out);
+    traits.TransferBinaryIn(s, out);
     CHECK(out == -123456.0);
     CHECK(s.position == 100 + sizeof(LONG32) && s.chunkLength == (long)(16 - sizeof(LONG32)) && s.chunkBase == data + sizeof(LONG32) && s.overflowCalls == 0);
     // overflow path: chunk too short, the overflow reader fills 0xA0, 0xA1, ...
     InitStream(s, data, 2, 100);
-    traits.TransferBinaryIn(&s, &out);
+    traits.TransferBinaryIn(s, out);
     CHECK(s.overflowCalls == 1 && s.chunkBase == data && s.chunkLength == 2);
     CHECK(out == (double)(LONG32)0xA3A2A1A0);
     // range failure: position + size beyond 0x7FFFFFFF reads nothing
     InitStream(s, data, 16, 0x7ffffffeUL);
-    traits.TransferBinaryIn(&s, &out);
+    traits.TransferBinaryIn(s, out);
     CHECK(s.position == 0x7ffffffeUL && s.chunkBase == data && s.overflowCalls == 0);
     std::printf("004aa360_TEST PASS\n");
     return 0;

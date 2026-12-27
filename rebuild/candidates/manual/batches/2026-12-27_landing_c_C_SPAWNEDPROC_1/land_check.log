@@ -1,0 +1,186 @@
+[step 0] 18:28:27 +1s
+[step 0b] 18:28:45 +19s
+[step 0e] 18:28:54 +28s
+header snapshot: 56 staged sources / tests (0 new); HDR_AS_HEAD 32 rows
+[step 1] 18:28:55 +29s
+include_gate: 56 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 77 file(s)
+placeholder_gate: 57 staged files, 0 new placeholder identifiers
+[step 1e] 18:29:07 +41s
+header policy: 56 staged sources / tests, 0 gained warnings, 46 notes (HDR_GATE.txt)
+[step 1b] 18:29:08 +42s
+catalog edits 2
+oracle edits 0
+rows: 0; owners: 38
+[step 2] 18:29:08 +42s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 18:29:10 +44s
+strict headers: 38 rows, 32 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 38 owners, 0 the regrade refuses
+[step 3] 18:29:12 +46s
+table lines 11 to apply; 0 adds already in the table
+{'delete': 9, 'add': 2} misses 0
+multi-target before 20 after 20 new []
+self_symbols lines added 0 replaced (in-place rows) 2
+descriptive lines added/replaced 1 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 774, now 774; widened or new 0
+respelt selves 2; descriptive lines left on an old spelling 0
+names with several addresses: 20 (HEAD 20)
+[step 3d] 18:29:13 +47s
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13705 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 872 landed candidate objects
+orphan check: preprocessor cache 876 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 871 hits (5 of them thin rows read from their unit), 1 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??_7?$CSpawnedFunc0@UCTestTheInventoryScript@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CSpawnedFunc0@VCTestTheInventoryScript@NScript@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CSpawnedFunc0@VCV_AssassinAttacksScript@NScript@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CSpawnedFunc0@VCV_ExposeMayorScript@NScript@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CSpawnedFunc0@VCV_FishingCompetitionScript@NScript@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@VCScriptThing@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CSpawnedFunc1@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?SuspendableProcess@CSpawnedFunc1@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?TestForLampOff@CTestTheInventoryScript@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?TestForLampOn@CTestTheInventoryScript@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 18:29:25 +59s
+# residual binders: 0
+[step 4] 18:29:29 +63s
+regrade 38 / 38 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 18:29:59 +93s
+CALLTARGETS C_SPAWNEDPROC_1: 1794 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 18:30:00 +94s
+ROWDATA C_SPAWNEDPROC_1: 38 rows read, 240 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 18:30:00 +94s
+header includers to check 3 via 1 headers
+header equivalence: 3 includers, 3 differ (kit rows only: yes)
+[step 4w] 18:30:02 +96s
+datum witnesses: none
+[step 4p] 18:30:02 +96s
+einit proc anchors: none; einit thunks: none
+[step 5] 18:30:02 +96s
+00ce1af0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ce1c70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ce3d70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ce6be0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+00d0edb0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+00d172e0 no-home debt copy changed: ??0?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_BountyHuntScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00d172e0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00d2d6d0 no-home debt copy changed: ??0?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_EndGameFocalSitesScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00d2d6d0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00d3ad60 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00da6d50 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00da7830 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00da8480 no-home debt copy changed: ??0?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_MinionClifftopChaseScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00da8480 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00e052d0 no-home debt copy changed: ??0?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_TraderEscortScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00e052d0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00e07640 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e0e2e0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00e0e700 no-home debt copy changed: ??0?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_UndeadRisingScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00e0e700 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00e1c580 no-home pick-any copies gained 18: booked and graded EQ 0, listed (unbooked, unreached) 18, stopping 0 (static / strong copies with no address, not graded: 0)
+00e1cac0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e1f780 no-home debt copy changed: ??0?$CSpawnedFunc1@VCQR_EscortTraderScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQR_EscortTraderScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00e1f780 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00e2c100 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e2ea60 no-home debt copy changed: ??0?$CSpawnedFunc1@VCV_AmbushScamScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_AmbushScamScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00e2ea60 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00e374c0 no-home debt copy changed: ??0?$CSpawnedFunc1@VCV_ArcheryCompetitionScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_ArcheryCompetitionScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00e374c0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00e39540 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00e54200 no-home debt copy changed: ??0?$CSpawnedFunc1@VCV_BeardyBaldyScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_BeardyBaldyScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00e54200 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00e6b3a0 no-home debt copy changed: ??0?$CSpawnedFunc1@VCV_ChapelOfEvilScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_ChapelOfEvilScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00e6b3a0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00e76920 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00e7bd60 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e7c830 no-home debt copy changed: ??0?$CSpawnedFunc1@VCV_FishermanScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_FishermanScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00e7c830 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00e7f030 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00e8cb40 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e8d240 no-home debt copy changed: ??0?$CSpawnedFunc1@VCV_GhostGrannyNecklaceScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_GhostGrannyNecklaceScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00e8d240 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00e9e0b0 no-home debt copy changed: ??0?$CSpawnedFunc1@VCV_IntroductionToTrophiesScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_IntroductionToTrophiesScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00e9e0b0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00ed5f50 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ed75c0 no-home debt copy changed: ??0?$CSpawnedFunc1@VCV_SwordInTheStoneScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_SwordInTheStoneScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00ed75c0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00edd000 no-home debt copy changed: ??0?$CSpawnedFunc1@VCV_TempleOfLightScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCV_TempleOfLightScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z
+00edd000 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+00eeea90 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00eeed20 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00eeee40 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00f05f30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 237 NOADDR 209 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 19; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 75 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 75 lines in 40 (copies of one unit grouped)
+[step 6] 18:30:47 +141s
+vtgate2: 35 objects with a vftable, 35 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 18:31:32 +186s
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 1 of the 2 new selves (orphan cache census)
+strong-definition pre-check: 38 row objects, 240 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 2 new selves (0 homes define no copy, 0 anonymous-namespace), 76 candidate objects read (2 landed compiled, 0 not compilable), 2 define the self: 2 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 18:31:52 +206s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 18:31:52 +206s
+rename equality 00ce1c70: OBJEQ_RENAME PASS (0 map lines, 2 sections, 2 symbols)
+rename equality 00ce3d70: OBJEQ_RENAME PASS (0 map lines, 2 sections, 2 symbols)
+rename equality 00e1cac0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00eeee40: OBJEQ_RENAME PASS (0 map lines, 9 sections, 22 symbols)
+[step 7d] 18:31:53 +207s
+SELECTION_CHANGE 00e1cac0 NODUPLICATES -> ANY NOT STATED (template) ?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ
+SELECTION_CHANGE summary: 38 rows measured, 37 unchanged, 1 changed, 0 not measured
+leaf equality 00ce1af0: LEAFEQ PASS (376 bytes, 21 relocations, map 1 lines)
+leaf equality 00ce6be0: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00d0edb0: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00d172e0: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00d2d6d0: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00d3ad60: LEAFEQ PASS (212 bytes, 16 relocations, map 2 lines)
+leaf equality 00da6d50: LEAFEQ PASS (1159 bytes, 56 relocations, map 1 lines)
+leaf equality 00da7830: LEAFEQ PASS (1269 bytes, 60 relocations, map 1 lines)
+leaf equality 00da8480: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00e052d0: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00e07640: LEAFEQ PASS (11984 bytes, 588 relocations, map 6 lines)
+leaf equality 00e0e2e0: LEAFEQ PASS (698 bytes, 39 relocations, map 2 lines)
+leaf equality 00e0e700: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00e1c580: LEAFEQ PASS (1330 bytes, 58 relocations, map 2 lines)
+leaf equality 00e1f780: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00e2c100: LEAFEQ PASS (8945 bytes, 404 relocations, map 1 lines)
+leaf equality 00e2ea60: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00e374c0: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00e39540: LEAFEQ PASS (268 bytes, 17 relocations, map 2 lines)
+leaf equality 00e54200: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00e6b3a0: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00e76920: LEAFEQ PASS (851 bytes, 46 relocations, map 2 lines)
+leaf equality 00e7bd60: LEAFEQ PASS (680 bytes, 36 relocations, map 1 lines)
+leaf equality 00e7c830: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00e7f030: LEAFEQ PASS (266 bytes, 19 relocations, map 2 lines)
+leaf equality 00e8cb40: LEAFEQ PASS (1020 bytes, 58 relocations, map 1 lines)
+leaf equality 00e8d240: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00e9e0b0: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00ed5f50: LEAFEQ PASS (5024 bytes, 256 relocations, map 1 lines)
+leaf equality 00ed75c0: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00edd000: LEAFEQ PASS (40 bytes, 3 relocations, map 1 lines)
+leaf equality 00eeea90: LEAFEQ PASS (368 bytes, 24 relocations, map 2 lines)
+leaf equality 00eeed20: LEAFEQ PASS (274 bytes, 16 relocations, map 3 lines)
+leaf equality 00f05f30: LEAFEQ PASS (409 bytes, 24 relocations, map 1 lines)
+[step 7b] 18:32:04 +218s
+owner link: 38 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 18:32:07 +221s
+moves 10 expected 10
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 18:32:18 +232s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 18:32:18 +232s
+[step end] 18:32:18 +232s
+steps (s): 0=18 0b=9 0e=1 1=12 1e=1 1b=0 2=2 2b=2 3=1 3d=12 3b=4 4=30 4c=1 4d=0 4b=2 4w=0 4p=0 5=45 6=45 6b=20 7=0 7c=1 7d=11 7b=3 8=11 9=0 10=0 total=232
+KIT_C_SPAWNEDPROC_1_GATES_PASS

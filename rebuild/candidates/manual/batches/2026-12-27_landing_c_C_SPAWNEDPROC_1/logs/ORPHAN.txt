@@ -1,0 +1,16 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13705 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 872 landed candidate objects
+orphan check: preprocessor cache 876 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 871 hits (5 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??_7?$CSpawnedFunc0@UCTestTheInventoryScript@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CSpawnedFunc0@VCTestTheInventoryScript@NScript@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CSpawnedFunc0@VCV_AssassinAttacksScript@NScript@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CSpawnedFunc0@VCV_ExposeMayorScript@NScript@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CSpawnedFunc0@VCV_FishingCompetitionScript@NScript@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@VCScriptThing@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CSpawnedFunc1@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?SuspendableProcess@CSpawnedFunc1@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?TestForLampOff@CTestTheInventoryScript@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?TestForLampOn@CTestTheInventoryScript@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
