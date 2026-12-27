@@ -1,0 +1,11 @@
+home	row	symbol	reason
+00484ff9	0061a8a0	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ	the row's copy (27 bytes) is compiled for speed, the home (24 bytes) for size; nothing in the object refers to the copy. Cures tried: README
+00484ff9	0061a9d0	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ	the row's copy (27 bytes) is compiled for speed, the home (24 bytes) for size; nothing in the object refers to the copy. Cures tried: README
+00484ff9	0061aa80	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ	the row's copy (27 bytes) is compiled for speed, the home (24 bytes) for size; nothing in the object refers to the copy. Cures tried: README
+00484ff9	0061ab30	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ	the row's copy (27 bytes) is compiled for speed, the home (24 bytes) for size; nothing in the object refers to the copy. Cures tried: README
+00484ff9	0061ac60	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ	the row's copy (27 bytes) is compiled for speed, the home (24 bytes) for size; nothing in the object refers to the copy. Cures tried: README
+0048548b	0061a8a0	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	the row's copy (27 bytes) is compiled for speed, the home (24 bytes) for size; nothing in the object refers to the copy. Cures tried: README
+0048548b	0061a9d0	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	the row's copy (27 bytes) is compiled for speed, the home (24 bytes) for size; nothing in the object refers to the copy. Cures tried: README
+0048548b	0061aa80	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	the row's copy (27 bytes) is compiled for speed, the home (24 bytes) for size; nothing in the object refers to the copy. Cures tried: README
+0048548b	0061ab30	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	the row's copy (27 bytes) is compiled for speed, the home (24 bytes) for size; nothing in the object refers to the copy. Cures tried: README
+0048548b	0061ac60	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ	the row's copy (27 bytes) is compiled for speed, the home (24 bytes) for size; nothing in the object refers to the copy. Cures tried: README
