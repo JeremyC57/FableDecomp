@@ -1,6 +1,6 @@
 # C_ACTPTR_3: six functions of creature actions and AI groups on the shared headers, with the class tables of the smart pointers under their real names
 
-Account C kit (second builder machine): the last pointer rows from the list of open class tables between 0x00727000 and 0x00B10000. 6 rows, one changed header of `engine/`, no new header. Built with `respell_batch.py prep / build` at 3d2c231972, gated at GATEDSHA.
+Account C kit (second builder machine): the last pointer rows from the list of open class tables between 0x00727000 and 0x00B10000. 6 rows, one changed header of `engine/`, no new header. Built with `respell_batch.py prep / build` at 3d2c231972, gated at 9ce61d1951.
 
 **On top: what needs reading**
 

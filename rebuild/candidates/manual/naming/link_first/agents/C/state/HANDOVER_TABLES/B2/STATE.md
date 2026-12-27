@@ -75,7 +75,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_GRAPHBANK_1 | D2 | version 2 LANDED 871759669c (gate at 0c7aad990f, sha 92dae733cf, 36 rows) |
 | C_NAVSOUND_1 | D2 | LANDED (72025b57f7 notes it), 15 rows |
 | C_ACTPTR_2 | D2 | passed at b0aa5ecb72, stored by C (da66820e33), A lands it. 0082cfd0 (new row, draft kept by D2) waits for the owner's word on its 36 bytes in NEW_ROWS.tsv; nobody fills the column before |
-| C_ACTPTR_3 | D2 | accepted by C (sha 041c0e6304), full gate running since 27 Dec 19:15 |
+| C_ACTPTR_3 | D2 | KIT_C_ACTPTR_3_GATES_PASS at 9ce61d1951, sha 041c0e6304, in `kits/C_ACTPTR_3`; C stores it, A lands it |
 | C_APPEAR_1 | D2 | 25 rows agreed by C, 0071ee70 is the 26th (yes from C; name in FableWin and Ego_d); CMultiStaticMeshDef.h comes unchanged from C_OPENTAB_2 (must be in the base); 007a6650 is on the MAY list, its rename needs a line in RENAMED.tsv; build on a base with the landing of C_OPENTAB_2 |
 | single engine rows | D1 | plan with C (27 Dec 19:17), nothing built: 009e99c0 00b0f310 007876d0 00850410 00900241 and 004d483f 004d486f, all equal in the trial; header texts in drafts_wait/D1_ENGINE_HDR. Then 00415e50, then second ideas for 00ef6f40 00ef6fe0 00ef7060 and 00efeb60 00ef3f00 |
 | later names | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 004e3c6e is ??1CTCContainer@@UAE@XZ, 00758b00 the ~_List_base of CTCWound::CWound (compare ED1's plans CONTAINER and DTOR_1 first) |
