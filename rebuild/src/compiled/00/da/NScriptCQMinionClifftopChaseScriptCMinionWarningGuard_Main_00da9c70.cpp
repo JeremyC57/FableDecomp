@@ -25,129 +25,53 @@
 //   and the hero handle's ctor stays out of line by VC7.1's per-site frequency rule (docs/pipeline/INLINE_DEPTH_REVISIT.md).
 // Naming wave 35: identity reg 00da3628 "MinionWarningGuard" in 00da34b0; Alloc 00da4920; vtable 012d7458 slot 1; PDB ?Main@CMinionWarningGuard@CQ_MinionClifftopChaseScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CMinionWarningGuard::Main (wave3/labels_alloc.tsv); PDB ?Main@CMinionWarningGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CMinionWarningGuard@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic); outer stand-in CQ_MinionClifftopChaseScript moved into NScript); same bytes.
-#include "fable_compiler.h"
-namespace NScript { class CPredicateBase; }
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
-class CRGBColour { public:
-    unsigned char B, G, R, A;
-    FABLE_FORCEINLINE CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-};
-#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_PHASE1_ARCHER_PASS26
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-struct CCPPointerImp {                                 // CCountedPointer<CScriptThingImp>: Data, Info
-    CScriptThing*   Data;
-    CCPPointerInfo* Info;
-    FABLE_FORCEINLINE CCPPointerImp(const CCPPointerImp& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
-};
-#define VPAD1(a) virtual void a() const;
-#define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
-#define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
-#define VPAD8(a) VPAD4(a##0) VPAD4(a##1)
-#define VPAD16(a) VPAD8(a##0) VPAD8(a##1)
-#define VPAD32(a) VPAD16(a##0) VPAD16(a##1)
-#define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
-#define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
-#define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-struct CCountedPointerWords { void* Data; void* Info; CCountedPointerWords() : Data(0), Info(0) { } };
-class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
-    CScriptGameResourceObjectBase() { }
-};
-class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
-    CCountedPointerWords PImp;                          // +0x08 Data, +0x0c Info
-    CScriptGameResourceObjectScriptedThingBase() { }    // out of line 0x007E72A0
-    ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
-    bool IsValid() const;                                 // 0x00CD23B9
-    void Release();                                     // 0x00CD2770
-    CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
-};
-class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4, 0x10 bytes
-    CCountedPointerWords PImp;                          // +0x08 Data, +0x0c Info
-    CScriptGameResourceObjectMovieBase();               // 0x006E7B60
-    ~CScriptGameResourceObjectMovieBase();              // 0x006E7B80
-};
-// Cast map: the shared STLport 4.6 map (stlport/fable_map.h, retail branch), Ego_r.pdb spelling map<CCharString, CScriptGameResourceObjectScriptedThingBase>:
-//   no-argument ctor 0x00CDBF70, ~map 0x00CDBFB0 and operator[] 0x00CD3D2E (the last two declared only, as 0x00D29880).
+#define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_CTOR
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #define FABLE_RETAIL_STLP_MAP
-// The tree destructor, clear 0x00CD3699 and _M_erase 0x00CD344A are other rows' COMDATs: declaration only here (NF178b).
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
-#include "stlport/fable_map.h"
-void __fastcall RunCutsceneMacro(const CCharString& name, std::map<CCharString, CScriptGameResourceObjectScriptedThingBase>& cast, std::map<CCharString, bool>* flags,
-                                 std::map<CCharString, CCharString>* args, bool a5, bool a6);   // 0x00CBFB7D
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-// Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
-//   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
-//   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
-#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+#include "engine/EScriptAIPriority.h"
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CRGBColour.h"
 #include "engine/CSpawnedFuncBase.h"
-#include "engine/CSpawnedFunc1.h"                         // vtable per instantiation; ctor inline, slot 4 SuspendableProcess
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
-namespace NScript {
-class CQ_MinionClifftopChaseScript : public CScriptBase {
-public:
-    unsigned char _pad40[0x49 - 0x40];
-    bool MissionFailed;                                // +0x49
-    bool MissionSucceeded;                             // +0x4a
-    bool QuestStartScreened;                           // +0x4b
-    bool _pad4c;
-    bool ShownIntroCutscene;                           // +0x4d (descriptive)
-    void GuardChatter(CScriptThing guard);             // 0x00DA71E0
-public:
-    class CMinionWarningGuard;       // the entity class below (naming wave 35)
-};
-}
-using NScript::CQ_MinionClifftopChaseScript;
-namespace NScript {
-class CPredicateBase
-{
-public:
-    virtual void v00();
-};
-}
-namespace NScript {
-class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0: a filter holding a script thing
-    CScriptThing m_thing;                              // +0x04
-    CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
-    virtual ~CIsThingAlive() { }
-};
-}
-using NScript::CIsThingAlive;
-struct CQ_SunnyvaleMasterData;
-class CEntityScriptBase
-{
-    virtual ~CEntityScriptBase();   // retail slot 0 (the stand-in is polymorphic, as retail: the vptr moves here)
-
-public:
-    bool IsActiveThreadTerminating() const;   // 0x00F35B30
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
-};
-
+#include "engine/CSpawnedFunc1.h"
+#include "engine/CWideScreenMagicPauseEntities.h"
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/fable_script_cutscene.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CIsThingAlive.h"
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }
+#define FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
+#include "engine/CQ_MinionClifftopChaseScript.h"
+#undef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
 namespace NScript {
 class CQ_MinionClifftopChaseScript::CMinionWarningGuard : public CEntityScriptBase {
 public:
-        CGameScriptInterface*         Game;                // +0x04
-    CScriptThing                  Me;                  // +0x08
-    CQ_MinionClifftopChaseScript* ParentClass;         // +0x14
-    CQ_SunnyvaleMasterData*       PMasterData;         // +0x18
-    long                          HealthBarID;         // +0x1c
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CQ_MinionClifftopChaseScript& ParentClass;   // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;   // +0x18
 private:
-    virtual void Main();                          // PDB ?Main@CMinionWarningGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+    long HealthBarID;   // +0x1c
+    virtual void Init();
+    virtual void Main();
 };
 }
 
@@ -163,7 +87,7 @@ void NScript::CQ_MinionClifftopChaseScript::CMinionWarningGuard::Main()
     CScriptGameResourceObjectScriptedThingBase guard;
     if (guard.IsValid())
         guard.Release();
-    while (!Game->StartScriptingEntity(Me, guard, (EScriptAIPriority)4)) {
+    while (!Game->StartScriptingEntity(Me, guard, SCRIPT_AI_PRIORITY_HIGHEST)) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
@@ -177,13 +101,13 @@ void NScript::CQ_MinionClifftopChaseScript::CMinionWarningGuard::Main()
     }
     if (IsActiveThreadTerminating())
         return;
-    if (!ParentClass->ShownIntroCutscene) {
+    if (!ParentClass.IsIntroCSFinished) {
         if (IsActiveThreadTerminating())
             return;
         CScriptGameResourceObjectScriptedThingBase hero;
         if (hero.IsValid())
             hero.Release();
-        while (!Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4)) {
+        while (!Game->StartScriptingEntity(Game->GetHero(), hero, SCRIPT_AI_PRIORITY_HIGHEST)) {
             Game->NewScriptFrame();
             if (IsActiveThreadTerminating())
                 return;
@@ -195,20 +119,18 @@ void NScript::CQ_MinionClifftopChaseScript::CMinionWarningGuard::Main()
         cast["GUARD"] = guard;
         CScriptGameResourceObjectMovieBase movie;
         Game->StartMovieSequence("", movie);
-        CGameScriptInterface* game = Game;
-        game->PauseAllNonScriptedEntities(true);
+        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(*Game);
         Game->FixMovieSequenceCamera(true);
         RunCutsceneMacro("CS_MINIONCHASE_INTRO", cast, 0, 0, false, true);
         Game->FixMovieSequenceCamera(false);
-        ParentClass->ShownIntroCutscene = true;
-        game->PauseAllNonScriptedEntities(false);
+        ParentClass.IsIntroCSFinished = true;
     }
     Game->SetQuestCardObjective(Game->GetActiveQuestName(), "TEXT_QUEST_MINION_CLIFFTOP_CHASE_OBJECTIVE_02", "DesertedFarm", "BowerstoneSlums");
-    if (!ParentClass->QuestStartScreened) {
+    if (!ParentClass.QuestStartScreened) {
         if (IsActiveThreadTerminating())
             return;
         Game->KickOffQuestStartScreen(Game->GetActiveQuestName(), true, false);
-        ParentClass->QuestStartScreened = true;
+        ParentClass.QuestStartScreened = true;
     }
     guard.Release();
     Game->EntityFollowThing(Me, Game->GetHero(), 1.0f, true);
@@ -218,8 +140,8 @@ void NScript::CQ_MinionClifftopChaseScript::CMinionWarningGuard::Main()
         return;
     Game->DisplayQuestInfo(true);
     HealthBarID = Game->AddQuestInfoBarHealth(Me, CRGBColour(0, 255, 0, 255), "HUD_QUEST_ICON_GUARD", 1.0f);
-    ParentClass->AddSpawnedFunction(new CSpawnedFunc1<CQ_MinionClifftopChaseScript, CScriptThing>(CCharString("ParentClass.") + CCharString("GuardChatter"), 0, ParentClass, &CQ_MinionClifftopChaseScript::GuardChatter, Me), CCharString(""));
-    while (!ParentClass->MissionFailed && !ParentClass->MissionSucceeded) {
+    ParentClass.AddSpawnedFunction(new CSpawnedFunc1<CQ_MinionClifftopChaseScript, CScriptThing>(CCharString("ParentClass.") + CCharString("GuardChatter"), 0, &ParentClass, &CQ_MinionClifftopChaseScript::GuardChatter, Me), CCharString(""));
+    while (!ParentClass.MissionFailed && !ParentClass.MissionSucceeded) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;

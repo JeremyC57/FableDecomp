@@ -1,0 +1,10 @@
+00d1e3e0 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingConscious@NScript@@UAE@XZ @ 00ef7ab0
+00d68810 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingConscious@NScript@@UAE@XZ @ 00ef7ab0
+00da9c70 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00dc7100 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingConscious@NScript@@UAE@XZ @ 00ef7ab0
+00dc72a0 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingConscious@NScript@@UAE@XZ @ 00ef7ab0
+00df4610 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingConscious@NScript@@UAE@XZ @ 00ef7ab0
+00dfb320 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingAlive@NScript@@UAE@XZ @ 00e241b0
+00e0cff0 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingConscious@NScript@@UAE@XZ @ 00ef7ab0
+00e16a80 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingConscious@NScript@@UAE@XZ @ 00ef7ab0
+00e16c40 harmless copy (EXTRA_RULES 2026-12-23): ??1CIsThingConscious@NScript@@UAE@XZ @ 00ef7ab0

@@ -1,41 +1,23 @@
-// NScript::CPredicate_And<CIsThingAlive,CIsThingAlive>::CPredicate_And(const CPredicate_And&) --
-// copy constructor of the two-term script predicate: own vtable, then each CIsThingAlive term
-// copied inline (its vtable store + the out-of-line CScriptThing copy)
+// NScript::CPredicate_And<CIsThingAlive,CIsThingAlive>::CPredicate_And(const CPredicate_And&) -- copy constructor of the two-term script predicate:
+//   own class table, then each CIsThingAlive term copied inline (its table and the out-of-line CScriptThing copy)
+// Leaf: ??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABV01@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00EF5C00, length 59 bytes (+ int3 padding).
 // Callee: CScriptThing::CScriptThing(const CScriptThing&) @ 0x004ABE90 (x2).
-// Vtables (script module, no RTTI): 0x012E1B70 = this instantiation, 0x012C32F0 = CIsThingAlive
-// (the same vtable the landed CVtable_012ef7c8::Main stores for its CIsThingAlive temporary).
-// The class names come from the manifest's operator&& label @ 0x00C1C810
-// (`operator&&<NScript::CPredicate_And<...NScript::CIsThingAlive...>>`); the manifest label
-// "CConsoleCommandParameters::CConsoleCommandParameters" for this body is propagated and rejected.
-// Layout: vptr, CIsThingAlive m_left +0x04 (vptr + CScriptThing +0x08), m_right +0x14 (0x24 bytes).
-// The deeper instantiations @ 0x00EF6F40 / 0x00EF6FE0 / 0x00EF7060 nest this one. This level's copy
-// is defined out of line (an explicit specialisation) so the translation unit emits it.
-// engine/CScriptThing.h (PDB): { vptr, PImp_Data, PImp_Info }, 12 bytes; modelled here as an opaque
-// 12-byte body because only its out-of-line copy constructor is used.
-class CCPPointerInfo;
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+// Vtables (script module, no RTTI): 0x012E1B70 = this instantiation, 0x012C32F0 = CIsThingAlive.
+// Layout: vptr, CIsThingAlive First +0x04 (vptr + CScriptThing +0x08), Second +0x14 (0x24 bytes).
+// The deeper instantiations 0x00EF6F40 / 0x00EF6FE0 / 0x00EF7060 nest this one. The class template of engine/CPredicate_And.h declares no copy
+//   constructor, so the compiler writes it.
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CPREDICATE_AND_INLINE_DTOR
+#include <new>
+#include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-
-// NScript predicates: the retail models from the shared headers (CPredicateBase: operator() / Clone / ~ slots 0-2; CIsThingAlive: CScriptThing Thing +0x04, 0x10).
 #include "engine/CIsThingAlive.h"
+#include "engine/CPredicate_And.h"
 namespace NScript {
-
-
-template<class TLeft, class TRight>
-class CPredicate_And { public:
-    virtual void v00();
-    TLeft  m_left;                             // +0x04
-    TRight m_right;                            // after the left term
-    CPredicate_And(const CPredicate_And& other);
-};
-
-template<>
-CPredicate_And<CIsThingAlive, CIsThingAlive>::CPredicate_And(const CPredicate_And<CIsThingAlive, CIsThingAlive>& other)
-    : m_left(other.m_left), m_right(other.m_right)
-{
+typedef CPredicate_And<CIsThingAlive, CIsThingAlive> TPredicate;
 }
-
+namespace {
+// Refers to the copy constructor, so that this object has it
+void* ReferenceCopyConstructor(const NScript::TPredicate& other) { return new NScript::TPredicate(other); }
 }

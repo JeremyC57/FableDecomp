@@ -14,80 +14,21 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
-#define FABLE_RETAIL_CCHARSTRING
-#include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-void operator delete(void* p);                              // 0x00BFE9BC (MSVCR71)
-#include "engine/CCountedPointer.h"
-
-struct CScriptThingImpl;
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-namespace NScript {
-class CPredicateBase { public:                                     // vtable 0x012C2FF4
-    virtual bool IsTrue() = 0;
-    ~CPredicateBase() { }
-};
-class CIsThingAlive : public CPredicateBase { public:                     // vtable 0x012C32F0, 16 bytes
-    CScriptThing Thing;                                     // +0x04
-    CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
-    virtual ~CIsThingAlive();                                       // 0x00E241B0
-    virtual bool IsTrue();
-};
-template <class A, class B> class CPredicate_And : public CPredicateBase { public:   // vtable 0x012E1B70 for <CIsThingAlive, CIsThingAlive>
-    A First;                                                // +0x04
-    B Second;                                               // +0x14
-    CPredicate_And(const A& first, const B& second);        // 0x00E24760
-    ~CPredicate_And() { }
-    virtual bool IsTrue();
-};
-template <class A, class B> inline CPredicate_And<A, B> operator&&(const A& first, const B& second)
-{
-    return CPredicate_And<A, B>(first, second);
-}
-}
-using namespace NScript;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPREDICATE_AND_INLINE_DTOR
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
-struct CQuestScriptBase : CScriptBase {
-    CGameScriptInterface* Game;                             // +0x40
-    void*                 Data;                             // +0x44
-};
-namespace NScript {
-class CV_FisticuffsClubScript : public CQuestScriptBase {
-public:
-    long         RelevantRegion;                            // +0x48
-    bool         FighterOneInRing;                          // +0x4c
-    bool         FighterTwoInRing;                          // +0x4d
-    bool         ChallengeAccepted;                         // +0x4e
-    bool         FightFinished;                             // +0x4f
-    bool         HeroInsideRing;                            // +0x50
-    bool         HeroOfferedFisticuffsClubEntry;            // +0x51
-    bool         HeroPaidEntryFee;                          // +0x52
-    bool         HeroInFisticuffsClub;                      // +0x53
-    bool         TylerInFight;                              // +0x54
-    bool         HeroBeatTyler;                             // +0x55
-    bool         TimeOut;                                   // +0x56
-    bool         RingCleared;                               // +0x57
-    bool         RoundStarted;                              // +0x58
-    long         Fighter1Timer;                             // +0x5c CTimer
-    long         Fighter2Timer;                             // +0x60 CTimer
-    CScriptThing SFighterOne;                               // +0x64
-    CScriptThing SFighterTwo;                               // +0x70
-    void FisticuffsChallenge();
-};
-} // namespace NScript
-using NScript::CV_FisticuffsClubScript;
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CV_FisticuffsClubScript.h"
+#include "engine/fable_script_def_global.h"
+#include "engine/CPredicate_And.h"
+#include "engine/CIsThingAlive.h"
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+using namespace NScript;
 
 void NScript::CV_FisticuffsClubScript::FisticuffsChallenge()
 {

@@ -13,58 +13,21 @@
 // Shape: plain-inline ~CScriptThing; `for (;;) { if (Term()) return; ... }` outer loop (a `while` swaps the two inline
 //   copies' registers); the out-of-line exits (0x004AA840) are the two returns after the wait, under
 //   terminate checks as `do { if (...) return; } while (0);`.
-#include "engine/C3DVector.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
-int __cdecl rand();                                     // 0x00BFEB16
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPREDICATE_AND_INLINE_DTOR
+#define FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
-struct CScriptThingImpl;
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline CScriptThing::CScriptThing() {}
-inline CScriptThing::~CScriptThing() {}
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
-#include "engine/CEntityScriptBase.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CPersonalScript_EmptyScript.h"
+#include "engine/CPredicate_And.h"
+#include "engine/CIsThingAlive.h"
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline CScriptThing::CScriptThing() { }
+inline CScriptThing::~CScriptThing() { }
 namespace NScript {
-class CPredicateBase { public:                                 // vtable 0x012C2FF4
-    virtual bool IsTrue() = 0;
-    ~CPredicateBase() { }
-};
-class CIsThingAlive : public CPredicateBase { public:                 // vtable 0x012C32F0, 16 bytes
-    CScriptThing Thing;                                 // +0x04
-    CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
-    virtual ~CIsThingAlive();                                   // 0x00E241B0
-    virtual bool IsTrue();
-};
-template <class A, class B> class CPredicate_And : public CPredicateBase { public:   // vtable 0x012E1B70 for <CIsThingAlive, CIsThingAlive>
-    A First;                                            // +0x04
-    B Second;                                           // +0x14
-    CPredicate_And(const A& first, const B& second);    // 0x00E24760
-    ~CPredicate_And() { }
-    virtual bool IsTrue();
-};
-template <class A, class B> inline CPredicate_And<A, B> operator&&(const A& first, const B& second)
-{
-    return CPredicate_And<A, B>(first, second);
-}
-class CPersonalScript_EmptyScript { public:
-struct CLookAtMe1 : CEntityScriptBase {
-private:
-    void Main();
-public:
-};
-};
 
 void CPersonalScript_EmptyScript::CLookAtMe1::Main()
 {

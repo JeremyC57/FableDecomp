@@ -1,0 +1,2 @@
+SELECTION_CHANGE 00ef5c00 NODUPLICATES -> ANY NOT STATED (template) ??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABV01@@Z
+SELECTION_CHANGE summary: 15 rows measured, 14 unchanged, 1 changed, 0 not measured

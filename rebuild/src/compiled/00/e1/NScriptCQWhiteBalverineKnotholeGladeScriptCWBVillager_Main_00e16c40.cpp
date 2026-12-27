@@ -14,69 +14,30 @@
 // the rotated wait loop.
 // Naming wave 35: identity reg 00e140ae "WB_Villager" in 00e13f10; Alloc 00e16b50; vtable 012e0b44 slot 1; PDB ?Main@CWB_Villager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@; refs=1; was under-qualified CWB_Villager::Main (wave3/labels_alloc.tsv); PDB ?Main@CWB_Villager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CWB_Villager@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
-namespace NScript { class CPredicateBase; }
-void operator delete(void* p);                           // 0x00BFE9BC (MSVCR71)
-
-#include "engine/CCountedPointer.h"
-
-
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-
-namespace NScript {
-class CPredicateBase
-{
-public:
-    virtual bool operator()() const;                     // slot 0 (0x00CDDAB0)
-};
-}
-// Naming kit n09: vtable 0x012C2FE8 is NScript::CIsThingConscious's (slot 0 = 0x00CDDAB0 ??RCIsThingConscious@NScript@@UBE_NXZ,
-// slot 1 = 0x00CDDAE0 ?Clone@CIsThingConscious@NScript@@..., landed PDB selves; engine/CIsThingConscious.h); the row spelt it CIsThingConscious in the global namespace.
-namespace NScript {
-class CIsThingConscious : public CPredicateBase { public:                               // NScript predicate, vtable 0x012C2FE8: Thing alive and not unconscious
-    CScriptThing Thing;                                  // +0x04
-    CIsThingConscious(const CScriptThing& thing) : Thing(thing) {}
-    ~CIsThingConscious() {}
-};
-}
-
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-
-#include "engine/CScriptGameResourceObjectBase.h"
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CQ_WhiteBalverineKnotholeGladeScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
-
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-
-namespace NScript { class CQ_WhiteBalverineKnotholeGladeScript; } using NScript::CQ_WhiteBalverineKnotholeGladeScript;
-struct CQ_SunnyvaleMasterData;
-
-class CEntityScriptBase { public:                               // retail 0x14 bytes
-    virtual void v00();
-    CGameScriptInterface* Game;                          // +0x04
-    CScriptThing          Me;                            // +0x08
-    bool IsActiveThreadTerminating() const;              // 0x00F35B30 (PDB: const)
-public:
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
-};
-
+#include "engine/CIsThingConscious.h"
+inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingConscious::~CIsThingConscious() { }
 namespace NScript {
-class CQ_WhiteBalverineKnotholeGladeScript {    // the PDB owner script; only its nested entity class is modelled here
+class CQ_WhiteBalverineKnotholeGladeScript::CWB_Villager : public CEntityScriptBase {   // 0x20 bytes
 public:
-    class CWB_Villager;
-};
-}
-namespace NScript {
-class CQ_WhiteBalverineKnotholeGladeScript::CWB_Villager : public CEntityScriptBase {
-public:
-    CQ_WhiteBalverineKnotholeGladeScript* ParentClass;   // +0x14
-    CQ_SunnyvaleMasterData*               PMasterData;   // +0x18
-    bool                                  Done;          // +0x1c
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CQ_WhiteBalverineKnotholeGladeScript& ParentClass;   // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;   // +0x18
+    bool Done;   // +0x1c
 private:
-    virtual void Main();                          // PDB ?Main@CWB_Villager@CQ_WhiteBalverineKnotholeGladeScript@NScript@@EAEXXZ
+    virtual void Init();
+    virtual void OnPredicateFail();
+    virtual void Main();
 };
 }
 
