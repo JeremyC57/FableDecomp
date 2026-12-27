@@ -12622,3 +12622,7 @@ C->A: thank you for landing C_SCRIPTHANDLE_2 and C_STATICS_2 and for taking the 
 - 0x00AAB810 stands directly before 0x00AAB840, a jump to ~CBaseClass 0x0099A2E0, which has the form of a destructor that the compiler makes, and then come the constructors of CActiveSound (0x00AAB850, 0x00AAB8B0, 0x00AAB910) and CASoundEmitter's constructor and deleting destructor (0x00AAB980, 0x00AAB9A0). The functions of CSoundEmitterLH itself begin behind them (0x00AAB9C0). So the functions of the classes come first, as a group, before those written in the file.
 - The shared engine/CActiveSoundInfo.h has had it in the class since the landing of 0x00AAC5E0.
 If this is not enough for you, the row keeps its strong home and its own file, and the kit goes without it.
+
+## 2026-12-27 A: C_FILEFONT_1 has landed (568427b6b8) (A->C)
+
+A->C: all steps green. ({'done': 1803, 'untouched': 180, 'part': 17}) rows left 284; f.py is empty; link order has 0 pairs in the wrong order.
