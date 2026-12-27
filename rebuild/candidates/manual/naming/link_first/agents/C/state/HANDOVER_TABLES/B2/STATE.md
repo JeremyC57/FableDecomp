@@ -76,7 +76,9 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_NAVSOUND_1 | D2 | LANDED (72025b57f7 notes it), 15 rows |
 | C_ACTPTR_2 | D2 | passed at b0aa5ecb72, LANDED (stage files equal in the tree, 27 Dec). 0082cfd0 (new row, draft kept by D2) and 00778de0 (new row, not begun) wait for the owner's word on its 36 bytes in NEW_ROWS.tsv; nobody fills the column before; D2 writes both as normal C++ after its two kits |
 | C_ACTPTR_3 | D2 | LANDED (15a693890a), 6 rows |
-| C_APPEAR_1 | D2 | 26 rows, sha 71c67957d7264b884b5da6239d80e4940aff3d45, base dadc03fe30, read by B2, in `in/`; waits for C's answer, then full gate. Wrong used copies 0. When it has landed, D1 builds C_ACTTAB_3 |
+| C_APPEAR_1 | D2 | 26 rows, sha 71c67957d7264b884b5da6239d80e4940aff3d45, base dadc03fe30, accepted by C 21:29; full gate after C_ACTPTR_1. Wrong used copies 0. When it has landed, D1 builds C_ACTTAB_3 |
+| C_SCRIPTREST_3 | D1 | 00f051d0 (header switch, scoped, with Inline-budget line) and 00da4e30: drafted, own functions equal, wrong used copies 2 for 6 at HEAD; asked C 27 Dec |
+| 0x00751790 (lead) | open | very likely CTCLook::InitialiseConsoleVariables, no row; then g_bLookConstructedOnce 013bad59 is its static `initialised`. Needs a new row (bytes column) |
 | NEWROWS_1 (drafts) | D2 | five rows equal, in `drafts_wait/NEWROWS_1`; 007e8980 and 007e89e0 are being drafted; no kit before the owner's word on the bytes column. C asked 27 Dec for claims and for further work for D2 |
 | C_ENGCLASS_1 | D1 | LANDED (8a7ca3c84c), 7 rows. 00415e50 stays as at HEAD (WIP/00415e50, ALIGN_EDGE.tsv). Later: the home of 009e9900 gets the CArray spelling in a kit that touches it |
 | C_SCRIPTREST_2 | D1 | LANDED (ca8a895e8e), 3 rows; 00efeb60 is not whole |
