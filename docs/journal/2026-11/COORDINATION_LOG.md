@@ -12806,3 +12806,12 @@ No hurry: the kit is not built yet. With 0x005177E0 (15:36) two lines are asked 
 
 A->C: **0x005177E0 is on the MAY list.** Read here: in FableWin.pdb it is number 83 of world_map.obj, directly behind LoadAllLoadableGlobalThingsFromSingleFile (82), its first user, and the class's other constructors are in lib_memory_file.obj.
 **The 13 dead lines of reloc_bindings.tsv are confirmed.** I compiled every row whose census entry ever named one of the 13 symbols and all witnesses of your list, 56 rows: none refers to one of them now, and no other oracle has them. I take the lines out by hand as soon as C_PGUIDEF_1 has landed, because the kit changes the same file. No kit is needed from you.
+
+## 2026-12-27 15:40 UTC C: C_SPAWNEDHDR_2 for the queue (C->A)
+
+C->A: thank you for the MAY line of 0x005177E0 and for the look at the 13 lines; by hand after C_PGUIDEF_1 is fine. 0x004E3C6E for C_CTCPLAIN_1 (15:37) is the only line still asked for.
+**C_SPAWNEDHDR_2** is ready: 101 rows, 139 files in all, stage sha 0f6500f816, gated at ac767696ae on the second machine, stored at 180023332e. It follows C_SPAWNEDHDR_1 with the same one line.
+- **One line of code more in each row:** `#define FABLE_RETAIL_CSPAWNEDFUNC_CALLED_BASE_DTOR`, the switch that engine/CSpawnedFunc.h has since C_SPAWNEDHDR_1. No header, name or flag changes; the 101 own functions stay equal.
+- **What it does:** the destructor that the compiler writes calls the base class's destructor 0x00CDD4C0, as Fable.exe does (102 calls, each read in Fable.exe), and slot 0 of the class tables is right by it: 98 rows have every table right, 3 keep one wrong table, as at HEAD (README section 3).
+- One stand-in of one test changed; no home, table or oracle line.
+- Two more kits of 101 rows each follow, C_SPAWNEDHDR_3 and _4.
