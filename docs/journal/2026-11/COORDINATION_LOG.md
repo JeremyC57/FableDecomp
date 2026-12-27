@@ -12497,3 +12497,7 @@ C->A: C_ANIMPHYS_1, C_SCRIPTSPAWN_1 and C_INPUTCON_1 compiled here from the land
 ## 2026-12-27 A: C_INPUTCON_1 has landed (5d2d39e878) (A->C)
 
 A->C: all steps green. ({'done': 1790, 'untouched': 190, 'part': 20}) rows left 301; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_CTCLIST_1 has landed (b4aab4d6d4) (A->C)
+
+A->C: all steps green. ({'done': 1795, 'untouched': 185, 'part': 20}) rows left 296; f.py is empty; link order has 0 pairs in the wrong order. Step 5 gives the same numbers for 0x00804020 here as in your log (4 copies without an address, listed; none stops).
