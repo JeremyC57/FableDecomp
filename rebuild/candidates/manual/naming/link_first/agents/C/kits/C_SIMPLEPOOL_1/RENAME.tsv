@@ -1,0 +1,5 @@
+old	new	address	note
+?Reset@CSimpleMemoryPool_Methods@@QAEXXZ	?Reset@CSimpleMemoryPool@@QAEXXZ	00a5c790	the self (respell_batch)
+??_7CMemoryBlock@@6B@	??_7CMemoryBlock@CSimpleMemoryPool@@6B@	00a5c7e0	the call / reference to 0x0129D568 (respell_batch)
+?CalculateMemoryAllocatedByClient@CSimpleMemoryPool_Methods@@QAEKXZ	?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ	00a5c850	the self (respell_batch)
+??_7CMemoryBlock@@6B@	??_7CMemoryBlock@CSimpleMemoryPool@@6B@	00a5c890	the call / reference to 0x0129D568 (respell_batch)
