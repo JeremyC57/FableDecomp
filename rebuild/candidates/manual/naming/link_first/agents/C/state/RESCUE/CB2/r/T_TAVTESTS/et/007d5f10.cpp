@@ -69,7 +69,6 @@
 #pragma comment(linker, "/alternatename:?ConstructFromParams@CTCBase@@UAEXABVCTCParamsBase@@@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?OnRemove@CTCBase@@UAEXXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?OnSerialise@CTCTavernGameCardSorting@@UAEXAAVCPersistContext@@_N@Z=_Unexpected")
-#pragma comment(linker, "/alternatename:??_GCTCTavernGameCardSorting@@UAEPAXI@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z=_Unexpected")
 

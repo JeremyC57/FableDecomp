@@ -64,7 +64,6 @@
 #pragma comment(linker, "/alternatename:?ConstructFromParams@CTCBase@@UAEXABVCTCParamsBase@@@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:?OnRemove@CTCBase@@UAEXXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?OnSerialise@CTCTavernGameCardBase@@UAEXAAVCPersistContext@@_N@Z=_Unexpected")
-#pragma comment(linker, "/alternatename:??_GCTCTavernGameCardBase@@UAEPAXI@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:??0CTCTavernGame@@QAE@AAVCThing@@@Z=_Unexpected")
 
 extern "C" void* __fastcall DeletingDestructor(void* object, int edx, unsigned int flags);

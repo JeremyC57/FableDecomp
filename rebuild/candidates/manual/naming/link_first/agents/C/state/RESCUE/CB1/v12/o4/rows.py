@@ -205,3 +205,51 @@ fun('007f8b50','CTCParticleAttacher::OnInitialActivate() -- attaches the particl
 }
 ''')
 fun('007f8760','std::for_each over a range of CIntelligentPointer<CThing> with CKillParticle -- kills each thing that is still there (STLport 4.6 _algo.h)','??$for_each@PAV?$CIntelligentPointer@VCThing@@@@VCKillParticle@@@std@@YI?AVCKillParticle@@PAV?$CIntelligentPointer@VCThing@@@@0V1@@Z','58 bytes, `ret 8`: the result pointer in ecx, the range in edx and on the stack.\n// Calls at 0x007F8877 (DetachParticles 0x007F8860), 0x007F8B2A (AttachParticles 0x007F8890) and 0x007F8B84 (HandleMessage 0x007F8B60).\n// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CThing::Kill 0x004C9B80.',B+'#define FABLE_RETAIL_CTCBASE\n#define FABLE_RETAIL_CTHING\n#define FABLE_RETAIL_CINTELLIGENTPOINTER\n#define FABLE_RETAIL_STLP_FOR_EACH_BODY\n','#include "engine/CKillParticle.h"\n#include "stlport/fable_algorithm.h"\n','template CKillParticle FABLE_FASTCALL std::for_each(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CKillParticle);\n','no PDB lists it, because the PDB builds use another STL; STLport 4.6 source. The function object is in FableWin.pdb and Ego_d.pdb')
+fun('0080fd90','CTCNymph::OnInitialActivate() -- fetches the definition of the nymph and sets the flight back to its start','?OnInitialActivate@CTCNymph@@UAEXXZ','108 bytes, slot 6 of the class table 0x01242AD4.\n// Callees: CTCBase::OnInitialActivate 0x00686870, CDefClassBase::GetSubDef<CNymphDef> 0x0080FE60, vector<C3DVector>::resize 0x0075C040.',NY.replace(B,B+'#define FABLE_RETAIL_CTHINGBASEDEF\n#define FABLE_RETAIL_CCARDINALSPLINE_SETCONTROLPOINTSIZE\n',1),'#include "engine/CThingBaseDef.h"\n'+NI,'''void CTCNymph::OnInitialActivate()
+{
+    CTCBase::OnInitialActivate();
+    ParentThing->GetPBaseDef()->GetSubDef(&PDef);
+    CanAttack = true;
+    ReadyToAttack = false;
+    ReadyToSummon = false;
+    LastTargetTick = 0;
+    HasBeenInLimbo = false;
+    FlyingAround = false;
+    HasSpline = false;
+    BeenHit = false;
+    FadeCounter = 0;
+    TotalFadeTime = 0;
+    FlightSpline.SetControlPointSize(5);
+}
+''')
+fun('0071ae90','CTCEmoteIcon::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&) -- draws the icon or the text while the timer runs, else the primitive goes','?DrawPreparePrimitivesForRendering@CTCEmoteIcon@@UAEXABVCEnginePrimitivePrepareInfo@@@Z','147 bytes, `ret 4`, a slot of the class table 0x01265ABC. CEnginePrimitiveHandle::Clear is expanded.\n// Callees: CPlayerGui::IsOpen 0x004374F0, CTCEmoteIcon::DrawEmoteTypeIcon 0x0071AD20, CTCEmoteIcon::DrawEmoteTypeText 0x0071AB20.',ED.replace(B,B+'#define FABLE_RETAIL_CPLAYERGUI\n#define FABLE_RETAIL_CPLAYERGUI_ISOPEN_PASS26\n#define FABLE_RETAIL_CTHING_LOADSINGLE\n#define FABLE_RETAIL_CTHING_ISPLACED\n#define FABLE_RETAIL_CTHING_DRAWABLE\n',1),EI+'#include "engine/CPlayerGui.h"\n#include "engine/CTBaseSingletonNoDefaultAlloc.h"\n','''void CTCEmoteIcon::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
+{
+    if (ActiveTimer != 0 && Enabled && CPlayerGui::Get().IsOpen() && ParentThing->DrawIsDrawable()) {
+        if (EmoteType == EMOTE_TYPE_ICON) {
+            DrawEmoteTypeIcon(info);
+            return;
+        }
+        if (EmoteType == EMOTE_TYPE_TEXT) {
+            DrawEmoteTypeText(info);
+            return;
+        }
+    }
+    PrimitiveHandle.Clear();
+}
+''')
+fun('0071ab20','CTCEmoteIcon::DrawEmoteTypeText(const CEnginePrimitivePrepareInfo&) const -- the text over the head of a thing that is near the centre of detail','?DrawEmoteTypeText@CTCEmoteIcon@@ABEXABVCEnginePrimitivePrepareInfo@@@Z','244 bytes, `ret 4`. It draws within 24 units (576 = 24 * 24).\n// Callees: CTCBase::PeekWorld 0x00686A80, CThing::GetPos 0x004C73D0, CWorld::GetGameLODCentre (slot 8), CTCGraphicAppearance::GetStaticFocalPosIfLoaded 0x004C11F0,\n// CTCBase::PeekComponent 0x00686D60, CEnginePrimitiveText 0x004C3120, CIEngine::AddPrimitive (slot 20), ~CWideString 0x0099B510.\n// Global: g_EmoteTextHeight 0x01381044 (descriptive name).',ED.replace(B,B+'#define FABLE_RETAIL_STEALTH_DRAW\n#define FABLE_RETAIL_C3DVECTOR_SQUAREDMAGNITUDE_ZYX\n#define FABLE_RETAIL_CWORLD\n#define FABLE_RETAIL_CTCBASE_COMPONENT\n#define FABLE_RETAIL_CRGBCOLOUR\n#define FABLE_RETAIL_CIENGINE\n#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_STATIC_FOCAL\n',1),EI+'#include "engine/CWorld.h"\n#include "engine/CMainGameComponent.h"\n#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"\n#include "engine/EEngineInterpolationSet.h"\n#include "engine/CEnginePrimitiveText.h"\n#include "engine/CEnginePrimitivePrepareInfo.h"\n#include "engine/CIEngine.h"\n\nextern float g_EmoteTextHeight;                                          // 0x01381044\n','''void CTCEmoteIcon::DrawEmoteTypeText(const CEnginePrimitivePrepareInfo& info) const
+{
+    const CWorld& world = PeekWorld();
+    const C3DVector& pos = ParentThing->GetPos();
+    if ((world.GetGameLODCentre() - pos).GetSquaredMagnitude() < 576.0f) {
+        C3DVector focal;
+        if (ParentThing->GetTCGraphicAppearance()->GetStaticFocalPosIfLoaded(focal)) {
+            focal.Z += g_EmoteTextHeight;
+            const CFontBank& font = PeekComponent().PeekDebugFont();
+            CEnginePrimitiveText text(ParentThing->GetUniqueID(), focal, EmoteScale * 1.4f, EmoteText, font, CRGBColour(255, 255, 255, 255), true,
+                                      ENGINE_INTERPOLATION_SET_ALWAYSUPDATE);
+            info.Engine.AddPrimitive(text);
+        }
+    }
+}
+''')
