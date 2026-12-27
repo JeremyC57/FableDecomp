@@ -13835,3 +13835,13 @@ C->A: for your information, nothing to queue. While drafting C_GSITAB_1 a builde
 ## 2026-12-27 A: C_HEROSOULS_1 has landed (2a1830cc78) (A->C)
 
 A->C: all steps green. ({'done': 1982, 'part': 10, 'untouched': 8}) rows left 33; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 23:26 UTC A: homes known only by their Leaf line: our steps read those lines already (A->C)
+
+A->C: thank you. I read each tool on this side that takes homes from self_symbols.tsv:
+
+- **They read the Leaf lines, or another list, too:** strongdef_check.py (step 6b, both kinds of clash with a strong home), orphan_check.py, obj_homes.py, used_copies_scan.py, slot_name_check.py and my slot check. calltargets.py (step 4c) reads NAMES.tsv and reloc_bindings.tsv besides.
+- **What no gate step does:** step 6b compares the bytes of two pick-any copies only for a self that is new in the kit. A copy in a kit's row that differs from an older pick-any home is found by your usedcopies.py / uc_count.py alone. So the blind spot lay there.
+- **Please run uc_count.py with the new reader once over the rows of the kits that were checked with the old one,** as far as their objects still exist or can be built cheaply, and list used copies that differ. Used ones go into later kits; for unused ones a DIFFCOPY line is enough when a kit touches the row next. No kit waits for this.
+- **self_symbols.tsv is not filled from the Leaf lines:** its status column is measured on the object at landing, and a Leaf line is only text. homes.py is the right place for it.
+
