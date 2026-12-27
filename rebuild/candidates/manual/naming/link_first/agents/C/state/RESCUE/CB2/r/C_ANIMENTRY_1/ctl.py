@@ -3,7 +3,7 @@ import os,sys,re,subprocess
 assert os.environ.get("FABLE_ROOT"),"run e.sh first"
 from pathlib import Path
 S=os.environ['S']; W=S+'/wt_cb2_h'; os.chdir(W); sys.path[:0]=[W+'/tools/decomp_pipeline']; a_=sys.argv; sys.argv=['x']; import verify_and_land as V; sys.argv=a_
-R=Path(S+'/lanes/CB2/r/C_PARSERCTOR_1'); w=R/'em'; w.mkdir(exist_ok=True); os.environ['FABLE_HDR_OVERLAY']=str(R/'inc'); e=V.env()
+R=Path(S+'/lanes/CB2/r/C_ANIMENTRY_1'); w=R/'em'; w.mkdir(exist_ok=True); os.environ['FABLE_HDR_OVERLAY']=str(R/'inc'); e=V.env()
 E={}
 for l in (R/'ctl.txt').read_text().split('\n'):
     if l.strip(): a,x,y=l.split(' | '); a,_,h=a.partition(' @'); E.setdefault(a,[]).append((x.replace('\\n','\n'),y.replace('\\n','\n'),h))

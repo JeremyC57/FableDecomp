@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/45/CIVPointerRecord_CIVPointerRecord_00450bba.cpp b/rebuild/src/compiled/00/45/CIVPointerRecord_CIVPointerRecord_00450bba.cpp
-index 10755f1..9044708 100644
+index 10755f1..60f7f21 100644
 --- a/rebuild/src/compiled/00/45/CIVPointerRecord_CIVPointerRecord_00450bba.cpp
 +++ b/rebuild/src/compiled/00/45/CIVPointerRecord_CIVPointerRecord_00450bba.cpp
-@@ -1,32 +1,20 @@
+@@ -1,32 +1,19 @@
 -// CIVPointerRecord::~CIVPointerRecord() -- destructor of a record whose only non-trivial member is a CIVCountedPointer at +0x0c
 -// Leaf: ??1CIVPointerRecord@@QAE@XZ
 -// Retail: Fable.exe @ 0x00450BBA, 26 bytes; catalog label "_Dest_val<allocator<pair<EAnimComponent,CIVCountedPointer<..>>>>" is
@@ -22,7 +22,6 @@ index 10755f1..9044708 100644
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
 +#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR
 +#define FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY
 +#include "engine/CAnimationEntry.h"
  #pragma optimize("s", on)

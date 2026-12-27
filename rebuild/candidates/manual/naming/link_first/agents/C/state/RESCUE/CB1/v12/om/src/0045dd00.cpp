@@ -1,0 +1,21 @@
+// COpinionReactionMaskDef::Copy(const CDefClassBase*) -- assigns another definition of the same class
+// Leaf: ?Copy@COpinionReactionMaskDef@@UAEXPBVCDefClassBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045DD00, 5 bytes, a `jmp` to operator= 0x0045DD05; slot 19 of the class table 0x01233D84.
+// Name: NAMES
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_OPINION_REACTION_MASK_PASS29
+#define FABLE_RETAIL_COPINIONREACTIONMASKDEF_DEF_OVERRIDES
+#define FABLE_RETAIL_STLP_MAP
+#include "fable_string.h"
+#include "engine/CParentDefClassBase.h"
+#include "engine/EOpinionReactionType.h"
+#include "stlport/fable_map.h"
+#pragma optimize("s", on)   // the compiler's own members of the class take the setting that holds here
+#include "engine/COpinionReactionMaskDef.h"
+
+void COpinionReactionMaskDef::Copy(const CDefClassBase* other)
+{
+    *this = *static_cast<const COpinionReactionMaskDef*>(other);
+}

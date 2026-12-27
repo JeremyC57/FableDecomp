@@ -914,3 +914,15 @@ RULE (main, 27 Dec): tests ask nothing of freed memory (_msize or content of a f
 - 22:25:48 ANIMENTRY: header switch CANIMATIONENTRY_SIZE_BODIES / DTOR_SIZE_BODY works for all 17 header rows (tri.py t9): own same, copies IDENTICAL; next: homes, the hand-written 18
 - 22:27:00 main: census full at 3364ed7b55; CAnimationEntry.h ACCEPTED (#error if ASSIGN switches missing DONE; comment 'home 0x00450BBA' DONE; README: Release specialisation = form for the size-mode inliner, no PDB evidence for a function of its own, no object writes a copy (6b)). PARSERCTOR queued
 - 22:31:15 main YES to TWONAME_OK line 0129aaf4 for PARSERCTOR only (README on top: three names at HEAD, two with kit; 005dcf70 in ANIMENTRY, which must pass twoname without list); queued again. ANIMENTRY README: STLport/PDB evidence for std::swap 005e1020, __unguarded_partition 005e2100, no other row binds old names; open rows that resist stay open work
+- 22:36:32 ANIMENTRY: ALL 35 rows cured in v/ (hand.py + v/{005e3c60_q3,005dd440_q,005e38c0_q,00843a80_a}); key: resize/fill_insert/overflow bodies VISIBLE (as retail) lets the compiler release with dec [ecx+4]; homes.py checks all copies vs homes: IDENTICAL. Next: put into e/ with comments (mk_e.py), thin rows 005e36b0 0084aac0 006a08b0 006a08f0 follow parents
+- 22:38:01 FILLINSERT old chain (mine, pids 3359 5801 5812 1992 1993) stopped by id: header changed after its start; chainafter 15615 runs it anew
+- 22:40:45 ANIMENTRY e/ all 35 written by mk_e.py and checked (finc.py), HEAD tests all PASS (tst.py; 32 of them run alone on a model). Now new real tests b/ for 005e0e20 005e1020 005e1740 005e1820 005e18b0 005e2100 005e2e50 005e3b50 005e32f0 005e38c0 005e36b0 005e3c60 (mkt12.py); keep HEAD tests of the other rows
+- 22:42:38 PARSERCTOR PRE6 OK 22:40:56, shaseq started
+- 22:45:01 PARSERCTOR sha 4b670b991e sent to main, wait for accepted -> gate
+- 22:47:09 PARSERCTOR ACCEPTED, README empty table out; gate started on dc2102d357
+- 22:49:19 ANIMENTRY rd.py, DESCRIPTIVE, CATALOG_EDITS, ctl2 done; next chain (after 15615 ends) 
+- 22:51:28 PARSERCTOR GATES_PASS dc2102d357, verdict sent
+- 22:53:19 CONSOLE used copies 0/0 in rd.py, chain started; ANIMENTRY chain at hdreqd, all fine so far (NEW 0)
+- 22:53:44 main: PARSERCTOR stored 631bc0e163. ANIMENTRY header diff accepted, build when chain through; FILLINSERT sha + header diffs + result of 36,000 rows
+- 22:56:14 Pick-any notes for PKD written into e/00bcd660 00bcdee0 009eb220; CONSOLE PKD.tsv (emitter 00501450), CConsole.h order fixed (chain must run again)
+- 22:57:17 ANIMENTRY chain clean, build queued on 5eb9a6a18c

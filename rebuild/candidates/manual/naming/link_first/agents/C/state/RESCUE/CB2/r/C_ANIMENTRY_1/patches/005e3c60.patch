@@ -1,0 +1,119 @@
+diff --git a/rebuild/src/compiled/00/5e/vectorpairunsignedlongCAnimationEntry_resize_005e3c60.cpp b/rebuild/src/compiled/00/5e/vectorpairunsignedlongCAnimationEntry_resize_005e3c60.cpp
+index e277054..e0382c0 100644
+--- a/rebuild/src/compiled/00/5e/vectorpairunsignedlongCAnimationEntry_resize_005e3c60.cpp
++++ b/rebuild/src/compiled/00/5e/vectorpairunsignedlongCAnimationEntry_resize_005e3c60.cpp
+@@ -1,5 +1,5 @@
+ // vector<pair<unsigned long, CAnimationEntry> >::resize(size_type n) -- resize(n, value_type()): the default pair (key 0, both def strings -1, no component map) built in a 20-byte frame temporary, passed by const reference, then destroyed (its counted component pointer released)
+-// Leaf: ?resize@CAnimationPairVector@@QAEXK@Z
++// Leaf: ?resize@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E3C60, length 68 bytes (+ int3 padding). No callers in
+ // the shipped build.
+ // Callees: vector<pair<unsigned long, CAnimationEntry> >::resize(size_type, value_type) @ 0x005E39E0 (the
+@@ -13,80 +13,29 @@
+ // (CIVCountedPointer<CAnimComponentMap>: count at +4, virtual destroy at slot 1).
+ // Shape: the default pair is a temporary bound to the const reference (`lea eax,[esp]`), its scalar
+ // stores scheduled around the pushes; `this` stays in ecx for the call; the temporary's destructor is
+-// the inlined counted-pointer release (`test ; je ; dec [ecx+4] ; jne ; call [vt+4]`), written as a
+-// Release() on the pointee through DecRefToZero(long&). The slot load lands straight in ecx only with a same-TU
+-// stand-in body for the two-argument resize that MAY store a non-constant pointer into the temporary's component
+-// field (without a body the temporary's address escapes and the lane loads the slot into eax and copies it to ecx;
+-// a body that only reads the value lets VC7.1 prove the field is still 0 and drop the release altogether).
+-#include "fable_compiler.h"
+-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+-struct CRefCounted {                                        // second base: the count sits at +4 behind the vptr
+-    long m_count;
+-};
+-
+-struct CCountedVirtual {
+-    virtual void v00();
+-    virtual void Destroy();                                 // slot 1
+-};
+-
+-class CAnimComponentMap : public CCountedVirtual, public CRefCounted { public:
+-    void Release()                                          // on the object: `this` stays in ecx for the virtual call
+-    {
+-        if (DecRefToZero(m_count))
+-            Destroy();
+-    }
+-};
+-
+-class CDefString { public:
+-    long TablePos;
+-    CDefString() : TablePos(-1) { }
+-};
+-
+-struct CIVCountedPointer_AnimComponentMap {
+-    CAnimComponentMap* Object;
+-    CIVCountedPointer_AnimComponentMap() : Object(0) { }
+-    ~CIVCountedPointer_AnimComponentMap()
+-    {
+-        CAnimComponentMap* object = Object;
+-        if (object)
+-            object->Release();
+-    }
+-};
+-
+-class CAnimationEntry { public:
+-    long                               BankIndex;           // +0x00
+-    CDefString                         AnimName;            // +0x04
+-    CDefString                         GroupName;           // +0x08
+-    CIVCountedPointer_AnimComponentMap Components;          // +0x0c
+-    CAnimationEntry() { }
+-};
+-
+-struct SAnimationPair {                                     // pair<unsigned long, CAnimationEntry>: 20 bytes
+-    unsigned long   first;
+-    CAnimationEntry second;
+-    SAnimationPair() : first(0), second() { }
+-};
+-
+-struct CAnimationPairVector {                               // retail std::vector<pair<unsigned long, CAnimationEntry> >
+-    SAnimationPair* First;
+-    SAnimationPair* Last;
+-    SAnimationPair* End;
+-    void resize(unsigned long n, const SAnimationPair& value);   // 0x005E39E0
+-    void resize(unsigned long n);
+-};
+-
+-
+-#pragma auto_inline(off)
+-// Same-TU stand-in for vector::resize(n, value) @ 0x005E39E0 (the real body copies `value` into new elements): it may store a
+-// non-constant pointer into the value's component field, so VC7.1 keeps the release but knows the address goes no further.
+-__declspec(noinline) void CAnimationPairVector::resize(unsigned long n, const SAnimationPair& value)
+-{
+-    if (value.first == n)
+-        const_cast<SAnimationPair&>(value).second.Components.Object = (CAnimComponentMap*)Last;
+-}
+-#pragma auto_inline(on)
+-
+-void CAnimationPairVector::resize(unsigned long n)
+-{
+-    resize(n, SAnimationPair());
+-}
+\ No newline at end of file
++// the inlined counted-pointer release (`test ; je ; dec [ecx+4] ; jne ; call [vt+4]`).
++//   The two-argument resize, _M_fill_insert and _M_insert_overflow stand visible in this object and are called, as in Fable.exe: so the
++//   compiler sees that nobody keeps the temporary's address, and its component pointer is loaded straight into ecx. Their copies equal
++//   their homes 0x005E39E0, 0x005E32F0 and 0x005E31F0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN_FORCEINLINE
++#define FABLE_RETAIL_CANIMATIONENTRY_SIZE_BODIES
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_COPY_NOINLINE
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_STLP_FILL_NOINLINE
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CAnimationEntry.h"
++typedef std::pair<unsigned long, CAnimationEntry> CEntryPair;   // the element of CAnimationSet::Anims, 0x14 bytes
++template void std::vector<CEntryPair>::resize(unsigned int);

@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/5e/std_popheap_005e21f0.cpp b/rebuild/src/compiled/00/5e/std_popheap_005e21f0.cpp
+index 1b8f122..91a2196 100644
+--- a/rebuild/src/compiled/00/5e/std_popheap_005e21f0.cpp
++++ b/rebuild/src/compiled/00/5e/std_popheap_005e21f0.cpp
+@@ -15,6 +15,8 @@
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN_EARLY_RETURN
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
+ #define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN_FORCEINLINE
++#define FABLE_RETAIL_CANIMATIONENTRY_SIZE_BODIES
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
+ #include "engine/CIVCountedPointer.h"

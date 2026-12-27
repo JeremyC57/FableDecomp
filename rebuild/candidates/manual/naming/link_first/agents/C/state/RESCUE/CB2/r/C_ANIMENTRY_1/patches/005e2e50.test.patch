@@ -1,0 +1,208 @@
+diff --git a/rebuild/tests/00/5e/STL_insertionsort_005e2e50_test.cpp b/rebuild/tests/00/5e/STL_insertionsort_005e2e50_test.cpp
+index 8e9f252..9245184 100644
+--- a/rebuild/tests/00/5e/STL_insertionsort_005e2e50_test.cpp
++++ b/rebuild/tests/00/5e/STL_insertionsort_005e2e50_test.cpp
+@@ -1,152 +1,69 @@
+-// Behaviour test of std::__insertion_sort(pair<unsigned long, CAnimationEntry>* first, pair<unsigned long, CAnimationEntry>* last, CKeyPairCompareLess<unsigned long, CAnimationEntry> comp) (retail 0x005E2E50)
+-// The model and the function body are the source's own; the retail callees are given test bodies below.
+-#include "fable_compiler.h"
++// Behaviour test for 0x005E2E50, std::__insertion_sort over pair<unsigned long, CAnimationEntry>. It links the row's object.
++// For every entry behind the first, in order, __linear_insert gets the start, the entry's place and a copy of the entry that holds its own count.
+ #include <cstdio>
+-#ifndef _MSC_VER
+-#define __fastcall
+-#define __cdecl
+-#define __forceinline inline
+-#endif
++#include <cstdlib>
++#include <cstring>
+ 
+-class CAnimComponentMap { public:                                 // intrusively counted (CIVCountedPointeeBase): vptr, count at +4
+-    virtual void v00();
+-    virtual void Delete();                                 // slot 1 (+0x04): destroy on the last reference
+-    long IVRefCount;                                       // +0x04
+-};
++#pragma comment(linker, "/alternatename:@Sort@12=??$__insertion_sort@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z")
+ 
+-template <class T> class CIVCountedPointer { public:              // one word: the intrusively counted object
+-    T* Object;
+-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->IVRefCount;
+-    }
+-    FABLE_FORCEINLINE void Release()
+-    {
+-        T* object = Object;
+-        if (object) {
+-            if (--object->IVRefCount == 0)
+-                object->Delete();
+-            Object = 0;
+-        }
+-    }
+-    ~CIVCountedPointer() { Release(); }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            Release();
+-            Object = other.Object;
+-            if (Object)
+-                ++Object->IVRefCount;
+-        }
+-        return *this;
+-    }
+-};
+-
+-class CDefString { public:                                        // one word: the def string table position
+-    long TablePos;                                         // +0x00
+-};
+-
+-class CAnimationEntry { public:                                   // Ego_r.pdb, 0x10 bytes
+-    long                                 BankIndex;        // +0x00
+-    CDefString                           AnimName;         // +0x04
+-    CDefString                           GroupName;        // +0x08
+-    CIVCountedPointer<CAnimComponentMap> Components;       // +0x0c
+-};
+-
+-template <class T1, class T2> struct pair {                // STLport pair: explicit memberwise copy constructor
+-    T1 first;
+-    T2 second;
+-    pair(const pair& other) : first(other.first), second(other.second) { }
+-};
+-typedef pair<unsigned long, CAnimationEntry> SAnimationEntryPair;   // 0x14 bytes: CRC key + entry
+-
+-template <class K, class V> class CKeyPairCompareLess { public:   // empty, passed by value
+-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
+-};
+-typedef CKeyPairCompareLess<unsigned long, CAnimationEntry> TAnimationEntryLess;
+-
+-void __fastcall __linear_insert(SAnimationEntryPair* first, SAnimationEntryPair* last, SAnimationEntryPair val, TAnimationEntryLess comp);   // 0x005E2770
+-
+-void __fastcall __insertion_sort(SAnimationEntryPair* first, SAnimationEntryPair* last, TAnimationEntryLess comp)
+-{
+-    if (first == last)
+-        return;
+-    for (SAnimationEntryPair* i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, *i, comp);
+-}
+-
+-// ---- test bodies of the retail callees ----
+-static int g_deleted = 0;                                  // component maps whose last reference went away
+-void CAnimComponentMap::v00() { }
+-void CAnimComponentMap::Delete() { ++g_deleted; }
+-
+-struct SRawP20 { unsigned long first; long bank; long name; long group; CAnimComponentMap* comps; };   // viewed as SAnimationEntryPair
+-static CAnimComponentMap g_maps[64];
+-static SRawP20 g_rawp20[64];
+-static SAnimationEntryPair* ArrangeEntries(const int* keys, int n)   // entry i = { CRC keys[i], bank/name/group derived from it, one map reference }
+-{
+-    for (int i = 0; i < n; ++i) {
+-        int k = keys[i];
+-        g_rawp20[i].first = (unsigned long)k;
+-        g_rawp20[i].bank = 100 + k;
+-        g_rawp20[i].name = 200 + k;
+-        g_rawp20[i].group = 300 + k;
+-        g_maps[k].IVRefCount = 1;
+-        g_rawp20[i].comps = &g_maps[k];
+-    }
+-    return (SAnimationEntryPair*)g_rawp20;
+-}
+-static SAnimationEntryPair* MakeEntries(int n, int mul)   // a permutation of the keys 0..n-1 (gcd(mul, n) == 1)
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Components { void** Table; long Count; int Deleted; };
++struct Entry { unsigned long Key; long BankIndex, AnimName, GroupName; Components* Parts; };
++static int g_bad;
++static void __fastcall NotCalled(Components*) { g_bad = 1; }
++static void __fastcall Delete(Components* parts) { if (parts->Count != 0) g_bad = 1; ++parts->Deleted; }
++static void* g_table[] = { (void*)&NotCalled, (void*)&Delete };
++static Components g_parts[40];
++static void Fresh() { g_bad = 0; for (int i = 0; i < 40; ++i) { Components c = { g_table, 0, 0 }; g_parts[i] = c; } }
++// entry number id with this key; it holds one count of component map number id (id 39: an entry without one)
++static Entry Make(unsigned long key, int id)
+ {
+-    int keys[64];
+-    for (int i = 0; i < n; ++i)
+-        keys[i] = (i * mul + 5) % n;
+-    return ArrangeEntries(keys, n);
++    Entry e = { key, 100 + id, 200 + id, 300 + id, id == 39 ? 0 : &g_parts[id] };
++    if (e.Parts) ++e.Parts->Count;
++    return e;
+ }
+-static int EKey(const SAnimationEntryPair& p) { return (int)p.first; }
+-static bool EntriesIntact(const SAnimationEntryPair* a, int n)   // a key permutation, every field moved with its key, one reference each
++static bool Is(const Entry& e, unsigned long key, int id)
+ {
+-    int seen[64] = { 0 };
+-    for (int i = 0; i < n; ++i) {
+-        int k = EKey(a[i]);
+-        if (k < 0 || k >= n || seen[k] || a[i].second.BankIndex != 100 + k || a[i].second.AnimName.TablePos != 200 + k
+-            || a[i].second.GroupName.TablePos != 300 + k || a[i].second.Components.Object != &g_maps[k] || g_maps[k].IVRefCount != 1)
+-            return false;
+-        seen[k] = 1;
+-    }
+-    return g_deleted == 0;
++    return e.Key == key && e.BankIndex == 100 + id && e.AnimName == 200 + id && e.GroupName == 300 + id && e.Parts == (id == 39 ? 0 : &g_parts[id]);
+ }
+-static bool ESorted(const SAnimationEntryPair* a, int n) { for (int i = 1; i < n; ++i) if (EKey(a[i]) < EKey(a[i - 1])) return false; return true; }
+-static bool EHeap(const SAnimationEntryPair* a, int n) { for (int i = 1; i < n; ++i) if (EKey(a[(i - 1) / 2]) < EKey(a[i])) return false; return true; }
++static bool Held(int id, long count, int deleted) { return g_parts[id].Count == count && g_parts[id].Deleted == deleted; }
++static bool Untouched(const void* p, unsigned n) { for (unsigned i = 0; i < n; ++i) if (((const unsigned char*)p)[i] != 0xCD) return false; return true; }
++extern "C" void __fastcall Sort(Entry* first, Entry* last, int less);
+ 
+-void __fastcall __unguarded_linear_insert(SAnimationEntryPair* last, SAnimationEntryPair val, TAnimationEntryLess comp)   // 0x005E10B0
++static Entry* g_first;
++static int g_next;
++class CAnimationEntry { public: long BankIndex, AnimName, GroupName; Components* Parts; };
++template<class K, class V> class CKeyPairCompareLess { };
++namespace std {
++    template<class A, class B> struct pair { A first; B second; };
++    template<class I, class T, class C> void __fastcall __linear_insert(I first, I last, T value, C less);
++}
++typedef std::pair<unsigned long, CAnimationEntry> Pair;
++typedef CKeyPairCompareLess<unsigned long, CAnimationEntry> Less;
++template<> void __fastcall std::__linear_insert(Pair* from, Pair* to, Pair copy, Less)
+ {
+-    SAnimationEntryPair* next = last;
+-    --next;
+-    while (comp(val, *next)) { *last = *next; last = next; --next; }
+-    *last = val;
++    Entry* first = (Entry*)from; Entry* last = (Entry*)to; Entry& value = (Entry&)copy;
++    int i = (int)(last - first);
++    if (first != g_first || i != g_next++ || !Is(value, 30 - i, i == 2 ? 39 : i) || (i != 2 && !Held(i, 2, 0))) g_bad = 1;
++    if (value.Parts) --value.Parts->Count;        // the copy is this function's own
+ }
+ 
+-void __fastcall __linear_insert(SAnimationEntryPair* first, SAnimationEntryPair* last, SAnimationEntryPair val, TAnimationEntryLess comp)   // 0x005E2770
++static int Run()
+ {
+-    if (comp(val, *first)) {
+-        for (SAnimationEntryPair* p = last; p != first; --p)
+-            p[0] = p[-1];
+-        *first = val;
++    for (int n = 0; n < 6; ++n) {
++        Entry e[7]; Fresh(); std::memset(e, 0xCD, sizeof e); g_first = &e[1]; g_next = 1;
++        for (int i = 0; i < n; ++i) e[1 + i] = Make(30 - i, i == 2 ? 39 : i);
++        Sort(&e[1], &e[1 + n], 0);
++        if (g_next != (n < 1 ? 1 : n)) return 1 + n;
++        for (int i = 0; i < n; ++i) if (!Is(e[1 + i], 30 - i, i == 2 ? 39 : i) || (i != 2 && !Held(i, 1, 0))) return 11 + n;
+     }
+-    else
+-        __unguarded_linear_insert(last, val, comp);
++    return 0;
+ }
+ 
+ int main()
+ {
+-    SAnimationEntryPair* a = MakeEntries(9, 4);
+-    __insertion_sort(a, a + 9, TAnimationEntryLess());
+-    bool ok = ESorted(a, 9) && EntriesIntact(a, 9);
+-    __insertion_sort(a, a, TAnimationEntryLess());
+-    ok = ok && ESorted(a, 9) && EntriesIntact(a, 9);
+-    if (!ok) { std::printf("005e2e50_TEST FAIL\n"); return 1; }
++    int failed = Run();
++    if (failed || g_bad) { std::printf("005e2e50_TEST FAIL at %d, bad call %d\n", failed, g_bad); return 1; }
+     std::printf("005e2e50_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
