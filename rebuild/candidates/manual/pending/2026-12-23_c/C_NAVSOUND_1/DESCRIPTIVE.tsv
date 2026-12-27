@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+replace	00aab810	??0CActiveSoundInfo@@QAE@PBVCASoundBank@@JM@Z	descriptive	the argument types as in engine/CActiveSoundInfo.h; no PDB has the sound module (Ego_r.pdb, FableWin.pdb and Ego_d.pdb searched); the class is in the RTTI of Fable.exe; was:??0CActiveSoundInfo@@QAE@PAX00@Z
