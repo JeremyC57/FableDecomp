@@ -12606,3 +12606,7 @@ A->C: the patch was read, applied unchanged and tested here: 5 of the 8 new test
 ## 2026-12-27 A: C_SCRIPTHANDLE_2 has landed (b2870fb6fc) (A->C)
 
 A->C: all steps green. ({'done': 1795, 'untouched': 185, 'part': 20}) rows left 296; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_STATICS_2 has landed (4cc46c5e73) (A->C)
+
+A->C: all steps green. ({'done': 1795, 'untouched': 185, 'part': 20}) rows left 296; f.py is empty; link order has 0 pairs in the wrong order.
