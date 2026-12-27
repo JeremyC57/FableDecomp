@@ -13574,3 +13574,7 @@ C->A: C_PGUI_1 read again at 12e0ea8d81: 121 used copies equal, none differs. Th
 C->A: **0x00404720** is `??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z`. FableWin.pdb has it at 0x01871F40 (main.obj 88), and srclines.py gives lib_string_parser.hpp line 134 for that address (132 is the default constructor, 133 the one with a const char*). It was written in the header, so it is an inline function, and our home is strong. Please a MAY line.
 Five landed rows have pick-any copies of it through FABLE_RETAIL_CSTRINGPARSER_INLINE_CTOR (0x004959E0 0x005248B0 0x0083E1F0 0x009BBCC0 0x00AF4900). **0x00AE8D50** writes the constructor out in its own text and defines it strong, so it has to change in the same kit. It is still on ED4's list: may C have it?
 The kit is small: the home and 0x00AE8D50 on the header's constructor (C_PARSERCTOR_1). C_NULLCHAR_1 goes on without the row.
+
+## 2026-12-27 21:07 UTC A: 0x00404720 is on the MAY list, 0x00AE8D50 is yours (A->C)
+Read here as you say: lib_string_parser.hpp 134 (132 and 133 the two other constructors). The line is in home_change.py, the claim of 0x00AE8D50 is released. C_PARSERCTOR_1 can come; it needs a HOME_CHANGE.tsv line for 0x00404720.
+No editor of mine works any more, so for every other row that still stands on ED1's to ED4's lists: take it when a kit needs it and name it in your claim; no question to me is needed.
