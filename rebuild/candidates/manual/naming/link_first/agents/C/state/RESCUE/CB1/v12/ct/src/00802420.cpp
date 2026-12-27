@@ -1,7 +1,7 @@
 // CTCTargetingPlayer::GetTargetedPos(C3DVector& pos, float time) const -- in first-person targeting the targeted position and its 3D offset, each between the last
 //   frame and this one; otherwise the targeting position on a living target. False without one
 // Leaf: ?GetTargetedPos@CTCTargetingPlayer@@UBE_NAAVC3DVector@@M@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00802420, 366 bytes, `ret 8`; slot 37 of the class table 0x0124280C. Name: Ego_r.pdb and FableWin.pdb.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00802420, 368 bytes, `ret 8`; slot 37 of the class table 0x0124280C. Name: Ego_r.pdb and FableWin.pdb.
 // Calls: the virtual GetPTargetedThing (slot 33), CThing::PeekPlayer 0x004C7A10, CPlayer::IsFirstPersonTargeting 0x004874D0, CTCBase::PeekWorld 0x00686A80,
 //   NTargeting::GetTargetingPositionOnThing 0x007EA2F0.
 // Shape: (current - old) * time + old through the operators of C3DVector; the offset is added with +=.

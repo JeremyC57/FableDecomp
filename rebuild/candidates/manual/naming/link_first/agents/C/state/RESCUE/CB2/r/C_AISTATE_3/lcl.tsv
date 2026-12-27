@@ -1,0 +1,105 @@
+008fd255	-	-	CAIStateGroupBaseScaffold	-
+008fd288	-	-	-	../src/compiled/00/8f/CAIStateGroupBase_CAIStateGroupBase_008fd255.cpp
+008fd29b	CAIStateGroupBase	-	-	../src/compiled/00/8f/CAIStateGroupBase_CAIStateGroupBase_008fd255.cpp
+008fda12	CAIStateGroupBase CAIStateGroup_WorkBase	-	-	../src/compiled/00/90/CAIStateGroupWanderAroundShops_Alloc_00902556.cpp
+008fda24	-	-	-	../src/compiled/00/8f/CAIStateGroupStayNearSchool_Alloc_008ffe18.cpp
+008fec21	CAIStateGroup_MinionFindPersonalSpace	-	-	../src/compiled/00/90/CAIStateGroupMinionFindPersonalSpace_Alloc_00901f31.cpp
+008fec45	-	-	-	../src/compiled/00/90/CAIStateGroupMinionFindPersonalSpace_Alloc_00901f31.cpp
+008fec9c	CAIStateGroupBase CAIStateGroup_MinionReactToCriminal	-	-	../src/compiled/00/90/CAIStateGroupMinionReactToCriminal_Alloc_00901f6b.cpp
+008fecd0	-	-	-	../src/compiled/00/90/CAIStateGroupMinionReactToCriminal_Alloc_00901f6b.cpp
+008fecec	-	-	-	-
+008fed07	CAIStateGroup_MinionGuardReactToCriminal	-	-	../src/compiled/00/90/CAIStateGroupMinionGuardReactToCriminal_Alloc_00901f81.cpp
+008fed2b	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupMinionGuardReactToCriminal_Alloc_00901f81.cpp
+008fed51	CAIStateGroup_MinionGuardReactToBribe	-	-	../src/compiled/00/90/CAIStateGroupMinionGuardReactToBribe_Alloc_00901f97.cpp
+008fed75	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupMinionGuardReactToBribe_Alloc_00901f97.cpp
+008feed3	CAIStateGroup_MinionKidAnnoy	-	-	../src/compiled/00/90/CAIStateGroupMinionKidAnnoy_Alloc_00901fe7.cpp
+008feef7	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupMinionKidAnnoy_Alloc_00901fe7.cpp
+008fefb9	CAIStateGroup_MinionFaceHero	-	-	../src/compiled/00/90/CAIStateGroupMinionFaceHero_Alloc_0090209e.cpp
+008fefdd	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupMinionFaceHero_Alloc_0090209e.cpp
+008ff003	CAIStateGroup_MinionPutOutFires	-	-	../src/compiled/00/90/CAIStateGroupMinionPutOutFires_Alloc_009020b4.cpp
+008ff027	-	-	-	../src/compiled/00/90/CAIStateGroupMinionPutOutFires_Alloc_009020b4.cpp
+008ff04d	CAIStateGroup_MinionWatchFires	-	-	../src/compiled/00/90/CAIStateGroupMinionWatchFires_Alloc_009020ca.cpp
+008ff074	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupMinionWatchFires_Alloc_009020ca.cpp
+008ff09a	CAIStateGroup_MinionReactToCorpse	-	-	../src/compiled/00/90/CAIStateGroupMinionReactToCorpse_Alloc_009020e0.cpp
+008ff0be	-	-	-	../src/compiled/00/90/CAIStateGroupMinionReactToCorpse_Alloc_009020e0.cpp
+008ff38b	CAIStateGroup_SitRoundCampfire	-	-	../src/compiled/00/90/CAIStateGroupSitRoundCampfire_Alloc_0090221d.cpp
+008ff3b2	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupSitRoundCampfire_Alloc_0090221d.cpp
+008ff418	CAIStateGroup_MinionGuardReactToPlayerWithWeapon	-	-	../src/compiled/00/90/CAIStateGroupMinionGuardReactToPlayerWithWeapon_Alloc_00902294.cpp
+008ff43c	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupMinionGuardReactToPlayerWithWeapon_Alloc_00902294.cpp
+008ff4a2	CAIStateGroup_BanditSitRoundCampfire	-	-	../src/compiled/00/90/CAIStateGroupBanditSitRoundCampfire_Alloc_009022aa.cpp
+008ff4c6	-	-	-	../src/compiled/00/90/CAIStateGroupBanditSitRoundCampfire_Alloc_009022aa.cpp
+008ff4ec	CAIStateGroup_SeekEnemy	-	-	../src/compiled/00/90/CAIStateGroupSeekEnemy_Alloc_009022c0.cpp
+008ff514	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupSeekEnemy_Alloc_009022c0.cpp
+008ff53a	CAIStateGroup_SeekScriptTarget	-	-	../src/compiled/00/90/CAIStateGroupSeekScriptTarget_Alloc_009022d6.cpp
+008ff562	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupSeekScriptTarget_Alloc_009022d6.cpp
+008ff588	CAIStateGroup_StealthSeekEnemy	-	-	../src/compiled/00/90/CAIStateGroupStealthSeekEnemy_Alloc_009022ec.cpp
+008ff5b0	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupStealthSeekEnemy_Alloc_009022ec.cpp
+008ff9f2	CAIStateGroup_VillageTaskTorch	-	-	../src/compiled/00/90/CAIStateGroupVillageTaskTorch_Alloc_009023b6.cpp
+008ffa16	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupVillageTaskTorch_Alloc_009023b6.cpp
+008ffa3c	CAIStateGroup_VillageTaskPatrol	-	-	../src/compiled/00/90/CAIStateGroupVillageTaskPatrol_Alloc_009023cc.cpp
+008ffa60	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupVillageTaskPatrol_Alloc_009023cc.cpp
+008ffa86	CAIStateGroup_VillageTaskSecuritySweep	-	-	../src/compiled/00/90/CAIStateGroupVillageTaskSecuritySweep_Alloc_009023e2.cpp
+008ffaaa	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupVillageTaskSecuritySweep_Alloc_009023e2.cpp
+008ffb1a	CAIStateGroup_VillageTaskHorn	-	-	../src/compiled/00/90/CAIStateGroupVillageTaskHorn_Alloc_0090240e.cpp
+008ffb3e	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupVillageTaskHorn_Alloc_0090240e.cpp
+008ffba4	CAIStateGroup_KidWatchHopscotch	-	-	../src/compiled/00/90/CAIStateGroupKidWatchHopscotch_Alloc_00902424.cpp
+008ffbc8	-	-	-	../src/compiled/00/90/CAIStateGroupKidWatchHopscotch_Alloc_00902424.cpp
+008ffc78	CAIStateGroup_KidReactToBlockage	-	-	../src/compiled/00/90/CAIStateGroupKidReactToBlockage_Alloc_00902450.cpp
+008ffc9c	-	-	-	../src/compiled/00/90/CAIStateGroupKidReactToBlockage_Alloc_00902450.cpp
+008ffd3a	CAIStateGroup_MoveGoodsBase CAIStateGroup_WorkBase CAIStateGroup_WorkInWarehouse	-	-	../src/compiled/00/90/CAIStateGroupWorkInWarehouse_Alloc_009024ae.cpp
+008ffd5e	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupWorkInWarehouse_Alloc_009024ae.cpp
+008ffd84	CAIStateGroup_WorkSawingWood	-	-	../src/compiled/00/90/CAIStateGroupWorkSawingWood_Alloc_009024c4.cpp
+008ffda8	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupWorkSawingWood_Alloc_009024c4.cpp
+008ffdce	CAIStateGroup_WorkHammerAnvil	-	-	../src/compiled/00/90/CAIStateGroupWorkHammerAnvil_Alloc_009024da.cpp
+008ffdf2	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupWorkHammerAnvil_Alloc_009024da.cpp
+008fff74	CAIStateGroup_SitForMeal CAIStateGroup_UsesSeat	-	-	../src/compiled/00/90/CAIStateGroupSitForMeal_Alloc_009024f0.cpp
+008fff98	-	-	-	../src/compiled/00/90/CAIStateGroupSitForMeal_Alloc_009024f0.cpp
+008fffbe	CAIStateGroup_PrepareMeal	-	-	../src/compiled/00/90/CAIStateGroupPrepareMeal_Alloc_00902506.cpp
+008fffe2	CAIStateGroupBase	-	-	../src/compiled/00/90/CAIStateGroupPrepareMeal_Alloc_00902506.cpp
+009000bc	CAIStateGroupBase CAIStateGroup_JackOfBladesBase CAIStateGroup_WanderAroundShops CAIStateGroup_WorkBase CBaseIntelligentPointer CCharString CIntelligentPointer	-	-	../src/compiled/00/90/CAIStateGroupWanderAroundShops_Alloc_00902556.cpp
+009000ef	-	-	-	engine/CAIStateGroup_WanderAroundShops.h
+009000f2	-	-	-	../src/compiled/00/90/CAIStateGroupWanderAroundShops_Alloc_00902556.cpp
+0090010e	-	-	-	-
+00900173	CAIStateGroupBase CAIStateGroup_GoToPub CRightHandedSet	-	-	../src/compiled/00/90/CAIStateGroupGoToPub_Alloc_00902582.cpp
+009001d6	-	-	-	../src/compiled/00/90/CAIStateGroupGoToPub_Alloc_00902582.cpp
+00901f31	-	-	-	-
+00901f6b	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00901f81	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00901f97	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00901fe7	-	-	-	-
+0090209e	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+009020b4	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+009020ca	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+009020e0	-	-	-	-
+0090221d	-	-	-	-
+00902294	CAIStateGroup_MinionGuardReactToPlayerWithWeapon	-	-	engine/CAIStateGroup_MinionGuardReactToPlayerWithWeapon.h engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h rebuild_abi.h
+009022aa	-	-	-	-
+009022c0	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+009022d6	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+009022ec	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+009023b6	-	-	-	-
+009023cc	-	-	-	-
+009023e2	-	-	-	-
+0090240e	-	-	-	-
+00902424	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902450	-	-	-	-
+009024ae	-	-	-	-
+009024c4	-	-	-	-
+009024da	-	-	-	-
+009024f0	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902506	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902556	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+00902582	-	-	-	engine/CIntelligentPointer.h engine/CIntelligentPointer_SpeedDeletingDtor.h
+009126c0	CAIStateGroupBase CAIStateGroup_FlyingThingBase CCharString	-	CAIStateGroupBaseScaffold	engine/CAIStateGroup_FlyingThingBase.h
+00913490	-	-	-	-
+00918190	CAIStateGroupBase CAIStateGroup_Gaze CCharString CDefinitionManager CGameDefinitionManager	-	CAIStateGroupBaseScaffold	engine/CAIStateGroupBase.h engine/CAIStateGroup_Gaze.h engine/CGameDefinitionManager.h fable_string.h
+00918ee0	CCharString	-	-	../src/compiled/00/91/CAIStateGroupGaze_CAIStateGroupGaze_00918190.cpp
+00919a40	CAIStateGroupBase CAIStateGroup_BuyFromSeller CCharString	-	-	engine/CAIStateGroup_BuyFromSeller.h engine/CAIStateGroup_WorkBase.h
+0091a570	CAIStateGroup_BuyFromSeller	-	-	../src/compiled/00/91/CAIStateGroupBuyFromSeller_CAIStateGroupBuyFromSeller_00919a40.cpp
+00932980	S	-	-	engine/CAIStateGroup_MinionGuardReactToCriminal.h
+00933300	CAIStateGroup_MinionGuardReactToBribe_Methods	-	-	-
+009445b0	CAIStateGroup_WorkSawingWood_Methods	-	-	-
+009445f0	CAIBrain CAIStateGroup_WorkSawingWood_Methods CTCUserActionPointBase	-	-	engine/CAIBrain.h engine/CTCUserActionPointBase.h engine/CThingAICreature.h engine/CThingObject.h fable_string.h
+00944690	CAIBrain CAIStateGroup_WorkSawingWood_Methods CTCUserActionPointBase	-	-	engine/CAIBrain.h engine/CTCUserActionPointBase.h engine/CThingAICreature.h engine/CThingObject.h fable_string.h
+00944cd0	CAIStateGroup_WorkHammerAnvil_Methods	-	-	-
+00944d10	CAIBrain CAIStateGroup_WorkHammerAnvil_Methods CTCUserActionPointBase	-	-	engine/CAIBrain.h engine/CTCUserActionPointBase.h engine/CThingAICreature.h engine/CThingObject.h fable_string.h

@@ -787,3 +787,15 @@ after pretrial: python3 t/vtgoneunw.py KIT write (VT_GONE lines of the unwind ro
 - 04:14 main: C_CTCLIST_1 claims done (also 004db72d, 004e7578: only the one call, HEAD's name of 004e34ec is ~vector<pair<..>>); MAY for 004e2763 004e3ee1 0075fc40 asked, NO BUILD before the answer; say which type 004e407d / 004e4d7e has; targeting rows only without another family's header. Order: BC2, SHOTTAB, HERO, CTCLIST. Folders run_/run_pre_ of C_BANK_CLASS_1 and C_CODACTOR_1 may go
 - 04:16 deleted the four run folders of C_BANK_CLASS_1 and C_CODACTOR_1 (landed; main's word)
 - 04:22 BC2: the built kit has 512 rows = 56 edited, 283 joined, 173 unwind; 38 of my 550 are not in it: 29 (00c207xx-00c21a50) only differed by the tree path in __FILE__ (compare artifact), 9 unwinds include a file whose change is comments only. README to be corrected; tell main
+- 04:16 main: C_CTCLIST_1 has all MAY lines (004e2763 004e3ee1 0075fc40), 004db72d and 004e7578 free; nothing open with A
+- 04:22 C_SHOTTAB_1: tree on e916735f30, old names 0, flagline 0, descwas 0, nocache done; ready to build after BC2
+- 04:20 C_CTCLIST_1 grows by 8: 004debd4 004e1023 (CTCTargetingSpirit, header engine/CTCTargetingSpirit.h FABLE_RETAIL_VT_CTCTARGETINGSPIRIT) and 004e2250 004e37a3 00802420 008039a0 004d7a76 (CTCTargetingPlayer, header engine/CTCTargetingPlayer.h: _GETTARGETEDPOS, FABLE_RETAIL_VT_CTCTARGETINGPLAYER) all EQUAL; 008039a0 has unused differing copies of ~CDefPointer/Release (as sister 00802d10). Claims to ask: 004e1023 004e37a3 00802420 004d7a76 + 2 headers
+- 04:22 C_CTCLIST_1: 004e1b46 (new, thin of 004e3401) and 004e7578 (calls ~vector) EQUAL. 004e407d/004e4d7e both 5-byte jmps to 004e34ec without callers: one ~CVectorMap, one ~CArray<pair>; cannot be told which
+- 04:26 the machine restarted (uptime 0 at 04:25); BC2's build was CHECKED and its second pre-check had passed, the chain stopped after that: chain started again
+- 04:32 after the restart: one known row equals (004db72d, 004dbb6d, 004dd487 tests and objects), chain running since 04:29
+- 04:40 BC2: chain ended; step 7b stopped at HEAD's side: 512 own_head objects = 49,438 characters of command line, over the limit of Windows (32,767), rc=1 and empty link.log. With a trial copy of lnk.py that uses a response file (t/lnk_rsp.py): new side same log, gained 0. The gate's own step 7b would stop with 7 "gained": tell main/A (lnk.py is theirs). Objects comparison made again on 0d60d96a12, running (v12/kb2/objs.out, objlog.out OBJEND)
+- 04:38 C_SHOTTAB_1 build started (b3.sh, head 0d60d96a12)
+- 04:55 BC2: nine unwind rows added (pm/nine.py; old inputs k/save_bc2), build again on 0d60d96a12; SHOTTAB build stopped, start after it
+- 04:48 BC2 build started again on 4d7a6a91be (A's lnk.py)
+- 04:55 CTC: all tests written/PASS, desc.py, newrow.py, after_finish.sh ready; mkkit when W is free
+- 05:50 BC2 built (521), tests 0 not PASS, 550 objects again 0 different; tracker stop on 012117a5 012117ad (first spelling), proposal for land_check.sh line 703 sent to main; running the rest of the chain by hand

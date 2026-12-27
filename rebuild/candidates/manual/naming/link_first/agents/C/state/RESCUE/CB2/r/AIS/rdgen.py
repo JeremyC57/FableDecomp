@@ -17,7 +17,7 @@ BODY='The default constructors of %d AI state groups are compiler-generated in b
 PROBLEM='%d of the rows wrote their class as a small local model, so the class table in the object had fewer slots than in Fable.exe. Now each class has one file: the one of its `Alloc` function, on the shared header. The rows of the constructor and of the deleting destructor include it and have no code of their own.'%_loc
 _K3='C_AISTATE_3' in M
 OPEN='Nothing of this kit. State groups with a derived class in the same source file, groups without an `Alloc` factory and the constructors that the PDBs mark as written follow in C_AISTATE_5. '+('VillageTaskPickCrops (0x008FFAD0, 0x008FFAF4, 0x009023F8)' if _K3 else 'IceTrollIcicleAttack (0x00901310, 0x00901338, 0x00902B32)')+' stays as it is at HEAD and comes with the kit of the constructors whose section alignment changes at an address that is a multiple of 16.'
-_hn=[l.rstrip('\n').split('\t') for l in open(M+'HAND0.tsv') if l.strip()]; _s0={c['slot0_row'] for c in C}; _vh=[q for q in _hn if q[0] not in _s0 and q[2][:3] not in ('??0','??_')]
+_hn=[l.rstrip('\n').split('\t') for l in open(M+'HAND0.tsv') if l.strip()]; _s0={c['slot0_row'] for c in C}; _vh=[q for q in _hn if q[0] not in _s0 and q[2][:3] not in ('??0','??1','??_')]
 _ovc=[c['class'] for c in C if '_OVERRIDES' in open(M+'inc/'+c['header']).read()]
 for c in _ovc:
     s='FABLE_RETAIL_'+c.upper()+'_OVERRIDES'; h=open(M+'inc/engine/%s.h'%c).read(); b=re.search(r'(?ms)^#ifdef %s\b.*?^#endif'%s,h)[0]

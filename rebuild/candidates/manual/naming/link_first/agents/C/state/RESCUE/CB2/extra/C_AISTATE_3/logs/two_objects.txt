@@ -1,0 +1,40 @@
+Built objects of 0x00919A40 and 0x00918190: every function against its home in Fable.exe, then the class tables (vtgate2.py).
+== 00919a40.new.obj
+  0x008FD255 26 EQ ??0CAIStateGroupBase@@QAE@XZ
+  0x008FD288 19 EQ ??1CAIStateGroupBase@@UAE@XZ
+  0x008FDA24 5 EQ ??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ
+  0x008FD29B 28 EQ ??_GCAIStateGroupBase@@UAEPAXI@Z
+  0x008FDA12 18 EQ ??0?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QAE@XZ
+  0x008FDA2E 28 EQ ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
+  0x00919A40 39 EQ ??0CAIStateGroup_BuyFromSeller@@QAE@XZ
+  0x0091A570 30 EQ ??_GCAIStateGroup_BuyFromSeller@@UAEPAXI@Z
+  functions 8 not equal 0
+== 00918190.new.obj
+  0x008FD255 26 EQ ??0CAIStateGroupBase@@QAE@XZ
+  0x008FD288 19 EQ ??1CAIStateGroupBase@@UAE@XZ
+  0x008FD29B 28 EQ ??_GCAIStateGroupBase@@UAEPAXI@Z
+  no home 5 ??1?$CIntelligentPointer@VCThingGameObject@@@@UAE@XZ
+  0x00918170 18 EQ ??0?$CIntelligentPointer@VCThingGameObject@@@@QAE@XZ
+  no home 30 ??_G?$CIntelligentPointer@VCThingGameObject@@@@UAEPAXI@Z
+  no home 12 ??0CAIStateGroupBaseScaffold@?A0x967de4f4@@QAE@XZ
+  0x00918150 27 EQ ??1CAIStateGroup_Gaze@@UAE@XZ
+  0x00918190 156 EQ ??0CAIStateGroup_Gaze@@QAE@XZ
+  no home 20 ??_C@_0BE@MFGAENHE@GAZE_AT_WORK_MARKER?$AA@
+  no home 28 ??_C@_0BM@CHOMFIAI@GAZE_OUT_OF_BUILDING_MARKER?$AA@
+  0x00918EE0 48 EQ ??_GCAIStateGroup_Gaze@@UAEPAXI@Z
+  no home 29 ?DestroyGaze@?A0x967de4f4@@YAXPAVCAIStateGroup_Gaze@@@Z
+  functions 13 not equal 0
+00919a40.new.obj ??_7?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@6B@ retail 01289890 slots 14 OK notes 0
+  0 OK 008fda2e ??_E?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00919a40.new.obj ??_7CAIStateGroupBase@@6B@ retail 01288c60 slots 14 OK notes 0
+  0 OK 008fd29b ??_ECAIStateGroupBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00919a40.new.obj ??_7CAIStateGroup_BuyFromSeller@@6B@ retail 0128ff0c slots 14 OK notes 0
+  0 OK 0091a570 ??_ECAIStateGroup_BuyFromSeller@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+00918190.new.obj ??_7?$CIntelligentPointer@VCThingGameObject@@@@6B@ retail 0127b4d8 slots 1 OK notes 0
+  0 OK 008bd570 ??_E?$CIntelligentPointer@VCThingGameObject@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00918190.new.obj ??_7CAIStateGroupBase@@6B@ retail 01288c60 slots 14 OK notes 0
+  0 OK 008fd29b ??_ECAIStateGroupBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00918190.new.obj ??_7CAIStateGroup_Gaze@@6B@ retail 0128fdec slots 16 OK notes 0
+  0 OK 00918ee0 ??_ECAIStateGroup_Gaze@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

@@ -1,4 +1,6 @@
 008fda12	??_7CAIStateGroup_WorkBase@@6B@	??_7?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@6B@	01289890
+008fda24	_ForwardTarget_008fd288	??1CAIStateGroupBase@@UAE@XZ	008fd288
+0091a570	?Dtor@CAIStateGroup_BuyFromSeller@@QAEXXZ	??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ	008fda24
 009445f0	?Terminate@CAIStateGroup_WorkSawingWood_Methods@@QAEXXZ	?Terminate@CAIStateGroupBase@@QAEXXZ	008fcf40
 00944690	?DestroyItem@CAIStateGroup_WorkSawingWood_Methods@@QAEXABVCCharString@@@Z	?DestroyItem@CAIStateGroupBase@@IAEXABVCCharString@@@Z	008fd1b0
 00944d10	?Terminate@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXXZ	?Terminate@CAIStateGroupBase@@QAEXXZ	008fcf40

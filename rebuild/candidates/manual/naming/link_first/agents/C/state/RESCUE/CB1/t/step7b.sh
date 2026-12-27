@@ -9,6 +9,6 @@ eval "$(sed -n '/^onetu() {/,/^}/p' $KT/land_check.sh)"; L0=$L; L=$R; n=$(onetu 
 [ "$(type -t onetu)" = function ] || { echo "7b: STOP onetu was not found in land_check.sh"; exit 1; }
 [ "$(echo $n | wc -w)" -gt 0 ] && [ "$(echo $h | wc -w)" -gt 0 ] || { echo "7b: STOP 0 objects to link"; exit 1; }
 for x in $n $h $d; do [ -s "$x" ] || { echo "7b: STOP object missing $x"; exit 1; }; done; rm -f $O/on/link.log $O/oh/link.log
-python3 -I $LT/c32x/work/lnk.py $O/on $n $d > $O/new.txt 2>&1; python3 -I $LT/c32x/work/lnk.py $O/oh $h $d > $O/head.txt 2>&1; for x in on oh; do [ -s $O/$x/link.log ] || { echo "7b: STOP no link log in $O/$x"; exit 1; }; done; echo $n $d > $O/objs_on; echo $h $d > $O/objs_oh; : > $O/nf
+python3 -I $LT/c32x/work/lnk.py $O/on $n $d > $O/new.txt 2>&1; python3 -I $LT/c32x/work/lnk.py $O/oh $h $d > $O/head.txt 2>&1; for x in on oh; do [ -f $O/$x/link.log ] || { echo "7b: STOP no link log in $O/$x"; exit 1; }; done; echo $n $d > $O/objs_on; echo $h $d > $O/objs_oh; : > $O/nf
 python3 $KT/lnk_gained.py $O/on/link.log $O/oh/link.log $NR/OPTION_S.tsv $O/nf --new-objs=$O/objs_on --head-objs=$O/objs_oh > $O/gained.txt 2> $O/excused.txt
 echo "7b: $(echo $n | wc -w) new objects, $(echo $d | wc -w) definers; new: $(head -1 $O/new.txt); HEAD: $(head -1 $O/head.txt); gained $(grep -c . $O/gained.txt)"; cat $O/gained.txt

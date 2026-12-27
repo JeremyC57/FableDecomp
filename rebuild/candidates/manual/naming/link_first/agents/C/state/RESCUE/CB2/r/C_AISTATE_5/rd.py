@@ -3,9 +3,10 @@ import re,os,glob
 _u=lambda a:'0x'+a.upper(); _g=open(M+'gen5.py').read(); _n={}
 for _x in ('A','OWN','CT','G0','D1'): exec(re.search(r'^%s=\{.*\}$'%_x,_g,re.M)[0],_n)
 A,CT,G0,D1=_n['A'],_n['CT'],_n['G0'],_n['D1']; CT=dict(CT,MinionReactToCrimeFromSleep='00900b81')   # 2026-12-27: moved here from C_AISTATE_2
+for _x in (A,CT,G0,_n['OWN'],D1): _x.pop('WorkInWarehouse',None)   # 2026-12-27: moved to C_AISTATE_3
 _H=[l.rstrip('\n').split('\t') for l in open(M+'HAND0.tsv') if l.strip()]
 _n0=sum(q[2].startswith('??_G') for q in _H)
-TITLE=SUBJECT='constructors, class tables and destructors of 23 more AI state groups come from their Alloc files, NROWS rows'
+TITLE=SUBJECT='constructors, class tables and destructors of %d more AI state groups come from their Alloc files, NROWS rows'%len(CT)
 BODY='The default constructors of these AI state groups are compiler-generated in both PDBs, so their classes no longer declare one (rule R1). The object of an Alloc function writes the constructor, the class table with all slots of Fable.exe, the deleting destructor in slot 0 and the destructor; the rows of these functions include that file.'
 PROBLEM='The rows of the constructors wrote their class as a small local model, so the class table in the object had fewer slots than in Fable.exe. Now the file of the `Alloc` function writes the table, on the shared header. The rows of the constructor, the deleting destructor and the destructor include it and have no code of their own.'
 OPEN='Base classes without an `Alloc` factory (`MeleeCombatNearbyBase` and others) and constructors that the PDBs mark as written follow in C_AISTATE_2.'

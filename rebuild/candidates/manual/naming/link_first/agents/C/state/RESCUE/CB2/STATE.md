@@ -475,3 +475,15 @@ C_PSCTAB_1: main claimed 28 rows + 5 headers; do NOT edit engine/CBankFile.h. 00
 04:12 A's new form: _3 takes 00919a40+00918190 with whole tables, no VT_ACCEPT; _3 first in the queue when drafted. Old _3 build kept in keep/C_AISTATE_3_old (records unchanged), w_/run_ removed. SIMPLEPOOL + 00a25b20 00a26290 00a265b0 (claims to ask).
 04:25 A's form on shared headers: all 8 functions + 3 tables equal, even with implicit base ctor AND implicit base dtor (r/C_AISTATE_3/bfs/r.cpp): no DTOR_DECL switch needed. New switches: WORKBASE_CTOR_DECL, BUYFROMSELLER_VIRTUALS
 04:45 tools/hand0.py = one reader of HAND0.tsv, used by 16 scripts (tools/, r/); tabreadme has a table of callees/data now
+04:30 machine restarted 04:25: q.sh and shaseq of _1 started again; _1 PRE6 OK 04:23:46 (d02c3f15a7)
+04:40 _3 GO stopped: 008ffd3a (outside) had unused differing ~WorkBase copy -> 009024ae 008ffd3a 008ffd5e + CAIStateGroup_WorkInWarehouse.h moved _5 -> _3 (105; _5 82). _1: 3 HOME_CHANGE lines out (pick-any at HEAD), shaseq again
+04:46 sent C_AISTATE_1 sha a081830079 (105)
+04:49 gate C_AISTATE_1 started on 4d7a6a91be (main accepted a081830079)
+04:57 C_AISTATE_1 PASSED on 4d7a6a91be, told main; INVSCREEN pre-check again with SELF_MULTI_OK; _3 building
+05:05 _1 stored; _5 HOME_CHANGE trimmed (00900b81)
+05:22 INVSCREEN 54 rows (+005bc754 005bc9c8 005bd597, claimed), allslots.py new: all waiting drafts clean (_5: 008ff744 comes with _1); SIMPLEPOOL queued again
+05:20 _1 landed (94d8193727); _3 rebuild on it running; INVSCREEN hdreqd 16734 rows outside 0; _5 rebased, queued last
+05:39 _3 PRE6 OK 05:37:57 (105, step 6 105/0 no record), shaseq running; logs/two_objects.txt
+05:50 sent _3 sha 6008630c0b (105)
+05:58 _3 new sha 1feba66f50 sent. LATER: MinionReactToCriminal.h _OVERRIDES #endif; _2: add rows 00918230 009182b0 009182d0 00927c00 to GAZE_CTOR_DECL comment
+05:52:16 gate _3 started on 6376ea585e

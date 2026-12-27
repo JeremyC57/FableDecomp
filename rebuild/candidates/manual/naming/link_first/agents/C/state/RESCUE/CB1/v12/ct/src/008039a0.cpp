@@ -43,18 +43,18 @@ bool CTCTargetingPlayer::IsTargetedThingInRange(unsigned long targeting_types) c
         return false;
     const CTCTargeted* ptc_targeted;
     GetPTargetedThing()->PeekTC(&ptc_targeted);
-    if (!(ptc_targeted->TargetingFlags & targeting_types))
+    if (!(ptc_targeted->GetTargetingFlags() & targeting_types))
         return false;
     if (targeting_types != 2 && PeekWorld().PeekMyPlayer()->IsZTargeting())
         return true;
     const CTCCarrying* ptc_carrying;
     CDefPointer<const CTargetingDef> ptarg_def(NULL_DEF);
-    GetParentThing().GetPBaseDef()->GetSubDef(&ptarg_def);
-    GetParentThing().PeekTC(&ptc_carrying);
-    float range = GetTargetingRangeForTargetType(targeting_types, *ptarg_def, GetParentThing(), ptc_carrying->GetThingInPrimarySlot());
-    const CThing& owner = GetParentThing();
+    (*ParentThing).PeekBaseDef().GetSubDef(&ptarg_def);
+    (*ParentThing).PeekTC(&ptc_carrying);
+    float range = GetTargetingRangeForTargetType(targeting_types, *ptarg_def, (*ParentThing), ptc_carrying->GetThingInPrimarySlot());
+    const CThing* owner = ParentThing;
     const C3DVector& target_pos = GetPTargetedThing()->GetPos();
-    const C3DVector& owner_pos = owner.GetPos();
+    const C3DVector& owner_pos = owner->GetPos();
     C3DVector offset(owner_pos.X - target_pos.X, owner_pos.Y - target_pos.Y, owner_pos.Z - target_pos.Z);
     bool in_range = offset.Y * offset.Y + offset.X * offset.X + offset.Z * offset.Z <= range * range;
     return in_range;

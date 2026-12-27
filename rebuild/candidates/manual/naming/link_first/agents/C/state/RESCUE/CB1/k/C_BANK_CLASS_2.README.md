@@ -1,6 +1,6 @@
 # C_BANK_CLASS_2: the old name of the sound bank goes, and libpk/CScriptHost.h with it
 
-Account C link-first kit, 512 rows: 56 edited, 283 joining rows with code, 173 joining unwind rows. It follows C_BANK_CLASS_1 directly and finishes it. No name, no byte, no class table and no compiler flag changes.
+Account C link-first kit, 521 rows: 65 edited, 283 joining rows with code, 173 joining unwind rows. It follows C_BANK_CLASS_1 directly and finishes it. No name, no byte, no class table and no compiler flag changes.
 
 ## Why
 
@@ -28,20 +28,27 @@ C_BANK_CLASS_1 gave the bank of the audio library its one class, `CStreamSoundBa
   - Each of the first four now says what the function does, its size and what it calls, read in Fable.exe.
   - The tests of 0x00C0EB40 and 0x00C0EC90 ran a copy of the function on classes of their own (`CWatcher`, `CScriptOwnerThing`). They run the row's own code on the shared classes now, with the same cases: an empty list and three groups; the flag off, then on with three of five samples without a reference. The order of the deletions is checked too.
 
-**What is left of the old name.** Nothing in the text under rebuild/src, rebuild/include, rebuild/tests and rebuild/oracles: @@OLDNAMES@@. The names of some files still have the word; files are not renamed for a name.
+- **Nine unwind rows whose parent is edited here** are rows of the kit, so that they get its full checks. Only their comments change:
+  - 0x012111C0, 0x01211200, 0x01211240 and 0x01213FD0: the first line gave the parent a placeholder name (`unattributed_Call...`); it is `PKCTRList<T>::ForEach` for `CDriver`, `CDeferredTrigger`, `CDriverGroup` and `CLoadMessage`.
+  - 0x01213F90: the first line named `CGameScriptInterface_EntitySetAsOpinionSource`; the parent is `CLoadLog::SetSourceName`.
+  - These five and 0x01213C05 now say which object the code destroys, read in Fable.exe.
+  - 0x012117A5, 0x012117AD, 0x01213BF0 and 0x01213C05 had no line with the parent's symbol (`// Leaf:`); they have one now.
+
+**What is left of the old name.** @@OLDNAMES@@ Files are not renamed for a name.
 
 ## The rows
 
 **Headers counted before the build.** Row files with an include line for them, before and after the kit: libpk/CBankProcessor.h 45 and 45, libpk/CLoadLog.h 2 and 4, libpk/CScriptHost.h 15 and 0. Every landed row that reads one of the changed headers, directly or through another file, was preprocessed with the headers before and after; a row whose text differs is in the kit.
 
-**Edited, 56:**
+**Edited, 65** (the nine unwind rows with new comments among them):
 
 0x00C097F0 0x00C0A1B0 0x00C0E600 0x00C0E6B0 0x00C0E700 0x00C0E870 0x00C0E970 0x00C0E9E0 0x00C0EA10 0x00C0EAD0
 0x00C0EB40 0x00C0EC90 0x00C0EEF0 0x00C0F110 0x00C0F120 0x00C0F130 0x00C0F140 0x00C0F150 0x00C0F6E0 0x00C0F8E0
 0x00C0FAE0 0x00C12E50 0x00C16CE0 0x00C16D90 0x00C16E10 0x00C16F00 0x00C17400 0x00C174A0 0x00C17640 0x00C1D7F0
 0x00C1D810 0x00C1D9A0 0x00C1E080 0x00C1E090 0x00C1E0C0 0x00C1E0D0 0x00C1E0E0 0x00C1E260 0x00C1EA20 0x00C1EA50
 0x00C1EA80 0x00C1EB10 0x00C1EB30 0x00C1EBF0 0x00C2E0C0 0x00C2E140 0x00C2E4D0 0x00C2E610 0x00C2E7A0 0x00C2EB00
-0x00C308A0 0x00C30BE0 0x00C3AB50 0x00C3B0E0 0x01212148 0x01213C1A
+0x00C308A0 0x00C30BE0 0x00C3AB50 0x00C3B0E0 0x012111C0 0x01211200 0x01211240 0x012117A5 0x012117AD 0x01212148
+0x01213BF0 0x01213C05 0x01213C1A 0x01213F90 0x01213FD0
 
 **Joining rows with code, 283.** The text of an included header changes for the row or for its test; the row's own code does not:
 
@@ -98,12 +105,15 @@ C_BANK_CLASS_1 gave the bank of the audio library its one class, `CStreamSoundBa
 
 ## The objects are the same
 
-550 rows were compiled: the 512 of the kit and the 38 below, each at one path from the tree before the kit, with C_BANK_CLASS_1 as landed, and from the tree with the kit. Compared were the bytes of every section, the relocations and the symbol names. @@OBJS@@ The log is logs/control/objects.txt, one line per row, with the program beside it.
+550 rows were compiled: the 521 of the kit and the 29 below, each at one path from the tree before the kit, with C_BANK_CLASS_1 as landed, and from the tree with the kit. Compared were the bytes of every section, the relocations and the symbol names. @@OBJS@@ The log is logs/control/objects.txt, one line per row, with the programs beside it.
 
-**38 rows that are compared but not in the kit.** The first list of rows had 550. The kit builder leaves these out, because nothing is to be landed for them:
+**29 rows that are compared but not in the kit.** They are `CSoundEvent` and its neighbours:
 
-- 29 rows of `CSoundEvent` and its neighbours, 0x00C20720 to 0x00C21A50. They include the file of 0x00C213C0, which does not change. They stood in the list only because an assertion in that file writes the path of the file into the text, and the two trees have different paths.
-- Nine unwind rows that include a file edited here: 0x012111C0 0x01211200 0x01211240 0x012117A5 0x012117AD 0x01213BF0 0x01213C05 0x01213F90 0x01213FD0. Two of them read changed code of the parent (0x01213C05 and 0x01213F90); in the parents of the other seven only comments change. The checks of the kit compile all nine again.
+0x00C20720 0x00C20750 0x00C207A0 0x00C207C0 0x00C207F0 0x00C20810 0x00C20BE0 0x00C20CB0 0x00C20DF0 0x00C20EE0
+0x00C20EF0 0x00C20F20 0x00C20F40 0x00C20F60 0x00C20FD0 0x00C20FE0 0x00C20FF0 0x00C21000 0x00C21010 0x00C212F0
+0x00C21310 0x00C21330 0x00C21360 0x00C21620 0x00C216D0 0x00C21700 0x00C21750 0x00C21A20 0x00C21A50
+
+They include the file of 0x00C213C0, which does not change. They stood in the first list only because an assertion in that file writes the path of the file into the text, and the two trees had different paths. Read at one and the same path, their preprocessed texts are the same before and after, for the row files and for the tests: 58 texts, 58 the same (logs/control/text29.txt). Nothing is to be landed for them, and the old name stands in none of them.
 
 ## Proof
 
@@ -129,5 +139,5 @@ C_BANK_CLASS_1 gave the bank of the audio library its one class, `CStreamSoundBa
 
 ## Landing
 
-- Queue subject: land: the old name of the sound bank goes, 512 rows
-- Body: 512 rows, 56 of them edited. The sound bank is CStreamSoundBank everywhere; the header with its old name is removed. No name, byte or class table changes; the objects were compared before and after.
+- Queue subject: land: the old name of the sound bank goes, 521 rows
+- Body: 521 rows, 65 of them edited. The sound bank is CStreamSoundBank everywhere; the header with its old name is removed. No name, byte or class table changes; the objects were compared before and after.
