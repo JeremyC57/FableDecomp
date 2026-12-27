@@ -1,0 +1,4 @@
+# leaf ??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetString@CCharString@@QBEPADXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CCommentList@@QAE@XZ
+NEQ	NEQ	004047d0	c	pickany	30	56	n	y	??_GCStringParser@@UAEPAXI@Z
