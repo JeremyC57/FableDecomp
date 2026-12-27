@@ -1,0 +1,11 @@
+  NEW_OK ??_7CBufferedFileDataOutputStream@@6B@ 0129a710
+  NEW_OK ??_7CCompressedMemoryDataInputStream@@6B@ 0129a758
+  NEW_OK ??_7CCompressorZlib@@6B@ 01245974
+  NEW_OK ??_7CDataInputStream@@6B@ 0129a6b0
+  NEW_OK ??_7CDataOutputStream@@6B@ 0129a6e0
+  NEW_OK ??_7CDataStream@@6B@ 0129a69c
+  NEW_OK ??_7CFileDataInputStream@@6B@ 0129a728
+  NEW_OK ??_7CFileDataOutputStream@@6B@ 0129a6f8
+  NEW_OK ??_7CMemoryDataOutputStream@@6B@ 0129a788
+  STOP STILL_WRONG ??_7CMemoryDataInputStream@@6B@, not word for word HEAD's: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00995ee0 tables compared: HEAD 1 of 1, now 10 of 10; cured or new 9, gone 0, stopping 1

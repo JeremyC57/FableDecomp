@@ -1,0 +1,5 @@
+00994930.obj ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 1 BAD notes 0
+  0 BAD 00485420 ?v00@CBaseClassNonCopyable@@UAEXXZ want ??_GCMemoryDataInputStream@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00993bc0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 10, 1 emitted (our table is short)
+GATE2 BAD

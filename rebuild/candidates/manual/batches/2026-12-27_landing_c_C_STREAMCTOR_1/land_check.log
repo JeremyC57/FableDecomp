@@ -1,0 +1,280 @@
+[step 0] 02:25:51 +1s
+[step 0b] 02:26:06 +16s
+[step 0e] 02:26:18 +28s
+header snapshot: 10 staged sources / tests (0 new); HDR_AS_HEAD 3 rows
+[step 1] 02:26:18 +28s
+include_gate: 10 changed path(s), 39 includer line(s) (0 not carried, 0 flags_differ); 39 src/compiled include(s) checked in 69 file(s)
+placeholder_gate: 11 staged files, 0 new placeholder identifiers
+[step 1e] 02:26:23 +33s
+header policy: 10 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 02:26:24 +34s
+oracle edits 0
+rows: 0; owners: 34
+[step 2] 02:26:24 +34s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 02:26:26 +36s
+strict headers: 34 rows, 3 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 34 owners, 0 the regrade refuses
+[step 3] 02:26:28 +38s
+table lines 1 to apply; 0 adds already in the table
+{'delete': 1} misses 0
+multi-target before 21 after 21 new []
+self_symbols lines added 1 replaced (in-place rows) 33
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 777, now 777; widened or new 0
+respelt selves 1; descriptive lines left on an old spelling 0
+names with several addresses: 21 (HEAD 21)
+[step 3d] 02:26:29 +39s
+orphan check: 1 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13686 live self addresses added)
+orphan check: 1 symbols lose their last address
+orphan check: 12 landed candidate objects
+orphan check: preprocessor cache 12 hits, 0 preprocessed, 12 hits repeated in full, 0 differ
+orphan check: symbol cache 12 hits (0 of them thin rows read from their unit), 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?g_emptyLiteral_0129aaf4@@3QBDB: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 02:26:36 +46s
+# residual binders: 0
+[step 4] 02:26:38 +48s
+regrade 37 / 37 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 02:27:06 +76s
+CALLTARGETS C_STREAMCTOR_1: 125 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 02:27:07 +77s
+ROWDATA C_STREAMCTOR_1: 34 rows read, 5 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 02:27:07 +77s
+header includers to check 978 via 8 headers
+header equivalence: 978 includers, 1 differ (kit rows only: yes)
+[step 4w] 02:27:21 +91s
+datum witnesses: none
+[step 4p] 02:27:21 +91s
+einit proc anchors: none; einit thunks: none
+[step 5] 02:27:21 +91s
+00405fa0 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00405fa0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00993af0 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00993af0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00993b10 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00993b10 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00993b20 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00993b20 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00993b50 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00993b50 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00993e00 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00993e00 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00993e50 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00993e50 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00994400 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00994400 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00994430 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00994430 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+009944a0 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+009944a0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00994570 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00994570 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00994700 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00994700 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00994780 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00994780 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00994930 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00994930 no-home pick-any copies gained 27: booked and graded EQ 0, listed (unbooked, unreached) 27, stopping 0 (static / strong copies with no address, not graded: 0)
+00994b40 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00994b40 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00995dc0 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00995dc0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00995df0 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00995df0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00995e70 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00995e70 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00995ee0 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00995ee0 no-home pick-any copies gained 27: booked and graded EQ 0, listed (unbooked, unreached) 27, stopping 0 (static / strong copies with no address, not graded: 0)
+00995f50 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00995f50 no-home pick-any copies gained 27: booked and graded EQ 0, listed (unbooked, unreached) 27, stopping 0 (static / strong copies with no address, not graded: 0)
+00996990 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00996990 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00996a40 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00996a40 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00996af0 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00996af0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00996b30 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00996b30 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00996be0 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00996be0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00996d80 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00996d80 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00996ea0 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00996ea0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00996ed0 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00996ed0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00996f00 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00996f00 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00996f30 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00996f30 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+009971a0 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+009971a0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+009971e0 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+009971e0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00997240 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+00997240 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+009973c0 harmless copy (EXTRA_RULES 2026-12-23): ??_GCMemoryDataInputStream@@UAEPAXI@Z @ 00485420
+009973c0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 1258 NOADDR 918 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 34 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 174 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 174 lines in 27 (copies of one unit grouped)
+[step 6] 02:31:43 +353s
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00405fa0 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00993af0 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00993b10 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00993b20 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00993b50 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00993e00 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00993e50 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00994400 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00994430 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 009944a0 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00994570 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00994700 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00994780 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  NEW_OK ??_7CBufferedFileDataOutputStream@@6B@ 0129a710
+  NEW_OK ??_7CCompressedMemoryDataInputStream@@6B@ 0129a758
+  NEW_OK ??_7CCompressorZlib@@6B@ 01245974
+  NEW_OK ??_7CDataInputStream@@6B@ 0129a6b0
+  NEW_OK ??_7CDataOutputStream@@6B@ 0129a6e0
+  NEW_OK ??_7CDataStream@@6B@ 0129a69c
+  NEW_OK ??_7CFileDataInputStream@@6B@ 0129a728
+  NEW_OK ??_7CFileDataOutputStream@@6B@ 0129a6f8
+  NEW_OK ??_7CMemoryDataOutputStream@@6B@ 0129a788
+  STOP STILL_WRONG ??_7CMemoryDataInputStream@@6B@, not word for word HEAD's: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00994930 tables compared: HEAD 1 of 1, now 10 of 10; cured or new 9, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00994b40 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00995dc0 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00995df0 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00995e70 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  NEW_OK ??_7CBufferedFileDataOutputStream@@6B@ 0129a710
+  NEW_OK ??_7CCompressedMemoryDataInputStream@@6B@ 0129a758
+  NEW_OK ??_7CCompressorZlib@@6B@ 01245974
+  NEW_OK ??_7CDataInputStream@@6B@ 0129a6b0
+  NEW_OK ??_7CDataOutputStream@@6B@ 0129a6e0
+  NEW_OK ??_7CDataStream@@6B@ 0129a69c
+  NEW_OK ??_7CFileDataInputStream@@6B@ 0129a728
+  NEW_OK ??_7CFileDataOutputStream@@6B@ 0129a6f8
+  NEW_OK ??_7CMemoryDataOutputStream@@6B@ 0129a788
+  STOP STILL_WRONG ??_7CMemoryDataInputStream@@6B@, not word for word HEAD's: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00995ee0 tables compared: HEAD 1 of 1, now 10 of 10; cured or new 9, gone 0, stopping 1
+  NEW_OK ??_7CBufferedFileDataOutputStream@@6B@ 0129a710
+  NEW_OK ??_7CCompressedMemoryDataInputStream@@6B@ 0129a758
+  NEW_OK ??_7CCompressorZlib@@6B@ 01245974
+  NEW_OK ??_7CDataInputStream@@6B@ 0129a6b0
+  NEW_OK ??_7CDataOutputStream@@6B@ 0129a6e0
+  NEW_OK ??_7CDataStream@@6B@ 0129a69c
+  NEW_OK ??_7CFileDataInputStream@@6B@ 0129a728
+  NEW_OK ??_7CFileDataOutputStream@@6B@ 0129a6f8
+  NEW_OK ??_7CMemoryDataOutputStream@@6B@ 0129a788
+  STOP STILL_WRONG ??_7CMemoryDataInputStream@@6B@, not word for word HEAD's: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00995f50 tables compared: HEAD 1 of 1, now 10 of 10; cured or new 9, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00996990 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00996a40 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00996af0 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00996b30 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00996be0 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00996d80 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00996ea0 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00996ed0 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00996f00 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00996f30 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 009971a0 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 009971e0 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00997240 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 009973c0 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
+vtgate2: 34 objects with a vftable, 0 OK, 34 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 02:33:24 +454s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 1 new selves (orphan cache census)
+strong-definition pre-check: 34 row objects, 170 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 1 new selves (0 homes define no copy, 0 anonymous-namespace), 40 candidate objects read (40 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 02:33:58 +488s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 02:33:58 +488s
+[step 7d] 02:33:58 +488s
+SELECTION_CHANGE summary: 34 rows measured, 34 unchanged, 0 changed, 0 not measured
+leaf equality 00405fa0: LEAFEQ PASS (4 bytes, 0 relocations, map 1 lines)
+leaf equality 00993af0: LEAFEQ PASS (18 bytes, 2 relocations, map 1 lines)
+leaf equality 00993b10: LEAFEQ PASS (11 bytes, 2 relocations, map 1 lines)
+leaf equality 00993b20: LEAFEQ PASS (35 bytes, 2 relocations, map 1 lines)
+leaf equality 00993b50: LEAFEQ PASS (49 bytes, 2 relocations, map 1 lines)
+leaf equality 00993e00: LEAFEQ PASS (33 bytes, 4 relocations, map 1 lines)
+leaf equality 00993e50: LEAFEQ PASS (15 bytes, 0 relocations, map 1 lines)
+leaf equality 00994400: LEAFEQ PASS (48 bytes, 5 relocations, map 1 lines)
+leaf equality 00994430: LEAFEQ PASS (31 bytes, 4 relocations, map 1 lines)
+leaf equality 009944a0: LEAFEQ PASS (90 bytes, 6 relocations, map 1 lines)
+leaf equality 00994570: LEAFEQ PASS (31 bytes, 0 relocations, map 1 lines)
+leaf equality 00994700: LEAFEQ PASS (113 bytes, 4 relocations, map 1 lines)
+leaf equality 00994780: LEAFEQ PASS (28 bytes, 4 relocations, map 1 lines)
+leaf equality 00994930: LEAFEQ PASS (48 bytes, 2 relocations, map 1 lines)
+leaf equality 00994b40: LEAFEQ PASS (7 bytes, 0 relocations, map 1 lines)
+leaf equality 00995dc0: LEAFEQ PASS (44 bytes, 2 relocations, map 1 lines)
+leaf equality 00995df0: LEAFEQ PASS (52 bytes, 4 relocations, map 1 lines)
+leaf equality 00995e70: LEAFEQ PASS (15 bytes, 0 relocations, map 1 lines)
+leaf equality 00995ee0: LEAFEQ PASS (110 bytes, 2 relocations, map 1 lines)
+leaf equality 00995f50: LEAFEQ PASS (85 bytes, 3 relocations, map 2 lines)
+leaf equality 00996990: LEAFEQ PASS (162 bytes, 9 relocations, map 1 lines)
+leaf equality 00996a40: LEAFEQ PASS (167 bytes, 8 relocations, map 1 lines)
+leaf equality 00996af0: LEAFEQ PASS (53 bytes, 5 relocations, map 1 lines)
+leaf equality 00996b30: LEAFEQ PASS (47 bytes, 5 relocations, map 1 lines)
+leaf equality 00996be0: LEAFEQ PASS (219 bytes, 14 relocations, map 1 lines)
+leaf equality 00996d80: LEAFEQ PASS (25 bytes, 3 relocations, map 1 lines)
+leaf equality 00996ea0: LEAFEQ PASS (36 bytes, 3 relocations, map 1 lines)
+leaf equality 00996ed0: LEAFEQ PASS (36 bytes, 3 relocations, map 1 lines)
+leaf equality 00996f00: LEAFEQ PASS (46 bytes, 4 relocations, map 1 lines)
+leaf equality 00996f30: LEAFEQ PASS (52 bytes, 5 relocations, map 1 lines)
+leaf equality 009971a0: LEAFEQ PASS (49 bytes, 5 relocations, map 1 lines)
+leaf equality 009971e0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00997240: LEAFEQ PASS (73 bytes, 5 relocations, map 1 lines)
+leaf equality 009973c0: LEAFEQ PASS (68 bytes, 6 relocations, map 1 lines)
+[step 7b] 02:34:13 +502s
+owner link: 34 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=631; LNK2005 symbols or definers gained 0
+[step 8] 02:34:14 +504s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 02:34:29 +519s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 02:34:29 +519s
+[step end] 02:34:29 +519s
+steps (s): 0=15 0b=12 0e=0 1=5 1e=1 1b=0 2=2 2b=2 3=1 3d=7 3b=2 4=28 4c=1 4d=0 4b=14 4w=0 4p=0 5=262 6=101 6b=34 7=0 7c=0 7d=14 7b=2 8=15 9=0 10=0 total=519
+KIT_C_STREAMCTOR_1_GATES_PASS

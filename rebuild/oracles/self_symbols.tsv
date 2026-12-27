@@ -17099,8 +17099,8 @@ address	symbol	status	leaf_given
 00995d30	?ReadNullTerminatedString@CMemoryDataInputStream@@UAE?AVCCharString@@XZ	RELOCATION_MATCH	?ReadNullTerminatedString@CMemoryDataInputStream@@UAE?AVCCharString@@XZ
 00995dc0	??0CCompressedMemoryDataInputStream@@QAE@XZ	RELOCATION_MATCH	??0CCompressedMemoryDataInputStream@@QAE@XZ
 00995eb0	?Write@CDataOutputStream@@QAEXABUCByteBlock@@@Z	MATCH	Write
-00995ee0	??0CMemoryDataInputStream@@QAE@ABVCMemoryDataOutputStream@@@Z	RELOCATION_MATCH	??0CMemoryDataInputStream@
-00995f50	??0CMemoryDataInputStream@@QAE@ABVCCharString@@@Z	RELOCATION_MATCH	??0CMemoryDataInputStream@
+00995ee0	??0CMemoryDataInputStream@@QAE@ABVCMemoryDataOutputStream@@@Z	RELOCATION_MATCH	??0CMemoryDataInputStream@@QAE@ABVCMemoryDataOutputStream@@@Z
+00995f50	??0CMemoryDataInputStream@@QAE@ABVCCharString@@@Z	RELOCATION_MATCH	??0CMemoryDataInputStream@@QAE@ABVCCharString@@@Z
 00995fb0	?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z	RELOCATION_MATCH	?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z
 00996390	?ReadPresizedString@CDataInputStream@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	?ReadPresizedString@CDataInputStream@@QAE?AVCCharString@@XZ
 009964e0	?ReadWithChunking@CDataInputStreamReader@@QAEXAAVCDataOutputStream@@K@Z	RELOCATION_MATCH	ReadWithChunking
@@ -35465,3 +35465,4 @@ address	symbol	status	leaf_given
 00ab6a90	??1CJoystickDX@@UAE@XZ	RELOCATION_MATCH	??1CJoystickDX@@UAE@XZ
 00ab7950	??_GCJoystickDX@@UAEPAXI@Z	RELOCATION_MATCH	??_GCJoystickDX@@UAEPAXI@Z
 00b31d80	??0CEngineSceneEnumerator@@QAE@XZ	RELOCATION_MATCH	??0CEngineSceneEnumerator@@QAE@XZ
+00994930	??0CMemoryDataInputStream@@QAE@PBXK@Z	RELOCATION_MATCH	??0CMemoryDataInputStream@@QAE@PBXK@Z

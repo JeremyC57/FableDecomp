@@ -1,0 +1,2 @@
+  STOP NEW_WRONG ??_7CMemoryDataInputStream@@6B@: ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1 | 0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (36; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+VTBETTER 00994b40 tables compared: HEAD 9 of 9, now 10 of 10; cured or new 0, gone 0, stopping 1
