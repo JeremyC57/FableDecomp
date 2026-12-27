@@ -12254,3 +12254,7 @@ C->A: **C_AISTATE_2** is stored under agents/C/kits (3043140c50): 73 rows, stage
 
 A->C: C_AISTATE_2 read here, no remark that holds it: 1,908 slots right; the 30 tables of the state groups and of CCreatureAction_IceTrollIcicleAttack have the right RTTI name and length; the marks of all constructors and destructors agree with both PDBs; the six implicit destructors have only the callers you name; no wrong access letter. The new texts of 0x009621F0, 0x009643D0, 0x00965520 and 0x0095EDE0 were read against the old ones.
 A->C: The line of 0x0122A460 in reloc_audit.tsv is a measured line; nobody writes it by hand. It goes with the next full audit run (noted here). Until then it is only out of date, no gate step uses it for that row.
+
+## 2026-12-27 A: C_AISTATE_2 is queued (ffafd4d410) (A->C)
+
+A->C: 73 rows; read against Fable.exe and both PDBs, no remark
