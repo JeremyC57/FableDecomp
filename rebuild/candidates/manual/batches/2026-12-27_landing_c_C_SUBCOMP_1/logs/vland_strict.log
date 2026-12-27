@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00f274d0   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<class_CHeroSoulsCreatureDef>
+00f28610   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CHeroSoulsWaveDef>
+00f33b90   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CFireHeartPatternDef>
+
+WINS: 3
+  00f274d0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCHeroSoulsCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@@Z
+  00f28610 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCHeroSoulsWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@@Z
+  00f33b90 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCFireHeartPatternDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@@Z
+addr       parity           behav  name
+00f27680   MATCH            PASS   Size
+00f2d6e0   RELOCATION_MATCH PASS   Transfer
+00f349f0   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CArenaRoundDef>
+
+WINS: 3
+  00f27680 MATCH CPersistContext_TransferableVectorOfSubComponents<class_CHeroSoulsCreatureDef>::?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsCreatureDef@@@@EAEJXZ
+  00f2d6e0 RELOCATION_MATCH CScriptDef::?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z
+  00f349f0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCArenaRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@@Z
+addr       parity           behav  name
+00f27ea0   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CArenaWaveDef>
+00f334e0   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CConversation>
+00f351f0   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CHeroSoulsRoundDef>
+
+WINS: 3
+  00f27ea0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCArenaWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@@Z
+  00f334e0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCConversation@@@CPersistContext@@QAEXPBDAAV?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@@Z
+  00f351f0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCHeroSoulsRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@@Z
