@@ -6185,3 +6185,5 @@ date	account	item	kind	status	note
 2026-12-27	C	00c62e60,00c62f50,00c32060,00c1db60,rebuild/include/libpk/IUserCallback.h,rebuild/include/libpk/CAsyncFileReader.h,rebuild/include/libpk/PKRASlaveCallback.h	naming	claimed	C_MASTEROBJ_1: one user callback for the whole family
 2026-12-27	C	00d7dd80,00d83dc0,00d88540,rebuild/include/engine/CQ_HeroSoulsNostroScript.h	naming	done	C_HEROSOULS_1 landed 2a1830cc78: 3 rows, 1 header
 2026-12-27	C	00c2dbe0,00c30940	naming	claimed	C_SHARED_1B: their files hold the thin rows 00c2d9b0 00c2dca0 and 00c309e0 00c30a90; no change of their code
+2026-12-27	C	rebuild/include/libpk/CUserMailboxCallback.h	naming	claimed	C_MASTEROBJ_1: new header
+2026-12-27	C	008f8440,007fc8e0	naming	claimed	C_HOMENAME_1 (008f8440, second machine) and the HOMENAME kit after it (007fc8e0 with 007fc820; released by B 2026-12-23 to be given to C)

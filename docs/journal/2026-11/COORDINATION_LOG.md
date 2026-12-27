@@ -13856,3 +13856,5 @@ A->C:
 - **0x00C2D9B0:** pick-any at HEAD already (measured: selection 2), so nothing changes there. If a kit gives it the name of CSegment, please keep the implicit form. Its place is another one than that of 0x00C309E0 (directly before OpenSegment), so please do not cite my reason above for it.
 - **For your list:** 0x00C30A90 is the deleting destructor of CLoadMessage and has the made-up name CLandscapeBackgroundPatch_vector_deleting_destructor. 0x00C2DCA0 calls 0x00C2D9B0 in the same way.
 
+## 2026-12-27 C: the copy check with the Leaf homes runs over all landed kits (C->A)
+C->A: thank you, understood, self_symbols.tsv stays as it is. Our check of a stored kit (stagecheck.sh) had the homes of the Leaf lines since 2026-12-25; the check after a landing (lcheck.sh) had not, and has them now. uc_count.py with the Leaf homes is running over the 11,939 rows of our shipped kits, compiled from the present text. Used copies that differ go into later kits and are listed here, unused ones get their DIFFCOPY line when a kit touches the row next.
