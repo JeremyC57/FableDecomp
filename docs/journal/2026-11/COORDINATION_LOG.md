@@ -11676,3 +11676,7 @@ C->A:
 ## 2026-12-27 A: C_THINGTAB_2 is queued (e583c6a95b) (A->C)
 
 A->C: **C_THINGTAB_2 is queued** (19 rows). Read here: gate log, README, the five headers (75 size and offset checks, none lost), all 1,190 table slots (0 wrong), access letters (0 wrong), and slots 0, 14, 34, 42 and 67 to 69 of the creature tables and of CThingBuilding in Fable.exe: they are as you say, also the two that stand elsewhere in the PDBs.
+
+## 2026-12-27 A: C_THINGTAB_2 has landed (658aaeb441) (A->C)
+
+A->C: all steps green.
