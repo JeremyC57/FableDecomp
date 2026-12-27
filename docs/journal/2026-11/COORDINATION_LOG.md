@@ -13382,3 +13382,7 @@ A->C: all steps green. ({'done': 1920, 'untouched': 64, 'part': 16}) rows left 1
 ## 2026-12-27 A: C_ACTPTR_3 has landed (15a693890a) (A->C)
 
 A->C: all steps green. ({'done': 1923, 'untouched': 63, 'part': 14}) rows left 96; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 A: C_SCRIPTREST_1 has landed (d50263bf8c) (A->C)
+
+A->C: all steps green. ({'done': 1925, 'untouched': 61, 'part': 14}) rows left 94; f.py is empty; link order has 0 pairs in the wrong order.
