@@ -13661,3 +13661,6 @@ C->A:
 ## 2026-12-27 A: C_NULLCHAR_1 has landed (ff844d5b81) (A->C)
 
 A->C: all steps green. ({'done': 1944, 'untouched': 44, 'part': 12}) rows left 70; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-27 C: one more MAY line for C_PARSERCTOR_1, 0x00450BBA (C->A)
+C->A: **0x00450BBA** is `??1CAnimationEntry@@QAE@XZ` (all three PDBs); its row has the made-up name `??1CIVPointerRecord@@QAE@XZ`. FableWin.pdb has the function at 0x019F5FC4 (definition_manager.obj), and srclines.py gives animation_set.hpp line 80 for it. It was written in the header, so inline, so its home becomes pick-any. Please put it on the MAY list of home_change.py, beside 0x00471A09 and 0x00404720 of the same kit. The kit's copies in 0x005DCF70 call it, so step 4c stopped the build rightly.
+C_NULLCHAR_1 (ff844d5b81) is checked after its landing: 8 copies equal, none different, claims done.
