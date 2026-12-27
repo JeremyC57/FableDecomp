@@ -1,37 +1,41 @@
-// behaviour test for 0x007E8870 CTCDCameraPoint::Construct(const C3DVector&): the owning thing's physics component receives one params object holding the position and the identity axes Up (0,0,1) / Forward (0,1,0)
-#include <cstdio>
-struct Vec { float X, Y, Z; };
-struct Params { Vec Position; Vec Up; Vec Forward; };
-struct Physics {
-    int calls; Params got;
-    void (*ConstructFromParams)(Physics* self, const Params& p);
-};
-static void Record(Physics* self, const Params& p) { self->calls++; self->got = p; }
-struct Thing { Physics* PhysicsTC; };
-struct Component { Thing* ParentThing; };
-static void Construct(Component* c, const Vec& position)          // the function under test
+// Behaviour test for 0x007E8870: CTCDCameraPoint::Construct(const C3DVector& position) -- the physics component of the thing gets physics parameters of the position and the default axes (up is
+// It links the row's own object. Expected from the code of Fable.exe: the position and the default axes go to ConstructFromParams of the physics component, slot 3.
+// The callees are stand-ins that note their turn.
+#include <stdio.h>
+#include <string.h>
+static int g_fails; static char g_log[256];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* component, void* edx, const float* position);
+#pragma comment(linker, "/alternatename:@Function@12=?Construct@CTCDCameraPoint@@AAEXABVC3DVector@@@Z")
+// The parameters live on the stack of the function: a base class that notes who comes and goes.
+static void* g_params;
+extern "C" void* __fastcall BaseCreated(void* object) { Log("base+"); g_params = object; return object; }
+#pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=@BaseCreated@4")
+extern "C" void __fastcall BaseDestroyed(void* object) { Log("base-"); CHECK(object == g_params); g_params = 0; }
+#pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=@BaseDestroyed@4")
+extern "C" void* ParamsTable[];                                         // the class table of CTCParamsPhysicsBase in the row's object
+#pragma comment(linker, "/alternatename:_ParamsTable=??_7CTCParamsPhysicsBase@@6B@")
+// The physics component of the thing: slot 3 of its class table is ConstructFromParams.
+static void* g_physics[4]; static float g_seen[9];
+static void __fastcall Wrong(void*) { CHECK(false); }
+static void __fastcall ConstructFromParams(void* physics, void*, void* params)
 {
-    Physics* physics = c->ParentThing->PhysicsTC;
-    Params params;
-    params.Position = position;
-    params.Up.X = 0.0f; params.Up.Y = 0.0f; params.Up.Z = 1.0f;
-    params.Forward.X = 0.0f; params.Forward.Y = 1.0f; params.Forward.Z = 0.0f;
-    physics->ConstructFromParams(physics, params);
+    Log("physics"); CHECK(physics == g_physics && params == g_params && *(void**)params == (void*)ParamsTable); memcpy(g_seen, (char*)params + 4, sizeof g_seen);
+}
+static void* g_physicsTable[] = { (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)ConstructFromParams, (void*)Wrong };
+static float g_position[3] = { 1.5f, -2.25f, 300.0f };
+static void CheckParams()                                              // the position, then the default axes: up is Z, forward is Y
+{
+    static const float want[9] = { 1.5f, -2.25f, 300.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f };
+    for (int i = 0; i < 9; ++i) CHECK(g_seen[i] == want[i]); memset(g_seen, 0xAB, sizeof g_seen);
 }
 int main()
 {
-    int fail = 0;
-    Physics ph; ph.calls = 0; ph.ConstructFromParams = Record;
-    Thing t; t.PhysicsTC = &ph;
-    Component c; c.ParentThing = &t;
-    Vec pos; pos.X = 12.5f; pos.Y = -3.0f; pos.Z = 7.25f;
-    Construct(&c, pos);
-    if (ph.calls != 1) fail |= 1;
-    if (ph.got.Position.X != 12.5f || ph.got.Position.Y != -3.0f || ph.got.Position.Z != 7.25f) fail |= 2;
-    if (ph.got.Up.X != 0.0f || ph.got.Up.Y != 0.0f || ph.got.Up.Z != 1.0f) fail |= 4;
-    if (ph.got.Forward.X != 0.0f || ph.got.Forward.Y != 1.0f || ph.got.Forward.Z != 0.0f) fail |= 8;
-    if (sizeof(Vec) != (unsigned int)12) fail |= 16;
-    if (fail) { std::printf("007e8870_TEST FAIL %d\n", fail); return 1; }
-    std::printf("007e8870_TEST PASS\n");
-    return 0;
+    static char thing[0x80], component[0x10]; g_physics[0] = g_physicsTable; At<void*>(component, 4) = thing; At<void*>(thing, 0x60) = g_physics;
+    Function(component, 0, g_position); EXPECT("base+ physics base- "); CheckParams();
+    printf(g_fails ? "007e8870_TEST FAIL\n" : "007e8870_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

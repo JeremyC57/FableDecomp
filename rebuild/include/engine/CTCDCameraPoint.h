@@ -23,10 +23,13 @@ public:
     virtual bool HasFrameUpdate() const;
     CTCDCameraPoint(CThing& thing);                      // 0x004D812A
 private:
+#ifdef FABLE_RETAIL_CTCDCAMERAPOINT_CONSTRUCT
+    void Construct(const class C3DVector& position);     // 0x007E8870, opt-in; private in both PDBs
+#endif
     bool CutInto;                                        // +0x0c
     bool CutOutOf;                                       // +0x0d
     bool TestAngleBeforeActivation;                      // +0x0e
     ECameraPointType Type;                               // +0x10
 };
-FABLE_STATIC_ASSERT(sizeof(CTCDCameraPoint) == 0x14);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CTCDCameraPoint) == 0x14);
 #endif
