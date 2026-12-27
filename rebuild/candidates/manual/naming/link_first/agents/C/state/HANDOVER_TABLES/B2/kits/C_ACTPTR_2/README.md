@@ -1,6 +1,6 @@
 # C_ACTPTR_2: seven functions that build physics parameters, with the class table of `CTCParamsPhysicsBase` whole
 
-Account C kit (second builder machine): the fifth kit from the list of open class tables between 0x00727000 and 0x00B10000. 7 rows, four changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at cfd95fbdfe, gated at GATEDSHA.
+Account C kit (second builder machine): the fifth kit from the list of open class tables between 0x00727000 and 0x00B10000. 7 rows, four changed headers of `engine/`, no new header. Built with `respell_batch.py prep / build` at cfd95fbdfe, gated at b0aa5ecb72.
 
 **On top: what needs reading**
 

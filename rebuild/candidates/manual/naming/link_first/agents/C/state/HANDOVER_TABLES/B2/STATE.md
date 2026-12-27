@@ -74,7 +74,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CWADFILE_1 | D2 | LANDED ef0014969c |
 | C_GRAPHBANK_1 | D2 | version 2 LANDED 871759669c (gate at 0c7aad990f, sha 92dae733cf, 36 rows) |
 | C_NAVSOUND_1 | D2 | LANDED (72025b57f7 notes it), 15 rows |
-| C_ACTPTR_2 | D2 | accepted by C (sha 8e9fc61415), full gate running since 27 Dec 19:06. 0082cfd0 (new row) waits for the owner's word on its 36 bytes in NEW_ROWS.tsv; nobody fills the column before |
+| C_ACTPTR_2 | D2 | KIT_C_ACTPTR_2_GATES_PASS at b0aa5ecb72, sha 8e9fc61415, in `kits/C_ACTPTR_2`; C stores it, A lands it |
 | C_ACTPTR_3 | D2 | agreed by C with its header: 00845350 008455c0 008c4cb0 0094d020 00956ce0 00977820; after C_ACTPTR_2 |
 | C_APPEAR_1 | D2 | 25 rows agreed by C; CMultiStaticMeshDef.h comes unchanged from C_OPENTAB_2 (must be in the base); no build before A has put 007a6650 on the MAY list (C tells us) |
 | single engine rows | D1 | since 27 Dec 19:06: 009e99c0 00b0f310 007876d0 00850410 00900241 (measure, then ONE plan to C before any build; new headers with PDB records to C first), then 00415e50, then second ideas for 00ef6f40 00ef6fe0 00ef7060 and 00efeb60 00ef3f00 |
