@@ -373,6 +373,7 @@ index 7843836..c0df685 100644
 +// Class (account C, 2026-12-27): the object of CAIStateGroup_MinionSitAtWork::Alloc 0x0090215C writes this function together with the class table, so this row includes that
 +//   file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupMinionSitAtWork_Alloc_0090215c.cpp"
+
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyBase_CAIStateGroupMeleeCombatNearbyBase_008ff94e.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyBase_CAIStateGroupMeleeCombatNearbyBase_008ff94e.cpp
 index abd953a..07300f4 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupMeleeCombatNearbyBase_CAIStateGroupMeleeCombatNearbyBase_008ff94e.cpp
@@ -702,10 +703,10 @@ index aae8cc9..4bd7c37 100644
 
 
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupOpinionReactionRoot_CAIStateGroupOpinionReactionRoot_0090110e.cpp b/rebuild/src/compiled/00/90/CAIStateGroupOpinionReactionRoot_CAIStateGroupOpinionReactionRoot_0090110e.cpp
-index e2789ec..42cf841 100644
+index e2789ec..27b49b1 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupOpinionReactionRoot_CAIStateGroupOpinionReactionRoot_0090110e.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupOpinionReactionRoot_CAIStateGroupOpinionReactionRoot_0090110e.cpp
-@@ -1,52 +1,30 @@
+@@ -1,52 +1,33 @@
  // CAIStateGroup_OpinionReactionRoot::CAIStateGroup_OpinionReactionRoot() -- base, own vtable, the ThingReactingTo
 -// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
  // pointer at +0x6b, LastRunWasTryAndLook cleared.
@@ -737,6 +738,7 @@ index e2789ec..42cf841 100644
 +#define FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_VIRTUALS
 +#define FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_ALLOC_DECLS
 +#include "fable_string.h"
++// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
  #include "engine/CIntelligentPointer.h"
 -
 -
@@ -766,6 +768,8 @@ index e2789ec..42cf841 100644
 -    CAIStateGroup_OpinionReactionRoot();
 -};
 -#pragma pack(pop)
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 +#include "engine/CAIStateGroup_OpinionReactionRoot.h"
  
  CAIStateGroup_OpinionReactionRoot::CAIStateGroup_OpinionReactionRoot()
@@ -1053,7 +1057,7 @@ index 919e059..a6f9af0 100644
 +// Unit (account C, 2026-12-26): the file of CAIStateGroup_VersusScorpionKing::Alloc 0x00902BA2, whose object writes this function (no code of its own).
 +#include "../src/compiled/00/90/CAIStateGroupVersusScorpionKing_Alloc_00902ba2.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupStealStealableItem_CAIStateGroupStealStealableItem_0090151a.cpp b/rebuild/src/compiled/00/90/CAIStateGroupStealStealableItem_CAIStateGroupStealStealableItem_0090151a.cpp
-index 3e7b33b..745c21b 100644
+index 3e7b33b..ee67337 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupStealStealableItem_CAIStateGroupStealStealableItem_0090151a.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupStealStealableItem_CAIStateGroupStealStealableItem_0090151a.cpp
 @@ -1,4 +1,5 @@
@@ -1062,7 +1066,7 @@ index 3e7b33b..745c21b 100644
  // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x0090151A, length 71 bytes.
  // Callees: CAIStateGroupBase::CAIStateGroupBase() @ 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer()
-@@ -8,37 +9,19 @@
+@@ -8,37 +9,26 @@
  // manifest label says; the engine header for StealStealableItem has NeedsCleanup at +0x38, which is the byte the
  // body clears. Pragma: `#pragma optimize("s", on)` -- the shared <CThing> vtable constant is hoisted into ebx
  // across the two member constructors (size optimisation).
@@ -1074,7 +1078,14 @@ index 3e7b33b..745c21b 100644
 +#define FABLE_RETAIL_CAISTATEGROUPBASE
 +#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
  #define FABLE_RETAIL_CINTELLIGENTPOINTER
--#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM
++#define FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_VIRTUALS
++#define FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_ISRUNNABLE
++#define FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_RTTI_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_ALLOC_DECLS
++#include "fable_string.h"
++// The deleting destructors of CIntelligentPointer<CThing> and <const CThing> are speed-mode code in Fable.exe (0x004A9710, 0x0048A4F0), this file is size-mode code.
+ #include "engine/CIntelligentPointer.h"
 -
 -struct CIntelligentPointerThing : CBaseIntelligentPointer {        // vtable 0x01238C6C
 -    CIntelligentPointerThing() : CBaseIntelligentPointer() { }
@@ -1101,17 +1112,16 @@ index 3e7b33b..745c21b 100644
 -    bool NeedsCleanup;                          // +0x38
 -    CAIStateGroup_StealStealableItem();
 -};
-+#define FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM
-+#define FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_VIRTUALS
-+#define FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_ISRUNNABLE
-+#define FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_RTTI_DECLS
-+#define FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_ALLOC_DECLS
-+#include "fable_string.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM const CThing
++#define FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 +#include "engine/CAIStateGroup_StealStealableItem.h"
  
  CAIStateGroup_StealStealableItem::CAIStateGroup_StealStealableItem()
      : CAIStateGroupBase()
-@@ -47,4 +30,4 @@ CAIStateGroup_StealStealableItem::CAIStateGroup_StealStealableItem()
+@@ -47,4 +37,4 @@ CAIStateGroup_StealStealableItem::CAIStateGroup_StealStealableItem()
      , PPreviouslyCarriedItem()
  {
      NeedsCleanup = false;
@@ -1185,7 +1195,7 @@ index 75c615a..8ca6385 100644
 +//   file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupStealStealableItem_CAIStateGroupStealStealableItem_0090151a.cpp"
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupRecoverStealableItem_CAIStateGroupRecoverStealableItem_009015b9.cpp b/rebuild/src/compiled/00/90/CAIStateGroupRecoverStealableItem_CAIStateGroupRecoverStealableItem_009015b9.cpp
-index 015fe99..a93da39 100644
+index 015fe99..cdfef0c 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupRecoverStealableItem_CAIStateGroupRecoverStealableItem_009015b9.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupRecoverStealableItem_CAIStateGroupRecoverStealableItem_009015b9.cpp
 @@ -1,5 +1,5 @@
@@ -1195,7 +1205,7 @@ index 015fe99..a93da39 100644
  // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
  // Retail 0x009015B9, 0x47 bytes. Manifest label "CAIStateGroup_TrollLarge_Constructor" (_global) is wrong: the vtable
  // stored at +0 is 0x0128CC9C, whose RTTI type descriptor reads `.?AVCAIStateGroup_RecoverStealableItem@@`.
-@@ -9,37 +9,23 @@
+@@ -9,37 +9,30 @@
  // CIntelligentPointer<const CThing> 0x01237F1C (+0x1c).
  // Layout from engine/CAIStateGroup_RecoverStealableItem.h (PDB names): PStealableItem +0x14, PTargetPoint +0x1c,
  // PPreviouslyCarriedItem +0x24, GotActionPoint +0x2c, ActionPointIndex +0x30, ReachedDestination +0x34,
@@ -1220,7 +1230,14 @@ index 015fe99..a93da39 100644
 +#define FABLE_RETAIL_CAISTATEGROUPBASE
 +#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
  #define FABLE_RETAIL_CINTELLIGENTPOINTER
--#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM
++#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_VIRTUALS
++#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_UPDATE
++#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_RTTI_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_ALLOC_DECLS
++#include "fable_string.h"
++// The deleting destructors of CIntelligentPointer<CThing> and <const CThing> are speed-mode code in Fable.exe (0x004A9710, 0x0048A4F0), this file is size-mode code.
+ #include "engine/CIntelligentPointer.h"
 -
 -
 -struct CAIStateGroup_RecoverStealableItem : CAIStateGroupBase {
@@ -1235,17 +1252,16 @@ index 015fe99..a93da39 100644
 -    virtual void v00();
 -    CAIStateGroup_RecoverStealableItem();
 -};
-+#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM
-+#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_VIRTUALS
-+#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_UPDATE
-+#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_RTTI_DECLS
-+#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_ALLOC_DECLS
-+#include "fable_string.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM const CThing
++#define FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 +#include "engine/CAIStateGroup_RecoverStealableItem.h"
  
  CAIStateGroup_RecoverStealableItem::CAIStateGroup_RecoverStealableItem()
      : CAIStateGroupBase()
-@@ -48,4 +34,4 @@ CAIStateGroup_RecoverStealableItem::CAIStateGroup_RecoverStealableItem()
+@@ -48,4 +41,4 @@ CAIStateGroup_RecoverStealableItem::CAIStateGroup_RecoverStealableItem()
      , PPreviouslyCarriedItem()
      , NeedsCleanup(false)
  {
@@ -1478,6 +1494,21 @@ index 8562757..8ccc61f 100644
 +// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of CAIStateGroup_ServeFoodAtHome::Alloc 0x00902CB8 writes it, together with
 +//   the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupServeFoodAtHome_Alloc_00902cb8.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtWork_Alloc_0090215c.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtWork_Alloc_0090215c.cpp
+index cfc4e3a..dbb134e 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtWork_Alloc_0090215c.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtWork_Alloc_0090215c.cpp
+@@ -17,6 +17,10 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
+ #include <stddef.h>
+ #include "fable_compiler.h"
++// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
++#include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+ #include "engine/CAIStateGroup_MinionSitAtWork.h"          // the class model (agent BEH13: moved verbatim from this row into the new header)
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionSitAtWork::Alloc()
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_CAIStateGroupMeleeCombatNearby_0090233c.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_CAIStateGroupMeleeCombatNearby_0090233c.cpp
 index 73e035d..6b97543 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_CAIStateGroupMeleeCombatNearby_0090233c.cpp
@@ -1750,6 +1781,21 @@ index fa10787..3a77d57 100644
 +// Class (account C, 2026-12-27): the object of CAIStateGroup_EatAtHome::Alloc 0x00902E99 writes this function together with the class table, so this row includes that
 +//   file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupEatAtHome_Alloc_00902e99.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupEatAtTavern_Alloc_00902c83.cpp b/rebuild/src/compiled/00/90/CAIStateGroupEatAtTavern_Alloc_00902c83.cpp
+index 64cf8ac..5ffe00c 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupEatAtTavern_Alloc_00902c83.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupEatAtTavern_Alloc_00902c83.cpp
+@@ -12,6 +12,10 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
++#include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+ #include "engine/CAIStateGroup_EatAtTable.h"
+ class CAIStateGroup_EatAtTavern : public CAIStateGroup_EatAtTable {   // RTTI : CAIStateGroup_EatAtTable
+ public:
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourPodiumEmoteNeutral_Alloc_00902e3b.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourPodiumEmoteNeutral_Alloc_00902e3b.cpp
 index 69890dd..cb0f409 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupMinionBehaviourPodiumEmoteNeutral_Alloc_00902e3b.cpp
@@ -1767,6 +1813,21 @@ index 69890dd..cb0f409 100644
  #include "engine/CAIStateGroup_MinionBehaviourPodiumEmoteNeutral.h"
  
  CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::Alloc()
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_Alloc_00902e99.cpp b/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_Alloc_00902e99.cpp
+index 1db2baa..4d259df 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_Alloc_00902e99.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupEatAtHome_Alloc_00902e99.cpp
+@@ -15,6 +15,10 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CAISTATEGROUP_EATATHOME_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CAISTATEGROUP_EATATHOME_ALLOC_DECLS
++// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
++#include "engine/CIntelligentPointer.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+ #include "engine/CAIStateGroup_EatAtHome.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_EatAtHome::Alloc()
 
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage3_CAIStateGroupJackOfBladesStage3_009030b9.cpp b/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage3_CAIStateGroupJackOfBladesStage3_009030b9.cpp
 index 552c73b..2e6330b 100644
@@ -2677,98 +2738,3 @@ index ba44692..61bfae5 100644
 -  CEventBase* event=node->data;
 -  switch(event->GetType()) {
 -   case 1: case 6: case 13: interrupted=true; break;
--   case 27: if(((CEventHitBySpecialAbility*)event)->Aggressive) interrupted=true; break;
--  }
-- }
-- if(interrupted) { NeedsCleanup=true; return false; }
-- return true;
--}
-\ No newline at end of file
-+bool CAIStateGroup_RecoverStealableItem::IsStillValid() const
-+{
-+    const CThingAICreature& creature = GetCreature();
-+    const CTCAIScratchpad* scratchpad;
-+    creature.PeekTC(TCI_AI_SCRATCHPAD, &scratchpad);
-+    if (!scratchpad->RecoverStealableItems) {
-+        NeedsCleanup = true;
-+        return false;
-+    }
-+    bool interrupted = false;
-+    const CTCEntityEvents* events;
-+    creature.PeekTC(TCI_ENTITY_EVENTS, &events);
-+    for (CEventList::const_iterator it = events->GetEvents().begin(); it != events->GetEvents().end(); ++it) {
-+        const NEntityEvents::CEventBase* event = it->Get();
-+        switch (event->GetType()) {
-+        case NEntityEvents::EVENT_HIT_BY:
-+        case NEntityEvents::EVENT_DIED:
-+        case NEntityEvents::EVENT_KILL_LOCKED:
-+            interrupted = true;
-+            break;
-+        case NEntityEvents::EVENT_HIT_BY_SPECIAL_ABILITY:
-+            if (static_cast<const NEntityEvents::CEventHitBySpecialAbility*>(event)->IsAbilityAggressive())
-+                interrupted = true;
-+            break;
-+        }
-+    }
-+    if (interrupted) {
-+        NeedsCleanup = true;
-+        return false;
-+    }
-+    return true;
-+}
-diff --git a/rebuild/tests/00/92/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00927be0_test.cpp b/rebuild/tests/00/92/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00927be0_test.cpp
-index 5df79ae..cba5f76 100644
---- a/rebuild/tests/00/92/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00927be0_test.cpp
-+++ b/rebuild/tests/00/92/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00927be0_test.cpp
-@@ -1,60 +1,22 @@
-+// CAIStateGroup_GazeAtWork::~CAIStateGroup_GazeAtWork() @ 0x00927BE0: the implicit destructor destroys the GazeMarker pointer (+0x14), then
-+//   Name (+0x0C), then the base class CBaseClass (+0x00). The row includes the file of 0x00927C00, so the test holds the classes as a small model.
- #include <cstdio>
--
--struct SymPair;
--
--void __fastcall _Dest_val(SymPair* p, void* al);
--
- static char* g_base;
--static int g_seq;
--static int g_off14 = -1;
--static int g_off0c = -1;
--static int g_offpair = -1;
--static int g_order14, g_order0c, g_orderpair;
--class CBaseIntelligentPointer {
--public:
--    virtual ~CBaseIntelligentPointer();
--};
--CBaseIntelligentPointer::~CBaseIntelligentPointer()
--{
--    void* self = (void*)this; (void)self;
--    g_off14 = (int)((char*)self - g_base);
--    g_order14 = g_seq++;
--}
--class CCharString {
--public:
--    ~CCharString();
--};
--CCharString::~CCharString()
--{
--    void* self = (void*)this;
--    g_off0c = (int)((char*)self - g_base);
--    g_order0c = g_seq++;
--}
--class CBaseClass {
--public:
--    virtual ~CBaseClass();
--};
--CBaseClass::~CBaseClass()
--{
--    SymPair* self = (SymPair*)this; (void)self;
--    g_offpair = (int)((char*)self - g_base);
--    g_orderpair = g_seq++;
--}
--
-+static int g_seq, g_offPointer = -1, g_offName = -1, g_offBase = -1, g_orderPointer, g_orderName, g_orderBase;
-+static void note(void* self, int& off, int& order) { off = (int)((char*)self - g_base); order = g_seq++; }
-+struct CBaseIntelligentPointer { void* Table; void* PThing; ~CBaseIntelligentPointer() { note(this, g_offPointer, g_orderPointer); } };
-+struct CCharString { void* PStringData; ~CCharString() { note(this, g_offName, g_orderName); } };
-+struct CBaseClass { void* Table; ~CBaseClass() { note(this, g_offBase, g_orderBase); } };
-+struct CAIStateGroupBase : CBaseClass { void* PBrain; long ScriptAIPriority; CCharString Name; bool Terminated; };

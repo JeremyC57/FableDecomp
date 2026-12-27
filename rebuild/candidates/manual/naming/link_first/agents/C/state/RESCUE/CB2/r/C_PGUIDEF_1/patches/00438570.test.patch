@@ -1,0 +1,13 @@
+diff --git a/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp b/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp
+index 72980ab..8286684 100644
+--- a/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp
++++ b/rebuild/tests/00/43/CPlayerGui_PeekGuiDef_00438570_test.cpp
+@@ -8,7 +8,7 @@ class CCharString { public: const char* Text; CCharString(const char* text, long
+ template <class T> class CDefPointer { public: T* PDef; };
+ class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; };
+ class CGameDefinitionManager : public CDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };
+-class CPlayerGui { public: static CDefPointer<const CPlayerGuiDef> PGuiDef; static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
++class CPlayerGui { friend class CDefinitionManager; static CDefPointer<const CPlayerGuiDef> PGuiDef; public: static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
+ CDefPointer<const CPlayerGuiDef> CPlayerGui::PGuiDef;
+ static CPlayerGuiDef g_def; static CGameDefinitionManager g_manager;
+ static const char* g_s = 0; static long g_n = 0; static int g_ctor = 0, g_dtor = 0, g_get = 0, g_load = 0; static const CCharString* g_name = 0;

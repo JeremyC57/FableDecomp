@@ -18,6 +18,21 @@
 #include "engine/ETCInterfaceType.h"
 #include "engine/CIntelligentPointer.h"
 #include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
+class CKrakenDef;
+// Fidelity: scaffolding, not retail. The bodies of engine/CDefPointer.h, compiled for size as their homes 0x004D6B08 and 0x004D9AAF are. Members of a class template
+// take the setting that stands at the end of the file, and there the deleting destructor of CIntelligentPointer<CThing> needs the command line's (home 0x004A9710).
+#pragma optimize("s", on)
+template<> FABLE_FORCEINLINE void CDefPointer<const CKrakenDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0) object->Delete();
+        Object = 0;
+    }
+}
+template<> FABLE_FORCEINLINE CDefPointer<const CKrakenDef>::~CDefPointer() { Release(); }
+#pragma optimize("", on)
 #include "engine/CTCKraken.h"
 typedef std::allocator<CIntelligentPointer<CThing> > CThingPointerAllocator;
 extern template std::_List_base<CIntelligentPointer<CThing>, CThingPointerAllocator>::_List_base(const CThingPointerAllocator&);   // 0x004B8920, called out of line
@@ -36,3 +51,4 @@ CTCKraken::CTCKraken(CThing& parent)
 {
 }
 
+#pragma optimize("", on)   // back to the command line, for the members of the class templates

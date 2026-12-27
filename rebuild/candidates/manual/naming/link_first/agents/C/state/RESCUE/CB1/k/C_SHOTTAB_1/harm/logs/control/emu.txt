@@ -14,6 +14,3 @@
 004118c0  8/58  same  60 runs  blocks home 3/3 copy 1/1    ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
    mistakes found 1 of 1
    types used: 44 inside the bitset, 9 outside
-== 007bf2b0.obj (emu_valid.py --mem vec:8 --mut)
-004df88a  50/35  same  38 runs  blocks home 3/3 copy 6/6    ??1?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@
-   mistakes found 7 of 7

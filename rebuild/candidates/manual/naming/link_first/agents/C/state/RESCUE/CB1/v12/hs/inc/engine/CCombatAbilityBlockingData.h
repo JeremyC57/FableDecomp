@@ -13,6 +13,9 @@ public:
 #ifndef FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_IMPLICIT_COPY   // opt-in (row 0x00739760): both PDBs mark the copy constructor compiler-generated
  CCombatAbilityBlockingData(const CCombatAbilityBlockingData&);
 #endif
+#ifdef FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_ASSIGN   // opt-in (rows 0x00461B98, 0x00461D0D, 0x00461D2C, 0x00463BDB): the assignment 0x00461BB7, called; declaration only
+ CCombatAbilityBlockingData& operator=(const CCombatAbilityBlockingData&);
+#endif
 #ifdef FABLE_RETAIL_CTCCOMBAT_ISTOBLOCK_MUTABLE_ITERATOR_OWNER_PASS30
     static ECombatAbilityDataType FABLE_FASTCALL StatGetCombatAbilityDataType() { return COMBAT_ABILITY_DATA_BLOCK; }
     EWeaponClass GetWeaponClass() const { return WeaponClass; }

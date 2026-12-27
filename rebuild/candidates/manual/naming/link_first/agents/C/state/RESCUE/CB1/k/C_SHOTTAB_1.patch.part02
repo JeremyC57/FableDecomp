@@ -796,10 +796,10 @@ index c2f711d522..fb91d0bc56 100644
 +        ParentThing->GetPhysicsTC()->EnableGravity(true);
 +}
 diff --git a/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionBase_CTCShotDefinitionBase_007bf2b0.cpp b/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionBase_CTCShotDefinitionBase_007bf2b0.cpp
-index 61d079fe40..7dedd5fb9c 100644
+index 61d079fe40..0a22c16b19 100644
 --- a/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionBase_CTCShotDefinitionBase_007bf2b0.cpp
 +++ b/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionBase_CTCShotDefinitionBase_007bf2b0.cpp
-@@ -1,150 +1,13 @@
+@@ -1,150 +1,17 @@
 -// NThingShot::CTCShotDefinitionBase::~CTCShotDefinitionBase() -- shot-definition component base dtor (empty user body): the member dtors in reverse order (best-collision thing pointer, ability and shot def pointers, weapon / shooter / target thing pointers, the hit-things pointer vector, the effect pointer) and ~CTCBase
 +// NThingShot::CTCShotDefinitionBase::~CTCShotDefinitionBase() -- the members in reverse order, then CTCBase
  // Leaf: ??1CTCShotDefinitionBase@NThingShot@@UAE@XZ
@@ -818,7 +818,16 @@ index 61d079fe40..7dedd5fb9c 100644
 -// Layout: Ego_r.pdb CTCShotDefinitionBase (0xA0, retail 0x9C); C3DVector is 1-aligned (TargetPos +0x51); no engine header.
 -// Shape: user-declared virtual dtor with an empty body (the vptr store marks a user-written dtor).
 -extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
--
++// Retail: Fable.exe 0x007BF2B0, 153 bytes.
++// Name: Ego_r.pdb and FableWin.pdb.
++// Calls: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10, CTCBase::~CTCBase 0x00686830.
++// The list of things hit is destroyed in place, as in Fable.exe; the object's own copy of the vector's destructor is not called.
++#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL                // for the copy of the vector's destructor in this object: it calls 0x004DA5A1, as 0x004DF88A does
++#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE_FASTCALL
++#include "engine/NThingShot_CTCShotDefinitionBase.h"
++#include "engine/CThing.h"
+ 
 -namespace std {
 -template <class _Tp> class allocator { public:
 -    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
@@ -870,14 +879,15 @@ index 61d079fe40..7dedd5fb9c 100644
 -#pragma pack(pop)
 -
 -template <class T> inline bool IS_THING_ALIVE(const CIntelligentPointer<T>& p)
--{
++NThingShot::CTCShotDefinitionBase::~CTCShotDefinitionBase()
+ {
 -    if (p.Get() != 0) {
 -        if (!p->IsDead())
 -            return true;
 -    }
 -    return false;
--}
--
+ }
+ 
 -class CIVCountedPointeeBase { public:
 -    virtual ~CIVCountedPointeeBase();
 -    virtual void Delete() const;                            // slot 1 (+0x04)
@@ -947,19 +957,12 @@ index 61d079fe40..7dedd5fb9c 100644
 -    virtual ~CTCShotDefinitionBase();
 -};
 -} // namespace NThingShot
-+// Retail: Fable.exe 0x007BF2B0, 153 bytes.
-+// Name: Ego_r.pdb and FableWin.pdb.
-+// Calls: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10, CTCBase::~CTCBase 0x00686830.
-+// The list of things hit is destroyed in place, as in Fable.exe; the object's own copy of the vector's destructor is not called.
-+#define FABLE_RETAIL_SHOT_DEFINITION_CLASSES
-+#include "engine/NThingShot_CTCShotDefinitionBase.h"
-+#include "engine/CThing.h"
- 
- NThingShot::CTCShotDefinitionBase::~CTCShotDefinitionBase()
- {
+-
+-NThingShot::CTCShotDefinitionBase::~CTCShotDefinitionBase()
+-{
 -}
 \ No newline at end of file
-+}
++#pragma optimize("s", on)   // the members of class templates take the setting at the end of the file: their homes 0x004DF88A and 0x004DA5A1 are compiled for size
 diff --git a/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionBase_CTCShotDefinitionBase_007bf460.cpp b/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionBase_CTCShotDefinitionBase_007bf460.cpp
 index f398309047..f1d02d6530 100644
 --- a/rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionBase_CTCShotDefinitionBase_007bf460.cpp
@@ -2856,7 +2859,3 @@ index 07e72fbc5d..96acd98c5c 100644
 -C3DVector __fastcall GetCreatureFireAtPos(const CThing& thing);   // 0x007BEDF0 ?GetCreatureFireAtPos@NThingShot@@YI?AVC3DVector@@ABVCThing@@@Z
 -}
 -template<class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x00436380 ??$IS_THING_ALIVE@PBVCThing@@@@YI_NABQBVCThing@@@Z
--// agentNF16: the global stand-in CMainGameComponent::GetConstantFPS() (0x01375550) is the protected static CMainGameComponent::ConstantFPS
--//   (?ConstantFPS@CMainGameComponent@@1JA), read through the inline public accessor GetConstantFPS() (Ego_r + FableWin
--//   ?GetConstantFPS@CMainGameComponent@@SIJXZ; shared engine/CMainGameComponent.h). Name-only: the load is the same.
-+// NThingShot::CTCShotDefinitionTearInGround::InitMovement() -- with a live target: starts two units towards it on the ground, moves along it at the definition's

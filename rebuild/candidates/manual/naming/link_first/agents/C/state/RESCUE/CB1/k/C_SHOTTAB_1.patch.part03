@@ -1,3 +1,7 @@
+-// agentNF16: the global stand-in CMainGameComponent::GetConstantFPS() (0x01375550) is the protected static CMainGameComponent::ConstantFPS
+-//   (?ConstantFPS@CMainGameComponent@@1JA), read through the inline public accessor GetConstantFPS() (Ego_r + FableWin
+-//   ?GetConstantFPS@CMainGameComponent@@SIJXZ; shared engine/CMainGameComponent.h). Name-only: the load is the same.
++// NThingShot::CTCShotDefinitionTearInGround::InitMovement() -- with a live target: starts two units towards it on the ground, moves along it at the definition's
 +//   speed per frame, gets the hit-on-collision component
 +// Leaf: ?InitMovement@CTCShotDefinitionTearInGround@NThingShot@@MAEXXZ
 +// Retail: Fable.exe 0x007BC8FC, 308 bytes. Slot 33 of the class table 0x0123CF9C (CTCShotDefinitionTearInGround).
@@ -868,6 +872,600 @@ index 8f64514d0b..64f0b477a1 100644
 +// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 +// The compiler writes this function together with the class table; the row therefore compiles the file of the constructor, which writes the table.
 +#include "../src/compiled/00/7b/NThingShotCTCShotDefinitionBase_CTCShotDefinitionBase_007bf460.cpp"
+diff --git a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionDragonFireball_GetClassTypeName_004d558d_test.cpp b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionDragonFireball_GetClassTypeName_004d558d_test.cpp
+index c7f1d3fb8d..73aafdb43c 100644
+--- a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionDragonFireball_GetClassTypeName_004d558d_test.cpp
++++ b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionDragonFireball_GetClassTypeName_004d558d_test.cpp
+@@ -1,32 +1,33 @@
+-// Behaviour test for 0x004D558D NThingShot::CTCShotDefinitionDragonFireball::GetClassTypeName (NF412 respell): links the row object, supplies
+-// NThingShot::CTCShotDefinitionDragonFireball::StatGetClassTypeName, and asserts that the row calls it once, constructs the result straight into the caller's
+-// hidden return slot (the static's object is the caller's own), and hands back that object.
++// Behaviour test for 0x004D558D NThingShot::CTCShotDefinitionDragonFireball::GetClassTypeName: links the row's object, which holds StatGetClassTypeName too, and supplies the constructor
++// CCharString(const char*, long). It is called once, with the class name and the default length -1, straight on the caller's hidden return slot.
+ #include <stdio.h>
+ #include <string.h>
+ 
+ static int g_calls = 0;
++static long g_length = 0;
+ static const void* g_slot = 0;
+ 
+ class CCharString
+ {
+ public:
+     const char* m_text;
+-    CCharString(const char* text) { m_text = text; g_slot = this; }   // user ctor: returned through a hidden slot, as in the row
++    CCharString(const char* text, long length);             // user constructor: returned through a hidden slot, as in the row
+ };
+ 
+ namespace NThingShot {
+ class CTCShotDefinitionDragonFireball
+ {
+ public:
+-    static CCharString __fastcall StatGetClassTypeName();
+     virtual CCharString GetClassTypeName() const;           // definition linked from the row object
+ };
+ }
+ 
+-CCharString __fastcall NThingShot::CTCShotDefinitionDragonFireball::StatGetClassTypeName()
++CCharString::CCharString(const char* text, long length)
+ {
+     ++g_calls;
+-    return CCharString("CTCShotDefinitionDragonFireball");
++    g_length = length;
++    g_slot = this;
++    m_text = text;
+ }
+ 
+ int main(void)
+@@ -34,7 +35,7 @@ int main(void)
+     NThingShot::CTCShotDefinitionDragonFireball tc;
+     const NThingShot::CTCShotDefinitionDragonFireball& ref = tc;
+     CCharString r = ref.GetClassTypeName();
+-    if (g_calls != 1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionDragonFireball") != 0 || g_slot != (const void*)&r) {
++    if (g_calls != 1 || g_length != -1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionDragonFireball") != 0 || g_slot != (const void*)&r) {
+         printf("FAIL_004d558d calls=%d text=%s\n", g_calls, r.m_text ? r.m_text : "(null)");
+         return 1;
+     }
+diff --git a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionDrainLife_GetClassTypeName_004db18b_test.cpp b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionDrainLife_GetClassTypeName_004db18b_test.cpp
+index 64e8645a6e..4273ba2a78 100644
+--- a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionDrainLife_GetClassTypeName_004db18b_test.cpp
++++ b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionDrainLife_GetClassTypeName_004db18b_test.cpp
+@@ -1,32 +1,33 @@
+-// Behaviour test for 0x004DB18B NThingShot::CTCShotDefinitionDrainLife::GetClassTypeName (NF412 respell): links the row object, supplies
+-// NThingShot::CTCShotDefinitionDrainLife::StatGetClassTypeName, and asserts that the row calls it once, constructs the result straight into the caller's
+-// hidden return slot (the static's object is the caller's own), and hands back that object.
++// Behaviour test for 0x004DB18B NThingShot::CTCShotDefinitionDrainLife::GetClassTypeName: links the row's object, which holds StatGetClassTypeName too, and supplies the constructor
++// CCharString(const char*, long). It is called once, with the class name and the default length -1, straight on the caller's hidden return slot.
+ #include <stdio.h>
+ #include <string.h>
+ 
+ static int g_calls = 0;
++static long g_length = 0;
+ static const void* g_slot = 0;
+ 
+ class CCharString
+ {
+ public:
+     const char* m_text;
+-    CCharString(const char* text) { m_text = text; g_slot = this; }   // user ctor: returned through a hidden slot, as in the row
++    CCharString(const char* text, long length);             // user constructor: returned through a hidden slot, as in the row
+ };
+ 
+ namespace NThingShot {
+ class CTCShotDefinitionDrainLife
+ {
+ public:
+-    static CCharString __fastcall StatGetClassTypeName();
+     virtual CCharString GetClassTypeName() const;           // definition linked from the row object
+ };
+ }
+ 
+-CCharString __fastcall NThingShot::CTCShotDefinitionDrainLife::StatGetClassTypeName()
++CCharString::CCharString(const char* text, long length)
+ {
+     ++g_calls;
+-    return CCharString("CTCShotDefinitionDrainLife");
++    g_length = length;
++    g_slot = this;
++    m_text = text;
+ }
+ 
+ int main(void)
+@@ -34,7 +35,7 @@ int main(void)
+     NThingShot::CTCShotDefinitionDrainLife tc;
+     const NThingShot::CTCShotDefinitionDrainLife& ref = tc;
+     CCharString r = ref.GetClassTypeName();
+-    if (g_calls != 1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionDrainLife") != 0 || g_slot != (const void*)&r) {
++    if (g_calls != 1 || g_length != -1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionDrainLife") != 0 || g_slot != (const void*)&r) {
+         printf("FAIL_004db18b calls=%d text=%s\n", g_calls, r.m_text ? r.m_text : "(null)");
+         return 1;
+     }
+diff --git a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionFireballSpell_GetClassTypeName_004dcb01_test.cpp b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionFireballSpell_GetClassTypeName_004dcb01_test.cpp
+index ba99263f78..b260a7ff83 100644
+--- a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionFireballSpell_GetClassTypeName_004dcb01_test.cpp
++++ b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionFireballSpell_GetClassTypeName_004dcb01_test.cpp
+@@ -1,32 +1,33 @@
+-// Behaviour test for 0x004DCB01 NThingShot::CTCShotDefinitionFireballSpell::GetClassTypeName (NF412 respell): links the row object, supplies
+-// NThingShot::CTCShotDefinitionFireballSpell::StatGetClassTypeName, and asserts that the row calls it once, constructs the result straight into the caller's
+-// hidden return slot (the static's object is the caller's own), and hands back that object.
++// Behaviour test for 0x004DCB01 NThingShot::CTCShotDefinitionFireballSpell::GetClassTypeName: links the row's object, which holds StatGetClassTypeName too, and supplies the constructor
++// CCharString(const char*, long). It is called once, with the class name and the default length -1, straight on the caller's hidden return slot.
+ #include <stdio.h>
+ #include <string.h>
+ 
+ static int g_calls = 0;
++static long g_length = 0;
+ static const void* g_slot = 0;
+ 
+ class CCharString
+ {
+ public:
+     const char* m_text;
+-    CCharString(const char* text) { m_text = text; g_slot = this; }   // user ctor: returned through a hidden slot, as in the row
++    CCharString(const char* text, long length);             // user constructor: returned through a hidden slot, as in the row
+ };
+ 
+ namespace NThingShot {
+ class CTCShotDefinitionFireballSpell
+ {
+ public:
+-    static CCharString __fastcall StatGetClassTypeName();
+     virtual CCharString GetClassTypeName() const;           // definition linked from the row object
+ };
+ }
+ 
+-CCharString __fastcall NThingShot::CTCShotDefinitionFireballSpell::StatGetClassTypeName()
++CCharString::CCharString(const char* text, long length)
+ {
+     ++g_calls;
+-    return CCharString("CTCShotDefinitionFireballSpell");
++    g_length = length;
++    g_slot = this;
++    m_text = text;
+ }
+ 
+ int main(void)
+@@ -34,7 +35,7 @@ int main(void)
+     NThingShot::CTCShotDefinitionFireballSpell tc;
+     const NThingShot::CTCShotDefinitionFireballSpell& ref = tc;
+     CCharString r = ref.GetClassTypeName();
+-    if (g_calls != 1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionFireballSpell") != 0 || g_slot != (const void*)&r) {
++    if (g_calls != 1 || g_length != -1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionFireballSpell") != 0 || g_slot != (const void*)&r) {
+         printf("FAIL_004dcb01 calls=%d text=%s\n", g_calls, r.m_text ? r.m_text : "(null)");
+         return 1;
+     }
+diff --git a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionForcePushBall_GetClassTypeName_004dcad9_test.cpp b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionForcePushBall_GetClassTypeName_004dcad9_test.cpp
+index 674f90b7c9..5095e5fcca 100644
+--- a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionForcePushBall_GetClassTypeName_004dcad9_test.cpp
++++ b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionForcePushBall_GetClassTypeName_004dcad9_test.cpp
+@@ -1,32 +1,33 @@
+-// Behaviour test for 0x004DCAD9 NThingShot::CTCShotDefinitionForcePushBall::GetClassTypeName (NF412 respell): links the row object, supplies
+-// NThingShot::CTCShotDefinitionForcePushBall::StatGetClassTypeName, and asserts that the row calls it once, constructs the result straight into the caller's
+-// hidden return slot (the static's object is the caller's own), and hands back that object.
++// Behaviour test for 0x004DCAD9 NThingShot::CTCShotDefinitionForcePushBall::GetClassTypeName: links the row's object, which holds StatGetClassTypeName too, and supplies the constructor
++// CCharString(const char*, long). It is called once, with the class name and the default length -1, straight on the caller's hidden return slot.
+ #include <stdio.h>
+ #include <string.h>
+ 
+ static int g_calls = 0;
++static long g_length = 0;
+ static const void* g_slot = 0;
+ 
+ class CCharString
+ {
+ public:
+     const char* m_text;
+-    CCharString(const char* text) { m_text = text; g_slot = this; }   // user ctor: returned through a hidden slot, as in the row
++    CCharString(const char* text, long length);             // user constructor: returned through a hidden slot, as in the row
+ };
+ 
+ namespace NThingShot {
+ class CTCShotDefinitionForcePushBall
+ {
+ public:
+-    static CCharString __fastcall StatGetClassTypeName();
+     virtual CCharString GetClassTypeName() const;           // definition linked from the row object
+ };
+ }
+ 
+-CCharString __fastcall NThingShot::CTCShotDefinitionForcePushBall::StatGetClassTypeName()
++CCharString::CCharString(const char* text, long length)
+ {
+     ++g_calls;
+-    return CCharString("CTCShotDefinitionForcePushBall");
++    g_length = length;
++    g_slot = this;
++    m_text = text;
+ }
+ 
+ int main(void)
+@@ -34,7 +35,7 @@ int main(void)
+     NThingShot::CTCShotDefinitionForcePushBall tc;
+     const NThingShot::CTCShotDefinitionForcePushBall& ref = tc;
+     CCharString r = ref.GetClassTypeName();
+-    if (g_calls != 1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionForcePushBall") != 0 || g_slot != (const void*)&r) {
++    if (g_calls != 1 || g_length != -1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionForcePushBall") != 0 || g_slot != (const void*)&r) {
+         printf("FAIL_004dcad9 calls=%d text=%s\n", g_calls, r.m_text ? r.m_text : "(null)");
+         return 1;
+     }
+diff --git a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionNymphFun_GetClassTypeName_004dca81_test.cpp b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionNymphFun_GetClassTypeName_004dca81_test.cpp
+index a51d53e857..f28b07b41b 100644
+--- a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionNymphFun_GetClassTypeName_004dca81_test.cpp
++++ b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionNymphFun_GetClassTypeName_004dca81_test.cpp
+@@ -1,32 +1,33 @@
+-// Behaviour test for 0x004DCA81 NThingShot::CTCShotDefinitionNymphFun::GetClassTypeName (NF412 respell): links the row object, supplies
+-// NThingShot::CTCShotDefinitionNymphFun::StatGetClassTypeName, and asserts that the row calls it once, constructs the result straight into the caller's
+-// hidden return slot (the static's object is the caller's own), and hands back that object.
++// Behaviour test for 0x004DCA81 NThingShot::CTCShotDefinitionNymphFun::GetClassTypeName: links the row's object, which holds StatGetClassTypeName too, and supplies the constructor
++// CCharString(const char*, long). It is called once, with the class name and the default length -1, straight on the caller's hidden return slot.
+ #include <stdio.h>
+ #include <string.h>
+ 
+ static int g_calls = 0;
++static long g_length = 0;
+ static const void* g_slot = 0;
+ 
+ class CCharString
+ {
+ public:
+     const char* m_text;
+-    CCharString(const char* text) { m_text = text; g_slot = this; }   // user ctor: returned through a hidden slot, as in the row
++    CCharString(const char* text, long length);             // user constructor: returned through a hidden slot, as in the row
+ };
+ 
+ namespace NThingShot {
+ class CTCShotDefinitionNymphFun
+ {
+ public:
+-    static CCharString __fastcall StatGetClassTypeName();
+     virtual CCharString GetClassTypeName() const;           // definition linked from the row object
+ };
+ }
+ 
+-CCharString __fastcall NThingShot::CTCShotDefinitionNymphFun::StatGetClassTypeName()
++CCharString::CCharString(const char* text, long length)
+ {
+     ++g_calls;
+-    return CCharString("CTCShotDefinitionNymphFun");
++    g_length = length;
++    g_slot = this;
++    m_text = text;
+ }
+ 
+ int main(void)
+@@ -34,7 +35,7 @@ int main(void)
+     NThingShot::CTCShotDefinitionNymphFun tc;
+     const NThingShot::CTCShotDefinitionNymphFun& ref = tc;
+     CCharString r = ref.GetClassTypeName();
+-    if (g_calls != 1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionNymphFun") != 0 || g_slot != (const void*)&r) {
++    if (g_calls != 1 || g_length != -1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionNymphFun") != 0 || g_slot != (const void*)&r) {
+         printf("FAIL_004dca81 calls=%d text=%s\n", g_calls, r.m_text ? r.m_text : "(null)");
+         return 1;
+     }
+diff --git a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_GetClassTypeName_004dcaa9_test.cpp b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_GetClassTypeName_004dcaa9_test.cpp
+index 241378c8b4..376c8e02ec 100644
+--- a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_GetClassTypeName_004dcaa9_test.cpp
++++ b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionProjectilePredictive_GetClassTypeName_004dcaa9_test.cpp
+@@ -1,32 +1,33 @@
+-// Behaviour test for 0x004DCAA9 NThingShot::CTCShotDefinitionProjectilePredictive::GetClassTypeName (NF412 respell): links the row object, supplies
+-// NThingShot::CTCShotDefinitionProjectilePredictive::StatGetClassTypeName, and asserts that the row calls it once, constructs the result straight into the caller's
+-// hidden return slot (the static's object is the caller's own), and hands back that object.
++// Behaviour test for 0x004DCAA9 NThingShot::CTCShotDefinitionProjectilePredictive::GetClassTypeName: links the row's object, which holds StatGetClassTypeName too, and supplies the constructor
++// CCharString(const char*, long). It is called once, with the class name and the default length -1, straight on the caller's hidden return slot.
+ #include <stdio.h>
+ #include <string.h>
+ 
+ static int g_calls = 0;
++static long g_length = 0;
+ static const void* g_slot = 0;
+ 
+ class CCharString
+ {
+ public:
+     const char* m_text;
+-    CCharString(const char* text) { m_text = text; g_slot = this; }   // user ctor: returned through a hidden slot, as in the row
++    CCharString(const char* text, long length);             // user constructor: returned through a hidden slot, as in the row
+ };
+ 
+ namespace NThingShot {
+ class CTCShotDefinitionProjectilePredictive
+ {
+ public:
+-    static CCharString __fastcall StatGetClassTypeName();
+     virtual CCharString GetClassTypeName() const;           // definition linked from the row object
+ };
+ }
+ 
+-CCharString __fastcall NThingShot::CTCShotDefinitionProjectilePredictive::StatGetClassTypeName()
++CCharString::CCharString(const char* text, long length)
+ {
+     ++g_calls;
+-    return CCharString("CTCShotDefinitionProjectilePredictive");
++    g_length = length;
++    g_slot = this;
++    m_text = text;
+ }
+ 
+ int main(void)
+@@ -34,7 +35,7 @@ int main(void)
+     NThingShot::CTCShotDefinitionProjectilePredictive tc;
+     const NThingShot::CTCShotDefinitionProjectilePredictive& ref = tc;
+     CCharString r = ref.GetClassTypeName();
+-    if (g_calls != 1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionProjectilePredictive") != 0 || g_slot != (const void*)&r) {
++    if (g_calls != 1 || g_length != -1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionProjectilePredictive") != 0 || g_slot != (const void*)&r) {
+         printf("FAIL_004dcaa9 calls=%d text=%s\n", g_calls, r.m_text ? r.m_text : "(null)");
+         return 1;
+     }
+diff --git a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionProjectile_GetClassTypeName_004dc9c2_test.cpp b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionProjectile_GetClassTypeName_004dc9c2_test.cpp
+index 8ce9120e21..b7349b28dc 100644
+--- a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionProjectile_GetClassTypeName_004dc9c2_test.cpp
++++ b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionProjectile_GetClassTypeName_004dc9c2_test.cpp
+@@ -1,32 +1,33 @@
+-// Behaviour test for 0x004DC9C2 NThingShot::CTCShotDefinitionProjectile::GetClassTypeName (NF412 respell): links the row object, supplies
+-// NThingShot::CTCShotDefinitionProjectile::StatGetClassTypeName, and asserts that the row calls it once, constructs the result straight into the caller's
+-// hidden return slot (the static's object is the caller's own), and hands back that object.
++// Behaviour test for 0x004DC9C2 NThingShot::CTCShotDefinitionProjectile::GetClassTypeName: links the row's object, which holds StatGetClassTypeName too, and supplies the constructor
++// CCharString(const char*, long). It is called once, with the class name and the default length -1, straight on the caller's hidden return slot.
+ #include <stdio.h>
+ #include <string.h>
+ 
+ static int g_calls = 0;
++static long g_length = 0;
+ static const void* g_slot = 0;
+ 
+ class CCharString
+ {
+ public:
+     const char* m_text;
+-    CCharString(const char* text) { m_text = text; g_slot = this; }   // user ctor: returned through a hidden slot, as in the row
++    CCharString(const char* text, long length);             // user constructor: returned through a hidden slot, as in the row
+ };
+ 
+ namespace NThingShot {
+ class CTCShotDefinitionProjectile
+ {
+ public:
+-    static CCharString __fastcall StatGetClassTypeName();
+     virtual CCharString GetClassTypeName() const;           // definition linked from the row object
+ };
+ }
+ 
+-CCharString __fastcall NThingShot::CTCShotDefinitionProjectile::StatGetClassTypeName()
++CCharString::CCharString(const char* text, long length)
+ {
+     ++g_calls;
+-    return CCharString("CTCShotDefinitionProjectile");
++    g_length = length;
++    g_slot = this;
++    m_text = text;
+ }
+ 
+ int main(void)
+@@ -34,7 +35,7 @@ int main(void)
+     NThingShot::CTCShotDefinitionProjectile tc;
+     const NThingShot::CTCShotDefinitionProjectile& ref = tc;
+     CCharString r = ref.GetClassTypeName();
+-    if (g_calls != 1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionProjectile") != 0 || g_slot != (const void*)&r) {
++    if (g_calls != 1 || g_length != -1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionProjectile") != 0 || g_slot != (const void*)&r) {
+         printf("FAIL_004dc9c2 calls=%d text=%s\n", g_calls, r.m_text ? r.m_text : "(null)");
+         return 1;
+     }
+diff --git a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_GetClassTypeName_004dca52_test.cpp b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_GetClassTypeName_004dca52_test.cpp
+index 068907171c..197fc2936a 100644
+--- a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_GetClassTypeName_004dca52_test.cpp
++++ b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionSpreadShotProjectile_GetClassTypeName_004dca52_test.cpp
+@@ -1,32 +1,33 @@
+-// Behaviour test for 0x004DCA52 NThingShot::CTCShotDefinitionSpreadShotProjectile::GetClassTypeName (NF412 respell): links the row object, supplies
+-// NThingShot::CTCShotDefinitionSpreadShotProjectile::StatGetClassTypeName, and asserts that the row calls it once, constructs the result straight into the caller's
+-// hidden return slot (the static's object is the caller's own), and hands back that object.
++// Behaviour test for 0x004DCA52 NThingShot::CTCShotDefinitionSpreadShotProjectile::GetClassTypeName: links the row's object, which holds StatGetClassTypeName too, and supplies the constructor
++// CCharString(const char*, long). It is called once, with the class name and the default length -1, straight on the caller's hidden return slot.
+ #include <stdio.h>
+ #include <string.h>
+ 
+ static int g_calls = 0;
++static long g_length = 0;
+ static const void* g_slot = 0;
+ 
+ class CCharString
+ {
+ public:
+     const char* m_text;
+-    CCharString(const char* text) { m_text = text; g_slot = this; }   // user ctor: returned through a hidden slot, as in the row
++    CCharString(const char* text, long length);             // user constructor: returned through a hidden slot, as in the row
+ };
+ 
+ namespace NThingShot {
+ class CTCShotDefinitionSpreadShotProjectile
+ {
+ public:
+-    static CCharString __fastcall StatGetClassTypeName();
+     virtual CCharString GetClassTypeName() const;           // definition linked from the row object
+ };
+ }
+ 
+-CCharString __fastcall NThingShot::CTCShotDefinitionSpreadShotProjectile::StatGetClassTypeName()
++CCharString::CCharString(const char* text, long length)
+ {
+     ++g_calls;
+-    return CCharString("CTCShotDefinitionSpreadShotProjectile");
++    g_length = length;
++    g_slot = this;
++    m_text = text;
+ }
+ 
+ int main(void)
+@@ -34,7 +35,7 @@ int main(void)
+     NThingShot::CTCShotDefinitionSpreadShotProjectile tc;
+     const NThingShot::CTCShotDefinitionSpreadShotProjectile& ref = tc;
+     CCharString r = ref.GetClassTypeName();
+-    if (g_calls != 1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionSpreadShotProjectile") != 0 || g_slot != (const void*)&r) {
++    if (g_calls != 1 || g_length != -1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionSpreadShotProjectile") != 0 || g_slot != (const void*)&r) {
+         printf("FAIL_004dca52 calls=%d text=%s\n", g_calls, r.m_text ? r.m_text : "(null)");
+         return 1;
+     }
+diff --git a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionTearInGround_GetClassTypeName_004d5519_test.cpp b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionTearInGround_GetClassTypeName_004d5519_test.cpp
+index 6c62a76cc9..e248040320 100644
+--- a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionTearInGround_GetClassTypeName_004d5519_test.cpp
++++ b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionTearInGround_GetClassTypeName_004d5519_test.cpp
+@@ -1,32 +1,33 @@
+-// Behaviour test for 0x004D5519 NThingShot::CTCShotDefinitionTearInGround::GetClassTypeName (NF412 respell): links the row object, supplies
+-// NThingShot::CTCShotDefinitionTearInGround::StatGetClassTypeName, and asserts that the row calls it once, constructs the result straight into the caller's
+-// hidden return slot (the static's object is the caller's own), and hands back that object.
++// Behaviour test for 0x004D5519 NThingShot::CTCShotDefinitionTearInGround::GetClassTypeName: links the row's object, which holds StatGetClassTypeName too, and supplies the constructor
++// CCharString(const char*, long). It is called once, with the class name and the default length -1, straight on the caller's hidden return slot.
+ #include <stdio.h>
+ #include <string.h>
+ 
+ static int g_calls = 0;
++static long g_length = 0;
+ static const void* g_slot = 0;
+ 
+ class CCharString
+ {
+ public:
+     const char* m_text;
+-    CCharString(const char* text) { m_text = text; g_slot = this; }   // user ctor: returned through a hidden slot, as in the row
++    CCharString(const char* text, long length);             // user constructor: returned through a hidden slot, as in the row
+ };
+ 
+ namespace NThingShot {
+ class CTCShotDefinitionTearInGround
+ {
+ public:
+-    static CCharString __fastcall StatGetClassTypeName();
+     virtual CCharString GetClassTypeName() const;           // definition linked from the row object
+ };
+ }
+ 
+-CCharString __fastcall NThingShot::CTCShotDefinitionTearInGround::StatGetClassTypeName()
++CCharString::CCharString(const char* text, long length)
+ {
+     ++g_calls;
+-    return CCharString("CTCShotDefinitionTearInGround");
++    g_length = length;
++    g_slot = this;
++    m_text = text;
+ }
+ 
+ int main(void)
+@@ -34,7 +35,7 @@ int main(void)
+     NThingShot::CTCShotDefinitionTearInGround tc;
+     const NThingShot::CTCShotDefinitionTearInGround& ref = tc;
+     CCharString r = ref.GetClassTypeName();
+-    if (g_calls != 1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionTearInGround") != 0 || g_slot != (const void*)&r) {
++    if (g_calls != 1 || g_length != -1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionTearInGround") != 0 || g_slot != (const void*)&r) {
+         printf("FAIL_004d5519 calls=%d text=%s\n", g_calls, r.m_text ? r.m_text : "(null)");
+         return 1;
+     }
+diff --git a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca_test.cpp b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca_test.cpp
+index 529bccd35a..b1c9bb646b 100644
+--- a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca_test.cpp
++++ b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca_test.cpp
+@@ -1,32 +1,33 @@
+-// Behaviour test for 0x004D54CA NThingShot::CTCShotDefinitionThrowPredictive::GetClassTypeName (NF412 respell): links the row object, supplies
+-// NThingShot::CTCShotDefinitionThrowPredictive::StatGetClassTypeName, and asserts that the row calls it once, constructs the result straight into the caller's
+-// hidden return slot (the static's object is the caller's own), and hands back that object.
++// Behaviour test for 0x004D54CA NThingShot::CTCShotDefinitionThrowPredictive::GetClassTypeName: links the row's object, which holds StatGetClassTypeName too, and supplies the constructor
++// CCharString(const char*, long). It is called once, with the class name and the default length -1, straight on the caller's hidden return slot.
+ #include <stdio.h>
+ #include <string.h>
+ 
+ static int g_calls = 0;
++static long g_length = 0;
+ static const void* g_slot = 0;
+ 
+ class CCharString
+ {
+ public:
+     const char* m_text;
+-    CCharString(const char* text) { m_text = text; g_slot = this; }   // user ctor: returned through a hidden slot, as in the row
++    CCharString(const char* text, long length);             // user constructor: returned through a hidden slot, as in the row
+ };
+ 
+ namespace NThingShot {
+ class CTCShotDefinitionThrowPredictive
+ {
+ public:
+-    static CCharString __fastcall StatGetClassTypeName();
+     virtual CCharString GetClassTypeName() const;           // definition linked from the row object
+ };
+ }
+ 
+-CCharString __fastcall NThingShot::CTCShotDefinitionThrowPredictive::StatGetClassTypeName()
++CCharString::CCharString(const char* text, long length)
+ {
+     ++g_calls;
+-    return CCharString("CTCShotDefinitionThrowPredictive");
++    g_length = length;
++    g_slot = this;
++    m_text = text;
+ }
+ 
+ int main(void)
+@@ -34,7 +35,7 @@ int main(void)
+     NThingShot::CTCShotDefinitionThrowPredictive tc;
+     const NThingShot::CTCShotDefinitionThrowPredictive& ref = tc;
+     CCharString r = ref.GetClassTypeName();
+-    if (g_calls != 1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionThrowPredictive") != 0 || g_slot != (const void*)&r) {
++    if (g_calls != 1 || g_length != -1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionThrowPredictive") != 0 || g_slot != (const void*)&r) {
+         printf("FAIL_004d54ca calls=%d text=%s\n", g_calls, r.m_text ? r.m_text : "(null)");
+         return 1;
+     }
+diff --git a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionThrow_GetClassTypeName_004d548a_test.cpp b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionThrow_GetClassTypeName_004d548a_test.cpp
+index 3ab3a47290..0d21e580b9 100644
+--- a/rebuild/tests/00/4d/NThingShotCTCShotDefinitionThrow_GetClassTypeName_004d548a_test.cpp
++++ b/rebuild/tests/00/4d/NThingShotCTCShotDefinitionThrow_GetClassTypeName_004d548a_test.cpp
+@@ -1,32 +1,33 @@
+-// Behaviour test for 0x004D548A NThingShot::CTCShotDefinitionThrow::GetClassTypeName (NF412 respell): links the row object, supplies
+-// NThingShot::CTCShotDefinitionThrow::StatGetClassTypeName, and asserts that the row calls it once, constructs the result straight into the caller's
+-// hidden return slot (the static's object is the caller's own), and hands back that object.
++// Behaviour test for 0x004D548A NThingShot::CTCShotDefinitionThrow::GetClassTypeName: links the row's object, which holds StatGetClassTypeName too, and supplies the constructor
++// CCharString(const char*, long). It is called once, with the class name and the default length -1, straight on the caller's hidden return slot.
+ #include <stdio.h>
+ #include <string.h>
+ 
+ static int g_calls = 0;
++static long g_length = 0;
+ static const void* g_slot = 0;
+ 
+ class CCharString
+ {
+ public:
+     const char* m_text;
+-    CCharString(const char* text) { m_text = text; g_slot = this; }   // user ctor: returned through a hidden slot, as in the row
++    CCharString(const char* text, long length);             // user constructor: returned through a hidden slot, as in the row
+ };
+ 
+ namespace NThingShot {
+ class CTCShotDefinitionThrow
+ {
+ public:
+-    static CCharString __fastcall StatGetClassTypeName();
+     virtual CCharString GetClassTypeName() const;           // definition linked from the row object
+ };
+ }
+ 
+-CCharString __fastcall NThingShot::CTCShotDefinitionThrow::StatGetClassTypeName()
++CCharString::CCharString(const char* text, long length)
+ {
+     ++g_calls;
+-    return CCharString("CTCShotDefinitionThrow");
++    g_length = length;
++    g_slot = this;
++    m_text = text;
+ }
+ 
+ int main(void)
+@@ -34,7 +35,7 @@ int main(void)
+     NThingShot::CTCShotDefinitionThrow tc;
+     const NThingShot::CTCShotDefinitionThrow& ref = tc;
+     CCharString r = ref.GetClassTypeName();
+-    if (g_calls != 1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionThrow") != 0 || g_slot != (const void*)&r) {
++    if (g_calls != 1 || g_length != -1 || r.m_text == 0 || strcmp(r.m_text, "CTCShotDefinitionThrow") != 0 || g_slot != (const void*)&r) {
+         printf("FAIL_004d548a calls=%d text=%s\n", g_calls, r.m_text ? r.m_text : "(null)");
+         return 1;
+     }
 diff --git a/rebuild/tests/00/70/CThingObject_WorldUpdate_00704150_test.cpp b/rebuild/tests/00/70/CThingObject_WorldUpdate_00704150_test.cpp
 index d066dd973a..3b8eefd2b4 100644
 --- a/rebuild/tests/00/70/CThingObject_WorldUpdate_00704150_test.cpp

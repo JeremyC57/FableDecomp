@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/77/global_GetDoorTypeSymbolMap_0077f510.cpp b/rebuild/src/compiled/00/77/global_GetDoorTypeSymbolMap_0077f510.cpp
+index c11f12f..6798210 100644
+--- a/rebuild/src/compiled/00/77/global_GetDoorTypeSymbolMap_0077f510.cpp
++++ b/rebuild/src/compiled/00/77/global_GetDoorTypeSymbolMap_0077f510.cpp
+@@ -27,14 +27,14 @@ class CSymbolMap {
+ public:
+     bool LoadFromFile(const CWideString& filename);     // 0x009E5C90
+ };
+-extern CSymbolMap g_DoorTypeSymbolMap;                  // 0x013BADB4
++extern CSymbolMap DoorTypeSymbolMap;                    // 0x013BADB4
+ 
+ CSymbolMap* __fastcall GetDoorTypeSymbolMap()
+ {
+     static bool s_loaded = false;                       // 0x013BADB0
+     if (!s_loaded) {
+-        g_DoorTypeSymbolMap.LoadFromFile(NResourceDirectoryNames::GetDefDir() + L"thing_def.h");
++        DoorTypeSymbolMap.LoadFromFile(NResourceDirectoryNames::GetDefDir() + L"thing_def.h");
+         s_loaded = true;
+     }
+-    return &g_DoorTypeSymbolMap;
++    return &DoorTypeSymbolMap;
+ }
+\ No newline at end of file

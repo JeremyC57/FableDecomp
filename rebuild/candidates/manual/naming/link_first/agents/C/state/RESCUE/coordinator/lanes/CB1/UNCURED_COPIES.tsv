@@ -68,4 +68,3 @@ row	symbol	home	bytes_copy	bytes_home	difference	used	tried
 004b05c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	004045c0	212	?	not read closely	yes, as at HEAD	nothing tried here; kit C_PERSTAB_1 (A 26 Dec)
 00b0d360	??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@ABV1@@Z	004859ad	248	153	the copy is the speed form, the home the size form	yes, as at HEAD	nothing tried here; kit C_PERSTAB_1 (A 26 Dec)
 00b1a870	??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@ABV1@@Z	004859ad	248	153	the copy is the speed form, the home the size form	yes, as at HEAD	nothing tried here; kit C_PERSTAB_1 (A 26 Dec)
-004e2250	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	004a9710	28	30	size form (pop ecx) for the speed form (add esp, 4)	yes: table 0x01238C6C of the object, slot 0	OPEN in the draft of C_CTCLIST_1: the same copy in 004defa7 004e141b 004e1437 004e37a3 is new with the kit, in 004d7a76 it is as at HEAD; no cure tried (27 Dec)

@@ -33,6 +33,8 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 0075fc40	C_CTCLIST_1	self	self	hand_port	??1CTCCameraPointScriptedSpline@@UAE@XZ	0075fc40	
 00802420	C_CTCLIST_1	self	self	hand_port	?GetTargetedPos@CTCTargetingPlayer@@UBE_NAAVC3DVector@@M@Z	00802420	
 008039a0	C_CTCLIST_1	self	self	hand_port	?IsTargetedThingInRange@CTCTargetingPlayer@@UBE_NK@Z	008039a0	
+00804020	C_CTCLIST_1	self	self	hand_port	?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ	00804020	
+009ce180	C_CTCLIST_1	self	self	hand_port	??1CBankFile@@UAE@XZ	009ce180	
 004b8920	C_CTCLIST_1	binder	binder	hand_port	??0?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z	004dda37,004ddaed,004ded6f,004defa7,004df2d4,004e748a,0065b400	
 004db72d	C_CTCLIST_1	binder	binder	hand_port	??0?$_List_base@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@1@@Z	004e3401	
 004dbb6d	C_CTCLIST_1	binder	binder	hand_port	??0?$_Rb_tree_base@U?$pair@$$CB_KVCGroupMemberData@@@std@@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@1@@Z	004dd487	

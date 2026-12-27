@@ -27,6 +27,31 @@
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_PLAYER
 #include "fable_string.h"
+#include "engine/CDefPointer.h"
+class CDefClassBase;
+class CTargetingDef;
+// Fidelity: scaffolding, not retail. The bodies of engine/CDefPointer.h, compiled for size as their homes 0x00485033, 0x0048550C, 0x004D6954 and 0x004D9947 are;
+// the function below still expands them.
+#pragma optimize("s", on)
+template<> FABLE_FORCEINLINE void CDefPointer<CDefClassBase>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0) object->Delete();
+        Object = 0;
+    }
+}
+template<> FABLE_FORCEINLINE CDefPointer<CDefClassBase>::~CDefPointer() { Release(); }
+template<> FABLE_FORCEINLINE void CDefPointer<const CTargetingDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0) object->Delete();
+        Object = 0;
+    }
+}
+template<> FABLE_FORCEINLINE CDefPointer<const CTargetingDef>::~CDefPointer() { Release(); }
+#pragma optimize("", on)
 #include "engine/NPlayerTargeting.h"
 #include "engine/CTCCarrying.h"
 #include "engine/CTargetingDef.h"

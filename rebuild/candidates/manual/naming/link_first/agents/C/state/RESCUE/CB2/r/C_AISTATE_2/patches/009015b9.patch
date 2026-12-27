@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupRecoverStealableItem_CAIStateGroupRecoverStealableItem_009015b9.cpp b/rebuild/src/compiled/00/90/CAIStateGroupRecoverStealableItem_CAIStateGroupRecoverStealableItem_009015b9.cpp
-index 015fe99..a93da39 100644
+index 015fe99..cdfef0c 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupRecoverStealableItem_CAIStateGroupRecoverStealableItem_009015b9.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupRecoverStealableItem_CAIStateGroupRecoverStealableItem_009015b9.cpp
 @@ -1,5 +1,5 @@
@@ -9,7 +9,7 @@ index 015fe99..a93da39 100644
  // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
  // Retail 0x009015B9, 0x47 bytes. Manifest label "CAIStateGroup_TrollLarge_Constructor" (_global) is wrong: the vtable
  // stored at +0 is 0x0128CC9C, whose RTTI type descriptor reads `.?AVCAIStateGroup_RecoverStealableItem@@`.
-@@ -9,37 +9,23 @@
+@@ -9,37 +9,30 @@
  // CIntelligentPointer<const CThing> 0x01237F1C (+0x1c).
  // Layout from engine/CAIStateGroup_RecoverStealableItem.h (PDB names): PStealableItem +0x14, PTargetPoint +0x1c,
  // PPreviouslyCarriedItem +0x24, GotActionPoint +0x2c, ActionPointIndex +0x30, ReachedDestination +0x34,
@@ -34,7 +34,14 @@ index 015fe99..a93da39 100644
 +#define FABLE_RETAIL_CAISTATEGROUPBASE
 +#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
  #define FABLE_RETAIL_CINTELLIGENTPOINTER
--#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM
++#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_VIRTUALS
++#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_UPDATE
++#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_RTTI_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_ALLOC_DECLS
++#include "fable_string.h"
++// The deleting destructors of CIntelligentPointer<CThing> and <const CThing> are speed-mode code in Fable.exe (0x004A9710, 0x0048A4F0), this file is size-mode code.
+ #include "engine/CIntelligentPointer.h"
 -
 -
 -struct CAIStateGroup_RecoverStealableItem : CAIStateGroupBase {
@@ -49,17 +56,16 @@ index 015fe99..a93da39 100644
 -    virtual void v00();
 -    CAIStateGroup_RecoverStealableItem();
 -};
-+#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM
-+#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_VIRTUALS
-+#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_UPDATE
-+#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_RTTI_DECLS
-+#define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_ALLOC_DECLS
-+#include "fable_string.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
++#define FABLE_SPEED_DELETING_DTOR_ITEM const CThing
++#define FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
++#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 +#include "engine/CAIStateGroup_RecoverStealableItem.h"
  
  CAIStateGroup_RecoverStealableItem::CAIStateGroup_RecoverStealableItem()
      : CAIStateGroupBase()
-@@ -48,4 +34,4 @@ CAIStateGroup_RecoverStealableItem::CAIStateGroup_RecoverStealableItem()
+@@ -48,4 +41,4 @@ CAIStateGroup_RecoverStealableItem::CAIStateGroup_RecoverStealableItem()
      , PPreviouslyCarriedItem()
      , NeedsCleanup(false)
  {

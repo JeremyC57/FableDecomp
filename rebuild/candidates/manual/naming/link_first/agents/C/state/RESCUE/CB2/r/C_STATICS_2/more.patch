@@ -1,0 +1,70 @@
+diff --git a/rebuild/include/engine/CAFile.h b/rebuild/include/engine/CAFile.h
+index cba52d4..e489701 100644
+--- a/rebuild/include/engine/CAFile.h
++++ b/rebuild/include/engine/CAFile.h
+@@ -25,6 +25,12 @@ class __declspec(novtable) CAFile : public CBaseClassNonCopyable {
+ #else
+ class CAFile : public CBaseClassNonCopyable {
+ #endif
++#ifdef FABLE_RETAIL_CAFILE_DEBUGREADONLYDRIVES
++    // Opt-in (kit C_STATICS_2, rows 0x01223D40 0x0122A4F0): Ego_r.pdb and FableWin.pdb `dynamic initializer for 'CAFile::DebugReadOnlyDrives'', the
++    // private static set<char> that ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z copies to.
++private:
++    static std::set<char> DebugReadOnlyDrives;                             // 0x013BCA04
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CAFILE_INLINE_CTOR
+     CAFile() { }        // 0x00415C10; opt-in: both PDBs of the game flag it as written, not compiler-generated
+diff --git a/rebuild/include/engine/CCRCSymbolMap.h b/rebuild/include/engine/CCRCSymbolMap.h
+index 69c5591..b785227 100644
+--- a/rebuild/include/engine/CCRCSymbolMap.h
++++ b/rebuild/include/engine/CCRCSymbolMap.h
+@@ -13,6 +13,11 @@ public:
+ class CCharString;
+ class CCRCSymbolMap : public CBaseClassNonCopyable {
+ public:
++#ifdef FABLE_RETAIL_CCRCSYMBOLMAP_CTOR
++    // Opt-in (kit C_STATICS_2, rows 0x0121A630 0x01228DD0): ??0CCRCSymbolMap@@QAE@XZ and ??1CCRCSymbolMap@@UAE@XZ (Ego_r.pdb / FableWin.pdb), out of line.
++    CCRCSymbolMap();                                                       // 0x00A38500
++    virtual ~CCRCSymbolMap();                                              // 0x004D1D50
++#endif
+     void AddSymbolDirty(const CCharString&, long);
+ protected:
+     CVectorMap<unsigned long, long> SLONGMap;
+diff --git a/rebuild/include/engine/CNavigatorExternalInterface.h b/rebuild/include/engine/CNavigatorExternalInterface.h
+index e61e4ea..c90a482 100644
+--- a/rebuild/include/engine/CNavigatorExternalInterface.h
++++ b/rebuild/include/engine/CNavigatorExternalInterface.h
+@@ -50,7 +50,9 @@ public:
+  // static __fastcall maintenance functions (Ego_r.pdb: `dynamic initializer for 'CNavigatorExternalInterface::AgentLists'`
+  // 0x013D2834; ?RemoveAgentFromLists@CNavigatorExternalInterface@@SIXPBVCSteeringAgent@@@Z,
+  // ?RemoveAgentListFromLists@CNavigatorExternalInterface@@SIXPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@Z).
+- static std::list<std::vector<const CSteeringAgent*>*> AgentLists;
++protected:
++ static std::list<std::vector<const CSteeringAgent*>*> AgentLists;   // protected in Ego_r.pdb, FableWin.pdb and Ego_d.pdb (@@1V)
++public:
+  static void FABLE_FASTCALL RemoveAgentFromLists(const CSteeringAgent* agent);
+  static void FABLE_FASTCALL RemoveAgentListFromLists(std::vector<const CSteeringAgent*>* agentList);
+ #endif
+diff --git a/b/rebuild/include/engine/NProfileTimer_CProfilingInfo.h b/rebuild/include/engine/NProfileTimer_CProfilingInfo.h
+new file mode 100644
+index 0000000..94af392
+--- /dev/null
++++ b/rebuild/include/engine/NProfileTimer_CProfilingInfo.h
+@@ -0,0 +1,16 @@
++#ifndef FABLE_ENGINE_NPROFILETIMER_CPROFILINGINFO_H
++#define FABLE_ENGINE_NPROFILETIMER_CPROFILINGINFO_H
++// NProfileTimer::CProfilingInfo: the value type of the map NProfileTimer::ProfilingInfo (0x013CA86C). Members, order and size as in Ego_r.pdb (16 bytes).
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++
++namespace NProfileTimer {
++class CProfilingInfo {
++public:
++    bool        Profiling;                 // +0x00
++    CCharString CurrentProfileName;        // +0x04
++    double      ProfileStartTime;          // +0x08
++};
++FABLE_STATIC_ASSERT(sizeof(CProfilingInfo) == 0x10);
++}
++#endif

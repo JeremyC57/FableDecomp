@@ -17,6 +17,12 @@ TI={}
 for l in g('grep','-n','#include "../tests/','HEAD','--','rebuild/tests').split('\n'):   # tests that include another row's test (C_SIMPLEPOOL_1, include_gate stop, 2026-12-27)
     m=re.match(r'HEAD:\S*_([0-9a-f]{8})_test\.cpp:\d+:.*?([0-9a-f]{8})_test\.cpp"',l)
     if m: TI.setdefault(m[2],[]).append(m[1])
+PAR={}
+for q,A in inc.items():
+    for a in A: PAR.setdefault(a,[]).append(q)
+def touched(k,a,seen=()):   # edited, or includes (through other landed rows) a file the draft edits (0x008FD56A < 0x008FF271 < 0x0090215C, 2026-12-27)
+    r=a in rows(k) and edited(k,a)
+    return r or any(q not in seen and touched(k,q,seen+(a,)) for q in PAR.get(a,[]))
 for k in sys.argv[1:]:
     fp=S+'lanes/CB2/r/%s/patch.final'%k; ET=set(re.findall(r'(?m)^\+\+\+ b/rebuild/tests/\S*_([0-9a-f]{8})_test\.cpp',open(fp,errors='replace').read())) if os.path.exists(fp) else set()
     for p in sorted(ET):
@@ -25,7 +31,7 @@ for k in sys.argv[1:]:
     R=set(rows(k)); n=0
     for p in sorted(R):
         for a in inc.get(p,[]):
-            if a not in R and edited(k,p): n+=1; print('JOIN',k,a,'includes',p,''.join(' | also in '+o+(' (edited there)' if edited(o,a) else '') for o in WAIT if o!=k and a in rows(o)))
+            if a not in R and touched(k,p): n+=1; print('JOIN',k,a,'includes',p,''.join(' | also in '+o+(' (edited there)' if edited(o,a) else '') for o in WAIT if o!=k and a in rows(o)))
     for a in sorted(R):
         for o in WAIT:
             if o!=k and a in rows(o): print('ALSO',k,a,'edited' if edited(k,a) else 'unedited','| in',o,'edited' if edited(o,a) else 'unedited')

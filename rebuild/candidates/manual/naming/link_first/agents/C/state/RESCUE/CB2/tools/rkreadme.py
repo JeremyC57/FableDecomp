@@ -72,6 +72,12 @@ for q in tsv(S+'/codex_review/kits/'+K+'/TABLE_CHANGES.tsv'):
     if q[0]=='add' and len(q)>2: _bound[q[1]]=q[2]
 def _stale(l):
     m=re.match(r'DIFF(?: at \d+)? (.*)',l[5]); return bool(m) and all((x:=re.match(r'(\S+) not ([0-9a-f]+)$',c.strip())) and _bound.get(x[1])==x[2] for c in m[1].split('CALL ') if c.strip())
+_cc=open(R+'cc/new.out',errors='replace').read().split('\n') if os.path.exists(R+'cc/new.out') else []   # 2026-12-27: the reader compares with HEAD's home of a name that this kit moves; the copy counts as equal only when copychk read it EQUAL at the new home, or the row is that home
+def _moved(l):
+    n=l[-1]; return _bound.get(n) not in (None,l[1]) and (_bound[n]==l[0] or 'EQUAL %s %s USED'%(l[0],n) in _cc)
+for l in u:
+    if _moved(l): print('moved name, equal at its new home',l[0],_bound[l[-1]],l[-1])
+u=[l for l in u if not _moved(l)]
 _s=[l for l in u if _stale(l)]; u=[l for l in u if not _stale(l)]
 if _s: print('read as different only through the binding of HEAD:',len(_s))
 new=[l for l in u if (l[0],l[1]) not in h]

@@ -25,6 +25,13 @@
 #define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_RTTI_DECLS
 #define FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_ALLOC_DECLS
 #include "fable_string.h"
+// The deleting destructors of CIntelligentPointer<CThing> and <const CThing> are speed-mode code in Fable.exe (0x004A9710, 0x0048A4F0), this file is size-mode code.
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+#define FABLE_SPEED_DELETING_DTOR_ITEM const CThing
+#define FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 #include "engine/CAIStateGroup_RecoverStealableItem.h"
 
 CAIStateGroup_RecoverStealableItem::CAIStateGroup_RecoverStealableItem()

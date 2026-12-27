@@ -504,3 +504,25 @@ C_PSCTAB_1: main claimed 28 rows + 5 headers; do NOT edit engine/CBankFile.h. 00
 07:05 PSCTAB: 00af7b60 drafted, tables+tests OK (29/29), waits for claim; size_stretch check YES x3 sent
 07:04 order: pause after OPINIONVEC gate, no new build or gate; handover. OPINIONVEC gate started
 07:07 OPINIONVEC gate PASSED eca025de13 (75d8b90a0d); PAUSE by the owner's order; HANDOVER_SUMMARY.md new, old text in HANDOVER_OLD.md; q.sh stopped; next: _2, _5 (size_stretch lines are in, b3cb9f3238), PSCTAB, only when main says go
+07:18 new agent took over (owner: continue, two builders); start with C_AISTATE_2 steps 1-3
+07:22 _5 align.ok written, GO queued; _2 trial: 54 equal + 14 thin, vt6 run
+07:27 _5 GO stopped at pairbind (name moves 009017f2 -> 009016b6), asked main; _2 68 equal, tests 68/68, vt6 again with head's vtgate2
+07:30 main: pairbind MOVED allowed (4 conditions, 3 tests run: MOVED / STOP / STOP); _5 GO queued again
+07:32 _5 building; _2 go.sh started (build waits on the tree lock); PSCTAB trial
+07:40 PSCTAB on bf37c1933e: 30 rows equal, tests 30/30, hdreqd 0 outside; vt6 running; _2 go.sh waits for _5's build
+07:45 _5 build tool refuses 00901658, 00902bce (used copy of ~CarryCrateAndFollow read at HEAD's address 009017f2): PAIRS_ADD.tsv identity lines as in C_DSHOWTAB_1; build again after _2
+07:55 C_STATDEF_1 (E4_STATICS_2 + E4_GUIDEF_1, 49 rows, 3 headers) draft in r/C_STATDEF_1, trial running
+08:05 _2: 0095ede0 is a DATA_ADDEND row (Name +0x20 of Behaviours): r/C_AISTATE_2/hand + out.txt, leafeq --data-addend PASS; _2 go.sh again. Removed: 12 old pairs_*.pkl, objects of 56 landed kits in r/, tst objects
+08:12 README texts for DATA_ADDEND (_2) and identity lines (_5) in rd.py; 0122a460: only a left-over table line, open work; 009e1850 claimed for the statics kit
+08:20 C_OPINIONVEC_1 landed c17e26e1af: small files in keep/, w_ and run_ removed
+08:35 _2 = 72 rows (+00902c83 0090215c 00902e99 008ff271, claim asked), copychk NEW 0; _5 build runs
+08:55 _2 rows claimed (7596b2e959), README Behaviours text from raw PDBs; go.sh _2 started; STATDEF: 64 outside rows differ by CPlayerGui.h PGuiDef private
+09:05 STATDEF: 64 outside rows, 62 whole objects same, 004405d0 00440cb0 join (thin of 0043a570); asked main a/b/c (suggest PGuiDef as own kit). ktest _2 72/72
+09:30 split: C_STATICS_2 41 rows (AgentLists protected, 5 rows more, new header NProfileTimer_CProfilingInfo.h; 006cc1e0 not needed), C_PGUIDEF_1 78 rows (00891fa0 edited); both trials equal; hdreqd STATICS_2 + ktests run
+09:45 claims/C_PGUIDEF_1.txt C_STATICS_2.txt sent; _5 built 81 proven, tests 81/81, pre6 runs
+09:55 both kits claimed 8b97a0c2ce; PGUIDEF +4 rows 004175e5 00636e90 00891ad0 0089b110 (PClass 013b8790), census search for old spellings; compare ED1 lists; then build after PSCTAB
+10:05 ktest STATICS_2 43/43; drafting 00891ad0 00636e90 0089b110 004175e5 for PGUIDEF
+10:30 PGUIDEF 82 rows: 4 PClass rows equal on shared headers, HAND0 lines by tools/refdiff.py; census whobinds.py 013b8790: other names only 004175e5 00891ad0 00891fa0 (+ 00636e90 0089b110 from text)
+10:50 _5 PRE6 OK 08:06:40, shaseq started; PGUIDEF 83 rows all EQUAL (join 00637830)
+11:20 _2 73 rows: +008fd56a (thin on 008ff271), claimed e937d04c9e with 00637830; go.sh to restart
+ED1 lists vs PGUIDEF: all right at HEAD except GetAssignedInputForAction(..,CActionInputControl&) 00408c90 (SIG_1/2) = PDB ref form, homes+4 callers outside -> open work

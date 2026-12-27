@@ -31,6 +31,19 @@
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTargetingDef.h"
 #include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
+class CTargetingDef;
+// Fidelity: scaffolding, not retail. The bodies of engine/CDefPointer.h, compiled for size as their homes 0x004D6954 and 0x004D9947 are. Members of a class template
+// take the setting that stands at the end of the file, and there the deleting destructor of CIntelligentPointer<CThing> needs the command line's (home 0x004A9710).
+template<> FABLE_FORCEINLINE void CDefPointer<const CTargetingDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0) object->Delete();
+        Object = 0;
+    }
+}
+template<> FABLE_FORCEINLINE CDefPointer<const CTargetingDef>::~CDefPointer() { Release(); }
 #include "engine/CTCTargetingPlayer.h"
 
 CTCTargetingPlayer::CTCTargetingPlayer(CThing& thing)
@@ -38,3 +51,5 @@ CTCTargetingPlayer::CTCTargetingPlayer(CThing& thing)
       TargetedPos(0.0f, 0.0f, 0.0f), OldTargetedPos(0.0f, 0.0f, 0.0f), PLastThreatenedThing(0), LockedOntoEnemy(false)
 {
 }
+
+#pragma optimize("", on)   // back to the command line, for the members of the class templates

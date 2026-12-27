@@ -26,7 +26,17 @@ Account C link-first kit, @@NALL@@ rows: 51 edited, two new (0x00453687, 0x00453
 - **Class tables.** All eleven are right in every slot: 0x01232484 and 0x01232498 (4 slots), 0x01232E04 0x01232E6C 0x01232ED4 0x01232F3C 0x01232FA4 0x01234CF4 0x01234D5C 0x01234DC4 0x01235274 (25 slots).
 - **New rows.** 0x00453687 `CHeroAbilityStatWeight::~CHeroAbilityStatWeight` and 0x004536A4 `CHeroAbilityStatPackage::~CHeroAbilityStatPackage`, 5 bytes each: a jump to the destructor of the class's one map. Nothing refers to them in Fable.exe. They stand on both sides of the two constructors 0x0045368C and 0x00453698. Both are thin rows of 0x00458AA7, whose object holds them.
 - **The made-up class name `CCombatAbilityBlockingData_Retail`** is gone from src, include and tests. No code outside the kit called it.
-- **Tests.** Two tests are new (the new rows): they fill the map and check that every node and the header are freed once. Three tests (0x00453E2D, 0x00461BB7, 0x00739760) change only the names of their model classes. All others are as at HEAD.
+- **Tests.** Two tests are new (the new rows): they fill the map and check that every node and the header are freed once. Three tests (0x00453E2D, 0x00461BB7, 0x00739760) change only the names of their model classes. The tests of three `Copy` rows (0x0046244C, 0x004625F8, 0x00462E28) are written again: 0x0046244C is a member of its class now, and the objects of the other two hold the assignment of the class, written by the compiler, which their tests had supplied. These two check now that the base class and each vector are assigned in order and that the other members are copied. All others are as at HEAD.
+
+## One copy outside the kit that differs
+
+0x006765A0, the constructor of CCreatureDef, holds a copy of `??0CHeroAbilityStatWeight@@QAE@XZ`. The kit makes 0x0045368C the pick-any home of that name. The copy (54 bytes) builds the map in line, the home (12 bytes) calls the map constructor 0x0045326D. The kit does not change the row, and the landed object already has the copy under this name. The owner's rule of 2026-12-23 on unused copies (EXTRA_RULES.md, points a to e) holds:
+
+- (a) nothing in the object refers to the copy (step 6b lists it as unreferenced);
+- (b) it stands there at HEAD and stays as it is. Of the headers of the kit the row reads stlport/fable_containers.h; compiled before and after that change, its object is the same (138 of 138 sections, bytes and references);
+- (c) home and copy did the same in 60 runs of the emulator, and all 4 planted mistakes were found (DIFFCOPY_OK.txt, logs/control);
+- (d) the home stands first in the link order, line 2184 against 14514;
+- (e) removing it was tried twice in 0x006765A0. Built first for size, the copy has 25 bytes and still builds the map itself. Built first with `#pragma inline_depth(0)`, the row no longer equals Fable.exe, because its own function then calls the constructor of the map too.
 
 ## Functions that the compiler made
 
@@ -66,6 +76,7 @@ The class records of Ego_r.pdb and FableWin.pdb mark these functions compiler-ge
 ## Names
 
 Every name stands in a PDB name list letter for letter, or is STLport's; the row's file says in which. Where it is FableWin.pdb alone, the line in the file says "one PDB" (rule of 2026-11-30, "One pdb, use the name but note that it is one"). Four names are descriptive and stand in DESCRIPTIVE.tsv: the constructors of the two trees and of their bases (0x00451739, 0x0045177A, 0x00450EBB, 0x00450F08). The PDB builds use another STL, so no PDB lists STLport's tree. The map constructors that call them have their names in FableWin.pdb.
+- **Against the open drafts** (C_R4NAMES_08, C_BLOCKDEF_1, C_DEFTAB_2/_3/_4/_7, C_MAPCTOR_2, C_R2PLAIN_4 have 32 of the rows too): every row has the same name there. C_R4NAMES_08 writes only the short form `??4CHeroCombatDef` for 0x00461F7C.
 
 ## Proof
 
@@ -91,6 +102,7 @@ Every name stands in a PDB name list letter for letter, or is STLport's; the row
 
 ## Open work
 
+- **vector<bool>(n, value, allocator) 0x00451583.** 20 landed rows outside the kit hold a copy that their code uses and that differs from the home, and two more hold one that nothing uses (0x00681E60, 0x00A50510). All were so before this kit. The rows with a used copy: 0x006860F0 0x00A8B990 0x00AD8ED0 0x00AD9980 0x00B3BE10 0x00B3C5D0 0x00F3B970 0x00F3BA70 0x00F3BDD0 0x00F3CF50 0x00F3D200 0x00F3D320 0x00F3D830 0x00F3D980 0x00F3E120 0x00F3EA50 0x00F3F3A0 0x00F3F5A0 0x00F3F820 0x00F3F890. 0x00459AF3 calls this function and has to show its body to the compiler. It keeps it as a written specialization, not inline, as the landed file had it, so it does not take the place of a copy anywhere; its copy equals the home now, which it did not before. The thin row 0x00459B57 includes this file; it defines FABLE_PLAYER_INVENTORY_UNIT_INLINE_FILL before the include, which makes the constructor an inline, not expanded copy in its object, equal to the home, so that no second strong definition appears.
 - 0x004665B6 (CHeroCombatDef::Transfer) and 0x00463BFF (CMeleeCombatAbilityDef::Transfer) keep their local classes: account A works on them.
 - About thirty rows that only read these classes (0x006D6370 to 0x006D7E70, 0x00789CC0, 0x008E7040 and others) have local copies of them. They store no class table of these classes.
 

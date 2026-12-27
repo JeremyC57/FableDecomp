@@ -19,15 +19,18 @@ index f33c0015d0..08d0fb0bda 100644
 +FABLE_STATIC_ASSERT_AT(14, offsetof(CCombatAbilityBlockDefBase,CombatAbility)==0x28);
  #endif
 diff --git a/rebuild/include/engine/CCombatAbilityBlockingData.h b/rebuild/include/engine/CCombatAbilityBlockingData.h
-index 465b46cffd..0610f0d253 100644
+index 465b46cffd..81999f8988 100644
 --- a/rebuild/include/engine/CCombatAbilityBlockingData.h
 +++ b/rebuild/include/engine/CCombatAbilityBlockingData.h
-@@ -10,7 +10,9 @@ class CCombatAbilityBlockingData:public CCombatAbilityData {
+@@ -10,7 +10,12 @@ class CCombatAbilityBlockingData:public CCombatAbilityData {
  public:
   // Original definition_manager.obj constructor in both Ego_r and FableWin.
   CCombatAbilityBlockingData(ECombatAbilityInterfaceType, EWeaponClass);
 +#ifndef FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_IMPLICIT_COPY   // opt-in (row 0x00739760): both PDBs mark the copy constructor compiler-generated
   CCombatAbilityBlockingData(const CCombatAbilityBlockingData&);
++#endif
++#ifdef FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_ASSIGN   // opt-in (rows 0x00461B98, 0x00461D0D, 0x00461D2C, 0x00463BDB): the assignment 0x00461BB7, called; declaration only
++ CCombatAbilityBlockingData& operator=(const CCombatAbilityBlockingData&);
 +#endif
  #ifdef FABLE_RETAIL_CTCCOMBAT_ISTOBLOCK_MUTABLE_ITERATOR_OWNER_PASS30
      static ECombatAbilityDataType FABLE_FASTCALL StatGetCombatAbilityDataType() { return COMBAT_ABILITY_DATA_BLOCK; }
@@ -1076,10 +1079,10 @@ index c49192da8d..f342dd3ef4 100644
 +//   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
 +#include "../src/compiled/00/45/CMeleeCombatKnockdownEffects_CMeleeCombatKnockdownEffects_00458c87.cpp"
 diff --git a/rebuild/src/compiled/00/45/CPlayerInventoryDef_CPlayerInventoryDef_00459af3.cpp b/rebuild/src/compiled/00/45/CPlayerInventoryDef_CPlayerInventoryDef_00459af3.cpp
-index 639e40239e..b5f3796e0f 100644
+index 639e40239e..d8973ca3d5 100644
 --- a/rebuild/src/compiled/00/45/CPlayerInventoryDef_CPlayerInventoryDef_00459af3.cpp
 +++ b/rebuild/src/compiled/00/45/CPlayerInventoryDef_CPlayerInventoryDef_00459af3.cpp
-@@ -1,72 +1,25 @@
+@@ -1,72 +1,44 @@
 -// CPlayerInventoryDef::CPlayerInventoryDef() -- default constructor: def base, own vtable, three vector<long>(6, 0) slot tables, the vector<bool>(6, false) IsUsable table, InitialSelectedSlot = 0
 -// Grade: RELOCATION_MATCH (near-miss retry agent901) -- same-TU noinline stand-in for the vector<bool>(n, value, allocator) ctor 0x00451583 (allocator parameter unnamed, value read) homes the 4th allocator temporary on the live false byte
 +// CPlayerInventoryDef::CPlayerInventoryDef() -- the base, three slot tables of six zeros, six flags of false and the first selected slot 0
@@ -1100,8 +1103,29 @@ index 639e40239e..b5f3796e0f 100644
 -#pragma optimize("s", on)
 -
 -extern "C" void* __cdecl malloc(unsigned int);
--
--namespace std {
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00459AF3, 96 bytes, thiscall, plain `ret`, returns this.
++// Name: Ego_r.pdb and FableWin.pdb. The class table 0x01235274 (RTTI .?AVCPlayerInventoryDef@@) that it stores proves the class.
++// Callees: CParentDefClassBase() 0x00430370; vector<long>(int, int) 0x00453659, STLport's constructor from a range, which two int arguments select (three times);
++//   vector<bool>(size, value) 0x00451583.
++// Shape: the four empty allocators and the `false` share one byte of the frame. VC7.1 does this when it sees that 0x00451583 does not use its allocator, so the
++//   body of that constructor stands below; the copy in this object is equal to 0x00451583.
++// Model: the shared engine/CPlayerInventoryDef.h; the class table has the 25 slots of Fable.exe.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR_RANGE_CTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_OUTOFLINE
++#define FABLE_RETAIL_STLP_BOOL_VECTOR_SIZE_OWNERS_PASS26
++#include "engine/CDefString.h"
++#include "engine/CParentDefClassBase.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)   // this module is compiled for size
++#include "engine/CPlayerInventoryDef.h"
+ 
++// 0x00451583, called for the last vector. VC7.1 has to see the body: only then the temporary allocator and the temporary `false` share one byte of the stack, as in
++// Fable.exe. The body is STLport's. Not inline, as the landed file had it: other files hold differing copies of this function, and an inline one here would stand in for them.
++#pragma optimize("y", off)   // this function keeps its frame pointer
+ namespace std {
 -template <class T> class allocator {             // STLport 4.6: a class (V?$allocator; naming wave 17)
 -public:
 -    allocator() { }
@@ -1121,15 +1145,25 @@ index 639e40239e..b5f3796e0f 100644
 -// allocator temporary on the live `false` temporary's byte, as retail does.
 -#pragma auto_inline(off)
 -template <> __declspec(noinline) vector<bool, allocator<bool> >::vector(unsigned int n, const bool& value, const allocator<bool>&)
--{
++template<>
++#ifdef FABLE_PLAYER_INVENTORY_UNIT_INLINE_FILL   // for 0x00459B57, which includes this file: its object may not hold a second strong definition
++inline __declspec(noinline)
++#endif
++vector<bool>::vector(size_type n, const bool& value, const allocator<bool>& a)
++    : _Vector_base<bool, allocator<bool> >(n, a)
+ {
 -    _M_start = (bool*)malloc(n);
 -    _M_end_of_storage = _M_start + n;
 -    for (unsigned int i = 0; i < n; ++i)
 -        _M_start[i] = value;
 -    _M_finish = _M_end_of_storage;
--}
++    bool* first = this->_M_start;
++    for (; n > 0; --n, ++first)      // uninitialized_fill_n(this->_M_start, n, value), written out: Fable.exe has it expanded here
++        *first = value;
++    this->_M_finish = first;
+ }
 -#pragma auto_inline(on)
--}
+ }
 -
 -class CParentDefClassBase {                        // 0x3C bytes in retail
 -public:
@@ -1148,24 +1182,7 @@ index 639e40239e..b5f3796e0f 100644
 -    long              InitialSelectedSlot;         // +0x6C
 -    CPlayerInventoryDef();
 -};
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00459AF3, 96 bytes, thiscall, plain `ret`, returns this.
-+// Name: Ego_r.pdb and FableWin.pdb. The class table 0x01235274 (RTTI .?AVCPlayerInventoryDef@@) that it stores proves the class.
-+// Callees: CParentDefClassBase() 0x00430370; vector<long>(int, int) 0x00453659, STLport's constructor from a range, which two int arguments select (three times);
-+//   vector<bool>(size, value) 0x00451583.
-+// Shape: the four empty allocators and the `false` share one byte of the frame. VC7.1 does this when it sees that 0x00451583 does not use its allocator, so that
-+//   constructor is visible in the shared header; the copy in this object is equal to 0x00451583.
-+// Model: the shared engine/CPlayerInventoryDef.h; the class table has the 25 slots of Fable.exe.
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CDEFSTRINGTABLE
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_STLP_VECTOR_RANGE_CTOR_OUTOFLINE
-+#define FABLE_RETAIL_STLP_BOOL_VECTOR_SIZE_OWNERS_PASS26
-+#define FABLE_RETAIL_VERTEX_BLOCK_BOOL_FILL_PASS30
-+#include "engine/CDefString.h"
-+#include "engine/CParentDefClassBase.h"
-+#include "stlport/fable_containers.h"
-+#pragma optimize("s", on)   // this module is compiled for size
-+#include "engine/CPlayerInventoryDef.h"
++#pragma optimize("y", on)
  
  CPlayerInventoryDef::CPlayerInventoryDef()
      : Slot(6, 0), MaxInSlot(6, 0), InitialAmount(6, 0), IsUsable(6, false), InitialSelectedSlot(0)
@@ -1251,10 +1268,10 @@ index af34219ab9..ab358878bb 100644
 +    return sizeof(CPlayerInventoryDef);
 +}
 diff --git a/rebuild/src/compiled/00/45/CPlayerInventoryDef_scalardeletingdestructor_00459b57.cpp b/rebuild/src/compiled/00/45/CPlayerInventoryDef_scalardeletingdestructor_00459b57.cpp
-index 3351abd335..b6cb64ecff 100644
+index 3351abd335..fa282810eb 100644
 --- a/rebuild/src/compiled/00/45/CPlayerInventoryDef_scalardeletingdestructor_00459b57.cpp
 +++ b/rebuild/src/compiled/00/45/CPlayerInventoryDef_scalardeletingdestructor_00459b57.cpp
-@@ -1,11 +1,7 @@
+@@ -1,11 +1,8 @@
 -#pragma optimize("s", on)
 -// Naming (NF423 gen, 2026-11-25): the callee 0x00459B73 now binds its PDB spelling ??1CPlayerInventoryDef@@UAE@XZ (the T1 tracker target; the self row's
 -//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CPlayerInventoryDef_Destruct@@YIXPAX@Z.
@@ -1273,6 +1290,7 @@ index 3351abd335..b6cb64ecff 100644
 +// Name: Ego_d.pdb (Ego_r.pdb and FableWin.pdb have the ??_E form of the same function).
 +// The compiler writes this function itself: it is a copy in the object of 0x00459AF3, equal to Fable.exe here in bytes and calls.
 +//   So this row has no code of its own (Option S thin row) and is compiled with that row's flags.
++#define FABLE_PLAYER_INVENTORY_UNIT_INLINE_FILL   // the vector<bool> constructor of that file is a copy here, not a second definition
 +#include "../src/compiled/00/45/CPlayerInventoryDef_CPlayerInventoryDef_00459af3.cpp"
 diff --git a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantB_00450ebb.cpp b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantB_00450ebb.cpp
 index e26d4fd265..69fc6f7b1b 100644
@@ -2724,6 +2742,180 @@ index 9574399a2c..0af7020121 100644
      std::printf("00461bb7_TEST PASS\n"); return 0;
  }
 \ No newline at end of file
+diff --git a/rebuild/tests/00/46/CMeleeCombatAbilityDef_Copy_0046244c_test.cpp b/rebuild/tests/00/46/CMeleeCombatAbilityDef_Copy_0046244c_test.cpp
+index 7057fe2b23..9c736f9177 100644
+--- a/rebuild/tests/00/46/CMeleeCombatAbilityDef_Copy_0046244c_test.cpp
++++ b/rebuild/tests/00/46/CMeleeCombatAbilityDef_Copy_0046244c_test.cpp
+@@ -1,22 +1,32 @@
+-#include "rebuild_abi.h"
++// behaviour test for 0x0046244C: CMeleeCombatAbilityDef::Copy forwards to CMeleeCombatAbilityDef::operator= with this and the source object
++// The test calls the row's member on static storage; no object of the class is made. The assignment (0x00462451) is supplied here.
+ #include <cstdio>
+ 
+-class CMeleeCombatAbilityDef;
++class CDefClassBase;
++class CMeleeCombatAbilityDef { public:
++    virtual void Copy(const CDefClassBase* other);
++    CMeleeCombatAbilityDef& operator=(const CMeleeCombatAbilityDef& other);
++};
+ 
+-extern void __fastcall CMeleeCombatAbilityDef_Copy_impl(CMeleeCombatAbilityDef* thisptr, void* other);
+-extern void __fastcall CMeleeCombatAbilityDef_Copy(CMeleeCombatAbilityDef* thisptr, void* other);
+-
+-static int g_called = 0;
+-void __fastcall CMeleeCombatAbilityDef_Copy_impl(CMeleeCombatAbilityDef* thisptr, void* other)
++static int g_calls = 0;
++static const void* g_this = 0;
++static const void* g_other = 0;
++CMeleeCombatAbilityDef& CMeleeCombatAbilityDef::operator=(const CMeleeCombatAbilityDef& other)
+ {
+-    (void)thisptr; (void)other;
+-    g_called = 1;
++    ++g_calls; g_this = this; g_other = &other;
++    return *this;
+ }
+ 
++static unsigned long g_dst[4];
++static unsigned long g_src[4];
++
+ int main()
+ {
+-    CMeleeCombatAbilityDef_Copy((CMeleeCombatAbilityDef*)0x1000, (void*)0x2000);
+-    if (g_called == 1)
+-        printf("PASS_0046244c\n");
+-    return 0;
+-}
+\ No newline at end of file
++    ((CMeleeCombatAbilityDef*)(g_dst))->CMeleeCombatAbilityDef::Copy((const CDefClassBase*)(g_src));
++    if (g_calls == 1 && g_this == (const void*)g_dst && g_other == (const void*)g_src) {
++        std::printf("PASS_0046244c\n");
++        return 0;
++    }
++    std::printf("FAIL_0046244c calls=%d\n", g_calls);
++    return 1;
++}
+diff --git a/rebuild/tests/00/46/CMeleeCombatKnockdownEffects_Copy_004625f8_test.cpp b/rebuild/tests/00/46/CMeleeCombatKnockdownEffects_Copy_004625f8_test.cpp
+index 17e8db8c00..3b29a0d6b0 100644
+--- a/rebuild/tests/00/46/CMeleeCombatKnockdownEffects_Copy_004625f8_test.cpp
++++ b/rebuild/tests/00/46/CMeleeCombatKnockdownEffects_Copy_004625f8_test.cpp
+@@ -1,34 +1,38 @@
+-// behaviour test for 0x004625F8: CMeleeCombatKnockdownEffects::Copy forwards to CMeleeCombatKnockdownEffects::operator= with this and the source object
+-// NF337 (NF324 Q2 form): the row now defines the PDB member CMeleeCombatKnockdownEffects::Copy (?Copy@CMeleeCombatKnockdownEffects@@UAEXPBVCDefClassBase@@@Z).
+-// The test calls it qualified through a pointer to this declaration model, cast from static storage: the model is never
+-// constructed (no vftable, no RTTI). The callee operator= (??4CMeleeCombatKnockdownEffects@@QAEAAV0@ABV0@@Z, out of line in the row) is stubbed as a member here.
++// behaviour test for 0x004625F8: CMeleeCombatKnockdownEffects::Copy assigns the other definition to this one
++// The row's object holds the assignment of the class too (the compiler writes it, home 0x004625FD). The test supplies the assignment of the base class and checks
++// that it is called once with both objects and that every member behind it, +0x3C to +0x5A, is copied. No object of the class is made.
+ #include <cstdio>
++#include <cstring>
+ 
+ class CDefClassBase;
++class CParentDefClassBase { public:
++    CParentDefClassBase& operator=(const CParentDefClassBase& other);
++};
+ class CMeleeCombatKnockdownEffects { public:
+     virtual void Copy(const CDefClassBase* other);
+-    CMeleeCombatKnockdownEffects& operator=(const CMeleeCombatKnockdownEffects& other);
+ };
+ 
+ static int g_calls = 0;
+ static const void* g_this = 0;
+ static const void* g_other = 0;
+-CMeleeCombatKnockdownEffects& CMeleeCombatKnockdownEffects::operator=(const CMeleeCombatKnockdownEffects& other)
++CParentDefClassBase& CParentDefClassBase::operator=(const CParentDefClassBase& other)
+ {
+     ++g_calls; g_this = this; g_other = &other;
+     return *this;
+ }
+ 
+-static unsigned long g_dst[4];
+-static unsigned long g_src[4];
++static unsigned long g_dst[24];
++static unsigned long g_src[24];
+ 
+ int main()
+ {
++    unsigned char* d = (unsigned char*)g_dst; unsigned char* s = (unsigned char*)g_src;
++    for (int i = 0; i < 0x60; ++i) { d[i] = 0xee; s[i] = (unsigned char)(i + 1); }
++    s[0x50] = s[0x51] = s[0x58] = s[0x59] = s[0x5a] = 1;                              // the bool members
+     ((CMeleeCombatKnockdownEffects*)(g_dst))->CMeleeCombatKnockdownEffects::Copy((const CDefClassBase*)(g_src));
+-    if (g_calls == 1 && g_this == (const void*)g_dst && g_other == (const void*)g_src) {
+-        std::printf("PASS_004625f8\n");
+-        return 0;
+-    }
+-    std::printf("FAIL_004625f8 calls=%d\n", g_calls);
+-    return 1;
++    bool ok = g_calls == 1 && g_this == (const void*)g_dst && g_other == (const void*)g_src;
++    ok = ok && std::memcmp(d + 0x3c, s + 0x3c, 0x52 - 0x3c) == 0 && std::memcmp(d + 0x54, s + 0x54, 0x5b - 0x54) == 0;
++    ok = ok && d[0x3b] == 0xee && d[0x5c] == 0xee && s[0x3c] == 0x3d;                 // the base part is left to the base class, nothing behind the object is written
++    std::printf(ok ? "PASS_004625f8\n" : "FAIL_004625f8 calls=%d\n", g_calls);
++    return ok ? 0 : 1;
+ }
+diff --git a/rebuild/tests/00/46/CPlayerInventoryDef_Copy_00462e28_test.cpp b/rebuild/tests/00/46/CPlayerInventoryDef_Copy_00462e28_test.cpp
+index 262c5580e2..4a10e9d477 100644
+--- a/rebuild/tests/00/46/CPlayerInventoryDef_Copy_00462e28_test.cpp
++++ b/rebuild/tests/00/46/CPlayerInventoryDef_Copy_00462e28_test.cpp
+@@ -1,34 +1,43 @@
+-// behaviour test for 0x00462E28: CPlayerInventoryDef::Copy forwards to CPlayerInventoryDef::operator= with this and the source object
+-// NF337 (NF324 Q2 form): the row now defines the PDB member CPlayerInventoryDef::Copy (?Copy@CPlayerInventoryDef@@UAEXPBVCDefClassBase@@@Z).
+-// The test calls it qualified through a pointer to this declaration model, cast from static storage: the model is never
+-// constructed (no vftable, no RTTI). The callee operator= (??4CPlayerInventoryDef@@QAEAAV0@ABV0@@Z, out of line in the row) is stubbed as a member here.
+-#include <cstdio>
++// behaviour test for 0x00462E28: CPlayerInventoryDef::Copy assigns the other definition to this one
++// The row's object holds the assignment of the class too (the compiler writes it, home 0x00462E2D). The test supplies the assignments of the base class and of the two
++// vector types and checks their order and their objects, and that the last member (+0x6C) is copied. No object of the class is made.
++#include <stdio.h>
+ 
+ class CDefClassBase;
++class CParentDefClassBase { public:
++    CParentDefClassBase& operator=(const CParentDefClassBase& other);
++};
++namespace std {
++template <class T> class allocator { };
++template <class T, class A = allocator<T> > class vector { public:
++    vector& operator=(const vector& other);
++};
++}
+ class CPlayerInventoryDef { public:
+     virtual void Copy(const CDefClassBase* other);
+-    CPlayerInventoryDef& operator=(const CPlayerInventoryDef& other);
+ };
+ 
++static unsigned long g_dst[32];
++static unsigned long g_src[32];
+ static int g_calls = 0;
+-static const void* g_this = 0;
+-static const void* g_other = 0;
+-CPlayerInventoryDef& CPlayerInventoryDef::operator=(const CPlayerInventoryDef& other)
++static bool g_ok = true;
++static void step(int number, int offset, const void* to, const void* from)
+ {
+-    ++g_calls; g_this = this; g_other = &other;
+-    return *this;
++    g_ok = g_ok && g_calls == number && to == (const char*)g_dst + offset && from == (const char*)g_src + offset;
++    ++g_calls;
+ }
+-
+-static unsigned long g_dst[4];
+-static unsigned long g_src[4];
++CParentDefClassBase& CParentDefClassBase::operator=(const CParentDefClassBase& other) { step(0, 0, this, &other); return *this; }
++template <> std::vector<long>& std::vector<long>::operator=(const std::vector<long>& other) { step(g_calls, 0x3c + 12 * (g_calls - 1), this, &other); return *this; }
++template <> std::vector<bool>& std::vector<bool>::operator=(const std::vector<bool>& other) { step(4, 0x60, this, &other); return *this; }
+ 
+ int main()
+ {
++    g_src[0x6c / 4] = 0x1234; g_dst[0x70 / 4] = 0x55;
+     ((CPlayerInventoryDef*)(g_dst))->CPlayerInventoryDef::Copy((const CDefClassBase*)(g_src));
+-    if (g_calls == 1 && g_this == (const void*)g_dst && g_other == (const void*)g_src) {
+-        std::printf("OK_462e28\n");
++    if (g_ok && g_calls == 5 && g_dst[0x6c / 4] == 0x1234 && g_dst[0x70 / 4] == 0x55) {
++        printf("OK_462e28\n");
+         return 0;
+     }
+-    std::printf("FAIL_00462e28 calls=%d\n", g_calls);
++    printf("FAIL_00462e28 calls=%d\n", g_calls);
+     return 1;
+ }
 diff --git a/rebuild/tests/00/73/CCombatAbilityBlockingData_CCombatAbilityBlockingData_00739760_test.cpp b/rebuild/tests/00/73/CCombatAbilityBlockingData_CCombatAbilityBlockingData_00739760_test.cpp
 index 70d37a2b86..2105bcca81 100644
 --- a/rebuild/tests/00/73/CCombatAbilityBlockingData_CCombatAbilityBlockingData_00739760_test.cpp

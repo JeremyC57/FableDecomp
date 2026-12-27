@@ -1,3 +1,98 @@
+-   case 27: if(((CEventHitBySpecialAbility*)event)->Aggressive) interrupted=true; break;
+-  }
+- }
+- if(interrupted) { NeedsCleanup=true; return false; }
+- return true;
+-}
+\ No newline at end of file
++bool CAIStateGroup_RecoverStealableItem::IsStillValid() const
++{
++    const CThingAICreature& creature = GetCreature();
++    const CTCAIScratchpad* scratchpad;
++    creature.PeekTC(TCI_AI_SCRATCHPAD, &scratchpad);
++    if (!scratchpad->RecoverStealableItems) {
++        NeedsCleanup = true;
++        return false;
++    }
++    bool interrupted = false;
++    const CTCEntityEvents* events;
++    creature.PeekTC(TCI_ENTITY_EVENTS, &events);
++    for (CEventList::const_iterator it = events->GetEvents().begin(); it != events->GetEvents().end(); ++it) {
++        const NEntityEvents::CEventBase* event = it->Get();
++        switch (event->GetType()) {
++        case NEntityEvents::EVENT_HIT_BY:
++        case NEntityEvents::EVENT_DIED:
++        case NEntityEvents::EVENT_KILL_LOCKED:
++            interrupted = true;
++            break;
++        case NEntityEvents::EVENT_HIT_BY_SPECIAL_ABILITY:
++            if (static_cast<const NEntityEvents::CEventHitBySpecialAbility*>(event)->IsAbilityAggressive())
++                interrupted = true;
++            break;
++        }
++    }
++    if (interrupted) {
++        NeedsCleanup = true;
++        return false;
++    }
++    return true;
++}
+diff --git a/rebuild/tests/00/92/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00927be0_test.cpp b/rebuild/tests/00/92/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00927be0_test.cpp
+index 5df79ae..cba5f76 100644
+--- a/rebuild/tests/00/92/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00927be0_test.cpp
++++ b/rebuild/tests/00/92/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00927be0_test.cpp
+@@ -1,60 +1,22 @@
++// CAIStateGroup_GazeAtWork::~CAIStateGroup_GazeAtWork() @ 0x00927BE0: the implicit destructor destroys the GazeMarker pointer (+0x14), then
++//   Name (+0x0C), then the base class CBaseClass (+0x00). The row includes the file of 0x00927C00, so the test holds the classes as a small model.
+ #include <cstdio>
+-
+-struct SymPair;
+-
+-void __fastcall _Dest_val(SymPair* p, void* al);
+-
+ static char* g_base;
+-static int g_seq;
+-static int g_off14 = -1;
+-static int g_off0c = -1;
+-static int g_offpair = -1;
+-static int g_order14, g_order0c, g_orderpair;
+-class CBaseIntelligentPointer {
+-public:
+-    virtual ~CBaseIntelligentPointer();
+-};
+-CBaseIntelligentPointer::~CBaseIntelligentPointer()
+-{
+-    void* self = (void*)this; (void)self;
+-    g_off14 = (int)((char*)self - g_base);
+-    g_order14 = g_seq++;
+-}
+-class CCharString {
+-public:
+-    ~CCharString();
+-};
+-CCharString::~CCharString()
+-{
+-    void* self = (void*)this;
+-    g_off0c = (int)((char*)self - g_base);
+-    g_order0c = g_seq++;
+-}
+-class CBaseClass {
+-public:
+-    virtual ~CBaseClass();
+-};
+-CBaseClass::~CBaseClass()
+-{
+-    SymPair* self = (SymPair*)this; (void)self;
+-    g_offpair = (int)((char*)self - g_base);
+-    g_orderpair = g_seq++;
+-}
+-
++static int g_seq, g_offPointer = -1, g_offName = -1, g_offBase = -1, g_orderPointer, g_orderName, g_orderBase;
++static void note(void* self, int& off, int& order) { off = (int)((char*)self - g_base); order = g_seq++; }
++struct CBaseIntelligentPointer { void* Table; void* PThing; ~CBaseIntelligentPointer() { note(this, g_offPointer, g_orderPointer); } };
++struct CCharString { void* PStringData; ~CCharString() { note(this, g_offName, g_orderName); } };
++struct CBaseClass { void* Table; ~CBaseClass() { note(this, g_offBase, g_orderBase); } };
++struct CAIStateGroupBase : CBaseClass { void* PBrain; long ScriptAIPriority; CCharString Name; bool Terminated; };
 +struct CAIStateGroup_Gaze : CAIStateGroupBase { CBaseIntelligentPointer GazeMarker; float ChanceOfRunning, MinJourneyForRunning, MaxDistanceForCreaturesToLookAt; long PrimaryMarkerDef, SecondaryMarkerDef; };
 +struct CAIStateGroup_GazeAtWork : CAIStateGroup_Gaze {};
  int main()
@@ -88,7 +183,7 @@ index c3d2adc..a3dc8db 100644
      CTCTalk*      PTCTalk;                                   // +0x14
  #ifdef FABLE_RETAIL_OPINIONREACTIONROOT_ISRUNNABLE_PASS27
 diff --git a/rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h b/rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h
-index 2b5c3ff..255e4fc 100644
+index 2b5c3ff..0ddf0e4 100644
 --- a/rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h
 +++ b/rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h
 @@ -19,6 +19,10 @@ class CThing;
@@ -102,12 +197,15 @@ index 2b5c3ff..255e4fc 100644
  #ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_UPDATE
      // Nested opt-in (chunk Q25, row 0x009658B0): Ego_r.pdb / FableWin.pdb ?Update@CAIStateGroup_RecoverStealableItem@@UAEXXZ.
      virtual void Update();                                               // 0x009658B0
-@@ -37,7 +41,7 @@ protected:
+@@ -37,7 +41,11 @@ protected:
      long ActionPointIndex;                                               // +0x30
      bool ReachedDestination;                                             // +0x34
      long PickUpActionID;                                                 // +0x38
--    bool NeedsCleanup;                                                   // +0x3c
-+    mutable bool NeedsCleanup;                                           // +0x3c written by IsStillValid, which is const in both PDBs
++#ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_VIRTUALS   // IsStillValid writes the member and is const in both PDBs
++    mutable bool NeedsCleanup;                                                   // +0x3c
++#else
+     bool NeedsCleanup;                                                   // +0x3c
++#endif
  #ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_RTTI_DECLS
      // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
      // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual
@@ -164,7 +262,7 @@ index 0000000..45a6405
 +FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_ShopkeeperWatchPlayer) == 0x30);
 +#endif
 diff --git a/rebuild/include/engine/CAIStateGroup_StealStealableItem.h b/rebuild/include/engine/CAIStateGroup_StealStealableItem.h
-index f69f799..ff66876 100644
+index f69f799..4dec81a 100644
 --- a/rebuild/include/engine/CAIStateGroup_StealStealableItem.h
 +++ b/rebuild/include/engine/CAIStateGroup_StealStealableItem.h
 @@ -20,6 +20,9 @@ class CThing;
@@ -177,12 +275,15 @@ index f69f799..ff66876 100644
  #ifdef FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_ISRUNNABLE
      // NF141 opt-in (q4994 / q5140, row 0x00964DA0): Ego_r.pdb 0x00989760 + FableWin.pdb 0x02C38320
      // ?IsRunnable@CAIStateGroup_StealStealableItem@@UAE_NXZ (public virtual override, slot 11). No layout change.
-@@ -46,7 +49,7 @@ protected:
+@@ -46,7 +49,11 @@ protected:
      bool GotActionPoint;                                                 // +0x30
      bool ReachedDestination;                                             // +0x31
      long PickUpActionID;                                                 // +0x34
--    bool NeedsCleanup;                                                   // +0x38
-+    mutable bool NeedsCleanup;                                           // +0x38 written by IsStillValid, which is const in both PDBs
++#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_VIRTUALS   // IsStillValid writes the member and is const in both PDBs
++    mutable bool NeedsCleanup;                                                   // +0x38
++#else
+     bool NeedsCleanup;                                                   // +0x38
++#endif
  #ifdef FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_RTTI_DECLS
      // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
      // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual

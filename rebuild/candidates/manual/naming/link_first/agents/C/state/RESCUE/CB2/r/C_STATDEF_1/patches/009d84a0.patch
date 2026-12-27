@@ -1,0 +1,65 @@
+diff --git a/rebuild/src/compiled/00/9d/CTCCarryable_OnKill_009d84a0.cpp b/rebuild/src/compiled/00/9d/CTCCarryable_OnKill_009d84a0.cpp
+index b1083c1..f9cd56b 100644
+--- a/rebuild/src/compiled/00/9d/CTCCarryable_OnKill_009d84a0.cpp
++++ b/rebuild/src/compiled/00/9d/CTCCarryable_OnKill_009d84a0.cpp
+@@ -1,41 +1,20 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: ?clear_009d84a0@@YIXPAVCTCCarryable@@@Z
+-// Name: clear_009d84a0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (clear) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree::clear; later evidence replaces it.
+-//   The body is an instance of _Rb_tree<T>::clear (masked bytes equal to its named rows); T not determinable.
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::map<long, NProfileTimer::CProfilingInfo>: clear() -- frees all nodes and resets the header
++// Leaf: ?clear@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D84A0, 51 bytes.
++// Name: STLport 4.6; the map is NProfileTimer::ProfilingInfo 0x013CA86C (Ego_r.pdb and FableWin.pdb name the variable; map<long, NProfileTimer::CProfilingInfo>; the class layout is in both: bool, CCharString, double, 16 bytes).
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
++namespace NProfileTimer {
++class CProfilingInfo {                     // Ego_r.pdb: 16 bytes
++public:
++    bool        Profiling;                 // +0x00
++    CCharString CurrentProfileName;        // +0x04
++    double      ProfileStartTime;          // +0x08
+ };
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_009d8460(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall clear_009d84a0(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_009d8460(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++}
++typedef std::map<long, NProfileTimer::CProfilingInfo> TProfilingMap;
++template void std::_Rb_tree<long, TProfilingMap::value_type, std::_Select1st<TProfilingMap::value_type>, std::less<long>, std::allocator<TProfilingMap::value_type> >::clear();

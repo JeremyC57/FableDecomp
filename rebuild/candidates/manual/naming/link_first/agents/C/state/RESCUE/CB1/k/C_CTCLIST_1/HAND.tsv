@@ -54,3 +54,5 @@ owner	old	new	target
 008039a0	?vfunc_38@CTCTargetingPlayer@@QAE_NK@Z	?IsTargetedThingInRange@CTCTargetingPlayer@@UBE_NK@Z	008039a0
 008039a0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCTargetingDef@@@@@Z	??$GetSubDef@VCTargetingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTargetingDef@@@@@Z	007ea960
 008039a0	?GetTargetingRangeForTargetType@@YIMKPBVCTargetingDef@@PAVCThing@@1@Z	?GetTargetingRangeForTargetType@@YIMKABVCTargetingDef@@ABVCThing@@PBV2@@Z	008028d0
+00804020	?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ	?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ	00804020
+009ce180	??1CBankFile@@UAE@XZ	??1CBankFile@@UAE@XZ	009ce180

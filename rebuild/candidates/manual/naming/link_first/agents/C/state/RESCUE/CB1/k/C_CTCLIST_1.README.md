@@ -1,6 +1,6 @@
 # C_CTCLIST_1: components that own a list of things, with their class tables
 
-Account C link-first kit, @@NALL@@ rows: 34 edited, one new (0x004E1B46) and @@NJOIN@@ that join without a change (0x004E141B and 0x004E183A include the file of an edited constructor).
+Account C link-first kit, @@NALL@@ rows: 36 edited, one new (0x004E1B46) and @@NJOIN@@ that join without a change (0x004E141B and 0x004E183A include the file of an edited constructor).
 
 ## What was wrong
 
@@ -41,9 +41,11 @@ The class records of Ego_r.pdb and FableWin.pdb mark these destructors compiler-
 | 0x004E74F8 | CTCCarrying::~CTCCarrying | 0x22A29 / 0x249A7 |
 | 0x0075FC40 | CTCCameraPointScriptedSpline::~CTCCameraPointScriptedSpline | 0x2D294 / 0x2FC75 |
 
-## A copy that differs and is not used
+## Copies of other functions in the objects
 
-0x008039A0 has copies of `~CDefPointer<CTargetingDef const>` (home 0x004D9947), `~CDefPointer<CDefClassBase>` (home 0x0048550C) and of the two `Release` functions (homes 0x004D6954 and 0x00485033) that are not equal to their homes. @@COPYUSE@@ Its sister row 0x00802D10 has the same copies at HEAD.
+- **Cured with the size setting.** 0x004DEFA7 (CTCKraken), 0x004E2250 (CTCTargetingPlayer) and 0x008039A0 write the two members `Release` and `~CDefPointer` of `CDefPointer<...>` as specializations compiled for size, with the body of engine/CDefPointer.h, and set the option back at the end of the file. VC7.1 compiles the members of a class template with the setting at the end of the file. So the deleting destructor of `CIntelligentPointer<CThing>`, which the class tables of the first two files use, equals its home 0x004A9710 (at HEAD 0x004D7A76 had a differing one), and the copies of the CDefPointer members equal theirs (0x004D6B08 0x004D9AAF, 0x004D6954 0x004D9947, 0x00485033 0x0048550C). The text is marked as scaffolding, not retail.
+- **Two rows are in the kit only for their copies.** 0x004D7A76 and 0x0057988C are pick-any homes now, and one landed file outside the kit held an unused copy of each that differs. 0x00804020 (CTCTargetingPlayer::UpdateTargetList) switches on `FABLE_RETAIL_TARGET_SIZE_OWNERS_PASS33`, which engine/NPlayerTargeting.h already had: CTargetPoint's constructor is compiled for size there, and the copies of 0x004D7A76, 0x004DBE58, 0x004DFBC6 and 0x004E1AAF equal their homes. 0x009CE180 (CBankFile::~CBankFile) writes the tree's `clear` and destructor as specializations compiled for size; the copies of 0x005795C3 and 0x0057988C equal their homes. The own functions, 5587 and 473 bytes, equal Fable.exe as before, and no name changes in these two rows.
+- **One copy differs and is not used.** 0x008039A0 has a copy of `CThing::PeekTC<const CTCCarrying>` (home 0x0059422B). Nothing in the object calls it: the row expands it, as Fable.exe does. The home calls the bitset test 0x00410DE0, the copy has it expanded. The owner's rule of 2026-12-23 allows a differing copy that is not used; it stands in DIFFCOPY_OK.txt. Home and copy did the same in all 60 runs of the emulator, and all 10 planted mistakes were found (logs/control). The cures that were tried stand at the end of this file.
 
 ## Names
 
@@ -82,6 +84,9 @@ Every class name and member name stands in Ego_r.pdb and FableWin.pdb letter for
 ## Open work
 
 - 0x004E407D and 0x004E4D7E have no name yet. Each is a 5-byte jump to 0x004E34EC without a caller: the destructors of the CArray and of the CVectorMap of this pair. The order of the functions tells which is which; they come with the kit of missing rows.
+- 0x0066126B, the deleting destructor in the first slot of the table of CTCVillage, still has the name `CTCVillage_ScalarDeletingDestructor` in the landed files. The row is not in this kit; it stands in the list of deleting destructors to be named.
+
+- 0x00804020 still uses four copies that differ from their homes, all as at HEAD: 0x006A7270, 0x008060C0, 0x00806CF0 and 0x008092D0. Its unused copies of 0x00434740 and 0x0059422B differ too, as at HEAD.
 
 ## Landing
 

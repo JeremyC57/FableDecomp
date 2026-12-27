@@ -27,9 +27,10 @@ if [ "$3" = build ]; then
   ! grep -q "^unused" $R/outclash.txt || { [ -f $R/unused.ok ] && [ "$(grep -c ^unused $R/outclash.txt)" = "$(head -1 $R/unused.ok)" ]; } || { echo "GO STOP outside copies that differ ($(grep -c ^unused $R/outclash.txt))"; exit 1; }   # BUILDER_BRIEF_2 point 11
   tail -1 $R/hp.txt | grep -q "gain 0" || { echo "GO STOP policy"; exit 1; }
   python3 $T/lostlines.py $K > $R/lostlines.txt 2>&1; cut -c1-200 $R/lostlines.txt   # to read: a landing after the draft that the kit's header would take back (CSystemManager.h, 2026-12-26 23:0x)
-  python3 $T/pairbind.py $K > $R/pairbind.txt 2>&1; grep "STOP" $R/pairbind.txt | cut -c1-260; grep -q " 0 stops$" $R/pairbind.txt || { echo "GO STOP pairbind: a call gets a name that is bound to another address"; exit 1; }   # C_AISTATE_7, 2026-12-26 22:37
+  python3 $T/pairbind.py $K > $R/pairbind.txt 2>&1; grep "STOP\|MOVED\|moved" $R/pairbind.txt | cut -c1-260; grep -q " 0 stops$" $R/pairbind.txt || { echo "GO STOP pairbind: a call gets a name that is bound to another address"; exit 1; }   # C_AISTATE_7, 2026-12-26 22:37
   python3 $T/selchange.py $K > $R/selchange.log 2>&1; grep "^HOMECHANGE" $R/selchange.log | cut -c1-400; grep -q "^HOMECHANGE $K .*-> OK$" $R/selchange.log || { echo "GO STOP selchange: HOME_CHANGE.tsv and the measured changes differ"; exit 1; }   # main, 2026-12-26 22:40
   for x in all:_all.txt ren:_ren.txt; do :; done; cp $R/all.txt $R/b_all.txt; cp $R/ren.txt $R/b_ren.txt; cp $R/pairs.tsv $R/b_pairs.tsv; [ ! -f $R/anon.txt ] || sed -i "s/?A0x@/?A0x$(cat $R/anon.txt)@/g" $R/b_pairs.tsv;   # A, 2026-12-25: table lines carry the hash of Fable.exe's RTTI
+  [ ! -f $R/PAIRS_ADD.tsv ] || { cat $R/PAIRS_ADD.tsv >> $R/b_pairs.tsv; echo "PAIRS_ADD $K $(grep -c . $R/PAIRS_ADD.tsv) lines"; }   # 2026-12-27: a used copy whose name moves to another home in this kit: identity line (row, name, name, new home), form of the landed C_DSHOWTAB_1 (0x00CAFCE0)
   cp $R/patch.final $R/b.patch
   [ ! -f $R/anon.txt ] || python3 $L/tools/anonleaf.py $R/b.patch $(cat $R/anon.txt)
   bash $T/textcens.sh $K fill

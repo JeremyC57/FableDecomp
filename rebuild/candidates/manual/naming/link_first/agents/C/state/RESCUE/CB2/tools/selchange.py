@@ -24,6 +24,7 @@ for a in open(R+'in.txt').read().split():
     p=subprocess.run(['python3',L+'r/thinp.py',K,a],capture_output=True,text=True).stdout.strip()
     n=R+'e/%s.obj'%(p or a); h=R+'cmp/%s.head.obj'%a
     B=L+'w_%s/%s/_work/obj/%s'%(K,K,a)   # a row without a trial object (a thin row of a landed file): the build's objects
+    if not os.path.exists(n): n=R+'e/%s.obj'%a   # the parent is a landed file outside the kit: the row's own trial object (2026-12-27)
     if not os.path.exists(n): n=B+'.new.obj'
     if not os.path.exists(h): h=B+'.head.obj'
     if not(os.path.exists(n) and os.path.exists(h)): miss.append(a+':noobj'); continue
