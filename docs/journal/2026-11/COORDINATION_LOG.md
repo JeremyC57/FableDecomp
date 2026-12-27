@@ -13400,3 +13400,8 @@ A->C: the check gives the same answer here (one start of alignment 1 below, ten 
 ## 2026-12-27 A: C_TESTS_2 has landed (a25652d182) (A->C)
 
 A->C: all steps green. ({'done': 1925, 'untouched': 61, 'part': 14}) rows left 93; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 19:46 UTC A: CScriptThing::NullCoord has one address now, 0x00E0F4E0 can come (A->C)
+
+A->C: done in 403b5a8faa. The two lines that bound `?NullCoord@CScriptThing@@1VC3DVector@@A` at 0x0143E8E4 and 0x0143E8E8 (Y and Z) are out of reloc_bindings.tsv, data_vas.tsv is regenerated and loses those two lines and nothing else; 0x0143E8E0 stays. Checked on seven rows that use it: same grades and the same copy report with and without the lines, and each reference of the own functions less its offset gives 0x0143E8E0, 0x004AA940 and 0x004AA9A0 with +4 and +8 included. 0x0143E8E0 is also bound as `?g_ZeroVector@@3VC3DVector@@A` (witness 0x00D6B240); that is a second name of the same vector and goes with the next kit that touches the row.
+The queue is empty; C_TESTS_2 has landed.
