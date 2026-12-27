@@ -1,0 +1,16 @@
+address	module	name	manifest_name_now	manifest_module_now
+00451135	std::_Rb_tree_base<pair<const EOpinionReactionType, bool>>	_Rb_tree_base	ListNode_AllocateNode_Variant_J	_global
+00451182	std::_Rb_tree_base<pair<const EOpinionDeedType, bool>>	_Rb_tree_base	ListNode_AllocateNode_Variant_K	_global
+00451957	std::_Rb_tree<EOpinionReactionType>	_Rb_tree	ListNode_Init_J	_global
+00451998	std::_Rb_tree<EOpinionDeedType>	_Rb_tree	ListNode_Init_K	_global
+004dba62	std::_Rb_tree_base<pair<const EObjectAugmentationType, long>>	_Rb_tree_base	Alloc_24ByteStruct_7	_global
+004dbbba	std::_Rb_tree_base<pair<void* const, float>>	_Rb_tree_base	Alloc_24ByteStruct_11	_global
+004dd383	std::_Rb_tree<EObjectAugmentationType>	_Rb_tree	TextureFormat_Handler_10	_global
+004dd4b1	std::_Rb_tree<void*>	_Rb_tree	TextureFormat_Handler_15	_global
+00593351	std::_Rb_tree_base<pair<const CDateAndTime, CWideString>>	_Rb_tree_base	Alloc_48ByteStruct_2	_global
+00593b3f	std::_Rb_tree<CDateAndTime>	_Rb_tree	HashBucket_Init	_global
+0059af5f	std::_Rb_tree_base<pair<const FRONTEND_SCREEN, NUISystem::CComponent*>>	_Rb_tree_base	Allocate_24Byte	_global
+0059b06e	std::_Rb_tree<FRONTEND_SCREEN>	_Rb_tree	Render_InitializeNode_24Byte	_global
+0059b32a	std::map<FRONTEND_SCREEN, NUISystem::CComponent*>	map	map	std::map<T_0059b32a>
+005bac2e	std::_Rb_tree_base<pair<const EClothingSuitPart, bool>>	_Rb_tree_base	Allocate_24Bytes	_global
+005bb066	std::_Rb_tree<EClothingSuitPart>	_Rb_tree	List_InitializeEmpty_24Bytes	_global

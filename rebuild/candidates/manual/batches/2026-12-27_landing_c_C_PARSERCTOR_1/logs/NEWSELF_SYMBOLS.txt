@@ -1,0 +1,2 @@
+??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z
+?Load@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z

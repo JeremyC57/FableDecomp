@@ -304,6 +304,10 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00450bba',   # ~CAnimationEntry: animation_set.hpp 80 in FableWin.pdb (srclines.py; asked by C, C_PARSERCTOR_1)
        '00456ce1',   # COpinionReactionMaskDef constructor: compiler-generated in the class records of both PDBs, no source line (R1; asked by C, C_OPINIONMASK_1)
        '00403510',   # ~CSystemManagerInit: compiler-generated in the class records of both PDBs, no source line (R1; asked by C, C_SHARED_1)
+       '008abba0',   # CTCTargetingAI::SetScriptTargetOverride: tc_targeting_ai.hpp 23 in FableWin.pdb (asked by C, C_GSITAB_1)
+       '0045dd05',   # COpinionReactionMaskDef::operator=: compiler-generated in the class records of both PDBs, no source line (R1; asked by C, C_OPINIONMASK_1)
+       '00453815', '0045389e', '00453c20', '004dffc3', '004e001a', '004e05ad', '004e066c', '004e0f52',
+       '004e1367', '004e1a26',   # ten operator= of definition classes: compiler-generated in the class records of both PDBs, no source line, each called only by its class's Copy (R1; asked by C, C_HOMENAME_1)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

@@ -1,0 +1,3 @@
+symbol	reason
+??0CBase@N_0099a2d0@@QAE@XZ	respell_batch: the text census greps `CBase::CBase`, which also matches 35 other landed rows and 32 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0099A2D0
+?g_emptyLiteral_0129aaf4@@3PADA	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0129AAF4

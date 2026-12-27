@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	??_7CCreaturePointer@@6B@	0123e7d8	00693c70	respell_batch C_ACTTAB_3: every binder of this spelling is respelt (00693c70)
+delete	??_7CThingPointer@@6B@	01238c6c	00693c70	respell_batch C_ACTTAB_3: every binder of this spelling is respelt (00693c70)
+delete	?Destroy_00696560@@YIXPAX@Z	00696560	00696830	respell_batch C_ACTTAB_3: every binder of this spelling is respelt (00696830)
+delete	?NextActionID@CCreatureActionBase@@2JA	013ba8b4	00693c70	respell_batch C_ACTTAB_3: every binder of this spelling is respelt (00693c70)
+add	??_GCTCActionUseBed@@UAEPAXI@Z	004dac1a	004dac1a	respell_batch C_ACTTAB_3: the PDB spelling, bound by 004dac1a
+add	?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z	00696830	00693c70	respell_batch C_ACTTAB_3: the PDB spelling, bound by 00693c70
+add	?DeleteData@?$CCountedPointer@VCAnimationEntry@@@@SIXPAX@Z	00696560	00696830	respell_batch C_ACTTAB_3: the PDB spelling, bound by 00696830

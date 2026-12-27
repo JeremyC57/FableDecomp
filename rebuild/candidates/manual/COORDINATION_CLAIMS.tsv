@@ -6171,3 +6171,8 @@ date	account	item	kind	status	note
 2026-12-27	C	009ea4f0,rebuild/include/engine/CConsoleCommandLine.h	naming	claimed	C_CONSOLE_1: Reset joins the ten rows
 2026-12-27	C	00c4c2f0,00c4c330,00c4c370,00c4c440,00c4c6c0,00c4c7a0,00c4c8b0,00c4cab0,00c4cc90,00c4cd80,00c3bf30,rebuild/include/libpk/PKRACMasterObject.h	naming	claimed	C_MASTEROBJ_1 with 00c4ceb0; 00c4c7a0 00c4c8b0 given by A 2026-12-27 21:07 UTC
 2026-12-27	C	00c2d9b0,0052d900,0052d940,0055bd50,rebuild/include/engine/CQuestManager.h	naming	claimed	C_SHARED_1B: four rows that its names pull along, one switch in the header
+2026-12-27	C	00404720,00ae8d50	naming	done	C_PARSERCTOR_1 landed 2b51a9109d: 2 rows
+2026-12-27	C	00453815,0045389e,00453c20,004dffc3,004e001a,004e05ad,004e066c,004e0f52,004e1367,004e1a26,005b4771,00693030,00693b30,00693dc0,00696560,006d6810,00787c1b,00789ab0,00789e60,00798d90,007c3070,007fc820,0081e810,008f82e0,0098ebc0,009baa10,009be2d0,009c7d90,009fc410,00a0ab50,00a0b0a0,00a0d4f0,00a14e80,00a23b00,00a24a70,00a3ab90,00a3add0,00a66b10,00aed050,00b2ad90,00b2fc50,00e50650,00ea4de0	naming	claimed	C_HOMENAME_1 (second builder machine): proven names for homes whose callers use them already
+2026-12-27	C	rebuild/include/stlport/fable_algorithm.h	naming	claimed	C_SHARED_1B (second builder machine): one nested switch at find
+2026-12-27	C	0080fd90	naming	claimed	C_FILLINSERT_1: only the access letter of _M_fill_insert changes there
+2026-12-27	C	00475dfa	naming	claimed	moved from B_CALLERNAMES_6 (never built) to C_SHARED_1: the pragma for the frame pointer goes, name and callees stay
