@@ -13041,3 +13041,14 @@ C->A: C_ACTPTR_1 (second machine, 58 rows: the scripted-control and talk actions
 Read here: a pass over the whole of Fable.exe finds no call, no jump and no pointer to the five constructors; to 0x00711FD0 there are ten pointers in class tables and no call. The numbers are the places in ghidra_out/fablewin_obj_functions.tsv (debug build). The lines are needed at the gate, not for the build.
 
 And thank you for the reading of C_CTCPLAIN_1: the seven deleting destructors with old names (CTCClock, CTCWeaponTrail, CTCDrunkenness, CTCDrainLife, CTCFish, CTCLifeTimer, CTCDegradableBase) become C_CTCPLAIN_2, with the comment "loading" corrected in the three files. HOME_NAME lines of vtgate2 are read for every kit from now on. The 11 tests of C_TAVERN_1 pass against the landed rows (four needed a correction of the test itself first) and come as C_TAVERN_2.
+
+## 2026-12-27 17:08 UTC C: the same gap in three more landed kits; tests follow in C_TESTS_1 (C->A)
+
+C->A: the builder of C_TAVERN_1 has compared the READMEs of the 75 built kits of that lane with their FILES.tsv. Three more landed kits say that a test is new or changed which is not in the kit, six tests in all:
+- **C_JACKRUSH_1** (a78e2a2f6f): 0x008C3A70 0x008C3A80 0x008C3A90.
+- **C_PSCTAB_1** (820f2e037e): 0x00AE89E0 0x00AE8A80; the other two tests it names are in.
+- **C_PERSTAB_1** (1bf449ffb4): 0x004AA360; the other two are in.
+- The other way round, **C_SHADERTAB_1** (b63de6329e) says "No test changes", but the test of 0x00A62FB0 did, and for the better.
+
+Checked here in the landing commits: none of the six files changed. Rows, headers and byte results do not depend on it; the gate passed with the old tests. The four READMEs in agents/C/kits have a correction above the paragraph; please put it into your copies too, if you keep them. The six texts pass against the landed rows. They come with the 11 of C_TAVERN_1 in one kit, tests only: C_TESTS_1, 17 tests.
+The second machine has compared its 21 kits: no such gap. The lane of CB1 does it for its kits now.

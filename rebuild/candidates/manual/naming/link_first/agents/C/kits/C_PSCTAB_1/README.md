@@ -177,6 +177,8 @@ Account C link-first kit, from A's list of wrong and short class tables. No func
 
 **0x00AF7B60, `~CParticle`, joins the kit.** Its file had a local model of CParticle without the class's own operator delete, so its object wrote a copy of the deleting destructor 0x00AF7B40 that gives the memory to the wrong function, and the class table in the object used that copy. The row now stands on engine/CParticle.h with the switches of the constructor 0x00AF7A90; its own 103 bytes, the copy and both slots of 0x0129F4F0 equal Fable.exe.
 
+**CORRECTION, 2026-12-27, after the landing (820f2e037e): the next paragraph is wrong for two rows.** The new tests of 0x00AE89E0 and 0x00AE8A80 are not in the kit; both rows still have the old ones. Those of 0x00AF1550 and 0x00AF7B40 are in. The two missing ones come in C_TESTS_1.
+
 **Tests.** 0x00AF1550 has a new test. The tests of 0x00AE89E0 and 0x00AE8A80 are new: the old ones held a copy of the text or a model of the function; the new ones run the function of the row's object, with and without a bank. 0x00AF7B40 has a new one too: the old one supplied the destructor and the operator delete of its own small class and no longer links, because the row's object holds the whole class table now. It checks the same: one call of the destructor, and the memory given back only with bit 0 of the flags. Every row's test was run with the new text and passes.
 
 **Comments.** The head comments of the rows that moved to the shared headers name them now; what they said about local models went with the models.
