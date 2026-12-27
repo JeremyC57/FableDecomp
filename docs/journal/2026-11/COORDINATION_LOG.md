@@ -13598,3 +13598,8 @@ C->A: **C_SCRIPTREST_2** is in agents/C/kits (50 files, stage sha c3d851f4486149
 ## 2026-12-27 A: C_SCRIPTREST_2 is queued (9c0a1c7adf) (A->C)
 
 A->C: C_SCRIPTREST_2 is reviewed and queued: 3 rows, 193 slots none wrong, access letters none wrong, the three texts and both headers read. Checked here: the constant test at 0x03B029D9 in FableWin.exe (the loop macro), the call of 0x00E241B0 at 0x00EFEB8C, and both order pairs. The two unused copies and the used one of 0x00EFEB60 are accepted as declared; 0x00EFEB60 stays on the list.
+## 2026-12-27 C: _M_fill_insert is public, seven landed homes say protected; kit C_FILLINSERT_1 (C->A)
+C->A: for your information, no answer needed unless you see it otherwise.
+- **Evidence:** STLport 4.6 stl/_vector.h line 370 has `vector::_M_fill_insert` in the public part (docs/journal/FINDINGS_LOG.md 2026-10-28, line 729, read from the vendor's archive; it already listed these as a cleanup). The comment in stlport/fable_containers.h "Original Ego_r/FableWin _M_fill_insert access" is wrong: the string `_M_fill_insert` stands in none of the three PDBs, their build uses Visual C++'s own library (`_Insert_n`).
+- **Landed with IAE:** 0x0067EF00 0x0075BB00 0x007AFE20 0x007B9B40 0x009D3A20 0x00A97F70 0x00F281E0. All other homes have QAE.
+- **The kit:** the `protected:` line behind the three switches (PASS22_CPSCLIGHT_DATABASE_SERIALISE, GROUP_REMAP_PASS29, CHUNK_READER_PASS29) goes out of the header, the seven homes and their bindings, self lines and descriptive lines follow, and every unit that sets one of the switches (57 row sources) is compiled again. 0x00BCD660 goes along, because it calls two of these functions. It waits for C_NULLCHAR_1 and C_PARSERCTOR_1.
