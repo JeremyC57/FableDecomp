@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp b/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
-index 4e59f73..8470282 100644
+index 4e59f73..6ff6ed5 100644
 --- a/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
 +++ b/rebuild/src/compiled/00/43/CPlayerGui_PeekGuiDef_00438570.cpp
 @@ -4,8 +4,9 @@
@@ -14,7 +14,7 @@ index 4e59f73..8470282 100644
  #define FABLE_RETAIL_CCHARSTRING
  #define FABLE_RETAIL_CWIDESTRING
  #define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27
-@@ -13,27 +14,97 @@
+@@ -13,27 +14,98 @@
  #define FABLE_RETAIL_CPLAYERGUI
  #define FABLE_RETAIL_CPLAYERGUI_MEMBERS
  #define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
@@ -39,6 +39,7 @@ index 4e59f73..8470282 100644
 -#include "engine/CPlayerGui.h"
 +#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
 +#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 +#define FABLE_RETAIL_CPLAYERGUI_CTOR
 +#define FABLE_RETAIL_CPLAYERGUI_UPDATEMONEY
 +#define FABLE_RETAIL_PLAYER
@@ -122,7 +123,7 @@ index 4e59f73..8470282 100644
  const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
  {
      if (PGuiDef.IsNull())
-@@ -42,19 +113,6 @@ const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
+@@ -42,19 +114,6 @@ const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
  }
  
  // 0x00438770
@@ -142,7 +143,7 @@ index 4e59f73..8470282 100644
  void NPlayerGui::CScreenMessage::Update()
  {
      --FramesToShowFor;
-@@ -66,6 +124,29 @@ void NPlayerGui::CScreenMessage::Update()
+@@ -66,6 +125,29 @@ void NPlayerGui::CScreenMessage::Update()
          NumberOfCharactersShowing = length;
  }
  
@@ -172,7 +173,7 @@ index 4e59f73..8470282 100644
  // 0x00438990
  long CPlayerGui::GetAbilityButton(long index)
  {
-@@ -80,3 +161,85 @@ void CPlayerGui::SetAbilityButton(long index, long button)
+@@ -80,3 +162,85 @@ void CPlayerGui::SetAbilityButton(long index, long button)
      if (index >= 0 && (unsigned long)index < PeekGuiDef().AbilityButtons.size())
          AbilityButtons[index] = button;
  }

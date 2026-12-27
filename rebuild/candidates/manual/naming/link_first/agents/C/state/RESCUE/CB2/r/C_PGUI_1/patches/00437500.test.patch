@@ -1,5 +1,5 @@
 diff --git a/rebuild/tests/00/43/CPlayerGui_UpdateTimer_00437500_test.cpp b/rebuild/tests/00/43/CPlayerGui_UpdateTimer_00437500_test.cpp
-index e649315..a122398 100644
+index e649315..8eafebe 100644
 --- a/rebuild/tests/00/43/CPlayerGui_UpdateTimer_00437500_test.cpp
 +++ b/rebuild/tests/00/43/CPlayerGui_UpdateTimer_00437500_test.cpp
 @@ -1,27 +1,83 @@
@@ -38,6 +38,9 @@ index e649315..a122398 100644
 +#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
 +#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=_Unexpected")
 +#pragma comment(linker, "/alternatename:?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A=_Unexpected")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
++#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
 +#pragma comment(linker, "/alternatename:?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z=_Unexpected")
 +#pragma comment(linker, "/alternatename:??0CWideString@@QAE@XZ=_Unexpected")
 +#pragma comment(linker, "/alternatename:?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z=_Unexpected")
@@ -63,9 +66,6 @@ index e649315..a122398 100644
 +#pragma comment(linker, "/alternatename:?Update@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
 +#pragma comment(linker, "/alternatename:?Update@CManager@NHeroInformationScreens@@QAEXXZ=_Unexpected")
 +#pragma comment(linker, "/alternatename:?ClearGui@CPlayerGui@@QAEXXZ=_Unexpected")
-+#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@MV?$allocator@M@std@@@std@@QAEXPAMIABM@Z=_Unexpected")
-+#pragma comment(linker, "/alternatename:?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ=_Unexpected")
-+#pragma comment(linker, "/alternatename:?Clear@CSubtitleRenderer@@QAEX_N@Z=_Unexpected")
 +
 +extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
 +extern "C" void __fastcall UpdateTimer(const void* gui, int, const float* set, float openingTime, float closingTime, long* mode, float* timer);

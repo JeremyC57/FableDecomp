@@ -44,5 +44,9 @@ for k in a:
             _,n1,w1,n2,w2,why=ok[0]
             if rest|new|({h} if h else set())=={n1,n2} and n1!=n2 and w1 in b0.get(t,{}).get(n1,()) and w2 in b0.get(t,{}).get(n2,()) and why: print('LISTED',k,t,'accepted by list:',n1[:90],'|',n2[:90]); continue
             print('LIST',k,t,'the line in TWONAME_OK.tsv does not fit')
-        if bad and (bad-hb or fresh): print('TWO',k,t,'home','in the kit' if t in own else 'no row' if not h else 'outside',(h or '-')[:90],'| other:',[(x[:90],sorted(B.get(t,{}).get(x,()))[:4]) for x in sorted(bad)][:4]); n+=1
+        if bad and (bad-hb or fresh):   # main, 2026-12-27, C_PGUI_1 004387f0: r/KIT/TWONAME_OK.txt holds the whole text of a line that main accepted (names and witnesses not shortened)
+            full=' '.join(['TWO',k,t,'home','in the kit' if t in own else 'no row' if not h else 'outside',h or '-','| other:',str([(x,sorted(B.get(t,{}).get(x,()))) for x in sorted(bad)])])
+            if os.path.exists(R+k+'/TWONAME_OK.txt') and full in open(R+k+'/TWONAME_OK.txt').read().split('\n'): print('LISTED',full[4:]); continue
+            if os.environ.get('TWONAME_FULL'): print('FULL',full)
+            print('TWO',k,t,'home','in the kit' if t in own else 'no row' if not h else 'outside',(h or '-')[:90],'| other:',[(x[:90],sorted(B.get(t,{}).get(x,()))[:4]) for x in sorted(bad)][:4]); n+=1
     print(k,'addresses with two names',n); S,B=s0,b0

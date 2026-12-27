@@ -1,17 +1,18 @@
 diff --git a/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp b/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
-index 8340efc..bfb9006 100644
+index 8340efc..9e4117b 100644
 --- a/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
 +++ b/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
-@@ -1,7 +1,6 @@
+@@ -1,7 +1,7 @@
  // CPlayerGui::Update(bool paused) -- per-frame GUI tick: react to a DrawGui toggle (open/close the GUI mode, clearing the GUI on close), update the hero-information screens and subtitles, and when not paused the stat bars and per-frame illustrators; then drop expired script screen texts and age the screen messages, discarding finished ones and stopping once the def's line budget is filled
  // Leaf: ?Update@CPlayerGui@@QAEX_N@Z
 -// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x0043A080, length 544 bytes, `ret 4`.
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb, public.
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x0043A080, length 542 bytes, `ret 4`.
  // Callees: CPlayerGui::ClearGui 0x00438230, NHeroInformationScreens::CManager::Update 0x0066E8EE, CSubtitleRenderer::Update
  // 0x004930D7, CPlayerGui::UpdateMoney 0x00439BB0 / UpdateRenown 0x00439E00 / UpdateMorality 0x00439F20 / UpdateCrime
  // 0x004385F0, CPlayerManager::GetMainPlayer 0x00449970, CBaseIntelligentPointer::GetPItem 0x00A01B50 (the player's
-@@ -10,196 +9,12 @@
+@@ -10,196 +10,12 @@
  // 0x00644CE2, 0x0064A060, 0x00643EB1, 0x0065196C, 0x0064D6A8), CWorld::GetFrame 0x0049D870, ~CCharString 0x0099EAE0,
  // ~CWideString 0x0099B510, free 0x00BFEA14 (STLport list node release), CScreenMessage::Update 0x00438770, the lazily
  // loaded "PLAYER_GUI_PC" def (0x0099EBF0 / 0x0044C6B0 / 0x0043FF30; global 0x013B878C).

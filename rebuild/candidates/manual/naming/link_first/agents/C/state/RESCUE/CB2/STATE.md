@@ -817,3 +817,13 @@ RULE (main, 27 Dec): tests ask nothing of freed memory (_msize or content of a f
 - OLD BUILD FOLDERS: send main the list of LANDED kits, main checks and deletes (owner's yes, given to main). I delete none myself. C_SHAPES_1 being stored by main.
 - 12 tests PASS on trial objects (11 linked, 0043cb60 on the shared header: its object needs an unnamed-namespace string), 46 controls all caught (ctl.out, ctl2_, cb.py). chain started
 - main's 4 points done; pdbname clean; rd.py+mkreadme.py written; next: build when load < 16
+- C_PGUI_1 queued for build
+- main yes to resize switch; trials/tests/46 controls repeated OK; C_PGUI_1 queued again 20:04:55
+- newdef STOP cured: 0043cb60 own file, explicit instantiation (no MakeOne), test links the row; told main; chain repeats, then build
+- 20:12:05 C_PGUI_1 queued (3rd try, newdef cured)
+- 20:21:00 C_PGUI_1 GO STOP twoname 004387f0 (own witness line of the old name, HAND0). ASKED main: teach twoname OWNLINE case? No change before yes. README: PeekGuiDef 3 strong definitions, expanded in 0043b570 (10x) and 00439070 (4x)
+- 20:22:01 main: list TWONAME_OK.txt (whole line) for 004387f0 only, tested; asked for 00442770 and 0129aaf4. After build: proofs = delete line 004387f0 in TABLE_CHANGES + old name nowhere in the 13 new objects; if missing STOP. Next kit draft: missing rows (12 addresses in NOTES_LATER)
+- 20:22:35 main YES to 3 whole lines (word LISTED); go.sh prints all twoname stops; C_PGUI_1 queued (4th). After build: delete lines 004387f0 AND CFloatVector 0043a380 in TABLE_CHANGES; literal 00CNPNBAHC user?
+- 20:26:14 C_PGUI_1 build runs since 20:24. C_MISSROWS_T: 12 of 12 EQUAL (raw.py, PLAN.md); asked main for claims + bytes column question
+- 20:26:55 MAIN: (1) C_MISSROWS_1 drafts YES (12 rows + 00a4c1c0 + C3DAnimation2.h claimed), header text to main before a build; README: how found, no references, PDBs per name, linkage right (fwcallers.py). (2) bytes column stays EMPTY, nothing read out of Fable.exe goes into a kit file; NO BUILD of this kit before the owner's answer, no other way. (3) FIRST: C_NULLCHAR_1 = 00404720 005dcf70 009eb2c0 009eb590 00a63db0 (0129aaf4 -> ?NullChar@CCharString@@1DB) + 007020d0 00bcd660 (00442770 -> vector<float>::resize), claimed; shared headers, no local class for the name; plan + header list to main before trials end; five + two old binding lines go.
+- 20:28:30 C_PGUI_1 PRE6 STOP header policy (0043b570 own CDrawAutoPickups, header new in the kit): takes the header, EQUAL; go.sh checks this now (newhdr_local.sh). TABLE_CHANGES of this build had the 3 deletes (004387f0 own, UpdateGuiTimer, CFloatVector). Chain, then queue again
