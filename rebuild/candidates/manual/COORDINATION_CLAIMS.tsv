@@ -6082,3 +6082,6 @@ date	account	item	kind	status	note
 2026-12-27	C	0089fbb0,008985a0,0089df10,006e7180,rebuild/include/engine/CGameScriptInterfaceBase.h	naming	claimed	C_GSITAB_1 (CB1): the class table 0x01260F0C of CGameScriptInterface, 918 slots
 2026-12-27	C	00991910,009937b0,009d88d0,00a19d00,00a21f50,00a22330,00a47110,00a873c0,00aab810,00aac5e0,00aac7d0,00aacb10,00aacb50,00aacda0,00aacef0	naming	done	C_NAVSOUND_1 landed (1787cd1857)
 2026-12-27	C	00f26400,00f2d6e0,00f33b90	naming	claimed	C_SUBCOMP_1 (CB2): 00f26400 is slot 0 of the table 0x012FB41C; the other two again after C_SCRIPTHANDLE_3 landed
+2026-12-27	C	008abba0,008a0260,rebuild/include/engine/CTCGold.h,rebuild/include/engine/CTCTargetingBase.h,rebuild/include/engine/CTCTavernTable.h,rebuild/include/engine/CMessageEventManager.h,rebuild/include/engine/CScriptConversationManager.h,rebuild/include/engine/CTCTargetingAI.h	naming	claimed	C_GSITAB_1 (CB1): opt-in switches, off by default; the ED1 entries taken from ED1 by A's rule of 2026-12-27, CTCTargetingAI.h after E1_CALLS_2 has landed
+2026-12-27	C	00eeea90,00eeed20	naming	claimed	C_SPAWNEDPROC_1 (second machine, D1): again after C_SPAWNEDHDR_4 landed
+2026-12-27	C	0082cfd0	naming	claimed	C_ACTPTR_2 (second machine, D2): new thin row of 0x0082D920, CThingBuilding::ConstructFromParams
