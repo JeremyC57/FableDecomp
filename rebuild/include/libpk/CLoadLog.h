@@ -1,7 +1,7 @@
 #ifndef FABLE_LIBPK_CLOADLOG_H
 #define FABLE_LIBPK_CLOADLOG_H
 // The log of a bank's load chain (constructor 0x00C308F0, destructor 0x00C30940). Its list is a member: neither function stores a table of the log.
-// Descriptive names (libpk has no PDB or RTTI). libpk/CScriptHost.h has the class with the list as its base; a file includes one of the two.
+// Descriptive names (libpk has no PDB or RTTI).
 #include "libpk/CLoadMessageList.h"
 class CLoadLog {                                         // 0x34 bytes; its list is a member: neither the constructor nor the destructor stores a table of the log
 public:

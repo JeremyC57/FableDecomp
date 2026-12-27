@@ -22883,7 +22883,7 @@ address	symbol	status	leaf_given
 00c2deb0	?TransferAllFrom@?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEXPAV?$PKCTRList@UCSegment@@@@@Z	MATCH	?TransferAllFrom@?$PKCTRKeyedList@UCSegment@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEXPAV?$PKCTRList@UCSegment@@@@@Z
 00c2e190	?AddSample@CBankProcessor@@QAEXPBUSSampleHeader@@@Z	RELOCATION_MATCH	?AddSample@CBankProcessor@@QAEXPBUSSampleHeader@@@Z
 00c2e480	?AddDrivers@CBankProcessor@@QAEXXZ	RELOCATION_MATCH	AddDrivers
-00c2e4d0	?AddNumberTriggers@CBankProcessor@@QAEXXZ	RELOCATION_MATCH	AddNumberTriggers
+00c2e4d0	?AddNumberTriggers@CBankProcessor@@QAEXXZ	RELOCATION_MATCH	?AddNumberTriggers@CBankProcessor@@QAEXXZ
 00c2e5a0	?AddDriverToGroup@CBankProcessor@@QAEXKK@Z	RELOCATION_MATCH	?AddDriverToGroup@CBankProcessor@@QAEXKK@Z
 00c2e8d0	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	RELOCATION_MATCH	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z
 00c2e960	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	RELOCATION_MATCH	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z
@@ -23222,7 +23222,7 @@ address	symbol	status	leaf_given
 00c3a9e0	?Read@CReaderBase_00c4b300@@QAEJPAXK@Z	RELOCATION_MATCH	?Read@CReaderBase_00c4b300
 00c3aa30	?GetCount@CBufferedRangeReader@@QBEKXZ	RELOCATION_MATCH	?GetCount@CBufferedRangeReader@@QBEKXZ
 00c3ab20	?GetKey@SDriverIndexNode@@QBEABKXZ	MATCH	?GetKey@SDriverIndexNode@@QBEABKXZ
-00c3ab50	?Add@CIndexMap_00c3ab50@@QAEXPAVCLoadLog@@PAXK@Z	RELOCATION_MATCH	?Add@CIndexMap_00c3ab50@@
+00c3ab50	?Add@CIndexMap_00c3ab50@@QAEXPAVCLoadLog@@PAXK@Z	RELOCATION_MATCH	?Add@CIndexMap_00c3ab50@@QAEXPAVCLoadLog@@PAXK@Z
 00c3abd0	?Get@CIndexMap_00c3abd0@@QAEPAXK@Z	MATCH	?Get@CIndexMap_00c3abd0@@
 00c3abf0	??0CDriverIndexMap@@QAE@XZ	RELOCATION_MATCH	??0CDriverIndexMap@@QAE@XZ
 00c3ac40	??1CDriverIndexMap@@QAE@XZ	RELOCATION_MATCH	??1CDriverIndexMap@@QAE@XZ

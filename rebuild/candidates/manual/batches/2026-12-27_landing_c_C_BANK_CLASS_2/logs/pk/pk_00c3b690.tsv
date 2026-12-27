@@ -1,0 +1,5 @@
+# leaf ??0CEventRecord@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$PKCAutoDeleteArray@K@@QAE@XZ
+EQ	EQ	00c3b650	b,c	pickany	26	26	n	n	??1?$PKCAutoDeleteArray@K@@QAE@XZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ

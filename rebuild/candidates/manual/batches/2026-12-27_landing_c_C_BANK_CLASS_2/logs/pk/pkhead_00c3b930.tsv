@@ -1,0 +1,3 @@
+# leaf ??0SSampleHeader@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ

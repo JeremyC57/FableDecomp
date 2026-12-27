@@ -5,7 +5,7 @@
 // Identity: libpk has no PDB or RTTI, the name is descriptive. Called by CSoundSystem::LoadBank 0x00C08D40.
 // Unit: the whole load chain, one source file in Fable.exe too: 0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400, 0x00C174A0 and this function. The five are file-local, and the compiler
 //   gives them private conventions that depend on their callers and callees; their rows include this file.
-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z.
+// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was OpenBankFile, and its mangled name held the bank's older descriptive class name.
 #define FABLE_RETAIL_CSTRING_APPEND_POINTER
 #define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23

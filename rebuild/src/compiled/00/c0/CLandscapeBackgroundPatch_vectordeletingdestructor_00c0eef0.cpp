@@ -5,13 +5,13 @@
 // Names (CX1 CX1_GDEL_1, link-first group 1; coordinator ruling for unreferenced deleting destructors: the `delete p` form, the class
 //   proven from the destructor it calls): it calls 0x00C1E260 ??1CDriver@@QAE@XZ (non-virtual, landed), so this is that class's compiler-generated
 //   scalar deleting destructor. Descriptive (libpk; descriptive_names line). Was the free stand-in ?CLandscapeBackgroundPatch_vector_deleting_destructor.
-// Model: libpk/CScriptHost.h (struct CDriver of libpk/CCustomDriver.h).
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+// Model: libpk/CStreamSoundBank.h (struct CDriver of libpk/CCustomDriver.h).
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
 #define FABLE_RETAIL_SCRIPT_HOST_PLAY_STRUCT_PASS33
 #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
 #define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
-#include "libpk/CScriptHost.h"
+#include "libpk/CStreamSoundBank.h"
 namespace {   // Fidelity: scaffolding, not retail (`delete` of a CDriver emits its scalar deleting destructor COMDAT; never called)
 void DeleteDriver(CDriver* driver) { delete driver; }
 }

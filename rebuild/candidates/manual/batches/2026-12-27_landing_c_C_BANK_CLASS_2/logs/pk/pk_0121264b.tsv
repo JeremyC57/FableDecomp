@@ -1,0 +1,5 @@
+# leaf ??0CDriverGroup@@QAE@PAVCStreamSoundBank@@K@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CPtrArray@PAUCBlendEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L2709
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L2710
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CDriverGroup@@QAE@PAVCStreamSoundBank@@K@Z

@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0_test.cpp: new local class CTestBank (no shared header)
+NOTE	rebuild/tests/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40_test.cpp: new local class SBox (no shared header)
+NOTE	rebuild/tests/00/c0/CScriptHost_PurgeUnreferencedOwners_00c0ec90_test.cpp: new local class SBox (no shared header)

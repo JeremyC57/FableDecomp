@@ -26,7 +26,7 @@
 //   call (right-to-left evaluation of the outermost <<).
 // NF65 (round 7): ported onto libpk/CBankProcessor.h (CBankProcessor: m_pLog +0x08, m_drivers +0x0C, m_pCriteriaTriggers +0x6C,
 //   m_bNamedTriggers +0x7A; CNamedSet, CEventTriggerRef, CIndexMap_00c3abd0::Get; overlay opt-in FABLE_RETAIL_CBANKPROCESSOR_ADDEVENTTRIGGER
-//   declares this member), libpk/CScriptHost.h (CLoadLog::AddMessage) and engine/CString.h (FABLE_RETAIL_CSTRING_BUILDERS / the bank-trigger
+//   declares this member), libpk/CLoadLog.h (CLoadLog::AddMessage) and engine/CString.h (FABLE_RETAIL_CSTRING_BUILDERS / the bank-trigger
 //   members); the local CString / CLoadLog / CItemDispatcher / CEventTriggerRef / CDriverMap / CBankProcessor models are gone. CEventRecord
 //   and PKCAutoDeleteArray have no shared header (CBankProcessor.h only forward-declares CEventRecord) and stay local. The trigger ctor now
 //   binds ??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z (was ??0CEventTriggerRef@@QAE@PAUCItemDispatcher@@VCString@@_N@Z).

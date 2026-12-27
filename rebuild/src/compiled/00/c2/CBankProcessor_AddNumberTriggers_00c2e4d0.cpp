@@ -18,7 +18,7 @@
 // NF65 (round 7): ported onto libpk/CBankProcessor.h (CBankProcessor / CBankData / CBankRecordList<SDriverRecord> GetCount / GetItemByIndex,
 //   CIndexMap_00c3abd0::Get, CEventTriggerRef GetDriverCount / InsertDriver; overlay opt-ins FABLE_RETAIL_CBANKPROCESSOR_NUMBERTRIGGERS (the
 //   +0x70 registry typed CItemDispatcher*) and FABLE_RETAIL_CEVENTTRIGGERREF_NUMBERCTOR (the 0x00C1EE60 ctor)), libpk/CItem.h (CItemDispatcher;
-//   overlay opt-in FABLE_RETAIL_CITEMDISPATCHER_FINDITEM for 0x00C10140), libpk/CScriptHost.h CLoadLog and engine/CString.h; the local
+//   overlay opt-in FABLE_RETAIL_CITEMDISPATCHER_FINDITEM for 0x00C10140), libpk/CLoadLog.h and engine/CString.h; the local
 //   CString / CLoadLog / SDriverRecord / CRecordList / CBankData / CNumberTriggerRegistry / CEventTriggerRef / CDriverMap / CBankProcessor
 //   models are gone. InsertDriver now binds ?InsertDriver@CEventTriggerRef@@QAEJKPAX@Z (was ...QAEXKPAUCDriver@@@Z).
 #define FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23

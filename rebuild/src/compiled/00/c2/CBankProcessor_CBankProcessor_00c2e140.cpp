@@ -15,13 +15,13 @@
 #include "libpk/CIndexNodeLists.h"          // CDriverIndexMap, CSampleIndexMap
 
 struct CBankData;
-class CScriptHost;
+class CStreamSoundBank;
 class CLoadLog;
 
 class CBankProcessor {
 public:
     CBankData*     m_pData;                     // +0x00
-    CScriptHost* m_pManager;                  // +0x04
+    CStreamSoundBank* m_pManager;               // +0x04
     CLoadLog*      m_pLog;                      // +0x08
     CDriverIndexMap     m_drivers;                   // +0x0c
     CSampleIndexMap     m_samples;                   // +0x3c

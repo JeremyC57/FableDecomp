@@ -2,7 +2,7 @@
 // Leaf: ?TransferAllFrom@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEXPAV?$PKCTRList@VCStreamSoundBank@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C0A1B0, 100 bytes.
 // Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B1C98 (CSoundSystemList) and 0x012B1DE0, the list class below it. Classes: libpk/CSoundSystemOwner.h, libpk/PKCTRKeyedList.h.
-// Naming (kit C_BANK_CLASS_1, 2026-12-26): the self was ?TransferAllFrom@CSoundSystemList@@UAEXPAV?$PKCTRList@VCScriptHost@@@@@Z.
+// Naming (kit C_BANK_CLASS_1, 2026-12-26): the function was TransferAllFrom, and its mangled name held the bank's older descriptive class name.
 #define FABLE_RETAIL_PKCTRUNKEYEDLIST
 #include "libpk/PKCTRKeyedList.h"
 

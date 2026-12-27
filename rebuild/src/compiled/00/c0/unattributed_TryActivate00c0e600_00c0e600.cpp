@@ -3,7 +3,7 @@
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C0E600, 171 bytes.
 // Identity: slot 5 of table 0x012B25A8, which implements LHA::CBank (class records of Ego_r.pdb and FableWin.pdb): the name is the interface's.
-// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?TryActivate@CScriptHost_00c0e600@@QAE_NPAX@Z.
+// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was TryActivate, and its mangled name held the bank's older descriptive class name.
 #define FABLE_RETAIL_BANK_CLASS
 #include "libpk/CStreamSoundBank.h"
 #include "libpk/PKCProtectionInstance.h"

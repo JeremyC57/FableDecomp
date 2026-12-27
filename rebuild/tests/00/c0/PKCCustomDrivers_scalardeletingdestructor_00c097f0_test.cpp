@@ -5,14 +5,13 @@
 #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
 #include "libpk/CSoundSystem.h"
 #ifdef FABLE_TEST_WITH_RELEASE_OWNER
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
-#include "libpk/CScriptHost.h"
+#include "engine/LHA_CBank.h"
 #endif
 
 static PKCCustomDrivers* active;
 static void* source;
 static unsigned posts, deletes;
-static CScriptHost* expectedHost;
+static CStreamSoundBank* expectedHost;
 void __cdecl operator delete(void* block)
 {
     if (block && block==active) {
@@ -22,20 +21,21 @@ void __cdecl operator delete(void* block)
     free(block);
 }
 #ifdef FABLE_TEST_WITH_RELEASE_OWNER
-CScriptHost::CScriptHost(void* owner) : Owner(owner) {}
-CScriptHost::~CScriptHost() {}
-inline void CScriptHost::Post()
-{
-    if (this != expectedHost || active->m_pHelper != this || active->m_pSource != source)
-        abort();
-    expectedHost = 0;
-    ++posts;
-}
-long CScriptHost::GetEventCount() { abort(); return 0; }
-void* CScriptHost::GetEventByIndex(unsigned long) { abort(); return 0; }
-void CScriptHost::ClearEvents() { abort(); }
-inline long CScriptHost::GetQueuedEvent(long, long*, long*) { abort(); return 0; }
-bool CScriptHost::TryActivate(void*) { abort(); return false; }
+LHA::CBank::~CBank() {}
+struct CTestBank : public LHA::CBank {   // stands for the bank: the destructor calls slot 0 of what the drivers hold
+    virtual void DeleteMe()
+    {
+        if (this != reinterpret_cast<CTestBank*>(expectedHost) || active->m_pHelper != expectedHost || active->m_pSource != source)
+            abort();
+        expectedHost = 0;
+        ++posts;
+    }
+    virtual unsigned int GetAudioDriverCount() { abort(); return 0; }
+    virtual LHA::CDriver* GetAudioDriver(unsigned int) { abort(); return 0; }
+    virtual void RemoveDeferredTriggerTable() { abort(); }
+    virtual int GetDeferredTriggerParams(unsigned int, unsigned int&, unsigned int&) { abort(); return 0; }
+    virtual bool SetBinaryLocation(const unsigned short*) { abort(); return false; }
+};
 
 #else
 inline PKCCustomDrivers::~PKCCustomDrivers()
@@ -62,16 +62,16 @@ int main()
     require(&PKCCustomDrivers::Add16BitDriver);
     require(&PKCCustomDrivers::RemoveDriver);
 #ifdef FABLE_TEST_WITH_RELEASE_OWNER
-    CScriptHost host(0);
+    CTestBank host;
 #endif
     unsigned words[4]={0};
     for (unsigned i=0; i<4096; ++i) {
         source=i&2 ? &words[(i>>2)&3] : 0;
         active=new PKCCustomDrivers(source);
 #ifdef FABLE_TEST_WITH_RELEASE_OWNER
-        expectedHost=i&1 ? &host : 0;
+        expectedHost=i&1 ? reinterpret_cast<CStreamSoundBank*>(&host) : 0;
 #else
-        expectedHost=i&1 ? reinterpret_cast<CScriptHost*>(words) : 0;
+        expectedHost=i&1 ? reinterpret_cast<CStreamSoundBank*>(words) : 0;
 #endif
         active->m_pHelper=expectedHost;
         unsigned saved=posts;

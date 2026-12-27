@@ -16,11 +16,7 @@
 #ifdef FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
 #include "libpk/CAudioFormat.h"
 #endif
-#ifdef FABLE_RETAIL_BANK_CLASS                 // opt-in (kit C_BANK_CLASS_1): the bank by its one name; the old one goes with C_BANK_CLASS_2
-class CStreamSoundBank; typedef CStreamSoundBank CScriptHost;
-#else
-class CScriptHost;
-#endif
+class CStreamSoundBank;
 #ifdef FABLE_RETAIL_MEMORY_SAMPLE_PASS33
 struct CStreamBuffer;
 struct CSoundEventManager;
@@ -39,7 +35,7 @@ struct CSample {
     virtual void UnknownSlot1();
 #endif
 #ifdef FABLE_RETAIL_MEMORY_SAMPLE_PASS33
-    CSample(CScriptHost*,const CAudioFormat&);
+    CSample(CStreamSoundBank*,const CAudioFormat&);
     virtual long CopyData(void* buffer)=0;
 #else
     virtual long CopyData(void* buffer);
@@ -63,7 +59,7 @@ struct CSample {
     long GetStreamBlockPrefix();
     long GetStreamBlockPadding();
 #endif
-    CScriptHost* m_pHost;
+    CStreamSoundBank* m_pHost;
 #ifdef FABLE_RETAIL_EVENT_BUFFER_QUEUE_PASS33
     void Release();
 #ifdef FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
@@ -84,7 +80,7 @@ struct CStreamedSample : CSample {
     virtual long ReadIntoBuffer(CSoundEventManager*, CStreamBuffer*);
 #endif
 #ifdef FABLE_RETAIL_SAMPLE_CLASSES
-    CStreamedSample(CScriptHost* bank, unsigned long position, const CAudioFormat& format);   // 0x00C1D880
+    CStreamedSample(CStreamSoundBank* bank, unsigned long position, const CAudioFormat& format);   // 0x00C1D880
     virtual ~CStreamedSample();                                 // 0x00C1D8B0, slot 0 0x00C1DD30
     virtual long CopyData(void* buffer);                        // slot 2: 0x00C1D950
     virtual long IsStreamed();                                  // slot 3: 0x00C1D930
@@ -101,7 +97,7 @@ struct CStreamedSample : CSample {
 #endif
 #ifdef FABLE_RETAIL_MEMORY_SAMPLE_PASS33
 struct CMemorySample : CSample {
-    CMemorySample(CScriptHost*,void*,unsigned int,const CAudioFormat&);
+    CMemorySample(CStreamSoundBank*,void*,unsigned int,const CAudioFormat&);
     virtual ~CMemorySample();
     virtual long CopyData(void*);
     virtual long IsStreamed();
@@ -113,7 +109,7 @@ struct CMemorySample : CSample {
 #ifdef FABLE_RETAIL_SAMPLE_CLASSES
 // A sample of the bank that is in memory because an event asked for it (table 0x012B33C0, 0x2C bytes; made by the bank's CreateBufferedSample 0x00C0E7E0).
 struct CBufferedSample : CSample {
-    CBufferedSample(CScriptHost* bank, unsigned long position, long headerSize, long compressed, const CAudioFormat& format);     // 0x00C1E110
+    CBufferedSample(CStreamSoundBank* bank, unsigned long position, long headerSize, long compressed, const CAudioFormat& format);     // 0x00C1E110
     virtual ~CBufferedSample();                                 // 0x00C1E180, slot 0 0x00C1E230
     virtual long CopyData(void* buffer);                        // slot 2: 0x00C1E210
     virtual long IsStreamed();                                  // slot 3: 0x00C1E1E0

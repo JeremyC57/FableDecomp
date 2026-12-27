@@ -71,8 +71,8 @@ public:
 #include "libpk/CSegmentFile.h"
 #include "libpk/CLoadLog.h"
 #include "rebuild_abi.h"
-// What the bank's load chain (0x00C17640 and the functions below it) works with: the log (libpk/CLoadLog.h), the request and one line of a .lut bank's lookup table. From libpk/CScriptHost.h, which
-// this header replaces (kit C_BANK_CLASS_1, 2026-12-23). Descriptive names (no PDB or RTTI for libpk).
+// What the bank's load chain (0x00C17640 and the functions below it) works with: the log (libpk/CLoadLog.h), the request and one line of a .lut bank's lookup table.
+// Descriptive names (no PDB or RTTI for libpk).
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 struct CItemDispatcher;
 struct SBankRequest {
@@ -91,8 +91,8 @@ long __fastcall ReadBankInfoCount(CSegmentFile* file);                  // 0x00C
 #include "libpk/CPtrArray.h"
 #include "engine/LHA_CBank.h"
 // The sound bank: LHA::CBank (class records of Ego_r.pdb and FableWin.pdb; its seven slots) on a bank file, table 0x012B25A8, 0xA4 bytes. The class name is the one that the event
-// manager's functions have for it (CSoundEventManager::PlayEvent 0x00C12E50 receives it as LHA::CBank&); it was CScriptHost, CUnprovenPKObject_00c099f0, CVtable_012b25a8 and
-// others here. The names of the slots are the interface's, the other member names are descriptive.
+// manager's functions have for it (CSoundEventManager::PlayEvent 0x00C12E50 receives it as LHA::CBank&); the
+// names of the slots are the interface's, the other member names are descriptive.
 struct CSoundSystem;
 struct CAudioFormat;
 class CStreamSoundBank : public LHA::CBank {

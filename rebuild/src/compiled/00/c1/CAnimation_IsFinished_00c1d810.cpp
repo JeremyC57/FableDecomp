@@ -1,3 +1,6 @@
+// CStreamedSample::GetReadLength() -- how many bytes are read for the sample: the bytes of its first block that stand before it, and its own length
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1D810, 13 bytes.
+// Callee: CSample::GetStreamBlockPrefix 0x00C1E9C0. The length is the first word of the format, +8 of the sample.
 //
 // Body ported onto the shared headers from the Codex pass 33 unit respell/00c1d810 (naming pass, 2026-12-14). The comments above are the landed
 // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).

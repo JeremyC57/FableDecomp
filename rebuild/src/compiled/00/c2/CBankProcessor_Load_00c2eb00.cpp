@@ -14,7 +14,7 @@
 //   after the last step (nothing follows it) collapses to the tail jump into IsOk. A bool version returning false
 //   adds `xor al,al` to the shared exit.
 // NF63 (round 7): moved onto libpk/CBankProcessor.h (BANK_LOAD_WRAPPER_PASS23: the header's CBankProcessor / CBankData and
-// libpk/CScriptHost.h CLoadLog; overlay FABLE_RETAIL_CBANKDATA_PREPARE and _CBANKPROCESSOR_STEPS declare the callees). Binds
+// libpk/CLoadLog.h; overlay FABLE_RETAIL_CBANKDATA_PREPARE and _CBANKPROCESSOR_STEPS declare the callees). Binds
 // 0x00C2E610 as ?AddSampleNameTriggers@CBankProcessor@@QAEXXZ (nf44:111; was the local ProcessEventTriggers) and every step on
 // CBankProcessor (was the local CBankProcessor / CBankData / CLoadLog models).
 #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23

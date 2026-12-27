@@ -1,3 +1,6 @@
+// CSample::~CSample() -- takes the sample out of the pointer array of its bank
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1EB10, 19 bytes. Stores the class's own table 0x012B3404, then removes itself from the array at +0x2C
+//   (m_samples) of the bank m_pHost (+4).
 //
 // Body ported onto the shared headers from the Codex pass 33 unit respell/00c1eb10 (naming pass, 2026-12-14). The comments above are the landed
 // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).

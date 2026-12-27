@@ -1,0 +1,11 @@
+0121406c.obj ??_7CBankSampleRecordReader@@6B@ retail 012b4d34 slots 1 OK notes 0
+  BOUND 012b4d34 from the landed bindings; stored by the instruction at 00c31142, 00c311c6
+  END next table 012b4d38 starts here, stored by the instruction at 00c311e2
+0121406c.obj ??_7CSampleTableReader_012b4d40@@6B@ retail 012b4d40 slots 1 OK notes 0
+  BOUND 012b4d40 from the landed bindings; stored by the instruction at 00c31168, 00c31216
+0121406c.obj ??_7CWaveDataReader@@6B@ retail 012b4d3c slots 1 OK notes 0
+  BOUND 012b4d3c from the landed bindings; stored by the instruction at 00c3111c, 00c311fa
+  END next table 012b4d40 starts here, stored by the instruction at 00c31168
+??_7Callback@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CriteriaCallback@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

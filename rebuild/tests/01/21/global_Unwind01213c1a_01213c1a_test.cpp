@@ -85,12 +85,12 @@ int  CNamedIndex::IsKeyEqual(const void*,const void*)const{abort();}
 int  CNamedIndex::IsKeyLess(const void*,const void*)const{abort();}
 void  CNamedIndex::TransferAllFrom(PKCTRList<CItem>*){abort();}
 CItem* CNamedIndex::FindByKey(const unsigned long&){abort();}
-int  CLoadLog::IsEqual(const void*,const void*)const{abort();}
-int  CLoadLog::IsLess(const void*,const void*)const{abort();}
-int  CLoadLog::IsKeyEqual(const void*,const void*)const{abort();}
-int  CLoadLog::IsKeyLess(const void*,const void*)const{abort();}
-void  CLoadLog::TransferAllFrom(PKCTRList<CLoadMessage>*){abort();}
-CLoadMessage*  CLoadLog::FindByKey(const unsigned long&){abort();}
+template<> int  PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence>::IsEqual(const void*,const void*)const{abort();}
+template<> int  PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence>::IsLess(const void*,const void*)const{abort();}
+template<> int  PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence>::IsKeyEqual(const void*,const void*)const{abort();}
+template<> int  PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence>::IsKeyLess(const void*,const void*)const{abort();}
+template<> void  PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence>::TransferAllFrom(PKCTRList<CLoadMessage>*){abort();}
+template<> CLoadMessage*  PKCTRMultiKeyedList<CLoadMessage,unsigned long,&CLoadMessage::GetSequence>::FindByKey(const unsigned long&){abort();}
 
 static CBankProcessor*Processor;static CBankData*Data;static CLoadLog*Log;static CNamedSet*Registry;
 static SDriverRecord*DriverRecords;static SSampleHeader*Samples;static CLoadMessage*Messages;
@@ -135,7 +135,7 @@ long CEventTriggerRef::InsertDriver(unsigned long position,void*driver){assert(t
 void*CIndexMap_00c3abd0::Get(unsigned long n){assert(this==&Processor->m_drivers&&n==DriverRecords[Current].m_number&&Phase==0);++MapCalls;return Kind()==0?0:&DriverTokens[Current];}
 CBankProcessor::CBankProcessor(CBankData*d,void*manager,CLoadLog*log):m_pData(d),m_pManager(manager),m_pLog(log),m_pCriteriaTriggers(0),m_pNumberTriggers(0),m_bSampleNameTriggers(false),m_bNamedTriggers(false){}
 CBankProcessor::~CBankProcessor(){}
-CLoadLog::CLoadLog():PKCTRList<CLoadMessage>(&Tree),Tree(0),Valid(true){}CLoadLog::~CLoadLog(){}
+CLoadLog::CLoadLog():m_messages(0),Valid(true){}CLoadLog::~CLoadLog(){}
 CIndexMap_00c3abd0::CIndexMap_00c3abd0():PKCTRList<SIndexNode_00c3abd0>(&Tree),Tree(0){}
 CNamedIndex::CNamedIndex():PKCTRList<CItem>(0){}
 PKCContainer_00c17b70::~PKCContainer_00c17b70(){}

@@ -1,20 +1,11 @@
 #ifndef FABLE_LIBPK_CBANKPROCESSOR_H
 #define FABLE_LIBPK_CBANKPROCESSOR_H
 #if defined(FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23) || defined(FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23)
-#ifdef FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_BANK_LOAD_LOG
-#else
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
-#endif
 #define FABLE_RETAIL_CLOADLOG_MESSAGE_PASS23
 #define FABLE_RETAIL_CSTRING_BANK_TRIGGER_PASS23
 #define FABLE_RETAIL_CSTRING_MAKEUPPER
-#ifdef FABLE_RETAIL_BANK_CLASS
 #include "libpk/CStreamSoundBank.h"
-typedef CStreamSoundBank CScriptHost;
-#else
-#include "libpk/CScriptHost.h"
-#endif
 #include "libpk/PKCTRList.h"
 #include "libpk/PKCTRRedblackTree.h"
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
@@ -238,7 +229,7 @@ struct CBankProcessor{
  // record) and the manager +0x04 typed as the CStreamSoundBank whose CreateSample 0x00C0E700 it calls.
  // Same size and offsets. Declaration only.
  void AddSample(const SSampleHeader* header);                       // 0x00C2E190
- CBankData*m_pData;CScriptHost*m_pManager;CLoadLog*m_pLog;
+ CBankData*m_pData;CStreamSoundBank*m_pManager;CLoadLog*m_pLog;
 #else
  CBankData*m_pData;void*m_pManager;CLoadLog*m_pLog;
 #endif

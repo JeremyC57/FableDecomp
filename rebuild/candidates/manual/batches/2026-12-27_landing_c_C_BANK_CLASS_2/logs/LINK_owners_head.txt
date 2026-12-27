@@ -1,0 +1,305 @@
+rc=145 LNK2005/LNK1169 lines=304
+00c09860.obj : error LNK2005: "public: virtual bool __thiscall CSoundSystem::ExtractMetaData(unsigned short const *,class LHA::CBinaryDataWriter &)" (?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z) already defined in 00c09110.obj
+00c09ad0.obj : error LNK2005: "public: virtual bool __thiscall CSoundSystem::ExtractMetaData(unsigned short const *,class LHA::CBinaryDataWriter &)" (?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z) already defined in 00c09110.obj
+00c0e590.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+00c0e590.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+00c0e590.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+00c0ece0.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+00c0ece0.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+00c0ece0.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+00c0edf0.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+00c0edf0.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+00c0edf0.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+00c0ef10.obj : error LNK2005: "public: void __thiscall CStreamSoundBank::DeleteGroup(struct CDriverGroup *)" (?DeleteGroup@CStreamSoundBank@@QAEXPAUCDriverGroup@@@Z) already defined in 00c0eb20.obj
+00c0ffa0.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+00c0ffa0.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+00c0ffa0.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+00c135e0.obj : error LNK2005: "public: void __thiscall CSoundEventManager::ReleaseBank(class CStreamSoundBank *)" (?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z) already defined in 00c12140.obj
+00c16d90.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+00c16d90.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+00c16d90.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+00c16f00.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+00c16f00.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+00c16f00.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+00c17400.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+00c17400.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+00c17400.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+00c174a0.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+00c174a0.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+00c174a0.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+00c17640.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+00c17640.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+00c17640.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+00c196a0.obj : error LNK2005: "public: struct CItemDispatcher * __thiscall PKCEventTriggers::GetScope(class LHA::CBank *)" (?GetScope@PKCEventTriggers@@QAEPAUCItemDispatcher@@PAVCBank@LHA@@@Z) already defined in 00c19680.obj
+00c196a0.obj : error LNK2005: "public: class CNamedEntry * __thiscall PKCEventTriggers::Find(class LHA::CET const &)" (?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z) already defined in 00c19680.obj
+00c1dd30.obj : error LNK2005: "public: __thiscall CStreamedSample::CStreamedSample(class CStreamSoundBank *,unsigned long,struct CAudioFormat const &)" (??0CStreamedSample@@QAE@PAVCStreamSoundBank@@KABUCAudioFormat@@@Z) already defined in 00c1d880.obj
+00c1e0f0.obj : error LNK2005: "public: virtual __thiscall CMemorySample::~CMemorySample(void)" (??1CMemorySample@@UAE@XZ) already defined in 00c1e080.obj
+00c1e230.obj : error LNK2005: "public: __thiscall CBufferedSample::CBufferedSample(class CStreamSoundBank *,unsigned long,long,long,struct CAudioFormat const &)" (??0CBufferedSample@@QAE@PAVCStreamSoundBank@@KJJABUCAudioFormat@@@Z) already defined in 00c1e110.obj
+00c1ec40.obj : error LNK2005: "public: __thiscall CSample::CSample(class CStreamSoundBank *,struct CAudioFormat const &)" (??0CSample@@QAE@PAVCStreamSoundBank@@ABUCAudioFormat@@@Z) already defined in 00c1eaa0.obj
+00c25ce0.obj : error LNK2005: "public: struct CSample * __thiscall CSampleRef::GetSample(void)const " (?GetSample@CSampleRef@@QBEPAUCSample@@XZ) already defined in 00c25c60.obj
+00c25ce0.obj : error LNK2005: "bool __fastcall operator==(class CSampleRef const &,class CSampleRef const &)" (??8@YI_NABVCSampleRef@@0@Z) already defined in 00c25c60.obj
+00c25ce0.obj : error LNK2005: "bool __fastcall operator<(class CSampleRef const &,class CSampleRef const &)" (??M@YI_NABVCSampleRef@@0@Z) already defined in 00c25c60.obj
+00c25d50.obj : error LNK2005: "public: struct CSample * __thiscall CSampleRef::GetSample(void)const " (?GetSample@CSampleRef@@QBEPAUCSample@@XZ) already defined in 00c25c60.obj
+00c25d50.obj : error LNK2005: "bool __fastcall operator==(class CSampleRef const &,class CSampleRef const &)" (??8@YI_NABVCSampleRef@@0@Z) already defined in 00c25c60.obj
+00c25d50.obj : error LNK2005: "bool __fastcall operator<(class CSampleRef const &,class CSampleRef const &)" (??M@YI_NABVCSampleRef@@0@Z) already defined in 00c25c60.obj
+00c2e8d0.obj : error LNK2005: "public: bool __thiscall CSubEventName::IsSubEvent(void)const " (?IsSubEvent@CSubEventName@@QBE_NXZ) already defined in 00c2e0a0.obj
+00c2e8d0.obj : error LNK2005: "public: void __thiscall CSubEventName::RemoveSuffix(void)" (?RemoveSuffix@CSubEventName@@QAEXXZ) already defined in 00c2e0a0.obj
+00c2e8d0.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddEvent(struct CEventRecord const &)" (?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+00c2e8d0.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddSubEvent(struct CEventRecord const &)" (?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+00c2e960.obj : error LNK2005: "public: bool __thiscall CSubEventName::IsSubEvent(void)const " (?IsSubEvent@CSubEventName@@QBE_NXZ) already defined in 00c2e0a0.obj
+00c2e960.obj : error LNK2005: "public: void __thiscall CSubEventName::RemoveSuffix(void)" (?RemoveSuffix@CSubEventName@@QAEXXZ) already defined in 00c2e0a0.obj
+00c2e960.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddEvent(struct CEventRecord const &)" (?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+00c2e960.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddSubEvent(struct CEventRecord const &)" (?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+00c2eba0.obj : error LNK2005: "public: bool __thiscall CSubEventName::IsSubEvent(void)const " (?IsSubEvent@CSubEventName@@QBE_NXZ) already defined in 00c2e0a0.obj
+00c2eba0.obj : error LNK2005: "public: void __thiscall CSubEventName::RemoveSuffix(void)" (?RemoveSuffix@CSubEventName@@QAEXXZ) already defined in 00c2e0a0.obj
+00c2eba0.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddEvent(struct CEventRecord const &)" (?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+00c2eba0.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddSubEvent(struct CEventRecord const &)" (?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+00c2ecd0.obj : error LNK2005: "public: bool __thiscall CSubEventName::IsSubEvent(void)const " (?IsSubEvent@CSubEventName@@QBE_NXZ) already defined in 00c2e0a0.obj
+00c2ecd0.obj : error LNK2005: "public: void __thiscall CSubEventName::RemoveSuffix(void)" (?RemoveSuffix@CSubEventName@@QAEXXZ) already defined in 00c2e0a0.obj
+00c2ecd0.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddEvent(struct CEventRecord const &)" (?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+00c2ecd0.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddSubEvent(struct CEventRecord const &)" (?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+00c2ed20.obj : error LNK2005: "public: bool __thiscall CSubEventName::IsSubEvent(void)const " (?IsSubEvent@CSubEventName@@QBE_NXZ) already defined in 00c2e0a0.obj
+00c2ed20.obj : error LNK2005: "public: void __thiscall CSubEventName::RemoveSuffix(void)" (?RemoveSuffix@CSubEventName@@QAEXXZ) already defined in 00c2e0a0.obj
+00c2ed20.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddEvent(struct CEventRecord const &)" (?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+00c2ed20.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddSubEvent(struct CEventRecord const &)" (?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+00c2f7d0.obj : error LNK2005: "public: virtual __thiscall CSampleHeaderWriter::~CSampleHeaderWriter(void)" (??1CSampleHeaderWriter@@UAE@XZ) already defined in 00c2f3b0.obj
+00c2f7d0.obj : error LNK2005: "public: bool __thiscall CRecordList<struct SSampleHeader>::Transfer(struct PKSerialiseCParser *)" (?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z) already defined in 00c2f3b0.obj
+00c2fa20.obj : error LNK2005: "public: virtual __thiscall CDriverRecordWriter::~CDriverRecordWriter(void)" (??1CDriverRecordWriter@@UAE@XZ) already defined in 00c2f3e0.obj
+00c2fa20.obj : error LNK2005: "public: bool __thiscall CRecordList<struct SDriverRecord>::Transfer(struct PKSerialiseCParser *)" (?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z) already defined in 00c2f3e0.obj
+00c2fc70.obj : error LNK2005: "public: virtual __thiscall CEventRecordWriter::~CEventRecordWriter(void)" (??1CEventRecordWriter@@UAE@XZ) already defined in 00c2f410.obj
+00c2fc70.obj : error LNK2005: "public: bool __thiscall CRecordList<struct CEventRecord>::Transfer(struct PKSerialiseCParser *)" (?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z) already defined in 00c2f410.obj
+01210a00.obj : error LNK2005: "public: void __thiscall CSoundSystem::DeleteAtmosSystem(void)" (?DeleteAtmosSystem@CSoundSystem@@QAEXXZ) already defined in 00c088d0.obj
+01210a12.obj : error LNK2005: "public: void __thiscall CSoundSystem::DeleteBank(class CStreamSoundBank *)" (?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z) already defined in 00c08940.obj
+01210a24.obj : error LNK2005: "public: void __thiscall CSoundSystem::DeleteAllBanks(void)" (?DeleteAllBanks@CSoundSystem@@QAEXXZ) already defined in 00c08a00.obj
+01210a5a.obj : error LNK2005: "public: virtual void __thiscall CSoundSystem::EnableAtmosSystem(class LHA::CInitialiseAtmosOptions const &)" (?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z) already defined in 00c08b80.obj
+01210a62.obj : error LNK2005: "public: virtual void __thiscall CSoundSystem::EnableAtmosSystem(class LHA::CInitialiseAtmosOptions const &)" (?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z) already defined in 00c08b80.obj
+01210a77.obj : error LNK2005: "public: virtual void __thiscall CSoundSystem::EnableMusicSystem(class LHA::CInitialiseMusicOptions const &)" (?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z) already defined in 00c08c50.obj
+01210a7f.obj : error LNK2005: "public: virtual void __thiscall CSoundSystem::EnableMusicSystem(class LHA::CInitialiseMusicOptions const &)" (?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z) already defined in 00c08c50.obj
+01210a94.obj : error LNK2005: "public: virtual class LHA::CBank * __thiscall CSoundSystem::LoadBank(unsigned short const *,class LHA::CLoadBankOptions const &)" (?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z) already defined in 00c08d40.obj
+01210a9f.obj : error LNK2005: "public: virtual class LHA::CBank * __thiscall CSoundSystem::LoadBank(unsigned short const *,class LHA::CLoadBankOptions const &)" (?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z) already defined in 00c08d40.obj
+01210aad.obj : error LNK2005: "public: virtual class LHA::CBank * __thiscall CSoundSystem::LoadBank(unsigned short const *,class LHA::CLoadBankOptions const &)" (?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z) already defined in 00c08d40.obj
+01210ab8.obj : error LNK2005: "public: virtual class LHA::CBank * __thiscall CSoundSystem::LoadBank(unsigned short const *,class LHA::CLoadBankOptions const &)" (?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z) already defined in 00c08d40.obj
+01210ac3.obj : error LNK2005: "public: virtual class LHA::CBank * __thiscall CSoundSystem::LoadBank(unsigned short const *,class LHA::CLoadBankOptions const &)" (?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z) already defined in 00c08d40.obj
+01210ace.obj : error LNK2005: "public: virtual class LHA::CBank * __thiscall CSoundSystem::LoadBank(unsigned short const *,class LHA::CLoadBankOptions const &)" (?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z) already defined in 00c08d40.obj
+01210af0.obj : error LNK2005: "public: virtual class LHA::CBank * __thiscall CSoundSystem::LoadBank(unsigned short const *,class LHA::CLoadBankOptions const &)" (?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z) already defined in 00c08d40.obj
+01210b1c.obj : error LNK2005: "public: virtual bool __thiscall CSoundSystem::ExtractMetaData(unsigned short const *,class LHA::CBinaryDataWriter &)" (?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z) already defined in 00c09110.obj
+01210b24.obj : error LNK2005: "public: virtual bool __thiscall CSoundSystem::ExtractMetaData(unsigned short const *,class LHA::CBinaryDataWriter &)" (?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z) already defined in 00c09110.obj
+01210b36.obj : error LNK2005: "public: void __thiscall CSoundSystem::PurgeUnreferencedOwners(void)" (?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ) already defined in 00c091a0.obj
+01210b5a.obj : error LNK2005: "public: virtual void __thiscall CSoundSystem::Process(void)" (?Process@CSoundSystem@@UAEXXZ) already defined in 00c09270.obj
+01210b6c.obj : error LNK2005: "public: void __thiscall CSoundSystem::TimerUpdate(void)" (?TimerUpdate@CSoundSystem@@QAEXXZ) already defined in 00c092d0.obj
+01210b7e.obj : error LNK2005: "public: virtual __thiscall CSoundSystem::~CSoundSystem(void)" (??1CSoundSystem@@UAE@XZ) already defined in 00c09380.obj
+01210b86.obj : error LNK2005: "public: virtual __thiscall CSoundSystem::~CSoundSystem(void)" (??1CSoundSystem@@UAE@XZ) already defined in 00c09380.obj
+01210b91.obj : error LNK2005: "public: virtual __thiscall CSoundSystem::~CSoundSystem(void)" (??1CSoundSystem@@UAE@XZ) already defined in 00c09380.obj
+01210b9c.obj : error LNK2005: "public: virtual __thiscall CSoundSystem::~CSoundSystem(void)" (??1CSoundSystem@@UAE@XZ) already defined in 00c09380.obj
+01210bae.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bb6.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bbe.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bc9.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bd4.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bdc.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210be7.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bf2.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210bfd.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210c08.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210c13.obj : error LNK2005: "public: __thiscall CSoundSystem::CSoundSystem(struct CSoundSystemSetup *,struct CSteeringWorldEntry *)" (??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z) already defined in 00c094a0.obj
+01210e3e.obj : error LNK2005: "public: virtual void __thiscall CAudioParamBlock::SetPitchSendFader(unsigned int,float)" (?SetPitchSendFader@CAudioParamBlock@@UAEXIM@Z) already defined in 00c0ab60.obj
+01210f03.obj : error LNK2005: "public: virtual void __thiscall CAudioParamBlock::SetGainSendFader(unsigned int,float,float)" (?SetGainSendFader@CAudioParamBlock@@UAEXIMM@Z) already defined in 00c0b380.obj
+01210fe0.obj : error LNK2005: "public: virtual bool __thiscall CStreamSoundBank::SetBinaryLocation(unsigned short const *)" (?SetBinaryLocation@CStreamSoundBank@@UAE_NPBG@Z) already defined in 00c0e600.obj
+01210ff2.obj : error LNK2005: "public: struct CSample * __thiscall CStreamSoundBank::CreateSample(struct CAudioFormat const *,unsigned long)" (?CreateSample@CStreamSoundBank@@QAEPAUCSample@@PBUCAudioFormat@@K@Z) already defined in 00c0e700.obj
+01211007.obj : error LNK2005: "public: struct CSample * __thiscall CStreamSoundBank::CreateMemorySample(struct CAudioFormat const &,void *,unsigned int)" (?CreateMemorySample@CStreamSoundBank@@QAEPAUCSample@@ABUCAudioFormat@@PAXI@Z) already defined in 00c0e770.obj
+0121101c.obj : error LNK2005: "public: struct CSample * __thiscall CStreamSoundBank::CreateBufferedSample(struct CAudioFormat const *,unsigned long,long,long)" (?CreateBufferedSample@CStreamSoundBank@@QAEPAUCSample@@PBUCAudioFormat@@KJJ@Z) already defined in 00c0e7e0.obj
+01211031.obj : error LNK2005: "public: struct CDriver * __thiscall CStreamSoundBank::CreateDriver(struct CSample *,struct CSoundPlayParameters const &)" (?CreateDriver@CStreamSoundBank@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z) already defined in 00c0e870.obj
+01211046.obj : error LNK2005: "public: struct CDriverGroup * __thiscall CStreamSoundBank::CreateGroup(unsigned long)" (?CreateGroup@CStreamSoundBank@@QAEPAUCDriverGroup@@K@Z) already defined in 00c0e8e0.obj
+0121105b.obj : error LNK2005: "public: virtual unsigned int __thiscall CStreamSoundBank::GetAudioDriverCount(void)" (?GetAudioDriverCount@CStreamSoundBank@@UAEIXZ) already defined in 00c0e980.obj
+0121106d.obj : error LNK2005: "public: struct CDriver * __thiscall CStreamSoundBank::GetDriver(unsigned long)" (?GetDriver@CStreamSoundBank@@QAEPAUCDriver@@K@Z) already defined in 00c0ea70.obj
+0121107f.obj : error LNK2005: "public: virtual class LHA::CDriver * __thiscall CStreamSoundBank::GetAudioDriver(unsigned int)" (?GetAudioDriver@CStreamSoundBank@@UAEPAVCDriver@LHA@@I@Z) already defined in 00c0eb70.obj
+01211091.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+01211091.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+01211091.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+01211099.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+01211099.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+01211099.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+012110a4.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+012110a4.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+012110a4.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+012110af.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+012110af.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+012110af.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+012110ba.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+012110ba.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+012110ba.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+012110c5.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+012110c5.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+012110c5.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+012110d0.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+012110d0.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+012110d0.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+012110db.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+012110db.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+012110db.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+012110e3.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+012110e3.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+012110e3.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+012110eb.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+012110eb.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+012110eb.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+012110f3.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+012110f3.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+012110f3.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+01211105.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+01211105.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+01211105.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+0121110d.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+0121110d.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+0121110d.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+01211118.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+01211118.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+01211118.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+01211123.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+01211123.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+01211123.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+0121112b.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+0121112b.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+0121112b.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+01211136.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+01211136.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+01211136.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+0121113e.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+0121113e.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+0121113e.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+01211149.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+01211149.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+01211149.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+01211151.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+01211151.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+01211151.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+0121115c.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+0121115c.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+0121115c.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+01211164.obj : error LNK2005: "public: virtual __thiscall LHA::CBank::~CBank(void)" (??1CBank@LHA@@UAE@XZ) already defined in 00c0e580.obj
+01211164.obj : error LNK2005: "public: virtual __thiscall CStreamSoundBank::~CStreamSoundBank(void)" (??1CStreamSoundBank@@UAE@XZ) already defined in 00c0e580.obj
+01211164.obj : error LNK2005: "public: __thiscall CStreamSoundBank::CStreamSoundBank(struct CSoundSystem *)" (??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z) already defined in 00c0e580.obj
+012111c0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CDriver>::ForEach(void *)" (?ForEach@?$PKCTRList@UCDriver@@@@UAEXPAX@Z) already defined in 00c0f6e0.obj
+01211200.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CDeferredTrigger>::ForEach(void *)" (?ForEach@?$PKCTRList@UCDeferredTrigger@@@@UAEXPAX@Z) already defined in 00c0f8e0.obj
+01211240.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CDriverGroup>::ForEach(void *)" (?ForEach@?$PKCTRList@UCDriverGroup@@@@UAEXPAX@Z) already defined in 00c0fae0.obj
+012116a1.obj : error LNK2005: "public: void __thiscall CSoundEventManager::ReleaseBank(class CStreamSoundBank *)" (?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z) already defined in 00c12140.obj
+01211781.obj : error LNK2005: "public: struct CSoundEvent * __thiscall CSoundEventManager::StartEvent(struct CDriver *,long,struct CPKVoiceParams const *,long *)" (?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z) already defined in 00c12cd0.obj
+01211793.obj : error LNK2005: "public: virtual int __thiscall CSoundEventManager::PlayEvent(class LHA::CDriver *,float,class LHA::CEventPlayOptions const &)" (?PlayEvent@CSoundEventManager@@UAEHPAVCDriver@LHA@@MABVCEventPlayOptions@3@@Z) already defined in 00c12d50.obj
+012117a5.obj : error LNK2005: "public: virtual int __thiscall CSoundEventManager::PlayEvent(class LHA::CBank &,unsigned int,unsigned int,class LHA::CEventPlayOptions const &)" (?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z) already defined in 00c12e50.obj
+012117ad.obj : error LNK2005: "public: virtual int __thiscall CSoundEventManager::PlayEvent(class LHA::CBank &,unsigned int,unsigned int,class LHA::CEventPlayOptions const &)" (?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z) already defined in 00c12e50.obj
+012117c2.obj : error LNK2005: "public: long __thiscall CSoundEventManager::Play(long,long,struct CPKVoiceParams const *)" (?Play@CSoundEventManager@@QAEJJJPBUCPKVoiceParams@@@Z) already defined in 00c13140.obj
+012117d4.obj : error LNK2005: "public: long __thiscall CSoundEventManager::PlaySoundList(class CNamedEntry *,struct CPKVoiceParams const *)" (?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z) already defined in 00c131c0.obj
+012117e6.obj : error LNK2005: "public: long __thiscall CSoundEventManager::PlaySoundList(class CNamedEntry *,class LHA::CEventPlayOptions const &)" (?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@ABVCEventPlayOptions@LHA@@@Z) already defined in 00c13310.obj
+012117f8.obj : error LNK2005: "public: virtual int __thiscall CSoundEventManager::PlayEvent(class LHA::CET const &,class LHA::CEventPlayOptions const &)" (?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z) already defined in 00c133d0.obj
+01211c06.obj : error LNK2005: "public: void __thiscall CSoundPlayer::UpdatePitch(void)" (?UpdatePitch@CSoundPlayer@@QAEXXZ) already defined in 00c15c00.obj
+01211c18.obj : error LNK2005: "public: void __thiscall CSoundPlayer::Update(void)" (?Update@CSoundPlayer@@QAEXXZ) already defined in 00c15c70.obj
+01211c72.obj : error LNK2005: "public: __thiscall CSoundPlayer::CSoundPlayer(struct CSoundSystem *,class LHA::CInitialiseMusicOptions const &,long)" (??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z) already defined in 00c16050.obj
+01211c7a.obj : error LNK2005: "public: __thiscall CSoundPlayer::CSoundPlayer(struct CSoundSystem *,class LHA::CInitialiseMusicOptions const &,long)" (??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z) already defined in 00c16050.obj
+01211cc0.obj : error LNK2005: "public: virtual class LHA::CDriver * __thiscall PKCCustomDrivers::Add16BitDriver(void *,class LHA::C16BitDescriptor const &,class LHA::CResourceOptions const &)" (?Add16BitDriver@PKCCustomDrivers@@UAEPAVCDriver@LHA@@PAXABVC16BitDescriptor@3@ABVCResourceOptions@3@@Z) already defined in 00c16310.obj
+01211cd2.obj : error LNK2005: "public: virtual int __thiscall PKCCustomDrivers::RemoveDriver(class LHA::CDriver *)" (?RemoveDriver@PKCCustomDrivers@@UAEHPAVCDriver@LHA@@@Z) already defined in 00c164b0.obj
+01211ce4.obj : error LNK2005: "public: __thiscall PKCCustomDrivers::PKCCustomDrivers(void *)" (??0PKCCustomDrivers@@QAE@PAX@Z) already defined in 00c165a0.obj
+01211dac.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+01211dac.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+01211dac.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+01211dc1.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+01211dc1.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+01211dc1.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+01211dd3.obj : error LNK2005: "long __fastcall ReadBankInfoCount(class CSegmentFile *)" (?ReadBankInfoCount@@YIJPAVCSegmentFile@@@Z) already defined in 00c16e10.obj
+01211de8.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+01211de8.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+01211de8.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+01211df3.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+01211df3.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+01211df3.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+01211dfe.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+01211dfe.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+01211dfe.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+01211e13.obj : error LNK2005: "void __cdecl LoadBank_SameTUCaller(void *,class PKSerialiseCWriter *)" (?LoadBank_SameTUCaller@@YAXPAXPAVPKSerialiseCWriter@@@Z) already defined in 00c17260.obj
+01211e25.obj : error LNK2005: "bool __fastcall ExtractBankMetaData(class PKCFileManager *,unsigned short const *,unsigned int,class PKSerialiseCWriter *)" (?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z) already defined in 00c172f0.obj
+01211e30.obj : error LNK2005: "bool __fastcall ExtractBankMetaData(class PKCFileManager *,unsigned short const *,unsigned int,class PKSerialiseCWriter *)" (?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z) already defined in 00c172f0.obj
+01211e45.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+01211e45.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+01211e45.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+01211e57.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+01211e57.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+01211e57.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+01211e62.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+01211e62.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+01211e62.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+01211e6d.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+01211e6d.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+01211e6d.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+01211e82.obj : error LNK2005: "public: __thiscall CBankDataOwner::~CBankDataOwner(void)" (??1CBankDataOwner@@QAE@XZ) already defined in 00c16ce0.obj
+01211e82.obj : error LNK2005: "public: struct CBankData * __thiscall CBankDataOwner::GetChecked(void)" (?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ) already defined in 00c16ce0.obj
+01211e82.obj : error LNK2005: "bool __fastcall OpenBankFile(class PKCFileManager *,unsigned short const *,class CStreamSoundBank *,struct SBankRequest const *)" (?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z) already defined in 00c16ce0.obj
+01212100.obj : error LNK2005: "public: struct CItemDispatcher * __thiscall PKCEventTriggers::GetScope(class LHA::CBank *)" (?GetScope@PKCEventTriggers@@QAEPAUCItemDispatcher@@PAVCBank@LHA@@@Z) already defined in 00c19680.obj
+01212100.obj : error LNK2005: "public: class CNamedEntry * __thiscall PKCEventTriggers::Find(class LHA::CET const &)" (?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z) already defined in 00c19680.obj
+01212148.obj : error LNK2005: "public: virtual float __thiscall PKCEventTriggers::GetRange(class LHA::CET const &)" (?GetRange@PKCEventTriggers@@UAEMABVCET@LHA@@@Z) already defined in 00c199a0.obj
+0121215a.obj : error LNK2005: "public: virtual class LHA::CDriver * __thiscall PKCEventTriggers::GetDriver(class LHA::CET const &,unsigned int,unsigned int)" (?GetDriver@PKCEventTriggers@@UAEPAVCDriver@LHA@@ABVCET@3@II@Z) already defined in 00c19ad0.obj
+01212460.obj : error LNK2005: "public: virtual void __thiscall CAudioResources::Tick(void)" (?Tick@CAudioResources@@UAEXXZ) already defined in 00c1c110.obj
+012125d0.obj : error LNK2005: "public: __thiscall CBufferedSample::CBufferedSample(class CStreamSoundBank *,unsigned long,long,long,struct CAudioFormat const &)" (??0CBufferedSample@@QAE@PAVCStreamSoundBank@@KJJABUCAudioFormat@@@Z) already defined in 00c1e110.obj
+012125e2.obj : error LNK2005: "public: virtual __thiscall CBufferedSample::~CBufferedSample(void)" (??1CBufferedSample@@UAE@XZ) already defined in 00c1e180.obj
+01212600.obj : error LNK2005: "public: virtual int __thiscall CDriver::CalculateNumBytesToHold16BitData(void)" (?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ) already defined in 00c1e280.obj
+01212612.obj : error LNK2005: "public: virtual int __thiscall CDriver::SyncLoad16BitData(void *,unsigned int &,unsigned int &)" (?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z) already defined in 00c1e300.obj
+01212624.obj : error LNK2005: "public: virtual float __thiscall CDriver::GetApproxDurationInSecs(void)" (?GetApproxDurationInSecs@CDriver@@UAEMXZ) already defined in 00c1e500.obj
+01212640.obj : error LNK2005: "public: __thiscall CDriverGroup::CDriverGroup(class CStreamSoundBank *,unsigned long)" (??0CDriverGroup@@QAE@PAVCStreamSoundBank@@K@Z) already defined in 00c1e6d0.obj
+0121264b.obj : error LNK2005: "public: __thiscall CDriverGroup::CDriverGroup(class CStreamSoundBank *,unsigned long)" (??0CDriverGroup@@QAE@PAVCStreamSoundBank@@K@Z) already defined in 00c1e6d0.obj
+01212660.obj : error LNK2005: "public: __thiscall CDriverGroup::~CDriverGroup(void)" (??1CDriverGroup@@QAE@XZ) already defined in 00c1e850.obj
+0121266b.obj : error LNK2005: "public: __thiscall CDriverGroup::~CDriverGroup(void)" (??1CDriverGroup@@QAE@XZ) already defined in 00c1e850.obj
+01212915.obj : error LNK2005: "public: __thiscall CEventTriggerRef::CEventTriggerRef(class CNamedSet *,class CString,bool)" (??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z) already defined in 00c1eee0.obj
+0121291d.obj : error LNK2005: "public: __thiscall CEventTriggerRef::CEventTriggerRef(class CNamedSet *,class CString,bool)" (??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z) already defined in 00c1eee0.obj
+01212928.obj : error LNK2005: "public: __thiscall CEventTriggerRef::CEventTriggerRef(class CNamedSet *,class CString,bool)" (??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z) already defined in 00c1eee0.obj
+01213320.obj : error LNK2005: "public: virtual void __thiscall CStreamCompletionHandler::Process(struct CStreamBuffer *)" (?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z) already defined in 00c26de0.obj
+01213952.obj : error LNK2005: "public: virtual class LHA::CChannel * __thiscall CSoundAtmos::NewChannel(class LHA::CBank &,unsigned int,float)" (?NewChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@AAVCBank@3@IM@Z) already defined in 00c2c7e0.obj
+0121395a.obj : error LNK2005: "public: virtual class LHA::CChannel * __thiscall CSoundAtmos::NewChannel(class LHA::CBank &,unsigned int,float)" (?NewChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@AAVCBank@3@IM@Z) already defined in 00c2c7e0.obj
+012139b7.obj : error LNK2005: "public: virtual int __thiscall CSoundAtmos::Play(unsigned int,float,class LHA::CVector const &,bool,bool)" (?Play@CSoundAtmos@@UAEHIMABVCVector@LHA@@_N1@Z) already defined in 00c2cad0.obj
+01213bf0.obj : error LNK2005: "public: __thiscall CBankProcessor::CBankProcessor(struct CBankData *,class CStreamSoundBank *,class CLoadLog *)" (??0CBankProcessor@@QAE@PAUCBankData@@PAVCStreamSoundBank@@PAVCLoadLog@@@Z) already defined in 00c2e0c0.obj
+01213c05.obj : error LNK2005: "public: __thiscall CBankProcessor::~CBankProcessor(void)" (??1CBankProcessor@@QAE@XZ) already defined in 00c2e140.obj
+01213c1a.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddSampleNameTriggers(void)" (?AddSampleNameTriggers@CBankProcessor@@QAEXXZ) already defined in 00c2e610.obj
+01213c2c.obj : error LNK2005: "public: bool __thiscall CSubEventName::IsSubEvent(void)const " (?IsSubEvent@CSubEventName@@QBE_NXZ) already defined in 00c2e0a0.obj
+01213c2c.obj : error LNK2005: "public: void __thiscall CSubEventName::RemoveSuffix(void)" (?RemoveSuffix@CSubEventName@@QAEXXZ) already defined in 00c2e0a0.obj
+01213c2c.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddEvent(struct CEventRecord const &)" (?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+01213c2c.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddSubEvent(struct CEventRecord const &)" (?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+01213c3e.obj : error LNK2005: "public: bool __thiscall CSubEventName::IsSubEvent(void)const " (?IsSubEvent@CSubEventName@@QBE_NXZ) already defined in 00c2e0a0.obj
+01213c3e.obj : error LNK2005: "public: void __thiscall CSubEventName::RemoveSuffix(void)" (?RemoveSuffix@CSubEventName@@QAEXXZ) already defined in 00c2e0a0.obj
+01213c3e.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddEvent(struct CEventRecord const &)" (?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+01213c3e.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddSubEvent(struct CEventRecord const &)" (?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+01213c46.obj : error LNK2005: "public: bool __thiscall CSubEventName::IsSubEvent(void)const " (?IsSubEvent@CSubEventName@@QBE_NXZ) already defined in 00c2e0a0.obj
+01213c46.obj : error LNK2005: "public: void __thiscall CSubEventName::RemoveSuffix(void)" (?RemoveSuffix@CSubEventName@@QAEXXZ) already defined in 00c2e0a0.obj
+01213c46.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddEvent(struct CEventRecord const &)" (?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+01213c46.obj : error LNK2005: "public: void __thiscall CBankProcessor::AddSubEvent(struct CEventRecord const &)" (?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z) already defined in 00c2e0a0.obj
+01213ce0.obj : error LNK2005: "public: virtual __thiscall CSampleHeaderWriter::~CSampleHeaderWriter(void)" (??1CSampleHeaderWriter@@UAE@XZ) already defined in 00c2f3b0.obj
+01213ce0.obj : error LNK2005: "public: bool __thiscall CRecordList<struct SSampleHeader>::Transfer(struct PKSerialiseCParser *)" (?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z) already defined in 00c2f3b0.obj
+01213ceb.obj : error LNK2005: "public: virtual __thiscall CSampleHeaderWriter::~CSampleHeaderWriter(void)" (??1CSampleHeaderWriter@@UAE@XZ) already defined in 00c2f3b0.obj
+01213ceb.obj : error LNK2005: "public: bool __thiscall CRecordList<struct SSampleHeader>::Transfer(struct PKSerialiseCParser *)" (?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z) already defined in 00c2f3b0.obj
+01213cf3.obj : error LNK2005: "public: virtual __thiscall CSampleHeaderWriter::~CSampleHeaderWriter(void)" (??1CSampleHeaderWriter@@UAE@XZ) already defined in 00c2f3b0.obj
+01213cf3.obj : error LNK2005: "public: bool __thiscall CRecordList<struct SSampleHeader>::Transfer(struct PKSerialiseCParser *)" (?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z) already defined in 00c2f3b0.obj
+01213d30.obj : error LNK2005: "public: virtual __thiscall CDriverRecordWriter::~CDriverRecordWriter(void)" (??1CDriverRecordWriter@@UAE@XZ) already defined in 00c2f3e0.obj
+01213d30.obj : error LNK2005: "public: bool __thiscall CRecordList<struct SDriverRecord>::Transfer(struct PKSerialiseCParser *)" (?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z) already defined in 00c2f3e0.obj
+01213d3b.obj : error LNK2005: "public: virtual __thiscall CDriverRecordWriter::~CDriverRecordWriter(void)" (??1CDriverRecordWriter@@UAE@XZ) already defined in 00c2f3e0.obj
+01213d3b.obj : error LNK2005: "public: bool __thiscall CRecordList<struct SDriverRecord>::Transfer(struct PKSerialiseCParser *)" (?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z) already defined in 00c2f3e0.obj
+01213d43.obj : error LNK2005: "public: virtual __thiscall CDriverRecordWriter::~CDriverRecordWriter(void)" (??1CDriverRecordWriter@@UAE@XZ) already defined in 00c2f3e0.obj
+01213d43.obj : error LNK2005: "public: bool __thiscall CRecordList<struct SDriverRecord>::Transfer(struct PKSerialiseCParser *)" (?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z) already defined in 00c2f3e0.obj
+01213d80.obj : error LNK2005: "public: virtual __thiscall CEventRecordWriter::~CEventRecordWriter(void)" (??1CEventRecordWriter@@UAE@XZ) already defined in 00c2f410.obj
+01213d80.obj : error LNK2005: "public: bool __thiscall CRecordList<struct CEventRecord>::Transfer(struct PKSerialiseCParser *)" (?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z) already defined in 00c2f410.obj
+01213d8b.obj : error LNK2005: "public: virtual __thiscall CEventRecordWriter::~CEventRecordWriter(void)" (??1CEventRecordWriter@@UAE@XZ) already defined in 00c2f410.obj
+01213d8b.obj : error LNK2005: "public: bool __thiscall CRecordList<struct CEventRecord>::Transfer(struct PKSerialiseCParser *)" (?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z) already defined in 00c2f410.obj
+01213d93.obj : error LNK2005: "public: virtual __thiscall CEventRecordWriter::~CEventRecordWriter(void)" (??1CEventRecordWriter@@UAE@XZ) already defined in 00c2f410.obj
+01213d93.obj : error LNK2005: "public: bool __thiscall CRecordList<struct CEventRecord>::Transfer(struct PKSerialiseCParser *)" (?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z) already defined in 00c2f410.obj
+01213f90.obj : error LNK2005: "public: void __thiscall CLoadLog::SetSourceName(char const *)" (?SetSourceName@CLoadLog@@QAEXPBD@Z) already defined in 00c308a0.obj
+01213fd0.obj : error LNK2005: "public: virtual void __thiscall PKCTRList<struct CLoadMessage>::ForEach(void *)" (?ForEach@?$PKCTRList@UCLoadMessage@@@@UAEXPAX@Z) already defined in 00c30be0.obj
+01214030.obj : error LNK2005: "long __cdecl LoadWaveBank_caller(class CSegmentFile *)" (?LoadWaveBank_caller@@YAJPAVCSegmentFile@@@Z) already defined in 00c30e90.obj
+01214049.obj : error LNK2005: "long __cdecl LoadWaveBank_caller(class CSegmentFile *)" (?LoadWaveBank_caller@@YAJPAVCSegmentFile@@@Z) already defined in 00c30e90.obj
+0121406c.obj : error LNK2005: "void __fastcall ReadBankData(void *,struct CBankData *,unsigned long,class CLoadLog *)" (?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z) already defined in 00c30f60.obj
+01214077.obj : error LNK2005: "void __fastcall ReadBankData(void *,struct CBankData *,unsigned long,class CLoadLog *)" (?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z) already defined in 00c30f60.obj
+01214e30.obj : error LNK2005: "public: __thiscall CEventRecord::~CEventRecord(void)" (??1CEventRecord@@QAE@XZ) already defined in 00c3b6b0.obj
+01214e42.obj : error LNK2005: "public: __thiscall CEventRecord::CEventRecord(struct CEventRecord const &)" (??0CEventRecord@@QAE@ABU0@@Z) already defined in 00c3b710.obj
+01214e4a.obj : error LNK2005: "public: __thiscall CEventRecord::CEventRecord(struct CEventRecord const &)" (??0CEventRecord@@QAE@ABU0@@Z) already defined in 00c3b710.obj
+01214e60.obj : error LNK2005: "public: void __thiscall CAudioBankTableReader::Load(class CLoadLog *,struct Callback *)" (?Load@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCallback@@@Z) already defined in 00c3bb50.obj
+01214e75.obj : error LNK2005: "public: void __thiscall CAudioBankTableReader::LoadCriteria(class CLoadLog *,struct CriteriaCallback *)" (?LoadCriteria@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCriteriaCallback@@@Z) already defined in 00c3bcb0.obj
+01215369.obj : error LNK2005: "public: __thiscall CAmbientEmitter::CAmbientEmitter(struct CResourceWorld *,void *)" (??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z) already defined in 00c44eb0.obj
+01215374.obj : error LNK2005: "public: __thiscall CAmbientEmitter::CAmbientEmitter(struct CResourceWorld *,void *)" (??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z) already defined in 00c44eb0.obj
+0121537f.obj : error LNK2005: "public: __thiscall CAmbientEmitter::CAmbientEmitter(struct CResourceWorld *,void *)" (??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z) already defined in 00c44eb0.obj
+01215387.obj : error LNK2005: "public: __thiscall CAmbientEmitter::CAmbientEmitter(struct CResourceWorld *,void *)" (??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z) already defined in 00c44eb0.obj
+01215392.obj : error LNK2005: "public: __thiscall CAmbientEmitter::CAmbientEmitter(struct CResourceWorld *,void *)" (??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z) already defined in 00c44eb0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_BANK_CLASS_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

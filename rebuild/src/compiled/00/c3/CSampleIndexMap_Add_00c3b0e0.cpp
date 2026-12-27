@@ -13,7 +13,7 @@
 //   returned stream pointer; `new` + constructor is null-checked and the result (or 0) goes straight to Insert.
 void* __cdecl operator new(unsigned int size);                 // 0x00BFEA1A
 
-// NF53: the log is the shared libpk CLoadLog (libpk/CScriptHost.h: ?AddMessage@CLoadLog@@QAEAAVCString@@XZ 0x00C307E0, returning
+// NF53: the log is the shared libpk CLoadLog (libpk/CLoadLog.h: ?AddMessage@CLoadLog@@QAEAAVCString@@XZ 0x00C307E0, returning
 //   the new line's CString by reference) and the string the shared engine/CString.h (FABLE_RETAIL_CSTRING_BUILDERS appenders);
 //   was the CMessageLog_00c3b0e0 / local CString stand-ins.
 // agentNF57 (q10484): the class is the bank processor's sample map, which libpk/CBankProcessor.h already names CSampleIndexMap
