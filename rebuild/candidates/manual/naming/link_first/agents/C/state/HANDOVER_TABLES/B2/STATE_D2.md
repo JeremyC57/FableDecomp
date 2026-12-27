@@ -1,48 +1,59 @@
-# STATE_D2 (2026-12-27), newest section
-- C_BANKFILE_1: LANDED (4f868dd7c4 has it).
-- C_ANIMPHYS_1: 31 rows, build runs (ap/line.sh, base in ap/base.txt); then finkit.sh, calltgt.sh, stagecheck.sh.
-- C_INPUTCON_1: 17 rows, 5 headers, agreed; build after C_ANIMPHYS_1 (BASEREF=... ic/line.sh). Inputs made by ic/fill.sh; HOME_CHANGE.tsv written by hand.
-- C_LEVELWAD_1: BUILT at 7dc88a4607, pre-check PASS, 3 rows, stage sha 7825bce724; accepted by C, full gate runs. The README's sentence on step 4c was corrected by the coordinator: 0x004046B0 has the right name in its Leaf line and in reloc_bindings.tsv, step 4c reads the older ~list from naming/status/NAMES.tsv. Do not fill the README again.
-- Next: C_FILEFONT_1 (ff/: 00a5b590, 00ab7a70 with 00ab9990 equal; do not edit 00a5b710), C_GRAPHBANK_1 (gb/: textures belong into one file, lib_texture_manager_2.obj), the search research/LESS_THAN_HOME.tsv in between (only when no kit waits), C_NAVSOUND_1. tools/headfault.py shows a cured fault with HEAD's object.
-- Before each build: tools/thinof.sh COMMIT rows.txt (landed rows that include a source of the kit). They belong in the kit when their object changes; the builder does not say so for all of them.
-- sd6b.py reads only rows with a text in in/KIT/src: put unchanged thin rows there for the check, take them out again before the build.
-- Survey of used copies: research/USED_COPIES.tsv, all 33 read one by one (copies.py prints both sides, copies.out). 10 real, 9 that a link would miss a name for, 14 harmless; 28 still open at 4f868dd7c4.
-- x5/t = trial tree: include of wt_gen plus the changed headers of C_INPUTCON_1; ap/t, ic/t link or copy.
+# STATE_D2: handover of builder D2 (2026-12-27). Read this whole page; the older running log is STATE_D2_log.md
 
-# (older) C_BANKFILE_1 is built and pre-checked (2026-12-27); no full gate yet
+## Paths
+- S=$S_DIR (the same folder as the other name of it). Lane L=$S/lanes/CD2.
+- `source $L/ht.sh; export S L FABLE_EXE` sets W, LT, KITS, FABLE_EXE and CHANGES the folder. `cb.sh` / `n.sh` do the same for the build tree.
+- Trees: $S/wt_gen = read-only HEAD tree at 4b37a93047, OLDER than HEAD (newer texts: `git -C $S/wt_gen show origin/FullDecomp-C:PATH`). $S/wt_cd2 = my build tree, only under build.lock. wt_coord: never switch. /home/user/FableDecomp and lane CB3: never write.
+- PDBs: "$S/pdb/debug tlc". Rules: EXTRA_RULES.md (lines ~138-150: order of inline cures), docs/pipeline/ASM_RULES.md.
+- Locks: build.lock (build, pre-check, kitchk), trial.lock (long trials, nice 19). 6000 MB free before a build. No full gate by the builder.
+- Stop only own tasks, with TaskStop. `rm -rf` only with literal absolute paths.
 
-- Kit: `codex_review/kits/C_BANKFILE_1` (work folder `lanes/CD2/b/C_BANKFILE_1`), 50 rows, 11 headers, 13 tables. Stage sha 34b95336ef, 108 files. Base e340949079. README: GATEDSHA is still open.
-- Results: build 50 of 50; pre-check PASS; step 4 53/53; 4c 244 references, 0 BAD; 4d 0 differ; step 6 47 OK, 3 BETTER; 6b 0 clashes; 7b OK; tests 50, 0 not PASS; calltgt on the built objects NEW 0.
-- The first pre-check stopped at the tracker: the build predicted agree_std for 0057988c, the kit's DESCRIPTIVE line makes it agree_descriptive. The line of EXPECTED_MOVES.tsv was corrected by hand in both folders. A NEW BUILD writes the old line again: correct it again.
-- in/C_BANKFILE_1/src holds no 009d47a0 and no 009d81a0 on purpose (text unchanged). fill_b.py brings them back: remove them.
-- Repeat: `bk/line.sh` (build, chain, pre-check, under build.lock), `bk/pre.sh` (pre-check alone), then `tools/finkit.sh C_BANKFILE_1 readme_bankfile1.md`. bk/t (trial tree) is removed; make it again before a trial.
-- Copies (C reader of 5,006 bytes): stagecheck READ ALL 48 (the stage has 48 row sources), all 50 built objects READ ALL 50; one used copy differs, 00502170, as at HEAD.
-- Open: 00502170 calls its own stand-in for 00501d30 (at HEAD too).
-- Next, only when asked: second family. Tables 0129c8cc 0129c888 0129c878 0129ce94 0129ce7c 0129dc50 0129dc24 0129d3a4 0129dc5c, the rest of 0129c82c in 00a2d650 and 009febc0; slot homes 00a01800 009ff8b0 009fd990 00a009a0 00a437b0 00a42a80 00a42fb0.
+## Steps of a kit, in order (model lane: $L/ld; $L/cm for a small one)
+1. Claims and rows from the coordinator. Compare old drafts with the newest tree first (four old kits had landed already).
+2. Lane folder: commit.txt = base commit; t/ = trial tree (include of that commit + own headers); obj/h = HEAD objects; rows.txt names.tsv flags.tsv gone.tsv.
+3. Headers: mkhdr.py writes hdr/engine and t from HEAD's text, add-only, switches off by default. FABLE_STATIC_ASSERT changes with __LINE__: use FABLE_STATIC_ASSERT_AT(line, ..) as mkhdr.py does.
+4. Facts: tools/srclines.py (source lines FableWin), pdbmem.py CLASS (members), cp/clsrec.py and clsrec_e.py CLASS (class records), cp/slots.py TABLE, pdbname.py LANE, exedis.py ADDR LEN, fwcallers.py and gb/callers.py (callers).
+5. Trials: one.sh DRAFT "flags" ROW SYM; v.sh ROW SYM "flags" "SWITCH .."; cmpr.py. Two failed attempts on a row: leave it out and write the measured reason.
+6. Tests: tests/ROW.cpp on the row's own object; run7.sh ROW..; gen.py + mut.py (deliberate errors, each must fail); hw/poison.py TESTS OBJ T_INCLUDE ROWS (needs the include folder, else cl hangs).
+7. Stops before every build, on the TRIAL objects (all must be clean):
+   tools/alone.py LANE; S=$L/acc python3 $S/research/access.py OBJDIR; access_def.py ROWS OBJDIR; pdbname.py LANE; $S/research/calltgt.sh KIT OBJ_NEW OBJ_OLD ROWS NAMES; calls.py OBJDIR NAMES; gained.py LANE ROWS NAMES; reach.py OBJDIR NAMES (copies against Fable.exe); localcls.py KIT; $S/lanes/GATE/alt/altstage.py (S=.. python3 altstage.py FOLDER).
+8. fill.sh / fill.py -> in/KIT (rows, src, tests, hdr, names, CATALOG_EDITS, TABLE_CHANGES, HOME_CHANGE, NEW_ROWS, EXPECTED_ADD if the tracker moves). A per-row flag needs a CompilerFlags line in CATALOG_EDITS.tsv, `// Flags:` and `// Inline-budget:` in the source, the latter with N-1 and N and their byte counts.
+9. homechk.sh KIT LANE $L/in/KIT OBJDIR; kitchk.sh KIT LANE (header readers with tests + trial 6b, takes build.lock).
+10. New header texts to the coordinator, then C's yes. Then ONE background task per kit, timeout 7200000, never chained:
+    `bash $L/tools/runwhen.sh KIT $L/x/line.sh $L/x; bash $L/tools/ct2.sh KIT $L/x > $L/x/ct2.log 2>&1` (ct2 at once: st4b is reused by the next kit; it needs obj/h, names.tsv, base.txt).
+11. Read all logs: x/line.log, KIT.chain.log, KIT.step6.txt, KIT.pb.log. "STOP4 regrade", "CHAIN_STOP" and "not PASS" are stops, also when PREBDONE follows.
+12. One background task: finkit.sh KIT readme_x.md; after.sh KIT LANE; homechk.sh KIT LANE $S/codex_review/kits/KIT ct2/n. Then the README tokens in codex_review/kits/KIT/README.md, copy it to b/KIT, shas.sh KIT, report. Only GATEDSHA stays open. No refill after the report.
 
----- older ----
-# D2: C_BANKFILE_1 (2026-12-27), newest section
-- State: 49 rows drafted, single trials equal; step 4 sent to main; NO build before C's answer.
-- Folder bk/: src/ (drafts; most written by mkhomes.py), hdr/engine (written by mkhdr.py from HEAD's text and cb1/), names.tsv (names.py), out/try.tsv (results), out/MEASURE.txt (all tables of RESTART_ENGINE at HEAD).
-- Tools in bk/: try.sh ROW.. (trial), cal.py (callers with the bound name), sl.py / cmpv.py (slots of Fable.exe against both PDBs), od.py (functions of an object), selc.py (selection before and after), meas.py + summ.py (measure rows), off.sh (header comparison, switches off), cc.sh (one compile).
-- A thin row whose include path does not exist makes cl hang: check the path first.
-- Next: off.log, whole trial, clash check, tests, then hand back. Second kit: graphic and mesh banks.
+## Lessons
+- Step 4 links each test ALONE with its row: a row's own function must not be a stand-in in its test.
+- /alternatename does nothing for a name that the C library defines (malloc, free, operator new and delete, _purecall ..): the test must define the function itself, with a control.
+- Equal bytes do not show wrong callee names: calls.py and calltgt.sh do.
+- Header readers must include rows that reach a header only through their test (inctest.py). Kits before C_CTCPLAIN_2 were not repeated with it.
+- egor_obj_functions: the decorated column is the public name at the folded address, not always the function's own.
+- Folded functions prove no selection; srclines.py and home_change.py decide strong or pick-any. HOME_CHANGE.tsv line for each strong home that turns pick-any (not templates, not ??_G).
+- _M_allocate_and_copy is protected: switch ..ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22.
+- Inline residue: plain C++, then /d2inlS<N> or /d2inlT<N> with the smallest N, then a keyword on a row-local helper only; no new keyword in a shared header.
+- A test asks nothing of freed memory. Test timeouts can come from load.
+- Bytes column of NEW_ROWS.tsv stays EMPTY. No game bytes in any file, log or message.
+- A comment line begins with "// Flags:" only when it equals the catalog flags.
 
-# D2: resume page (2026-12-25, end of the work on this machine)
+## State of the kits
+- LANDED: C_CTCPLAIN_1, C_CTCPLAIN_2, C_COMBATACT_1, C_ACTPTR_2, C_ACTPTR_3, C_NAVSOUND_1 and older.
+- C_ACTPTR_1 (83 rows, f533980c65 at 0a6d988277), C_APPEAR_1 (26 rows, 71c67957d7 at dadc03fe30): read; at the full gate. After C_ACTPTR_1 lands, A takes the two 0099a300 lines out of fold_list.tsv.
+- C_CAMPOINT_1 (2 rows, 31c204a3c7 at ca1a37e081): accepted by C; the coordinator gates it behind C_APPEAR_1.
+- C_LOCALDETAIL_1 (7 rows, lane ld/): see the last lines of this page.
 
-- C_CTCTAB_2: landed.
-- C_CTCTAB_6: BUILT and pre-check PASS at 537337f1fd, 77 rows, stage sha 09f423b6e3b1e16314eaeae66efc453fdb2ace02; waits for the full gate. README token open: GATEDSHA. Rebuild: d6/line.sh, then tools/finkit.sh C_CTCTAB_6 readme_ctab6b.md.
-- Everything else: closing/ (drafts, RELEASE.tsv, OPEN.md).
+## Open
+- Next big list: C_SHARED_1, agents/A/for_c/SHARED_NAMES.tsv. Not begun.
+- After C_GSITAB_1: 00712e40 00716b30 00716de0 get the real statics DefaultCameraTagIndex (01380c34) and CameraLine (013bad00) of NTCScriptedControl::CActionTalkBase.
+- NEWROWS_1 (nr/, out/NEWROWS_1; copy in B2/drafts_wait): waits for the user's word on the bytes column. C agreed only to 0082cfd0 and 00778de0; 00778e40 007e8980 007e89e0 00751790 get no rows now.
+- 00751790: a lead only, not proven: CTCLook::InitialiseConsoleVariables (tc_look.cpp 513-527), 013bad59 its static `initialised`. Stopped by C.
 
+## What may be deleted
+- After C_ACTPTR_1 and C_APPEAR_1 land: aj ac ab ar, b/ and runb_ of both (aj uses ac/t: together). After C_CAMPOINT_1 lands: cm, runb_C_CAMPOINT_1, b/C_CAMPOINT_1.
+- Keep: tools hw acc r2s x5 access_def.py gb/callers.py cp/*.py ld (model lane) in/ and the readme drafts.
+- Kit folders in codex_review: leave alone.
 
-## C_CTCTAB_2: BUILT at 1e7dee9a42, pre-check PASS at be1a336baa, 59 rows, stage sha 99e99a860072dd36c52a8c961b12675d5d5dc0e7; no full gate, waits for the coordinator
-- Kit: $S/codex_review/kits/C_CTCTAB_2. Pre-check PASS, all short checks done (numbers in reports 5 and 6). README token open: GATEDSHA.
-- Left out: 007783d0 (d2/LEFT.tsv, d2/gone): thin row of 007744a0 would bring a new strong copy of GetDef<CThingBaseDef>; slot 0 of 0x0126A94C open.
-- Known debt: 007f98e0 used stand-in body of GetSubDef, as at HEAD.
-- A rebuild is d2/line.sh (it repeats expect.py and OPEN_CALLERS.tsv), then finkit.sh; d2/retired.sh looks for landed users of retired names.
-
-## Drafts kept for other kits (d2/src, d2/hdr)
-- C_CTCPHYS_1: 006b0730 006b14d0 006b14f0 006b0150 006b1450 006afbf0 006af790; open there: slot 91 (00880800, 008803e0 and its callers 00880510 00880730), caller 00723450.
-- C_CTCLIST_1: 004ddaed 004e0122 004ded6f 004e1261, CTCThingOwner.h, CTCParticleAttachmentTracker.h.
-
-C_CTCTAB_6 corrected (destructor of CTCCameraPointShapeActivationBase protected), built at 537337f1fd, sha 09f423b6e3b1e16314eaeae66efc453fdb2ace02; the earlier kit (cfe748b4e3) is keep_C_CTCTAB_6_cfe748b4e3. No full gate run on the new one.
+## Newest
+- C_LOCALDETAIL_1: BUILT at 929e2b3ab5, pre-check PASS, stage sha 79c1357639, 7 rows + thin row 00b9c710, 5 headers, 19 files; handed back to the coordinator, waits for reading and the full gate. Only GATEDSHA open; do not fill the README again.
+- D2's run ended with this report. No task of mine runs.

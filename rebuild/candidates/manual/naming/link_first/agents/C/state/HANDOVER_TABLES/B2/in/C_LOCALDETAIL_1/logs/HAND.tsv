@@ -1,0 +1,7 @@
+owner	old	new	target
+00bf9bc0	?SetupPrimitiveDesc@RepeatedMeshView@@QAE?AUCAddMeshDesc@@XZ	?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ	00bf9bc0
+00bf9cc0	?IsObjectOffsetsInRange@@YI_NPAPAVC4DVector@@PAXJ@Z	??$GFDataIsInsideBlock@PAVC4DVector@@@@YI_NAAPAVC4DVector@@PAXJ@Z	00bfb750
+00bf9cc0	?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@QAE?AUCAddMeshDesc@@XZ	?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ	00bf9bc0
+00bf9cc0	?UpdateRepeatedStaticMesh@CLocalDetailRenderer@@QAEXAAVCEnginePrimitiveHandle@@ABUCAddMeshDesc@@@Z	?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	00b31fe0
+00bfaba0	?AddRepeatedStaticMesh@CLocalDetailRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@@@Z	?AddRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	00b32f70
+00bfaba0	?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@QAE?AUCAddMeshDesc@@XZ	?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ	00bf9bc0

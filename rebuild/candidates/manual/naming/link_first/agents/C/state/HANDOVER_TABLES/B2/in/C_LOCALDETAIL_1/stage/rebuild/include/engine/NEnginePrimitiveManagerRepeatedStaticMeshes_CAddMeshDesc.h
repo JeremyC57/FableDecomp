@@ -5,7 +5,6 @@
 // source line engine_primitive_manager_repeated_meshes.hpp 51; Fable.exe has it only expanded, in 0x00BF9BC0. WindScaleFactor is the product of the two scales.
 // Define FABLE_RETAIL_CENGINEFADEDISTANCE_INLINE_CTOR first when the fade distance is built in place.
 #include "rebuild_abi.h"
-#include "fable_compiler.h"
 #include "engine/C3DBoundingBox.h"
 #include "engine/C3DBoundingSphere.h"
 #include "engine/CEngineFadeDistance.h"
@@ -14,8 +13,7 @@ class C4DVector;
 namespace NEnginePrimitiveManagerRepeatedStaticMeshes {
 struct CSubsectionElement;
 struct CAddMeshDesc {
-    // FABLE_FORCEINLINE: as a plain inline function VC7.1 calls it in 0x00BF9BC0; with the keyword, or with /d2inlS300, the row has the bytes of Fable.exe.
-    FABLE_FORCEINLINE CAddMeshDesc(const C3DMeshInfo* mesh_info, long object_count, C4DVector* object_matricies, C4DVector* object_offsets, const float* vector_normals,
+    CAddMeshDesc(const C3DMeshInfo* mesh_info, long object_count, C4DVector* object_matricies, C4DVector* object_offsets, const float* vector_normals,
                  const CSubsectionElement* sub_sections, const unsigned char* wind_delay_array, float wind_factor, const C3DBoundingBox& bounding_box,
                  const C3DBoundingSphere& bounding_sphere, float max_scale, const CEngineFadeDistance& fade_dist, unsigned long engine_primitive_flags,
                  long alpha_ref, float alpha_mip_bias, bool persistent, unsigned long epf_flags)
