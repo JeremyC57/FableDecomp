@@ -1,0 +1,7 @@
+stand-in 00f280a0 -> 00f28100 ?resize@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@s | home self ?resize@CRetailVector_elem60@@QAEXKABUSElement60@@@Z
+stand-in 00f2d6e0 -> 0040e1e0 ??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ | home self ??$GetDefaultVal@VCCharString@@@@YI?AVCCharString@@XZ
+stand-in 00f2d6e0 -> 0040e1e0 ??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ | home self ??$GetDefaultVal@VCCharString@@@@YI?AVCCharString@@XZ
+stand-in 00f2d6e0 -> 0040e1e0 ??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ | home self ??$GetDefaultVal@VCCharString@@@@YI?AVCCharString@@XZ
+stand-in 00f34bf0 -> 00f34c50 ?resize@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@ | home self ?resize@CRetailVector_elem56@@QAEXKABUSElement56@@@Z
+stand-in 00f353f0 -> 00f35450 ?resize@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef | home self ?resize@CRetailVector_elem56@@QAEXKABUSElement56@@@Z
+CALLTARGETS C_SCRIPTHANDLE_3: 2563 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

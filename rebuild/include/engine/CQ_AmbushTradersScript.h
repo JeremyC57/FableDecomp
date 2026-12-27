@@ -328,4 +328,26 @@ protected:
 }
 FABLE_STATIC_ASSERT_AT(317, sizeof(NScript::CQ_AmbushTradersScript::CAT_BanditContact)==0x1c);
 #endif
+#if defined(FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_SENTRY_CLASS) && defined(FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_MAIN)
+// Retail opt-in (row 0x00F045E0): the nested entity script CAT_Sentry (Ego_r.pdb: 32 bytes, the last member SentrySeenSpy), class table 0x012F7E30. Names: Ego_r.pdb and FableWin.pdb,
+// the virtual functions private.
+#include "engine/CEntityScriptBase.h"
+namespace NScript {
+class CQ_AmbushTradersScript::CAT_Sentry : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_AmbushTradersScript&, CScriptDataBase*, const CScriptThing&); // 0x00F04510
+    virtual CScriptBase* GetParentScript() const;                        // 0x00F045B0
+private:
+    virtual void Main();                                                 // 0x00F045E0
+    virtual void Init();                                                 // 0x00F08E90
+    virtual void OnPersist(CPersistContext&);                            // 0x00F0A930
+protected:
+    CQ_AmbushTradersScript& ParentClass;                                 // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+private:
+    bool SentrySeenSpy;                                                  // +0x1c
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AmbushTradersScript::CAT_Sentry)==0x20);
+#endif
 #endif

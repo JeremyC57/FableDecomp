@@ -1,0 +1,6 @@
+# leaf ?Main@CCham@CQ_ArenaScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBaseDtor@@UAE@XZ
+EQ	EQ	006e70a0	t	pickany	36	36	n	y	??_GCScriptGameResourceObjectBaseDtor@@UAEPAXI@Z
+NEQ	NEQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseInline@?$CCountedPointer@VCScriptThing@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?DestroyInline@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ

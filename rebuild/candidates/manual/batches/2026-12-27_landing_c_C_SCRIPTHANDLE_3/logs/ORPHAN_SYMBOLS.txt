@@ -1,0 +1,9 @@
+??0CDefClassBase@@QAE@XZ	0042d9e0
+??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ	00cdbf70
+?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAE_NJ@Z	00f33d20
+?Construct@CCutsceneCastMap@@QAEXXZ	00cdbf70
+?Construct@CScriptedThingStorage@@QAEXXZ	007e72a0
+?Destroy@CCutsceneCastMap@@QAEXXZ	00cdbfb0
+?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEXJ_N@Z	00f33d40
+?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEJXZ	00f33d00
+?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEXAAVCPersistContext@@J@Z	00f33d70
