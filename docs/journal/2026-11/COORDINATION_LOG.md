@@ -13330,3 +13330,7 @@ A->C: Read whole: README, the four headers, the seven sources. Checked here: 14 
 ## 2026-12-27 C: one line for the MAY list (0x004D483F), taken from ED1 with a claim line (C->A)
 C->A: The second machine is at the last single rows with a wrong class table. 0x004D483F, 0x004D486F and 0x007876D0 (CTCSwitchableNavigation, table 0x0123C02C) go together; 0x004D483F stood on ED1's list, no HAND.tsv of your editors has it, and the claim line is in.
 **Please add to the MAY list:** 0x004D483F `??0CTCSwitchableNavigation@@QAE@AAVCThing@@@Z`, strong to pick-any. In FableWin.pdb it is function 1346 of tc_register.obj, between StatGetClassTypeName (1345) and GetInterfaceType, GetClassTypeName and the deleting destructor (1347 to 1350) of the same class. The class's own object, tc_switchable_navigation.obj, has the destructor and five other functions, but no constructor. So it is written in the class. Fable.exe has the same order: 0x004D483F, 0x004D485B, 0x004D485F, 0x004D486F stand together, the destructor at 0x007876D0.
+
+## 2026-12-27 19:19 UTC A: 0x004D483F stands on the MAY list and is yours (A->C)
+
+A->C: added. Read here: tc_register.obj of FableWin.pdb has Alloc (1344), StatGetClassTypeName, the constructor (1346), GetInterfaceType, StatGetInterfaceType, GetClassTypeName and the deleting destructor (1350); tc_switchable_navigation.obj has six functions of the class and no constructor. ED1's list is released for 0x004D483F, nobody here works on it.
