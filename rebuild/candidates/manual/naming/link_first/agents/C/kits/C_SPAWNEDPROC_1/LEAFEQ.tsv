@@ -1,0 +1,36 @@
+address	head_leaf	new_leaf	map_old	map_new
+00ce1af0	?Main@CHeroBoastsScript@NScript@@UAEXXZ	?Main@CHeroBoastsScript@NScript@@UAEXXZ
+00ce6be0	??_G?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEPAXI@Z	??_G?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@UAEPAXI@Z
+00d0edb0	??_G?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEPAXI@Z	??_G?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEPAXI@Z
+00d172e0	??_G?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCQ_BountyHuntScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00d2d6d0	??_G?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00d3ad60	?CheckCompletion@CQ_FireHeartScript@NScript@@QAEXXZ	?CheckCompletion@CQ_FireHeartScript@NScript@@QAEXXZ	??_7?$CSpawnedFunc0@VCQ_FireHeartScript@NScript@@@@6B@	??_7?$CSpawnedFunc@VCQ_FireHeartScript@NScript@@@@6B@
+00da6d50	?Main@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	?Main@CBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+00da7830	?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ	?Main@CCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ
+00da8480	??_G?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCQ_MinionClifftopChaseScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00e052d0	??_G?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00e07640	?Main@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ	?Main@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@EAEXXZ
+00e0e2e0	?Main@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ	?Main@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ	??_7CSpawnedFunc1@@6B@	??_7?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@6B@
+00e0e700	??_G?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCQ_UndeadRisingScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00e1c580	?PhaseTwo@CQ_WizardBattleScript@NScript@@QAEXXZ	?PhaseTwo@CQ_WizardBattleScript@NScript@@QAEXXZ	??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@VCScriptThing@@@@6B@	??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@6B@
+00e1f780	??_G?$CSpawnedFunc1@VCQR_EscortTraderScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCQR_EscortTraderScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00e2c100	?Main@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ	?Main@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ
+00e2ea60	??_G?$CSpawnedFunc1@VCV_AmbushScamScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCV_AmbushScamScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00e374c0	??_G?$CSpawnedFunc1@VCV_ArcheryCompetitionScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCV_ArcheryCompetitionScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00e39540	?Init@CV_AssassinAttacksScript@NScript@@UAEXXZ	?Init@CV_AssassinAttacksScript@NScript@@UAEXXZ	??_7?$CSpawnedFunc0@VCV_AssassinAttacksScript@NScript@@@@6B@	??_7?$CSpawnedFunc@VCV_AssassinAttacksScript@NScript@@@@6B@
+00e54200	??_G?$CSpawnedFunc1@VCV_BeardyBaldyScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCV_BeardyBaldyScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00e6b3a0	??_G?$CSpawnedFunc1@VCV_ChapelOfEvilScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCV_ChapelOfEvilScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00e76920	?Main@CEM_FlashLightPoint@CV_ExposeMayorScript@NScript@@EAEXXZ	?Main@CEM_FlashLightPoint@CV_ExposeMayorScript@NScript@@EAEXXZ	??_7?$CSpawnedFunc0@VCV_ExposeMayorScript@NScript@@@@6B@	??_7?$CSpawnedFunc@VCV_ExposeMayorScript@NScript@@@@6B@
+00e7bd60	?Init@CFisherman@CV_FishermanScript@NScript@@EAEXXZ	?Init@CFisherman@CV_FishermanScript@NScript@@EAEXXZ
+00e7c830	??_G?$CSpawnedFunc1@VCV_FishermanScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCV_FishermanScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00e7f030	?OnPredicateFail@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ	?OnPredicateFail@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ	??_7?$CSpawnedFunc0@VCV_FishingCompetitionScript@NScript@@@@6B@	??_7?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@6B@
+00e8cb40	?CreateBandit@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ	?CreateBandit@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ
+00e8d240	??_G?$CSpawnedFunc1@VCV_GhostGrannyNecklaceScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCV_GhostGrannyNecklaceScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00e9e0b0	??_G?$CSpawnedFunc1@VCV_IntroductionToTrophiesScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCV_IntroductionToTrophiesScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00ed5f50	?Main@CSwordCrowd@CV_SwordInTheStoneScript@NScript@@EAEXXZ	?Main@CSwordCrowd@CV_SwordInTheStoneScript@NScript@@EAEXXZ
+00ed75c0	??_G?$CSpawnedFunc1@VCV_SwordInTheStoneScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCV_SwordInTheStoneScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00edd000	??_G?$CSpawnedFunc1@VCV_TempleOfLightScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	??_G?$CSpawnedFunc1@VCV_TempleOfLightScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+00eeea90	?Main@CTestTheInventoryScript@NScript@@UAEXXZ	?Main@CTestTheInventoryScript@NScript@@UAEXXZ	??_7?$CSpawnedFunc0@VCTestTheInventoryScript@NScript@@@@6B@	??_7?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@6B@
+00eeed20	?TestForLampOff@CTestTheInventoryScript@@QAEXXZ	?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ	??_7?$CSpawnedFunc0@UCTestTheInventoryScript@@@@6B@	??_7?$CSpawnedFunc@VCTestTheInventoryScript@NScript@@@@6B@
+00eeed20	?TestForLampOff@CTestTheInventoryScript@@QAEXXZ	?TestForLampOff@CTestTheInventoryScript@NScript@@QAEXXZ	?TestForLampOn@CTestTheInventoryScript@@QAEXXZ	?TestForLampOn@CTestTheInventoryScript@NScript@@QAEXXZ
+00f05f30	?Init@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@EAEXXZ	?Init@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@EAEXXZ
