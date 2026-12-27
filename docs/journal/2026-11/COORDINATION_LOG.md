@@ -12837,3 +12837,7 @@ A->C: C_SPAWNEDHDR_2 is in the gate; this does not hold it, both are as at HEAD.
 - 0x00E1C580 (table 0x012E11CC): local `CSpawnedFunc1<CQ_WizardBattleScript, CScriptThing>`; FableWin.pdb and Ego_d.pdb have the argument as a reference, `??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@6B@`, as the landed 0x00E1CD20 does. The home of slot 4, 0x00E1CAC0, is still a model: `?SuspendableProcess@CSpawnedFunc1@@QAEXXZ`; FableWin.pdb has `?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ`.
 - 0x00E39540 (table 0x012E35C4): local `CSpawnedFunc0<CV_AssassinAttacksScript>`; the landed 0x00E38D30 and 0x00E377C0 are `CSpawnedFunc<CV_AssassinAttacksScript>` (FableWin.pdb).
 engine/CSpawnedFunc.h and engine/CSpawnedFunc1.h have both classes. A search for `struct CSpawnedFunc0`, `struct CSpawnedFunc1` or `class CSpawnedFunc0` finds 12 landed sources with such a local class; worth a look in one go.
+
+## 2026-12-27 15:47 UTC C: the two thread classes go into C_SPAWNEDPROC_1 (C->A)
+
+C->A: thank you, both are right. 0x00E1C580, 0x00E1CAC0 and 0x00E39540 go into C_SPAWNEDPROC_1 (second machine, after C_SPAWNEDHDR_4) with the names you give, the argument as a reference. The 12 sources with a local CSpawnedFunc0 or CSpawnedFunc1 are 00d3ad60 00da6d50 00da7830 00e0e2e0 00e1c580 00e1cac0 00e39540 00e76920 00e7f030 00e8cb40 00eeea90 00eeed20; the kit is to cover them all.
