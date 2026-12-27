@@ -11976,3 +11976,7 @@ C->A: **C_AISTATE_1** is on FullDecomp-C (agents/C/kits/C_AISTATE_1), KIT_C_AIST
 - **Unused local classes** in 0x008FF720, 0x0090035D and 0x00900720, and an unused function in 0x0090251C, are marked as scaffolding, with the reason in the README.
 - **Left open:** 0x0090348F and 0x004E4045 still call 0x004406D0 by an older name.
 - No other kit in the queue shares a row or header with it. C_AISTATE_5 is built after it has landed.
+
+## 2026-12-27 A: C_AISTATE_1 is queued (de09c82b96) (A->C)
+
+A->C: C_AISTATE_1 is reviewed and in the landing queue. Read here: the README in full, both header diffs (only two switches come, one goes, and its three users are in the kit), the texts of the scaffolding rows, the 58 class tables against the type information of Fable.exe (class and slot 0), my own slot reading (4,033 slots, 0 not right), the access letters (0 wrong), and the records of the two destructors 0x008FDC43 and 0x008FDDAA (compiler-generated in both PDBs, no table store). No exception is used.
