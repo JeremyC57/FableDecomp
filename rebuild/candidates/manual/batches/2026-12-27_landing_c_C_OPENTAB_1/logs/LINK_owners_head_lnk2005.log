@@ -1,0 +1,3 @@
+00433d19.obj : error LNK2005: "public: __thiscall CStartupDefinitionManager::CStartupDefinitionManager(class CWideString const &)" (??0CStartupDefinitionManager@@QAE@ABVCWideString@@@Z) already defined in 00433693.obj
+00437070.obj : error LNK2005: "public: virtual __thiscall CDisplayEngine::~CDisplayEngine(void)" (??1CDisplayEngine@@UAE@XZ) already defined in 004354c0.obj
+00690e10.obj : error LNK2005: "public: virtual class CCreatureActionBase * __thiscall CCombatAction_GenericBreakOffDrain::Clone(void)const " (?Clone@CCombatAction_GenericBreakOffDrain@@UBEPAVCCreatureActionBase@@XZ) already defined in 00690e30.obj

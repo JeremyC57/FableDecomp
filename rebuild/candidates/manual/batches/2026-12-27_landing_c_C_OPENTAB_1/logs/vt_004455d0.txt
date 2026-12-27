@@ -1,0 +1,5 @@
+004455d0.obj ??_7CInputTypeBase@@6B@ retail 01231784 slots 8 OK notes 0
+  0 OK 004455d0 ??_ECInputTypeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+004455d0.obj ??_7CInputTypeKeyboardKeyEvent@@6B@ retail 012318a4 slots 8 OK notes 0
+  0 OK 00447a20 ??_ECInputTypeKeyboardKeyEvent@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

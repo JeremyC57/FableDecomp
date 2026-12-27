@@ -1,0 +1,18 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13700 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 37479 landed candidate objects
+orphan check: preprocessor cache 38561 hits, 2132 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 37469 hits (3214 of them thin rows read from their unit), 10 compiled ($S/orphan_cache)
+  ??0CBaseClass@N_0099a2f0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CUIInterface@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCUIInterface@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatSequenceGeneric_dtor@@YIXPAUCCombatSequenceGeneric@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatSequenceGeneric_scalar_deleting_destructor@@YIPAXPAUCCombatSequenceGeneric@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CInputProcessGameBase_scalar_deleting_destructor@@YIPAXPAUCInputProcessGameBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FableDisplayGetSubsystem_004354c0@@YGPAUCDisplaySubsystem@@PAUCDisplayRenderTarget@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Flush@CDisplaySubsystem@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GlobalUpdate@CTCPhotojournalCapture@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitEngine@CDisplayEngine_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UninitializedFillN_CEnginePrimitiveHandle_00440180@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@IABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared

@@ -81,6 +81,9 @@ public:bool IsDrawingLinkedBuildingsDebug()const{return DrawLinkedBuildingsDebug
 public:
     CThingManager(const CMainGameComponent&,const CGameDefinitionManager&,CWorld&,CPlayerManager&,CNavigatorManager&,unsigned long*,unsigned long,unsigned long,unsigned long);
     virtual ~CThingManager();
+#ifdef FABLE_RETAIL_CTHINGMANAGER_DELETEALLTHINGS
+    void DeleteAllThings();                                             // 0x0051FBA0 (Ego_r.pdb and FableWin.pdb, public)
+#endif
 #ifdef FABLE_RETAIL_CTHINGMANAGER_ADDDEADLIST
     // Ego_r 00529750 and FableWin 01D40000. The retail caller appends to DeadThingList at +0x48.
     void AddToDeadList(CThing& thing);

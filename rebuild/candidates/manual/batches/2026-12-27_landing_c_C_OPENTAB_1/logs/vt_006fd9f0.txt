@@ -1,0 +1,5 @@
+006fd9f0.obj ??_7CAIGameCameraBase@@6B@ retail 0125c1f4 slots 25 OK notes 0
+  24 OK 006971a0 ??_ECAIGameCameraBase@@UAEPAXI@Z ??_G bytes EQ (31)
+006fd9f0.obj ??_7CGameCameraBase@@6B@ retail 01264a8c slots 25 OK notes 0
+  24 OK 006fe780 ??_ECGameCameraBase@@UAEPAXI@Z ??_G bytes EQ (59)
+GATE2 OK

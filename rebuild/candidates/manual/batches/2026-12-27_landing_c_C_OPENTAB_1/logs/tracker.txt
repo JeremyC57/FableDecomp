@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	0043368b	rtti_identified	->	agree_pdb	1	?InitAndCompile@CStartupDefinitionManager@@UAEXXZ
+MOVE	004354a0	rtti_identified	->	agree_pdb	1	?UninitEngine@CDisplayEngine@@MAEXXZ
+MOVE	00440180	split_unknown	->	agree_descriptive	1	??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z
+MOVE	00442350	split_unknown	->	agree_descriptive	1	?_M_fill_insert@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXPAVCEnginePrimitiveHandle@@IABV3@@Z
+MOVE	0052e360	agree_std	->	agree_pdb	1	??_GCUIInterface@NUISystem@@UAEPAXI@Z
+MOVE	0055d4d0	agree_unverified	->	agree_pdb	1	?GlobalUpdate@CTCPhotojournalCapture@@UAEX_N@Z
+MOVE	006404b0	split_fixable	->	agree_pdb	1	?RemoveEngine@CEngineManager@@QAEXAAVCIEngine@@@Z
+MOVE	00687df0	rtti_identified	->	agree_pdb	1	??_GCInputProcessGameBase@@UAEPAXI@Z
+MOVE	006f1750	rtti_identified	->	agree_pdb	1	??_GCCombatSequenceGeneric@@UAEPAXI@Z
+MOVE	006f1770	split_fixable	->	agree_pdb	1	??1CCombatSequenceGeneric@@UAE@XZ
+MOVE	01246044	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

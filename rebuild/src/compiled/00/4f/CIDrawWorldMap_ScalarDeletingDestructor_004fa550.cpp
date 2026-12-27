@@ -1,26 +1,13 @@
+// CIDrawWorldMap::`scalar deleting destructor'(unsigned int) -- stores the class table, then operator delete when bit 0 of the flags is set
 // Leaf: ??_GCIDrawWorldMap@@UAEPAXI@Z
-// CIDrawWorldMap::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004FA550, oracle length 31 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CIDrawWorldMap::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// The compiler-generated deleting destructor for an empty inline `virtual ~CIDrawWorldMap() {}`: it
-// restores the class's vtable (0x01244284, named through rtti-vtables.tsv), frees the object when
-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
-// byte-identical copies exist; this file is the copy at this address.
-class CIDrawWorldMap { public:
-    virtual ~CIDrawWorldMap() { }
-};
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004FA550; slot 11 of the class table 0x01244284 (RTTI: CIDrawWorldMap, no base; slots 0 to 10 are pure).
+// The class is abstract and its destructor inline and empty (Ego_r.pdb and FableWin.pdb: public, virtual); CWorldMap derives from it.
+#define FABLE_RETAIL_CIDRAWWORLDMAP_INLINE_DTOR
+#include "engine/CIDrawWorldMap.h"
 
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
 namespace {
-void* MakeOne()
+void DestroyOne(CIDrawWorldMap& map)   // Fidelity: scaffolding, not retail; the use of the destructor that makes the compiler write the class table
 {
-    return new CIDrawWorldMap;
+    map.CIDrawWorldMap::~CIDrawWorldMap();
 }
 }

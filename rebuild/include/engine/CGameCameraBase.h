@@ -7,6 +7,11 @@
 #include "stlport/fable_containers.h"
 class CWorld;
 class CGameCameraBase:public CAIGameCameraBase {
+#ifdef FABLE_RETAIL_CGAMECAMERABASE_DTOR
+// Opt-in: the destructor, public and virtual in Ego_r.pdb and FableWin.pdb (??1CGameCameraBase@@UAE@XZ); slot 24 of the class table 0x01264A8C
+// is the deleting destructor 0x006FE780.
+public:virtual ~CGameCameraBase();                              // 0x006FD9F0
+#endif
 #ifdef FABLE_RETAIL_CGAMECAMERABASE_CTOR
 // Opt-in (chunk 2051, row 0x004A6E30 CWorld::Init): Ego_r.pdb ??0CGameCameraBase@@QAE@AAVCWorld@@@Z, retail 0x006FD8C0. Declaration only.
 public:CGameCameraBase(CWorld& world);                          // 0x006FD8C0

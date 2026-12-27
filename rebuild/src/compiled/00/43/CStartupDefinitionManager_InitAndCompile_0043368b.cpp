@@ -1,9 +1,15 @@
-// Empty virtual hook (CGameComponent::Init and friends): __fastcall this=ecx, no args,
-// Leaf: ?InitAndCompile@CStartupDefinitionManager_Methods@@QAEXXZ
-// no cleanup -> a bare `ret`.
-#include "engine/CStartupDefinitionManager.h"  // retyped onto the PDB layout; byte parity re-verified
-struct CStartupDefinitionManager_Methods : CStartupDefinitionManager {
-    void InitAndCompile();
-};
-void CStartupDefinitionManager_Methods::InitAndCompile() {}
-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?InitAndCompile@CStartupDefinitionManager@@UAEXXZ); evidence: RTTI vtable slot + PDB name set.
+// CStartupDefinitionManager::InitAndCompile() -- empty
+// Leaf: ?InitAndCompile@CStartupDefinitionManager@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0043368B, 1 byte (`ret`); slot 2 of the class table 0x0123117C. Names: Ego_r.pdb, FableWin.pdb and Ego_d.pdb (public, virtual).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER
+#define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_VTABLE
+#include "fable_string.h"
+#include "engine/CStartupDefinitionManager.h"
+
+void CStartupDefinitionManager::InitAndCompile() {}

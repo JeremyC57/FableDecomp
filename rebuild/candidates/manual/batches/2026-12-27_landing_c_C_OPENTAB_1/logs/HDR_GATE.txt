@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/51/CMemoryFile_CMemoryFile_005177e0.cpp: new local class TwoFiles (no shared header)

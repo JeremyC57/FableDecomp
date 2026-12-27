@@ -1,0 +1,7 @@
+??0?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitiveHandle@@@1@PAVCEnginePrimitiveHandle@@@Z
+??0?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@ABV01@@Z
+??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ
+?allocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEPAVCEnginePrimitiveHandle@@IPBX@Z
+?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z

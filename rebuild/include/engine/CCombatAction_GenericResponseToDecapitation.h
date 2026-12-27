@@ -31,6 +31,9 @@ class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCombatAction_GenericResponseToDecapitation : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_CCOMBATACTION_GENERICRESPONSETODECAPITATION_CTOR
+    CCombatAction_GenericResponseToDecapitation(CThingCreatureBase& creature);   // 0x0066A560 (Ego_r.pdb and FableWin.pdb, public)
+#endif
     virtual void FinishAction();                                          // slot 4 0x00865E20 ?FinishAction@CCombatAction_GenericResponseToDecapitation@@UAEXXZ
 private:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0066A780 ?Clone@CCombatAction_GenericResponseToDecapitation@@EBEPAVCCreatureActionBase@@XZ
@@ -39,7 +42,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatAction_GenericResponseToDecapitation) == 0x114);
+FABLE_STATIC_ASSERT_AT(42, sizeof(CCombatAction_GenericResponseToDecapitation) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCombatAction_GenericResponseToDecapitation {

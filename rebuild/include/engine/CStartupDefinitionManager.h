@@ -11,6 +11,11 @@
 #endif
 class CStartupDefinitionManager : public CDefinitionManager {
 public:
+#ifdef FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_VTABLE
+    // Opt-in (rows 0x00433693, 0x00433D19, 0x0043368B): Ego_r.pdb and FableWin.pdb. InitAndCompile is slot 2 of the class table 0x0123117C; the destructor is the compiler's.
+    CStartupDefinitionManager(const CWideString& definitionsFile);       // 0x00433693
+    virtual void InitAndCompile();                                       // 0x0043368B
+#endif
     static CStartupDefinitionManager& __fastcall Get();
 #ifdef FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_SET
     // NF231 opt-in (row 0x0042EBB6 CNewFrontendGameComponent::Shutdown): Ego_r.pdb 0x00441A90 / FableWin.pdb 0x01B31560

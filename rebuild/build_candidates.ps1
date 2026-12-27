@@ -140829,7 +140829,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0052e360'
-        Module = 'CUIInterface'
+        Module = 'NUISystem::CUIInterface'
         Source = '00/52/CUIInterface_ScalarDeletingDestructor_0052e360.cpp'
         TestSource = '00/52/CUIInterface_ScalarDeletingDestructor_0052e360_test.cpp'
         PassPattern = '0052e360_TEST PASS'
@@ -287905,7 +287905,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00440180'
-        Module = '_global'
+        Module = 'std'
         Source = '00/44/global_UninitializedFillNCEnginePrimitiveHandle00440180_00440180.cpp'
         TestSource = '00/44/global_UninitializedFillNCEnginePrimitiveHandle00440180_00440180_test.cpp'
         PassPattern = '00440180_TEST PASS'

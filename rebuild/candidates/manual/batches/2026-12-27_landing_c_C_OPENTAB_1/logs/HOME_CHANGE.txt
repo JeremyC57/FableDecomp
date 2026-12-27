@@ -1,0 +1,3 @@
+HOME_CHANGE 00405d30 NODUPLICATES -> ANY, as measured (on the MAY list for C_OPENTAB_1: written in the class (Ego_r.pdb and FableWin.pdb list it in user_profile_manager.obj); Fable.exe has it inline in 0x0040A740 at 0x0040A787)
+HOME_CHANGE 005177e0 NODUPLICATES -> ANY, as measured (on the MAY list for C_OPENTAB_1: written in the class; engine/CMemoryFile.h has the body, copies in 004fe2a0 00500230 009a8170 009cf3a0; FableWin.pdb lists it in world_map.obj)
+HOME_CHANGE 00687310 NODUPLICATES -> ANY, as measured (on the MAY list for C_OPENTAB_1: copy constructor that both PDB class records mark as made by the compiler; called in 0x00687730 at 0x006878CE)

@@ -1,0 +1,3 @@
+00433d19.obj ??_7CStartupDefinitionManager@@6B@ retail 0123117c slots 3 OK notes 0
+  0 OK 00433d19 ??_ECStartupDefinitionManager@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

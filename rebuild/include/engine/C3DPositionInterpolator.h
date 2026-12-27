@@ -21,7 +21,12 @@ public:
 #else
  C3DPositionInterpolator();
 #endif
+#ifdef FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_CTOR_INLINE
+ // Opt-in: the constructor of two positions, expanded by its caller 0x006E0500 in Fable.exe. Its home is 0x006AF570.
+ C3DPositionInterpolator(const C3DVector& startPosition,const C3DVector& endPosition):StartPosition(startPosition),EndPosition(endPosition) { }
+#else
  C3DPositionInterpolator(const C3DVector& startPosition,const C3DVector& endPosition);
+#endif
 #ifndef FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_IMPLICIT_DTOR
  virtual ~C3DPositionInterpolator();
 #else

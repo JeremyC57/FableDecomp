@@ -7,11 +7,8 @@
 //   opt-in).
 // Respell (NF425; NF427 retail override set): was the stand-in self ?Clone@CCombatAction_GenericBreakOffDrain@@QAEPAVCCombatActionBase@@XZ (non-virtual,
 //   non-const); now the real virtual member, so the RTTI-placed name is defined.
-// Overrides (NF427): no engine/CCombatAction_GenericBreakOffDrain.h exists, so the local class declares the class's retail override
-//   set: every slot of retail vftable 0x0125BF6C that differs from CCombatActionBase's (evidence/slotdiff.tsv), each RTTI-placed and in
-//   a PDB name set; the emitted ??_7CCombatAction_GenericBreakOffDrain@@6B@ names all 81 of retail's slots (0 DIFF, 0 WRONG).
-// Header: no engine header defines CCombatAction_GenericBreakOffDrain (header debt); a local class over its RTTI direct base
-//   CCombatActionBase (engine/CCombatActionBase.h).
+// Header: engine/CCombatAction_GenericBreakOffDrain.h (class table 0x0125BF6C, 81 slots; own slots 0, 11, 12 and 47).
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
@@ -46,15 +43,7 @@
 #include "engine/CCombatActionBase.h"
 #include "engine/CSoundPair.h"
 #include "engine/CTCPhysicsBase.h"
-
-class CCreatureActionBase;
-class CCombatAction_GenericBreakOffDrain : public CCombatActionBase
-{
-public:
-    virtual CCreatureActionBase* Clone() const;                       // slot 11 ?Clone@CCombatAction_GenericBreakOffDrain@@UBEPAVCCreatureActionBase@@XZ (egor+fablewin)
-    virtual void Initialise();                                        // slot 12 ?Initialise@CCombatAction_GenericBreakOffDrain@@UAEXXZ (egor+fablewin)
-    virtual bool IsAbleToBeAttacked() const;                          // slot 47 ?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ (fablewin)
-};
+#include "engine/CCombatAction_GenericBreakOffDrain.h"
 
 CCreatureActionBase* CCombatAction_GenericBreakOffDrain::Clone() const
 {

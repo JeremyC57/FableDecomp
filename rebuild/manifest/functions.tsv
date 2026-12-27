@@ -1594,7 +1594,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00440080	_M_clear	std::vector<long,std::allocator<long>>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CActiveFile_OnReadFinished_00440080.cpp
 004400c0	_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<CScriptThing,std::allocator<CScriptThing>_>_>,CScriptThing*,std::allocator<CScriptThing>_>	std	__fastcall	CScriptThing *	5	_Vector_const_iterator<std::_Vector_val<CScriptThing,std::allocator<CScriptThing>_>_>,_Vector_const_iterator<std::_Vector_val<CScriptThing,std::allocator<CScriptThing>_>_>,CScriptThing *,allocator<CScriptThing> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\UninitcopystdVectorconstiteratorstdVectorvalCScriptThingstdallocatorCScriptThing_allocatorCScriptThing_004400c0.cpp
 00440100	fill<CEnginePrimitiveHandle*, CEnginePrimitiveHandle>	std	__fastcall	CEnginePrimitiveHandle *	4	CEnginePrimitiveHandle *,CEnginePrimitiveHandle *,CEnginePrimitiveHandle *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00440180	UninitializedFillN_CEnginePrimitiveHandle_00440180	_global	__fastcall	void	6	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,uint,pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_> *,allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_> *,pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00440180	uninitialized_fill_n<CEnginePrimitiveHandle*, unsigned int, CEnginePrimitiveHandle>	std	__fastcall	void	6	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,uint,pair<unsigned___int64,class_CCountedPointer<class_CActiveEntityScriptBase>_> *,allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_> *,pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00440260	__copy<CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, int>	std	__fastcall	CEnginePrimitiveHandle *	4	CEnginePrimitiveHandle *,CEnginePrimitiveHandle *,CEnginePrimitiveHandle *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00440340	ScalarDeletingDtor_00440340	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00440340.cpp
 00440390	__copy_backward<CEnginePrimitiveHandle*, CEnginePrimitiveHandle*, int>	std	__fastcall	CEnginePrimitiveHandle *	4	CEnginePrimitiveHandle *,CEnginePrimitiveHandle *,CEnginePrimitiveHandle *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
@@ -1844,7 +1844,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00447a70	GetType	CInputTypeMouseButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00447a80	IsInputTypeWithButton	CInputTypeMouseButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00447a90	IsInputTypeWithMouseButton	CInputTypeMouseButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00447ab0	`scalar deleting destructor'	CInputTypeMouseButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00447ab0	`scalar_deleting_destructor'	CInputTypeMouseButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00447ad0	`scalar_deleting_destructor'	CInputTypeXboxPadButtonEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00447af0	`scalar_deleting_destructor'	CInputTypeXboxPadLeftStickEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00447b10	`scalar_deleting_destructor'	CInputTypeXboxPadRightStickEvent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -9151,7 +9151,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0052e1e0	~CRetailTree_erase0052dca0	CRetailTree_erase0052dca0	unknown	undefined	0		0	yes	accepted									
 0052e230	insert_unique	std::_Rb_tree<NUISystem::EEvent,NUISystem::EEvent,std::_Identity<NUISystem::EEvent >,std::less<NUISystem::EEvent >,std::allocator<NUISystem::EEvent > >	unknown	undefined	0		0	yes	accepted									
 0052e2f0	`scalar deleting destructor'	NUISystem::CObserver	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
-0052e360	ScalarDeletingDestructor	CUIInterface	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0052e360	`scalar_deleting_destructor'	NUISystem::CUIInterface	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0052e470	ConvertX	NUISystem::CUIScreenUnitConverter	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\52\global_PhysicsScaleFloatByGameSpeed_0052e470.cpp
 0052e4d0	ConvertY	NUISystem::CUIScreenUnitConverter	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\52\global_LengthScaleConversion_0052e4d0.cpp
 0052e530	UnConvertVector	NUISystem::CUIScreenUnitConverter	__fastcall	float	1	float	1	yes	accepted									
@@ -17791,7 +17791,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006f14a0	UninitCopy_CProng_006f14a0	_global	__fastcall	CTargetPoint *	4	CTargetPoint *,CTargetPoint *,CTargetPoint *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 006f15e0	swap	std	__fastcall	void	2	CProng *,CProng *	1	yes	accepted									
 006f16b0	CCountedPointer_Release_006f16b0	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_006f16b0.cpp
-006f1750	`scalar deleting destructor'	CCombatSequenceGeneric	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\CLandscapeBackgroundPatch_vectordeletingdestructor_006f1750.cpp
+006f1750	`scalar_deleting_destructor'	CCombatSequenceGeneric	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\CLandscapeBackgroundPatch_vectordeletingdestructor_006f1750.cpp
 006f1770	~CCombatSequenceGeneric	CCombatSequenceGeneric	__thiscall	void	1	C3DAnimationBlendState *	1	yes	accepted									
 006f17a0	SetPOccupyingAttacker	CProng	__thiscall	void	2	CProng *,CThingCreatureBase *	1	yes	accepted									
 006f1890	Remove_006f1890	_unattributed	unknown	undefined	0		0	yes	accepted									

@@ -1,0 +1,5 @@
+# leaf ?CreateFromType@CReactionFrequencyTraits@@SIPAV1@W4EReactionFrequencyType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CReactionFrequencyTraits@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CReactionFrequencyTraits_LinearTime@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CReactionFrequencyTraits_PeriodicFrequency@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CReactionFrequencyTraits_ControlledCount@@QAE@XZ

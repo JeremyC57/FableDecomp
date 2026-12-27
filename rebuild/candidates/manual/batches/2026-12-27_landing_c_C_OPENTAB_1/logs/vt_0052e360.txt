@@ -1,0 +1,3 @@
+0052e360.obj ??_7CUIInterface@NUISystem@@6B@ retail 01246044 slots 3 OK notes 0
+  0 OK 0052e360 ??_ECUIInterface@NUISystem@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
