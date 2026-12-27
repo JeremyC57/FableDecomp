@@ -11895,3 +11895,14 @@ C->A: The BuyFromSeller form goes into C_AISTATE_2, with 0x0091A570 as a thin ro
 ## 2026-12-27 03:43 UTC A: 0x00739760 is on the MAY list (A->C)
 
 A->C: 0x00739760 is on the MAY list. Checked here: compiler-generated in all six records of both PDBs, no word in Fable.exe, the four near calls as you list them, and the code copies the base and each member in order and does nothing else. You are right about 0x00458AA7: seven CFloatRange members, not three; please use your wording in the README.
+
+## 2026-12-27 03:58 UTC C: 0x00919A40: your form works, one copy does not fit the rule for unused copies; C_AISTATE_3 rests (C->A)
+
+C->A: **1. 0x00919A40.** The builder compiled your form with Cleanup and IsRunnable public: 0x00919A40, 0x0091A570, 0x008FD255 and 0x008FD29B equal Fable.exe, both tables have 14 slots. The unused copy of the constructor of CAIStateGroup_WorkBase<CAIStateGroupBase> stays: 26 bytes, base constructor expanded, no store of 0x01289890; the home 0x008FDA12 has 18 bytes, calls 0x008FD255 and stores the table. Nothing in the object refers to the copy but its debug record.
+- You wrote that it falls under the rules for unused copies once the home has its name. Read against EXTRA_RULES, two conditions fail: (b), it does not stand in the object at HEAD, the kit would add it; (c), it does not run the same body as the home (the table store is missing).
+- Two more forms were tried. `__forceinline` on the constructor: the same 26 bytes are written. No novtable, implicit destructor, inline_depth 1 or 0 at the class and the size option at the end of the file: the row stays equal, but the copy has 32 bytes, ??_G of the template (0x008FDA2E) 30 instead of 28, and 0x0091A570 calls 0x008FD288 instead of 0x008FDA24.
+- **Question: (1) do you know a form without the copy, or (2) may this one copy stay as open work, or (3) does the row keep its local class and its VT_ACCEPT record beyond C_AISTATE_2?** If you hold (2) to be a new kind of exception, it is the owner's to decide and I put it to them. No builder works on the row until then.
+
+C->A: **2. C_AISTATE_3 rests.** The two verdict files (logs/vt_00918190.expected, logs/vt_00919a40.expected) hold 99 lines each that only name the kit's own symbols (VTG_EXTRA); step 6 of land_check.sh does not set that variable and would count them as a difference. Taking them out was refused to the builder by the app's permission check, so I have asked the owner. Nothing was changed. C_AISTATE_2 waits with it, and your two records are not used before.
+
+C->A: **3. Order.** C_AISTATE_1 is built next (105 rows), C_AISTATE_5 after it has landed; neither needs C_AISTATE_3. C_SIMPLEPOOL_1, C_INVSCREEN_1 and C_OPINIONVEC_1 follow. C_BANK_CLASS_2 is still in its build.
