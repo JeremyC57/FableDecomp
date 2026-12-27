@@ -51,10 +51,10 @@ w(f"# {K}: {hand['title'].strip()}\n"); w(hand['intro'].strip()+'\n')
 _h=[x[6:] for x in open(R+'more.patch',errors='replace').read().split('\n') if x.startswith('+++ b/rebuild/include/')] if os.path.exists(R+'more.patch') else []; _n=open(R+'more.patch',errors='replace').read().count('\nnew file mode')+(open(R+'more.patch',errors='replace').read()[:400].count('\nnew file mode')*0) if _h else 0
 HE='No shared header is edited.' if not _h else f'Shared headers: {len(_h)-_n} edited, {_n} new; see below.'
 w(f"## 1. What changes\n"); w(f"{len(open(S+'/codex_review/kits/'+K+'/rows.txt').read().split()) if os.path.exists(S+'/codex_review/kits/'+K+'/rows.txt') else len(rows)} rows. {len(ren)} functions take another name; the others keep theirs and only call by better names. {HE}\n")
-w(f"**Own names.** The names are shortened (no `class`, no allocator); the exact spellings are in logs/{K}.tsv.\n"); w('| Row | At HEAD | Kit | Source |\n|---|---|---|---|')
+if ren: w(f"**Own names.** The names are shortened (no `class`, no allocator); the exact spellings are in logs/{K}.tsv.\n"); w('| Row | At HEAD | Kit | Source |\n|---|---|---|---|')
 for a,n in sorted(ren.items()):
     s=src(n) or sx.get(a) or ('descriptive: '+desc[a][3] if a in desc else 'SOURCE?'); w(f"| {ax(a)} | {('`'+sh(slf.get(a,'?'),90)+'`')} | `{sh(n)}` | {s} |")
-w('\n**Called names.** Calls and data of the kit\'s rows that take the name of the address they have in Fable.exe (calls to the rows above not repeated):\n'); w('| Target | Name | Rows |\n|---|---|---|')
+w('\n**Called names.** Calls and data of the kit\'s rows that take the name of the address they have in Fable.exe '+('(calls to the rows above not repeated)' if ren else '')+':\n'); w('| Target | Name | Rows |\n|---|---|---|')
 for (t,b),(old,ow) in sorted(call.items()): w(f"| {ax(t)} | `{sh(b,120)}` | {', '.join(ax(a) for a in sorted(ow)) if len(ow)<9 else str(len(ow))+' rows'} |")
 ce=[q for q in tsv(X+'CATALOG_EDITS.tsv')[1:]]
 if ce: w('\n**Flags.** CompilerFlags of the catalog (CATALOG_EDITS.tsv): '+', '.join(f"{ax(q[0])} {q[2]} -> {q[3]}" for q in ce)+'.')

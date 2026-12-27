@@ -19,6 +19,7 @@ TOP='''**On top: what needs reading**
 - **The access is STLport\'s, not a PDB\'s**: no PDB can have the name (see the paragraph on stlport/fable_containers.h below).
 - **Six rows outside the kit change the name they call** without a change in their texts: 0x00A90D60, 0x007B00C0, 0x007B9EC0, 0x00B1A870, 0x00B22670, 0x0067F220.
 - **/Gr is new for 0x00BCD660 and 0x00BCDEE0.**
+- **Four copies that nothing uses are booked in PK_DEBT.tsv**: the copy constructor and the assignment of `CArray<C3DVector>` (homes 0x006F0810 and 0x0075B8D0) in 0x00BCD660 and in 0x00BCDEE0, equal to the copies in the landed 0x00B122C0.
 - **0x00A91640 loses its own form of `vector<C3DVector>::resize`.** The row wrote the function out itself, with 98 bytes for 87 in Fable.exe, and used that copy. The text stands in engine/C3DVector.h now, under a switch. comdat_cmp.py says IDENTICAL for both copies in the row\'s object: `resize` against its home 0x0075C040 and `_M_fill_insert` against its home 0x0075BB00.
 
 '''

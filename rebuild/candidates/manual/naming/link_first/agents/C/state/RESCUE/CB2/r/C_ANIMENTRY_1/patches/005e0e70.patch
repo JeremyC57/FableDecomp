@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/5e/global_CopyBackwardPairULongAnimationEntry005e0e70_005e0e70.cpp b/rebuild/src/compiled/00/5e/global_CopyBackwardPairULongAnimationEntry005e0e70_005e0e70.cpp
+index e26a7b5..d114676 100644
+--- a/rebuild/src/compiled/00/5e/global_CopyBackwardPairULongAnimationEntry005e0e70_005e0e70.cpp
++++ b/rebuild/src/compiled/00/5e/global_CopyBackwardPairULongAnimationEntry005e0e70_005e0e70.cpp
+@@ -19,6 +19,8 @@
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN_FORCEINLINE
++#define FABLE_RETAIL_CANIMATIONENTRY_SIZE_BODIES
+ #include "stlport/fable_containers.h"
+ #include "engine/CAnimationEntry.h"
+ typedef std::pair<unsigned long, CAnimationEntry> CEntryPair;

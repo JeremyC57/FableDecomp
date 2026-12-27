@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/5e/stdvector_Mrangeinsert_005e2c20.cpp b/rebuild/src/compiled/00/5e/stdvector_Mrangeinsert_005e2c20.cpp
+index 57a96a5..6d77b83 100644
+--- a/rebuild/src/compiled/00/5e/stdvector_Mrangeinsert_005e2c20.cpp
++++ b/rebuild/src/compiled/00/5e/stdvector_Mrangeinsert_005e2c20.cpp
+@@ -29,10 +29,8 @@
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+-#define FABLE_RETAIL_CANIMATIONENTRY_SEAT_ASSIGN_PASS27
+-#define FABLE_RETAIL_CANIMATIONENTRY_ASSIGN_SIZE_BODY
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN_FORCEINLINE
+-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_FORCEINLINE
++#define FABLE_RETAIL_CANIMATIONENTRY_SIZE_BODIES
+ #include "rebuild_abi.h"   // at global scope: the DECL opt-in includes it inside namespace std
+ #include "stlport/fable_containers.h"
+ #include "engine/CAnimationEntry.h"

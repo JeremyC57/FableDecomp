@@ -1099,3 +1099,10 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 22:27 tr: 7b gained 1 (strong ??0COpinionReactionMaskDef 00456ce1 in thin rows 00451135 and 00456cff). FableWin: ctor without lines = compiler's own -> make implicit, 00456ce1 joins, needs MAY line of A
 22:29 C_OPENTAB_5 GATES_PASS (ed64a4c80e). tr: 00451135/00451957 now include 00456ce1 directly (one unit); t/units.py new stop; rebuild tr
 22:33 main: _5 stored 2a5f6331bc; units.py copy for TO_B2; later kit C_OPINIONMASK_1 (00456ce1 + unit, implicit ctor, engine/COpinionReactionMaskDef.h, claimed; MAY asked); order tr -> GSITAB -> TALKBASE (send both shas together if ready)
+22:40 A queued _5 (68c673f628); 00456CE1 on MAY list; C_OPINIONMASK_1: member ReactionEnabledDefault +0x39 before the map; header text to main first
+22:42 tr built, 7b ok, but ready.sh: OUTSIDE 4 (00679560, 0067c570 copies of 00451135/00451957) -> look at a real cure (rows join) before proof lines
+22:45 tr: DIFFCOPY_OK.txt 4 proof lines (emu same), README full, sha to main with ask for SHIP_UNUSED_OK=1; next mkkit o7
+22:48 main: yes to tr cd96281cab with SHIP_UNUSED_OK=1, gate now; _5 folders deleted; 00450828 joins C_OPINIONMASK_1 (callers, row list to main)
+22:51 tr gate started wt_cb4_t on 5eb9a6a18c with SHIP_UNUSED_OK=1 (main fixed outside_ok.py)
+22:55 C_OPINIONMASK_1 draft v12/om 10 rows EQUAL (needs MAY 00456ce1, 0045dd05); GSITAB pretrial: 4 clashes to cure
+22:56 asked main: MAY 008abba0 (GSITAB), MAY 0045dd05 + 6 claims + header text (OPINIONMASK). o7: 008abba0 thin on 008a03f0, inline body; mkkit + pretrial 2

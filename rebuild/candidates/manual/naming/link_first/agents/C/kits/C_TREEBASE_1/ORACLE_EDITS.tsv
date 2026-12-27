@@ -1,0 +1,16 @@
+address	field	old	new
+00451135	name	ListNode_AllocateNode_Variant_J	std::_Rb_tree_base<pair<const EOpinionReactionType, bool>>::_Rb_tree_base
+00451182	name	ListNode_AllocateNode_Variant_K	std::_Rb_tree_base<pair<const EOpinionDeedType, bool>>::_Rb_tree_base
+00451957	name	ListNode_Init_J	std::_Rb_tree<EOpinionReactionType>::_Rb_tree
+00451998	name	ListNode_Init_K	std::_Rb_tree<EOpinionDeedType>::_Rb_tree
+004dba62	name	Alloc_24ByteStruct_7	std::_Rb_tree_base<pair<const EObjectAugmentationType, long>>::_Rb_tree_base
+004dbbba	name	Alloc_24ByteStruct_11	std::_Rb_tree_base<pair<void* const, float>>::_Rb_tree_base
+004dd383	name	TextureFormat_Handler_10	std::_Rb_tree<EObjectAugmentationType>::_Rb_tree
+004dd4b1	name	TextureFormat_Handler_15	std::_Rb_tree<void*>::_Rb_tree
+00593351	name	Alloc_48ByteStruct_2	std::_Rb_tree_base<pair<const CDateAndTime, CWideString>>::_Rb_tree_base
+00593b3f	name	HashBucket_Init	std::_Rb_tree<CDateAndTime>::_Rb_tree
+0059af5f	name	Allocate_24Byte	std::_Rb_tree_base<pair<const FRONTEND_SCREEN, NUISystem::CComponent*>>::_Rb_tree_base
+0059b06e	name	Render_InitializeNode_24Byte	std::_Rb_tree<FRONTEND_SCREEN>::_Rb_tree
+0059b32a	name	std::map<T_0059b32a>::map	std::map<FRONTEND_SCREEN, NUISystem::CComponent*>::map
+005bac2e	name	Allocate_24Bytes	std::_Rb_tree_base<pair<const EClothingSuitPart, bool>>::_Rb_tree_base
+005bb066	name	List_InitializeEmpty_24Bytes	std::_Rb_tree<EClothingSuitPart>::_Rb_tree

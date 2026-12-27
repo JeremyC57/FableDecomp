@@ -1,0 +1,155 @@
+diff --git a/rebuild/tests/00/5e/std_copy_005e18b0_test.cpp b/rebuild/tests/00/5e/std_copy_005e18b0_test.cpp
+index 4eee6a9..31d265d 100644
+--- a/rebuild/tests/00/5e/std_copy_005e18b0_test.cpp
++++ b/rebuild/tests/00/5e/std_copy_005e18b0_test.cpp
+@@ -1,100 +1,57 @@
+-// behaviour test for 005e18b0: STLport random-access __copy of (CRC, CAnimationEntry) pairs -- assigns
+-// [first, last) onto result, returns the end of the output, and keeps the component maps' intrusive counts right.
++// Behaviour test for 0x005E18B0, std::__copy over pair<unsigned long, CAnimationEntry>. It links the row's object.
++// [first, last) is assigned forward to result, also over itself further down (erase does that); the entries written over give back their count.
+ #include <cstdio>
+-static int g_destroyed = 0;
+-class CIVCountedPointeeBase { public:
+-    virtual void v00() { }
+-    virtual void Destroy() { ++g_destroyed; }   // slot 1
+-    long m_count;
+-    CIVCountedPointeeBase() : m_count(0) { }
+-    virtual ~CIVCountedPointeeBase() { }
+-};
+-template <class T>
+-class CIVCountedPointer { public:
+-    T* Object;
+-    CIVCountedPointer() : Object(0) { }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            T* object = Object;
+-            if (object) {
+-                if (--object->m_count == 0)
+-                    object->Destroy();
+-                Object = 0;
+-            }
+-            Object = other.Object;
+-            if (Object)
+-                ++Object->m_count;
+-        }
+-        return *this;
+-    }
+-    void Attach(T* p) { Object = p; ++p->m_count; }
+-};
+-class CDefString { public: long TablePos; };
+-class CAnimComponentMap : public CIVCountedPointeeBase { public: };
+-class CAnimationEntry { public:
+-    long                                 BankIndex;
+-    CDefString                           AnimName;
+-    CDefString                           GroupName;
+-    CIVCountedPointer<CAnimComponentMap> Components;
+-};
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+-struct random_access_iterator_tag { };
+-template <class RandomAccessIter, class OutputIter, class Distance>
+-OutputIter __copy(RandomAccessIter first, RandomAccessIter last, OutputIter result, const random_access_iterator_tag&, Distance*)
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Copy@20=??$__copy@PAU?$pair@KVCAnimationEntry@@@std@@PAU12@H@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Components { void** Table; long Count; int Deleted; };
++struct Entry { unsigned long Key; long BankIndex, AnimName, GroupName; Components* Parts; };
++static int g_bad;
++static void __fastcall NotCalled(Components*) { g_bad = 1; }
++static void __fastcall Delete(Components* parts) { if (parts->Count != 0) g_bad = 1; ++parts->Deleted; }
++static void* g_table[] = { (void*)&NotCalled, (void*)&Delete };
++static Components g_parts[40];
++static void Fresh() { g_bad = 0; for (int i = 0; i < 40; ++i) { Components c = { g_table, 0, 0 }; g_parts[i] = c; } }
++// entry number id with this key; it holds one count of component map number id (id 39: an entry without one)
++static Entry Make(unsigned long key, int id)
++{
++    Entry e = { key, 100 + id, 200 + id, 300 + id, id == 39 ? 0 : &g_parts[id] };
++    if (e.Parts) ++e.Parts->Count;
++    return e;
++}
++static bool Is(const Entry& e, unsigned long key, int id)
++{
++    return e.Key == key && e.BankIndex == 100 + id && e.AnimName == 200 + id && e.GroupName == 300 + id && e.Parts == (id == 39 ? 0 : &g_parts[id]);
++}
++static bool Held(int id, long count, int deleted) { return g_parts[id].Count == count && g_parts[id].Deleted == deleted; }
++static bool Untouched(const void* p, unsigned n) { for (unsigned i = 0; i < n; ++i) if (((const unsigned char*)p)[i] != 0xCD) return false; return true; }
++extern "C" Entry* __fastcall Copy(Entry* first, Entry* last, Entry* result, const char* tag, int*);
++
++static int Run()
+ {
+-    for (Distance n = last - first; n > 0; --n) {
+-        *result = *first;
+-        ++first;
+-        ++result;
++    for (int gap = 1; gap < 4; ++gap) for (int n = 0; n + gap < 8; ++n) {
++        Entry e[10]; char tag = 0; Fresh(); std::memset(e, 0xCD, sizeof e);
++        for (int i = 0; i < n + gap; ++i) e[1 + i] = Make(50 + i, i == 3 ? 39 : i);
++        if (Copy(&e[1 + gap], &e[1 + gap + n], &e[1], &tag, 0) != &e[1 + n]) return 1;
++        int held[40] = { 0 };
++        for (int i = 0; i < n + gap; ++i) {
++            int from = i < n ? i + gap : i;
++            if (!Is(e[1 + i], 50 + from, from == 3 ? 39 : from)) return 2;
++            ++held[from];
++        }
++        for (int i = 0; i < n + gap; ++i) if (i != 3 && !Held(i, held[i], held[i] ? 0 : 1)) return 3;
++        if (!Untouched(&e[0], sizeof e[0]) || !Untouched(&e[1 + n + gap], sizeof e[0])) return 4;
+     }
+-    return result;
++    return 0;
+ }
+-typedef pair<unsigned long, CAnimationEntry> CAnimationEntryPair;
+-static CAnimComponentMap g_maps[4];
++
+ int main()
+ {
+-    CAnimationEntryPair src[4];
+-    CAnimationEntryPair dst[6];
+-    int i = 0;
+-    int ok = 1;
+-    for (i = 0; i < 4; ++i) {
+-        src[i].first = 0x1000u + i;
+-        src[i].second.BankIndex = i + 1;
+-        src[i].second.AnimName.TablePos = i * 10;
+-        src[i].second.GroupName.TablePos = i * 20;
+-        src[i].second.Components.Attach(&g_maps[i]);
+-    }
+-    for (i = 0; i < 6; ++i) {
+-        dst[i].first = 0;
+-        dst[i].second.BankIndex = -1;
+-        dst[i].second.AnimName.TablePos = -1;
+-        dst[i].second.GroupName.TablePos = -1;
+-    }
+-    dst[0].second.Components.Attach(&g_maps[3]);       // overwritten: map 3 loses this reference
+-    random_access_iterator_tag tag;
+-    CAnimationEntryPair* end = __copy(src, src + 4, dst, tag, (int*)0);
+-    if (end != dst + 4) ok = 0;
+-    for (i = 0; i < 4; ++i) {
+-        if (dst[i].first != 0x1000u + i || dst[i].second.BankIndex != i + 1 || dst[i].second.AnimName.TablePos != i * 10
+-            || dst[i].second.GroupName.TablePos != i * 20 || dst[i].second.Components.Object != &g_maps[i])
+-            ok = 0;
+-        if (g_maps[i].m_count != 2) ok = 0;            // the source and the copy
+-    }
+-    if (dst[4].second.BankIndex != -1 || dst[4].second.Components.Object != 0) ok = 0;
+-    if (g_destroyed != 0) ok = 0;
+-    // an empty range copies nothing and returns result
+-    if (__copy(src, src, dst + 5, tag, (int*)0) != dst + 5 || dst[5].second.BankIndex != -1) ok = 0;
+-    // reassignment moves one reference from the old map to the new one
+-    dst[4].second.Components.Attach(&g_maps[0]);
+-    for (i = 0; i < 4; ++i) src[i].second.Components = CIVCountedPointer<CAnimComponentMap>();
+-    if (g_maps[0].m_count != 2 || g_maps[1].m_count != 1) ok = 0;
+-    __copy(dst + 1, dst + 2, dst + 4, tag, (int*)0);   // map 0: 2 -> 1, map 1: 1 -> 2
+-    if (g_maps[0].m_count != 1 || g_maps[1].m_count != 2 || dst[4].first != 0x1001u || g_destroyed != 0) ok = 0;
+-    if (!ok) { std::printf("005e18b0_TEST FAIL\n"); return 1; }
++    int failed = Run();
++    if (failed || g_bad) { std::printf("005e18b0_TEST FAIL at %d, bad call %d\n", failed, g_bad); return 1; }
+     std::printf("005e18b0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

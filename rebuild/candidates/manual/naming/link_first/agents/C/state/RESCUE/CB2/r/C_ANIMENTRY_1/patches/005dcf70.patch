@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70.cpp b/rebuild/src/compiled/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70.cpp
-index 31fa355..c2c922e 100644
+index 31fa355..ff00de7 100644
 --- a/rebuild/src/compiled/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70.cpp
 +++ b/rebuild/src/compiled/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70.cpp
-@@ -1,48 +1,36 @@
+@@ -1,48 +1,35 @@
 -// 005dcf70 NErase005dcf70::Manager::RemoveMatching (catalog CParticleMorphs_FindAndSortByName does not fit: body erases CRC+CDefString-matching entries)
 -// Flags: /O2 /Oy /W3
 -// Leaf: ?RemoveMatching@Manager@NErase005dcf70@@QAEXABUCCharString@2@@Z
@@ -72,7 +72,6 @@ index 31fa355..c2c922e 100644
 +#define FABLE_RETAIL_CANIMATIONSET_ANIMS
 +#define FABLE_RETAIL_CANIMATIONSET_REMOVE
 +#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_FORCEINLINE
-+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR
 +#define FABLE_RETAIL_CANIMATIONENTRY_SEAT_ASSIGN_PASS27
 +#define FABLE_RETAIL_CANIMATIONENTRY_ASSIGN_SIZE_BODY
 +#define FABLE_RETAIL_CANIMATIONENTRY_DTOR_SIZE_BODY

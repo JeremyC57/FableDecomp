@@ -72,12 +72,13 @@ private:
     void SetHelpBarString();                                                                          // 0x009EB2C0
     CConsoleInputBase* GetRegisteredConsoleInput(const CCharString& name);                            // 0x009EB220
 public:
+    void SendMessageToUser(const CCharString& message);                                               // 0x009EB260
     static void FABLE_FASTCALL ConsoleConsoleListContainingString(CConsole&, const std::vector<CGenericVar>&);   // 0x009EB590
 private:
 #else
     unsigned char RegisteredConsoleInputs[0xC]; // +0x40 TInputsMap
 #endif
-#if defined(FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS) || defined(FABLE_RETAIL_CCONSOLE_HISTORY)
+#if defined(FABLE_RETAIL_CCONSOLE_HISTORY) && !defined(FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS)
 public:
     void SendMessageToUser(const CCharString& message);                                               // 0x009EB260
 private:

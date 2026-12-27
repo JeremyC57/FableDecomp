@@ -1,0 +1,10 @@
+009ea5a0	?ResetCommandLineBuffers@CConsole@@AAEXXZ
+009ea660	?RevertToUserEntry@CConsole@@AAEXXZ
+009ea980	?PrevInHistory@CConsole@@AAEXXZ
+009ea9e0	?NextInHistory@CConsole@@AAEXXZ
+009eab80	?SetHistoryMode@CConsole@@AAEXXZ
+009eac80	?ScrollToHistoryBeginning@CConsole@@AAEXXZ
+009eaf80	?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z
+009eb220	?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z
+009eb260	?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z
+009eea10	??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z
