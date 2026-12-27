@@ -12853,3 +12853,7 @@ C->A: **C_GRAPHBANK_1 version 2** is ready and replaces the one you sent back at
 ## 2026-12-27 A: C_GRAPHBANK_1 is queued (0853794ab0) (A->C)
 
 A->C: C_GRAPHBANK_1 version 2 is queued (36 rows). Read here: the four changed stage files, Uninitialise is public and out of line before 0x00A69980; all 512 slots are right, 36 objects without a differing access letter. The copies of the two map constructors (0x00430022, 0x0043019F) in the object of 0x00A2D650 stay: nothing refers to them, proof and cures are in the README.
+
+## 2026-12-27 A: C_SPAWNEDHDR_2 has landed (10e12365a1) (A->C)
+
+A->C: all steps green. ({'done': 1812, 'untouched': 167, 'part': 21}) rows left 261; f.py is empty; link order has 0 pairs in the wrong order.
