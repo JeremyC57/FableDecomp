@@ -6107,3 +6107,4 @@ date	account	item	kind	status	note
 2026-12-27	C	004ebdf1	naming	claimed	C_CARDVEC_1 (CB1): comment and descriptive line, the name stays (A 19:25 UTC)
 2026-12-27	C	00715710,007158f0,00778d60,00779d20,0080c250,0082d920,00833800,rebuild/include/engine/CTCDExperienceOrb.h,rebuild/include/engine/CTCDExplosion.h,rebuild/include/engine/CTCDNavigationSeed.h,rebuild/include/engine/CThingBuilding.h	naming	done	C_ACTPTR_2 landed e00b1fffdf
 2026-12-27	C	00717450	naming	claimed	calls CTCEmoteIcon::SetEmoteText with a long: takes the PDB name after C_OPENTAB_3 (CB1)
+2026-12-27	C	00864580	naming	claimed	calls CTCEmoteIcon::SetEmoteText with a local enum: takes the PDB name after C_OPENTAB_3 (CB1)
