@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00456cff   WARN STANDIN_LEAF ??_GCOpinionReactionMaskDef@@UAEPAXI@Z (catalog COpinionReactionMaskDef::`scalar_deleting_destructor'; names another function)
+00456cff   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00456cff RELOCATION_MATCH COpinionReactionMaskDef::??_GCOpinionReactionMaskDef@@UAEPAXI@Z
