@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+00a22330	CSBCCorridor	`scalar deleting destructor'	ScalarDeletingDestructor_CSB_Derived_00a22330	_unattributed
+00b2e340	CCountedPointer<CGraphicBankStateBlock>	CCountedPointer	CCountedPointer_00b2de90	CCountedPointer_00b2de90
