@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d7dd80	?Main@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ	?Main@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ	?RegisterFilter@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+00d83dc0	?Main@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@EAEXXZ	?Main@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@EAEXXZ	?RegisterFilter@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+00d88540	?Main@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@EAEXXZ	?Main@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@EAEXXZ	?RegisterFilter@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
