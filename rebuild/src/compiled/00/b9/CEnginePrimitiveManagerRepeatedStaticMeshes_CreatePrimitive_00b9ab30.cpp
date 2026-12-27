@@ -34,13 +34,7 @@ void* __cdecl operator new(size_t);   // 0x00BFEA1A
 #include "engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h"
 #include "engine/CEngineInternalPrimitiveRepeatedStaticMesh.h"
 #include "engine/CEngineScene.h"
-
-namespace NEnginePrimitiveManagerRepeatedStaticMeshes {
-struct CAddMeshDesc {
-    unsigned char _pad[0x58];
-    bool          Persistent;                       // +0x58
-};
-}
+#include "engine/NEnginePrimitiveManagerRepeatedStaticMeshes_CAddMeshDesc.h"
 
 CEnginePrimitiveHandle CEnginePrimitiveManagerRepeatedStaticMeshes::AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc)
 {

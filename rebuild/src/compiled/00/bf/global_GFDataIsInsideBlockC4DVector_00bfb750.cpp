@@ -6,14 +6,7 @@
 // Shape: the null test returns a literal `false` (8-bit `xor al,al`); the range test is one `&&` expression whose bool
 // VC7.1 materialises in the full register (`mov eax,1` / `xor eax,eax`). Both compares are unsigned pointer compares
 // (`jb` / `jae`), the end of the block formed as `block + size` (`add edx,ecx`).
+#include "engine/GFRelocateData.h"
 class C4DVector;
 
-template <class T>
-bool __fastcall GFDataIsInsideBlock(T& pointer, void* block, long size)
-{
-    if (pointer == 0)
-        return false;
-    return (void*)pointer >= block && (void*)pointer < (void*)((char*)block + size);
-}
-
-template bool __fastcall GFDataIsInsideBlock<C4DVector*>(C4DVector*&, void*, long);
+template bool FABLE_FASTCALL GFDataIsInsideBlock<C4DVector*>(C4DVector*&, void*, long);

@@ -4,6 +4,9 @@
 #include "engine/CLocalDetailPrimitiveMeshZSpriteBatch.h"
 #include "engine/C4DVector.h"
 #include "engine/RepeatedStaticMeshSubsection.h"
+#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEREPEATEDMESH_SETUPPRIMITIVEDESC
+#include "engine/NEnginePrimitiveManagerRepeatedStaticMeshes_CAddMeshDesc.h"
+#endif
 
 // Ego_r TPI 0x5b54f; matching fields and virtual overrides in FableWin.
 class CLocalDetailPrimitiveRepeatedMesh : public CLocalDetailPrimitiveBase {
@@ -22,6 +25,10 @@ public:
     virtual void OnPostRelocation();
     virtual void RelocateData(long, void*, void*, long);
 private:
+#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEREPEATEDMESH_SETUPPRIMITIVEDESC
+    // Opt-in (rows 0x00BF9BC0, 0x00BF9CC0, 0x00BFABA0): private in Ego_r.pdb and FableWin.pdb.
+    NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc SetupPrimitiveDesc();   // 0x00BF9BC0
+#endif
     float MaxObjectScale;
     long ObjectCount;
     long SubSectionsCount;

@@ -43419,7 +43419,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bf9aa0	ClipPrimitive	CLocalDetailPrimitiveBase	__thiscall	bool	5	CLocalDetailPrimitiveBase *,CLocalDetailObjectCollectionType *,CEngineCamera *,bool,ulong	1	yes	accepted									
 00bf9b40	OnPostRelocation	CLocalDetailPrimitiveRepeatedMesh	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00bf9b90	OnPostRelocation	CLocalDetailPrimitiveMeshZSpriteBatch	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00bf9bc0	SetupPrimitiveDesc	_global	__thiscall	CAddMeshDesc	1	CLocalDetailPrimitiveRepeatedMesh *	1	yes	accepted									
+00bf9bc0	SetupPrimitiveDesc	CLocalDetailPrimitiveRepeatedMesh	__thiscall	CAddMeshDesc	1	CLocalDetailPrimitiveRepeatedMesh *	1	yes	accepted									
 00bf9cc0	RelocateData	CLocalDetailPrimitiveRepeatedMesh	__thiscall	void	5	CLocalDetailPrimitiveRepeatedMesh *,long,void *,void *,long	1	yes	accepted									
 00bf9fa0	SetupPrimitiveDesc	CLocalDetailPrimitiveMeshZSpriteBatch	__thiscall	CAddPrimitiveDesc	1	CLocalDetailPrimitiveMeshZSpriteBatch *	1	yes	accepted									
 00bfa0f0	Load	CLocalDetailPrimitiveMesh	__thiscall	bool	2	CLocalDetailPrimitiveMesh *,CDataInputStream *	1	yes	accepted									

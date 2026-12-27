@@ -1,0 +1,12 @@
+??0C3DBoundingBox@@QAE@ABV0@@Z
+??0C3DBoundingSphere@@QAE@ABV0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@PBVC3DMeshInfo@@JPAVC4DVector@@1PBMPBUCSubsectionElement@1@PBEMABVC3DBoundingBox@@ABVC3DBoundingSphere@@MABVCEngineFadeDistance@@KJM_NK@Z
+??0CEngineFadeDistance@@QAE@MM@Z
+?HasLandscapeNormalLighting@CLocalDetailObjectCollectionType@@QBE_NXZ
+?PeekAlphaMipBias@CLocalDetailObjectCollectionType@@QBEMXZ
+?PeekAlphaRef@CLocalDetailObjectCollectionType@@QBEJXZ
+?PeekFadeEndBeforeVideoOptionModifier@CLocalDetailObjectCollectionType@@QBEMXZ
+?PeekFadeStartBeforeVideoOptionModifier@CLocalDetailObjectCollectionType@@QBEMXZ
+?PeekMesh@CLocalDetailObjectCollectionType@@QBEPBVC3DMeshInfo@@XZ
+?PeekWindSkewRandomFactor@CLocalDetailObjectCollectionType@@QBEMXZ

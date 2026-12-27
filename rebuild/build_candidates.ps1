@@ -240640,6 +240640,7 @@ $catalog = @(
         Module = 'CLocalDetailPrimitiveRepeatedMesh'
         Source = '00/bf/CLocalDetailPrimitiveRepeatedMesh_SetupPrimitiveDesc_00bf9bc0.cpp'
         TestSource = '00/bf/CLocalDetailPrimitiveRepeatedMesh_SetupPrimitiveDesc_00bf9bc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS127'
         PassPattern = '00bf9bc0_TEST PASS'
     }
     [pscustomobject]@{
@@ -240661,6 +240662,7 @@ $catalog = @(
         Module = 'CLocalDetailPrimitiveRepeatedMesh'
         Source = '00/bf/CLocalDetailPrimitiveRepeatedMesh_AddObjectsToPrimitiveRenderer_00bfaba0.cpp'
         TestSource = '00/bf/CLocalDetailPrimitiveRepeatedMesh_AddObjectsToPrimitiveRenderer_00bfaba0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS100'
         PassPattern = '00bfaba0_TEST PASS'
     }
     [pscustomobject]@{

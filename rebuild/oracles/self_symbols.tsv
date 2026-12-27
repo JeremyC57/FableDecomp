@@ -21905,7 +21905,7 @@ address	symbol	status	leaf_given
 00bf9aa0	?ClipPrimitive@CLocalDetailPrimitiveBase@@QAE_NPBVCLocalDetailObjectCollectionType@@ABVCEngineCamera@@_NK@Z	RELOCATION_MATCH	ClipPrimitive
 00bf9b40	?OnPostRelocation@CLocalDetailPrimitiveRepeatedMesh@@UAEXXZ	RELOCATION_MATCH	?OnPostRelocation@CLocalDetailPrimitiveRepeatedMesh@@UAEXXZ
 00bf9b90	?OnPostRelocation@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXXZ	RELOCATION_MATCH	?OnPostRelocation@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXXZ
-00bf9bc0	?SetupPrimitiveDesc@RepeatedMeshView@@QAE?AUCAddMeshDesc@@XZ	MATCH	SetupPrimitiveDesc
+00bf9bc0	?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ	MATCH	?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ
 00bf9cc0	?RelocateData@CLocalDetailPrimitiveRepeatedMesh@@UAEXJPAX0J@Z	RELOCATION_MATCH	RelocateData
 00bfa0f0	?Load@CLocalDetailPrimitiveMesh@@UAE_NAAVCDataInputStream@@@Z	RELOCATION_MATCH	?Load@CLocalDetailPrimitiveMesh@@UAE_NAAVCDataInputStream@@@Z
 00bfa8a0	?RelocateData@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXJPAX0J@Z	RELOCATION_MATCH	?RelocateData@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXJPAX0J@Z

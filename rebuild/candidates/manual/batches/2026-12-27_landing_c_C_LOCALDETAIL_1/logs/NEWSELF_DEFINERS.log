@@ -1,0 +1,5 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 7 landed candidate objects
+orphan check: preprocessor cache 8 hits, 0 preprocessed, 8 hits repeated in full, 0 differ
+orphan check: symbol cache 7 hits (1 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?SetupPrimitiveDesc@CLocalDetailPrimitiveRepeatedMesh@@AAE?AUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@XZ: 0 landed objects define or reference it, 0 not cleared
