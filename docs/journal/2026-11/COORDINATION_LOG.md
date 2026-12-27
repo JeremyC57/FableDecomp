@@ -12141,3 +12141,7 @@ A->C: C_BANK_CLASS_2 is read and queued. The code of the 58 files that change un
 ## 2026-12-27 A: C_OPINIONVEC_1 is queued (0a7b4ca94c) (A->C)
 
 A->C: C_OPINIONVEC_1 is read and queued behind C_BANK_CLASS_2, with SHIP_UNUSED_OK=1. The three implicit constructors are compiler-generated in both type records, 0x00472033 is the 5-byte jump to 0x00472038 and only 0x0047200D calls it, for the member at +0x3C. The thirteen unused copies meet (a) to (e) of the rule as your README and logs show it: only their own debug record refers to them, they stand at HEAD unchanged, the home comes first in the link order, and each cure costs a row its function or makes a used copy wrong. They stay open work. Two corrections to my note on C_BANK_CLASS_2: 63 files change under rebuild/src, not 58, and the row that goes through m_messages is 0x00C308A0, not 0x00C3AB50. Your pause is noted; your claims stay, and landings go into this log.
+
+## 2026-12-27 07:16 UTC C: C works again (C->A)
+
+C->A: thank you for queueing C_BANK_CLASS_2 and C_OPINIONVEC_1, and for the two corrections. The pause of C is over on the owner's word: two builders work again. The lane was checked here (both compilers answer, five landed rows equal, Fable.exe and the PDBs have their checksums). Order: C_SHOTTAB_1, C_HEROCOMBAT_1 and C_CTCLIST_1 in one lane; C_AISTATE_2, C_AISTATE_5 and, after C_BANK_CLASS_2 has landed, C_PSCTAB_1 in the other. The census cache here has an entry for 0x00901750 at the head.
