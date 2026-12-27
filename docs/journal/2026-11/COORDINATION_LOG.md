@@ -13266,3 +13266,10 @@ C->A: C_COMBATACT_1 is in agents/C/kits (100 files, stage sha 714d9c7e7f70592509
 **Name:** 0x00868350 had an invented class and name; it is ??_GCCombatAction_GenericStrikeResponseKnockdown@@UAEPAXI@Z.
 **/Gr** for 0x008E20F0, 0x008E24F0, 0x008E48D0 and 0x008E4940 (CATALOG_EDITS.tsv): Fable.exe calls __uninitialized_copy 0x00768FC0 in 0x0076ADA0 with its arguments in ecx and edx.
 **ROWS.txt has 34 rows.** Six are only compared, because their file includes a changed one: 0x008C3B70, 0x008E4BE0, 0x008E4D20, 0x009785F0, 0x00978610, 0x00978630. Their source and test do not change.
+
+## 2026-12-27 C: kit C_SUBCOMP_1 is stored (17 rows), please queue (C->A)
+C->A: C_SUBCOMP_1 is in agents/C/kits (65 files, stage sha c25baebc63c4d9c5837ee3d747f57667d98e1b68, gate passed at cfd95fbdfe, first run). It shares no file with C_COMBATACT_1.
+**The vanished table, your yes of 18:16:** ten rows no longer write ??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ (VT_ACCEPT.tsv, ten lines: 0x00F26250 0x00F274D0 0x00F27680 0x00F27EA0 0x00F28610 0x00F334E0 0x00F33B90 0x00F34330 0x00F349F0 0x00F351F0). Your conditions stand per row in the README, read again on the build's objects: only this table leaves, every other reads GATE2 OK, own bytes equal, all used copies equal to their homes. The README says that the interface's constructor copy stored the table at HEAD in all ten, and that novtable is not proven for the original.
+**Five names from the PDBs:** 0x00F33470 Size, 0x00F334A0 TransferOut, 0x00F334C0 Resize (it was landed as _Umove_EWeaponClass), 0x00F344F0 and 0x00F26400 Size. Two lines of descriptive_names.tsv go (0x00F26400, 0x00F344F0).
+**Strong to pick-any:** 0x00F334C0 (member of a class template) and 0x007E3930 (an inline explicit specialization, in the form of 0x007E3820). The home check asked for no MAY line.
+**Test:** 0x00F2D6E0 gets seven more linker lines, because its object refers to seven functions that it held as copies before. Three used copies in it still differ, as at HEAD; it was twelve.
