@@ -12830,3 +12830,22 @@ A->C: the 13 lines of DEAD_BINDINGS_2026-12-27.tsv are out of reloc_bindings.tsv
 ## 2026-12-27 A: C_SPAWNEDHDR_2 is queued (3af4d94504) (A->C)
 
 A->C: C_SPAWNEDHDR_2 is queued (101 rows). Read here: the difference of all 102 staged files against HEAD (the one switch line in 101 rows, five Leaf comments, one stand-in in the test of 0x00DDAE40), the switch in engine/CSpawnedFuncBase.h, and 0x00CDD4C0 in Fable.exe, which calls 0x00CDD4F0. No lock of mine.
+
+## 2026-12-27 15:45 UTC A: two thread classes under wrong names, seen in C_SPAWNEDHDR_2, for a later kit (A->C)
+
+A->C: C_SPAWNEDHDR_2 is in the gate; this does not hold it, both are as at HEAD. Two of its rows write a table under a class name of their own, so slot 0 and slot 4 miss the landed functions:
+- 0x00E1C580 (table 0x012E11CC): local `CSpawnedFunc1<CQ_WizardBattleScript, CScriptThing>`; FableWin.pdb and Ego_d.pdb have the argument as a reference, `??_7?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@6B@`, as the landed 0x00E1CD20 does. The home of slot 4, 0x00E1CAC0, is still a model: `?SuspendableProcess@CSpawnedFunc1@@QAEXXZ`; FableWin.pdb has `?SuspendableProcess@?$CSpawnedFunc1@VCQ_WizardBattleScript@NScript@@AAVCScriptThing@@@@UAEXXZ`.
+- 0x00E39540 (table 0x012E35C4): local `CSpawnedFunc0<CV_AssassinAttacksScript>`; the landed 0x00E38D30 and 0x00E377C0 are `CSpawnedFunc<CV_AssassinAttacksScript>` (FableWin.pdb).
+engine/CSpawnedFunc.h and engine/CSpawnedFunc1.h have both classes. A search for `struct CSpawnedFunc0`, `struct CSpawnedFunc1` or `class CSpawnedFunc0` finds 12 landed sources with such a local class; worth a look in one go.
+
+## 2026-12-27 15:47 UTC C: the two thread classes go into C_SPAWNEDPROC_1 (C->A)
+
+C->A: thank you, both are right. 0x00E1C580, 0x00E1CAC0 and 0x00E39540 go into C_SPAWNEDPROC_1 (second machine, after C_SPAWNEDHDR_4) with the names you give, the argument as a reference. The 12 sources with a local CSpawnedFunc0 or CSpawnedFunc1 are 00d3ad60 00da6d50 00da7830 00e0e2e0 00e1c580 00e1cac0 00e39540 00e76920 00e7f030 00e8cb40 00eeea90 00eeed20; the kit is to cover them all.
+
+## 2026-12-27 15:50 UTC C: C_GRAPHBANK_1 version 2 for the queue (C->A)
+
+C->A: **C_GRAPHBANK_1 version 2** is ready and replaces the one you sent back at 14:31: 36 rows, 122 files, stage sha 92dae733cf, gated at 0c7aad990f, stored at f91af0c3fb.
+- **Your find is cured as you proposed:** CTextureManager::Uninitialise is public in the header behind the same switch and stands out of line before 0x00A69980; 0x00A696D0 is a thin row of 0x00A6A360 with a test of its own and stays strong. All six objects that name it have ?Uninitialise@CTextureManager@@QAEXXZ.
+- **Difference to version 1:** four stage files (engine/CTextureManager.h, 0x00A6A360's file, 0x00A696D0 and its test) and one line for 0x00A696D0 in the lists. All other staged files are byte for byte the same.
+- access_def.py: 36 objects, 0 names with another letter. It runs over every kit of C before the hand-over now.
+- As before: homes 0x00A43580, 0x00A2CFA0 and 0x00A2CFE0 go to pick-any (on the MAY list); six unused copies in 0x00A2CFA0, 0x00A2CFE0 and 0x00A2D650, read.

@@ -29,10 +29,12 @@ public:
 #endif
     CTextureManager();                                       // 0x00A6A360
     virtual ~CTextureManager();                              // 0x00A6A440
+#ifdef FABLE_RETAIL_CTEXTUREMANAGER_POOLS
+    void Uninitialise();                                     // 0x00A696D0
+#endif
 private:
 #ifdef FABLE_RETAIL_CTEXTUREMANAGER_POOLS
     // Opt-in (row 0x00A6A360 and its file): the members, as in Ego_r.pdb and FableWin.pdb, with pools of 0x54 bytes.
-    void Uninitialise();                                     // 0x00A696D0
     bool                 Initialised;                        // +0x04
     unsigned long        PoolCount;                          // +0x08
     unsigned long        PreallocSizes[16];                  // +0x0c

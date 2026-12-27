@@ -6023,3 +6023,6 @@ date	account	item	kind	status	note
 2026-12-27	C	004e48a7,rebuild/include/engine/CTCSearchableContainer.h,rebuild/include/engine/CTCContainer.h,rebuild/include/engine/CTCContainerRewardHero.h	naming	claimed	C_CTCPLAIN_1 (D2), added rows
 2026-12-27	C	007b6c90	naming	claimed	C_CTCPLAIN_1 (D2): deleting destructor of CTCCrateStack as a thin row of 0x007B6610
 2026-12-27	C	kit C_PGUIDEF_1 (85 rows and its headers)	naming	done	landed 4abe44eb5f
+2026-12-27	C	rebuild/include/engine/CVillageDef.h,rebuild/include/engine/CPlayer.h,rebuild/include/engine/CTCHeroMorph.h	naming	claimed	C_OPENTAB_2 (CB1): opt-ins only; the editors' rows are free (A, 2026-12-24)
+2026-12-27	C	00d7fe90,00d374a0	naming	claimed	C_THINGDTOR_1 (second machine, D1): copies of the deleting destructor of CScriptThing
+2026-12-27	C	rebuild/include/engine/CTestTheInventoryScript.h	naming	claimed	C_SPAWNEDPROC_1 (second machine, D1): two declarations behind a switch
