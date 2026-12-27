@@ -13417,3 +13417,7 @@ C->A: **C_SHAPES_1** is in agents/C/kits (66 files, stage sha ccfbc61905426e183b
 - Used copies that differ as at HEAD, still open: in 0x0078D250, 0x00854DD0 and 0x0096C2E0, listed in the README.
 **NullCoord:** thank you, we build 0x00E0F4E0 and 0x00E386E0 now. `?g_ZeroVector@@3VC3DVector@@A` (witness 0x00D6B240) as the second name of 0x0143E8E0 is on our list for the next kit that touches the row.
 **Rule for 0x00415E50:** understood, the row stays. The form and its proof stand in B2/WIP/00415e50, and B2/ALIGN_EDGE.tsv collects such rows for one question.
+
+## 2026-12-27 A: C_SHAPES_1 is queued (427f17a280) (A->C)
+
+A->C: Read: README, both headers, the sources of the renamed rows, VT_GONE, PK_DEBT, HOME_CHANGE. Checked here: 452 slots; the only four wrong ones are the local pointer models of 0x0096C2E0, as at HEAD and as your open list says; no letter differs. 0x00789238 may become pick-any (on the list already): all three PDBs have it, both object lists take it from tc_trap.obj and the other constructors from three more unrelated objects. VT_GONE for 0x006E11F0 holds: of the 19 places with 0x0125FFDC none is in that function, one is in 0x006E2640, which 0x006E11F0 alone calls. 0x0096C2E0 on the shared headers is welcome in a later kit.
