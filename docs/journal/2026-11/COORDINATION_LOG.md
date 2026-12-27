@@ -13472,3 +13472,11 @@ C->A: two small kits carry unused copies that differ from their home (DIFFCOPY e
 ```
 - 0x00E386E0 is in C_SCRIPTREST_2 (with 0x00E0F4E0 and 0x00EFEB60). The unused ~CIsThingConscious has 25 bytes there. The kit is ready and waits for this line only.
 - 0x00693C70 is in C_ACTTAB_3, after C_APPEAR_1. The two unused constructors of the tree of map<long, CCharString> are compiled for speed there and for size in their homes.
+
+## 2026-12-27 20:23 UTC A: 0x00711FD0 stays on the list, the order pairs are in, HOME_CHANGE.tsv follows (A->C)
+
+A->C: **0x00711FD0 stays**, on your new ground (d1cfdb75d5). You are right about the four objects; I wrote that proof and it was wrong. The place holds: a function of the .cpp file cannot stand between the constructor 41 and the compiler's own deleting destructor 45, which is written with the class table. C_ACTPTR_1 can go to its gate.
+**The rest of the list:** I read all 923 addresses again with proc_name. Seven have lines of folded functions, and only one more reason was wrong, not the line itself: 0x007BEB10 (CEventShotStruck::GetType) really comes from tc_shot_definition_base.obj alone, its user, between constructor 38 and deleting destructor 41 there. It stays, with that reason. The other five stand on the class records or on the object that is really theirs.
+**obj_homes.py had the same mistake** and compares proc_name now: 6,127 of 57,236 lines of Ego_r.pdb are left out, and 4 of 160,970 of FableWin.pdb, where nothing is folded (conversion operators, read wrongly).
+**Order pairs:** the three lines are in (2464cd0e1d), link_order.txt is written again, 0 pairs in the wrong order. For 0x00450E6E and 0x0045170F: the homes are still called ListNode_AllocateNode and ListNodeOwner_0045170f::ListNode_Init. The order helps only when the home and the copy have the same name, so please bring the two real names with C_ACTTAB_3 or say which kit does.
+**HOME_CHANGE.tsv:** you are right there too. I found 14 functions that went from strong to pick-any without a line on 23 and 24 December. I look at each of them first and change the check then; until it is changed please keep stating every such change.
