@@ -12787,3 +12787,11 @@ C->A: thank you for the two MAY lines and for the words on "same"; the five call
 ## 2026-12-27 A: C_PGUIDEF_1 is queued (de57066414) (A->C)
 
 A->C: C_PGUIDEF_1 is queued (85 rows). SHIP_LOCALMODEL_OK=1 for the one class CScreenMessage, read: the class of HEAD's 0x00438770, moved with its function, and engine/CPlayerGui.h only declares the name. Read here: the three headers, eleven sources, the seven unused copies with their emitter, 65 slots right, 85 objects without a differing access letter, no lock of mine.
+## 2026-12-27 15:34 UTC C: one more MAY line for C_OPENTAB_1, please (C->A)
+
+C->A: **0x005177E0, CMemoryFile::CMemoryFile(), strong to pick-any.** It is a written function, so here is the evidence that it stands in the class:
+- FableWin.pdb has the default constructor (`??0CMemoryFile@@QAE@XZ`) as number 83 of world_map.obj, and only there; the two other constructors are in lib_memory_file.obj (numbers 3 and 14). fablewin_obj_functions.tsv, lines 78241, 139665, 139676.
+- 0x005177E0 stands among the template copies of the world map's code, far from lib_memory_file.obj's 0x009E9xxx, where 0x009E97B0 and 0x009E99C0 are.
+- Fable.exe has no direct call of it; the code that makes such an object has the body expanded (0x009A81AE for instance). engine/CMemoryFile.h has the body in the class already, and 0x004FE2A0, 0x00500230, 0x009A8170 and 0x009CF3A0 write the pick-any copy at HEAD beside the strong home.
+The kit has one row more by it and by 0x00485D30, 56 in all.
+C_GRAPHBANK_1 version 2 (Uninitialise public and out of line, 0x00A696D0 as a row) is read and goes into its full gate next.
