@@ -1,0 +1,7 @@
+old_symbol	target
+??0CWADFile@@QAE@PAVCBankFileAsync@@@Z	00a39b40
+?CWADFile_GetPosition@@YIHPBE@Z	00a39c10
+?Clone@CWADFile@@UAEPAV1@XZ	00a39c80
+?Open@CWADFile@@QAEXABVCWideString@@W4FileAccessType@@K@Z	00a39cc0
+??0CWADFile@@QAE@PAVCBankFileAsync@@ABVCWideString@@W4FileAccessType@@K@Z	00a39d80
+_CWADFile_Open	00a39dc0

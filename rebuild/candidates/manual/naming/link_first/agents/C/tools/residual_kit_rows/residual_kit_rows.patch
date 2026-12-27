@@ -1,0 +1,61 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+@@ -1099,7 +1099,7 @@
+         if (NUM.N(p), t) not in hasn and not per_file(p) and not any(c[0] == 'add' and NUM.N(c[1]) == NUM.N(p) and c[2] == t for c in tch):
+             tch.append(('add', p, t, o, 'respell_batch %s: the PDB spelling, bound by %s' % (kid, o)))
+     tch += number_adds(getattr(a, '_num', {}), ok, tabset, tch)
+-    tch, rok = residual_ok(tch, ent, files, P_, left, L, rd_)
++    tch, rok = residual_ok(tch, ent, files, P_, left, L, rd_, done)
+     tch = definer_check(tch, ok, out, B, tabset)   # (N4_TOOLS1) a delete also needs no definer / referencer left, not only no census binder
+     lost = handover_open(a._vac, ok, tabset, tch)
+     if lost: sys.exit('a name changes owner in this kit, but the old address keeps it: ' + '; '.join(lost[:5]))
+@@ -1520,10 +1520,13 @@
+     if r.returncode != 0: return 'not comdat_cmp IDENTICAL to emitter %s\'s copy' % emitter
+     return ''
+ 
+-def residual_ok(tch, ent, files, P_, left, L, renamed=()):
++def residual_ok(tch, ent, files, P_, left, L, renamed=(), respelt=None):
+     """land_check 3b greps `Class::member` of every deleted symbol in landed sources and tests outside the kit. A hit is answered (RESIDUAL_OK)
+     only when its row's census pairs at HEAD prove it does not bind (X, T), or it is a test (tests are not landed objects); a hit in a row with no
+-    census entry, or one that binds (X, T), keeps the table line (the delete is dropped and its address stays unmoved)."""
++    census entry, or one that binds (X, T), keeps the table line (the delete is dropped and its address stays unmoved).
++    respelt: {(X, T): the proven rows of this kit whose binding of X at T is respelt}. Such a row binds X at HEAD only, so its text is no reason to keep
++    the line, whether its own file is staged or not (first case C_STATICS_2, 0x013D2834: 0x006CE670 and 0x00A47D10 change through a shared header, their
++    files are not staged, and the delete of the list was dropped without a word). A delete that is dropped is printed."""
+     mine = {f[0] for f in files}; src2a = {'rebuild/src/compiled/' + kv['Source']: a for a, kv in ent.items()}
+     keep, rok = [], []
+     for c in list(tch) + [('renamed', x, tg) for x, tg in renamed]:
+@@ -1533,16 +1536,19 @@
+         m = (re.search(r'(\w+)::(~?\w+)\(', dm[-1]) or re.search(r'(\w+)::(\w+)$', dm[-1])) if dm else None
+         pat = r'\b%s::%s\b' % (m.group(1), m.group(2)) if m else re.escape(x)
+         hits = [h for h in sh(['grep', '-rlE', pat, 'rebuild/src/compiled', 'rebuild/tests']).stdout.split() if h not in mine]
+-        bad = [h for h in hits if h.startswith('rebuild/src/') and (src2a.get(h) is None or src2a[h] + '#self' not in P_ or (x, tg) in {tuple(q) for q in P_.get(src2a[h], [])})]
++        own = {h for h in hits if src2a.get(h) in (respelt or {}).get((x, tg), ())}   # rows of this kit without a staged file
++        bad = [h for h in hits if h.startswith('rebuild/src/') and h not in own and (src2a.get(h) is None or src2a[h] + '#self' not in P_ or (x, tg) in {tuple(q) for q in P_.get(src2a[h], [])})]
+         if bad:
++            if c[0] == 'delete': print('residual_ok: DELETE LEFT OUT %s @ %s: %d landed rows outside the kit hold `%s` and bind it or have no census pairs: %s' % (x, tg, len(bad), pat, ' '.join(bad[:5])))
+             for ln in L:
+                 if ln['X'] == x and ln['target'] == tg: left.append((ln, 'residual text hit with no census proof (%s): table line kept' % bad[0]))
+             continue
+         if c[0] == 'delete': keep.append(c)
+         if hits:
+-            nr = sum(h.startswith('rebuild/src/') for h in hits)
++            nr = sum(h.startswith('rebuild/src/') and h not in own for h in hits)
+             rok.append((x, 'respell_batch: the text census greps `%s::%s`, which also matches %d other landed rows and %d tests; the object census (census '
+-                        'cache pairs at HEAD) shows none of those rows binds this spelling at 0x%s' % (m.group(1) if m else '?', m.group(2) if m else '?', nr, len(hits) - nr, tg.upper())))
++                        'cache pairs at HEAD) shows none of those rows binds this spelling at 0x%s' % (m.group(1) if m else '?', m.group(2) if m else '?', nr, len(hits) - nr - len(own), tg.upper())
++                        + ('; %d more hits are rows of this kit without a staged file, whose binding is respelt: %s' % (len(own), ' '.join(sorted(src2a[h] for h in own))) if own else '')))
+     return keep, rok
+ 
+ def verify_moves(out, tch, selfs, pred):
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_identity_lines.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/test_identity_lines.py
+@@ -23,7 +23,7 @@
+     ent = {a: dict(Source='00/41/%s' % next(f for f in os.listdir('rebuild/src/compiled/00/41') if f.endswith('_%s.cpp' % a))) for a in (KEEP, ROW)}
+     os.makedirs(d + '/_work'); asked = []
+     with open(d + '/_work/head_pairs.json', 'w') as f: json.dump(dict(pairs={KEEP + '#self': SAME, ROW + '#self': OLD}), f)
+-    def residual(tch, ent_, files, P_, left, L, renamed=()): asked.extend(renamed); return tch, []
++    def residual(tch, ent_, files, P_, left, L, renamed=(), respelt=None): asked.extend(renamed); return tch, []
+     a = argparse.Namespace(out=d, kit=d + '/KIT.tsv', kit_id='T_IDENT', _vac=[], _retc=[], _pkdebt=[], _hdrs=[], harmless='')
+     leafeq = [(ROW, OLD, NEW), (KEEP, SAME, SAME)]
+     with mock.patch.object(RB, 'residual_ok', residual), mock.patch.object(RB, 'definer_check', lambda tch, *_: tch):

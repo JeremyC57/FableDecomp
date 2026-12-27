@@ -1,0 +1,11 @@
+// std::map<long, NProfileTimer::CProfilingInfo>: clear() -- frees all nodes and resets the header
+// Leaf: ?clear@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D84A0, 51 bytes.
+// Name: STLport 4.6; the map is NProfileTimer::ProfilingInfo 0x013CA86C (Ego_r.pdb and FableWin.pdb name the variable; map<long, NProfileTimer::CProfilingInfo>; the class layout is in both: bool, CCharString, double, 16 bytes).
+// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+#include "engine/NProfileTimer_CProfilingInfo.h"
+
+typedef std::map<long, NProfileTimer::CProfilingInfo> TProfilingMap;
+template void std::_Rb_tree<long, TProfilingMap::value_type, std::_Select1st<TProfilingMap::value_type>, std::less<long>, std::allocator<TProfilingMap::value_type> >::clear();

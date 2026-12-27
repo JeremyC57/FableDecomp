@@ -1,0 +1,4 @@
+old	new	address	note
+?Dtor@CXMVPlayer@@QAEXXZ	??1CXMVPlayer@@UAE@XZ	009be1b0	the call / reference to 0x009BDB40 (respell_batch)
+?ScalarDeletingDestructor@CXMVPlayer@@QAEPAXI@Z	??_GCXMVPlayer@@UAEPAXI@Z	009be1b0	the self (respell_batch)
+?GetFontMaxHeight@@YIMPAUCStaticFontBank@@@Z	?GetFontMaxHeight@CStaticFontBank@@UBEMXZ	00ab7a50	the self (respell_batch)
