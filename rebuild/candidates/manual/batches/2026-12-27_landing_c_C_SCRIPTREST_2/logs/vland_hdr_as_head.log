@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00e0f4e0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00e0f4e0 RELOCATION_MATCH NScript::CQ_WaspBossScript::CFleeingWoman::?Main@CFleeingWoman@CQ_WaspBossScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00e386e0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00e386e0 RELOCATION_MATCH CMeleeThunder::?Main@CChestHidingAssassin@CV_AssassinAttacksScript@NScript@@EAEXXZ
+addr       parity           behav  name
+00efeb60   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00efeb60 RELOCATION_MATCH NScript::CBenTestScriptsScript::CBalvMarker::?Main@CBalvMarker@CBenTestScriptsScript@NScript@@EAEXXZ
