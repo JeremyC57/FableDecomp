@@ -1,0 +1,2 @@
+symbol	reason
+??0CParentDefClassBase@N004ebdf1@@QAE@ABU01@@Z	respell_batch: the text census greps `CParentDefClassBase::CParentDefClassBase`, which also matches 95 other landed rows and 64 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0046EE98
