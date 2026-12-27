@@ -7,9 +7,8 @@
 // CAIStateGroup_SummonerCharge.h: CIntelligentPointer<CThing>, whose own vtable 0x01238C6C is
 // stored after the base call), this class's vtable 0x0128D2DC (rtti-vtables.tsv).
 // Shape: base constructor, this vtable, the member's inline constructor (base call + vtable), then
-// PDef's inline null store as `and dword ptr [esi+1Ch],0` -- the size-optimised zero store, hence
-// `#pragma optimize("s", on)`. NextFrameToCharge (+0x20) is left uninitialised.
-#pragma optimize("s", on)
+// PDef's inline null store as `and dword ptr [esi+1Ch],0` -- the size-optimised zero store, as in the whole
+// file of `Alloc`. NextFrameToCharge (+0x20) is left uninitialised.
 // Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of
 //   CAIStateGroup_SummonerCharge::Alloc 0x00902F17 writes it, together with the class table, so this row includes that file and has no code of its own.
 #include "../src/compiled/00/90/CAIStateGroupSummonerCharge_Alloc_00902f17.cpp"

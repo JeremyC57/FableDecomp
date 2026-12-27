@@ -31,7 +31,8 @@ for t,R in T.items():
     w=max(ns); n+=ok; nm=N[R[0],t][0][4:-5]; _q=re.match(r'^(\w+)@@6B(\w+)@@@$',N[R[0],t][0][4:]); nm=D.get('TABNAME',{}).get(t,'%s (for %s)'%_q.groups() if _q else nice(nm))
     out+='| %s | `%s` | %s | %s | %s | %s | %s | %s |\n'%(u(t),nm,D.get('LEN',{}).get(t,w),fm(hs) or '-',fm(hb) or '-',fm(ns),fm(nb),' '.join(map(u,R)) if len(R)<9 else '%d rows'%len(R))
 print('tables cured',n,'right before and after',same,'NOT OK',bad)
-HN=[l.rstrip('\n').split('\t') for l in open(M+'HAND0.tsv') if l.strip()]
+import sys; sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import hand0
+HN=[[a,o,n,a] for a,(o,n) in hand0.own(M).items()]
 HN=[q for q in HN if len(q)>2 and q[1]!=q[2] and q[0] in rows and q[1] not in('','None')]
 ren='| Row | Name before | Name now |\n|---|---|---|\n'+''.join('| %s | `%s` | `%s` |\n'%(u(q[0]),q[1],q[2]) for q in HN)
 sw,new=swlist.swl(K)
@@ -48,6 +49,10 @@ P=[]
 P.append('**Not a plain rename.** '+z(D['PROBLEM'])+D.get('SLOTLINE',' A call through a missing slot would read the bytes behind the table.')+' The kit has %d rows.'%len(rows))
 P.append('**Class tables, slots before and after.** The length was read in Fable.exe. "Wrong slots" are the ones whose function has no home under the name in the table, or another home than Fable.exe\'s.\n\n'+out+z(D['NOTE_TABLES']))
 if HN: P.append('**Renamed homes.** %d homes change their name. %s\n\n%s'%(len(HN),pdbset.sentence(HN),ren))
+OT={}
+for r,o,n,x in hand0.other(M):
+    if o!=n and o not in('','None'): OT.setdefault((x,o,n),[]).append(r)
+if OT: P.append('**Callees and data under their right names.** The rows of the kit reach these addresses by another name than before.\n\n| Address | Name before | Name now | Rows |\n|---|---|---|---|\n'+''.join('| %s | `%s` | `%s` | %s |\n'%(u(x),o,n,' '.join(map(u,R)) if len(R)<9 else '%d rows'%len(R)) for (x,o,n),R in sorted(OT.items())))
 if not os.path.exists(M+'gthin.tsv'):
     with open(M+'gthin.tsv','w') as f:
         for q in HN:

@@ -333,6 +333,19 @@ index 43e30668f9..2fb38927f9 100644
  //
  // Body ported onto the shared headers from the Codex pass 33 unit respell/00c0ead0 (naming pass, 2026-12-14). The comments above are the landed
  // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
+diff --git a/rebuild/src/compiled/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0.cpp b/rebuild/src/compiled/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0.cpp
+index 21b579f27b..2a85e48d61 100644
+--- a/rebuild/src/compiled/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0.cpp
++++ b/rebuild/src/compiled/00/c0/PKCCustomDrivers_scalardeletingdestructor_00c097f0.cpp
+@@ -5,7 +5,7 @@
+ // Name: PKCCustomDrivers is a best guess (no PDB / RTTI / SDK / string name; libpk PKC<Name> style; rebuild/oracles/descriptive_names.tsv);
+ //   the LHA::CCustomDrivers interface and the override signatures are PDB-backed. Was the placeholder CVtable012b2ab0 (pass 34 r02).
+ // Text: the Codex pass 33 respell unit (read as data), class respelt from the placeholder.
+-// Flags: /O2 /Oy /W3 /EHsc
++// Flags: /O2 /Oy /W3
+ #include "libpk/PKCCustomDrivers.h"
+ 
+ // Fidelity: scaffolding, not retail. Request the compiler-generated deleting
 diff --git a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetCount_00c0f150.cpp b/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetCount_00c0f150.cpp
 index 40bc86da2d..4933670e89 100644
 --- a/rebuild/src/compiled/00/c0/PKCTRListCUnprovenListItem012b2248_GetCount_00c0f150.cpp
@@ -1050,6 +1063,19 @@ index 31cd2e4036..b135748fa0 100644
  #define FABLE_RETAIL_ITEM_ADAPTERS
  #include "libpk/PKCTRList.h"   // the adapter template (descriptive libpk model)
  
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212148_01212148.cpp b/rebuild/src/compiled/01/21/global_Unwind01212148_01212148.cpp
+index 21d036e51b..dc4b93986d 100644
+--- a/rebuild/src/compiled/01/21/global_Unwind01212148_01212148.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212148_01212148.cpp
+@@ -5,6 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212148, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+-// Leaf: ?GetMaxDamageInAnimation@CAnimationTable_00c199a0@@QAEMPAX@Z
++// Leaf: ?GetRange@PKCEventTriggers@@UAEMABVCET@LHA@@@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+ #include "../src/compiled/00/c1/CAnimationTable_CAnimationTableGetMaxDamageInAnimation00c199a0_00c199a0.cpp"
+\ No newline at end of file
 diff --git a/rebuild/tests/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40_test.cpp b/rebuild/tests/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40_test.cpp
 index 8f23e6d478..1a23f279e0 100644
 --- a/rebuild/tests/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40_test.cpp

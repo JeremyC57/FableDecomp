@@ -152,10 +152,10 @@ index 1368776f70..5c3e43662f 100644
      // row 0x007BED90: ?SetDieInSeconds@CTCShotDefinitionBase@NThingShot@@IAEXM@Z
  protected:
 diff --git a/rebuild/include/engine/NThingShot_CTCShotDefinitionDragonFireball.h b/rebuild/include/engine/NThingShot_CTCShotDefinitionDragonFireball.h
-index 96a4494581..54849787d2 100644
+index 96a4494581..116c0bb04e 100644
 --- a/rebuild/include/engine/NThingShot_CTCShotDefinitionDragonFireball.h
 +++ b/rebuild/include/engine/NThingShot_CTCShotDefinitionDragonFireball.h
-@@ -1,9 +1,16 @@
+@@ -1,13 +1,20 @@
  #ifndef FABLE_ENGINE_NTHINGSHOT_CTC_SHOT_DEFINITION_DRAGON_FIREBALL_H
  #define FABLE_ENGINE_NTHINGSHOT_CTC_SHOT_DEFINITION_DRAGON_FIREBALL_H
 -#ifdef FABLE_RETAIL_DRAGON_FIREBALL_MOVEMENT_PASS30
@@ -173,6 +173,11 @@ index 96a4494581..54849787d2 100644
  protected:
      virtual void InitMovement();
  };
+-FABLE_STATIC_ASSERT(sizeof(CTCShotDefinitionDragonFireball) == sizeof(CTCShotDefinitionBase));
++FABLE_STATIC_ASSERT_AT(10, sizeof(CTCShotDefinitionDragonFireball) == sizeof(CTCShotDefinitionBase));
+ }
+ #endif
+ #endif
 diff --git a/rebuild/include/engine/NThingShot_CTCShotDefinitionDrainLife.h b/rebuild/include/engine/NThingShot_CTCShotDefinitionDrainLife.h
 index 43f3f435bf..775917abb5 100644
 --- a/rebuild/include/engine/NThingShot_CTCShotDefinitionDrainLife.h
@@ -209,10 +214,10 @@ index 43f3f435bf..775917abb5 100644
      virtual void UpdateMovement();
  #endif
 diff --git a/rebuild/include/engine/NThingShot_CTCShotDefinitionMultiArrow.h b/rebuild/include/engine/NThingShot_CTCShotDefinitionMultiArrow.h
-index 904a58be13..fe9d5d2aea 100644
+index 904a58be13..1b78724544 100644
 --- a/rebuild/include/engine/NThingShot_CTCShotDefinitionMultiArrow.h
 +++ b/rebuild/include/engine/NThingShot_CTCShotDefinitionMultiArrow.h
-@@ -7,11 +7,21 @@
+@@ -7,11 +7,19 @@
  #include "engine/NThingShot_CTCShotDefinitionBase.h"
  namespace NThingShot {
  class CTCShotDefinitionMultiArrow : public CTCShotDefinitionBase {
@@ -227,15 +232,13 @@ index 904a58be13..fe9d5d2aea 100644
  #ifdef FABLE_RETAIL_MULTISHOT_LIFETIMES_PASS23
  // Both complete original PDB type records; real lifetimes for self-contained fixtures.
  public: CTCShotDefinitionMultiArrow(CThing&); virtual ~CTCShotDefinitionMultiArrow();
-+    static CTCBase* FABLE_FASTCALL Alloc(CThing&);
-+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCShotDefinitionMultiArrow", -1); }
  #endif
 -#ifdef FABLE_RETAIL_MULTIARROW_GRAPHICS
 +#if defined(FABLE_RETAIL_MULTIARROW_GRAPHICS) || defined(FABLE_RETAIL_SHOT_DEFINITION_CLASSES)
      // Add-only opt-in (rows 0x007BD2A7 / 0x007BDD77): FableWin.pdb ?GetWeaponTrailGraphic@CTCShotDefinitionMultiArrow@NThingShot@@UBEJXZ and
      // ?InitAttachedEffects@CTCShotDefinitionMultiArrow@NThingShot@@MAEXXZ, overrides of the base's virtuals (slots 32 and 34 of the retail vtable
      // 0x0126DF34). Declarations only; the slots are right only with every base virtual declared.
-@@ -24,7 +34,7 @@ protected:
+@@ -24,7 +32,7 @@ protected:
      virtual void InitAttachedEffects();                                  // 0x007BDD77
  #endif
  protected:
@@ -245,10 +248,10 @@ index 904a58be13..fe9d5d2aea 100644
      virtual void UpdateMovement();
  #endif
 diff --git a/rebuild/include/engine/NThingShot_CTCShotDefinitionNymphFun.h b/rebuild/include/engine/NThingShot_CTCShotDefinitionNymphFun.h
-index af4556e5c0..8f1ccab7f6 100644
+index af4556e5c0..a74027bbc0 100644
 --- a/rebuild/include/engine/NThingShot_CTCShotDefinitionNymphFun.h
 +++ b/rebuild/include/engine/NThingShot_CTCShotDefinitionNymphFun.h
-@@ -10,6 +10,14 @@ namespace NThingShot {
+@@ -10,9 +10,17 @@ namespace NThingShot {
  class CTCShotDefinitionNymphFun : public CTCShotDefinitionProjectile {
  public:
      virtual void InitMovement();                                        // 0x007BC004 (slot 33)
@@ -263,6 +266,10 @@ index af4556e5c0..8f1ccab7f6 100644
  protected:
      bool TrapCreated;                                                   // +0xa4
  };
+-FABLE_STATIC_ASSERT(sizeof(CTCShotDefinitionNymphFun)==0xa8);
++FABLE_STATIC_ASSERT_AT(16, sizeof(CTCShotDefinitionNymphFun)==0xa8);
+ }
+ #endif
 diff --git a/rebuild/include/engine/NThingShot_CTCShotDefinitionProjectilePredictive.h b/rebuild/include/engine/NThingShot_CTCShotDefinitionProjectilePredictive.h
 index 869e4b5177..83941fc386 100644
 --- a/rebuild/include/engine/NThingShot_CTCShotDefinitionProjectilePredictive.h
@@ -332,10 +339,10 @@ index 869e4b5177..83941fc386 100644
  #endif
      virtual void InitMovement(); // vtable01240ef4 slot33; Ego_r MAEXXZ
 diff --git a/rebuild/include/engine/NThingShot_CTCShotDefinitionSpreadShotProjectile.h b/rebuild/include/engine/NThingShot_CTCShotDefinitionSpreadShotProjectile.h
-index c58d642fb2..142f513077 100644
+index c58d642fb2..87384e3145 100644
 --- a/rebuild/include/engine/NThingShot_CTCShotDefinitionSpreadShotProjectile.h
 +++ b/rebuild/include/engine/NThingShot_CTCShotDefinitionSpreadShotProjectile.h
-@@ -6,18 +6,26 @@
+@@ -6,22 +6,30 @@
  // 0xA4, Alloc does operator new(0xA4)). CTCShotDefinitionProjectile comes from the Predictive header.
  namespace NThingShot {
  class CTCShotDefinitionSpreadShotProjectile : public CTCShotDefinitionProjectile {
@@ -364,6 +371,11 @@ index c58d642fb2..142f513077 100644
      virtual CCharString GetClassTypeName() const;
      virtual void OnCollision(ECollideType, const C3DVector&, const C3DVector&, CThing*);
  };
+-FABLE_STATIC_ASSERT(sizeof(CTCShotDefinitionQueenHornetShot)==0xa4);
++FABLE_STATIC_ASSERT_AT(24, sizeof(CTCShotDefinitionQueenHornetShot)==0xa4);
+ #endif
+ FABLE_STATIC_ASSERT_AT(12, sizeof(CTCShotDefinitionSpreadShotProjectile)==0xa4);
+ }
 diff --git a/rebuild/include/engine/NThingShot_CTCShotDefinitionThrowPredictive.h b/rebuild/include/engine/NThingShot_CTCShotDefinitionThrowPredictive.h
 index 48f7596fe4..5bdad71186 100644
 --- a/rebuild/include/engine/NThingShot_CTCShotDefinitionThrowPredictive.h
@@ -2668,8 +2680,3 @@ index 40838af084..e654e626c7 100644
 -}
 \ No newline at end of file
 +}
-diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca.cpp
-index 611a9c4f51..ba6c4a1657 100644
---- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca.cpp
-+++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca.cpp
-@@ -1,28 +1,10 @@

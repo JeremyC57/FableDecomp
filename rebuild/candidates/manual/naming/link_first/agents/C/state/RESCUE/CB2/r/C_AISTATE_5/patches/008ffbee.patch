@@ -1,12 +1,14 @@
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupKidPlayHopscotch_CAIStateGroupKidPlayHopscotch_008ffbee.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupKidPlayHopscotch_CAIStateGroupKidPlayHopscotch_008ffbee.cpp
-index 81cc82d..9f0003a 100644
+index 81cc82d..6d0954e 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupKidPlayHopscotch_CAIStateGroupKidPlayHopscotch_008ffbee.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupKidPlayHopscotch_CAIStateGroupKidPlayHopscotch_008ffbee.cpp
-@@ -12,21 +12,7 @@
+@@ -11,22 +11,8 @@
+ //   0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
  // Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_KidPlayHopscotch: TookActionPoint bool
  //   +0x14, PHopscotchBoard +0x15 (the retail `lea edi,[esi+15h]'): engine/CIntelligentPointer.h's retail branch packs the pointer classes
- //   (alignment 1), so the member follows the bool directly; the members after it are not touched by the ctor and are left unmodelled.
+-//   (alignment 1), so the member follows the bool directly; the members after it are not touched by the ctor and are left unmodelled.
 -// Shape: user default ctor, empty (the landed 0x008FFBA4 KidWatchHopscotch model); CIntelligentPointer's inline ctor expands to the base
++//   (alignment 1), so the member follows the bool directly; the ctor does not touch the members after it. The class is engine/CAIStateGroup_KidPlayHopscotch.h (before, a local model).
  //   call and its vtable store after this class's own vtable store.
 -#define FABLE_RETAIL_CAISTATEGROUPBASE
 -#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255

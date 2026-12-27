@@ -13,7 +13,7 @@ for l in open('rebuild/oracles/reloc_bindings.tsv',errors='replace'):
 N=lambda s:s.replace('??_E','??_G',1)
 def rd(p): return [l.rstrip('\n').split('\t') for l in open(p,errors='replace')] if os.path.exists(p) else []
 def load(k):
-    d=R+k+'/'; own={q[0]:q[1] for q in rd(d+'new_names.tsv') if len(q)>1}; own.update({q[0]:q[2] for q in rd(d+'HAND0.tsv') if len(q)>2})
+    d=R+k+'/'; own={q[0]:q[1] for q in rd(d+'new_names.tsv') if len(q)>1}; own.update({a:n for a,(o,n) in __import__('hand0').own(d).items()})
     P=[q for q in rd(d+'pairs.tsv') if len(q)>3]; I=set(open(d+'in.txt').read().split())
     if not os.path.exists(d+'pairs.tsv'): print(k,'NO pairs.tsv: go.sh first')
     elif any(os.path.getmtime(d+'e/'+x)>os.path.getmtime(d+'pairs.tsv') for x in os.listdir(d+'e') if x.endswith('.cpp')): print(k,'NOTE texts newer than pairs.tsv')

@@ -25,10 +25,8 @@ N={}
 for a in rows:
     m=re.search(r'^// Leaf:\s*(\?\S+)',T[a],re.M)
     if m: N[a]=m[1]
-if os.path.exists(R+'HAND0.tsv'):
-    for l in open(R+'HAND0.tsv'):
-        q=l.rstrip('\n').split('\t')
-        if len(q)>2 and (len(q)<4 or q[3]==q[0]): N[q[0]]=q[2]   # 2026-12-26: a line with another address in column 4 names a callee, not the row
+sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import hand0
+N.update({_a:_n for _a,(_o,_n) in hand0.own(R).items()})
 open(R+'cc/kit.tsv','w').write(''.join('%s\t%s\n'%x for x in N.items()))
 with open(R+'cc/homes.tsv','w') as f:
     for a,z in N.items(): f.write('%s\t%s\n'%(a,z))

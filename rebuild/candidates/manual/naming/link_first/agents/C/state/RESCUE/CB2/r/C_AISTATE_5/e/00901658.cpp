@@ -9,7 +9,6 @@
 // PThingToFollow +0x24, GotActionPoint +0x2c, ActionPointIndex +0x30, PickUpActionID +0x34 (the scalars are not
 // initialised by the constructor). The class is engine/CAIStateGroup_CarryCrateAndFollow.h over engine/CAIStateGroupBase.h (before, a local model).
 // Pragma: optimize("s") -- the size TU loads a vtable constant used twice or more into a callee-saved register.
-#pragma optimize("s", on)
 
 // Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of
 //   CAIStateGroup_CarryCrateAndFollow::Alloc 0x00902BCE writes it, together with the class table, so this row includes that file and has no code of its own.

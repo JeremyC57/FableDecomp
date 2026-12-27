@@ -32,6 +32,35 @@ index bd9164f..98a858e 100644
      static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
      public: virtual void Update();
  #endif
+diff --git a/rebuild/include/engine/CAIStateGroup_BuyFromSeller.h b/rebuild/include/engine/CAIStateGroup_BuyFromSeller.h
+index 2f86818..9bbdbde 100644
+--- a/rebuild/include/engine/CAIStateGroup_BuyFromSeller.h
++++ b/rebuild/include/engine/CAIStateGroup_BuyFromSeller.h
+@@ -20,6 +20,10 @@ public:
+     static CAIStateGroupBase* FABLE_FASTCALL Alloc();
+ #endif
+     virtual void Update();
++#ifdef FABLE_RETAIL_CAISTATEGROUP_BUYFROMSELLER_VIRTUALS   // opt-in (account C, 2026-12-27, row 0x00919A40): the two other overrides, public in both PDBs
++    virtual void Cleanup();                                                  // slot 9  0x00919A00
++    virtual bool IsRunnable();                                               // slot 11 0x0091A390
++#endif
+ private:
+     long FrameLastBought;
+     void BoughtSomething() { FrameLastBought = CWorld::GetFrame(); }
+diff --git a/rebuild/include/engine/CAIStateGroup_Gaze.h b/rebuild/include/engine/CAIStateGroup_Gaze.h
+index 60717aa..5e2c686 100644
+--- a/rebuild/include/engine/CAIStateGroup_Gaze.h
++++ b/rebuild/include/engine/CAIStateGroup_Gaze.h
+@@ -32,6 +32,9 @@ protected:
+     virtual bool InsideAtNight();                                            // slot 15 0x00918ED0
+ #endif
+ public:
++#ifdef FABLE_RETAIL_CAISTATEGROUP_GAZE_CTOR_DECL   // opt-in (account C, 2026-12-27, rows 0x00918230, 0x009182B0, 0x009182D0): declaration only; written and public in both PDBs
++    CAIStateGroup_Gaze();                                                    // 0x00918190
++#endif
+     CIntelligentPointer<CThingGameObject> GazeMarker;                        // +0x14
+     float ChanceOfRunning;                                                   // +0x1c
+     float MinJourneyForRunning;                                              // +0x20
 diff --git a/rebuild/include/engine/CAIStateGroup_GoToPub.h b/rebuild/include/engine/CAIStateGroup_GoToPub.h
 index 28bb333..4902779 100644
 --- a/rebuild/include/engine/CAIStateGroup_GoToPub.h
@@ -591,6 +620,21 @@ index 4492859..6f3f9d0 100644
      virtual bool InitCreaturePosition();                                 // slot 3  0x009473E0 ?InitCreaturePosition@CAIStateGroup_WanderAroundShops@@UAE_NXZ
      virtual bool AllowPriorityOverlap();                                 // slot 4  0x009000EF ?AllowPriorityOverlap@CAIStateGroup_WanderAroundShops@@UAE_NXZ
      virtual bool IsStillValid() const;                                   // slot 5  0x00946F30 ?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ
+diff --git a/rebuild/include/engine/CAIStateGroup_WorkBase.h b/rebuild/include/engine/CAIStateGroup_WorkBase.h
+index 3be3998..1d475fc 100644
+--- a/rebuild/include/engine/CAIStateGroup_WorkBase.h
++++ b/rebuild/include/engine/CAIStateGroup_WorkBase.h
+@@ -16,6 +16,10 @@ class CThing;
+ #endif
+ // Complete original Ego_r0x535ab, same native20byte base, no own members.
+ template<class Base> class CAIStateGroup_WorkBase:public Base {
++#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKBASE_CTOR_DECL   // opt-in (account C, 2026-12-27, row 0x00919A40): scaffolding. FableWin.pdb marks the constructor compiler-generated; declared so that the row can write it for CAIStateGroupBase
++public:
++ CAIStateGroup_WorkBase();                             // 0x008FDA12
++#endif
+ protected:
+  bool IsInSchoolHours()const;
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_WORKBASE_ISINWORKHOURS
 diff --git a/rebuild/include/engine/CAIStateGroup_WorkHammerAnvil.h b/rebuild/include/engine/CAIStateGroup_WorkHammerAnvil.h
 index baa2e68..5099b73 100644
 --- a/rebuild/include/engine/CAIStateGroup_WorkHammerAnvil.h

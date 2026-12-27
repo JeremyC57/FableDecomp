@@ -1,3 +1,8 @@
++//   speed per frame, gets the hit-on-collision component
++// Leaf: ?InitMovement@CTCShotDefinitionTearInGround@NThingShot@@MAEXXZ
++// Retail: Fable.exe 0x007BC8FC, 308 bytes. Slot 33 of the class table 0x0123CF9C (CTCShotDefinitionTearInGround).
++// Name: Ego_r.pdb and FableWin.pdb.
++// Calls: CBaseIntelligentPointer::GetPItem 0x00A01B50, IS_THING_ALIVE 0x00436380, NThingShot::GetCreatureFireAtPos 0x007BEDF0, C3DVector::AccurateNormalise
 +//   0x00A14440, CTCBase::GetWorldMap 0x00686D30, CWorldMap::GetGroundSizeZAt 0x0063A300, CTCPhysicsBase::SetVelocity 0x0066F9B0, CCharString::CCharString
 +//   0x0099EBF0, CThing::AddTC 0x004C9D60, CCharString::~CCharString 0x0099EAE0.
 +// The speed per frame is a named local: without the name the compiler loads ParentThing before the string's address in the AddTC call.

@@ -1,0 +1,85 @@
+diff --git a/rebuild/include/engine/CGraphicBankManager.h b/rebuild/include/engine/CGraphicBankManager.h
+index 7782a7e..79c5ebc 100644
+--- a/rebuild/include/engine/CGraphicBankManager.h
++++ b/rebuild/include/engine/CGraphicBankManager.h
+@@ -6,7 +6,7 @@
+ #define FABLE_RETAIL_STLP_LIST
+ #endif
+ #include "stlport/fable_containers.h"
+-#ifdef FABLE_RETAIL_CGRAPHICBANKMANAGER_BANKINFO
++#if defined(FABLE_RETAIL_CGRAPHICBANKMANAGER_BANKINFO) || defined(FABLE_RETAIL_CGRAPHICBANKMANAGER_OPENGRAPHICBANK)
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #include "engine/CGraphicDataBankInit.h"
+@@ -32,6 +32,10 @@ private:
+     class CGraphicDataBankInfo;
+ #endif
+     std::list<CGraphicDataBankInfo> GraphicDataBanks;
++#ifdef FABLE_RETAIL_CGRAPHICBANKMANAGER_OPENGRAPHICBANK   // opt-in (account C, 2026-12-27, row 0x005BFF07): declaration only, both PDBs
++public:
++    CCountedPointer<CGraphicDataBank> OpenGraphicBank(const CCharString& name, const CGraphicDataBankInit& init, bool a, bool b);   // 0x009F83D0
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(43190,sizeof(CGraphicBankManager)==8);
+ #endif
+diff --git a/rebuild/include/engine/CIVCountedPointeeBase.h b/rebuild/include/engine/CIVCountedPointeeBase.h
+index eed0317..448cfa6 100644
+--- a/rebuild/include/engine/CIVCountedPointeeBase.h
++++ b/rebuild/include/engine/CIVCountedPointeeBase.h
+@@ -35,6 +35,14 @@ public:
+         if(IVRefCount==0) { Delete(); return 0; }
+         else { return IVRefCount; }
+     }
++#elif defined(FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_IN_STATIC)
++    // Opt-in (account C, 2026-12-27, rows 0x01229030 / 0x01229060): the release as the exit destructor of a static CDefPointer expands it
++    // (count loaded, `this` copied to ecx, its address formed, the decremented count tested and stored, then slot 1), one return for both
++    // ways. Forced inline because those files end built for size: the unreferenced ~CDefPointer copy then equals its home (0x004D998F).
++#ifdef _MSC_VER
++    __forceinline
++#endif
++    long Release() const { long count = (long)--IVRefCount; if (count == 0) Delete(); return count; }
+ #elif defined(FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT)
+     // Nested opt-in (chunk 2048, row 0x00B64FA0 RenderClouds): the release that deletes the pointee itself, the new count held in a
+     // named local. FableWin.pdb ?Release@CIVCountedPointeeBase@@QBEJXZ (0x018727C0) is 24 debug instructions / 58 bytes; plain VC7.1
+diff --git a/rebuild/include/engine/CTCInventoryItem.h b/rebuild/include/engine/CTCInventoryItem.h
+index a254c3e..2288d0e 100644
+--- a/rebuild/include/engine/CTCInventoryItem.h
++++ b/rebuild/include/engine/CTCInventoryItem.h
+@@ -135,8 +135,7 @@ public:
+ #ifdef FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
+     // NF56 opt-in (rows 0x005D96F0 GetUIInventoryCategory / 0x005D99D0 GetInventoryType): the static def cache the static accessors
+     // read. FableWin.pdb ?CacheDef@CTCInventoryItem@@CI_NJ@Z (private static __fastcall, out of line at 0x005D94B0: loads the thing def and
+-    // its CInventoryItemDef for defIndex); the cached CInventoryItemDef pointer at 0x013B8C18 has no PDB data symbol: descriptive name,
+-    // the public spelling the landed rows bind (?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A).
++    // its CInventoryItemDef for defIndex) and ?MostRecentInventoryItemDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCInventoryItemDef@@@@A (private).
+     // Needs engine/CDefPointer.h and engine/CInventoryItemDef.h. Declarations only; no layout change (statics).
+ private:
+ #ifdef FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
+@@ -145,11 +144,10 @@ private:
+ #ifndef FABLE_RETAIL_INVENTORY_CONTEXT_CACHE_PASS30
+     static CDefPointer<const CThingBaseDef> MostRecentThingDef;
+ #endif
+-    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;
+ #endif
++    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;         // 0x013B8C18
+     static bool __fastcall CacheDef(long defIndex);                                 // 0x005D94B0
+ public:
+-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;                    // 0x013B8C18
+ #endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYITEM_ISCONFISCATABLE
+     // NF59 opt-in (2026-11-17, row 0x005D9790): Ego_r.pdb 0x0055A6F0 / FableWin.pdb 0x01E02690 ?IsConfiscatable@CTCInventoryItem@@SI_NJ@Z,
+diff --git a/rebuild/include/engine/CTCInventoryTrade.h b/rebuild/include/engine/CTCInventoryTrade.h
+index 1987aad..f8192c1 100644
+--- a/rebuild/include/engine/CTCInventoryTrade.h
++++ b/rebuild/include/engine/CTCInventoryTrade.h
+@@ -42,6 +42,10 @@ public:
+     // GetTypeFromDefIndexPC 0x0059C447 returns 1 for the weapon categories, 0 for the clothing ones, 2 otherwise.
+     // Enumerators as spelled in the LF_ENUMERATE records of Ego_r.pdb, Ego_d.pdb, FableWin.pdb and the Anniversary 360 PDB (2026-11-20).
+     enum EItem_Menu_Type { MENU_TYPE_CLOTHING = 0, MENU_TYPE_WEAPONS = 1, MENU_TYPE_ITEMS = 2 };
++#ifdef FABLE_RETAIL_CTCINVENTORYTRADE_CTOR   // opt-in (account C, 2026-12-27, rows 0x0059EB0C / 0x004D3075): declarations only, names from both PDBs
++    CTCInventoryTrade(CThing& thing);                                    // 0x0059EB0C
++    static CTCBase* __fastcall Alloc(CThing& thing);                      // 0x004D3075
++#endif
+ #ifdef FABLE_RETAIL_TRADE_DESTRUCTOR_PASS33
+     virtual ~CTCInventoryTrade();
+     // Ego_r and FableWin public overrides. The trade screen uses both

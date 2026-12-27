@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_CAIStateGroupEnemyCreatureBase_008ff720.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_CAIStateGroupEnemyCreatureBase_008ff720.cpp
-index f2db928..3ee22b1 100644
+index f2db928..b0a1078 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_CAIStateGroupEnemyCreatureBase_008ff720.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupEnemyCreatureBase_CAIStateGroupEnemyCreatureBase_008ff720.cpp
-@@ -1,38 +1,28 @@
+@@ -1,38 +1,25 @@
  // CAIStateGroup_EnemyCreatureBase::CAIStateGroup_EnemyCreatureBase() -- base CAIStateGroupBase(), own vtable, then the PTargetThing member (+0x14)
  // Leaf: ??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ
 -// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
@@ -20,7 +20,7 @@ index f2db928..3ee22b1 100644
 -
 -class CBaseObjectPointer;
 -#pragma pack(push, 1)
-+// Class (account C, 2026-12-26): on engine/CAIStateGroup_EnemyCreatureBase.h; both PDBs mark the constructor compiler-generated, its body stands in the class.
++// Class (account C, 2026-12-26): on engine/CAIStateGroup_EnemyCreatureBase.h; both PDBs mark the constructor compiler-generated, so the class declares none.
 +#pragma optimize("s",on)
  #define FABLE_RETAIL_CINTELLIGENTPOINTER
 -#include "engine/CIntelligentPointer.h"
@@ -44,15 +44,14 @@ index f2db928..3ee22b1 100644
 +#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_PURE_ISCOMBATSTATEGROUP
 +#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_RTTI_DECLS
 +#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_OVERRIDES
-+#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_CTOR_INLINE
 +#include "engine/CAIStateGroup_EnemyCreatureBase.h"
  
  namespace {
 -// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+-#pragma inline_depth(0)
+-void* ReferenceConstructor() { return new CAIStateGroup_EnemyCreatureBase(); }
+-#pragma inline_depth()
 +// Fidelity: scaffolding, not retail; unused: a class over the abstract base, so that the compiler writes the constructor of the base out of line
 +class __declspec(novtable) CAIStateGroup_EnemyCreatureBaseScaffold : public CAIStateGroup_EnemyCreatureBase { public: CAIStateGroup_EnemyCreatureBaseScaffold(); };
- #pragma inline_depth(0)
--void* ReferenceConstructor() { return new CAIStateGroup_EnemyCreatureBase(); }
 +CAIStateGroup_EnemyCreatureBaseScaffold::CAIStateGroup_EnemyCreatureBaseScaffold() { }
- #pragma inline_depth()
  }

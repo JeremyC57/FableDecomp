@@ -1,3 +1,16 @@
+// NInventory::CTCInventoryBase::GetInventoryShoppingValidity() -- the shop is valid while the building thing lives; when it does, its shop's keeper (if alive) finishes any action it may, and with the hero alive the keeper is turned to face the hero
+// Leaf: ?GetInventoryShoppingValidity@CTCInventoryBase@NInventory@@UAE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BE119, 363 bytes, plain `ret`; built for size with a frame pointer (`leave`, `push 53h ; pop edi`).
+// Name: Ego_r.pdb 0x00621413, FableWin.pdb 0x0236882F; slot 48 of the class table 0x01253DBC.
+// Callees: IS_THING_ALIVE<CThing*> @ 0x0040DCE0 (twice), IS_THING_ALIVE<CThingCreatureBase*> @ 0x005C05C0, IS_THING_ALIVE<CThingPlayerCreature*> @ 0x0043DBD0;
+//   std::bitset<274>::test @ 0x00410DE0 and CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020 (GetTC in place, types 0x53 and 2);
+//   CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CThingCreatureBase::IsFreeToFinishAction @ 0x006621C0, ::FinishCurrentAction @ 0x00662650,
+//   CTCBase::GetPlayerManager @ 0x00686D40, CPlayerManager::GetMainPlayer @ 0x00449970, CPlayer::GetPControlledCreature @ 0x00487DC0, CThing::GetPos
+//   @ 0x004C73D0, _CIfmod @ 0x00BFEB28, CTCPhysicsBase::SetFacingAngleXY (slot 66, +0x108).
+// Data: 1/(2*pi) @ 0x01237F08, 0.0f @ 0x0122DEDC, 1.0f @ 0x0122DED8.
+// Shape: the difference vector is a `const C2DVector&` bound to a temporary; the physics lookup ignores its result; the facing angle is atan2(dx, dy) / 2pi
+//   wrapped into [0, 1), as in 0x00751970.
+// Classes: all from the shared headers (pBuildingThing +0xB8, CTCShop::PShopKeeper +0x10, CTCPhysicsBase::Position +0x0C).
 #pragma optimize("s", on)
 #include <math.h>
 #pragma intrinsic(atan2, fmod)
@@ -74,3 +87,5 @@ bool CTCInventoryBase::GetInventoryShoppingValidity()
 }
 
 }
+
+#pragma optimize("", on)   // the compiler's copy of CVectorMap::LowerBound then equals its home 0x0040F020, which is built for speed

@@ -1,3 +1,8 @@
+diff --git a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca.cpp b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca.cpp
+index 611a9c4f51..ba6c4a1657 100644
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrowPredictive_GetClassTypeName_004d54ca.cpp
+@@ -1,28 +1,10 @@
 -// NThingShot::CTCShotDefinitionThrowPredictive::GetClassTypeName() const -- the class-type name as a CCharString: returns NThingShot::CTCShotDefinitionThrowPredictive::StatGetClassTypeName()
 +// NThingShot::CTCShotDefinitionThrowPredictive::GetClassTypeName() const -- the name "CTCShotDefinitionThrowPredictive"
  // Leaf: ?GetClassTypeName@CTCShotDefinitionThrowPredictive@NThingShot@@UBE?AVCCharString@@XZ
@@ -2855,8 +2860,3 @@ index 07e72fbc5d..96acd98c5c 100644
 -//   (?ConstantFPS@CMainGameComponent@@1JA), read through the inline public accessor GetConstantFPS() (Ego_r + FableWin
 -//   ?GetConstantFPS@CMainGameComponent@@SIJXZ; shared engine/CMainGameComponent.h). Name-only: the load is the same.
 +// NThingShot::CTCShotDefinitionTearInGround::InitMovement() -- with a live target: starts two units towards it on the ground, moves along it at the definition's
-+//   speed per frame, gets the hit-on-collision component
-+// Leaf: ?InitMovement@CTCShotDefinitionTearInGround@NThingShot@@MAEXXZ
-+// Retail: Fable.exe 0x007BC8FC, 308 bytes. Slot 33 of the class table 0x0123CF9C (CTCShotDefinitionTearInGround).
-+// Name: Ego_r.pdb and FableWin.pdb.
-+// Calls: CBaseIntelligentPointer::GetPItem 0x00A01B50, IS_THING_ALIVE 0x00436380, NThingShot::GetCreatureFireAtPos 0x007BEDF0, C3DVector::AccurateNormalise

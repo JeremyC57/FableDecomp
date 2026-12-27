@@ -1,12 +1,16 @@
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupNonVillageGuardPatrol_CAIStateGroupNonVillageGuardPatrol_008ff5d6.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupNonVillageGuardPatrol_CAIStateGroupNonVillageGuardPatrol_008ff5d6.cpp
-index e667d2c..90bd46d 100644
+index e667d2c..cd89691 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupNonVillageGuardPatrol_CAIStateGroupNonVillageGuardPatrol_008ff5d6.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupNonVillageGuardPatrol_CAIStateGroupNonVillageGuardPatrol_008ff5d6.cpp
-@@ -7,25 +7,8 @@
+@@ -5,27 +5,10 @@
+ // Identity: stores own vtable 0x0128B87C (RTTI .?AVCAIStateGroup_NonVillageGuardPatrol@@, base CAIStateGroupBase : CBaseClass); member vtable 0x0125A894 = RTTI .?AV?$CIntelligentPointer@$$CBVCThingTrackNode@@@@; Ego_r.pdb / FableWin.pdb
+ //   ??0CAIStateGroup_NonVillageGuardPatrol@@QAE@XZ.
  // Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
- // Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_NonVillageGuardPatrol::CurrentGuardpostThing +0x14; the members before it
- //   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_NonVillageGuardPatrol::CurrentGuardpostThing +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
 -// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
++// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_NonVillageGuardPatrol::CurrentGuardpostThing +0x14.
++//   The class is engine/CAIStateGroup_NonVillageGuardPatrol.h (account C, 2026-12-27; before, a local model).
  // History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
  //   PDB classes in naming wave 32 (family aisg).
 -#define FABLE_RETAIL_CAISTATEGROUPBASE

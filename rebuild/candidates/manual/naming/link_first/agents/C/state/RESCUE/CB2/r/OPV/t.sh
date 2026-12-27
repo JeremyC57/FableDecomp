@@ -1,0 +1,4 @@
+# t.sh OUT TAILFILE : the 13 rows of HEAD with TAILFILE behind them; own function, copy of the vector destructor, base destructor, changed copies
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; export S L FABLE_EXE="$S/dl/game/Fable The Lost Chapters/Fable.exe"; N=${N:-$(cat $L/r/C_OPINIONVEC_1/cb4/rows_with_copies.txt)}
+for a in $N; do (cat $S/wt_cb2_h/rebuild/src/compiled/00/${a:2:2}/*_$a.cpp; cat $2) > $L/r/OPV/e/$a.cpp; done; bash $L/r/trn.sh OPV $1 $N
+for a in $N; do echo "$a own $(grep "^$a" $L/r/OPV/$1 | cut -d' ' -f2) copy $(python3 $L/tools/eqretail.py $L/r/OPV/e/$a.obj 00472033 '\?\?1\?\$vector@W4EOpin' 2>/dev/null | head -1 | grep -o '[0-9]* [NE]*Q') base $(python3 $L/tools/eqretail.py $L/r/OPV/e/$a.obj 00472038 '\?\?1\?\$_Vector_base@W4EOpin' 2>/dev/null | head -1 | grep -o '[0-9]* [NE]*Q') chg: $(sed -n "/^$a/,/^00[0-9a-f]\{6\} [ED]/p" $L/r/OPV/$1 | grep 'CHG\|NEW' | cut -c1-70 | sort -u | head -4 | tr '\n' ';' | tr -s ' ')"; done

@@ -9,7 +9,6 @@
 // Layout from engine/CAIStateGroup_TavernKeeper.h (PJug, PBar, PPub, PPayee; the jug slot, position, walk speed and
 // payment message are left uninitialised). The class is engine/CAIStateGroup_TavernKeeper.h over engine/CAIStateGroupBase.h (before, a local model).
 // Pragma: optimize("s") -- the size TU loads a vtable constant used twice or more into a callee-saved register.
-#pragma optimize("s", on)
 
 // Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of
 //   CAIStateGroup_TavernKeeper::Alloc 0x00902BFD writes it, together with the class table, so this row includes that file and has no code of its own.

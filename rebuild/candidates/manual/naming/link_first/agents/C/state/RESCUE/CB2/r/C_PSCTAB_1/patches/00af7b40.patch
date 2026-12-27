@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40.cpp
+index 900ac49..70b9583 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40.cpp
+@@ -1,27 +1,6 @@
+-// CParticle::`vector_deleting_destructor'
+-// Retail 0x00af7b40 — MSVC scalar/vector deleting destructor thunk.
+-//
+-// push esi; mov esi,ecx; call 0xaf7b60 (dtor body); test [esp+8],1;
+-// je skip; mov ecx,esi; call 0xaf8650 (member operator delete);
+-// skip: mov eax,esi; pop esi; ret 4
+-// Naming (NF460, queue nf458): the callees are NParticleEngine::CParticle::~CParticle 0x00AF7B60 (??1CParticle@NParticleEngine@@UAE@XZ) and
+-//   CParticle::operator delete 0x00AF8650 (??3CParticle@NParticleEngine@@SIXPAX@Z), Ego_r + FableWin and both rows' Leaf lines (were the stand-ins
+-//   CParticle::inner_dtor / member_free on a global CParticle). The class moves into NParticleEngine, so this row's own descriptive free self
+-//   now takes a NParticleEngine::CParticle* (r456a). Same bytes.
+-
+-namespace NParticleEngine {
+-class CParticle { public:
+-    virtual ~CParticle();                                  // 0x00AF7B60
+-    static void __fastcall operator delete(void* object);  // 0x00AF8650 (the class pool free, object in ecx)
+-};
+-}
+-using NParticleEngine::CParticle;
+-
+-void* __fastcall CParticle_scalar_deleting_destructor(
+-    CParticle* particle, int /*edx*/, unsigned int flags)
+-{
+-    particle->CParticle::~CParticle();
+-    if (flags & 1)
+-        CParticle::operator delete(particle);
+-    return particle;
+-}
+\ No newline at end of file
++// NParticleEngine::CParticle::`scalar deleting destructor'(unsigned int flags) -- the destructor 0x00AF7B60. Then the object goes back to the particle heap through the class's own operator delete 0x00AF8650 when bit 0 of flags is set.
++// Leaf: ??_GCParticle@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF7B40, 28 bytes. Slot 0 of class table 0x0129F4F0.
++// Class (account C, 2026-12-27): the object of the constructor 0x00AF7A90 writes this function together with the class table, so this row
++//   includes that file and has no code of its own.
++#include "../src/compiled/00/af/NParticleEngineCParticle_CParticle_00af7a90.cpp"

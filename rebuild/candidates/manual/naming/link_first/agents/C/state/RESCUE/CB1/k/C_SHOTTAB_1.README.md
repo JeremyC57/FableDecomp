@@ -36,8 +36,14 @@ Every name stands in a PDB name list letter for letter; the row's file says in w
 - **Tables.** @@TABLES@@
 - **Copies that the rows use.** @@COPIES@@
 - **Copies that nothing uses.** Two functions of other rows come out differently in objects of this kit; the owner's rule of 2026-12-23 allows a differing copy that is not used. They stand in DIFFCOPY_OK.txt:
-  - `CThing::HasTC` 0x004118C0 in 0x007BDB66, 0x007BDCFC, 0x007BDE31 and 0x007BE0F9. Nothing in these objects calls it: the rows expand it, as Fable.exe does. In 0x007BDE31 it is as at HEAD. Two other forms of the shared header were tried; with one the rows no longer equal Fable.exe, with the other the copy still differs.
+  - `CThing::HasTC` 0x004118C0 in 0x007BDB66, 0x007BDCFC, 0x007BDE31 and 0x007BE0F9. Nothing in these objects calls it: the rows expand it, as Fable.exe does. In 0x007BDE31 it is as at HEAD. The home checks the range itself; the copy jumps to the checked bitset test, which does the same.
   - The destructor of `vector<CIntelligentPointer<const CThing> >` 0x004DF88A in 0x007BF2B0. Nothing in the object calls it: the row expands its loop, as Fable.exe does.
+  - Home and copy did the same in every run of the emulator (logs/control). What was tried to make them equal:
+  - Cures tried for 0x007BDB66 0x004118C0: FABLE_RETAIL_CTHING_HASTC_SPEED_OWNER_PASS27 (the row no longer equals Fable.exe: it calls HasTC where Fable.exe expands it), FABLE_RETAIL_CTHING_HASTC_FORCEINLINE (the row equals Fable.exe, the copy stays as it is).
+  - Cures tried for 0x007BDCFC 0x004118C0: FABLE_RETAIL_CTHING_HASTC_SPEED_OWNER_PASS27 (the row no longer equals Fable.exe: it calls HasTC where Fable.exe expands it), FABLE_RETAIL_CTHING_HASTC_FORCEINLINE (the row equals Fable.exe, the copy stays as it is).
+  - Cures tried for 0x007BDE31 0x004118C0: FABLE_RETAIL_CTHING_HASTC_SPEED_OWNER_PASS27 (the row no longer equals Fable.exe: it calls HasTC where Fable.exe expands it), FABLE_RETAIL_CTHING_HASTC_FORCEINLINE (the row equals Fable.exe, the copy stays as it is).
+  - Cures tried for 0x007BE0F9 0x004118C0: FABLE_RETAIL_CTHING_HASTC_SPEED_OWNER_PASS27 (the row no longer equals Fable.exe: it calls HasTC where Fable.exe expands it), FABLE_RETAIL_CTHING_HASTC_FORCEINLINE (the row equals Fable.exe, the copy stays as it is).
+  - Cures tried for 0x007BF2B0 0x004DF88A: FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE (the row no longer equals Fable.exe: it calls the destructor where Fable.exe expands it); an explicit instantiation under optimize("s"); the headers of the vector and of the pointer read under optimize("s"), each with the switches of the element loop (the row equals Fable.exe, the copy stays as it is).
 - **Copies outside the kit (step 6b).** @@OUTSIDE@@
 - **Selection change (step 7d).** @@SELG@@
 - **0x004DC9D2.** The destructor of CTCShotDefinitionProjectile goes from strong to pick-any. Both PDBs mark it as made by the compiler, so it stands on the MAY list (home_change.py).

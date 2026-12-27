@@ -92,3 +92,13 @@ C_R4NAMES_08: leaves for C_LANDTAB_1: 00b6c980
   - 0x00A9BA70; `??0CMemoryDataOutputStreamMethods@X_00a9ba70@@QAE@XZ 00996af0 00a9ba70`; X_00a9ba70::CMemoryDataOutputStreamMethods; `??0CMemoryDataOutputStream@@QAE@XZ`
   - 0x00A9BA70; `??1CMemoryDataOutputStreamMethods@X_00a9ba70@@QAE@XZ 00996b30 00a9ba70`; same; `??1CMemoryDataOutputStream@@UAE@XZ`
 - C_IPTR_5 (behind the table kits, main 2026-12-26): 71 landed rows write members of CIntelligentPointer<T> on a local template whose slot 0 is `v00`, so the pointer's class table in their objects names no deleting destructor (length right, name wrong; none of the 71 is on the lists of wrong tables ALL_FAULTY/open_now/free_now). List: tmp/ptrrows.txt. Cure: the shared engine/CIntelligentPointer.h as 0x0065E0F8 does; mode of each home's ??_G to read (size or speed).
+
+## Copies that differ from their home only by speed or size (main, 2026-12-27: keep ready for UNCURED_COPIES.tsv of CB1 and UNCURED_COPIES_ADD.tsv; not searched yet)
+Sign: the copy and the home run the same steps, but one ends calls with `pop ecx` / writes zeros with `and` (size) and the other uses `add esp,4` / a full `mov` (speed); lengths like 28 against 30. The compiler takes the mode of a function it makes itself from the file's options, not from the row's function. Three places for the pragma, each measured:
+1. Compiler-made members of a class (deleting destructor) whose destructor is only declared: `#pragma optimize("s", on)` before the class definitions, `#pragma optimize("", on)` before the row's function. Cured ??_GCAIStateGroupBase (home 0x008FD29B) in 0x00918190 and 0x00919A40. At the end of the file the same pragma did not change them.
+2. Members of class templates (CIntelligentPointer, CDefPointer): the mode that stands at the END of the file. Cured the four copies in C_INVSCREEN_1 (0x005BE119, 0x005D97D0, 0x01229030, 0x01229060). `("", on)` at the end does the opposite.
+3. Destructor made by the compiler as well (implicit): then the deleting destructor takes the destructor's body in, whatever the pragma; an unused class over the base with `inline_depth(0)` around its constructor, standing under the size option before the row's function, makes the compiler write the short form first. Cured 0x009126C0 and is the form of 0x008FD255.
+
+- (27 Dec, C_SIMPLEPOOL_1) missing rows: 0x00A4C1D0 (8 bytes, jmp 0x00A5C5C0) and 0x00A4C1E0 (8 bytes, jmp 0x00A5C850), after C3DAnimation2::Sizeof 0x00A4C1C0.
+
+- (27 Dec, C_PSCTAB_1) callers with old names after landing: 0x00AE89E0, 0x00AE8A80 (GetEmitterInfo -> GetParticleEmitterInfo 0x00AF1280; GetEmitterTemplate 0x00AF1480 in 0x00AE8A80), local emitter classes; ask who holds them (00ae89e0 was B).

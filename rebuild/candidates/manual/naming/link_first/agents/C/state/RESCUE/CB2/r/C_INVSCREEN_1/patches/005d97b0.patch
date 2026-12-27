@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryCategory_005d97b0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryCategory_005d97b0.cpp
+index bdbd75f..d3a3323 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryCategory_005d97b0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryCategory_005d97b0.cpp
+@@ -23,6 +23,6 @@
+ long __fastcall CTCInventoryItem::GetInventoryCategory(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->InventoryCategory;
++        return MostRecentInventoryItemDef->InventoryCategory;
+     return -1;
+ }

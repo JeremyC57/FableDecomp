@@ -7,4 +7,33 @@ ITEMS+=['''**`CAIStateGroup_WorkBase<CAIStateGroupBase>`.** The object of 0x0090
 
 ITEMS+=['''**Two compiler flags (`CATALOG_EDITS.tsv`).** 0x009000BC and 0x009000F2 had `/Os` as their own flag. They now include the file of `Alloc` 0x00902556, which switches to size mode itself, so the flag goes and all three compile alike.''']
 
+ITEMS+=['''**Four constructors that also write the base's class table (0x009126C0, 0x00913490, 0x00918190, 0x00919A40).** The kit gives the deleting destructor 0x008FD29B its real name, `??_GCAIStateGroupBase@@UAEPAXI@Z`, and four landed objects held a copy of that function which differed from it: 30, 30, 40 and 30 bytes, built for speed. Slot 0 of the class table 0x01288C60 in those objects refers to the copy, so the four rows are in the kit. Fable.exe has the function once, 28 bytes, built for size (`pop ecx` after the delete call). The class definitions stand under `#pragma optimize("s", on)` now, and the option goes back to the catalog's before the constructor, which is speed code in Fable.exe. All four objects are on the shared headers, every class table in them has all its slots, and every function of the base classes in them equals its home.
+  - 0x009126C0 uses engine/CAIStateGroupBase.h and engine/CAIStateGroup_FlyingThingBase.h; its class table 0x0128F9BC comes out with all 14 slots. The compiler makes the base's destructor itself there, as in Fable.exe, and would write it into the deleting destructor. An unused class over the base, the same as in the file of 0x008FD255 and marked as scaffolding, makes it write the call that Fable.exe has.
+  - 0x00913490 is a thin row of 0x009126C0 and is not edited.
+  - 0x00918190 (`CAIStateGroup_Gaze`) and 0x00919A40 (`CAIStateGroup_BuyFromSeller`): the next two paragraphs.''',
+'''**0x00918190, `CAIStateGroup_Gaze`.** The local class copies give way to engine/CAIStateGroup_Gaze.h. Its new switch `FABLE_RETAIL_CAISTATEGROUP_GAZE_CTOR_DECL` declares the constructor, which is written and public in both PDBs. The tables 0x01288C60 (14 slots) and 0x0128FDEC (16 slots) are whole. The copy of the class's deleting destructor in the object had 40 bytes with a call of ~CAIStateGroupBase, and its own class table uses it; Fable.exe has 48 bytes at 0x00918EE0 with that destructor expanded. The object has the 48 bytes now, and 0x00918EE0 is a thin row of it under its PDB name. An unused call of the destructor in the file, marked as scaffolding, makes the compiler expand it. The call brings in a pick-any copy of ~CAIStateGroup_Gaze, equal to its home 0x00918150 (27 bytes); the calling function and the helper class are local to the file.''',
+'''**0x00919A40, `CAIStateGroup_BuyFromSeller`.** The row uses engine/CAIStateGroup_BuyFromSeller.h with the template `CAIStateGroup_WorkBase<CAIStateGroupBase>` between the class and the base, as the PDBs have it. The form is account A's (agents/A/for_c/BUYFROMSELLER; A's entry of 2026-12-27 04:01 UTC in COORDINATION_LOG.md). The kit needs no record in VT_ACCEPT.tsv: every class table in the objects of 0x00918190 and 0x00919A40 is whole. Every function in the object equals Fable.exe, bytes and call targets:
+
+| Function | Address | Bytes |
+|---|---|---|
+| constructor of BuyFromSeller | 0x00919A40 | 39 |
+| its deleting destructor, calls 0x008FDA24 | 0x0091A570 | 30 |
+| constructor of the template, stores 0x01289890 | 0x008FDA12 | 18 |
+| destructor of the template, a jump to 0x008FD288 | 0x008FDA24 | 5 |
+| deleting destructor of the template, calls 0x008FD288 | 0x008FDA2E | 28 |
+| constructor of the base | 0x008FD255 | 26 |
+| destructor of the base | 0x008FD288 | 19 |
+| deleting destructor of the base | 0x008FD29B | 28 |
+
+The three class tables 0x01288C60, 0x01289890 and 0x0128FF0C have 14 slots each. Two lines are scaffolding and say so in the file:
+  - The template's constructor is written out for `CAIStateGroupBase`, though the PDBs mark it as compiler-generated. The compiler's own one takes the speed option of the constructor that uses it and comes out with 26 to 32 bytes; the written one keeps the size option of its place. The switch `FABLE_RETAIL_CAISTATEGROUP_WORKBASE_CTOR_DECL` of engine/CAIStateGroup_WorkBase.h declares it for this row only.
+  - `#pragma inline_depth(1)` stands before the row's constructor. With it 0x0091A570 calls 0x008FDA24, as in Fable.exe; without it it calls 0x008FD288. The constructor does not change.
+
+The switch `FABLE_RETAIL_CAISTATEGROUP_BUYFROMSELLER_VIRTUALS` adds the two other overrides, `Cleanup` (0x00919A00) and `IsRunnable` (0x0091A390), public in both PDBs. Two things of A's trial are left out: the base's destructor declared without a body, and the base's constructor written with an empty body. The compiler's own ones come out equal, and both PDBs mark the two as compiler-generated.''',
+'''**Two rows that join with their names.** 0x0091A570 is a thin row of 0x00919A40 now; it had a stand-in class. 0x008FDA24 is ~CAIStateGroup_WorkBase<CAIStateGroupBase>, a jump to ~CAIStateGroupBase, and a thin row of CAIStateGroup_StayNearSchool::Alloc 0x008FFE18; it was called `_Forward`. FableWin.pdb and Ego_d.pdb have the destructor of the template under this name; Ego_r.pdb has it not.''']
+
 WHAT=dict(globals().get('WHAT',{})); WHAT['FABLE_RETAIL_CAISTATEGROUPBASE_IMPLICIT_CTOR']='leaves the declaration of the constructor 0x008FD255 out; both PDBs mark it as compiler-generated'
+ITEMS=list(ITEMS)+['''**0x008FD288 is in two kits.** This kit makes `~CAIStateGroupBase` a thin row of 0x008FD255. C_AISTATE_5 has the row without an edit, because the file it includes at HEAD (0x008FE862) changes there. If C_AISTATE_5 lands first, this kit is compared with the new head again before its gate. The objects of 0x008FDD72 (C_AISTATE_1) and 0x00902BE4 (C_AISTATE_5) hold a copy of 0x008FDA12 under its new name; both have the 18 bytes of the home.''']
+WHAT['FABLE_RETAIL_CAISTATEGROUP_GAZE_CTOR_DECL']='the declaration of the constructor 0x00918190, written and public in both PDBs'
+WHAT['FABLE_RETAIL_CAISTATEGROUP_WORKBASE_CTOR_DECL']='the declaration of the template constructor 0x008FDA12, for the one row that writes it out (scaffolding)'
+WHAT['FABLE_RETAIL_CAISTATEGROUP_BUYFROMSELLER_VIRTUALS']='the overrides Cleanup 0x00919A00 and IsRunnable 0x0091A390, public in both PDBs'

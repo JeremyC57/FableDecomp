@@ -1,3 +1,8 @@
+008fd255	??0CAIStateGroupBase@@QAE@XZ
+008fd288	??1CAIStateGroupBase@@UAE@XZ
+008fd29b	??_GCAIStateGroupBase@@UAEPAXI@Z
+008fda12	??0?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QAE@XZ
+008fda24	??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ
 008fec21	??0CAIStateGroup_MinionFindPersonalSpace@@QAE@XZ
 008fec45	??_GCAIStateGroup_MinionFindPersonalSpace@@UAEPAXI@Z
 008fec9c	??0CAIStateGroup_MinionReactToCriminal@@QAE@XZ
@@ -80,6 +85,10 @@
 00902506	?Alloc@CAIStateGroup_PrepareMeal@@SIPAVCAIStateGroupBase@@XZ
 00902556	?Alloc@CAIStateGroup_WanderAroundShops@@SIPAVCAIStateGroupBase@@XZ
 00902582	?Alloc@CAIStateGroup_GoToPub@@SIPAVCAIStateGroupBase@@XZ
+00918190	??0CAIStateGroup_Gaze@@QAE@XZ
+00918ee0	??_GCAIStateGroup_Gaze@@UAEPAXI@Z
+00919a40	??0CAIStateGroup_BuyFromSeller@@QAE@XZ
+0091a570	??_GCAIStateGroup_BuyFromSeller@@UAEPAXI@Z
 00932980	?IsStillValid@CAIStateGroup_MinionGuardReactToCriminal@@UBE_NXZ
 00933300	?InitStateGroup@CAIStateGroup_MinionGuardReactToBribe@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
 009445b0	?InitStateGroup@CAIStateGroup_WorkSawingWood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
@@ -87,7 +96,3 @@
 00944690	?OnReplace@CAIStateGroup_WorkSawingWood@@MAEXXZ
 00944cd0	?InitStateGroup@CAIStateGroup_WorkHammerAnvil@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
 00944d10	?OnActivate@CAIStateGroup_WorkHammerAnvil@@MAEXXZ
-008fd255	??0CAIStateGroupBase@@QAE@XZ
-008fd288	??1CAIStateGroupBase@@UAE@XZ
-008fd29b	??_GCAIStateGroupBase@@UAEPAXI@Z
-008fda12	??0?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QAE@XZ

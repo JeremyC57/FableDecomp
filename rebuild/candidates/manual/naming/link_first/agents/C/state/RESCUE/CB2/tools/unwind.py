@@ -13,10 +13,8 @@ for l in open(T+'/rebuild/oracles/self_symbols.tsv',encoding='latin-1'):
 for K in [a for a in sys.argv[1:] if a!='-w']:
     X=S+'codex_review/kits/%s/SELF_SYMBOLS.tsv'%K; new={}
     h=L+'r/%s/HAND0.tsv'%K
-    if os.path.exists(h):
-        for l in open(h):
-            q=l.rstrip('\n').split('\t')
-            if len(q)>2 and (len(q)<4 or q[3]==q[0]): new[q[0]]=q[2]
+    import sys; sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import hand0
+    for _a,(_o,_n) in hand0.own(os.path.dirname(h)).items(): new[_a]=_n
     have=set()
     if os.path.exists(X):
         for l in open(X):

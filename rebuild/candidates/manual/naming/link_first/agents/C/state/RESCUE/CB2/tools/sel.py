@@ -1,13 +1,12 @@
-"""sel.py OBJ.. : name, size and COMDAT selection (1 strong, 2 pick-any, - no COMDAT) of every function an object defines."""
-import sys,struct
-for p in sys.argv[1:]:
-    d=open(p,'rb').read(); ns,_,so,n=struct.unpack_from('<HIII',d,2); st=so+18*n; sel={}; F=[]; i=0
-    def nm(b): return b.rstrip(b'\0').decode('latin1') if b[:4]!=b'\0\0\0\0' else d[st+struct.unpack('<I',b[4:])[0]:].split(b'\0',1)[0].decode('latin1')
-    oh=struct.unpack_from('<H',d,16)[0]
-    size={k+1:struct.unpack_from('<I',d,20+oh+40*k+16)[0] for k in range(ns)}
-    while i<n:
-        o=so+18*i; v,sec,ty,sc,aux=struct.unpack_from('<IhHBB',d,o+8); name=nm(d[o:o+8])
-        if sc==3 and aux and v==0 and sec>0 and name.startswith('.'): sel[sec]=d[o+18+14]
-        elif sec>0 and ty==0x20: F.append((name,sec))
-        i+=1+aux
-    print(p.split('/')[-1]); [print('  %-60s %5d sel %s'%(a[:110],size[s],sel.get(s) or '-')) for a,s in F]
+"""sel.py OBJ REGEX.. : COMDAT selection of the function symbols that match (1 strong, 2 pick-any, - no COMDAT)"""
+import sys,struct,re
+d=open(sys.argv[1],'rb').read(); n=struct.unpack_from('<H',d,2)[0]; so,ns,oh=struct.unpack_from('<IIH',d,8); st=so+18*ns
+nm=lambda q:q.rstrip(b'\0').decode('latin-1') if q[:4]!=b'\0\0\0\0' else (lambda o:d[o:d.index(b'\0',o)].decode('latin-1'))(st+struct.unpack_from('<I',q,4)[0])
+i=0;S={};F=[]
+while i<ns:
+    o=so+18*i; v,s,t,c,a=struct.unpack_from('<IhHBB',d,o+8); N=nm(d[o:o+8])
+    if s>0 and c==3 and v==0 and a: S[s]=d[o+18+14]
+    if s>0 and c==2: F.append((N,s))
+    i+=1+a
+for N,s in F:
+    if any(re.search(r,N) for r in sys.argv[2:]): print(S.get(s,'-'),struct.unpack_from('<I',d,20+oh+40*(s-1)+16)[0],N)

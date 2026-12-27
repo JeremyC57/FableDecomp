@@ -1,0 +1,61 @@
+// CTCTargetingPlayer::IsTargetedThingInRange(unsigned long targeting_types) const -- true when the targeted thing has one of the targeting types and is in range: for
+//   every type but 2 the player's Z targeting is enough; otherwise the distance is compared with the range of the definition and the carried weapon
+// Leaf: ?IsTargetedThingInRange@CTCTargetingPlayer@@UBE_NK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008039A0, 371 bytes, `ret 4`; slot 38 of the class table 0x0124280C. Name: Ego_r.pdb and FableWin.pdb.
+// Calls: the virtual GetPTargetedThing (slot 33, three times), CVectorMap::LowerBound 0x004365B0, CTCBase::PeekWorld 0x00686A80, CWorld::PeekMyPlayer 0x0049D9D0,
+//   CDefClassBase::GetSubDef<CTargetingDef const> 0x007EA960, CTCCarrying::GetThingInPrimarySlot 0x006A1440, GetTargetingRangeForTargetType 0x008028D0, CThing::GetPos 0x004C73D0.
+// Shape: the squared distance is added in the order Z, X, Y.
+#define FABLE_RETAIL_TARGET_RANGE_COMPONENT_MAP_PASS30
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CTCCARRYING
+#define FABLE_RETAIL_CTCTARGETED
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CTHING_PEEKTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CTCTARGETINGPLAYER
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_ISTARGETEDTHINGINRANGE
+#define FABLE_RETAIL_UPDATE_NEAREST_INTERESTING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_PLAYER
+#include "fable_string.h"
+#include "engine/NPlayerTargeting.h"
+#include "engine/CTCCarrying.h"
+#include "engine/CTargetingDef.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CTCTargeted.h"
+#include "engine/CTCTargetingPlayer.h"
+#include "engine/CPlayer.h"
+#include "engine/CWorld.h"
+
+bool CTCTargetingPlayer::IsTargetedThingInRange(unsigned long targeting_types) const
+{
+    if (!GetPTargetedThing())
+        return false;
+    const CTCTargeted* ptc_targeted;
+    GetPTargetedThing()->PeekTC(&ptc_targeted);
+    if (!(ptc_targeted->TargetingFlags & targeting_types))
+        return false;
+    if (targeting_types != 2 && PeekWorld().PeekMyPlayer()->IsZTargeting())
+        return true;
+    const CTCCarrying* ptc_carrying;
+    CDefPointer<const CTargetingDef> ptarg_def(NULL_DEF);
+    GetParentThing().GetPBaseDef()->GetSubDef(&ptarg_def);
+    GetParentThing().PeekTC(&ptc_carrying);
+    float range = GetTargetingRangeForTargetType(targeting_types, *ptarg_def, GetParentThing(), ptc_carrying->GetThingInPrimarySlot());
+    const CThing& owner = GetParentThing();
+    const C3DVector& target_pos = GetPTargetedThing()->GetPos();
+    const C3DVector& owner_pos = owner.GetPos();
+    C3DVector offset(owner_pos.X - target_pos.X, owner_pos.Y - target_pos.Y, owner_pos.Z - target_pos.Z);
+    bool in_range = offset.Y * offset.Y + offset.X * offset.X + offset.Z * offset.Z <= range * range;
+    return in_range;
+}

@@ -1,0 +1,12 @@
+address	from	to	rule
+0045368c	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list
+00453698	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list
+00458aa7	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list
+00458c19	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list
+00461bb7	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list
+00461f7c	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list
+00462451	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list
+004625fd	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list
+00462e2d	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list
+00739760	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list
+00453e51	NODUPLICATES	ANY	both PDBs mark the function as made by the compiler (a rule of EXTRA_RULES.md for such functions); on the MAY list

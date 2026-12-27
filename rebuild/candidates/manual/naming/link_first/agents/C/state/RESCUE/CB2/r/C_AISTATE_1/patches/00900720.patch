@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_CAIStateGroupMazeBase_00900720.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_CAIStateGroupMazeBase_00900720.cpp
-index 824c8d3..a1abc1b 100644
+index 824c8d3..2dcb193 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_CAIStateGroupMazeBase_00900720.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupMazeBase_CAIStateGroupMazeBase_00900720.cpp
-@@ -1,38 +1,27 @@
+@@ -1,38 +1,24 @@
  // CAIStateGroup_MazeBase::CAIStateGroup_MazeBase() -- base CAIStateGroupBase(), own vtable, then the PTargetThing member (+0x14)
  // Leaf: ??0CAIStateGroup_MazeBase@@QAE@XZ
 -// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
@@ -20,7 +20,7 @@ index 824c8d3..a1abc1b 100644
 -
 -class CBaseObjectPointer;
 -#pragma pack(push, 1)
-+// Class (account C, 2026-12-26): on engine/CAIStateGroup_MazeBase.h; both PDBs mark the constructor compiler-generated, its body stands in the class.
++// Class (account C, 2026-12-26): on engine/CAIStateGroup_MazeBase.h; both PDBs mark the constructor compiler-generated, so the class declares none.
 +#pragma optimize("s",on)
  #define FABLE_RETAIL_CINTELLIGENTPOINTER
 +#define FABLE_RETAIL_CAISTATEGROUPBASE
@@ -43,15 +43,14 @@ index 824c8d3..a1abc1b 100644
 -}
 +#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
 +#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
-+#define FABLE_RETAIL_CAISTATEGROUP_MAZEBASE_CTOR_INLINE
 +#include "engine/CAIStateGroup_MazeBase.h"
  
  namespace {
 -// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+-#pragma inline_depth(0)
+-void* ReferenceConstructor() { return new CAIStateGroup_MazeBase(); }
+-#pragma inline_depth()
 +// Fidelity: scaffolding, not retail; unused: a class over the abstract base, so that the compiler writes the constructor of the base out of line
 +class __declspec(novtable) CAIStateGroup_MazeBaseScaffold : public CAIStateGroup_MazeBase { public: CAIStateGroup_MazeBaseScaffold(); };
- #pragma inline_depth(0)
--void* ReferenceConstructor() { return new CAIStateGroup_MazeBase(); }
 +CAIStateGroup_MazeBaseScaffold::CAIStateGroup_MazeBaseScaffold() { }
- #pragma inline_depth()
  }

@@ -1,5 +1,7 @@
 # C_MAPCTOR_2: the constructors of 20 maps get their names, with their callers (77 rows)
 
+NOTE 27 Dec: 00450ebb 00450f08 00451739 0045177a 0045324f 0045326d 0045368c 00453698 left this kit for C_HEROCOMBAT_1 (CB1); the other maps go with their families.
+
 Account C kit (builder CB4), built from the edits of the lists of readers R2 and R3; the map types were read for this kit. Built at BASESHA. Gated at GATEDSHA. No shared header changes.
 
 **Problem.** The constructors of `std::map` objects and of their trees had made-up names. All of them have nearly the same bytes, so a name was copied from one to the other. Callers used other names again, and a link left the references open.

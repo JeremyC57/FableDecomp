@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_CAIStateGroupCarryCrateAndFollow_00901658.cpp b/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_CAIStateGroupCarryCrateAndFollow_00901658.cpp
-index ec91e5e..cef6953 100644
+index ec91e5e..b3c3a24 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_CAIStateGroupCarryCrateAndFollow_00901658.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupCarryCrateAndFollow_CAIStateGroupCarryCrateAndFollow_00901658.cpp
 @@ -1,5 +1,5 @@
@@ -9,9 +9,14 @@ index ec91e5e..cef6953 100644
  // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
  // Retail 0x00901658, 0x3F bytes. Manifest label "CAIStateGroup_IceTrollSmash_Constructor" (_global) is wrong: the vtable
  // stored at +0 is 0x0128CCD8, RTTI `.?AVCAIStateGroup_CarryCrateAndFollow@@`.
-@@ -11,33 +11,6 @@
+@@ -7,37 +7,9 @@
+ // Member vtable: CIntelligentPointer<CThing> 0x01238C6C for all three members (loaded once into edi).
+ // Layout from engine/CAIStateGroup_CarryCrateAndFollow.h: PCrate +0x14, PPreviouslyCarriedItem +0x1c,
+ // PThingToFollow +0x24, GotActionPoint +0x2c, ActionPointIndex +0x30, PickUpActionID +0x34 (the scalars are not
+-// initialised by the constructor). Local model with the real inheritance; the header flattens the bases.
++// initialised by the constructor). The class is engine/CAIStateGroup_CarryCrateAndFollow.h over engine/CAIStateGroupBase.h (before, a local model).
  // Pragma: optimize("s") -- the size TU loads a vtable constant used twice or more into a callee-saved register.
- #pragma optimize("s", on)
+-#pragma optimize("s", on)
  
 -class CThing;
 -

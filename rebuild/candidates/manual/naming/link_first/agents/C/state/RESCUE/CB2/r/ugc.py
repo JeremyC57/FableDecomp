@@ -32,10 +32,8 @@ for l in open('rebuild/oracles/self_symbols.tsv'):
     if len(q)>1: land[q[1]]=q[0]
 for K in sys.argv[1:]:
     R=L+'r/'+K+'/'; H=dict(land)
-    for l in open(R+'HAND0.tsv') if os.path.exists(R+'HAND0.tsv') else []:
-        q=l.rstrip('\n').split('\t')
-        if len(q)<3: continue
-        H.pop(q[1],None); H[q[2]]=q[0]
+    import sys; sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import hand0
+    for _r,_o,_n,_t in hand0.every(R): H.pop(_o,None); H[_n]=_t
     n=0
     for a in open(R+'in.txt').read().split():
         f=R+'e/%s.obj'%a; g=R+'cmp/%s.head.obj'%a

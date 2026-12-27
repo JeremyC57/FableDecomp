@@ -1,3 +1,12 @@
+// CTCInventoryTrade::CTCInventoryTrade(CThing& thing) -- constructor: inventory base and hero-information-screen base, own class tables, empty trade containers, cleared counters, no warning and no trophy use pending
+// Leaf: ??0CTCInventoryTrade@@QAE@AAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059EB0C, 316 bytes (`ret 4`); built for size with a frame pointer. Name: Ego_r.pdb 0x0061ABFB, FableWin.pdb
+//   0x023047D2 (the parameter is a reference).
+// Tables: this unit writes 0x01253034 (+0, 88 slots) and 0x0125301C (+0x130, 4 slots); both compared with Fable.exe slot by slot.
+// Callees: NInventory::CTCInventoryBase::CTCInventoryBase(CThing&) 0x005BFF07; NHeroInformationScreens::CBase::CBase() 0x0066E734; the list base constructor
+//   0x0042AB58; the default constructors of the maps 0x005B2706, 0x005B2724, 0x004DF86C, 0x005B2E6C, 0x005B2747; CWideString() 0x0099AED0.
+// Shape: the members are constructed in declaration order; those the initialiser list does not name stay unset, as in Fable.exe.
+// Class: engine/CTCInventoryTrade.h with the switches of the destructor 0x0059EC48.
 #define FABLE_RETAIL_TRADE_DESTRUCTOR_PASS33
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE

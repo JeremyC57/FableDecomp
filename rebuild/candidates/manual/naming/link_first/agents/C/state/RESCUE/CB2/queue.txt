@@ -1,3 +1,5 @@
-GO C_AISTATE_5 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
-GO C_AISTATE_1 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_AISTATE_3 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_INVSCREEN_1 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
 GO C_SIMPLEPOOL_1 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_OPINIONVEC_1 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_PSCTAB_1 /tmp/claude-0/s/912842151751/scratchpad/r2/R3

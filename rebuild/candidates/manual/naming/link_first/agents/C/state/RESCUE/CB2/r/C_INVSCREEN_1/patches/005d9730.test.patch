@@ -1,0 +1,28 @@
+diff --git a/rebuild/tests/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730_test.cpp b/rebuild/tests/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730_test.cpp
+index a55bd80..d1b57dd 100644
+--- a/rebuild/tests/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730_test.cpp
++++ b/rebuild/tests/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730_test.cpp
+@@ -14,12 +14,12 @@ class CRightHandedSet { public:
+ static const CRightHandedSet g_DefaultRHSet(C3DVector(0, 0, 1), C3DVector(0, 1, 0));
+ class CInventoryItemDef { public: int Orientation; };
+ static CInventoryItemDef g_defs[3];
+-static const CInventoryItemDef* s_CachedItemDef = 0;
++static const CInventoryItemDef* MostRecentInventoryItemDef = 0;
+ static int g_mapped = -1;
+ static bool CacheDef(long defIndex)
+ {
+     if (defIndex < 0 || defIndex >= 3) return false;
+-    s_CachedItemDef = &g_defs[defIndex];
++    MostRecentInventoryItemDef = &g_defs[defIndex];
+     return true;
+ }
+ static CRightHandedSet GetRHSetFromOrientation(int orientation)
+@@ -30,7 +30,7 @@ static CRightHandedSet GetRHSetFromOrientation(int orientation)
+ static CRightHandedSet GetStartingRightHandedSet(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return GetRHSetFromOrientation(s_CachedItemDef->Orientation);
++        return GetRHSetFromOrientation(MostRecentInventoryItemDef->Orientation);
+     return g_DefaultRHSet;
+ }
+ int main()

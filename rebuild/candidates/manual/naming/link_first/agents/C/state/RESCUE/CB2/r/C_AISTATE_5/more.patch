@@ -169,7 +169,7 @@ index 9d8ed33..32e6c86 100644
      public: virtual void Update();
  #endif
 diff --git a/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h b/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h
-index 7e11fc1..eea7fe0 100644
+index 7e11fc1..aacb4d3 100644
 --- a/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h
 +++ b/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h
 @@ -5,6 +5,9 @@
@@ -182,11 +182,18 @@ index 7e11fc1..eea7fe0 100644
      virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority script_priority,
                              const CCharString& name);                    // slot 1  0x0090C160
      virtual bool IsStillValid() const;                                   // slot 5  0x0090C190
+@@ -16,5 +19,5 @@ protected:
+     float StartTime;                                                     // +0x14
+     unsigned long FrameToNextCheckIsRunnable;                            // +0x18
+ };
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionGuardFollowPlayer) == 0x1c);
++FABLE_STATIC_ASSERT_AT(19, sizeof(CAIStateGroup_MinionGuardFollowPlayer) == 0x1c);
+ #endif
 diff --git a/rebuild/include/engine/CAIStateGroup_MinionMotherProtectFamily.h b/rebuild/include/engine/CAIStateGroup_MinionMotherProtectFamily.h
-index 2dd95e0..5e9752d 100644
+index 2dd95e0..847dd30 100644
 --- a/rebuild/include/engine/CAIStateGroup_MinionMotherProtectFamily.h
 +++ b/rebuild/include/engine/CAIStateGroup_MinionMotherProtectFamily.h
-@@ -7,6 +7,10 @@ class CThingCreatureBase;
+@@ -7,9 +7,13 @@ class CThingCreatureBase;
  // Ego_r class layout, 28 bytes. IsRunnable overrides inherited slot 11.
  class CAIStateGroup_MinionMotherProtectFamily : public CAIStateGroupBase {
  public:
@@ -197,6 +204,10 @@ index 2dd95e0..5e9752d 100644
      virtual bool IsRunnable();
  private:
      CIntelligentPointer<const CThingCreatureBase> PEnemy;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionMotherProtectFamily) == 0x1c);
++FABLE_STATIC_ASSERT_AT(14, sizeof(CAIStateGroup_MinionMotherProtectFamily) == 0x1c);
+ #endif
 diff --git a/rebuild/include/engine/CAIStateGroup_NonVillageGuardPatrol.h b/rebuild/include/engine/CAIStateGroup_NonVillageGuardPatrol.h
 index 0352cfd..f9d9814 100644
 --- a/rebuild/include/engine/CAIStateGroup_NonVillageGuardPatrol.h
@@ -317,10 +328,10 @@ index efce7f7..56b551e 100644
  #endif
  };
 diff --git a/rebuild/include/engine/CAIStateGroup_TellStory.h b/rebuild/include/engine/CAIStateGroup_TellStory.h
-index 9baddc0..92caae5 100644
+index 9baddc0..2181f42 100644
 --- a/rebuild/include/engine/CAIStateGroup_TellStory.h
 +++ b/rebuild/include/engine/CAIStateGroup_TellStory.h
-@@ -10,6 +10,10 @@
+@@ -10,10 +10,14 @@
  #endif
  #include "engine/CAIStateGroup_WorkAtSchool.h"
  class CAIStateGroup_TellStory : public CAIStateGroup_WorkAtSchool {
@@ -331,6 +342,11 @@ index 9baddc0..92caae5 100644
  protected:
      virtual bool IsRunnable();
      virtual void Update();
+     void StandAndAct(float duration);
+ };
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_TellStory) == 0x14);
++FABLE_STATIC_ASSERT_AT(18, sizeof(CAIStateGroup_TellStory) == 0x14);
+ #endif
 diff --git a/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h b/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h
 index c7839f8..794385d 100644
 --- a/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h
@@ -422,33 +438,3 @@ index 7195673..ea3e362 100644
      static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
  #endif
  };
-diff --git a/b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
-new file mode 100644
-index 0000000..ef88941
---- /dev/null
-+++ b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
-@@ -0,0 +1,24 @@
-+// CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>: the deleting destructor in speed mode (account C, 2026-12-26).
-+// Fidelity: scaffolding, not retail. The counterpart of engine/CIntelligentPointer_SizeDeletingDtor.h, for a file whose own functions are
-+// size-mode code. Fable.exe holds this compiler-written function as speed-mode code (0x004A9710 for CThing, 0x0048A4F0 for const CThing);
-+// VC7.1 gives it the mode that stands when the declaration after the specialized default constructor is read.
-+// Use: #define FABLE_SPEED_DELETING_DTOR_ITEM CThing, then include this file after engine/CIntelligentPointer.h and behind the
-+// optimize("s",on) line of the file (the restore uses optimize("s",on)). No include guard: one inclusion for each item type.
-+#ifndef FABLE_SPEED_DELETING_DTOR_ITEM
-+#error define FABLE_SPEED_DELETING_DTOR_ITEM first
-+#endif
-+#ifndef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED   // for a const item, whose class the including file has declared
-+class FABLE_SPEED_DELETING_DTOR_ITEM;
-+#endif
-+#ifdef _MSC_VER
-+#pragma optimize("",on)
-+#endif
-+template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::~CIntelligentPointer() {}
-+template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer();
-+template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer() {}
-+FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>) == 8);
-+#ifdef _MSC_VER
-+#pragma optimize("s",on)
-+#endif
-+#undef FABLE_SPEED_DELETING_DTOR_ITEM
-+#undef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED

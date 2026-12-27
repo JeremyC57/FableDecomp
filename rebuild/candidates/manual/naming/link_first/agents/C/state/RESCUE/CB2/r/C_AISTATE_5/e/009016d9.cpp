@@ -9,7 +9,6 @@
 // Layout from engine/CAIStateGroup_TavernServer.h (PJug, PBar, PTable, PTankard, PPub, then indices / positions /
 // right-handed sets left uninitialised). The class is engine/CAIStateGroup_TavernServer.h over engine/CAIStateGroupBase.h (before, a local model).
 // Pragma: optimize("s") -- the size TU loads a vtable constant used twice or more into a callee-saved register.
-#pragma optimize("s", on)
 
 // Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of
 //   CAIStateGroup_TavernServer::Alloc 0x00902BE4 writes it, together with the class table, so this row includes that file and has no code of its own.

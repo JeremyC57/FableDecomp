@@ -12,10 +12,8 @@ for K in sys.argv[1:]:
     for f in ('try.out','rk1.txt'):
         if os.path.exists(R+f):
             for a,n in re.findall(r'(?m)^([0-9a-f]{8}) EQUAL (\S+)',open(R+f,errors='replace').read()): N[a]=n
-    if os.path.exists(R+'HAND0.tsv'):
-        for l in open(R+'HAND0.tsv'):
-            q=l.rstrip('\n').split('\t')
-            if len(q)>2: N[q[0]]=q[2]
+    import sys; sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import hand0
+    for _a,(_o,_n) in hand0.own(R).items(): N[_a]=_n
     n=b=0
     for o in sorted(glob.glob(R+'cc/new/*.obj')):
         a=os.path.basename(o)[:8]; d=open(o,'rb').read()

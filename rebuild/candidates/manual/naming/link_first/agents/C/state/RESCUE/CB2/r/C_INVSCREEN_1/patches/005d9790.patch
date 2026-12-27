@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp
+index 2881cce..dc632b6 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp
+@@ -23,6 +23,6 @@
+ bool __fastcall CTCInventoryItem::IsConfiscatable(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->IsConfiscatable;
++        return MostRecentInventoryItemDef->IsConfiscatable;
+     return false;
+ }

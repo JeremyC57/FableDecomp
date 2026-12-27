@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp
+index eacec0d..7b9bb01 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp
+@@ -25,6 +25,6 @@ class CWideString;
+ bool __fastcall CTCInventoryItem::IsSellable(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->IsSellable;
++        return MostRecentInventoryItemDef->IsSellable;
+     return false;
+ }

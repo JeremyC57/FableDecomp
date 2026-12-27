@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrime_CAIStateGroupMinionReactToCrime_00900b41.cpp b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrime_CAIStateGroupMinionReactToCrime_00900b41.cpp
-index e3f9dca..796bce6 100644
+index e3f9dca..31ccbb8 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrime_CAIStateGroupMinionReactToCrime_00900b41.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrime_CAIStateGroupMinionReactToCrime_00900b41.cpp
 @@ -14,56 +14,10 @@
@@ -9,8 +9,8 @@ index e3f9dca..796bce6 100644
 -// Shape: user default ctor, empty; the long / bools stay uninitialised; CIntelligentPointer's ctor inlines to the base call +
  //   vtable store after this class's own vtable store.
  // NF469 (r467a, ruling r469a): retail's ~CAIStateGroupBase is the implicit one, kept once at 0x008FD288 (Ego_r / FableWin flag it
- //   compiler-generated). This local model's implicit copy was not retail's (a lone jmp ~CBaseClass: the model gives Name (+0x0C) no destructor), so the destructor is declared here and the
- //   object references 0x008FD288's ??1CAIStateGroupBase@@UAE@XZ like the 640 landed local models; the row's own bytes are unchanged.
+-//   compiler-generated). This local model's implicit copy was not retail's (a lone jmp ~CBaseClass: the model gives Name (+0x0C) no destructor), so the destructor is declared here and the
+-//   object references 0x008FD288's ??1CAIStateGroupBase@@UAE@XZ like the 640 landed local models; the row's own bytes are unchanged.
 -#include "engine/CBaseClass.h"                          // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 -
 -class CAIBrain;
@@ -59,6 +59,8 @@ index e3f9dca..796bce6 100644
 -void* ReferenceConstructor() { return new CAIStateGroup_MinionReactToCrime(); }
 -#pragma inline_depth()
 -}
++//   compiler-generated).
++//   The local model of this row, which declared the destructor for that reason, is gone (account C, 2026-12-27).
 +// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of
 +//   CAIStateGroup_MinionReactToCrimeFromSleep::Alloc 0x009028E3 writes it, together with the class table, so this row includes that file and has no code of its own.
 +#include "../src/compiled/00/90/CAIStateGroupMinionReactToCrimeFromSleep_Alloc_009028e3.cpp"

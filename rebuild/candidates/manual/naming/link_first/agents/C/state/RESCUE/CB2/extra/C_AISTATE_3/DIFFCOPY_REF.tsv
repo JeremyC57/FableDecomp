@@ -1,5 +1,0 @@
-home	row	symbol	reason
-008fd29b	009126c0	??_GCAIStateGroupBase@@UAEPAXI@Z	the copy (30 bytes) is built for speed, the home (28 bytes) for size; unused; unchanged from HEAD. Cures tried: README
-008fd29b	00913490	??_GCAIStateGroupBase@@UAEPAXI@Z	the copy (30 bytes) is built for speed, the home (28 bytes) for size; unused; unchanged from HEAD. Cures tried: README
-008fd29b	00919a40	??_GCAIStateGroupBase@@UAEPAXI@Z	the copy (30 bytes) is built for speed, the home (28 bytes) for size; unused; unchanged from HEAD. Cures tried: README
-008fd29b	00918190	??_GCAIStateGroupBase@@UAEPAXI@Z	the copy (40 bytes) has ~CAIStateGroupBase expanded, the home (28 bytes) calls it; unused; unchanged from HEAD. Cures tried: README

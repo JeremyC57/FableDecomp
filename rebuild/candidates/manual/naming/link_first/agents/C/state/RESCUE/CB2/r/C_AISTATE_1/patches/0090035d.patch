@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_CAIStateGroupTrollBase_0090035d.cpp b/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_CAIStateGroupTrollBase_0090035d.cpp
-index b69d8c5..81660c5 100644
+index b69d8c5..2ade7df 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_CAIStateGroupTrollBase_0090035d.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupTrollBase_CAIStateGroupTrollBase_0090035d.cpp
-@@ -1,38 +1,24 @@
+@@ -1,38 +1,21 @@
  // CAIStateGroup_TrollBase::CAIStateGroup_TrollBase() -- base CAIStateGroupBase(), own vtable, then the PEnemy member (+0x14)
  // Leaf: ??0CAIStateGroup_TrollBase@@QAE@XZ
 -// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
@@ -20,7 +20,7 @@ index b69d8c5..81660c5 100644
 -
 -class CBaseObjectPointer;
 -#pragma pack(push, 1)
-+// Class (account C, 2026-12-26): on engine/CAIStateGroup_TrollBase.h; both PDBs mark the constructor compiler-generated, its body stands in the class.
++// Class (account C, 2026-12-26): on engine/CAIStateGroup_TrollBase.h; both PDBs mark the constructor compiler-generated, so the class declares none.
 +#pragma optimize("s",on)
  #define FABLE_RETAIL_CINTELLIGENTPOINTER
 -#include "engine/CIntelligentPointer.h"
@@ -41,15 +41,14 @@ index b69d8c5..81660c5 100644
 +#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
 +#define FABLE_RETAIL_CAISTATEGROUP_TROLLBASE
 +#define FABLE_RETAIL_CAISTATEGROUP_TROLLBASE_RTTI_DECLS
-+#define FABLE_RETAIL_CAISTATEGROUP_TROLLBASE_CTOR_INLINE
 +#include "engine/CAIStateGroup_TrollBase.h"
  
  namespace {
 -// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+-#pragma inline_depth(0)
+-void* ReferenceConstructor() { return new CAIStateGroup_TrollBase(); }
+-#pragma inline_depth()
 +// Fidelity: scaffolding, not retail; unused: a class over the abstract base, so that the compiler writes the constructor of the base out of line
 +class __declspec(novtable) CAIStateGroup_TrollBaseScaffold : public CAIStateGroup_TrollBase { public: CAIStateGroup_TrollBaseScaffold(); };
- #pragma inline_depth(0)
--void* ReferenceConstructor() { return new CAIStateGroup_TrollBase(); }
 +CAIStateGroup_TrollBaseScaffold::CAIStateGroup_TrollBaseScaffold() { }
- #pragma inline_depth()
  }

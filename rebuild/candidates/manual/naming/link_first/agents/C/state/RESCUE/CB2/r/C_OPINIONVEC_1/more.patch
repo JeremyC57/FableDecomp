@@ -1,0 +1,35 @@
+diff --git a/rebuild/include/engine/COpinionDeedReactionDef.h b/rebuild/include/engine/COpinionDeedReactionDef.h
+index 051731a..f8ffe0e 100644
+--- a/rebuild/include/engine/COpinionDeedReactionDef.h
++++ b/rebuild/include/engine/COpinionDeedReactionDef.h
+@@ -24,7 +24,9 @@ enum EOpinionAttitudeType { };
+ class CPersistContext;
+ class COpinionDeedReactionDef : public CParentDefClassBase {
+ public:
++#ifndef FABLE_RETAIL_COPINIONDEEDREACTIONDEF_IMPLICIT_CTOR   // opt-in (account C, 2026-12-27, rows 0x00479574 / 0x00471F60): both PDBs mark the default and the copy constructor compiler-generated; the switch leaves the declaration out
+     COpinionDeedReactionDef();                       // 0x00479574 (??0COpinionDeedReactionDef@@QAE@XZ)
++#endif
+ #ifdef FABLE_RETAIL_COPINIONDEEDREACTIONDEF_COPY_DECL
+     // Opt-in (B6, row 0x00456DA4): the copy constructor, out of line in retail and landed. Declaration only.
+     COpinionDeedReactionDef(const COpinionDeedReactionDef&);           // 0x00471F60
+diff --git a/rebuild/include/engine/COpinionSourceDef.h b/rebuild/include/engine/COpinionSourceDef.h
+index 61c5a3e..23cad58 100644
+--- a/rebuild/include/engine/COpinionSourceDef.h
++++ b/rebuild/include/engine/COpinionSourceDef.h
+@@ -15,7 +15,9 @@
+ class CPersistContext;
+ class COpinionSourceDef : public CParentDefClassBase {
+ public:
++#ifndef FABLE_RETAIL_COPINIONSOURCEDEF_IMPLICIT_CTOR   // opt-in (account C, 2026-12-27, row 0x00456FFE): both PDBs mark the constructor compiler-generated; the switch leaves the declaration out
+     COpinionSourceDef();                                                       // 0x00456FFE
++#endif
+     virtual void Transfer(CPersistContext&);                                   // 0x0045F178
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();                                    // 0x00457028
+@@ -36,5 +38,5 @@ public:
+     COpinionSet                               OpinionProduced;                 // +0x6C
+     bool                                      ReactionFlags[79];               // +0x78
+ };
+-FABLE_STATIC_ASSERT(sizeof(COpinionSourceDef) == 0xC8);
++FABLE_STATIC_ASSERT_AT(39, sizeof(COpinionSourceDef) == 0xC8);
+ #endif

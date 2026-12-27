@@ -1,0 +1,1944 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCInventoryTrade_Alloc_004d3075.cpp b/rebuild/src/compiled/00/4d/CTCInventoryTrade_Alloc_004d3075.cpp
+index 35122cb..1fd7aad 100644
+--- a/rebuild/src/compiled/00/4d/CTCInventoryTrade_Alloc_004d3075.cpp
++++ b/rebuild/src/compiled/00/4d/CTCInventoryTrade_Alloc_004d3075.cpp
+@@ -1,22 +1,42 @@
+-#pragma optimize("s",on)
+-// CTCInventoryTrade::Alloc(CThing&) -- factory: new CTCInventoryTrade(owner)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D3075, oracle length 32 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push 0x230 ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCInventoryTrade::CTCInventoryTrade ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
+-// A __fastcall factory: allocates sizeof(CTCInventoryTrade) = 0x230 bytes (operator new @ 0x00BFEA1A,
+-// landed-trusted), null-checks the block and runs the constructor @ 0x0059EB0C on it with the
+-// argument, returning the new object (or null). One of 338 bodies of this shape; the class
+-// is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+-class CThing;
++// CTCInventoryTrade::Alloc(CThing&) -- factory: new CTCInventoryTrade(thing)
++// Leaf: ?Alloc@CTCInventoryTrade@@SIPAVCTCBase@@AAVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D3075, 32 bytes, fastcall. Name: Ego_r.pdb 0x004F1403, FableWin.pdb 0x01B9C444 (tc_register.obj).
++// Callees: operator new @ 0x00BFEA1A (sizeof(CTCInventoryTrade) = 0x230), the constructor 0x0059EB0C on a non-null block.
++// Class: engine/CTCInventoryTrade.h with the switches of the constructor.
++#define FABLE_RETAIL_TRADE_DESTRUCTOR_PASS33
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_LIFETIMES
++#define FABLE_RETAIL_CTCINVENTORYBASE_PASS22_DTOR
++#define FABLE_RETAIL_CTCINVENTORYBASE_ONINITIALACTIVATE
++#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_CTOR
++#define FABLE_RETAIL_CTCINVENTORYTRADE_VSLOTS
++#define FABLE_RETAIL_CTCINVENTORYTRADE_VSLOTS3
++#define FABLE_RETAIL_CTCINVENTORYTRADE_HISCREEN
++#define FABLE_RETAIL_CTCINVENTORYTRADE_OPENINVENTORY
++#define FABLE_RETAIL_CTCINVENTORYTRADE_OPENINVENTORYPC
++#define FABLE_RETAIL_CTCINVENTORYTRADE_CLOSEINVENTORY
++#define FABLE_RETAIL_CTCINVENTORYTRADE_PROCESSTRADEACTION
++#define FABLE_RETAIL_CTCINVENTORYTRADE_ADDITEMTOINVENTORY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CWIDESTRING
++#include "engine/CTCInventoryTrade.h"
++#include "engine/NUISystem_CComponent.h"
+ 
+-class CTCInventoryTrade { public:
+-    unsigned char _body[0x230];       // sizeof(CTCInventoryTrade) = 0x230
+-    CTCInventoryTrade(CThing* owner);                   // 0x0059EB0C
+-};
+-
+-CTCInventoryTrade* __fastcall CTCInventoryTrade_Alloc(CThing* owner)
++#pragma optimize("s", on)
++CTCBase* FABLE_FASTCALL CTCInventoryTrade::Alloc(CThing& thing)
+ {
+-    return new CTCInventoryTrade(owner);
+-}
+\ No newline at end of file
++    return new CTCInventoryTrade(thing);
++}
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_CTCInventoryTrade_0059eb0c.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_CTCInventoryTrade_0059eb0c.cpp
+index d95a1b4..8e945f3 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_CTCInventoryTrade_0059eb0c.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_CTCInventoryTrade_0059eb0c.cpp
+@@ -1,116 +1,47 @@
+-// CTCInventoryTrade::CTCInventoryTrade(CThing* thing) -- constructor: inventory base and hero-information-screen base, own vtables, empty trade containers, cleared counters, no warning and no trophy use pending, an empty special-item string and no open trade menu
+-// Leaf: ??0CTCInventoryTrade
+-// Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
+-//   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
+-//   0x005BFF07 ??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z (was ??0CTCInventoryBase@NInventory@@QAE@PAVCThing@@@Z)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059EB0C, 316 bytes (`ret 4`); the manifest row says "CTCVillage::CTCVillage"
+-// (wrong: the two vtable stores are CTCInventoryTrade's primary 0x01253034 and its NHeroInformationScreens::CBase side
+-// 0x0125301C at +0x130, as in the landed dtor 0x0059EC48 that follows it).
+-// Callees: NInventory::CTCInventoryBase::CTCInventoryBase(CThing*) 0x005BFF07; NHeroInformationScreens::CBase::CBase()
+-//          0x0066E734; list<long>::list(const allocator&) 0x0042AB58; the STLport map default ctors (manifest
+-//          "CDisplayManager::CopyBackBufferToTexture" is propagated across the byte twins): CComponent-to-(long, long)
+-//          0x005B2706, CComponent-to-CList 0x005B2724, map<long, long> 0x004DF86C, CComponent-to-(CWideString, long)
+-//          0x005B2E6C, CComponent-to-CComponent 0x005B2747; CWideString() 0x0099AED0.
+-// Layout: the landed dtor's retail model (CTCInventoryBase 0x130 bytes, containers 12 bytes, list 4).
+-// Shape: frame-pointer size TU (`#pragma optimize("y", off)` + `optimize("s", on)`, the trade module's ApplyHairCard
+-//        0x0059D9C2 idiom); members in declaration order through the init list, the vector by its inline zeroing ctor,
+-//        the list's allocator temporary homed in the dead `thing` argument slot; the unlisted members stay unset.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
+-class CThing;
+-namespace std {                                    // STLport 4.6 list<long>: its base constructor / destructor are out of line
+-template <class _Tp> class allocator { public: allocator() { } };   // empty; a user constructor (the temporary is not zero-filled)
+-template <class _Tp, class _Alloc> class _List_base {
+-public:
+-    void* _M_node;
+-    _List_base(const _Alloc&);                     // 0x0042AB58 for long
+-    ~_List_base();                                 // 0x0042AB73 for long
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
+-public:
+-    explicit list(const _Alloc& a = _Alloc()) : _List_base<_Tp, _Alloc>(a) { }
+-};
+-}
+-namespace NUISystem { class CComponent; }
+-
+-struct SAllocator {                             // empty std::allocator stand-in
+-    SAllocator() { }
+-};
+-struct CPrimitiveHandleVector {                 // vector<CEnginePrimitiveHandle> (12 bytes)
+-    void* _M_start;
+-    void* _M_finish;
+-    void* _M_end_of_storage;
+-    CPrimitiveHandleVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-};
+-struct CComponentPairMap { void* _M_header; unsigned long _M_node_count; long _M_key_compare; CComponentPairMap(); };       // 0x005B2706
+-struct CComponentListMap { void* _M_header; unsigned long _M_node_count; long _M_key_compare; CComponentListMap(); };       // 0x005B2724
+-struct CLongLongMap { void* _M_header; unsigned long _M_node_count; long _M_key_compare; CLongLongMap(); };                 // 0x004DF86C
+-struct CComponentStringMap { void* _M_header; unsigned long _M_node_count; long _M_key_compare; CComponentStringMap(); };   // 0x005B2E6C
+-struct CComponentMap { void* _M_header; unsigned long _M_node_count; long _M_key_compare; CComponentMap(); };               // 0x005B2747
+-class CWideString { public: void* m_pData; CWideString(); };                                                                      // 0x0099AED0
+-
+-namespace NInventory {
+-class CTCInventoryBase {                        // retail sizeof 0x130
+-public:
+-    CTCInventoryBase(CThing& thing);            // 0x005BFF07
+-    virtual void v00();
+-    unsigned char _pad04[0x130 - 0x04];
+-};
+-}
+-namespace NHeroInformationScreens {
+-class CBase {                                   // vtable 0x0123A3E0
+-public:
+-    CBase();                                    // 0x0066E734
+-    virtual void v00();
+-};
+-}
+-class CTCInventoryTrade : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
+-public:
+-    CPrimitiveHandleVector TradeAnimPrimitiveHandles;   // +0x134
+-    std::list<long>        NotInStock;          // +0x140
+-    CComponentPairMap      ItemsToBuy;          // +0x144
+-    CComponentPairMap      ItemsToSell;         // +0x150
+-    bool  IsShoppingValid;                      // +0x15c
+-    long  CategoryCount;                        // +0x160
+-    long  ItemSellCount;                        // +0x164
+-    long  ItemBuyCount;                         // +0x168
+-    long  ItemSellUniqueCount;                  // +0x16c
+-    long  CategoryIdent;                        // +0x170
+-    long  PreviousScreenType;                   // +0x174
+-    bool  WarningNeeded;                        // +0x178
+-    long  TrophyUseNeeded;                      // +0x17c
+-    CComponentListMap      SellListsByCategory; // +0x180
+-    CComponentListMap      BuyListsByCategory;  // +0x18c
+-    CComponentListMap      WantedListsByCategory;   // +0x198
+-    CLongLongMap           SpecialItemsToDelete;    // +0x1a4
+-    CComponentStringMap    NumBuyableThings;    // +0x1b0
+-    CComponentStringMap    NumSellableThings;   // +0x1bc
+-    CComponentStringMap    NumWantedThings;     // +0x1c8
+-    long  TotNumClothesToSell;                  // +0x1d4
+-    long  TotNumWeaponsToSell;                  // +0x1d8
+-    long  TotNumItemsToSell;                    // +0x1dc
+-    long  TotNumClothesToBuy;                   // +0x1e0
+-    long  TotNumWeaponsToBuy;                   // +0x1e4
+-    long  TotNumItemsToBuy;                     // +0x1e8
+-    long  TotNumClothesWanted;                  // +0x1ec
+-    long  TotNumWeaponsWanted;                  // +0x1f0
+-    long  TotNumItemsWanted;                    // +0x1f4
+-    long  TotSpecialItemsToBuy;                 // +0x1f8
+-    CWideString            SpecialItemString;   // +0x1fc
+-    CComponentMap          ItemBuyLists;        // +0x200
+-    CComponentMap          ItemSellLists;       // +0x20c
+-    bool  InventoryTradeOpen;                   // +0x218
+-    bool  InventoryTradeInitialised;            // +0x219
+-    NUISystem::CComponent* PMouse_Pointer;      // +0x21c
+-    NUISystem::CComponent* PTop_Level_List;     // +0x220
+-    NUISystem::CComponent* PCurrentOpenTradeMenu;   // +0x224
+-    float AccumFadeTime;                        // +0x228
+-    CTCInventoryTrade(CThing* thing);
+-    virtual void v00();
+-};
++// CTCInventoryTrade::CTCInventoryTrade(CThing& thing) -- constructor: inventory base and hero-information-screen base, own class tables, empty trade containers, cleared counters, no warning and no trophy use pending
++// Leaf: ??0CTCInventoryTrade@@QAE@AAVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059EB0C, 316 bytes (`ret 4`); built for size with a frame pointer. Name: Ego_r.pdb 0x0061ABFB, FableWin.pdb
++//   0x023047D2 (the parameter is a reference).
++// Tables: this unit writes 0x01253034 (+0, 88 slots) and 0x0125301C (+0x130, 4 slots); both compared with Fable.exe slot by slot.
++// Callees: NInventory::CTCInventoryBase::CTCInventoryBase(CThing&) 0x005BFF07; NHeroInformationScreens::CBase::CBase() 0x0066E734; the list base constructor
++//   0x0042AB58; the default constructors of the maps 0x005B2706, 0x005B2724, 0x004DF86C, 0x005B2E6C, 0x005B2747; CWideString() 0x0099AED0.
++// Shape: the members are constructed in declaration order; those the initialiser list does not name stay unset, as in Fable.exe.
++// Class: engine/CTCInventoryTrade.h with the switches of the destructor 0x0059EC48.
++#define FABLE_RETAIL_TRADE_DESTRUCTOR_PASS33
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_LIFETIMES
++#define FABLE_RETAIL_CTCINVENTORYBASE_PASS22_DTOR
++#define FABLE_RETAIL_CTCINVENTORYBASE_ONINITIALACTIVATE
++#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_CTOR
++#define FABLE_RETAIL_CTCINVENTORYTRADE_VSLOTS
++#define FABLE_RETAIL_CTCINVENTORYTRADE_VSLOTS3
++#define FABLE_RETAIL_CTCINVENTORYTRADE_HISCREEN
++#define FABLE_RETAIL_CTCINVENTORYTRADE_OPENINVENTORY
++#define FABLE_RETAIL_CTCINVENTORYTRADE_OPENINVENTORYPC
++#define FABLE_RETAIL_CTCINVENTORYTRADE_CLOSEINVENTORY
++#define FABLE_RETAIL_CTCINVENTORYTRADE_PROCESSTRADEACTION
++#define FABLE_RETAIL_CTCINVENTORYTRADE_ADDITEMTOINVENTORY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CWIDESTRING
++#include "engine/CTCInventoryTrade.h"
++#include "engine/NUISystem_CComponent.h"
+ 
+-CTCInventoryTrade::CTCInventoryTrade(CThing* thing)
+-    : NInventory::CTCInventoryBase(*thing),
++#pragma optimize("s", on)
++CTCInventoryTrade::CTCInventoryTrade(CThing& thing)
++    : NInventory::CTCInventoryBase(thing),
+       WarningNeeded(false), TrophyUseNeeded(-1),
+       TotNumClothesToSell(0), TotNumWeaponsToSell(0), TotNumItemsToSell(0),
+       TotNumClothesToBuy(0), TotNumWeaponsToBuy(0), TotNumItemsToBuy(0),
+@@ -118,4 +49,4 @@ CTCInventoryTrade::CTCInventoryTrade(CThing* thing)
+       InventoryTradeOpen(false), InventoryTradeInitialised(false),
+       PMouse_Pointer(0), PTop_Level_List(0), PCurrentOpenTradeMenu(0)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5b/global_Allocate28Byte_005b1c79.cpp b/rebuild/src/compiled/00/5b/global_Allocate28Byte_005b1c79.cpp
+index c500790..5faf763 100644
+--- a/rebuild/src/compiled/00/5b/global_Allocate28Byte_005b1c79.cpp
++++ b/rebuild/src/compiled/00/5b/global_Allocate28Byte_005b1c79.cpp
+@@ -1,3 +1,5 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Allocate_28Byte(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x1c);return outNode;}
+\ No newline at end of file
++// std::_Rb_tree_base of map<NUISystem::CComponent*, std::pair<long,long>>: constructor from the allocator -- clears the header pointer, then allocates the 0x1C-byte header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B1C79, built for size, `ret 4`. Its one caller is the tree constructor 0x005B20F5.
++// Name: the compiler's for the STLport member; both PDBs are builds with another standard library and do not have it.
++#include "../src/compiled/00/5b/std_map_T_005b2706_map_005b2706.cpp"
+diff --git a/rebuild/src/compiled/00/5b/global_Allocate24ByteVariant_005b1c9d.cpp b/rebuild/src/compiled/00/5b/global_Allocate24ByteVariant_005b1c9d.cpp
+index 1c66b34..a26a7bf 100644
+--- a/rebuild/src/compiled/00/5b/global_Allocate24ByteVariant_005b1c9d.cpp
++++ b/rebuild/src/compiled/00/5b/global_Allocate24ByteVariant_005b1c9d.cpp
+@@ -1,3 +1,5 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Allocate_24Byte_Variant(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// std::_Rb_tree_base of map<NUISystem::CComponent*, NUISystem::CList*>: constructor from the allocator -- clears the header pointer, then allocates the 0x18-byte header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B1C9D, built for size, `ret 4`. Its one caller is the tree constructor 0x005B2136.
++// Name: the compiler's for the STLport member; both PDBs are builds with another standard library and do not have it.
++#include "../src/compiled/00/5b/std_map_T_005b2724_map_005b2724.cpp"
+diff --git a/rebuild/src/compiled/00/5b/global_Allocate28ByteVariant_005b1cc1.cpp b/rebuild/src/compiled/00/5b/global_Allocate28ByteVariant_005b1cc1.cpp
+index 2c608b9..ab40a59 100644
+--- a/rebuild/src/compiled/00/5b/global_Allocate28ByteVariant_005b1cc1.cpp
++++ b/rebuild/src/compiled/00/5b/global_Allocate28ByteVariant_005b1cc1.cpp
+@@ -1,3 +1,5 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Allocate_28Byte_Variant(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x1c);return outNode;}
+\ No newline at end of file
++// std::_Rb_tree_base of map<NUISystem::CComponent*, std::pair<CWideString,long>>: constructor from the allocator -- clears the header pointer, then allocates the 0x1C-byte header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B1CC1, built for size, `ret 4`. Its one caller is the tree constructor 0x005B2177.
++// Name: the compiler's for the STLport member; both PDBs are builds with another standard library and do not have it.
++#include "../src/compiled/00/5b/std_map_T_005b2e6c_map_005b2e6c.cpp"
+diff --git a/rebuild/src/compiled/00/5b/global_Allocate24ByteVariant2_005b1ce5.cpp b/rebuild/src/compiled/00/5b/global_Allocate24ByteVariant2_005b1ce5.cpp
+index cbbb497..adb800b 100644
+--- a/rebuild/src/compiled/00/5b/global_Allocate24ByteVariant2_005b1ce5.cpp
++++ b/rebuild/src/compiled/00/5b/global_Allocate24ByteVariant2_005b1ce5.cpp
+@@ -1,3 +1,5 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-void** __fastcall Allocate_24Byte_Variant2(void** outNode,void* unusedRegisterArgument,void* unusedStackArgument){(void)unusedRegisterArgument;(void)unusedStackArgument;*(unsigned long*)outNode&=0;*outNode=std::malloc(0x18);return outNode;}
+\ No newline at end of file
++// std::_Rb_tree_base of map<NUISystem::CComponent*, NUISystem::CComponent*>: constructor from the allocator -- clears the header pointer, then allocates the 0x18-byte header node
++// Leaf: ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B1CE5, built for size, `ret 4`. Its one caller is the tree constructor 0x005B21CA.
++// Name: the compiler's for the STLport member; both PDBs are builds with another standard library and do not have it.
++#include "../src/compiled/00/5b/std_map_T_005b2747_map_005b2747.cpp"
+diff --git a/rebuild/src/compiled/00/5b/global_RenderInitializeNode28Byte_005b20f5.cpp b/rebuild/src/compiled/00/5b/global_RenderInitializeNode28Byte_005b20f5.cpp
+index b9fb4fc..ef1c138 100644
+--- a/rebuild/src/compiled/00/5b/global_RenderInitializeNode28Byte_005b20f5.cpp
++++ b/rebuild/src/compiled/00/5b/global_RenderInitializeNode28Byte_005b20f5.cpp
+@@ -1,5 +1,5 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_005b20f5(unsigned long variant);
+-struct ListNodeOwner_005b20f5 { ListNodeEntry* node; unsigned long count; ListNodeOwner_005b20f5* Render_InitializeNode_28Byte(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_005b20f5* ListNodeOwner_005b20f5::Render_InitializeNode_28Byte(unsigned long,unsigned long variant){ListNode_AllocateNode_005b20f5(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// std::_Rb_tree of map<NUISystem::CComponent*, std::pair<long,long>>: constructor from compare and allocator -- the base makes the header node, _M_empty_initialize links it to itself
++// Leaf: ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B20F5, built for size, `ret 8`. Its one caller is the map constructor 0x005B2706.
++// Name: the compiler's for the STLport member; both PDBs are builds with another standard library and do not have it.
++#include "../src/compiled/00/5b/std_map_T_005b2706_map_005b2706.cpp"
+diff --git a/rebuild/src/compiled/00/5b/global_RenderInitializeNode24ByteVar_005b2136.cpp b/rebuild/src/compiled/00/5b/global_RenderInitializeNode24ByteVar_005b2136.cpp
+index 52c9b25..bab1453 100644
+--- a/rebuild/src/compiled/00/5b/global_RenderInitializeNode24ByteVar_005b2136.cpp
++++ b/rebuild/src/compiled/00/5b/global_RenderInitializeNode24ByteVar_005b2136.cpp
+@@ -1,5 +1,5 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_005b2136(unsigned long variant);
+-struct ListNodeOwner_005b2136 { ListNodeEntry* node; unsigned long count; ListNodeOwner_005b2136* Render_InitializeNode_24Byte_Var(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_005b2136* ListNodeOwner_005b2136::Render_InitializeNode_24Byte_Var(unsigned long,unsigned long variant){ListNode_AllocateNode_005b2136(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// std::_Rb_tree of map<NUISystem::CComponent*, NUISystem::CList*>: constructor from compare and allocator -- the base makes the header node, _M_empty_initialize links it to itself
++// Leaf: ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B2136, built for size, `ret 8`. Its one caller is the map constructor 0x005B2724.
++// Name: the compiler's for the STLport member; both PDBs are builds with another standard library and do not have it.
++#include "../src/compiled/00/5b/std_map_T_005b2724_map_005b2724.cpp"
+diff --git a/rebuild/src/compiled/00/5b/global_RenderInitializeNode28ByteVar_005b2177.cpp b/rebuild/src/compiled/00/5b/global_RenderInitializeNode28ByteVar_005b2177.cpp
+index 884d77f..6f19485 100644
+--- a/rebuild/src/compiled/00/5b/global_RenderInitializeNode28ByteVar_005b2177.cpp
++++ b/rebuild/src/compiled/00/5b/global_RenderInitializeNode28ByteVar_005b2177.cpp
+@@ -1,5 +1,5 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_005b2177(unsigned long variant);
+-struct ListNodeOwner_005b2177 { ListNodeEntry* node; unsigned long count; ListNodeOwner_005b2177* Render_InitializeNode_28Byte_Var(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_005b2177* ListNodeOwner_005b2177::Render_InitializeNode_28Byte_Var(unsigned long,unsigned long variant){ListNode_AllocateNode_005b2177(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// std::_Rb_tree of map<NUISystem::CComponent*, std::pair<CWideString,long>>: constructor from compare and allocator -- the base makes the header node, _M_empty_initialize links it to itself
++// Leaf: ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B2177, built for size, `ret 8`. Its one caller is the map constructor 0x005B2E6C.
++// Name: the compiler's for the STLport member; both PDBs are builds with another standard library and do not have it.
++#include "../src/compiled/00/5b/std_map_T_005b2e6c_map_005b2e6c.cpp"
+diff --git a/rebuild/src/compiled/00/5b/global_RenderInitializeNode24ByteVar2_005b21ca.cpp b/rebuild/src/compiled/00/5b/global_RenderInitializeNode24ByteVar2_005b21ca.cpp
+index 0bc3bc3..35bd53e 100644
+--- a/rebuild/src/compiled/00/5b/global_RenderInitializeNode24ByteVar2_005b21ca.cpp
++++ b/rebuild/src/compiled/00/5b/global_RenderInitializeNode24ByteVar2_005b21ca.cpp
+@@ -1,5 +1,5 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_005b21ca(unsigned long variant);
+-struct ListNodeOwner_005b21ca { ListNodeEntry* node; unsigned long count; ListNodeOwner_005b21ca* Render_InitializeNode_24Byte_Var2(unsigned long unused,unsigned long variant); };
+-ListNodeOwner_005b21ca* ListNodeOwner_005b21ca::Render_InitializeNode_24Byte_Var2(unsigned long,unsigned long variant){ListNode_AllocateNode_005b21ca(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+\ No newline at end of file
++// std::_Rb_tree of map<NUISystem::CComponent*, NUISystem::CComponent*>: constructor from compare and allocator -- the base makes the header node, _M_empty_initialize links it to itself
++// Leaf: ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B21CA, built for size, `ret 8`. Its one caller is the map constructor 0x005B2747.
++// Name: the compiler's for the STLport member; both PDBs are builds with another standard library and do not have it.
++#include "../src/compiled/00/5b/std_map_T_005b2747_map_005b2747.cpp"
+diff --git a/rebuild/src/compiled/00/5b/std_map_T_005b2706_map_005b2706.cpp b/rebuild/src/compiled/00/5b/std_map_T_005b2706_map_005b2706.cpp
+index 1b726bf..6b5a5ae 100644
+--- a/rebuild/src/compiled/00/5b/std_map_T_005b2706_map_005b2706.cpp
++++ b/rebuild/src/compiled/00/5b/std_map_T_005b2706_map_005b2706.cpp
+@@ -1,31 +1,19 @@
+-// std::map<T_005b2706>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x005B20F5); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_005b2706@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/5b/CDisplayManager_CopyBackBufferToTexture_005b2706.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x005B20F5 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
++// std::map<NUISystem::CComponent*, std::pair<long,long>>::map() -- STLport default constructor: an empty compare and allocator, passed to the tree constructor 0x005B20F5
++// Leaf: ??0?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B2706, 25 bytes, built for size. Name: FableWin.pdb 0x0234D913 (tc_inventory_trade.obj).
++// Identity: CTCInventoryTrade::CTCInventoryTrade 0x0059EB0C calls it at 0x0059EB5A and 0x0059EB65 for its members ItemsToBuy, ItemsToSell, and nothing else does.
++// Unit: the tree constructor 0x005B20F5 and the tree's base constructor 0x005B1C79 are instantiated here too; their rows include this file.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++namespace NUISystem { class CComponent; class CList; }
+ 
++typedef std::pair<NUISystem::CComponent* const, std::pair<long, long> > Entry;
++typedef std::allocator<Entry> Alloc;
++typedef std::less<NUISystem::CComponent*> Order;
+ 
+-namespace std {
+-struct map_T_005b2706 {
+-    void _Rb_tree_005b20f5(char* a, char* b);
+-    map_T_005b2706* map();
+-};
+-}
+-
+-std::map_T_005b2706* std::map_T_005b2706::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_005b20f5(p, q);
+-    return (map_T_005b2706*)this;
+-}
+\ No newline at end of file
++template std::_Rb_tree_base<Entry, Alloc>::_Rb_tree_base(const Alloc&);
++template std::_Rb_tree<NUISystem::CComponent*, Entry, std::_Select1st<Entry>, Order, Alloc>::_Rb_tree(const Order&, const Alloc&);
++template std::map<NUISystem::CComponent*, std::pair<long, long>, Order, Alloc>::map();
+diff --git a/rebuild/src/compiled/00/5b/std_map_T_005b2724_map_005b2724.cpp b/rebuild/src/compiled/00/5b/std_map_T_005b2724_map_005b2724.cpp
+index 3d7914d..ae9942d 100644
+--- a/rebuild/src/compiled/00/5b/std_map_T_005b2724_map_005b2724.cpp
++++ b/rebuild/src/compiled/00/5b/std_map_T_005b2724_map_005b2724.cpp
+@@ -1,31 +1,19 @@
+-// std::map<T_005b2724>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x005B2136); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_005b2724@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/5b/CDisplayManager_CopyBackBufferToTexture_005b2724.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x005B2136 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
++// std::map<NUISystem::CComponent*, NUISystem::CList*>::map() -- STLport default constructor: an empty compare and allocator, passed to the tree constructor 0x005B2136
++// Leaf: ??0?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B2724, 25 bytes, built for size. Name: FableWin.pdb 0x0234DF05 (tc_inventory_trade.obj).
++// Identity: CTCInventoryTrade::CTCInventoryTrade 0x0059EB0C calls it at 0x0059EB7D, 0x0059EB88 and 0x0059EB93 for its members SellListsByCategory, BuyListsByCategory, WantedListsByCategory, and nothing else does.
++// Unit: the tree constructor 0x005B2136 and the tree's base constructor 0x005B1C9D are instantiated here too; their rows include this file.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++namespace NUISystem { class CComponent; class CList; }
+ 
++typedef std::pair<NUISystem::CComponent* const, NUISystem::CList* > Entry;
++typedef std::allocator<Entry> Alloc;
++typedef std::less<NUISystem::CComponent*> Order;
+ 
+-namespace std {
+-struct map_T_005b2724 {
+-    void _Rb_tree_005b2136(char* a, char* b);
+-    map_T_005b2724* map();
+-};
+-}
+-
+-std::map_T_005b2724* std::map_T_005b2724::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_005b2136(p, q);
+-    return (map_T_005b2724*)this;
+-}
+\ No newline at end of file
++template std::_Rb_tree_base<Entry, Alloc>::_Rb_tree_base(const Alloc&);
++template std::_Rb_tree<NUISystem::CComponent*, Entry, std::_Select1st<Entry>, Order, Alloc>::_Rb_tree(const Order&, const Alloc&);
++template std::map<NUISystem::CComponent*, NUISystem::CList*, Order, Alloc>::map();
+diff --git a/rebuild/src/compiled/00/5b/std_map_T_005b2747_map_005b2747.cpp b/rebuild/src/compiled/00/5b/std_map_T_005b2747_map_005b2747.cpp
+index dff1bbe..9b94ada 100644
+--- a/rebuild/src/compiled/00/5b/std_map_T_005b2747_map_005b2747.cpp
++++ b/rebuild/src/compiled/00/5b/std_map_T_005b2747_map_005b2747.cpp
+@@ -1,31 +1,19 @@
+-// std::map<T_005b2747>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x005B21CA); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_005b2747@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/5b/CDisplayManager_CopyBackBufferToTexture_005b2747.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x005B21CA (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
++// std::map<NUISystem::CComponent*, NUISystem::CComponent*>::map() -- STLport default constructor: an empty compare and allocator, passed to the tree constructor 0x005B21CA
++// Leaf: ??0?$map@PAVCComponent@NUISystem@@PAV12@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B2747, 25 bytes, built for size. Name: FableWin.pdb 0x0234E9CB (tc_inventory_trade.obj).
++// Identity: CTCInventoryTrade::CTCInventoryTrade 0x0059EB0C calls it at 0x0059EC11 and 0x0059EC1C for its members ItemBuyLists, ItemSellLists, and nothing else does.
++// Unit: the tree constructor 0x005B21CA and the tree's base constructor 0x005B1CE5 are instantiated here too; their rows include this file.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++namespace NUISystem { class CComponent; class CList; }
+ 
++typedef std::pair<NUISystem::CComponent* const, NUISystem::CComponent* > Entry;
++typedef std::allocator<Entry> Alloc;
++typedef std::less<NUISystem::CComponent*> Order;
+ 
+-namespace std {
+-struct map_T_005b2747 {
+-    void _Rb_tree_005b21ca(char* a, char* b);
+-    map_T_005b2747* map();
+-};
+-}
+-
+-std::map_T_005b2747* std::map_T_005b2747::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_005b21ca(p, q);
+-    return (map_T_005b2747*)this;
+-}
+\ No newline at end of file
++template std::_Rb_tree_base<Entry, Alloc>::_Rb_tree_base(const Alloc&);
++template std::_Rb_tree<NUISystem::CComponent*, Entry, std::_Select1st<Entry>, Order, Alloc>::_Rb_tree(const Order&, const Alloc&);
++template std::map<NUISystem::CComponent*, NUISystem::CComponent*, Order, Alloc>::map();
+diff --git a/rebuild/src/compiled/00/5b/std_map_T_005b2e6c_map_005b2e6c.cpp b/rebuild/src/compiled/00/5b/std_map_T_005b2e6c_map_005b2e6c.cpp
+index 9f16fe7..4f740e1 100644
+--- a/rebuild/src/compiled/00/5b/std_map_T_005b2e6c_map_005b2e6c.cpp
++++ b/rebuild/src/compiled/00/5b/std_map_T_005b2e6c_map_005b2e6c.cpp
+@@ -1,31 +1,19 @@
+-// std::map<T_005b2e6c>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x005B2177); kept as the landed by-value method shape returning this
+-// Leaf: ?map@map_T_005b2e6c@std@@
+-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/5b/CDisplayManager_CopyBackBufferToTexture_005b2e6c.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x005B2177 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
+-#pragma optimize("s",on)
+-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
+-// __fastcall CTexture* (CDisplayManager*)
+-//
+-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
+-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
+-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
+-// callee-saved register (esi) across the call, and returns `this` cast to
+-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
+-// are distinct source objects that happen to share the reused slot.
++// std::map<NUISystem::CComponent*, std::pair<CWideString,long>>::map() -- STLport default constructor: an empty compare and allocator, passed to the tree constructor 0x005B2177
++// Leaf: ??0?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B2E6C, 25 bytes, built for size. Name: FableWin.pdb 0x0234E4A7 (tc_inventory_trade.obj).
++// Identity: CTCInventoryTrade::CTCInventoryTrade 0x0059EB0C calls it at 0x0059EBA9, 0x0059EBB4 and 0x0059EBBF for its members NumBuyableThings, NumSellableThings, NumWantedThings, and nothing else does.
++// Unit: the tree constructor 0x005B2177 and the tree's base constructor 0x005B1CC1 are instantiated here too; their rows include this file.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++namespace NUISystem { class CComponent; class CList; }
+ 
++typedef std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > Entry;
++typedef std::allocator<Entry> Alloc;
++typedef std::less<NUISystem::CComponent*> Order;
+ 
+-namespace std {
+-struct map_T_005b2e6c {
+-    void _Rb_tree_005b2177(char* a, char* b);
+-    map_T_005b2e6c* map();
+-};
+-}
+-
+-std::map_T_005b2e6c* std::map_T_005b2e6c::map()
+-{
+-    char* p;
+-    char* q;
+-    { char a; p = &a; }
+-    { char b; q = &b; }
+-    _Rb_tree_005b2177(p, q);
+-    return (map_T_005b2e6c*)this;
+-}
+\ No newline at end of file
++template std::_Rb_tree_base<Entry, Alloc>::_Rb_tree_base(const Alloc&);
++template std::_Rb_tree<NUISystem::CComponent*, Entry, std::_Select1st<Entry>, Order, Alloc>::_Rb_tree(const Order&, const Alloc&);
++template std::map<NUISystem::CComponent*, std::pair<CWideString, long>, Order, Alloc>::map();
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryTrade_scalardeletingdestructor_005b320f.cpp b/rebuild/src/compiled/00/5b/CTCInventoryTrade_scalardeletingdestructor_005b320f.cpp
+index e7a493f..f1a46ab 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryTrade_scalardeletingdestructor_005b320f.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryTrade_scalardeletingdestructor_005b320f.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x0059EC48 now binds its PDB spelling ??1CTCInventoryTrade@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCInventoryTrade_Destruct@@YIXPAX@Z.
+-class CTCInventoryTrade { public: virtual ~CTCInventoryTrade(); };
+-void* __fastcall CTCInventoryTrade_ScalarDeletingDestructor(void* trade, int, unsigned int flags)
+-{
+-    reinterpret_cast<CTCInventoryTrade*>(trade)->CTCInventoryTrade::~CTCInventoryTrade();
+-    if (flags & 1)
+-        operator delete(trade);
+-    return trade;
+-}
+\ No newline at end of file
++// CTCInventoryTrade::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01253034: calls the destructor 0x0059EC48, then operator delete 0x00BFE9BC if bit 0 of the
++// flags is set.
++// Leaf: ??_GCTCInventoryTrade@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005B320F, 28 bytes, thiscall `ret 4` (built for size). Name: FableWin.pdb 0x02304AD6 (??_G),
++// Ego_r.pdb 0x0061F257 (??_E); a class without an array delete gets the scalar form.
++#include "../src/compiled/00/59/CTCInventoryTrade_CTCInventoryTrade_0059eb0c.cpp"
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp
+index 047452c..ec03880 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetInventoryShoppingValidity_005be119.cpp
+@@ -1,50 +1,48 @@
+-// CTCInventoryBase::GetInventoryShoppingValidity() -- the shop is valid while the shopkeeper lives; when it does, its shop's keeper creature (if alive) finishes any action it may, and with the hero alive the keeper is turned to face the hero
+-// Leaf: ?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ
+-// Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Plan phase 3 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad21[0x44 - 0x21] removed. Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+-// Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BE119, 363 bytes, plain `ret`. Size TU with a frame pointer:
+-//   `#pragma optimize("s", on)` (`leave`, `push 53h ; pop edi`).
+-// Callees: IS_THING_ALIVE<CThing*> @ 0x0040DCE0 (twice), IS_THING_ALIVE @ 0x005C05C0 (the keeper creature) and
+-//   @ 0x0043DBD0 (the hero), all `__fastcall` on the pointer's address; std::bitset<>::test @ 0x00410DE0 and
+-//   CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020 (inlined GetInterface, types 0x53 and 2),
+-//   CBaseIntelligentPointer::GetPItem @ 0x00A01B50, IsFreeToFinishAction @ 0x006621C0, FinishCurrentAction @ 0x00662650,
+-//   CTCBase::GetPlayerManager @ 0x00686D40, CPlayerManager::GetMainPlayer @ 0x00449970, CPlayer::GetPControlledCreature
+-//   @ 0x00487DC0, CThing::GetPos @ 0x004C73D0, _CIfmod @ 0x00BFEB28, the type-2 component's virtual slot 66
+-//   (+0x108, set the facing angle).
++// NInventory::CTCInventoryBase::GetInventoryShoppingValidity() -- the shop is valid while the building thing lives; when it does, its shop's keeper (if alive) finishes any action it may, and with the hero alive the keeper is turned to face the hero
++// Leaf: ?GetInventoryShoppingValidity@CTCInventoryBase@NInventory@@UAE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BE119, 363 bytes, plain `ret`; built for size with a frame pointer (`leave`, `push 53h ; pop edi`).
++// Name: Ego_r.pdb 0x00621413, FableWin.pdb 0x0236882F; slot 48 of the class table 0x01253DBC.
++// Callees: IS_THING_ALIVE<CThing*> @ 0x0040DCE0 (twice), IS_THING_ALIVE<CThingCreatureBase*> @ 0x005C05C0, IS_THING_ALIVE<CThingPlayerCreature*> @ 0x0043DBD0;
++//   std::bitset<274>::test @ 0x00410DE0 and CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020 (GetTC in place, types 0x53 and 2);
++//   CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CThingCreatureBase::IsFreeToFinishAction @ 0x006621C0, ::FinishCurrentAction @ 0x00662650,
++//   CTCBase::GetPlayerManager @ 0x00686D40, CPlayerManager::GetMainPlayer @ 0x00449970, CPlayer::GetPControlledCreature @ 0x00487DC0, CThing::GetPos
++//   @ 0x004C73D0, _CIfmod @ 0x00BFEB28, CTCPhysicsBase::SetFacingAngleXY (slot 66, +0x108).
+ // Data: 1/(2*pi) @ 0x01237F08, 0.0f @ 0x0122DEDC, 1.0f @ 0x0122DED8.
+-// Shape: the visible out-of-line bodies of the three IS_THING_ALIVE instantiations (engine/ThingAlive.h) and LowerBound let VC7.1 pack
+-//   the frame as retail (creature in esi, the hero in the creature's word); the difference vector is a `const C2DVector&`
+-//   bound to a temporary (keeps retail's `fld st(1)` copies around fpatan); the type-2 lookup ignores its bool (an absent interface reads the uninitialised out word, which shares the key
+-//   slot); the facing angle is atan2(dx, dy) / 2pi wrapped into [0, 1) as the landed 0x00751970.
+-// Layout: retail CTCInventoryBase PShopKeeper (CThing*) +0xB8; the shop component (type 0x53) holds the keeper
+-//   creature's intelligent pointer at +0x10; the type-2 component's X / Y at +0x0C / +0x10; retail CThing bitset +0x20,
+-//   interface map +0x44.
+-// Name fix (agentNF24): 0x006621C0 respelled CThingCreatureBase::IsFreeToFinishAction() const (Ego_r/FableWin ?IsFreeToFinishAction@CThingCreatureBase@@QBE_NXZ; was non-const)
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++// Shape: the difference vector is a `const C2DVector&` bound to a temporary; the physics lookup ignores its result; the facing angle is atan2(dx, dy) / 2pi
++//   wrapped into [0, 1), as in 0x00751970.
++// Classes: all from the shared headers (pBuildingThing +0xB8, CTCShop::PShopKeeper +0x10, CTCPhysicsBase::Position +0x0C).
+ #pragma optimize("s", on)
+ #include <math.h>
+ #pragma intrinsic(atan2, fmod)
+-
+-class CTCBase;
+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+-#include "engine/CVectorMap.h"
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
++#define FABLE_RETAIL_CTHINGCREATUREBASE_FREETOFINISH
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCSHOP_SHOPKEEPER
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#include "fable_string.h"
++#include "engine/CVectorMap.h"
+ #include "engine/CThing.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-#include "engine/C3DVector.h"
+-class C2DVector { public: float X, Y; C2DVector(float x, float y) : X(x), Y(y) { } };
+-
+-class CThingCreatureBase : public CThing {
+-public:
+-    bool IsFreeToFinishAction() const;                            // 0x006621C0
+-    void FinishCurrentAction();                             // 0x00662650
+-};
+-class CThingPlayerCreature : public CThing { };
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/C2DVector.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CPlayer.h"
++#include "engine/CPlayerManager.h"
+ 
+-// Same-TU stand-ins: with these bodies visible VC7.1 sees that the pointer addresses and the lookup key do not
+-// escape, and packs the frame as retail did.
++// With these three bodies visible VC7.1 sees that the pointers' addresses do not escape, and packs the frame as retail does.
+ #pragma auto_inline(on)
+ #define FABLE_RETAIL_IS_THING_ALIVE
+ #define FABLE_RETAIL_IS_THING_ALIVE_THING_SPEED_OWNER            // 0x0040DCE0
+@@ -52,82 +50,42 @@ class CThingPlayerCreature : public CThing { };
+ #define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0
+ #include "engine/ThingAlive.h"
+ #pragma optimize("s", on)
++#include "engine/CTCShop.h"
++#include "engine/NInventory_CTCInventoryBase.h"
+ 
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CTCShop { public:                                            // interface 0x53
+-    unsigned char _pad00[0x10];
+-    CIntelligentPointer<CThingCreatureBase> PKeeper;        // +0x10
+-};
+-struct CTCFacing {                                          // interface 2
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+-    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+-    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+-    virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+-    virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+-    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+-    virtual void v65();
+-    virtual void SetFacingAngle(float angle);               // slot 66 (+0x108)
+-    unsigned char _pad04[0x0c - 0x04];
+-    float X;                                                // +0x0C
+-    float Y;                                                // +0x10
+-};
+-class CPlayer { public: CThingPlayerCreature* GetPControlledCreature() const; };             // 0x00487DC0
+-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
+-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
+-//   GetMainPlayerNumber 0x00449700).
+-#include "engine/CPlayerManager.h"
+-        // 0x00449970
+-
+-class CTCBase
+-{
+-protected:
+-    CPlayerManager& GetPlayerManager();   // 0x00686D40
+-};
+-
+-struct CTCInventoryBase : public CTCBase {
+-    void*         __vftable;                                // +0x00
+-    CThing*       ParentThing;                              // +0x04 CTCBase
+-    unsigned char _pad008[0xb8 - 0x08];
+-    CThing*       PShopKeeper;                              // +0xB8
+-
+-    bool GetInventoryShoppingValidity();
+-};
++namespace NInventory {
+ 
+ bool CTCInventoryBase::GetInventoryShoppingValidity()
+ {
+-    bool valid = IS_THING_ALIVE(PShopKeeper);
+-    if (valid && IS_THING_ALIVE(PShopKeeper)) {
+-        CThing* keeper = PShopKeeper;
++    bool valid = IS_THING_ALIVE(pBuildingThing);
++    if (valid && IS_THING_ALIVE(pBuildingThing)) {
++        CThing* keeper = pBuildingThing;
+         CTCShop* shop;
+         if (keeper->GetTC(TCI_SHOP, &shop)) {
+-            CThingCreatureBase* creature = (CThingCreatureBase*)shop->PKeeper.GetPItem();
++            CThingCreatureBase* creature = shop->GetShopKeeper();
+             if (IS_THING_ALIVE(creature)) {
+                 if (creature->IsFreeToFinishAction())
+                     creature->FinishCurrentAction();
+                 CThingPlayerCreature* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+                 if (IS_THING_ALIVE(hero)) {
+-                    CTCFacing* facing;
++                    CTCPhysicsBase* facing;
+                     creature->GetTC(TCI_PHYSICS, &facing);
+                     const C3DVector& target = hero->GetPos();
+-                    const C2DVector& difference = C2DVector(target.X - facing->X, target.Y - facing->Y);
++                    const C2DVector& difference = C2DVector(target.X - facing->GetPosition().X, target.Y - facing->GetPosition().Y);
+                     float angle = atan2(difference.X, difference.Y) * 0.15915494f;
+                     if (angle < 0.0f || angle >= 1.0f) {
+                         angle = (float)fmod((double)angle, 1.0);
+                         if (angle < 0.0f)
+                             angle += 1.0f;
+                     }
+-                    facing->SetFacingAngle(angle);
++                    facing->SetFacingAngleXY(angle);
+                 }
+             }
+         }
+     }
+     return valid;
+-}
+\ No newline at end of file
++}
++
++}
++
++#pragma optimize("", on)   // the compiler's copy of CVectorMap::LowerBound then equals its home 0x0040F020, which is built for speed
+
+diff --git a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_CTCInventoryBase_005bff07.cpp b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_CTCInventoryBase_005bff07.cpp
+index d46432a..21dd9d7 100644
+--- a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_CTCInventoryBase_005bff07.cpp
++++ b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_CTCInventoryBase_005bff07.cpp
+@@ -1,158 +1,58 @@
+-// NInventory::CTCInventoryBase::CTCInventoryBase(CThing&) -- inventory component ctor: empty containers, selection states 1, cleared def/bank pointers and animation angles, then loads the main graphics bank with the best texture formats and registers for global updates
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BFF07, length 409 bytes, `ret 4`. Frame-pointer size TU: optimize("s", on).
+-// Callees: CTCBase::CTCBase(CThing*) 0x00686800, CGraphicDataBankInit ctor 0x00415B80, CDisplayManager format pickers
+-// 0x009BE830/870/8B0/6C0/610/590, GFGetSystemManager 0x009A4EC0, CGraphicBankManager::OpenGraphicBank 0x009F83D0,
+-// CCountedPointer<CGraphicDataBank>::ReleaseData 0x00419108, CTCBase::AddToGlobalTCs 0x00686ED0. Vtable 0x01253DBC.
++// NInventory::CTCInventoryBase::CTCInventoryBase(CThing&) -- inventory component constructor: empty containers, selection states off, cleared def / bank pointers and animation angles, then loads the main graphics bank
+ // Leaf: ??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
+-// Layout: local model -- retail CTCInventoryBase is the PDB layout minus 0x14 from the tail (no engine header;
+-// offsets from this ctor's stores and from UpdateInventoryAnim 0x005BD699: angles +0xfc..+0x110, def index +0x128).
+-// Names: manifest/PDB 0x00686800 "ClockSprite" is the CTCBase ctor (propagated label).
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BFF07, 409 bytes, `ret 4`; built for size with a frame pointer.
++// Table: this unit writes 0x01253DBC (86 slots), compared with Fable.exe slot by slot.
++// Callees: CTCBase::CTCBase(CThing&) 0x00686800, CGraphicDataBankInit() 0x00415B80, the CDisplayManager format queries 0x009BE830 / 870 / 8B0 / 6C0 / 610 / 590,
++//   GFGetSystemManager 0x009A4EC0, CGraphicBankManager::OpenGraphicBank 0x009F83D0, CCountedPointer<CGraphicDataBank>::ReleaseData 0x00419108,
++//   CTCBase::AddToGlobalTCs 0x00686ED0.
++// Data: GPDisplayManager 0x013B8390 (Ego_r.pdb ?GPDisplayManager@@3PAVCDisplayManager@@A), BANK_HANDLE 0x013B8BA4 ("GBANK_MAIN").
++// Class: engine/NInventory_CTCInventoryBase.h with the switches of the destructor 0x005C00A0. ESelectionState value 1 is SELECTION_STATE_OFF in that header.
+ #pragma optimize("s", on)
+-
+-class CThing;
+-class CGraphicDataBank;
+-// NF222 (family q12226 / q12402, coordinator ruling 1): the HEAD row's local `template <class T> class CCountedPointer` model is replaced by
+-//   the shared engine/CCountedPointer.h with FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY (`~CCountedPointer() { ReleaseData(); }`,
+-//   ReleaseData out of line), the shape of the landed sibling ~CTCInventoryBase row 0x005C00A0. The temporary's release 0x00419108 is
+-//   ?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ (FableWin.pdb; was the declared ??1 bound at 0x00419108). The two
+-//   serialised pointers take their Ego_r.pdb pointees (SerialisedItems CCountedPointer<vector<NInventory::CItem>> +0x78,
+-//   SerialisedSelectedItems CCountedPointer<vector<CCharString>> +0x80; were CCountedPointer<void>), declared as in 0x005C00A0.
+-//   The local GetPItem() accessor (no PDB spelling) is gone: the temporary's Data member is read directly.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_CTCINVENTORYBASE_MENUDISPLAYLISTS
++#define FABLE_RETAIL_CTCINVENTORYBASE_SERIALISED_PASS27
++#define FABLE_RETAIL_CTCINVENTORYBASE_PDEF
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+-#include "engine/CCountedPointer.h"
+-class CCharString { public:
+-    void* m_pData;
+-};
+-namespace NInventory { class CItem; }
+-namespace std {
+-template <class T> class allocator;
+-template <class T, class A> class vector;
+-}
+-namespace { extern CCharString BANK_HANDLE; }      // 0x013B8BA4 "GBANK_MAIN"
+-// NF223: the bank parameters are engine/CGraphicDataBankInit.h (Ego_r.pdb CGraphicDataBankInit, 0x2c; ctor 0x00415B80
+-//   ??0CGraphicDataBankInit@@QAE@XZ) and CPixelFormat its engine/CPixelFormat.h (were the local CGraphicBankParams / CPixelFormat stand-ins).
+-//   FABLE_RETAIL_CGRAPHICDATABANKINIT_CTOR_DECL_ONLY: this TU calls the out-of-line ctor 0x00415B80; the inline body would emit a copy unlike it.
++#define FABLE_RETAIL_CTCINVENTORYBASE_GETPDEF_INLINE
++#define FABLE_RETAIL_CTCBASE_ADDTOGLOBALTCS
+ #define FABLE_RETAIL_CGRAPHICDATABANKINIT_CTOR_DECL_ONLY
++#define FABLE_RETAIL_CGRAPHICBANKMANAGER_OPENGRAPHICBANK
++#define FABLE_RETAIL_CDISPLAYMANAGER_ALLTEXTUREFORMATS
++#define FABLE_RETAIL_ENGINE_LOADSCENE_PASS30
++#include "fable_string.h"
++#include "engine/NInventory_CTCInventoryBase.h"
+ #include "engine/CGraphicDataBankInit.h"
+-class CDisplayManager { public:
+-    bool GetBestCompressedOpaqueTextureFormat(unsigned long bits, CPixelFormat& out);    // 0x009BE830
+-    bool GetBestCompressedAlphaTextureFormat(unsigned long bits, CPixelFormat& out);   // 0x009BE870
+-    bool GetBestCompressedBooleanAlphaTextureFormat(unsigned long bits, CPixelFormat& out);   // 0x009BE8B0
+-    bool GetBestAlphaTextureFormat(unsigned long bits, CPixelFormat& out);              // 0x009BE6C0
+-    bool GetBestOpaqueTextureFormat(unsigned long bits, CPixelFormat& out, bool flag);  // 0x009BE610
+-    bool GetBestSignedTextureFormat(unsigned long bits, CPixelFormat& out);             // 0x009BE590
+-};
+-class CGraphicBankManager { public:
+-    CCountedPointer<CGraphicDataBank> OpenGraphicBank(const CCharString& name, const CGraphicDataBankInit& init, bool a, bool b);   // 0x009F83D0 (FableWin.pdb / Ego_r.pdb)
+-};
+-class CSystemManager { public:
+-    unsigned char        _pad00[0x6c];
+-    CGraphicBankManager* GraphicBankManager;    // +0x6c
+-};
+-extern CDisplayManager* GPDisplayManager;      // 0x013B8390
+-CSystemManager* __fastcall GFGetSystemManager();   // 0x009A4EC0
+-
+-class CTCBase { public:
+-    CTCBase(CThing&);                    // 0x00686800
+-    virtual ~CTCBase();
+-    CThing* ParentThing;                        // +0x04
+-    bool    ToBeRemoved;                        // +0x08
+-    bool    IsInGlobalUpdateTCs;                // +0x09
+-public:
+-    void AddToGlobalTCs();   // 0x00686ED0
+-};
+-
+-template <class T> struct CRetailVector {       // STLport vector (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-};
++#include "engine/CDisplayManager.h"
++#include "engine/CGraphicBankManager.h"
++#include "engine/CSystemManager.h"
+ 
+-struct CDefPointerBase { void* Object; CDefPointerBase() : Object(0) { } };
++namespace { extern CCharString BANK_HANDLE; }      // 0x013B8BA4 "GBANK_MAIN"
++extern CDisplayManager* GPDisplayManager;          // 0x013B8390
+ 
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public: C3DVector Forward; C3DVector Up; };
+-class C2DBoxF { public: float X0, Y0, X1, Y1; };
+-struct CPresentationIntervalDesc { long a, b; };
++namespace std {
++template<> vector<NInventory::CItem>::~vector();
++template<> vector<NInventory::CCategory>::~vector();
++}
+ 
+ namespace NInventory {
+ 
+-class CItem;
+-class CCategory;
+-enum EInventorySelectionState { INVENTORY_SELECTION_NONE };
+-enum ESelectionState { SELECTION_STATE_NONE, SELECTION_STATE_NORMAL };
+-
+-class CTCInventoryBase : public CTCBase {
+-public:
+-    CRetailVector<void*>      Components;                   // +0x0c
+-    bool                      FirstRenderFrame;             // +0x18
+-    EInventorySelectionState  InventorySelectionState;      // +0x1c
+-    CRetailVector<CCategory>  Categories;                   // +0x20
+-    long                      HighlightedItemNumOwned;      // +0x2c
+-    long                      HighlightedItemMaxOwned;      // +0x30
+-    bool                      CanItemBeQuickAssigned;       // +0x34
+-    bool                      CanItemBeUsed;                // +0x35
+-    ESelectionState           MenuArrowHighlightsCategoryUp;    // +0x38
+-    ESelectionState           MenuArrowHighlightsCategoryDn;    // +0x3c
+-    ESelectionState           MenuArrowHighlightsItemUp;    // +0x40
+-    ESelectionState           MenuArrowHighlightsItemDn;    // +0x44
+-    ESelectionState           TriggerStateLeft;             // +0x48
+-    ESelectionState           TriggerStateRight;            // +0x4c
+-    double                    LastRenderTime;               // +0x50
+-    bool                      InventoryOpen;                // +0x58
+-    CPresentationIntervalDesc OldIntervalDesc;              // +0x5c
+-    bool                      OldIntervalDescInitialised;   // +0x64
+-    CDefPointerBase           PDef;                         // +0x68
+-    long                      GlobalDefIndex;               // +0x6c
+-    long                      SelectedCategoryIndex;        // +0x70
+-    CGraphicDataBank*         GraphicManager;               // +0x74
+-    CCountedPointer<std::vector<CItem, std::allocator<CItem> > >             SerialisedItems;           // +0x78 (ReleaseData 0x005C0511)
+-    CCountedPointer<std::vector<CCharString, std::allocator<CCharString> > > SerialisedSelectedItems;   // +0x80 (ReleaseData 0x005C0563)
+-    bool                      Dying;                        // +0x88
+-    bool                      CategoryMoving;               // +0x89
+-    float                     CategoryMovement;             // +0x8c
+-    float                     CategoryMovementDirection;    // +0x90
+-    CRetailVector<long>       MenuDisplayListItem;          // +0x94
+-    CRetailVector<long>       MenuDisplayListCategory;      // +0xa0
+-    CRetailVector<CItem>      ConfiscatedItems;             // +0xac
+-    CThing*                   pBuildingThing;               // +0xb8
+-    C2DBoxF                   InventoryAnimRenderBox;       // +0xbc
+-    CRightHandedSet           InventoryAnimCurrentRHSet;    // +0xcc
+-    CRightHandedSet           InventoryAnimLastRHSet;       // +0xe4
+-    float InventoryAnimCurrentXRotationAngle;               // +0xfc
+-    float InventoryAnimLastXRotationAngle;                  // +0x100
+-    float InventoryAnimCurrentYRotationAngle;               // +0x104
+-    float InventoryAnimLastYRotationAngle;                  // +0x108
+-    float InventoryAnimCurrentZRotationAngle;               // +0x10c
+-    float InventoryAnimLastZRotationAngle;                  // +0x110
+-    float InventoryAnimXRotationAngleGain;                  // +0x114
+-    float InventoryAnimYRotationAngleGain;                  // +0x118
+-    float InventoryAnimZRotationAngleGain;                  // +0x11c
+-    bool  EnableAnimXAxis;                                  // +0x120
+-    bool  EnableAnimZAxis;                                  // +0x121
+-    long  InventoryAnimThingDefIndex;                       // +0x124
+-    long  RHSetInvItemDefIndex;                             // +0x128
+-    long  ParentMapNumber;                                  // +0x12c
+-
+-    CTCInventoryBase(CThing& thing);
+-    virtual ~CTCInventoryBase();                            // 0x005C00A0 (own body; its row holds it)
+-};
+-
+ CTCInventoryBase::CTCInventoryBase(CThing& thing)
+-    : CTCBase(*(CThing*)(&thing)),
++    : CTCBase(thing),
+       InventoryOpen(false),
+       OldIntervalDescInitialised(false),
+-      MenuArrowHighlightsCategoryUp(SELECTION_STATE_NORMAL),
+-      MenuArrowHighlightsCategoryDn(SELECTION_STATE_NORMAL),
+-      MenuArrowHighlightsItemUp(SELECTION_STATE_NORMAL),
+-      MenuArrowHighlightsItemDn(SELECTION_STATE_NORMAL),
+-      TriggerStateLeft(SELECTION_STATE_NORMAL),
+-      TriggerStateRight(SELECTION_STATE_NORMAL),
++      MenuArrowHighlightsCategoryUp(SELECTION_STATE_OFF),
++      MenuArrowHighlightsCategoryDn(SELECTION_STATE_OFF),
++      MenuArrowHighlightsItemUp(SELECTION_STATE_OFF),
++      MenuArrowHighlightsItemDn(SELECTION_STATE_OFF),
++      TriggerStateLeft(SELECTION_STATE_OFF),
++      TriggerStateRight(SELECTION_STATE_OFF),
+       GraphicManager(0),
+       Dying(false),
+       CategoryMoving(false),
+@@ -178,7 +78,7 @@ CTCInventoryBase::CTCInventoryBase(CThing& thing)
+     params.MaxGraphicHeight = (unsigned long)-1;
+     params.GenerateMipmaps = false;
+     params.AllowDither = false;
+-    CGraphicBankManager* manager = GFGetSystemManager()->GraphicBankManager;
++    CGraphicBankManager* manager = GFGetSystemManager()->GetGraphicBankManager();
+     GraphicManager = manager->OpenGraphicBank(BANK_HANDLE, params, true, true).Data;
+     AddToGlobalTCs();
+ }
+diff --git a/rebuild/src/compiled/00/5c/NInventoryCTCInventoryBase_scalardeletingdestructor_005c2d16.cpp b/rebuild/src/compiled/00/5c/NInventoryCTCInventoryBase_scalardeletingdestructor_005c2d16.cpp
+index beaf289..68a9d7e 100644
+--- a/rebuild/src/compiled/00/5c/NInventoryCTCInventoryBase_scalardeletingdestructor_005c2d16.cpp
++++ b/rebuild/src/compiled/00/5c/NInventoryCTCInventoryBase_scalardeletingdestructor_005c2d16.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x005C00A0 now binds its PDB spelling ??1CTCInventoryBase@NInventory@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCInventoryBase_Destruct@@YIXPAX@Z.
+-namespace NInventory { class CTCInventoryBase { public: virtual ~CTCInventoryBase(); }; }
+-void* __fastcall CTCInventoryBase_ScalarDeletingDestructor(void* inventory, int, unsigned int flags)
+-{
+-    reinterpret_cast<NInventory::CTCInventoryBase*>(inventory)->NInventory::CTCInventoryBase::~CTCInventoryBase();
+-    if (flags & 1)
+-        operator delete(inventory);
+-    return inventory;
+-}
+\ No newline at end of file
++// NInventory::CTCInventoryBase::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01253DBC: calls the destructor 0x005C00A0, then operator delete 0x00BFE9BC if bit 0 of the
++// flags is set.
++// Leaf: ??_GCTCInventoryBase@NInventory@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005C2D16, 28 bytes, thiscall `ret 4` (built for size). Name: FableWin.pdb 0x023647D4 (??_G),
++// Ego_r.pdb 0x00624F52 (??_E); a class without an array delete gets the scalar form.
++#include "../src/compiled/00/5b/NInventoryCTCInventoryBase_CTCInventoryBase_005bff07.cpp"
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_CTCInventoryWeapons_005c39f0.cpp b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_CTCInventoryWeapons_005c39f0.cpp
+index b030985..3842663 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_CTCInventoryWeapons_005c39f0.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_CTCInventoryWeapons_005c39f0.cpp
+@@ -1,109 +1,53 @@
+ // CTCInventoryWeapons::~CTCInventoryWeapons() -- releases both active-weapon pointers, then the menu list, the item map and the primitive handles, then the screen and inventory bases
+ // Leaf: ??1CTCInventoryWeapons@@UAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C39F0, 165 bytes; frame-pointer size TU
+-// (`#pragma optimize("s", on)`). Label correction: the catalog calls this row
+-// "~CTCInventoryAbilities"; the vtables it stores, 0x01253FF4 (+0) and 0x01253FE0 (+0x130), are CTCInventoryWeapons'
+-// (rtti-vtables.tsv), and the members it destroys are CTCInventoryWeapons' PDB members.
+-// Callees: CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) @ 0x004A96F0, ::operator= @ 0x004A9760,
+-//          CBaseIntelligentPointer::~CBaseIntelligentPointer() @ 0x00A01C10 (x4), list<NUISystem::CComponent*> dtor
+-//          @ 0x0042ABCA, map<NUISystem::CComponent*,long> dtor @ 0x004DD1C4 (landed as ~CClothingItemMap),
+-//          vector<CEnginePrimitiveHandle> dtor @ 0x00440C40 (landed as ~CRetailHandleVector), NInventory::
+-//          CTCInventoryBase::~CTCInventoryBase() @ 0x005C00A0.
+-// Shape: both vtables stored first; each weapon pointer is cleared with `PX = 0` (an implicit conversion
+-// temporary in the 8-byte frame, re-addressed with `lea` after its ctor, assigned out of line and destroyed); members die in reverse order; the
+-// NHeroInformationScreens::CBase secondary base's inline destructor stores its vtable 0x0123A3E0 just before the
+-// primary base destructor.
+-// Layout: Ego_r.pdb CTCInventoryWeapons at retail offsets (CTCInventoryBase is 0x130 bytes in retail):
+-// PActiveMeleeWeapon +0x134, PActiveRangedWeapon +0x141 (the PDB's odd offset: pack(1) on the pointer classes
+-// only), ActiveWeaponPrimitiveHandles +0x154, WeaponMenuItemMap +0x170, AvailableWeaponsEntries +0x198.
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C39F0, 165 bytes; built for size with a frame pointer (`#pragma optimize("s", on)`).
++// Tables: this unit writes 0x01253FF4 (+0, 88 slots), 0x01253FE0 (+0x130, 4 slots) and the CBase table 0x0123A3E0 (4 slots); each compared with Fable.exe
++//   slot by slot.
++// Callees: CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) @ 0x004A96F0, ::operator= @ 0x004A9760, CBaseIntelligentPointer::~CBaseIntelligentPointer()
++//   @ 0x00A01C10 (x4), the list base destructor @ 0x0042ABCA, the tree destructor of WeaponMenuItemMap @ 0x004DD1C4, vector<CEnginePrimitiveHandle>::~vector
++//   @ 0x00440C40, NInventory::CTCInventoryBase::~CTCInventoryBase() @ 0x005C00A0.
++// Shape: both tables are stored first; each weapon pointer is cleared with `Pointer = 0` (a converted temporary, assigned out of line and destroyed); the members
++//   die in reverse order; the inline empty CBase destructor stores 0x0123A3E0 just before the base destructor.
++// Class: engine/CTCInventoryWeapons.h with the switches of the constructor 0x005C3947, whose object holds the same three tables.
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
++#define FABLE_RETAIL_CTCINVENTORYBASE_LIFETIMES
++#define FABLE_RETAIL_CTCINVENTORYBASE_PASS22_DTOR
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
++#define FABLE_RETAIL_CDRAWABILITYBUTTONS_TEST_CTORS_PASS27
++#define FABLE_RETAIL_INVENTORY_WEAPONS_LIFETIME_PASS33
++#define FABLE_RETAIL_INVENTORY_SELECT_PASS33
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_VSLOTS
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_VSLOTS3
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_HISCREEN
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_PROCESSBUTTONARELEASED
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_METHODS
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_ITEMDESCRIPTION
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_REMOVEALLCONFISCATEDITEMS
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_ONITEMRETURNED
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_CONFISCATEITEMS
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_VECTOR_N_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_FLASH_MAP_CTOR_DECL_PASS30
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CTCInventoryWeapons.h"
+ 
+-class CThing;
+-
+-#pragma pack(push, 1)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
+-public:
+-    CIntelligentPointer(T* thing);       // 0x004A96F0
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other);   // 0x004A9760
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-#pragma pack(pop)
+-
+-// NF156 (2026-11-20, q4776): the local CComponentList stand-in replaced by the shared STLport std::list<NUISystem::CComponent*>
+-//   (stlport/fable_containers.h); ~list 0x0042ABCA stays out of line with its body visible (FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE, as
+-//   the landed list<CComponent*> callers 0x00583815 / 0x005A887D).
+-// NF241 (2026-11-22, the list<CComponent*> family pass): the out-of-line list destructor call binds _List_base<CComponent*>'s
+-//   destructor 0x0042ABCA (was FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE, binding list's own name there; retail 0x0042B6D2 is list's
+-//   size-optimised `~list() {}`, a 5-byte `jmp 0x0042ABCA`). Same bytes.
+-#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
+-#include "stlport/fable_containers.h"
+-namespace NUISystem { class CComponent; }
+-struct CClothingItemMap {                            // std::map<NUISystem::CComponent*, long> (12 bytes)
+-    void* _M_header; unsigned long _M_node_count; unsigned char _M_key_compare;
+-    ~CClothingItemMap();                             // 0x004DD1C4
+-};
+-struct CRetailHandleVector {                         // std::vector<CEnginePrimitiveHandle> (12 bytes)
+-    void* _M_start; void* _M_finish; void* _M_end_of_storage;
+-    ~CRetailHandleVector();                          // 0x00440C40
+-};
+-
+-namespace NInventory {
+-class CTCInventoryBase { public:                            // retail 0x130 bytes
+-    unsigned char _pad04[0x12C];
+-    virtual ~CTCInventoryBase();                     // 0x005C00A0
+-};
+-}
+-namespace NHeroInformationScreens {
+-class CBase { public:                                       // vtable 0x0123A3E0
+-    virtual void v00();
+-    virtual ~CBase() {}
+-};
+-}
+-
+-struct NUISystemComponent;
+-class CTCInventoryWeapons : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
+-public:
+-    CIntelligentPointer<CThing> PActiveMeleeWeapon;   // +0x134
+-    long                       ActiveMeleeWeaponDefIndex;   // +0x13C
+-    bool                       MeleeWeaponCarriedOnLoad;    // +0x140
+-    CIntelligentPointer<CThing> PActiveRangedWeapon;  // +0x141
+-    long                       ActiveRangedWeaponDefIndex;  // +0x14C
+-    bool                       RangedWeaponCarriedOnLoad;   // +0x150
+-    CRetailHandleVector        ActiveWeaponPrimitiveHandles;   // +0x154
+-    long                       ConfiscatedActiveMeleeWeaponDefIndex;    // +0x160
+-    long                       ConfiscatedActiveRangedWeaponDefIndex;   // +0x164
+-    long                       PreviouslyWieldedMeleeWeaponDefIndex;    // +0x168
+-    long                       PreviouslyWieldedRangedWeaponDefIndex;   // +0x16C
+-    CClothingItemMap           WeaponMenuItemMap;    // +0x170
+-    NUISystemComponent*        WeaponsList;          // +0x17C
+-    NUISystemComponent*        PAssignedRangedIcon;  // +0x180
+-    NUISystemComponent*        PAssignedMeleeIcon;   // +0x184
+-    NUISystemComponent*        PAssignedRangedMenuEntry;   // +0x188
+-    NUISystemComponent*        PAssignedMeleeMenuEntry;    // +0x18C
+-    NUISystemComponent*        PRangedList;          // +0x190
+-    NUISystemComponent*        PMeleeList;           // +0x194
+-    std::list<NUISystem::CComponent*> AvailableWeaponsEntries;   // +0x198
+-    virtual void v00();
+-    virtual ~CTCInventoryWeapons();
+-};
++inline NHeroInformationScreens::CBase::~CBase() {}
+ 
+ CTCInventoryWeapons::~CTCInventoryWeapons()
+ {
+     PActiveMeleeWeapon = 0;
+     PActiveRangedWeapon = 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_scalardeletingdestructor_005cc512.cpp b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_scalardeletingdestructor_005cc512.cpp
+index b561210..d864d31 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_scalardeletingdestructor_005cc512.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_scalardeletingdestructor_005cc512.cpp
+@@ -1,11 +1,6 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x005C39F0 now binds its PDB spelling ??1CTCInventoryWeapons@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCInventoryWeapons_Destruct@@YIXPAX@Z.
+-class CTCInventoryWeapons { public: virtual ~CTCInventoryWeapons(); };
+-void* __fastcall CTCInventoryWeapons_ScalarDeletingDestructor(void* weapons, int, unsigned int flags)
+-{
+-    reinterpret_cast<CTCInventoryWeapons*>(weapons)->CTCInventoryWeapons::~CTCInventoryWeapons();
+-    if (flags & 1)
+-        operator delete(weapons);
+-    return weapons;
+-}
+\ No newline at end of file
++// CTCInventoryWeapons::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01253FF4: calls the destructor 0x005C39F0, then operator delete 0x00BFE9BC if bit 0 of the
++// flags is set.
++// Leaf: ??_GCTCInventoryWeapons@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005CC512, 28 bytes, thiscall `ret 4` (built for size). Name: Ego_r.pdb 0x0062E198,
++// FableWin.pdb 0x0237961B (??_E in both); a class without an array delete gets the scalar form.
++#include "../src/compiled/00/5c/CTCInventoryWeapons_CTCInventoryWeapons_005c39f0.cpp"
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320.cpp
+index 77177ce..9559340 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320.cpp
+@@ -40,5 +40,5 @@ void __fastcall CTCInventoryItem::ClearCachedDefs()
+ {
+     MostRecentDefIndexCached = 0;
+     MostRecentThingDef.Reset(0);
+-    s_CachedItemDef.Reset(0);
++    MostRecentInventoryItemDef.Reset(0);
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_CacheDef_005d94b0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_CacheDef_005d94b0.cpp
+index 156abef..60d7cbd 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_CacheDef_005d94b0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_CacheDef_005d94b0.cpp
+@@ -58,7 +58,7 @@ bool __fastcall CTCInventoryItem::CacheDef(long defIndex)
+         if (thingDef->GetSubDef(&itemDef)) {
+             MostRecentDefIndexCached = defIndex;
+             MostRecentThingDef = thingDef;
+-            s_CachedItemDef = itemDef;
++            MostRecentInventoryItemDef = itemDef;
+             return true;
+         }
+     }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDescription_005d95c0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDescription_005d95c0.cpp
+index de7e039..974b9ca 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDescription_005d95c0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDescription_005d95c0.cpp
+@@ -17,7 +17,7 @@
+ // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): 0x013BCA24 is CWideString::NullString (?NullString@CWideString@@2V1@A, public static;
+ //   Ego_r.pdb + FableWin.pdb `dynamic initializer for 'CWideString::NullString'', initializer 0x01223DA0 landed by agentFAM09); was g_emptyWideString.
+ // NF59 (round 7, queue q10532): moved onto engine/CTCInventoryItem.h (KINDS declares this static, the CACHEDEF opt-in the private
+-//   static ?CacheDef@CTCInventoryItem@@CI_NJ@Z and s_CachedItemDef), engine/CDefPointer.h and fable_string.h's CWideString (copy ctor
++//   static ?CacheDef@CTCInventoryItem@@CI_NJ@Z and MostRecentInventoryItemDef), engine/CDefPointer.h and fable_string.h's CWideString (copy ctor
+ //   0x0099B720, NullString 0x013BCA24), engine/CIVCountedPointer.h (the clearing release) and engine/CIVCountedPointeeBase.h; the local CTCInventoryItem / CDefPointer / CWideString / CIVCountedPointer / CIVCountedPointeeBase models bound CacheDef as public (SI).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCBASE
+@@ -59,9 +59,9 @@ private: public:
+ CWideString __fastcall CTCInventoryItem::GetDescription(long defIndex)
+ {
+     if (CacheDef(defIndex)) {
+-        if (s_CachedItemDef->ItemDescription > 0) {
++        if (MostRecentInventoryItemDef->ItemDescription > 0) {
+             CDataBank* bank = CMainGameComponent::Get()->TextBank;
+-            const unsigned long& textIndex = s_CachedItemDef->ItemDescription;
++            const unsigned long& textIndex = MostRecentInventoryItemDef->ItemDescription;
+             return bank->GetPTextEntry(textIndex, true)->GetText();
+         }
+     }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDetails_005d9630.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDetails_005d9630.cpp
+index 7c23664..34e45e9 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDetails_005d9630.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetDetails_005d9630.cpp
+@@ -77,14 +77,15 @@ private:
+     static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0 ?CacheDef@CTCInventoryItem@@CI_NJ@Z (Ego_r.pdb + FableWin.pdb: private static)
+ public:
+     static CWideString __fastcall GetDetails(long defIndex);
+-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;      // 0x013B8C18
++private:
++    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;   // 0x013B8C18
+ };
+ CWideString __fastcall CTCInventoryItem::GetDetails(long defIndex)
+ {
+     if (CacheDef(defIndex)) {
+-        if (s_CachedItemDef->ItemDetails > 0) {
++        if (MostRecentInventoryItemDef->ItemDetails > 0) {
+             CDataBank* bank = CMainGameComponent::Get()->TextBank;
+-            const unsigned long& textIndex = s_CachedItemDef->ItemDetails;
++            const unsigned long& textIndex = MostRecentInventoryItemDef->ItemDetails;
+             return bank->GetPTextEntry(textIndex, true).Object->GetText();
+         }
+     }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0.cpp
+index 324ab95..4d75b9d 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0.cpp
+@@ -29,11 +29,12 @@ private:
+     static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0 ?CacheDef@CTCInventoryItem@@CI_NJ@Z (Ego_r.pdb + FableWin.pdb: private static)
+ public:
+     static CEngineGraphic __fastcall GetEngineGraphic(long defIndex);
+-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;      // 0x013B8C18
++private:
++    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;   // 0x013B8C18
+ };
+ CEngineGraphic __fastcall CTCInventoryItem::GetEngineGraphic(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return reinterpret_cast<const CEngineGraphic&>(s_CachedItemDef->Graphic);
++        return reinterpret_cast<const CEngineGraphic&>(MostRecentInventoryItemDef->Graphic);
+     return CEngineGraphic();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUIInventoryCategory_005d96f0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUIInventoryCategory_005d96f0.cpp
+index 4985f16..7abeb2f 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUIInventoryCategory_005d96f0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUIInventoryCategory_005d96f0.cpp
+@@ -23,6 +23,6 @@
+ EUIInventoryCategory __fastcall CTCInventoryItem::GetUIInventoryCategory(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return *(const EUIInventoryCategory*)s_CachedItemDef->UIInventoryCategory;
++        return *(const EUIInventoryCategory*)MostRecentInventoryItemDef->UIInventoryCategory;
+     return UI_INVENTORY_CATEGORY_OTHER;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUseButtonActionType_005d9710.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUseButtonActionType_005d9710.cpp
+index 5a2ce3a..4409f30 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUseButtonActionType_005d9710.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUseButtonActionType_005d9710.cpp
+@@ -23,6 +23,6 @@
+ EInventoryActionType __fastcall CTCInventoryItem::GetUseButtonActionType(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return *(const EInventoryActionType*)s_CachedItemDef->UseButtonAction;
++        return *(const EInventoryActionType*)MostRecentInventoryItemDef->UseButtonAction;
+     return (EInventoryActionType)0;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730.cpp
+index 52bd0a8..f6c5d10 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730.cpp
+@@ -34,13 +34,13 @@ private:
+     static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0 ?CacheDef@CTCInventoryItem@@CI_NJ@Z (Ego_r.pdb + FableWin.pdb: private static)
+ public:
+     static CRightHandedSet __fastcall GetStartingRightHandedSet(long defIndex);
+-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;                          // 0x013B8C18
+ private:
++    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;   // 0x013B8C18
+     static CRightHandedSet __fastcall GetRHSetFromOrientation(EInventoryObjectOrientation orientation);   // 0x005D8EF0
+ };
+ CRightHandedSet __fastcall CTCInventoryItem::GetStartingRightHandedSet(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return GetRHSetFromOrientation(reinterpret_cast<const EInventoryObjectOrientation&>(s_CachedItemDef->Orientation));
++        return GetRHSetFromOrientation(reinterpret_cast<const EInventoryObjectOrientation&>(MostRecentInventoryItemDef->Orientation));
+     return DEFAULT_ORIENTATION;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp
+index 2881cce..dc632b6 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsConfiscatable_005d9790.cpp
+@@ -23,6 +23,6 @@
+ bool __fastcall CTCInventoryItem::IsConfiscatable(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->IsConfiscatable;
++        return MostRecentInventoryItemDef->IsConfiscatable;
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryCategory_005d97b0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryCategory_005d97b0.cpp
+index bdbd75f..d3a3323 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryCategory_005d97b0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryCategory_005d97b0.cpp
+@@ -23,6 +23,6 @@
+ long __fastcall CTCInventoryItem::GetInventoryCategory(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->InventoryCategory;
++        return MostRecentInventoryItemDef->InventoryCategory;
+     return -1;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetPDef_005d97d0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetPDef_005d97d0.cpp
+index bbcf978..ba206ee 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetPDef_005d97d0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetPDef_005d97d0.cpp
+@@ -23,5 +23,7 @@
+ CDefPointer<const CInventoryItemDef> __fastcall CTCInventoryItem::GetPDef(long defIndex)
+ {
+     CacheDef(defIndex);
+-    return s_CachedItemDef;
++    return MostRecentInventoryItemDef;
+ }
++
++#pragma optimize("s", on)   // the compiler's copies of ~CDefPointer and Release then equal their homes 0x004D998F / 0x004D69BC
+
+
+
+
+
+
+
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetItemToSelectUponRemoval_005d99b0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetItemToSelectUponRemoval_005d99b0.cpp
+index a9b2583..388cc27 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetItemToSelectUponRemoval_005d99b0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetItemToSelectUponRemoval_005d99b0.cpp
+@@ -23,6 +23,6 @@
+ long __fastcall CTCInventoryItem::GetItemToSelectUponRemoval(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->ItemToSelectUponRemoval;
++        return MostRecentInventoryItemDef->ItemToSelectUponRemoval;
+     return 0;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryType_005d99d0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryType_005d99d0.cpp
+index 660cedb..ba5b09e 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryType_005d99d0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetInventoryType_005d99d0.cpp
+@@ -6,23 +6,5 @@
+ //   address. Re-authored: the landed July row was a free stand-in (GetInventoryCategory / FableGetInv) over made-up globals.
+ // Callees: CTCInventoryItem::CacheDef(long) 0x005D94B0 and the cached CInventoryItemDef 0x013B8C18 (overlay opt-in
+ //   FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF), its InventoryType field +0x50 (engine/CInventoryItemDef.h).
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CTCBASE
+-#define FABLE_RETAIL_CTCINVENTORYITEM
+-#define FABLE_RETAIL_CTCINVENTORYITEM_CATEGORY
+-#define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
+-#define FABLE_RETAIL_PASS22_INVENTORY_ITEMS_ORIGINAL_ENUM
+-#define FABLE_RETAIL_CLOTHING_DEFS
+-#include "fable_compiler.h"
+-#include "engine/ETCInterfaceType.h"
+-#include "engine/EUIInventoryCategory.h"
+-#include "engine/CDefPointer.h"
+-#include "engine/CInventoryItemDef.h"
+-#include "engine/CTCInventoryItem.h"
+-
+-ETCInterfaceType __fastcall CTCInventoryItem::GetInventoryType(long defIndex)
+-{
+-    if (CacheDef(defIndex))
+-        return *(const ETCInterfaceType*)s_CachedItemDef->InventoryType;
+-    return TCI_NULL;
+-}
++// Unit (account C, 2026-12-27): thin row of CTCInventoryItem::IsClothing 0x005D9C60, whose file defines this function and expands it.
++#include "../src/compiled/00/5d/CTCInventoryItem_IsClothing_005d9c60.cpp"
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetMaxNumberOfItems_005d99f0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetMaxNumberOfItems_005d99f0.cpp
+index d541eed..4765bde 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetMaxNumberOfItems_005d99f0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetMaxNumberOfItems_005d99f0.cpp
+@@ -23,6 +23,6 @@
+ long __fastcall CTCInventoryItem::GetMaxNumberOfItems(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->MaxNumberItems;
++        return MostRecentInventoryItemDef->MaxNumberItems;
+     return 0;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp
+index eacec0d..7b9bb01 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsSellable_005d9b30.cpp
+@@ -25,6 +25,6 @@ class CWideString;
+ bool __fastcall CTCInventoryItem::IsSellable(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->IsSellable;
++        return MostRecentInventoryItemDef->IsSellable;
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsBuyable_005d9b50.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsBuyable_005d9b50.cpp
+index 6de13b4..b00c985 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsBuyable_005d9b50.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsBuyable_005d9b50.cpp
+@@ -24,6 +24,6 @@ class CWideString;
+ bool __fastcall CTCInventoryItem::IsBuyable(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->IsBuyable;
++        return MostRecentInventoryItemDef->IsBuyable;
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetTutorialCategory_005d9b70.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetTutorialCategory_005d9b70.cpp
+index 4bf9461..1fcc839 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetTutorialCategory_005d9b70.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetTutorialCategory_005d9b70.cpp
+@@ -24,6 +24,6 @@ enum ETutorialCategory;                                   // MS forward enum (th
+ ETutorialCategory __fastcall CTCInventoryItem::GetTutorialCategory(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return *(const ETutorialCategory*)s_CachedItemDef->TutorialCategory;
++        return *(const ETutorialCategory*)MostRecentInventoryItemDef->TutorialCategory;
+     return (ETutorialCategory)0;
+ }
+
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsClothing_005d9c60.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsClothing_005d9c60.cpp
+index d2178d1..080ed91 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_IsClothing_005d9c60.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_IsClothing_005d9c60.cpp
+@@ -7,26 +7,30 @@
+ // Shape: speed TU; the static GetInventoryType(long) (out of line in Ego_r, 0x0055A9A0 there) is inlined with its two
+ // returns, and the `== 0x12` test is tail-duplicated into both without being folded on the miss path
+ // (`xor eax,eax ; xor ecx,ecx ; cmp eax,12h ; sete cl`).
++// Unit (account C, 2026-12-27): GetInventoryType 0x005D99D0 stands in this file too, on the shared header, so that the compiler can expand it below; its row includes this file.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYITEM
++#define FABLE_RETAIL_CTCINVENTORYITEM_CATEGORY
++#define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
++#define FABLE_RETAIL_CTCINVENTORYITEM_ISCLOTHING
++#define FABLE_RETAIL_PASS22_INVENTORY_ITEMS_ORIGINAL_ENUM
++#define FABLE_RETAIL_CLOTHING_DEFS
++#include "fable_compiler.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/EUIInventoryCategory.h"
++#include "engine/CDefPointer.h"
+ #include "engine/CInventoryItemDef.h"
+-enum ETCInterfaceType { };                              // enumerator names not recovered; 0x12 is the clothing type
+-template <class T> class CDefPointer { public:
+-    T* Object;
+-    T* operator->() const { return Object; }
+-};
+-class CTCInventoryItem {                                // static API only (instance layout: engine/CTCInventoryItem.h)
+-private:
+-    static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0 ?CacheDef@CTCInventoryItem@@CI_NJ@Z (Ego_r.pdb + FableWin.pdb: private static)
+-public:
+-    static ETCInterfaceType __fastcall GetInventoryType(long defIndex)
+-    {
+-        if (CacheDef(defIndex))
+-            return reinterpret_cast<const ETCInterfaceType&>(s_CachedItemDef->InventoryType);
+-        return ETCInterfaceType(0);
+-    }
+-    static bool __fastcall IsClothing(long defIndex);
+-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;      // 0x013B8C18
+-};
++#include "engine/CTCInventoryItem.h"
++
++ETCInterfaceType __fastcall CTCInventoryItem::GetInventoryType(long defIndex)
++{
++    if (CacheDef(defIndex))
++        return *(const ETCInterfaceType*)MostRecentInventoryItemDef->InventoryType;
++    return TCI_NULL;
++}
++
+ bool __fastcall CTCInventoryItem::IsClothing(long defIndex)
+ {
+-    return GetInventoryType(defIndex) == ETCInterfaceType(0x12);
+-}
+\ No newline at end of file
++    return GetInventoryType(defIndex) == TCI_INVENTORY_CLOTHING;
++}
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp
+index 269bbf6..4520cc0 100644
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp
+@@ -1,18 +1,6 @@
+-// dynamic initializer for CStatic_01229030 g_CStatic_01229030_01229030 @ 0x01229030 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AE20, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x1229030 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01229030
+-// living at 0x01229030: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x01229030 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_01229030 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_01229030();                // 0x00000000, reached through the atexit thunk
+-};
+-
+-CStatic_01229030 g_CStatic_01229030_01229030;
+\ No newline at end of file
++// `dynamic initializer for 'CTCInventoryItem::MostRecentThingDef'' -- the static (0x013B8C14) has nothing to construct at run time; registers its exit destructor with atexit
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AE20, 12 bytes: `push 0x01229030 ; call _atexit ; pop ecx ; ret`. Name: FableWin.pdb 0x03FE0720, Ego_r.pdb 0x0100DCD0
++//   (tc_inventory_item.obj).
++// Shape: the variable is defined in the file of its exit destructor; the compiler writes both functions from that definition.
++#include "../src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp"
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic0122906001229060_0121ae30.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic0122906001229060_0121ae30.cpp
+index 054a91c..9097e8e 100644
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic0122906001229060_0121ae30.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic0122906001229060_0121ae30.cpp
+@@ -1,18 +1,6 @@
+-// dynamic initializer for CStatic_01229060 g_CStatic_01229060_01229060 @ 0x01229060 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AE30, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x1229060 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01229060
+-// living at 0x01229060: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x01229060 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 43 bodies of this shape.
+-struct CStatic_01229060 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_01229060();                // 0x00000000, reached through the atexit thunk
+-};
+-
+-CStatic_01229060 g_CStatic_01229060_01229060;
+\ No newline at end of file
++// `dynamic initializer for 'CTCInventoryItem::MostRecentInventoryItemDef'' -- the static (0x013B8C18) has nothing to construct at run time; registers its exit destructor with atexit
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AE30, 12 bytes: `push 0x01229060 ; call _atexit ; pop ecx ; ret`. Name: FableWin.pdb 0x03FE0750, Ego_r.pdb 0x0100DCE0
++//   (tc_inventory_item.obj).
++// Shape: the variable is defined in the file of its exit destructor; the compiler writes both functions from that definition.
++#include "../src/compiled/01/22/StaticDestruction_DestroysCachedItemDef_01229060.cpp"
+diff --git a/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp b/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp
+index 578bf22..e382baa 100644
+--- a/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp
++++ b/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp
+@@ -1,15 +1,29 @@
+-// StaticDestruction::Destroy_s_CachedThingDef() -- Release the cached definition at shutdown.
++// `dynamic atexit destructor for 'CTCInventoryItem::MostRecentThingDef'' -- releases the cached definition at exit
+ // Leaf: _$E2
+-// Identity: probable. Actual atexit registration and body identify static CDefPointer cleanup for global013b8c14. Original CDefPointer stores CDefPointeeBase*, count is unsigned long, Release() const returns long and dispatches Delete() const at slot1. CacheDef005d94b0 gets CThingBaseDef via0042af3c, then CInventoryItemDef via005bade1; stores first/second result to013b8c14/013b8c18. Existing s_Cached names retained as descriptive member spellings, not PDB-proven. CThingDef is a prior false label; original CThingBaseDef is corroborated by GetDef template/name sets. Static-only owner projection retains real CTCBase ancestry; instance suffix and unused virtual declarations omitted, no owner instantiated.
+-// Layout: actual Resource28/CIV8 hierarchy, Object pointer and original unsigned reference count. Pointee type is forward declared because no derived field is used. ENullDef enumerator spelling descriptive; no engine this receiver.
+-#include "fable_compiler.h"
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#endif
+-class CIVCountedPointeeBase{public:CIVCountedPointeeBase():IVRefCount(1){}virtual ~CIVCountedPointeeBase(){}virtual void Delete()const;mutable unsigned long IVRefCount;void AddRef()const{++IVRefCount;}long GetRefCount()const{return (long)IVRefCount;}long Release()const{long result=(long)--IVRefCount;if(result==0)Delete();return result;}};
+-class CResourceList;class CResource:public CIVCountedPointeeBase{public:CResourceList* ResourceList;CResource* PrevResource;CResource* NextResource;unsigned long ResourceSize,LastUsedFrame;CResource():ResourceList(0),PrevResource(0),NextResource(0),ResourceSize(0),LastUsedFrame(0){}virtual ~CResource();};class CDefPointeeBase:public CResource{public:virtual void Delete()const;};enum ENullDef{ENullDef_DescriptiveNull=0};
+-template<class T>class CDefPointer{public:CDefPointeeBase* Object;CDefPointer(ENullDef=ENullDef_DescriptiveNull):Object(0){}CDefPointer(const CDefPointer& other):Object(other.Object){if(Object)Object->AddRef();}CDefPointer(T* object):Object((CDefPointeeBase*)object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CDefPointer(){if(Object){Object->Release();Object=0;}}CDefPointer& operator=(const CDefPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
+-class CThingBaseDef;
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CBaseClassNonCopyable:public CBaseClass{};class CThing;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};class CTCInventoryItem:public CTCBase{public:static CDefPointer<const CThingBaseDef> s_CachedThingDef;};
+-CDefPointer<const CThingBaseDef> CTCInventoryItem::s_CachedThingDef;
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01229030, 40 bytes. Name: FableWin.pdb 0x0400EE40, Ego_r.pdb 0x0101BAA0 (tc_inventory_item.obj); registered by the
++//   initializer 0x0121AE20, which the same definition writes.
++// Data: the private static CTCInventoryItem::MostRecentThingDef (0x013B8C14); CacheDef 0x005D94B0 stores the CThingBaseDef in 0x013B8C14 and the CInventoryItemDef in
++//   0x013B8C18.
++// Shape: the inline ~CDefPointer in place: release the pointee, call its slot 1 (Delete) at a count of zero, clear the pointer.
++// Classes: engine/CDefPointer.h, engine/CTCInventoryItem.h. The size option at the end of the file is for the compiler's copy of ~CDefPointer that nothing
++//   refers to; the two functions of the static come out the same with and without it.
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYITEM
++#define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
++#define FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_IN_STATIC
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#include "fable_string.h"
++#include "engine/CDefPointer.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CInventoryItemDef.h"
++#include "engine/CTCInventoryItem.h"
++
++CDefPointer<const CThingBaseDef> CTCInventoryItem::MostRecentThingDef;
++
++#pragma optimize("s", on)
+diff --git a/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedItemDef_01229060.cpp b/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedItemDef_01229060.cpp
+index 3706fd4..184bb4d 100644
+--- a/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedItemDef_01229060.cpp
++++ b/rebuild/src/compiled/01/22/StaticDestruction_DestroysCachedItemDef_01229060.cpp
+@@ -1,15 +1,29 @@
+-// StaticDestruction::Destroy_s_CachedItemDef() -- Release the cached definition at shutdown.
++// `dynamic atexit destructor for 'CTCInventoryItem::MostRecentInventoryItemDef'' -- releases the cached definition at exit
+ // Leaf: _$E2
+-// Identity: probable. Actual atexit registration and body identify static CDefPointer cleanup for global013b8c18. Original CDefPointer stores CDefPointeeBase*, count is unsigned long, Release() const returns long and dispatches Delete() const at slot1. CacheDef005d94b0 gets CThingBaseDef via0042af3c, then CInventoryItemDef via005bade1; stores first/second result to013b8c14/013b8c18. Existing s_Cached names retained as descriptive member spellings, not PDB-proven. CThingDef is a prior false label; original CThingBaseDef is corroborated by GetDef template/name sets. Static-only owner projection retains real CTCBase ancestry; instance suffix and unused virtual declarations omitted, no owner instantiated.
+-// Layout: actual Resource28/CIV8 hierarchy, Object pointer and original unsigned reference count. Pointee type is forward declared because no derived field is used. ENullDef enumerator spelling descriptive; no engine this receiver.
+-#include "fable_compiler.h"
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#endif
+-class CIVCountedPointeeBase{public:CIVCountedPointeeBase():IVRefCount(1){}virtual ~CIVCountedPointeeBase(){}virtual void Delete()const;mutable unsigned long IVRefCount;void AddRef()const{++IVRefCount;}long GetRefCount()const{return (long)IVRefCount;}long Release()const{long result=(long)--IVRefCount;if(result==0)Delete();return result;}};
+-class CResourceList;class CResource:public CIVCountedPointeeBase{public:CResourceList* ResourceList;CResource* PrevResource;CResource* NextResource;unsigned long ResourceSize,LastUsedFrame;CResource():ResourceList(0),PrevResource(0),NextResource(0),ResourceSize(0),LastUsedFrame(0){}virtual ~CResource();};class CDefPointeeBase:public CResource{public:virtual void Delete()const;};enum ENullDef{ENullDef_DescriptiveNull=0};
+-template<class T>class CDefPointer{public:CDefPointeeBase* Object;CDefPointer(ENullDef=ENullDef_DescriptiveNull):Object(0){}CDefPointer(const CDefPointer& other):Object(other.Object){if(Object)Object->AddRef();}CDefPointer(T* object):Object((CDefPointeeBase*)object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CDefPointer(){if(Object){Object->Release();Object=0;}}CDefPointer& operator=(const CDefPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
+-class CInventoryItemDef;
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CBaseClassNonCopyable:public CBaseClass{};class CThing;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};class CTCInventoryItem:public CTCBase{public:static CDefPointer<const CInventoryItemDef> s_CachedItemDef;};
+-CDefPointer<const CInventoryItemDef> CTCInventoryItem::s_CachedItemDef;
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01229060, 40 bytes. Name: FableWin.pdb 0x0400EE60, Ego_r.pdb 0x0101BAD0 (tc_inventory_item.obj); registered by the
++//   initializer 0x0121AE30, which the same definition writes.
++// Data: the private static CTCInventoryItem::MostRecentInventoryItemDef (0x013B8C18); CacheDef 0x005D94B0 stores the CThingBaseDef in 0x013B8C14 and the CInventoryItemDef in
++//   0x013B8C18.
++// Shape: the inline ~CDefPointer in place: release the pointee, call its slot 1 (Delete) at a count of zero, clear the pointer.
++// Classes: engine/CDefPointer.h, engine/CTCInventoryItem.h. The size option at the end of the file is for the compiler's copy of ~CDefPointer that nothing
++//   refers to; the two functions of the static come out the same with and without it.
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYITEM
++#define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
++#define FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_IN_STATIC
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#include "fable_string.h"
++#include "engine/CDefPointer.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CInventoryItemDef.h"
++#include "engine/CTCInventoryItem.h"
++
++CDefPointer<const CInventoryItemDef> CTCInventoryItem::MostRecentInventoryItemDef;
++
++#pragma optimize("s", on)
+diff --git a/rebuild/tests/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320_test.cpp b/rebuild/tests/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320_test.cpp
+index 95bf218..ba65e98 100644
+--- a/rebuild/tests/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320_test.cpp
++++ b/rebuild/tests/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320_test.cpp
+@@ -10,21 +10,21 @@ struct CDefPointer {
+     void Clear() { if (Object) Object->Release(); Object = 0; }
+ };
+ static long s_CachedDefIndex = 0;
+-static CDefPointer s_CachedThingDef = { 0 };
+-static CDefPointer s_CachedItemDef = { 0 };
++static CDefPointer MostRecentThingDef = { 0 };
++static CDefPointer MostRecentInventoryItemDef = { 0 };
+ static void ClearCachedDefs()
+ {
+     s_CachedDefIndex = 0;
+-    s_CachedThingDef.Clear();
+-    s_CachedItemDef.Clear();
++    MostRecentThingDef.Clear();
++    MostRecentInventoryItemDef.Clear();
+ }
+ int main()
+ {
+     int bad = 0;
+     CDefPointeeBase thingDef = { 1, 0 }, itemDef = { 3, 0 };
+-    s_CachedDefIndex = 1234; s_CachedThingDef.Object = &thingDef; s_CachedItemDef.Object = &itemDef;
++    s_CachedDefIndex = 1234; MostRecentThingDef.Object = &thingDef; MostRecentInventoryItemDef.Object = &itemDef;
+     ClearCachedDefs();
+-    if (s_CachedDefIndex != 0 || s_CachedThingDef.Object != 0 || s_CachedItemDef.Object != 0) ++bad;
++    if (s_CachedDefIndex != 0 || MostRecentThingDef.Object != 0 || MostRecentInventoryItemDef.Object != 0) ++bad;
+     if (thingDef.RefCount != 0 || thingDef.destroyed != 1 || itemDef.RefCount != 2 || itemDef.destroyed != 0) ++bad;
+     s_CachedDefIndex = 7;
+     ClearCachedDefs();                     /* empty cache: only the index changes */
+diff --git a/rebuild/tests/00/5d/CTCInventoryItem_CacheDef_005d94b0_test.cpp b/rebuild/tests/00/5d/CTCInventoryItem_CacheDef_005d94b0_test.cpp
+index 491fb11..a002c27 100644
+--- a/rebuild/tests/00/5d/CTCInventoryItem_CacheDef_005d94b0_test.cpp
++++ b/rebuild/tests/00/5d/CTCInventoryItem_CacheDef_005d94b0_test.cpp
+@@ -40,7 +40,7 @@ static bool GetSubDef(CPointee* thing, CPtr* out)
+     return true;
+ }
+ static int s_CachedDefIndex = 0;
+-static CPtr s_CachedThingDef, s_CachedItemDef;
++static CPtr MostRecentThingDef, MostRecentInventoryItemDef;
+ 
+ static bool CacheDef(int defIndex)
+ {
+@@ -51,8 +51,8 @@ static bool CacheDef(int defIndex)
+         CPtr itemDef;
+         if (GetSubDef(thingDef.Object, &itemDef)) {
+             s_CachedDefIndex = defIndex;
+-            s_CachedThingDef = thingDef;
+-            s_CachedItemDef = itemDef;
++            MostRecentThingDef = thingDef;
++            MostRecentInventoryItemDef = itemDef;
+             return true;
+         }
+     }
+@@ -62,7 +62,7 @@ static bool CacheDef(int defIndex)
+ int main()
+ {
+     for (int i = 0; i < 4; ++i) { g_things[i].IVRefCount = 1; g_items[i].IVRefCount = 1; g_things[i].HasItemDef = (i != 2); g_items[i].HasItemDef = false; }
+-    if (!CacheDef(1) || s_CachedDefIndex != 1 || s_CachedThingDef.Object != &g_things[1] || s_CachedItemDef.Object != &g_items[1]) { std::printf("005d94b0_TEST FAIL\n"); return 1; }
++    if (!CacheDef(1) || s_CachedDefIndex != 1 || MostRecentThingDef.Object != &g_things[1] || MostRecentInventoryItemDef.Object != &g_items[1]) { std::printf("005d94b0_TEST FAIL\n"); return 1; }
+     if (g_things[1].IVRefCount != 2 || g_items[1].IVRefCount != 2) { std::printf("005d94b0_TEST FAIL\n"); return 1; }
+     int before = g_lookups;
+     if (!CacheDef(1) || g_lookups != before) { std::printf("005d94b0_TEST FAIL\n"); return 1; }     // cache hit
+diff --git a/rebuild/tests/00/5d/CTCInventoryItem_GetDescription_005d95c0_test.cpp b/rebuild/tests/00/5d/CTCInventoryItem_GetDescription_005d95c0_test.cpp
+index 22a8020..6805ac4 100644
+--- a/rebuild/tests/00/5d/CTCInventoryItem_GetDescription_005d95c0_test.cpp
++++ b/rebuild/tests/00/5d/CTCInventoryItem_GetDescription_005d95c0_test.cpp
+@@ -26,18 +26,18 @@ struct CDataBank {
+ static CDataBank g_bank;
+ class CInventoryItemDef { public: unsigned long ItemDescription; unsigned long ItemDetails; };
+ static CInventoryItemDef g_defs[4];
+-static const CInventoryItemDef* s_CachedItemDef = 0;
++static const CInventoryItemDef* MostRecentInventoryItemDef = 0;
+ static bool CacheDef(long defIndex)
+ {
+     if (defIndex < 0 || defIndex >= 4) return false;
+-    s_CachedItemDef = &g_defs[defIndex];
++    MostRecentInventoryItemDef = &g_defs[defIndex];
+     return true;
+ }
+ static CWideString Get(long defIndex)
+ {
+     if (CacheDef(defIndex)) {
+-        if (s_CachedItemDef->ItemDescription > 0) {
+-            const unsigned long& textIndex = s_CachedItemDef->ItemDescription;
++        if (MostRecentInventoryItemDef->ItemDescription > 0) {
++            const unsigned long& textIndex = MostRecentInventoryItemDef->ItemDescription;
+             return g_bank.GetPGroupEntry(textIndex, true).Object->GetText();
+         }
+     }
+diff --git a/rebuild/tests/00/5d/CTCInventoryItem_GetDetails_005d9630_test.cpp b/rebuild/tests/00/5d/CTCInventoryItem_GetDetails_005d9630_test.cpp
+index 2c39328..e10bd44 100644
+--- a/rebuild/tests/00/5d/CTCInventoryItem_GetDetails_005d9630_test.cpp
++++ b/rebuild/tests/00/5d/CTCInventoryItem_GetDetails_005d9630_test.cpp
+@@ -26,18 +26,18 @@ struct CDataBank {
+ static CDataBank g_bank;
+ class CInventoryItemDef { public: unsigned long ItemDescription; unsigned long ItemDetails; };
+ static CInventoryItemDef g_defs[4];
+-static const CInventoryItemDef* s_CachedItemDef = 0;
++static const CInventoryItemDef* MostRecentInventoryItemDef = 0;
+ static bool CacheDef(long defIndex)
+ {
+     if (defIndex < 0 || defIndex >= 4) return false;
+-    s_CachedItemDef = &g_defs[defIndex];
++    MostRecentInventoryItemDef = &g_defs[defIndex];
+     return true;
+ }
+ static CWideString Get(long defIndex)
+ {
+     if (CacheDef(defIndex)) {
+-        if (s_CachedItemDef->ItemDetails > 0) {
+-            const unsigned long& textIndex = s_CachedItemDef->ItemDetails;
++        if (MostRecentInventoryItemDef->ItemDetails > 0) {
++            const unsigned long& textIndex = MostRecentInventoryItemDef->ItemDetails;
+             return g_bank.GetPGroupEntry(textIndex, true).Object->GetText();
+         }
+     }
+diff --git a/rebuild/tests/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0_test.cpp b/rebuild/tests/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0_test.cpp
+index 5e1f57f..27c3d58 100644
+--- a/rebuild/tests/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0_test.cpp
++++ b/rebuild/tests/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0_test.cpp
+@@ -18,17 +18,17 @@ class CInventoryItemDef { public:
+ };
+ #pragma pack(pop)
+ static CInventoryItemDef g_defs[2];
+-static const CInventoryItemDef* s_CachedItemDef = 0;
++static const CInventoryItemDef* MostRecentInventoryItemDef = 0;
+ static bool CacheDef(long defIndex)
+ {
+     if (defIndex < 0 || defIndex >= 2) return false;
+-    s_CachedItemDef = &g_defs[defIndex];
++    MostRecentInventoryItemDef = &g_defs[defIndex];
+     return true;
+ }
+ static CEngineGraphic GetEngineGraphic(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->Graphic;
++        return MostRecentInventoryItemDef->Graphic;
+     return CEngineGraphic();
+ }
+ int main()
+diff --git a/rebuild/tests/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730_test.cpp b/rebuild/tests/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730_test.cpp
+index a55bd80..d1b57dd 100644
+--- a/rebuild/tests/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730_test.cpp
++++ b/rebuild/tests/00/5d/CTCInventoryItem_GetStartingRightHandedSet_005d9730_test.cpp
+@@ -14,12 +14,12 @@ class CRightHandedSet { public:
+ static const CRightHandedSet g_DefaultRHSet(C3DVector(0, 0, 1), C3DVector(0, 1, 0));
+ class CInventoryItemDef { public: int Orientation; };
+ static CInventoryItemDef g_defs[3];
+-static const CInventoryItemDef* s_CachedItemDef = 0;
++static const CInventoryItemDef* MostRecentInventoryItemDef = 0;
+ static int g_mapped = -1;
+ static bool CacheDef(long defIndex)
+ {
+     if (defIndex < 0 || defIndex >= 3) return false;
+-    s_CachedItemDef = &g_defs[defIndex];
++    MostRecentInventoryItemDef = &g_defs[defIndex];
+     return true;
+ }
+ static CRightHandedSet GetRHSetFromOrientation(int orientation)
+@@ -30,7 +30,7 @@ static CRightHandedSet GetRHSetFromOrientation(int orientation)
+ static CRightHandedSet GetStartingRightHandedSet(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return GetRHSetFromOrientation(s_CachedItemDef->Orientation);
++        return GetRHSetFromOrientation(MostRecentInventoryItemDef->Orientation);
+     return g_DefaultRHSet;
+ }
+ int main()
+diff --git a/rebuild/tests/00/5d/CTCInventoryItem_IsClothing_005d9c60_test.cpp b/rebuild/tests/00/5d/CTCInventoryItem_IsClothing_005d9c60_test.cpp
+index 83f6fff..4cf043f 100644
+--- a/rebuild/tests/00/5d/CTCInventoryItem_IsClothing_005d9c60_test.cpp
++++ b/rebuild/tests/00/5d/CTCInventoryItem_IsClothing_005d9c60_test.cpp
+@@ -2,17 +2,17 @@
+ #include <cstdio>
+ class CInventoryItemDef { public: int InventoryType; };
+ static CInventoryItemDef g_defs[3];
+-static const CInventoryItemDef* s_CachedItemDef = 0;
++static const CInventoryItemDef* MostRecentInventoryItemDef = 0;
+ static bool CacheDef(long defIndex)
+ {
+     if (defIndex < 0 || defIndex >= 3) return false;
+-    s_CachedItemDef = &g_defs[defIndex];
++    MostRecentInventoryItemDef = &g_defs[defIndex];
+     return true;
+ }
+ static int GetInventoryType(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->InventoryType;
++        return MostRecentInventoryItemDef->InventoryType;
+     return 0;
+ }
+ static bool IsClothing(long defIndex) { return GetInventoryType(defIndex) == 0x12; }
+diff --git a/rebuild/tests/01/22/StaticDestruction_DestroysCachedThingDef_01229030_test.cpp b/rebuild/tests/01/22/StaticDestruction_DestroysCachedThingDef_01229030_test.cpp
+index 7ec1233..d22e8bc 100644
+--- a/rebuild/tests/01/22/StaticDestruction_DestroysCachedThingDef_01229030_test.cpp
++++ b/rebuild/tests/01/22/StaticDestruction_DestroysCachedThingDef_01229030_test.cpp
+@@ -1,7 +1,7 @@
+ #include "fable_compiler.h"
+ #include <stdio.h>
+ #include <new>
+-// StaticDestruction::Destroy_s_CachedThingDef() -- Release the cached definition at shutdown.
++// StaticDestruction::Destroy_MostRecentThingDef() -- Release the cached definition at shutdown.
+ // Leaf: _$E2
+ // Identity: probable. Actual atexit registration and body identify static CDefPointer cleanup for global013b8c14. Original CDefPointer stores CDefPointeeBase*, count is unsigned long, Release() const returns long and dispatches Delete() const at slot1. CacheDef005d94b0 gets CThingBaseDef via0042af3c, then CInventoryItemDef via005bade1; stores first/second result to013b8c14/013b8c18. Existing s_Cached names retained as descriptive member spellings, not PDB-proven. CThingDef is a prior false label; original CThingBaseDef is corroborated by GetDef template/name sets. Static-only owner projection retains real CTCBase ancestry; instance suffix and unused virtual declarations omitted, no owner instantiated.
+ // Layout: actual Resource28/CIV8 hierarchy, Object pointer and original unsigned reference count. Pointee type is forward declared because no derived field is used. ENullDef enumerator spelling descriptive; no engine this receiver.
+@@ -12,7 +12,7 @@ class CIVCountedPointeeBase{public:CIVCountedPointeeBase():IVRefCount(1){}virtua
+ class CResourceList;class CResource:public CIVCountedPointeeBase{public:CResourceList* ResourceList;CResource* PrevResource;CResource* NextResource;unsigned long ResourceSize,LastUsedFrame;CResource():ResourceList(0),PrevResource(0),NextResource(0),ResourceSize(0),LastUsedFrame(0){}virtual ~CResource();};class CDefPointeeBase:public CResource{public:virtual void Delete()const;};enum ENullDef{ENullDef_DescriptiveNull=0};
+ template<class T>class CDefPointer{public:CDefPointeeBase* Object;CDefPointer(ENullDef=ENullDef_DescriptiveNull):Object(0){}CDefPointer(const CDefPointer& other):Object(other.Object){if(Object)Object->AddRef();}CDefPointer(T* object):Object((CDefPointeeBase*)object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CDefPointer(){if(Object){Object->Release();Object=0;}}CDefPointer& operator=(const CDefPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
+ class CThingBaseDef;
+-class CBaseClass{public:virtual ~CBaseClass();};class CBaseClassNonCopyable:public CBaseClass{};class CThing;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};class CTCInventoryItem:public CTCBase{public:static CDefPointer<const CThingBaseDef> s_CachedThingDef;};
+-CDefPointer<const CThingBaseDef> CTCInventoryItem::s_CachedThingDef;
++class CBaseClass{public:virtual ~CBaseClass();};class CBaseClassNonCopyable:public CBaseClass{};class CThing;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};class CTCInventoryItem:public CTCBase{public:static CDefPointer<const CThingBaseDef> MostRecentThingDef;};
++CDefPointer<const CThingBaseDef> CTCInventoryItem::MostRecentThingDef;
+ static int deleted=0;void CIVCountedPointeeBase::Delete()const{++deleted;}void CDefPointeeBase::Delete()const{++deleted;}CResource::~CResource(){}class TestPointee:public CDefPointeeBase{public:TestPointee(long n){IVRefCount=(unsigned long)n;}};
+-int main(){typedef CDefPointer<const CThingBaseDef> Ptr;Ptr* p=&CTCInventoryItem::s_CachedThingDef;bool ok=p->Object==0;TestPointee last(1),shared(3);p->Object=&last;p->~Ptr();ok=ok&&last.IVRefCount==0&&deleted==1;new(p)Ptr;p->Object=&shared;p->~Ptr();ok=ok&&shared.IVRefCount==2&&deleted==1;new(p)Ptr;p->~Ptr();ok=ok&&deleted==1;new(p)Ptr;puts(ok?"01229030_TEST PASS":"01229030_TEST FAIL");return ok?0:1;}
+\ No newline at end of file
++int main(){typedef CDefPointer<const CThingBaseDef> Ptr;Ptr* p=&CTCInventoryItem::MostRecentThingDef;bool ok=p->Object==0;TestPointee last(1),shared(3);p->Object=&last;p->~Ptr();ok=ok&&last.IVRefCount==0&&deleted==1;new(p)Ptr;p->Object=&shared;p->~Ptr();ok=ok&&shared.IVRefCount==2&&deleted==1;new(p)Ptr;p->~Ptr();ok=ok&&deleted==1;new(p)Ptr;puts(ok?"01229030_TEST PASS":"01229030_TEST FAIL");return ok?0:1;}
+\ No newline at end of file
+diff --git a/rebuild/tests/01/22/StaticDestruction_DestroysCachedItemDef_01229060_test.cpp b/rebuild/tests/01/22/StaticDestruction_DestroysCachedItemDef_01229060_test.cpp
+index ff66cdf..de8c1b5 100644
+--- a/rebuild/tests/01/22/StaticDestruction_DestroysCachedItemDef_01229060_test.cpp
++++ b/rebuild/tests/01/22/StaticDestruction_DestroysCachedItemDef_01229060_test.cpp
+@@ -1,7 +1,7 @@
+ #include "fable_compiler.h"
+ #include <stdio.h>
+ #include <new>
+-// StaticDestruction::Destroy_s_CachedItemDef() -- Release the cached definition at shutdown.
++// StaticDestruction::Destroy_MostRecentInventoryItemDef() -- Release the cached definition at shutdown.
+ // Leaf: _$E2
+ // Identity: probable. Actual atexit registration and body identify static CDefPointer cleanup for global013b8c18. Original CDefPointer stores CDefPointeeBase*, count is unsigned long, Release() const returns long and dispatches Delete() const at slot1. CacheDef005d94b0 gets CThingBaseDef via0042af3c, then CInventoryItemDef via005bade1; stores first/second result to013b8c14/013b8c18. Existing s_Cached names retained as descriptive member spellings, not PDB-proven. CThingDef is a prior false label; original CThingBaseDef is corroborated by GetDef template/name sets. Static-only owner projection retains real CTCBase ancestry; instance suffix and unused virtual declarations omitted, no owner instantiated.
+ // Layout: actual Resource28/CIV8 hierarchy, Object pointer and original unsigned reference count. Pointee type is forward declared because no derived field is used. ENullDef enumerator spelling descriptive; no engine this receiver.
+@@ -12,7 +12,7 @@ class CIVCountedPointeeBase{public:CIVCountedPointeeBase():IVRefCount(1){}virtua
+ class CResourceList;class CResource:public CIVCountedPointeeBase{public:CResourceList* ResourceList;CResource* PrevResource;CResource* NextResource;unsigned long ResourceSize,LastUsedFrame;CResource():ResourceList(0),PrevResource(0),NextResource(0),ResourceSize(0),LastUsedFrame(0){}virtual ~CResource();};class CDefPointeeBase:public CResource{public:virtual void Delete()const;};enum ENullDef{ENullDef_DescriptiveNull=0};
+ template<class T>class CDefPointer{public:CDefPointeeBase* Object;CDefPointer(ENullDef=ENullDef_DescriptiveNull):Object(0){}CDefPointer(const CDefPointer& other):Object(other.Object){if(Object)Object->AddRef();}CDefPointer(T* object):Object((CDefPointeeBase*)object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CDefPointer(){if(Object){Object->Release();Object=0;}}CDefPointer& operator=(const CDefPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
+ class CInventoryItemDef;
+-class CBaseClass{public:virtual ~CBaseClass();};class CBaseClassNonCopyable:public CBaseClass{};class CThing;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};class CTCInventoryItem:public CTCBase{public:static CDefPointer<const CInventoryItemDef> s_CachedItemDef;};
+-CDefPointer<const CInventoryItemDef> CTCInventoryItem::s_CachedItemDef;
++class CBaseClass{public:virtual ~CBaseClass();};class CBaseClassNonCopyable:public CBaseClass{};class CThing;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};class CTCInventoryItem:public CTCBase{public:static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;};
++CDefPointer<const CInventoryItemDef> CTCInventoryItem::MostRecentInventoryItemDef;
+ static int deleted=0;void CIVCountedPointeeBase::Delete()const{++deleted;}void CDefPointeeBase::Delete()const{++deleted;}CResource::~CResource(){}class TestPointee:public CDefPointeeBase{public:TestPointee(long n){IVRefCount=(unsigned long)n;}};
+-int main(){typedef CDefPointer<const CInventoryItemDef> Ptr;Ptr* p=&CTCInventoryItem::s_CachedItemDef;bool ok=p->Object==0;TestPointee last(1),shared(3);p->Object=&last;p->~Ptr();ok=ok&&last.IVRefCount==0&&deleted==1;new(p)Ptr;p->Object=&shared;p->~Ptr();ok=ok&&shared.IVRefCount==2&&deleted==1;new(p)Ptr;p->~Ptr();ok=ok&&deleted==1;new(p)Ptr;puts(ok?"01229060_TEST PASS":"01229060_TEST FAIL");return ok?0:1;}
+\ No newline at end of file
++int main(){typedef CDefPointer<const CInventoryItemDef> Ptr;Ptr* p=&CTCInventoryItem::MostRecentInventoryItemDef;bool ok=p->Object==0;TestPointee last(1),shared(3);p->Object=&last;p->~Ptr();ok=ok&&last.IVRefCount==0&&deleted==1;new(p)Ptr;p->Object=&shared;p->~Ptr();ok=ok&&shared.IVRefCount==2&&deleted==1;new(p)Ptr;p->~Ptr();ok=ok&&deleted==1;new(p)Ptr;puts(ok?"01229060_TEST PASS":"01229060_TEST FAIL");return ok?0:1;}
+\ No newline at end of file

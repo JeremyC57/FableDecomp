@@ -3,7 +3,7 @@ import os
 L=os.environ['L']; X=L+'/v12/kb2/'; K='C_BANK_CLASS_2'; k=L+'/k/'+K+'/'; S={}
 for l in open(X+'base/rebuild/oracles/self_symbols.tsv',encoding='utf-8'):
     q=l.rstrip('\n').split('\t'); S[q[0].lower().replace('0x','')]=q[1]
-r=lambda f:sorted(open(X+f).read().split()); al=r('diff_all.rows'); e=[a for a in r('edited.rows') if a in S]; assert set(e)<=set(al)
+r=lambda f:sorted(open(X+f).read().split()); al=r('diff_all.rows'); e=[a for a in r('edited.rows') if a in S and a[0]=='0' and a[1]=='0']; assert set(e)<=set(al)
 kt=['address\tfamily\tkind\tside\troute\ttarget_spelling\towner_rows\tflags']; hd=['owner\told\tnew\ttarget']
 for a in e: kt.append('\t'.join((a,K,'respell','self','hand_port',S[a],a,''))); hd.append('\t'.join((a,S[a],S[a],a)))
 open(k+'KIT.tsv','w').write('\n'.join(kt)+'\n'); open(k+'HAND.tsv','w').write('\n'.join(hd)+'\n')

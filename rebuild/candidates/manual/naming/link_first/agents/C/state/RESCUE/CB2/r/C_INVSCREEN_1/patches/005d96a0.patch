@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0.cpp
+index 324ab95..4d75b9d 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetEngineGraphic_005d96a0.cpp
+@@ -29,11 +29,12 @@ private:
+     static bool __fastcall CacheDef(long defIndex);                     // 0x005D94B0 ?CacheDef@CTCInventoryItem@@CI_NJ@Z (Ego_r.pdb + FableWin.pdb: private static)
+ public:
+     static CEngineGraphic __fastcall GetEngineGraphic(long defIndex);
+-    static CDefPointer<const CInventoryItemDef> s_CachedItemDef;      // 0x013B8C18
++private:
++    static CDefPointer<const CInventoryItemDef> MostRecentInventoryItemDef;   // 0x013B8C18
+ };
+ CEngineGraphic __fastcall CTCInventoryItem::GetEngineGraphic(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return reinterpret_cast<const CEngineGraphic&>(s_CachedItemDef->Graphic);
++        return reinterpret_cast<const CEngineGraphic&>(MostRecentInventoryItemDef->Graphic);
+     return CEngineGraphic();
+ }
+\ No newline at end of file

@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUseButtonActionType_005d9710.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUseButtonActionType_005d9710.cpp
+index 5a2ce3a..4409f30 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUseButtonActionType_005d9710.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUseButtonActionType_005d9710.cpp
+@@ -23,6 +23,6 @@
+ EInventoryActionType __fastcall CTCInventoryItem::GetUseButtonActionType(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return *(const EInventoryActionType*)s_CachedItemDef->UseButtonAction;
++        return *(const EInventoryActionType*)MostRecentInventoryItemDef->UseButtonAction;
+     return (EInventoryActionType)0;
+ }

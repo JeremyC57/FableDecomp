@@ -1,3 +1,12 @@
+// NInventory::CTCInventoryBase::CTCInventoryBase(CThing&) -- inventory component constructor: empty containers, selection states off, cleared def / bank pointers and animation angles, then loads the main graphics bank
+// Leaf: ??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BFF07, 409 bytes, `ret 4`; built for size with a frame pointer.
+// Table: this unit writes 0x01253DBC (86 slots), compared with Fable.exe slot by slot.
+// Callees: CTCBase::CTCBase(CThing&) 0x00686800, CGraphicDataBankInit() 0x00415B80, the CDisplayManager format queries 0x009BE830 / 870 / 8B0 / 6C0 / 610 / 590,
+//   GFGetSystemManager 0x009A4EC0, CGraphicBankManager::OpenGraphicBank 0x009F83D0, CCountedPointer<CGraphicDataBank>::ReleaseData 0x00419108,
+//   CTCBase::AddToGlobalTCs 0x00686ED0.
+// Data: GPDisplayManager 0x013B8390 (Ego_r.pdb ?GPDisplayManager@@3PAVCDisplayManager@@A), BANK_HANDLE 0x013B8BA4 ("GBANK_MAIN").
+// Class: engine/NInventory_CTCInventoryBase.h with the switches of the destructor 0x005C00A0. ESelectionState value 1 is SELECTION_STATE_OFF in that header.
 #pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER

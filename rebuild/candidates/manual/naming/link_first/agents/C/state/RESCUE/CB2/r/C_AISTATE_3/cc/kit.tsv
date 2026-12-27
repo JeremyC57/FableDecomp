@@ -86,6 +86,9 @@
 00902506	?Alloc@CAIStateGroup_PrepareMeal@@SIPAVCAIStateGroupBase@@XZ
 00902556	?Alloc@CAIStateGroup_WanderAroundShops@@SIPAVCAIStateGroupBase@@XZ
 00902582	?Alloc@CAIStateGroup_GoToPub@@SIPAVCAIStateGroupBase@@XZ
+009126c0	??0CAIStateGroup_FlyingThingBase@@QAE@XZ
+00913490	??_GCAIStateGroup_FlyingThingBase@@UAEPAXI@Z
+00918190	??0CAIStateGroup_Gaze
 00932980	?IsStillValid@CAIStateGroup_MinionGuardReactToCriminal@@UBE_NXZ
 00933300	?InitStateGroup@CAIStateGroup_MinionGuardReactToBribe@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
 009445b0	?InitStateGroup@CAIStateGroup_WorkSawingWood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z

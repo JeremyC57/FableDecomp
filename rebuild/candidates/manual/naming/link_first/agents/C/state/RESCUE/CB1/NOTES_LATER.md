@@ -18,3 +18,4 @@ A found: rebuild/oracles/reloc_bindings.tsv line 31531 binds ??_7CCreatureAction
 Your C_SALTABS_1 has 00c5d790 already: when the row takes its audio class name, both old binding lines must go or be named in the README for A; no other row may still use them (grep the two names over rebuild/src). Also the comment "Name: the member at +0x1C ..." and the line with CCreatureAction_SummonerFlameSlice go.
 - rescue.py skips folders whose names start with b, and pm/ except bk_*: keep current drafts under v12/ (not b*) or pm/bk_*; anything else is not in the backup.
 - README line 'N landed rows outside the kit include' of kits before 26 Dec 23:50 counted the kit's own rows too (fillauto.py corrected): wording only, landed READMEs stay
+C_MAPCTOR_2 (draft of CB4, lanes/CB4/in/C_MAPCTOR_2): 00450ebb 00450f08 00451739 0045177a 0045324f 0045326d 0045368c 00453698 (and 00458aa7 00458b9d 00458c19) went into C_HEROCOMBAT_1 (main, 27 Dec); the other maps go with their families.

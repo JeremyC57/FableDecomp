@@ -1,12 +1,16 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupDeedReactionRoot_CAIStateGroupDeedReactionRoot_00901178.cpp b/rebuild/src/compiled/00/90/CAIStateGroupDeedReactionRoot_CAIStateGroupDeedReactionRoot_00901178.cpp
-index 3c625f6..41f46d9 100644
+index 3c625f6..ac3600c 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupDeedReactionRoot_CAIStateGroupDeedReactionRoot_00901178.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupDeedReactionRoot_CAIStateGroupDeedReactionRoot_00901178.cpp
-@@ -7,32 +7,8 @@
+@@ -5,34 +5,10 @@
+ // Identity: stores own vtable 0x0128C9C0 (RTTI .?AVCAIStateGroup_DeedReactionRoot@@, base CAIStateGroupBase : CBaseClass); member vtable 0x01237F1C = RTTI .?AV?$CIntelligentPointer@$$CBVCThing@@@@; Ego_r.pdb / FableWin.pdb
+ //   ??0CAIStateGroup_DeedReactionRoot@@QAE@XZ.
  // Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ, Ego_r.pdb / FableWin.pdb).
- // Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_DeedReactionRoot::ThingReactingTo +0x14; the members before it
- //   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_DeedReactionRoot::ThingReactingTo +0x14; the members before it
+-//   are left unmodelled. CBaseIntelligentPointer / CIntelligentPointer<T>: the chunk 703 model (0x00900B41).
 -// Shape: user default ctor, empty; CIntelligentPointer's ctor inlines to the base call + vtable store after this class's own vtable store.
++// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_DeedReactionRoot::ThingReactingTo +0x14.
++//   The class is engine/CAIStateGroup_DeedReactionRoot.h (account C, 2026-12-27; before, a local model).
  // History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMemberBase_00a01b10 stand-ins; re-authored on the
  //   PDB classes in naming wave 32 (family aisg).
 -#define FABLE_RETAIL_CAISTATEGROUPBASE

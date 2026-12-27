@@ -1,12 +1,16 @@
 diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupApprenticeHero_CAIStateGroupApprenticeHero_008fe862.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupApprenticeHero_CAIStateGroupApprenticeHero_008fe862.cpp
-index 27fbd88..5ba31ec 100644
+index 27fbd88..b830a7c 100644
 --- a/rebuild/src/compiled/00/8f/CAIStateGroupApprenticeHero_CAIStateGroupApprenticeHero_008fe862.cpp
 +++ b/rebuild/src/compiled/00/8f/CAIStateGroupApprenticeHero_CAIStateGroupApprenticeHero_008fe862.cpp
-@@ -6,20 +6,8 @@
+@@ -4,22 +4,10 @@
+ // Identity: stores own vtable 0x0128AEC4 (RTTI .?AVCAIStateGroup_ApprenticeHero@@, base CAIStateGroupBase : CBaseClass); the CCharString member is built out of line; Ego_r.pdb / FableWin.pdb
+ //   ??0CAIStateGroup_ApprenticeHero@@QAE@XZ.
  // Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CCharString::CCharString 0x0099E4B0 (??0CCharString@@QAE@XZ).
- // Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_ApprenticeHero::Interaction +0x24; the members before it
- //   are left unmodelled.
+-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_ApprenticeHero::Interaction +0x24; the members before it
+-//   are left unmodelled.
 -// Shape: user default ctor, empty; the CCharString member's ctor is called out of line after the own vtable store.
++// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass, 0x14); Ego_r.pdb CAIStateGroup_ApprenticeHero::Interaction +0x24.
++//   The class is engine/CAIStateGroup_ApprenticeHero.h (before, a local model).
  // History: generated in a chunk batch for a repeated body shape over the CBase_008fd255 / CMember_0099e4b0 stand-ins; re-authored on the
  //   PDB classes in naming wave 32 (family aisg).
 -#define FABLE_RETAIL_CAISTATEGROUPBASE

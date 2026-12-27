@@ -1,0 +1,69 @@
+diff --git a/rebuild/src/compiled/00/47/COpinionDeedReactionDef_COpinionDeedReactionDef_00471f60.cpp b/rebuild/src/compiled/00/47/COpinionDeedReactionDef_COpinionDeedReactionDef_00471f60.cpp
+index fe362d1..92211d7 100644
+--- a/rebuild/src/compiled/00/47/COpinionDeedReactionDef_COpinionDeedReactionDef_00471f60.cpp
++++ b/rebuild/src/compiled/00/47/COpinionDeedReactionDef_COpinionDeedReactionDef_00471f60.cpp
+@@ -7,39 +7,31 @@
+ // 0x3C bytes, the vector 12). Vtable 0x012361DC = COpinionDeedReactionDef (rtti-vtables.tsv).
+ // Shape: the vtable store is scheduled between the member's `lea ecx` and its copy-constructor call; a size-optimised
+ // module (#pragma optimize("s", on): both trailing words through eax).
+-// Leaf: ??0COpinionDeedReactionDef
+-#pragma optimize("s", on)
+-enum EOpinionAttitudeType { OPINION_ATTITUDE_NONE = 0 };
+-
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// Leaf: ??0COpinionDeedReactionDef@@QAE@ABV0@@Z
++// Class: engine/COpinionDeedReactionDef.h (account C, 2026-12-27). The copy constructor: both PDBs mark it compiler-generated, so the class leaves the declaration out in this file and the compiler writes the function. The class table 0x012361DC comes out with all 25 slots.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
++#define FABLE_RETAIL_COPINIONDEEDREACTIONDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_COPINIONDEEDREACTIONDEF_IMPLICIT_CTOR
++#include "fable_string.h"
+ #include "engine/CParentDefClassBase.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefString.h"
++#pragma optimize("s", on)
++#include "engine/COpinionDeedReactionDef.h"
++#pragma optimize("s", on)
+ 
+-class CAttitudeVector {                            // retail std::vector<EOpinionAttitudeType>, 12 bytes
+-public:
+-    EOpinionAttitudeType* m_pFirst;
+-    EOpinionAttitudeType* m_pLast;
+-    EOpinionAttitudeType* m_pEnd;
+-    CAttitudeVector(const CAttitudeVector& other);                       // 0x00471F97
+-    CAttitudeVector& operator=(const CAttitudeVector& other);            // 0x00471E44
+-};
+-
+-class COpinionDeedReactionDef : public CParentDefClassBase {             // vtable 0x012361DC
+-public:
+-    virtual void v000();
+-    CAttitudeVector Attitudes;                     // +0x3C (PDB +0x40)
+-    unsigned long   Animation;                     // +0x48 (CDefString: one word, copied as a word)
+-    unsigned long   DialogueTag;                   // +0x4C
+-
+-    COpinionDeedReactionDef(const COpinionDeedReactionDef& other);
+-    COpinionDeedReactionDef& operator=(const COpinionDeedReactionDef& other);
+-};
+-COpinionDeedReactionDef::COpinionDeedReactionDef(const COpinionDeedReactionDef& other)
+-    : CParentDefClassBase(other),
+-      Attitudes(other.Attitudes),
+-      Animation(other.Animation),
+-      DialogueTag(other.DialogueTag)
++namespace {
++// Fidelity: scaffolding, not retail; unused: makes the compiler write the constructor of the class out of line
++COpinionDeedReactionDef* CopyCOpinionDeedReactionDef(const COpinionDeedReactionDef& other)
+ {
+-}
+\ No newline at end of file
++    return new COpinionDeedReactionDef(other);
++}
++}

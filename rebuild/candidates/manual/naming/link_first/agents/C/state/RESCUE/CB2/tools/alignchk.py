@@ -5,10 +5,8 @@ for l in open('/tmp/claude-0/s/912842151751/scratchpad/wt_cb2_g/rebuild/oracles/
     q=l.rstrip('\n').split('\t')
     if len(q)>1: H[q[0]]=q[1]
 N=dict(H)
-if os.path.exists(R+'HAND0.tsv'):
-    for l in open(R+'HAND0.tsv'):
-        q=l.rstrip('\n').split('\t')
-        if len(q)>2: N[q[0]]=q[2]; H[q[0]]=q[1]
+import sys; sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import hand0
+for _a,(_o,_n) in hand0.own(R).items(): N[_a]=_n; H[_a]=_o
 for l in open(R+'cc/kit.tsv'):
     q=l.rstrip('\n').split('\t'); N.setdefault(q[0],q[1])
 import re

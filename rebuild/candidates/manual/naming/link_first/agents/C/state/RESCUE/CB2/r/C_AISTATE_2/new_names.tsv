@@ -1,4 +1,3 @@
-008fda24	??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ
 008fe477	??1CAIStateGroup_VersusEnemyBase@@UAE@XZ
 008fe616	??0CAIStateGroup_ServeFood@@QAE@XZ
 008fe65c	??0CAIStateGroup_ServeFoodAtTavern@@QAE@XZ
@@ -13,8 +12,6 @@
 009009ea	??0CAIStateGroup_MinionBehaviourCrowdBase@@QAE@XZ
 00900a2e	??1CAIStateGroup_MinionBehaviourCrowdBase@@UAE@XZ
 00900a51	??_GCAIStateGroup_MinionBehaviourCrowdBase@@UAEPAXI@Z
-00900b81	??0CAIStateGroup_MinionReactToCrimeFromSleep@@QAE@XZ
-00900bef	??0CAIStateGroup_HoverMovementBase@@QAE@XZ
 0090110e	??0CAIStateGroup_OpinionReactionRoot@@QAE@XZ
 00901152	??_GCAIStateGroup_OpinionReactionRoot@@UAEPAXI@Z
 00901310	??0CAIStateGroup_IceTrollIcicleAttack@@QAE@XZ

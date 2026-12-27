@@ -1,0 +1,4 @@
+# i.sh OUT SNIPPET : trial of the eleven source rows with the snippet
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; export S L FABLE_EXE="$S/dl/game/Fable The Lost Chapters/Fable.exe"; N="0047955b 0067c370 0067c520 0067c6d0 0067c720 0067c7e0 0067c8b0 0067c9f0 0067ca70 0067cb20 0067d6b0"
+python3 $L/r/OPV/ins.py $2; bash $L/r/trn.sh OPV $1 $N; grep -m3 'error C' $L/r/OPV/$1 | cut -c1-200
+for a in $N; do echo "$a own $(grep "^$a" $L/r/OPV/$1 | cut -d' ' -f2-5 | cut -c1-14) copy $(python3 $L/tools/eqretail.py $L/r/OPV/e/$a.obj 00472033 '\?\?1\?\$vector@W4EOpin' 2>/dev/null | head -1 | grep -o '[0-9]* [NE]*Q') base $(python3 $L/tools/eqretail.py $L/r/OPV/e/$a.obj 00472038 '\?\?1\?\$_Vector_base@W4EOpin' 2>/dev/null | head -1 | grep -o '[0-9]* [NE]*Q') $(python3 $L/tools/objsym.py $L/r/OPV/e/$a.obj '1\?\$(vector|_Vector_base)@W4EOpin' 2>/dev/null | cut -c1-60 | tr '\n' ';')"; done
