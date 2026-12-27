@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+008ffe18.obj : error LNK2005: "public: __thiscall CAIStateGroup_StayNearSchool::CAIStateGroup_StayNearSchool(void)" (??0CAIStateGroup_StayNearSchool@@QAE@XZ) already defined in 008fdac8.obj
+008ffe3c.obj : error LNK2005: "public: __thiscall CAIStateGroup_StayNearSchool::CAIStateGroup_StayNearSchool(void)" (??0CAIStateGroup_StayNearSchool@@QAE@XZ) already defined in 008fdac8.obj
+008ffe3c.obj : error LNK2005: "public: static class CAIStateGroupBase * __fastcall CAIStateGroup_StayNearSchool::Alloc(void)" (?Alloc@CAIStateGroup_StayNearSchool@@SIPAVCAIStateGroupBase@@XZ) already defined in 008ffe18.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_AISTATE_7\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

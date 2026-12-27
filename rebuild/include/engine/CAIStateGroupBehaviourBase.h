@@ -41,6 +41,12 @@ protected:
 protected:
     bool UpdateFocusAttentionOnThingEmote();                             // 0x00957B80
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE_GETCREATUREMODEMANAGER
+    // Opt-in (account C, 2026-12-26, rows 0x0096F020, 0x0096F030): ?GetCreatureModeManager@CAIStateGroupBehaviourBase@@IBEPAVCTCCreatureModeManager@@XZ
+    // (Ego_r.pdb, FableWin.pdb: protected, not virtual), expanded in both rows; the member it returns is private. No layout change.
+protected:
+    CTCCreatureModeManager* GetCreatureModeManager() const { return PTCCreatureMode; }
+#endif
 };
 FABLE_STATIC_ASSERT_AT(32, sizeof(CAIStateGroupBehaviourBase)==0x34);
 #else

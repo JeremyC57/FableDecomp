@@ -101,6 +101,14 @@ public:
     bool GetTavernTimes(float& start, float& end) const;                 // 0x00658C5B
     bool IsTimeToGoToTavern(CThingAICreature* creature, const CWorld& world, bool run, float speed);   // 0x0065AA6F
 #endif
+#ifdef FABLE_RETAIL_CTCVILLAGE_SCHOOLTIMES
+    // Opt-in (account C, 2026-12-26, rows 0x0090FD20 / 0x0090FDB0): Ego_r.pdb / FableWin.pdb ?GetSchoolTimes@CTCVillage@@QBE_NAAM0@Z and
+    // ?IsTimeToGoToSchool@CTCVillage@@QAE_NPAVCThingAICreature@@ABVCWorld@@_N@Z, out of line; ?IsTeacherTeaching@CTCVillage@@QAE_NXZ is in
+    // FableWin.pdb alone (0x02B74430), Ego_r.exe and Fable.exe expand it (0x0090FDB0 reads +0xBC). No layout change.
+    bool GetSchoolTimes(float& start, float& end) const;                 // 0x00658ACB
+    bool IsTimeToGoToSchool(CThingAICreature* creature, const CWorld& world, bool run);   // 0x0065A8EE
+    bool IsTeacherTeaching() { return TeacherTeaching; }
+#endif
 #ifdef FABLE_RETAIL_CTCVILLAGE_TCI
     // Original FableWin01901440; native00488684 type34.
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_VILLAGE;}

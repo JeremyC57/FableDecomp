@@ -1,0 +1,7 @@
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetHomeBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ
+?IsDead@CThing@@QBE_NXZ
+?PeekGameTimeManager@CWorld@@QBEABVCGameTimeManager@@XZ

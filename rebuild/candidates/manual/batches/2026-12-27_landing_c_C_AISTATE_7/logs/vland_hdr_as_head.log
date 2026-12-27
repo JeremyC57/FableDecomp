@@ -1,0 +1,168 @@
+addr       parity           behav  name
+008fd4d4   RELOCATION_MATCH PASS   GetName
+008fda2e   WARN STANDIN_LEAF ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z (catalog CAIStateGroup_WorkBase<CAIStateGroupBase>::`scalar_deleting_destructor'; names another function)
+008fda2e   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008fdfe0   RELOCATION_MATCH PASS   GetName
+008fe036   RELOCATION_MATCH PASS   GetName
+008ff0e4   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToUnconsciousPerson
+008ff152   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionReactToEnemy@@UAEPAXI@Z (catalog CAIStateGroup_MinionReactToEnemy::`scalar_deleting_destructor'; names another function)
+008ff152   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009002a5   RELOCATION_MATCH PASS   CAIStateGroup_SellToBuyer
+009009a7   RELOCATION_MATCH PASS   CAIStateGroupBehaviourBase
+009010c4   RELOCATION_MATCH PASS   CAIStateGroup_BoastingCrowdMember
+00901841   WARN STANDIN_LEAF ??_GCAIStateGroup_SleepOnFloor@@UAEPAXI@Z (catalog CAIStateGroup_SleepOnFloor::`scalar_deleting_destructor'; names another function)
+00901841   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009021a4   RELOCATION_MATCH PASS   Alloc
+009028a1   RELOCATION_MATCH PASS   Alloc
+00902e25   RELOCATION_MATCH PASS   Alloc
+0090fc50   RELOCATION_MATCH PASS   InitCreaturePosition
+0090fdb0   RELOCATION_MATCH PASS   Update
+009378f0   WARN SHARED_HEADER_AVAILABLE CTCDiscovery (engine/CTCDiscovery.h)
+009378f0   WARN RELOC_NAME: ??$?0VCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z -> 0091f990 labelled 'CIntelligentPointer<const CThing>::CIntelligentPointer'
+009378f0   RELOCATION_MATCH PASS   Update
+00937d20   RELOCATION_MATCH PASS   IsRunnable
+009574d0   RELOCATION_MATCH PASS   Update
+00958000   RELOCATION_MATCH PASS   Update
+0095e900   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+0095e900   RELOCATION_MATCH PASS   Update
+00969ae0   RELOCATION_MATCH PASS   OnReplace
+0096f010   MATCH            PASS   InitLeaf
+0096f050   RELOCATION_MATCH PASS   Update
+008ff2fe   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z (catalog CAIStateGroup_MinionSitAtSchool::`scalar_deleting_destructor'; names another function)
+008ff2fe   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090284d   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z (catalog CAIStateGroup_MinionBehaviourSad::`scalar_deleting_destructor'; names another function)
+0090284d   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 25
+  008fd4d4 RELOCATION_MATCH CAIStateGroup_MinionReactToUnconsciousPerson::?GetName@CAIStateGroup_MinionReactToUnconsciousPerson@@SI?AVCCharString@@XZ
+  008fda2e RELOCATION_MATCH CAIStateGroup_WorkBase<CAIStateGroupBase>::??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
+  008fdfe0 RELOCATION_MATCH CAIStateGroup_MinionBehaviourGreetCreature::?GetName@CAIStateGroup_MinionBehaviourGreetCreature@@SI?AVCCharString@@XZ
+  008fe036 RELOCATION_MATCH CAIStateGroup_MinionReactToBurglary::?GetName@CAIStateGroup_MinionReactToBurglary@@SI?AVCCharString@@XZ
+  008ff0e4 RELOCATION_MATCH CAIStateGroup_MinionReactToUnconsciousPerson::??0CAIStateGroup_MinionReactToUnconsciousPerson@@QAE@XZ
+  008ff152 RELOCATION_MATCH CAIStateGroup_MinionReactToEnemy::??_GCAIStateGroup_MinionReactToEnemy@@UAEPAXI@Z
+  009002a5 RELOCATION_MATCH CAIStateGroup_SellToBuyer::??0CAIStateGroup_SellToBuyer@@QAE@XZ
+  009009a7 RELOCATION_MATCH CAIStateGroupBehaviourBase::??0CAIStateGroupBehaviourBase@@QAE@XZ
+  009010c4 RELOCATION_MATCH CAIStateGroup_BoastingCrowdMember::??0CAIStateGroup_BoastingCrowdMember@@QAE@XZ
+  00901841 RELOCATION_MATCH CAIStateGroup_SleepOnFloor::??_GCAIStateGroup_SleepOnFloor@@UAEPAXI@Z
+  009021a4 RELOCATION_MATCH CAIStateGroup_MinionSitAtSchool::?Alloc@CAIStateGroup_MinionSitAtSchool@@SIPAVCAIStateGroupBase@@XZ
+  009028a1 RELOCATION_MATCH CAIStateGroup_MinionReactToBurglary::?Alloc@CAIStateGroup_MinionReactToBurglary@@SIPAVCAIStateGroupBase@@XZ
+  00902e25 RELOCATION_MATCH CAIStateGroup_MinionBehaviourSad::?Alloc@CAIStateGroup_MinionBehaviourSad@@SIPAVCAIStateGroupBase@@XZ
+  0090fc50 RELOCATION_MATCH CAIStateGroup_MinionSitAtSchool::?InitCreaturePosition@CAIStateGroup_MinionSitAtSchool@@MAE_NXZ
+  0090fdb0 RELOCATION_MATCH CAIStateGroup_MinionSitAtSchool::?Update@CAIStateGroup_MinionSitAtSchool@@MAEXXZ
+  009378f0 RELOCATION_MATCH CAIStateGroup_MinionReactToUnconsciousPerson::?Update@CAIStateGroup_MinionReactToUnconsciousPerson@@UAEXXZ
+  00937d20 RELOCATION_MATCH CAIStateGroup_MinionReactToUnconsciousPerson::?IsRunnable@CAIStateGroup_MinionReactToUnconsciousPerson@@UAE_NXZ
+  009574d0 RELOCATION_MATCH CAIStateGroup_MinionBehaviourGreetCreature::?Update@CAIStateGroup_MinionBehaviourGreetCreature@@UAEXXZ
+  00958000 RELOCATION_MATCH CAIStateGroup_MinionReactToBurglary::?Update@CAIStateGroup_MinionReactToBurglary@@UAEXXZ
+  0095e900 RELOCATION_MATCH CAIStateGroup_BoastingCrowdMember::?Update@CAIStateGroup_BoastingCrowdMember@@MAEXXZ
+  00969ae0 RELOCATION_MATCH CAIStateGroup_SleepOnFloor::?OnReplace@CAIStateGroup_SleepOnFloor@@UAEXXZ
+  0096f010 MATCH CAIStateGroup_MinionBehaviourSad::?InitLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
+  0096f050 RELOCATION_MATCH CAIStateGroup_MinionBehaviourSad::?Update@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
+  008ff2fe RELOCATION_MATCH CAIStateGroup_MinionSitAtSchool::??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z
+  0090284d RELOCATION_MATCH CAIStateGroup_MinionBehaviourSad::??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z
+addr       parity           behav  name
+008fd4e7   RELOCATION_MATCH PASS   GetName
+008fdab5   RELOCATION_MATCH PASS   GetName
+008fdff3   RELOCATION_MATCH PASS   GetName
+008fe35b   RELOCATION_MATCH PASS   GetName
+008ff108   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionReactToUnconsciousPerson@@UAEPAXI@Z (catalog CAIStateGroup_MinionReactToUnconsciousPerson::`scalar_deleting_destructor'; names another function)
+008ff108   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff2ec   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitAtSchool
+0090095d   RELOCATION_MATCH PASS   CAIStateGroup_MinionBehaviourGreetCreature
+00900a6d   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToBurglary
+009010e8   WARN STANDIN_LEAF ??_GCAIStateGroup_BoastingCrowdMember@@UAEPAXI@Z (catalog CAIStateGroup_BoastingCrowdMember::`scalar_deleting_destructor'; names another function)
+009010e8   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009020f6   RELOCATION_MATCH PASS   Alloc
+0090280f   RELOCATION_MATCH PASS   Alloc
+00902aa0   RELOCATION_MATCH PASS   Alloc
+0090f7a0   RELOCATION_MATCH PASS   GetPOwnerObject
+0090fcd0   RELOCATION_MATCH PASS   IsStateGroupStillValid
+009167f0   RELOCATION_MATCH PASS   IsRunnable
+00937b10   RELOCATION_MATCH PASS   FindUndiscoveredUnconsciousPerson
+00937da0   RELOCATION_MATCH PASS   Update
+009575c0   RELOCATION_MATCH PASS   IsRunnable
+0095e790   RELOCATION_MATCH PASS   IsRunnable
+0095ebf0   RELOCATION_MATCH PASS   OnReplace
+00969cb0   RELOCATION_MATCH PASS   Update
+0096f020   RELOCATION_MATCH PASS   OnActivateLeaf
+0096f180   RELOCATION_MATCH PASS   FoundDeadSpouse
+008ffe3c   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 24
+  008fd4e7 RELOCATION_MATCH CAIStateGroup_MinionReactToEnemy::?GetName@CAIStateGroup_MinionReactToEnemy@@SI?AVCCharString@@XZ
+  008fdab5 RELOCATION_MATCH CAIStateGroup_StayNearSchool::?GetName@CAIStateGroup_StayNearSchool@@SI?AVCCharString@@XZ
+  008fdff3 RELOCATION_MATCH CAIStateGroup_MinionBehaviourSad::?GetName@CAIStateGroup_MinionBehaviourSad@@SI?AVCCharString@@XZ
+  008fe35b RELOCATION_MATCH CAIStateGroup_BoastingCrowdMember::?GetName@CAIStateGroup_BoastingCrowdMember@@SI?AVCCharString@@XZ
+  008ff108 RELOCATION_MATCH CAIStateGroup_MinionReactToUnconsciousPerson::??_GCAIStateGroup_MinionReactToUnconsciousPerson@@UAEPAXI@Z
+  008ff2ec RELOCATION_MATCH CAIStateGroup_MinionSitAtSchool::??0CAIStateGroup_MinionSitAtSchool@@QAE@XZ
+  0090095d RELOCATION_MATCH CAIStateGroup_MinionBehaviourGreetCreature::??0CAIStateGroup_MinionBehaviourGreetCreature@@QAE@XZ
+  00900a6d RELOCATION_MATCH CAIStateGroup_MinionReactToBurglary::??0CAIStateGroup_MinionReactToBurglary@@QAE@XZ
+  009010e8 RELOCATION_MATCH CAIStateGroup_BoastingCrowdMember::??_GCAIStateGroup_BoastingCrowdMember@@UAEPAXI@Z
+  009020f6 RELOCATION_MATCH CAIStateGroup_MinionReactToUnconsciousPerson::?Alloc@CAIStateGroup_MinionReactToUnconsciousPerson@@SIPAVCAIStateGroupBase@@XZ
+  0090280f RELOCATION_MATCH CAIStateGroup_MinionBehaviourGreetCreature::?Alloc@CAIStateGroup_MinionBehaviourGreetCreature@@SIPAVCAIStateGroupBase@@XZ
+  00902aa0 RELOCATION_MATCH CAIStateGroup_BoastingCrowdMember::?Alloc@CAIStateGroup_BoastingCrowdMember@@SIPAVCAIStateGroupBase@@XZ
+  0090f7a0 RELOCATION_MATCH CAIStateGroup_MinionSitAtSchool::?GetPOwnerObject@CAIStateGroup_MinionSitAtSchool@@MAE_NPAPAVCThing@@@Z
+  0090fcd0 RELOCATION_MATCH CAIStateGroup_MinionSitAtSchool::?IsStateGroupStillValid@CAIStateGroup_MinionSitAtSchool@@MBE_NXZ
+  009167f0 RELOCATION_MATCH CAIStateGroup_StayNearSchool::?IsRunnable@CAIStateGroup_StayNearSchool@@UAE_NXZ
+  00937b10 RELOCATION_MATCH CAIStateGroup_MinionReactToUnconsciousPerson::?FindUndiscoveredUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ
+  00937da0 RELOCATION_MATCH CAIStateGroup_MinionReactToEnemy::?Update@CAIStateGroup_MinionReactToEnemy@@UAEXXZ
+  009575c0 RELOCATION_MATCH CAIStateGroup_MinionBehaviourGreetCreature::?IsRunnable@CAIStateGroup_MinionBehaviourGreetCreature@@UAE_NXZ
+  0095e790 RELOCATION_MATCH CAIStateGroup_BoastingCrowdMember::?IsRunnable@CAIStateGroup_BoastingCrowdMember@@MAE_NXZ
+  0095ebf0 RELOCATION_MATCH CAIStateGroup_BoastingCrowdMember::?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ
+  00969cb0 RELOCATION_MATCH CAIStateGroup_SleepOnFloor::?Update@CAIStateGroup_SleepOnFloor@@UAEXXZ
+  0096f020 RELOCATION_MATCH CAIStateGroup_MinionBehaviourSad::?OnActivateLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
+  0096f180 RELOCATION_MATCH CAIStateGroup_MinionBehaviourSad::?FoundDeadSpouse@CAIStateGroup_MinionBehaviourSad@@AAE_NXZ
+  008ffe3c RELOCATION_MATCH CAIStateGroup_StayNearSchool::??_GCAIStateGroup_StayNearSchool@@UAEPAXI@Z
+addr       parity           behav  name
+008fd5a8   RELOCATION_MATCH PASS   GetName
+008fdac8   RELOCATION_MATCH PASS   CAIStateGroup_StayNearSchool
+008fe006   RELOCATION_MATCH PASS   ~CAIStateGroupBehaviourBase
+008fe534   RELOCATION_MATCH PASS   GetName
+008ff12e   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToEnemy
+008ffe18   RELOCATION_MATCH PASS   Alloc
+00900981   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionBehaviourGreetCreature@@UAEPAXI@Z (catalog CAIStateGroup_MinionBehaviourGreetCreature::`scalar_deleting_destructor'; names another function)
+00900981   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00900a91   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionReactToBurglary@@UAEPAXI@Z (catalog CAIStateGroup_MinionReactToBurglary::`scalar_deleting_destructor'; names another function)
+00900a91   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090181d   RELOCATION_MATCH PASS   CAIStateGroup_SleepOnFloor
+0090210c   RELOCATION_MATCH PASS   Alloc
+00902825   RELOCATION_MATCH PASS   CAIStateGroup_MinionBehaviourSad
+00902c13   RELOCATION_MATCH PASS   Alloc
+0090f7d0   RELOCATION_MATCH PASS   AllocChairSittingMode
+0090fd20   RELOCATION_MATCH PASS   IsRunnable
+00916910   RELOCATION_MATCH PASS   Update
+00937c20   RELOCATION_MATCH PASS   FindUnconsciousPerson
+00937f70   RELOCATION_MATCH PASS   IsRunnable
+00957f20   RELOCATION_MATCH PASS   IsRunnable
+0095e870   RELOCATION_MATCH PASS   IsStillValid
+00969a80   RELOCATION_MATCH PASS   OnActivate
+00969e70   RELOCATION_MATCH PASS   IsRunnable
+0096f030   RELOCATION_MATCH PASS   CleanupLeaf
+0096f240   RELOCATION_MATCH PASS   IsRunnableLeaf
+009009ce   WARN STANDIN_LEAF ??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z (catalog CAIStateGroupBehaviourBase::`scalar_deleting_destructor'; names another function)
+009009ce   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 24
+  008fd5a8 RELOCATION_MATCH CAIStateGroup_MinionSitAtSchool::?GetName@CAIStateGroup_MinionSitAtSchool@@SI?AVCCharString@@XZ
+  008fdac8 RELOCATION_MATCH CAIStateGroup_StayNearSchool::??0CAIStateGroup_StayNearSchool@@QAE@XZ
+  008fe006 RELOCATION_MATCH CAIStateGroupBehaviourBase::??1CAIStateGroupBehaviourBase@@UAE@XZ
+  008fe534 RELOCATION_MATCH CAIStateGroup_SleepOnFloor::?GetName@CAIStateGroup_SleepOnFloor@@SI?AVCCharString@@XZ
+  008ff12e RELOCATION_MATCH CAIStateGroup_MinionReactToEnemy::??0CAIStateGroup_MinionReactToEnemy@@QAE@XZ
+  008ffe18 RELOCATION_MATCH CAIStateGroup_StayNearSchool::?Alloc@CAIStateGroup_StayNearSchool@@SIPAVCAIStateGroupBase@@XZ
+  00900981 RELOCATION_MATCH CAIStateGroup_MinionBehaviourGreetCreature::??_GCAIStateGroup_MinionBehaviourGreetCreature@@UAEPAXI@Z
+  00900a91 RELOCATION_MATCH CAIStateGroup_MinionReactToBurglary::??_GCAIStateGroup_MinionReactToBurglary@@UAEPAXI@Z
+  0090181d RELOCATION_MATCH CAIStateGroup_SleepOnFloor::??0CAIStateGroup_SleepOnFloor@@QAE@XZ
+  0090210c RELOCATION_MATCH CAIStateGroup_MinionReactToEnemy::?Alloc@CAIStateGroup_MinionReactToEnemy@@SIPAVCAIStateGroupBase@@XZ
+  00902825 RELOCATION_MATCH CAIStateGroup_MinionBehaviourSad::??0CAIStateGroup_MinionBehaviourSad@@QAE@XZ
+  00902c13 RELOCATION_MATCH CAIStateGroup_SleepOnFloor::?Alloc@CAIStateGroup_SleepOnFloor@@SIPAVCAIStateGroupBase@@XZ
+  0090f7d0 RELOCATION_MATCH CAIStateGroup_MinionSitAtSchool::?AllocChairSittingMode@CAIStateGroup_MinionSitAtSchool@@MBEPAVCModeSitBase@NCreatureMode@@XZ
+  0090fd20 RELOCATION_MATCH CAIStateGroup_MinionSitAtSchool::?IsRunnable@CAIStateGroup_MinionSitAtSchool@@MAE_NXZ
+  00916910 RELOCATION_MATCH CAIStateGroup_StayNearSchool::?Update@CAIStateGroup_StayNearSchool@@UAEXXZ
+  00937c20 RELOCATION_MATCH CAIStateGroup_MinionReactToUnconsciousPerson::?FindUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ
+  00937f70 RELOCATION_MATCH CAIStateGroup_MinionReactToEnemy::?IsRunnable@CAIStateGroup_MinionReactToEnemy@@UAE_NXZ
+  00957f20 RELOCATION_MATCH CAIStateGroup_MinionReactToBurglary::?IsRunnable@CAIStateGroup_MinionReactToBurglary@@UAE_NXZ
+  0095e870 RELOCATION_MATCH CAIStateGroup_BoastingCrowdMember::?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ
+  00969a80 RELOCATION_MATCH CAIStateGroup_SleepOnFloor::?OnActivate@CAIStateGroup_SleepOnFloor@@UAEXXZ
+  00969e70 RELOCATION_MATCH CAIStateGroup_SleepOnFloor::?IsRunnable@CAIStateGroup_SleepOnFloor@@UAE_NXZ
+  0096f030 RELOCATION_MATCH CAIStateGroup_MinionBehaviourSad::?CleanupLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
+  0096f240 RELOCATION_MATCH CAIStateGroup_MinionBehaviourSad::?IsRunnableLeaf@CAIStateGroup_MinionBehaviourSad@@UAE_NXZ
+  009009ce RELOCATION_MATCH CAIStateGroupBehaviourBase::??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z

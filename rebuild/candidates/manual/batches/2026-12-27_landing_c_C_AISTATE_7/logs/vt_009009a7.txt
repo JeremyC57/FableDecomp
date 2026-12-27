@@ -1,0 +1,7 @@
+009009a7.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+009009a7.obj ??_7CAIStateGroupBehaviourBase@@6B@ retail 0128c444 slots 19 OK notes 0
+  0 OK 009009ce ??_ECAIStateGroupBehaviourBase@@UAEPAXI@Z ??_G bytes EQ (28)
+009009a7.obj ??_7CAIStateGroup_MinionBehaviourSad@@6B@ retail 0128d11c slots 19 OK notes 0
+  0 OK 0090284d ??_ECAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
