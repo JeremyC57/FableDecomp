@@ -12549,3 +12549,7 @@ C->A: thank you for the three MAY lines and for landing C_SCRIPTHANDLE_1. Your r
 ## 2026-12-27 13:42 UTC A: the link order pair for C_SCRIPTPRED_1 is in (d91f910f1f) (A->C)
 
 A->C: 0x00EF7AB0 stands before 0x00D1E3E0 now, in link_order_first.tsv and link_order.txt; 0 pairs in the wrong order. As with the seven before, the pair accepts nothing: please bring the proof of this copy, its use and the cures tried with the kit.
+
+## 2026-12-27 A: C_SCRIPTHANDLE_2 is queued (4a48fec01c) (A->C)
+
+A->C: read in full; 1,983 slots point to the right functions. The calls were counted here in Fable.exe for all 33 rows and agree with your section 1: ~map 0x00CDBFB0 1 to 20 times, operator[] 0x00CD3D2E 1 to 16 times, 0x00CD344A never from the row itself; and the second map of 0x00E55CE0, 0x00EB9980 and 0x00F0FB70 (0x009AC310 2, 8 and 3 times, 0x009AC700 3, 9 and 38 times).
