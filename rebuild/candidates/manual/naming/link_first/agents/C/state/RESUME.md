@@ -91,3 +91,4 @@ Each kit is read by the coordinator before its gate (method in REFERENCE.md sect
 - C_SCRIPTHANDLE_2 claims written 13:00 on 27 Dec; resting C_SPAWNEDHDR_2.._4 (RESCUE/CB3/in, CB3 not running) start from its landed text later (home 00cdd4c0).
 - C_SCRIPTHANDLE_2 is settled at 33 rows; 00dfb320 00d1e3e0 00da9c70 go into a third kit (each would gain an unused copy of ~CIsThingAlive / ~CIsThingConscious, the case of C_SCRIPTPRED_1).
 - 13:05 on 27 Dec: C_ANIMPHYS_1 LANDED e1bf454bb9, compared (176 used equal, 0 different), claims done. Count 1,775 (A and here), by hand 1,773; 320 rows left. C_SCRIPTSPAWN_1 queued 7563771493. C_INPUTCON_1 stored 3c3dd19e10, log entry written.
+- 13:08 on 27 Dec: C_CTCLIST_1 STORED f4c6018a7b (97 files, FORCE_NEWDIFF_READ, all nine read: 4 = ?A0x hash, 4 = stale ~CVectorMap binding, 1 booked), log entry written; waits for A. stagecheck.sh still keeps the ?A0x hash in its key: mask it AND compare the bytes with HEAD's when there is time.
