@@ -1,0 +1,10 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+008ca780	CB2	self	self	hand_port	??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@@Z	008ca780	
+008ca7c0	CB2	self	self	hand_port	??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@0@Z	008ca7c0	
+008ca800	CB2	self	self	hand_port	??0CCreatureAction_NymphTeleportIntoLimbo@@QAE@AAVCThingCreatureBase@@@Z	008ca800	
+008ca860	CB2	self	self	hand_port	??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@AAVCThingCreatureBase@@PBVC3DVector@@@Z	008ca860	
+008ca960	CB2	self	self	hand_port	??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z	008ca960	
+008ca9c0	CB2	self	self	hand_port	??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z	008ca9c0	
+008ca9e0	CB2	self	self	hand_port	??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z	008ca9e0	
+008caad0	CB2	self	self	hand_port	??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@ABV0@@Z	008caad0	
+008cab70	CB2	self	self	hand_port	?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ	008cab70	

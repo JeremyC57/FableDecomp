@@ -18,26 +18,20 @@
 //   pick-any Reset / ReleaseData / DeleteData copies (the ReleaseData copy would differ from the size-form home 0x0044F3B2). Leaf unchanged.
 #include "engine/NHitLocations_CPhysicalPrimitiveBase.h"
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY
+#include "stlport/fable_containers.h"
 #include "engine/CCountedPointer.h"
 using NHitLocations::CPhysicalPrimitiveBase;
 
-struct CPrototypeVector {
-    CCountedPointer<CPhysicalPrimitiveBase>* m_pFirst;
-    CCountedPointer<CPhysicalPrimitiveBase>* m_pLast;
-    CCountedPointer<CPhysicalPrimitiveBase>* m_pEnd;
-};
-
-extern CPrototypeVector g_PrimitivePrototypes;   // 0x013BA888
-
 class CPhysicalPrimitiveInit { public:
+    static std::vector<CCountedPointer<CPhysicalPrimitiveBase> > RegisteredPrimitives;   // 0x013BA888
     CCountedPointer<CPhysicalPrimitiveBase> PPrimitive;   // +0x0
     bool SetPPrimitiveFromType(long type);
 };
 
 bool CPhysicalPrimitiveInit::SetPPrimitiveFromType(long type)
 {
-    for (CCountedPointer<CPhysicalPrimitiveBase>* it = g_PrimitivePrototypes.m_pFirst;
-         it != g_PrimitivePrototypes.m_pLast; ++it) {
+    for (std::vector<CCountedPointer<CPhysicalPrimitiveBase> >::iterator it = RegisteredPrimitives.begin();
+         it != RegisteredPrimitives.end(); ++it) {
         CPhysicalPrimitiveBase* prototype = it->Data;
         if (prototype->GetType() == type) {
             PPrimitive.Reset(prototype->Alloc());

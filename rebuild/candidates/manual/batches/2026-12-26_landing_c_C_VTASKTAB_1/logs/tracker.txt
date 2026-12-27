@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	006582df	rtti_identified	->	agree_pdb	1	??_GCVillageTaskBase@@UAEPAXI@Z
+MOVE	0065ed8e	rtti_identified	->	agree_pdb	1	?IsAnyCreatureAssignedToTask@CVillageTaskTorch@@UBE_NXZ
+MOVE	0065edac	rtti_identified	->	agree_pdb	1	?IsTaskAvailable@CVillageTaskTorch@@UBE_NXZ
+MOVE	0065eef1	rtti_identified	->	agree_pdb	1	?IsTaskAvailable@CVillageTaskPatrol@@UBE_NXZ
+MOVE	0065ef86	rtti_identified	->	agree_pdb	1	?IsTaskAvailable@CVillageTaskPickCrops@@UBE_NXZ
+MOVE	00860560	rtti_identified	->	agree_pdb	1	?AssignCreatureToTask@CVillageTaskTorch@@UAEXABVCThing@@@Z
+MOVE	00860750	rtti_identified	->	agree_pdb	1	?AssignCreatureToTask@CVillageTaskHorn@@UAEXABVCThing@@@Z
+MOVE	00860c00	rtti_identified	->	agree_pdb	1	?AssignCreatureToTask@CVillageTaskPickCrops@@UAEXABVCThing@@@Z
+MOVE	00860e20	rtti_identified	->	agree_pdb	1	?AssignCreatureToTask@CVillageTaskSecuritySweep@@UAEXABVCThing@@@Z
+MOVE	00860fc0	rtti_identified	->	agree_pdb	1	?IsTaskAvailable@CVillageTaskSecuritySweep@@UBE_NXZ
+MOVE	0099a380	split_fixable	->	agree_pdb	1	??0CBaseObject@@IAE@XZ
+MOVE	0125a830	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

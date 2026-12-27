@@ -1,3 +1,4 @@
+// Leaf: ?FinishAndGetFileHandle@CThreadedFile@@QAEPAXXZ
 // CThreadedFile::FinishAndGetFileHandle  @ 0x0098ec70
 // __fastcall, returns void* (the file handle stored at this+8)
 
@@ -9,10 +10,12 @@ class CThreadedFileManager
 };
 
 // Global manager instance at 0x13bc870
-extern CThreadedFileManager g_ThreadedFileManager;
 
 class CThreadedFile
-{ public:
+{
+private:
+    static CThreadedFileManager Manager;           // 0x013BC870
+public:
     int   field_0;   // +0
     int   DeviceID;   // +4
     void* handle;    // +8
@@ -24,7 +27,7 @@ void* CThreadedFile::FinishAndGetFileHandle()
 {
     if (this->handle != (void*)-1)
     {
-        g_ThreadedFileManager.CloseAllStreamsForFile(this);
+        Manager.CloseAllStreamsForFile(this);
     }
     return this->handle;
 }

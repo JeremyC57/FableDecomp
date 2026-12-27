@@ -1,0 +1,47 @@
+--- a/rebuild/src/compiled/00/71/std_foreach_0071b690.cpp
++++ b/rebuild/src/compiled/00/71/std_foreach_0071b690.cpp
+@@ -3,31 +3,12 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0071B690, 101 bytes, `ret 0Ch`. Caller: CTCThingOwner::OnSetInLimbo 0x0071B2BB (landed
+ // 0x0071B2A0/0x0071B2D0 name this callee). Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (three times),
+ // CThing::SetInLimbo(bool) @ 0x004C8CF0.
+-// SGI/STLport `for_each` over a VC6-era Dinkumware list (node {next, prev, value}); the iterator is a one-pointer class with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
++// STLport 4.6 `for_each` (stlport/fable_algorithm.h) over std::list; the iterator is `_List_iterator`, one node pointer with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
+ // Shape: named `target` local so GetPItem runs before the flag push (retail order); dead bit = +0x91 bit 0.
+-template <class T> struct SListNode {             // VC6-era Dinkumware list node
+-    SListNode* next;                              // +0x00
+-    SListNode* prev;                              // +0x04
+-    T value;                                      // +0x08
+-};
+-template <class T> class CListIterator {          // list<T>::iterator: one node pointer with a user copy ctor
+-public:
+-    SListNode<T>* m_node;
+-    CListIterator(SListNode<T>* node) : m_node(node) {}
+-    CListIterator(const CListIterator& o) : m_node(o.m_node) {}
+-    T& operator*() const { return m_node->value; }
+-    CListIterator& operator++() { m_node = m_node->next; return *this; }
+-    bool operator!=(const CListIterator& o) const { return m_node != o.m_node; }
+-};
+-namespace std {
+-template <class InputIter, class Function>
+-Function __fastcall for_each(InputIter first, InputIter last, Function f)
+-{
+-    for ( ; first != last; ++first)
+-        f(*first);
+-    return f;
+-}
+-}
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_FOR_EACH_BODY
++#include "stlport/fable_containers.h"
++#include "stlport/fable_algorithm.h"
+ class CThing {
+ public:
+     unsigned char _pad[0x91];
+@@ -66,4 +47,5 @@
+         }
+     }
+ };
+-template CSetThingInLimbo __fastcall std::for_each(CListIterator<CIntelligentPointer<CThing> >, CListIterator<CIntelligentPointer<CThing> >, CSetThingInLimbo);
+\ No newline at end of file
++typedef std::list<CIntelligentPointer<CThing> >::iterator CIterator;
++template CSetThingInLimbo __fastcall std::for_each(CIterator, CIterator, CSetThingInLimbo);

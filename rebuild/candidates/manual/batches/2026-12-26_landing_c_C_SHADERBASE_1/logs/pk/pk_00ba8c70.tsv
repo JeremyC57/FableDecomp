@@ -1,0 +1,9 @@
+# leaf ??1CEnginePrimitiveManagerStaticMeshesBase@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@MAE@XZ
+EQ	EQ	00987d10	b,c	pickany	31	31	n	y	??_GCShaderBase@@MAEPAXI@Z
+EQ	EQ	00987e20	b,c	pickany	35	35	n	n	??1CPixelShader@@UAE@XZ
+EQ	EQ	0098c3d0	b,c	pickany	55	55	n	y	??_GCPixelShader@@UAEPAXI@Z
+EQ	EQ	009be1e0	b,c	pickany	35	35	n	n	??1CVertexShader@@UAE@XZ
+EQ	EQ	009c1ae0	b,c	pickany	55	55	n	y	??_GCVertexShader@@UAEPAXI@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyStaticMeshesBase_00ba8c70@@YAXPAUCEnginePrimitiveManagerStaticMeshesBase@@@Z

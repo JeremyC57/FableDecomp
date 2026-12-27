@@ -20,6 +20,9 @@
 // Shape: the bit-24 presence test reads the bitset word into a named local and shifts it (the masked / unnamed forms narrow to
 // `mov cl,byte [eax+37h]`; the landed 0x0094BB20 TestTC form), bound to a `const bool&` (frame byte at +0x17); the action temporaries' generated destructors run inline (member intelligent pointer, then ~CCreatureActionBase);
 // a `break` out of the state-2 block skips the notification but still destroys the food pointer.
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
 #include "fable_compiler.h"
 class CTCBase;
 #include "engine/C3DVector.h"
@@ -38,8 +41,10 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 #include "engine/CCarryableDef.h"
 #define FABLE_RETAIL_CCARRYABLEDEF_OWNER_PASS33   // PLAN3 N2 size-mode opt-in: the GetSubDef<CCarryableDef> pick-any copy takes the home 0x005CC10E's size-mode body (162 B; was the /O2 182 B body)
 #include "engine/CDefClassBase_GetSubDef.h"
-class CThing { public:
-    unsigned char _pad0[0x20];
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
     unsigned long m_presentBits[9];             // +0x20
     CInterfaceMap m_interfaces;                 // +0x44
     unsigned char _pad54[0x1c];
@@ -81,10 +86,6 @@ class CThingCreatureBase : public CThing { public: };
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentPointerThingObject : CIntelligentPointer<CThingObject> {   // CIntelligentPointer<CThingObject> (vtable 0x0125A858); local CThing has no CBaseObject base, so the header (T*) ctor cannot be used
-    virtual void v00();
-    FABLE_FORCEINLINE CIntelligentPointerThingObject(CThingObject* item) { SetPItem((CBaseObject*)item); }
-};
 template<class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // IS_THING_ALIVE<CIntelligentPointer<CThingObject> > 0x0078B2A0 (FableWin 0x01DE6D80)
 class CTCCarrying { public:                            // interface 0x46
     // NF122 (2026-11-20, q4985): Ego_r.pdb / FableWin.pdb ?RemoveThingFromPrimarySlot@CTCCarrying@@QAEPAVCThing@@_N@Z (returns the thing); was CThing* RemoveThingFromPrimarySlot(long).
@@ -132,7 +133,7 @@ struct CAIStateGroup_ServeFood : CAIStateGroupBase {
     CRightHandedSet ServeRHSet;                 // +0x2c
     long PlaceIndex;                            // +0x44
     long Mode;                                  // +0x48 (ServingMode)
-    bool WalkTo(C3DVector pos, CRightHandedSet rhSet);   // 0x00922FC0
+    protected: bool WalkTo(C3DVector pos, CRightHandedSet rhSet); public:   // 0x00922FC0
     CThingObject* MakeFood(const C3DVector* position, CThing* owner);     // 0x00923510
     protected:
     virtual void Update();
@@ -160,7 +161,7 @@ void CAIStateGroup_ServeFood::Update()
         break;
     case 2:
         if (WalkTo(ServePos, ServeRHSet)) {
-            CIntelligentPointerThingObject food(table->GetFood(TaskIndex));
+            CIntelligentPointer<CThingObject> food(table->GetFood(TaskIndex));
             if (((CThing*)food.GetPItem()) && !(((CThing*)food.GetPItem())->m_flags91 & 1)) {
                 if (AIAction_PerformActionAndWait(CCreatureAction_RemoveFoodFromTable(*GetCreature(), *((CThing*)food.GetPItem())), false) != 2)
                     break;

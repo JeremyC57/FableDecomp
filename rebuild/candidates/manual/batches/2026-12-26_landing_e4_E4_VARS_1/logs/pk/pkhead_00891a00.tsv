@@ -1,0 +1,11 @@
+# leaf ?SetQuestInfoText@CGameScriptInterface@@UBEXPBD@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetString@CCharString@@QBEPBDXZ
+EQ	EQ	00404310	b,c	pickany	46	46	n	n	?GetCRC@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CTextEntry@NGameText@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetQuestInfo@CPlayerGui@@QAEAAVCDrawQuestInfo@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ

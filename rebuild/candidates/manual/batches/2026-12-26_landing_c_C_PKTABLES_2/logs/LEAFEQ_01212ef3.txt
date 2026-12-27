@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L1584 in HEAD, $L1584 in new, at section 1 (.text$x) +0x13
+LEAFEQ_EH map line used: ??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z -> ??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+LEAFEQ_EH map line used: ??_7?$PKCFrallocStatic@VCSoundEvent@@@@6B@ -> ??_7?$PKCFrallocStatic@UCSoundEvent@@@@6B@
+LEAFEQ_EH map line used: ?Return@?$PKCFrallocStatic@VCSoundEvent@@@@UAEXPAVCSoundEvent@@@Z -> ?Return@?$PKCFrallocStatic@UCSoundEvent@@@@UAEXPAUCSoundEvent@@@Z
+LEAFEQ_EH map line used: __ehhandler$??0?$PKCFrallocStatic@VCSoundEvent@@@@QAE@K@Z -> __ehhandler$??0?$PKCFrallocStatic@UCSoundEvent@@@@QAE@K@Z
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 3 in new
+LEAFEQ PASS (--eh: leaf 489 bytes, 2 tied and 0 named sections, 89 bytes, 50 relocations, 4 map lines used)

@@ -3,7 +3,7 @@
 The objects are made here: one section and one `??_7` symbol per table, one relocation per slot. The tables and slot names are the checkout's own."""
 import os,re,shutil,struct,subprocess,sys,tempfile
 HERE=os.path.dirname(os.path.abspath(__file__)); W=os.path.abspath(os.environ['W']); T=tempfile.mkdtemp(prefix='vtgt_'); n=bad=0
-BT=open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace').read(); HEADT=T+'/head.tsv'; open(HEADT,'w').write(BT)
+BT=open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace').read(); HEADT=T+'/head.tsv'; open(HEADT,'w').write(BT); ST=open(W+'/rebuild/oracles/self_symbols.tsv',errors='replace').read()
 def chk(name,ok,out):
     global n,bad
     n+=1; bad+=not ok; print(('ok   ' if ok else 'FAIL ')+name)
@@ -23,7 +23,7 @@ def obj(tables):
     st=sb=b''
     for s,sec in syms: sb+=struct.pack('<IIIhHBB',0,4+len(st),0,sec,0,2,0); st+=s.encode()+b'\0'
     f=T+'/t%d.obj'%n; open(f,'wb').write(struct.pack('<HHIIIHH',0x14c,len(tables),0,pos,len(syms),0,0)+H+B+sb+struct.pack('<I',4+len(st))+st); return f
-def tree(edit):
+def tree(edit,selfs=None):
     """a checkout whose reloc_bindings.tsv is changed by edit(text): what a kit's tables do in the gate"""
     d=T+'/w%d'%n
     def link(a,b,keep):
@@ -32,7 +32,9 @@ def tree(edit):
             if x==keep[0]:
                 if len(keep)>1: link(a+'/'+x,b+'/'+x,keep[1:])
             else: os.symlink(a+'/'+x,b+'/'+x)
-    link(W,d,['rebuild','oracles','reloc_bindings.tsv']); open(d+'/rebuild/oracles/reloc_bindings.tsv','w').write(edit(BT)); return d
+    link(W,d,['rebuild','oracles','reloc_bindings.tsv']); open(d+'/rebuild/oracles/reloc_bindings.tsv','w').write(edit(BT))
+    if selfs: f=d+'/rebuild/oracles/self_symbols.tsv'; os.unlink(f); open(f,'w').write(selfs(ST))
+    return d
 def run(o,w=W,head=HEADT):
     p=subprocess.run([sys.executable,'-B',HERE+'/vtgate2.py',o],capture_output=True,text=True,env=dict(os.environ,W=w,VTG_HEAD_BINDINGS=head)); return p.stdout+p.stderr[-600:]
 def good(o): return o.rstrip().endswith('GATE2 OK')
@@ -102,6 +104,16 @@ try:
     V='??_7CBaseRenderer@@6BIAMovieSetup@@@'; vs=['?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z','?AddRef@CBaseFilter@@W3AGKXZ','?Release@CBaseFilter@@W3AGKXZ',NM['00caaea0'],NM['00caaf10']]
     r=run(obj([(V,vs)])); chk('slots of vendor library rows, named by their proof lines: OK',good(r),r)
     r=run(obj([(V,[vs[0],vs[2],vs[1]]+vs[3:])])); chk('MISTAKE two of them exchanged',isbad(r,'  1 BAD 00ca6350') and '  2 BAD 00ca6360' in r and vs[1] in r,r)
+    # 3c. (account C, 2026-12-26) the name in a slot must be the name of the function's own row, not only a name some caller binds
+    j=[k for k,x in enumerate(S) if x.startswith(('??_G','??_E'))][0]; i=[k for k in range(3) if k!=j][0]; a='%08x'%dw(AV+4*i); sec='?SecondName@CIsThingAlive@NScript@@UBE_NXZ'; w=list(S); w[i]=sec; call=lambda t: add(sec,int(a,16))(t)
+    named=lambda x,nm: lambda t: ''.join(l for l in t.splitlines(True) if l.split('\t')[0].lower()!=x)+'%s\t%s\n'%(x,nm)
+    r=run(obj([(A,w)]),tree(call,named(a,S[i]))); chk('MISTAKE a name that only a caller binds, the row has another',isbad(r,'  %d BAD %s %s the row of this function has another name: %s'%(i,a,sec,S[i])),r)
+    r=run(obj([(A,S)]),tree(call,named(a,S[i]))); chk('the row\'s own name beside such a second binding: OK',good(r) and 'another name' not in r,r)
+    r=run(obj([(A,w)]),tree(call,named(a,sec))); chk('the second name when the row has it: OK',good(r),r)
+    x='%08x'%dw(AV+4*j); d0=S[j].replace('??_E','??_G',1); old='?ScalarDeletingDestructor@CIsThingAlive@NScript@@QAEPAXI@Z'; t=tree(add(d0,int(x,16)),named(x,old))
+    r=run(obj([(A,S)]),t); chk('MISTAKE a deleting destructor the object does not bring, its row has another name',isbad(r,'  %d BAD %s'%(j,x)) and old in r,r)
+    r=run(obj([(A,S),(d0,[None])]),t); chk('the same with the deleting destructor in the object: OK, the row\'s name printed',good(r) and 'HOME_NAME '+old in r and ' OK notes 0' in r,r)
+    r=run(obj([(A,S)]),tree(add(d0,int(x,16)),named(x,d0.replace('??_G','??_E',1)))); chk('??_E and ??_G count as one name',good(r),r)
     # 4. vtbetter
     def tab(s,st,va='01000000',k=2,bl=()): return '%s'%s+(' retail %s slots %d %s notes 0'%(va,k,st) if st in ('OK','BAD') else ' '+st)+''.join('\n  '+x for x in bl)
     def out(*t): return '\n'.join(list(t)+['GATE2 '+('OK' if all(' OK notes' in x.split('\n')[0] for x in t) else 'BAD')])+'\n'

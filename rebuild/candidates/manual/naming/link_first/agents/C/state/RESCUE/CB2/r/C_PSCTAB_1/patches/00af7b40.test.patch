@@ -1,0 +1,95 @@
+diff --git a/rebuild/tests/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40_test.cpp b/rebuild/tests/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40_test.cpp
+index 61d666a..3dbd72b 100644
+--- a/rebuild/tests/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40_test.cpp
++++ b/rebuild/tests/00/af/NParticleEngineCParticle_scalardeletingdestructor_00af7b40_test.cpp
+@@ -1,49 +1,49 @@
++// Behaviour test for 0x00AF7B40, the deleting destructor of NParticleEngine::CParticle (slot 0 of its class table 0x0129F4F0): it runs the
++// destructor once on the same object, and only with bit 0 of the flags it gives the memory back through the class's own operator delete.
++// The object is made by the constructor in the row's object file, and the function is called through the class table that file writes.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CQUATERNION_MULASSIGN
++#define FABLE_RETAIL_CPARTICLE_CTOR
++#include "engine/CParticle.h"
+ #include <cstdio>
++#include <cstdlib>
++using NParticleEngine::CParticle;
+ 
+-static int g_dtor = 0;
+-static int g_free = 0;
++static int g_dtors = 0, g_frees = 0;
++static const void* g_destroyed = 0;
++static const void* g_freed = 0;
+ 
+-// NF460: the row now calls NParticleEngine::CParticle::~CParticle (0x00AF7B60) and CParticle::operator delete (0x00AF8650); the test
+-//   defines both (counted).
+-namespace NParticleEngine {
+-class CParticle { public:
+-    int marker;
+-    virtual ~CParticle();
+-    static void __fastcall operator delete(void* object);
+-};
+-}
+-using NParticleEngine::CParticle;
++CBaseClass::CBaseClass() { }
++CBaseClass::~CBaseClass() { }
++CBaseClassNonCopyable::CBaseClassNonCopyable() { }
++CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
++CParticle::~CParticle() { ++g_dtors; g_destroyed = this; }
++void __fastcall CParticle::operator delete(void* object) { ++g_frees; g_freed = object; }
++void CParticle::Delete() { std::abort(); }
+ 
+-CParticle::~CParticle() { g_dtor++; }
+-void __fastcall CParticle::operator delete(void*) { g_free++; }
++typedef void* (__fastcall *DeletingDestructor)(CParticle*, int edx, unsigned int flags);
+ 
+-void* __fastcall CParticle_scalar_deleting_destructor(
+-    CParticle* particle, int edx, unsigned int flags);
++static bool Check(unsigned int flags, int frees)
++{
++    CParticle* particle = ::new(std::malloc(sizeof(CParticle))) CParticle;
++    DeletingDestructor destroy = (*(DeletingDestructor**)particle)[0];
++    g_dtors = g_frees = 0; g_destroyed = g_freed = 0;
++    void* result = destroy(particle, 0, flags);
++    return result == particle && g_dtors == 1 && g_destroyed == particle && g_frees == frees && g_freed == (frees ? particle : 0);
++}
+ 
+ int main()
+ {
+-    CParticle a;
+-    a.marker = 0x1234;
+-
+-    // flags bit0 clear: dtor only, no free
+-    g_dtor = g_free = 0;
+-    void* r0 = CParticle_scalar_deleting_destructor(&a, 0, 0);
+-    bool ok0 = (r0 == &a) && (g_dtor == 1) && (g_free == 0);
+-
+-    // flags bit0 set: dtor + free
+-    g_dtor = g_free = 0;
+-    void* r1 = CParticle_scalar_deleting_destructor(&a, 0, 1);
+-    bool ok1 = (r1 == &a) && (g_dtor == 1) && (g_free == 1);
+-
+-    // even flags (bit0 clear) => no free
+-    g_dtor = g_free = 0;
+-    void* r2 = CParticle_scalar_deleting_destructor(&a, 0, 2);
+-    bool ok2 = (r2 == &a) && (g_dtor == 1) && (g_free == 0);
+-
+-    if (ok0 && ok1 && ok2) {
+-        printf("VDD_OK\n");
+-        return 0;
+-    }
+-    printf("VDD_FAIL d=%d f=%d\n", g_dtor, g_free);
++    if (Check(0, 0) && Check(1, 1) && Check(2, 0)) { std::printf("VDD_OK\n"); return 0; }
++    std::printf("VDD_FAIL d=%d f=%d\n", g_dtors, g_frees);
+     return 1;
+-}
+\ No newline at end of file
++}

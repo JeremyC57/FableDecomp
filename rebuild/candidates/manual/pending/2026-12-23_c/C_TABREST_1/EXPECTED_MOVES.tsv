@@ -1,0 +1,11 @@
+address	from	to
+00451763	split_fixable	agree_std
+004517a4	split_fixable	agree_std
+004536a4	-	agree_pdb
+006768c0	rtti_identified	agree_pdb
+006768d0	rtti_identified	agree_pdb
+006768f0	split_fixable	agree_pdb
+00f36c90	split_fixable	agree_pdb
+00f36cc0	agree_unverified	agree_pdb
+01301cd4	split_fixable	agree_pdb
+0143e964	standin	agree_pdb

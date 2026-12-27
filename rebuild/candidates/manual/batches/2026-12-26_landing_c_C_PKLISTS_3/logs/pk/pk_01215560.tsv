@@ -1,0 +1,6 @@
+# leaf ?MarkRegion@CRegionCollector@@QAEXABVC2DVector@@J@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0SRegionLookupKey@@QAE@ABVC2DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0SRegionNode@@QAE@ABVC2DVector@@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L812
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?MarkRegion@CRegionCollector@@QAEXABVC2DVector@@J@Z

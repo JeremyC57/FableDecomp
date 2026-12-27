@@ -2,7 +2,10 @@
 // Leaf: ?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
 // Flags: /EHsc /GS
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_CSALMIXER_CHANNEL_FRAME
+#define FABLE_RETAIL_CSALMIXERLIMITER_IMPLICIT_CTOR
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_OPENAL
 #define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
 #define FABLE_RETAIL_CCODA_HOST_ALLOCATION_PASS23
 #include "engine/CSalPlatform.h"
@@ -50,7 +53,7 @@ bool CSalPlatform::CreateSw(const CRESOURCEDESC* resources,const CPLATFORMDESC* 
             goto ready;
         return false;
     case 5:
-        if (CreateSwBufferedDirectSound(params))
+        if (CreateSwOpenAL(params))
             goto ready;
         return false;
     case 0: {

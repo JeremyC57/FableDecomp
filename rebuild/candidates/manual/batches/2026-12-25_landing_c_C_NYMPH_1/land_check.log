@@ -1,0 +1,109 @@
+[step 0] 19:09:33 +0s
+[step 0b] 19:09:50 +17s
+[step 0e] 19:09:55 +22s
+header snapshot: 9 staged sources / tests (0 new); HDR_AS_HEAD 9 rows
+[step 1] 19:09:55 +22s
+include_gate: 9 changed path(s), 6 includer line(s) (0 not carried, 0 flags_differ); 6 src/compiled include(s) checked in 21 file(s)
+placeholder_gate: 12 staged files, 0 new placeholder identifiers
+[step 1e] 19:10:00 +27s
+header policy: 9 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 19:10:00 +27s
+oracle edits 0
+rows: 0; owners: 9
+[step 2] 19:10:01 +28s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 19:10:03 +30s
+strict headers: 9 rows, 9 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 9 owners, 0 the regrade refuses
+[step 3] 19:10:04 +31s
+table lines 7 to apply; 0 adds already in the table
+{'add': 7} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 1 replaced (in-place rows) 8
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 737, now 737; widened or new 0
+respelt selves 6; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3d] 19:10:06 +33s
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13878 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 8 landed candidate objects
+orphan check: preprocessor cache 4 hits, 4 preprocessed, 4 hits repeated in full, 0 differ
+orphan check: symbol cache 8 hits (0 of them thin rows read from their unit), 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CCreatureAction_NymphTeleportLimboBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_NymphTeleportIntoLimbo_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphTeleportIntoLimbo@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_NymphTeleportLimboBase_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphTeleportLimboBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_NymphTeleportOutOfLimbo_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphTeleportOutOfLimbo@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_NymphTeleportIntoLimbo@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 19:10:16 +43s
+# residual binders: 0
+[step 4] 19:10:18 +45s
+regrade 9 / 9 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 19:10:28 +55s
+CALLTARGETS C_NYMPH_1: 24 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 19:10:29 +56s
+ROWDATA C_NYMPH_1: 9 rows read, 1 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 19:10:29 +56s
+header includers to check 7 via 3 headers
+header equivalence: 7 includers, 3 differ (kit rows only: yes)
+[step 4w] 19:10:31 +58s
+datum witnesses: none
+[step 4p] 19:10:31 +58s
+einit proc anchors: none; einit thunks: none
+[step 5] 19:10:31 +58s
+008ca780 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008ca7c0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008ca800 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008ca860 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008ca960 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+008ca9c0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+008ca9e0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+008caad0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
+008cab70 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 46 NOADDR 21 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 15 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 15 lines in 4 (copies of one unit grouped)
+[step 6] 19:10:41 +68s
+vtgate2: 9 objects with a vftable, 9 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 19:10:51 +78s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 7 new selves (orphan cache census)
+strong-definition pre-check: 9 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 7 new selves (0 homes define no copy, 0 anonymous-namespace), 27 candidate objects read (1 landed compiled, 0 not compilable), 4 define the self: 4 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 19:11:03 +90s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 19:11:03 +90s
+[step 7d] 19:11:03 +90s
+SELECTION_CHANGE 008ca960 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z
+SELECTION_CHANGE 008ca9c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z
+SELECTION_CHANGE 008ca9e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z
+SELECTION_CHANGE 008caad0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@ABV0@@Z
+SELECTION_CHANGE summary: 9 rows measured, 5 unchanged, 4 changed, 0 not measured
+HOME_CHANGE 008caad0 NODUPLICATES -> ANY, as measured (copy constructor of CCreatureAction_NymphTeleportOutOfLimbo, compiler-generated in both PDBs (Ego_r.pdb, FableWin.pdb: COMPGEN), called by Clone 0x008CAAA0 (home_change.py MAY list))
+leaf equality 008ca780: LEAFEQ PASS (53 bytes, 2 relocations, map 1 lines)
+leaf equality 008ca7c0: LEAFEQ PASS (58 bytes, 2 relocations, map 2 lines)
+leaf equality 008ca800: LEAFEQ PASS (90 bytes, 6 relocations, map 1 lines)
+leaf equality 008ca860: LEAFEQ PASS (96 bytes, 3 relocations, map 1 lines)
+leaf equality 008ca960: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008ca9c0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008ca9e0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008caad0: LEAFEQ PASS (63 bytes, 2 relocations, map 1 lines)
+leaf equality 008cab70: LEAFEQ PASS (47 bytes, 3 relocations, map 1 lines)
+[step 7b] 19:11:08 +95s
+owner link: 9 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 19:11:09 +96s
+moves 6 expected 6
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 19:11:22 +109s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 19:11:22 +109s
+[step end] 19:11:22 +109s
+steps (s): 0=17 0b=5 0e=0 1=5 1e=0 1b=1 2=2 2b=1 3=2 3d=10 3b=2 4=10 4c=1 4d=0 4b=2 4w=0 4p=0 5=10 6=10 6b=12 7=0 7c=0 7d=5 7b=1 8=13 9=0 10=0 total=109
+KIT_C_NYMPH_1_GATES_PASS

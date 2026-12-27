@@ -1,0 +1,7 @@
+# leaf ??_GCSimplePointBase@NCameraModes@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	00873a10	b,c	pickany	102	102	n	n	??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CSimplePointBase@NCameraModes@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CSimplePoint@?A0x71cab704@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z
+NOADDR	NOADDR	-	-	strong	53	-	n	n	?ReferenceConstructor@?A0x71cab704@@YAPAXAAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z

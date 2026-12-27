@@ -8,6 +8,9 @@
 struct CVector3 {
     C3DVector Coordinates;
     C2DVector GetXY() const;
+#ifdef FABLE_RETAIL_CGRIDCURSOR_LIFETIME
+    CVector3() : Coordinates(0.0f, 0.0f, 0.0f) { }             // the zeroes are stored after the member before it: a constructor of its own
+#endif
 };
 bool __fastcall operator==(const C2DVector& left, const C2DVector& right);
 
@@ -27,10 +30,15 @@ public:
     const C2DVector* GetCellOffset(unsigned long index) const;
     long GetCellFlag(unsigned long index) const;
 };
+#ifdef FABLE_RETAIL_CGRIDCURSOR_VISITORS                       // opt-in (rows 0x00C36DB0, 0x00C36E00, 0x00C36E50): the visitor's own class (libpk/CGridCursorVisitors.h)
+#include "libpk/CResourceWorldVisitor.h"
+typedef CResourceWorldVisitor CGridCursorVisitor;
+#else
 struct CGridCursorVisitor {
     virtual void Visit(void* item) = 0;
     virtual ~CGridCursorVisitor() {}
 };
+#endif
 struct CGridCursorItems {
     virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3();
     virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7();
@@ -38,18 +46,41 @@ struct CGridCursorItems {
     virtual void ForEach(CGridCursorVisitor* visitor);
     unsigned char Unrecovered04[0x2c];
 };
+#ifdef FABLE_RETAIL_CGRIDCURSOR_LIFETIME
+#include "libpk/CResourceLists.h"                              // CResourceWorldList
+class CResourceRegistry;
+#endif
 struct CGridCursor {
+#ifdef FABLE_RETAIL_CGRIDCURSOR_LIFETIME
+    // Opt-in (rows 0x00C37130, 0x00C372C0): constructor, destructor and the item list with its class
+    CGridCursor(CResourceRegistry* world, float cellSize);      // 0x00C372C0
+    ~CGridCursor();                                            // 0x00C37130
+#endif
+#if defined(FABLE_RETAIL_CGRIDCURSOR_LIST_KEY) || defined(FABLE_RETAIL_CGRIDCURSOR_LIFETIME)
+    const float& GetCellSize() const { return CellSize; }      // opt-in: the key of CGridCursorList (libpk/CGridCursorList.h)
+#endif
+#ifdef FABLE_RETAIL_CGRIDCURSOR_LIFETIME
+    CResourceRegistry* World;              // +00, libpk/CResourceRegistry.h
+#else
     CGridCursorWorld* World;               // +00
+#endif
     float CellSize;                       // +04
     float Radius;                         // +08, maximum listener radius
     CRegionSnapshot* Cells;                // +0C, constructed by 00C46400
+#ifdef FABLE_RETAIL_CGRIDCURSOR_LIFETIME
+    CResourceWorldList Items;              // +10
+#else
     CGridCursorItems Items;                // +10, collection dispatch through slot 10
+#endif
     CVector3 CellOrigin;                   // +40
     bool RadiusDirty;                      // +4C
     CVector3 GetCell(CVector3* fraction) const;
     float GetMaxRadius();
     void UpdateRadius();
     void Restart();
+#if defined(FABLE_RETAIL_CREGIONMAP_NODES) || defined(FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME)   // opt-in (kit C_PKLISTS_3)
+    long CountCells(float radius);         // 00C36CF0: the cells that a sound of this range needs
+#endif
     void Begin(CVector3* origin);
     void End();
     void UpdateCell(long rebuild);

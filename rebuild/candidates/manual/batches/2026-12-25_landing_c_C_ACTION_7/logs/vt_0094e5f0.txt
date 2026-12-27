@@ -1,0 +1,3 @@
+0094e5f0.obj ??_7CCreatureAction_TrollGroundPound@@6B@ retail 012931cc slots 81 OK notes 0
+  0 OK 0094e660 ??_ECCreatureAction_TrollGroundPound@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

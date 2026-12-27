@@ -3,6 +3,11 @@
 #ifdef FABLE_RETAIL_CCREATUREACTION_CASTPHYSICALSHIELD
 #include "engine/CCombatActionBase.h"
 class CCreatureAction_CastPhysicalShieldSpell:public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTPHYSICALSHIELDSPELL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_CastPhysicalShieldSpell(CThingCreatureBase& creature);   // 0x008BB670
+#endif
 public:virtual void Initialise();
 #ifdef FABLE_RETAIL_CCREATUREACTION_CASTPHYSICALSHIELD_CTOR
  // NF74 opt-in (row 0x008E0060 CModeGuildmasterPowerUpShield::OnActivate): Ego_r.pdb / FableWin.pdb

@@ -1,0 +1,80 @@
+action	symbol	target	witness	note
+delete	??0CBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0084e420	00636e90	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (00636e90,00873a10)
+delete	??0CCameraModeBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0084e420	00879620	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (00879620)
+delete	??1CAttractorList@@QAE@XZ	0056cf20	0056e0e0	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (0056e0e0)
+delete	??1CBase_0056e0e0@@QAE@XZ	0056e0e0	0069e6b0	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (0069e6b0,008734c0)
+rewitness	??_7CIntelligentPointer_CThingConst@@6B@	01237f1c	00852750	respell_batch C_CAMTAB_1: the witness is respelt; 2 binders remain
+delete	??_7CPhysicsLeaf@@6B@	01275974	00850670	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (00850670)
+delete	??_7CPhysicsLeaf_0085ca40@@6B@	01276aec	0085ca40	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (0085ca40)
+delete	??_7CStringAndCageBase@@6B@	0125c37c	0069e6b0	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (0069e6b0,008734c0)
+delete	?CFirstPerson_dtor@@YIXPAUCFirstPerson@@@Z	0056e0e0	00873b40	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (00873b40)
+delete	?CProjectileWeapon_dtor@@YIXPAUCProjectileWeapon@@@Z	0087b660	0087b640	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (0087b640)
+delete	?CScriptModuleCameraOnAStick_dtor@@YIXPAUCScriptModuleCameraOnAStick@@@Z	005ed120	007ab4b0	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (007ab4b0)
+delete	?CScriptModuleDolly_dtor@@YIXPAUCScriptModuleDolly@@@Z	005ed120	008aaed0	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (008aaed0)
+delete	?CScriptModuleFullTransition_dtor@@YIXPAUCScriptModuleFullTransition@@@Z	005ed120	008545b0	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (008545b0)
+delete	?CScriptModuleSpline_dtor@@YIXPAUCScriptModuleSpline@@@Z	005ed120	008545d0	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (008545d0)
+delete	?CScriptModuleTavernGame_dtor@@YIXPAUCScriptModuleTavernGame@@@Z	005ed210	005ed420	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (005ed420)
+delete	?CSimplePointBase_dtor@@YIXPAUCSimplePointBase@@@Z	0056e0e0	00873b20	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (00873b20)
+delete	?DestroyPairMembers_0056d6e0@Pair@@QAEXXZ	0056d6e0	0056d6e0	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (0056d6e0)
+delete	?DestructMember_00874cc0@@YIXPAX@Z	00874cc0	00874e70	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (00874e70)
+delete	?Dtor@CBase@@QAEXXZ	0056e0e0	0056e1f0	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (0056e1f0)
+delete	?Dtor@CMoveOnCylinder@@QAEXXZ	0056e0e0	00637830	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (00637830)
+delete	?Dtor@CScriptModuleDollyThing@@QAEXXZ	005ed120	008aaf30	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (008aaf30)
+delete	?Release_0056cf20@Part@@QAEXXZ	0056cf20	0056d6e0	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (0056d6e0)
+delete	?SetUpTransitionCamera@CScriptModuleTransitionBetweenPoints@NCameraModes@@QAEXABVC3DVector@@000JM@Z	00851ed0	008524c0	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (008524c0,00852510,00852d90)
+delete	?dtor_0056cf20@@YIXPAUTreeList@@@Z	0056cf20	0056cf20	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (0056cf20)
+delete	?dtor_00874cc0@@YIXPAUTreeList@@@Z	00874cc0	00874cc0	respell_batch C_CAMTAB_1: every binder of this spelling is respelt (00874cc0)
+add	??1?$_List_base@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@QAE@XZ	0056cf20	0056cf20	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0056cf20
+add	??1CPhysicsState@NCameraModes@@QAE@XZ	0056d6e0	0056d6e0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0056d6e0
+add	??_GCBase@NCameraModes@@UAEPAXI@Z	0056e1f0	0056e1f0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0056e1f0
+add	??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z	0056e2f0	0056e2f0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0056e2f0
+add	??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z	0056e3e0	0056e3e0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0056e3e0
+add	?IsFinished@CScriptModuleBase@NCameraModes@@UBE_NXZ	005ed0e0	005ed0e0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 005ed0e0
+add	??_GCScriptModuleBase@NCameraModes@@UAEPAXI@Z	005ed150	005ed150	respell_batch C_CAMTAB_1: the PDB spelling, bound by 005ed150
+add	??1CScriptModuleGoToLookInDirection@NCameraModes@@UAE@XZ	005ed210	005ed210	respell_batch C_CAMTAB_1: the PDB spelling, bound by 005ed210
+add	??_GCScriptModuleGoToLookInDirection@NCameraModes@@UAEPAXI@Z	005ed3e0	005ed3e0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 005ed3e0
+add	??_GCScriptModuleTavernGame@NCameraModes@@UAEPAXI@Z	005ed420	005ed420	respell_batch C_CAMTAB_1: the PDB spelling, bound by 005ed420
+add	??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z	00637830	00637830	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00637830
+add	??_GCStringAndCageBase@NCameraModes@@UAEPAXI@Z	0069de00	0069de00	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0069de00
+add	??_GCFixedDolly@NCameraModes@@UAEPAXI@Z	0069df50	0069df50	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0069df50
+add	?GetObservedThingCurrentMeshHeight@CScriptedControl@NCameraModes@@UBEMXZ	0069e060	0069e060	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0069e060
+add	??_GCStringAndCage@NCameraModes@@UAEPAXI@Z	0069e6b0	0069e6b0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0069e6b0
+add	??_GCScriptedControl@NCameraModes@@UAEPAXI@Z	0069e700	0069e700	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0069e700
+add	??_GCScriptModuleGoToLookAt@NCameraModes@@UAEPAXI@Z	00718810	00718810	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00718810
+add	??_GCScriptModuleCameraOnAStick@NCameraModes@@UAEPAXI@Z	007ab4b0	007ab4b0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 007ab4b0
+add	??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z	0084fc20	0084fc20	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0084fc20
+add	??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z	0084fcf0	0084fcf0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0084fcf0
+add	??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z	008500b0	008500b0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 008500b0
+add	??0?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z	00850580	00850580	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00850580
+add	??_G?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@UAEPAXI@Z	00850670	00850670	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00850670
+add	?IsFinished@CScriptModuleSelfTerminateBase@NCameraModes@@UBE_NXZ	00851e50	00851e50	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00851e50
+add	?SetUpTransitionCamera@CScriptModuleTransitionBetweenPoints@NCameraModes@@AAEXABVC3DVector@@000JM@Z	00851ed0	00851ed0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00851ed0
+add	??0CScriptModuleSelfTerminateBase@NCameraModes@@QAE@J@Z	00852490	00852490	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00852490
+add	??0CScriptModuleFOVZoomStayRelative@NCameraModes@@QAE@V?$CIntelligentPointer@VCThing@@@@ABVC3DVector@@11MJ_N@Z	00852e10	00852e10	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00852e10
+add	?IsFinished@CScriptModuleSpline@NCameraModes@@UBE_NXZ	00853260	00853260	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00853260
+add	?Update@CScriptModuleTransitionBetweenPoints@NCameraModes@@UAEXXZ	00853580	00853580	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00853580
+add	?GetModuleFOV@CScriptModuleSpline@NCameraModes@@UBE_NAAM@Z	008543b0	008543b0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 008543b0
+add	??_GCScriptModuleSelfTerminateBase@NCameraModes@@UAEPAXI@Z	00854410	00854410	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00854410
+add	??_GCScriptModuleTransitionBetweenPoints@NCameraModes@@UAEPAXI@Z	00854450	00854450	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00854450
+add	??_GCScriptModuleFOVZoom@NCameraModes@@UAEPAXI@Z	00854480	00854480	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00854480
+add	??_GCScriptModuleFOVZoomStayRelative@NCameraModes@@UAEPAXI@Z	008544c0	008544c0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 008544c0
+add	??_GCScriptModuleOpenChest@NCameraModes@@UAEPAXI@Z	00854500	00854500	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00854500
+add	??_GCScriptModuleUseLamp@NCameraModes@@UAEPAXI@Z	00854540	00854540	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00854540
+add	??_GCScriptModuleOpenGate@NCameraModes@@UAEPAXI@Z	00854580	00854580	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00854580
+add	??_GCScriptModuleFullTransition@NCameraModes@@UAEPAXI@Z	008545b0	008545b0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 008545b0
+add	??_GCScriptModuleSpline@NCameraModes@@UAEPAXI@Z	008545d0	008545d0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 008545d0
+add	??_G?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@UAEPAXI@Z	0085ca40	0085ca40	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0085ca40
+add	??_GCZTargetNew@NCameraModes@@UAEPAXI@Z	00873490	00873490	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00873490
+add	??_GCSACCombat@NCameraModes@@UAEPAXI@Z	008734c0	008734c0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 008734c0
+add	??_GCSimplePointBase@NCameraModes@@UAEPAXI@Z	00873b20	00873b20	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00873b20
+add	??_GCFirstPerson@NCameraModes@@UAEPAXI@Z	00873b40	00873b40	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00873b40
+add	??1?$_List_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ	00874cc0	00874cc0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00874cc0
+add	??_GCPCMouseLook@NCameraModes@@UAEPAXI@Z	00874e70	00874e70	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00874e70
+add	??_GCProjectileWeapon@NCameraModes@@UAEPAXI@Z	0087b640	0087b640	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0087b640
+add	??1CProjectileWeapon@NCameraModes@@UAE@XZ	0087b660	0087b640	respell_batch C_CAMTAB_1: the PDB spelling, bound by 0087b640
+add	?CameraCircleAroundThing@CGameScriptInterface@@UBEXABVCScriptThing@@ABVC3DVector@@M@Z	00892b50	00892b50	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00892b50
+add	?CameraCircleAroundPos@CGameScriptInterface@@UBEXABVC3DVector@@0M@Z	00892c20	00892c20	respell_batch C_CAMTAB_1: the PDB spelling, bound by 00892c20
+add	??0CScriptModuleDolly@NCameraModes@@QAE@ABVC3DVector@@0AAM@Z	008aae80	008aae80	respell_batch C_CAMTAB_1: the PDB spelling, bound by 008aae80
+add	??_GCScriptModuleDolly@NCameraModes@@UAEPAXI@Z	008aaed0	008aaed0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 008aaed0
+add	??0CScriptModuleDollyThing@NCameraModes@@QAE@PAVCThing@@ABVC3DVector@@AAM@Z	008aaef0	008aaef0	respell_batch C_CAMTAB_1: the PDB spelling, bound by 008aaef0
+add	??_GCScriptModuleDollyThing@NCameraModes@@UAEPAXI@Z	008aaf30	008aaf30	respell_batch C_CAMTAB_1: the PDB spelling, bound by 008aaf30

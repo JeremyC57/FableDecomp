@@ -1,0 +1,35 @@
+step4 regrade 95 / 95
+CALLTARGETS C_SALTABS_1: 315 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 13 funclet rows left out
+ROWDATA C_SALTABS_1: 87 rows read, 38 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_SALTABS_1 87 objects
+step5 C_SALTABS_1 87 rows done
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 74 new selves (orphan cache census)
+strong-definition pre-check: 87 row objects, 91 self hits compiled, 0 clashes, 5 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 82 new selves (0 homes define no copy, 0 anonymous-namespace), 6924 candidate objects read (1 landed compiled, 0 not compilable), 68 define the self: 68 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00c3efa0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSalMixerLimiter@@QAE@XZ
+SELECTION_CHANGE 00c3f090 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalMixerLimiter@@UAEPAXI@Z
+SELECTION_CHANGE 00c3f660 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSalMixerLimiterMMX@@QAE@XZ
+SELECTION_CHANGE 00c3f680 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSalMixerLimiterMMX@@UAE@XZ
+SELECTION_CHANGE 00c3f690 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalMixerLimiterMMX@@UAEPAXI@Z
+SELECTION_CHANGE 00c3f7b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSalMixerLimiterSSE2@@QAE@XZ
+SELECTION_CHANGE 00c3f7d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalMixerLimiterSSE2@@UAEPAXI@Z
+SELECTION_CHANGE 00c3f7f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSalMixerLimiterSSE2@@UAE@XZ
+SELECTION_CHANGE 00c57440 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalOutputOpenALReverb@@UAEPAXI@Z
+SELECTION_CHANGE 00c57d60 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalOutputOpenAL@@UAEPAXI@Z
+SELECTION_CHANGE 00c5da40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalOutputMM@@UAEPAXI@Z
+SELECTION_CHANGE 00c5ef40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalOutputNull@@UAEPAXI@Z
+SELECTION_CHANGE 01215180 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CSalMixerLimiter@@QAE@XZ
+SELECTION_CHANGE summary: 87 rows measured, 74 unchanged, 13 changed, 0 not measured
+ 
+00c57780 as recorded in VT_ACCEPT.tsv
+00c57d60 as recorded in VT_ACCEPT.tsv
+00c5d750 as recorded in VT_ACCEPT.tsv
+00c5da40 as recorded in VT_ACCEPT.tsv
+00c5eec0 as recorded in VT_ACCEPT.tsv
+00c5ef40 as recorded in VT_ACCEPT.tsv
+step6 C_SALTABS_1: 39 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0

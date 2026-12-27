@@ -1,0 +1,5 @@
+0059eb0c no-home debt copy changed: ??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+005be119 no-home debt copy changed: ??$GetTC@VCTCShop@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCShop@@@Z
+01229030 no-home debt copy changed: ??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@W4ENullDef@@@Z
+01229030 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+01229060 no-home debt copy changed: ??0?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@W4ENullDef@@@Z

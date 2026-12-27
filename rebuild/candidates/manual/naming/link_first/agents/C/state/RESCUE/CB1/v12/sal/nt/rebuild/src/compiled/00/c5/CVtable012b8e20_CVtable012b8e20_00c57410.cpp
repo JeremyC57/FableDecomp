@@ -1,0 +1,11 @@
+// CSalOutputOpenALReverb::~CSalOutputOpenALReverb() -- the class table 0x012B8E20, then the base destructor 0x00C577B0 (tail jump)
+// Leaf: ??1CSalOutputOpenALReverb@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C57410, 11 bytes: `mov dword ptr [ecx],offset vtable 0x012B8E20 ; jmp 0x00C577B0`.
+// Name: descriptive (engine/CSalOutputOpenAL.h); the destructor stores the class table 0x012B8E20.
+// Naming (kit C_PKTABLES_4): the self was ?.
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#include "engine/CSalOutputOpenAL.h"
+
+CSalOutputOpenALReverb::~CSalOutputOpenALReverb()
+{
+}

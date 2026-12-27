@@ -1,0 +1,2 @@
+??1CAmbientVolumeVisitor@@UAE@XZ
+??_GCAmbientVolumeVisitor@@UAEPAXI@Z

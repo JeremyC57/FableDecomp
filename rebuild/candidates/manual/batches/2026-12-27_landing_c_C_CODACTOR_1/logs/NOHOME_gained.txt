@@ -1,0 +1,5 @@
+00c3cea0,00c3d970	??2CCodaObjectBase@@SAPAXI@Z	listed: unbooked, unreached
+00c3cea0,00c3d970	??_UCCodaObjectBase@@SAPAXI@Z	listed: unbooked, unreached
+00c3d970	??0CCodaVector@@QAE@XZ	listed: unbooked, unreached
+00c3d970	??0CODA3DSOURCE@@QAE@XZ	listed: unbooked, unreached
+00c3d970	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ	listed: unbooked, unreached

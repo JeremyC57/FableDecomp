@@ -42,7 +42,14 @@ protected:
     // layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESSTAGE1_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00903216), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_JackOfBladesStage1();                                   // 0x00903216
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESSTAGE1_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+protected:
+    virtual bool IsRunnable();                                                   // slot 11 0x00972280
+public:
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(30, sizeof(CAIStateGroup_JackOfBladesStage1)==0x64);

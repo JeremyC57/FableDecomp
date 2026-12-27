@@ -1,0 +1,55 @@
+addr       parity           behav  name
+0066a5b0   RELOCATION_MATCH PASS   CCombatAction_GenericResponseToExplosion
+0066a7b0   RELOCATION_MATCH PASS   Clone
+007f05c0   RELOCATION_MATCH PASS   CCombatAction_GenericStrikeResponseKnockdownRecover
+007f06b0   WARN STANDIN_LEAF ??_GCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z (catalog CCombatAction_GenericStrikeResponseKnockdownRecoverBase::`scalar_deleting_destructor'; names another function)
+007f06b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008a9610   RELOCATION_MATCH PASS   SetThingAsConscious
+008ae330   RELOCATION_MATCH PASS   Clone
+007f05e0   MATCH            PASS   GetAnimationTransitionInTime
+
+WINS: 7
+  0066a5b0 RELOCATION_MATCH CCombatAction_GenericResponseToExplosion::??0CCombatAction_GenericResponseToExplosion@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z
+  0066a7b0 RELOCATION_MATCH CCombatAction_GenericResponseToExplosion::?Clone@CCombatAction_GenericResponseToExplosion@@EBEPAVCCreatureActionBase@@XZ
+  007f05c0 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdownRecover::??0CCombatAction_GenericStrikeResponseKnockdownRecover@@QAE@AAVCThingCreatureBase@@_N@Z
+  007f06b0 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverBase::??_GCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z
+  008a9610 RELOCATION_MATCH CGameScriptInterface::?SetThingAsConscious@CGameScriptInterface@@UBEXABVCScriptThing@@_NABVCCharString@@@Z
+  008ae330 RELOCATION_MATCH CCombatAction_RecoverFromStunned::?Clone@CCombatAction_RecoverFromStunned@@UBEPAVCCreatureActionBase@@XZ
+  007f05e0 MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverBase::?GetAnimationTransitionInTime@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBEJXZ
+addr       parity           behav  name
+0066a670   RELOCATION_MATCH PASS   ~CCombatAction_GenericResponseToExplosion
+0066a7e0   RELOCATION_MATCH PASS   CCombatAction_GenericResponseToExplosion
+007f05f0   WARN STANDIN_LEAF ??_GCCombatAction_GenericStrikeResponseKnockdownRecover@@UAEPAXI@Z (catalog CCombatAction_GenericStrikeResponseKnockdownRecover::`scalar_deleting_destructor'; names another function)
+007f05f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007f06d0   RELOCATION_MATCH PASS   Clone
+008ae1b0   RELOCATION_MATCH PASS   CCombatAction_RecoverFromStunned
+008de650   RELOCATION_MATCH PASS   Recover
+007f0630   MATCH            PASS   IsPreventingQuickAccessItemUsage
+
+WINS: 7
+  0066a670 RELOCATION_MATCH _global::??1CCombatAction_GenericResponseToExplosion@@UAE@XZ
+  0066a7e0 RELOCATION_MATCH CCombatAction_GenericResponseToExplosion::??0CCombatAction_GenericResponseToExplosion@@QAE@ABV0@@Z
+  007f05f0 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdownRecover::??_GCCombatAction_GenericStrikeResponseKnockdownRecover@@UAEPAXI@Z
+  007f06d0 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::?Clone@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBEPAVCCreatureActionBase@@XZ
+  008ae1b0 RELOCATION_MATCH CCombatAction_RecoverFromStunned::??0CCombatAction_RecoverFromStunned@@QAE@AAVCThingCreatureBase@@_N@Z
+  008de650 RELOCATION_MATCH NCreatureMode::CModeStunned::?Recover@CModeStunned@NCreatureMode@@EAEXXZ
+  007f0630 MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::?IsPreventingQuickAccessItemUsage@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBE_NXZ
+addr       parity           behav  name
+0066a730   WARN STANDIN_LEAF ??_GCCombatAction_GenericResponseToExplosion@@UAEPAXI@Z (catalog CCombatAction_GenericResponseToExplosion::`scalar_deleting_destructor'; names another function)
+0066a730   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007f04c0   RELOCATION_MATCH PASS   OnItemUsed
+007f0660   RELOCATION_MATCH PASS   Clone
+00867af0   RELOCATION_MATCH PASS   CCombatAction_GenericStrikeResponseKnockdownRecoverBase
+008ae280   WARN STANDIN_LEAF ??_GCCombatAction_RecoverFromStunned@@UAEPAXI@Z (catalog CCombatAction_RecoverFromStunned::`scalar_deleting_destructor'; names another function)
+008ae280   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e08c0   RELOCATION_MATCH PASS   Recover
+007f0640   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  0066a730 RELOCATION_MATCH CCombatAction_GenericResponseToExplosion::??_GCCombatAction_GenericResponseToExplosion@@UAEPAXI@Z
+  007f04c0 RELOCATION_MATCH CTCResurrectionItem::?OnItemUsed@CTCResurrectionItem@@QAEXAAVCThingCreatureBase@@@Z
+  007f0660 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdownRecover::?Clone@CCombatAction_GenericStrikeResponseKnockdownRecover@@UBEPAVCCreatureActionBase@@XZ
+  00867af0 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverBase::??0CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@QAE@AAVCThingCreatureBase@@_N@Z
+  008ae280 RELOCATION_MATCH CCombatAction_RecoverFromStunned::??_GCCombatAction_RecoverFromStunned@@UAEPAXI@Z
+  008e08c0 RELOCATION_MATCH NCreatureMode::CModeCreatureIsProjectile::?Recover@CModeCreatureIsProjectile@NCreatureMode@@AAEXXZ
+  007f0640 RELOCATION_MATCH CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::??_GCCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UAEPAXI@Z

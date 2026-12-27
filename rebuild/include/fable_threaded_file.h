@@ -24,6 +24,16 @@ private:
     static class CThreadedFileManager Manager;
 public:
 #endif
+#ifdef FABLE_RETAIL_CTHREADEDFILE_GETMANAGER
+    // Opt-in (kit E4_VARS_2, row 0x00401B80): the private static ?Manager@CThreadedFile@@0VCThreadedFileManager@@A (0x013BC870) and
+    // FableWin.pdb's public accessor ?GetManager@CThreadedFile@@SIPAVCThreadedFileManager@@XZ, expanded in retail. No layout change.
+#ifndef FABLE_RETAIL_BANK_WAIT_PASS33
+private:
+    static class CThreadedFileManager Manager;
+public:
+#endif
+    static class CThreadedFileManager* __fastcall GetManager() { return &Manager; }
+#endif
     CThreadedFile();                                                    // 0x0098DFD0
     bool Open(const CWideString& filename, bool noCaching);             // 0x0098E1E0
 #ifdef FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
@@ -33,6 +43,10 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
     unsigned long PeekPhysicalSortKey() const { return PhysicalSortKey; }
+#endif
+#ifdef FABLE_RETAIL_CTHREADEDFILE_ISOPEN_GETLENGTH   // opt-in (kit C_SOUNDMGR_1): two inline functions of the class record in FableWin.pdb
+    bool IsOpen() { return OpenFlag; }
+    long GetLength() { return Length; }
 #endif
     bool IsOpenForWrite() const { return OpenedForWrite; }
 private:

@@ -1,3 +1,4 @@
+// Leaf: ?WriteNullTerminatedString@CDataOutputStream@@QAEXABVCCharString@@@Z
 // CDataOutputStream::WriteNullTerminatedString(const CCharString&) -- write the string's characters plus its terminating zero through the virtual Write(const void*, long)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00995AE0, length 48 bytes.
 // Callees: virtual slot 4 Write(const void*, long) on `this`; the shared empty string at 0x0129AAF4 (CCharString's null-data text).
@@ -9,12 +10,15 @@ class CCharStringData { public:
     char* text;                                // +0x00
     long  length;                              // +0x04
 };
-extern char g_EmptyCharString_0129AAF4[1];    // 0x0129AAF4
 
-class CCharString { public:
+class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
+    friend class CDataOutputStream;
+public:
     CCharStringData* m_pStringData;            // +0x00 CCharString::PStringData
     // null case written first: the data load is the taken branch (the landed CAnimFilterOfGroup accessors)
-    const char* GetText() const { return m_pStringData == 0 ? g_EmptyCharString_0129AAF4 : m_pStringData->text; }
+    const char* GetText() const { return m_pStringData == 0 ? &NullChar : m_pStringData->text; }
     long GetLength() const { return m_pStringData == 0 ? 0 : m_pStringData->length; }
 };
 
@@ -30,7 +34,7 @@ class CDataOutputStream { public:                     // engine/CDataOutputStrea
 
 void CDataOutputStream::WriteNullTerminatedString(const CCharString& text)
 {
-    const char* characters = g_EmptyCharString_0129AAF4;
+    const char* characters = &CCharString::NullChar;
     long length;
     if (text.m_pStringData) {
         characters = text.m_pStringData->text;

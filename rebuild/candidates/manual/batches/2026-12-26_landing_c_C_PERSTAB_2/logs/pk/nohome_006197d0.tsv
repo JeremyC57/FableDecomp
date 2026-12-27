@@ -1,0 +1,5 @@
+??0?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@QAE@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@@Z
+??0CPersistContext_TransferableVectorGenericType@@QAE@XZ
+?begin@?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@QAEPAVCUIRegionInfo@CTCInventoryMap@@XZ
+?clear@?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@QAEXXZ
+?end@?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@QAEPAVCUIRegionInfo@CTCInventoryMap@@XZ

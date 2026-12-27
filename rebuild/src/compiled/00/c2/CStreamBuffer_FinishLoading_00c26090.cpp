@@ -1,15 +1,11 @@
 // CStreamBuffer::FinishLoading(CSoundEventManager* manager, long success) -- end a buffer's load: unlock its pool block and drop its users; unwrap a compressed chunk in place; decode ADPCM data into a newly allocated PCM block that replaces the old one; then move the buffer from the loading queue to the idle and cached queues with a fresh LRU stamp (state 3); -1 on any failure, else 0
 // Pool callees: the libpk/audio-library build of the pool is spelled PKCHandleBasedMemoryPool (its vtable; no RTTI, no PDB) so its Lock 0x00C283C0 / Unlock 0x00C283E0 / GetPointerFromHandle 0x00C28380 never share a symbol with the engine copy (0x00A026F0 / 0x00A02710 / 0x00A026B0, Ego_r names). Owner decision 2026-10-31.
+// Naming (kit C_DRIVERTAB_1, 2026-12-26): 0x00C2D920 is ?GetPCMBufferSize@CAudioFormat@@QAEKXZ (was a member of CSoundFormat), 0x00C34630 ?DecodeAdpcmToPcm@@YIJPAUCAudioFormat@@PBXPAXK@Z (was DecodeSoundData_00c34630), as their rows have them.
 // Leaf: ?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z
-struct CSoundFormat {                                     // 20-byte format record
-    unsigned long  Size;                                  // +0x00
-    unsigned long  m_reserved1;                           // +0x04
-    unsigned long  m_reserved2;                           // +0x08
-    unsigned short Channels;                              // +0x0C
-    unsigned short Encoding;                              // +0x0E
-    unsigned long  SampleRate;                            // +0x10
+#define FABLE_RETAIL_SAMPLE_PLAYBACK_PASS33
+#include "libpk/CAudioFormat.h"                           // the 20-byte format record
+struct CSoundFormat : CAudioFormat {                      // the one member that the shared class does not declare
     long CheckPlayable();                                 // 0x00C2D7B0
-    unsigned long GetPCMBufferSize();                     // 0x00C2D920
 };
 
 struct CSoundSample;
@@ -49,7 +45,7 @@ struct CSoundEventManager {
 };
 
 long __fastcall ReadChunkExtent_00c347b0(void* first, void* second, long* outStart, long* outEnd);   // 0x00C347B0
-long __fastcall DecodeSoundData_00c34630(CSoundFormat* format, void* src, void* dst, unsigned long dstSize);   // 0x00C34630
+long __fastcall DecodeAdpcmToPcm(CAudioFormat* format, const void* source, void* destination, unsigned long destinationSize);   // 0x00C34630
 
 struct CStreamBuffer {                                    // 0x2C bytes
     CSoundSample*  m_pSample;                             // +0x00
@@ -77,12 +73,12 @@ long CStreamBuffer::FinishLoading(CSoundEventManager* manager, long success)
         void* src = (char*)pool->GetPointerFromHandle(m_handle) + m_dataSize;
         long start;
         long end;
-        long result = ReadChunkExtent_00c347b0(src, (void*)m_format.Size, &start, &end);
+        long result = ReadChunkExtent_00c347b0(src, (void*)m_format.m_length, &start, &end);
         pool->Unlock(m_handle);
         if (result < 0)
             return -1;
         m_dataSize += start;
-        m_format.Size = end;
+        m_format.m_length = end;
         m_bCompressed = false;
     }
     if (m_format.CheckPlayable() < 0) {
@@ -94,7 +90,7 @@ long CStreamBuffer::FinishLoading(CSoundEventManager* manager, long success)
         pool->Lock(handle);
         char* src = (char*)pool->GetPointerFromHandle(m_handle) + m_dataSize;
         void* dst = pool->GetPointerFromHandle(handle);
-        long result = DecodeSoundData_00c34630(&m_format, src, dst, pcmSize);
+        long result = DecodeAdpcmToPcm(&m_format, src, dst, pcmSize);
         pool->Unlock(handle);
         pool->Unlock(m_handle);
         pool->Free(m_handle);

@@ -13,44 +13,29 @@
 //   (PDB), CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10, CBaseIntelligentPointer::SetPItem(CBaseObject*)
 //   0x00A01B90; string literal 0x0125915C ("STANDARD_CAST"); CIntelligentPointer<CThing> vtable 0x01238C6C.
 // Layout: retail CCreatureActionBase is 0xa8 bytes (Ego_r 0xb4: its STLport containers are 4 bytes shorter each), so
-//   PTalkToThing (Ego_r +0xb4) sits at +0xa8. Local model: the generated engine headers carry the flattened Ego_r layout.
-#define FABLE_RETAIL_CCLASS
-#define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+//   PTalkToThing (Ego_r +0xb4) sits at +0xa8.
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
-#include "engine/CThing.h"
-class CThingCreatureBase;
-class CAnimationEntry;
-
-class CSoundPair {                                          // two sound ids, zeroed by the inline constructor
-public:
-    long FirstSound;
-    long LastSound;
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-
-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
-
-class CCreatureActionBase {                                 // retail sizeof 0xa8
-public:
-    virtual ~CCreatureActionBase();
-    unsigned char _body[0xa8 - 4];
-    CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
-                        const CSoundPair& sound, long c, long d);                             // 0x00693B30
-};
-
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-class CCreatureAction_Talk : public CCreatureActionBase {  // vtable 0x012599E4
-public:
-    CIntelligentPointer<CThing> PTalkToThing;                       // +0xa8
-    virtual ~CCreatureAction_Talk();
-    CCreatureAction_Talk(CThingCreatureBase& owner, CThing& target);
-};
-
-CCreatureAction_Talk::CCreatureAction_Talk(CThingCreatureBase& owner, CThing& target)
-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetAnimationFromName(&owner, "STANDARD_CAST"), CSoundPair(), 0, 0)
-    , PTalkToThing(&target)
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThing.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_Talk.h"
+CCreatureAction_Talk::CCreatureAction_Talk(CThingCreatureBase& creature, CThing& talk_to_thing)
+    : CCreatureActionBase(creature, -1.0f, 0.0f, GetRandomAnimFromName(creature, "STANDARD_CAST"), CSoundPair(), 0, 0)
+    , PTalkToThing(&talk_to_thing)
 {
 }

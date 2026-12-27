@@ -7,13 +7,29 @@
 // the value 0x004D4222 compares with and the rough-area TCD scan 0x005185F0 pushes (`push 15h`).
 #include "engine/CTCDriverBase.h"
 #include "engine/ETCInterfaceType.h"
+#ifdef FABLE_RETAIL_VT_CTCDNAVIGATIONSEED
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCDNavigationSeed : public CTCDriverBase {
+#ifdef FABLE_RETAIL_VT_CTCDNAVIGATIONSEED
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCDNavigationSeed(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool IsDriverType(long) const;
+    virtual void CreateAdditionalTCs();
+    virtual bool IsComponentSerialisable() const;
+#endif
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_NAVIGATION_SEED; }
 #ifdef FABLE_RETAIL_CTCDNAVIGATIONSEED_VSLOTS
 // agentFAM05 (2026-11-11): retail virtual override this declaration lacks, declaration only (needs the polymorphic FABLE_RETAIL_CTCBASE; no layout
 // change). Slot 23 of the TLC vtable 0x0123B944 (agentFAM03 proof, re-verified by agentFAM05); spelling from the Ego_r / FableWin name sets.
+#ifndef FABLE_RETAIL_VT_CTCDNAVIGATIONSEED
     virtual bool IsComponentSerialisable() const;                        // slot 23 0x004D422F
+#endif
 #endif // FABLE_RETAIL_CTCDNAVIGATIONSEED_VSLOTS
 #ifdef FABLE_RETAIL_CTCD_STATGETDRIVERTYPE
     static unsigned long __fastcall StatGetDriverType() { return 21; }
@@ -22,9 +38,13 @@ public:
 // agentFAM13 (2026-11-12): CTCDriverBase virtuals this driver overrides but this declaration lacks (TLC vtable slot 28 IsDriverType,
 // slot 29 CreateAdditionalTCs, as engine/CTCDriverBase.h); spellings from the Ego_r / FableWin name sets. Declaration only.
 public:
+#ifndef FABLE_RETAIL_VT_CTCDNAVIGATIONSEED
     virtual bool IsDriverType(long type) const;
+#endif
+#ifndef FABLE_RETAIL_VT_CTCDNAVIGATIONSEED
     virtual void CreateAdditionalTCs();
+#endif
 #endif // FABLE_RETAIL_CTCDNAVIGATIONSEED_DRIVERSLOTS
 };
-FABLE_STATIC_ASSERT(sizeof(CTCDNavigationSeed) == 0xc);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CTCDNavigationSeed) == 0xc);
 #endif

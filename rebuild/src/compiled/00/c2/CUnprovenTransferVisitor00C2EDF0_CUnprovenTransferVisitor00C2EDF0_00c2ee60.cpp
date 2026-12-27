@@ -1,6 +1,11 @@
-// CUnprovenTransferVisitor_00C2EDF0::CUnprovenTransferVisitor_00C2EDF0(PKSerialiseCParser* archive) -- Initialize a record-transfer visitor.
-// Leaf: ??0CUnprovenTransferVisitor_00C2EDF0@@QAE@PAVPKSerialiseCParser@@@Z
-// Identity: Own caller00c2fdd5, derived table012b498c Visit00C2EDF0, record transfer00C3B7A0. Own destructor restores separate abstract visitor base table012b4974. Names descriptive and shared consistently with N200; no original class identity claimed.
-// Layout: no shared header. Abstract visitor base vptr0, archive pointer4, unsigned Failures8. Base slot0 pure Visit, slot1 destructor, derived overrides Visit. Own destructor and two tables prove inherited interface.
-class PKSerialiseCParser;class CUnprovenTransferRecord_00C3B7A0;class CUnprovenTransferVisitorBase_00C2EDF0{public:virtual void Visit(CUnprovenTransferRecord_00C3B7A0*)=0;virtual ~CUnprovenTransferVisitorBase_00C2EDF0(){}};class CUnprovenTransferVisitor_00C2EDF0:public CUnprovenTransferVisitorBase_00C2EDF0{public:virtual void Visit(CUnprovenTransferRecord_00C3B7A0*);virtual ~CUnprovenTransferVisitor_00C2EDF0();PKSerialiseCParser* Archive;unsigned long Failures;CUnprovenTransferVisitor_00C2EDF0(PKSerialiseCParser*);};
-CUnprovenTransferVisitor_00C2EDF0::CUnprovenTransferVisitor_00C2EDF0(PKSerialiseCParser* archive):Archive(archive),Failures(0){}
+// CEventRecordWriter::CEventRecordWriter(PKSerialiseCParser* archive) -- a visitor that writes the event records of a bank
+// Leaf: ??0CEventRecordWriter@@QAE@PAUPKSerialiseCParser@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2EE60; stores the class table 0x012B498C. Called by CRecordList<CEventRecord>::Transfer 0x00C2FC70.
+// Identity: descriptive; this part of libpk has no PDB and no RTTI.
+// Naming (kit C_BANKREC_1): the self was ??0CUnprovenTransferVisitor_00C2EDF0@@QAE@PAVPKSerialiseCParser@@@Z.
+#include "libpk/CBankRecordVisitors.h"
+
+CEventRecordWriter::CEventRecordWriter(PKSerialiseCParser* archive)
+    : Archive(archive), Failures(0)
+{
+}

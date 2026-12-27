@@ -1,0 +1,48 @@
+action	symbol	target	witness	note
+delete	??_7CAIStateGroup_WorkBase@@6B@	01289890	008fda12	respell_batch C_AISTATE_3: every binder of this spelling is respelt (008fda12)
+delete	?DestroyItem@CAIStateGroup_WorkSawingWood_Methods@@QAEXABVCCharString@@@Z	008fd1b0	00944690	respell_batch C_AISTATE_3: every binder of this spelling is respelt (00944690)
+delete	?Dtor@CAIStateGroup_BuyFromSeller@@QAEXXZ	008fda24	0091a570	respell_batch C_AISTATE_3: every binder of this spelling is respelt (0091a570)
+delete	?Terminate@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXXZ	008fcf40	00944d10	respell_batch C_AISTATE_3: every binder of this spelling is respelt (00944d10)
+delete	?Terminate@CAIStateGroup_WorkSawingWood_Methods@@QAEXXZ	008fcf40	009445f0	respell_batch C_AISTATE_3: every binder of this spelling is respelt (009445f0)
+delete	_ForwardTarget_008fd288	008fd288	008fda24	respell_batch C_AISTATE_3: every binder of this spelling is respelt (008fda24)
+add	??_GCAIStateGroupBase@@UAEPAXI@Z	008fd29b	008fd29b	respell_batch C_AISTATE_3: the PDB spelling, bound by 008fd29b
+add	??0?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QAE@XZ	008fda12	008fda12	respell_batch C_AISTATE_3: the PDB spelling, bound by 008fda12
+add	??_7?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@6B@	01289890	008fda12	respell_batch C_AISTATE_3: the PDB spelling, bound by 008fda12
+add	??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ	008fda24	008fda24	respell_batch C_AISTATE_3: the PDB spelling, bound by 008fda24
+add	??_GCAIStateGroup_MinionFindPersonalSpace@@UAEPAXI@Z	008fec45	008fec45	respell_batch C_AISTATE_3: the PDB spelling, bound by 008fec45
+add	??_GCAIStateGroup_MinionReactToCriminal@@UAEPAXI@Z	008fecd0	008fecd0	respell_batch C_AISTATE_3: the PDB spelling, bound by 008fecd0
+add	??_GCAIStateGroup_MinionGuardReactToCriminal@@UAEPAXI@Z	008fed2b	008fed2b	respell_batch C_AISTATE_3: the PDB spelling, bound by 008fed2b
+add	??_GCAIStateGroup_MinionGuardReactToBribe@@UAEPAXI@Z	008fed75	008fed75	respell_batch C_AISTATE_3: the PDB spelling, bound by 008fed75
+add	??_GCAIStateGroup_MinionKidAnnoy@@UAEPAXI@Z	008feef7	008feef7	respell_batch C_AISTATE_3: the PDB spelling, bound by 008feef7
+add	??_GCAIStateGroup_MinionFaceHero@@UAEPAXI@Z	008fefdd	008fefdd	respell_batch C_AISTATE_3: the PDB spelling, bound by 008fefdd
+add	??_GCAIStateGroup_MinionPutOutFires@@UAEPAXI@Z	008ff027	008ff027	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ff027
+add	??_GCAIStateGroup_MinionWatchFires@@UAEPAXI@Z	008ff074	008ff074	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ff074
+add	??_GCAIStateGroup_MinionReactToCorpse@@UAEPAXI@Z	008ff0be	008ff0be	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ff0be
+add	??_GCAIStateGroup_SitRoundCampfire@@UAEPAXI@Z	008ff3b2	008ff3b2	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ff3b2
+add	??_GCAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEPAXI@Z	008ff43c	008ff43c	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ff43c
+add	??_GCAIStateGroup_BanditSitRoundCampfire@@UAEPAXI@Z	008ff4c6	008ff4c6	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ff4c6
+add	??_GCAIStateGroup_SeekEnemy@@UAEPAXI@Z	008ff514	008ff514	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ff514
+add	??_GCAIStateGroup_SeekScriptTarget@@UAEPAXI@Z	008ff562	008ff562	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ff562
+add	??_GCAIStateGroup_StealthSeekEnemy@@UAEPAXI@Z	008ff5b0	008ff5b0	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ff5b0
+add	??_GCAIStateGroup_VillageTaskTorch@@UAEPAXI@Z	008ffa16	008ffa16	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ffa16
+add	??_GCAIStateGroup_VillageTaskPatrol@@UAEPAXI@Z	008ffa60	008ffa60	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ffa60
+add	??_GCAIStateGroup_VillageTaskSecuritySweep@@UAEPAXI@Z	008ffaaa	008ffaaa	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ffaaa
+add	??_GCAIStateGroup_VillageTaskHorn@@UAEPAXI@Z	008ffb3e	008ffb3e	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ffb3e
+add	??_GCAIStateGroup_KidWatchHopscotch@@UAEPAXI@Z	008ffbc8	008ffbc8	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ffbc8
+add	??_GCAIStateGroup_KidReactToBlockage@@UAEPAXI@Z	008ffc9c	008ffc9c	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ffc9c
+add	??_GCAIStateGroup_WorkInWarehouse@@UAEPAXI@Z	008ffd5e	008ffd5e	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ffd5e
+add	??_GCAIStateGroup_WorkSawingWood@@UAEPAXI@Z	008ffda8	008ffda8	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ffda8
+add	??_GCAIStateGroup_WorkHammerAnvil@@UAEPAXI@Z	008ffdf2	008ffdf2	respell_batch C_AISTATE_3: the PDB spelling, bound by 008ffdf2
+add	??_GCAIStateGroup_SitForMeal@@UAEPAXI@Z	008fff98	008fff98	respell_batch C_AISTATE_3: the PDB spelling, bound by 008fff98
+add	??_GCAIStateGroup_PrepareMeal@@UAEPAXI@Z	008fffe2	008fffe2	respell_batch C_AISTATE_3: the PDB spelling, bound by 008fffe2
+add	?AllowPriorityOverlap@CAIStateGroup_WanderAroundShops@@UAE_NXZ	009000ef	009000ef	respell_batch C_AISTATE_3: the PDB spelling, bound by 009000ef
+add	??_GCAIStateGroup_FlyingThingBase@@UAEPAXI@Z	00913490	00913490	respell_batch C_AISTATE_3: the PDB spelling, bound by 00913490
+add	??_GCAIStateGroup_Gaze@@UAEPAXI@Z	00918ee0	00918ee0	respell_batch C_AISTATE_3: the PDB spelling, bound by 00918ee0
+add	??_GCAIStateGroup_BuyFromSeller@@UAEPAXI@Z	0091a570	0091a570	respell_batch C_AISTATE_3: the PDB spelling, bound by 0091a570
+add	?IsStillValid@CAIStateGroup_MinionGuardReactToCriminal@@UBE_NXZ	00932980	00932980	respell_batch C_AISTATE_3: the PDB spelling, bound by 00932980
+add	?InitStateGroup@CAIStateGroup_MinionGuardReactToBribe@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	00933300	00933300	respell_batch C_AISTATE_3: the PDB spelling, bound by 00933300
+add	?InitStateGroup@CAIStateGroup_WorkSawingWood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	009445b0	009445b0	respell_batch C_AISTATE_3: the PDB spelling, bound by 009445b0
+add	?OnActivate@CAIStateGroup_WorkSawingWood@@MAEXXZ	009445f0	009445f0	respell_batch C_AISTATE_3: the PDB spelling, bound by 009445f0
+add	?OnReplace@CAIStateGroup_WorkSawingWood@@MAEXXZ	00944690	00944690	respell_batch C_AISTATE_3: the PDB spelling, bound by 00944690
+add	?InitStateGroup@CAIStateGroup_WorkHammerAnvil@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	00944cd0	00944cd0	respell_batch C_AISTATE_3: the PDB spelling, bound by 00944cd0
+add	?OnActivate@CAIStateGroup_WorkHammerAnvil@@MAEXXZ	00944d10	00944d10	respell_batch C_AISTATE_3: the PDB spelling, bound by 00944d10

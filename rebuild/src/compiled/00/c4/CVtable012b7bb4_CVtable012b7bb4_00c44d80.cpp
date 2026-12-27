@@ -12,9 +12,9 @@
 // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
 // Leaf: ??0CAmbientVolumeVisitor@@QAE@M@Z
 // Flags: /O2 /Oy /W3
-// Inline-budget: constructor-only noinline destructor keeps slot 1 calling 00C45070.
+// The destructor is declared only (kit C_AMBVISIT_1): 0x00C44DC0 defines it, slot 1 calls it at 0x00C45070.
 // Descriptive: ambient volume path. See PROOF.md.
-#define FABLE_RETAIL_VOLUME_VISITOR_CTOR_PASS33
+#define FABLE_RETAIL_AMBIENT_VOLUME_DTOR_DECL
 #define FABLE_RETAIL_AMBIENT_VOLUME_PASS33
 #define FABLE_RETAIL_AMBIENT_VISITORS_PASS33
 #define FABLE_RETAIL_AMBIENT_GAIN_PASS33

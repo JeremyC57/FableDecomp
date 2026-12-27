@@ -1,0 +1,260 @@
+addr       parity           behav  name
+0044c6c2   WARN SHARED_HEADER_AVAILABLE CFailedAllocationHandler (engine/CFailedAllocationHandler.h)
+0044c6c2   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+0044c6c2   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0044c6c2   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0044c6c2   RELOCATION_MATCH PASS   CGameDefinitionManager
+004664e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006c26b0   RELOCATION_MATCH PASS   CLevelLoader
+00811470   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CTCGhostSword (engine/CTCGhostSword.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+00811470   RELOCATION_MATCH PASS   OnAdd
+0084b010   RELOCATION_MATCH PASS   CEventExpressionPerformedTo
+0088c160   RELOCATION_MATCH PASS   CAIBrain
+008d0250   RELOCATION_MATCH PASS   CGameScriptThing
+009a5800   RELOCATION_MATCH PASS   ~CSystemManager
+009b0470   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+009b0470   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009b0470   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009b0470   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+009b0470   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009b0470   RELOCATION_MATCH PASS   CDefinitionManager
+009e43b0   RELOCATION_MATCH PASS   CJoystick
+009fbec0   RELOCATION_MATCH PASS   CResource
+009fc5c0   RELOCATION_MATCH PASS   ~CResourceList
+009fc700   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a03aa0   WARN STANDIN_LEAF ??_GCHandleBasedMemoryPool@@UAEPAXI@Z (catalog CHandleBasedMemoryPool::`scalar_deleting_destructor'; names another function)
+00a03aa0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a0b590   WARN STANDIN_LEAF ??_GCRenderManagerCore@@UAEPAXI@Z (catalog CRenderManagerCore::`scalar_deleting_destructor'; names another function)
+00a0b590   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a175a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a1bfc0   RELOCATION_MATCH PASS   CreateLineList
+00a2aa80   RELOCATION_MATCH PASS   CMeshData
+00a3aea0   RELOCATION_MATCH PASS   CACompressor
+00a44740   RELOCATION_MATCH PASS   CSuspendableProcessMicrothread
+00a4eb00   RELOCATION_MATCH PASS   C3DAnimationStats
+00a62f90   WARN STANDIN_LEAF ??_GCMovableResourceMemoryPool@@UAEPAXI@Z (catalog CMovableResourceMemoryPool::`scalar_deleting_destructor'; names another function)
+00a62f90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00ab4700   RELOCATION_MATCH PASS   SetPos
+00ab5fa0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ab6a50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b31d80   RELOCATION_MATCH PASS   CEngineSceneEnumerator
+00450be3   WARN STANDIN_LEAF ??_GCGameDefinitionManager@@UAEPAXI@Z (catalog CGameDefinitionManager::`scalar_deleting_destructor'; names another function)
+00450be3   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008d4720   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009fc750   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a2b610   WARN STANDIN_LEAF ??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z (catalog CPhysicsMeshInfo::CMeshData::`scalar_deleting_destructor'; names another function)
+00a2b610   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a6c000   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 31
+  0044c6c2 RELOCATION_MATCH CGameDefinitionManager::??0CGameDefinitionManager@@QAE@XZ
+  004664e0 RELOCATION_MATCH CIVCountedPointeeBase::??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  006c26b0 RELOCATION_MATCH CLevelLoader::??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z
+  00811470 RELOCATION_MATCH NEntityEvents::CEventKnockedOut::?OnAdd@CEventKnockedOut@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z
+  0084b010 RELOCATION_MATCH NEntityEvents::CEventExpressionPerformedTo::??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z
+  0088c160 RELOCATION_MATCH CAIBrain::??0CAIBrain@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCThingManager@@AAVCPlayerManager@@AAVCThingAICreature@@V?$CDefPointer@$$CBVCBrainDef@@@@@Z
+  008d0250 RELOCATION_MATCH CGameScriptThing::??0CGameScriptThing@@AAE@AAVCWorld@@ABVCThing@@@Z
+  009a5800 RELOCATION_MATCH CSystemManager::??1CSystemManager@@UAE@XZ
+  009b0470 RELOCATION_MATCH CDefinitionManager::??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z
+  009e43b0 RELOCATION_MATCH CJoystick::??0CJoystick@@QAE@AAVCInputManager@@_N@Z
+  009fbec0 RELOCATION_MATCH CResource::??0CResource@@QAE@XZ
+  009fc5c0 RELOCATION_MATCH CResourceList::??1CResourceList@@UAE@XZ
+  009fc700 RELOCATION_MATCH CResourceList::??_GCResourceList@@UAEPAXI@Z
+  00a03aa0 RELOCATION_MATCH CHandleBasedMemoryPool::??_GCHandleBasedMemoryPool@@UAEPAXI@Z
+  00a0b590 RELOCATION_MATCH CRenderManagerCore::??_GCRenderManagerCore@@UAEPAXI@Z
+  00a175a0 RELOCATION_MATCH CNavigatorManager::??_GCNavigatorManager@@UAEPAXI@Z
+  00a1bfc0 RELOCATION_MATCH CNavigatorAStar::?CreateLineList@CNavigatorAStar@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+  00a2aa80 RELOCATION_MATCH CPhysicsMeshInfo::CMeshData::??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z
+  00a3aea0 RELOCATION_MATCH CACompressor::??0CACompressor@@QAE@J@Z
+  00a44740 RELOCATION_MATCH CSuspendableProcessMicrothread::??0CSuspendableProcessMicrothread@@IAE@_NJM@Z
+  00a4eb00 RELOCATION_MATCH C3DAnimationStats::??0C3DAnimationStats@@QAE@XZ
+  00a62f90 RELOCATION_MATCH CMovableResourceMemoryPool::??_GCMovableResourceMemoryPool@@UAEPAXI@Z
+  00ab4700 RELOCATION_MATCH CMouseDX::?SetPos@CMouseDX@@UAEXPBVC2DVector@@@Z
+  00ab5fa0 RELOCATION_MATCH CMouseDX::??_GCMouseDX@@UAEPAXI@Z
+  00ab6a50 RELOCATION_MATCH CKeyboardDX::??_GCKeyboardDX@@UAEPAXI@Z
+  00b31d80 RELOCATION_MATCH CEngineSceneEnumerator::??0CEngineSceneEnumerator@@QAE@XZ
+  00450be3 RELOCATION_MATCH CGameDefinitionManager::??_GCGameDefinitionManager@@UAEPAXI@Z
+  008d4720 RELOCATION_MATCH CGameScriptThing::??_GCGameScriptThing@@UAEPAXI@Z
+  009fc750 RELOCATION_MATCH CResourceBank::??_GCResourceBank@@UAEPAXI@Z
+  00a2b610 RELOCATION_MATCH CPhysicsMeshInfo::CMeshData::??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z
+  00a6c000 RELOCATION_MATCH CTextureManager::??_GCTextureManager@@UAEPAXI@Z
+addr       parity           behav  name
+00450bff   RELOCATION_MATCH PASS   ~CGameDefinitionManager
+00699bf0   WARN RELOC_NAME: ??1?$_List_base@U?$pair@VC3DVector@@VCRGBColour@@@std@@V?$allocator@U?$pair@VC3DVector@@VCRGBColour@@@std@@@2@@std@@QAE@XZ -> 0069cdb0 labelled '_global::StdList_Clear_0069cdb0'
+00699bf0   RELOCATION_MATCH PASS   ~CGameCameraManager
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CThingCreatureDef (engine/CThingCreatureDef.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CNavigatorExternalInterface (engine/CNavigatorExternalInterface.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CGroundNavigatorExternalInterface (engine/CGroundNavigatorExternalInterface.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CNavigatorAStar (engine/CNavigatorAStar.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CNavigatorFlyer (engine/CNavigatorFlyer.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+006cc6b0   RELOCATION_MATCH PASS   OnCreate
+008115a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CTCGhostSword (engine/CTCGhostSword.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+008115a0   RELOCATION_MATCH PASS   OnAdd
+0084b690   RELOCATION_MATCH PASS   ~CEventExpressionPerformedTo
+0088cf00   WARN STANDIN_LEAF ??_GCAIBrain@@UAEPAXI@Z (catalog CAIBrain::`scalar_deleting_destructor'; names another function)
+0088cf00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008f5bf0   RELOCATION_MATCH PASS   ModifyHeroStats
+009a7440   RELOCATION_MATCH PASS   CSystemManager
+009b9270   WARN STANDIN_LEAF ??_GCDefinitionManager@@UAEPAXI@Z (catalog CDefinitionManager::`scalar_deleting_destructor'; names another function)
+009b9270   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009e4420   RELOCATION_MATCH PASS   ~CJoystick
+009fc550   RELOCATION_MATCH PASS   ~CResource
+009fc5f0   RELOCATION_MATCH PASS   CResourceBank
+00a02d20   RELOCATION_MATCH PASS   CHandleBasedMemoryPool
+00a0a8f0   RELOCATION_MATCH PASS   CSystemFont
+00a14b40   WARN STANDIN_LEAF ??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z (catalog CAsyncLoadingMemoryPool::ScalarDeletingDestructor; names another function)
+00a14b40   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00a18f70   RELOCATION_MATCH PASS   Create
+00a1ca70   RELOCATION_MATCH PASS   CNavigatorAStar
+00a2b630   RELOCATION_MATCH PASS   ~CMeshData
+00a445d0   RELOCATION_MATCH PASS   CASuspendableProcess
+00a447d0   WARN RELOC_NAME: ?DeleteMicroThread@MicroThread@@YIXPAVMicroThreadInfo@1@@Z -> 009d8640 labelled 'CCountedPointer<CJoystick>::DeleteData'
+00a447d0   RELOCATION_MATCH PASS   Restart
+00a4eb50   RELOCATION_MATCH PASS   ~C3DAnimationStats
+00a66930   RELOCATION_MATCH PASS   CKeyboard
+00ab5320   RELOCATION_MATCH PASS   ~CMouseDX
+00ab5fc0   RELOCATION_MATCH PASS   ~CKeyboardDX
+00ab7850   RELOCATION_MATCH PASS   CJoystickDX
+00b320a0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderer (engine/CEnginePrimitiveRenderer.h)
+00b320a0   RELOCATION_MATCH PASS   ResetVisibilityRatios
+006c2e90   WARN STANDIN_LEAF ??_GCLevelLoader@@UAEPAXI@Z (catalog CLevelLoader::`scalar_deleting_destructor'; names another function)
+006c2e90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008d4740   RELOCATION_MATCH PASS   ~CGameScriptThing
+00a0b060   RELOCATION_MATCH PASS   ~CRenderManagerCore
+00a44a20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b31dc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 31
+  00450bff RELOCATION_MATCH CGameDefinitionManager::??1CGameDefinitionManager@@UAE@XZ
+  00699bf0 RELOCATION_MATCH CGameCameraManager::??1CGameCameraManager@@UAE@XZ
+  006cc6b0 RELOCATION_MATCH CTCCreatureNavigation::?OnCreate@CTCCreatureNavigation@@UAEXXZ
+  008115a0 RELOCATION_MATCH NEntityEvents::CEventDied::?OnAdd@CEventDied@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z
+  0084b690 RELOCATION_MATCH CEvent_0084b690::??1CEventExpressionPerformedTo@NEntityEvents@@UAE@XZ
+  0088cf00 RELOCATION_MATCH CAIBrain::??_GCAIBrain@@UAEPAXI@Z
+  008f5bf0 RELOCATION_MATCH NHeroStatModifierEvent::CKnockedThingUnconscious::?ModifyHeroStats@CKnockedThingUnconscious@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z
+  009a7440 RELOCATION_MATCH CSystemManager::??0CSystemManager@@QAE@XZ
+  009b9270 RELOCATION_MATCH CDefinitionManager::??_GCDefinitionManager@@UAEPAXI@Z
+  009e4420 RELOCATION_MATCH CJoystick::??1CJoystick@@UAE@XZ
+  009fc550 RELOCATION_MATCH CResource::??1CResource@@UAE@XZ
+  009fc5f0 RELOCATION_MATCH CResourceBank::??0CResourceBank@@QAE@XZ
+  00a02d20 RELOCATION_MATCH CHandleBasedMemoryPool::??0CHandleBasedMemoryPool@@QAE@XZ
+  00a0a8f0 RELOCATION_MATCH CSystemFont::??0CSystemFont@@QAE@XZ
+  00a14b40 RELOCATION_MATCH CAsyncLoadingMemoryPool::??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z
+  00a18f70 RELOCATION_MATCH CNavigatorFlyer::?Create@CNavigatorFlyer@@SIPAV1@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z
+  00a1ca70 RELOCATION_MATCH CNavigatorAStar::??0CNavigatorAStar@@AAE@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z
+  00a2b630 RELOCATION_MATCH CPhysicsMeshInfo::CMeshData::??1CMeshData@CPhysicsMeshInfo@@UAE@XZ
+  00a445d0 RELOCATION_MATCH CASuspendableProcess::??0CASuspendableProcess@@QAE@_NJM@Z
+  00a447d0 RELOCATION_MATCH CSuspendableProcessMicrothread::?Restart@CSuspendableProcessMicrothread@@UAEXXZ
+  00a4eb50 RELOCATION_MATCH C3DAnimationStats::??1C3DAnimationStats@@UAE@XZ
+  00a66930 RELOCATION_MATCH CKeyboard::??0CKeyboard@@QAE@AAVCInputManager@@_N@Z
+  00ab5320 RELOCATION_MATCH CMouseDX::??1CMouseDX@@UAE@XZ
+  00ab5fc0 RELOCATION_MATCH CKeyboardDX::??1CKeyboardDX@@UAE@XZ
+  00ab7850 RELOCATION_MATCH CJoystickDX::??0CJoystickDX@@QAE@AAVCInputManagerDX@@_N@Z
+  00b320a0 RELOCATION_MATCH CEnginePrimitiveRenderer::?ResetVisibilityRatios@CEnginePrimitiveRenderer@@AAEXXZ
+  006c2e90 RELOCATION_MATCH CLevelLoader::??_GCLevelLoader@@UAEPAXI@Z
+  008d4740 RELOCATION_MATCH CGameScriptThing::??1CGameScriptThing@@UAE@XZ
+  00a0b060 RELOCATION_MATCH CRenderManagerCore::??1CRenderManagerCore@@UAE@XZ
+  00a44a20 RELOCATION_MATCH CASuspendableProcess::??_GCASuspendableProcess@@UAEPAXI@Z
+  00b31dc0 RELOCATION_MATCH CEngineSceneEnumerator::??_GCEngineSceneEnumerator@@UAEPAXI@Z
+addr       parity           behav  name
+0046649a   RELOCATION_MATCH PASS   CResource
+0069e790   WARN STANDIN_LEAF ??_GCGameCameraManager@@UAEPAXI@Z (catalog CGameCameraManager::`scalar_deleting_destructor'; names another function)
+0069e790   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00704a80   RELOCATION_MATCH PASS   CGameScriptThingManager
+008116d0   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+008116d0   RELOCATION_MATCH PASS   ~CEventShownItem
+0088bbe0   RELOCATION_MATCH PASS   ~CAIBrain
+008cff60   RELOCATION_MATCH PASS   CGameScriptThing
+008f5c20   RELOCATION_MATCH PASS   ModifyHeroStats
+009b02e0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+009b02e0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009b02e0   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+009b02e0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009b02e0   RELOCATION_MATCH PASS   ~CDefinitionManager
+009c6f40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009e4980   WARN STANDIN_LEAF ??_GCJoystick@@UAEPAXI@Z (catalog CJoystick::`scalar_deleting_destructor'; names another function)
+009e4980   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009fc570   RELOCATION_MATCH PASS   CResourceList
+009fc690   RELOCATION_MATCH PASS   ~CResourceBank
+00a02db0   RELOCATION_MATCH PASS   ~CHandleBasedMemoryPool
+00a0afe0   RELOCATION_MATCH PASS   CRenderManagerCore
+00a15670   RELOCATION_MATCH PASS   CNavigatorManager
+00a19b20   WARN STANDIN_LEAF ??_GCNavigatorFlyer@@UAEPAXI@Z (catalog CNavigatorFlyer::`scalar_deleting_destructor'; names another function)
+00a19b20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a1cb40   RELOCATION_MATCH PASS   ~CNavigatorAStar
+00a3ae70   RELOCATION_MATCH PASS   CACompressor
+00a44620   WARN RELOC_NAME: ?DeleteMicroThread@MicroThread@@YIXPAVMicroThreadInfo@1@@Z -> 009d8640 labelled 'CCountedPointer<CJoystick>::DeleteData'
+00a44620   RELOCATION_MATCH PASS   ~CSuspendableProcessMicrothread
+00a44a40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a555a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a6a440   WARN SHARED_HEADER_AVAILABLE CManagedTextureData (engine/CManagedTextureData.h)
+00a6a440   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a6a440   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00a6a440   WARN SHARED_HEADER_AVAILABLE CTextureManager (engine/CTextureManager.h)
+00a6a440   RELOCATION_MATCH PASS   ~CTextureManager
+00ab5d00   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00ab5d00   RELOCATION_MATCH PASS   CMouseDX
+00ab64e0   RELOCATION_MATCH PASS   CKeyboardDX
+00ab7950   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b36c00   RELOCATION_MATCH PASS   CEngineSceneEnumeratorResetVisibilityRatio
+0084b670   WARN STANDIN_LEAF ??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z (catalog NEntityEvents::CEventExpressionPerformedTo::`scalar_deleting_destructor'; names another function)
+0084b670   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009a75a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a224d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a66ae0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b36c20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 31
+  0046649a RELOCATION_MATCH CResource::??0CResource@@QAE@ABV0@@Z
+  0069e790 RELOCATION_MATCH CGameCameraManager::??_GCGameCameraManager@@UAEPAXI@Z
+  00704a80 RELOCATION_MATCH CGameScriptThingManager::??0CGameScriptThingManager@@QAE@XZ
+  008116d0 RELOCATION_MATCH NEntityEvents::CEventShownItem::??1CEventShownItem@NEntityEvents@@UAE@XZ
+  0088bbe0 RELOCATION_MATCH CAIBrain::??1CAIBrain@@UAE@XZ
+  008cff60 RELOCATION_MATCH CGameScriptThing::??0CGameScriptThing@@AAE@AAVCWorld@@@Z
+  008f5c20 RELOCATION_MATCH NHeroStatModifierEvent::CKilledThing::?ModifyHeroStats@CKilledThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z
+  009b02e0 RELOCATION_MATCH CDefinitionManager::??1CDefinitionManager@@UAE@XZ
+  009c6f40 RELOCATION_MATCH CACompressor::??_GCACompressor@@UAEPAXI@Z
+  009e4980 RELOCATION_MATCH CJoystick::??_GCJoystick@@UAEPAXI@Z
+  009fc570 RELOCATION_MATCH CResourceList::??0CResourceList@@QAE@XZ
+  009fc690 RELOCATION_MATCH CResourceBank::??1CResourceBank@@UAE@XZ
+  00a02db0 RELOCATION_MATCH CHandleBasedMemoryPool::??1CHandleBasedMemoryPool@@UAE@XZ
+  00a0afe0 RELOCATION_MATCH CRenderManagerCore::??0CRenderManagerCore@@QAE@AAVCDisplayManager@@K@Z
+  00a15670 RELOCATION_MATCH CNavigatorManager::??0CNavigatorManager@@QAE@KPAKABVCNavigatorManagerExternalInterface@@@Z
+  00a19b20 RELOCATION_MATCH CNavigatorFlyer::??_GCNavigatorFlyer@@UAEPAXI@Z
+  00a1cb40 RELOCATION_MATCH CNavigatorAStar::??1CNavigatorAStar@@UAE@XZ
+  00a3ae70 RELOCATION_MATCH CACompressor::??0CACompressor@@QAE@PAXJ@Z
+  00a44620 RELOCATION_MATCH CSuspendableProcessMicrothread::??1CSuspendableProcessMicrothread@@MAE@XZ
+  00a44a40 RELOCATION_MATCH CSuspendableProcessMicrothread::??_GCSuspendableProcessMicrothread@@MAEPAXI@Z
+  00a555a0 RELOCATION_MATCH C3DAnimationStats::??_GC3DAnimationStats@@UAEPAXI@Z
+  00a6a440 RELOCATION_MATCH CTextureManager::??1CTextureManager@@UAE@XZ
+  00ab5d00 RELOCATION_MATCH CMouseDX::??0CMouseDX@@QAE@AAVCInputManagerDX@@_N@Z
+  00ab64e0 RELOCATION_MATCH CKeyboardDX::??0CKeyboardDX@@QAE@AAVCInputManagerDX@@_N@Z
+  00ab7950 RELOCATION_MATCH CJoystickDX::??_GCJoystickDX@@UAEPAXI@Z
+  00b36c00 RELOCATION_MATCH CEngineSceneEnumeratorResetVisibilityRatio::??0CEngineSceneEnumeratorResetVisibilityRatio@@QAE@W4EEngineOcclusionLayer@@@Z
+  0084b670 RELOCATION_MATCH NEntityEvents::CEventExpressionPerformedTo::??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z
+  009a75a0 RELOCATION_MATCH CSystemManager::??_GCSystemManager@@UAEPAXI@Z
+  00a224d0 RELOCATION_MATCH CNavigatorAStar::??_GCNavigatorAStar@@UAEPAXI@Z
+  00a66ae0 RELOCATION_MATCH CKeyboard::??_GCKeyboard@@UAEPAXI@Z
+  00b36c20 RELOCATION_MATCH CEngineSceneEnumeratorResetVisibilityRatio::??_GCEngineSceneEnumeratorResetVisibilityRatio@@UAEPAXI@Z

@@ -1,0 +1,18 @@
+# leaf ??1CInstanceRegistry@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+EQ	EQ	00c2bf90	b,c	pickany	7	7	n	n	??1?$PKCTRList@VCSoundEmitter@@@@UAE@XZ
+EQ	EQ	00c2bfa0	b,c	pickany	7	7	n	n	??1?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAE@XZ
+EQ	EQ	00c2c0c0	a,b,c	pickany	7	7	y	y	??1?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAE@XZ
+EQ	EQ	00c2c170	a2,b,c	pickany	73	73	n	y	??1CEmitterKeyIndex@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2702
+EQ	EQ	01213898	a2	static	10	-	n	y	__ehhandler$??1CEmitterKeyIndex@@UAE@XZ
+EQ	EQ	00c2c2d0	b,c	pickany	30	30	n	y	??_GCEmitterKeyIndex@@UAEPAXI@Z
+EQ	EQ	00c2c4d0	a2,b,c	pickany	73	73	n	y	??1CEmitterSourceIndex@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2734
+EQ	EQ	012138d8	a2	static	10	-	n	y	__ehhandler$??1CEmitterSourceIndex@@UAE@XZ
+EQ	EQ	00c2c570	b,c	pickany	30	30	n	y	??_GCEmitterSourceIndex@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L2762
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2765
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2792
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CInstanceRegistry@@QAE@XZ

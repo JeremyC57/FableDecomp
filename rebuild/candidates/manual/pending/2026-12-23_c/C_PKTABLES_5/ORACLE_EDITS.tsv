@@ -1,0 +1,51 @@
+address	field	old	new
+00c1f550	name	_unattributed::~CVtable_012b3420_Derived_00c1f550	CHashedRowItem::~CHashedRowItem
+00c1f5a0	name	_unattributed::~CVtable_012b3420_Derived_00c1f5a0	CHashedListItem::~CHashedListItem
+00c1f5f0	name	_unattributed::~CVtable_012b3420_Derived_00c1f5f0	CHashedTableItem::~CHashedTableItem
+00c1f720	name	CVtable_012b3498::CVtable_012b3498	CKeyedItem::CKeyedItem
+00c1f7e0	name	CVtable_012b34bc::CVtable_012b34bc	CKeyedRowItem::CKeyedRowItem
+00c1f8a0	name	CVtable_012b34e0::CVtable_012b34e0	CKeyedListItem::CKeyedListItem
+00c1f960	name	CVtable_012b3504::CVtable_012b3504	CKeyedTableItem::CKeyedTableItem
+00c1fa20	name	CVtable_012b3528::CVtable_012b3528	CHashedRowItem::CHashedRowItem
+00c1fb00	name	CVtable_012b354c::CVtable_012b354c	CHashedListItem::CHashedListItem
+00c1fbe0	name	CVtable_012b3570::CVtable_012b3570	CHashedTableItem::CHashedTableItem
+00c1fcc0	name	_unattributed::CIntelligentPointer_00c1fcc0	CNamedRowItem::CNamedRowItem
+00c1fd60	name	_unattributed::CIntelligentPointer_00c1fd60	CNamedListItem::CNamedListItem
+00c1fe00	name	_unattributed::CIntelligentPointer_00c1fe00	CNamedTableItem::CNamedTableItem
+00c1ff00	name	CVtable_012b34bc::`scalar deleting destructor'	CKeyedRowItem::`scalar_deleting_destructor'
+00c1ff20	name	_unattributed::~CVtable_012b3420_Derived_00c1ff20	CKeyedRowItem::~CKeyedRowItem
+00c1ff70	name	CVtable_012b34e0::`scalar deleting destructor'	CKeyedListItem::`scalar_deleting_destructor'
+00c1ff90	name	_unattributed::~CVtable_012b3420_Derived_00c1ff90	CKeyedListItem::~CKeyedListItem
+00c1ffe0	name	CVtable_012b3504::`scalar deleting destructor'	CKeyedTableItem::`scalar_deleting_destructor'
+00c20000	name	_unattributed::~CVtable_012b3420_Derived_00c20000	CKeyedTableItem::~CKeyedTableItem
+00c20050	name	CVtable_012b3528::`scalar deleting destructor'	CHashedRowItem::`scalar_deleting_destructor'
+00c20070	name	CVtable_012b354c::`scalar deleting destructor'	CHashedListItem::`scalar_deleting_destructor'
+00c20090	name	CVtable_012b3570::`scalar deleting destructor'	CHashedTableItem::`scalar_deleting_destructor'
+00c200b0	name	CVtable_012b3594::`scalar deleting destructor'	CNamedRowItem::`scalar_deleting_destructor'
+00c200d0	name	_unattributed::SPair_00c200d0	CNamedRowItem::~CNamedRowItem
+00c20130	name	CVtable_012b35b8::`scalar deleting destructor'	CNamedListItem::`scalar_deleting_destructor'
+00c20150	name	_unattributed::SPair_00c20150	CNamedListItem::~CNamedListItem
+00c201b0	name	CVtable_012b35dc::`scalar deleting destructor'	CNamedTableItem::`scalar_deleting_destructor'
+00c201d0	name	_unattributed::SPair_00c201d0	CNamedTableItem::~CNamedTableItem
+00c202a0	name	sub_00c202a0	CNamedItem::GetKeyType
+00c202b0	name	sub_00c202b0	CNamedItem::GetName
+00c202d0	name	CVtable_012b3600::`scalar deleting destructor'	CNamedItem::`scalar_deleting_destructor'
+00c2bca0	name	_unattributed::OnActivate_00c2bca0	CInstanceRegistry::Update
+00c2bee0	name	_global::SetMemberConst_00c2bee0	CEmitterDeactivateVisitor::~CEmitterDeactivateVisitor
+00c2bef0	name	CVtable_012b44b0::`scalar deleting destructor'	CEmitterDeactivateVisitor::`scalar_deleting_destructor'
+00c361f0	name	CPersistContext_TransferableVector<CHeroMarriageInfo>::Resize	CResourceWorld::SetOrigin
+00c36730	name	_global::SetMemberConst_00c36730	CEmitterClearCellsVisitor::~CEmitterClearCellsVisitor
+00c36740	name	CVtable_012b50dc::`scalar deleting destructor'	CEmitterClearCellsVisitor::`scalar_deleting_destructor'
+00c36c80	name	_unattributed::sub_00c36c80	CGridRestartVisitor::Visit
+00c36c90	name	_unattributed::ForwardMember_00c36c90	CGridBeginVisitor::Visit
+00c36ca0	name	_unattributed::sub_00c36ca0	CGridEndVisitor::Visit
+00c36d60	name	CVtable_012b51d0::CVtable_012b51d0	CGridBeginVisitor::CGridBeginVisitor
+00c37360	name	_global::SetMemberConst_00c37360	CGridRestartVisitor::~CGridRestartVisitor
+00c37370	name	CVtable_012b51c8::`scalar deleting destructor'	CGridRestartVisitor::`scalar_deleting_destructor'
+00c37390	name	_global::SetMemberConst_00c37390	CGridBeginVisitor::~CGridBeginVisitor
+00c373a0	name	CVtable_012b51d0::`scalar deleting destructor'	CGridBeginVisitor::`scalar_deleting_destructor'
+00c373d0	name	_global::SetMemberConst_00c373d0	CGridEndVisitor::~CGridEndVisitor
+00c373e0	name	CVtable_012b51d8::`scalar deleting destructor'	CGridEndVisitor::`scalar_deleting_destructor'
+00c44b40	name	CObject_00c44b40::Method_00c44b40	CAmbientEmitter::ClearCells
+00c457e0	name	CFractal::NewFractalData	CAmbientCube::ResetDistances
+00c61c50	name	_global::SetMemberConst_00c61c50	CPKArray::RemoveAll

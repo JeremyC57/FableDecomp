@@ -33,7 +33,9 @@ public:
  bool GetEnable()const{return EnableCloth;}
 #endif
     CEngineClothRenderer();
+#ifndef FABLE_RETAIL_CENGINECLOTHRENDERER_IMPLICIT_DTOR   // opt-in (unit 0x00BB5040): both PDBs flag the destructor 0x00BB6730 compiler-generated
     virtual ~CEngineClothRenderer();
+#endif
     virtual void FrameStart();
     CArray<CVertexShader> TriVertexShaders;
     CArray<CVertexShader> TriVertexShadersDepthBufferShadow;

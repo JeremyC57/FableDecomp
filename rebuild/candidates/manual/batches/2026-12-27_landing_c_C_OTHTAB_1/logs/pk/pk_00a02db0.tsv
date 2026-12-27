@@ -1,0 +1,20 @@
+# leaf ??1CHandleBasedMemoryPool@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCHandleInfo@CHandleBasedMemoryPool@@V12@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@QAEXPAVCHandleInfo@CHandleBasedMemoryPool@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCHandleInfo@CHandleBasedMemoryPool@@@std@@YAXPAVCHandleInfo@CHandleBasedMemoryPool@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCHandleInfo@CHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCHandleInfo@CHandleBasedMemoryPool@@V12@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@@std@@QAE@ABV?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@1@PAVCHandleInfo@CHandleBasedMemoryPool@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCHandleInfo@CHandleBasedMemoryPool@@@std@@YAXPAVCHandleInfo@CHandleBasedMemoryPool@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCHandleInfo@CHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@@std@@QAE@ABV?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCHandleInfo@CHandleBasedMemoryPool@@V12@@std@@YAXPAVCHandleInfo@CHandleBasedMemoryPool@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCHandleInfo@CHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@@std@@QAE@ABV?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCHandleInfo@CHandleBasedMemoryPool@@@std@@YAXPAVCHandleInfo@CHandleBasedMemoryPool@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCHandleInfo@CHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VCHandleInfo@CHandleBasedMemoryPool@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VCHandleInfo@CHandleBasedMemoryPool@@@@QAE@XZ
+EQ	EQ	00a02d20	b,c	strong	129	129	n	n	??0CHandleBasedMemoryPool@@QAE@XZ
+EQ	EQ	00a03aa0	b,c	pickany	73	73	n	y	??_GCHandleBasedMemoryPool@@UAEPAXI@Z

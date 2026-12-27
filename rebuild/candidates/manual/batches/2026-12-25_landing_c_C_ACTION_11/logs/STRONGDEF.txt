@@ -1,0 +1,6 @@
+SAME	0x008ABAA0 new self (pickany) v 0x008AE2A0 (pickany): ??1CCreatureAction_SitDown@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x008AC330 new self (pickany) v 0x008AE2A0 (pickany): ??_GCCreatureAction_SitDown@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008CC4C0 new self (pickany) v 0x008CC650 (pickany): ??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008CC4E0 new self (pickany) v 0x008CC6A0 (pickany): ??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008CFAE0 new self (pickany) v 0x008CFB70 (pickany): ??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008CF920 selection 1 -> 2 (pickany) v 0x009250F0 (pickany): ??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z [comdat_cmp IDENTICAL]

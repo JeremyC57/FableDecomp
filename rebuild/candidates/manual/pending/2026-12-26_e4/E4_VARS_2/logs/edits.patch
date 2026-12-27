@@ -1,0 +1,2061 @@
+diff --git a/rebuild/include/engine/CDisplayEngine.h b/rebuild/include/engine/CDisplayEngine.h
+index ab015d1e5f..03dd42ac66 100644
+--- a/rebuild/include/engine/CDisplayEngine.h
++++ b/rebuild/include/engine/CDisplayEngine.h
+@@ -53,6 +53,16 @@ protected:
+     virtual bool InitEngine();         // 0x00435190
+     static float GamePrimitiveDefaultFadeRangeRatio;                     // 0x013B8774
+ #endif
++#ifdef FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
++    // Opt-in (kit E4_VARS_2, rows 0x00434F60 0x00663C40 0x00665860 0x0070D940): the protected static ?GamePrimitiveDefaultFadeRangeRatio@CDisplayEngine@@1MA
++    // (both PDBs) and FableWin.pdb's public accessor ?GetGamePrimitiveDefaultFadeRangeRatio@CDisplayEngine@@SIMXZ, expanded in retail. No layout change.
++#ifndef FABLE_RETAIL_CDISPLAYENGINE_INITENGINE_PASS27
++protected:
++    static float GamePrimitiveDefaultFadeRangeRatio;                     // 0x013B8774
++#endif
++public:
++    static float __fastcall GetGamePrimitiveDefaultFadeRangeRatio() { return GamePrimitiveDefaultFadeRangeRatio; }
++#endif
+ public:
+ #ifdef FABLE_RETAIL_DRAW_LETTERBOX_PASS29
+     // FableWin method signatures and the consecutive retail calls in Draw.
+diff --git a/rebuild/include/fable_threaded_file.h b/rebuild/include/fable_threaded_file.h
+index f4f29ac692..220fb27a66 100644
+--- a/rebuild/include/fable_threaded_file.h
++++ b/rebuild/include/fable_threaded_file.h
+@@ -23,6 +23,16 @@ public:
+ private:
+     static class CThreadedFileManager Manager;
+ public:
++#endif
++#ifdef FABLE_RETAIL_CTHREADEDFILE_GETMANAGER
++    // Opt-in (kit E4_VARS_2, row 0x00401B80): the private static ?Manager@CThreadedFile@@0VCThreadedFileManager@@A (0x013BC870) and
++    // FableWin.pdb's public accessor ?GetManager@CThreadedFile@@SIPAVCThreadedFileManager@@XZ, expanded in retail. No layout change.
++#ifndef FABLE_RETAIL_BANK_WAIT_PASS33
++private:
++    static class CThreadedFileManager Manager;
++public:
++#endif
++    static class CThreadedFileManager* __fastcall GetManager() { return &Manager; }
+ #endif
+     CThreadedFile();                                                    // 0x0098DFD0
+     bool Open(const CWideString& filename, bool noCaching);             // 0x0098E1E0
+diff --git a/rebuild/src/compiled/00/40/CUserProfileManager_GetSaveDisplayNameFromFileName_00407e10.cpp b/rebuild/src/compiled/00/40/CUserProfileManager_GetSaveDisplayNameFromFileName_00407e10.cpp
+index 432f86e553..71f0327c9b 100644
+--- a/rebuild/src/compiled/00/40/CUserProfileManager_GetSaveDisplayNameFromFileName_00407e10.cpp
++++ b/rebuild/src/compiled/00/40/CUserProfileManager_GetSaveDisplayNameFromFileName_00407e10.cpp
+@@ -13,9 +13,11 @@
+ //   reads both starts first and compares the two signed lengths.
+ #include "fable_compiler.h"
+ struct StringRep { char* data; long len; };
+-extern char g_EmptyCharString[1];                       // 0x0129AAF4
+ extern "C" int __cdecl strncmp(const char* a, const char* b, unsigned int count);   // 0x00BFEAF8
+-class CCharString { public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++public:
+     StringRep* rep;
+     ~CCharString();                                     // 0x0099EAE0
+     long GetLength() const
+@@ -27,7 +29,7 @@ class CCharString { public:
+     operator const char*() const
+     {
+         if (rep == 0)
+-            return g_EmptyCharString;
++            return &NullChar;
+         return rep->data;
+     }
+     FABLE_FORCEINLINE bool StartsWith(const CCharString& prefix) const { return strncmp(*this, prefix, prefix.GetLength()) == 0; }
+diff --git a/rebuild/src/compiled/00/40/global_FableCheckMyDocumentsWritePermissions_00402130.cpp b/rebuild/src/compiled/00/40/global_FableCheckMyDocumentsWritePermissions_00402130.cpp
+index 6fcbf2510d..7f3661c197 100644
+--- a/rebuild/src/compiled/00/40/global_FableCheckMyDocumentsWritePermissions_00402130.cpp
++++ b/rebuild/src/compiled/00/40/global_FableCheckMyDocumentsWritePermissions_00402130.cpp
+@@ -74,8 +74,9 @@ public:
+ };
+ CWideString operator+(const CWideString& lhs, const wchar16* rhs);   // 0x0099BF30
+ 
+-extern const char g_emptyLiteral_0129aaf4[];       // 0x0129AAF4: "" (the string library's shared empty literal; this TU's own "" is 0x0122D70E)
+ class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ public:
+     struct CStringData {
+         const char* Data;                               // +0x0
+@@ -86,7 +87,7 @@ public:
+     ~CCharString();                                     // 0x0099EAE0
+     const CCharString& operator=(const char* text);     // 0x0099EFE0
+     bool operator!=(const char* text) const;            // 0x0099E960
+-    const char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->Data; }   // the shared "" 0x0129AAF4
++    const char* GetString() const { return PStringData == 0 ? &NullChar : PStringData->Data; }   // the shared "" 0x0129AAF4
+     unsigned long Length() const { return PStringData == 0 ? 0 : PStringData->Length; }
+ };
+ class CCRC {
+diff --git a/rebuild/src/compiled/00/40/global_GFUninitialise_00401b80.cpp b/rebuild/src/compiled/00/40/global_GFUninitialise_00401b80.cpp
+index 9366340094..8c81dc06ca 100644
+--- a/rebuild/src/compiled/00/40/global_GFUninitialise_00401b80.cpp
++++ b/rebuild/src/compiled/00/40/global_GFUninitialise_00401b80.cpp
+@@ -39,7 +39,9 @@ class CIME { public:
+ 
+ extern CGame GGame;                               // 0x013B83D0 (Ego_r / FableWin dynamic initializer 'GGame')
+ namespace NBankFileManager { extern CBankFileManager GBankFileManager; }   // 0x013CA79C (Ego_r.pdb, FableWin.pdb)
+-extern CThreadedFileManager g_ThreadedFileManager;   // 0x013BC870
++#define FABLE_RETAIL_CTHREADEDFILE
++#define FABLE_RETAIL_CTHREADEDFILE_GETMANAGER            // CThreadedFile::Manager 0x013BC870
++#include "fable_threaded_file.h"
+ 
+ #define FABLE_RETAIL_CUSERPROFILEMANAGER_RELEASE
+ #include "engine/CUserProfileManager.h"                     // CX1: 0x00406DF0 is Ego_r.pdb / FableWin.pdb ?Release@CUserProfileManager@@SIXXZ
+@@ -52,7 +54,7 @@ void __cdecl GFUninitialise()
+     CUserProfileManager::Release();
+     NBankFileManager::GBankFileManager.Close();
+     GFGetSystemManager()->Uninitialise();
+-    g_ThreadedFileManager.Uninitialise();
++    CThreadedFile::GetManager()->Uninitialise();
+     UninitializeStreamingFontTextureCache();
+     NUISystem::CIME::Get().Shutdown();
+ }
+diff --git a/rebuild/src/compiled/00/41/global_GFParseCommandLine_004138d0.cpp b/rebuild/src/compiled/00/41/global_GFParseCommandLine_004138d0.cpp
+index e658af1ef5..d00d099348 100644
+--- a/rebuild/src/compiled/00/41/global_GFParseCommandLine_004138d0.cpp
++++ b/rebuild/src/compiled/00/41/global_GFParseCommandLine_004138d0.cpp
+@@ -25,7 +25,6 @@
+ extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
+ 
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-extern const char g_emptyLiteral_0129aaf4[];       // 0x0129AAF4: "" (the string library's shared empty literal; this TU's own "" is 0x0122D70E)
+ class CCharStringData { public:
+     char*         PData;                           // +0x0
+     unsigned long Length;                          // +0x4
+@@ -38,13 +37,15 @@ public:
+     bool operator!=(const unsigned short* text) const;  // 0x0099B150
+ };
+ class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ public:
+     CCharStringData* PStringData;
+     CCharString();                                 // 0x0099E4B0
+     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+     ~CCharString();                                // 0x0099EAE0
+     CWideString ToWideString() const;              // 0x0099E480
+-    const char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->PData; }   // the shared "" 0x0129AAF4
++    const char* GetString() const { return PStringData == 0 ? &NullChar : PStringData->PData; }   // the shared "" 0x0129AAF4
+     bool EqualsNoCase(const CCharString& other) const { return _stricmp(GetString(), other.GetString()) == 0; }
+ };
+ 
+diff --git a/rebuild/src/compiled/00/43/CDisplayEngine_WorldUpdate_00434f60.cpp b/rebuild/src/compiled/00/43/CDisplayEngine_WorldUpdate_00434f60.cpp
+index b2cf77d973..986dd8a25f 100644
+--- a/rebuild/src/compiled/00/43/CDisplayEngine_WorldUpdate_00434f60.cpp
++++ b/rebuild/src/compiled/00/43/CDisplayEngine_WorldUpdate_00434f60.cpp
+@@ -21,6 +21,7 @@
+ #define FABLE_RETAIL_C2DBOXF
+ #define FABLE_RETAIL_CDISPLAYENGINE_SCREENFADEOUT
+ #define FABLE_RETAIL_CDISPLAYENGINE_DORENDER_BODY
++#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
+ #include "engine/CDisplayEngine.h"
+ 
+ class CIEngine { public:
+@@ -40,7 +41,6 @@ namespace NProgressDisplay { void __fastcall StopProgress(bool stopNow, bool kee
+ 
+ extern CWideString GResetProgressTipText;                // 0x013B89D8
+ extern CWideString GResetProgressTipTitleText;                 // 0x013B89DC
+-extern float g_primitiveDrawDistanceScale;         // 0x013B8774
+ 
+ void CDisplayEngine::WorldUpdate()
+ {
+@@ -54,5 +54,5 @@ void CDisplayEngine::WorldUpdate()
+     if (InitialFadeReadynessCount > 0)
+         SetAboutToRun();
+     if (Engine3D != 0)
+-        g_primitiveDrawDistanceScale = Engine3D->GetPrimitiveDrawDistanceFactor() - 1.0f;
++        GamePrimitiveDefaultFadeRangeRatio = Engine3D->GetPrimitiveDrawDistanceFactor() - 1.0f;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/43/CScreenMessage_GetText_004380a0.cpp b/rebuild/src/compiled/00/43/CScreenMessage_GetText_004380a0.cpp
+index 9dddb8d053..604a4d9abb 100644
+--- a/rebuild/src/compiled/00/43/CScreenMessage_GetText_004380a0.cpp
++++ b/rebuild/src/compiled/00/43/CScreenMessage_GetText_004380a0.cpp
+@@ -15,27 +15,29 @@
+ // before the length call; the result is a copy of the local (no NRVO).
+ #include <string.h>
+ 
+-extern const char g_szEmpty[];                       // 0x0129AAF4 ""
+ 
+ class CWideString;
+ class CCharStringData { public:
+     const char*   Chars;                             // +0
+     unsigned long Length;                            // +4
+ };
+-class CCharString { public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++public:
+     CCharStringData* PStringData;
+     CCharString(const char* text, long length);      // 0x0099EBF0
+     ~CCharString();                                  // 0x0099EAE0
+     CCharString GetSubString(unsigned long start, unsigned long count) const;   // 0x0099EC70
+     CWideString ToWideString() const;                // 0x0099E480
+-    const char* GetCharPtr() const { return PStringData == 0 ? g_szEmpty : PStringData->Chars; }
++    const char* GetCharPtr() const { return PStringData == 0 ? &NullChar : PStringData->Chars; }
+     bool BeginsWith(const CCharString& prefix) const
+     {
+         const char*   prefixText;
+         unsigned long prefixLength;
+         if (prefix.PStringData == 0) {
+             prefixLength = 0;
+-            prefixText = g_szEmpty;
++            prefixText = &NullChar;
+         }
+         else {
+             prefixLength = prefix.PStringData->Length;
+diff --git a/rebuild/src/compiled/00/4b/CDefString_operator_004b7980.cpp b/rebuild/src/compiled/00/4b/CDefString_operator_004b7980.cpp
+index 2f60b94c6b..86d7c1149f 100644
+--- a/rebuild/src/compiled/00/4b/CDefString_operator_004b7980.cpp
++++ b/rebuild/src/compiled/00/4b/CDefString_operator_004b7980.cpp
+@@ -12,10 +12,12 @@ class CCharStringData { public:
+     const char*   m_pChars;                         // +0x00
+     unsigned long m_length;                         // +0x04
+ };
+-extern const char g_emptyLiteral_0129aaf4[];        // 0x0129AAF4: ""
+-class CCharString { public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++public:
+     CCharStringData* m_pStringData;
+-    const char* GetChars() const { return m_pStringData == 0 ? g_emptyLiteral_0129aaf4 : m_pStringData->m_pChars; }
++    const char* GetChars() const { return m_pStringData == 0 ? &NullChar : m_pStringData->m_pChars; }
+ };
+ 
+ class CDefStringTable { public:
+diff --git a/rebuild/src/compiled/00/4b/CQuestManager_SaveGameState_004b64e0.cpp b/rebuild/src/compiled/00/4b/CQuestManager_SaveGameState_004b64e0.cpp
+index e7251b6e70..2336a6204b 100644
+--- a/rebuild/src/compiled/00/4b/CQuestManager_SaveGameState_004b64e0.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_SaveGameState_004b64e0.cpp
+@@ -19,15 +19,17 @@ class CCharStringData { public:
+     long          m_length;
+ };
+ 
+-extern char g_EmptyCharString_0129AAF4[1];        // 0x0129AAF4
+ 
+-class CCharString { public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++public:
+     CCharStringData* PStringData;
+     CCharString();                                 // 0x0099E4B0
+     ~CCharString();                                // 0x0099EAE0
+     // null case written first (the landed CDataOutputStream::WriteNullTerminatedString 0x00995AE0 accessors)
+     long GetLength() const { return PStringData == 0 ? 0 : PStringData->m_length; }
+-    const char* GetPString() const { return PStringData == 0 ? g_EmptyCharString_0129AAF4 : PStringData->m_pData; }
++    const char* GetPString() const { return PStringData == 0 ? &NullChar : PStringData->m_pData; }
+ };
+ 
+ class CDataOutputStream { public:
+diff --git a/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetMeshObjectAssumingObjectAt_004bd160.cpp b/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetMeshObjectAssumingObjectAt_004bd160.cpp
+index 61555d535a..b03b6dfca2 100644
+--- a/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetMeshObjectAssumingObjectAt_004bd160.cpp
++++ b/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetMeshObjectAssumingObjectAt_004bd160.cpp
+@@ -62,7 +62,6 @@ C3DMeshObject::~C3DMeshObject()
+ class CMeshDataBank { public:
+     const C3DMeshInfo* PeekMesh(unsigned long index) const;             // 0x00A24270 NF35: Ego_r + FableWin ?PeekMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z (was GetMeshInfo)
+ };
+-extern CMeshDataBank* g_pMeshDataBank;                      // 0x013B8A04
+ 
+ namespace NGraphicAppearance {
+ 
+@@ -72,7 +71,10 @@ class CMeshInfo { public:
+     unsigned char PrimaryMesh : 1;                          // +0x8
+ };
+ 
+-class CTCGraphicAppearance { public:
++class CTCGraphicAppearance { 
++protected:
++    static CMeshDataBank* PMeshBank;                        // 0x013B8A04
++public:
+     unsigned char _pad00[0x34];
+     float         Scale;                                    // +0x34
+     protected:
+@@ -84,7 +86,7 @@ class CTCGraphicAppearance { public:
+ void CTCGraphicAppearance::GetMeshObjectAssumingObjectAt(const CMeshInfo& info, const C3DVector& position,
+                                                          const CRightHandedSet& orientation, C3DMeshObject& out) const
+ {
+-    const C3DMeshInfo* meshInfo = g_pMeshDataBank->PeekMesh(info.Index);
++    const C3DMeshInfo* meshInfo = PMeshBank->PeekMesh(info.Index);
+     out = C3DMeshObject(meshInfo, position, orientation, info.SizeX * Scale * 0.01f);
+ }
+ 
+diff --git a/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetMeshObject_004bc4f0.cpp b/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetMeshObject_004bc4f0.cpp
+index e075d273c1..6bed7335d9 100644
+--- a/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetMeshObject_004bc4f0.cpp
++++ b/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetMeshObject_004bc4f0.cpp
+@@ -69,7 +69,6 @@ class CMeshDataBank {
+ public:
+     const C3DMeshInfo* PeekMesh(unsigned long index) const;             // 0x00A24270 NF35: Ego_r + FableWin ?PeekMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z (was GetMeshInfo)
+ };
+-extern CMeshDataBank* g_pMeshDataBank;                      // 0x013B8A04
+ 
+ #define VSLOT(n) virtual void vslot##n();
+ #define VSLOT10(n) VSLOT(n##0) VSLOT(n##1) VSLOT(n##2) VSLOT(n##3) VSLOT(n##4) VSLOT(n##5) VSLOT(n##6) VSLOT(n##7) VSLOT(n##8) VSLOT(n##9)
+@@ -96,6 +95,8 @@ public:
+ };
+ 
+ class CTCGraphicAppearance {
++protected:
++    static CMeshDataBank* PMeshBank;                        // 0x013B8A04
+ public:
+     void*         __vfptr;                                  // +0x00
+     CThing*       ParentThing;                              // +0x04 (CTCBase)
+@@ -108,7 +109,7 @@ void CTCGraphicAppearance::GetMeshObject(const CMeshInfo& info, float interpolat
+ {
+     const CTCPhysicsBase* physics = ParentThing->GetPhysicsTC();
+     C3DVector position = GetRenderPositionForThing(*ParentThing, interpolation);
+-    const C3DMeshInfo* meshInfo = g_pMeshDataBank->PeekMesh(info.Index);
++    const C3DMeshInfo* meshInfo = PMeshBank->PeekMesh(info.Index);
+     if (interpolation == 1.0f)
+         out = C3DMeshObject(meshInfo, position, physics->GetRHSet(), info.SizeX * Scale * 0.01f);
+     else
+diff --git a/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_IsResourcesLoaded_004be3e0.cpp b/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_IsResourcesLoaded_004be3e0.cpp
+index 42a9b3e9b7..a077a8d366 100644
+--- a/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_IsResourcesLoaded_004be3e0.cpp
++++ b/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_IsResourcesLoaded_004be3e0.cpp
+@@ -4,7 +4,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004BE3E0, 173 bytes, `ret 4`.
+ // Identity: Ego_r.pdb / FableWin.pdb ?IsResourcesLoaded@CTCGraphicAppearance@NGraphicAppearance@@QBE_N_N@Z (engine header HELPERNAMES).
+ // Callees: vector<CMeshInfo>::reserve 0x004C46C0, each component's virtual GetMeshesUsed (slot 2, +0x08) -- through
+-//   GetAllMeshes (landed 0x004BD420), expanded here --, CMeshDataBank::PeekMeshInfo 0x00A24260 on g_pMeshDataBank 0x013B8A04,
++//   GetAllMeshes (landed 0x004BD420), expanded here --, CMeshDataBank::PeekMeshInfo 0x00A24260 on PMeshBank 0x013B8A04,
+ //   C3DMeshInfo::IsLoaded 0x00A23E40 / BeginLoading 0x00A256F0 -- through IsResourcesLoadedForMesh (Ego_r.pdb
+ //   ?IsResourcesLoadedForMesh@CTCGraphicAppearance@NGraphicAppearance@@IBE_NABVCMeshInfo@2@_N@Z; its out-of-line retail copy is
+ //   0x004BC090), expanded here --, free 0x00BFEA14 (the vector's storage).
+@@ -22,12 +22,12 @@
+ #define FABLE_RETAIL_CMESHDATABANK_PEEKINFO
+ #define FABLE_RETAIL_C3DMESHINFO_ISLOADED
+ #include "engine/ETCInterfaceType.h"
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_BANKS      // PMeshBank 0x013B8A04
+ #include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+ #include "engine/NGraphicAppearance_CAGraphicAppearanceComponent.h"
+ #include "engine/NGraphicAppearance_CMeshInfo.h"
+ #include "engine/CMeshDataBank.h"
+ #include "engine/C3DMeshInfo.h"
+-extern CMeshDataBank* g_pMeshDataBank;                                   // 0x013B8A04
+ 
+ namespace NGraphicAppearance {
+ 
+@@ -40,7 +40,7 @@ inline void CTCGraphicAppearance::GetAllMeshes(std::vector<CMeshInfo>& meshes) c
+ 
+ inline bool CTCGraphicAppearance::IsResourcesLoadedForMesh(const CMeshInfo& mesh, bool begin_loading) const
+ {
+-    const C3DMeshInfo* mesh_info = g_pMeshDataBank->PeekMeshInfo(mesh.Index);
++    const C3DMeshInfo* mesh_info = PMeshBank->PeekMeshInfo(mesh.Index);
+     bool loaded = mesh_info->IsLoaded();
+     if (!loaded && begin_loading)
+         mesh_info->BeginLoading((unsigned long)-1, false, false);
+diff --git a/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_IsToReduceLODForDummiesAndHelpers_004bd2e0.cpp b/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_IsToReduceLODForDummiesAndHelpers_004bd2e0.cpp
+index 1711fd06cc..8e4322eac1 100644
+--- a/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_IsToReduceLODForDummiesAndHelpers_004bd2e0.cpp
++++ b/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_IsToReduceLODForDummiesAndHelpers_004bd2e0.cpp
+@@ -6,9 +6,9 @@
+ // Callees: CTCBase::PeekWorld() const @ 0x00686A80, the file-static `__fastcall` GetRenderPositionForThing(const CThing&,
+ //          float) @ 0x004BBF00, the world's virtual slot 8 (+0x20, a C3DVector by hidden pointer), WasRenderedLastFrame()
+ //          const @ 0x004BD200. Globals: the fade-distance override flag (byte) @ 0x013B86CA and value (long) @ 0x01375710,
+-//          g_primitiveDrawDistanceScale @ 0x013B8774; float pool 0x0122DED8 = 1.0f.
++//          CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() @ 0x013B8774; float pool 0x0122DED8 = 1.0f.
+ // Shape: the fade distance is a ternary (override as `fild`, else the base def's RenderFadeDistance) scaled by
+-//        (g_primitiveDrawDistanceScale + 1.0f) into a named float; the view-to-owner delta lives in an inline
++//        (CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() + 1.0f) into a named float; the view-to-owner delta lives in an inline
+ //        GetDistanceSquared(view, position) (three float locals on the x87 stack, the square summed z, x, y; the
+ //        by-value returns are read through their result pointers, the position evaluated first); `distanceSq > fade * fade` returns true (`test ah,5 ; jp`),
+ //        else `!WasRenderedLastFrame()` (the widened `neg al ; sbb eax,eax ; inc eax` tail; the
+@@ -53,7 +53,8 @@ namespace { C3DVector __fastcall GetRenderPositionForThing(const CThing& thing,
+ 
+ namespace NGlobalConsole { extern bool ForcePrimitiveFadeDistance; }   // 0x013B86CA (Ego_d)
+ namespace NGlobalConsole { extern long PrimitiveFadeDistance; }   // 0x01375710 (Ego_d)
+-extern float g_primitiveDrawDistanceScale;                  // 0x013B8774
++#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
++#include "engine/CDisplayEngine.h"              // GetGamePrimitiveDefaultFadeRangeRatio() reads 0x013B8774
+ 
+ class CTCBase
+ {
+@@ -75,7 +76,7 @@ bool CTCGraphicAppearance::IsToReduceLODForDummiesAndHelpers() const
+ {
+     float fadeDistance = (NGlobalConsole::ForcePrimitiveFadeDistance ? (float)NGlobalConsole::PrimitiveFadeDistance
+                                                            : ParentThing->PBaseDef->RenderFadeDistance)
+-                         * (g_primitiveDrawDistanceScale + 1.0f);
++                         * (CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() + 1.0f);
+     const CWorld* world = (&PeekWorld());
+     if (GetDistanceSquared(world->GetViewPosition(), GetRenderPositionForThing(*ParentThing, 1.0f)) > fadeDistance * fadeDistance)
+         return true;
+diff --git a/rebuild/src/compiled/00/4c/NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp b/rebuild/src/compiled/00/4c/NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp
+index 28a0bc4222..e4772a37c0 100644
+--- a/rebuild/src/compiled/00/4c/NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp
++++ b/rebuild/src/compiled/00/4c/NGraphicAppearanceCTCGraphicAppearance_GetHelperPoint_004c0560.cpp
+@@ -8,7 +8,7 @@
+ //   CTCAnimationComplex::PeekAnimation 0x0070B470; CAnimateThing::AnimsCanBeIgnored 0x0070C100; vector<CMeshInfo>::reserve
+ //   0x004C46C0 + CAGraphicAppearanceComponent::GetMeshesUsed (slot 2) via inline GetAllMeshes (body as in landed 0x004BE3E0);
+ //   std::sort<CMeshInfo*,CSortPrimaryMeshesFirst/Last> 0x004C5C80 / 0x004C5CE0 (__fastcall); CMeshDataBank::PeekMeshInfo
+-//   0x00A24260 on g_pMeshDataBank 0x013B8A04, C3DMeshInfo::IsLoaded 0x00A23E40 / BeginLoading 0x00A256F0 via inline
++//   0x00A24260 on PMeshBank 0x013B8A04, C3DMeshInfo::IsLoaded 0x00A23E40 / BeginLoading 0x00A256F0 via inline
+ //   IsResourcesLoadedForMesh (out-of-line copy 0x004BC090); CBaseClass ctor 0x0099A2D0 / dtor 0x0099A2E0 (inline
+ //   C3DMeshObject ctor / dtor); GetMeshObject 0x004BC4F0; C3DMeshObject::HasHelperPoint 0x00A36100, GetNoHelperPoints 0x00A36140,
+ //   GetHelperPointPositionStatic 0x00A361A0, GetHelperPointPositionAnimated 0x00A36350, ~C3DMeshObject 0x004C3200;
+@@ -40,12 +40,12 @@
+ #define FABLE_RETAIL_C3DMESHINFO_ISLOADED
+ #define FABLE_RETAIL_C3DMESHOBJECT_INLINE
+ #include "engine/ETCInterfaceType.h"
++#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_BANKS      // PMeshBank 0x013B8A04
+ #include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+ #include "engine/NGraphicAppearance_CAGraphicAppearanceComponent.h"
+ #include "engine/NGraphicAppearance_CMeshInfo.h"
+ #include "engine/CMeshDataBank.h"
+ #include "engine/C3DMeshInfo.h"
+-extern CMeshDataBank* g_pMeshDataBank;                                   // 0x013B8A04
+ namespace NGraphicAppearance {
+ inline void CTCGraphicAppearance::GetAllMeshes(std::vector<CMeshInfo>& meshes) const
+ {
+@@ -55,7 +55,7 @@ inline void CTCGraphicAppearance::GetAllMeshes(std::vector<CMeshInfo>& meshes) c
+ }
+ inline bool CTCGraphicAppearance::IsResourcesLoadedForMesh(const CMeshInfo& mesh, bool begin_loading) const
+ {
+-    const C3DMeshInfo* mesh_info = g_pMeshDataBank->PeekMeshInfo(mesh.Index);
++    const C3DMeshInfo* mesh_info = PMeshBank->PeekMeshInfo(mesh.Index);
+     bool loaded = mesh_info->IsLoaded();
+     if (!loaded && begin_loading)
+         mesh_info->BeginLoading((unsigned long)-1, false, false);
+diff --git a/rebuild/src/compiled/00/4f/CWorldMap_GetMapNumberFromScriptName_004fb880.cpp b/rebuild/src/compiled/00/4f/CWorldMap_GetMapNumberFromScriptName_004fb880.cpp
+index f83f8f7414..e369d0b947 100644
+--- a/rebuild/src/compiled/00/4f/CWorldMap_GetMapNumberFromScriptName_004fb880.cpp
++++ b/rebuild/src/compiled/00/4f/CWorldMap_GetMapNumberFromScriptName_004fb880.cpp
+@@ -14,12 +14,14 @@
+ // strings go through the null-first inline text accessor (name first, it is the second argument); the element's
+ // script name is bound to a named reference (an inline expression turns the name's null test into a select).
+ extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
+-extern char g_CCharStringEmptyText[];      // 0x0129AAF4 ("")
+ 
+ class CCharStringData { public: char* Text; };
+-class CCharString { public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++public:
+     CCharStringData* PStringData;
+-    const char* GetText() const { if (PStringData == 0) return g_CCharStringEmptyText; return PStringData->Text; }
++    const char* GetText() const { if (PStringData == 0) return &NullChar; return PStringData->Text; }
+ };
+ 
+ class CMapInfo { public:
+diff --git a/rebuild/src/compiled/00/54/NUISystemCIconText_SetValue_00541f20.cpp b/rebuild/src/compiled/00/54/NUISystemCIconText_SetValue_00541f20.cpp
+index 8ca6525b94..f6fb66c87c 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCIconText_SetValue_00541f20.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCIconText_SetValue_00541f20.cpp
+@@ -32,8 +32,9 @@ namespace NGameText {
+ class CDataBank { public: const CWideString GetTextBySymbol(const CCharString& symbol) const; };
+ }
+ using NGameText::CDataBank;   // 0x009C95E0
+-struct Game { unsigned char Pad[0x14]; CDataBank* TextBank; CDataBank* GetTextDataBank() const { return TextBank; } };
+-extern Game* Game_013b86a0;                          // 0x013B86A0
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#include "engine/CMainGameComponent.h"
+ // NF230 (2026-11-22, q12621): 0x013B871C is ?m_pNewFrontendGameComponent@CNewFrontendGameComponent@@0PAV1@A (private static; Ego_d.pdb LF_STMEMBER
+ //   private; the header's spelling) read through the header's inline CNewFrontendGameComponent::Get() (FableWin.pdb ?Get@CNewFrontendGameComponent@@SIPAV1@XZ),
+ //   the bank (m_pTextBank +0x60) through GetTextBank() (FableWin.pdb ?GetTextBank@CNewFrontendGameComponent@@QBEABVCDataBank@NGameText@@XZ),
+@@ -81,8 +82,8 @@ class CIconText { public:
+ };
+ void CIconText::SetValue(const CWideString& value)
+ {
+- if (Game_013b86a0) {
+-  CWideString text = Game_013b86a0->GetTextDataBank()->GetTextBySymbol(((CWideString*)&value)->ToCharString());
++ if (CMainGameComponent::Get()) {
++  CWideString text = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol(((CWideString*)&value)->ToCharString());
+   if (text != CWideString::NullString)
+    Text = text;
+   else
+diff --git a/rebuild/src/compiled/00/5d/CAnimationSet_FindFirstAnimWithName_005dc020.cpp b/rebuild/src/compiled/00/5d/CAnimationSet_FindFirstAnimWithName_005dc020.cpp
+index 75d8952283..8a4aead2e9 100644
+--- a/rebuild/src/compiled/00/5d/CAnimationSet_FindFirstAnimWithName_005dc020.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimationSet_FindFirstAnimWithName_005dc020.cpp
+@@ -19,15 +19,16 @@ public:
+     const char*   Data;                                 // +0x00 CBasicString<char>
+     unsigned long Length;                               // +0x04
+ };
+-extern const char g_EmptyCharString[];                  // 0x0129AAF4 ""
+ class CCRC {
+ public:
+     static unsigned long __fastcall Calc(unsigned long crc, const void* data, unsigned long length);   // 0x004014A0
+ };
+ class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ public:
+     CCharStringData* PStringData;                       // +0x00
+-    const char* GetAsCharArray() const { return PStringData == 0 ? g_EmptyCharString : PStringData->Data; }
++    const char* GetAsCharArray() const { return PStringData == 0 ? &NullChar : PStringData->Data; }
+     unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->Length; }
+     unsigned long GetCRC() const { return CCRC::Calc(0, GetAsCharArray(), GetLength()); }
+ };
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_DrawPreparePrimitivesForRendering_00663c40.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_DrawPreparePrimitivesForRendering_00663c40.cpp
+index 8873b2c66e..e883593b79 100644
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_DrawPreparePrimitivesForRendering_00663c40.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_DrawPreparePrimitivesForRendering_00663c40.cpp
+@@ -178,7 +178,8 @@ public:
+     CGlobalDef*   PGlobalDef;                           // +0xD0 CDefPointer<const CGlobalDef>::Object
+ };
+ bool __fastcall GFWorld3DDistanceSmallerThan(const C3DVector& a, const C3DVector& b, float distance);   // 0x006614F0
+-extern float g_primitiveDrawDistanceScale;              // 0x013B8774
++#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
++#include "engine/CDisplayEngine.h"              // GetGamePrimitiveDefaultFadeRangeRatio() reads 0x013B8774
+ extern bool  g_ShowWeaponTrails;                        // 0x0137548E
+ 
+ #include "engine/CVectorMap.h"
+@@ -250,7 +251,7 @@ bool CThingCreatureBase::DrawPreparePrimitivesForRendering(const CEnginePrimitiv
+         GetTC(TC_CREATURE_FLY_ON_SPLINE).DrawPreparePrimitivesForRendering(info);
+     if (CThingPhysical::DrawPreparePrimitivesForRendering(info)) {
+     if (PTCGraphicAppearance) {
+-        float distance = g_primitiveDrawDistanceScale;
++        float distance = CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio();
+         distance = PTCGraphicAppearance->GetFadeDistance() * (distance + 1.0f);
+         CWorld& world = GetWorld();
+         if (GFWorld3DDistanceSmallerThan(world.GetGameLODCentre(), GetPos(), distance)) {
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_UpdateAnimation_00665860.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_UpdateAnimation_00665860.cpp
+index 51a4a18240..95e0ff43b8 100644
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_UpdateAnimation_00665860.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_UpdateAnimation_00665860.cpp
+@@ -22,7 +22,7 @@
+ //   0x0040F020). The DEFAULT reset builds a named CAnimInit (its constructor expanded: Frame zeroed with integer stores, then Init
+ //   0x0070C050 and `init.Speed = 0.0f`); the fly / glide / face sites pass CAnimInit temporaries, whose constructor VC7.1 calls out
+ //   of line (0x005B33F4) as retail does.
+-// Globals: 0x013B8774 and 0x0129CB44 have no PDB data name (no data-symbol dump); the established descriptive spellings are kept.
++// Globals: CDisplayEngine::GamePrimitiveDefaultFadeRangeRatio 0x013B8774 and NAVIGATOR_TYPE_FLYER 0x0129CB44 (Ego_r.pdb / FableWin.pdb).
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_BASE_OBJECT
+@@ -89,8 +89,9 @@
+ #include "engine/CTCTalk.h"
+ #include "fable_game.h"
+ 
+-extern float g_primitiveDrawDistanceScale;                               // 0x013B8774 (established descriptive spelling)
+-extern unsigned long FlyingNavigatorType;                                // 0x0129CB44 (established descriptive spelling)
++#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
++#include "engine/CDisplayEngine.h"              // GetGamePrimitiveDefaultFadeRangeRatio() reads 0x013B8774
++extern const unsigned long NAVIGATOR_TYPE_FLYER;   // 0x0129CB44
+ 
+ void CThingCreatureBase::UpdateAnimation(float time)
+ {
+@@ -107,7 +108,7 @@ void CThingCreatureBase::UpdateAnimation(float time)
+     CAnimateThingUpdate update(multiplier * frame_time, distance);
+     IdleCounter = 0;
+     modes->GetCurrentMode().GetType();
+-    float rate = g_primitiveDrawDistanceScale + 1.0f;
++    float rate = CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() + 1.0f;
+     if (rate * 9999980.0f < time) {
+         Blinking = false;
+         animation.ClearAllAnims();
+@@ -134,7 +135,7 @@ void CThingCreatureBase::UpdateAnimation(float time)
+         }
+         if (update_main_anim) {
+             CTCCreatureNavigation* navigation;
+-            if (GetTC(TCI_NAVIGATION, &navigation) && navigation->GetNavigatorType() == FlyingNavigatorType
++            if (GetTC(TCI_NAVIGATION, &navigation) && navigation->GetNavigatorType() == NAVIGATOR_TYPE_FLYER
+                 && distance > DELTA_NOTIONAL_ZERO) {
+                 if (-DELTA_NOTIONAL_ZERO <= MovementVector.Z) {
+                     if (animation.GetMainAnimType() != 9) {
+diff --git a/rebuild/src/compiled/00/69/CSoundMap_GetPCriteriaString_0069d090.cpp b/rebuild/src/compiled/00/69/CSoundMap_GetPCriteriaString_0069d090.cpp
+index a2a348772b..d764ec93fe 100644
+--- a/rebuild/src/compiled/00/69/CSoundMap_GetPCriteriaString_0069d090.cpp
++++ b/rebuild/src/compiled/00/69/CSoundMap_GetPCriteriaString_0069d090.cpp
+@@ -22,11 +22,12 @@ class CCharStringData { public:
+     char*         PData;                                    // +0x00 CBasicString<char>::PData
+     unsigned long StringLength;                             // +0x04
+ };
+-extern const char g_EmptyString[];                          // 0x0129AAF4
+ class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ public:
+     CCharStringData* PStringData;
+-    const char* GetPString() const { return PStringData == 0 ? g_EmptyString : PStringData->PData; }
++    const char* GetPString() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
+     unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
+     unsigned long GetCRC() const { return CCRC::Calc(0, GetPString(), GetLength()); }
+ };
+diff --git a/rebuild/src/compiled/00/6b/CPersistTraitsCFaction_TransferBinaryOut_006ba030.cpp b/rebuild/src/compiled/00/6b/CPersistTraitsCFaction_TransferBinaryOut_006ba030.cpp
+index 16dc7faadf..f8fed2a592 100644
+--- a/rebuild/src/compiled/00/6b/CPersistTraitsCFaction_TransferBinaryOut_006ba030.cpp
++++ b/rebuild/src/compiled/00/6b/CPersistTraitsCFaction_TransferBinaryOut_006ba030.cpp
+@@ -21,8 +21,10 @@ struct CBasicStringChar {
+ class CCharStringData { public:
+     CBasicStringChar Data;
+ };
+-extern const char g_EmptyCharString[];                // 0x0129AAF4
+-class CCharString { public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++public:
+     CCharStringData* PStringData;
+     CCharString();                                    // 0x0099E4B0
+     ~CCharString();                                   // 0x0099EAE0
+@@ -35,7 +37,7 @@ class CCharString { public:
+     const char* GetString() const
+     {
+         if (PStringData == 0)
+-            return g_EmptyCharString;
++            return &NullChar;
+         return PStringData->Data.PData;
+     }
+ };
+diff --git a/rebuild/src/compiled/00/6e/CGameScriptInterface_IsActiveThreadTerminating_006e71b0.cpp b/rebuild/src/compiled/00/6e/CGameScriptInterface_IsActiveThreadTerminating_006e71b0.cpp
+index 061160b417..9943fef42a 100644
+--- a/rebuild/src/compiled/00/6e/CGameScriptInterface_IsActiveThreadTerminating_006e71b0.cpp
++++ b/rebuild/src/compiled/00/6e/CGameScriptInterface_IsActiveThreadTerminating_006e71b0.cpp
+@@ -5,10 +5,10 @@
+ // This query requires an active runner; callers establish it. The interface object is unused.
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
++#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
+ #include "engine/CSuspendableProcessMicrothread.h"   // CASuspendableProcess::StopRunning +5
+-extern CSuspendableProcessMicrothread* g_pScriptRunner; // 0x013D2838 (claim ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A)
+ bool CGameScriptInterface::IsActiveThreadTerminating() const
+ {
+-    return g_pScriptRunner->StopRunning;
++    return CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping();
+ }
+ // Flatten route (flatten_pilot v4, NF324): CGameScriptInterface_IsActiveThreadTerminating -> CGameScriptInterface::IsActiveThreadTerminating, the RTTI-placed PDB member; class model: engine/CGameScriptInterface.h under FABLE_RETAIL_NSCRIPT.
+diff --git a/rebuild/src/compiled/00/6e/CGameScriptInterface_NewScriptFrame_006e7410.cpp b/rebuild/src/compiled/00/6e/CGameScriptInterface_NewScriptFrame_006e7410.cpp
+index 583424485c..98cd20da40 100644
+--- a/rebuild/src/compiled/00/6e/CGameScriptInterface_NewScriptFrame_006e7410.cpp
++++ b/rebuild/src/compiled/00/6e/CGameScriptInterface_NewScriptFrame_006e7410.cpp
+@@ -1,12 +1,12 @@
+ // Leaf: ?NewScriptFrame@CGameScriptInterface@@UBEXXZ
+ // NF52 (round 7): the guard at 0x013D2838 is the running script process, the established
+-// ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A (descriptive; the spelling of the landed 0x00A44660 / 0x00A44880 that store it)
++// ?PActiveProcess@CASuspendableProcess@@1PAV1@A (Ego_r.pdb / FableWin.pdb)
+ // over engine/CSuspendableProcessMicrothread.h: StopRunning +0x05 and the slot-2 virtual SuspendSuspendableProcess (the frame yield).
+ // Were the made-up Guard / GuardVT stand-ins and extern g_guard.
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
++#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
+ #include "engine/CSuspendableProcessMicrothread.h"
+-extern CSuspendableProcessMicrothread* g_pScriptRunner;   // 0x013D2838
+ 
+ struct Inner {
+     char pad0[0x18];
+@@ -37,10 +37,10 @@ public:
+ 
+ void CGameScriptInterface::NewScriptFrame() const
+ {
+-    if (g_pScriptRunner->StopRunning) return;
+-    g_pScriptRunner->SuspendSuspendableProcess();
++    if (CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping()) return;
++    CASuspendableProcess::GetPActiveProcess()->SuspendSuspendableProcess();
+ 
+-    if (g_pScriptRunner->StopRunning) return;
++    if (CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping()) return;
+ 
+     Inner* esi = reinterpret_cast<Big*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->p88->p8->p2c;
+     int eax = CWorld::GetFrame();
+diff --git a/rebuild/src/compiled/00/6e/CGameScriptInterface_Rest_006e71f0.cpp b/rebuild/src/compiled/00/6e/CGameScriptInterface_Rest_006e71f0.cpp
+index 28957a5a71..e5cabb4dd8 100644
+--- a/rebuild/src/compiled/00/6e/CGameScriptInterface_Rest_006e71f0.cpp
++++ b/rebuild/src/compiled/00/6e/CGameScriptInterface_Rest_006e71f0.cpp
+@@ -8,12 +8,11 @@
+ // Globals: the script runner @ 0x013D2838, the frames-per-second count @ 0x01375550.
+ // Shape: the end frame is a float homed in the dead `seconds` slot; the frame rate is read before the clock call; the loop is a
+ // `while` whose test is duplicated at the bottom (`fild ; fcomp ; test ah,5 ; jp/jnp`), the runner global re-read every pass.
+-// NF52 (round 7): the running script process at 0x013D2838 is the established ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A
+-// (descriptive, the spelling of the landed 0x00A44660 InternalSwitchToProcess / 0x00A44880 RunSuspendableProcess that store it) over
++// NF52 (round 7): the running script process at 0x013D2838 is CASuspendableProcess::PActiveProcess (Ego_r.pdb / FableWin.pdb), over
+ // engine/CSuspendableProcessMicrothread.h: StopRunning +0x05 (CASuspendableProcess) and the slot-2 virtual SuspendSuspendableProcess
+ // (the frame yield). Was the local CScriptRunner stand-in (m_bStopRequested / YieldFrame).
++#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
+ #include "engine/CSuspendableProcessMicrothread.h"
+-extern CSuspendableProcessMicrothread* g_pScriptRunner;   // 0x013D2838
+ class CMainGameComponent {
+ protected:
+     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+@@ -33,13 +32,13 @@ class CGameScriptInterface { public:
+ 
+ void CGameScriptInterface::Rest(float seconds) const
+ {
+-    if (g_pScriptRunner) {
++    if (CASuspendableProcess::GetPActiveProcess()) {
+         long fps = CMainGameComponent::GetConstantFPS();
+         float endFrame = (float)CWorld::GetFrame() + (float)fps * seconds;
+         while ((float)CWorld::GetFrame() < endFrame) {
+-            if (g_pScriptRunner->StopRunning)
++            if (CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
+                 break;
+-            g_pScriptRunner->SuspendSuspendableProcess();
++            CASuspendableProcess::GetPActiveProcess()->SuspendSuspendableProcess();
+         }
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6e/CGameScriptInterface_WaitForCameraMessage_006e7820.cpp b/rebuild/src/compiled/00/6e/CGameScriptInterface_WaitForCameraMessage_006e7820.cpp
+index efe051eaa3..bb3cb12323 100644
+--- a/rebuild/src/compiled/00/6e/CGameScriptInterface_WaitForCameraMessage_006e7820.cpp
++++ b/rebuild/src/compiled/00/6e/CGameScriptInterface_WaitForCameraMessage_006e7820.cpp
+@@ -112,12 +112,11 @@ class CTCCameraPointScriptedSpline { public:
+ };
+ 
+ 
+-// NF52 (round 7): the running script process at 0x013D2838 is the established ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A
+-// (descriptive, the spelling of the landed 0x00A44660 InternalSwitchToProcess / 0x00A44880 RunSuspendableProcess that store it) over
++// NF52 (round 7): the running script process at 0x013D2838 is CASuspendableProcess::PActiveProcess (Ego_r.pdb / FableWin.pdb), over
+ // engine/CSuspendableProcessMicrothread.h: StopRunning +0x05 (CASuspendableProcess) and the slot-2 virtual SuspendSuspendableProcess
+ // (the frame yield). Was the local CScriptRunner stand-in (m_bStopRequested / YieldFrame).
++#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
+ #include "engine/CSuspendableProcessMicrothread.h"
+-extern CSuspendableProcessMicrothread* g_pScriptRunner;   // 0x013D2838
+ 
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+@@ -138,6 +137,6 @@ void CGameScriptInterface::WaitForCameraMessage(const CCharString& message) cons
+                 }
+             }
+         }
+-        g_pScriptRunner->SuspendSuspendableProcess();
+-    } while (!g_pScriptRunner->StopRunning);
++        CASuspendableProcess::GetPActiveProcess()->SuspendSuspendableProcess();
++    } while (!CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping());
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6e/CTCTalk_IsSpeechSampleLoadedAndPlaying_006e2dc0.cpp b/rebuild/src/compiled/00/6e/CTCTalk_IsSpeechSampleLoadedAndPlaying_006e2dc0.cpp
+index 2089b7cd25..03cda051af 100644
+--- a/rebuild/src/compiled/00/6e/CTCTalk_IsSpeechSampleLoadedAndPlaying_006e2dc0.cpp
++++ b/rebuild/src/compiled/00/6e/CTCTalk_IsSpeechSampleLoadedAndPlaying_006e2dc0.cpp
+@@ -4,7 +4,7 @@
+ // Naming wave 18: the global stand-in g_FrameRate (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+ //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006E2DC0, length 147 bytes (padded row 160).
+-// Callees: the world frame getter @ 0x00416225 on g_pWorld @ 0x013B86A0, CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound const
++// Callees: CMainGameComponent::GetCurrentServerFrame @ 0x00416225 on CMainGameComponent::PMainGameComponent @ 0x013B86A0, CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound const
+ // @ 0x004365B0 (inlined GetTC of interface 0x10 = bit 16 of CThing+0x20), the emitter's sample query @ 0x0066AE60 (takes the sample id,
+ // returns bool; manifest label "CScriptGameResourceObjectScriptedThing::GetScriptThing" is propagated).
+ // Globals: an int frame-rate setting @ 0x01375550 (15 at rest), constant 10000.0f @ 0x0125FFE0.
+@@ -20,18 +20,9 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
+ 
+ struct CSpeechEmitter {
+ };
+-class CWorld { public:
+-};
+-extern CWorld* g_pWorld;                        // 0x013B86A0
+-// Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x00416225 ?GetCurrentServerFrame@CMainGameComponent@@QBEJXZ (was ?GetFrame@CWorld@@QAEJXZ)
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+- public: long GetCurrentServerFrame() const; };
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_SERVERFRAME_OUTOFLINE
++#include "engine/CMainGameComponent.h"
+ 
+ class CTCTalk { public:
+     void*         __vfptr;                      // +0x00 (CTCBase)
+@@ -56,7 +47,7 @@ bool CTCTalk::IsSpeechSampleLoadedAndPlaying() const
+ {
+     if (SpeechSample > 0 && SampleID > 0) {
+         long rate = CMainGameComponent::GetConstantFPS();
+-        long elapsed = reinterpret_cast<const CMainGameComponent*>(g_pWorld)->GetCurrentServerFrame() - SampleStartedFrame;
++        long elapsed = CMainGameComponent::Get()->GetCurrentServerFrame() - SampleStartedFrame;
+         if (!((float)elapsed > (float)rate * 10000.0f) && ParentThing->HasTC(TCI_SOUND_PLAYER))
+             return reinterpret_cast<const CTCSoundPlayer*>(((CSpeechEmitter*)((CSpeechEmitter*)&ParentThing->GetTC(TCI_SOUND_PLAYER))))->IsAttachedSoundLoadedAndPlaying(SampleID);
+     }
+diff --git a/rebuild/src/compiled/00/6e/CTCTalk_IsTalking_006e28a0.cpp b/rebuild/src/compiled/00/6e/CTCTalk_IsTalking_006e28a0.cpp
+index 0afb6bc3e0..6141fa2aa8 100644
+--- a/rebuild/src/compiled/00/6e/CTCTalk_IsTalking_006e28a0.cpp
++++ b/rebuild/src/compiled/00/6e/CTCTalk_IsTalking_006e28a0.cpp
+@@ -1,14 +1,11 @@
+ // CTCTalk::IsTalking() -- true while the current speech sample is still inside its frame window
+ // Leaf: ?IsTalking@CTCTalk@@QBE_NXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006E28A0, length 33 bytes.
+-// Callee: the world's frame-counter getter @ 0x00416225 (`mov eax,[ecx+48h] ; ret`, called out of line on the
+-// global world pointer @ 0x013B86A0; its manifest label "DrawGetEnvironment" is a propagated name).
++// Callee: CMainGameComponent::GetCurrentServerFrame @ 0x00416225 (`mov eax,[ecx+48h] ; ret`), called out of line on
++// CMainGameComponent::PMainGameComponent @ 0x013B86A0.
+ // Ego_r.pdb CTCTalk: SampleStartedFrame +0x10, SampleDurationFrames +0x14 (both long). The test is the signed
+ // `frame - started < duration`; the `xor ecx,ecx ; setl cl ; mov al,cl` result is the plain `return cond;` bool
+ // form (GOTCHAS 2026-10-13: a bool written `return cond;` goes through a full register).
+-class CWorld { public:
+-};
+-extern CWorld* g_pWorld;                     // 0x013B86A0
+ 
+ // NF59 (round 7, queue q10519): the talk component is engine/CTCTalk.h (SampleStartedFrame +0x10 / SampleDurationFrames +0x14; it declares
+ //   the const ?IsTalking@CTCTalk@@QBE_NXZ, Ego_r.pdb 0x0070D6C0); the local CTCTalk model declared it non-const (QAE).
+@@ -22,8 +19,10 @@ extern CWorld* g_pWorld;                     // 0x013B86A0
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x00416225 ?GetCurrentServerFrame@CMainGameComponent@@QBEJXZ (was ?GetFrame@CWorld@@QAEJXZ)
+-class CMainGameComponent { public: long GetCurrentServerFrame() const; };
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_SERVERFRAME_OUTOFLINE
++#include "engine/CMainGameComponent.h"        // PMainGameComponent 0x013B86A0
+ bool CTCTalk::IsTalking() const
+ {
+-    return reinterpret_cast<const CMainGameComponent*>(g_pWorld)->GetCurrentServerFrame() - SampleStartedFrame < SampleDurationFrames;
++    return CMainGameComponent::Get()->GetCurrentServerFrame() - SampleStartedFrame < SampleDurationFrames;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6e/CTCTalk_StopCurrentSpeech_006e28d0.cpp b/rebuild/src/compiled/00/6e/CTCTalk_StopCurrentSpeech_006e28d0.cpp
+index dede3cb9f4..4cc3fa4395 100644
+--- a/rebuild/src/compiled/00/6e/CTCTalk_StopCurrentSpeech_006e28d0.cpp
++++ b/rebuild/src/compiled/00/6e/CTCTalk_StopCurrentSpeech_006e28d0.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?StopCurrentSpeech@CTCTalk@@AAEXPAVCTCSoundPlayer@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006E28D0, length 59 bytes (ret 4).
+ // Callees: the emitter's stop-sample member @ 0x0066ADD0 (takes the sample id; manifest label
+-// "CGameScriptThing::SetToKillOnLevelUnload" is propagated), the world frame getter @ 0x00416225 on g_pWorld @ 0x013B86A0.
++// "CGameScriptThing::SetToKillOnLevelUnload" is propagated), CMainGameComponent::GetCurrentServerFrame @ 0x00416225 on CMainGameComponent::PMainGameComponent @ 0x013B86A0.
+ // Ego_r.pdb CTCTalk: SpeechSample +0x0c, SampleStartedFrame +0x10, SampleDurationFrames +0x14, MimeStartTime +0x1c,
+ // SampleLoadedTime +0x20 (float, reset to -1.0f), SampleID +0x28, LipSynching +0x35.
+ // Shape: the duration is cut to `frame - started - 1` so IsTalking() turns false at once; the zero stores share
+@@ -11,9 +11,6 @@ class CTCSoundPlayer { public:
+ public:
+     void StopAttachedSound(unsigned long);   // 0x0066ADD0
+ };
+-class CWorld { public:
+-};
+-extern CWorld* g_pWorld;                     // 0x013B86A0
+ 
+ class CTCTalk { public:
+     unsigned char _base[0x0c];               // CTCBase: vptr, ParentThing, flags
+@@ -36,11 +33,13 @@ class CTCTalk { public:
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x00416225 ?GetCurrentServerFrame@CMainGameComponent@@QBEJXZ (was ?GetFrame@CWorld@@QAEJXZ)
+-class CMainGameComponent { public: long GetCurrentServerFrame() const; };
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_SERVERFRAME_OUTOFLINE
++#include "engine/CMainGameComponent.h"        // PMainGameComponent 0x013B86A0
+ void CTCTalk::StopCurrentSpeech(CTCSoundPlayer* emitter)
+ {
+     emitter->StopAttachedSound(SampleID);
+-    SampleDurationFrames = reinterpret_cast<const CMainGameComponent*>(g_pWorld)->GetCurrentServerFrame() - SampleStartedFrame - 1;
++    SampleDurationFrames = CMainGameComponent::Get()->GetCurrentServerFrame() - SampleStartedFrame - 1;
+     LipSynching = false;
+     SpeechSample = 0;
+     MimeStartTime = 0.0f;
+diff --git a/rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp b/rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp
+index 7710754916..97e4518d32 100644
+--- a/rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp
++++ b/rebuild/src/compiled/00/70/CAnimateThing_CalcInterpolatedMeshAnim_0070d940.cpp
+@@ -40,7 +40,7 @@
+ //   0x00710B00 / _M_insert_overflow 0x00711080, STLport __stable_sort_aux 0x00711B80 (__fastcall, empty comparator),
+ //   CAnimateThing::GetMeshBank (inline, out of line 0x0070C0D0), CMeshDataBank::PeekAnimation 0x00A242C0 (x4), C3DAnimationInfo::IsLoaded 0x00A23F50 / TouchAnimation 0x00A26A50 (x2 each),
+ //   CAnimSet::GetInterpolatedTime 0x0070C800 (x2), malloc / free / atexit.
+-// Globals: g_primitiveDrawDistanceScale 0x013B8774, the bools 0x01380BDA (animation LOD; name descriptive) and NGlobalConsole::EnableCombinationAnimations 0x013756F7,
++// Globals: CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() 0x013B8774, the bools 0x01380BDA (animation LOD; name descriptive) and NGlobalConsole::EnableCombinationAnimations 0x013756F7,
+ //   CMainGameComponent::PMainGameComponent 0x013B86A0, DELTA_NOTIONAL_ZERO 0x0129BA3C, 1.0f / 24.0f literals.
+ // Headers: engine/CAnimateThing.h (CALCCACHEDANIMS, PROGRESSFROMALPHA), CAnimSet.h (MESHANIM), C3DAnimationTransitionState.h
+ //   (SETTERS), C3DAnimationStateAlpha.h (INDEX_CTOR), C3DAnimationBlendState.h (ADDCOMBINATIONBLEND), CAnimateThing_GetMeshBank.h
+@@ -133,7 +133,8 @@
+ #include "engine/CAnimSetItPriorityLessThan.h"
+ #include "engine/CAnimateThing_GetMeshBank.h"
+ 
+-extern float g_primitiveDrawDistanceScale;                          // 0x013B8774
++#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
++#include "engine/CDisplayEngine.h"              // GetGamePrimitiveDefaultFadeRangeRatio() reads 0x013B8774
+ extern bool g_AnimationLOD;                                         // 0x01380BDA (name descriptive)
+ namespace NGlobalConsole { extern bool EnableCombinationAnimations; } // 0x013756F7 (name from ONE source: Ego_d.pdb publics
+                                                                     //   ?EnableCombinationAnimations@NGlobalConsole@@3_NA, no address; placed by its neighbours 0x013756F4 / F5,
+@@ -144,7 +145,7 @@ C3DAnimationBlendState CAnimateThing::CalcInterpolatedMeshAnim(const CCompleteAn
+ {
+     bool beyond_lod = false;
+     if (ParentThing.HasTC(TCI_PHYSICS)) {
+-        float distance = (g_primitiveDrawDistanceScale + 1.0f) * 24.0f;
++        float distance = (CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio() + 1.0f) * 24.0f;
+         beyond_lod = g_AnimationLOD && !GFWorld3DDistanceSmallerThan(CMainGameComponent::Get()->GetWorld().GetGameLODCentre(), ParentThing.GetPos(), distance);
+     }
+     C3DAnimationBlendState state;
+diff --git a/rebuild/src/compiled/00/70/CThingObject_DrawGetEditDrawInfo_00702d10.cpp b/rebuild/src/compiled/00/70/CThingObject_DrawGetEditDrawInfo_00702d10.cpp
+index f1fd0ee921..728fea4173 100644
+--- a/rebuild/src/compiled/00/70/CThingObject_DrawGetEditDrawInfo_00702d10.cpp
++++ b/rebuild/src/compiled/00/70/CThingObject_DrawGetEditDrawInfo_00702d10.cpp
+@@ -21,11 +21,10 @@
+ #ifndef _MSC_VER
+ #define __fastcall
+ #endif
+-extern const char g_EmptyString[];
+ #pragma pack(push,1)
+ template<class T>class CBasicString{public:T* PData;unsigned long StringLength;unsigned long DataLength:31;bool UseFastExtend:1;};class CCharStringData{public:CBasicString<char> Data;long NoRefs;};
+ #pragma pack(pop)
+-class CCharString{public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);CCharString(const char*,long=-1);~CCharString();CCharString const& operator=(CCharString const&a0);operator const char*()const{if(!PStringData)return g_EmptyString;return PStringData->Data.PData;}};
++class CCharString{protected: static const char NullChar; public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);CCharString(const char*,long=-1);~CCharString();CCharString const& operator=(CCharString const&a0);operator const char*()const{if(!PStringData)return &NullChar;return PStringData->Data.PData;}};
+ 
+ CCharString __fastcall operator+(const CCharString&,const CCharString&);
+ CCharString __fastcall operator+(const CCharString&,const char*);
+diff --git a/rebuild/src/compiled/00/76/CDefString_operator_0076d640.cpp b/rebuild/src/compiled/00/76/CDefString_operator_0076d640.cpp
+index 72746d6117..345c366247 100644
+--- a/rebuild/src/compiled/00/76/CDefString_operator_0076d640.cpp
++++ b/rebuild/src/compiled/00/76/CDefString_operator_0076d640.cpp
+@@ -12,10 +12,12 @@ class CCharStringData { public:
+     const char*   m_pChars;                         // +0x00
+     unsigned long m_length;                         // +0x04
+ };
+-extern const char g_emptyLiteral_0129aaf4[];        // 0x0129AAF4: ""
+-class CCharString { public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++public:
+     CCharStringData* m_pStringData;
+-    const char* GetChars() const { return m_pStringData == 0 ? g_emptyLiteral_0129aaf4 : m_pStringData->m_pChars; }
++    const char* GetChars() const { return m_pStringData == 0 ? &NullChar : m_pStringData->m_pChars; }
+ };
+ 
+ class CDefStringTable { public:
+diff --git a/rebuild/src/compiled/00/77/CTCDRegionExit_GetDisplayName_00779260.cpp b/rebuild/src/compiled/00/77/CTCDRegionExit_GetDisplayName_00779260.cpp
+index fcd11e9b13..6eb328115e 100644
+--- a/rebuild/src/compiled/00/77/CTCDRegionExit_GetDisplayName_00779260.cpp
++++ b/rebuild/src/compiled/00/77/CTCDRegionExit_GetDisplayName_00779260.cpp
+@@ -15,9 +15,9 @@
+ class CBaseObject;
+ #include "engine/C3DVector.h"
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_NULLSTRING      // 0x013BD804
+ #include "engine/CThing.h"
+ 
+-extern CCharString g_EmptyName;                // 0x013BD804
+ 
+ #pragma pack(push, 1)
+ struct CBaseIntelligentPointer {
+@@ -83,5 +83,5 @@ const CCharString& CTCDRegionExit::GetDisplayName() const
+         long mapNumber = worldMap.GetMapNumberAtPosition(PEntranceConnectedTo->GetPos());
+         return PeekWorldMap().GetRegion(PeekWorldMap().GetRegionNumberMapIsIn(mapNumber)).GetDisplayName();
+     }
+-    return g_EmptyName;
++    return CCharString::NullString;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/77/CTCDRegionExit_GetNameOfRegionConnectingTo_007792d0.cpp b/rebuild/src/compiled/00/77/CTCDRegionExit_GetNameOfRegionConnectingTo_007792d0.cpp
+index 72d48846aa..dd06b23940 100644
+--- a/rebuild/src/compiled/00/77/CTCDRegionExit_GetNameOfRegionConnectingTo_007792d0.cpp
++++ b/rebuild/src/compiled/00/77/CTCDRegionExit_GetNameOfRegionConnectingTo_007792d0.cpp
+@@ -15,9 +15,9 @@
+ class CBaseObject;
+ #include "engine/C3DVector.h"
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_NULLSTRING      // 0x013BD804
+ #include "engine/CThing.h"
+ 
+-extern CCharString g_EmptyName;                // 0x013BD804
+ 
+ #pragma pack(push, 1)
+ struct CBaseIntelligentPointer {
+@@ -82,5 +82,5 @@ const CCharString& CTCDRegionExit::GetNameOfRegionConnectingTo() const
+         long mapNumber = worldMap.GetMapNumberAtPosition(PEntranceConnectedTo->GetPos());
+         return PeekWorldMap().GetRegion(PeekWorldMap().GetRegionNumberMapIsIn(mapNumber)).Name;
+     }
+-    return g_EmptyName;
++    return CCharString::NullString;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/77/CTCDRegionExit_GetRegionName_007791f0.cpp b/rebuild/src/compiled/00/77/CTCDRegionExit_GetRegionName_007791f0.cpp
+index cf55d4e0a8..337e35a9c0 100644
+--- a/rebuild/src/compiled/00/77/CTCDRegionExit_GetRegionName_007791f0.cpp
++++ b/rebuild/src/compiled/00/77/CTCDRegionExit_GetRegionName_007791f0.cpp
+@@ -18,9 +18,9 @@
+ class CBaseObject;
+ #include "engine/C3DVector.h"
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_NULLSTRING      // 0x013BD804
+ #include "engine/CThing.h"
+ 
+-extern CCharString g_EmptyName;                // 0x013BD804
+ 
+ #pragma pack(push, 1)
+ struct CBaseIntelligentPointer {
+@@ -85,5 +85,5 @@ const CCharString& CTCDRegionExit::GetRegionName() const
+         long mapNumber = worldMap.GetMapNumberAtPosition(PEntranceConnectedTo->GetPos());
+         return PeekWorldMap().GetRegion(PeekWorldMap().GetRegionNumberMapIsIn(mapNumber)).Name;
+     }
+-    return g_EmptyName;
++    return CCharString::NullString;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/83/CThingAICreature_DrawGetEditDrawInfo_00830150.cpp b/rebuild/src/compiled/00/83/CThingAICreature_DrawGetEditDrawInfo_00830150.cpp
+index 9a56b507df..f32fa07f6f 100644
+--- a/rebuild/src/compiled/00/83/CThingAICreature_DrawGetEditDrawInfo_00830150.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_DrawGetEditDrawInfo_00830150.cpp
+@@ -38,7 +38,6 @@ public:
+     CDefString GetDefNameFromGlobalIndex(long)const;
+ };
+ class CGameDefinitionManager:public CDefinitionManager { };
+-extern const char CUnprovenGlobal_0129aaf4[];
+ #pragma pack(push,1)
+ template<class T>class CBasicString {
+ protected:T*PData;unsigned char unobservedBasicStringState[9];
+@@ -48,6 +47,8 @@ class CCharStringData {
+ public:CBasicString<char>Data;protected:long NoRefs;
+ };
+ class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ protected:
+     CCharStringData*PStringData;
+ public:
+@@ -56,7 +57,7 @@ public:
+     CCharString(const CCharString&);
+     ~CCharString();
+     const CCharString& operator=(const CCharString&);
+-    const char* GetAsCharArray()const { return PStringData==0?CUnprovenGlobal_0129aaf4:PStringData->Data.PeekData(); }
++    const char* GetAsCharArray()const { return PStringData==0?&NullChar:PStringData->Data.PeekData(); }
+ };
+ // Layout: receiver-only table projection, no full object-size claim.
+ class CDefStringTable { public:CCharString GetString(long)const; };
+diff --git a/rebuild/src/compiled/00/83/CThingPhysicalSwitch_DrawGetEditDrawInfo_0083d710.cpp b/rebuild/src/compiled/00/83/CThingPhysicalSwitch_DrawGetEditDrawInfo_0083d710.cpp
+index 5a2d7c22b9..8326f04fd1 100644
+--- a/rebuild/src/compiled/00/83/CThingPhysicalSwitch_DrawGetEditDrawInfo_0083d710.cpp
++++ b/rebuild/src/compiled/00/83/CThingPhysicalSwitch_DrawGetEditDrawInfo_0083d710.cpp
+@@ -23,11 +23,10 @@
+ #ifndef _MSC_VER
+ #define __fastcall
+ #endif
+-extern const char g_EmptyString[];
+ #pragma pack(push,1)
+ template<class T>class CBasicString{public:T* PData;unsigned long StringLength;unsigned long DataLength:31;bool UseFastExtend:1;};class CCharStringData{public:CBasicString<char> Data;long NoRefs;};
+ #pragma pack(pop)
+-class CCharString{public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);CCharString(const char*,long=-1);~CCharString();CCharString const& operator=(CCharString const&a0);operator const char*()const{if(!PStringData)return g_EmptyString;return PStringData->Data.PData;}};
++class CCharString{protected: static const char NullChar; public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);CCharString(const char*,long=-1);~CCharString();CCharString const& operator=(CCharString const&a0);operator const char*()const{if(!PStringData)return &NullChar;return PStringData->Data.PData;}};
+ 
+ CCharString __fastcall operator+(const CCharString&,const CCharString&);
+ CCharString __fastcall operator+(const CCharString&,const char*);
+diff --git a/rebuild/src/compiled/00/83/CThingVillage_DrawGetEditDrawInfo_0083b3e0.cpp b/rebuild/src/compiled/00/83/CThingVillage_DrawGetEditDrawInfo_0083b3e0.cpp
+index e1870c49f0..7b35a51caa 100644
+--- a/rebuild/src/compiled/00/83/CThingVillage_DrawGetEditDrawInfo_0083b3e0.cpp
++++ b/rebuild/src/compiled/00/83/CThingVillage_DrawGetEditDrawInfo_0083b3e0.cpp
+@@ -23,11 +23,10 @@
+ #ifndef _MSC_VER
+ #define __fastcall
+ #endif
+-extern const char g_EmptyString[];
+ #pragma pack(push,1)
+ template<class T>class CBasicString{public:T* PData;unsigned long StringLength;unsigned long DataLength:31;bool UseFastExtend:1;};class CCharStringData{public:CBasicString<char> Data;long NoRefs;};
+ #pragma pack(pop)
+-class CCharString{public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);CCharString(const char*,long=-1);~CCharString();CCharString const& operator=(CCharString const&a0);operator const char*()const{if(!PStringData)return g_EmptyString;return PStringData->Data.PData;}};
++class CCharString{protected: static const char NullChar; public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);CCharString(const char*,long=-1);~CCharString();CCharString const& operator=(CCharString const&a0);operator const char*()const{if(!PStringData)return &NullChar;return PStringData->Data.PData;}};
+ 
+ CCharString __fastcall operator+(const CCharString&,const CCharString&);
+ CCharString __fastcall operator+(const CCharString&,const char*);
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_GiveHeroItemsFromContainer_00898c40.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_GiveHeroItemsFromContainer_00898c40.cpp
+index 7b895b44ca..5aa522dc63 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GiveHeroItemsFromContainer_00898c40.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GiveHeroItemsFromContainer_00898c40.cpp
+@@ -111,12 +111,11 @@ class CPlayer { public: CThingPlayerCreature* GetPControlledCreature() const; };
+ //   GetMainPlayerNumber 0x00449700).
+ #include "engine/CPlayerManager.h"
+     // 0x00449970
+-// NF52 (round 7): the running script process at 0x013D2838 is the established ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A
+-// (descriptive, the spelling of the landed 0x00A44660 InternalSwitchToProcess / 0x00A44880 RunSuspendableProcess that store it) over
++// NF52 (round 7): the running script process at 0x013D2838 is CASuspendableProcess::PActiveProcess (Ego_r.pdb / FableWin.pdb), over
+ // engine/CSuspendableProcessMicrothread.h: StopRunning +0x05 (CASuspendableProcess) and the slot-2 virtual SuspendSuspendableProcess
+ // (the frame yield). Was the local CScriptRunner stand-in (m_bStopRequested / YieldFrame).
++#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
+ #include "engine/CSuspendableProcessMicrothread.h"
+-extern CSuspendableProcessMicrothread* g_pScriptRunner;   // 0x013D2838
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
+@@ -136,7 +135,7 @@ bool CGameScriptInterface::GiveHeroItemsFromContainer(const CScriptThing& contai
+                     isReward = tc->GetClassName() == rewardClass;
+                 }
+                 if (isReward && static_cast<CTCContainerRewardHero*>(tc)->RewardHeroWithItems()) {
+-                    if (g_pScriptRunner) {
++                    if (CASuspendableProcess::GetPActiveProcess()) {
+                         const_cast<CGameScriptInterface*>(this)->NewScriptFrame();
+                         const_cast<CGameScriptInterface*>(this)->NewScriptFrame();
+                     }
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_GiveHeroObject_008902e0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_GiveHeroObject_008902e0.cpp
+index f962ca2c7b..d9badba032 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GiveHeroObject_008902e0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GiveHeroObject_008902e0.cpp
+@@ -41,8 +41,8 @@
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ 
+-class CSuspendableProcessMicrothread;
+-extern CSuspendableProcessMicrothread* g_pScriptRunner;
++#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
++#include "engine/CSuspendableProcessMicrothread.h"
+ 
+ void CGameScriptInterface::GiveHeroObject(const CCharString& name, long slot, bool silent) const
+ {
+@@ -53,7 +53,7 @@ void CGameScriptInterface::GiveHeroObject(const CCharString& name, long slot, bo
+     if (!hero || hero->IsDead())
+         return;
+     hero->CreateAndAddObjectToInventory(index, slot, silent, "");
+-    if (!silent && g_pScriptRunner) {
++    if (!silent && CASuspendableProcess::GetPActiveProcess()) {
+         const_cast<CGameScriptInterface*>(this)->NewScriptFrame();
+         const_cast<CGameScriptInterface*>(this)->NewScriptFrame();
+     }
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_StartScriptingEntity_0089b5b0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_StartScriptingEntity_0089b5b0.cpp
+index 6017222514..0a01a19cb8 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_StartScriptingEntity_0089b5b0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_StartScriptingEntity_0089b5b0.cpp
+@@ -6,7 +6,7 @@
+ // Callees (PDB spellings): CScriptThing slots 75 IsAlive / 11 GetPThing, CBaseIntelligentPointer ctor 0x00A01B10 / GetPItem
+ //   0x00A01B50 / SetPItem 0x00A01B90 / dtor 0x00A01C10, CThingAICreature::GetCurrentStateGroupScriptPriority() const 0x006D5AD0,
+ //   CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound 0x0040F020 (GetTC, TCI_SCRIPTED_CONTROL 31), CTCScriptedControl::IsLocked()
+-//   (inline, +0x18), g_pScriptRunner 0x013D2838 (CASuspendableProcess::StopRunning +5), own slot 7 NewScriptFrame,
++//   (inline, +0x18), PActiveProcess 0x013D2838 (CASuspendableProcess::StopRunning +5), own slot 7 NewScriptFrame,
+ //   CScriptGameResourceObjectScriptedThing ctor 0x009039D0 (operator new 0x00BFEA1A, 0x28 bytes),
+ //   CScriptGameResourceObjectScriptedThingBase::SetImplementation 0x008AB960 / operator= 0x008ABD10 (out of line),
+ //   CScriptGameResourceObjectScriptedThing::CreateNullHandle 0x00903810 (static fastcall), CBaseObject dtor 0x0099A430,
+@@ -51,11 +51,11 @@
+ #include "engine/CTCScriptedControl.h"
+ #include "engine/CIntelligentPointer.h"
+ #include "engine/CScriptGameResourceObjectScriptedThing.h"
++#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
+ #include "engine/CSuspendableProcessMicrothread.h"
+ #include "engine/CGameScriptInterface.h"
+ #include "engine/CScriptThing.h"
+ 
+-extern CSuspendableProcessMicrothread* g_pScriptRunner;                  // 0x013D2838
+ 
+ bool CGameScriptInterface::StartScriptingEntity(const CScriptThing& thing, CScriptGameResourceObjectScriptedThingBase& resource, EScriptAIPriority priority)
+ {
+@@ -67,7 +67,7 @@ bool CGameScriptInterface::StartScriptingEntity(const CScriptThing& thing, CScri
+         CTCScriptedControl* control;
+         pthing->GetTC(&control);
+         while (control->IsLocked()) {
+-            if (!thing.IsAlive() || g_pScriptRunner->StopRunning)
++            if (!thing.IsAlive() || CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
+                 return false;
+             NewScriptFrame();
+         }
+diff --git a/rebuild/src/compiled/00/8e/NCreatureModeCModeIntangible_CModeIntangible_008e72d0.cpp b/rebuild/src/compiled/00/8e/NCreatureModeCModeIntangible_CModeIntangible_008e72d0.cpp
+index 20f05ac099..24b57b3cec 100644
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeIntangible_CModeIntangible_008e72d0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeIntangible_CModeIntangible_008e72d0.cpp
+@@ -21,12 +21,14 @@ public:unsigned long GetLength()const{return StringLength;}const T*PeekData()con
+ };
+ class CCharStringData {public:CBasicString<char>Data;protected:long NoRefs;};
+ #pragma pack(pop)
+-extern const char CUnprovenGlobal_0129aaf4[1];
+-class CCharString {protected:CCharStringData*PStringData;public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++protected:CCharStringData*PStringData;public:
+     CCharString();CCharString(const char*,long=-1);~CCharString();
+     const CCharString&operator=(const CCharString&);
+     long GetLength()const{return PStringData==0?0:(long)PStringData->Data.GetLength();}
+-    const char*GetAsCharArray()const{return PStringData==0?CUnprovenGlobal_0129aaf4:PStringData->Data.PeekData();}
++    const char*GetAsCharArray()const{return PStringData==0?&NullChar:PStringData->Data.PeekData();}
+ };
+ class CCRC {public:static unsigned long __fastcall Calc(unsigned long,const void*,unsigned long);};
+ class C3DVector;
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_GetRandomFlightPos_00912700.cpp b/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_GetRandomFlightPos_00912700.cpp
+index a9d556154f..1186049c58 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_GetRandomFlightPos_00912700.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupFlyingThingBase_GetRandomFlightPos_00912700.cpp
+@@ -5,7 +5,7 @@
+ //   bool is unused by retail.
+ // Callees: CAIStateGroupBase::PeekWorldMap 0x008FCFF0, CWorldMap::GetMapNumberAt (virtual slot 16), CThing::GetPos 0x004C73D0,
+ //   CTCCreatureNavigation::GetNavigatorType 0x006CB6A0 / SetNavigatorToType 0x006CBA80 / GetNearbyWanderPosition 0x006CB6E0,
+-//   CThingCreatureBase::GetHeightZBelowAt 0x00666D40, CWorldMap::GetThemeSizeZAt 0x0063A390; FlyingNavigatorType 0x0129CB44,
++//   CThingCreatureBase::GetHeightZBelowAt 0x00666D40, CWorldMap::GetThemeSizeZAt 0x0063A390; NAVIGATOR_TYPE_FLYER 0x0129CB44,
+ //   HeightProbeOffset 0x0138C500.
+ // NF41 (2026-11-16): moved off its FlyingMethods / CNavigationMethods / CThingRetail / CWorldMapMethods stand-ins onto the shared
+ //   engine/CAIStateGroup_FlyingThingBase.h (the include chain of the landed sibling 0x00912840) plus engine/CTCCreatureNavigation.h
+@@ -45,7 +45,7 @@
+ #include "engine/CWorldMap.h"
+ #include "engine/CTCCreatureNavigation.h"
+ #include "engine/CAIStateGroup_FlyingThingBase.h"
+-extern unsigned long FlyingNavigatorType;          // 0x0129CB44
++extern const unsigned long NAVIGATOR_TYPE_FLYER;   // 0x0129CB44
+ extern const C3DVector HeightProbeOffset;          // 0x0138C500
+ 
+ bool CAIStateGroup_FlyingThingBase::GetRandomFlightPos(const C3DVector& centre, float range, C3DVector& out, bool allowGround) const
+@@ -55,7 +55,7 @@ bool CAIStateGroup_FlyingThingBase::GetRandomFlightPos(const C3DVector& centre,
+     CTCCreatureNavigation* nav;
+     GetCreature().GetTC(TCI_NAVIGATION, &nav);
+     unsigned long oldType = nav->GetNavigatorType();
+-    nav->SetNavigatorToType(FlyingNavigatorType);
++    nav->SetNavigatorToType(NAVIGATOR_TYPE_FLYER);
+     if (!nav->GetNearbyWanderPosition(centre, range, out, true))
+         return false;
+     nav->SetNavigatorToType(oldType);
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupBoastingCrowdMember_IsRunnable_0095e790.cpp b/rebuild/src/compiled/00/95/CAIStateGroupBoastingCrowdMember_IsRunnable_0095e790.cpp
+index ec20617119..66623a9f76 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupBoastingCrowdMember_IsRunnable_0095e790.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupBoastingCrowdMember_IsRunnable_0095e790.cpp
+@@ -26,13 +26,10 @@ class CPlayer { public: CThingPlayerCreature* GetPControlledCreature() const; };
+ #include "engine/CPlayerManager.h"
+ class CTCCreatureGroupBoastingCrowd;
+             // 0x00449970
+-class CEngine
+-{ public:
+-    unsigned char _pad00[0x1c];
+-    CPlayerManager* PlayerManager;                  // +0x1c
+-    CPlayerManager* GetPlayerManager() const { return PlayerManager; }
+-};
+-extern CEngine* g_pEngine;                          // 0x013B86A0
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
++#include "engine/CMainGameComponent.h"
+ 
+ class CAIBrain
+ { public:
+@@ -87,7 +84,7 @@ struct CAIStateGroup_BoastingCrowdMember
+ 
+ bool CAIStateGroup_BoastingCrowdMember::IsRunnable()
+ {
+-    CThing* hero = g_pEngine->GetPlayerManager()->GetMainPlayer().GetPControlledCreature();
++    CThing* hero = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+     CCrowdGroup* group;
+     CTCBoastingCrowdControl* crowd;
+     if (hero && !hero->IsDead() && hero->GetTC(TCI_BOASTING_CROWD_CONTROL, &crowd))
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_GoToSpawnPoint_0095b020.cpp b/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_GoToSpawnPoint_0095b020.cpp
+index 7a29980758..f340f1a955 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_GoToSpawnPoint_0095b020.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_GoToSpawnPoint_0095b020.cpp
+@@ -47,7 +47,7 @@ class CThingCreatureBase : public CThing { public: };
+ class CTCCreatureNavigation { public:
+     void SetNavigatorToType(unsigned long);         // 0x006CBA80
+ };
+-extern long g_NavigatorTypeHover;               // 0x0129CB44
++extern const unsigned long NAVIGATOR_TYPE_FLYER;   // 0x0129CB44
+ extern const unsigned long NAVIGATOR_TYPE_A_STAR;   // 0x0129CBA4 (NF95 q11442: FableWin public ?NAVIGATOR_TYPE_A_STAR@@3KB, value 3; was g_NavigatorTypeDefault)
+ class CWorld {
+ public:
+@@ -132,7 +132,7 @@ void CAIStateGroup_HoverHornetQueen::GoToSpawnPoint()
+         CInterfaceMap::value_type* it = map->LowerBound(type);
+         nav = (CTCCreatureNavigation*)((it == map->end() || 7 < it->first) ? map->end() : it)->second;
+     }
+-    nav->SetNavigatorToType(g_NavigatorTypeHover);
++    nav->SetNavigatorToType(NAVIGATOR_TYPE_FLYER);
+     CThing* found = 0;
+     long index;
+     if (FirstSpawn) {
+diff --git a/rebuild/src/compiled/00/98/CThreadedFile_AddObject_0098f350.cpp b/rebuild/src/compiled/00/98/CThreadedFile_AddObject_0098f350.cpp
+index 18d2e06d93..6083f47004 100644
+--- a/rebuild/src/compiled/00/98/CThreadedFile_AddObject_0098f350.cpp
++++ b/rebuild/src/compiled/00/98/CThreadedFile_AddObject_0098f350.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?AddObject@CThreadedFile@@QAEKABVCThreadedFileObjectDesc@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0098F350, length 19 bytes (+ int3 padding), thiscall `ret 4`.
+ // Callee: CThreadedFileManager::AddObject(const CThreadedFileObjectDesc&, CThreadedFile&) @ 0x0098F0F0 (landed, `ret 8`)
+-//         on g_ThreadedFileManager @ 0x013BC870.
++//         on Manager @ 0x013BC870.
+ // Callers: CBankFileAsync::RestartReads 0x009D5A90 and CBankFileAsyncEntry::SetupRead 0x009D5970 (landed; they declare
+ // this body as CThreadedFile::AddObject / QueueRead) and 0x009D5650.
+ // Shape: arguments pushed right to left -- `this` (ecx) first, then the descriptor -- and the manager's result passes
+@@ -14,9 +14,10 @@ class CThreadedFileManager {
+ public:
+     unsigned long AddObject(const CThreadedFileObjectDesc& desc, CThreadedFile& file);   // 0x0098F0F0 (Ego_r + FableWin: CThreadedFile&)
+ };
+-extern CThreadedFileManager g_ThreadedFileManager;    // 0x013BC870
+ 
+ class CThreadedFile {
++private:
++    static CThreadedFileManager Manager;           // 0x013BC870
+ public:
+     void* m_vtable;                                    // +0x00
+     long  DeviceID;                                    // +0x04
+@@ -25,5 +26,5 @@ public:
+ 
+ unsigned long CThreadedFile::AddObject(const CThreadedFileObjectDesc& desc)
+ {
+-    return g_ThreadedFileManager.AddObject(desc, *this);
++    return Manager.AddObject(desc, *this);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/98/CThreadedFile_Close_0098ec40.cpp b/rebuild/src/compiled/00/98/CThreadedFile_Close_0098ec40.cpp
+index 32486c1a1f..5946588a25 100644
+--- a/rebuild/src/compiled/00/98/CThreadedFile_Close_0098ec40.cpp
++++ b/rebuild/src/compiled/00/98/CThreadedFile_Close_0098ec40.cpp
+@@ -1,7 +1,7 @@
+ // CThreadedFile::Close() -- if the file handle is valid, makes the threaded-file manager drop requests still pending for this file, closes the handle, resets it to INVALID_HANDLE_VALUE and clears the open flags
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0098EC40, length 47 bytes.
+ // Callees: the threaded-file manager's pending-request purge @ 0x0098E7D0 (manifest
+-// "CThreadedFileManager_ProcessPendingRequests") on the global manager g_ThreadedFileManager @ 0x013BC870,
++// "CThreadedFileManager_ProcessPendingRequests") on the global manager Manager @ 0x013BC870,
+ // CloseHandle (IAT 0x0143FE30).
+ // Layout: PDB CThreadedFile (28 bytes): DeviceID +0x04, FileHandle +0x08, Filename (CWideString) +0x0c,
+ // Length +0x10, PhysicalSortKey +0x14, OpenedForWrite +0x18, OpenFlag +0x19 (no engine header).
+@@ -14,13 +14,15 @@ class CThreadedFile;
+ class CThreadedFileManager { public:
+     void CloseAllStreamsForFile(CThreadedFile* file);   // 0x0098E7D0; NF296: PDB name, was RemovePendingRequests
+ };
+-extern CThreadedFileManager g_ThreadedFileManager;    // 0x013BC870
+ 
+ class CWideString { public:
+     void* m_pData;
+ };
+ 
+-class CThreadedFile { public:
++class CThreadedFile {
++private:
++    static CThreadedFileManager Manager;           // 0x013BC870
++public:
+     void*         m_vtable;                        // +0x00
+     long          DeviceID;                        // +0x04 EThreadedFileDeviceID
+     void*         FileHandle;                      // +0x08
+@@ -35,7 +37,7 @@ class CThreadedFile { public:
+ void CThreadedFile::Close()
+ {
+     if (FileHandle != (void*)-1) {
+-        g_ThreadedFileManager.CloseAllStreamsForFile(this);
++        Manager.CloseAllStreamsForFile(this);
+         CloseHandle(FileHandle);
+         FileHandle = (void*)-1;
+         OpenFlag = false;
+diff --git a/rebuild/src/compiled/00/98/CThreadedFile_FinishAndGetFileHandle_0098ec70.cpp b/rebuild/src/compiled/00/98/CThreadedFile_FinishAndGetFileHandle_0098ec70.cpp
+index f9b258d866..72e46a91be 100644
+--- a/rebuild/src/compiled/00/98/CThreadedFile_FinishAndGetFileHandle_0098ec70.cpp
++++ b/rebuild/src/compiled/00/98/CThreadedFile_FinishAndGetFileHandle_0098ec70.cpp
+@@ -9,10 +9,12 @@ class CThreadedFileManager
+ };
+ 
+ // Global manager instance at 0x13bc870
+-extern CThreadedFileManager g_ThreadedFileManager;
+ 
+ class CThreadedFile
+-{ public:
++{
++private:
++    static CThreadedFileManager Manager;           // 0x013BC870
++public:
+     int   field_0;   // +0
+     int   DeviceID;   // +4
+     void* handle;    // +8
+@@ -24,7 +26,7 @@ void* CThreadedFile::FinishAndGetFileHandle()
+ {
+     if (this->handle != (void*)-1)
+     {
+-        g_ThreadedFileManager.CloseAllStreamsForFile(this);
++        Manager.CloseAllStreamsForFile(this);
+     }
+     return this->handle;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/98/CThreadedFile_RemoveObject_0098ec90.cpp b/rebuild/src/compiled/00/98/CThreadedFile_RemoveObject_0098ec90.cpp
+index aa9e8a0393..6511bc4cee 100644
+--- a/rebuild/src/compiled/00/98/CThreadedFile_RemoveObject_0098ec90.cpp
++++ b/rebuild/src/compiled/00/98/CThreadedFile_RemoveObject_0098ec90.cpp
+@@ -3,16 +3,17 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0098EC90, 10 bytes: `mov ecx, offset 0x013BC870 ; jmp 0x0098EB20`.
+ // Shape (family K004, representative 0x0048573D): a forwarder whose only work is a member call on one global object, which
+ //   VC7.1 emits as the `this` load and a tail jump.
+-// Identity (proven): FableWin.pdb ?RemoveObject@CThreadedFile@@QAE_NK@Z and ?GetManager@CThreadedFile@@SIPAVCThreadedFileManager@@XZ; the jump target 0x0098EB20 is CThreadedFileManager::RemoveObject (locks, finds the id, frees an idle object and returns true, false while it is in flight); its callers, ~CBankFileAsyncData 0x009D61F0, spin on it with Sleep(0); the global 0x013BC870 is bound ?g_ThreadedFileManager@@3VCThreadedFileManager@@A (the label for 0x0098EC90 ?HasReadFinished@CThreadedFile@@ is a stand-in).
++// Identity (proven): FableWin.pdb ?RemoveObject@CThreadedFile@@QAE_NK@Z and ?GetManager@CThreadedFile@@SIPAVCThreadedFileManager@@XZ; the jump target 0x0098EB20 is CThreadedFileManager::RemoveObject (locks, finds the id, frees an idle object and returns true, false while it is in flight); its callers, ~CBankFileAsyncData 0x009D61F0, spin on it with Sleep(0); the global 0x013BC870 is bound ?Manager@@3VCThreadedFileManager@@A (the label for 0x0098EC90 ?HasReadFinished@CThreadedFile@@ is a stand-in).
+ #include "fable_compiler.h"
+ class CThreadedFileManager {
+ public:
+     bool RemoveObject(unsigned long id);                 // 0x0098EB20
+ };
+-extern CThreadedFileManager g_ThreadedFileManager;       // 0x013BC870
+ class CThreadedFile {
++private:
++    static CThreadedFileManager Manager;           // 0x013BC870
+ public:
+-    static FABLE_FORCEINLINE CThreadedFileManager* __fastcall GetManager() { return &g_ThreadedFileManager; }
++    static FABLE_FORCEINLINE CThreadedFileManager* __fastcall GetManager() { return &Manager; }
+     bool RemoveObject(unsigned long id);
+ };
+ bool CThreadedFile::RemoveObject(unsigned long id)
+diff --git a/rebuild/src/compiled/00/99/CAFile_GetAbsoluteFilePath_00998250.cpp b/rebuild/src/compiled/00/99/CAFile_GetAbsoluteFilePath_00998250.cpp
+index d12c0570e2..faa9b8bbc5 100644
+--- a/rebuild/src/compiled/00/99/CAFile_GetAbsoluteFilePath_00998250.cpp
++++ b/rebuild/src/compiled/00/99/CAFile_GetAbsoluteFilePath_00998250.cpp
+@@ -19,7 +19,6 @@
+ #include <string.h>
+ #pragma intrinsic(strcmp)
+ extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-extern const char g_emptyLiteral_0129aaf4[];            // 0x0129AAF4: ""
+ 
+ template <class T> class CBasicString { public:                               // CBasicString<char>
+     char*         PData;                                // +0x00
+@@ -32,6 +31,8 @@ class CCharStringData { public:
+ 
+ class CCharString
+ {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ public:
+     CCharStringData* PStringData;                       // +0x00
+     CCharString();                                      // 0x0099E4B0
+@@ -43,7 +44,7 @@ public:
+     void Truncate(unsigned long length);                // 0x0099F2A0
+     CCharString GetSubString(unsigned long start, unsigned long end) const;   // 0x0099EC70
+     long GetLength() const { return PStringData == 0 ? 0 : PStringData->Data.StringLength; }
+-    const char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->Data.PData; }
++    const char* GetString() const { return PStringData == 0 ? &NullChar : PStringData->Data.PData; }
+     char operator[](long index) const { return GetString()[index]; }
+     FABLE_FORCEINLINE bool operator==(const char* text) const
+     {
+diff --git a/rebuild/src/compiled/00/99/CAFile_GetCopyFilename_00997bb0.cpp b/rebuild/src/compiled/00/99/CAFile_GetCopyFilename_00997bb0.cpp
+index df0df60f0a..048de8b40c 100644
+--- a/rebuild/src/compiled/00/99/CAFile_GetCopyFilename_00997bb0.cpp
++++ b/rebuild/src/compiled/00/99/CAFile_GetCopyFilename_00997bb0.cpp
+@@ -12,11 +12,12 @@
+ //   time from the right as digit * 10^(n-1) through the float pow overload (the inline powf's float result is stored and
+ //   the register copy used), added with the implicit long conversion (fiadd, then __ftol2).
+ #include <math.h>
+-extern const char g_emptyLiteral_0129aaf4[];            // 0x0129AAF4: ""
+ 
+ class CCharStringData;
+ class CCharString
+ {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ public:
+     CCharStringData* PStringData;                       // +0x00 {PData +0, StringLength +4}
+     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+@@ -26,7 +27,7 @@ public:
+     const CCharString& operator+=(const CCharString& other); // 0x0099F0A0
+     CCharString GetSubString(unsigned long start, unsigned long end) const;   // 0x0099EC70
+     long GetLength() const { return PStringData == 0 ? 0 : ((const long*)PStringData)[1]; }
+-    const char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : *(const char* const*)PStringData; }
++    const char* GetString() const { return PStringData == 0 ? &NullChar : *(const char* const*)PStringData; }
+     char operator[](long index) const { return GetString()[index]; }
+ };
+ CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+diff --git a/rebuild/src/compiled/00/99/CAFile_ParserReadPastComponent_00998010.cpp b/rebuild/src/compiled/00/99/CAFile_ParserReadPastComponent_00998010.cpp
+index 40c54b5cad..c885e9b175 100644
+--- a/rebuild/src/compiled/00/99/CAFile_ParserReadPastComponent_00998010.cpp
++++ b/rebuild/src/compiled/00/99/CAFile_ParserReadPastComponent_00998010.cpp
+@@ -24,7 +24,6 @@
+ #include <string.h>
+ #pragma intrinsic(strcmp)
+ 
+-extern const char g_emptyLiteral_0129aaf4[];            // 0x0129AAF4: ""
+ 
+ template <class T> class CBasicString { public:                               // CBasicString<char> (packed 13 bytes in retail)
+     char*         PData;                                // +0x00
+@@ -37,6 +36,8 @@ class CCharStringData { public:
+ 
+ class CCharString
+ {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ public:
+     CCharStringData* PStringData;                       // +0x00
+     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+@@ -44,7 +45,7 @@ public:
+     const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
+     CCharString GetSubString(unsigned long start, unsigned long end) const;   // 0x0099EC70
+     long GetLength() const { return PStringData == 0 ? 0 : PStringData->Data.StringLength; }
+-    const char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->Data.PData; }
++    const char* GetString() const { return PStringData == 0 ? &NullChar : PStringData->Data.PData; }
+     char operator[](long index) const { return GetString()[index]; }
+     FABLE_FORCEINLINE bool operator==(const char* text) const
+     {
+diff --git a/rebuild/src/compiled/00/99/CCharString_RemoveWhiteSpaceBegin_0099f450.cpp b/rebuild/src/compiled/00/99/CCharString_RemoveWhiteSpaceBegin_0099f450.cpp
+index 78d9987a0c..452d878701 100644
+--- a/rebuild/src/compiled/00/99/CCharString_RemoveWhiteSpaceBegin_0099f450.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_RemoveWhiteSpaceBegin_0099f450.cpp
+@@ -20,11 +20,12 @@ class CCharStringData { public:                      // 17 bytes
+     long          NoRefs;                     // +0x0d
+ };
+ #pragma pack(pop)
+-extern char g_EmptyCharString[];              // 0x0129AAF4
+ 
+ // NF479 (Codex pass 29 name fixes): the live-string count at 0x013BD800 is the protected static ?NoStrings@CCharString@@1JA (raw Ego_r /
+ //   FableWin / Ego_d PDB publics; was the free ?g_CCharStringInstanceCount@@3JA).
+ class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ protected:
+     static long NoStrings;                    // 0x013BD800
+ public:
+@@ -49,7 +50,7 @@ public:
+     protected: void UnassignString(); public:                    // 0x0099E9B0
+     CCharString GetSubString(unsigned long start, unsigned long count) const;   // 0x0099EC70
+     unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
+-    const char* GetText() const { return PStringData == 0 ? g_EmptyCharString : PStringData->PData; }
++    const char* GetText() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
+     void RemoveWhiteSpaceBegin();
+     void RemoveWhiteSpaceEnd();
+ };
+diff --git a/rebuild/src/compiled/00/99/CCharString_RemoveWhiteSpaceEnd_0099f4d0.cpp b/rebuild/src/compiled/00/99/CCharString_RemoveWhiteSpaceEnd_0099f4d0.cpp
+index e0364be830..559d2104f5 100644
+--- a/rebuild/src/compiled/00/99/CCharString_RemoveWhiteSpaceEnd_0099f4d0.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_RemoveWhiteSpaceEnd_0099f4d0.cpp
+@@ -19,9 +19,10 @@ class CCharStringData { public:                      // 17 bytes
+     long          NoRefs;                     // +0x0d
+ };
+ #pragma pack(pop)
+-extern char g_EmptyCharString[];              // 0x0129AAF4
+ 
+ class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ public:
+     CCharStringData* PStringData;             // +0x00
+     ~CCharString()                            // 0x0099EAE0, inlined
+@@ -44,7 +45,7 @@ public:
+     protected: void UnassignString(); public:                    // 0x0099E9B0
+     CCharString GetSubString(unsigned long start, unsigned long count) const;   // 0x0099EC70
+     unsigned long GetLength() const { unsigned long length; if (PStringData == 0) length = 0; else length = PStringData->StringLength; return length; }
+-    const char* GetText() const { return PStringData == 0 ? g_EmptyCharString : PStringData->PData; }
++    const char* GetText() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
+     void RemoveWhiteSpaceBegin();
+     void RemoveWhiteSpaceEnd();
+ protected:
+diff --git a/rebuild/src/compiled/00/99/CDataOutputStream_WriteNullTerminatedString_00995ae0.cpp b/rebuild/src/compiled/00/99/CDataOutputStream_WriteNullTerminatedString_00995ae0.cpp
+index 02bc4e9bad..f17ec04b6b 100644
+--- a/rebuild/src/compiled/00/99/CDataOutputStream_WriteNullTerminatedString_00995ae0.cpp
++++ b/rebuild/src/compiled/00/99/CDataOutputStream_WriteNullTerminatedString_00995ae0.cpp
+@@ -9,12 +9,15 @@ class CCharStringData { public:
+     char* text;                                // +0x00
+     long  length;                              // +0x04
+ };
+-extern char g_EmptyCharString_0129AAF4[1];    // 0x0129AAF4
+ 
+-class CCharString { public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++    friend class CDataOutputStream;
++public:
+     CCharStringData* m_pStringData;            // +0x00 CCharString::PStringData
+     // null case written first: the data load is the taken branch (the landed CAnimFilterOfGroup accessors)
+-    const char* GetText() const { return m_pStringData == 0 ? g_EmptyCharString_0129AAF4 : m_pStringData->text; }
++    const char* GetText() const { return m_pStringData == 0 ? &NullChar : m_pStringData->text; }
+     long GetLength() const { return m_pStringData == 0 ? 0 : m_pStringData->length; }
+ };
+ 
+@@ -30,7 +33,7 @@ class CDataOutputStream { public:                     // engine/CDataOutputStrea
+ 
+ void CDataOutputStream::WriteNullTerminatedString(const CCharString& text)
+ {
+-    const char* characters = g_EmptyCharString_0129AAF4;
++    const char* characters = &CCharString::NullChar;
+     long length;
+     if (text.m_pStringData) {
+         characters = text.m_pStringData->text;
+diff --git a/rebuild/src/compiled/00/99/CThreadedFile_scalardeletingdestructor_00991450.cpp b/rebuild/src/compiled/00/99/CThreadedFile_scalardeletingdestructor_00991450.cpp
+index d1c35ee03a..5cac366331 100644
+--- a/rebuild/src/compiled/00/99/CThreadedFile_scalardeletingdestructor_00991450.cpp
++++ b/rebuild/src/compiled/00/99/CThreadedFile_scalardeletingdestructor_00991450.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ??_GCThreadedFile
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00991450, length 88 bytes (vtable 0x0129A158 slot 0).
+ // Callees: the threaded-file manager's pending-request purge @ 0x0098E7D0 on the global manager
+-// g_ThreadedFileManager @ 0x013BC870, CloseHandle (IAT 0x0143FE30), CWideString::~CWideString @ 0x0099B510,
++// Manager @ 0x013BC870, CloseHandle (IAT 0x0143FE30), CWideString::~CWideString @ 0x0099B510,
+ // CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300, operator delete @ 0x00BFE9BC.
+ // Layout: PDB CThreadedFile (28 bytes): DeviceID +0x04, FileHandle +0x08, Filename (CWideString) +0x0c,
+ // Length +0x10, PhysicalSortKey +0x14, OpenedForWrite +0x18, OpenFlag +0x19.
+@@ -19,7 +19,6 @@ class CThreadedFile;
+ class CThreadedFileManager { public:
+     void CloseAllStreamsForFile(CThreadedFile* file);   // 0x0098E7D0; NF296: PDB name, was RemovePendingRequests
+ };
+-extern CThreadedFileManager g_ThreadedFileManager;    // 0x013BC870
+ 
+ class CWideString { public:
+     void* m_pData;
+@@ -33,7 +32,10 @@ protected:                                      // root polymorphic base
+     virtual ~CBaseClassNonCopyable();                              // 0x0099A300
+ };
+ 
+-class CThreadedFile : public CBaseClassNonCopyable { public:                     // vtable 0x0129A158
++class CThreadedFile : public CBaseClassNonCopyable {
++private:
++    static CThreadedFileManager Manager;           // 0x013BC870
++public: // vtable 0x0129A158
+     long          DeviceID;                        // +0x04 EThreadedFileDeviceID
+     void*         FileHandle;                      // +0x08
+     CWideString   Filename;                        // +0x0c
+@@ -44,7 +46,7 @@ class CThreadedFile : public CBaseClassNonCopyable { public:
+     FABLE_FORCEINLINE void Close()
+     {
+         if (FileHandle != (void*)-1) {
+-            g_ThreadedFileManager.CloseAllStreamsForFile(this);
++            Manager.CloseAllStreamsForFile(this);
+             CloseHandle(FileHandle);
+             FileHandle = (void*)-1;
+             OpenFlag = false;
+diff --git a/rebuild/src/compiled/00/9b/CPersistContext_TransferObjectLoadText_009bba40.cpp b/rebuild/src/compiled/00/9b/CPersistContext_TransferObjectLoadText_009bba40.cpp
+index 68991391e2..164aacc01a 100644
+--- a/rebuild/src/compiled/00/9b/CPersistContext_TransferObjectLoadText_009bba40.cpp
++++ b/rebuild/src/compiled/00/9b/CPersistContext_TransferObjectLoadText_009bba40.cpp
+@@ -24,13 +24,14 @@ class CCharStringData { public:
+     long             NoRefs;
+ };
+ #pragma pack(pop)
+-extern char g_emptyLiteral_0129aaf4[];          // 0x0129AAF4: ""
+ class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ public:
+     CCharStringData* PStringData;
+     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+     ~CCharString();                             // 0x0099EAE0
+-    char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->Data.PData; }
++    const char* GetString() const { return PStringData == 0 ? &NullChar : PStringData->Data.PData; }
+     bool operator==(const char* text) const
+     {
+         if (PStringData == 0) {
+@@ -110,7 +111,7 @@ void CPersistContext::TransferObjectLoadText(const char* name, CPersistContext_T
+         if (parser.ReadAsSymbol() == ";") {
+             long end = parser.CursorPos.StringPos;
+             if (PStringToClean) {
+-                char* text = PStringToClean->GetString();
++                char* text = const_cast<char*>(PStringToClean->GetString());
+                 for (long i = start; i < end; ++i)
+                     if (text[i] != '\n')
+                         text[i] = ' ';
+diff --git a/rebuild/src/compiled/00/9c/CBankFileEntryUpdateData_Equals_009cc750.cpp b/rebuild/src/compiled/00/9c/CBankFileEntryUpdateData_Equals_009cc750.cpp
+index 110d9eb8fe..7af4d4c99d 100644
+--- a/rebuild/src/compiled/00/9c/CBankFileEntryUpdateData_Equals_009cc750.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFileEntryUpdateData_Equals_009cc750.cpp
+@@ -16,12 +16,14 @@
+ // Size +4 schar).
+ extern "C" int __cdecl _stricmp(const char* a, const char* b); // 0x00BFEBA8 MSVCR71 _stricmp (import thunk)
+ void __cdecl operator delete(void* p);             // 0x00BFE9BC
+-extern const char g_emptyString[];                 // "" @ 0x0129AAF4
+ 
+ class CCharStringData { public: const char* Text; };
+-class CCharString { public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++public:
+     CCharStringData* PStringData;
+-    const char* c_str() const { if (PStringData == 0) return g_emptyString; return PStringData->Text; }
++    const char* c_str() const { if (PStringData == 0) return &NullChar; return PStringData->Text; }
+ };
+ #include "engine/CArray.h"
+ template <class T, int N> class CSmallVector { public:
+diff --git a/rebuild/src/compiled/00/9c/CBankFile_InitEntry_009ce050.cpp b/rebuild/src/compiled/00/9c/CBankFile_InitEntry_009ce050.cpp
+index 6013a00404..4ccc4408e8 100644
+--- a/rebuild/src/compiled/00/9c/CBankFile_InitEntry_009ce050.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_InitEntry_009ce050.cpp
+@@ -15,17 +15,19 @@
+ extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+ inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+-extern const char g_emptyText_0129aaf4[];                  // 0x0129AAF4 ("", CCharString's empty text)
+ class CCharStringData { public:
+     const char*   PData;                                   // +0
+     unsigned long StringLength;                            // +4
+ };
+-class CCharString { public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++public:
+     CCharStringData* PStringData;
+     CCharString(const CCharString& other);                 // 0x0099EC30
+     ~CCharString();                                        // 0x0099EAE0
+     CCharString GetAsLowerCase() const;                    // 0x0099ED10
+-    const char* GetData() const { return PStringData == 0 ? g_emptyText_0129aaf4 : PStringData->PData; }
++    const char* GetData() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
+     unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
+     bool IsEmpty() const { return PStringData == 0 || PStringData->StringLength == 0; }
+ };
+diff --git a/rebuild/src/compiled/00/9e/CConsole_ConsoleRunScript_009ecb70.cpp b/rebuild/src/compiled/00/9e/CConsole_ConsoleRunScript_009ecb70.cpp
+index 8b63f30626..9525ea2e7b 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_ConsoleRunScript_009ecb70.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_ConsoleRunScript_009ecb70.cpp
+@@ -16,7 +16,6 @@
+ //   addressed through the constructor's eax, DIFFER 257v255); it is built before ToLower runs and dies after it.
+ #include "fable_compiler.h"
+ #include <string.h>
+-extern char g_emptyString[];                            // 0x0129AAF4
+ struct CStringData { char* Text; long Length; };
+ class CWideString {
+ public:
+@@ -24,6 +23,8 @@ public:
+     ~CWideString();                                     // 0x0099B510
+ };
+ class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ public:
+     CStringData* PStringData;
+     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+@@ -33,7 +34,7 @@ public:
+     const CCharString& operator+=(const char* text);          // 0x0099F100
+     CWideString ToWideString() const;                   // 0x0099E480
+     long Length() const { return PStringData == 0 ? 0 : PStringData->Length; }
+-    const char* c_str() const { return PStringData == 0 ? g_emptyString : PStringData->Text; }
++    const char* c_str() const { return PStringData == 0 ? &NullChar : PStringData->Text; }
+     FABLE_FORCEINLINE bool EndsWith(const CCharString& suffix) const
+     {
+         long offset = Length() - suffix.Length();
+diff --git a/rebuild/src/compiled/00/a3/C3DMeshObject_GetHelperPointPositionAnimated_00a36350.cpp b/rebuild/src/compiled/00/a3/C3DMeshObject_GetHelperPointPositionAnimated_00a36350.cpp
+index 53e111cdf9..e6ddc95878 100644
+--- a/rebuild/src/compiled/00/a3/C3DMeshObject_GetHelperPointPositionAnimated_00a36350.cpp
++++ b/rebuild/src/compiled/00/a3/C3DMeshObject_GetHelperPointPositionAnimated_00a36350.cpp
+@@ -19,11 +19,13 @@ class CCharStringData { public:
+     const char*   m_pChars;                        // +0x00
+     unsigned long m_length;                        // +0x04
+ };
+-extern const char g_emptyLiteral_0129aaf4[];       // 0x0129AAF4: ""
+-class CCharString { public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++public:
+     CCharStringData* m_pStringData;
+     unsigned long GetLength() const { return m_pStringData == 0 ? 0 : m_pStringData->m_length; }
+-    const char* GetChars() const { return m_pStringData == 0 ? g_emptyLiteral_0129aaf4 : m_pStringData->m_pChars; }
++    const char* GetChars() const { return m_pStringData == 0 ? &NullChar : m_pStringData->m_pChars; }
+ };
+ class CCRC {
+ public:
+diff --git a/rebuild/src/compiled/00/a3/C3DMeshObject_GetNoHelperPoints_00a36140.cpp b/rebuild/src/compiled/00/a3/C3DMeshObject_GetNoHelperPoints_00a36140.cpp
+index b94d8cc43b..cae34dc70b 100644
+--- a/rebuild/src/compiled/00/a3/C3DMeshObject_GetNoHelperPoints_00a36140.cpp
++++ b/rebuild/src/compiled/00/a3/C3DMeshObject_GetNoHelperPoints_00a36140.cpp
+@@ -17,11 +17,13 @@ class CCharStringData { public:
+     const char*   m_pChars;                        // +0x00
+     unsigned long m_length;                        // +0x04
+ };
+-extern const char g_emptyLiteral_0129aaf4[];       // 0x0129AAF4: ""
+-class CCharString { public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++public:
+     CCharStringData* m_pStringData;
+     unsigned long GetLength() const { return m_pStringData == 0 ? 0 : m_pStringData->m_length; }
+-    const char* GetChars() const { return m_pStringData == 0 ? g_emptyLiteral_0129aaf4 : m_pStringData->m_pChars; }
++    const char* GetChars() const { return m_pStringData == 0 ? &NullChar : m_pStringData->m_pChars; }
+ };
+ class CCRC {
+ public:
+diff --git a/rebuild/src/compiled/00/a3/CCRCSymbolMap_FindSymbol_00a38420.cpp b/rebuild/src/compiled/00/a3/CCRCSymbolMap_FindSymbol_00a38420.cpp
+index 962ef11f20..35434f2e4e 100644
+--- a/rebuild/src/compiled/00/a3/CCRCSymbolMap_FindSymbol_00a38420.cpp
++++ b/rebuild/src/compiled/00/a3/CCRCSymbolMap_FindSymbol_00a38420.cpp
+@@ -15,12 +15,13 @@ class CCharStringData { public:                                    // CBasicStri
+     const char*   PData;                                    // +0x00
+     unsigned long StringLength;                             // +0x04
+ };
+-extern const char g_emptyLiteral_0129aaf4[];                // 0x0129AAF4: ""
+ class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ public:
+     CCharStringData* PStringData;
+     unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
+-    const char* GetPString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->PData; }
++    const char* GetPString() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
+ };
+ 
+ class CCRC {
+diff --git a/rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_InternalSwitchToProcess_00a44660.cpp b/rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_InternalSwitchToProcess_00a44660.cpp
+index f51c4de008..b14201e11b 100644
+--- a/rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_InternalSwitchToProcess_00a44660.cpp
++++ b/rebuild/src/compiled/00/a4/CSuspendableProcessMicrothread_InternalSwitchToProcess_00a44660.cpp
+@@ -5,8 +5,8 @@
+ // Name: Ego_r.pdb / FableWin.pdb `?InternalSwitchToProcess@CSuspendableProcessMicrothread@@KIXAAV1@@Z` (name set); the landed
+ //   caller CSuspendableProcessMicrothread::RunSuspendableProcess 0x00A44880 declares it the same way.
+ // Callees: MicroThread::SwitchToMicroThread(MicroThreadInfo*) 0x009D87F0 (`__fastcall`, bool, PDB
+-//   `?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z`). Global: the running process 0x013D2838 (the landed
+-//   neighbours call it g_pScriptRunner).
++//   `?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z`). Global: the running process 0x013D2838,
++//   CASuspendableProcess::PActiveProcess (Ego_r.pdb / FableWin.pdb).
+ // Layout (PDB): CSuspendableProcessMicrothread is 0x14 bytes, PMicrothread (MicroThreadInfo*) +0x10.
+ // Shape: an UNOPTIMISED TU (`#pragma optimize("", off)`, as the landed ctor 0x00A44740, Restart 0x00A447D0,
+ //   SuspendSuspendableProcess 0x00A44840 and RunSuspendableProcess 0x00A44880): ebp frame, the reference spilled to [ebp-4]
+@@ -18,6 +18,8 @@ bool __fastcall SwitchToMicroThread(MicroThreadInfo* info);     // 0x009D87F0
+ }
+ 
+ class CASuspendableProcess {
++protected:
++    static CASuspendableProcess* PActiveProcess;     // 0x013D2838
+ public:
+     virtual ~CASuspendableProcess();                 // 0x00A44610
+     bool  Running;                                   // +0x04
+@@ -35,11 +37,10 @@ protected:
+     static void __fastcall InternalSwitchToProcess(CSuspendableProcessMicrothread& process);
+ };
+ 
+-extern CSuspendableProcessMicrothread* g_pScriptRunner;     // 0x013D2838
+ 
+ void __fastcall CSuspendableProcessMicrothread::InternalSwitchToProcess(CSuspendableProcessMicrothread& process)
+ {
+-    g_pScriptRunner = &process;
++    PActiveProcess = &process;
+     MicroThread::SwitchToMicroThread(process.PMicrothread);
+-    g_pScriptRunner = 0;
++    PActiveProcess = 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a9/CMatrix4x4_AlignedPreScale_00a9d480.cpp b/rebuild/src/compiled/00/a9/CMatrix4x4_AlignedPreScale_00a9d480.cpp
+index 47e6489eea..fcd1f90127 100644
+--- a/rebuild/src/compiled/00/a9/CMatrix4x4_AlignedPreScale_00a9d480.cpp
++++ b/rebuild/src/compiled/00/a9/CMatrix4x4_AlignedPreScale_00a9d480.cpp
+@@ -15,5 +15,6 @@
+ #define FABLE_RETAIL_CMATRIX4X4
+ #define FABLE_RETAIL_CMATRIX4X4_ELEMENT_ACCESS
+ #define FABLE_RETAIL_CMATRIX4X4_ALIGNEDPRESCALE_OUTOFLINE
++#define FABLE_RETAIL_CMATRIX4X4_SIMD_ORIGINAL_FLAG    // GEnableSIMD 0x013D2880
+ #include "engine/CMatrix4x4.h"
+ #include "engine/CMatrix4x4AlignedSSE.h"
+diff --git a/rebuild/src/compiled/00/aa/C3DAnimFileSequenceChunk_GetChunkInfo_00aaf5b0.cpp b/rebuild/src/compiled/00/aa/C3DAnimFileSequenceChunk_GetChunkInfo_00aaf5b0.cpp
+index 34fb63f052..46923888ed 100644
+--- a/rebuild/src/compiled/00/aa/C3DAnimFileSequenceChunk_GetChunkInfo_00aaf5b0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimFileSequenceChunk_GetChunkInfo_00aaf5b0.cpp
+@@ -12,16 +12,18 @@
+ // Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class C3DAnimFileSequenceChunk); the local model
+ //   declares it public virtual const, returning const CCharString (the class already has its vptr, so nothing moves).
+ extern "C" int __cdecl _snprintf(char* buffer, unsigned int count, const char* format, ...);   // 0x00BFEB96
+-extern const char g_emptyLiteral_0129aaf4[];        // 0x0129AAF4: ""
+ 
+ class CCharStringData { public:
+     const char*   m_pChars;                         // +0x00
+     unsigned long m_length;                         // +0x04
+ };
+-class CCharString { public:
++class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
++public:
+     CCharStringData* m_pStringData;
+     CCharString(const char* text, long length);     // 0x0099EBF0
+-    const char* GetChars() const { return m_pStringData == 0 ? g_emptyLiteral_0129aaf4 : m_pStringData->m_pChars; }
++    const char* GetChars() const { return m_pStringData == 0 ? &NullChar : m_pStringData->m_pChars; }
+ };
+ 
+ class CMatrix3x4 { public: float m_row[3][4]; };           // 48 bytes
+diff --git a/rebuild/src/compiled/00/b6/CEngineWaterRenderer_ProcessSeaLoading_00b6dc40.cpp b/rebuild/src/compiled/00/b6/CEngineWaterRenderer_ProcessSeaLoading_00b6dc40.cpp
+index 3d8393c366..f6b515697c 100644
+--- a/rebuild/src/compiled/00/b6/CEngineWaterRenderer_ProcessSeaLoading_00b6dc40.cpp
++++ b/rebuild/src/compiled/00/b6/CEngineWaterRenderer_ProcessSeaLoading_00b6dc40.cpp
+@@ -31,7 +31,7 @@
+ #include "engine/CStaticMapBankFile.h"
+ #include "engine/CMemoryDataInputStream.h"
+ 
+-extern EThreadedFilePriority g_HighLoadingPriority;
++extern long StaticMapLoadingPriority;                 // 0x0139A728
+ 
+ void CEngineWaterRenderer::ReleaseSeaBuffers()
+ {
+@@ -73,7 +73,7 @@ bool CEngineWaterRenderer::ProcessSeaLoading()
+             if (smap_index) {
+                 LoadedOrLoadingSeaBodyID = RequestedSeaBodyID;
+                 LoadingSeaEntry = StaticMapBankFile->GetAsyncEntry(smap_index);
+-                LoadingSea = LoadingSeaEntry->BeginReadDataAutoAlloc(0, LoadingSeaEntry->GetDataSize(), g_HighLoadingPriority);
++                LoadingSea = LoadingSeaEntry->BeginReadDataAutoAlloc(0, LoadingSeaEntry->GetDataSize(), (EThreadedFilePriority)StaticMapLoadingPriority);
+                 return true;
+             } else {
+                 return false;
+diff --git a/rebuild/src/compiled/00/bb/CEngineClothRenderer_CalculateVertexNormals_00bb1f50.cpp b/rebuild/src/compiled/00/bb/CEngineClothRenderer_CalculateVertexNormals_00bb1f50.cpp
+index e8e22f8082..261c459949 100644
+--- a/rebuild/src/compiled/00/bb/CEngineClothRenderer_CalculateVertexNormals_00bb1f50.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineClothRenderer_CalculateVertexNormals_00bb1f50.cpp
+@@ -5,7 +5,7 @@
+ // Identity (two sources): Ego_r.pdb 0x00A67E10 / FableWin.pdb 0x02E76000 ?CalculateVertexNormals@CEngineClothRenderer@@AAEXABVCParticleSimulation@@ABVCParticleProgram@@@Z
+ //   (private); Ego_r donor order GetNormalBuffer 0x00A67D30 -> FrameStart -> CalculateVertexNormals = retail 0x00BB1E90 (called first) .. 0x00BB1F50.
+ // Callees: CEngineClothRenderer::GetNormalBuffer 0x00BB1E90, NVectorMath::GFClear4DVectors 0x00A5C300 / GFNormalise3DVectors 0x00A5C360;
+-//   the SSE flag g_SSEAvailable 0x013D2880.
++//   the SSE flag GEnableSIMD 0x013D2880.
+ // Retail-asm: 0x00BB209F `movaps xmm2,[esi+eax]` .. 0x00BB20B7 `shufps xmm0,xmm0,9` .. 0x00BB20C7 `mulps xmm0,xmm1` .. 0x00BB20DC `addps xmm1,xmm0` (block 0x00BB2079..0x00BB20ED, operands re-read from frame words, no aligned frame) -- the SSE triangle-normal block, reached only through the shared helper
+ //   engine/CEngineClothRendererSSE.h GF_SSE_ADD_TRIANGLE_NORMAL (evidence: that header). Per-site attempts table (ASM_RULES rule 4,
+ //   chunk 3017 NOTES.md + probe/asm/table.md): 31 plain-C++ spellings (x87 under /O2; scalar movss/mulss under /arch:SSE / SSE2) and
+@@ -24,6 +24,7 @@
+ #include "engine/C4DVector.h"
+ #include "engine/CParticleProgram.h"
+ #include "engine/CEngineClothRenderer.h"
++#define FABLE_RETAIL_VECTOR_NORMALISE_PASS29          // GEnableSIMD 0x013D2880
+ #include "engine/NVectorMath.h"
+ #include "engine/CEngineClothRendererSSE.h"
+ 
+@@ -41,7 +42,7 @@ void CEngineClothRenderer::CalculateVertexNormals(const CParticleSimulation& sim
+         unsigned long index0 = vertices[triangles[t].GetA()].PositionIndex;
+         unsigned long index1 = vertices[triangles[t].GetB()].PositionIndex;
+         unsigned long index2 = vertices[triangles[t].GetC()].PositionIndex;
+-        if (g_SSEAvailable) {
++        if (GEnableSIMD) {
+             GF_SSE_ADD_TRIANGLE_NORMAL(positions, normals, index0, index1, index2);
+         } else {
+             C3DVector p0 = positions[index0].ToC3DVector();
+diff --git a/rebuild/src/compiled/00/be/CEngineStaticMapFileBlockManager_AddRequest_00be06b0.cpp b/rebuild/src/compiled/00/be/CEngineStaticMapFileBlockManager_AddRequest_00be06b0.cpp
+index 663240826f..a020480438 100644
+--- a/rebuild/src/compiled/00/be/CEngineStaticMapFileBlockManager_AddRequest_00be06b0.cpp
++++ b/rebuild/src/compiled/00/be/CEngineStaticMapFileBlockManager_AddRequest_00be06b0.cpp
+@@ -6,7 +6,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE06B0, length 322 bytes, `ret 0Ch`.
+ // Callees: STLport _Rb_tree<long, pair<const long,CFileBlock> >::find 0x00BE08E0 and insert_unique(const V&) 0x00BE0BF0 (both out
+ // of line), CBankFileAsyncEntry::BeginReadDataAutoAlloc 0x009D6100, CBankFileAsyncData::ChangeLoadingPriority 0x009D5630,
+-// operator delete 0x00BFE9BC; g_HighLoadingPriority 0x0139A728.
++// operator delete 0x00BFE9BC; (EThreadedFilePriority)StaticMapLoadingPriority 0x0139A728.
+ // Layout: engine/CEngineStaticMapFileBlockManager.h (AsyncBankEntry +0, Blocks +8; CFileBlock RefCount / LowPriority / LoadingData).
+ // Shape: `data` is default-constructed and then assigned the returned pointer (CCountedPointer::operator= -> ShareData: Data and
+ // Info are taken only when the returned Info is not null, then the temporary dies); the CFileBlock is an aggregate initialised
+@@ -31,18 +31,18 @@ class CBankFileAsyncEntry {                        // no shared header: the one
+ public:
+     CCountedPointer<CBankFileAsyncData> BeginReadDataAutoAlloc(unsigned long offset, unsigned long size, EThreadedFilePriority priority);   // 0x009D6100
+ };
+-extern EThreadedFilePriority g_HighLoadingPriority;                       // 0x0139A728
++extern long StaticMapLoadingPriority;                 // 0x0139A728
+ void CEngineStaticMapFileBlockManager::AddRequest(long block, long size, bool lowPriority)
+ {
+     std::map<long,CFileBlock>::iterator it = Blocks.find(block);
+     if (it == Blocks.end()) {
+         CCountedPointer<CBankFileAsyncData> data;
+-        data = AsyncBankEntry->BeginReadDataAutoAlloc(block, size, lowPriority ? THREADED_FILE_PRIORITY_BELOW_NORMAL : g_HighLoadingPriority);
++        data = AsyncBankEntry->BeginReadDataAutoAlloc(block, size, lowPriority ? THREADED_FILE_PRIORITY_BELOW_NORMAL : (EThreadedFilePriority)StaticMapLoadingPriority);
+         CFileBlock fileBlock = { 1, lowPriority, data };
+         Blocks.insert(std::pair<const long,CFileBlock>(block, fileBlock));
+     } else {
+         if (!lowPriority && it->second.LowPriority)
+-            it->second.LoadingData->ChangeLoadingPriority(g_HighLoadingPriority);
++            it->second.LoadingData->ChangeLoadingPriority((EThreadedFilePriority)StaticMapLoadingPriority);
+         ++it->second.RefCount;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/cb/global_GiveGameInfo_00cbf6dc.cpp b/rebuild/src/compiled/00/cb/global_GiveGameInfo_00cbf6dc.cpp
+index a86a3e2c3e..6686e10961 100644
+--- a/rebuild/src/compiled/00/cb/global_GiveGameInfo_00cbf6dc.cpp
++++ b/rebuild/src/compiled/00/cb/global_GiveGameInfo_00cbf6dc.cpp
+@@ -42,8 +42,8 @@ void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+ 
++#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
+ #include "engine/CSuspendableProcessMicrothread.h"     // retail CASuspendableProcess: Running +4, StopRunning +5
+-extern CSuspendableProcessMicrothread* g_pScriptRunner; // 0x013D2838
+ 
+ #include "engine/CWideScreenMagicPauseEntities.h"   // Ego_r TPI: protected Game; ctor(CGameScriptInterfaceBase&) inline, retail calls the COMDAT 0x00CBE09A
+ 
+@@ -81,7 +81,7 @@ void __fastcall GiveGameInfo(const std::vector<CCharString>& info)
+             pDSTGame->GiveHeroYesNoQuestion(info[i], answer1, answer2, answer3, true);
+         }
+         while (pDSTGame->MsgIsQuestionAnsweredYesOrNo() < 0) {
+-            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
++            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
+                 break;
+             pDSTGame->NewScriptFrame();
+         }
+diff --git a/rebuild/src/compiled/00/cd/global_LoadDataFromMarker_00cd5170.cpp b/rebuild/src/compiled/00/cd/global_LoadDataFromMarker_00cd5170.cpp
+index 657b035412..629976b0c5 100644
+--- a/rebuild/src/compiled/00/cd/global_LoadDataFromMarker_00cd5170.cpp
++++ b/rebuild/src/compiled/00/cd/global_LoadDataFromMarker_00cd5170.cpp
+@@ -12,7 +12,7 @@
+ //   0x0099EC70, Append(char, unsigned long) 0x0099F3B0; GFIsCharStringNumber 0x0099E620, GFCharStringToInt 0x0099E7F0;
+ //   STLport vector<CDataMarkerOutput::CElement>::_M_insert_overflow 0x00CDBDC0 (protected: IAE).
+ // Data: "" (the literal 0x0122D70E, CElement's two strings); 0x0129AAF4 is the other "" (the inline GetAsCharArray of
+-//   a string with no data block) -- a second address, so it is the extern g_emptyLiteral_0129aaf4 (landed spelling).
++//   a string with no data block) -- a second address, so it is CCharString::NullChar (Ego_r.pdb / FableWin.pdb).
+ // Layout (Ego_r.pdb): CCharString { CCharStringData* PStringData }, CCharStringData { CBasicString<char> Data
+ //   { char* PData +0, unsigned long StringLength +4, ... }, long NoRefs +0xd }; CDataMarkerOutput { vector<CElement>
+ //   Elements } (STLport in retail, 12 bytes), CElement { CCharString VariableName, CCharString DataAsString, unsigned long
+@@ -34,9 +34,10 @@ class CCharStringData {
+ public:
+     CBasicString_char Data;                             // +0x00
+ };
+-extern const char g_emptyLiteral_0129aaf4[];            // 0x0129AAF4: ""
+ 
+ class CCharString {
++protected:
++    static const char NullChar;                        // 0x0129AAF4
+ public:
+     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+     CCharString(const CCharString& other);              // 0x0099EC30
+@@ -45,7 +46,7 @@ public:
+     CCharString GetSubString(unsigned long start, unsigned long end) const;       // 0x0099EC70
+     void Append(char c, unsigned long count);                                     // 0x0099F3B0
+     long GetLength() const { return PStringData == 0 ? 0 : (long)PStringData->Data.StringLength; }
+-    const char* GetAsCharArray() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->Data.PData; }
++    const char* GetAsCharArray() const { return PStringData == 0 ? &NullChar : PStringData->Data.PData; }
+     CCharStringData* PStringData;
+ };
+ bool __fastcall GFIsCharStringNumber(const CCharString& text);   // 0x0099E620
+diff --git a/rebuild/tests/00/70/CAnimateThing_CalcCachedAnims_0070e2a0_test.cpp b/rebuild/tests/00/70/CAnimateThing_CalcCachedAnims_0070e2a0_test.cpp
+index 28f4ca4f32..a1107fc8db 100644
+--- a/rebuild/tests/00/70/CAnimateThing_CalcCachedAnims_0070e2a0_test.cpp
++++ b/rebuild/tests/00/70/CAnimateThing_CalcCachedAnims_0070e2a0_test.cpp
+@@ -188,7 +188,8 @@ int main() { return CachedAnimsFixture::run(); }
+ #include "engine/CAnimSetItPriorityLessThan.h"
+ #include "engine/CAnimateThing_GetMeshBank.h"
+ 
+-extern float g_primitiveDrawDistanceScale;                          // 0x013B8774
++#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
++#include "engine/CDisplayEngine.h"                                  // GamePrimitiveDefaultFadeRangeRatio 0x013B8774
+ extern bool g_AnimationLOD;                                         // 0x01380BDA (name descriptive)
+ namespace NGlobalConsole { extern bool EnableCombinationAnimations; } // 0x013756F7 (name from ONE source: Ego_d.pdb publics
+                                                                     //   ?EnableCombinationAnimations@NGlobalConsole@@3_NA, no address; placed by its neighbours 0x013756F4 / F5,
+@@ -202,7 +203,8 @@ namespace NGlobalConsole { extern bool EnableAnimationLoadingStallReductionTechn
+ #include <string.h>
+ typedef std::list<CAnimSet>::const_iterator AnimIterator;
+ extern const float DELTA_NOTIONAL_ZERO=0.001f;
+-float g_primitiveDrawDistanceScale;
++float CDisplayEngine::GamePrimitiveDefaultFadeRangeRatio;
++struct FadeRangeRatio : CDisplayEngine {static void Set(float ratio){GamePrimitiveDefaultFadeRangeRatio=ratio;}};
+ bool g_AnimationLOD;
+ namespace NGlobalConsole {bool EnableCombinationAnimations;}
+ struct WorldCentre {virtual C3DVector Centre() const {return C3DVector(0,0,0);}};
+@@ -388,7 +390,7 @@ ANIMATION_FIXTURE void C3DAnimationBlendState::AddCombinationBlend(const C3DAnim
+ #ifndef FABLE_TEST_WITH_ANIMATION_SERVICE_STORAGE
+ ANIMATION_FIXTURE const C3DVector& CThing::GetPos()const{return *reinterpret_cast<const C3DVector*>(thing+32);}
+ ANIMATION_FIXTURE bool FABLE_FASTCALL GFWorld3DDistanceSmallerThan(const C3DVector&,const C3DVector& p,float d){
+-    assert(&p==reinterpret_cast<C3DVector*>(thing+32) && d==(g_primitiveDrawDistanceScale+1)*24);++lodCalls;return nearLod;
++    assert(&p==reinterpret_cast<C3DVector*>(thing+32) && d==(CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio()+1)*24);++lodCalls;return nearLod;
+ }
+ #endif
+ #ifndef FABLE_TEST_WITH_ANIMATION_SORT
+@@ -475,7 +477,7 @@ static void checkStandaloneAnimationServices(){
+     const C3DAnimationInfo* info=reinterpret_cast<const CMeshDataBank*>(bank)->PeekAnimation(5);
+     assert(info->IsLoaded());info->TouchAnimation();
+     const C3DVector& pos=reinterpret_cast<const CThing*>(thing)->GetPos();
+-    nearLod=true;g_primitiveDrawDistanceScale=0;assert(GFWorld3DDistanceSmallerThan(pos,pos,24.0f));
++    nearLod=true;FadeRangeRatio::Set(0);assert(GFWorld3DDistanceSmallerThan(pos,pos,24.0f));
+     std::vector<AnimIterator> data;data.reserve(5);
+     std::__stable_sort_aux(data.begin(),data.end(),data.begin(),static_cast<int*>(0),CAnimSetItPriorityLessThan());
+     morphStorage[7]=address(&morphToken);morphStorage[8]=0;
+@@ -517,7 +519,7 @@ int main(){
+         list(anim[0x54/4],heads[0],transitionNodes,t);list(anim[0x58/4],heads[1],comboNodes,c);
+         list(anim[0x60/4],heads[2],&delayed,1);list(delayed.data[0],heads[3],lateNodes,l);
+         anim[0xa0/4]=address(thing);nearLod=geometry!=2;g_AnimationLOD=(i&8)!=0;
+-        if(geometry)thing[0x20/4]|=4;g_primitiveDrawDistanceScale=float(i%16);
++        if(geometry)thing[0x20/4]|=4;FadeRangeRatio::Set(float(i%16));
+ #ifdef FABLE_TEST_WITH_ANIMATION_SERVICE_STORAGE
+         thing[0x60/4]=address(thing+29);
+         reinterpret_cast<float*>(thing)[32]=nearLod?1.0f:8192.0f;
+diff --git a/rebuild/tests/00/89/CGameScriptInterface_GiveHeroObject_008902e0_test.cpp b/rebuild/tests/00/89/CGameScriptInterface_GiveHeroObject_008902e0_test.cpp
+index 152a9746bc..0d228b657b 100644
+--- a/rebuild/tests/00/89/CGameScriptInterface_GiveHeroObject_008902e0_test.cpp
++++ b/rebuild/tests/00/89/CGameScriptInterface_GiveHeroObject_008902e0_test.cpp
+@@ -24,8 +24,15 @@ protected:
+ static long defID, expectedSlot;
+ static bool expectedQuiet;
+ static unsigned looked, players, grants, frames;
+-class CSuspendableProcessMicrothread {};
+-CSuspendableProcessMicrothread* g_pScriptRunner;
++class CASuspendableProcess {
++public:
++    static void SetActive(CASuspendableProcess* process) { PActiveProcess=process; }
++    static bool HasActive() { return PActiveProcess!=0; }
++protected:
++    static CASuspendableProcess* PActiveProcess;
++};
++CASuspendableProcess* CASuspendableProcess::PActiveProcess;
++class CSuspendableProcessMicrothread : public CASuspendableProcess {};
+ class CDefinitionManager {
+ public:
+     long GetDefGlobalIndexFromName(const CCharString& name) const {
+@@ -95,14 +102,14 @@ int main() {
+         defID=i%5==0?-1:i%5==1?0:static_cast<long>(i+1);
+         hero.state=(i&1)?255:254;
+         manager.player.hero=(i&2)?&hero:0;
+-        g_pScriptRunner=(i&4)?&task:0;
++        CASuspendableProcess::SetActive((i&4)?&task:0);
+         expectedQuiet=!!(i&8);
+         expectedSlot=(i&16)?-1:static_cast<long>(i);
+         script.GiveHeroObject(name,expectedSlot,expectedQuiet);
+         bool granted=defID>0 && manager.player.hero && !(hero.state&1);
+         assert(looked==1 && players==unsigned(defID>0));
+         assert(grants==unsigned(granted));
+-        assert(frames==(granted && g_pScriptRunner && !expectedQuiet?2u:0u));
++        assert(frames==(granted && CASuspendableProcess::HasActive() && !expectedQuiet?2u:0u));
+         assert(!strcmp(name.GetAsCharArray(),"Item") && CCharString::live()==1);
+     }
+     assert(CCharString::live()==0);

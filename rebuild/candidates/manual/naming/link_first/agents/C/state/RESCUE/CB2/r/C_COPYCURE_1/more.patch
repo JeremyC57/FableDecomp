@@ -1,0 +1,55 @@
+diff --git a/rebuild/include/engine/CRenderManagerCore.h b/rebuild/include/engine/CRenderManagerCore.h
+index 29a413f..8aeb55c 100644
+--- a/rebuild/include/engine/CRenderManagerCore.h
++++ b/rebuild/include/engine/CRenderManagerCore.h
+@@ -44,6 +44,9 @@ typedef long HRESULT;
+ #ifdef FABLE_RETAIL_CRENDERMANAGERCORE_SYSTEMFONT
+ #include "engine/CSystemFont.h"
+ #endif
++#ifdef FABLE_RETAIL_CRENDERMANAGERCORE_SCREENPIXELFORMAT
++#include "engine/CPixelFormat.h"
++#endif
+ class C2DBoxF;
+ class C2DBoxI;
+ class CDisplayManager;
+@@ -541,7 +544,13 @@ public:
+     CDisplayManager*       DisplayManager;                               // +0x3a3c
+     float                  LastRenderEndTime;                            // +0x3a40
+     long                   NoTrisPerSecond;                              // +0x3a44
++#ifdef FABLE_RETAIL_CRENDERMANAGERCORE_SCREENPIXELFORMAT
++    // Opt-in (row 0x00A0AFE0, the constructor): the typed member of Ego_r.pdb, CPixelFormat ScreenPixelFormat (engine/CPixelFormat.h, same 4 bytes); its
++    // inline constructor stores -1 after the class table, as at 0x00A0B006. Needs FABLE_RETAIL_CPIXELFORMAT.
++    CPixelFormat           ScreenPixelFormat;                            // +0x3a48
++#else
+     long                   ScreenPixelFormat_FormatIndex;                // +0x3a48 CPixelFormat::FormatIndex
++#endif
+ #ifdef FABLE_RETAIL_CRENDERMANAGERCORE_SYSTEMFONT
+     // Chunk 761 (row 0x00A0B060 ~CRenderManagerCore): the typed member (engine/CSystemFont.h, same 8 bytes); its implicit destructor
+     // is the out-of-line ~CInitBaseClass 0x0099A410 call. Needs FABLE_RETAIL_CINITBASECLASS.
+diff --git a/rebuild/include/engine/CTCLightningOrb.h b/rebuild/include/engine/CTCLightningOrb.h
+index 521dbb7..8565b18 100644
+--- a/rebuild/include/engine/CTCLightningOrb.h
++++ b/rebuild/include/engine/CTCLightningOrb.h
+@@ -22,7 +22,9 @@ class CThing;
+ class CTCLightningOrb : public CTCBase {
+ public:
+     CTCLightningOrb(CThing&);                                            // ??0CTCLightningOrb@@QAE@AAVCThing@@@Z
++#ifndef FABLE_RETAIL_CTCLIGHTNINGORB_IMPLICIT_DTOR   // opt-in (row 0x004DCEDD): the implicit destructor; retail stores no class table in it
+     virtual ~CTCLightningOrb();
++#endif
+     virtual void OnInitialActivate();                                    //  6 0x007F23D0
+     virtual bool HasFrameUpdate() const;                                 //  8 0x004DB540
+     virtual void FrameUpdate();                                          //  9 0x007F24E0
+@@ -41,8 +43,8 @@ public:
+     long                                        NumFramesForSplineTraversal;   // +0x28
+     CCountedPointer<NBBBMaths::CLinearSpline>   PSpline;                 // +0x2c
+ };
+-FABLE_STATIC_ASSERT(offsetof(CTCLightningOrb, PTarget) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CTCLightningOrb, PDef) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CTCLightningOrb, PSpline) == 0x2c);
+-FABLE_STATIC_ASSERT(sizeof(CTCLightningOrb) == 0x34);
++FABLE_STATIC_ASSERT_AT(44, offsetof(CTCLightningOrb, PTarget) == 0x14);
++FABLE_STATIC_ASSERT_AT(45, offsetof(CTCLightningOrb, PDef) == 0x1c);
++FABLE_STATIC_ASSERT_AT(46, offsetof(CTCLightningOrb, PSpline) == 0x2c);
++FABLE_STATIC_ASSERT_AT(47, sizeof(CTCLightningOrb) == 0x34);
+ #endif

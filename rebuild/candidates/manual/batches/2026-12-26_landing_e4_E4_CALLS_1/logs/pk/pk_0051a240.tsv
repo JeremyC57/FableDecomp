@@ -1,0 +1,8 @@
+# leaf ?ReadFromFile@?$CReplaceSerialise@VCFileFormatLevel@@VCOldFileFormatLevel3@@@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CReplaceSerialise@VCFileFormatLevel@@VCOldFileFormatLevel3@@@@SIGXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CReplaceSerialise@VCOldFileFormatLevel3@@VCOldFileFormatLevel2@@@@SIGXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetMaxSize@?$CBaseSerialise@VCOldFileFormatLevel1@@$00@@SIJJJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CReplaceSerialise@VCOldFileFormatLevel2@@VCOldFileFormatLevel1@@@@SIGXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatLevel2@@VCOldFileFormatLevel1@@@@SIJJJ@Z
+NEQ	NEQ	005129c0	c	pickany	33	67	n	n	?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatLevel3@@VCOldFileFormatLevel2@@@@SIJJJ@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?GetMaxSize@?$CReplaceSerialise@VCFileFormatLevel@@VCOldFileFormatLevel3@@@@SIJJJ@Z

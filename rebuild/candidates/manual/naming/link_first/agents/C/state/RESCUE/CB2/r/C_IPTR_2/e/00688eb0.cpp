@@ -55,7 +55,7 @@ struct CTCHeroTargeting {                          // interface 8 (descriptive)
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-bool __fastcall operator!=(const CBaseIntelligentPointer& pointer, const CThing* thing);   // 0x00689270
+template <class T> bool __fastcall operator!=(const CIntelligentPointer<T>& pointer, const CBaseObject* object);   // 0x00689270
 FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
@@ -90,7 +90,7 @@ public:
     CBaseIntelligentPointer PCreature;             // +0x28
     void*                   PHeroCombatDef;        // +0x30
     long                    DeactivateHoldTimer;   // +0x34
-    CBaseIntelligentPointer PTarget;               // +0x38
+    CIntelligentPointer<const CThing> PTarget;     // +0x38
     private:
     void DeactivateZTarget(CProcessedInput& processed);
     public:
@@ -118,7 +118,7 @@ void CInputProcessZTarget::ProcessInput(const CInputEvent& event, CProcessedInpu
     if (IsEventButtonReleased(event) && IsEventGameAction((EGameAction)(0x4a), event)) {
         CTCHeroTargeting* targeting;
         if (IS_THING_ALIVE(PCreature) && ((CThing*)PCreature.GetPItem())->GetInterface(&targeting, 8)) {
-            if (!(PTarget != targeting->GetPTargetedThing()) && DeactivateHoldTimer != -1) {
+            if (!(PTarget != (const CBaseObject*)targeting->GetPTargetedThing()) && DeactivateHoldTimer != -1) {
                 DeactivateHoldTimer = -1;
                 DeactivateZTarget(processed);
             }

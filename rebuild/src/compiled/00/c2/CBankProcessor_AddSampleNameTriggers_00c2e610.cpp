@@ -16,7 +16,7 @@
 // NF53: every class is the shared libpk one: libpk/CBankProcessor.h (FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23: CBankProcessor with
 //   m_drivers CIndexMap_00c3abd0 (Get 0x00C3ABD0), m_pCriteriaTriggers CNamedSet (Find 0x00C101D0), the CBankRecordList<T> slots 13
 //   GetItemByIndex / 15 GetCount / 17 FindByKey, CEventTriggerRef 0x00C1EEE0 / GetDriverCount 0x00C1EE30 / InsertDriver 0x00C1F4E0),
-//   libpk/CScriptHost.h CLoadLog::AddMessage 0x00C307E0 and engine/CString.h (BANK_TRIGGER / MAKEUPPER members). Was local stand-ins.
+//   libpk/CLoadLog.h CLoadLog::AddMessage 0x00C307E0 and engine/CString.h (BANK_TRIGGER / MAKEUPPER members). Was local stand-ins.
 #define FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23
 #include "libpk/CBankProcessor.h"
 

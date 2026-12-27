@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	33	-	n	n	?ReferenceConstructor@?A0x2073d486@@YAPAXAAVCThingCreatureBase@@@Z
+EQ	EQ	008c96d0	b,c	pickany	30	30	n	y	??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z

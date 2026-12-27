@@ -1,0 +1,15 @@
+stand-in 00402510 -> 009d81e0 ?DisableVTuneCollection@@YIXXZ | home self ?ClearPendingFlag_009d81e0@@YAXXZ
+stand-in 00402510 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 00402510 -> 009a6610 ?Initialise@CSystemManager@@QAE?AW4ESystemCode@@PBVCSystemManagerInit@ | home self ?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z
+stand-in 00501d30 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 00509a20 -> 0051cd80 ??$__destroy_aux@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@@std | home self ?__destroy_aux@std@@YIXPAUCNavigationLayerUpdate@FableDestroy_0051cd80
+stand-in 00756d00 -> 00756540 ??$GFSerialiseMapBinaryOut@U?$pair@JJ@std@@VCCharString@@U?$less@VCCha | home self ??$GFSerialiseMapBinaryOut@U?$pair@JJ@std@@VCCharString@@U?$less@VCCha
+stand-in 00756d00 -> 007565e0 ??$GFSerialiseMapBinaryIn@U?$pair@JJ@std@@VCCharString@@U?$less@VCChar | home self ?GFSerialiseMapBinaryIn@X_007565e0@@YIXAAUCMemoryDataInputStreamAdapte
+stand-in 00756d00 -> 00755f40 ?TransferIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@ | home self ?TransferIn@?$CPersistTraits@U?$pair@W4EReactionSpeechType@@J@@@@QAEXP
+stand-in 00756d00 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 007ae3d0 -> 007ad270 ??$GFSerialiseMapBinaryOut@_NVCCharString@@U?$less@VCCharString@@@std@ | home self ??$GFSerialiseMapBinaryOut@_NVCCharString@@V?$less@VCCharString@@@std@
+stand-in 007ae3d0 -> 007ab8a0 ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@_N@std@@U?$_Nonconst_ | home self ?Increment@CRetailTreeIterator@@QAEAAU1@XZ
+stand-in 007ae3d0 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 008315c0 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 0088b0c0 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+CALLTARGETS C_LISTBASE_1: 1062 references, 0 BAD, 0 BAD VALUE, 14 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

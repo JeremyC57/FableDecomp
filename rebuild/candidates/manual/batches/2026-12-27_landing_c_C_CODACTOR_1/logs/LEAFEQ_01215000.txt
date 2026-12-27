@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L1132 in HEAD, $L1156 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z -> ?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+LEAFEQ_EH map line used: __ehhandler$?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z -> __ehhandler$?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+LEAFEQ_EH other functions in the objects, not compared: 12 in HEAD, 12 in new
+LEAFEQ PASS (--eh: leaf 335 bytes, 2 tied and 0 named sections, 57 bytes, 25 relocations, 2 map lines used)

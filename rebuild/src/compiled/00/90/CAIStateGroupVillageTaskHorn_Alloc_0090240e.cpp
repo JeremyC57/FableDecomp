@@ -6,6 +6,7 @@
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKHORN_IMPLICIT_CTOR   // R1
 #include "engine/CIntelligentPointer.h"      // the class header names CIntelligentPointer without including it
 #include "engine/CAIStateGroup_VillageTaskHorn.h"
 

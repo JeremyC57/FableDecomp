@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_CastWillSummonSpell : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTWILLSUMMONSPELL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_CastWillSummonSpell(CThingCreatureBase& creature, long level_to_cast);   // 0x008BC660
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008BDA80 ?PerformAction@CCreatureAction_CastWillSummonSpell@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008BE870 ?Clone@CCreatureAction_CastWillSummonSpell@@UBEPAVCCreatureActionBase@@XZ
@@ -28,8 +33,8 @@ public:
     long          LevelToCast;                               // +0x114
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastWillSummonSpell) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastWillSummonSpell, LevelToCast) == 0x114);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CCreatureAction_CastWillSummonSpell) == 0x118);
+FABLE_STATIC_ASSERT_AT(32, offsetof(CCreatureAction_CastWillSummonSpell, LevelToCast) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_CastWillSummonSpell {

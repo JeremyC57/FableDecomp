@@ -14,7 +14,7 @@
 //   CountWaitingEvents slot 30, CountPlayingEvents slot 31). libpk has no PDB or RTTI: the method name is descriptive. The
 //   catalog's "Combat_IterateAnimationsForCombo" is propagated.
 // Callees: PKCProtectionInstance ctor/dtor 0x00C0FFC0 / 0x00C0FFE0 over g_lock_0143bb14 (0x0143BB14),
-//   CObjectMap_00c196a0::Find 0x00C196A0 (the landed spelling; the map pointer sits at +0x68 of the manager's +4 owner),
+//   PKCEventTriggers::Find 0x00C196A0 (the pointer sits at +0x68 of the manager's +4 owner),
 //   the found object's virtual slot 5 (its entry table) and the table's slots 4 / 5 / 6 (entry count of a group, group
 //   count, entry (group, index)), and this manager's own slot 18 0x00C119D0 (state of (tag, entry); landed under the
 //   descriptive CCombatStateTable_00c119d0::ProcessAnimationState).
@@ -28,44 +28,23 @@
 extern PKCCriticalSection g_lock_0143bb14;          // 0x0143BB14: the module's critical section
 
 
-struct CEntry_00c119d0;                             // the entry type slot 18 takes (landed 0x00C119D0)
-
-struct CUnprovenEntryTable_00C11AC0 {               // the object's entry table (no evidence of its class)
-    virtual void UnprovenSlot00();
-    virtual void UnprovenSlot01();
-    virtual void UnprovenSlot02();
-    virtual void UnprovenSlot03();
-    virtual unsigned long GetEntryCount(unsigned long group);                    // slot 4
-    virtual unsigned long GetGroupCount();                                       // slot 5
-    virtual CEntry_00c119d0* GetEntry(unsigned long group, unsigned long index); // slot 6
-};
-
-struct CObject_00c196a0 {                           // the entry CObjectMap::Find returns
-    virtual void UnprovenSlot00();
-    virtual void UnprovenSlot01();
-    virtual void UnprovenSlot02();
-    virtual void UnprovenSlot03();
-    virtual void UnprovenSlot04();
-    virtual CUnprovenEntryTable_00C11AC0* GetEntryTable();                      // slot 5
-};
-
-#include "libpk/CObjectMap.h"             // the map itself, 0x00C196A0
+#include "libpk/PKCEventTriggers.h"       // the map of the events, 0x00C196A0
 
 struct CUnprovenOwner_00C11AC0 {                    // the manager's +4 owner
     unsigned char _pad[0x68];
-    CObjectMap* m_pObjectMap;                       // +0x68
+    PKCEventTriggers* m_pEventTriggers;             // +0x68
 };
 
 int CSoundEventManager::FindEvent(unsigned int tag, const LHA::CET& et)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    CObject_00c196a0* object = reinterpret_cast<CObject_00c196a0*>(reinterpret_cast<CUnprovenOwner_00C11AC0*>(Owner)->m_pObjectMap->Find(et));
-    if (object == 0)
+    CNamedEntry* entry = reinterpret_cast<CUnprovenOwner_00C11AC0*>(Owner)->m_pEventTriggers->Find(et);
+    if (entry == 0)
         return -1;
-    for (unsigned long group = 0; group < object->GetEntryTable()->GetGroupCount(); ++group) {
-        for (unsigned long index = 0; index < object->GetEntryTable()->GetEntryCount(group); ++index) {
-            CEntry_00c119d0* entry = object->GetEntryTable()->GetEntry(group, index);
-            int state = FindEvent(tag, reinterpret_cast<LHA::CDriver*>(entry));   // slot 18 (+72), the driver overload 0x00C119D0
+    for (unsigned long subEvent = 0; subEvent < entry->GetList()->GetSubEventCount(); ++subEvent) {
+        for (unsigned long variation = 0; variation < entry->GetList()->GetVariationCount(subEvent); ++variation) {
+            CDriver* driver = entry->GetList()->GetDriver(subEvent, variation);
+            int state = FindEvent(tag, reinterpret_cast<LHA::CDriver*>(driver));   // slot 18 (+72), the driver overload 0x00C119D0
             if (state >= 0)
                 return state;
         }

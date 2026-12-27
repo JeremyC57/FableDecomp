@@ -1,0 +1,46 @@
+diff --git a/rebuild/src/compiled/00/46/CThingBaseDef_operator_00463950.cpp b/rebuild/src/compiled/00/46/CThingBaseDef_operator_00463950.cpp
+index 0c2cf58..ff7262a 100644
+--- a/rebuild/src/compiled/00/46/CThingBaseDef_operator_00463950.cpp
++++ b/rebuild/src/compiled/00/46/CThingBaseDef_operator_00463950.cpp
+@@ -9,6 +9,9 @@
+ // Shape: the compiler-generated assignment: each `bool:1` field is a read-modify-write of its byte (`xor ; and mask ;
+ //   xor`), the last bit of a full byte via `and 7Fh`; the dwords alternate edx/eax/ecx.
+ // Leaf: ??4CThingBaseDef
++#define FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#include "engine/CSmallVector.h"
+ #pragma pack(push, 1)
+ // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+ //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+@@ -16,22 +19,10 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ 
+-struct CThingComponentSetEntry;
+-struct CSmallVectorComponentEntries {                            // CSmallVector<CThingComponentSet::CEntry,8>
+-    CThingComponentSetEntry* Start;                              // +0x00
+-    signed char Size;                                            // +0x04
+-    unsigned char _pad05[3];
+-    void Copy(const CSmallVectorComponentEntries& other);        // 0x00463AE0
+-    CSmallVectorComponentEntries& operator=(const CSmallVectorComponentEntries& other)
+-    {
+-        if (&other != this)
+-            Copy(other);
+-        return *this;
+-    }
+-};
+ 
+ class CThingComponentSet { public:
+-    CSmallVectorComponentEntries Entries;                        // +0x00
++    class CEntry;
++    CSmallVector<CEntry, 8> Entries;                        // +0x00
+ };
+ 
+ class CDefString { public: long Index; };
+@@ -76,4 +67,4 @@ class CThingBaseDef : public CParentDefClassBase { public:
+ void AssignThingBaseDef(CThingBaseDef& to, const CThingBaseDef& from)
+ {
+     to = from;
+-}
+\ No newline at end of file
++}

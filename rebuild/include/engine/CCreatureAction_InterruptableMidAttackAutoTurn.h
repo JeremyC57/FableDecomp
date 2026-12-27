@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_InterruptableMidAttackAutoTurn : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEMIDATTACKAUTOTURN_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_InterruptableMidAttackAutoTurn(const CCreatureAction_InterruptableMidAttackAutoTurn& other);   // 0x0087E690
+#endif
 public:
 #ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEMIDATTACKAUTOTURN_CTORS
     // Opt-in (B12A, row 0x006AA720 CThingPlayerCreature::SetPlayerCreatureActionForMelee: new 0x12C + calls 0x0087CDF0 / 0x0087CEC0): Ego_r.pdb
@@ -53,7 +58,11 @@ public:
     float         RequiredFacing_Y;                          // +0x118 C3DVector::Y
     float         RequiredFacing_Z;                          // +0x11c C3DVector::Z
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEMIDATTACKAUTOTURN_TYPED_MEMBERS
+    CIntelligentPointer<const CThing> PWeapon;               // +0x120
+#else
     unsigned char PWeapon[0x8];                              // +0x120 CIntelligentPointer<CThing_const_>
+#endif
     bool          PerformedStrikeEnd;                        // +0x128
     unsigned char _pad_0x129[0x3];                           // +0x129
 };

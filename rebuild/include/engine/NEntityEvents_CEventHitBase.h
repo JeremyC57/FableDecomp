@@ -48,7 +48,11 @@ class CEventBase {public:
 #else
  CEventBase();
 #endif
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_INLINE_DTOR // retail opt-in: 0x00811BE0 and 0x009825C0 have the empty destructor expanded (class table 0x0124F2C4)
+ virtual ~CEventBase() {}
+#else
  virtual ~CEventBase();
+#endif
  virtual EEventType GetType()const=0;
  virtual void OnAdd(const ::CTCEntityEvents&);
  virtual long GetLifeTime()const;virtual bool IsReadyToDie()const;

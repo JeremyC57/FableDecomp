@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/9d/CBankFileAsyncData_SetupBuffer_009d52d0.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsyncData_SetupBuffer_009d52d0.cpp
+@@ -11,6 +11,8 @@
+ //   GetPointerFromHandle 0x00A026B0 the inherited ?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z (Ego_r.pdb / FableWin.pdb), on the
+ //   retail engine/CMovableResourceMemoryPool.h / CHandleBasedMemoryPool.h (FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL /
+ //   FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL); was the derived CMovableResourcePoolCalls view.
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILEASYNC_POOLALLOCFLAGS
+ #define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL
+ #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
+ #define FABLE_RETAIL_CBANKFILE_ALIGN   // P2_BF_1: ?Align@CBankFile@@QBEKK@Z 0x009CBB90 (Ego_r.pdb / FableWin.pdb), inherited by the async bank
+@@ -31,7 +33,7 @@
+     CCriticalSectionLock(_RTL_CRITICAL_SECTION& section, bool tryOnly); // 0x00A62920 ??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
+     ~CCriticalSectionLock(); // 0x00A629A0
+ };
+-extern unsigned long g_GlobalMemoryFlags; // 0x013CA868
++#include "engine/CBankFileAsync.h"
+ struct CBankFileAsyncRetail : CBankFile {                     // the retail async bank: CBankFile (0x110) and its own state
+     unsigned char _pad_0x110[0x14c - sizeof(CBankFile)];
+     _RTL_CRITICAL_SECTION CriticalSection; // +0x14c, retail async-bank view
+@@ -68,7 +70,7 @@
+         return true;
+     if (MemoryPool) {
+         unsigned long size = BankFile->Align(Length + SkipBytes);
+-        unsigned long flags = g_GlobalMemoryFlags;
++        unsigned long flags = CBankFileAsync::PoolAllocFlags;
+         if (!allocate)
+             flags |= 3;
+         if (MemoryPool->AllocateResource(&MemoryHandle, &MovableResource, size, flags)) {
+@@ -85,4 +87,4 @@
+     Data = (char*)buffer + SkipBytes;
+     Buffer = buffer;
+     return true;
+-}
+\ No newline at end of file
++}

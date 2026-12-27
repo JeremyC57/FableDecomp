@@ -1,0 +1,263 @@
+addr       parity           behav  name
+00c088b0   MATCH            PASS   Write
+00c09860   WARN STANDIN_LEAF ??_GCRequest_00c09110@@UAEPAXI@Z (catalog CVtable_012b1aa0::ScalarDeletingDestructor; address-only name)
+00c09860   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c0aa10   RELOCATION_MATCH PASS   GetGainSendFaderCount
+00c0ac00   RELOCATION_MATCH PASS   GetPitchSendFaderCount
+00c11180   RELOCATION_MATCH PASS   MarkGainChanged
+00c15b90   RELOCATION_MATCH PASS   UpdateGain
+00c16130   RELOCATION_MATCH PASS   ~CSoundPlayer
+00c162c0   WARN STANDIN_LEAF ??_GCSoundPlayer@@UAEPAXI@Z (catalog CSoundPlayer::`scalar_deleting_destructor'; names another function)
+00c162c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2d3b0   RELOCATION_MATCH PASS   ~CInstanceManager
+00c38af0   WARN RELOC_NAME: ?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z -> 00c399f0 labelled '_unattributed::DispatchMessage_CMailboxQueue_00c399f0'
+00c38af0   RELOCATION_MATCH PASS   Stop
+00c39130   WARN RELOC_NAME: ??0CASyncDecoder@@QAE@XZ -> 00c48640 labelled '_global::CScriptDefinitionManager_Initialize'
+00c39130   RELOCATION_MATCH PASS   CInstance
+00c39610   RELOCATION_MATCH PASS   CInstanceFrameMailbox
+00c39d30   RELOCATION_MATCH PASS   PKCOneShotQueue
+00c39f10   RELOCATION_MATCH PASS   PKCOneShotQueue
+00c3a110   RELOCATION_MATCH PASS   PKCOneShotQueue
+00c3a310   RELOCATION_MATCH PASS   PKCOneShotQueue
+00c3a520   RELOCATION_MATCH PASS   PKCOneShotQueue
+00c3a700   RELOCATION_MATCH PASS   CInstanceFinalChannel
+00c3a760   RELOCATION_MATCH PASS   CInstanceStartChannel
+00c3d990   MATCH            PASS   Is3D
+00c73ed0   MATCH            PASS   GetRate
+00c73f80   WARN STANDIN_LEAF ??_GCTestToneAudioStream@@UAEPAXI@Z (catalog CTestToneAudioStream::`scalar_deleting_destructor'; names another function)
+00c73f80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+01210df0   RELOCATION_MATCH PASS   Unwind@01210df0
+01210e2c   RELOCATION_MATCH PASS   Unwind@01210e2c
+01210e58   RELOCATION_MATCH PASS   Unwind@01210e58
+01210eb9   RELOCATION_MATCH PASS   Unwind@01210eb9
+01210ef1   RELOCATION_MATCH PASS   Unwind@01210ef1
+01211c06   RELOCATION_MATCH PASS   Unwind@01211c06
+01211c72   RELOCATION_MATCH PASS   Unwind@01211c72
+01211ca1   RELOCATION_MATCH PASS   Unwind@01211ca1
+01213ad9   RELOCATION_MATCH PASS   Unwind@01213ad9
+01214850   RELOCATION_MATCH PASS   Unwind@01214850
+01214970   RELOCATION_MATCH PASS   Unwind@01214970
+01214a52   RELOCATION_MATCH PASS   Unwind@01214a52
+01214a76   RELOCATION_MATCH PASS   Unwind@01214a76
+01214aaa   RELOCATION_MATCH PASS   Unwind@01214aaa
+01214acf   RELOCATION_MATCH PASS   Unwind@01214acf
+01214aed   RELOCATION_MATCH PASS   Unwind@01214aed
+01214c90   RELOCATION_MATCH PASS   Unwind@01214c90
+
+WINS: 39
+  00c088b0 MATCH PKCBinaryDataWriterStream::?Write@PKCBinaryDataWriterStream@@UAE_NPAXI@Z
+  00c09860 RELOCATION_MATCH CVtable_012b1aa0::??_GCRequest_00c09110@@UAEPAXI@Z
+  00c0aa10 RELOCATION_MATCH CAudioParamBlock::?GetGainSendFaderCount@CAudioParamBlock@@UAEIXZ
+  00c0ac00 RELOCATION_MATCH CAudioParamBlock::?GetPitchSendFaderCount@CAudioParamBlock@@UAEIXZ
+  00c11180 RELOCATION_MATCH CSoundEventManager::?MarkGainChanged@CSoundEventManager@@QAEXXZ
+  00c15b90 RELOCATION_MATCH CSoundPlayer::?UpdateGain@CSoundPlayer@@QAEXXZ
+  00c16130 RELOCATION_MATCH CSoundPlayer::??1CSoundPlayer@@UAE@XZ
+  00c162c0 RELOCATION_MATCH CSoundPlayer::??_GCSoundPlayer@@UAEPAXI@Z
+  00c2d3b0 RELOCATION_MATCH CInstanceManager::??1CInstanceManager@@QAE@XZ
+  00c38af0 RELOCATION_MATCH CInstance::?Stop@CInstance@@QAEXXZ
+  00c39130 RELOCATION_MATCH CInstance::??0CInstance@@QAE@XZ
+  00c39610 RELOCATION_MATCH CInstanceFrameMailbox::??0CInstanceFrameMailbox@@QAE@PAUCMessageQueue@@J@Z
+  00c39d30 RELOCATION_MATCH PKCOneShotQueue<CInstanceFinalMessage>::??0?$PKCOneShotQueue@VCInstanceFinalMessage@@@@QAE@XZ
+  00c39f10 RELOCATION_MATCH PKCOneShotQueue<CInstanceFormatMessage>::??0?$PKCOneShotQueue@VCInstanceFormatMessage@@@@QAE@XZ
+  00c3a110 RELOCATION_MATCH PKCOneShotQueue<CInstanceFrameMessage>::??0?$PKCOneShotQueue@VCInstanceFrameMessage@@@@QAE@XZ
+  00c3a310 RELOCATION_MATCH PKCOneShotQueue<SInstanceStartMessage>::??0?$PKCOneShotQueue@USInstanceStartMessage@@@@QAE@XZ
+  00c3a520 RELOCATION_MATCH PKCOneShotQueue<CInstanceStopMessage>::??0?$PKCOneShotQueue@VCInstanceStopMessage@@@@QAE@XZ
+  00c3a700 RELOCATION_MATCH CThingNoiseDef::??0CInstanceFinalChannel@@QAE@XZ
+  00c3a760 RELOCATION_MATCH CThingNoiseDef::??0CInstanceStartChannel@@QAE@XZ
+  00c3d990 MATCH CCoda3DSource::?Is3D@CCoda3DSource@@UBE_NXZ
+  00c73ed0 MATCH CTestToneAudioStream::?GetRate@CTestToneAudioStream@@UAEJXZ
+  00c73f80 RELOCATION_MATCH CTestToneAudioStream::??_GCTestToneAudioStream@@UAEPAXI@Z
+  01210df0 RELOCATION_MATCH _global::Unwind@01210df0
+  01210e2c RELOCATION_MATCH _global::Unwind@01210e2c
+  01210e58 RELOCATION_MATCH _global::Unwind@01210e58
+  01210eb9 RELOCATION_MATCH _global::Unwind@01210eb9
+  01210ef1 RELOCATION_MATCH _global::Unwind@01210ef1
+  01211c06 RELOCATION_MATCH _global::Unwind@01211c06
+  01211c72 RELOCATION_MATCH _global::Unwind@01211c72
+  01211ca1 RELOCATION_MATCH _global::Unwind@01211ca1
+  01213ad9 RELOCATION_MATCH _global::Unwind@01213ad9
+  01214850 RELOCATION_MATCH _global::Unwind@01214850
+  01214970 RELOCATION_MATCH _global::Unwind@01214970
+  01214a52 RELOCATION_MATCH _global::Unwind@01214a52
+  01214a76 RELOCATION_MATCH _global::Unwind@01214a76
+  01214aaa RELOCATION_MATCH _global::Unwind@01214aaa
+  01214acf RELOCATION_MATCH _global::Unwind@01214acf
+  01214aed RELOCATION_MATCH _global::Unwind@01214aed
+  01214c90 RELOCATION_MATCH _global::Unwind@01214c90
+addr       parity           behav  name
+00c08d20   RELOCATION_MATCH PASS   PKCBinaryDataWriterStream
+00c09ad0   RELOCATION_MATCH PASS   ~PKCBinaryDataWriterStream
+00c0aad0   RELOCATION_MATCH PASS   GetPitchSendFader
+00c0af90   RELOCATION_MATCH PASS   GetGainSendFader
+00c111c0   RELOCATION_MATCH PASS   MarkPitchChanged
+00c15c00   RELOCATION_MATCH PASS   UpdatePitch
+00c161a0   RELOCATION_MATCH PASS   Play
+00c2d1a0   RELOCATION_MATCH PASS   SThemeRequest
+00c38a40   WARN RELOC_NAME: ?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z -> 00c39830 labelled '_unattributed::DispatchMessage_CMailboxQueue_00c39830'
+00c38a40   WARN RELOC_NAME: ?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z -> 00c394b0 labelled '_unattributed::DispatchMessage_CMailboxQueue_00c394b0'
+00c38a40   RELOCATION_MATCH PASS   Query
+00c38b10   WARN RELOC_NAME: ?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z -> 00c392f0 labelled '_unattributed::DispatchMessage_CMailboxQueue_00c392f0'
+00c38b10   RELOCATION_MATCH PASS   Final
+00c39290   RELOCATION_MATCH PASS   CInstanceFinalMailbox
+00c397d0   RELOCATION_MATCH PASS   CInstanceStartMailbox
+00c39ef0   MATCH            PASS   HasValue
+00c3a0f0   MATCH            PASS   HasValue
+00c3a2f0   MATCH            PASS   HasValue
+00c3a500   MATCH            PASS   HasValue
+00c3a6e0   MATCH            PASS   HasValue
+00c3a720   RELOCATION_MATCH PASS   CInstanceFormatChannel
+00c3a780   RELOCATION_MATCH PASS   CInstanceStopChannel
+00c412d0   RELOCATION_MATCH PASS   GetEffectiveGain
+00c73ee0   MATCH            PASS   GetState
+01210b1c   RELOCATION_MATCH PASS   Unwind@01210b1c
+01210e12   RELOCATION_MATCH PASS   Unwind@01210e12
+01210e3e   RELOCATION_MATCH PASS   Unwind@01210e3e
+01210e95   RELOCATION_MATCH PASS   Unwind@01210e95
+01210ed1   RELOCATION_MATCH PASS   Unwind@01210ed1
+01210f03   RELOCATION_MATCH PASS   Unwind@01210f03
+01211c2a   RELOCATION_MATCH PASS   Unwind@01211c2a
+01211c7a   RELOCATION_MATCH PASS   Unwind@01211c7a
+01211ca9   RELOCATION_MATCH PASS   Unwind@01211ca9
+01213af1   RELOCATION_MATCH PASS   Unwind@01213af1
+012148b0   RELOCATION_MATCH PASS   Unwind@012148b0
+012149d0   RELOCATION_MATCH PASS   Unwind@012149d0
+01214a5d   RELOCATION_MATCH PASS   Unwind@01214a5d
+01214a84   RELOCATION_MATCH PASS   Unwind@01214a84
+01214ab5   RELOCATION_MATCH PASS   Unwind@01214ab5
+01214ad7   RELOCATION_MATCH PASS   Unwind@01214ad7
+01214afb   RELOCATION_MATCH PASS   Unwind@01214afb
+01214cb0   RELOCATION_MATCH PASS   Unwind@01214cb0
+
+WINS: 39
+  00c08d20 RELOCATION_MATCH PKCBinaryDataWriterStream::??0PKCBinaryDataWriterStream@@QAE@PAVCBinaryDataWriter@LHA@@@Z
+  00c09ad0 RELOCATION_MATCH PKCBinaryDataWriterStream::??1PKCBinaryDataWriterStream@@UAE@XZ
+  00c0aad0 RELOCATION_MATCH CAudioParamBlock::?GetPitchSendFader@CAudioParamBlock@@UAEMI@Z
+  00c0af90 RELOCATION_MATCH CAudioParamBlock::?GetGainSendFader@CAudioParamBlock@@UAEMI@Z
+  00c111c0 RELOCATION_MATCH CSoundEventManager::?MarkPitchChanged@CSoundEventManager@@QAEXXZ
+  00c15c00 RELOCATION_MATCH CSoundPlayer::?UpdatePitch@CSoundPlayer@@QAEXXZ
+  00c161a0 RELOCATION_MATCH CSoundPlayer::?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z
+  00c2d1a0 RELOCATION_MATCH SThemeRequest::??0SThemeRequest@@QAE@XZ
+  00c38a40 RELOCATION_MATCH CInstance::?Query@CInstance@@QAE_NPA_NPAUSStreamFormat@@@Z
+  00c38b10 RELOCATION_MATCH CInstance::?Final@CInstance@@QAEXXZ
+  00c39290 RELOCATION_MATCH CInstanceFinalMailbox::??0CInstanceFinalMailbox@@QAE@PAUCMessageQueue@@J@Z
+  00c397d0 RELOCATION_MATCH CInstanceStartMailbox::??0CInstanceStartMailbox@@QAE@PAUCMessageQueue@@J@Z
+  00c39ef0 MATCH PKCOneShotQueue<CInstanceFinalMessage>::?HasValue@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEHXZ
+  00c3a0f0 MATCH PKCOneShotQueue<CInstanceFormatMessage>::?HasValue@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEHXZ
+  00c3a2f0 MATCH PKCOneShotQueue<CInstanceFrameMessage>::?HasValue@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEHXZ
+  00c3a500 MATCH PKCOneShotQueue<SInstanceStartMessage>::?HasValue@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEHXZ
+  00c3a6e0 MATCH PKCOneShotQueue<CInstanceStopMessage>::?HasValue@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEHXZ
+  00c3a720 RELOCATION_MATCH CThingNoiseDef::??0CInstanceFormatChannel@@QAE@XZ
+  00c3a780 RELOCATION_MATCH CThingNoiseDef::??0CInstanceStopChannel@@QAE@XZ
+  00c412d0 RELOCATION_MATCH CCoda3DSource::?GetEffectiveGain@CCoda3DSource@@UBEMXZ
+  00c73ee0 MATCH CTestToneAudioStream::?GetState@CTestToneAudioStream@@UAEJXZ
+  01210b1c RELOCATION_MATCH _global::?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+  01210e12 RELOCATION_MATCH _global::Unwind@01210e12
+  01210e3e RELOCATION_MATCH _global::Unwind@01210e3e
+  01210e95 RELOCATION_MATCH _global::Unwind@01210e95
+  01210ed1 RELOCATION_MATCH _global::Unwind@01210ed1
+  01210f03 RELOCATION_MATCH _global::Unwind@01210f03
+  01211c2a RELOCATION_MATCH _global::Unwind@01211c2a
+  01211c7a RELOCATION_MATCH _global::Unwind@01211c7a
+  01211ca9 RELOCATION_MATCH _global::Unwind@01211ca9
+  01213af1 RELOCATION_MATCH _global::Unwind@01213af1
+  012148b0 RELOCATION_MATCH _global::Unwind@012148b0
+  012149d0 RELOCATION_MATCH _global::Unwind@012149d0
+  01214a5d RELOCATION_MATCH _global::Unwind@01214a5d
+  01214a84 RELOCATION_MATCH _global::Unwind@01214a84
+  01214ab5 RELOCATION_MATCH _global::Unwind@01214ab5
+  01214ad7 RELOCATION_MATCH _global::Unwind@01214ad7
+  01214afb RELOCATION_MATCH _global::Unwind@01214afb
+  01214cb0 RELOCATION_MATCH _global::Unwind@01214cb0
+addr       parity           behav  name
+00c09110   WARN STANDIN_LEAF ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z (catalog _global::Setup_ProcessInventory; names another function)
+00c09110   RELOCATION_MATCH PASS   Setup_ProcessInventory
+00c09ae0   WARN STANDIN_LEAF ??_GPKCBinaryDataWriterStream@@UAEPAXI@Z (catalog PKCBinaryDataWriterStream::`scalar_deleting_destructor'; names another function)
+00c09ae0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c0ab60   RELOCATION_MATCH PASS   SetPitchSendFader
+00c0b060   RELOCATION_MATCH PASS   GetInstantaneousGainSendFader
+00c15a70   WARN RELOC_NAME: ?GetGain@CAudioParamBlock@@QBEMMG@Z -> 00c0b420 labelled 'CTarget::Apply'
+00c15a70   RELOCATION_MATCH PASS   GetGain
+00c16050   RELOCATION_MATCH PASS   CSoundPlayer
+00c162a0   RELOCATION_MATCH PASS   ~SThemeRequest
+00c2d2f0   RELOCATION_MATCH PASS   CInstanceManager
+00c38ac0   WARN RELOC_NAME: ?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z -> 00c39670 labelled '_unattributed::DispatchMessage_CMailboxQueue_00c39670'
+00c38ac0   RELOCATION_MATCH PASS   Current
+00c38b20   WARN RELOC_NAME: ?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z -> 00c48560 labelled 'CRegistry_00c38b20::Detach'
+00c38b20   WARN RELOC_NAME: ?RequestExit@CASyncDecoder@@QAEXPAUCDecoderExitReplyMailbox@@@Z -> 00c48430 labelled 'CAIStateGroup_BirdFlyToFood::Update'
+00c38b20   WARN RELOC_NAME: ??1CInstanceStopChannel@@QAE@XZ -> 00c39ce0 labelled '_unattributed::~CPair_00c39ce0'
+00c38b20   WARN RELOC_NAME: ??1CInstanceStartChannel@@QAE@XZ -> 00c39c90 labelled '_unattributed::~CPair_00c39c90'
+00c38b20   WARN RELOC_NAME: ??1CInstanceFrameChannel@@QAE@XZ -> 00c39c40 labelled '_unattributed::~CPair_00c39c40'
+00c38b20   WARN RELOC_NAME: ??1CInstanceFormatChannel@@QAE@XZ -> 00c39bf0 labelled '_unattributed::~CPair_00c39bf0'
+00c38b20   WARN RELOC_NAME: ??1CInstanceFinalChannel@@QAE@XZ -> 00c39ba0 labelled '_unattributed::~CPair_00c39ba0'
+00c38b20   RELOCATION_MATCH PASS   ~CInstance
+00c39450   RELOCATION_MATCH PASS   CInstanceFormatMailbox
+00c39990   RELOCATION_MATCH PASS   CInstanceStopMailbox
+00c39f00   MATCH            PASS   Count
+00c3a100   MATCH            PASS   Count
+00c3a300   MATCH            PASS   Count
+00c3a510   MATCH            PASS   Count
+00c3a6f0   MATCH            PASS   Count
+00c3a740   RELOCATION_MATCH PASS   CInstanceFrameChannel
+00c3a7a0   MATCH            PASS   ~CInterpolatedFloat
+00c48290   WARN RELOC_NAME: ??1CInputBase_00c48290@@QAE@XZ -> 00c48220 labelled 'CVtable_012b8034::~CVtable_012b8034'
+00c48290   RELOCATION_MATCH PASS   ~CASyncDecoder
+00c73ef0   RELOCATION_MATCH PASS   CTestToneAudioStream
+01210b24   RELOCATION_MATCH PASS   Unwind@01210b24
+01210e1a   RELOCATION_MATCH PASS   Unwind@01210e1a
+01210e50   RELOCATION_MATCH PASS   Unwind@01210e50
+01210ea7   RELOCATION_MATCH PASS   Unwind@01210ea7
+01210ee9   RELOCATION_MATCH PASS   Unwind@01210ee9
+01211bf4   RELOCATION_MATCH PASS   Unwind@01211bf4
+01211c4e   RELOCATION_MATCH PASS   Unwind@01211c4e
+01211c8f   RELOCATION_MATCH PASS   Unwind@01211c8f
+01213ac0   RELOCATION_MATCH PASS   Unwind@01213ac0
+01213b0a   RELOCATION_MATCH PASS   Unwind@01213b0a
+01214910   RELOCATION_MATCH PASS   Unwind@01214910
+01214a4a   RELOCATION_MATCH PASS   Unwind@01214a4a
+01214a68   RELOCATION_MATCH PASS   Unwind@01214a68
+01214a92   RELOCATION_MATCH PASS   Unwind@01214a92
+01214abd   RELOCATION_MATCH PASS   Unwind@01214abd
+01214ae2   RELOCATION_MATCH PASS   Unwind@01214ae2
+01214b09   RELOCATION_MATCH PASS   Unwind@01214b09
+01215960   RELOCATION_MATCH PASS   Unwind@01215960
+
+WINS: 39
+  00c09110 RELOCATION_MATCH _unattributed::?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+  00c09ae0 RELOCATION_MATCH PKCBinaryDataWriterStream::??_GPKCBinaryDataWriterStream@@UAEPAXI@Z
+  00c0ab60 RELOCATION_MATCH CAudioParamBlock::?SetPitchSendFader@CAudioParamBlock@@UAEXIM@Z
+  00c0b060 RELOCATION_MATCH CAudioParamBlock::?GetInstantaneousGainSendFader@CAudioParamBlock@@UAEMI@Z
+  00c15a70 RELOCATION_MATCH CSoundPlayer::?GetGain@CSoundPlayer@@QAEMXZ
+  00c16050 RELOCATION_MATCH CSoundPlayer::??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z
+  00c162a0 RELOCATION_MATCH SThemeRequest::??1SThemeRequest@@QAE@XZ
+  00c2d2f0 RELOCATION_MATCH CInstanceManager::??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUSBufferedReaderSegment@@KKKM@Z
+  00c38ac0 RELOCATION_MATCH CInstance::?Current@CInstance@@QAEPAVCCodaFrame@@XZ
+  00c38b20 RELOCATION_MATCH CInstance::??1CInstance@@QAE@XZ
+  00c39450 RELOCATION_MATCH CInstanceFormatMailbox::??0CInstanceFormatMailbox@@QAE@PAUCMessageQueue@@J@Z
+  00c39990 RELOCATION_MATCH CInstanceStopMailbox::??0CInstanceStopMailbox@@QAE@PAUCMessageQueue@@J@Z
+  00c39f00 MATCH PKCOneShotQueue<CInstanceFinalMessage>::?Count@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEHXZ
+  00c3a100 MATCH PKCOneShotQueue<CInstanceFormatMessage>::?Count@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEHXZ
+  00c3a300 MATCH PKCOneShotQueue<CInstanceFrameMessage>::?Count@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEHXZ
+  00c3a510 MATCH PKCOneShotQueue<SInstanceStartMessage>::?Count@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEHXZ
+  00c3a6f0 MATCH PKCOneShotQueue<CInstanceStopMessage>::?Count@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEHXZ
+  00c3a740 RELOCATION_MATCH CThingNoiseDef::??0CInstanceFrameChannel@@QAE@XZ
+  00c3a7a0 MATCH CInterpolatedFloat::??1CInterpolatedFloat@@QAE@XZ
+  00c48290 RELOCATION_MATCH CASyncDecoder::??1CASyncDecoder@@QAE@XZ
+  00c73ef0 RELOCATION_MATCH CTestToneAudioStream::??0CTestToneAudioStream@@QAE@M@Z
+  01210b24 RELOCATION_MATCH _global::?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+  01210e1a RELOCATION_MATCH _global::Unwind@01210e1a
+  01210e50 RELOCATION_MATCH _global::Unwind@01210e50
+  01210ea7 RELOCATION_MATCH _global::Unwind@01210ea7
+  01210ee9 RELOCATION_MATCH _global::Unwind@01210ee9
+  01211bf4 RELOCATION_MATCH _global::Unwind@01211bf4
+  01211c4e RELOCATION_MATCH _global::Unwind@01211c4e
+  01211c8f RELOCATION_MATCH _global::Unwind@01211c8f
+  01213ac0 RELOCATION_MATCH _global::Unwind@01213ac0
+  01213b0a RELOCATION_MATCH _global::Unwind@01213b0a
+  01214910 RELOCATION_MATCH _global::Unwind@01214910
+  01214a4a RELOCATION_MATCH _global::Unwind@01214a4a
+  01214a68 RELOCATION_MATCH _global::Unwind@01214a68
+  01214a92 RELOCATION_MATCH _global::Unwind@01214a92
+  01214abd RELOCATION_MATCH _global::Unwind@01214abd
+  01214ae2 RELOCATION_MATCH _global::Unwind@01214ae2
+  01214b09 RELOCATION_MATCH _global::Unwind@01214b09
+  01215960 RELOCATION_MATCH _global::Unwind@01215960

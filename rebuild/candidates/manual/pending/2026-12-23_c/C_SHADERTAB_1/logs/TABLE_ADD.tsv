@@ -1,0 +1,4 @@
+delete	??_ECPixelShaderData@@UAEPAXI@Z	00a5ed00	00a5ec40	C_SHADERTAB_1: the destructor is private in Ego_r.pdb, so the slot name has the letter E; every binder is respelt (00a5ec40)
+add	??_ECPixelShaderData@@EAEPAXI@Z	00a5ed00	00a5ec40	C_SHADERTAB_1: the second name of ??_GCPixelShaderData@@EAEPAXI@Z, bound by 00a5ec40
+delete	??_ECVertexShaderData@@UAEPAXI@Z	00a630d0	00a62fc0	C_SHADERTAB_1: the destructor is private in Ego_r.pdb, so the slot name has the letter E; every binder is respelt (00a62fc0)
+add	??_ECVertexShaderData@@EAEPAXI@Z	00a630d0	00a62fc0	C_SHADERTAB_1: the second name of ??_GCVertexShaderData@@EAEPAXI@Z, bound by 00a62fc0

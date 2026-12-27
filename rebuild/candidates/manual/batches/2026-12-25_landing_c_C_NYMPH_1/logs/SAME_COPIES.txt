@@ -1,0 +1,4 @@
+SAME	0x008CA960 new self (pickany) v 0x008CAAD0 (pickany): ??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008CA960 new self (pickany) v 0x008CAB70 (pickany): ??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008CA9C0 new self (pickany) v 0x008CAB70 (pickany): ??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008CA9E0 new self (pickany) v 0x008CAAD0 (pickany): ??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z [comdat_cmp IDENTICAL]

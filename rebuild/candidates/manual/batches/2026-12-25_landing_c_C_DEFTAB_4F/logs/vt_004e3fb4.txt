@@ -1,0 +1,3 @@
+004e3fb4.obj ??_7CAreaOfEffectAttackDef@@6B@ retail 0124318c slots 25 OK notes 0
+  0 OK 004e3fb4 ??_ECAreaOfEffectAttackDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

@@ -1,6 +1,6 @@
 // CPersistContext_TransferableComponent<CIntelligentPointer<CThing> >::TransferIn(CPersistContext& context, CStringParser& parser) -- read the referenced thing (by unique ID) through a default CPersistTraits<CIntelligentPointer<CThing> >
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006C9B30, length 62 bytes (64 with int3 padding).
-// Leaf: ?TransferIn@?$CPersistContext_TransferableComponent
+// Leaf: ?TransferIn@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 (the traits' DefaultVal),
 // CPersistTraits<CIntelligentPointer<CThing> >::TransferIn(CPersistContext&, CStringParser&, CIntelligentPointer<CThing>&)
@@ -27,22 +27,13 @@ template <class T> struct CPersistTraits {
     void TransferIn(CPersistContext& context, CStringParser& parser, T& value);   // 0x006C9900 for CIntelligentPointer<CThing>
 };
 
-class CPersistContext_TransferableComponentGenericType { public:
-    virtual void TransferOut(CPersistContext& context, CCharString& out) = 0;
-    virtual void TransferIn(CPersistContext& context, CStringParser& parser) = 0;
-};
-
-template <class T> struct CPersistContext_TransferableComponent : CPersistContext_TransferableComponentGenericType {
-    T* TransferableValue;                              // +0x4
-    virtual void TransferOut(CPersistContext& context, CCharString& out);
-    virtual void TransferIn(CPersistContext& context, CStringParser& parser);
-};
+#include "engine/CPersistContext_TransferableComponent.h"   // vtable 0x0125E9D0, private virtual functions as in both PDBs
 
 template <class T>
 void CPersistContext_TransferableComponent<T>::TransferIn(CPersistContext& context, CStringParser& parser)
 {
     CPersistTraits<T> traits;
-    traits.TransferIn(context, parser, *TransferableValue);
+    traits.TransferIn(context, parser, *Object);
 }
 
 template void CPersistContext_TransferableComponent<CIntelligentPointer<CThing> >::TransferIn(CPersistContext& context, CStringParser& parser);

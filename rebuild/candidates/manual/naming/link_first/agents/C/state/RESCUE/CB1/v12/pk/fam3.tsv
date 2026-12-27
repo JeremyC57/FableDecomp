@@ -1,0 +1,331 @@
+00c094a0	K3		same	edit	5	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+00c15090	K3		REN	edit	21	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCInstanceRegistry@@QAEPAXI@Z
+00c150b0	K3		REN	edit	21	?ScalarDeletingDestructor_00c150b0@T@@QAEPAXI@Z	??_GCResourceRegistry@@QAEPAXI@Z
+00c2a8c0	K3		REN	edit	7	??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z	??0CResourceRegistry@@QAE@PAVPKCDeferredBank@@PAVCGameMap@LHA@@@Z
+00c2a9b0	K3		REN	edit	7	??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ	??1CResourceRegistry@@QAE@XZ
+00c2acd0	K3		REN	edit	7	??1T@@QAE@XZ	??1?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+00c2ace0	K3		REN	edit	7	??1T@@QAE@XZ	??1?$PKCTRKeyedList@UCResourceEntry@@K$1?GetHandle@1@QBEABKXZ@@UAE@XZ
+00c2acf0	K3		REN	edit	8	??1T@@QAE@XZ	??1?$PKCTRMultiKeyedList@UCResourceEntry@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAE@XZ
+00c2ad20	-	012b4268:5,012b7ce8:5	REN	edit	7	?MorphToArray_00c2ad20@T@@QAEXXZ	?MorphToArray@?$PKCTRList@UCSoundResource@@@@UAEXXZ
+00c2ad30	-	012b4268:6,012b7ce8:6	REN	edit	7	?MorphToTree_00c2ad30@T@@QAEXXZ	?MorphToTree@?$PKCTRList@UCSoundResource@@@@UAEXXZ
+00c2ad40	-	012b4268:7,012b7ce8:7	REN	edit	7	?Find_00c2ad40@T@@QAE_NPAX@Z	?Find@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@PBU2@@Z
+00c2ad60	-	012b4268:8,012b7ce8:8	same	noedit		?Remove@?$PKCTRList@UCSoundResource@@@@UAEXPAUCSoundResource@@@Z	?Remove@?$PKCTRList@UCSoundResource@@@@UAEXPAUCSoundResource@@@Z
+00c2ad80	-	012b4268:9,012b7ce8:9	REN	edit	7	?Add_00c2ad80@T@@QAEXH@Z	?Add@?$PKCTRList@UCSoundResource@@@@UAEXPAUCSoundResource@@@Z
+00c2ada0	-	012b4268:11,012b7ce8:11	REN	edit	7	?GetFirst@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@XZ	?GetFirst@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@XZ
+00c2adb0	-	012b4268:12,012b7ce8:12	REN	edit	7	?GetLast@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@XZ	?GetLast@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@XZ
+00c2adc0	-	012b4268:13,012b7ce8:13	REN	edit	7	?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@J@Z	?GetItemByIndex@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@J@Z
+00c2add0	-	012b4268:14,012b7ce8:14	REN	edit	7	?Reserve@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEXJ@Z	?Reserve@?$PKCTRList@UCSoundResource@@@@UAEXJ@Z
+00c2ade0	-	012b4268:15,012b7ce8:15	REN	edit	7	?GetCount@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEJXZ	?GetCount@?$PKCTRList@UCSoundResource@@@@UAEJXZ
+00c2ae30	-	012b42b0:5,012b42f8:5,012b51f0:5	REN	edit	7	?MorphToArray_00c2ae30@T@@QAEXXZ	?MorphToArray@?$PKCTRList@UCResourceEntry@@@@UAEXXZ
+00c2ae40	-	012b42b0:6,012b42f8:6,012b51f0:6	REN	edit	7	?MorphToTree_00c2ae40@T@@QAEXXZ	?MorphToTree@?$PKCTRList@UCResourceEntry@@@@UAEXXZ
+00c2ae50	-	012b42b0:7,012b42f8:7,012b51f0:7	REN	edit	7	?Find_00c2ae50@T@@QAE_NPAX@Z	?Find@?$PKCTRList@UCResourceEntry@@@@UAEPAUCResourceEntry@@PBU2@@Z
+00c2ae70	-	012b42b0:8,012b42f8:8,012b51f0:8	same	noedit		?Remove@?$PKCTRList@UCResourceEntry@@@@UAEXPAUCResourceEntry@@@Z	?Remove@?$PKCTRList@UCResourceEntry@@@@UAEXPAUCResourceEntry@@@Z
+00c2ae90	-	012b42b0:9,012b42f8:9,012b51f0:9	REN	edit	7	?Add_00c2ae90@T@@QAEXH@Z	?Add@?$PKCTRList@UCResourceEntry@@@@UAEXPAUCResourceEntry@@@Z
+00c2aeb0	-	012b42b0:11,012b42f8:11,012b51f0:11	REN	edit	7	?GetFirst@?$PKCTRList@VCUnprovenListItem_012b41d0@@@@UAEPAVCUnprovenListItem_012b41d0@@XZ	?GetFirst@?$PKCTRList@UCResourceEntry@@@@UAEPAUCResourceEntry@@XZ
+00c2aec0	-	012b42b0:12,012b42f8:12,012b51f0:12	REN	edit	7	?GetLast@?$PKCTRList@VCUnprovenListItem_012b41d0@@@@UAEPAVCUnprovenListItem_012b41d0@@XZ	?GetLast@?$PKCTRList@UCResourceEntry@@@@UAEPAUCResourceEntry@@XZ
+00c2aed0	-	012b42b0:13,012b42f8:13,012b51f0:13	REN	edit	7	?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b41d0@@@@UAEPAVCUnprovenListItem_012b41d0@@J@Z	?GetItemByIndex@?$PKCTRList@UCResourceEntry@@@@UAEPAUCResourceEntry@@J@Z
+00c2aee0	-	012b42b0:14,012b42f8:14,012b51f0:14	REN	edit	7	?Reserve@?$PKCTRList@VCUnprovenListItem_012b41d0@@@@UAEXJ@Z	?Reserve@?$PKCTRList@UCResourceEntry@@@@UAEXJ@Z
+00c2aef0	-	012b42b0:15,012b42f8:15,012b51f0:15	REN	edit	7	?GetCount@?$PKCTRList@VCUnprovenListItem_012b41d0@@@@UAEJXZ	?GetCount@?$PKCTRList@UCResourceEntry@@@@UAEJXZ
+00c2af40	-	012b4460:5	same	noedit		?MorphToArray@?$PKCTRList@UCGridCursor@@@@UAEXXZ	?MorphToArray@?$PKCTRList@UCGridCursor@@@@UAEXXZ
+00c2af50	-	012b4460:6	same	noedit		?MorphToTree@?$PKCTRList@UCGridCursor@@@@UAEXXZ	?MorphToTree@?$PKCTRList@UCGridCursor@@@@UAEXXZ
+00c2af60	-	012b4460:7	same	noedit		?Find@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@PBU2@@Z	?Find@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@PBU2@@Z
+00c2af80	-	012b4460:8	same	noedit		?Remove@?$PKCTRList@UCGridCursor@@@@UAEXPAUCGridCursor@@@Z	?Remove@?$PKCTRList@UCGridCursor@@@@UAEXPAUCGridCursor@@@Z
+00c2afa0	-	012b4460:9	same	noedit		?Add@?$PKCTRList@UCGridCursor@@@@UAEXPAUCGridCursor@@@Z	?Add@?$PKCTRList@UCGridCursor@@@@UAEXPAUCGridCursor@@@Z
+00c2afc0	-	012b4460:11	same	noedit	16	?GetFirst@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@XZ	?GetFirst@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@XZ
+00c2afd0	-	012b4460:12	same	noedit	16	?GetLast@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@XZ	?GetLast@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@XZ
+00c2afe0	-	012b4460:13	same	noedit	16	?GetItemByIndex@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@J@Z	?GetItemByIndex@?$PKCTRList@UCGridCursor@@@@UAEPAUCGridCursor@@J@Z
+00c2aff0	-	012b4460:14	same	noedit	16	?Reserve@?$PKCTRList@UCGridCursor@@@@UAEXJ@Z	?Reserve@?$PKCTRList@UCGridCursor@@@@UAEXJ@Z
+00c2b000	-	012b4460:15	same	noedit	16	?GetCount@?$PKCTRList@UCGridCursor@@@@UAEJXZ	?GetCount@?$PKCTRList@UCGridCursor@@@@UAEJXZ
+00c2b030	-	012b4268:10,012b7ce8:10	same	noedit		?ForEach@?$PKCTRList@UCSoundResource@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundResource@@@@UAEXPAX@Z
+00c2b0d0	-	012b42b0:10,012b42f8:10,012b51f0:10	same	noedit		?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z
+00c2b170	K3		REN	edit	7	??1T@@QAE@XZ	??1?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAE@XZ
+00c2b180	-	012b4460:10	same	noedit		?ForEach@?$PKCTRList@UCGridCursor@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@UCGridCursor@@@@UAEXPAX@Z
+00c2b220	K3		REN	edit	7	??1CVtable_012b4268@@QAE@XZ	??1CResourceSoundList@@UAE@XZ
+00c2b270	-	012b4268:16	REN	edit	7	?TransferAllFrom@CResourceSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z	?TransferAllFrom@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+00c2b2e0	-	012b4268:17	REN	edit	7	?ForwardToMemberVirtual_00c2b2e0@T@@QAEXH@Z	?FindByKey@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEPAUCSoundResource@@ABK@Z
+00c2b300	-	012b4268:0	REN	edit	7	?PKCTRList_IsEqual_00c2b300@@YG_NPAUT@@0@Z	?IsEqual@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b320	-	012b4268:1	REN	edit	7	?PKCTRList_IsLess_00c2b320@@YGHPAUT@@0@Z	?IsLess@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b340	-	012b4268:2	REN	edit	7	?PKCTRList_IsKeyEqual_00c2b340@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b360	-	012b4268:3	REN	edit	7	?PKCTRList_IsKeyLess_00c2b360@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b380	K3		REN	edit	7	??1CVtable_012b42b0@@QAE@XZ	??1CResourceKeyIndex@@UAE@XZ
+00c2b3d0	-	012b42b0:16	REN	edit	7	?TransferAllFrom@CResourceKeyIndex@@UAEXPAV?$PKCTRList@UCResourceEntry@@@@@Z	?TransferAllFrom@?$PKCTRKeyedList@UCResourceEntry@@K$1?GetHandle@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCResourceEntry@@@@@Z
+00c2b440	-	012b42b0:17	REN	edit	7	?ForwardToMemberVirtual_00c2b440@T@@QAEXH@Z	?FindByKey@?$PKCTRKeyedList@UCResourceEntry@@K$1?GetHandle@1@QBEABKXZ@@UAEPAUCResourceEntry@@ABK@Z
+00c2b460	-	012b42b0:0	REN	edit	7	?PKCTRList_IsEqual_00c2b460@@YG_NPAUT@@0@Z	?IsEqual@?$PKCTRKeyedList@UCResourceEntry@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b480	-	012b42b0:1	REN	edit	7	?PKCTRList_IsLess_00c2b480@@YGHPAUT@@0@Z	?IsLess@?$PKCTRKeyedList@UCResourceEntry@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b4a0	-	012b42b0:2	REN	edit	7	?PKCTRList_IsKeyEqual_00c2b4a0@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRKeyedList@UCResourceEntry@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b4c0	-	012b42b0:3	REN	edit	7	?PKCTRList_IsKeyLess_00c2b4c0@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRKeyedList@UCResourceEntry@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b4e0	K3		REN	edit	8	??1CVtable_012b42f8@@QAE@XZ	??1CResourceOwnerIndex@@UAE@XZ
+00c2b530	-	012b42f8:16	REN	edit	7	?TransferAllFrom@CResourceOwnerIndex@@UAEXPAV?$PKCTRList@UCResourceEntry@@@@@Z	?TransferAllFrom@?$PKCTRMultiKeyedList@UCResourceEntry@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEXPAV?$PKCTRList@UCResourceEntry@@@@@Z
+00c2b5a0	-	012b42f8:17	REN	edit	7	?ForwardToMemberVirtual_00c2b5a0@T@@QAEXH@Z	?FindByKey@?$PKCTRMultiKeyedList@UCResourceEntry@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEPAUCResourceEntry@@ABQAX@Z
+00c2b5c0	-	012b42f8:0	REN	edit	7	?PKCTRList_IsEqual_00c2b5c0@@YG_NPAX0@Z	?IsEqual@?$PKCTRMultiKeyedList@UCResourceEntry@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c2b5e0	-	012b42f8:1	REN	edit	7	?LessByOwnerThenAddress@CResourceOwnerIndex@@SG_NPBUSKeyed@@0@Z	?IsLess@?$PKCTRMultiKeyedList@UCResourceEntry@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c2b600	-	012b42f8:2	REN	edit	7	?PKCTRList_IsKeyEqual_00c2b600@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRMultiKeyedList@UCResourceEntry@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c2b620	-	012b42f8:3	REN	edit	7	?PKCTRList_IsKeyLess_00c2b620@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRMultiKeyedList@UCResourceEntry@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c2b640	-	012b4268:4	REN	edit	7	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCResourceSoundList@@UAEPAXI@Z
+00c2b660	-	012b42b0:4	REN	edit	7	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCResourceKeyIndex@@UAEPAXI@Z
+00c2b680	-	012b42f8:4	REN	edit	8	?ScalarDeletingDestructor_00c2b680@T@@QAEPAXI@Z	??_GCResourceOwnerIndex@@UAEPAXI@Z
+00c2b6c0	-	012b4460:16	REN	edit	7	?TransferAllFrom@CGridCursorList@@UAEXPAV?$PKCTRList@UCGridCursor@@@@@Z	?TransferAllFrom@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEXPAV?$PKCTRList@UCGridCursor@@@@@Z
+00c2b730	-	012b4460:17	REN	edit	7	?ForwardToMemberVirtual_00c2b730@T@@QAEXH@Z	?FindByKey@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEPAUCGridCursor@@ABM@Z
+00c2b750	-	012b4460:0	REN	edit	7	?Equal@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z	?IsEqual@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+00c2b780	-	012b4460:1	REN	edit	7	?Less@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z	?IsLess@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+00c2b7b0	-	012b4460:2	REN	edit	7	?EqualToKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z	?IsKeyEqual@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+00c2b7e0	-	012b4460:3	REN	edit	7	?LessThanKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z	?IsKeyLess@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+00c2b810	K3		REN	edit	7	?ScalarDeletingDestructor_00c2b810@T@@QAEPAXI@Z	??_G?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEPAXI@Z
+00c2b850	K3		REN	edit	7	?ScalarDeletingDestructor_00c2b850@T@@QAEPAXI@Z	??_G?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+00c2b890	K3		REN	edit	7	?ScalarDeletingDestructor_00c2b890@T@@QAEPAXI@Z	??_G?$PKCTRKeyedList@UCResourceEntry@@K$1?GetHandle@1@QBEABKXZ@@UAEPAXI@Z
+00c2b8d0	K3		REN	edit	8	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRMultiKeyedList@UCResourceEntry@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEPAXI@Z
+00c2b8f0	K3		REN	edit	7	??0CVtable_012b4460@@QAE@PAX@Z	??0CGridCursorList@@QAE@PAUPKCTRAllocator@@@Z
+00c2b940	K3		REN	edit	7	??1CVtable_012b4460@@QAE@XZ	??1CGridCursorList@@UAE@XZ
+00c2b990	K3		REN	edit	7	??0CVtable_012b4268@@QAE@PAX@Z	??0CResourceSoundList@@QAE@PAUPKCTRAllocator@@@Z
+00c2b9e0	K3		REN	edit	7	??0CVtable_012b42b0@@QAE@PAX@Z	??0CResourceKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+00c2ba30	K3		REN	edit	8	??0CVtable_012b42f8@@QAE@PAX@Z	??0CResourceOwnerIndex@@QAE@PAUPKCTRAllocator@@@Z
+00c2ba80	-	012b4460:4	REN	edit	7	?ScalarDeletingDestructor_00c2ba80@T@@QAEPAXI@Z	??_GCGridCursorList@@UAEPAXI@Z
+00c2bd90	K3		REN	edit	8	??0CTCDiceGame_00c2bd90@@QAE@PAX@Z	??0CInstanceRegistry@@QAE@PAVPKCDeferredBank@@@Z
+00c2be10	K3		REN	edit	8	??1CLineCountedMemoryDataOutputStream_00c2be10@@QAE@XZ	??1CInstanceRegistry@@QAE@XZ
+00c2bfa0	K3		REN	edit	8	??1T@@QAE@XZ	??1?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAE@XZ
+00c2bfd0	-	012b4510:5,012b45e8:5	same	noedit		?MorphToArray@?$PKCTRList@VCSoundEmitter@@@@UAEXXZ	?MorphToArray@?$PKCTRList@VCSoundEmitter@@@@UAEXXZ
+00c2bfe0	-	012b4510:6,012b45e8:6	same	noedit		?MorphToTree@?$PKCTRList@VCSoundEmitter@@@@UAEXXZ	?MorphToTree@?$PKCTRList@VCSoundEmitter@@@@UAEXXZ
+00c2bff0	-	012b4510:7,012b45e8:7	same	noedit		?Find@?$PKCTRList@VCSoundEmitter@@@@UAEPAVCSoundEmitter@@PBV2@@Z	?Find@?$PKCTRList@VCSoundEmitter@@@@UAEPAVCSoundEmitter@@PBV2@@Z
+00c2c010	-	012b4510:8,012b45e8:8	same	noedit		?Remove@?$PKCTRList@VCSoundEmitter@@@@UAEXPAVCSoundEmitter@@@Z	?Remove@?$PKCTRList@VCSoundEmitter@@@@UAEXPAVCSoundEmitter@@@Z
+00c2c030	-	012b4510:9,012b45e8:9	same	noedit		?Add@?$PKCTRList@VCSoundEmitter@@@@UAEXPAVCSoundEmitter@@@Z	?Add@?$PKCTRList@VCSoundEmitter@@@@UAEXPAVCSoundEmitter@@@Z
+00c2c050	-	012b4510:11,012b45e8:11	same	noedit	16	?GetFirst@?$PKCTRList@VCSoundEmitter@@@@UAEPAVCSoundEmitter@@XZ	?GetFirst@?$PKCTRList@VCSoundEmitter@@@@UAEPAVCSoundEmitter@@XZ
+00c2c060	-	012b4510:12,012b45e8:12	same	noedit	16	?GetLast@?$PKCTRList@VCSoundEmitter@@@@UAEPAVCSoundEmitter@@XZ	?GetLast@?$PKCTRList@VCSoundEmitter@@@@UAEPAVCSoundEmitter@@XZ
+00c2c070	-	012b4510:13,012b45e8:13	same	noedit	16	?GetItemByIndex@?$PKCTRList@VCSoundEmitter@@@@UAEPAVCSoundEmitter@@J@Z	?GetItemByIndex@?$PKCTRList@VCSoundEmitter@@@@UAEPAVCSoundEmitter@@J@Z
+00c2c080	-	012b4510:14,012b45e8:14	same	noedit	16	?Reserve@?$PKCTRList@VCSoundEmitter@@@@UAEXJ@Z	?Reserve@?$PKCTRList@VCSoundEmitter@@@@UAEXJ@Z
+00c2c090	-	012b4510:15,012b45e8:15	same	noedit	16	?GetCount@?$PKCTRList@VCSoundEmitter@@@@UAEJXZ	?GetCount@?$PKCTRList@VCSoundEmitter@@@@UAEJXZ
+00c2c0c0	K3		REN	edit	8	??1T@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAE@XZ
+00c2c0d0	-	012b4510:10,012b45e8:10	same	noedit		?ForEach@?$PKCTRList@VCSoundEmitter@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@VCSoundEmitter@@@@UAEXPAX@Z
+00c2c170	K3		REN	edit	8	??1CVtable_012b4510@@QAE@XZ	??1CEmitterKeyIndex@@UAE@XZ
+00c2c1c0	-	012b4510:16	REN	edit	8	?TransferAllFrom@CEmitterKeyIndex@@UAEXPAV?$PKCTRList@VCSoundEmitter@@@@@Z	?TransferAllFrom@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEXPAV?$PKCTRList@VCSoundEmitter@@@@@Z
+00c2c230	-	012b4510:17	REN	edit	8	?ForwardToMemberVirtual_00c2c230@T@@QAEXH@Z	?FindByKey@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEPAVCSoundEmitter@@ABVCEmitterKey@@@Z
+00c2c250	-	012b4510:0	REN	edit	8	?IsEqual@CEmitterKeyIndex@@UBEHPAVCSoundEmitter@@0@Z	?IsEqual@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+00c2c270	-	012b4510:1	REN	edit	8	?IsLess@CEmitterKeyIndex@@UBEHPAVCSoundEmitter@@0@Z	?IsLess@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+00c2c290	-	012b4510:2	REN	edit	8	?IsKeyEqual@CEmitterKeyIndex@@UBEHPBVCEmitterKey@@PAVCSoundEmitter@@@Z	?IsKeyEqual@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+00c2c2b0	-	012b4510:3	REN	edit	8	?IsKeyLess@CEmitterKeyIndex@@UBEHPBVCEmitterKey@@PAVCSoundEmitter@@@Z	?IsKeyLess@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+00c2c2d0	-	012b4510:4	REN	edit	8	?ScalarDeletingDestructor_00c2c2d0@T@@QAEPAXI@Z	??_GCEmitterKeyIndex@@UAEPAXI@Z
+00c2c310	-	012b45e8:16	REN	edit	8	?TransferAllFrom@CEmitterSourceIndex@@UAEXPAV?$PKCTRList@VCSoundEmitter@@@@@Z	?TransferAllFrom@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAEXPAV?$PKCTRList@VCSoundEmitter@@@@@Z
+00c2c380	-	012b45e8:17	REN	edit	8	?ForwardToMemberVirtual_00c2c380@T@@QAEXH@Z	?FindByKey@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAEPAVCSoundEmitter@@ABQAUCEmitterSource@@@Z
+00c2c3a0	-	012b45e8:0	REN	edit	8	?PKCTRList_IsEqual_00c2c3a0@@YG_NPAX0@Z	?IsEqual@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c2c3c0	-	012b45e8:1	REN	edit	8	?LessBySourceThenAddress@CEmitterSourceIndex@@SG_NPBUSKeyed@@0@Z	?IsLess@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c2c3e0	-	012b45e8:2	REN	edit	8	?PKCTRList_IsKeyEqual_00c2c3e0@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c2c400	-	012b45e8:3	REN	edit	8	?PKCTRList_IsKeyLess_00c2c400@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c2c420	K3		REN	edit	8	?ScalarDeletingDestructor_00c2c420@T@@QAEPAXI@Z	??_G?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAEPAXI@Z
+00c2c460	K3		REN	edit	8	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEPAXI@Z
+00c2c480	K3		REN	edit	8	??0CVtable_012b45e8@@QAE@PAX@Z	??0CEmitterSourceIndex@@QAE@PAUPKCTRAllocator@@@Z
+00c2c4d0	K3		REN	edit	8	??1CVtable_012b45e8@@QAE@XZ	??1CEmitterSourceIndex@@UAE@XZ
+00c2c520	K3		REN	edit	8	??0CVtable_012b4510@@QAE@PAX@Z	??0CEmitterKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+00c2c570	-	012b45e8:4	REN	edit	8	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCEmitterSourceIndex@@UAEPAXI@Z
+00c2f4c0	-	012b4b48:5	same	noedit	17	?MorphToArray@?$PKCTRList@USSampleHeader@@@@UAEXXZ	?MorphToArray@?$PKCTRList@USSampleHeader@@@@UAEXXZ
+00c2f4d0	-	012b4b48:6	same	noedit	17	?MorphToTree@?$PKCTRList@USSampleHeader@@@@UAEXXZ	?MorphToTree@?$PKCTRList@USSampleHeader@@@@UAEXXZ
+00c2f4e0	-	012b4b48:7	same	noedit	17	?Find@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@PBU2@@Z	?Find@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@PBU2@@Z
+00c2f500	-	012b4b48:8	same	noedit	17	?Remove@?$PKCTRList@USSampleHeader@@@@UAEXPAUSSampleHeader@@@Z	?Remove@?$PKCTRList@USSampleHeader@@@@UAEXPAUSSampleHeader@@@Z
+00c2f520	-	012b4b48:9	same	noedit	17	?Add@?$PKCTRList@USSampleHeader@@@@UAEXPAUSSampleHeader@@@Z	?Add@?$PKCTRList@USSampleHeader@@@@UAEXPAUSSampleHeader@@@Z
+00c2f540	-	012b4b48:11	same	edit	17	?GetFirst@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@XZ	?GetFirst@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@XZ
+00c2f550	-	012b4b48:12	same	edit	17	?GetLast@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@XZ	?GetLast@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@XZ
+00c2f560	-	012b4b48:13	same	edit	17	?GetItemByIndex@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@J@Z	?GetItemByIndex@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@J@Z
+00c2f570	-	012b4b48:14	same	edit	17	?Reserve@?$PKCTRList@USSampleHeader@@@@UAEXJ@Z	?Reserve@?$PKCTRList@USSampleHeader@@@@UAEXJ@Z
+00c2f580	-	012b4b48:15	same	edit	17	?GetCount@?$PKCTRList@USSampleHeader@@@@UAEJXZ	?GetCount@?$PKCTRList@USSampleHeader@@@@UAEJXZ
+00c2f970	K3		REN	edit	8	??1T@@QAE@XZ	??1?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+00c2f980	-	012b4b48:10	same	noedit		?ForEach@?$PKCTRList@USSampleHeader@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@USSampleHeader@@@@UAEXPAX@Z
+00c2fee0	-	012b4b48:16	REN	edit	8	?TransferAllFrom@?$CRecordList@USSampleHeader@@@@UAEXPAV?$PKCTRList@USSampleHeader@@@@@Z	?TransferAllFrom@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@USSampleHeader@@@@@Z
+00c2ff50	-	012b4b48:17	REN	edit	8	?ForwardToMemberVirtual_00c2ff50@T@@QAEXH@Z	?FindByKey@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAEPAUSSampleHeader@@ABK@Z
+00c2ff70	-	012b4b48:0	REN	edit	8	?PKCTRList_IsEqual_00c2ff70@@YG_NPAUT@@0@Z	?IsEqual@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2ff90	-	012b4b48:1	REN	edit	8	?PKCTRList_IsLess_00c2ff90@@YGHPAUT@@0@Z	?IsLess@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2ffb0	-	012b4b48:2	REN	edit	8	?PKCTRList_IsKeyEqual_00c2ffb0@@YG_NPAUT@@0@Z	?IsKeyEqual@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2ffd0	-	012b4b48:3	REN	edit	8	?PKCTRList_IsKeyLess_00c2ffd0@@YGHPAUT@@0@Z	?IsKeyLess@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2fff0	K3		REN	edit	8	?ScalarDeletingDestructor_00c2fff0@T@@QAEPAXI@Z	??_G?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+00c302b0	K3		REN	edit	8	??1CVtable_012b4b48@@QAE@XZ	??1CSampleHeaderList@@UAE@XZ
+00c303a0	-	012b4b48:4	REN	edit	8	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCSampleHeaderList@@UAEPAXI@Z
+00c30400	K3		REN	edit	8	??0CVtable_012b4b48@@QAE@PAX@Z	??0CSampleHeaderList@@QAE@J@Z
+00c304f0	K3		REN	edit	9	??0CTypedContainer_00c304f0@@QAE@XZ	??0?$CRecordList@USSampleHeader@@@@QAE@XZ
+00c30550	K3		REN	edit	9	??1CTypedContainer_00c30550@@QAE@XZ	??1?$CRecordList@USSampleHeader@@@@QAE@XZ
+00c308f0	K3		REN	edit	9	??0CThingGraphicByPassFlagState@@QAE@XZ	??0CLoadLog@@QAE@XZ
+00c30940	K3		REN	edit	9	??1CTypedContainer_00c30940@@QAE@XZ	??1CLoadLog@@QAE@XZ
+00c30ae0	-	012b4cc0:5	same	noedit	17	?MorphToArray@?$PKCTRList@UCLoadMessage@@@@UAEXXZ	?MorphToArray@?$PKCTRList@UCLoadMessage@@@@UAEXXZ
+00c30af0	-	012b4cc0:6	same	noedit	17	?MorphToTree@?$PKCTRList@UCLoadMessage@@@@UAEXXZ	?MorphToTree@?$PKCTRList@UCLoadMessage@@@@UAEXXZ
+00c30b00	-	012b4cc0:7	same	noedit	17	?Find@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@PBU2@@Z	?Find@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@PBU2@@Z
+00c30b20	-	012b4cc0:8	same	noedit	17	?Remove@?$PKCTRList@UCLoadMessage@@@@UAEXPAUCLoadMessage@@@Z	?Remove@?$PKCTRList@UCLoadMessage@@@@UAEXPAUCLoadMessage@@@Z
+00c30b40	-	012b4cc0:9	same	noedit	17	?Add@?$PKCTRList@UCLoadMessage@@@@UAEXPAUCLoadMessage@@@Z	?Add@?$PKCTRList@UCLoadMessage@@@@UAEXPAUCLoadMessage@@@Z
+00c30b60	-	012b4cc0:11	same	edit	18	?GetFirst@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@XZ	?GetFirst@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@XZ
+00c30b70	-	012b4cc0:12	same	edit	18	?GetLast@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@XZ	?GetLast@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@XZ
+00c30b80	-	012b4cc0:13	same	edit	18	?GetItemByIndex@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@J@Z	?GetItemByIndex@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@J@Z
+00c30b90	-	012b4cc0:14	same	edit	18	?Reserve@?$PKCTRList@UCLoadMessage@@@@UAEXJ@Z	?Reserve@?$PKCTRList@UCLoadMessage@@@@UAEXJ@Z
+00c30ba0	-	012b4cc0:15	same	edit	18	?GetCount@?$PKCTRList@UCLoadMessage@@@@UAEJXZ	?GetCount@?$PKCTRList@UCLoadMessage@@@@UAEJXZ
+00c30bd0	K3		REN	edit	9	??1T@@QAE@XZ	??1?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAE@XZ
+00c30be0	-	012b4cc0:10	same	edit		?ForEach@?$PKCTRList@UCLoadMessage@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@UCLoadMessage@@@@UAEXPAX@Z
+00c30ca0	-	012b4cc0:16	REN	edit	1	?TransferAllFrom@CLoadLog@@UAEXPAV?$PKCTRList@UCLoadMessage@@@@@Z	?TransferAllFrom@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCLoadMessage@@@@@Z
+00c30d10	-	012b4cc0:17	REN	edit	9	?ForwardToMemberVirtual_00c30d10@T@@QAEXH@Z	?FindByKey@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAEPAUCLoadMessage@@ABK@Z
+00c30d30	-	012b4cc0:0	REN	edit	9	?PKCTRList_IsEqual_00c30d30@@YG_NPAX0@Z	?IsEqual@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+00c30d50	-	012b4cc0:1	REN	edit	9	?LessBySequenceThenAddress@CLoadMessageComparator@@SG_NPBUSKeyed@@0@Z	?IsLess@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+00c30d70	-	012b4cc0:2	REN	edit	9	?PKCTRList_IsKeyEqual_00c30d70@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+00c30d90	-	012b4cc0:3	REN	edit	9	?PKCTRList_IsKeyLess_00c30d90@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+00c30db0	K3		REN	edit	9	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAEPAXI@Z
+00c30dd0	K3		REN	edit	9	??0CVtable_012b4cc0@@QAE@PAX@Z	??0CLoadMessageList@@QAE@PAUPKCTRAllocator@@@Z
+00c30e20	K3		REN	edit	9	??1CVtable_012b4cc0@@QAE@XZ	??1CLoadMessageList@@UAE@XZ
+00c30e70	-	012b4cc0:4	REN	edit	9	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCLoadMessageList@@UAEPAXI@Z
+00c364a0	K3		REN	edit	9	??0CResourceMapOwner_00c364a0@@QAE@PAUCOwner_00c364a0@@JJJMJJ@Z	??0CResourceEntry@@QAE@PAUCGridCursor@@JJJMJJ@Z
+00c36590	K3		REN	edit	9	??1CResourceMapOwner_00c36590@@QAE@XZ	??1CResourceEntry@@QAE@XZ
+00c367c0	-	012b5180:5	same	noedit		?MorphToArray@?$PKCTRList@VCAmbientEmitter@@@@UAEXXZ	?MorphToArray@?$PKCTRList@VCAmbientEmitter@@@@UAEXXZ
+00c367d0	-	012b5180:6	same	noedit		?MorphToTree@?$PKCTRList@VCAmbientEmitter@@@@UAEXXZ	?MorphToTree@?$PKCTRList@VCAmbientEmitter@@@@UAEXXZ
+00c367e0	-	012b5180:7	same	noedit		?Find@?$PKCTRList@VCAmbientEmitter@@@@UAEPAVCAmbientEmitter@@PBV2@@Z	?Find@?$PKCTRList@VCAmbientEmitter@@@@UAEPAVCAmbientEmitter@@PBV2@@Z
+00c36800	-	012b5180:8	same	noedit		?Remove@?$PKCTRList@VCAmbientEmitter@@@@UAEXPAVCAmbientEmitter@@@Z	?Remove@?$PKCTRList@VCAmbientEmitter@@@@UAEXPAVCAmbientEmitter@@@Z
+00c36820	-	012b5180:9	same	noedit		?Add@?$PKCTRList@VCAmbientEmitter@@@@UAEXPAVCAmbientEmitter@@@Z	?Add@?$PKCTRList@VCAmbientEmitter@@@@UAEXPAVCAmbientEmitter@@@Z
+00c36840	-	012b5180:11	same	noedit	18	?GetFirst@?$PKCTRList@VCAmbientEmitter@@@@UAEPAVCAmbientEmitter@@XZ	?GetFirst@?$PKCTRList@VCAmbientEmitter@@@@UAEPAVCAmbientEmitter@@XZ
+00c36850	-	012b5180:12	same	noedit	18	?GetLast@?$PKCTRList@VCAmbientEmitter@@@@UAEPAVCAmbientEmitter@@XZ	?GetLast@?$PKCTRList@VCAmbientEmitter@@@@UAEPAVCAmbientEmitter@@XZ
+00c36860	-	012b5180:13	same	noedit	18	?GetItemByIndex@?$PKCTRList@VCAmbientEmitter@@@@UAEPAVCAmbientEmitter@@J@Z	?GetItemByIndex@?$PKCTRList@VCAmbientEmitter@@@@UAEPAVCAmbientEmitter@@J@Z
+00c36870	-	012b5180:14	same	noedit	18	?Reserve@?$PKCTRList@VCAmbientEmitter@@@@UAEXJ@Z	?Reserve@?$PKCTRList@VCAmbientEmitter@@@@UAEXJ@Z
+00c36880	-	012b5180:15	same	noedit	18	?GetCount@?$PKCTRList@VCAmbientEmitter@@@@UAEJXZ	?GetCount@?$PKCTRList@VCAmbientEmitter@@@@UAEJXZ
+00c368b0	K3		REN	edit	9	??1T@@QAE@XZ	??1?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAE@XZ
+00c368c0	-	012b5180:10	same	noedit		?ForEach@?$PKCTRList@VCAmbientEmitter@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@VCAmbientEmitter@@@@UAEXPAX@Z
+00c36980	-	012b5180:16	REN	edit	9	?TransferAllFrom@CAllocationRegistry@@UAEXPAV?$PKCTRList@VCAmbientEmitter@@@@@Z	?TransferAllFrom@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAEXPAV?$PKCTRList@VCAmbientEmitter@@@@@Z
+00c369f0	-	012b5180:17	REN	edit	9	?ForwardToMemberVirtual_00c369f0@T@@QAEXH@Z	?FindByKey@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAEPAVCAmbientEmitter@@ABQAUCAmbientDef@@@Z
+00c36a10	-	012b5180:0	REN	edit	9	?PKCTRList_IsEqual_00c36a10@@YG_NPAUT@@0@Z	?IsEqual@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c36a30	-	012b5180:1	REN	edit	9	?PKCTRList_IsLess_00c36a30@@YGHPAUT@@0@Z	?IsLess@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c36a50	-	012b5180:2	REN	edit	9	?PKCTRList_IsKeyEqual_00c36a50@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c36a70	-	012b5180:3	REN	edit	9	?PKCTRList_IsKeyLess_00c36a70@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c36a90	K3		REN	edit	9	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAEPAXI@Z
+00c36ab0	K3		REN	edit	9	??0CVtable_012b5180@@QAE@PAX@Z	??0CAllocationRegistry@@QAE@PAUPKCTRAllocator@@@Z
+00c36b00	K3		REN	edit	9	??1CVtable_012b5180@@QAE@XZ	??1CAllocationRegistry@@UAE@XZ
+00c36b50	-	012b5180:4	REN	edit	9	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCAllocationRegistry@@UAEPAXI@Z
+00c37130	K3		REN	edit	9	??1CResourceMap_00c37130@@QAE@XZ	??1CGridCursor@@QAE@XZ
+00c372c0	K3		REN	edit	9	??0CResourceMap_00c372c0@@QAE@PAUCOwner_00c372c0@@PAX@Z	??0CGridCursor@@QAE@PAUCGridCursorWorld@@M@Z
+00c37460	K3		REN	edit	9	??1T@@QAE@XZ	??1?$PKCTRUnkeyedList@UCResourceEntry@@@@UAE@XZ
+00c37470	K3		REN	edit	9	??1CVtable_012b51f0@@QAE@XZ	??1CResourceEntryList@@UAE@XZ
+00c374c0	-	012b51f0:16	REN	edit	9	?TransferAllFrom_CItemCollectionOwner_00c374c0@CItemCollectionOwner_00c374c0@@QAEXPAUCItemSource@@@Z	?TransferAllFrom@?$PKCTRUnkeyedList@UCResourceEntry@@@@UAEXPAV?$PKCTRList@UCResourceEntry@@@@@Z
+00c37530	-	012b51f0:0	REN	edit	9	?PKCTRList_IsEqual_00c37530@@YG_NPAX0@Z	?IsEqual@?$PKCTRUnkeyedList@UCResourceEntry@@@@UBEHPBX0@Z
+00c37550	-	012b51f0:1	REN	edit	9	?PKCTRList_IsLess_00c37550@@YGHII@Z	?IsLess@?$PKCTRUnkeyedList@UCResourceEntry@@@@UBEHPBX0@Z
+00c37560	-	012b51f0:2	REN	edit	2	?PKCTRList_KeyErrorHandler_00c37560@@YGJPAX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceEntry@@@@UBEHPBX0@Z
+00c37610	-	012b51f0:3	REN	edit	2	?PKCTRList_KeyErrorHandler_00c37610@@YGJPAX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@UCResourceEntry@@@@UBEHPBX0@Z
+00c376c0	-	012b51f0:4	REN	edit	9	?ScalarDeletingDestructor_00c376c0@T@@QAEPAXI@Z	??_GCResourceEntryList@@UAEPAXI@Z
+00c37700	K3		REN	edit	9	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRUnkeyedList@UCResourceEntry@@@@UAEPAXI@Z
+00c37720	K3		REN	edit	9	??0CVtable_012b51f0@@QAE@PAX@Z	??0CResourceEntryList@@QAE@PAUPKCTRAllocator@@@Z
+00c37c90	K3		REN	edit	9	??0COpinionState_00c37c90@@QAE@PAUCOwner_00c37c90@@PAX111PBUSBounds_00c37c90@@_N3@Z	??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUSEmitterPosition@@_N3@Z
+00c37da0	K3		REN	edit	9	??1CTCActivationTrigger_00c37da0@@QAE@XZ	??1CSoundEmitter@@QAE@XZ
+00c37f70	-	012b5328:5	same	noedit		?MorphToArray@?$PKCTRList@VCAmbientSource@@@@UAEXXZ	?MorphToArray@?$PKCTRList@VCAmbientSource@@@@UAEXXZ
+00c37f80	-	012b5328:6	same	noedit		?MorphToTree@?$PKCTRList@VCAmbientSource@@@@UAEXXZ	?MorphToTree@?$PKCTRList@VCAmbientSource@@@@UAEXXZ
+00c37f90	-	012b5328:7	same	noedit		?Find@?$PKCTRList@VCAmbientSource@@@@UAEPAVCAmbientSource@@PBV2@@Z	?Find@?$PKCTRList@VCAmbientSource@@@@UAEPAVCAmbientSource@@PBV2@@Z
+00c37fb0	-	012b5328:8	same	noedit		?Remove@?$PKCTRList@VCAmbientSource@@@@UAEXPAVCAmbientSource@@@Z	?Remove@?$PKCTRList@VCAmbientSource@@@@UAEXPAVCAmbientSource@@@Z
+00c37fd0	-	012b5328:9	same	noedit		?Add@?$PKCTRList@VCAmbientSource@@@@UAEXPAVCAmbientSource@@@Z	?Add@?$PKCTRList@VCAmbientSource@@@@UAEXPAVCAmbientSource@@@Z
+00c37ff0	-	012b5328:11	same	noedit	18	?GetFirst@?$PKCTRList@VCAmbientSource@@@@UAEPAVCAmbientSource@@XZ	?GetFirst@?$PKCTRList@VCAmbientSource@@@@UAEPAVCAmbientSource@@XZ
+00c38000	-	012b5328:12	same	noedit	18	?GetLast@?$PKCTRList@VCAmbientSource@@@@UAEPAVCAmbientSource@@XZ	?GetLast@?$PKCTRList@VCAmbientSource@@@@UAEPAVCAmbientSource@@XZ
+00c38010	-	012b5328:13	same	noedit	18	?GetItemByIndex@?$PKCTRList@VCAmbientSource@@@@UAEPAVCAmbientSource@@J@Z	?GetItemByIndex@?$PKCTRList@VCAmbientSource@@@@UAEPAVCAmbientSource@@J@Z
+00c38020	-	012b5328:14	same	noedit	18	?Reserve@?$PKCTRList@VCAmbientSource@@@@UAEXJ@Z	?Reserve@?$PKCTRList@VCAmbientSource@@@@UAEXJ@Z
+00c38030	-	012b5328:15	same	noedit	18	?GetCount@?$PKCTRList@VCAmbientSource@@@@UAEJXZ	?GetCount@?$PKCTRList@VCAmbientSource@@@@UAEJXZ
+00c38060	K3		REN	edit	9	??1T@@QAE@XZ	??1?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAE@XZ
+00c38070	-	012b5328:10	same	noedit		?ForEach@?$PKCTRList@VCAmbientSource@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@VCAmbientSource@@@@UAEXPAX@Z
+00c38130	-	012b5328:16	REN	edit	9	?TransferAllFrom@CAmbientSourceList@@UAEXPAV?$PKCTRList@VCAmbientSource@@@@@Z	?TransferAllFrom@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEXPAV?$PKCTRList@VCAmbientSource@@@@@Z
+00c381a0	-	012b5328:17	REN	edit	9	?ForwardToMemberVirtual_00c381a0@T@@QAEXH@Z	?FindByKey@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEPAVCAmbientSource@@ABQAX@Z
+00c381c0	-	012b5328:0	REN	edit	9	?PKCTRList_IsEqual_00c381c0@@YG_NPAUT@@0@Z	?IsEqual@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c381e0	-	012b5328:1	REN	edit	9	?PKCTRList_IsLess_00c381e0@@YGHPAUT@@0@Z	?IsLess@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c38200	-	012b5328:2	REN	edit	9	?PKCTRList_IsKeyEqual_00c38200@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c38220	-	012b5328:3	REN	edit	9	?PKCTRList_IsKeyLess_00c38220@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c38240	K3		REN	edit	9	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEPAXI@Z
+00c38260	K3		REN	edit	9	??0CVtable_012b5328@@QAE@PAX@Z	??0CAmbientSourceList@@QAE@PAUPKCTRAllocator@@@Z
+00c382b0	K3		REN	edit	9	??1CVtable_012b5328@@QAE@XZ	??1CAmbientSourceList@@UAE@XZ
+00c38300	-	012b5328:4	REN	edit	9	?ScalarDeletingDestructor_00c38300@T@@QAEPAXI@Z	??_GCAmbientSourceList@@UAEPAXI@Z
+00c3abf0	K3		REN	edit	9	??0CSubPrimitiveList_00c3abf0@@QAE@XZ	??0CDriverIndexMap@@QAE@XZ
+00c3ac40	K3		REN	edit	9	??1CTypedContainer_00c3ac40@@QAE@XZ	??1CDriverIndexMap@@QAE@XZ
+00c3acf0	-	012b5578:5	same	noedit	18	?MorphToArray@?$PKCTRList@USDriverIndexNode@@@@UAEXXZ	?MorphToArray@?$PKCTRList@USDriverIndexNode@@@@UAEXXZ
+00c3ad00	-	012b5578:6	same	noedit	18	?MorphToTree@?$PKCTRList@USDriverIndexNode@@@@UAEXXZ	?MorphToTree@?$PKCTRList@USDriverIndexNode@@@@UAEXXZ
+00c3ad10	-	012b5578:7	same	noedit	18	?Find@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@PBU2@@Z	?Find@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@PBU2@@Z
+00c3ad30	-	012b5578:8	same	noedit	18	?Remove@?$PKCTRList@USDriverIndexNode@@@@UAEXPAUSDriverIndexNode@@@Z	?Remove@?$PKCTRList@USDriverIndexNode@@@@UAEXPAUSDriverIndexNode@@@Z
+00c3ad50	-	012b5578:9	same	noedit	18	?Add@?$PKCTRList@USDriverIndexNode@@@@UAEXPAUSDriverIndexNode@@@Z	?Add@?$PKCTRList@USDriverIndexNode@@@@UAEXPAUSDriverIndexNode@@@Z
+00c3ad70	-	012b5578:11	same	edit	18	?GetFirst@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@XZ	?GetFirst@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@XZ
+00c3ad80	-	012b5578:12	same	edit	18	?GetLast@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@XZ	?GetLast@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@XZ
+00c3ad90	-	012b5578:13	same	edit	18	?GetItemByIndex@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@J@Z	?GetItemByIndex@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@J@Z
+00c3ada0	-	012b5578:14	same	edit	18	?Reserve@?$PKCTRList@USDriverIndexNode@@@@UAEXJ@Z	?Reserve@?$PKCTRList@USDriverIndexNode@@@@UAEXJ@Z
+00c3adb0	-	012b5578:15	same	edit	18	?GetCount@?$PKCTRList@USDriverIndexNode@@@@UAEJXZ	?GetCount@?$PKCTRList@USDriverIndexNode@@@@UAEJXZ
+00c3ade0	K3		REN	edit	10	??1T@@QAE@XZ	??1?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+00c3adf0	-	012b5578:10	same	noedit		?ForEach@?$PKCTRList@USDriverIndexNode@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@USDriverIndexNode@@@@UAEXPAX@Z
+00c3aeb0	-	012b5578:16	REN	edit	9	?TransferAllFrom@CDriverIndexList@@UAEXPAV?$PKCTRList@USDriverIndexNode@@@@@Z	?TransferAllFrom@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEXPAV?$PKCTRList@USDriverIndexNode@@@@@Z
+00c3af20	-	012b5578:17	REN	edit	9	?ForwardToMemberVirtual_00c3af20@T@@QAEXH@Z	?FindByKey@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAUSDriverIndexNode@@ABK@Z
+00c3af40	-	012b5578:0	REN	edit	1	?IsEqual@CDriverIndexList@@UBEHPBX0@Z	?IsEqual@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+00c3af70	-	012b5578:1	REN	edit	1	?IsLess@CDriverIndexList@@UBEHPBX0@Z	?IsLess@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+00c3af90	-	012b5578:2	REN	edit	1	?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z	?IsKeyEqual@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+00c3afb0	-	012b5578:3	REN	edit	1	?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z	?IsKeyLess@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+00c3afd0	K3		REN	edit	10	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_G?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+00c3aff0	K3		REN	edit	10	??0CVtable_012b5578@@QAE@PAX@Z	??0CDriverIndexList@@QAE@PAUPKCTRAllocator@@@Z
+00c3b040	K3		REN	edit	10	??1CVtable_012b5578@@QAE@XZ	??1CDriverIndexList@@UAE@XZ
+00c3b090	-	012b5578:4	REN	edit	10	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCDriverIndexList@@UAEPAXI@Z
+00c45440	-	012b7ce8:16	REN	edit	10	?TransferAllFrom@CAmbientSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z	?TransferAllFrom@?$PKCTRUnkeyedList@UCSoundResource@@@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+00c454b0	-	012b7ce8:0	REN	edit	10	?PKCTRList_IsEqual_00c454b0@@YG_NPAX0@Z	?IsEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+00c454d0	-	012b7ce8:1	REN	edit	10	?PKCTRList_IsLess_00c454d0@@YGHII@Z	?IsLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+00c454e0	-	012b7ce8:2	REN	edit	2	?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+00c45590	-	012b7ce8:3	REN	edit	2	?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+00c45750	K3		REN	edit	10	??1CVtable_012b7ce8@@QAE@XZ	??1CAmbientSoundList@@UAE@XZ
+00c457c0	-	012b7ce8:4	REN	edit	10	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCAmbientSoundList@@UAEPAXI@Z
+00c47730	-	012b7fd0:5	same	noedit	19	?MorphToArray@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ	?MorphToArray@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ
+00c47740	-	012b7fd0:6	same	noedit	19	?MorphToTree@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ	?MorphToTree@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ
+00c47750	-	012b7fd0:7	same	noedit	19	?Find@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@PBV2@@Z	?Find@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@PBV2@@Z
+00c47770	-	012b7fd0:8	same	noedit	19	?Remove@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z	?Remove@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z
+00c47790	-	012b7fd0:9	same	noedit	19	?Add@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z	?Add@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z
+00c477b0	-	012b7fd0:11	same	edit	19	?GetFirst@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@XZ	?GetFirst@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@XZ
+00c477c0	-	012b7fd0:12	same	edit	19	?GetLast@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@XZ	?GetLast@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@XZ
+00c477d0	-	012b7fd0:13	same	edit	19	?GetItemByIndex@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@J@Z	?GetItemByIndex@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@J@Z
+00c477e0	-	012b7fd0:14	same	edit	19	?Reserve@?$PKCTRList@VCAmbientChannel@@@@UAEXJ@Z	?Reserve@?$PKCTRList@VCAmbientChannel@@@@UAEXJ@Z
+00c477f0	-	012b7fd0:15	same	edit	19	?GetCount@?$PKCTRList@VCAmbientChannel@@@@UAEJXZ	?GetCount@?$PKCTRList@VCAmbientChannel@@@@UAEJXZ
+00c478e0	-	012b7fd0:10	same	noedit		?ForEach@?$PKCTRList@VCAmbientChannel@@@@UAEXPAX@Z	?ForEach@?$PKCTRList@VCAmbientChannel@@@@UAEXPAX@Z
+00c47af0	-	012b7fd0:16	REN	edit	10	?TransferAllFrom@CAmbientChannelList@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z	?TransferAllFrom@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z
+00c47b60	-	012b7fd0:0	REN	edit	10	?PKCTRList_IsEqual_00c47b60@@YG_NPAX0@Z	?IsEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+00c47b80	-	012b7fd0:1	REN	edit	10	?PKCTRList_IsLess_00c47b80@@YGHII@Z	?IsLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+00c47b90	-	012b7fd0:2	REN	edit	2	?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+00c47c40	-	012b7fd0:3	REN	edit	2	?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+00c47e00	K3		REN	edit	11	??1CVtable_012b7fd0@@QAE@XZ	??1CAmbientChannelList@@UAE@XZ
+00c47e70	-	012b7fd0:4	REN	edit	11	?ScalarDeletingDestructor_00c47e70@T@@QAEPAXI@Z	??_GCAmbientChannelList@@UAEPAXI@Z
+01210b9c	K3		REN	noedit		??1CSoundSystem@@UAE@XZ	-
+01210bb6	K3		REN	noedit		??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	-
+01210ce0	K3		REN	edit		??1CVtable_012b1c98@@QAE@XZ	-
+01210da0	K3		REN	edit		??0CVtable_012b1c98@@QAE@PAX@Z	-
+012135cf	K3		REN	noedit		??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z	-
+012135e2	K3		REN	noedit		??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z	-
+012135f5	K3		REN	noedit		??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z	-
+01213608	K3		REN	noedit		??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z	-
+0121363b	K3		REN	noedit		??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ	-
+01213643	K3		REN	noedit		??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ	-
+0121364b	K3		REN	noedit		??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ	-
+01213653	K3		REN	noedit		??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ	-
+012136d0	K3		REN	noedit		??1CVtable_012b4268@@QAE@XZ	-
+012136f0	K3		REN	noedit		??1CVtable_012b42b0@@QAE@XZ	-
+01213710	K3		REN	noedit		??1CVtable_012b42f8@@QAE@XZ	-
+01213730	K3		REN	noedit		??0CVtable_012b4460@@QAE@PAX@Z	-
+01213750	K3		REN	noedit		??1CVtable_012b4460@@QAE@XZ	-
+01213770	K3		REN	noedit		??0CVtable_012b4268@@QAE@PAX@Z	-
+01213790	K3		REN	noedit		??0CVtable_012b42b0@@QAE@PAX@Z	-
+012137b0	K3		REN	noedit		??0CVtable_012b42f8@@QAE@PAX@Z	-
+01213823	K3		REN	noedit		??0CTCDiceGame_00c2bd90@@QAE@PAX@Z	-
+01213836	K3		REN	noedit		??0CTCDiceGame_00c2bd90@@QAE@PAX@Z	-
+01213853	K3		REN	noedit		??1CLineCountedMemoryDataOutputStream_00c2be10@@QAE@XZ	-
+0121385b	K3		REN	noedit		??1CLineCountedMemoryDataOutputStream_00c2be10@@QAE@XZ	-
+01213890	K3		REN	noedit		??1CVtable_012b4510@@QAE@XZ	-
+012138b0	K3		REN	noedit		??0CVtable_012b45e8@@QAE@PAX@Z	-
+012138d0	K3		REN	noedit		??1CVtable_012b45e8@@QAE@XZ	-
+012138f0	K3		REN	noedit		??0CVtable_012b4510@@QAE@PAX@Z	-
+01213dd0	K3		REN	noedit		??1CVtable_012b4b48@@QAE@XZ	-
+01213e30	K3		REN	noedit		??0CVtable_012b4b48@@QAE@PAX@Z	-
+01213e90	K3		REN	noedit		??0CTypedContainer_00c304f0@@QAE@XZ	-
+01213eb8	K3		REN	noedit		??1CTypedContainer_00c30550@@QAE@XZ	-
+01213fa2	K3		REN	noedit		??0CThingGraphicByPassFlagState@@QAE@XZ	-
+01213fbc	K3		REN	noedit		??1CTypedContainer_00c30940@@QAE@XZ	-
+01213ff0	K3		REN	noedit		??0CVtable_012b4cc0@@QAE@PAX@Z	-
+01214010	K3		REN	noedit		??1CVtable_012b4cc0@@QAE@XZ	-
+0121446d	K3		REN	noedit		??0CResourceMapOwner_00c364a0@@QAE@PAUCOwner_00c364a0@@JJJMJJ@Z	-
+01214495	K3		REN	noedit		??1CResourceMapOwner_00c36590@@QAE@XZ	-
+012144d0	K3		REN	noedit		??0CVtable_012b5180@@QAE@PAX@Z	-
+012144f0	K3		REN	noedit		??1CVtable_012b5180@@QAE@XZ	-
+012145a4	K3		REN	noedit		??1CResourceMap_00c37130@@QAE@XZ	-
+012145b6	K3		REN	noedit		??0CResourceMap_00c372c0@@QAE@PAUCOwner_00c372c0@@PAX@Z	-
+012145e0	K3		REN	noedit		??1CVtable_012b51f0@@QAE@XZ	-
+01214640	K3		REN	noedit		??0CVtable_012b51f0@@QAE@PAX@Z	-
+012146d7	K3		REN	noedit		??1CTCActivationTrigger_00c37da0@@QAE@XZ	-
+01214710	K3		REN	noedit		??0CVtable_012b5328@@QAE@PAX@Z	-
+01214730	K3		REN	noedit		??1CVtable_012b5328@@QAE@XZ	-
+01214d30	K3		REN	noedit		??0CVtable_012b5578@@QAE@PAX@Z	-
+01214d50	K3		REN	noedit		??1CVtable_012b5578@@QAE@XZ	-
+01214d70	K3		REN	noedit		??0CSubPrimitiveList_00c3abf0@@QAE@XZ	-
+01214d8a	K3		REN	noedit		??1CTypedContainer_00c3ac40@@QAE@XZ	-
+012154a0	K3		REN	noedit		??0CVtable_012b7ce8@@QAE@PAX@Z	-
+012154c0	K3		REN	noedit		??1CVtable_012b7ce8@@QAE@XZ	-
+01215683	K3		REN	noedit		??0CPredicateOwner_00c47340@@QAE@PAUCOwner_00c47340@@PAX@Z	-
+012156b6	K3		REN	noedit		??1CPredicateOwner_00c473f0@@QAE@XZ	-
+01215790	K3		REN	noedit		??0CVtable_012b7fd0@@QAE@PAX@Z	-
+012157b0	K3		REN	noedit		??1CVtable_012b7fd0@@QAE@XZ	-

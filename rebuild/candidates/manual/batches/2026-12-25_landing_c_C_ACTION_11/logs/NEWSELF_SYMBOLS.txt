@@ -1,0 +1,15 @@
+??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z
+??0CCreatureAction_SitDown@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@V?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@@Z
+??0CCreatureAction_SummonerDead@@QAE@AAVCThingCreatureBase@@@Z
+??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z
+??0CCreatureAction_TentacleRise@@QAE@AAVCThingCreatureBase@@@Z
+??0CCreatureAction_TentacleStrikeGetHit@@QAE@XZ
+??0CCreatureAction_TentacleStrikeInto@@QAE@AAVCThingCreatureBase@@@Z
+??0CCreatureAction_TentacleStrikeLoop@@QAE@AAVCThingCreatureBase@@J@Z
+??0CCreatureAction_TentacleStrikeOutOf@@QAE@AAVCThingCreatureBase@@@Z
+??1CCreatureAction_SitDown@@UAE@XZ
+??_GCCreatureAction_SitDown@@UAEPAXI@Z
+??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z
+??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z
+??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z
+?Clone@CCreatureAction_SitDown@@UBEPAVCCreatureActionBase@@XZ

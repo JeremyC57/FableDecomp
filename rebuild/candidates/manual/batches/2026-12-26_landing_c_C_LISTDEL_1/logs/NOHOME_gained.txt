@@ -1,0 +1,9 @@
+00c227b0,00c227c0,00c22e80,00c22e90,00c22ea0,00c23620,00c23730,00c23840,00c23950,00c23990,00c2aca0,00c2acb0,00c2adf0,00c2af00	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c23620	??0?$PKCTRList@VCPooledResource@@@@QAE@PAVPKCContainer_00c17b70@@@Z	listed: unbooked, unreached
+00c23620,00c23730,00c23840,00c23950,00c23990,00c2adf0,00c2af00	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c23730	??0?$PKCTRList@VCSoundControl@@@@QAE@PAVPKCContainer_00c17b70@@@Z	listed: unbooked, unreached
+00c23840	??0?$PKCTRList@UCSoundEvent@@@@QAE@PAVPKCContainer_00c17b70@@@Z	listed: unbooked, unreached
+00c23950	??0?$PKCTRList@UCCodaPlayback@@@@QAE@PAVPKCContainer_00c17b70@@@Z	listed: unbooked, unreached
+00c23990	??0?$PKCTRList@UCStreamBuffer@@@@QAE@PAVPKCContainer_00c17b70@@@Z	listed: unbooked, unreached
+00c2adf0	??0?$PKCTRList@UCSoundResource@@@@QAE@PAVPKCContainer_00c17b70@@@Z	listed: unbooked, unreached
+00c2af00	??0?$PKCTRList@UCResourceWorld@@@@QAE@PAVPKCContainer_00c17b70@@@Z	listed: unbooked, unreached

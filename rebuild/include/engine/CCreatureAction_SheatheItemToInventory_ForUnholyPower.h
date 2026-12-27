@@ -18,6 +18,11 @@
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_SheatheItemToInventory_ForUnholyPower : public CCreatureAction_SheatheItemToInventory {
+#ifdef FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORUNHOLYPOWER_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_SheatheItemToInventory_ForUnholyPower(CThingCreatureBase& creature, const CCharString& animation, CCreatureActionBase* followUp, long priority);   // 0x0069F0C0
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x0069F8A0 ?PerformAction@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x0069F8B0 ?FinishAction@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEXXZ
@@ -30,7 +35,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SheatheItemToInventory_ForUnholyPower) == 0xb0);
+FABLE_STATIC_ASSERT_AT(33, sizeof(CCreatureAction_SheatheItemToInventory_ForUnholyPower) == 0xb0);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_SheatheItemToInventory_ForUnholyPower {

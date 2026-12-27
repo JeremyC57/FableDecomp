@@ -1,0 +1,5 @@
+008bd220.obj ??_7CCreatureAction_BuildUpDivineWrathSpell@@6B@ retail 0127e8d4 slots 81 OK notes 0
+  0 OK 008be1b0 ??_ECCreatureAction_BuildUpDivineWrathSpell@@UAEPAXI@Z ??_G bytes EQ (30)
+008bd220.obj ??_7CCreatureAction_ReleaseAndLoopDivineWrathSpell@@6B@ retail 0127eb7c slots 81 OK notes 0
+  0 OK 008be1f0 ??_ECCreatureAction_ReleaseAndLoopDivineWrathSpell@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

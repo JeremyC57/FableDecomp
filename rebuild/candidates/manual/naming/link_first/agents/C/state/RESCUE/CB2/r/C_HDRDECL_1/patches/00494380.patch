@@ -1,0 +1,71 @@
+diff --git a/rebuild/src/compiled/00/49/CFrontendGameComponent_ChangeSelection_00494380.cpp b/rebuild/src/compiled/00/49/CFrontendGameComponent_ChangeSelection_00494380.cpp
+index 543be52..3be2859 100644
+--- a/rebuild/src/compiled/00/49/CFrontendGameComponent_ChangeSelection_00494380.cpp
++++ b/rebuild/src/compiled/00/49/CFrontendGameComponent_ChangeSelection_00494380.cpp
+@@ -1,42 +1,33 @@
+-// CFrontendGameComponent::ChangeSelection @ 0x00494380.
+-// Name fix (agentNF6 2026-11-10): GFGetTime 0x009E1BC0 is ?GFGetTime@@YINXZ (Ego_r.pdb / FableWin.pdb: global __fastcall, double, no arguments).
+-
+-extern double g_FrontendInitialRepeatDelay_00494380;
+-extern double g_FrontendHeldRepeatDelay_00494380;
++// CFrontendGameComponent::ChangeSelection(NGameComponentHelpers::ECursorMovement movement) -- may the cursor move now? A new direction moves at once, a held one repeats after 0.4 s, then every 0.25 s
++// Leaf: ?ChangeSelection@CFrontendGameComponent@@AAE_NW4ECursorMovement@NGameComponentHelpers@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00494380.
++// Name: Ego_r.pdb and FableWin.pdb (private). Constants: 0.4 @ 0x012384E0, 0.25 @ 0x012384E8 (doubles). Callee: GFGetTime 0x009E1BC0.
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_CTOR_DTOR
++#define FABLE_RETAIL_CFRONTENDGAMECOMPONENT_CHANGESELECTION
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CTexture.h"
++#include "engine/CGameComponent.h"
++#include "engine/CFrontendGameComponent.h"
+ double __fastcall GFGetTime();   // 0x009E1BC0 ?GFGetTime@@YINXZ
+ 
+-class CFrontendGameComponent_00494380
+-{
+-    unsigned char m_Pad0000[0x1e48];
+-    double m_LastSelectionTime;
+-    bool m_IsRepeatingSelection;
+-    unsigned char m_Pad1e51[3];
+-    long m_LastMovement;
+-
+-public:
+-    bool ChangeSelection(long);
+-};
+-
+-bool CFrontendGameComponent_00494380::ChangeSelection(long movement)
++bool CFrontendGameComponent::ChangeSelection(NGameComponentHelpers::ECursorMovement movement)
+ {
+-    if (m_LastMovement != movement)
+-    {
+-        m_IsRepeatingSelection = false;
+-        m_LastSelectionTime = GFGetTime();
+-        m_LastMovement = movement;
++    if (CurrentMovement != movement) {
++        StartedRepeatingMovement = false;
++        TimeLastMovementHappened = GFGetTime();
++        CurrentMovement = movement;
+         return true;
+     }
+-
+-    double delay = m_IsRepeatingSelection
+-        ? g_FrontendHeldRepeatDelay_00494380
+-        : g_FrontendInitialRepeatDelay_00494380;
+-
+-    if (GFGetTime() - m_LastSelectionTime >= delay)
+-    {
+-        m_IsRepeatingSelection = true;
+-        m_LastSelectionTime = GFGetTime();
++    double delay = StartedRepeatingMovement ? 0.25 : 0.4;
++    if (GFGetTime() - TimeLastMovementHappened >= delay) {
++        StartedRepeatingMovement = true;
++        TimeLastMovementHappened = GFGetTime();
+         return true;
+     }
+-
+     return false;
+ }

@@ -1,0 +1,21 @@
+# leaf ?Clone@CCreatureAction_SummonerChargeSuccess@?A0x8919f2f4@@EBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	50	-	n	n	??0CCreatureAction_SummonerLightningIdle@?A0x8919f2f4@@QAE@AAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	strong	51	-	n	n	?Initialise@CCreatureAction_SummonerLightningIdle@?A0x8919f2f4@@UAEXXZ
+NOADDR	NOADDR	-	-	strong	58	-	n	n	??0CCreatureAction_SummonerCharge@?A0x8919f2f4@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	3	-	n	n	?IsToFaceTargetAtStart@CCreatureAction_SummonerCharge@?A0x8919f2f4@@UBE_NXZ
+NOADDR	NOADDR	-	-	strong	51	-	n	n	?Initialise@CCreatureAction_SummonerCharge@?A0x8919f2f4@@UAEXXZ
+NOADDR	NOADDR	-	-	strong	53	-	n	n	??0CCreatureAction_SummonerChargeSuccess@?A0x8919f2f4@@QAE@AAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	strong	3	-	n	y	?IsKnockdownStrike@CCreatureAction_SummonerChargeSuccess@?A0x8919f2f4@@UBE_NXZ
+NOADDR	NOADDR	-	-	strong	3	-	n	y	?IsBlockable@CCreatureAction_SummonerChargeSuccess@?A0x8919f2f4@@UBE_NXZ
+NOADDR	NOADDR	-	-	strong	51	-	n	y	?Initialise@CCreatureAction_SummonerChargeSuccess@?A0x8919f2f4@@UAEXXZ
+NOADDR	NOADDR	-	-	strong	3	-	n	y	?IsToFaceTargetAtStart@CCreatureAction_SummonerChargeSuccess@?A0x8919f2f4@@UBE_NXZ
+NOADDR	NOADDR	-	-	strong	58	-	n	n	??0CCreatureAction_SummonerChargeSuccess@?A0x8919f2f4@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_SummonerLightningIdle@?A0x8919f2f4@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_SummonerCharge@?A0x8919f2f4@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_SummonerChargeSuccess@?A0x8919f2f4@@QAE@ABV01@@Z
+NOHOME_EQ	NOHOME_EQ	00970470	nohome	pickany	30	30	n	n	??_GCCreatureAction_SummonerLightningIdle@?A0x8919f2f4@@UAEPAXI@Z
+NOHOME_EQ	NOHOME_EQ	00970490	nohome	pickany	30	30	n	n	??_GCCreatureAction_SummonerCharge@?A0x8919f2f4@@UAEPAXI@Z
+NOHOME_EQ	NOHOME_EQ	009704b0	nohome	pickany	30	30	n	y	??_GCCreatureAction_SummonerChargeSuccess@?A0x8919f2f4@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	47	-	n	n	?Clone@CCreatureAction_SummonerLightningIdle@?A0x8919f2f4@@UBEPAVCCreatureActionBase@@XZ
+NOADDR	NOADDR	-	-	strong	47	-	n	n	?Clone@CCreatureAction_SummonerCharge@?A0x8919f2f4@@EBEPAVCCreatureActionBase@@XZ

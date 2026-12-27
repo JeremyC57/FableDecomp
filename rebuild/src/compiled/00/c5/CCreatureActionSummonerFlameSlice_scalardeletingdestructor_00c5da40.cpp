@@ -1,10 +1,6 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?ScalarDeletingDestructor@CCreatureAction_SummonerFlameSlice@@QAEPAXI@Z
-class CCreatureAction_SummonerFlameSlice { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
-void* CCreatureAction_SummonerFlameSlice::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) CodaFree(this);
-    return this;
-}
+// CSalOutputMM deleting destructor (slot 0 of 0x012B8FCC)
+// Leaf: ??_GCSalOutputMM@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5DA40.
+// Name: compiler-generated; the class as in the constructor's file.
+// Naming (kit C_SALTABS_1): the self was ?ScalarDeletingDestructor@CCreatureAction_SummonerFlameSlice@@QAEPAXI@Z.
+#include "../src/compiled/00/c5/CLockedHandler00c5d750_CLockedHandler00c5d750_00c5d750.cpp"

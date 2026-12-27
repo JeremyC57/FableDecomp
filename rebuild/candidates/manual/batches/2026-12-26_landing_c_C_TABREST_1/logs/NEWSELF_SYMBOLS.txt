@@ -1,0 +1,9 @@
+??1CCreatureDef@@UAE@XZ
+??1CDynamicObjectHeapBase@@UAE@XZ
+??1CHeroCombatDef@@UAE@XZ
+??1CScriptDefinitionManager@@UAE@XZ
+??_GCCreatureDef@@UAEPAXI@Z
+??_GCScriptDefinitionManager@@UAEPAXI@Z
+??_GCSoundBankLH@@UAEPAXI@Z
+?GetSizeofClass@CCreatureDef@@UAEKXZ
+?RefCountedReleaseAllHeaps@CDynamicObjectHeapBase@@SIXXZ

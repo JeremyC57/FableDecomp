@@ -18,8 +18,8 @@
 //   - early return: the main-menu branch plays the back sound itself and returns; VC7.1 cross-jumps it into the shared tail, whose
 //     scheduling then matches retail (`push ecx` before `mov edi,eax`, `add eax,19Ch` before `push 1`). One tail after an if/else gives the
 //     GotoNextScreen 0x00596763 order instead.
-#pragma optimize("s", on)
-#pragma optimize("y", off)
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
@@ -68,6 +68,8 @@ public:
 //   CNewFrontendGameComponent model with the static public (?m_pNewFrontendGameComponent@CNewFrontendGameComponent@@2PAV1@A).
 #define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_RESETATTRACTMODETIMER
 #include "engine/CNewFrontendGameComponent.h"
+#pragma optimize("s", on)
+#pragma optimize("y", off)
 class CVirtualKeyboard {
 public:
     unsigned char _pad00[0x10];
@@ -128,3 +130,5 @@ void CFrontEndManager::GotoPreviousScreen(bool force)
     CManager::GetInstance()->PlaySoundW(CManager::GetInstance()->GetMiscThingsDef()->SoundBack, 1);
 }
 }
+
+#pragma optimize("y", on)   // the TU's template members (map::operator[] 0x0059B5D7) are compiled with the frame pointer omitted

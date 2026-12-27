@@ -1,0 +1,6 @@
+# leaf ??_GCTCInventoryItem@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	004d69bc	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCInventoryItemDef@@@@QAEXXZ
+EQ	EQ	004d998f	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ
+EQ	EQ	004daea9	b,c	strong	41	41	n	n	??0CTCInventoryItem@@QAE@AAVCThing@@@Z
+EQ	EQ	004dc600	a,b	pickany	32	32	y	y	??1CTCInventoryItem@@UAE@XZ

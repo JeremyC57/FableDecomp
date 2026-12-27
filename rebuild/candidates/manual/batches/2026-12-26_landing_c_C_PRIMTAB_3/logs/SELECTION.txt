@@ -1,0 +1,22 @@
+SELECTION_CHANGE 004c20d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0C3DPositionInterpolator@@QAE@XZ
+SELECTION_CHANGE 004c2110 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0C3DOrientationInterpolator@@QAE@XZ
+SELECTION_CHANGE 004c2dd0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0C3DAnimationBlendState@@QAE@XZ
+SELECTION_CHANGE 004c2e20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0C3DAnimationInterpolator@@QAE@XZ
+SELECTION_CHANGE 00b9c710 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveRepeatedStaticMesh@@UAEPAXI@Z
+SELECTION_CHANGE 00ba80f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveStaticMesh@@UAEPAXI@Z
+SELECTION_CHANGE 00ba81b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitive2DStaticMesh@@UAEPAXI@Z
+SELECTION_CHANGE 00ba8210 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveStaticMeshFromFile@@UAEPAXI@Z
+SELECTION_CHANGE 00bac6e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveRepeatedZSprite@@UAEPAXI@Z
+SELECTION_CHANGE 00bacdd0 ANY -> NODUPLICATES stated in TO_STRONG.tsv (an ordinary function of Engine_Primitive_Manager.cpp, not compiler-generated (Ego_r.pdb, FableWin.pdb: attribute 3): Ego_r.pdb has it in Engine_Primitive_Manager.obj directly behind FrameStart, FrameEnd and the constructor, and Fable.exe has the same order (0x00BACD90, 0x00BACDA0, 0x00BACDB0, 0x00BACDD0); Fable.exe calls it out of line at seven places, six of them in landed rows. At HEAD the row was pick-any only because it was a member of a made-up local class) ?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z
+SELECTION_CHANGE 00bc67d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveGroup@@UAEPAXI@Z
+SELECTION_CHANGE 00bd92e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+SELECTION_CHANGE 00bd94c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveAnimatedMesh@@UAEPAXI@Z
+SELECTION_CHANGE 00bd94e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEngineInternalPrimitive2DAnimatedMesh@@QAE@XZ
+SELECTION_CHANGE 00bd96f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitive2DAnimatedMesh@@UAEPAXI@Z
+SELECTION_CHANGE 00bd9710 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEngineInternalPrimitive2DMorphedAnimatedMesh@@QAE@XZ
+SELECTION_CHANGE 00bd9830 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEngineInternalPrimitiveAnimatedMeshFromFile@@QAE@XZ
+SELECTION_CHANGE 00bd9920 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveAnimatedMeshFromFile@@UAEPAXI@Z
+SELECTION_CHANGE 00bd9940 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEngineInternalPrimitiveMorphedAnimatedMesh@@QAE@XZ
+SELECTION_CHANGE 00bd9a40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAXI@Z
+SELECTION_CHANGE 00bd9a70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAXI@Z
+SELECTION_CHANGE summary: 58 rows measured, 37 unchanged, 21 changed, 0 not measured

@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	009fbec0	split_fixable	->	agree_pdb	1	??0CResource@@QAE@XZ
+MOVE	009fbf20	split_fixable	->	agree_pdb	1	?SetResourceSize@CResource@@QAEXK@Z
+MOVE	009fc380	split_fixable	->	agree_pdb	1	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z
+MOVE	00b2b910	split_fixable	->	agree_pdb	1	??1CCompositeSurfaceCache@@UAE@XZ
+MOVE	00b2ee00	agree_unverified	->	agree_pdb	1	??_GCCompositeSurfaceCache@@UAEPAXI@Z
+MOVE	0129c880	split_fixable	->	agree_pdb	1	
+MOVE	0129c89c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,11 @@
+# leaf ?PrepareToShowItems@CTCHeroReceiveItems@@AAEXABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Set@C2DBoxF@@QAEXMMMM@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?Set@CRightHandedSet@@QAEXABVC3DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@CItemList@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+EQ	EQ	007b82c0	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingObject@@@@AAEXPBVCThingObject@@@Z
+EQ	EQ	0065e133	b,c	pickany	31	31	n	n	??0?$CIntelligentPointer@VCThingObject@@@@QAE@PAVCThingObject@@@Z
+EQ	EQ	0065d7ba	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z

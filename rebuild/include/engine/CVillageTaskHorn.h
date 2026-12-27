@@ -47,7 +47,9 @@ public:
 #else
     CThing * GetHorn() const;
 #endif
+#ifndef FABLE_RETAIL_CVILLAGETASK_IMPLICIT_DTORS   // compiler-generated in both PDBs
     virtual ~CVillageTaskHorn();
+#endif
     CVillageTaskHorn & operator=(const CVillageTaskHorn &);
 };
 FABLE_STATIC_ASSERT_AT(44, sizeof(CVillageTaskHorn)==0x18);

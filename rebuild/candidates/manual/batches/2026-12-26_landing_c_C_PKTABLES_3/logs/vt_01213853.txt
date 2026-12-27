@@ -1,0 +1,14 @@
+01213853.obj ??_7CEmitterKeyIndex@@6B@ retail 012b4510 slots 18 OK notes 0
+  BINDING_BY_KIT 012b4510: HEAD binds no such name; HEAD's names of this address: ??_7CContainerB_00c2bd90@@6B@, ??_7CContainerB_00c2be10@@6B@, ??_7CVtable_012b4510@@6B@
+  BOUND 012b4510 from the landed bindings; stored by the instruction at 00c2bdf1, 00c2be3f, 00c2c18d
+  4 OK 00c2c2d0 ??_ECEmitterKeyIndex@@UAEPAXI@Z ??_G by name
+  END next table 012b4558 starts here, stored by the instruction at 00c2c2f9
+01213853.obj ??_7CEmitterSourceIndex@@6B@ retail 012b45e8 slots 18 OK notes 0
+  BINDING_BY_KIT 012b45e8: HEAD binds no such name; HEAD's names of this address: ??_7CContainerA_00c2bd90@@6B@, ??_7CContainerA_00c2be10@@6B@, ??_7CVtable_012b45e8@@6B@
+  BOUND 012b45e8 from the landed bindings; stored by the instruction at 00c2bdca, 00c2be5f, 00c2c4b0
+  4 OK 00c2c570 ??_ECEmitterSourceIndex@@UAEPAXI@Z ??_G by name
+  END next table 012b4630 starts here, stored by the instruction at 00c2c6b4
+01213853.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

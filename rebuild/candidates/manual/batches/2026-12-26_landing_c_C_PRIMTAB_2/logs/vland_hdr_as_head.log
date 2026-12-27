@@ -1,0 +1,83 @@
+addr       parity           behav  name
+00987f10   RELOCATION_MATCH PASS   ~CSimpleMemoryPool
+00b80900   RELOCATION_MATCH PASS   CEngineSimulationBase
+00b81ea0   RELOCATION_MATCH PASS   CEngineClothSimulationStaticMesh
+00b84030   WARN STANDIN_LEAF ??1CEngineClothSimulationAnimatedMesh@@UAE@XZ (catalog CEngineClothSimulation2DAnimatedMesh::~CEngineClothSimulation2DAnimatedMesh; names another function)
+00b84030   RELOCATION_MATCH PASS   ~CEngineClothSimulation2DAnimatedMesh
+00b84390   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00b84390   RELOCATION_MATCH PASS   ~CEngineSubPrimitiveRenderer
+00b8b600   WARN STANDIN_LEAF ??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z (catalog CEnginePrimitiveRenderUtil::`scalar_deleting_destructor'; names another function)
+00b8b600   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b8c7a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb6730   RELOCATION_MATCH PASS   ~CEngineClothRenderer
+00bce070   RELOCATION_MATCH PASS   CEnginePrimitiveManagerFlareSprites
+00b84170   WARN RELOC_NAME: ??1CEngineClothSimulationMeshBase@@UAE@XZ -> 00b81e60 labelled 'CEngineClothSimulationStaticMesh::~CEngineClothSimulationStaticMesh'
+00b84170   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bce630   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 11
+  00987f10 RELOCATION_MATCH CSimpleMemoryPool::??1CSimpleMemoryPool@@UAE@XZ
+  00b80900 RELOCATION_MATCH CEngineSimulationBase::??0CEngineSimulationBase@@IAE@XZ
+  00b81ea0 RELOCATION_MATCH CEngineClothSimulationStaticMesh::??0CEngineClothSimulationStaticMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveStaticMesh@@@Z
+  00b84030 RELOCATION_MATCH CEngineClothSimulation2DAnimatedMesh::??1CEngineClothSimulationAnimatedMesh@@UAE@XZ
+  00b84390 RELOCATION_MATCH CEngineSubPrimitiveRenderer::??1CEngineSubPrimitiveRenderer@@UAE@XZ
+  00b8b600 RELOCATION_MATCH CEnginePrimitiveRenderUtil::??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z
+  00b8c7a0 RELOCATION_MATCH CEngineBillboardGenerator::??_GCEngineBillboardGenerator@@UAEPAXI@Z
+  00bb6730 RELOCATION_MATCH CEngineClothRenderer::??1CEngineClothRenderer@@UAE@XZ
+  00bce070 RELOCATION_MATCH CEnginePrimitiveManagerFlareSprites::??0CEnginePrimitiveManagerFlareSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00b84170 RELOCATION_MATCH CEngineClothSimulationStaticMesh::??_GCEngineClothSimulationStaticMesh@@UAEPAXI@Z
+  00bce630 RELOCATION_MATCH CEnginePrimitiveManagerFlareSprites::??_GCEnginePrimitiveManagerFlareSprites@@UAEPAXI@Z
+addr       parity           behav  name
+00b33520   WARN SHARED_HEADER_AVAILABLE CEngineScene (engine/CEngineScene.h)
+00b33520   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderer (engine/CEnginePrimitiveRenderer.h)
+00b33520   RELOCATION_MATCH PASS   ~CEnginePrimitiveRenderer
+00b81ad0   RELOCATION_MATCH PASS   CEngineClothSimulationMeshBase
+00b81ed0   RELOCATION_MATCH PASS   CEngineClothSimulationAnimatedMesh
+00b84120   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b866a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b8b630   RELOCATION_MATCH PASS   CEngineBillboardGenerator
+00b8c7c0   RELOCATION_MATCH PASS   ~CEngineBillboardGenerator
+00bc7e90   RELOCATION_MATCH PASS   CEnginePrimitiveManagerLines
+00b806a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b841e0   WARN RELOC_NAME: ??1CEngineClothSimulationAnimatedMesh@@UAE@XZ -> 00b84030 labelled 'CEngineClothSimulation2DAnimatedMesh::~CEngineClothSimulation2DAnimatedMesh'
+00b841e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 10
+  00b33520 RELOCATION_MATCH CEnginePrimitiveRenderer::??1CEnginePrimitiveRenderer@@UAE@XZ
+  00b81ad0 RELOCATION_MATCH CEngineClothSimulationMeshBase::??0CEngineClothSimulationMeshBase@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z
+  00b81ed0 RELOCATION_MATCH CEngineClothSimulationAnimatedMesh::??0CEngineClothSimulationAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z
+  00b84120 RELOCATION_MATCH CEngineClothSimulationMeshBase::??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z
+  00b866a0 RELOCATION_MATCH CEngineSubPrimitiveRenderer::??_GCEngineSubPrimitiveRenderer@@UAEPAXI@Z
+  00b8b630 RELOCATION_MATCH CEngineBillboardGenerator::??0CEngineBillboardGenerator@@QAE@XZ
+  00b8c7c0 RELOCATION_MATCH CEngineBillboardGenerator::??1CEngineBillboardGenerator@@UAE@XZ
+  00bc7e90 RELOCATION_MATCH CEnginePrimitiveManagerLines::??0CEnginePrimitiveManagerLines@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00b806a0 RELOCATION_MATCH CParticleContext::??_GCParticleContext@@UAEPAXI@Z
+  00b841e0 RELOCATION_MATCH CEngineClothSimulation2DAnimatedMesh::??_GCEngineClothSimulation2DAnimatedMesh@@UAEPAXI@Z
+addr       parity           behav  name
+00b80660   RELOCATION_MATCH PASS   CParticleContext
+00b81e60   WARN STANDIN_LEAF ??1CEngineClothSimulationMeshBase@@UAE@XZ (catalog CEngineClothSimulationStaticMesh::~CEngineClothSimulationStaticMesh; names another function)
+00b81e60   RELOCATION_MATCH PASS   ~CEngineClothSimulationStaticMesh
+00b81f00   RELOCATION_MATCH PASS   CEngineClothSimulation2DAnimatedMesh
+00b84190   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b8b5e0   RELOCATION_MATCH PASS   CEnginePrimitiveRenderUtil
+00b8c790   WARN RELOC_NAME: ??_ECEngineBillboardGenerator@@UAEPAXI@Z -> 00b8c7a0 labelled 'CEngineBillboardGenerator::`scalar deleting destructor''
+00b8c790   RELOCATION_MATCH PASS   `vector deleting destructor'
+00bb6710   WARN STANDIN_LEAF ??_GCEngineClothRenderer@@UAEPAXI@Z (catalog CEngineClothRenderer::`scalar_deleting_destructor'; names another function)
+00bb6710   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bc99e0   WARN STANDIN_LEAF ??_GCEnginePrimitiveManagerLines@@UAEPAXI@Z (catalog CEnginePrimitiveManagerLines::`scalar_deleting_destructor'; names another function)
+00bc99e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b829d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b86510   WARN RELOC_NAME: ??_ECEngineSubPrimitiveRenderer@@UAEPAXI@Z -> 00b866a0 labelled 'CEngineSubPrimitiveRenderer::`scalar deleting destructor''
+00b86510   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+
+WINS: 10
+  00b80660 RELOCATION_MATCH CParticleContext::??0CParticleContext@@QAE@XZ
+  00b81e60 RELOCATION_MATCH CEngineClothSimulationStaticMesh::??1CEngineClothSimulationMeshBase@@UAE@XZ
+  00b81f00 RELOCATION_MATCH CEngineClothSimulation2DAnimatedMesh::??0CEngineClothSimulation2DAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z
+  00b84190 RELOCATION_MATCH CEngineClothSimulationAnimatedMesh::??_GCEngineClothSimulationAnimatedMesh@@UAEPAXI@Z
+  00b8b5e0 RELOCATION_MATCH CEnginePrimitiveRenderUtil::??0CEnginePrimitiveRenderUtil@@QAE@XZ
+  00b8c790 RELOCATION_MATCH CEngineBillboardGenerator::??_ECEngineBillboardGenerator@@W3AEPAXI@Z
+  00bb6710 RELOCATION_MATCH CEngineClothRenderer::??_GCEngineClothRenderer@@UAEPAXI@Z
+  00bc99e0 RELOCATION_MATCH CEnginePrimitiveManagerLines::??_GCEnginePrimitiveManagerLines@@UAEPAXI@Z
+  00b829d0 RELOCATION_MATCH CEngineSimulationBase::??_GCEngineSimulationBase@@UAEPAXI@Z
+  00b86510 RELOCATION_MATCH _unattributed::??_ECEngineSubPrimitiveRenderer@@W3AEPAXI@Z

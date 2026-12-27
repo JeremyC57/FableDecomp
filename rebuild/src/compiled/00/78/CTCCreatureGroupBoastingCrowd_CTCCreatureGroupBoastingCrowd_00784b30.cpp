@@ -1,5 +1,5 @@
 // CTCCreatureGroupBoastingCrowd::CTCCreatureGroupBoastingCrowd(CThing& parent) -- boasting-crowd group component: the inline CTCCreatureGroup base (counts, shutdown flag, empty member map), a null hero pointer, crowd state 0 / encouragement state 2, no deed handle; forces a frame update and clears the base's shutdown-on-empty flag
-// Leaf: ??0CTCCreatureGroupBoastingCrowd
+// Leaf: ??0CTCCreatureGroupBoastingCrowd@@QAE@AAVCThing@@@Z
 // Naming (NF456, r454b): the constructor takes `CThing&`, ??0CTCCreatureGroupBoastingCrowd@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCCreatureGroupBoastingCrowd@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
@@ -12,11 +12,17 @@
 // Layout: engine/CTCCreatureGroupBoastingCrowd.h is the PDB layout; retail's STLport map in CTCCreatureGroup is 12 bytes
 // (PDB 16), so every member here sits 4 bytes lower: PHero +0x24, CrowdState +0x2C, CurrentEncouragementState +0x30,
 // HeroBoasted +0x34, HeroMadeGoodBoast +0x35, CurrentOpinionDeedHandle +0x38, HeroOpinionSourcesPushed +0x3C,
-// FrameToClearRemainingOpinionSources +0x40 (FrameToLeavePostBoastState +0x44 is left unset). A local model is used.
+// FrameToClearRemainingOpinionSources +0x40 (FrameToLeavePostBoastState +0x44 is left unset). The two classes stay in
+// this file: with the class of engine/CTCCreatureGroup.h the expanded base constructor leaves a pick-any copy under the name of 0x004E5C2F, whose own file
+// defines it strong, and one link cannot hold both.
 // Shape: the CTCCreatureGroup ctor is an inline base (`__forceinline`) whose map is the STLport tree (header nulled, malloc'd,
 // count zeroed, `_M_empty_initialize`); the intelligent pointer is an inline derived ctor over the out-of-line base ctor;
 // the parent's +0x70 test reuses the 2 held in ecx.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "fable_compiler.h"
+#include "engine/CTCBase.h"
+class CCharString; class CThingAICreature; enum ETCInterfaceType;
 extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
 
 struct CThingGraphic_0x70 {
@@ -29,13 +35,6 @@ class CThing { public:
     void SetForceFrameUpdate(bool force);          // 0x004C7C60
 };
 
-class CTCBase { public:
-    virtual void v00();
-    CThing* ParentThing;                           // +0x04
-    bool    ToBeRemoved;                           // +0x08
-    bool    IsInGlobalUpdateTCs;                   // +0x09
-    CTCBase(CThing& parent);                       // 0x00686800
-};
 
 struct SMemberNode {                               // 0x30 bytes: rb links, key (8), CGroupMemberData (20)
     unsigned char m_color;                         // +0x00 (0 = red)
@@ -63,27 +62,41 @@ struct CMemberTree : CMemberTreeBase {             // map<unsigned __int64, CGro
     }
 };
 
-class CTCCreatureGroup : public CTCBase { public:
+
+class CTCCreatureGroup : public CTCBase {           // virtual functions: FableWin.pdb class record; its constructor 0x004E5C2F stands in place here
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool AddNewMember(const CThingAICreature *);
+    virtual bool RemoveMember(const CThingAICreature *);
+    virtual bool DeactivateMember(const CThingAICreature *);
+    virtual bool ActivateMember(const CThingAICreature *);
     unsigned long MemberCount;                     // +0x0c
     unsigned long ActiveMemberCount;               // +0x10
     bool          ShutdownOnEmpty;                 // +0x14
     CMemberTree   Members;                         // +0x18
-    virtual void v01();
-    FABLE_FORCEINLINE CTCCreatureGroup(CThing* parent)
-        : CTCBase(*parent), MemberCount(0), ActiveMemberCount(0), ShutdownOnEmpty(true)
-    {
-    }
+    FABLE_FORCEINLINE CTCCreatureGroup(CThing* parent);
+    virtual ~CTCCreatureGroup();                   // 0x004E5C71, only declared here
 };
+#pragma optimize("s", on)      // the deleting destructor of the class takes this setting; its home 0x004E75BD is compiled for size
+FABLE_FORCEINLINE CTCCreatureGroup::CTCCreatureGroup(CThing* parent)
+    : CTCBase(*parent), MemberCount(0), ActiveMemberCount(0), ShutdownOnEmpty(true)
+{
+}
+#pragma optimize("", on)
 
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentPointerThing : CBaseIntelligentPointer {
-    virtual void v01();
-    CIntelligentPointerThing() {}
-};
 
-class CTCCreatureGroupBoastingCrowd : public CTCCreatureGroup { public:
-    CIntelligentPointerThing PHero;                // +0x24
+class CTCCreatureGroupBoastingCrowd : public CTCCreatureGroup {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCCreatureGroupBoastingCrowd();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+ public:
+    CIntelligentPointer<CThing> PHero;             // +0x24
     long CrowdState;                               // +0x2c EBoastingCrowdState
     long CurrentEncouragementState;                // +0x30 EBoastingCrowdState
     bool HeroBoasted;                              // +0x34
@@ -92,7 +105,6 @@ class CTCCreatureGroupBoastingCrowd : public CTCCreatureGroup { public:
     long HeroOpinionSourcesPushed;                 // +0x3c
     long FrameToClearRemainingOpinionSources;      // +0x40
     long FrameToLeavePostBoastState;               // +0x44
-    virtual void v02();
     CTCCreatureGroupBoastingCrowd(CThing& parent);
 };
 

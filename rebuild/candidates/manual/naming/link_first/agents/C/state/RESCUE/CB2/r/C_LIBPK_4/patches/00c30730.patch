@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/c3/unattributed_CTypedContainer00c30730_00c30730.cpp b/rebuild/src/compiled/00/c3/unattributed_CTypedContainer00c30730_00c30730.cpp
+index 599c747..0dfc20c 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_CTypedContainer00c30730_00c30730.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_CTypedContainer00c30730_00c30730.cpp
+@@ -18,12 +18,15 @@
+ // the classes are named by address. One of 3 bodies of this shape.
+ // The member at +8 is built on libpk/PKCTRMorphable.h (destructor 0x00C17B10) since kit NE3_MORPHABLE_1, 2026-12-23; a local model stood here under the name CMember_00c17b10.
+ #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#include "libpk/CBankProcessor.h"
+ #include "libpk/PKCTRMorphable.h"
+ 
+ #include "fable_compiler.h"
+-struct CUnprovenTransferRecord_00C3B7A0 {
+-    ~CUnprovenTransferRecord_00C3B7A0();                              // 0x00C3B6B0
+-};
+ 
+ struct CRoot_00c30730 {                          // vtable 0x012B1AB0
+     virtual void v00();
+@@ -41,13 +44,13 @@ struct CContainer_00c30730 : CRoot_00c30730 {          // vtable 0x012B4BD8
+     virtual void v05();
+     virtual void v06();
+     virtual void v07();
+-    virtual void OnRemove(CUnprovenTransferRecord_00C3B7A0* item);   // slot 8
++    virtual void OnRemove(CEventRecord* item);   // slot 8
+     virtual void v09();
+     virtual void v10();
+-    virtual CUnprovenTransferRecord_00C3B7A0* RemoveFirst();          // slot 11
++    virtual CEventRecord* RemoveFirst();          // slot 11
+     FABLE_FORCEINLINE void Clear()
+     {
+-        while (CUnprovenTransferRecord_00C3B7A0* item = RemoveFirst()) {
++        while (CEventRecord* item = RemoveFirst()) {
+             OnRemove(item);
+             delete item;
+         }

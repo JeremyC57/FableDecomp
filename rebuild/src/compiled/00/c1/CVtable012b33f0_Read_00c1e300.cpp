@@ -1,88 +1,53 @@
-// CVtable_012b33f0::Read(void* buffer, long* pOffset, long* pSize) -- under the audio library's scoped lock, copy the sample's data into buffer; unwrap a compressed chunk and decode ADPCM to PCM in place; the data offset and final size are returned through the two pointers; -1 on any failure, else 0
-// Leaf: ?Read@CVtable_012b33f0@@UAEJPAXPAJ1@Z
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Vendor naming wave V1 (one address, one name): 0x00C1E9C0 ?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ (was ?GetDataSize@CSoundSample@@QAEJXZ)
+// CDriver::SyncLoad16BitData(void* buffer, unsigned int& offset, unsigned int& size) -- under the library lock: read the sample into buffer; take the data out of its chunk when the sample is compressed, and decode ADPCM to PCM in place; the start and the size of the data go to the two references; -1 on an error
+// Leaf: ?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z
 // Flags: /EHsc
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1E300, 450 bytes, thiscall `ret 0Ch`, EH-framed (the scoped lock).
-// Identity (descriptive): slot 1 of the no-RTTI vtable 0x012B33F0 (its only reference, .rdata 0x012B33F4; base vtable
-//   0x012B33DC holds five pure slots; ctor 0x00C1E5A0, dtor 0x00C1E260). The other landed slots of this vtable carry
-//   address-named classes (0x00C1E280 slot 0, 0x00C1E4D0 / 0x00C1E570 / 0x00C1E500 slots 2..4); libpk has no PDB or RTTI,
-//   so the class is named by its vtable like the landed CVtable_012b33a4 sibling. The manifest label
-//   "PathFinding_CompressAndQuery" is propagated.
-// Callees: PKCProtectionInstance ctor/dtor @ 0x00C0FFC0 / 0x00C0FFE0 over g_lock_0143bb14; the sample's slots 2
-//   (CopyData, cf. 0x00C1E090), 4 (compressed flag, cf. 0x00C1E0D0 `mov eax,[ecx+24h]`) and 5 (header size);
-//   CSequenceClient00c1e9f0::GetDataSize @ 0x00C1E9C0; ReadChunkExtent_00c347b0 @ 0x00C347B0 (landed `__fastcall`);
-//   CSoundFormat::GetPCMBufferSize @ 0x00C2D920 (landed); operator new[] @ 0x00BFEB22; operator delete @ 0x00BFE9BC;
-//   the ADPCM-to-PCM decoder @ 0x00C34630 (`__fastcall`, format in ecx, source in edx, destination and its size on
-//   the stack, `ret 8`; descriptive name -- the other caller is the stream-buffer row 0x00C26090).
-// Layout: CSoundFormat / CSequenceClient00c1e9f0 as the landed GetPCMBufferSize (0x00C2D920) and CStreamBuffer::Attach (0x00C262E0)
-//   models; no engine header covers the libpk audio library.
-// Shape: the chunk source pointer is a named local (`mov ecx,[ebp]` scheduled ahead of the out-pointer pushes; the
-//   inline argument loads edx first); `operator new[]` must be declared for VC7.1 to call ??_U instead of ??2; the
-//   buffer is released with scalar `delete` (??3). The `start` out-word shares the dead pOffset argument slot.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1E300, 450 bytes.
+// Identity: slot 1 of the class table 0x012B33F0. The class implements LHA::CDriver: its table has the five slots of the interface (class records of FableWin.pdb and Ego_r.pdb),
+//   in the same order, and the custom driver interface hands the object out as LHA::CDriver*. The name of the function is the interface's; the class name is descriptive.
+// Naming (kit C_DRIVERTAB_1, 2026-12-26): the self was ?Read@CVtable_012b33f0@@UAEJPAXPAJ1@Z.
+// Shape: the chunk source pointer is a named local (`mov ecx,[ebp]` stands before the pushes of the out-pointers); the buffer is released with scalar `delete` (??3); the `start` out-word
+//   shares the dead argument slot of `offset`.
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+#define FABLE_RETAIL_SAMPLE_PLAYBACK_PASS33
+#define FABLE_RETAIL_STREAM_SAMPLE_BLOCKS_PASS33
 #include <string.h>
 void* __cdecl operator new[](unsigned int size);         // 0x00BFEB22
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;                // 0x0143BB14
-
-
-struct CSoundFormat {                                     // 20-byte format record
-    unsigned long  Size;                                  // +0x00
-    unsigned long  m_reserved1;                           // +0x04
-    unsigned long  m_reserved2;                           // +0x08
-    unsigned short Channels;                              // +0x0C
-    unsigned short Encoding;                              // +0x0E
-    unsigned long  SampleRate;                            // +0x10
-    unsigned long GetPCMBufferSize();                     // 0x00C2D920
-};
-
-struct CSequenceClient00c1e9f0 {
-    virtual void v00(); virtual void v01();
-    virtual long CopyData(void* buffer);                  // slot 2 (+0x08)
-    virtual void v03();
-    virtual long IsCompressed();                          // slot 4 (+0x10)
-    virtual long GetHeaderSize();                         // slot 5 (+0x14)
-    void*          m_pData;                               // +0x04
-    CSoundFormat   m_format;                              // +0x08
-    long GetSequencePhase();                                   // 0x00C1E9C0
-};
+#include "libpk/CCustomDriver.h"
+extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
 long __fastcall ReadChunkExtent_00c347b0(void* first, void* second, long* outStart, long* outEnd);   // 0x00C347B0
-long __fastcall DecodeSoundData_00c34630(CSoundFormat* format, void* src, void* dst, unsigned long dstSize);   // 0x00C34630
+long __fastcall DecodeAdpcmToPcm(CAudioFormat* format, const void* source, void* destination, unsigned long destinationSize);   // 0x00C34630
 
-struct CVtable_012b33f0 {
-    virtual long GetSize();
-    virtual long Read(void* buffer, long* pOffset, long* pSize);
-    CSequenceClient00c1e9f0* m_pSample;                              // +0x04
-};
-
-long CVtable_012b33f0::Read(void* buffer, long* pOffset, long* pSize)
+int CDriver::SyncLoad16BitData(void* buffer, unsigned int& offset, unsigned int& size)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
     if (m_pSample->CopyData(buffer) < 0)
         return -1;
-    CSoundFormat format = m_pSample->m_format;
-    *pOffset = m_pSample->GetHeaderSize() + m_pSample->GetSequencePhase();
-    format.Size -= m_pSample->GetHeaderSize();
+    CAudioFormat format = m_pSample->m_format;
+    offset = m_pSample->GetHeaderSize() + m_pSample->GetStreamBlockPrefix();
+    format.m_length -= m_pSample->GetHeaderSize();
     if (m_pSample->IsCompressed()) {
         long start;
         long end;
-        void* src = (char*)buffer + *pOffset;
-        if (ReadChunkExtent_00c347b0(src, (void*)format.Size, &start, &end) < 0)
+        void* src = (char*)buffer + offset;
+        if (ReadChunkExtent_00c347b0(src, (void*)format.m_length, &start, &end) < 0)
             return -1;
-        *pOffset += start;
-        format.Size = end;
+        offset += start;
+        format.m_length = end;
     }
-    if (format.Encoding != 0) {
+    if (format.m_codec != 0) {
         unsigned long pcmSize = format.GetPCMBufferSize();
         unsigned char* pcm = new unsigned char[pcmSize];
-        memcpy(pcm, (char*)buffer + *pOffset, format.Size);
-        long result = DecodeSoundData_00c34630(&format, pcm, buffer, pcmSize);
+        memcpy(pcm, (char*)buffer + offset, format.m_length);
+        long result = DecodeAdpcmToPcm(&format, pcm, buffer, pcmSize);
         delete pcm;
-        *pOffset = 0;
+        offset = 0;
         if (result < 0)
             return -1;
     }
-    *pSize = format.Size;
+    size = format.m_length;
     return 0;
 }

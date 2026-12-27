@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	??0CAttitudeVector@@QAE@ABV0@@Z	00471f97	00471f60	respell_batch C_OPINIONVEC_1: every binder of this spelling is respelt (00471f60)
+delete	?COpinionDeedReactionDef_Member_dtor@@YIXPAUCOpinionDeedReactionDef_Member@@@Z	00472033	0047200d	respell_batch C_OPINIONVEC_1: every binder of this spelling is respelt (0047200d)
+delete	_ForwardCall_00472033	00472033	00472033	respell_batch C_OPINIONVEC_1: every binder of this spelling is respelt (00472033)
+delete	_ForwardTarget_00472038	00472038	00472033	respell_batch C_OPINIONVEC_1: every binder of this spelling is respelt (00472033)
+add	??_GCOpinionDeedReactionDef@@UAEPAXI@Z	0047200d	0047200d	respell_batch C_OPINIONVEC_1: the PDB spelling, bound by 0047200d
+add	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	00472033	0047200d	respell_batch C_OPINIONVEC_1: the PDB spelling, bound by 0047200d
+add	??_GCTCHeroOpinionDeedLog@@UAEPAXI@Z	006c9c30	006c9c30	respell_batch C_OPINIONVEC_1: the PDB spelling, bound by 006c9c30

@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_scalardeletingdestructor_00901338.cpp b/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_scalardeletingdestructor_00901338.cpp
+index 2b2828b..118cc19 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_scalardeletingdestructor_00901338.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_scalardeletingdestructor_00901338.cpp
+@@ -1,18 +1,5 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("s", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-void* __fastcall CAIStateGroup_IceTrollIcicleAttack_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 20))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(stateGroup))->CAIStateGroupBase::~CAIStateGroupBase();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++// CAIStateGroup_IceTrollIcicleAttack::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCAIStateGroup_IceTrollIcicleAttack@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00901338, 38 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0128CAEC (RTTI .?AVCAIStateGroup_IceTrollIcicleAttack@@). Name: FableWin.pdb.
++// Unit (account C, 2026-12-25): the file of CAIStateGroup_IceTrollIcicleAttack::Alloc 0x00902B32, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupIceTrollIcicleAttack_Alloc_00902b32.cpp"

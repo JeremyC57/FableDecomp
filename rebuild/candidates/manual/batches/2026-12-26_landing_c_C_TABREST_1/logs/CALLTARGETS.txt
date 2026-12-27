@@ -1,0 +1,3 @@
+stand-in 00cd3ec0 -> 009b02e0 ??1CDefinitionManager@@UAE@XZ | home self ??1CDefinitionManager@@QAE@XZ
+stand-in 00cd4330 -> 009b02e0 ??1CDefinitionManager@@UAE@XZ | home self ??1CDefinitionManager@@QAE@XZ
+CALLTARGETS C_TABREST_1: 65 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

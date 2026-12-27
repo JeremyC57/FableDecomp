@@ -1,0 +1,11 @@
+old_symbol	target
+??0CCreatureAction_SummonerLightningIdle@@QAE@PAVCThingCreatureBase@@@Z	00970240
+??0CCreatureAction_SummonerCharge@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	009702d0
+??0CCreatureAction_SummonerChargeSuccess@@QAE@PAVCThingCreatureBase@@@Z	00970370
+?Initialise@CCreatureAction_SummonerChargeSuccess@@UAEXXZ	009703d0
+?CCreatureAction_SummonerLightningIdle_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_SummonerLightningIdle@@HI@Z	00970470
+?CCreatureAction_SummonerCharge_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_SummonerCharge@@HI@Z	00970490
+?ScalarDeletingDestructor@CCreatureAction_SummonerChargeSuccess@@QAEPAXI@Z	009704b0
+?Clone@CCreatureAction_SummonerLightningIdle@@QAEPAVCCombatActionBase@@XZ	009704d0
+?Clone@CCreatureAction_SummonerCharge@@QAEPAVCCombatActionBase@@XZ	00970500
+?Clone@CCreatureAction_SummonerChargeSuccess@@QAEPAVCCombatActionBase@@XZ	00970530

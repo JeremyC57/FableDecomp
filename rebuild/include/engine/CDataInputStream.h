@@ -20,6 +20,10 @@ class C2DVector;
 class CDataInputStream : public CDataStream {
 public:
     CDataInputStream();
+#ifdef FABLE_RETAIL_CDATAINPUTSTREAM_OPENSTREAM
+    // Opt-in (lib_data_stream.cpp, 0x00993B50): Ego_r.pdb + FableWin.pdb ?OpenStream@CDataInputStream@@QAEXPBEJJ@Z; expanded at every call in Fable.exe.
+    void OpenStream(const unsigned char* source, long size, long chunk_bytes_remaining);
+#endif
 #ifdef FABLE_RETAIL_CDATAINPUTSTREAM_SOURCE_CTOR
     // Opt-in (kit N1_DIS, row 0x00993B50): Ego_r / FableWin ??0CDataInputStream@@QAE@PBEJJ@Z, lib_data_stream.obj (a memory source,
     //   its size and the first chunk's byte count). Declaration only.

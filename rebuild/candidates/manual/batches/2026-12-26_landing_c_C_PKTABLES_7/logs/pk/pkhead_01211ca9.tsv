@@ -1,0 +1,5 @@
+# leaf ?LoadVolumeData@CMesh_00c161a0@@QAEXPBUCBuffer_00c161a0@@PBUCVolumeSource_00c161a0@@@Z  source_a=yes  EH funclet slice
+EQ	EQ	00c162a0	a	pickany	8	8	y	y	??1CVolumeRecord_00c161a0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L387
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L388
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?LoadVolumeData@CMesh_00c161a0@@QAEXPBUCBuffer_00c161a0@@PBUCVolumeSource_00c161a0@@@Z

@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_FireMissileTest@@QAE@PAVCThingCreatureBase@@PBVCThing@@JPAVCAnimationEntry@@MJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	0056c860	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z

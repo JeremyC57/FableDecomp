@@ -1,0 +1,11 @@
+selection	2	2	same
+size	55	55	same
+value	0	0	same
+bytes	061706ac9281699c60d3dc29b555a95b2ceed43d	061706ac9281699c60d3dc29b555a95b2ceed43d	same
+relocs	5	5	same
+  reloc	+a	type 20	??1CBaseClass@@UAE@XZ
+  reloc	+15	type 20	??1CBaseClass@@UAE@XZ
+  reloc	+20	type 20	??1CBaseClass@@UAE@XZ
+  reloc	+2b	type 20	??1CBaseClass@@UAE@XZ
+  reloc	+33	type 20	??1CVertexShaderConstantLayout@@UAE@XZ
+IDENTICAL

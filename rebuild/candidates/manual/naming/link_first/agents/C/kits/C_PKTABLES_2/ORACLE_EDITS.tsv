@@ -1,0 +1,84 @@
+address	field	old	new
+00c21f30	name	CTCInventoryAbilities::AddLearnedExpression	CSoundEventSet::ReturnEvent
+00c227d0	name	_global::SetMemberConst_00c227d0	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::~PKCTRKeyedList
+00c227e0	name	_global::SetMemberConst_00c227e0	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::~PKCTRMultiKeyedList
+00c227f0	name	_global::SetMemberConst_00c227f0	PKCTRUnkeyedList<CStreamBuffer>::~PKCTRUnkeyedList
+00c22820	name	CTexture::GetNoLevels	PKCFrallocStatic<CSoundEvent>::Free
+00c22eb0	name	_global::SetMemberConst_00c22eb0	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::~PKCTRMultiKeyedList
+00c22ec0	name	_global::SetMemberConst_00c22ec0	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::~PKCTRKeyedList
+00c22ed0	name	_global::SetMemberConst_00c22ed0	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::~PKCTRMultiKeyedList
+00c22ee0	name	_global::SetMemberConst_00c22ee0	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::~PKCTRKeyedList
+00c22ef0	name	CVtable_012b3860::~CVtable_012b3860	CIdleBufferList::~CIdleBufferList
+00c23120	name	CVtable_012b38a8::~CVtable_012b38a8	CBusyBufferList::~CBusyBufferList
+00c23280	name	CVtable_012b38f0::~CVtable_012b38f0	CLoadingBufferList::~CLoadingBufferList
+00c234d0	name	CVtable_012b3860::`scalar deleting destructor'	CIdleBufferList::`scalar_deleting_destructor'
+00c234f0	name	CVtable_012b38a8::`scalar deleting destructor'	CBusyBufferList::`scalar_deleting_destructor'
+00c23510	name	CVtable_012b38f0::`scalar deleting destructor'	CLoadingBufferList::`scalar_deleting_destructor'
+00c239b0	name	_global::NScript_CEvent_InitializeSubscriptions	PKCFrallocStatic<CSoundEvent>::PKCFrallocStatic
+00c23ba0	name	CVtable_012b3a94::~CVtable_012b3a94	PKCFrallocStatic<CSoundEvent>::~PKCFrallocStatic
+00c23be0	name	PKCFrallocStatic<class_CSoundEvent>::Take	PKCFrallocStatic<CSoundEvent>::Take
+00c23c00	name	PKCFrallocStatic<class_CSoundEvent>::GetReadIndex	PKCFrallocStatic<CSoundEvent>::GetReadIndex
+00c24310	name	_global::SetMemberConst_00c24310	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::~PKCTRKeyedList
+00c243c0	name	_global::SetMemberConst_00c243c0	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::~PKCTRKeyedList
+00c24470	name	_global::SetMemberConst_00c24470	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::~PKCTRMultiKeyedList
+00c24520	name	CVtable_012b3ac8::~CVtable_012b3ac8	CEventPriorityList::~CEventPriorityList
+00c24680	name	CVtable_012b3b10::~CVtable_012b3b10	CListeningEventList::~CListeningEventList
+00c247e0	name	CVtable_012b3b58::~CVtable_012b3b58	CPlaybackPriorityList::~CPlaybackPriorityList
+00c249e0	name	CVtable_012b3ba8::~CVtable_012b3ba8	CCachedBufferList::~CCachedBufferList
+00c24be0	name	CVtable_012b3ac8::`scalar deleting destructor'	CEventPriorityList::`scalar_deleting_destructor'
+00c24c00	name	CVtable_012b3b10::`scalar deleting destructor'	CListeningEventList::`scalar_deleting_destructor'
+00c24c20	name	CVtable_012b3b58::`scalar deleting destructor'	CPlaybackPriorityList::`scalar_deleting_destructor'
+00c24c40	name	CVtable_012b3ba8::`scalar deleting destructor'	CCachedBufferList::`scalar_deleting_destructor'
+00c24da0	name	CVtable_012b3bf8::`scalar deleting destructor'	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::`scalar_deleting_destructor'
+00c24f00	name	CVtable_012b3c40::`scalar deleting destructor'	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::`scalar_deleting_destructor'
+00c25050	name	CVtable_012b3c88::`scalar deleting destructor'	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::`scalar_deleting_destructor'
+00c25090	name	CVtable_012b3cd0::`scalar deleting destructor'	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::`scalar_deleting_destructor'
+00c250d0	name	CVtable_012b3d18::`scalar deleting destructor'	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::`scalar_deleting_destructor'
+00c25110	name	CVtable_012b3d60::`scalar deleting destructor'	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::`scalar_deleting_destructor'
+00c25150	name	CVtable_012b3da8::`scalar deleting destructor'	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::`scalar_deleting_destructor'
+00c25190	name	CVtable_012b3df0::`scalar deleting destructor'	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::`scalar_deleting_destructor'
+00c251d0	name	CVtable_012b3e38::`scalar deleting destructor'	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::`scalar_deleting_destructor'
+00c25210	name	CVtable_012b3e80::`scalar deleting destructor'	PKCTRUnkeyedList<CStreamBuffer>::`scalar_deleting_destructor'
+00c25230	name	CVtable_012b3ec8::CVtable_012b3ec8	CPooledResourceList::CPooledResourceList
+00c25280	name	CVtable_012b3ec8::~CVtable_012b3ec8	CPooledResourceList::~CPooledResourceList
+00c252d0	name	CVtable_012b3f10::CVtable_012b3f10	CSoundControlList::CSoundControlList
+00c25320	name	CVtable_012b3f10::~CVtable_012b3f10	CSoundControlList::~CSoundControlList
+00c25370	name	CVtable_012b3f58::CVtable_012b3f58	CEventSampleList::CEventSampleList
+00c253c0	name	CVtable_012b3f58::~CVtable_012b3f58	CEventSampleList::~CEventSampleList
+00c25410	name	CVtable_012b3ac8::CVtable_012b3ac8	CEventPriorityList::CEventPriorityList
+00c25460	name	CVtable_012b3b10::CVtable_012b3b10	CListeningEventList::CListeningEventList
+00c254b0	name	CVtable_012b3b58::CVtable_012b3b58	CPlaybackPriorityList::CPlaybackPriorityList
+00c25500	name	CVtable_012b3ba8::CVtable_012b3ba8	CCachedBufferList::CCachedBufferList
+00c25550	name	CVtable_012b3860::CVtable_012b3860	CIdleBufferList::CIdleBufferList
+00c255a0	name	CVtable_012b38a8::CVtable_012b38a8	CBusyBufferList::CBusyBufferList
+00c255f0	name	CVtable_012b38f0::CVtable_012b38f0	CLoadingBufferList::CLoadingBufferList
+00c25640	name	CVtable_012b3ec8::`scalar deleting destructor'	CPooledResourceList::`scalar_deleting_destructor'
+00c25660	name	CVtable_012b3f10::`scalar deleting destructor'	CSoundControlList::`scalar_deleting_destructor'
+00c25680	name	CVtable_012b3f58::`scalar deleting destructor'	CEventSampleList::`scalar_deleting_destructor'
+00c29ee0	name	CSteeringGroup::RemoveAgent	CSoundEventGroup::RemoveEvent
+00c2fbc0	name	_global::SetMemberConst_00c2fbc0	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::~PKCTRKeyedList
+00c2fe10	name	_global::SetMemberConst_00c2fe10	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::~PKCTRKeyedList
+00c30140	name	CVtable_012b4ab8::`scalar deleting destructor'	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::`scalar_deleting_destructor'
+00c30290	name	CVtable_012b4b00::`scalar deleting destructor'	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::`scalar_deleting_destructor'
+00c30300	name	CVtable_012b4b90::~CVtable_012b4b90	CDriverRecordList::~CDriverRecordList
+00c30350	name	CVtable_012b4bd8::~CVtable_012b4bd8	CEventRecordList::~CEventRecordList
+00c303c0	name	CVtable_012b4b90::`scalar deleting destructor'	CDriverRecordList::`scalar_deleting_destructor'
+00c303e0	name	CVtable_012b4bd8::`scalar deleting destructor'	CEventRecordList::`scalar_deleting_destructor'
+00c30450	name	CVtable_012b4b90::CVtable_012b4b90	CDriverRecordList::CDriverRecordList
+00c304a0	name	CVtable_012b4bd8::CVtable_012b4bd8	CEventRecordList::CEventRecordList
+00c305e0	name	_unattributed::CTypedContainer_00c305e0	CRecordList<SDriverRecord>::CRecordList
+00c30640	name	_unattributed::~CTypedContainer_00c30640	CRecordList<SDriverRecord>::~CRecordList
+00c306d0	name	_unattributed::CTypedContainer_00c306d0	CRecordList<CEventRecord>::CRecordList
+00c30730	name	_unattributed::~CTypedContainer_00c30730	CRecordList<CEventRecord>::~CRecordList
+00c31e80	name	_global::SetMemberConst_00c31e80	IDataStream::~IDataStream
+00c31e90	name	CVtable_012b4e00::ScalarDeletingDestructor	IDataStream::`scalar_deleting_destructor'
+00c31eb0	name	CVtable_012b4e08::Read	CMemoryStream::Read
+00c32040	name	CLandscapeBackgroundPatch::`scalar_deleting_destructor'	CMemoryStream::`scalar_deleting_destructor'
+00c3b180	name	_unattributed::CSubPrimitiveList_00c3b180	CSampleIndexMap::CSampleIndexMap
+00c3b1d0	name	CTypedContainer_00c3b1d0::~CTypedContainer_00c3b1d0	CSampleIndexMap::~CSampleIndexMap
+00c3b370	name	_global::SetMemberConst_00c3b370	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::~PKCTRKeyedList
+00c3b560	name	CVtable_012b5608::`scalar deleting destructor'	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::`scalar_deleting_destructor'
+00c3b580	name	CVtable_012b5650::CVtable_012b5650	CSampleIndexList::CSampleIndexList
+00c3b5d0	name	CVtable_012b5650::~CVtable_012b5650	CSampleIndexList::~CSampleIndexList
+00c3b620	name	CVtable_012b5650::`scalar deleting destructor'	CSampleIndexList::`scalar_deleting_destructor'
+00c426c0	name	CVtable_012b4f9c::SetStreamInput	StreamReader::Open

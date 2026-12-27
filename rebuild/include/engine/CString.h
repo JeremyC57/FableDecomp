@@ -26,7 +26,11 @@ class CString {
 public:
     char* m_pchData;
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#ifdef FABLE_RETAIL_CSTRING_APPEND_POINTER
+    CString& __fastcall operator<<(const void* pointer);       // 0x00C0DF20: appends the pointer itself with "%p"
+#else
     CString& __fastcall operator<<(const unsigned short* text); // Native C0DF20 wide appender.
+#endif
 #endif
 #if defined(FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23) || defined(FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23)
     // Actual MFC methods called by native decoder classification C73A00.
@@ -41,7 +45,9 @@ public:
 #ifdef FABLE_RETAIL_CSTRING_COMPARE
     // libpk keyed-list comparators (0x00C2DF40 family): MFC's Compare and operator LPCTSTR, as those rows' local models had them. Declaration and inline conversion only.
     int Compare(const char* lpsz) const;                     // 0x00C0BCE0 ?Compare@CString@@QBEHPBD@Z
+#ifndef FABLE_RETAIL_CSTRING_BANK_TRIGGER_PASS23             // which declares the same conversion below
     operator const char*() const { return m_pchData; }
+#endif
 #endif
 #ifdef FABLE_RETAIL_CSEGMENTFILE_PASS23
     // Original MFC signature and native C0C200; existing bindings agree on const CString&.
@@ -89,6 +95,9 @@ public:
     // `CString::CString() { Init(); }` alone (retail: `mov eax,[0x0139C900] ; mov [local],eax` in every libpk trace message;
     // FABLE_RETAIL_CSTRING_LEFT declares the same constructor). Needs FABLE_RETAIL_CSTRING_ALLOCCOPY (Init).
     CString() { Init(); }
+#endif
+#ifdef FABLE_RETAIL_CSTRING_DEFAULT_CTOR_DECL
+    CString();                                               // opt-in (row 0x00C0B200): called out of line at 0x00C08880, as the element constructor of an array
 #endif
 #ifdef FABLE_RETAIL_CSTRING_LEFT
     // Chunk 870 (row 0x00C0E1F0 CString::Left): MFC strcore.cpp `CString::Left(int nCount) const` (?Left@CString@@QBE?AV1@H@Z) and

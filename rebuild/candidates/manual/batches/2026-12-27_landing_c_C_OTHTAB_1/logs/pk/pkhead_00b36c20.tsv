@@ -1,0 +1,4 @@
+# leaf ??_GCEngineSceneEnumeratorResetVisibilityRatio@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CEngineSceneEnumeratorResetVisibilityRatio@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSceneEnumeratorResetVisibilityRatio@@UAE@XZ
+EQ	EQ	00b320a0	b,c	strong	88	88	n	n	?ResetVisibilityRatios@CEnginePrimitiveRenderer@@AAEXXZ

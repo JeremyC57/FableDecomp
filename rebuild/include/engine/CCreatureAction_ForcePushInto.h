@@ -12,6 +12,11 @@ class CSoundPair;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
 class CCreatureAction_ForcePushInto : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_FORCEPUSHINTO_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_ForcePushInto(CThingCreatureBase& creature);   // 0x008ADFE0
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008AE2F0 ?Clone@CCreatureAction_ForcePushInto@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008B9FF0 ?Initialise@CCreatureAction_ForcePushInto@@UAEXXZ
@@ -24,6 +29,6 @@ public:
 protected:
     bool OnlyHitEnemies;                                                  // +0x114 (Ego_r +0x12c)
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ForcePushInto) == 0x118);
+FABLE_STATIC_ASSERT_AT(27, sizeof(CCreatureAction_ForcePushInto) == 0x118);
 #endif // FABLE_RETAIL_CCREATUREACTION_FORCEPUSHINTO_VIRTUAL_MODEL
 #endif // FABLE_ENGINE_CCREATUREACTION_FORCEPUSHINTO_H

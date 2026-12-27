@@ -1,0 +1,270 @@
+## 00415c10 obj_old
+00415c10.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+00415c10.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 00415c10 obj
+00415c10.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+00415c10.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 0063ec80 obj_old
+GATE2 OK
+## 0063ec80 obj
+GATE2 OK
+## 00aab980 obj_old
+00aab980.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
+  0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
+00aab980.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 OK notes 0
+  0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
+GATE2 OK
+## 00aab980 obj
+00aab980.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
+  0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
+00aab980.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 OK notes 0
+  0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
+GATE2 OK
+## 00aac530 obj_old
+00aac530.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
+  0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
+00aac530.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 OK notes 0
+  0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
+GATE2 OK
+## 00aac530 obj
+00aac530.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
+  0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
+00aac530.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 OK notes 0
+  0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
+GATE2 OK
+## 00aacf40 obj_old
+00aacf40.obj ??_7CASoundReceiver@@6B@ retail 0129e754 slots 5 OK notes 0
+  0 OK 00aacf70 ??_ECASoundReceiver@@UAEPAXI@Z ??_G bytes EQ (30)
+00aacf40.obj ??_7CSoundReceiverLH@@6B@ retail 0129e76c slots 5 OK notes 0
+  0 OK 00aad0d0 ??_ECSoundReceiverLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00aacf40 obj
+00aacf40.obj ??_7CASoundReceiver@@6B@ retail 0129e754 slots 5 OK notes 0
+  0 OK 00aacf70 ??_ECASoundReceiver@@UAEPAXI@Z ??_G bytes EQ (30)
+00aacf40.obj ??_7CSoundReceiverLH@@6B@ retail 0129e76c slots 5 OK notes 0
+  0 OK 00aad0d0 ??_ECSoundReceiverLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00aad020 obj_old
+00aad020.obj ??_7CASoundReceiver@@6B@ retail 0129e754 slots 5 OK notes 0
+  0 OK 00aacf70 ??_ECASoundReceiver@@UAEPAXI@Z ??_G bytes EQ (30)
+00aad020.obj ??_7CSoundReceiverLH@@6B@ retail 0129e76c slots 5 OK notes 0
+  0 OK 00aad0d0 ??_ECSoundReceiverLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00aad020 obj
+00aad020.obj ??_7CASoundReceiver@@6B@ retail 0129e754 slots 5 OK notes 0
+  0 OK 00aacf70 ??_ECASoundReceiver@@UAEPAXI@Z ??_G bytes EQ (30)
+00aad020.obj ??_7CSoundReceiverLH@@6B@ retail 0129e76c slots 5 OK notes 0
+  0 OK 00aad0d0 ??_ECSoundReceiverLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00becba0 obj_old
+00becba0.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+00becba0.obj ??_7CCompositeSurfaceInfo@@6B@ retail 012a8154 slots 1 OK notes 0
+  0 OK 00beda30 ??_ECCompositeSurfaceInfo@@UAEPAXI@Z ??_G bytes EQ (81)
+GATE2 OK
+## 00becba0 obj
+00becba0.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+00becba0.obj ??_7CCompositeSurfaceInfo@@6B@ retail 012a8154 slots 1 OK notes 0
+  0 OK 00beda30 ??_ECCompositeSurfaceInfo@@UAEPAXI@Z ??_G bytes EQ (81)
+GATE2 OK
+## 00bed440 obj_old
+00bed440.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+00bed440.obj ??_7CCompositeSurfaceInfo@@6B@ retail 012a8154 slots 1 OK notes 0
+  0 OK 00beda30 ??_ECCompositeSurfaceInfo@@UAEPAXI@Z ??_G bytes EQ (81)
+GATE2 OK
+## 00bed440 obj
+00bed440.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+00bed440.obj ??_7CCompositeSurfaceInfo@@6B@ retail 012a8154 slots 1 OK notes 0
+  0 OK 00beda30 ??_ECCompositeSurfaceInfo@@UAEPAXI@Z ??_G bytes EQ (81)
+GATE2 OK
+## 00c3f600 obj_old
+00c3f600.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 OK notes 0
+  BOUND 012b5868 from the landed bindings; stored by the instruction at 00c3c830, 00c3c848, 00c3c892
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G by name
+  END next table 012b586c starts here, stored by the instruction at 00c3c8a4
+00c3f600.obj ??_7CSalSw2DVoice@@6B@ retail 012b5d70 slots 28 OK notes 0
+  BOUND 012b5d70 from the landed bindings; stored by the instruction at 00c3f790
+  0 OK 00c3f6b0 ??_ECSalSw2DVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5de0 starts here, stored by the instruction at 00c3f7b8
+00c3f600.obj ??_7CSalSwVoice@@6B@ retail 012b5cd0 slots 28 OK notes 0
+  BOUND 012b5cd0 from the landed bindings; stored by the instruction at 00c3f608
+  0 OK 00c3f640 ??_ECSalSwVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5d40 starts here, stored by the instruction at 00c3f668
+GATE2 OK
+## 00c3f600 obj
+00c3f600.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 OK notes 0
+  BOUND 012b5868 from the landed bindings; stored by the instruction at 00c3c830, 00c3c848, 00c3c892
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G by name
+  END next table 012b586c starts here, stored by the instruction at 00c3c8a4
+00c3f600.obj ??_7CSalSw2DVoice@@6B@ retail 012b5d70 slots 28 OK notes 0
+  BOUND 012b5d70 from the landed bindings; stored by the instruction at 00c3f790
+  0 OK 00c3f6b0 ??_ECSalSw2DVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5de0 starts here, stored by the instruction at 00c3f7b8
+00c3f600.obj ??_7CSalSwVoice@@6B@ retail 012b5cd0 slots 28 OK notes 0
+  BOUND 012b5cd0 from the landed bindings; stored by the instruction at 00c3f608
+  0 OK 00c3f640 ??_ECSalSwVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5d40 starts here, stored by the instruction at 00c3f668
+GATE2 OK
+## 00c3f760 obj_old
+00c3f760.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 OK notes 0
+  BOUND 012b5868 from the landed bindings; stored by the instruction at 00c3c830, 00c3c848, 00c3c892
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G by name
+  END next table 012b586c starts here, stored by the instruction at 00c3c8a4
+00c3f760.obj ??_7CSalSw2DVoice@@6B@ retail 012b5d70 slots 28 OK notes 0
+  BOUND 012b5d70 from the landed bindings; stored by the instruction at 00c3f790
+  0 OK 00c3f6b0 ??_ECSalSw2DVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5de0 starts here, stored by the instruction at 00c3f7b8
+00c3f760.obj ??_7CSalSwVoice@@6B@ retail 012b5cd0 slots 28 OK notes 0
+  BOUND 012b5cd0 from the landed bindings; stored by the instruction at 00c3f608
+  0 OK 00c3f640 ??_ECSalSwVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5d40 starts here, stored by the instruction at 00c3f668
+GATE2 OK
+## 00c3f760 obj
+00c3f760.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 OK notes 0
+  BOUND 012b5868 from the landed bindings; stored by the instruction at 00c3c830, 00c3c848, 00c3c892
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G by name
+  END next table 012b586c starts here, stored by the instruction at 00c3c8a4
+00c3f760.obj ??_7CSalSw2DVoice@@6B@ retail 012b5d70 slots 28 OK notes 0
+  BOUND 012b5d70 from the landed bindings; stored by the instruction at 00c3f790
+  0 OK 00c3f6b0 ??_ECSalSw2DVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5de0 starts here, stored by the instruction at 00c3f7b8
+00c3f760.obj ??_7CSalSwVoice@@6B@ retail 012b5cd0 slots 28 OK notes 0
+  BOUND 012b5cd0 from the landed bindings; stored by the instruction at 00c3f608
+  0 OK 00c3f640 ??_ECSalSwVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5d40 starts here, stored by the instruction at 00c3f668
+GATE2 OK
+## 00c564c0 obj_old
+00c564c0.obj ??_7CSalOpenAL3DVoice@@6B@ retail 012b8cc8 slots 20 OK notes 0
+  BOUND 012b8cc8 from the landed bindings; stored by the instruction at 00c564c8, 00c5689b
+  0 OK 00c568c0 ??_ECSalOpenAL3DVoice@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c564c0 obj
+00c564c0.obj ??_7CSalOpenAL3DVoice@@6B@ retail 012b8cc8 slots 20 OK notes 0
+  BOUND 012b8cc8 from the landed bindings; stored by the instruction at 00c564c8, 00c5689b
+  0 OK 00c568c0 ??_ECSalOpenAL3DVoice@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c56810 obj_old
+00c56810.obj ??_7CSalOpenAL2DVoice@@6B@ retail 012b8d48 slots 20 OK notes 0
+  BOUND 012b8d48 from the landed bindings; stored by the instruction at 00c56818, 00c56d0b
+  0 OK 00c56830 ??_ECSalOpenAL2DVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b8d98 starts here, stored by the instruction at 00c56d38
+GATE2 OK
+## 00c56810 obj
+00c56810.obj ??_7CSalOpenAL2DVoice@@6B@ retail 012b8d48 slots 20 OK notes 0
+  BOUND 012b8d48 from the landed bindings; stored by the instruction at 00c56818, 00c56d0b
+  0 OK 00c56830 ??_ECSalOpenAL2DVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b8d98 starts here, stored by the instruction at 00c56d38
+GATE2 OK
+## 00c56860 obj_old
+00c56860.obj ??_7CSalOpenAL3DVoice@@6B@ retail 012b8cc8 slots 20 OK notes 0
+  BOUND 012b8cc8 from the landed bindings; stored by the instruction at 00c564c8, 00c5689b
+  0 OK 00c568c0 ??_ECSalOpenAL3DVoice@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c56860 obj
+00c56860.obj ??_7CSalOpenAL3DVoice@@6B@ retail 012b8cc8 slots 20 OK notes 0
+  BOUND 012b8cc8 from the landed bindings; stored by the instruction at 00c564c8, 00c5689b
+  0 OK 00c568c0 ??_ECSalOpenAL3DVoice@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c56cd0 obj_old
+00c56cd0.obj ??_7CSalOpenAL2DVoice@@6B@ retail 012b8d48 slots 20 OK notes 0
+  BOUND 012b8d48 from the landed bindings; stored by the instruction at 00c56818, 00c56d0b
+  0 OK 00c56830 ??_ECSalOpenAL2DVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b8d98 starts here, stored by the instruction at 00c56d38
+GATE2 OK
+## 00c56cd0 obj
+00c56cd0.obj ??_7CSalOpenAL2DVoice@@6B@ retail 012b8d48 slots 20 OK notes 0
+  BOUND 012b8d48 from the landed bindings; stored by the instruction at 00c56818, 00c56d0b
+  0 OK 00c56830 ??_ECSalOpenAL2DVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b8d98 starts here, stored by the instruction at 00c56d38
+GATE2 OK
+## 00c596a0 obj_old
+00c596a0.obj ??_7CSalBaseVoice@@6B@ retail 012b5c10 slots 19 OK notes 0
+  BOUND 012b5c10 from the landed bindings; stored by the instruction at 00c3f3ed, 00c59ba8
+  0 OK 00c3f470 ??_ECSalBaseVoice@@UAEPAXI@Z ??_G by name
+00c596a0.obj ??_7CSalVoice@@6B@ retail 012b8f78 slots 17 OK notes 0
+  BOUND 012b8f78 from the landed bindings; stored by the instruction at 00c596a8
+  0 OK 00c596c0 ??_ECSalVoice@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c596a0 obj
+00c596a0.obj ??_7CSalBaseVoice@@6B@ retail 012b5c10 slots 19 OK notes 0
+  BOUND 012b5c10 from the landed bindings; stored by the instruction at 00c3f3ed, 00c59ba8
+  0 OK 00c3f470 ??_ECSalBaseVoice@@UAEPAXI@Z ??_G by name
+00c596a0.obj ??_7CSalVoice@@6B@ retail 012b8f78 slots 17 OK notes 0
+  BOUND 012b8f78 from the landed bindings; stored by the instruction at 00c596a8
+  0 OK 00c596c0 ??_ECSalVoice@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c59ba0 obj_old
+00c59ba0.obj ??_7CSalBaseVoice@@6B@ retail 012b5c10 slots 19 OK notes 0
+  BOUND 012b5c10 from the landed bindings; stored by the instruction at 00c3f3ed, 00c59ba8
+  0 OK 00c3f470 ??_ECSalBaseVoice@@UAEPAXI@Z ??_G by name
+00c59ba0.obj ??_7CSalVoice@@6B@ retail 012b8f78 slots 17 OK notes 0
+  BOUND 012b8f78 from the landed bindings; stored by the instruction at 00c596a8
+  0 OK 00c596c0 ??_ECSalVoice@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c59ba0 obj
+00c59ba0.obj ??_7CSalBaseVoice@@6B@ retail 012b5c10 slots 19 OK notes 0
+  BOUND 012b5c10 from the landed bindings; stored by the instruction at 00c3f3ed, 00c59ba8
+  0 OK 00c3f470 ??_ECSalBaseVoice@@UAEPAXI@Z ??_G by name
+00c59ba0.obj ??_7CSalVoice@@6B@ retail 012b8f78 slots 17 OK notes 0
+  BOUND 012b8f78 from the landed bindings; stored by the instruction at 00c596a8
+  0 OK 00c596c0 ??_ECSalVoice@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 01215220 obj_old
+01215220.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 OK notes 0
+  BOUND 012b5868 from the landed bindings; stored by the instruction at 00c3c830, 00c3c848, 00c3c892
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G by name
+  END next table 012b586c starts here, stored by the instruction at 00c3c8a4
+01215220.obj ??_7CSalSw2DVoice@@6B@ retail 012b5d70 slots 28 OK notes 0
+  BOUND 012b5d70 from the landed bindings; stored by the instruction at 00c3f790
+  0 OK 00c3f6b0 ??_ECSalSw2DVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5de0 starts here, stored by the instruction at 00c3f7b8
+01215220.obj ??_7CSalSwVoice@@6B@ retail 012b5cd0 slots 28 OK notes 0
+  BOUND 012b5cd0 from the landed bindings; stored by the instruction at 00c3f608
+  0 OK 00c3f640 ??_ECSalSwVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5d40 starts here, stored by the instruction at 00c3f668
+GATE2 OK
+## 01215220 obj
+01215220.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 OK notes 0
+  BOUND 012b5868 from the landed bindings; stored by the instruction at 00c3c830, 00c3c848, 00c3c892
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G by name
+  END next table 012b586c starts here, stored by the instruction at 00c3c8a4
+01215220.obj ??_7CSalSw2DVoice@@6B@ retail 012b5d70 slots 28 OK notes 0
+  BOUND 012b5d70 from the landed bindings; stored by the instruction at 00c3f790
+  0 OK 00c3f6b0 ??_ECSalSw2DVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5de0 starts here, stored by the instruction at 00c3f7b8
+01215220.obj ??_7CSalSwVoice@@6B@ retail 012b5cd0 slots 28 OK notes 0
+  BOUND 012b5cd0 from the landed bindings; stored by the instruction at 00c3f608
+  0 OK 00c3f640 ??_ECSalSwVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b5d40 starts here, stored by the instruction at 00c3f668
+GATE2 OK
+## 01216270 obj_old
+01216270.obj ??_7CSalOpenAL3DVoice@@6B@ retail 012b8cc8 slots 20 OK notes 0
+  BOUND 012b8cc8 from the landed bindings; stored by the instruction at 00c564c8, 00c5689b
+  0 OK 00c568c0 ??_ECSalOpenAL3DVoice@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 01216270 obj
+01216270.obj ??_7CSalOpenAL3DVoice@@6B@ retail 012b8cc8 slots 20 OK notes 0
+  BOUND 012b8cc8 from the landed bindings; stored by the instruction at 00c564c8, 00c5689b
+  0 OK 00c568c0 ??_ECSalOpenAL3DVoice@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 01216290 obj_old
+01216290.obj ??_7CSalOpenAL2DVoice@@6B@ retail 012b8d48 slots 20 OK notes 0
+  BOUND 012b8d48 from the landed bindings; stored by the instruction at 00c56818, 00c56d0b
+  0 OK 00c56830 ??_ECSalOpenAL2DVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b8d98 starts here, stored by the instruction at 00c56d38
+GATE2 OK
+## 01216290 obj
+01216290.obj ??_7CSalOpenAL2DVoice@@6B@ retail 012b8d48 slots 20 OK notes 0
+  BOUND 012b8d48 from the landed bindings; stored by the instruction at 00c56818, 00c56d0b
+  0 OK 00c56830 ??_ECSalOpenAL2DVoice@@UAEPAXI@Z ??_G by name
+  END next table 012b8d98 starts here, stored by the instruction at 00c56d38
+GATE2 OK

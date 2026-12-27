@@ -1,0 +1,7 @@
+# leaf ??0CCreatureAction_CastWillReclaimUndeadFollower@@QAE@AAVCThingCreatureBase@@AAVCThingGameObject@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingGameObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingGameObject@@@@AAEXPBVCThingGameObject@@@Z
+EQ	EQ	008bd550	c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingGameObject@@@@QAE@PAVCThingGameObject@@@Z
+EQ	EQ	008bd570	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThingGameObject@@@@UAEPAXI@Z
+EQ	EQ	008bdfe0	b,c	pickany	43	43	n	y	??_GCCreatureAction_CastWillReclaimUndeadFollower@@UAEPAXI@Z

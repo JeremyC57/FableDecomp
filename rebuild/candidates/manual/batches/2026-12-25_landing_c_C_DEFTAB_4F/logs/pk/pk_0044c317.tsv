@@ -1,0 +1,7 @@
+# leaf ??0CSpecialAbilitiesForcePushDataDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+EQ	EQ	0044f8c9	b,c	pickany	34	34	n	y	??_GCSpecialAbilitiesForcePushDataDef@@UAEPAXI@Z
+EQ	EQ	0044f8a5	b	strong	36	36	n	n	?Alloc@CSpecialAbilitiesForcePushDataDef@@SIPAVCDefClassBase@@XZ

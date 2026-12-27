@@ -1,0 +1,7 @@
+0065ed3d.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+0065ed3d.obj ??_7CVillageTaskBase@@6B@ retail 0125a830 slots 9 OK notes 0
+  0 OK 006582df ??_ECVillageTaskBase@@UAEPAXI@Z ??_G bytes EQ (34)
+0065ed3d.obj ??_7CVillageTaskTorch@@6B@ retail 0125a8ac slots 10 OK notes 0
+  0 OK 0065ed3d ??_ECVillageTaskTorch@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

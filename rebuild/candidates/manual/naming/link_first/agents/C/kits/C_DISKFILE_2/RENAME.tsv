@@ -1,0 +1,6 @@
+old	new	address	note
+??1CBaseClassNonCopyable@@QAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ	00446be0	the call / reference to 0x0099A300 (respell_batch)
+??1CThingList@@QAE@XZ	??1?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ	004fe030	the call / reference to 0x004AB490 (respell_batch)
+?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	009cc9f0	the call / reference to 0x0099A6A0 (respell_batch)
+?resize@?$vector@E@@QAEXKABE@Z	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z	009e94a0	the call / reference to 0x00486189 (respell_batch)
+?Write@CDiskFileWin32@@QAEXPBXJPAVCASuspendableProcess@@@Z	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	00b2c8e0	the call / reference to 0x0099AA90 (respell_batch)

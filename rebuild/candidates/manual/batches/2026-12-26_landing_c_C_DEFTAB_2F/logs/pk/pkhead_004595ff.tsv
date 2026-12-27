@@ -1,0 +1,3 @@
+# leaf ??0CPlayerMovementDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?ReferenceConstructor@?A0x6b6cbc49@@YAXPAVCPlayerMovementDef@@@Z
+NEQ	NEQ	004596d2	b,c	pickany	30	28	n	y	??_GCPlayerMovementDef@@UAEPAXI@Z

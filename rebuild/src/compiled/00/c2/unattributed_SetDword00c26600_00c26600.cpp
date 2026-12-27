@@ -1,19 +1,15 @@
-// CClass_00c26600::SetDword_00c26600(long unused0, long value) -- stores argument 2 into the dword member at +0x48
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26600, oracle length 10 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax, dword ptr [esp + 8] ; mov dword ptr [ecx + 0x48], eax ; ret 8
-// Tiny-body shape `SetDword` synthesised from the instruction pattern (the class comes from the
-// vtable-slot/manifest label when it is a plain class name, else the method is landed under a
-// descriptive placeholder); member names are descriptive. 
-struct CClass_00c26600 {
-    unsigned char _pad[0x48];
-    long m_value;                          // +0x48
-    void SetDword_00c26600(long unused0, long value);
-};
+// CPooledResource::SetUserGain(CSoundEventManager* manager, float gain) -- keeps the gain for the time when the sample has come
+// Leaf: ?SetUserGain@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26600, 10 bytes; slot 2 of the table 0x012B3FDC.
+// Identity (descriptive; libpk has no PDB or RTTI): the table is that of the constructor 0x00C266E0 and the destructor 0x00C26550. Its twelve slots are the functions of
+//   CSoundControl (libpk/CSoundControl.h), which the sound event, the event group and the emitter have too; the member is that of CPKVoiceParams at +0x24.
+// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?SetDword_00c26600@CClass_00c26600@@QAEXJJ@Z, on a local class.
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#define FABLE_RETAIL_CPOOLEDRESOURCE_TABLE
+#include "libpk/CPooledResource.h"
 
-void CClass_00c26600::SetDword_00c26600(long unused0, long value)
+void CPooledResource::SetUserGain(CSoundEventManager* manager, float gain)
 {
-    m_value = value;
+    m_params.Gain = gain;
 }

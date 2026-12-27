@@ -1,0 +1,7 @@
+# leaf ?FrameUpdate@CModeChargeForcePush@NCreatureMode@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTypeFlags@CThing@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008e4800	b,c	pickany	66	66	n	n	??0CCreatureAction_ForcePushOutOf@@QAE@AAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?SetOnlyHitEnemies@CCreatureAction_ForcePushOutOf@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_ForcePushOutOf@@UAE@XZ
+EQ	EQ	008e4d00	b,c	pickany	30	30	n	y	??_GCCreatureAction_ForcePushOutOf@@UAEPAXI@Z

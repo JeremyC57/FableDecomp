@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_AddGossipFactions_008aa590.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_AddGossipFactions_008aa590.cpp
+index e8f297f..7545b72 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_AddGossipFactions_008aa590.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_AddGossipFactions_008aa590.cpp
+@@ -1,3 +1,5 @@
++// public: virtual void __thiscall CGameScriptInterface::AddGossipFactions(class CCharString)
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008AA590.
+ // Byte-exact reconstruction of CGameScriptInterface::AddGossipFactions @ 0x008AA590
+ // Leaf: ?AddGossipFactions@CGameScriptInterface@@UAEXVCCharString@@@Z
+ //
+@@ -7,22 +9,20 @@
+ // destroyed. Modeled here as a __fastcall free function with an edx dummy so the
+ // CCharString argument stays on the stack (=> ret 4), matching the thiscall layout.
+ 
+-class CCharString { public:
+-    char* p;
+-    CCharString(const CCharString& o);
+-    ~CCharString();
+-};
+-
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ 
+ // Inner gossip routine @ 0x8ae660: takes the string BY VALUE (owns/destroys the copy).
+-void __fastcall Inner_008aeac0(CCharString byval);
++#define FABLE_RETAIL_CTCAISCRATCHPAD_ADDGOSSIPFACTIONS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCAIScratchpad.h"
+ 
+ void CGameScriptInterface::AddGossipFactions(class CCharString category)
+ {
+-    Inner_008aeac0(category);
++    CTCAIScratchpad::AddGossipFactions(category);
+ }
+ // Flatten route (flatten_pilot v4, NF324): CGameScriptInterface_AddGossipFactions -> CGameScriptInterface::AddGossipFactions, the RTTI-placed PDB member; class model: engine/CGameScriptInterface.h under FABLE_RETAIL_NSCRIPT.

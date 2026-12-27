@@ -1,0 +1,10 @@
+address	from	to	rule
+004c20d0	NODUPLICATES	ANY	constructor of the class body: expanded in 0x00BD92E0, in another object than the home (home_change.py MAY list)
+004c2110	NODUPLICATES	ANY	constructor of the class body: expanded in 0x00BD92E0, in another object than the home (home_change.py MAY list)
+004c2dd0	NODUPLICATES	ANY	constructor of the class body: expanded in 0x00BD92E0, in another object than the home (home_change.py MAY list)
+004c2e20	NODUPLICATES	ANY	constructor of the class body: expanded in 0x00BD92E0, in another object than the home (home_change.py MAY list)
+00bd92e0	NODUPLICATES	ANY	default constructor, expanded in place in the factories 0x00BD6DF0 and 0x00BD6B90; nothing in Fable.exe refers to the address (home_change.py MAY list)
+00bd94e0	NODUPLICATES	ANY	default constructor, expanded in place in the factories 0x00BD6DF0 and 0x00BD6B90; nothing in Fable.exe refers to the address (home_change.py MAY list)
+00bd9710	NODUPLICATES	ANY	default constructor, expanded in place in the factories 0x00BD6DF0 and 0x00BD6B90; nothing in Fable.exe refers to the address (home_change.py MAY list)
+00bd9830	NODUPLICATES	ANY	default constructor, expanded in place in the factories 0x00BD6DF0 and 0x00BD6B90; nothing in Fable.exe refers to the address (home_change.py MAY list)
+00bd9940	NODUPLICATES	ANY	default constructor, expanded in place in the factories 0x00BD6DF0 and 0x00BD6B90; nothing in Fable.exe refers to the address (home_change.py MAY list)

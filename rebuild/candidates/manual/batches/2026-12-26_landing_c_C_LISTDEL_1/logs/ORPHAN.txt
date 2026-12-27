@@ -1,0 +1,18 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13828 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CLandscapeBackgroundPatch_dtor_00c227c0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c227b0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c22e80@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c22e90@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c22ea0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c2aca0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c2acb0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c23620@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c23730@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c23840@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c23950@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c2adf0@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c2af00@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

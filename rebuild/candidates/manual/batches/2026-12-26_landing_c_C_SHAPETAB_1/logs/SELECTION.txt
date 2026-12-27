@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00761bd0 ANY -> NODUPLICATES stated in TO_STRONG.tsv (CSubdivisionTriangle::~CSubdivisionTriangle, written in both PDBs; stands in Fable.exe and in Ego_r.pdb directly behind its constructor, between ordinary members of tc_geometric_shapes.obj; it was landed as an inline ~CShape) ??1CSubdivisionTriangle@NShape@@UAE@XZ
+SELECTION_CHANGE 00765b10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCBasicShape@NShape@@UAEPAXI@Z
+SELECTION_CHANGE summary: 12 rows measured, 10 unchanged, 2 changed, 0 not measured

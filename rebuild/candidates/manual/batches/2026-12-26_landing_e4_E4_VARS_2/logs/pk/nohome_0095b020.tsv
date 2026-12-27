@@ -1,0 +1,9 @@
+??0C2DBoxI@@QAE@XZ
+??0C2DCoordI@@QAE@JJ@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@XZ
+??0CThingFilter_HasScriptName@@QAE@ABVCCharString@@@Z
+??1CThingFilter_HasScriptName@@QAE@XZ
+?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

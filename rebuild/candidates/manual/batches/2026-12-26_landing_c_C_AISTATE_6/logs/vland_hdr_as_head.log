@@ -1,0 +1,118 @@
+addr       parity           behav  name
+008fd7d9   RELOCATION_MATCH PASS   GetName
+008fd816   RELOCATION_MATCH PASS   GetName
+008fd84e   RELOCATION_MATCH PASS   CAIStateGroup_BirdFlyToFood
+008fdb7d   RELOCATION_MATCH PASS   CAIStateGroup_CleanWork
+008fe30c   RELOCATION_MATCH PASS   CAIStateGroup_CreatureGoUnderground
+008ff7e0   RELOCATION_MATCH PASS   CAIStateGroup_ButterflyWander
+008ff88e   RELOCATION_MATCH PASS   Alloc
+009005ec   RELOCATION_MATCH PASS   ~CAIStateGroup_NymphFloatAround
+00902318   RELOCATION_MATCH PASS   Alloc
+00911f80   RELOCATION_MATCH PASS   Update
+00913f30   RELOCATION_MATCH PASS   IsRunnable
+0091c0d0   RELOCATION_MATCH PASS   IsRunnable
+00920710   RELOCATION_MATCH PASS   IsRunnable
+009208e0   RELOCATION_MATCH PASS   OnActivate
+00920dc0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_CreatureSeekEnemyUnderground (engine/CAIStateGroup_CreatureSeekEnemyUnderground.h)
+00920dc0   RELOCATION_MATCH PASS   OnReplace
+008ff7f2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff8b2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090101e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 18
+  008fd7d9 RELOCATION_MATCH CAIStateGroup_ButterflyWander::?GetName@CAIStateGroup_ButterflyWander@@SI?AVCCharString@@XZ
+  008fd816 RELOCATION_MATCH CAIStateGroup_SmallBirdWander::?GetName@CAIStateGroup_SmallBirdWander@@SI?AVCCharString@@XZ
+  008fd84e RELOCATION_MATCH CAIStateGroup_BirdFlyToFood::??0CAIStateGroup_BirdFlyToFood@@QAE@XZ
+  008fdb7d RELOCATION_MATCH CAIStateGroup_CleanWork::??0CAIStateGroup_CleanWork@@QAE@XZ
+  008fe30c RELOCATION_MATCH CAIStateGroup_CreatureGoUnderground::??0CAIStateGroup_CreatureGoUnderground@@QAE@XZ
+  008ff7e0 RELOCATION_MATCH CAIStateGroup_ButterflyWander::??0CAIStateGroup_ButterflyWander@@QAE@XZ
+  008ff88e RELOCATION_MATCH CAIStateGroup_BirdFlyToFood::?Alloc@CAIStateGroup_BirdFlyToFood@@SIPAVCAIStateGroupBase@@XZ
+  009005ec RELOCATION_MATCH _unattributed::??1CAIStateGroup_NymphFloatAround@@UAE@XZ
+  00902318 RELOCATION_MATCH CAIStateGroup_ButterflyWander::?Alloc@CAIStateGroup_ButterflyWander@@SIPAVCAIStateGroupBase@@XZ
+  00911f80 RELOCATION_MATCH CAIStateGroup_FireflyWander::?Update@CAIStateGroup_FireflyWander@@UAEXXZ
+  00913f30 RELOCATION_MATCH CAIStateGroup_BirdFlyToFood::?IsRunnable@CAIStateGroup_BirdFlyToFood@@UAE_NXZ
+  0091c0d0 RELOCATION_MATCH CAIStateGroup_NymphFloatAround::?IsRunnable@CAIStateGroup_NymphFloatAround@@UAE_NXZ
+  00920710 RELOCATION_MATCH CAIStateGroup_CreatureGoUnderground::?IsRunnable@CAIStateGroup_CreatureGoUnderground@@MAE_NXZ
+  009208e0 RELOCATION_MATCH CAIStateGroup_CreatureIdleUnderground::?OnActivate@CAIStateGroup_CreatureIdleUnderground@@UAEXXZ
+  00920dc0 RELOCATION_MATCH CAIStateGroup_CreatureSeekEnemyUnderground::?OnReplace@CAIStateGroup_CreatureSeekEnemyUnderground@@UAEXXZ
+  008ff7f2 RELOCATION_MATCH CAIStateGroup_ButterflyWander::??_GCAIStateGroup_ButterflyWander@@UAEPAXI@Z
+  008ff8b2 RELOCATION_MATCH CAIStateGroup_BirdFlyToFood::??_GCAIStateGroup_BirdFlyToFood@@UAEPAXI@Z
+  0090101e RELOCATION_MATCH CAIStateGroup_CreatureGoUnderground::??_GCAIStateGroup_CreatureGoUnderground@@UAEPAXI@Z
+addr       parity           behav  name
+008fd7f1   RELOCATION_MATCH PASS   GetName
+008fd829   RELOCATION_MATCH PASS   CAIStateGroup_SmallBirdWander
+008fd860   RELOCATION_MATCH PASS   Initialise
+008fde78   RELOCATION_MATCH PASS   GetName
+008fe31e   RELOCATION_MATCH PASS   GetName
+008ff80e   RELOCATION_MATCH PASS   Alloc
+008fff34   RELOCATION_MATCH PASS   Alloc
+00900ffa   RELOCATION_MATCH PASS   Alloc
+00902686   RELOCATION_MATCH PASS   Alloc
+00913eb0   RELOCATION_MATCH PASS   Update
+009174f0   RELOCATION_MATCH PASS   IsRunnable
+0091c130   RELOCATION_MATCH PASS   OnReplace
+00920730   RELOCATION_MATCH PASS   Update
+00920960   RELOCATION_MATCH PASS   OnReplace
+0093cfe0   RELOCATION_MATCH PASS   Initialise
+008ff832   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008fff58   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090105e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 18
+  008fd7f1 RELOCATION_MATCH CAIStateGroup_FireflyWander::?GetName@CAIStateGroup_FireflyWander@@SI?AVCCharString@@XZ
+  008fd829 RELOCATION_MATCH CAIStateGroup_SmallBirdWander::??0CAIStateGroup_SmallBirdWander@@QAE@XZ
+  008fd860 RELOCATION_MATCH CAIStateGroup_BirdFlyToFood::?Initialise@CAIStateGroup_BirdFlyToFood@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+  008fde78 RELOCATION_MATCH CAIStateGroup_NymphFloatAround::?GetName@CAIStateGroup_NymphFloatAround@@SI?AVCCharString@@XZ
+  008fe31e RELOCATION_MATCH CAIStateGroup_CreatureIdleUnderground::?GetName@CAIStateGroup_CreatureIdleUnderground@@SI?AVCCharString@@XZ
+  008ff80e RELOCATION_MATCH CAIStateGroup_FireflyWander::?Alloc@CAIStateGroup_FireflyWander@@SIPAVCAIStateGroupBase@@XZ
+  008fff34 RELOCATION_MATCH CAIStateGroup_CleanWork::?Alloc@CAIStateGroup_CleanWork@@SIPAVCAIStateGroupBase@@XZ
+  00900ffa RELOCATION_MATCH CAIStateGroup_CreatureGoUnderground::?Alloc@CAIStateGroup_CreatureGoUnderground@@SIPAVCAIStateGroupBase@@XZ
+  00902686 RELOCATION_MATCH CAIStateGroup_NymphFloatAround::?Alloc@CAIStateGroup_NymphFloatAround@@SIPAVCAIStateGroupBase@@XZ
+  00913eb0 RELOCATION_MATCH CAIStateGroup_SmallBirdWander::?Update@CAIStateGroup_SmallBirdWander@@UAEXXZ
+  009174f0 RELOCATION_MATCH CAIStateGroup_CleanWork::?IsRunnable@CAIStateGroup_CleanWork@@MAE_NXZ
+  0091c130 RELOCATION_MATCH CAIStateGroup_NymphFloatAround::?OnReplace@CAIStateGroup_NymphFloatAround@@UAEXXZ
+  00920730 RELOCATION_MATCH CAIStateGroup_CreatureGoUnderground::?Update@CAIStateGroup_CreatureGoUnderground@@MAEXXZ
+  00920960 RELOCATION_MATCH CAIStateGroup_CreatureIdleUnderground::?OnReplace@CAIStateGroup_CreatureIdleUnderground@@UAEXXZ
+  0093cfe0 RELOCATION_MATCH cleanup1::?Initialise@CAIStateGroup_ButterflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+  008ff832 RELOCATION_MATCH CAIStateGroup_FireflyWander::??_GCAIStateGroup_FireflyWander@@UAEPAXI@Z
+  008fff58 RELOCATION_MATCH CAIStateGroup_CleanWork::??_GCAIStateGroup_CleanWork@@UAEPAXI@Z
+  0090105e RELOCATION_MATCH CAIStateGroup_CreatureIdleUnderground::??_GCAIStateGroup_CreatureIdleUnderground@@UAEPAXI@Z
+addr       parity           behav  name
+008fd804   RELOCATION_MATCH PASS   CAIStateGroup_FireflyWander
+008fd83b   RELOCATION_MATCH PASS   GetName
+008fdb6a   RELOCATION_MATCH PASS   GetName
+008fe2f9   RELOCATION_MATCH PASS   GetName
+008fe331   RELOCATION_MATCH PASS   CAIStateGroup_CreatureIdleUnderground
+008ff84e   RELOCATION_MATCH PASS   Alloc
+0090059c   RELOCATION_MATCH PASS   CAIStateGroup_NymphFloatAround
+0090103a   RELOCATION_MATCH PASS   Alloc
+00911f20   RELOCATION_MATCH PASS   Initialise
+00913f00   RELOCATION_MATCH PASS   Update
+00917db0   WARN SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+00917db0   RELOCATION_MATCH PASS   GetBuilding
+0091c3d0   RELOCATION_MATCH PASS   Update
+00920770   RELOCATION_MATCH PASS   Update
+00920990   RELOCATION_MATCH PASS   OnActivate
+0093d030   RELOCATION_MATCH PASS   Update
+008ff872   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009005d0   WARN STANDIN_LEAF ??_GCAIStateGroup_NymphFloatAround@@UAEPAXI@Z (catalog CAIStateGroup_NymphFloatAround::`scalar_deleting_destructor'; names another function)
+009005d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 17
+  008fd804 RELOCATION_MATCH CAIStateGroup_FireflyWander::??0CAIStateGroup_FireflyWander@@QAE@XZ
+  008fd83b RELOCATION_MATCH CAIStateGroup_BirdFlyToFood::?GetName@CAIStateGroup_BirdFlyToFood@@SI?AVCCharString@@XZ
+  008fdb6a RELOCATION_MATCH CAIStateGroup_CleanWork::?GetName@CAIStateGroup_CleanWork@@SI?AVCCharString@@XZ
+  008fe2f9 RELOCATION_MATCH CAIStateGroup_CreatureGoUnderground::?GetName@CAIStateGroup_CreatureGoUnderground@@SI?AVCCharString@@XZ
+  008fe331 RELOCATION_MATCH CAIStateGroup_CreatureIdleUnderground::??0CAIStateGroup_CreatureIdleUnderground@@QAE@XZ
+  008ff84e RELOCATION_MATCH CAIStateGroup_SmallBirdWander::?Alloc@CAIStateGroup_SmallBirdWander@@SIPAVCAIStateGroupBase@@XZ
+  0090059c RELOCATION_MATCH CAIStateGroup_NymphFloatAround::??0CAIStateGroup_NymphFloatAround@@QAE@XZ
+  0090103a RELOCATION_MATCH CAIStateGroup_CreatureIdleUnderground::?Alloc@CAIStateGroup_CreatureIdleUnderground@@SIPAVCAIStateGroupBase@@XZ
+  00911f20 RELOCATION_MATCH CAIStateGroup_FireflyWander::?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+  00913f00 RELOCATION_MATCH CAIStateGroup_BirdFlyToFood::?Update@CAIStateGroup_BirdFlyToFood@@UAEXXZ
+  00917db0 RELOCATION_MATCH CAIStateGroup_CleanWork::?GetBuilding@CAIStateGroup_CleanWork@@MAEPAVCThingBuilding@@XZ
+  0091c3d0 RELOCATION_MATCH CAIStateGroup_NymphFloatAround::?Update@CAIStateGroup_NymphFloatAround@@UAEXXZ
+  00920770 RELOCATION_MATCH CAIStateGroup_CreatureIdleUnderground::?Update@CAIStateGroup_CreatureIdleUnderground@@MAEXXZ
+  00920990 RELOCATION_MATCH CAIStateGroup_CreatureSeekEnemyUnderground::?OnActivate@CAIStateGroup_CreatureSeekEnemyUnderground@@UAEXXZ
+  0093d030 RELOCATION_MATCH CAIStateGroup_ButterflyWander::?Update@CAIStateGroup_ButterflyWander@@UAEXXZ
+  008ff872 RELOCATION_MATCH CAIStateGroup_SmallBirdWander::??_GCAIStateGroup_SmallBirdWander@@UAEPAXI@Z
+  009005d0 RELOCATION_MATCH CAIStateGroup_NymphFloatAround::??_GCAIStateGroup_NymphFloatAround@@UAEPAXI@Z

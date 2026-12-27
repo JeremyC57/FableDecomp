@@ -1,28 +1,37 @@
 #ifndef FABLE_ENGINE_CCREATUREACTION_KRAKENROAR_H
 #define FABLE_ENGINE_CCREATUREACTION_KRAKENROAR_H
 #include "engine/CCombatActionBase.h"
+// Opt-in FABLE_RETAIL_KRAKEN_IMPLICIT_COPY (account C, 2026-12-25), off by default: the copy members are the compiler's own (both PDBs), so Clone has them expanded as in Fable.exe.
 namespace {
 // Layout: original 0x54c3a, complete member set; retail base276.
 class CCreatureAction_KrakenRoarLoop:public CCombatActionBase {
 public:
  virtual CCreatureActionBase * Clone() const;
+#ifndef FABLE_RETAIL_KRAKEN_IMPLICIT_COPY
  CCreatureAction_KrakenRoarLoop(const CCreatureAction_KrakenRoarLoop & p0);
+#endif
  CCreatureAction_KrakenRoarLoop(CThingCreatureBase & p0, long p1);
  virtual void FinishAction();
  virtual bool IsUsingAnimationMovement() const;
 private:
  long LoopNum;
 public:
+#ifndef FABLE_RETAIL_KRAKEN_IMPLICIT_COPY
  CCreatureAction_KrakenRoarLoop & operator=(const CCreatureAction_KrakenRoarLoop & p0);
+#endif
 };
 // Layout: original 0x54c4b, complete member set; retail base276.
 class CCreatureAction_KrakenRoarOutOf:public CCombatActionBase {
 public:
  virtual CCreatureActionBase * Clone() const;
+#ifndef FABLE_RETAIL_KRAKEN_IMPLICIT_COPY
  CCreatureAction_KrakenRoarOutOf(const CCreatureAction_KrakenRoarOutOf & p0);
+#endif
  CCreatureAction_KrakenRoarOutOf(CThingCreatureBase & p0);
  virtual bool IsUsingAnimationMovement() const;
+#ifndef FABLE_RETAIL_KRAKEN_IMPLICIT_COPY
  CCreatureAction_KrakenRoarOutOf & operator=(const CCreatureAction_KrakenRoarOutOf & p0);
+#endif
 };
 }
 #ifdef FABLE_RETAIL_KRAKEN_ATTACK_ACTIONS

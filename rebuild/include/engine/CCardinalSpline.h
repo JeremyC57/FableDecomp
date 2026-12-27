@@ -8,6 +8,10 @@
 class CCardinalSpline {
 public:
  CCardinalSpline():Tension(0.5f),EndPointsConnected(false){}
+#ifdef FABLE_RETAIL_CCARDINALSPLINE_TWOPOINT_CTOR
+ // Opt-in (row 0x00B21530): Ego_r.pdb and FableWin.pdb ??0CCardinalSpline@@QAE@ABVC3DVector@@0M_N@Z, out of line in Fable.exe. Declaration only.
+ CCardinalSpline(const C3DVector& p0,const C3DVector& p1,float tension,bool end_points_connected);   // 0x00A56AA0
+#endif
 #ifdef FABLE_RETAIL_SCRIPTED_SPLINE_UPDATE_PASS29
  CCardinalSpline(const CArray<C3DVector>& points,float tension=0.5f,bool end_points_connected=false)
    : ControlPoints(points),Tension(tension),EndPointsConnected(end_points_connected){}

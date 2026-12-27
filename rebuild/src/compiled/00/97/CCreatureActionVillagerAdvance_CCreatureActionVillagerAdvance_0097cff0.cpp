@@ -3,11 +3,29 @@
 // Identity: proven; own RTTI 012990BC and PDB exact ctor; actual CCombatActionBase00857F30 and protected static fastcall GetSoundPair008561A0 exact PDB spelling; null CCharString constructor0099EBF0/destructor0099EAE0.
 // Signature audit: original CCharString(const char*,long) uses PDB ??0CCharString@@QAE@PBDJ@Z; old int/H alias removed, actual test constructor corrected too.
 // Layout: generated headers flatten CBaseClass/CBaseObject/action hierarchy and omit constructor/protected helper APIs. Local original chain preserves action168/combat276. CThing tags only supply reference conversion; no object fields/sizeof used. Actual CCharString4/CSoundPair8; shared headers absent.
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-class CThing{};class CThingCreatureBase:public CThing{};class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString(const char* =0,long=-1);~CCharString();};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&); public: virtual ~CCombatActionBase(); };
-class CCreatureAction_VillagerAdvance:public CCombatActionBase{public:CCreatureAction_VillagerAdvance(CThingCreatureBase&,CThingCreatureBase&);};
-CCreatureAction_VillagerAdvance::CCreatureAction_VillagerAdvance(CThingCreatureBase& creature,CThingCreatureBase& enemy):CCombatActionBase(creature,enemy,50,GetSoundPair(creature,0)){}
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTION_VILLAGERADVANCE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_VILLAGERADVANCE_CTOR
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_VillagerAdvance.h"
+CCreatureAction_VillagerAdvance::CCreatureAction_VillagerAdvance(CThingCreatureBase& creature, CThingCreatureBase& target)
+    : CCombatActionBase(creature, target, 50, GetSoundPair(creature, static_cast<const char*>(0)))
+{
+}

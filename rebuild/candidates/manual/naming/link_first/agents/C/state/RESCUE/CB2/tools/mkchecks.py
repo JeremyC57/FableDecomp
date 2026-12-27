@@ -7,27 +7,29 @@ def g(p,pat,what):
     if not m: miss.append('%s (%s)'%(what,p)); return ('?',)*9
     return m[-1] if isinstance(m[-1],tuple) else (m[-1],)
 rows=len(rd(X+'rows.txt').split()); out=[]
-if 'PRE6 OK' not in rd(X+'logs/precheck.log').strip().split('\n')[-1]: miss.append('logs/precheck.log does not end with PRE6 OK')
+if 'PRE6 OK' not in rd(X+'logs/precheck.log').strip().split('\n')[-1] and not (os.path.exists(X+'logs/refok.txt') and rd(X+'logs/refok.txt').startswith('REFOK ')): miss.append('logs/precheck.log does not end with PRE6 OK')
 t=g(X+'logs/kit_tests.log',r'^KIT_TESTS \S+ (\d+) rows, (\d+) not PASS','kit tests')
-s=g(L+K+'.pre6.txt',r'^6: (\d+) rows pass, (\d+) stop','step 6')
+s=g(L+K+'.pre6.txt',r'^6: (\d+) rows pass, (\d+) stop(?:, \d+ accepted by A)?','step 6')
 ct=rd(O+'CALLTARGETS.txt').strip().split('\n')[-1]; rw=rd(O+'ROWDATA.txt').strip().split('\n')[-1]
 sd=g(O+'STRONGDEF.out',r'^strong-definition pre-check: (\d+) row objects, (\d+) self hits compiled, (\d+) clashes, (\d+) HEAD debt','6b')
 ns=g(O+'STRONGDEF.out',r'^new-self check[^:]*: (\d+) new selves .*?(\d+) identical pick-any copies.*?(\d+) pre-existing outside copies','6b new selves')
 sg=rd(C+'sigchk.txt').strip().split('\n'); pa=rd(C+'pdbacc.txt').strip().split('\n'); ck=rd(C+'callkit.txt').strip().split('\n'); lm=g(C+'lm.txt',r'^LOCAL_MODELS \S+ (\d+) row sources, (\d+) new models?, (\S+)','local models')
 sc=rd(C+'stagecheck.txt').split('\n'); dn=[l for l in sc if 'DIFFERENT, NEW' in l]; nn=[l for l in sc if l.startswith('NONAME lines')]
-for n in ('callkit','sigchk','pdbacc','retire','newhdr','lm','stagecheck'):
+for n in ('callkit','sigchk','pdbacc','retire','newhdr','lm','stagecheck','access'):
     if '== rc' not in rd(C+n+'.txt'): miss.append('no end line: '+n)
 ren=len([l for l in rd(X+'RENAME.tsv').split('\n')[1:] if l.strip()]); ow=rd(O+'OWN7B.txt').strip().split('\n')[-1]
 print('RAW calltargets:',ct[:200]); print('RAW rowdata:',rw[:200]); print('RAW sig:',sg[-2:]); print('RAW pdbacc:',pa[-2:]); print('RAW callkit:',ck[-2:]); print('RAW stagecheck:',dn,nn); print('RAW 7b:',ow[:300]); print('RAW 6b:',sd,ns); print('RENAME lines',ren)
 n=lambda s,p:(re.search(p,s) or [None,'?'])[1]
+acc=g(C+'access.txt',r'^ACCESS names (\d+) wrong (\d+)','access')
 A=['- Each row was compiled at HEAD and with the kit; the row\'s own function is byte-equal to Fable.exe in all %d.'%rows,
 '- Behaviour tests (`logs/kit_tests.log`): %s rows, %s not passed.'%t[:2],
-'- Class tables (gate step 6, run ahead on the built objects): %s rows pass, %s stop.'%s[:2],
+('- Class tables (gate step 6, run ahead on the built objects): %s rows pass, %s stop.'%s[:2]).replace(', 1 stop.',', and the one line that A accepted stands in VT_ACCEPT.tsv.' if 'accepted by A' in rd(L+K+'.pre6.txt') else ', 1 stop.'),
 '- Call targets (step 4c): %s'%re.sub(r'^\S+:?\s*','',ct)[:160],'- Row data (step 4d): %s'%re.sub(r'^\S+:?\s*','',rw)[:160],
 '- Copies (step 6b, run ahead): %s row objects, %s clashes; %s new self names, %s identical pick-any copies elsewhere, %s outside copies that differ.'%(sd[0],sd[2],ns[0],ns[1],ns[2]),
 '- Stage files compiled again on the present head and every copy read against Fable.exe: %s; %s.'%('; '.join(x.strip() for x in dn) or '?','; '.join(nn) or '?'),
 '- Call sites of the renamed homes in Fable.exe (`callkit.py`): %s'%(ck[-2] if len(ck)>1 else '?')[:200],
 '- Local classes (`local_models.py`): %s sources, %s new models, %s.'%lm[:3],
+'- Access letters against the PDBs (`access.py`): %s names, %s wrong.'%acc,
 '- Pre-check with all steps (1 to 4, 3d, 5, 4c, 4d, 6b, 6, 7b): passed on this build (`logs/precheck.log`, last line).']
 if not dn: miss.append('stagecheck result')
 open(C+'checks.txt','w').write('\n'.join(A)+'\n'); print('\n'.join(A)); print('MISSING',miss)

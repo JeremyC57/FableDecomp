@@ -1,0 +1,3 @@
+00874e70.obj ??_7CPCMouseLook@NCameraModes@@6B@ retail 01277784 slots 24 OK notes 0
+  0 OK 00874e70 ??_ECPCMouseLook@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

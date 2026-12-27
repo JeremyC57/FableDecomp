@@ -1,0 +1,9 @@
+LEAFEQ_EH HOME_CHANGE 00c304f0 NODUPLICATES -> ANY (constructor or destructor of the class template CRecordList of libpk; the six functions of its three item types stand in Fable.exe in the order in which CBankData uses them (MAY list, A 2026-12-25))
+LEAFEQ_EH funclet: label $L550 in HEAD, $L2121 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CTypedContainer_00c304f0@@QAE@XZ -> ??0?$CRecordList@USSampleHeader@@@@QAE@XZ
+LEAFEQ_EH map line used: ??1CContainer_00c304f0@@QAE@XZ -> ??1CSampleHeaderList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRoot_00c304f0@@QAE@XZ -> ??1?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CContainer_00c304f0@@6B@ -> ??_7CSampleHeaderList@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CTypedContainer_00c304f0@@QAE@XZ -> __ehhandler$??0?$CRecordList@USSampleHeader@@@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 7 in HEAD, 15 in new
+LEAFEQ PASS (--eh: leaf 89 bytes, 2 tied and 0 named sections, 70 bytes, 13 relocations, 5 map lines used)

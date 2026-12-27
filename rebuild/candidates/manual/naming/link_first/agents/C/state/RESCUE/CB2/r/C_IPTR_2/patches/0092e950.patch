@@ -1,0 +1,53 @@
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupMinionFindPersonalSpace_IsRunnable_0092e950.cpp b/rebuild/src/compiled/00/92/CAIStateGroupMinionFindPersonalSpace_IsRunnable_0092e950.cpp
+index 3acaa7e..fa2cbe3 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionFindPersonalSpace_IsRunnable_0092e950.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionFindPersonalSpace_IsRunnable_0092e950.cpp
+@@ -19,6 +19,7 @@
+ // stays in ebp). The filter, box and search sit in a nested block: VC7.1 packs escaped locals by lexical scope, so
+ // the latch temporary in the loop then shares the filter's frame slot as in retail.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ class CTCBase;
+ class CWorld;
+ 
+@@ -33,13 +34,10 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
+ 
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++class CThingCreatureBase;
+ 
+ // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+@@ -127,14 +125,9 @@ class CWorld { public:
+     unsigned char _pad[0x20];
+     CThingSearchTools* m_pSearchTools;          // +0x20
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+ 
+ struct CAIStateGroup_MinionFindPersonalSpace : CAIStateGroupBase {
+-    CIntelligentPointerCreature PSpaceInvader;  // +0x14
++    CIntelligentPointer<CThingCreatureBase> PSpaceInvader;  // +0x14
+     bool IsSpaceInvader(CThingCreatureBase* creature);  // 0x0092E890
+     CThingCreatureBase* GetCreature() const { return (CThingCreatureBase*)PBrain->PCreature; }
+     virtual bool IsRunnable();
+@@ -171,7 +164,7 @@ bool CAIStateGroup_MinionFindPersonalSpace::IsRunnable()
+         for (CThingCreatureBase** it = found.m_pFirst; it != found.m_pLast; ++it) {
+             CThingCreatureBase* creature = *it;
+             if (IsSpaceInvader(creature)) {
+-                PSpaceInvader = CIntelligentPointerCreature(creature);
++                PSpaceInvader = CIntelligentPointer<CThingCreatureBase>(creature);
+                 return true;
+             }
+         }

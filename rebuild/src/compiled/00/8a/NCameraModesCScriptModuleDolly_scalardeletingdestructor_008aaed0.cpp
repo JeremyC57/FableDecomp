@@ -1,14 +1,4 @@
-struct CScriptModuleDolly {
-    void* vftable;
-};
-
-void __fastcall CScriptModuleDolly_dtor(CScriptModuleDolly* dolly);
-void operator delete(void*);
-
-void* __fastcall CScriptModuleDolly_scalar_deleting_destructor(CScriptModuleDolly* dolly, int edx_unused, unsigned int flags)
-{
-    CScriptModuleDolly_dtor(dolly);
-    if (flags & 1)
-        operator delete(dolly);
-    return dolly;
-}
+// (no comment at HEAD)
+// Leaf: ??_GCScriptModuleDolly@NCameraModes@@UAEPAXI@Z
+// TU: thin row of 0x008AAE80, whose object makes this function. No code of its own.
+#include "../src/compiled/00/8a/NCameraModesCScriptModuleDolly_CScriptModuleDolly_008aae80.cpp"

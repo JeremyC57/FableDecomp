@@ -1,0 +1,57 @@
+orphan check: 52 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13880 live self addresses added)
+orphan check: 52 symbols lose their last address
+orphan check: 1803 landed candidate objects
+orphan check: preprocessor cache 1723 hits, 161 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1802 hits (81 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCameraModeBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CScriptModuleDolly@NCameraModes@@QAE@ABVC3DVector@@0ABM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CScriptModuleDollyThing@NCameraModes@@QAE@PAXABVC3DVector@@ABUSHandle_008aaef0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CAttractorList@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CBase_0056e0e0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CPhysicsLeaf@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CPhysicsLeaf_0085ca40@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CStringAndCageBase@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPhysicsLeaf@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPhysicsLeaf_0085ca40@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCStringAndCageBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CFirstPerson_dtor@@YIXPAUCFirstPerson@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CFirstPerson_scalar_deleting_destructor@@YIPAXPAUCFirstPerson@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPCMouseLook_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CProjectileWeapon_dtor@@YIXPAUCProjectileWeapon@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CProjectileWeapon_scalar_deleting_destructor@@YIPAXPAUCProjectileWeapon@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptModuleCameraOnAStick_dtor@@YIXPAUCScriptModuleCameraOnAStick@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptModuleCameraOnAStick_scalar_deleting_destructor@@YIPAXPAUCScriptModuleCameraOnAStick@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptModuleDolly_dtor@@YIXPAUCScriptModuleDolly@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptModuleDolly_scalar_deleting_destructor@@YIPAXPAUCScriptModuleDolly@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptModuleFullTransition_dtor@@YIXPAUCScriptModuleFullTransition@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptModuleFullTransition_scalar_deleting_destructor@@YIPAXPAUCScriptModuleFullTransition@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptModuleGoToLookAt_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptModuleOpenGate_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptModuleSpline_dtor@@YIXPAUCScriptModuleSpline@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptModuleSpline_scalar_deleting_destructor@@YIPAXPAUCScriptModuleSpline@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptModuleTavernGame_dtor@@YIXPAUCScriptModuleTavernGame@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptModuleTavernGame_scalar_deleting_destructor@@YIPAXPAUCScriptModuleTavernGame@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptModuleTransitionBetweenPoints_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScriptedControl_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSimplePointBase_dtor@@YIXPAUCSimplePointBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSimplePointBase_scalar_deleting_destructor@@YIPAXPAUCSimplePointBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CZTargetNew_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyPairMembers_0056d6e0@Pair@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_00874cc0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CMoveOnCylinder@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CScriptModuleDollyThing@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetObservedThingCurrentMeshHeight@CScriptedControl@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsFinished@CScriptModuleBase@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsFinished@CScriptModuleSpline@NCameraModes@@QBEEXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release_0056cf20@Part@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CMoveOnCylinder@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CScriptModuleDollyThing@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetUpTransitionCamera@CScriptModuleTransitionBetweenPoints@@QAEXABVC3DVector@@000JM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetUpTransitionCamera@CScriptModuleTransitionBetweenPoints@NCameraModes@@QAEXABVC3DVector@@000JM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CScriptModuleTransitionBetweenPoints@NCameraModes@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_0056cf20@@YIXPAUTreeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_00874cc0@@YIXPAUTreeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_5@CClass_008543b0@@QAE_NPAPAX@Z: 0 landed objects define or reference it, 0 not cleared

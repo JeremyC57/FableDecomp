@@ -1,0 +1,13 @@
+??0?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+??0?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+??0?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+??0?$PKCTRList@UCGridCursor@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+??0?$PKCTRList@UCResourceWorld@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+??0?$PKCTRList@UCSoundResource@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+??0?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+??0CTypedListBase@@QAE@XZ
+??1CTypedListBase@@UAE@XZ
+?GetCellSize@CGridCursor@@QBEABMXZ
+?GetHandle@CResourceWorld@@QBEABKXZ
+?GetNumber@CSoundResource@@QBEABKXZ
+?GetOwner@CResourceWorld@@QBEABQAXXZ

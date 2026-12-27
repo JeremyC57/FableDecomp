@@ -11,10 +11,14 @@
 class CEngineParticleSimulationRenderData : public CParticleSimulationRenderData {
 public:
     CEngineParticleSimulationRenderData();                               // 0x00BB63A0
+#ifdef FABLE_RETAIL_CENGINEPARTICLESIMULATIONRENDERDATA_IMPLICIT_DTOR
+    // Opt-in (rows 0x00BB63A0, 0x00BB6520): the destructor is the implicit one.
+#else
     virtual ~CEngineParticleSimulationRenderData();
+#endif
     virtual bool IsBusy() const;                                         // 0x00BB6420
     CVertexBufferWin32 VertexBuffers[2];                                 // +0x04
     long CurrentVB;                                                      // +0x6C
 };
-FABLE_STATIC_ASSERT(sizeof(CEngineParticleSimulationRenderData) == 0x70);
+FABLE_STATIC_ASSERT_AT(19, sizeof(CEngineParticleSimulationRenderData) == 0x70);
 #endif // FABLE_ENGINE_CENGINEPARTICLESIMULATIONRENDERDATA_H

@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L396 in HEAD, $L4395 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Create@CFactory_00c2cad0@@QAEPAXPAUCCombat_00c2cad0@@JPAX1PBUC3DVector_00c2cad0@@11@Z -> ?CreateInstance@CInstanceRegistry@@QAEJPAVCSoundAtmos@@JJMPBVCVector@LHA@@_N2@Z
+LEAFEQ_EH map line used: ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z -> ?Play@CSoundAtmos@@UAEHIMABVCVector@LHA@@_N1@Z
+LEAFEQ_EH map line used: __ehhandler$?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z -> __ehhandler$?Play@CSoundAtmos@@UAEHIMABVCVector@LHA@@_N1@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 0 in new
+LEAFEQ PASS (--eh: leaf 174 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 3 map lines used)

@@ -1,0 +1,3 @@
+symbol	reason
+??0CCreatureAction_CastWillForceSpell@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	respell_batch: the text census greps `CCreatureAction_CastWillForceSpell::CCreatureAction_CastWillForceSpell`, which also matches 1 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008BB0B0
+??0CCreatureAction_CastWillForceSpell@@QAE@PAVCThingCreatureBase@@PAVCThing@@J_NABVCCharString@@@Z	respell_batch: the text census greps `CCreatureAction_CastWillForceSpell::CCreatureAction_CastWillForceSpell`, which also matches 1 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008BB130

@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/a1/CNavigatorFlyer_scalardeletingdestructor_00a19b20.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorFlyer_scalardeletingdestructor_00a19b20.cpp
+@@ -1,8 +1,11 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CNavigatorFlyer { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++// Leaf: ?ScalarDeletingDestructor@CNavigatorFlyer@@QAEPAXI@Z
++#define FABLE_RETAIL_CNAVIGATORBASE
++#include "engine/CNavigatorBase.h"
++class CNavigatorFlyer { public: void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CNavigatorFlyer::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    reinterpret_cast<CNavigatorBase*>(this)->CNavigatorBase::~CNavigatorBase();
+     if (flags & 1) ::operator delete(this);
+     return this;
+-}
+\ No newline at end of file
++}

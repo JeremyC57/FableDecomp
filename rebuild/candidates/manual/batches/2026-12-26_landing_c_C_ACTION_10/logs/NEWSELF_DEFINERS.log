@@ -1,0 +1,25 @@
+orphan check: 21 symbols to census (--symbols)
+orphan check: 221 landed candidate objects
+orphan check: preprocessor cache 208 hits, 48 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 221 hits (35 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_BalverineBreakOffFromCombat@@QAE@AAVCThingCreatureBase@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BlockBase@@QAE@AAVCThingCreatureBase@@0JJ@Z: 3 landed objects define or reference it, 3 not cleared
+  ??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@M_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJ@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_HobbeLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_JackShotFloat@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_QueenHornetShootBabies@@QAE@AAVCThingCreatureBase@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_ScorpionSummon@@QAE@AAVCThingCreatureBase@@0@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureAction_ScorpionTailWithdraw@@QAE@AAVCThingCreatureBase@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ScorpionUnblockableLeftTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureAction_ScorpionUnblockableRightTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureAction_SnapDragonOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_TrollGetProjectile@@QAE@AAVCThingCreatureBase@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_WhisperJumpIntoSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_PutDownJug@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?FinishAction@CCreatureAction_WaspQueenDie@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?GetUpFromSeat@CAIStateGroup_UsesSeat@@IAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?PutDownJug@CAIStateGroup_TavernServer@@QAE_NXZ: 1 landed objects define or reference it, 1 not cleared

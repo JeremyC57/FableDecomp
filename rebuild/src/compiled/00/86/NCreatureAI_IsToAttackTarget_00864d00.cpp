@@ -11,7 +11,7 @@
 //   CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (non-const) / 0x004365B0 (const),
 //   CTCTargetingAI::UpdatePBestEnemyCreatureForAttack(bool) 0x007F6200, CBaseIntelligentPointer::GetPItem() const
 //   0x00A01B50, the anonymous-namespace IsAwareOfThingImplementation 0x00864250 (fastcall, 4 args) with the predicate
-//   0x00661600, the landed CTCPerceiveThing::CanSeeOrSmellPerceivedThing (`LineOfSight || Smelt`; descriptive -- the
+//   0x00661600, the landed CTCPerceiveThing::IsThingPerceived (`LineOfSight || Smelt`; descriptive -- the
 //   catalog's CTCPerceiveThing::IsAwareOfThing is 0x00643B3B, the predicate IsAwareOfThingMoreGenerous 0x00864600 passes).
 // Layout: CThing interface bitset +0x20 (type 8 = CTCTargetingAI: word 0 bit 8), interface map +0x44, Dead bit 0 of
 //   +0x91; CTCTargetingAI (PDB) PBestEnemyCreatureForAttack +0x38, PScriptTargetOverride +0x40 (CIntelligentPointer).
@@ -85,7 +85,7 @@ public:
 
 class CTCPerceiveThing {
 public:
-    bool CanSeeOrSmellPerceivedThing() const;               // 0x00661600
+    bool IsThingPerceived() const;                          // 0x00661600
 };
 
 class CTCEnemy {
@@ -103,7 +103,7 @@ bool __fastcall IsBestTargetForAttack(const CThingAICreature& creature, const CT
 bool __fastcall IsOverridingFactionEnemyOnTarget(const CThingAICreature* creature, const CThing* target); // 0x00864B30
 inline bool __fastcall IsAwareOfThing(const CThingAICreature* creature, const CThing* thing, bool b)   // 0x008645E0
 {
-    return IsAwareOfThingImplementation(creature, thing, b, &CTCPerceiveThing::CanSeeOrSmellPerceivedThing);
+    return IsAwareOfThingImplementation(creature, thing, b, &CTCPerceiveThing::IsThingPerceived);
 }
 bool __fastcall IsToAttackTarget(CThingAICreature* creature, const CThingCreatureBase* target);
 }

@@ -1,0 +1,13 @@
+# leaf ??1CGamePlayerInterface@@UAE@XZ  source_a=yes  
+EQ	EQ	00401620	b,c	pickany	5	5	n	n	??1CAFile@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SNonscalarPtrIteratorTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CSavedInputEvent@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CRetailVector@USControlEntry@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@VCControlsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CRetailVector@V?$CCountedPointer@VCInputTypeBase@@@@@@QAE@XZ
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+EQ	EQ	00401670	b,c	pickany	4	4	n	y	?GetLength@CDiskFileWin32@@UBEJXZ
+EQ	EQ	004016b0	b,c	pickany	51	51	n	y	??_GCDiskFileWin32@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CControlsMap@@QAE@XZ
+EQ	EQ	00449420	b,c	pickany	30	30	n	y	??_GCGamePlayerInterface@@UAEPAXI@Z

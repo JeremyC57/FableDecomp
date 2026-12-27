@@ -8,30 +8,13 @@
 // CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300 (the root base).
 // Shape: a 0x1c-byte frame for the file; the file name is read before the constructor pushes, the version after it; the Loading
 // byte is stored between the load call and the inlined `~CDiskFileWin32() { Close(); }` sequence.
-class CWideString { public:
-    void* PStringData;                              // +0x00
-    ~CWideString();                                 // 0x0099B510
-};
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 class CVersion;
-class CAFile;                                       // CDiskFileWin32's file base (offset 0)
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();                                       // 0x0099A300
-};
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
-
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:                     // vtable 0x0122D06C, 0x1c bytes
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099A6A0 (slot 1)
-    virtual void Close();                           // 0x0099A920 (slot 2)
-    long        AccessType;                         // +0x04
-    long        Position;                           // +0x08
-    long        Length;                             // +0x0c
-    void*       WinFileHandle;                      // +0x10
-    bool        Opened;                             // +0x14
-    CWideString Pathname;                           // +0x18
-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
-    ~CDiskFileWin32() { Close(); }
-};
 
 class CInputManager { public:
     virtual void v00();

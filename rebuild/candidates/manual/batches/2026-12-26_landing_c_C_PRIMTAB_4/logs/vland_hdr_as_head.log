@@ -1,0 +1,66 @@
+addr       parity           behav  name
+00987d50   RELOCATION_MATCH PASS   CShaderConstantRange
+00b29780   RELOCATION_MATCH PASS   ~CEngineLayerRenderer
+00b7a880   RELOCATION_MATCH PASS   CTriangleStripifierBase
+00bc61f0   RELOCATION_MATCH PASS   CEnginePrimitiveGroupManager
+00bdaff0   RELOCATION_MATCH PASS   CEngineVSConstantLayoutParticles
+00bdb220   WARN STANDIN_LEAF ??_GCEngineVSConstantLayoutRepeatedMesh@@UAEPAXI@Z (catalog CEngineVSConstantLayoutRepeatedMesh::`scalar_deleting_destructor'; names another function)
+00bdb220   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bdb400   RELOCATION_MATCH PASS   CEngineVSConstantLayoutLights
+00b3eb90   RELOCATION_MATCH PASS   ~CEngineVSConstantLayoutRepeatedMesh
+00bc5e10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  00987d50 RELOCATION_MATCH CShaderConstantRange::??0CShaderConstantRange@@QAE@XZ
+  00b29780 RELOCATION_MATCH CEngineLayerRenderer::??1CEngineLayerRenderer@@UAE@XZ
+  00b7a880 RELOCATION_MATCH CTriangleStripifierBase::??0CTriangleStripifierBase@@QAE@XZ
+  00bc61f0 RELOCATION_MATCH CEnginePrimitiveGroupManager::??0CEnginePrimitiveGroupManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bdaff0 RELOCATION_MATCH CEngineVSConstantLayoutParticles::??0CEngineVSConstantLayoutParticles@@QAE@XZ
+  00bdb220 RELOCATION_MATCH CEngineVSConstantLayoutRepeatedMesh::??_GCEngineVSConstantLayoutRepeatedMesh@@UAEPAXI@Z
+  00bdb400 RELOCATION_MATCH CEngineVSConstantLayoutLights::??0CEngineVSConstantLayoutLights@@QAE@XZ
+  00b3eb90 RELOCATION_MATCH CShaderLayoutOwner_00b3eb90::??1CEngineVSConstantLayoutRepeatedMesh@@UAE@XZ
+  00bc5e10 RELOCATION_MATCH CEnginePrimitiveChangerManager::??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z
+addr       parity           behav  name
+00b29720   RELOCATION_MATCH PASS   CEngineLayerRenderer
+00b59b60   RELOCATION_MATCH PASS   CEngineLocalDetailGenerator
+00b7add0   RELOCATION_MATCH PASS   CTriangleStripifier2
+00bc67b0   WARN STANDIN_LEAF ??_GCEnginePrimitiveGroupManager@@UAEPAXI@Z (catalog CEnginePrimitiveGroupManager::`scalar_deleting_destructor'; names another function)
+00bc67b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bdb060   WARN STANDIN_LEAF ??_GCEngineVSConstantLayoutParticles@@UAEPAXI@Z (catalog CEngineVSConstantLayoutParticles::`scalar_deleting_destructor'; names another function)
+00bdb060   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bdb260   RELOCATION_MATCH PASS   CEngineVSConstantLayoutLightsBones
+00bdb5a0   WARN STANDIN_LEAF ??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z (catalog CEngineVSConstantLayoutLights::`scalar_deleting_destructor'; names another function)
+00bdb5a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b7a8b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  00b29720 RELOCATION_MATCH CEngineLayerRenderer::??0CEngineLayerRenderer@@QAE@W4EEngineRenderLayer@@W4ERenderRenderLayerFlags@@K@Z
+  00b59b60 RELOCATION_MATCH CEngineLocalDetailGenerator::??0CEngineLocalDetailGenerator@@QAE@_N@Z
+  00b7add0 RELOCATION_MATCH CTriangleStripifier2::??0CTriangleStripifier2@@QAE@XZ
+  00bc67b0 RELOCATION_MATCH CEnginePrimitiveGroupManager::??_GCEnginePrimitiveGroupManager@@UAEPAXI@Z
+  00bdb060 RELOCATION_MATCH CEngineVSConstantLayoutParticles::??_GCEngineVSConstantLayoutParticles@@UAEPAXI@Z
+  00bdb260 RELOCATION_MATCH CEngineVSConstantLayoutLightsBones::??0CEngineVSConstantLayoutLightsBones@@QAE@XZ
+  00bdb5a0 RELOCATION_MATCH CEngineVSConstantLayoutLights::??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z
+  00b7a8b0 RELOCATION_MATCH CTriangleStripifierBase::??_GCTriangleStripifierBase@@UAEPAXI@Z
+addr       parity           behav  name
+00b29760   WARN STANDIN_LEAF ??_GCEngineLayerRenderer@@UAEPAXI@Z (catalog CEngineLayerRenderer::`scalar_deleting_destructor'; names another function)
+00b29760   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b5bb00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc5570   RELOCATION_MATCH PASS   CEnginePrimitiveChangerManager
+00bdaf80   RELOCATION_MATCH PASS   CShaderConstantRange
+00bdb080   RELOCATION_MATCH PASS   CEngineVSConstantLayoutRepeatedMesh
+00bdb310   WARN STANDIN_LEAF ??_GCEngineVSConstantLayoutLightsBones@@UAEPAXI@Z (catalog CEngineVSConstantLayoutLightsBones::`scalar_deleting_destructor'; names another function)
+00bdb310   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0098c390   WARN STANDIN_LEAF ??_GCShaderConstantRange@@UAEPAXI@Z (catalog CShaderConstantRange::`scalar_deleting_destructor'; names another function)
+0098c390   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b7ae00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  00b29760 RELOCATION_MATCH CEngineLayerRenderer::??_GCEngineLayerRenderer@@UAEPAXI@Z
+  00b5bb00 RELOCATION_MATCH CEngineScreenEffectColourFilter::??_GCEngineScreenEffectColourFilter@@UAEPAXI@Z
+  00bc5570 RELOCATION_MATCH CEnginePrimitiveChangerManager::??0CEnginePrimitiveChangerManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bdaf80 RELOCATION_MATCH CShaderConstantRange::??0CShaderConstantRange@@QAE@JK@Z
+  00bdb080 RELOCATION_MATCH CEngineVSConstantLayoutRepeatedMesh::??0CEngineVSConstantLayoutRepeatedMesh@@QAE@XZ
+  00bdb310 RELOCATION_MATCH CEngineVSConstantLayoutLightsBones::??_GCEngineVSConstantLayoutLightsBones@@UAEPAXI@Z
+  0098c390 RELOCATION_MATCH CShaderConstantRange::??_GCShaderConstantRange@@UAEPAXI@Z
+  00b7ae00 RELOCATION_MATCH CTriangleStripifier2::??_GCTriangleStripifier2@@UAEPAXI@Z

@@ -1,5 +1,5 @@
 // CPersistTraits<CActionInputControl>::TransferOut(CPersistContext* context, CCharString* out, CActionInputControl* value) -- text persist write of a key binding as "CActionInputControl(action,controller,key[,(x,y)])": the key field chosen by the controller type, the direction only for the two analogue actions
-// Leaf: ?TransferOut@?$CPersistTraits@VCActionInputControl@@
+// Leaf: ?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0040FA20, 287 bytes, `ret 0Ch` (traits `this` unused).
 // Identity: called by the landed CPersistContext_TransferableVector<CActionInputControl>::TransferOut 0x0040F9D0 (its
@@ -59,7 +59,7 @@ template <> struct CPersistTraits<long> {
 };
 template <> struct CPersistTraits<C2DVector> {
     C2DVector DefaultVal;
-    void TransferOut(CPersistContext* context, CCharString* out, C2DVector* value);   // 0x009E7F00
+    void TransferOut(CPersistContext& context, CCharString& out, C2DVector& value);   // 0x009E7F00
 };
 template <> struct CPersistTraits<CActionInputControl> {
     CActionInputControl DefaultVal;
@@ -89,7 +89,7 @@ void CPersistTraits<CActionInputControl>::TransferOut(CPersistContext& context, 
     if (value.ControlDirection.GetLengthSquared() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO &&
         (value.GameAction == 0x3C || value.GameAction == 0x72)) {
         out += ",";
-        CPersistTraits<C2DVector>().TransferOut((&context), (&out), &value.ControlDirection);
+        CPersistTraits<C2DVector>().TransferOut(context, out, value.ControlDirection);
     }
     out += ")";
 }

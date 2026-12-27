@@ -1,0 +1,7 @@
+owner	old	new	target
+00619050	?resize@CRetailVector_elem28@@QAEXKABUSElement28@@@Z	?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXIABVCUIMiniMapMarker@CTCInventoryMap@@@Z	00619050
+00619220		?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXI@Z	00619220
+006193b0	?Resize@CPersistContext_TransferableVector@@UAEXJ@Z	?Resize@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXJ@Z	006193b0
+00915890	?FetchGoods@CAIStateGroup_MoveGoodsBase@@QAE_NV?$CIntelligentPointer@VCThing@@@@MUCLongVector@@PAUCAIFilterBase@@PAVCThing@@@Z	?FetchGoods@CAIStateGroup_MoveGoodsBase@@QAE_NUCIntelligentPointerThing@@MUCLongVector@@PAUCAIFilterBase@@PAVCThing@@@Z	00915890
+00916590	??0CCreatureAction_PickUpGoods@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z	??0CCreatureAction_PickUpGoods@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z	00916590
+00916ef0	?PushBack_dword_00916ef0@CRetailVector_dword@@QAEXABJ@Z	?push_back@?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@QAEXABQBVCCharString@@@Z	00916ef0

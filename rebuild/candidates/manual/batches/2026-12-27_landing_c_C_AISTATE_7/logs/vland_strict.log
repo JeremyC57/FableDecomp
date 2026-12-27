@@ -1,0 +1,26 @@
+addr       parity           behav  name
+008ff2fe   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z (catalog CAIStateGroup_MinionSitAtSchool::`scalar_deleting_destructor'; names another function)
+008ff2fe   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009025b1   RELOCATION_MATCH PASS   Alloc
+009002a5   RELOCATION_MATCH PASS   CAIStateGroup_SellToBuyer
+
+WINS: 3
+  008ff2fe RELOCATION_MATCH CAIStateGroup_MinionSitAtSchool::??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z
+  009025b1 RELOCATION_MATCH CAIStateGroup_SellToBuyer::?Alloc@CAIStateGroup_SellToBuyer@@SIPAVCAIStateGroupBase@@XZ
+  009002a5 RELOCATION_MATCH CAIStateGroup_SellToBuyer::??0CAIStateGroup_SellToBuyer@@QAE@XZ
+addr       parity           behav  name
+008ffe3c   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00902849   MATCH            PASS   GetLeafConfrontationSpeech
+
+WINS: 2
+  008ffe3c RELOCATION_MATCH CAIStateGroup_StayNearSchool::??_GCAIStateGroup_StayNearSchool@@UAEPAXI@Z
+  00902849 MATCH CAIStateGroup_MinionBehaviourSad::?GetLeafConfrontationSpeech@CAIStateGroup_MinionBehaviourSad@@UBE?AW4EReactionSpeechType@@XZ
+addr       parity           behav  name
+009009ce   WARN STANDIN_LEAF ??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z (catalog CAIStateGroupBehaviourBase::`scalar_deleting_destructor'; names another function)
+009009ce   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090284d   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z (catalog CAIStateGroup_MinionBehaviourSad::`scalar_deleting_destructor'; names another function)
+0090284d   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  009009ce RELOCATION_MATCH CAIStateGroupBehaviourBase::??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z
+  0090284d RELOCATION_MATCH CAIStateGroup_MinionBehaviourSad::??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z

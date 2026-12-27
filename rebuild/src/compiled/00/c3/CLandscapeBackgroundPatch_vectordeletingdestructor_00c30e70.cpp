@@ -1,15 +1,8 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c30e20(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c30e20(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
+// CLoadMessageList's deleting destructor
+// Leaf: ??_GCLoadMessageList@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C30E70, 30 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B4CC0.
+// Naming (kit C_PKTABLES_3, 2026-12-25): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
+// Option S thin row: the unit of 0x00C30DD0 emits this function.
+#include "../src/compiled/00/c3/CVtable012b4cc0_CVtable012b4cc0_00c30dd0.cpp"

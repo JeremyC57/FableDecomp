@@ -1,0 +1,10 @@
+# leaf ??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?Set@CAMEvent@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CCritSec@@QAE@XZ
+EQ	EQ	00ca4870	b,c	pickany	8	8	n	n	??1CCritSec@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Ready@CBaseRenderer@@IAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L611
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L612
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L613
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z
+EQ	EQ	00ca7340	b,c	pickany	30	30	n	y	??_GCBaseRenderer@@UAEPAXI@Z

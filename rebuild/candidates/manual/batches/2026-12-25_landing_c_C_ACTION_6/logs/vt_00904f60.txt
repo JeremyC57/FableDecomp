@@ -1,0 +1,23 @@
+00904f60.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00904f60.obj ??_7CActionDropGenericBox@NTCScriptedControl@@6B@ retail 0128d7bc slots 6 BAD notes 0
+  0 OK 00905110 ??_ECActionDropGenericBox@NTCScriptedControl@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD 00711fd0 ?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ want ?vfunc_2@CClass_00711fd0@@UAEXXZ
+00904f60.obj ??_7CActionStopScripting@NTCScriptedControl@@6B@ retail 0128d788 slots 6 BAD notes 0
+  0 OK 009050f0 ??_ECActionStopScripting@NTCScriptedControl@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD 00711fd0 ?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ want ?vfunc_2@CClass_00711fd0@@UAEXXZ
+00904f60.obj ??_7CActionWait@NTCScriptedControl@@6B@ retail 0128d760 slots 6 BAD notes 0
+  0 OK 009050d0 ??_ECActionWait@NTCScriptedControl@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD 00711fd0 ?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ want ?vfunc_2@CClass_00711fd0@@UAEXXZ
+00904f60.obj ??_7CActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@6B@ retail 0128d7f0 slots 6 BAD notes 0
+  0 OK 00905470 ??_ECActionWaitForThingToFinishPerformingTasks@NTCScriptedControl@@UAEPAXI@Z ??_G bytes EQ (40)
+  2 BAD 00711fd0 ?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ want ?vfunc_2@CClass_00711fd0@@UAEXXZ
+00904f60.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00904f60.obj ??_7CScriptGameResourceObjectScriptedThing@@6B@ retail 0128d86c slots 31 OK notes 0
+  0 OK 009054d0 ??_ECScriptGameResourceObjectScriptedThing@@UAEPAXI@Z ??_G bytes EQ (30)
+00904f60.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00904f60.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 BAD

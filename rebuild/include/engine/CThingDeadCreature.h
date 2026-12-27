@@ -8,6 +8,10 @@ class CAnimFilterBase;
 #ifdef FABLE_RETAIL_CTHINGDEADCREATURE_CREATE
 #include "engine/CAnimFilterBase.h"
 #endif
+#ifdef FABLE_RETAIL_CTHINGDEADCREATURE_BODYREORIENTER
+#include "boost/scoped_ptr.h"
+#include "engine/CThingBodyReorienter.h"
+#endif
 // Retail opt-in (Codex pass 12): original PDB sole base and full native allocation.
 // PAnimFilter, PKiller, BodyDieTimer, BodyReorienter, StartedDecay; native allocation527300.
 class CThingDeadCreature:public CThingGameObject {
@@ -36,7 +40,11 @@ protected:
     unsigned char PKiller[8]; // +d8 CIntelligentPointer<const CThingCreatureBase>, ctor835c4d/835c66
 #endif
     long BodyDieTimer; // +e0, original member between the two known composites
+#ifdef FABLE_RETAIL_CTHINGDEADCREATURE_BODYREORIENTER
+    boost::scoped_ptr<CThingBodyReorienter> BodyReorienter; // +e4, the type of both PDBs (account C, 2026-12-26, rows 0x00835B10 / 0x00835C20)
+#else
     unsigned char BodyReorienter[4]; // +e4 boost::scoped_ptr<CThingBodyReorienter>, ctor835c6c
+#endif
     bool StartedDecay; // +e8, ctor835c73
     unsigned char _pad_0xe9[7];
 public: static CClass* __fastcall Alloc();
@@ -107,6 +115,23 @@ public:
 public:
     virtual bool IsEntitySerialisable() const;  // slot 22, 0x00836670
 public:
+#endif
+#ifdef FABLE_RETAIL_CTHINGDEADCREATURE_OVERRIDES
+    // Opt-in (account C, 2026-12-26, rows 0x00835B10 / 0x00835C20): the overrides of the class table 0x01272B04 that have no
+    // switch of their own above. Slots from Fable.exe, spellings and access from both PDBs. Declarations only, no layout change.
+public:
+    virtual ~CThingDeadCreature();                                       // 0x00835B10 (written in both PDBs, public)
+    virtual bool WorldUpdate();                                          // slot 19, 0x00836260
+    virtual void WorldUpdateBulletTime();                                // slot 20, 0x00836240
+protected:
+    virtual bool OnCreate();                                             // slot 8, 0x00835FD0
+    virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // slot 36, 0x00835AC0
+public:
+#endif
+#ifdef FABLE_RETAIL_CTHINGDEADCREATURE_CTOR_DECL
+    // Opt-in (row 0x00835C20): both PDBs ??0CThingDeadCreature@@QAE@XZ, for a file without the _CREATE block above. Declaration only.
+public:
+    CThingDeadCreature();                                                // 0x00835C20
 #endif
 };
 FABLE_STATIC_ASSERT_AT(54, sizeof(CThingDeadCreature)==0xf0);

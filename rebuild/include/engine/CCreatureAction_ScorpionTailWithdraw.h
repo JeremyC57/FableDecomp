@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_ScorpionTailWithdraw : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONTAILWITHDRAW_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_ScorpionTailWithdraw(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008E45B0
+#endif
 public:
     virtual void FinishAction();                                          // slot 4 0x008C4780 ?FinishAction@CCreatureAction_ScorpionTailWithdraw@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008E4EF0 ?Clone@CCreatureAction_ScorpionTailWithdraw@@UBEPAVCCreatureActionBase@@XZ
@@ -30,10 +35,10 @@ public:
     float         TargetPos_Z;                               // +0x11c C3DVector::Z
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionTailWithdraw) == 0x120);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionTailWithdraw, TargetPos_X) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionTailWithdraw, TargetPos_Y) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionTailWithdraw, TargetPos_Z) == 0x11c);
+FABLE_STATIC_ASSERT_AT(33, sizeof(CCreatureAction_ScorpionTailWithdraw) == 0x120);
+FABLE_STATIC_ASSERT_AT(34, offsetof(CCreatureAction_ScorpionTailWithdraw, TargetPos_X) == 0x114);
+FABLE_STATIC_ASSERT_AT(35, offsetof(CCreatureAction_ScorpionTailWithdraw, TargetPos_Y) == 0x118);
+FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureAction_ScorpionTailWithdraw, TargetPos_Z) == 0x11c);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_ScorpionTailWithdraw {

@@ -1,0 +1,6 @@
+??$?9VCThingCreatureBase@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@H@Z
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetDistanceSquaredXY@@YAMABVCThing@@0@Z
+?IsDead@CThing@@QBE_NXZ

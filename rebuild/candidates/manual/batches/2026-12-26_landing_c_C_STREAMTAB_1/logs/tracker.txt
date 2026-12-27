@@ -1,0 +1,16 @@
+moves 13 expected 13
+
+MOVE	005290e0	split_fixable	->	agree_pdb	1	??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z
+MOVE	009945b0	split_fixable	->	agree_pdb	1	?GetPosition@CMemoryDataOutputStream@@UBEKXZ
+MOVE	00994c80	split_fixable	->	agree_pdb	1	?ReadNullTerminatedString@CDataInputStream@@UAE?AVCCharString@@XZ
+MOVE	00996990	standin	->	agree_pdb	1	??0CCompressedMemoryDataInputStream@@QAE@PBXKJ@Z
+MOVE	00996a40	standin	->	agree_pdb	1	?OpenMemorySource@CCompressedMemoryDataInputStream@@QAEXPBXKJ@Z
+MOVE	00996d80	agree_unverified	->	agree_pdb	1	??1CDataOutputStream@@UAE@XZ
+MOVE	009c7060	split_fixable	->	agree_pdb	1	??0CCompressorZlib@@QAE@ABV0@@Z
+MOVE	00a3a7d0	split_fixable	->	agree_pdb	1	?GetRequiredWorkspaceSize@CCompressorZlib@@SIKXZ
+MOVE	00a3a7f0	split_unknown	->	agree_pdb	1	?CompressStream@CCompressorZlib@@QAEKPAXK@Z
+MOVE	00a3a8c0	split_unknown	->	agree_pdb	1	?FinishCompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z
+MOVE	01245974	split_fixable	->	agree_pdb	1	
+MOVE	0129a758	split_fixable	->	agree_pdb	1	
+MOVE	0129b424	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00a5c790	split_fixable	->	agree_pdb	1	?Reset@CSimpleMemoryPool@@QAEXXZ
+MOVE	00a5c850	split_fixable	->	agree_pdb	1	?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ
+MOVE	0129d568	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

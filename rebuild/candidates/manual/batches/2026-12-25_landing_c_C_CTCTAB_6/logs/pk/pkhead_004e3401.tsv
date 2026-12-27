@@ -1,0 +1,8 @@
+# leaf ??0CTCDExplosiveTrail@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0STrapAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CThingPointerVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CExplosiveTrailDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+NEQ	NEQ	0048a4f0	c	pickany	31	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NEQ	NEQ	004e4029	b,c	pickany	41	28	n	y	??_GCTCDExplosiveTrail@@UAEPAXI@Z

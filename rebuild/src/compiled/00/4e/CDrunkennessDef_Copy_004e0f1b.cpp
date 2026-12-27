@@ -1,17 +1,18 @@
-class CDefClassBase { public:
-    char pad[0x28];
-    unsigned long field28;
+// CDrunkennessDef::Copy(const CDefClassBase* other) -- copy every member of another CDrunkennessDef
+// Leaf: ?Copy@CDrunkennessDef@@UAEXPBVCDefClassBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E0F1B.
+// Name: slot 19 of the class table 0x0123CB3C; FableWin.pdb 0x01BB249E (one PDB).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDRUNKENNESSDEF_DEF_OVERRIDES
+#include "fable_string.h"
+#include "engine/CDrunkennessDef.h"
+#pragma optimize("s", on)
 
-    CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
-};
-
-class CDrunkennessDef : public CDefClassBase { public:
-};
-
-// Base-class copy — real target of the rel32 call. this in ECX, src on stack.
-
-void __fastcall CDrunkennessDef_Copy(CDrunkennessDef* self, int edx, CDefClassBase const* src)
+void CDrunkennessDef::Copy(const CDefClassBase* other)
 {
-    ((CDefClassBase*)(self))->operator=(*(const CDefClassBase*)(src));
-    self->field28 = src->field28;
+    const CDrunkennessDef& source = *(const CDrunkennessDef*)other;
+    CDefClassBase::operator=(source);
+    DrunkennessThresholdMult = source.DrunkennessThresholdMult;
 }

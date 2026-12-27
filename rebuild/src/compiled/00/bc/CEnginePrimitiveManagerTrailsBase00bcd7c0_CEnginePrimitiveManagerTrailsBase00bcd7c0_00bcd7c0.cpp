@@ -6,6 +6,7 @@
 //   of the class itself, only those of its members and bases; the implicit form matches; the name is the PDB's.
 // Callees: CEngineTreeFilerBase::~CEngineTreeFilerBase @ 0x00BF3160, the shader data's virtual deleting destructor (slot 0, flag 1), CBaseClassNonCopyable::~CBaseClassNonCopyable
 //   @ 0x0099A300 (a tail jump). Class tables 0x012A69DC = CEngineDynamic3DResourceManager<...>, 0x0129B3D0 = CVertexShader, 0x0129A030 = CShaderBase.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
 #define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_IMPLICIT_DTOR

@@ -1,0 +1,8 @@
+# leaf ??_GCRenderManagerCore@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CSystemFont@@UAE@XZ
+NEQ	NEQ	0099a310	b,c	pickany	9	19	n	n	??0CInitBaseClass@@QAE@XZ
+NEQ	NEQ	0099a490	b,c	pickany	30	55	n	n	??_GCInitBaseClass@@UAEPAXI@Z
+NEQ	NEQ	00a0a8f0	b,c	pickany	9	18	n	n	??0CSystemFont@@QAE@XZ
+EQ	EQ	00a0a920	c	pickany	30	30	n	n	??_GCSystemFont@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CRenderManagerCore@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	51	-	n	n	?MakeOne_00a0b590@@YAPAXXZ

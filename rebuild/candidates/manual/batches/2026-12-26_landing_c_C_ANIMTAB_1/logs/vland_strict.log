@@ -1,0 +1,42 @@
+addr       parity           behav  name
+005db1d0   MATCH            PASS   Clone
+005db260   MATCH            PASS   Clone
+005db400   MATCH            PASS   Clone
+005dbe30   RELOCATION_MATCH PASS   TransferBinaryIn
+009551a0   RELOCATION_MATCH PASS   Update
+00956960   RELOCATION_MATCH PASS   Clone
+
+WINS: 6
+  005db1d0 MATCH CAnimComponentFlags::?Clone@CAnimComponentFlags@@UBEPAVCAnimComponentBase@@XZ
+  005db260 MATCH CAnimComponentCombatHandedness::?Clone@CAnimComponentCombatHandedness@@UBEPAVCAnimComponentBase@@XZ
+  005db400 MATCH CAnimComponentFollowingOnAnim::?Clone@CAnimComponentFollowingOnAnim@@UBEPAVCAnimComponentBase@@XZ
+  005dbe30 RELOCATION_MATCH CAnimComponentFollowingOnAnim::?TransferBinaryIn@CAnimComponentFollowingOnAnim@@UAEXAAVCMemoryDataInputStream@@@Z
+  009551a0 RELOCATION_MATCH CAIStateGroup_MazeRangedCombat::?Update@CAIStateGroup_MazeRangedCombat@@UAEXXZ
+  00956960 RELOCATION_MATCH CCreatureAction_ThrowShotObject::?Clone@CCreatureAction_ThrowShotObject@@UBEPAVCCreatureActionBase@@XZ
+addr       parity           behav  name
+005db200   MATCH            PASS   Clone
+005db320   MATCH            PASS   Clone
+005db430   MATCH            PASS   Clone
+005e3040   RELOCATION_MATCH PASS   ~CVectorMap
+009566c0   RELOCATION_MATCH PASS   CCreatureAction_ThrowShotObject
+
+WINS: 5
+  005db200 MATCH CAnimComponentTransitionInTime::?Clone@CAnimComponentTransitionInTime@@UBEPAVCAnimComponentBase@@XZ
+  005db320 MATCH CAnimComponentCombatRecoil::?Clone@CAnimComponentCombatRecoil@@UBEPAVCAnimComponentBase@@XZ
+  005db430 MATCH CAnimComponentSetCreatureMode::?Clone@CAnimComponentSetCreatureMode@@UBEPAVCAnimComponentBase@@XZ
+  005e3040 RELOCATION_MATCH std::vector::??1?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAE@XZ
+  009566c0 RELOCATION_MATCH CCreatureAction_ThrowShotObject::??0CCreatureAction_ThrowShotObject@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+addr       parity           behav  name
+005db230   MATCH            PASS   Clone
+005db350   MATCH            PASS   Clone
+005db460   MATCH            PASS   Clone
+008ac3c0   RELOCATION_MATCH PASS   CModeSitFloor
+009568e0   WARN STANDIN_LEAF ??_GCCreatureAction_ThrowShotObject@@UAEPAXI@Z (catalog CCreatureAction_ThrowShotObject::`scalar_deleting_destructor'; names another function)
+009568e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  005db230 MATCH CAnimComponentDelayTime::?Clone@CAnimComponentDelayTime@@UBEPAVCAnimComponentBase@@XZ
+  005db350 MATCH CAnimComponentCombatMisc::?Clone@CAnimComponentCombatMisc@@UBEPAVCAnimComponentBase@@XZ
+  005db460 MATCH CAnimComponentFollowingOnAnimFilter::?Clone@CAnimComponentFollowingOnAnimFilter@@UBEPAVCAnimComponentBase@@XZ
+  008ac3c0 RELOCATION_MATCH NCreatureMode::CModeSitFloor::??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z
+  009568e0 RELOCATION_MATCH CCreatureAction_ThrowShotObject::??_GCCreatureAction_ThrowShotObject@@UAEPAXI@Z

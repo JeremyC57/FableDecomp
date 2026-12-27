@@ -1,13 +1,14 @@
-// Leaf: ?PKCTRList_IsKeyEqual_00c2b4a0@@YG_NPAUA@@PAUB@@@Z
-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 2 of the libpk list tables 0x012B42B0 and 0x012B43D0.
-// Free __stdcall comparison: a->[0x0] == b->[0x8].
-#pragma pack(push,1)
-struct A {
-    int field;
-};
-struct B {
-    char pad_0[0x8];
-    int field;
-};
-#pragma pack(pop)
-bool __stdcall PKCTRList_IsKeyEqual_00c2b4a0(A* a, B* b) { return a->field == b->field; }
+// PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>::IsKeyEqual -- whether the resource entry has the handle given as the key
+// Leaf: ?IsKeyEqual@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2B4A0, 21 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 2 of the tables 0x012B42B0 (CResourceKeyIndex) and 0x012B43D0, the keyed list below it. Classes: libpk/CResourceLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_2, 2026-12-25): the self was ?PKCTRList_IsKeyEqual_00c2b4a0@@YG_NPAUA@@PAUB@@@Z.
+#include "libpk/CResourceLists.h"
+
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRKeyedList<T, V, Getter>::IsKeyEqual(const void* key, const void* item) const
+{
+    return *static_cast<const V*>(key) == (static_cast<const T*>(item)->*Getter)();
+}
+
+template int PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>::IsKeyEqual(const void* key, const void* item) const;

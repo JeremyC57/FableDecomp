@@ -1,0 +1,5 @@
+?Align@CSimpleMemoryPool@@CIKK@Z
+?CreateArea@CSimpleMemoryPool@@AAEPAVCArea@1@PAXK@Z
+?GetDataPointer@CArea@CSimpleMemoryPool@@QAEPAEXZ
+?GetHeaderSize@CSimpleMemoryPool@@CIKXZ
+?InsertFreeArea@CSimpleMemoryPool@@AAEXPAVCArea@1@@Z

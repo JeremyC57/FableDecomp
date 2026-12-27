@@ -1,13 +1,14 @@
-// std::_List_base<CSoundObjectLH*, std::allocator<CSoundObjectLH*> >::~_List_base() -- free every node (trivially destructible
+// std::_List_base<CASoundEmitter*, std::allocator<CASoundEmitter*> >::~_List_base() -- free every node (trivially destructible
 //   pointers: clear() inlined), re-link the sentinel to itself, then free the sentinel node
-// Leaf: ??1?$_List_base@PAVCSoundObjectLH@@V?$allocator@PAVCSoundObjectLH@@@std@@@std@@QAE@XZ
+// Leaf: ??1?$_List_base@PAVCASoundEmitter@@V?$allocator@PAVCASoundEmitter@@@std@@@std@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3FF60, 62 bytes, thiscall.
-// Identity (proven, chunk c670): called by ~CSoundManagerLH 0x00A3EE3B on Sounds (+0x4C, the list<CSoundObjectLH*> of the landed
+// Identity (proven, chunk c670): called by ~CSoundManagerLH 0x00A3EE3B on Sounds (+0x4C, the list<CASoundEmitter*> of the landed
 //   vfunc_5/6/10) and jumped to from 0x00A40190; body = STLport ~_List_base with clear() inlined (free nodes, reset sentinel, free
-//   sentinel); the element class CSoundObjectLH is the landed descriptive spelling (the sound module is in neither PDB).
+//   sentinel); the element class CASoundEmitter is the landed descriptive spelling (the sound module is in neither PDB).
 // Callees: free 0x00BFEA14 (allocator<_Node>::deallocate, per node and for the sentinel).
 // Shape: the real STLport 4.6 text, copied from the landed ~CSoundManagerLH 0x00A3EDE0 row (whose TU emits this COMDAT) with
 //   STLport's null-tested allocator<T>::deallocate, explicitly instantiated for the proven element type.
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): the element type was CSoundObjectLH*; the list 0x00A3EDE0 destroys is Emitters (+0x4C) of engine/CSoundManagerLHClass.h, whose elements are CASoundEmitter*.
 // Naming wave 16: landed as the free __fastcall SortTreeRecursively_00436900(TreeList*) copy of the 0x00436900 model;
 //   re-authored on the proven STLport instantiation (name-only: the bytes are unchanged).
 extern "C" void __cdecl free(void* block);      // 0x00BFEA14
@@ -90,5 +91,5 @@ template <class _Tp, class _Alloc = allocator<_Tp> >
 class list : protected _List_base<_Tp, _Alloc> { public:
 };
 }
-class CSoundObjectLH;
-template class std::_List_base<CSoundObjectLH*, std::allocator<CSoundObjectLH*> >;
+class CASoundEmitter;
+template class std::_List_base<CASoundEmitter*, std::allocator<CASoundEmitter*> >;

@@ -5,84 +5,29 @@
 //   streamer's constructor, 1 / 2 around the two assert strings), 7-entry jump table 0x00C39110 (0 and 6 share the exit).
 // Identity: libpk .\CInstance.cpp (assert file string 0x012B542C, lines 0xCA / 0xCB). The only caller 0x00C2D490 binds
 //   ?Update@CInstance@@QAEXJJJ@Z; the counts are unsigned (`prime > frames` is `cmp ; jbe`, the prime loop counts down with
-//   `dec ; jne`, frames / samples go to the ctor's unsigned slots: NAME_FIXES). Class layout as the landed CInstance::SetScale
-//   0x00C38850 (frame streamer +0x16C, scale +0x17C, state +0xF8) and the landed dtor 0x00C38B20 (landed as
-//   CActivationReceptor_00c38b20, the same record: +0xFC registry with Detach 0x00C48560, +0x16C streamer deleted through
-//   slot 6, the Query / Current / Stop / Final helpers). The manifest label "CTCActivationReceptorBase_HandleStateTransition"
+//   `dec ; jne`, frames / samples go to the ctor's unsigned slots: NAME_FIXES). The class and its channels are the shared
+//   ones of libpk/CInstance.h, as in the destructor 0x00C38B20. The manifest label "CTCActivationReceptorBase_HandleStateTransition"
 //   is propagated and wrong.
-// Callees: the five mailbox ports' message tests 0x00C393F0 (+0xC), 0x00C395B0 (+0x40), 0x00C39770 (+0x74), 0x00C39930
-//   (+0xAC: the landed shape, under a scoped lock the port's mailbox slot 2), 0x00C39AF0 (+0xD8); CInstance::Query 0x00C38A40
+// Callees: the message counts of the five mailboxes, 0x00C393F0 (final, +0xC), 0x00C395B0 (format, +0x40), 0x00C39770 (frame, +0x74), 0x00C39930
+//   (start, +0xAC: under a scoped lock the mailbox's queue slot 2), 0x00C39AF0 (stop, +0xD8); CInstance::Query 0x00C38A40
 //   (start flag, stop flag out, optional 8-byte format out), CheckFrameStreamer 0x00C388A0, Current 0x00C38AC0, Stop 0x00C38AF0,
-//   Final 0x00C38B10; the registry's Attach 0x00C483A0 (landed as CAIStateGroup_BirdFlyToFood_00c483a0::Update(SPair), a
-//   propagated label) and Detach 0x00C48560; CRampedParam_00c3a8f0::IsSettledAtZero 0x00C3A8F0 (tested as a bool: `test al,al`)
-//   and the ramp step 0x00C3A7D0; operator new 0x00BFEA1A / delete 0x00BFE9BC; CCodaFrameStreamer ctor 0x00C49820
+//   Final 0x00C38B10; the decoder's RequestRead 0x00C483A0 and RequestClose 0x00C48560; the gain ramp's IsSettledAtZero 0x00C3A8F0 (tested
+//   as a bool: `test al,al`) and ApplyGainToFrame 0x00C3A7D0; operator new 0x00BFEA1A / delete 0x00BFE9BC; CCodaFrameStreamer ctor 0x00C49820
 //   (the landed definer's spelling); CCodaFrame::Silence 0x00C49180; streamer slots 0 (take a frame back), 2, 3 (free frame),
 //   4 (sample rate), 6 (deleting dtor); the assert stream CString 0x00C0DEC0 / 0x00C0DF00 / 0x00C0BA40, CDebugBreak 0x00C16750,
-//   _afxPchNil, g_pfnLogSink_0143bb2c.
+//   _afxPchNil, g_pfnAssertHook.
 // Shape: a `done`-flag loop around the switch (VC7.1 then jumps back to the state load instead of rotating the dispatch to the
 //   loop bottom), with explicit `done = true` cases 0 and 6 beside the default (so the table spans 0..6 with no `dec eax`);
 //   the refusals return from inside the cases (their own epilogues); the assert blocks are the landed CheckFrameStreamer form.
 void* __cdecl operator new(unsigned int size);              // 0x00BFEA1A
 void __cdecl operator delete(void* block);                  // 0x00BFE9BC
-extern char* _afxPchNil;                             // 0x0139C900
-typedef void (__fastcall* PFNLOGSINK_00c38d60)(const char* text);
-extern PFNLOGSINK_00c38d60 g_pfnLogSink_0143bb2c;          // 0x0143BB2C
-
-class CString { public:
-    char* m_pchData;
-    CString() : m_pchData(_afxPchNil) { }
-    ~CString();                                             // 0x00C0BA40
-    CString& __fastcall operator<<(const char* text);       // 0x00C0DEC0
-    CString& __fastcall operator<<(long value);             // 0x00C0DF00
-};
-struct CDebugBreak {
-    CDebugBreak();                                          // 0x00C16750
-};
-
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#include "engine/CString.h"
 #define FABLE_RETAIL_CCODAFRAMESTREAMER_PASS23
 #include "libpk/CCodaFrameStreamer.h"
-struct SItem_00c38b20 { long m_0; long m_4; long m_8; };
-
-struct SStreamFormat { unsigned long m_channels; long m_rate; };
-
-struct CMailboxPort_00c393f0 { unsigned char _body[0x34]; long HasMessage(); };   // 0x00C393F0
-struct CMailboxPort_00c395b0 { unsigned char _body[0x34]; long HasMessage(); };   // 0x00C395B0
-struct CMailboxPort_00c39770 { unsigned char _body[0x38]; long HasMessage(); };   // 0x00C39770
-struct CMailboxPort_00c39930 { unsigned char _body[0x2c]; long HasMessage(); };   // 0x00C39930
-struct CMailboxPort_00c39af0 { unsigned char _body[0x20]; long HasMessage(); };   // 0x00C39AF0
-struct CRegistry_00c38b20 {
-    unsigned char _body[0x3c];
-    void Attach(long streamer, void* port);                // 0x00C483A0
-    void Detach(void* port);                                // 0x00C48560
-};
-struct CRampedParam_00c3a8f0 {
-    unsigned char _body[0x34];
-    bool IsSettledAtZero();                                 // 0x00C3A8F0
-    void Advance(SItem_00c38b20* item, long position);     // 0x00C3A7D0
-};
-
-class CInstance { public:
-    unsigned char         _pad000[0xc];
-    CMailboxPort_00c393f0 m_0c;                             // +0x00C
-    CMailboxPort_00c395b0 m_40;                             // +0x040
-    CMailboxPort_00c39770 m_74;                             // +0x074
-    CMailboxPort_00c39930 m_ac;                             // +0x0AC
-    CMailboxPort_00c39af0 m_d8;                             // +0x0D8
-    long                  m_state;                          // +0x0F8
-    CRegistry_00c38b20    m_registry;                       // +0x0FC
-    CRampedParam_00c3a8f0 m_138;                            // +0x138
-    CFrameStreamer*       m_pFrameStreamer;                 // +0x16C
-    long                  m_170;                            // +0x170
-    long                  m_174;                            // +0x174
-    long                  m_178;                            // +0x178
-    float                 m_scale;                          // +0x17C
-    bool Query(bool* stop, SStreamFormat* format);          // 0x00C38A40
-    long CheckFrameStreamer();                              // 0x00C388A0
-    SItem_00c38b20* Current();                              // 0x00C38AC0
-    void Stop();                                            // 0x00C38AF0
-    void Final();                                           // 0x00C38B10
-    void Update(unsigned long frames, unsigned long samples, unsigned long prime);
-};
+#include "libpk/CInstance.h"
 
 void CInstance::Update(unsigned long frames, unsigned long samples, unsigned long prime)
 {
@@ -93,16 +38,16 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
             done = true;
             break;
         case 1: {
-            if (!m_ac.HasMessage())
+            if (!m_94.m_entry.GetCount())
                 return;
-            if (!m_40.HasMessage())
+            if (!m_2c.m_entry.GetCount())
                 return;
             bool stop;
             SStreamFormat format;
             if (!Query(&stop, &format)) {
                 if (stop) {
                     m_state = 4;
-                    m_registry.Detach(&m_d8);
+                    m_registry.RequestClose(reinterpret_cast<CDecoderCloseReplyMailbox*>(&m_cc.m_entry));
                 } else {
                     m_state = 0;
                 }
@@ -113,8 +58,8 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
                 {
                     CString line;
                     line << ".\\CInstance.cpp" << "(" << 202L << ") : " << "EMEM" << "\n";
-                    if (g_pfnLogSink_0143bb2c)
-                        g_pfnLogSink_0143bb2c(line.m_pchData);
+                    if (g_pfnAssertHook)
+                        g_pfnAssertHook(line.m_pchData);
                 }
                 CDebugBreak();
             }
@@ -123,8 +68,8 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
                     CString line;
                     line << ".\\CInstance.cpp" << "(" << 203L << ") : "
                          << "Cannot prime more than the streaming buffer count - it will block!" << "\n";
-                    if (g_pfnLogSink_0143bb2c)
-                        g_pfnLogSink_0143bb2c(line.m_pchData);
+                    if (g_pfnAssertHook)
+                        g_pfnAssertHook(line.m_pchData);
                 }
                 CDebugBreak();
             }
@@ -140,26 +85,26 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
             long ready = CheckFrameStreamer();
             if (!ready)
                 return;
-            m_registry.Attach(ready, &m_74);
+            m_registry.RequestRead(reinterpret_cast<CCodaFrame*>(ready), reinterpret_cast<CDecoderReadReplyMailbox*>(&m_60.m_entry));
             m_state = 3;
             break;
         }
         case 3: {
-            if (!m_74.HasMessage())
+            if (!m_60.m_entry.GetCount())
                 return;
-            SItem_00c38b20* item = Current();
-            if (item->m_8 && !m_138.IsSettledAtZero()) {
+            CCodaFrame* frame = Current();
+            if (frame->m_samples && !m_138.IsSettledAtZero()) {
                 m_state = 2;
             } else {
                 m_state = 4;
-                m_registry.Detach(&m_d8);
+                m_registry.RequestClose(reinterpret_cast<CDecoderCloseReplyMailbox*>(&m_cc.m_entry));
             }
-            m_138.Advance(item, m_pFrameStreamer->GetSampleRate());
-            m_pFrameStreamer->SubmitFrame(reinterpret_cast<CCodaFrame*>(item));
+            m_138.ApplyGainToFrame(*frame, m_pFrameStreamer->GetSampleRate());
+            m_pFrameStreamer->SubmitFrame(frame);
             break;
         }
         case 4:
-            if (!m_d8.HasMessage())
+            if (!m_cc.m_entry.GetCount())
                 return;
             if (m_pFrameStreamer && m_pFrameStreamer->GetQueuedFrameCount())
                 return;
@@ -169,12 +114,12 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
                 m_pFrameStreamer = 0;
             }
             m_state = 0;
-            m_174 = -1;
-            m_178 = -1;
-            m_170 = -1;
+            m_param1 = -1;
+            m_param2 = -1;
+            m_position = -1;
             return;
         case 5:
-            if (!m_0c.HasMessage())
+            if (!m_entry.GetCount())
                 return;
             Final();
             m_state = 6;

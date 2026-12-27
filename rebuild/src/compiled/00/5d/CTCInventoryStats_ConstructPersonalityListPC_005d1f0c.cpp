@@ -42,6 +42,8 @@
 #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_EQ
+#define FABLE_RETAIL_CSUBTITLERENDERER_WIDESTRING_EQ_DECL_PASS28   // operator== 0x0040F0A0 is called, not copied here (kit C_UITABLES_4)
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE   // push_back of vector<CWideString> 0x004128A0 is called, not copied here (kit C_UITABLES_4)
 #define FABLE_RETAIL_CWIDESTRING_NULLSTRING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE
@@ -108,6 +110,7 @@ enum EOpinion { OPINION_MORALITY, OPINION_RENOWN, OPINION_SCARINESS, OPINION_AGR
 #include "engine/GFFloatToLongNear.h"
 #include "engine/GFFloatToLongFloor.h"
 #include "engine/GFPackFloat.h"
+#include "stlport/fable_vector_cwidestring_dtor.h"   // ~vector<CWideString> 0x00412130 is called, not copied here (kit C_UITABLES_4)
 
 using NUISystem::CComponent;
 using NUISystem::CAction;

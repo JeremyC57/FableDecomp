@@ -15,20 +15,9 @@ class CBaseObject;
 class CThing;
 class CThingAICreature;
 
-class CBaseIntelligentPointer {
-public:
-    virtual void v00();
-    CBaseObject* PData;                                 // +0x04
-    CBaseIntelligentPointer();                          // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
-    CBaseObject* GetPItem() const;                      // 0x00A01B50
-    void SetPItem(CBaseObject* item);                   // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    virtual void v00();                                 // each instantiation has its own vtable
-    CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#include "engine/CIntelligentPointer.h"
 
 namespace NSpeechGainManager {
 enum EDialogueLayer { DIALOGUE_LAYER_FOREGROUND };
@@ -52,6 +41,6 @@ inline CActiveDialogueInfo::CActiveDialogueInfo(const CActiveDialogueInfo& other
 namespace {
 // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
 #pragma inline_depth(0)
-void* ReferenceConstructor(class NSpeechGainManager::CActiveDialogueInfo const & a0) { return new NSpeechGainManager::CActiveDialogueInfo(a0); }
+void* ReferenceConstructor(class NSpeechGainManager::CActiveDialogueInfo const & a0) { return new NSpeechGainManager::CActiveDialogueInfo(a0); }   // Fidelity: scaffolding, not retail; unused: a call of the constructor, so that the compiler writes its copy
 #pragma inline_depth()
 }

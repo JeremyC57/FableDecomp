@@ -1,0 +1,2 @@
+# pt1.sh KIT ROW...: pt.sh for some rows only
+L=/tmp/claude-0/s/912842151751/scratchpad/lanes/CB4; K=$1; shift; T=ZZ_$K; mkdir -p $L/in/$T; for x in src hdr names.txt HAND.tsv; do [ -e $L/in/$K/$x ] && ln -sfn $L/in/$K/$x $L/in/$T/$x; done; printf '%s\n' "$@" > $L/in/$T/rows.txt; bash $L/r/pt.sh $T; mv $L/r/$T.pt.out $L/r/$K.pt1.out; rm -f $L/in/$T/{src,hdr,names.txt,HAND.tsv,rows.txt}; rmdir $L/in/$T; cat $L/r/$K.pt1.out

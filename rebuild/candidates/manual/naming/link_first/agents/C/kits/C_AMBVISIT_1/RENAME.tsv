@@ -1,0 +1,5 @@
+old	new	address	note
+??1T@@QAE@XZ	??1CAmbientVolumeVisitor@@UAE@XZ	00c45070	the self (respell_batch)
+??_7T@@6B@	??_7CVtable_012b4150@@6B@	00c45070	the call / reference to 0x012B4150 (respell_batch)
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCAmbientVolumeVisitor@@UAEPAXI@Z	00c45080	the self (respell_batch)
+?CLandscapeBackgroundPatch_dtor_00c45070@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CAmbientVolumeVisitor@@UAE@XZ	00c45080	the call / reference to 0x00C45070 (respell_batch)

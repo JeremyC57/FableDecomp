@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008c9610   MATCH            PASS   IsKnockdownStrike
+
+WINS: 1
+  008c9610 MATCH CCreatureAction_BanditKingUnstuck::?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck@@UBE_NXZ

@@ -1,0 +1,84 @@
+diff --git a/rebuild/tests/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0_test.cpp b/rebuild/tests/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0_test.cpp
+index 2159efa..3f225ac 100644
+--- a/rebuild/tests/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0_test.cpp
++++ b/rebuild/tests/00/b6/CLandscapePatchTesselator_SetBridgeVertexBufferSize_00b6ccf0_test.cpp
+@@ -1,50 +1,43 @@
++// Behaviour test for 0x00B6CCF0 CLandscapePatchTesselator::SetBridgeVertexBufferSize(long), linked with the row object: the size goes to
++// vector<CTVertexLandscapeBackground>::resize of the buffer at +0x14, once per call, and nothing else of the object changes.
+ #include <stdio.h>
+ #include <string.h>
+ 
+-struct Buf24 {
+-    char d[24];
++class CTVertexLandscapeBackground { public: unsigned char Bytes[0x18]; };
++static void* g_buffer = 0; static unsigned int g_size = 0; static int g_calls = 0;
++namespace std {
++template <class T> class allocator { };
++template <class T, class A = allocator<T> > class vector { public:
++    void resize(unsigned int n, const T& value);
+ };
+-
+-struct BridgeBuffer {
+-    long lastN;
+-    int  calls;
+-    void SetSize(long n, Buf24* out);
+-};
+-
+-class CLandscapePatchTesselator { public:
+-    char m_pad[0x14];
+-    BridgeBuffer m_bridge;
+-
+-    void SetBridgeVertexBufferSize(long n);
+-};
+-
+-void BridgeBuffer::SetSize(long n, Buf24* out)
++template <> void vector<CTVertexLandscapeBackground>::resize(unsigned int n, const CTVertexLandscapeBackground& value)
+ {
+-    lastN = n;
+-    calls++;
+-    memset(out, 0, sizeof(*out));
+-    out->d[0] = (char)(n & 0xFF);
++    g_buffer = this; g_size = n; g_calls += &value != 0;
+ }
+-
+-void CLandscapePatchTesselator::SetBridgeVertexBufferSize(long n)
+-{
+-    Buf24 tmp;
+-    m_bridge.SetSize(n, &tmp);
+ }
++class CLandscapePatchTesselator {
++    virtual void SetBridgeVertexBufferSize(long size);
++public:
++    unsigned char Body[0x1c];
++    CLandscapePatchTesselator();   // never called: the object is raw memory, so no class table is needed
++    void Call(long size) { CLandscapePatchTesselator::SetBridgeVertexBufferSize(size); }
++};
+ 
+ int main()
+ {
+-    CLandscapePatchTesselator t;
+-    memset(&t, 0, sizeof(t));
++    unsigned char raw[0x20], before[0x20];
++    memset(raw, 0, sizeof(raw)); memcpy(before, raw, sizeof(raw));
++    CLandscapePatchTesselator* t = (CLandscapePatchTesselator*)raw;
+ 
+-    t.SetBridgeVertexBufferSize(4096);
+-    if (t.m_bridge.lastN != 4096) { printf("FAIL n\n"); return 1; }
+-    if (t.m_bridge.calls != 1)    { printf("FAIL calls\n"); return 1; }
++    t->Call(4096);
++    if (g_size != 4096) { printf("FAIL n\n"); return 1; }
++    if (g_calls != 1 || g_buffer != raw + 0x14) { printf("FAIL calls\n"); return 1; }
+ 
+-    t.SetBridgeVertexBufferSize(-1);
+-    if (t.m_bridge.lastN != -1)   { printf("FAIL n2\n"); return 1; }
+-    if (t.m_bridge.calls != 2)    { printf("FAIL calls2\n"); return 1; }
++    t->Call(-1);
++    if (g_size != (unsigned int)-1) { printf("FAIL n2\n"); return 1; }
++    if (g_calls != 2 || g_buffer != raw + 0x14) { printf("FAIL calls2\n"); return 1; }
++    if (memcmp(raw, before, sizeof(raw)) != 0) { printf("FAIL object changed\n"); return 1; }
+ 
+     printf("SETBRIDGE_OK\n");
+     return 0;
+-}
+\ No newline at end of file
++}

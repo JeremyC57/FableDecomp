@@ -1,18 +1,12 @@
-// dynamic initializer for CStatic_01228a50 g_CStatic_01228a50_01228a50 @ 0x01228A50 -- has nothing to run for the constructor, then registers its destructor with atexit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A110, oracle length 12 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x1228a50 ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01228a50
-// living at 0x01228A50: it has nothing to run for the constructor and registers the
-// destructor thunk @ 0x01228A50 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-// real identifier is not recoverable. One of 6 bodies of this shape.
-struct CStatic_01228a50 {
-    // trivial default constructor: nothing observable runs before the atexit registration
-    ~CStatic_01228a50();                // 0x00000000, reached through the atexit thunk
+// `dynamic initializer for 'error'' -- its constructor does nothing; registers the exit destructor 0x01228A50 with atexit
+// Leaf: _$E1
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A110, 12 bytes.
+// Name: Ego_r.pdb ui_dirtydisc.obj and FableWin.pdb have `dynamic initializer for 'error''; second source: of the statics that Ego_r.pdb has between GConsoleDebugString (0x0121A0F0 here) and DEMO_WORLD_NAME (0x0121A11C, directly behind this function, as 0x0100C52C behind 0x0100C520 there) only `error` has an exit destructor of 1 byte; the others have 60 and 65 (kit E4_STATICS_1).
+// CDirtyDiscError has no data and does nothing in the PC game: every member function has 1 byte in Ego_r.pdb. The address of the object is used nowhere.
+class CDirtyDiscError {
+public:
+    CDirtyDiscError() { }
+    ~CDirtyDiscError() { }
 };
 
-CStatic_01228a50 g_CStatic_01228a50_01228a50;
+static CDirtyDiscError error;

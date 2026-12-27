@@ -17,13 +17,13 @@
 //   0x0099F100, CBasicString<char>::operator==(const char*) 0x004115A0;
 //   CStringParser copy 0x0046381B / SkipPastWholeString 0x009B9C00 (donor order SkipUntilWholeString -> SkipPastString ->
 //   SkipPastWholeString -> SkipWhitespace = retail 0x009B9AA0 / 0x009B9BA0 / 0x009B9C00 / 0x009B9C60) / ReadAsSymbol 0x009BA790,
-//   its compiler-generated destructor inline: std::list<CStringParserCommentBoundaries>::~list 0x004046B0, ~CCharString x2,
+//   its compiler-generated destructor inline: std::_List_base<CStringParserCommentBoundaries>::~_List_base 0x004046B0 (~list inline), ~CCharString x2,
 //   ~CBaseClass 0x0099A2E0;
 //   CPersistTraits<CCharString>::TransferIn 0x0040E510 / TransferOut 0x0040E630 (PDB reference forms);
 //   CPersistTraits<std::pair<long,long> >::TransferIn 0x00755F40 / TransferOut 0x00755A30 (same-TU noinline bodies, GOTCHAS
 //   24l recipe; PDB reference forms), their long helpers CPersistTraitsSLONG::TransferIn 0x009E2590 / TransferOut 0x009E2560 (static __fastcall);
 //   the tree's _Rb_tree_iterator::operator++ 0x00755BB0, _Rb_tree::_M_find 0x00756350 (the iterator-free lookup: the result is
-//   compared with the header in eax), erase(const key_type&) 0x00756C60, insert_unique 0x00756250, clear 0x007563E0;
+//   compared with the header in eax), erase(const key_type&) 0x00756C60, insert_unique 0x00756250; map::clear 0x007563E0 (out of line; it is the higher one of the two clear() bodies of this tree);
 //   GFSerialiseMapBinaryOut 0x00756540 (mode 3, save stream) / GFSerialiseMapBinaryIn 0x007565E0 (mode 2, load stream), __fastcall.
 // Literals: "[" 0x01235434, "]" 0x01235430, ";" 0x0123542C, "] " 0x012353BC, ";\r\n" 0x012353B8, "" 0x0122D70E, the three error
 //   messages 0x01235404 / 0x012353E0 / 0x012353C0.
@@ -96,11 +96,9 @@ template <class _T1, class _T2> struct pair {
 template <class _Arg1, class _Arg2, class _Result> struct binary_function { };
 template <class _Tp> struct less : public binary_function<_Tp, _Tp, bool> { };
 template <class _Pair> struct _Select1st { };
-template <class _Tp, class _Alloc = allocator<_Tp> > class list {   // STLport 4.6 list: the sentinel node pointer
-public:
-    ~list();                                           // 0x004046B0 for CStringParserCommentBoundaries (out of line)
-    void* _M_node;
-};
+} // namespace std
+#include "stlport/fable_list_base_decl.h"            // std::list with ~_List_base 0x004046B0 out of line
+namespace std {
 struct _Rb_tree_node_base {
     typedef bool _Color_type;
     typedef _Rb_tree_node_base* _Base_ptr;
@@ -155,7 +153,7 @@ public:
     iterator end() { return iterator(this->_M_header._M_data); }
     pair<iterator, bool> insert_unique(const value_type& __x);   // 0x00756250
     size_type erase(const key_type& __x);              // 0x00756C60
-    void clear();                                      // 0x007563E0 (out of line)
+    void clear();                                      // 0x007560C0
     template <class _KT> iterator find(const _KT& __x) { return iterator(_M_find(__x)); }
 private:
     template <class _KT> _Rb_tree_node<_Value>* _M_find(const _KT& __k) const;   // 0x00756350
@@ -175,7 +173,7 @@ public:
     iterator end() { return _M_t.end(); }
     pair<iterator, bool> insert(const value_type& __x) { return _M_t.insert_unique(__x); }
     size_type erase(const key_type& __x) { return _M_t.erase(__x); }
-    void clear() { _M_t.clear(); }
+    void clear();                                      // 0x007563E0 (out of line)
     iterator find(const key_type& __x) { return _M_t.find(__x); }
 };
 }
@@ -232,11 +230,9 @@ protected:
     void CleanOutLine(long start, long end);              // 0x009BB0D0
 };
 
-class CPersistTraitsSLONG {                                // Ego_r.pdb + FableWin.pdb: static __fastcall members (the form of the landed 0x00E1E0F0 family)
-public:
-    static void __fastcall TransferIn(CPersistContext& context, CStringParser& parser, long& value);         // 0x009E2590
-    static void __fastcall TransferOut(CPersistContext& context, CCharString& out, const long& value);       // 0x009E2560
-};
+#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#include "engine/CPersistTraits.h"
 
 template <class T> class CPersistTraits {
 public:
@@ -244,6 +240,11 @@ public:
     void TransferIn(CPersistContext& context, CStringParser& parser, T& value);         // 0x0040E510 for CCharString
     void TransferOut(CPersistContext& context, CCharString& out, const T& value);       // 0x0040E630 for CCharString
 };
+template <> inline void CPersistTraits<long>::TransferOut(CPersistContext& context, CCharString& out, const long& value)   // expanded in the pair's TransferOut, as in 0x00755A30
+{
+    long copy = value;
+    CPersistTraitsSLONG::TransferOut(context, out, copy);
+}
 // CPersistTraits<std::pair<T1, T2> > (Ego_r: DefaultVal pair at +0, TransferIn/TransferOut by reference). The two members
 // are given their real shape in the TU, never inlined (GOTCHAS 24l: the same-TU bodies fix the found-branch pair copy).
 template <class T1, class T2> class CPersistTraits<std::pair<T1, T2> > {
@@ -252,22 +253,21 @@ public:
     __declspec(noinline) void TransferIn(CPersistContext& context, CStringParser& parser, std::pair<T1, T2>& value)   // 0x00755F40
     {
         if (parser.ReadAsSymbol() == "(") {
-            long read;
-            CPersistTraitsSLONG::TransferIn(context, parser, read);
-            value.first = read;
+            value.first = CPersistTraitsSLONG::TransferIn(context, parser);
             if (parser.ReadAsSymbol() == ",") {
-                CPersistTraitsSLONG::TransferIn(context, parser, read);
-                value.second = read;
+                value.second = CPersistTraitsSLONG::TransferIn(context, parser);
                 parser.ReadAsSymbol();
             }
         }
     }
     __declspec(noinline) void TransferOut(CPersistContext& context, CCharString& out, std::pair<T1, T2>& value)       // 0x00755A30
     {
+        CPersistTraits<T1> firstTraits;
+        CPersistTraits<T2> secondTraits;
         out += "(";
-        CPersistTraitsSLONG::TransferOut(context, out, value.first);
+        firstTraits.TransferOut(context, out, value.first);
         out += ",";
-        CPersistTraitsSLONG::TransferOut(context, out, value.second);
+        secondTraits.TransferOut(context, out, value.second);
         out += ")";
     }
 };

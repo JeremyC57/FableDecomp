@@ -10,7 +10,7 @@
 //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
 #include "libpk/PKCTRList.h"
 
-// Constructor 00c1e110 inserts this item into CScriptHost +0x38 (table 012b2560).
+// Constructor 00c1e110 inserts this item into CStreamSoundBank +0x38 (table 012b2560).
 struct CBufferedSample;
 
 template <class T> long PKCTRList<T>::GetCount()

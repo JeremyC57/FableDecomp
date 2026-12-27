@@ -1,0 +1,4 @@
+# leaf ??_GCEmitterVisitor@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEmitterVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEmitterDeactivateVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	11	-	n	n	?EmitVisitorDestructor@?A0x50d2f3bd@@YAXPAUCEmitterDeactivateVisitor@@@Z

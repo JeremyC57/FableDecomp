@@ -1,25 +1,5 @@
-// Leaf: ?CCombatAction_GenericStrikeResponse_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericStrikeResponse@@HI@Z
-// Class (account C, 2026-12-25): the shared headers in place of the local copy; the call goes to the destructor of the base class (0x0066A4F0) under its own name.
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CCREATUREACTIONBASE
-#define FABLE_RETAIL_CCOMBATACTIONBASE_RECOVER
-#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_TYPED
-#include "engine/C3DVector.h"
-#include "engine/CIntelligentPointer.h"
-#include "engine/CThingCreatureBase.h"
-#include "engine/CCombatAction_GenericStrikeResponse.h"
-
-void operator delete(void*);
-
-void* __fastcall CCombatAction_GenericStrikeResponse_scalar_deleting_destructor(CCombatAction_GenericStrikeResponse* action, int edx_unused, unsigned int flags)
-{
-    action->CCombatAction_GenericStrikeResponseBase::~CCombatAction_GenericStrikeResponseBase();
-    if (flags & 1)
-        operator delete(action);
-    return action;
-}
+// Leaf: ??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z
+// Retail: Fable.exe 0x00868330, slot 0 of the class table 0x012771FC. The compiler writes it with the table: ~CCombatAction_GenericStrikeResponseBase 0x0066A4F0,
+//   operator delete when bit 0 of the flags is set.
+// TU: thin row of 0x00867990, whose object makes this function. No code of its own.
+#include "../src/compiled/00/86/CCombatActionGenericStrikeResponse_CCombatActionGenericStrikeResponse_00867990.cpp"

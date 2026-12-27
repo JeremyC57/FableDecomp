@@ -1,0 +1,31 @@
+addr       parity           behav  name
+009fe380   RELOCATION_MATCH PASS   CFrameData
+00b2c400   RELOCATION_MATCH PASS   CCompositeSurfaceCache
+009ffb80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  009fe380 RELOCATION_MATCH CGraphicInfoFrame::CFrameData::??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+  00b2c400 RELOCATION_MATCH CCompositeSurfaceCache::??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z
+  009ffb80 RELOCATION_MATCH CManagedTextureOwner::??_GCManagedTextureOwner@@UAEPAXI@Z
+addr       parity           behav  name
+009ffb50   RELOCATION_MATCH PASS   CManagedTextureOwner
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CEngineSurfaceCompositionManager (engine/CEngineSurfaceCompositionManager.h)
+00b2d9f0   RELOCATION_MATCH PASS   UpdateDiskCache
+00a00620   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  009ffb50 RELOCATION_MATCH CManagedTextureOwner::??0CManagedTextureOwner@@QAE@XZ
+  00b2d9f0 RELOCATION_MATCH CEngineSurfaceCompositionManager::?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z
+  00a00620 RELOCATION_MATCH CManagedTexture::??_GCManagedTexture@@UAEPAXI@Z
+addr       parity           behav  name
+00a00600   RELOCATION_MATCH PASS   CManagedTexture
+00b2ee00   WARN STANDIN_LEAF ??_GCCompositeSurfaceCache@@UAEPAXI@Z (catalog CCompositeSurfaceCache::`scalar_deleting_destructor'; names another function)
+00b2ee00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  00a00600 RELOCATION_MATCH CManagedTexture::??0CManagedTexture@@QAE@XZ
+  00b2ee00 RELOCATION_MATCH CCompositeSurfaceCache::??_GCCompositeSurfaceCache@@UAEPAXI@Z

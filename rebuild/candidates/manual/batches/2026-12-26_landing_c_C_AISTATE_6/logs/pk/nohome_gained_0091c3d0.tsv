@@ -1,0 +1,15 @@
+??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+??1CCreatureAction_NymphTeleportLimboBase@@UAE@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?GFFastOneOverSqrt@@YIMM@Z
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetHasBeenInLimbo@CTCNymph@@QBE_NXZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?GetSquaredMagnitude2D@C3DVector@@QBEMXZ
+?GetTarget@CTCNymph@@QBEPAVCThingCreatureBase@@XZ
+?IsFlyingAround@CTCNymph@@QBE_NXZ
+?IsReadyToAttack@CTCNymph@@QBE_NXZ
+?Normalise@C3DVector@@QAEAAV1@XZ
+?SetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@AAEXPBVCThingCreatureBase@@@Z

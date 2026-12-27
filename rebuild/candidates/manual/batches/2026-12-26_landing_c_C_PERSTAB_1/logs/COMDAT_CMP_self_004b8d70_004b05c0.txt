@@ -1,0 +1,19 @@
+selection	2	2	same
+size	208	208	same
+value	0	0	same
+bytes	33618e3e46086ee09f809dced25ba769272d919c	33618e3e46086ee09f809dced25ba769272d919c	same
+relocs	13	13	same
+  reloc	+d	type 20	?CheckCRC@CPersistContext@@IAEXPBD@Z
+  reloc	+17	type 6	$L@+bc
+  reloc	+3a	type 20	?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+  reloc	+54	type 20	?TransferBinaryIn@?$CPersistTraits@H@@QAEXAAVCMemoryDataInputStream@@AAH@Z
+  reloc	+70	type 6	??_7?$CPersistContext_TransferableComponent@H@@6B@
+  reloc	+79	type 20	?TransferObjectSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z
+  reloc	+a8	type 6	??_7?$CPersistContext_TransferableComponent@H@@6B@
+  reloc	+ad	type 20	?TransferObjectLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z
+  reloc	+bc	type 6	$L@+85
+  reloc	+c0	type 6	$L@+60
+  reloc	+c4	type 6	$L@+46
+  reloc	+c8	type 6	$L@+2f
+  reloc	+cc	type 6	$L@+1b
+IDENTICAL

@@ -1,0 +1,134 @@
+action	symbol	target	witness	note
+delete	??0CMember8@N_00c34b30@@QAE@XZ	00c34b30	00c1fd60	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1fd60)
+delete	??0CMember8@N_00c34dd0@@QAE@XZ	00c34dd0	00c1fe00	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1fe00)
+delete	??0CMember8@N_00c35170@@QAE@XZ	00c35170	00c20230	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c20230)
+delete	??0CMemberN@@QAE@PAX@Z	00c0dab0	00c1fcc0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1fcc0,00c1fd60,00c1fe00)
+delete	??0CMember_00c34aa0@@QAE@XZ	00c34aa0	00c1fa20	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1fa20,00c1fcc0)
+delete	??0CMember_00c35170@@QAE@XZ	00c35170	00c1f640	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1f640,00c1f720)
+delete	??0CVtable_012b51d0@@QAE@PAX@Z	00c36d60	00c36e00	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c36d60,00c36e00)
+delete	??1CMember8@N_00c34b80@@QAE@XZ	00c34b80	00c20150	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c20150)
+delete	??1CMember8@N_00c34e60@@QAE@XZ	00c34e60	00c201d0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c201d0)
+delete	??1CMember_00c34b80@@QAE@XZ	00c34b80	00c1f5a0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1f5a0,00c1ff90)
+delete	??1CMember_00c34e60@@QAE@XZ	00c34e60	00c1f5f0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1f5f0,00c20000)
+delete	??_7CIntelligentPointer_00c1fcc0@@6B@	012b3594	00c1fcc0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1fcc0)
+delete	??_7CIntelligentPointer_00c1fd60@@6B@	012b35b8	00c1fd60	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1fd60)
+delete	??_7CIntelligentPointer_00c1fe00@@6B@	012b35dc	00c1fe00	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1fe00)
+delete	??_7CParam_012b44b0@@6B@	012b44b0	00c2bca0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c2bca0)
+delete	??_7CParam_012b50dc@@6B@	012b50dc	00c36390	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c36390)
+delete	??_7CParam_012b51c8@@6B@	012b51c8	00c36db0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c36db0)
+delete	??_7CParam_012b51d8@@6B@	012b51d8	00c36e50	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c36e50)
+delete	??_7CPointerBase_00c1fcc0@@6B@	012b3528	00c1fcc0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1fcc0)
+delete	??_7CPointerBase_00c1fd60@@6B@	012b354c	00c1fd60	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1fd60)
+delete	??_7CPointerBase_00c1fe00@@6B@	012b3570	00c1fe00	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1fe00)
+delete	??_7CVtable_012b3420@@6B@	012b3420	00c1f550	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1f550,00c1f5a0,00c1f5f0,00c1ff20,00c1ff90,00c20000)
+delete	??_7CVtable_012b3498@@6B@	012b3498	00c1f720	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1f720)
+delete	??_7CVtable_012b34bc@@6B@	012b34bc	00c1f7e0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1f7e0)
+delete	??_7CVtable_012b34e0@@6B@	012b34e0	00c1f8a0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1f8a0)
+delete	??_7CVtable_012b3504@@6B@	012b3504	00c1f960	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1f960)
+delete	??_7CVtable_012b3528@@6B@	012b3528	00c1fa20	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1fa20)
+delete	??_7CVtable_012b354c@@6B@	012b354c	00c1fb00	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1fb00)
+delete	??_7CVtable_012b3570@@6B@	012b3570	00c1fbe0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1fbe0)
+delete	??_7CVtable_012b51d0@@6B@	012b51d0	00c36d60	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c36d60)
+delete	??_7T@@6B@	012b4160	00c37360	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c37360,00c37390,00c373d0)
+delete	??_7T@@6B@	012b44a8	00c2bee0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c2bee0)
+delete	??_7T@@6B@	012b50c4	00c36730	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c36730)
+delete	?CLandscapeBackgroundPatch_dtor_00c202f0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c202f0	00c202d0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c202d0)
+delete	?CLandscapeBackgroundPatch_dtor_00c36730@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c36730	00c36740	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c36740)
+delete	?CLandscapeBackgroundPatch_dtor_00c37360@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c37360	00c37370	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c37370)
+delete	?CLandscapeBackgroundPatch_dtor_00c373d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c373d0	00c373e0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c373e0)
+delete	?Dtor_00c1f550@T@@QAEXXZ	00c1f550	00c20050	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c20050)
+delete	?Dtor_00c1f5a0@T@@QAEXXZ	00c1f5a0	00c20070	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c20070)
+delete	?Dtor_00c1f5f0@T@@QAEXXZ	00c1f5f0	00c20090	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c20090)
+delete	?Dtor_00c1ff20@T@@QAEXXZ	00c1ff20	00c1ff00	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1ff00)
+delete	?Dtor_00c1ff90@T@@QAEXXZ	00c1ff90	00c1ff70	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1ff70)
+delete	?Dtor_00c20000@T@@QAEXXZ	00c20000	00c1ffe0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1ffe0)
+delete	?Dtor_00c200d0@T@@QAEXXZ	00c200d0	00c200b0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c200b0)
+delete	?Dtor_00c20150@T@@QAEXXZ	00c20150	00c20130	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c20130)
+delete	?Dtor_00c201d0@T@@QAEXXZ	00c201d0	00c201b0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c201b0)
+delete	?Dtor_00c2bee0@T@@QAEXXZ	00c2bee0	00c2bef0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c2bef0)
+delete	?Dtor_00c37390@T@@QAEXXZ	00c37390	00c373a0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c373a0)
+delete	?GetIntMember_00c202a0@T@@QAEHXZ	00c202a0	00c202a0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c202a0)
+delete	?GetMemberAddress_00c202b0@T@@QAEPAUSub@@XZ	00c202b0	00c202b0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c202b0)
+delete	?M@C00c61c50@@QAEXXZ	00c61c50	00c44b40	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c44b40,00c61c50)
+delete	?MethodA@Sub@@QAEXPAUFieldA@@@Z	00c457e0	00c361f0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c361f0)
+delete	?MethodB@Sub@@QAEXJ@Z	00c458d0	00c361f0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c361f0)
+delete	?Method_00c36210@CObject_00c36210@@QAEXXZ	00c36210	00c36ca0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c36ca0)
+delete	?Method_00c44b40@CObject_00c44b40@@QAEXXZ	00c44b40	00c36240	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c36240,00c44b40)
+delete	?Receive@CTarget@@QAEXJ@Z	00c361f0	00c36c90	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c36c90)
+delete	?ScalarDeletingDestructor_00c1ff00@T@@QAEPAXI@Z	00c1ff00	00c1ff00	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1ff00)
+delete	?ScalarDeletingDestructor_00c1ff70@T@@QAEPAXI@Z	00c1ff70	00c1ff70	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1ff70)
+delete	?ScalarDeletingDestructor_00c1ffe0@T@@QAEPAXI@Z	00c1ffe0	00c1ffe0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c1ffe0)
+delete	?ScalarDeletingDestructor_00c20050@T@@QAEPAXI@Z	00c20050	00c20050	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c20050)
+delete	?ScalarDeletingDestructor_00c20070@T@@QAEPAXI@Z	00c20070	00c20070	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c20070)
+delete	?ScalarDeletingDestructor_00c20090@T@@QAEPAXI@Z	00c20090	00c20090	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c20090)
+delete	?ScalarDeletingDestructor_00c200b0@T@@QAEPAXI@Z	00c200b0	00c200b0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c200b0)
+delete	?ScalarDeletingDestructor_00c20130@T@@QAEPAXI@Z	00c20130	00c20130	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c20130)
+delete	?ScalarDeletingDestructor_00c201b0@T@@QAEPAXI@Z	00c201b0	00c201b0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c201b0)
+delete	?ScalarDeletingDestructor_00c2bef0@T@@QAEPAXI@Z	00c2bef0	00c2bef0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c2bef0)
+delete	?ScalarDeletingDestructor_00c373a0@T@@QAEPAXI@Z	00c373a0	00c373a0	respell_batch C_PKTABLES_5: every binder of this spelling is respelt (00c373a0)
+add	??1CHashedRowItem@@UAE@XZ	00c1f550	00c1f550	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1f550
+add	??1CHashedListItem@@UAE@XZ	00c1f5a0	00c1f5a0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1f5a0
+add	??1CHashedTableItem@@UAE@XZ	00c1f5f0	00c1f5f0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1f5f0
+add	??0CKeyedRowItem@@QAE@J@Z	00c1f7e0	00c1f7e0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1f7e0
+add	??_7CKeyedRowItem@@6B@	012b34bc	00c1f7e0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1f7e0
+add	??0CKeyedListItem@@QAE@J@Z	00c1f8a0	00c1f8a0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1f8a0
+add	??_7CKeyedListItem@@6B@	012b34e0	00c1f8a0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1f8a0
+add	??0CKeyedTableItem@@QAE@J@Z	00c1f960	00c1f960	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1f960
+add	??_7CKeyedTableItem@@6B@	012b3504	00c1f960	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1f960
+add	??0CHashedRowItem@@QAE@K@Z	00c1fa20	00c1fa20	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1fa20
+add	??_7CHashedRowItem@@6B@	012b3528	00c1fa20	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1fa20
+add	??0CHashedListItem@@QAE@K@Z	00c1fb00	00c1fb00	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1fb00
+add	??_7CHashedListItem@@6B@	012b354c	00c1fb00	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1fb00
+add	??0CHashedTableItem@@QAE@K@Z	00c1fbe0	00c1fbe0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1fbe0
+add	??_7CHashedTableItem@@6B@	012b3570	00c1fbe0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1fbe0
+add	??0CNamedRowItem@@QAE@ABVCString@@K@Z	00c1fcc0	00c1fcc0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1fcc0
+add	??_7CNamedRowItem@@6B@	012b3594	00c1fcc0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1fcc0
+add	??0CNamedListItem@@QAE@ABVCString@@K@Z	00c1fd60	00c1fd60	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1fd60
+add	??_7CNamedListItem@@6B@	012b35b8	00c1fd60	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1fd60
+add	??0CNamedTableItem@@QAE@ABVCString@@K@Z	00c1fe00	00c1fe00	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1fe00
+add	??_7CNamedTableItem@@6B@	012b35dc	00c1fe00	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1fe00
+add	??_GCKeyedRowItem@@UAEPAXI@Z	00c1ff00	00c1ff00	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1ff00
+add	??1CKeyedRowItem@@UAE@XZ	00c1ff20	00c1ff00	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1ff00
+add	??_GCKeyedListItem@@UAEPAXI@Z	00c1ff70	00c1ff70	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1ff70
+add	??1CKeyedListItem@@UAE@XZ	00c1ff90	00c1ff70	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1ff70
+add	??_GCKeyedTableItem@@UAEPAXI@Z	00c1ffe0	00c1ffe0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1ffe0
+add	??1CKeyedTableItem@@UAE@XZ	00c20000	00c1ffe0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c1ffe0
+add	??_GCHashedRowItem@@UAEPAXI@Z	00c20050	00c20050	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c20050
+add	??_GCHashedListItem@@UAEPAXI@Z	00c20070	00c20070	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c20070
+add	??_GCHashedTableItem@@UAEPAXI@Z	00c20090	00c20090	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c20090
+add	??_GCNamedRowItem@@UAEPAXI@Z	00c200b0	00c200b0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c200b0
+add	??1CNamedRowItem@@UAE@XZ	00c200d0	00c200b0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c200b0
+add	??_GCNamedListItem@@UAEPAXI@Z	00c20130	00c20130	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c20130
+add	??1CNamedListItem@@UAE@XZ	00c20150	00c20130	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c20130
+add	??_GCNamedTableItem@@UAEPAXI@Z	00c201b0	00c201b0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c201b0
+add	??1CNamedTableItem@@UAE@XZ	00c201d0	00c201b0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c201b0
+add	?GetKeyType@CNamedItem@@UAEKXZ	00c202a0	00c202a0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c202a0
+add	?GetName@CNamedItem@@UAEABVCString@@XZ	00c202b0	00c202b0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c202b0
+add	??_GCNamedItem@@UAEPAXI@Z	00c202d0	00c202d0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c202d0
+add	?Invoke@CEmitterDeactivateVisitor@@UAEXPAX@Z	00c2baa0	00c2baa0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c2baa0
+add	?Update@CInstanceRegistry@@QAEXXZ	00c2bca0	00c2bca0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c2bca0
+add	??_7CEmitterDeactivateVisitor@@6B@	012b44b0	00c2bca0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c2bca0
+add	??1CEmitterDeactivateVisitor@@UAE@XZ	00c2bee0	00c2bee0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c2bee0
+add	??_GCEmitterDeactivateVisitor@@UAEPAXI@Z	00c2bef0	00c2bef0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c2bef0
+add	?SetOrigin@CResourceWorld@@QAEXABVC3DVector@@@Z	00c361f0	00c361f0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c361f0
+add	?ResetDistances@CAmbientCube@@QAEXABUCFloatPair@@@Z	00c457e0	00c361f0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c361f0
+add	?ClearCells@CAmbientEmitter@@QAEXXZ	00c44b40	00c36240	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c36240
+add	?Visit@CEmitterClearCellsVisitor@@UAEXPAVCAmbientEmitter@@@Z	00c36240	00c36240	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c36240
+add	??_7CEmitterClearCellsVisitor@@6B@	012b50dc	00c36390	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c36390
+add	??1CEmitterClearCellsVisitor@@UAE@XZ	00c36730	00c36730	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c36730
+add	??_GCEmitterClearCellsVisitor@@UAEPAXI@Z	00c36740	00c36740	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c36740
+add	?Visit@CGridRestartVisitor@@UAEXPAUCResourceWorld@@@Z	00c36c80	00c36c80	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c36c80
+add	?Visit@CGridBeginVisitor@@UAEXPAUCResourceWorld@@@Z	00c36c90	00c36c90	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c36c90
+add	?Visit@CGridEndVisitor@@UAEXPAUCResourceWorld@@@Z	00c36ca0	00c36ca0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c36ca0
+add	?ApplyFalloff@CResourceWorld@@QAEXXZ	00c36210	00c36ca0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c36ca0
+add	??0CGridBeginVisitor@@QAE@PAUCVector3@@@Z	00c36d60	00c36d60	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c36d60
+add	??_7CGridBeginVisitor@@6B@	012b51d0	00c36d60	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c36d60
+add	??_7CGridRestartVisitor@@6B@	012b51c8	00c36db0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c36db0
+add	??_7CGridEndVisitor@@6B@	012b51d8	00c36e50	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c36e50
+add	??1CGridRestartVisitor@@UAE@XZ	00c37360	00c37360	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c37360
+add	??_GCGridRestartVisitor@@UAEPAXI@Z	00c37370	00c37370	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c37370
+add	??1CGridBeginVisitor@@UAE@XZ	00c37390	00c37390	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c37390
+add	??_GCGridBeginVisitor@@UAEPAXI@Z	00c373a0	00c373a0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c373a0
+add	??1CGridEndVisitor@@UAE@XZ	00c373d0	00c373d0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c373d0
+add	??_GCGridEndVisitor@@UAEPAXI@Z	00c373e0	00c373e0	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c373e0
+add	?RemoveAll@CPKArray@@QAEXXZ	00c61c50	00c44b40	respell_batch C_PKTABLES_5: the PDB spelling, bound by 00c44b40

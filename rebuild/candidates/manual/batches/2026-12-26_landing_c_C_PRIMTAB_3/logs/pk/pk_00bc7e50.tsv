@@ -1,0 +1,9 @@
+# leaf ?CreateInternalPrimitive@CEnginePrimitiveManagerLines@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z  source_a=yes  
+EQ	EQ	00550800	b,c	pickany	7	7	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEnginePersistentPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEngineInternalPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+EQ	EQ	004048e0	b	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CEngineInternalPrimitiveLine@@QAE@XZ
+EQ	EQ	00bc99c0	b,c	pickany	31	31	n	y	??_GCEngineInternalPrimitiveLine@@UAEPAXI@Z

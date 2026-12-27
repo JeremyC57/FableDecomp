@@ -1,0 +1,10 @@
+00a3ef00.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
+  0 OK 00a3e290 ??_ECAllocator@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00a3ef00.obj ??_7CBBBSoundAllocator@@6B@ retail 0129d294 slots 3 OK notes 0
+  0 OK 00a3f9c0 ??_ECBBBSoundAllocator@@UAEPAXI@Z ??_G bytes EQ (31)
+00a3ef00.obj ??_7CBBBSoundPhysicalAllocator@@6B@ retail 0129d2a4 slots 3 OK notes 0
+  0 OK 00a3f9e0 ??_ECBBBSoundPhysicalAllocator@@UAEPAXI@Z ??_G bytes EQ (31)
+00a3ef00.obj ??_7CLHFileManager@@6B@ retail 0129d2b4 slots 2 OK notes 0
+00a3ef00.obj ??_7CSoundManagerLH@@6B@ retail 0129d2c4 slots 54 OK notes 0
+  0 OK 00a41a50 ??_ECSoundManagerLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

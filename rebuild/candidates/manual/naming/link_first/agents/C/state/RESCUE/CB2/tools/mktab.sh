@@ -32,12 +32,14 @@ fi
 python3 - $D $K $3 $4 $5 <<'PY'
 import sys,os
 sys.path.insert(0,os.environ['LT']+'/naming_batch'); import census_pairs as CP
-D,K,rf,ren,pf=sys.argv[1:]; rows=open(rf).read().split(); N=dict(l.strip().split('=',1) for l in open(ren) if l.strip())
+import re; NA=lambda q:re.sub(r'\?A0x[0-9a-f]{8}','?A0x',q)
+D,K,rf,ren,pf=sys.argv[1:]; rows=open(rf).read().split(); N=dict(l.strip().split('=',1) for l in open(ren) if l.strip()); HS={q[0]:q[1] for q in (l.split('\t') for l in open('rebuild/oracles/self_symbols.tsv',errors='replace')) if len(q)>2}
 ent=CP.catalog('.'); P,m=CP.pairs('.',os.environ['CENSUS_CACHE'],addrs=set(rows),ent=ent); assert not m,m
 with open(D+'/%s.tsv'%K,'w') as f, open(D+'/HAND.tsv','w') as h:
     f.write('address\tfamily\tkind\tside\troute\ttarget_spelling\towner_rows\tflags\n'); h.write('owner\told\tnew\ttarget\n')
     for a in rows:
-        s=P[a+'#self']; assert s,a; n=N.get(a,s)
+        s=P[a+'#self']; assert s,a; n=N.get(a) or (HS.get(a) if '?A0x' in s and HS.get(a) and NA(HS[a])==NA(s) else s)   # an unnamed namespace: the landed hash, never the one of HEAD's object in this tree
+        if s!=n and NA(s)==NA(n): s=n   # only the ?A0x hash differs: one name (respell_batch's identity line), no rename; the gate's step 3b would find the row's own table line (C_SUMMONER_1, 2026-12-25)
         f.write('\t'.join((a,'CB2','self','self','hand_port',n,a,''))+'\n'); h.write('\t'.join((a,s,n,a))+'\n')
     ts={(q[0],q[2],q[3]) for q in (l.rstrip('\n').split('\t') for l in open(D+'/TEXT_SITE.tsv')) if len(q)==4} if os.path.exists(D+'/TEXT_SITE.tsv') else set()   # a place of TEXT_SITE.tsv is no row-wide pair
     for l in open(pf):
@@ -48,7 +50,7 @@ PY
 RB=$LT/naming_batch/respell_batch.py
 nice -n 10 python3 $RB prep $D/$K.tsv $D/$K --cache $CENSUS_CACHE || exit 1
 git apply "${PX[@]}" $6 || exit 1
-nice -n 10 python3 $RB build $D/$K.tsv $D/$K --hand $D/HAND.tsv --kit-id $K --cache $CENSUS_CACHE --headers $([ -f $L/extra/$K/MODEL.tsv ] && echo --model $L/extra/$K/MODEL.tsv) ${7:+--pk-debt $7} || exit 1
+nice -n 10 python3 $RB build $D/$K.tsv $D/$K --hand $D/HAND.tsv --kit-id $K --cache $CENSUS_CACHE --headers $([ -f $L/extra/$K/MODEL.tsv ] && echo --model $L/extra/$K/MODEL.tsv) ${7:+--pk-debt $7} $([ -f $L/extra/$K/DIFFCOPY_REF.tsv ] && echo --harmless $L/extra/$K) || exit 1
 for f in $NEWF; do
   mkdir -p $(dirname $D/$K/stage/$f); git show HEAD:$f > $D/$K/stage/$f
   printf '%s\t%s\t%s\tstage/%s\tadd\t\n' $f $(sha1sum < $D/$K/stage/$f | cut -d' ' -f1) $(wc -l < $D/$K/stage/$f) $f >> $D/$K/FILES.tsv

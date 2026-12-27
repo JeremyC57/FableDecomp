@@ -27,6 +27,9 @@ public:
  virtual void PerformAction();                                           // 0x0069FCD0
 #endif
 virtual void FinishAction();
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_UNSHEATHEITEMFROMINVENTORYWITHHASTEACTION   // opt-in (account C, 2026-12-25), off by default: slot 11, 0x006A0EF0 (private in the PDBs); the class table then has the own function
+private: virtual CCreatureActionBase* Clone() const;
+#endif
 private:void* HasteKey;
 };
 FABLE_STATIC_ASSERT_AT(27, sizeof(CCreatureAction_UnsheatheItemFromInventoryWithHasteAction)==0xbc);

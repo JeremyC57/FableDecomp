@@ -1,0 +1,14 @@
+# leaf ??_GCCreatureAction_PerformExpressionExtended@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+EQ	EQ	004d69ec	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCExpressionDef@@@@QAEXXZ
+EQ	EQ	004d99bf	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCExpressionDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	0084adc0	b	pickany	52	52	n	n	??1CCreatureAction_PerformExpressionExtended@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	54	-	n	n	?ReferenceDestructor@?A0xad9c5ee4@@YAXAAVCCreatureAction_PerformExpressionExtended@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCExpressionDef@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	004a9730	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	006a2ba0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	0080dec0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	0080e1a0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	0084be30	b,c	strong	146	146	n	n	??0CCreatureAction_PerformExpressionExtended@@QAE@ABV0@@Z

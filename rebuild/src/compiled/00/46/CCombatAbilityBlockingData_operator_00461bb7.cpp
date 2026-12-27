@@ -1,3 +1,4 @@
+// Leaf: ??4CCombatAbilityBlockingData_Retail@@QAEAAU0@ABU0@@Z
 // CCombatAbilityBlockingData::operator=(const CCombatAbilityBlockingData&) -- memberwise assignment: CCombatAbilityData::operator= out of line, block angle, two flags, the weapon-class set assigned out of line, the weapon class
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00461BB7, length 55 bytes.
 // Callees: CCombatAbilityData::operator= @ 0x00453F18 (five dword copies), std::set<EWeaponClass>::
@@ -13,30 +14,25 @@
 // NF70 (round 7, land1117fu): the stand-in tree struct(s) CRetailSet_EWeaponClass are now the STLport std::set<EWeaponClass> from stlport/fable_map.h; the implicit map/set operator= is inline and calls the instance's out-of-line _Rb_tree::operator=.
 #include "stlport/fable_map.h"
 #include "engine/EWeaponClass.h"
-struct CCombatAbilityData_Retail {
-    virtual void v00();
-    long  PercentageChance;                                 // +0x04
-    float SecondsDuration;                                  // +0x08
-    float SecondsToWaitBeforeRepeat;                        // +0x0c
-    long  Anim_TablePos;                                    // +0x10 CDefString
-    long  InterfaceType;                                    // +0x14
-    CCombatAbilityData_Retail& operator=(const CCombatAbilityData_Retail& other);   // 0x00453F18
-};
+// The base comes from engine/CCombatAbilityData.h (kit C_DEFTAB_3F); its operator= is the compiler's own, home 0x00453F18.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#include "fable_string.h"
+#include "engine/CCombatAbilityData.h"
 
-
-struct CCombatAbilityBlockingData_Retail : CCombatAbilityData_Retail {
+struct CCombatAbilityBlockingData_Retail : CCombatAbilityData {
     float BlockAngle;                                       // +0x18
     bool  BlockCanBeBroken;                                 // +0x1c
     bool  ForceRecoilWhenBlocking;                          // +0x1d
     std::set<EWeaponClass> ValidBlockWeaponTypes;          // +0x20
     long  WeaponClass;                                      // +0x2c EWeaponClass
-    virtual void v00();
     CCombatAbilityBlockingData_Retail& operator=(const CCombatAbilityBlockingData_Retail& other);
 };
 
 CCombatAbilityBlockingData_Retail& CCombatAbilityBlockingData_Retail::operator=(const CCombatAbilityBlockingData_Retail& other)
 {
-    CCombatAbilityData_Retail::operator=(other);
+    CCombatAbilityData::operator=(other);
     BlockAngle = other.BlockAngle;
     BlockCanBeBroken = other.BlockCanBeBroken;
     ForceRecoilWhenBlocking = other.ForceRecoilWhenBlocking;

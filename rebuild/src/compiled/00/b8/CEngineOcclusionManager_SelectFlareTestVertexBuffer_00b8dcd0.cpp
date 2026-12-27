@@ -6,6 +6,7 @@
 // Retail-asm: 0x00B8DE0E..0x00B8DE12 and 0x00B8DE62..0x00B8DE66: dword FISTP.
 // Both per-site ladders:30 plain nearest-even C++ spellings and10 intrinsic spellings,
 // retained in PROBES.md/catalogs/history; no C++ or intrinsic emits these native stores.
+#define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CENGINECOMPONENT
 #define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER

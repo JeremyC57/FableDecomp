@@ -1,0 +1,4 @@
+# leaf ??_GSPairCPhysicsMeshInfoCountedPointer_008ac330@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	??1SPairCPhysicsMeshInfoCountedPointer_008ac330@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	91	-	n	n	?Destroy_SPairCPhysicsMeshInfoCountedPointer_008ac330@@YAXPAUSPairCPhysicsMeshInfoCountedPointer_008ac330@@@Z

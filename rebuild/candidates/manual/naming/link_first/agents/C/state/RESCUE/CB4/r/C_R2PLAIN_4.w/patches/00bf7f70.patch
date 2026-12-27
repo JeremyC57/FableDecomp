@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_FreeableResourceFreeBlock_00bf7f70.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_FreeableResourceFreeBlock_00bf7f70.cpp
+@@ -12,6 +12,7 @@
+ // Shape: the load task is the landed 0x00BF8C10 model (inline dtor plus inline class operator delete: VC7.1 then calls the
+ // out-of-line ??_G with 1). One `||` early-out sharing the `xor al,al` exit; `delete SubNode; SubNode = 0;` (clear after the join) versus
+ // `if (AsyncLoadTask) { delete AsyncLoadTask; AsyncLoadTask = 0; }` (clear inside the branch).
++
+ class CMovableResource { public:
+     virtual ~CMovableResource();
+ };
+@@ -28,7 +29,7 @@
+ };
+ namespace NEngineInternal { extern CEngineLandscapeRenderer* GPLandscapeRenderer; }   // 0x01436EA8 (Ego_r / FableWin / Ego_d PDB spelling)
+ class CEngineStaticMapFileBlockManager { public:
+-    void ReleaseRequest(void* request);         // 0x00BE0400
++    void ReleaseRequest(long request);         // 0x00BE0400
+ };
+ struct CLandscapeBackgroundLoadTask {           // 16 bytes, no vtable; non-virtual ??_G @ 0x00BF8C10 (landed model)
+     CMovableResource*                 m_pOwner;     // +0x00
+@@ -42,7 +43,7 @@
+         if (m_pOwner)
+             delete m_pOwner;
+         if (m_requested)
+-            m_pManager->ReleaseRequest(m_pRequest);
++            m_pManager->ReleaseRequest((long)m_pRequest);
+     }
+     static void operator delete(void* block) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+ };
+@@ -89,7 +90,8 @@
+     CLandscapeBackgroundPatch* GetPatch();                    // 0x00BF6130
+     CLandscapeBackgroundSubNodeSplitBranch* GetSplitBranch(); // 0x00BF6160
+     long GetDesiredLODBand();                              // 0x00BF7DF0
+-    bool FreeableResourceFreeBlock();
++private:
++    virtual bool FreeableResourceFreeBlock();
+ };
+ 
+ bool CLandscapeBackgroundTreeNode::FreeableResourceFreeBlock()
+@@ -117,4 +119,4 @@
+         AsyncLoadTask = 0;
+     }
+     return true;
+-}
+\ No newline at end of file
++}

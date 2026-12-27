@@ -94,6 +94,7 @@ class CAIBrain { public:
     unsigned char _pad[0x18];
     CThingCreatureBase* PCreature;              // +0x18
 };
+#include "engine/fable_ai_action_enums.h"
 class CAIStateGroupBase { public:
     virtual ~CAIStateGroupBase();
     CAIBrain* PBrain;                           // +0x04
@@ -102,7 +103,8 @@ protected:
     const CWorld& PeekWorld() const;    // 0x008FCFA0
 public:
     void Terminate();                           // 0x008FCF40
-    long AIAction_SpeakAISpeechToTarget(long repeat, CIntelligentPointer<CThingCreatureBase> speaker,
+protected:
+    EAIActionReturn AIAction_SpeakAISpeechToTarget(EAIActionRepeat repeat, CIntelligentPointer<CThingCreatureBase> speaker,
         CIntelligentPointer<const CThing> target, unsigned long speech, bool interrupt, long priority);   // 0x009812C0
 };
 struct CAIStateGroup_MinionGuardGreetPlayer : CAIStateGroupBase {
@@ -137,8 +139,8 @@ void CAIStateGroup_MinionGuardGreetPlayer::Update()
             speech = opinionTC->GetGreetDialogueGroupIndex((EOpinionAttitudeType)0x12);   // 18 = the enum count value; the source enumerator is not proven
         }
         float when;
-        if (speech && AIAction_SpeakAISpeechToTarget(1, CIntelligentPointer<CThingCreatureBase>(GetCreature()),
-                CIntelligentPointer<const CThing>(player), speech, false, 0x93) == 2)
+        if (speech && AIAction_SpeakAISpeechToTarget(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<CThingCreatureBase>(GetCreature()),
+                CIntelligentPointer<const CThing>(player), speech, false, 0x93) == AI_ACTION_FINISHED)
             when = (float)(CWorld::GetFrame() + 1200);
         else
             when = (float)(CWorld::GetFrame() + 120);

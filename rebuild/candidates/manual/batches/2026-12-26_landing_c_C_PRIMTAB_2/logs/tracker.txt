@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	00b80900	agree_unverified	->	agree_pdb	1	??0CEngineSimulationBase@@IAE@XZ
+MOVE	00b86510	standin	->	agree_pdb	1	??_GCEngineSubPrimitiveRenderer@@W3AEPAXI@Z
+MOVE	00b866a0	split_fixable	->	agree_pdb	1	??_GCEngineSubPrimitiveRenderer@@UAEPAXI@Z
+MOVE	00b8b600	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z
+MOVE	00bacf70	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManagerSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+MOVE	00bb6710	rtti_identified	->	agree_pdb	1	??_GCEngineClothRenderer@@UAEPAXI@Z
+MOVE	00bb6730	split_fixable	->	agree_pdb	1	??1CEngineClothRenderer@@UAE@XZ
+MOVE	00bc99e0	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveManagerLines@@UAEPAXI@Z
+MOVE	00bc9a00	split_fixable	->	agree_pdb	1	??1CEnginePrimitiveManagerLines@@UAE@XZ
+MOVE	00bce070	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveManagerFlareSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+MOVE	01436e68	split_unknown	->	split_fixable	4	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

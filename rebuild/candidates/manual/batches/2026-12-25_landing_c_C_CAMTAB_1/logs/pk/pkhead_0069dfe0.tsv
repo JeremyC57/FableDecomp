@@ -1,0 +1,6 @@
+# leaf ??0CScriptedControl@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@AAV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRightHandedSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CCamera@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QAE@ABV0@@Z
+EQ	EQ	005ed2c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QAE@XZ

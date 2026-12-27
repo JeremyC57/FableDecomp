@@ -1,4 +1,5 @@
-// CCreatureAction_NymphTeleportLimboBase::CCreatureAction_NymphTeleportLimboBase(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair)
+// Leaf: ??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@0@Z
+// CCreatureAction_NymphTeleportLimboBase::CCreatureAction_NymphTeleportLimboBase(CThingCreatureBase&, CThingCreatureBase&) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CA7C0, oracle length 58 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -8,27 +9,5 @@
 // the action code 150 (0x96) and a two-dword sound pair built zeroed on the stack by its inline
 // constructor; then this class's vtable (0x01282754, rtti-vtables.tsv).
 // One of 14 bodies of this shape.
-
-class CThingCreatureBase;
-class CThing;
-
-class CSoundPair { public:
-    long m_first;
-    long m_second;
-    CSoundPair() : m_first(0), m_second(0) { }
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
-};
-
-class CCreatureAction_NymphTeleportLimboBase : public CCombatActionBase { public:
-    virtual void v00();
-    CCreatureAction_NymphTeleportLimboBase(CThingCreatureBase* owner, CThing* thing);
-};
-
-CCreatureAction_NymphTeleportLimboBase::CCreatureAction_NymphTeleportLimboBase(CThingCreatureBase* owner, CThing* thing)
-    : CCombatActionBase(owner, thing, 150, CSoundPair())
-{
-}
+// TU: thin row of 0x008CA780, whose file holds the four constructors of these classes, as combat_action_nymph.obj does in both PDBs. No code of its own.
+#include "../src/compiled/00/8c/CCreatureActionNymphTeleportLimboBase_CCreatureActionNymphTeleportLimboBase_008ca780.cpp"

@@ -1,0 +1,79 @@
+moves 76 expected 76
+
+MOVE	00c3c360	split_unknown	->	agree_unverified	1	_CodaMalloc
+MOVE	00c3ee10	split_unknown	->	agree_descriptive	1	?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+MOVE	00c3efa0	split_unknown	->	agree_descriptive	1	??0CSalMixerLimiter@@QAE@XZ
+MOVE	00c3f030	split_unknown	->	agree_descriptive	1	??1CSalMixerLimiter@@UAE@XZ
+MOVE	00c3f090	standin	->	agree_descriptive	1	??_GCSalMixerLimiter@@UAEPAXI@Z
+MOVE	00c3f660	agree_pdb	->	agree_descriptive	1	??0CSalMixerLimiterMMX@@QAE@XZ
+MOVE	00c3f680	standin	->	agree_descriptive	1	??1CSalMixerLimiterMMX@@UAE@XZ
+MOVE	00c3f690	standin	->	agree_descriptive	1	??_GCSalMixerLimiterMMX@@UAEPAXI@Z
+MOVE	00c3f7b0	agree_pdb	->	agree_descriptive	1	??0CSalMixerLimiterSSE2@@QAE@XZ
+MOVE	00c3f7d0	standin	->	agree_descriptive	1	??_GCSalMixerLimiterSSE2@@UAEPAXI@Z
+MOVE	00c3f7f0	standin	->	agree_descriptive	1	??1CSalMixerLimiterSSE2@@UAE@XZ
+MOVE	00c573e0	split_fixable	->	agree_descriptive	1	??0CSalOutputOpenALReverb@@QAE@XZ
+MOVE	00c57400	generated_linkonly	->	agree_descriptive	1	?GetMinBufferSamples@CSalOutputOpenAL@@UBEIXZ
+MOVE	00c57410	split_unknown	->	agree_descriptive	1	??1CSalOutputOpenALReverb@@UAE@XZ
+MOVE	00c57420	standin	->	agree_descriptive	1	?CreateReverbBuffer@CSalOutputOpenALReverb@@UAE_NI@Z
+MOVE	00c57440	generated_linkonly	->	agree_descriptive	1	??_GCSalOutputOpenALReverb@@UAEPAXI@Z
+MOVE	00c57460	standin	->	agree_descriptive	1	?Create@CSalOutputOpenAL@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
+MOVE	00c57490	standin	->	agree_descriptive	1	?Release@CSalOutputOpenAL@@UAEXXZ
+MOVE	00c574a0	standin	->	agree_descriptive	1	?FrameLock@CSalOutputOpenAL@@UAEPAXXZ
+MOVE	00c57780	split_unknown	->	agree_descriptive	1	??0CSalOutputOpenAL@@QAE@XZ
+MOVE	00c577b0	split_unknown	->	agree_descriptive	1	??1CSalOutputOpenAL@@UAE@XZ
+MOVE	00c57800	standin	->	agree_descriptive	1	?CreateBuffer@CSalOutputOpenAL@@UAE_NII@Z
+MOVE	00c579c0	standin	->	agree_descriptive	1	?ReleaseBuffer@CSalOutputOpenAL@@UAEXXZ
+MOVE	00c57af0	standin	->	agree_descriptive	1	?FrameIsReady@CSalOutputOpenAL@@UAE_NXZ
+MOVE	00c57b60	standin	->	agree_descriptive	1	?QueueFrame@CSalOutputOpenAL@@IAEXXZ
+MOVE	00c57d60	generated_linkonly	->	agree_descriptive	1	??_GCSalOutputOpenAL@@UAEPAXI@Z
+MOVE	00c57d80	standin	->	agree_descriptive	1	?FrameUnlock@CSalOutputOpenAL@@UAEXPAX@Z
+MOVE	00c57ef0	agree_unverified	->	agree_descriptive	1	??1CSalMixer@@UAE@XZ
+MOVE	00c57f00	standin	->	agree_descriptive	1	?MixFrameClear@CSalMixer@@UAEXXZ
+MOVE	00c591f0	agree_unverified	->	agree_descriptive	1	??0CSalMixer@@QAE@XZ
+MOVE	00c59240	generated_linkonly	->	agree_descriptive	1	?Reset@CSalMixer@@UAEXXZ
+MOVE	00c59250	agree_std	->	agree_descriptive	1	??_GCSalMixer@@UAEPAXI@Z
+MOVE	00c592c0	agree_unverified	->	agree_descriptive	1	??1CSalLimiter@@UAE@XZ
+MOVE	00c59570	agree_unverified	->	agree_descriptive	1	??0CSalLimiter@@QAE@XZ
+MOVE	00c595a0	standin	->	agree_descriptive	1	??_GCSalLimiter@@UAEPAXI@Z
+MOVE	00c5be20	split_unknown	->	standin	1	?ScaleAccumulate16MMX_00c5be20@@YAXPBFKPAJF@Z
+MOVE	00c5c050	standin	->	agree_descriptive	1	?MixFrameClear@CSalMixerLimiterMMX@@UAEXXZ
+MOVE	00c5c070	standin	->	agree_descriptive	1	?MixFrame@CSalMixerLimiterMMX@@UAEXPBFPAHG@Z
+MOVE	00c5c090	standin	->	agree_descriptive	1	?MixFrameFade@CSalMixerLimiterMMX@@UAEXPBFPAHGF@Z
+MOVE	00c5d150	split_unknown	->	standin	1	?ScaleAccumulate16@Row00c5d150@@YAXPBFKPAJF@Z
+MOVE	00c5d490	standin	->	agree_descriptive	1	?MixFrame@CSalMixerLimiterSSE2@@UAEXPBMPAH@Z
+MOVE	00c5d4b0	standin	->	agree_descriptive	1	?MixFrame@CSalMixerLimiterSSE2@@UAEXPBHPAH@Z
+MOVE	00c5d510	standin	->	agree_descriptive	1	?MixFrame@CSalMixerLimiterSSE2@@UAEXPBFPAHG@Z
+MOVE	00c5d530	standin	->	agree_descriptive	1	?MixFrameFade@CSalMixerLimiterSSE2@@UAEXPBFPAHGF@Z
+MOVE	00c5d600	generated_linkonly	->	agree_descriptive	1	?Release@CSalOutputMM@@UAEXXZ
+MOVE	00c5d690	standin	->	agree_descriptive	1	?FrameIsReady@CSalOutputMM@@UAE_NXZ
+MOVE	00c5d750	split_unknown	->	agree_descriptive	1	??0CSalOutputMM@@QAE@XZ
+MOVE	00c5d780	generated_linkonly	->	agree_descriptive	1	?GetMinBufferSamples@CSalOutputMM@@UBEIXZ
+MOVE	00c5d790	split_unknown	->	agree_descriptive	1	??1CSalOutputMM@@UAE@XZ
+MOVE	00c5da40	agree_unverified	->	agree_descriptive	1	??_GCSalOutputMM@@UAEPAXI@Z
+MOVE	00c5ee10	standin	->	agree_descriptive	1	?Create@CSalOutputNull@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
+MOVE	00c5ee50	agree_unverified	->	agree_descriptive	1	?ReleaseBuffer@CSalOutputNull@@UAEXXZ
+MOVE	00c5eea0	generated_linkonly	->	agree_descriptive	1	?FrameLock@CSalOutputNull@@UAEPAXXZ
+MOVE	00c5eec0	split_unknown	->	agree_descriptive	1	??0CSalOutputNull@@QAE@XZ
+MOVE	00c5eee0	generated_linkonly	->	agree_descriptive	1	?GetMinBufferSamples@CSalOutputNull@@UBEIXZ
+MOVE	00c5eef0	split_unknown	->	agree_descriptive	1	??1CSalOutputNull@@UAE@XZ
+MOVE	00c5ef40	standin	->	agree_descriptive	1	??_GCSalOutputNull@@UAEPAXI@Z
+MOVE	01215160	standin	->	agree_std	1	?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+MOVE	0121516b	standin	->	agree_std	1	?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+MOVE	01215180	agree_unverified	->	agree_std	1	??0CSalMixerLimiter@@QAE@XZ
+MOVE	012151a0	agree_unverified	->	agree_std	1	??0CSalMixerLimiter@@QAE@XZ
+MOVE	012162d0	standin	->	agree_std	1	??1CSalOutputOpenAL@@UAE@XZ
+MOVE	01216310	agree_unverified	->	agree_std	1	??1CSalOutputMM@@UAE@XZ
+MOVE	01216318	agree_unverified	->	agree_std	1	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ
+MOVE	012163b0	standin	->	agree_std	1	??1CSalOutputNull@@UAE@XZ
+MOVE	012b5868	split_unknown	->	agree_descriptive	1	
+MOVE	012b5d40	split_fixable	->	agree_descriptive	1	
+MOVE	012b5de0	split_fixable	->	agree_descriptive	1	
+MOVE	012b8dd0	-	->	agree_descriptive	1	
+MOVE	012b8e20	split_fixable	->	agree_descriptive	1	
+MOVE	012b8ed4	split_unknown	->	agree_descriptive	1	
+MOVE	012b8f64	split_unknown	->	agree_descriptive	1	
+MOVE	012b8fc8	split_unknown	->	agree_descriptive	1	
+MOVE	012b8fcc	split_fixable	->	agree_descriptive	1	
+MOVE	012b9174	split_unknown	->	agree_descriptive	1	
+MOVE	0143bdb0	split_unknown	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

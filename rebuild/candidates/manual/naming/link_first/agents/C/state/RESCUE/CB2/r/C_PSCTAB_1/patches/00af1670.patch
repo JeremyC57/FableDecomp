@@ -1,0 +1,91 @@
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1670.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1670.cpp
+index 20fab97..a6e4781 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1670.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1670.cpp
+@@ -1,61 +1,28 @@
+-// NParticleEngine::CParticleDataBank::CParticleDataBank() -- bank-file and resource-bank bases, empty emitter array, the graphic/mesh symbol maps; resource list reset with a 64 KB budget
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF1670, length 103 bytes (padded to 112).
+-// Leaf: ??0CParticleDataBank
+-// Callees: CBankFile::CBankFile() @ 0x009D5F80, CResourceBank::CResourceBank() @ 0x009FC5F0, CSymbolMap::CSymbolMap()
+-// @ 0x009E5200 (x2; manifest label "CParticleUpdateParameters" is propagated), CResourceList::SetMaximumMemory(unsigned long)
+-// @ 0x009FC520 (stores +0x28 and tail-calls the trim at 0x009FC210).
+-// Layout: retail CBankFile is 0x164 bytes (PDB 0x174), so the CResourceBank base sits at +0x164 (secondary vtable
+-// 0x0129F380, 0x7c bytes as in the PDB: ResourceList +4, LoadingQueue +0x40); ParticleEmitters (12-byte CArray)
+-// +0x1e0, GraphicSymbols +0x1ec, MeshSymbols +0x210 (CSymbolMap 0x24 bytes in retail). Primary vtable 0x0129F38C.
+-// Shape: two bases (both ctors out of line; the secondary vtable is stored before the primary), the CArray modelled as
+-// STLport _Vector_base with the _STLP_alloc_proxy end member (puts the `lea ecx` before the third zero store), its inline
+-// zeroing ctor, then the body: ResourceList's +0x34 word cleared and SetMaximumMemory(0x10000).
+-namespace N_009d5f80 { struct CBankFile {
+-    virtual void v00();
+-    unsigned char _bankFile[0x160];         // +0x004
+-    CBankFile();                            // 0x009D5F80
+-}; } using N_009d5f80::CBankFile;
+-class CResourceList { public:
+-    unsigned char _list[0x28];              // +0x00
+-    unsigned long m_maxSize;                // +0x28
+-    unsigned char _list2[0x08];             // +0x2c
+-    unsigned long m_usedSize;               // +0x34
+-    unsigned char _list3[0x04];             // +0x38
+-    void SetMaximumMemory(unsigned long size);    // 0x009FC520
+-};
+-class CResourceBank { public:
+-    virtual void v00();
+-    CResourceList ResourceList;             // +0x04
+-    CResourceList LoadingQueue;             // +0x40
+-    CResourceBank();                        // 0x009FC5F0
+-};
+-class CCharString { public: void* m_pData; };
+-class CSymbolMap { public:
+-    unsigned char _map[0x24];
+-    CSymbolMap();                           // 0x009E5200
+-};
++// NParticleEngine::CParticleDataBank::CParticleDataBank() -- the two bases, an empty emitter array, the graphic and mesh symbol maps; resources are unloaded without delay and may take 64 KB
++// Leaf: ??0CParticleDataBank@NParticleEngine@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AF1670, 103 bytes.
++// Callees: CBankFileAsync() 0x009D5F80, CResourceBank() 0x009FC5F0, CSymbolMap() 0x009E5200 (x2), CResourceList::SetMaximumMemory 0x009FC520.
++// Shape: the table of the CResourceBank part (0x0129F380, +0x164) is stored before the primary one (0x0129F38C). The body sets
++//   ResourceList.UnloadDelay (+0x34 of the list) to 0; its setter SetResourceUnloadDelay stands in particle_data_bank.obj of FableWin.pdb.
++// Class (account C, 2026-12-27): engine/NParticleEngine_CParticleDataBank.h; the object writes both class tables whole.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#define FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
++#define FABLE_RETAIL_CRESOURCE_SET_MAXIMUM_PASS33
++#define FABLE_RETAIL_CRESOURCELIST_SETRESOURCEUNLOADDELAY
++#include "engine/NParticleEngine_CParticleDataBank.h"
++
+ namespace NParticleEngine {
+-class CParticleEmitterInfo;
+-template <class T> struct _STLP_alloc_proxy {   // STLport end-of-storage member with its own inline ctor
+-    T* _M_data;
+-    _STLP_alloc_proxy(T* p) : _M_data(p) {}
+-};
+-template <class T> struct CArray {          // retail 12 bytes: STLport _Vector_base layout
+-    T* _M_start;
+-    T* _M_finish;
+-    _STLP_alloc_proxy<T> _M_end_of_storage;
+-    CArray() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-};
+-class CParticleDataBank : public CBankFile, public CResourceBank { public:   // vtables 0x0129F38C / 0x0129F380
+-    CArray<CParticleEmitterInfo> ParticleEmitters;   // +0x1e0
+-    CSymbolMap GraphicSymbols;              // +0x1ec
+-    CSymbolMap MeshSymbols;                 // +0x210
+-    CParticleDataBank();
+-    virtual void v01();
+-};
++
+ CParticleDataBank::CParticleDataBank()
+ {
+-    ResourceList.m_usedSize = 0;
+-    ResourceList.SetMaximumMemory(0x10000);
++    GetResourceList().SetResourceUnloadDelay(0);
++    GetResourceList().SetMaximumMemory(0x10000);
++}
+ }
+-}
+\ No newline at end of file

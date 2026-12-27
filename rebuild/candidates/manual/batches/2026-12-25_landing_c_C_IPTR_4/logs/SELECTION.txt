@@ -1,0 +1,3 @@
+SELECTION_CHANGE 006691c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?ClearAttackedByCreature@CThingCreatureBase@@QAEXXZ
+SELECTION_CHANGE 007229d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CGenerationPos@CTCSmokeGenerator@@QAE@ABV01@@Z
+SELECTION_CHANGE summary: 77 rows measured, 75 unchanged, 2 changed, 0 not measured

@@ -9,13 +9,16 @@
 // constructor @ 0x0099A2D0 runs, then the compiler stores this class's vtable (0x01239824
 // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
 // bodies of this shape.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+// Inline: the PDBs (FableWin (one PDB)) have it in tc_graphic_appearance.obj, and retail has it expanded in 0x00BD92E0 and 0x00B9E8C0, which belongs to other objects;
+//   so it is an inline function of its class, from the shared header, and a pick-any COMDAT here.
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_IMPLICIT_DTOR
+#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_DEFAULT_CTOR_INLINE
+#include "engine/C3DOrientationInterpolator.h"
 
-class C3DOrientationInterpolator : public CBaseClass { public:
-    C3DOrientationInterpolator();
-};
-
-C3DOrientationInterpolator::C3DOrientationInterpolator()
-    : CBaseClass()
+namespace {
+void* MakeOne()   // Fidelity: scaffolding, not retail; the use that makes the compiler write the constructor out of line
 {
+    return new C3DOrientationInterpolator;
+}
 }

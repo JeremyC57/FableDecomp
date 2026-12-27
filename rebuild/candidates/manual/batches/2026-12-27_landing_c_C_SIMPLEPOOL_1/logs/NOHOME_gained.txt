@@ -1,0 +1,6 @@
+00a5c570,00a5c5c0,00a5c5e0,00a5c600,00a5c6e0,00a5c720,00a5c790,00a5c850,00a5c910	??0CIVCountedPointeeBase@@QAE@XZ	listed: unbooked, unreached
+00a5c570,00a5c5c0,00a5c5e0,00a5c600,00a5c670,00a5c6e0,00a5c720,00a5c790,00a5c7e0,00a5c850,00a5c890,00a5c910,00a5c9b0	?Align@CSimpleMemoryPool@@CIKK@Z	listed: unbooked, unreached
+00a5c570,00a5c5c0,00a5c5e0,00a5c600,00a5c670,00a5c6e0,00a5c720,00a5c790,00a5c7e0,00a5c850,00a5c890,00a5c910,00a5c9b0	?CreateArea@CSimpleMemoryPool@@AAEPAVCArea@1@PAXK@Z	listed: unbooked, unreached
+00a5c570,00a5c5c0,00a5c5e0,00a5c600,00a5c670,00a5c6e0,00a5c720,00a5c790,00a5c7e0,00a5c850,00a5c890,00a5c910,00a5c9b0	?GetDataPointer@CArea@CSimpleMemoryPool@@QAEPAEXZ	listed: unbooked, unreached
+00a5c570,00a5c5c0,00a5c5e0,00a5c600,00a5c670,00a5c6e0,00a5c720,00a5c790,00a5c7e0,00a5c850,00a5c890,00a5c910,00a5c9b0	?GetHeaderSize@CSimpleMemoryPool@@CIKXZ	listed: unbooked, unreached
+00a5c570,00a5c5c0,00a5c5e0,00a5c600,00a5c670,00a5c6e0,00a5c720,00a5c790,00a5c7e0,00a5c850,00a5c890,00a5c910,00a5c9b0	?InsertFreeArea@CSimpleMemoryPool@@AAEXPAVCArea@1@@Z	listed: unbooked, unreached

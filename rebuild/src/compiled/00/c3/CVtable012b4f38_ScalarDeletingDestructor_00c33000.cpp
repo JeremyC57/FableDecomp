@@ -1,26 +1,15 @@
-// Leaf: ??_GCVtable_012b4f38@@UAEPAXI@Z
-// CVtable_012b4f38::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C33000, oracle length 31 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CVtable_012b4f38::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// The compiler-generated deleting destructor for an empty inline `virtual ~CVtable_012b4f38() {}`: it
-// restores the class's vtable (0x012B4F38, named through rtti-vtables.tsv), frees the object when
-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
-// byte-identical copies exist; this file is the copy at this address.
-struct CVtable_012b4f38 {
-    virtual ~CVtable_012b4f38() { }
-};
+// CAudioFile::`scalar deleting destructor'(unsigned int) -- the inline empty destructor puts the class table 0x012B4F38 back, then operator delete when bit 0 is set
+// Leaf: ??_GCAudioFile@@UAEPAXI@Z
+// Naming (kit C_PKTABLES_1, 2026-12-25): the self was ??_GCVtable_012b4f38@@UAEPAXI@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C33000, 31 bytes, slot 4 of the class table 0x012B4F38.
+// Table (kit C_PKTABLES_1): 0x012B4F38 has five slots, 0 to 3 pure (0x00BFEA08), 4 this function; the row had a local class with the destructor alone.
+#define FABLE_RETAIL_CAUDIOFILE_INLINE_DTOR
+#include "libpk/CAudioFile.h"
 
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
 namespace {
-void* MakeOne()
+// Fidelity: scaffolding, not retail: the call of the inline destructor makes the compiler write the class table and this function.
+void EmitFileDestructor(CAudioFile* file)
 {
-    return new CVtable_012b4f38;
+    file->CAudioFile::~CAudioFile();
 }
 }

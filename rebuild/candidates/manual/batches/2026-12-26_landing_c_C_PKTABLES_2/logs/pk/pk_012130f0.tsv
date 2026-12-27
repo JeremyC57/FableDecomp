@@ -1,0 +1,20 @@
+# leaf ??0CSoundControlList@@QAE@PAUPKCTRAllocator@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+EQ	EQ	00c22e90	a2	pickany	7	7	n	n	??1?$PKCTRList@VCSoundControl@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c243c0	a,a2,b,c	pickany	7	7	y	y	??1?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@VCSoundControl@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c23730	t	pickany	30	30	n	n	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+EQ	EQ	00c25320	a2,b,c	pickany	73	73	n	y	??1CSoundControlList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2915
+EQ	EQ	01213118	a2	static	10	-	n	y	__ehhandler$??1CSoundControlList@@UAE@XZ
+EQ	EQ	00c25660	b,c	pickany	30	30	n	y	??_GCSoundControlList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c24f00	b,c	pickany	30	30	n	n	??_G?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2961
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CSoundControlList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCSoundControlList@?A0x17bb6f8b@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2988
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3014
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCSoundControlList@?A0x17bb6f8b@@YAXXZ

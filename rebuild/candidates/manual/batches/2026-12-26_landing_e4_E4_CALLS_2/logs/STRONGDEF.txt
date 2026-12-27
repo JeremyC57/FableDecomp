@@ -1,0 +1,30 @@
+SAME	0x00B31D10 new self (pickany) v 0x00B32660 (pickany): ?SetCurrentInterpolateInfo@CEngineInternalPrimitiveBase@@SIXABVCEngineInterpolationInfo@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00419680 selection 1 -> 2 (pickany) v 0x0051EAB0 (pickany): ?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ [comdat_cmp IDENTICAL]
+SAME	0x00419680 selection 1 -> 2 (pickany) v 0x005DC230 (pickany): ?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ [comdat_cmp IDENTICAL]
+SAME	0x00419680 selection 1 -> 2 (pickany) v 0x0073A690 (pickany): ?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ [comdat_cmp IDENTICAL]
+SAME	0x00419680 selection 1 -> 2 (pickany) v 0x0073A6F0 (pickany): ?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ [comdat_cmp IDENTICAL]
+SAME	0x00419680 selection 1 -> 2 (pickany) v 0x0073A760 (pickany): ?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ [comdat_cmp IDENTICAL]
+SAME	0x00419680 selection 1 -> 2 (pickany) v 0x0073A7D0 (pickany): ?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ [comdat_cmp IDENTICAL]
+SAME	0x00419680 selection 1 -> 2 (pickany) v 0x007EA2F0 (pickany): ?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ [comdat_cmp IDENTICAL]
+SAME	0x00419680 selection 1 -> 2 (pickany) v 0x007EA580 (pickany): ?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ [comdat_cmp IDENTICAL]
+NOCOPY	0x01229270: the home object defines no copy of its new self
+NOCOPY	0x0122A4D0: the home object defines no copy of its new self
+NOCOPY	0x0122A6A0: the home object defines no copy of its new self
+NOCOPY	0x0122A780: the home object defines no copy of its new self
+NOCOPY	0x0122AE00: the home object defines no copy of its new self
+NOCOPY	0x0122AE10: the home object defines no copy of its new self
+NOCOPY	0x0122AE20: the home object defines no copy of its new self
+HEAD	0076e2f0 (pickany) v 0x004C31E0 (strong): ??0C3DMeshObject@@QAE@XZ
+HEAD	00b6b0b0 (pickany) v 0x009D8AD0 (strong): ??0CScopedShadersEnable@@QAE@_N0@Z
+HEAD	00b6b0b0 (pickany) v 0x009D8B40 (strong): ??1CScopedShadersEnable@@QAE@XZ
+HEAD	00bafa00 (pickany) v 0x0041C090 (strong): ?Release@CGraphicFrameData@@QAEXXZ
+HEAD	00bb0970 (pickany) v 0x00A14840 (strong): ?GFFastCos@@YIMM@Z
+HEAD	00bb0970 (pickany) v 0x00A147E0 (strong): ?GFFastSin@@YIMM@Z
+HEAD	00bb0970 (pickany) v 0x0041C090 (strong): ?Release@CGraphicFrameData@@QAEXXZ
+HEAD	00bd2d90 (pickany) v 0x00ADEFC0 (strong): ?AlignedPreMultiplyTransposed@CMatrix4x4@@QAEXABV1@@Z
+HEAD	00bd5c90 (pickany) v 0x009D8AD0 (strong): ??0CScopedShadersEnable@@QAE@_N0@Z
+HEAD	00bd5c90 (pickany) v 0x009D8B40 (strong): ??1CScopedShadersEnable@@QAE@XZ
+HEAD	00bd5c90 (pickany) v 0x00BA9CB0 (strong): ?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC
+HEAD	00bd5c90 (pickany) v 0x00B38890 (strong): ?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ
+HEAD	00bd71b0 (pickany) v 0x00BA7B30 (strong): ?GetAlphaIncludingDistanceFade@CEngineInternalPrimitiveBase@@QAEEM@Z
+HEAD	00bd71b0 (pickany) v 0x00B38890 (strong): ?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ

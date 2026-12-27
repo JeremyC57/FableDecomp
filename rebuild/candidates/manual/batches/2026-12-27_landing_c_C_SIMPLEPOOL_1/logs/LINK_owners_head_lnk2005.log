@@ -1,0 +1,1 @@
+00a5c9b0.obj : error LNK2005: "public: __thiscall CSimpleMemoryPool::CMemoryBlock::CMemoryBlock(unsigned long)" (??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z) already defined in 00a5c670.obj

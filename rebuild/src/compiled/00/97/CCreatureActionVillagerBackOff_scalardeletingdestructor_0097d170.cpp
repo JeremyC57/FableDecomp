@@ -1,17 +1,5 @@
-class CCombatActionBase {
-public:
-    virtual ~CCombatActionBase();   // 0x0062E900
-};
-class CCreatureAction_VillagerBackOff { public:
-    void* vftable;
-};
-
-void operator delete(void*);
-
-void* __fastcall CCreatureAction_VillagerBackOff_scalar_deleting_destructor(CCreatureAction_VillagerBackOff* action, int edx_unused, unsigned int flags)
-{
-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
-    if (flags & 1)
-        operator delete(action);
-    return action;
-}
+// CCreatureAction_VillagerBackOff::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCCreatureAction_VillagerBackOff@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0097D170, 30 bytes, thiscall, `ret 4`; slot 0 of the class table 0x01299204 (RTTI .?AVCCreatureAction_VillagerBackOff@@). Name: FableWin.pdb.
+// Unit (account C, 2026-12-25): the file of the constructor 0x0097D050, whose object emits the class table and with it this function (no code of its own).
+#include "../src/compiled/00/97/CCreatureActionVillagerBackOff_CCreatureActionVillagerBackOff_0097d050.cpp"

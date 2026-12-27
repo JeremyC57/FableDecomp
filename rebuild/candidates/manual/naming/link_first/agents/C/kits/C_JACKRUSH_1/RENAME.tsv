@@ -1,0 +1,7 @@
+old	new	address	note
+?CCombatAction_StrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits@@YI_NXZ	?IsToEvadeAllHits@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a70	the self (respell_batch)
+?CCombatAction_StrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation@@YI_NXZ	?IsToUseRotationInAnimation@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a80	the self (respell_batch)
+?CCombatAction_StrikeResponseJackOfBladesIntoRush_IsToCauseRecoil@@YI_NXZ	?IsToCauseRecoil@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a90	the self (respell_batch)
+?CCombatAction_StrikeResponseJackOfBladesIntoRush_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseJackOfBladesIntoRush@@HI@Z	??_GCCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEPAXI@Z	008c3b10	the self (respell_batch)
+?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@QAEPAUCBase_006f83c0@@XZ	?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@EBEPAVCCreatureActionBase@@XZ	008c3c10	the self (respell_batch)
+??0CBase_006f83c0@@QAE@ABU0@@Z	??0CCombatAction_GenericStrikeResponseBase@@QAE@ABV0@@Z	008c3c10	the call / reference to 0x006F83C0 (respell_batch)

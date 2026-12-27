@@ -1,0 +1,8 @@
+00c37130.obj ??_7CResourceWorldList@@6B@ retail 012b51f0 slots 17 OK notes 0
+  BINDING_BY_KIT 012b51f0: HEAD binds no such name; HEAD's names of this address: ??_7CContainer_00c37130@@6B@, ??_7CContainer_00c372c0@@6B@, ??_7CVtable_012b51f0@@6B@
+  BOUND 012b51f0 from the landed bindings; stored by the instruction at 00c37186, 00c37305, 00c3748d
+  4 OK 00c376c0 ??_ECResourceWorldList@@UAEPAXI@Z ??_G by name
+00c37130.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

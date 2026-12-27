@@ -1,0 +1,44 @@
+--- a/rebuild/src/compiled/00/57/CRetailAllocator24_allocate_0057eff0.cpp
++++ b/rebuild/src/compiled/00/57/CRetailAllocator24_allocate_0057eff0.cpp
+@@ -1,22 +1,21 @@
+-#pragma optimize("s",on)
+-// CRetailAllocator_24::allocate(count, hint) -- count ? malloc(count * 24) : 0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057EFF0, oracle length 28 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[esp+4] ; test eax,eax ; je Z ; (eax *= 24) ; push eax ; call malloc ; pop ecx ; jmp R ; Z: xor eax,eax ; R: ret 8
+-// Retail std::allocator<T>::allocate for a 24-byte element type: returns null for a zero count,
+-// else one malloc'd block (malloc @ 0x00BFEA0E, landed-trusted) of count * 24 bytes. The hint
+-// argument and `this` are unused (`ret 8`). The element type is not recoverable from the body;
+-// the allocator is named by the element size. One of 10 bodies of this shape.
++// Leaf: ?allocate@?$_STLP_alloc_proxy@PAVCHeroMarriageInfo@@V1@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEPAVCHeroMarriageInfo@@IPBX@Z
++// Body: STLport 4.6 _alloc.h allocate: n elements of 24 bytes from malloc, null for n = 0. Callers: the vector<CHeroMarriageInfo> members 0x0057F8A7,
++//   0x0058044A, 0x005806DF, which pass &_M_end_of_storage.
++#pragma optimize("s", on)
+ extern "C" void* __cdecl malloc(unsigned int size);
+-
+-struct CRetailAllocator_24 {
+-    struct element { unsigned char bytes[24]; };
+-    element* allocate(unsigned long count, const void* hint);
++#include "engine/CHeroMarriageInfo.h"
++namespace std {
++template <class _Tp> class allocator { };
++template <class _Value, class _Tp, class _MaybeReboundAlloc>
++class _STLP_alloc_proxy : public _MaybeReboundAlloc {
++public:
++    _Value _M_data;
++    _Tp* allocate(unsigned int __n, const void* __hint = 0);
+ };
+-
+-CRetailAllocator_24::element* CRetailAllocator_24::allocate(unsigned long count, const void* hint)
++template <class _Value, class _Tp, class _MaybeReboundAlloc>
++_Tp* _STLP_alloc_proxy<_Value, _Tp, _MaybeReboundAlloc>::allocate(unsigned int __n, const void*)
+ {
+-    return count ? (element*)malloc(count * sizeof(element)) : 0;
+-}
+\ No newline at end of file
++    return __n ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0;
++}
++template CHeroMarriageInfo* _STLP_alloc_proxy<CHeroMarriageInfo*, CHeroMarriageInfo, allocator<CHeroMarriageInfo> >::allocate(unsigned int, const void*);
++}

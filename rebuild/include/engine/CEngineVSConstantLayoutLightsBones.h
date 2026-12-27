@@ -13,13 +13,24 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 #include "engine/CVertexShaderConstantLayout.h"
+#ifdef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES
+// Opt-in (rows 0x00BDAFF0, 0x00BDB080, 0x00BDB260, 0x00BDB400): the direct base that the type descriptor in Fable.exe names; its constructor is the one that is called.
+#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTS
+#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTS
+#endif
+#include "engine/CEngineVSConstantLayoutLights.h"
+class CEngineVSConstantLayoutLightsBones : public CEngineVSConstantLayoutLights {
+#else
 class CEngineVSConstantLayoutLightsBones : public CVertexShaderConstantLayout {
+#endif
 public:
     CEngineVSConstantLayoutLightsBones();
+#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES   // implicit in retail: no class table is stored, the deleting destructor calls the base destructor 0x0098D710
     virtual ~CEngineVSConstantLayoutLightsBones();
+#endif
     virtual CCharString PeekName() const;
 };
-FABLE_STATIC_ASSERT(sizeof(CEngineVSConstantLayoutLightsBones) == 0x14c);
+FABLE_STATIC_ASSERT_AT(22, sizeof(CEngineVSConstantLayoutLightsBones) == 0x14c);
 #else // flattened Ego_r layout (the landed default, unchanged)
 #include <stddef.h>
 #include "rebuild_abi.h"
@@ -33,8 +44,8 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CEngineVSConstantLayoutLightsBones) == 0x14c);
-FABLE_STATIC_ASSERT(offsetof(CEngineVSConstantLayoutLightsBones, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(36, sizeof(CEngineVSConstantLayoutLightsBones) == 0x14c);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CEngineVSConstantLayoutLightsBones, __vftable) == 0x0);
 
 #endif // FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTLIGHTSBONES
 

@@ -1,3 +1,4 @@
+// Leaf: ?WatchForWinLoseConditions@CQ_BreakSiegeScript@NScript@@QAEXXZ
 // CQ_BreakSiegeScript::WatchForWinLoseConditions() -- watch the bandit attackers (adding the siege leader's group once he has been attacked) until all are dead and Knothole Glade is loaded; then, once the second wave has started and unless the quest failed, make the imprisoned bandit leader unkillable-flag clear and mark the mission succeeded
 // Revisit: inline-depth -- byte-exact, but reached with #pragma inline_depth regions retail most likely never wrote; redo pragma-free once the retail mechanism is found (owner 2026-11-02; docs/pipeline/INLINE_DEPTH_REVISIT.md).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D20790, length 678 bytes; spawned from 0x00D1D69F.
@@ -26,23 +27,8 @@ class CCPPointerInfo;
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
-inline void Destroy(CScriptThing* first, CScriptThing* last)
-{
-    for (; first != last; ++first)
-        first->~CScriptThing();
-}
-struct CScriptThingVector {                             // STLport vector<CScriptThing>, 12 bytes in retail
-    CScriptThing* _M_start;
-    CScriptThing* _M_finish;
-    CScriptThing* _M_end_of_storage;
-    CScriptThingVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    FABLE_FORCEINLINE ~CScriptThingVector()
-    {
-        Destroy(_M_start, _M_finish);
-        if (_M_start)
-            free(_M_start);
-    }
-};
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_FORCEINLINE
+#include "stlport/fable_containers.h"
 class CGameScriptInterface { public:                       // the quest's game script interface (slots: ghidra_out/cgsi_slots_aligned.tsv)
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006();
     virtual void NewScriptFrame() const;   // slot 7 (+0x1c) NewScriptFrame
@@ -58,7 +44,7 @@ class CGameScriptInterface { public:                       // the quest's game s
     virtual void v069(); virtual void v070(); virtual void v071();
     virtual CScriptThing GetThingWithScriptName(const CCharString& name) const;   // slot 72 (+0x120) GetThingWithScriptName
     virtual void v073(); virtual void v074();
-    virtual long GetAllThingsWithScriptName(const CCharString& name, CScriptThingVector& things) const;   // slot 75 (+0x12c) GetAllThingsWithScriptName
+    virtual long GetAllThingsWithScriptName(const CCharString& name, std::vector<CScriptThing>& things) const;   // slot 75 (+0x12c) GetAllThingsWithScriptName
     virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083();
     virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089(); virtual void v090(); virtual void v091();
     virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099();
@@ -125,7 +111,7 @@ namespace NScript {
 #include "engine/CScriptBase.h"
 // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x00CBED00 ?AreAllThingsInVectorDead@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z (was ?AreAllThingsInVectorDead@@YI_NABUCScriptThingVector@@@Z)
+//   0x00CBED00 ?AreAllThingsInVectorDead@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z (was ?AreAllThingsInVectorDead@@YI_NABUstd::vector<CScriptThing>@@@Z)
 bool __fastcall AreAllThingsInVectorDead(std::vector<CScriptThing, std::allocator<CScriptThing> > const&);
 namespace NScript {
 class CQ_BreakSiegeScript : public CScriptBase {
@@ -150,7 +136,7 @@ public:
 };
 void CQ_BreakSiegeScript::WatchForWinLoseConditions()
 {
-    CScriptThingVector attackers;
+    std::vector<CScriptThing> attackers;
     Game->GetAllThingsWithScriptName("BanditAttacker", attackers);
     bool leaderAdded = false;
     for (;;) {

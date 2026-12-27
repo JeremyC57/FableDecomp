@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00b1ae40   WARN STANDIN_LEAF ?GetGUIName@CPSCLight@NParticleEngine@@UBE?AVCCharString@@XZ (catalog _global::GetName_Light; names another function)
+00b1ae40   RELOCATION_MATCH PASS   GetName_Light
+
+WINS: 1
+  00b1ae40 RELOCATION_MATCH _global::?GetGUIName@CPSCLight@NParticleEngine@@UBE?AVCCharString@@XZ
+addr       parity           behav  name
+00b1af40   RELOCATION_MATCH PASS   GetComponentCost
+
+WINS: 1
+  00b1af40 RELOCATION_MATCH NParticleEngine::CPSCSpline::?GetComponentCost@CPSCSpline@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+addr       parity           behav  name
+00b202c0   MATCH            PASS   GetComponentCost
+
+WINS: 1
+  00b202c0 MATCH NParticleEngine::CPSCSplineBase::?GetComponentCost@CPSCSplineBase@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z

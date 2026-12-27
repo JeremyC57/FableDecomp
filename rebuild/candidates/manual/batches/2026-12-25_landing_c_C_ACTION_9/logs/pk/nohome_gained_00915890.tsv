@@ -1,0 +1,15 @@
+??$GetTC@VCTCUserActionPointBase@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCUserActionPointBase@@@Z
+??$_Destroy@PAPBVCCharString@@@std@@YAXPAPBVCCharString@@0@Z
+??$__destroy@PAPBVCCharString@@PBV1@@std@@YAXPAPBVCCharString@@00@Z
+??$__destroy_aux@PAPBVCCharString@@@std@@YAXPAPBVCCharString@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPBVCCharString@@PBV1@V?$allocator@PBVCCharString@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@QAE@XZ
+??1?$allocator@PBVCCharString@@@std@@QAE@XZ
+??1?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@QAE@XZ
+??1CCreatureAction_PickUpGoods@@UAE@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+?begin@?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@QAEPAPBVCCharString@@XZ
+?deallocate@?$allocator@PBVCCharString@@@std@@QAEXPAPBVCCharString@@I@Z

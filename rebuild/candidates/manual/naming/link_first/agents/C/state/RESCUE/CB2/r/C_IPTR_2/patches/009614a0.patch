@@ -1,0 +1,51 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupBanditKingLunge_IsRunnable_009614a0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupBanditKingLunge_IsRunnable_009614a0.cpp
+index c9f0065..5f9f0e9 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupBanditKingLunge_IsRunnable_009614a0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupBanditKingLunge_IsRunnable_009614a0.cpp
+@@ -27,20 +27,16 @@ class CPlayer
+ //   GetMainPlayerNumber 0x00449700).
+ #include "engine/CPlayerManager.h"
+ 
+-class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer    // CIntelligentPointer<CThingCreatureBase>, vtable 0x01231C4C
+-{
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) { SetPItem((CBaseObject*)item); }
+-};
+ 
+ class CAIBrain
+ { public:
+     unsigned char _pad[0x18];
+     CThing* Creature;                               // +0x18
++    CThing* GetCreature() const { return Creature; }
+ };
+ 
+ // squared XY distance between two positions (Y term evaluated first by VC7.1; arguments evaluate right to left,
+@@ -57,7 +53,7 @@ struct CAIStateGroup_BanditKingLunge
+     virtual void v00();
+     CAIBrain* PBrain;                               // +0x04
+     unsigned char _pad08[0x0c];                     // +0x08
+-    CBaseIntelligentPointer PTargetThing;           // +0x14
++    CIntelligentPointer<CThingPlayerCreature> PTargetThing;           // +0x14
+     CPlayerManager* GetPPlayerManager();            // 0x008FCF90
+ protected:
+     bool CanLungeAtPlayer(CThing* hero);            // 0x009613A0 ?CanLungeAtPlayer@CAIStateGroup_BanditKingLunge@@IAE_NPAVCThing@@@Z (protected)
+@@ -67,11 +63,11 @@ public:
+ 
+ bool CAIStateGroup_BanditKingLunge::IsRunnable()
+ {
+-    CThing* hero = GetPPlayerManager()->GetMainPlayer().GetPControlledCreature();
++    CThingPlayerCreature* hero = GetPPlayerManager()->GetMainPlayer().GetPControlledCreature();
+     if (CanLungeAtPlayer(hero)
+-        && GetDistanceSquaredXY(hero->GetPos(), PBrain->Creature->GetPos()) < 16.0f)
++        && GetDistanceSquaredXY(hero->GetPos(), PBrain->GetCreature()->GetPos()) < 16.0f)
+     {
+-        PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointerThing(hero).GetPItem())));
++        PTargetThing = CIntelligentPointer<CThingPlayerCreature>(hero);
+         return true;
+     }
+     return false;

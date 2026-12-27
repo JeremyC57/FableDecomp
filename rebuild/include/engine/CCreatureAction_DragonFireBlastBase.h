@@ -1,5 +1,10 @@
 #ifndef FABLE_ENGINE_CCREATUREACTION_DRAGONFIREBLASTBASE_H
 #define FABLE_ENGINE_CCREATUREACTION_DRAGONFIREBLASTBASE_H
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONFIREBLASTBASE
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#endif
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONFIREBLASTBASE
 // Retail opt-in (egod e12, row 0x008F3310 CCreatureAction_DragonFireBlastBase::PerformAction): RTTI .?AVCCreatureAction_DragonFireBlastBase@@
 // : CCombatActionBase (ghidra_out/rtti_bases.tsv; vtable 0x01293F9C); Ego_r.pdb members PShot (CIntelligentPointer<CThing>, Ego_r +300 =
@@ -12,14 +17,28 @@
 #include "engine/CEnginePrimitiveHandle.h"
 class CThingCreatureBase; class CThing;
 class CCreatureAction_DragonFireBlastBase : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONFIREBLASTBASE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    virtual bool IsPreventingLookTurning() const;
+    virtual void PerformAction();
+#endif
+public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONFIREBLASTBASE_CONSTRUCTORS
+    // Opt-in (account C, 2026-12-25), off by default: the constructors as in Ego_r.pdb and FableWin.pdb.
+    CCreatureAction_DragonFireBlastBase(const CCreatureAction_DragonFireBlastBase& other);   // 0x00953D60
+#endif
     CCreatureAction_DragonFireBlastBase(CThingCreatureBase& creature, CThing& target);   // 0x00953630
 #ifdef FABLE_RETAIL_JACKDRAGON_HOVER_PASS27
     virtual ~CCreatureAction_DragonFireBlastBase();
 #endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONFIREBLASTBASE
     virtual void PerformAction();                                                       // 0x008F3310
+#endif
 #ifdef FABLE_RETAIL_JACKDRAGON_NATIVE_ACTION_SLOTS_PASS27
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONFIREBLASTBASE
     virtual bool IsPreventingLookTurning() const;
+#endif
 #endif
 protected:
     CIntelligentPointer<CThing> PShot;                       // +0x114
@@ -46,20 +65,40 @@ class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 #pragma pack(push, 1)
 class CCreatureAction_DragonFireBlastBase : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONFIREBLASTBASE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    CCreatureAction_DragonFireBlastBase(CThingCreatureBase &, CThing &);
+public:
+    virtual bool IsPreventingLookTurning() const;
+    virtual void PerformAction();
+#endif
+public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONFIREBLASTBASE
     virtual void PerformAction();                                         // slot 3 0x008F3310 ?PerformAction@CCreatureAction_DragonFireBlastBase@@UAEXXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONFIREBLASTBASE
     virtual bool IsPreventingLookTurning() const;                         // slot 50 0x009536C0 ?IsPreventingLookTurning@CCreatureAction_DragonFireBlastBase@@UBE_NXZ
+#endif
 public:
     unsigned char PShot[0x8];                                // +0x114 CIntelligentPointer<CThing>
     unsigned char Line1[0x8];                                // +0x11c CEnginePrimitiveHandle
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_DragonFireBlastBase) == 0x124);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonFireBlastBase, PShot) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DragonFireBlastBase, Line1) == 0x11c);
+FABLE_STATIC_ASSERT_AT(57, sizeof(CCreatureAction_DragonFireBlastBase) == 0x124);
+FABLE_STATIC_ASSERT_AT(58, offsetof(CCreatureAction_DragonFireBlastBase, PShot) == 0x114);
+FABLE_STATIC_ASSERT_AT(59, offsetof(CCreatureAction_DragonFireBlastBase, Line1) == 0x11c);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_DragonFireBlastBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONFIREBLASTBASE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_DragonFireBlastBase(CThingCreatureBase &, CThing &);
+public:
+    virtual bool IsPreventingLookTurning() const;
+    virtual void PerformAction();
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _pad_0x04[0x4];                            // +0x04

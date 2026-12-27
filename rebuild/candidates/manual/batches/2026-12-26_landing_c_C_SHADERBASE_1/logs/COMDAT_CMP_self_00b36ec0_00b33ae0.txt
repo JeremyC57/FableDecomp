@@ -1,0 +1,9 @@
+selection	2	2	same
+size	1345	1345	same
+value	0	0	same
+bytes	83a15a2aa87b254131c626c4a0851314822b24bf	83a15a2aa87b254131c626c4a0851314822b24bf	same
+relocs	3	3	same
+  reloc	+e	type 6	??_7CPixelShader@@6B@
+  reloc	+26	type 6	??_7CShaderBase@@6B@
+  reloc	+53d	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+IDENTICAL

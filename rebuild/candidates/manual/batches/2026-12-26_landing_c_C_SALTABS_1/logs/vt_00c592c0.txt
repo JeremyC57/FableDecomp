@@ -1,0 +1,5 @@
+00c592c0.obj ??_7CSalLimiter@@6B@ retail 012b8f64 slots 1 OK notes 0
+  BINDING_BY_KIT 012b8f64: HEAD binds no such name; HEAD's names of this address: ??_7CLimiter@@6B@, ??_7CVtable_012b8f64@@6B@
+  BOUND 012b8f64 from the landed bindings; stored by the instruction at 00c592c0, 00c5957d, 00c595a8
+  0 OK 00c595a0 ??_ECSalLimiter@@UAEPAXI@Z ??_G by name
+GATE2 OK

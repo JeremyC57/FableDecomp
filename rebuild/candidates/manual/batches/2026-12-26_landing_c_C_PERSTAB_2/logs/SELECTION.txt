@@ -1,0 +1,4 @@
+SELECTION_CHANGE 00619050 NODUPLICATES -> ANY NOT STATED (template) ?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXIABVCUIMiniMapMarker@CTCInventoryMap@@@Z
+SELECTION_CHANGE 00619220 NODUPLICATES -> ANY NOT STATED (template) ?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXI@Z
+SELECTION_CHANGE 006193b0 NODUPLICATES -> ANY NOT STATED (template) ?Resize@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXJ@Z
+SELECTION_CHANGE summary: 9 rows measured, 6 unchanged, 3 changed, 0 not measured

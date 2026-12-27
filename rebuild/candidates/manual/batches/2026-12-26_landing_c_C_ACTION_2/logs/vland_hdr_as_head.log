@@ -1,0 +1,28 @@
+addr       parity           behav  name
+008c8c30   RELOCATION_MATCH PASS   FinishAction
+008c91e0   RELOCATION_MATCH PASS   FinishAction
+008c9620   RELOCATION_MATCH PASS   CCreatureAction_BanditKingUnstuck
+
+WINS: 3
+  008c8c30 RELOCATION_MATCH CCreatureAction_BanditKingLunge::?FinishAction@CCreatureAction_BanditKingLunge@@UAEXXZ
+  008c91e0 RELOCATION_MATCH CCreatureAction_BanditKingStuckGetHit::?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ
+  008c9620 RELOCATION_MATCH CCreatureAction_BanditKingUnstuck::??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z
+addr       parity           behav  name
+008c8f70   RELOCATION_MATCH PASS   FinishAction
+008c94d0   RELOCATION_MATCH PASS   CCreatureAction_BanditKingStuck
+008c96d0   WARN STANDIN_LEAF ??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z (catalog CCreatureAction_BanditKingUnstuck::`scalar_deleting_destructor'; names another function)
+008c96d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  008c8f70 RELOCATION_MATCH CCreatureAction_BanditKingStuck::?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ
+  008c94d0 RELOCATION_MATCH CCreatureAction_BanditKingStuck::??0CCreatureAction_BanditKingStuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@JPAV2@2@Z
+  008c96d0 RELOCATION_MATCH CCreatureAction_BanditKingUnstuck::??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z
+addr       parity           behav  name
+008c91b0   RELOCATION_MATCH PASS   CCreatureAction_BanditKingStuckGetHit
+008c95b0   RELOCATION_MATCH PASS   CCreatureAction_BanditKingUnstuck
+008c98e0   RELOCATION_MATCH PASS   Clone
+
+WINS: 3
+  008c91b0 RELOCATION_MATCH CCreatureAction_BanditKingStuckGetHit::??0CCreatureAction_BanditKingStuckGetHit@@QAE@XZ
+  008c95b0 RELOCATION_MATCH CCreatureAction_BanditKingUnstuck::??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  008c98e0 RELOCATION_MATCH CCreatureAction_BanditKingUnstuck::?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ

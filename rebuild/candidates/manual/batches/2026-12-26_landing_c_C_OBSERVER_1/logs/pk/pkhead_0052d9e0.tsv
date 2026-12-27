@@ -1,0 +1,6 @@
+# leaf ??0CObserver@NUISystem@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?_M_empty_initialize@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$_Rb_tree_base@W4EEvent@NUISystem@@V?$allocator@W4EEvent@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ
+EQ	EQ	0052e1a0	c	pickany	54	54	n	n	??0?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ
+NEQ	NEQ	0052e2f0	b,c	pickany	30	39	n	y	??_GCObserver@NUISystem@@UAEPAXI@Z

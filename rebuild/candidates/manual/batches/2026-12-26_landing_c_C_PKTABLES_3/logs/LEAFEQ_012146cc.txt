@@ -1,0 +1,12 @@
+LEAFEQ_EH funclet: label $L630 in HEAD, $L4978 in new, at section 1 (.text$x) +0xb
+LEAFEQ_EH map line used: ??1CContainerRoot_00c37da0@@QAE@XZ -> ??1?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainer_00c37da0@@QAE@XZ -> ??1CAmbientSourceList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CMember_00c37da0@@QAE@XZ -> ??1CEmitterKey@@QAE@XZ
+LEAFEQ_EH map line used: ??1CTCActivationTrigger_00c37da0@@QAE@XZ -> ??1CSoundEmitter@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerRoot_00c37da0@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ??_7CContainer_00c37da0@@6B@ -> ??_7CAmbientSourceList@@6B@
+LEAFEQ_EH map line used: ??_7CTCActivationTrigger_00c37da0@@6B@ -> ??_7CSoundEmitter@@6B@
+LEAFEQ_EH map line used: ?ReleasePredicate@CTCActivationTrigger_00c37da0@@QAEXPAX@Z -> ?DestroyEntry@CSoundEmitter@@QAEXPAX@Z
+LEAFEQ_EH map line used: __ehhandler$??1CTCActivationTrigger_00c37da0@@QAE@XZ -> __ehhandler$??1CSoundEmitter@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 8 in new
+LEAFEQ PASS (--eh: leaf 199 bytes, 2 tied and 0 named sections, 92 bytes, 19 relocations, 9 map lines used)

@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionCastBattleCharge_CCreatureActionCastBattleCharge_008ce290.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionCastBattleCharge_CCreatureActionCastBattleCharge_008ce290.cpp
+@@ -24,7 +24,7 @@
+     unsigned char _body[0x114 - 4];
+     CCombatActionBase(long actionCode);                                                                         // 0x00857E40
+     CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);                     // 0x00858030
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);     // 0x00857F30
++    CCombatActionBase(CThingCreatureBase& owner, CThing& target, long actionCode, const CSoundPair& sound);     // 0x00857F30
+ };
+ 
+ #pragma pack(push, 1)
+@@ -44,7 +44,7 @@
+ #pragma pack(pop)
+ 
+ CCreatureAction_CastBattleCharge::CCreatureAction_CastBattleCharge(CThingCreatureBase& owner, CThing& target, bool isZTargetting, long level)
+-    : CCombatActionBase(&owner, &target, 150, CSoundPair())
++    : CCombatActionBase(owner, target, 150, CSoundPair())
+     , Override(0)
+     , Level(level)
+     , IsZTargetting(isZTargetting)

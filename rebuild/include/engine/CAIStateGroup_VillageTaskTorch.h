@@ -15,10 +15,12 @@ private:
  CTCVillageMember * PTCVillageMember;
  CIntelligentPointer<CVillageTaskTorch> PTask;
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKTORCH_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FF9F2), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
  CAIStateGroup_VillageTaskTorch(const CAIStateGroup_VillageTaskTorch & p0);
  CAIStateGroup_VillageTaskTorch();
  virtual ~CAIStateGroup_VillageTaskTorch();
  CAIStateGroup_VillageTaskTorch & operator=(const CAIStateGroup_VillageTaskTorch & p0);
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_VillageTaskTorch)==32);
+FABLE_STATIC_ASSERT_AT(23, sizeof(CAIStateGroup_VillageTaskTorch)==32);
 #endif

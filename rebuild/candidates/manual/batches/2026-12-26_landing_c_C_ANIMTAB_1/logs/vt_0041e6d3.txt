@@ -1,0 +1,7 @@
+0041e6d3.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 OK notes 0
+  2 OK 0041cce4 ??_ECAnimFilterBase@@UAEPAXI@Z ??_G bytes EQ (29)
+0041e6d3.obj ??_7CAnimFilterNoGroup@@6B@ retail 0122ffdc slots 3 OK notes 0
+  2 OK 00429a45 ??_ECAnimFilterNoGroup@@UAEPAXI@Z ??_G bytes EQ (29)
+0041e6d3.obj ??_7CSurface@@6B@ retail 0122f84c slots 1 OK notes 0
+  0 OK 0041c9c0 ??_ECSurface@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

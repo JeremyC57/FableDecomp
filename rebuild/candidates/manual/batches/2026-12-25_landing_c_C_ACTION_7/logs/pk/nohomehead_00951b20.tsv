@@ -1,0 +1,9 @@
+??0C3DVector@@QAE@MMM@Z
+??0CVector3DList@@QAE@XZ
+??1CVector3DList@@QAE@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ
+?GetPhysicsTC@CThing@@QAEPAUCTCPhysicsBase@@XZ
+?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+?IsDead@CThing@@QBE_NXZ
+?WorldRandomRange@@YAJPAKK@Z

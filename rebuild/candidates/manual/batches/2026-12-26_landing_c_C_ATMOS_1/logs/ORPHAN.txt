@@ -1,0 +1,55 @@
+orphan check: 50 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13751 live self addresses added)
+orphan check: 50 symbols lose their last address
+orphan check: 788 landed candidate objects
+orphan check: preprocessor cache 782 hits, 268 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 753 hits (262 of them thin rows read from their unit), 35 compiled ($S/orphan_cache)
+  ??0CCombatActionBase@N_00c2cbd0@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CConstraintRepeat_00c38470@@QAE@PAUCProgram_00c38470@@PAXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDiceController@@QAE@PAVPKCDeferredBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDiceGameState@@QAE@PAVPKCDeferredBank@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDiceRuleSet@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CDiceSeedPair@@QAE@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CConstraintRepeat_00c38470@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CDiceController@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CDiceGameState@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CResourceEntry@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CResourceMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CConstraintBase_00c38470@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CConstraintRepeat_00c38470@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CConstraintSlot_00c38470@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CDiceQuadBase@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CDiceRuleHolderA@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CDiceRuleHolderB@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CDiceRuleHolderBase@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCBaseShell@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CTarget_00c149e0@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c36590@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c37130@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c38470@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatActionBase@N_00c2cbd0@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c14f90@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c37da0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardToMember_00c14c30@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberAddress_00c147f0@T@@QAEPAUSub@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberAddress_00c14800@T@@QAEPAUSub@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberAddress_00c14810@T@@QAEPAUSub@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMixerConfiguration@CConstraintRepeat_00c38470@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Handle@COptionalHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HandleBlockParryEvent@CCombat_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Has@CTarget_00c14970@@QAE_NPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseDevice@CInputManagerDX_00c088d0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseEntry@CResourceRegistry@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseTarget@CEntryOwner_00c14ad0@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@CEntryList_00c14ad0@@QAEXPAUCEntry_00c14ad0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Run_00c088d0@Sub@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c2bea0@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetEntryValue@CResourceRegistry@@QAEXKJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOptionCC@PKCDeferredBank@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOptionCD@PKCDeferredBank@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext_00c148c0@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CTarget_00c148c0@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_AtmosProfileSection_0143bb14@@3PAEA: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,7 @@
+00918190.obj ??_7?$CIntelligentPointer@VCThingGameObject@@@@6B@ retail 0127b4d8 slots 1 OK notes 0
+  0 OK 008bd570 ??_E?$CIntelligentPointer@VCThingGameObject@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00918190.obj ??_7CAIStateGroupBase@@6B@ retail 01288c60 slots 14 OK notes 0
+  0 OK 008fd29b ??_ECAIStateGroupBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00918190.obj ??_7CAIStateGroup_Gaze@@6B@ retail 0128fdec slots 16 OK notes 0
+  0 OK 00918ee0 ??_ECAIStateGroup_Gaze@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

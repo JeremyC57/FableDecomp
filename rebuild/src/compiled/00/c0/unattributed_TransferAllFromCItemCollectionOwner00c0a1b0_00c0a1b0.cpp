@@ -1,18 +1,21 @@
-// Leaf: ?TransferAllFrom@CSoundSystemList@@UAEXPAV?$PKCTRList@VCScriptHost@@@@@Z
-// Retail 0x00C0A1B0. Slot 16 at 012b1c98 reserves the combined count and moves each item through list slots 11, 8 and 9. Slots 10 to 15 match 012b1c00. CSoundSystem 00c094a0 installs the registry at +4. The bank constructor 00c0edf0 adds this CScriptHost to its owner at +4 through slot 9.
-#include "libpk/PKCTRList.h"
-class CScriptHost;
+// PKCTRUnkeyedList<CStreamSoundBank>::TransferAllFrom -- reserves room for both counts, then takes every bank out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEXPAV?$PKCTRList@VCStreamSoundBank@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C0A1B0, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B1C98 (CSoundSystemList) and 0x012B1DE0, the list class below it. Classes: libpk/CSoundSystemOwner.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_BANK_CLASS_1, 2026-12-26): the function was TransferAllFrom, and its mangled name held the bank's older descriptive class name.
+#define FABLE_RETAIL_PKCTRUNKEYEDLIST
+#include "libpk/PKCTRKeyedList.h"
 
-class CSoundSystemList : public PKCTRList<CScriptHost> {
-public:
-    virtual void TransferAllFrom(PKCTRList<CScriptHost>* source);
-};
+class CStreamSoundBank;                 // the item: libpk/CStreamSoundBank.h
 
-void CSoundSystemList::TransferAllFrom(PKCTRList<CScriptHost>* source)
+template <class T>
+void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CScriptHost* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRUnkeyedList<CStreamSoundBank>::TransferAllFrom(PKCTRList<CStreamSoundBank>* source);

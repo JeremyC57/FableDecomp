@@ -187,14 +187,25 @@ class HomeChange(unittest.TestCase):
     def test_gate_needs_a_clean_strongdef(self):
         self.stops(self.gate(self.kit(self.GOOD), clash='CLASH\t%s (pickany) v 0x00C69930 (strong): y\n' % R1), 'not clean'); self.stops(self.gate(self.kit(self.GOOD), clash='CLASH\t00c69930 (strong) v 0x%s (pickany): y\n' % R1.upper()), 'not clean')
         self.assertEqual(self.gate(self.kit(self.GOOD), clash='CLASH\t00c69930 (strong) v 0x00C69940 (pickany): y\n')[0], 0); self.stops(self.gate(self.kit(self.GOOD), strong=False), 'no result of the strong-definition check')
-    def said(self, d, sel, objs=True, more=''):
+    def said(self, d, sel, objs=True, more='', code=0):
         self.gate(d, sel, objs=objs); m = d + '/m'; open(m, 'a').write(more)
-        r = subprocess.run([sys.executable, os.path.join(KT, 'home_change.py'), '--report', d, m], capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr); return r.stdout
+        r = subprocess.run([sys.executable, os.path.join(KT, 'home_change.py'), '--report', d, m], capture_output=True, text=True); self.assertEqual(r.returncode, code, r.stdout + r.stderr); return r.stdout
     def test_report_names_every_change(self):
         self.assertIn('%s NODUPLICATES -> ANY stated in HOME_CHANGE.tsv' % R1, self.said(self.kit(self.GOOD), (1, 2)))
         self.assertIn('%s NODUPLICATES -> ANY NOT STATED' % R1, self.said(self.kit(), (1, 2))); self.assertIn('%s NODUPLICATES -> ANY NOT STATED' % R1, self.said(tempfile.mkdtemp(dir=TMP), (1, 2)))
-        self.assertIn('%s ANY -> NODUPLICATES NOT STATED' % R1, self.said(self.kit(), (2, 1)))
+        self.assertIn('%s ANY -> NODUPLICATES NOT STATED' % R1, self.said(self.kit(), (2, 1), code=1))
         self.assertEqual(self.said(self.kit(), (1, 1)), 'SELECTION_CHANGE summary: 1 rows measured, 1 unchanged, 0 changed, 0 not measured\n')
+    def strong(self, *lines, head='address\treason', kit=None):
+        d = kit or self.kit(); open(d + '/TO_STRONG.tsv', 'w').write('\n'.join([head] + ['\t'.join(l) for l in lines]) + '\n'); return d
+    def test_report_stops_an_unstated_strong_home(self):
+        o = self.said(self.kit(), (2, 1), code=1); self.assertIn('TO_STRONG.tsv: %s goes from pick-any to strong and has no line' % R1, o)
+        self.assertIn('no line', self.said(tempfile.mkdtemp(dir=TMP), (2, 1), code=1))
+        self.assertIn('%s ANY -> NODUPLICATES stated in TO_STRONG.tsv (why)' % R1, self.said(self.strong((R1, 'why')), (2, 1)))
+        self.assertIn('no line', self.said(self.kit(self.GOOD), (2, 1), code=1))      # a line of HOME_CHANGE.tsv says nothing about this direction
+    def test_report_refuses_a_wrong_strong_line(self):
+        for sel in ((1, 1), (1, 2), (2, 2)): self.assertIn('no change from pick-any to strong was measured', self.said(self.strong((R1, 'why')), sel, code=1))
+        for d, why in ((self.strong((R1, '')), 'two filled columns'), (self.strong((R1, 'why'), (R1, 'why')), 'two lines'), (self.strong(('00b38780', 'why')), 'no row of the kit'),
+                       (self.strong((R1, 'why'), head='address'), 'the header'), (self.strong((R1.upper(), 'why')), 'two filled columns')): self.assertIn(why, self.said(d, (2, 1), code=1))
     def test_report_says_what_it_could_not_measure(self):
         o = self.said(self.kit(), (1, 2), objs=False); self.assertIn('not measured: its function is not found in the HEAD object', o); self.assertIn('0 rows measured, 0 unchanged, 0 changed, 1 not measured', o)
         x = os.path.join(TMP, 'junk.obj'); open(x, 'wb').write(b'no object'); o = self.said(self.kit(), (1, 2), more='\t'.join([R2, x, x, 'a', 'b']) + '\nshort line\n')
@@ -354,6 +365,8 @@ class Plan(unittest.TestCase):
         try:
             self.assertEqual(RB.site_options(d, ROW, [('b', '00402000')]), []); open(d + '/LEAFEQ_SITE.tsv', 'w').write('\t'.join(LS.HEAD) + '\n' + '\t'.join(Site.LINE) + '\n'); self.assertEqual(RB.site_options(d, F, []), [])
             o = RB.site_options(d, ROW, [('b', '00402000')]); self.assertEqual(o[:2], ['--site', ROW]); self.assertEqual(LS.bindings(o[3]), {'a': {'00401000'}}); self.assertEqual(LS.bindings(o[4]), {'a': {'00401000'}, 'b': {'00402000'}})
+            o = RB.site_options(d, ROW, [('b', '00402000'), ('b', ''), ('c', '')]); self.assertEqual(LS.bindings(o[4]), {'a': {'00401000'}, 'b': {'00402000'}})   # a pair without an address is no table line
+            o = RB.site_options(d, ROW, [('b', '00402000'), ('b', '00403000')]); self.assertEqual(LS.bindings(o[4])['b'], {'00402000', '00403000'})   # two addresses stay two
         finally: RB.head_bytes = keep
     def test_refusals(self):
         self.assertIn('no thin row', RB.funclet_plan(F, FUN, FUN, {}, set(), {P: '??1A@@QAE@XZ'}, self.HSY, self.MP, '')[3])

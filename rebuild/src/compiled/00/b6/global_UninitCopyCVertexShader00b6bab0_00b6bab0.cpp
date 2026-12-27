@@ -1,6 +1,7 @@
 // std::__uninitialized_copy(CVertexShader*, ..) -- STLport 4.6, explicit instantiation of the shared template
 // Leaf: ??$__uninitialized_copy@PAVCVertexShader@@PAV1@@std@@YIPAVCVertexShader@@PAV1@00ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B6BAB0, length 53 bytes, `ret 8`.
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_RETAIL_CVERTEXSHADER
 #define FABLE_RETAIL_CVERTEXSHADER_COPYCTOR

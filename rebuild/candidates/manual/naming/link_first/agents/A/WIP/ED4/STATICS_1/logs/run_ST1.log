@@ -1,0 +1,90 @@
+copied from the shared cache: 0
+base b5e48ec617 docs: the alignment rule is built and waits for the owner's word
+prep: 81 kit addresses, 71 owner rows, 95 lines (34 with no wrong spelling at HEAD), 0 left
+catalog lines applied: 0
+0122ac30: its self _$E2 is a file static in the new object; the name at 012288b0,012288c0,012288d0 is another function
+0122add0: its self _$E2 is a file static in the new object; the name at 012288b0,012288c0,012288d0 is another function
+0122ade0: its self _$E2 is a file static in the new object; the name at 012288b0,012288c0,012288d0 is another function
+0122adf0: its self _$E2 is a file static in the new object; the name at 012288b0,012288c0,012288d0 is another function
+0122ae30: its self _$E2 is a file static in the new object; the name at 012288b0,012288c0,012288d0 is another function
+definer_check: 38 deletes, 0 kept because a landed row outside the kit still defines or references the spelling
+OPTION_S lines: 28 (28 found by the tool)
+build: 50 rows proven, 61 renames, 55 leafeq, 15 self respells, 43 table lines, 17 predicted moves (tracker check: 26 mismatches, 0 agree->open (FINDINGS.tsv)), 0 lines left
+-- FINDINGS
+address	source	move	note
+012289b0	tracker	standin->agree_std	predicted no move
+01228a50	tracker	split_unknown->standin	predicted no move
+01228eec	tracker	split_unknown->standin	predicted no move
+01228f4d	tracker	split_unknown->standin	predicted no move
+01228f57	tracker	split_unknown->standin	predicted no move
+01228f61	tracker	split_unknown->standin	predicted no move
+01229250	tracker	split_unknown->standin	predicted no move
+01229340	tracker	standin->agree_std	predicted no move
+01229560	tracker	split_unknown->standin	predicted no move
+012295a0	tracker	split_unknown->standin	predicted no move
+0122a680	tracker	split_unknown->standin	predicted no move
+0122aa00	tracker	split_unknown->agree_std	predicted no move
+0122ac30	tracker	split_unknown->standin	predicted no move
+0122add0	tracker	split_unknown->standin	predicted no move
+0122ade0	tracker	split_unknown->standin	predicted no move
+0122adf0	tracker	split_unknown->standin	predicted no move
+0122ae30	tracker	split_unknown->standin	predicted no move
+013b8b4c	tracker	split_unknown->agree_unverified	predicted no move
+013b8b70	tracker	split_unknown->agree_unverified	predicted no move
+013b8b74	tracker	split_unknown->agree_unverified	predicted no move
+013b8b78	tracker	split_unknown->agree_unverified	predicted no move
+013ba898	tracker	split_unknown->agree_unverified	predicted no move
+013ba8d8	tracker	split_fixable->agree_pdb	predicted no move
+013bafcc	tracker	standin->agree_unverified	predicted no move
+013ca618	tracker	split_unknown->agree_descriptive	predicted no move
+0143bafc	tracker	split_unknown->agree_descriptive	predicted no move
+-- builder's EXPECTED_MOVES
+address	from	to
+00696970	split_unknown	agree_std
+007ae0e0	split_unknown	agree_std
+009a5800	split_fixable	agree_pdb
+00b83970	split_unknown	agree_std
+00b83d30	split_fixable	agree_pdb
+013b8678	agree_std	agree_pdb
+013b8ad4	split_unknown	agree_std
+013b8c1c	split_unknown	agree_std
+013ba888	split_unknown	agree_std
+013ba8c8	split_unknown	agree_std
+013babb4	split_fixable	agree_pdb
+013babbc	split_fixable	agree_pdb
+013bae50	split_unknown	agree_std
+013bae5c	split_unknown	agree_std
+013cb4fc	standin	agree_pdb
+013d2e2c	split_fixable	agree_pdb
+014378b8	split_unknown	agree_pdb
+FINDING NOT TAKEN 01228a50	tracker	split_unknown->standin	predicted no move
+FINDING NOT TAKEN 01228eec	tracker	split_unknown->standin	predicted no move
+FINDING NOT TAKEN 01228f4d	tracker	split_unknown->standin	predicted no move
+FINDING NOT TAKEN 01228f57	tracker	split_unknown->standin	predicted no move
+FINDING NOT TAKEN 01228f61	tracker	split_unknown->standin	predicted no move
+FINDING NOT TAKEN 01229250	tracker	split_unknown->standin	predicted no move
+FINDING NOT TAKEN 01229560	tracker	split_unknown->standin	predicted no move
+FINDING NOT TAKEN 012295a0	tracker	split_unknown->standin	predicted no move
+FINDING NOT TAKEN 0122a680	tracker	split_unknown->standin	predicted no move
+FINDING NOT TAKEN 0122ac30	tracker	split_unknown->standin	predicted no move
+FINDING NOT TAKEN 0122add0	tracker	split_unknown->standin	predicted no move
+FINDING NOT TAKEN 0122ade0	tracker	split_unknown->standin	predicted no move
+FINDING NOT TAKEN 0122adf0	tracker	split_unknown->standin	predicted no move
+FINDING NOT TAKEN 0122ae30	tracker	split_unknown->standin	predicted no move
+moves 29 to descriptive 0 from findings 12
+-- class tables
+  00699bf0 GATE2 BAD: 00699bf0.obj ??_7CAIGameCameraBase@@6B@ retail 0125c1f4 slots 1 BAD notes 1;  0 BAD 00bfea08 ??_ECAIGameCameraBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_;00699bf0.obj ??_7CGameCameraManager@@6B@ retail 0125c754 slots 1 BAD notes 1;
+  008cff60 GATE2 BAD: 008cff60.obj ??_7CGameScriptThing@@6B@ retail 012852cc slots 2 BAD notes 1;  0 BAD 008d4720 ??_ECGameScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (40; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G;  1 BAD 008cfdf0 ?v00@CGameScriptThing@@UAEXXZ want ?GetName@CGameScriptThing@@UBEABVCCharString@@XZ;
+class tables with the kit's name tables: 3 objects, 2 bad
+## strict
+multi-target before 25 after 25 new []
+self lines 15
+strict leaf + headers: 51 / 51 MATCH or RELOCATION_MATCH with PASS
+## pre-check
+moves 43 expected 42
+[step stop] 05:35:52 +79s
+CHAIN_STOP tracker
+CHAIN_STOP tracker
+?? ghidra_out/labels_kits_E4_STATICS_1_2026-12-26.tsv
+## END pre-check did not pass
+BUILDDONE

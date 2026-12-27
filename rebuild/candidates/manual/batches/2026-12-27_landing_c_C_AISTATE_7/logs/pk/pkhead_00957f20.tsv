@@ -1,0 +1,4 @@
+# leaf ?IsRunnable@CAIStateGroup_MinionReactToBurglary@@UAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetPHome@CHomeOwner@@QAEPAVCBaseObject@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ

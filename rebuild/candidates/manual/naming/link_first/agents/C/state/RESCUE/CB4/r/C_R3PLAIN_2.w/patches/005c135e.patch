@@ -1,0 +1,47 @@
+--- a/rebuild/src/compiled/00/5c/std_copybackward_005c135e.cpp
++++ b/rebuild/src/compiled/00/5c/std_copybackward_005c135e.cpp
+@@ -1,5 +1,5 @@
+ // std::__copy_backward(NInventory::CItem* first, NInventory::CItem* last, NInventory::CItem* result, const random_access_iterator_tag&, int*) -- STLport random-access copy_backward over inventory items: assign each item from the back through CItem::operator=, return the new start of the destination
+-// Leaf: ??$__copy_backward@
++// Leaf: ??$__copy_backward@PAVCItem@NInventory@@PAV12@H@std@@YIPAVCItem@NInventory@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+ // Retail: Fable.exe @ 0x005C135E, 50 bytes, `ret 0Ch`: __fastcall (/Gr algorithm TU) -- first in ecx, last in edx (kept in
+ // esi), result, the iterator-tag reference and the distance-type pointer on the stack. Callers: vector<CItem> insert/erase
+ // helpers @ 0x005C1495 and 0x005C28A7. The catalog label `_Copy_backward<CArray<unsigned_short>*,...>` is propagated: the
+@@ -12,24 +12,15 @@
+ // Shape: size TU (`push 14h ; pop ecx` divisor, `sub dword ptr [esp+0Ch],14h`): `result` is decremented IN its argument slot
+ // and re-read for ecx before `last` (esi) steps back -- the left operand of the assignment is evaluated first.
+ #pragma optimize("s", on)
+-#include "engine/CItem.h"
+-namespace std {
+-struct input_iterator_tag {};
+-struct forward_iterator_tag : public input_iterator_tag {};
+-struct bidirectional_iterator_tag : public forward_iterator_tag {};
+-struct random_access_iterator_tag : public bidirectional_iterator_tag {};
+-}
+-struct CItem_Assignable : CItem {
+-    CItem_Assignable& operator=(const CItem_Assignable& other);       // 0x005C0C24
+-};
+-namespace std {
+-template <class RandomAccessIter, class BidirectionalIter, class Distance>
+-BidirectionalIter __fastcall __copy_backward(RandomAccessIter first, RandomAccessIter last, BidirectionalIter result,
+-                                             const random_access_iterator_tag&, Distance*)
+-{
+-    for (Distance n = last - first; n > 0; --n)
+-        *--result = *--last;
+-    return result;
+-}
+-template CItem_Assignable* __fastcall __copy_backward(CItem_Assignable*, CItem_Assignable*, CItem_Assignable*, const random_access_iterator_tag&, int*);
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
++#define FABLE_RETAIL_THEME_FILL_HELPERS_PASS30
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#include "engine/NInventory_CTCInventoryBase.h"
++#include "stlport/fable_containers.h"
++template NInventory::CItem* __fastcall std::__copy_backward(NInventory::CItem*, NInventory::CItem*, NInventory::CItem*, const std::random_access_iterator_tag&, int*);

@@ -1,0 +1,9 @@
+# leaf ??_GCEventChildHurtGoToMother@NEntityEvents@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEventBase@NEntityEvents@@UAE@XZ
+NEQ	NEQ	0057a502	c	pickany	31	29	n	y	??_GCEventBase@NEntityEvents@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEventBase@NEntityEvents@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+EQ	EQ	0048a4f0	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CEventChildHurtGoToMother@NEntityEvents@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	49	-	n	n	?MakeOne_00915720@@YAPAXXZ

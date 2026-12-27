@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_RemovePhysicalShieldSpell : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_REMOVEPHYSICALSHIELDSPELL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_RemovePhysicalShieldSpell(CThingCreatureBase& creature);   // 0x008BB890
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008BA7E0 ?PerformAction@CCreatureAction_RemovePhysicalShieldSpell@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008BE4F0 ?Clone@CCreatureAction_RemovePhysicalShieldSpell@@UBEPAVCCreatureActionBase@@XZ
@@ -28,7 +33,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_RemovePhysicalShieldSpell) == 0x114);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CCreatureAction_RemovePhysicalShieldSpell) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_RemovePhysicalShieldSpell {

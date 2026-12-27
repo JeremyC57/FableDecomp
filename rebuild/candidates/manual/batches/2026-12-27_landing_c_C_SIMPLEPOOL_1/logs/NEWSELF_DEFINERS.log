@@ -1,0 +1,9 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 1884 landed candidate objects
+orphan check: preprocessor cache 2115 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1884 hits (231 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CSimpleMemoryPool@@QAE@KK@Z: 17 landed objects define or reference it, 17 not cleared
+  ??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ: 18 landed objects define or reference it, 18 not cleared
+  ?Reset@CSimpleMemoryPool@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared

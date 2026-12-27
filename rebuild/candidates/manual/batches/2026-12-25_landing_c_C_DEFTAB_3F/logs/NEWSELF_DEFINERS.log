@@ -1,0 +1,45 @@
+orphan check: 41 symbols to census (--symbols)
+orphan check: 34833 landed candidate objects
+orphan check: preprocessor cache 36369 hits, 91 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34814 hits (1627 of them thin rows read from their unit), 19 compiled ($S/orphan_cache)
+  ??$Transfer@VCCombatAbilityData@@@CPersistContext@@QAEXAAVCCombatAbilityData@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCombatAbilityMeleeAttackData@@QAE@W4ECombatAbilityInterfaceType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCombatAbilityStrafeDef@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CRegionScriptDef@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CBuyableHouseDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CContainerRewardHeroDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CHeroMarriageDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesBerserkDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesBulletTimeDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSpecialAbilitiesLightningSpellDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTattooDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTavernGameSpotTheAdditionDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTrophyDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CCombatAbilityData@@QAEAAV0@ABV0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??4CCombatAbilityMeleeAttackData@@QAEAAV0@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCActivateQuestDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCBedDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCBuyableHouseDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCarrySlotDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCContainerRewardHeroDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCHeroMarriageDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCOpinionOfHeroDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpecialAbilitiesBerserkDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpecialAbilitiesBulletTimeDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpecialAbilitiesLightningSpellDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTattooDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTavernGameSpotTheAdditionDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTrophyDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVillageDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CActivateQuestDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CCombatAbilityBlockCounterAttackDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CCombatAbilityFlourishCounterAttackDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CCombatAbilityBlockCounterAttackDef@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CCombatAbilityFlourishCounterAttackDef@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CCombatAbilityStrafeDef@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CContainerRewardHeroDef@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CInventoryItemDef@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CActivateQuestDef@@UAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CCombatAbilityAttackBase@@UAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CCombatAbilityUseProjectileWeaponDef@@UAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CHeroMarriageDef@@UAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared

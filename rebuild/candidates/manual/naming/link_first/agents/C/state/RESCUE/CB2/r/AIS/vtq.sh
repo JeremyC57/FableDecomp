@@ -1,0 +1,3 @@
+# vtq.sh KIT [ROW..] : class tables of the trial objects against Fable.exe (no comparison with HEAD): r/KIT/vtq.txt
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; . $L/e.sh; K=$1; shift; R=$L/r/$K; mkdir -p $R/vtq; W=$S/wt_cb2_h; cd $W; export FABLE_ROOT=$W VTG_HEAD_BINDINGS=$W/rebuild/oracles/reloc_bindings.tsv; X=$R/vtq/extra.tsv; cp $R/new_names.tsv $X 2>/dev/null || : > $X
+for a in ${@:-$(cat $R/in.txt)}; do [ -f $R/e/$a.obj ] || { echo "$a no object"; continue; }; VTG_EXTRA=$X nice -n 12 python3 -B $LT/coordinator/vtgate2.py $R/e/$a.obj > $R/vtq/$a.txt 2>&1; echo "$a $(tail -1 $R/vtq/$a.txt) | $(grep -c '??_7' $R/vtq/$a.txt) tables | $(grep -E ' BAD ' $R/vtq/$a.txt | head -3 | cut -c1-170 | tr '\n' ';')"; done > $R/vtq.txt

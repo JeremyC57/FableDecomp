@@ -1,0 +1,48 @@
+## pre-check
+moves 43 expected 43
+KIT_E4_STATICS_1_PRECHECK_PASS
+?? ghidra_out/labels_kits_E4_STATICS_1_2026-12-26.tsv
+## kit tests
+## handover
+objects: 50 of 50
+== new-self scan
+rc 0
+new-self definers (N4_TOOLS3): 679 landed objects outside the kit define 1 of the 1 new selves (orphan cache census)
+strong-definition pre-check: 50 row objects, 89 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 15 new selves (15 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+== call targets (gate step 4c)
+CALLTARGETS E4_STATICS_1: 55 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 41 funclet rows left out
+== slot names
+SLOT_CHECK OK: 0 generated rows, 0 in class-table slots, 0 with a real or possible name
+== class tables (vtgate2 with the name tables as the kit leaves them)
+  00699bf0 GATE2 BAD: 00699bf0.obj ??_7CAIGameCameraBase@@6B@ retail 0125c1f4 slots 1 BAD notes 1;  0 BAD 00bfea08 ??_ECAIGameCameraBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_;00699bf0.obj ??_7CGameCameraManager@@6B@ retail 0125c754 slots 1 BAD no
+  008cff60 GATE2 BAD: 008cff60.obj ??_7CGameScriptThing@@6B@ retail 012852cc slots 2 BAD notes 1;  0 BAD 008d4720 ??_ECGameScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (40; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G;  1 BAD 008cfdf0 ?v00@CGameScriptThing@@UAEXXZ want ?GetName@CGameScript
+class tables with the kit's name tables: 3 objects, 2 bad
+== calls of every new object against self_symbols and the bindings (undefined names no landed row defines and no table binds)
+undefined names not found: 6
+== files
+KIT_E4_STATICS_1_PRECHECK_PASS
+KIT_TESTS E4_STATICS_1 50 rows, 0 not PASS
+== pk_all (gate step 5)
+pk_all EQ 105 NOADDR 396 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 6; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 313 listed (unbooked, unreached; NOHOME_gained.txt)
+PKGATE E4_STATICS_1 PASS
+## ship dry
+== E4_STATICS_1 652K
+     51 fresh
+     51 replace 
+gates_pass: 
+112:- Queue subject: `land: land: 71 rows give static variables, their initializers and exit destructors their original names (E4_STATICS_1) (E4_STATICS_1)`
+      1 NOPDB 01228a50 _$E2
+      1 NOPDB 01228eec _$E2
+      1 NOPDB 01228f4d _$E2
+      1 NOPDB 01228f57 _$E2
+      1 NOPDB 01228f61 _$E2
+      1 NOPDB 01229250 _$E2
+      1 NOPDB 01229560 _$E2
+ONE_GATE kit: pre-check passed; the full gate runs at landing
+NEW LOCAL MODEL in rebuild/src/compiled/01/21/staticinit_gCStatic01228a5001228a50_0121a110.cpp: CDirtyDiscError
+STOP: new row-local class models (CDirtyDiscError); check each against rebuild/include (a view of a class that has a header, e.g. XNative over CX, is not allowed) then override SHIP_LOCALMODEL_OK=1
+ship rc 1
+## END 05:40

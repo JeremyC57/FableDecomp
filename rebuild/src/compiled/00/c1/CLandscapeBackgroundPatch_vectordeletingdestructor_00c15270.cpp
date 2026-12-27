@@ -1,15 +1,11 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?ScalarDeletingDestructor_00c15270@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c15270 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B2848 (slot 4); the table's landed class name PKCTRList<CEvent> is itself descriptive, so it is not name evidence; class not determinable.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-struct T { void Dtor_00c15150(); void* ScalarDeletingDestructor_00c15270(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c15270(unsigned flags) {
-    this->Dtor_00c15150();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// PKCTRList<CSoundAtmosChannel>::`scalar deleting destructor'(unsigned int) -- runs the destructor 0x00C15150 and frees the object when bit 0 of the flags is set
+// Leaf: ??_G?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C15270, 30 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B2848. Class: libpk/PKCTRList.h.
+// Naming (kit C_EVENT_LISTS_1, 2026-12-23): the self was ?ScalarDeletingDestructor_00c15270@T@@QAEPAXI@Z.
+#define FABLE_RETAIL_PKCTRLIST_DTOR
+#include "libpk/PKCTRList.h"
+
+class CSoundAtmosChannel;
+
+template class PKCTRList<CSoundAtmosChannel>;

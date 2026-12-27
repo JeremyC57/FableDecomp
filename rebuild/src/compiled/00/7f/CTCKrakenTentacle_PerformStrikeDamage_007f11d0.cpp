@@ -83,24 +83,10 @@ template<class T> inline bool IS_THING_ALIVE(T* const& p)
 
 #pragma pack(push, 1)
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    void* m_pItem;                                          // +0x04
-    CBaseIntelligentPointer();                              // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
-    CBaseObject* GetPItem() const;                               // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                            // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = ((CThing*)other.GetPItem());
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+class CThing;
 #pragma pack(pop)
 
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)

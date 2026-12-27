@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayAnimation@@UAE@XZ
+EQ	EQ	00842db0	b,c	strong	59	59	n	n	??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N3JJ@Z

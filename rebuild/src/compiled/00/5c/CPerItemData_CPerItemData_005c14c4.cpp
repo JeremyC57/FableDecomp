@@ -1,5 +1,5 @@
 // CPerItemData::CPerItemData(const CPerItemData& other) -- copy constructor: the augmentation vector copied out of line, then the six scalar members copied in layout order
-// Leaf: ??0CPerItemData
+// Leaf: ??0CPerItemData@@QAE@ABU0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C14C4, length 57 bytes.
 // Callees: the retail std::vector<long> copy constructor @ 0x00514160 (labelled "Std_Vector_Construct_Copy").
 // Layout: Ego_r.pdb CPerItemData (0x28 bytes with a 16-byte vector); the shipped vector is {first, last, end}, so every
@@ -10,15 +10,11 @@
 // memberwise copy constructor of a POD-tailed record copies its float through an integer register), `mov eax,esi`; `ret 4`.
 #pragma optimize("s", on)
 
-struct CLongVector {                               // retail std::vector<long>: first / last / end
-    long* m_pFirst;
-    long* m_pLast;
-    long* m_pEnd;
-    CLongVector(const CLongVector& other);         // 0x00514160
-};
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY      // vector<long> copy constructor 0x00514160
+#include "stlport/fable_containers.h"
 
 struct CPerItemData {
-    CLongVector Augmentations;                     // +0x00
+    std::vector<long> Augmentations;               // +0x00
     long        NumberOfKills;                     // +0x0c
     long        TimeWielded;                       // +0x10
     long        BestTrophyWitnessesAheadToDate;    // +0x14

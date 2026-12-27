@@ -100,15 +100,6 @@ enum EScriptAIPriority;
 #pragma pack(push, 1)
 class CAIStateGroup_CreatureUseCoverBase : public CAIStateGroup_EnemyCreatureBase {
 protected:
-#ifdef FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_CTOR_DECL
-    // Opt-in (agent BEH59, 2026-12-07, rows 0x009033A4 / 0x009033E4 / 0x009034B5, the three Cover Allocs): declaration only, no layout change.
-    // Both PDBs mark this default ctor compiler-generated, but this branch models the members as raw bytes (no CIntelligentPointer / vector
-    // ctors), so the implicit ctor would inline into the Allocs; retail calls it out of line at 0x00902FB9 (the landed row, self
-    // ??0CAIStateGroup_CreatureUseCoverBase@@QAE@XZ, Ego_r + FableWin). R1 "if possible": the bytes need the declaration.
-public:
-    CAIStateGroup_CreatureUseCoverBase();                                 // 0x00902FB9
-protected:
-#endif
     virtual ~CAIStateGroup_CreatureUseCoverBase();                        // slot 0 0x00902F9D ??_GCAIStateGroup_CreatureUseCoverBase@@MAEPAXI@Z
 public:
     virtual void Initialise(CAIBrain&, CThingAICreature&, long, EScriptAIPriority, const CCharString&); // slot 1 0x009705D0 ?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
@@ -128,9 +119,18 @@ public:
     bool          HasDiveAnim;                               // +0x1c
     bool          HasJumpOutAnims;                           // +0x1d
     bool          TimingCritical;                            // +0x1e
+#ifdef FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_TYPED_MEMBERS   // opt-in (account C, 2026-12-27, rows 0x00902F71, 0x009033A4, 0x009033E4, 0x009034B5): the member types of
+    // Ego_r.pdb, same size. The default constructor (compiler-generated in both PDBs) is implicit; needs FABLE_RETAIL_CINTELLIGENTPOINTER and stlport/fable_containers.h.
+    CIntelligentPointer<CThing> PCoverThing;                 // +0x1f
+#else
     unsigned char PCoverThing[0x8];                          // +0x1f CIntelligentPointer<CThing>
+#endif
     unsigned char _pad_0x27[0x1];                            // +0x27
+#ifdef FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_TYPED_MEMBERS
+    std::vector<CIntelligentPointer<CThing> > CoverList;     // +0x28
+#else
     unsigned char CoverList[0xc];                            // +0x28 vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>
+#endif
     bool          FailedToFindCover;                         // +0x34
     unsigned char _pad_0x35[0x3];                            // +0x35
     long          FailedTime;                                // +0x38

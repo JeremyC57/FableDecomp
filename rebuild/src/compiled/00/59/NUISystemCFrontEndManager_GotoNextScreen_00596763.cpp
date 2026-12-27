@@ -14,8 +14,6 @@
 //   NUISystem_CManager.h, NUISystem_CUIMiscThingsDef.h, CDefPointer.h, CASoundManager.h); was a local model of the deque / stack / map /
 //   CManager / CComponent / CFrontEndManager that bound pop_back, back, push_back and the iterator difference under stand-in spellings.
 // Opt: size TU (unaligned entry) with a frame pointer (`leave`).
-#pragma optimize("s", on)
-#pragma optimize("y", off)
 #define FABLE_RETAIL_STLP_STACK_TOP_POP
 #define FABLE_RETAIL_STLP_STACK_SIZE_PUSH
 #define FABLE_RETAIL_STLP_DEQUE_PUSH_BACK_OUTOFLINE
@@ -28,6 +26,8 @@
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
 #define FABLE_RETAIL_STLP_MAP
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
@@ -38,6 +38,8 @@
 #include "engine/NUISystem_CUIMiscThingsDef.h"
 #include "engine/CDefPointer.h"
 #include "engine/CASoundManager.h"
+#pragma optimize("s", on)
+#pragma optimize("y", off)
 
 namespace NUISystem {
 void CFrontEndManager::GotoNextScreen(CComponent* pNextScreen, bool clearStack)
@@ -58,3 +60,5 @@ void CFrontEndManager::GotoNextScreen(CComponent* pNextScreen, bool clearStack)
     CManager::GetInstance()->PlaySoundW(CManager::GetInstance()->GetMiscThingsDef()->SoundForward, 1);
 }
 }
+
+#pragma optimize("y", on)   // the TU's template members (map::operator[] 0x0059B5D7) are compiled with the frame pointer omitted

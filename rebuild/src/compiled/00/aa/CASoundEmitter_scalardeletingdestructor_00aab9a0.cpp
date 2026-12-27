@@ -1,10 +1,5 @@
-// Leaf: ?ScalarDeletingDestructor@CASoundEmitter@@QAEPAXI@Z
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-#include "engine/CBaseClass.h"
-struct CASoundEmitter : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CASoundEmitter::ScalarDeletingDestructor(unsigned flags) {
-    CBaseClass::~CBaseClass();             // 0x0099A2E0
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CASoundEmitter's scalar deleting destructor, slot 0 of the class table 0x0129E684, written by the compiler in the unit of 0x00AAC530 (Option S)
+// Leaf: ??_GCASoundEmitter@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AAB9A0, length 30 bytes.
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): the self was ?ScalarDeletingDestructor@CASoundEmitter@@QAEPAXI@Z.
+#include "../src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp"

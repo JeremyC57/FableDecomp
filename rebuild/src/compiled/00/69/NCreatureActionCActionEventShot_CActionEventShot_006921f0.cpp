@@ -1,32 +1,7 @@
-// NCreatureAction::CActionEventShot::CActionEventShot() -- an unfinished CActionEventShot action event
+// NCreatureAction::CActionEventShot::CActionEventShot() -- the default constructor over the inline base constructor
 // Leaf: ??0CActionEventShot@NCreatureAction@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x006921F0, 22 bytes, thiscall, plain `ret`.
-// Identity (proven): it stores vtable 0x0125C13C (RTTI .?AVCActionEventShot@NCreatureAction@@); FableWin.pdb
-//   ??0CActionEventShot@NCreatureAction@@QAE@XZ. The manifest's "CGameJoystickManager::CGameJoystickManager" is propagated.
-// Callees: CBaseClass::CBaseClass() 0x0099A2D0.
-// Shape (family M194, representative 0x00692170): the default constructor over the inline protected CActionEventBase()
-//   (`Finished(false)`, its own out-of-line copy is 0x006920F0, family M193): base constructor call, the Finished store, then
-//   this class's vtable (CActionEventBase's store is dead). Speed TU.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CThingCreatureBase;
-class CGameCameraManager;
-namespace NCreatureAction {
-class CActionEventBase : public CBaseClass {
-protected:
-    CActionEventBase() : Finished(false) { }
-public:
-    virtual ~CActionEventBase();
-    bool Finished;                                        // +0x04
-    long ActivationFrame;                                 // +0x08
-    CThingCreatureBase* PThing;                           // +0x0C
-    CGameCameraManager* PCameraManager;                   // +0x10
-};
-class CActionEventShot : public CActionEventBase {
-public:
-    CActionEventShot();
-    virtual ~CActionEventShot();
-};
-CActionEventShot::CActionEventShot()
-{
-}
-}
+// Flags: /O2 /Oy /W3 /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006921F0, 22 bytes; it stores the class table 0x0125C13C.
+// Name: FableWin.pdb, in creature_action_base.obj; Dispatch and SetDataFromString of these classes stand in creature_action_events.obj, so this body is in the header.
+// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
+#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"

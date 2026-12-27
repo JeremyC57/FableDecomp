@@ -1,0 +1,10 @@
+0044c108 no-home debt copy changed: ??0CEngineGraphic@@QAE@XZ
+0045604d no-home debt copy changed: ??0CDefIndex@@QAE@XZ
+0046f6dc no-home debt copy changed: ??0CRGBColour@@QAE@ABV0@@Z
+00476d9d no-home debt copy changed: ??0CRGBColour@@QAE@ABV0@@Z
+004d3f83 no-home debt copy changed: ??0CDefIndex@@QAE@XZ
+004d3f83 no-home debt copy changed: ??1CDefClassBase@@UAE@XZ
+004d3f83 no-home debt copy changed: ??1CSubDefClassBase@@UAE@XZ
+004d5056 no-home debt copy changed: ??1CDefClassBase@@UAE@XZ
+004d5056 no-home debt copy changed: ??1CSubDefClassBase@@UAE@XZ
+0044f65a no-home debt copy changed: ??0CEngineGraphic@@QAE@XZ

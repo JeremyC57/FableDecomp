@@ -1,0 +1,50 @@
+[step 0] 15:43:48 +2s
+[step 0b] 15:44:19 +33s
+[step 0e] 15:44:24 +38s
+header snapshot: 62 staged sources / tests (0 new); HDR_AS_HEAD 54 rows
+[step 1] 15:44:27 +41s
+include_gate: 62 changed path(s), 18 includer line(s) (0 not carried, 0 flags_differ); 56 src/compiled include(s) checked in 262 file(s)
+placeholder_gate: 90 staged files, 0 new placeholder identifiers
+[step 1e] 15:44:46 +60s
+header policy: 62 staged sources / tests, 0 gained warnings, 2 notes (HDR_GATE.txt)
+[step 1b] 15:44:46 +60s
+oracle edits 1
+rows: 0; owners: 117
+[step 2] 15:44:47 +61s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 15:44:52 +66s
+strict headers: 117 rows, 54 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 117 owners, 0 the regrade refuses
+[step 3] 15:44:54 +68s
+table lines 39 to apply; 0 adds already in the table
+{'delete': 5, 'add': 34} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 15 replaced (in-place rows) 45
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 737, now 737; widened or new 0
+respelt selves 30; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3b] 15:44:56 +70s
+# residual binders: 0
+[step 8] 15:45:18 +92s
+moves 20 expected 20
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 15:45:39 +113s
+KIT_C_ACTION_6_PRECHECK_PASS (steps 1 to 4 only; the result of the whole pre-check is the last line)
+== steps 3d, 5, 4c, 4d, 6b, 6 and 7b
+steps 1 to 4: KIT_C_ACTION_6_PRECHECK_PASS
+3d:   _ForwardTarget: 0 landed objects define or reference it, 0 not cleared
+step 5 ahead: rows 117, stops 0
+4c: CALLTARGETS C_ACTION_6: 1186 references, 0 BAD, 0 BAD VALUE, 14 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+4d: ROWDATA C_ACTION_6: 117 rows read, 68 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+new-self definers (N4_TOOLS3): 18 landed objects outside the kit define 10 of the 30 new selves (orphan cache census)
+strong-definition pre-check: 117 row objects, 994 self hits compiled, 0 clashes, 44 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 31 new selves (0 homes define no copy, 0 anonymous-namespace), 3601 candidate objects read (27 landed compiled, 0 not compilable), 25 define the self: 25 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies li
+6: 117 rows pass, 0 stop
+7b:  OK
+PRE6 OK C_ACTION_6 15:57:07

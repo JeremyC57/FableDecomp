@@ -35,6 +35,10 @@ public:
     virtual void ReleaseTexture();                                       // 0x00B2B120
     void UpdateResourceSize();                                           // 0x00B2AFD0
 #endif
+#ifdef FABLE_RETAIL_CCOMPOSITESURFACECACHE_ISMULTIPLETEXTURES
+    // Opt-in (account C, 2026-12-26, row 0x00B2D9F0): FableWin.pdb ?IsMultipleTextures@CCompositeSurfaceCache@@QBE_NXZ (0x02D8C620), expanded there. No layout change.
+    bool IsMultipleTextures() const { return CurrentMorph.Blends.size() > 1; }
+#endif
 private:
     CEngineSurfaceCompositionManager* Owner;                 // +0x1C
     CEngineTextureMorph               CurrentMorph;          // +0x20

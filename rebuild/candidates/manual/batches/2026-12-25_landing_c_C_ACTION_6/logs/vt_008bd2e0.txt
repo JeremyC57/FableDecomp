@@ -1,0 +1,5 @@
+008bd2e0.obj ??_7CCreatureAction_BuildUpUnholyPowerSpell@@6B@ retail 0127ee44 slots 81 OK notes 0
+  0 OK 008be230 ??_ECCreatureAction_BuildUpUnholyPowerSpell@@UAEPAXI@Z ??_G bytes EQ (30)
+008bd2e0.obj ??_7CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@6B@ retail 0127f0ec slots 81 OK notes 0
+  0 OK 008be270 ??_ECCreatureAction_ReleaseAndLoopUnholyPowerSpell@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

@@ -16,6 +16,29 @@ class CPSCLight:public CPSCBase {public:
         const CParticleUpdateParameters<unsigned long, unsigned long>&, CEnginePrimitiveHandle&);
     float SmoothFadeValue(float) const;
 #endif
+#if defined(FABLE_RETAIL_CPSCLIGHT_CTOR) && !defined(FABLE_RETAIL_CPSCLIGHT_PREPARE_PRIMITIVES_PASS28)
+    // Opt-in (row 0x00B1A640): the constructor, the destructor and the other overrides of the class table 0x012A0624, Ego_r.pdb and FableWin.pdb
+    // names. Kill is the one new slot. Declarations only, no layout change. PreparePrimitives needs the `const float` of CPSCBase: VC7.1 takes
+    // the plain `float` of the PASS28 view as a new virtual function beside slot 13.
+    CPSCLight();
+    virtual ~CPSCLight();                                                                             // slot 0, 0x00B1AEB0
+    virtual CPSCBase* DatabaseClone() const;                                                          // slot 2, 0x00B1AE70
+    virtual CCharString GetClassTypeName() const;                                                     // slot 3, 0x00B1AE00
+    virtual EPSCType GetComponentType() const;                                                        // slot 4, 0x00B1AE20
+    virtual EPSCSubType GetComponentSubType() const;                                                  // slot 5, 0x00B1AE30
+    virtual CCharString GetGUIName() const;                                                           // slot 6, 0x00B1AE40
+    virtual void Update(CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&, bool&);   // slot 9, 0x00B18820
+    virtual void PreparePrimitives(const float, const CEnginePrimitivePrepareInfo&, CParticleSystem&,
+        const CParticleUpdateParameters<unsigned long, unsigned long>&, CEnginePrimitiveHandle&);     // slot 13, 0x00B19C60
+    virtual void InterpolateTo(const CPSCBase&, const float);                                         // slot 14, 0x00B18C60
+    virtual void ReadBinary(CDataInputStream&);                                                       // slot 15, 0x00B193D0
+    virtual void WriteBinary(CDataOutputStream&) const;                                               // slot 16, 0x00B18950
+    virtual void DatabaseCopy(const CPSCBase&);                                                       // slot 18, 0x00B1A700
+    virtual bool AddToBoundingSphere(C3DBoundingSphere&, const float, CParticleSystem&, const CParticleUpdateParameters<unsigned long, unsigned long>&);   // slot 19, 0x00B18AF0
+    virtual void GetComponentCost(CParticleSystemCost&, const CParticleSystem&, const float, const float);   // slot 20, 0x00B187D0
+    virtual void EnterTimelineEnd();                                                                  // slot 25, 0x00B1AE60
+    virtual void Kill();                                                                              // slot 32, 0x00B19C20
+#endif
     long LightLifeTimer;
     long LightRespawnDelayTimer;
     bool LightIsAlive;

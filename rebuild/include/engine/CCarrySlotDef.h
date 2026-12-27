@@ -8,7 +8,13 @@
 #include "engine/CDefClassBase.h"
 #include "engine/CDefString.h"
 class CPersistContext;
+#ifdef FABLE_RETAIL_CCARRYSLOTDEF_SUBDEF_BASE
+// Opt-in (row 0x0044C1DC): the base is CSubDefClassBase, as the class records of both PDBs and the call of its constructor 0x0044C0C0 show. No layout change.
+#include "engine/CSubDefClassBase.h"
+class CCarrySlotDef : public CSubDefClassBase {
+#else
 class CCarrySlotDef : public CDefClassBase {
+#endif
 public:
     virtual void Transfer(CPersistContext&);               // Ego_r ?Transfer@CCarrySlotDef@@UAEXAAVCPersistContext@@@Z
     virtual void Copy(const CDefClassBase*);                // Ego_r ?Copy@CCarrySlotDef@@UAEXPBVCDefClassBase@@@Z

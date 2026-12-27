@@ -1,0 +1,6 @@
+# leaf ?GetStrikeEventIndexFromEventName@CTCWeaponTrail@@QAEJABVCCharString@@@Z  source_a=yes  
+EQ	EQ	00411570	a,b	strong	40	40	y	y	?Compare@@YIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??8CBasicStringChar@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetString@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z

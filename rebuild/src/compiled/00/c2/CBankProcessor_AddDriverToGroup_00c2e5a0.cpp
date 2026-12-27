@@ -1,6 +1,6 @@
 // CBankProcessor::AddDriverToGroup(unsigned long number, unsigned long group) -- when the record names a group, add the driver with that number to the manager's group (created on first use); logs "Could not find driver number <n>" for an unknown driver
 // Leaf: ?AddDriverToGroup@CBankProcessor@@QAEXKK@Z
-// Models (NE3, 2026-12-22): the landed libpk headers; the manager at +4 is the sound bank CScriptHost (was CSoundManager), the driver map CIndexMap_00c3abd0 (was CDriverMap).
+// Models (NE3, 2026-12-22): the landed libpk headers; the manager at +4 is the sound bank CStreamSoundBank, the driver map CIndexMap_00c3abd0 (was CDriverMap).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2E5A0, length 112 bytes (106 + int3 padding), __fastcall, `ret 8`.
 // Owner: the libpk bank processor (constructed at 0x00C2E0C0, run step by step by 0x00C2EB00, which tests the log's
 //   IsOk @ 0x00C307C0 after each step): data +0x00, sound manager +0x04, log +0x08, driver map +0x0C, sample map +0x3C,
@@ -14,10 +14,10 @@
 // Name: the catalog's `EventTrigger_ProcessSingleDriver` is a guess; descriptive.
 // Shape: the group test comes before ebx/ebp are saved (shrink-wrapped early return); the number lives in ebp for the
 //   lookup and the message; the found-or-created group is one local, so both calls feed the single AddDriver call.
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 #define FABLE_RETAIL_CSTRING_BUILDERS
 #define FABLE_RETAIL_CBANKPROCESSOR_ADDSAMPLE
-#define FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
 #include "libpk/CBankProcessor.h"
 #include "libpk/CDriverGroup.h"
 

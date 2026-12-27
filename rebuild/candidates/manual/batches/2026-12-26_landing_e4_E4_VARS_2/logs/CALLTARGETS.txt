@@ -1,0 +1,12 @@
+stand-in 00402130 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 004138d0 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 004c0560 -> 004c5c80 ??$sort@PAVCMeshInfo@NGraphicAppearance@@VCSortPrimaryMeshesFirst@@@st | home self ?Sort_SElement12_004c5c80@@YIXPAUSElement12@@0USCompare@@@Z
+stand-in 004c0560 -> 004c5ce0 ??$sort@PAVCMeshInfo@NGraphicAppearance@@VCSortPrimaryMeshesLast@@@std | home self ?Sort_SElement12_004c5ce0@@YIXPAUSElement12@@0USCompare@@@Z
+stand-in 00663c40 -> 00669390 ?ClearPrimitives@CTCEmoteIcon@@QAEXXZ | home self ?ClearHandle@CViewport@@QAEXXZ
+stand-in 00665860 -> 00662820 ?IsAnimCombinationAnim@CThingCreatureBase@@QBE_NJ@Z | home self ?IsAnimCombinationAnim@CThingCreatureBase_Methods@@QAE_NJ@Z
+stand-in 0070d940 -> 004012bc _atexit | home self _atexit_impl
+stand-in 009bba40 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 009ce050 -> 009d34e0 ?insert_equal@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std | home self ?insert_equal@CCharStringMultimap_009d34e0@@QAE?AUiterator@1@ABU?$pair
+stand-in 00bb1f50 -> 00a5c300 ?GFClear4DVectors@NVectorMath@@YAXPAVC4DVector@@KABV2@@Z | home self ?GFClear4DVectors@NVectorMath@@YAXPAVC4DVector@@KPBV2@@Z
+stand-in 00cd5170 -> 00cdbdc0 ?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator | home self ?_M_insert_overflow@?$vector@VCElement@CDataMarkerOutput@@V?$allocator
+CALLTARGETS E4_VARS_2: 1023 references, 0 BAD, 0 BAD VALUE, 11 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

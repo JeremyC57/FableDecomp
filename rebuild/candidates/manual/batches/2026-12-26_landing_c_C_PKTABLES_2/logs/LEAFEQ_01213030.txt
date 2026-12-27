@@ -1,0 +1,9 @@
+LEAFEQ_EH HOME_CHANGE 00c247e0 NODUPLICATES -> ANY (inline destructor of a list class of libpk (table 0x012B3B58); Fable.exe has it inline in 0x00C22520 (MAY list, A 2026-12-25))
+LEAFEQ_EH funclet: label $L496 in HEAD, $L2918 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CBase_012b1ab0@@QAE@XZ -> ??1?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b3b58@@QAE@XZ -> ??1CPlaybackPriorityList@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CBase_012b1ab0@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ??_7CVtable_012b3b58@@6B@ -> ??_7CPlaybackPriorityList@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CVtable_012b3b58@@QAE@XZ -> __ehhandler$??1CPlaybackPriorityList@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 16 in new
+LEAFEQ PASS (--eh: leaf 73 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)

@@ -1,0 +1,11 @@
+# leaf ??0Coin@@QAE@ABV0@@Z  source_a=yes  
+EQ	EQ	008ee900	b,c	pickany	7	7	n	n	??1Mass@@UAE@XZ
+EQ	EQ	008ee910	c	pickany	31	31	n	y	??_GMass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??0Mass@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004a9730	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	006a2ba0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	0080dec0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	0080e1a0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	008effd0	c	pickany	39	39	n	y	??_GCoin@@UAEPAXI@Z

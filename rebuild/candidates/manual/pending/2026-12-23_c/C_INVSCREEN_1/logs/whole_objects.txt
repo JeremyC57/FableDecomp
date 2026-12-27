@@ -1,0 +1,10 @@
+0x005BEC92 56 sections, 1405 bytes, 27 relocations, 124 symbols: the same
+0x005D97F0 20 sections, 576 bytes, 9 relocations, 46 symbols: the same
+0x005D9830 20 sections, 632 bytes, 9 relocations, 46 symbols: the same
+0x005D9870 20 sections, 611 bytes, 9 relocations, 46 symbols: the same
+0x005D98B0 20 sections, 608 bytes, 9 relocations, 46 symbols: the same
+0x005D98F0 20 sections, 608 bytes, 9 relocations, 46 symbols: the same
+0x005D9930 20 sections, 625 bytes, 9 relocations, 46 symbols: the same
+0x005D9970 20 sections, 634 bytes, 9 relocations, 46 symbols: the same
+0x005D9B90 22 sections, 642 bytes, 9 relocations, 50 symbols: the same
+WHOLEOBJ rows 9 different 0

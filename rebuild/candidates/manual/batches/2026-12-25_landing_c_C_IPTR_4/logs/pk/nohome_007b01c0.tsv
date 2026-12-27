@@ -1,0 +1,5 @@
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z
+?IsDead@CThing@@QBE_NXZ
+?RemoveParticle@CTCFishingSpot@@SAXAAV?$CIntelligentPointer@VCThing@@@@@Z
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z

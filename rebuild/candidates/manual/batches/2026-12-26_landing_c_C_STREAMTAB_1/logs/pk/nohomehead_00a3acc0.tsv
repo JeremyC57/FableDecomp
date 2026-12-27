@@ -1,0 +1,5 @@
+??$_Destroy@E@std@@YAXPAE@Z
+??$_Destroy@PAE@std@@YAXPAE0@Z
+??1?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@XZ
+??1?$vector@EV?$allocator@E@std@@@std@@QAE@XZ
+?deallocate@?$allocator@E@std@@QAEXPAEI@Z

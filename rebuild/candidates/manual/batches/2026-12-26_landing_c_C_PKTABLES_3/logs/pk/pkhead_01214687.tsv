@@ -1,0 +1,9 @@
+# leaf ?CreateEntriesForSource@CSoundEmitter_00c37c40@@QAEXXZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CItemVisitor_00c37c40@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCItemVisitor_00c37c40@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CItemVisitor_00c37c40@@QAE@XZ
+EQ	EQ	00c37f10	a	pickany	7	7	y	y	??1CCreateEntryVisitor_00c37c40@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	18	-	y	y	??0CCreateEntryVisitor_00c37c40@@QAE@PAUCSoundEmitter_00c37c40@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCCreateEntryVisitor_00c37c40@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L409
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateEntriesForSource@CSoundEmitter_00c37c40@@QAEXXZ

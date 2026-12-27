@@ -1,0 +1,8 @@
+??$__uninitialized_copy@E@std@@YAPAEPBE0PAEABU__true_type@0@@Z
+??0?$_Vector_base@EV?$allocator@E@std@@@std@@QAE@IABV?$allocator@E@1@@Z
+??0CACompressor@@QAE@ABV0@@Z
+??0CBaseClass@@QAE@ABV0@@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@E@std@@QAEPAEIPBX@Z
+?get_allocator@?$vector@EV?$allocator@E@std@@@std@@QBE?AV?$allocator@E@2@XZ
+?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ

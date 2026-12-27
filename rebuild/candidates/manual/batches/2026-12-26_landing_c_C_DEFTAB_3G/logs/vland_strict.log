@@ -1,0 +1,64 @@
+addr       parity           behav  name
+00453842   RELOCATION_MATCH PASS   Copy
+0045ce06   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004799a0   RELOCATION_MATCH PASS   CEngineLocalDetailLayerDef
+004db7be   RELOCATION_MATCH PASS   pair<EClothingSuitPart const, long>>
+004dd0ee   RELOCATION_MATCH PASS   less<EQuestCardPrerequisite>>
+004dd25d   RELOCATION_MATCH PASS   less<EDamageAttribute>>
+004e088a   MATCH            PASS   GetSizeofClass
+004eb953   RELOCATION_MATCH PASS   less<long>>
+00473496   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  00453842 RELOCATION_MATCH CSmashableDef::?Copy@CSmashableDef@@UAEXPBVCDefClassBase@@@Z
+  0045ce06 RELOCATION_MATCH CEntitySoundDef::??_GCEntitySoundDef@@UAEPAXI@Z
+  004799a0 RELOCATION_MATCH CEngineLocalDetailLayerDef::??0CEngineLocalDetailLayerDef@@QAE@XZ
+  004db7be RELOCATION_MATCH std::_Rb_tree_base<std::pair<EClothingSuitPart const, long>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EClothingSuitPart@@J@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@@Z
+  004dd0ee RELOCATION_MATCH std::_Rb_tree<EQuestCardPrerequisite, std::pair<EQuestCardPrerequisite const, long>, std::_Select1st<std::pair<EQuestCardPrerequisite const, long>>, std::less<EQuestCardPrerequisite>>::??0?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@ABU?$less@W4EQuestCardPrerequisite@@@1@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z
+  004dd25d RELOCATION_MATCH std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, CHeroStatIncreaseData>, std::_Select1st<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>, std::less<EDamageAttribute>>::??0?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@@std@@QAE@ABU?$less@W4EDamageAttribute@@@1@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@1@@Z
+  004e088a MATCH CExperienceDef::?GetSizeofClass@CExperienceDef@@UAEKXZ
+  004eb953 RELOCATION_MATCH std::map<long, CComboMultiplierData, std::less<long>>::??0?$map@JVCComboMultiplierData@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@3@@std@@QAE@XZ
+  00473496 RELOCATION_MATCH CEnvironmentThemeDef::??_GCEnvironmentThemeDef@@UAEPAXI@Z
+addr       parity           behav  name
+00457f73   RELOCATION_MATCH PASS   CSpecialAbilitiesThunderLightningStormDef
+0046fece   MATCH            PASS   CAppearanceModifierGraphics
+0047a3ea   RELOCATION_MATCH PASS   CAbilityTrackDef
+004db8d7   RELOCATION_MATCH PASS   pair<long const, CComboMultiplierData>>
+004dd12f   RELOCATION_MATCH PASS   less<EClothingSuitPart>>
+004df7d3   RELOCATION_MATCH PASS   less<EQuestCardPrerequisite>>
+004e091a   MATCH            PASS   GetSizeofClass
+004eb971   RELOCATION_MATCH PASS   less<EDamageAttribute>>
+00477460   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  00457f73 RELOCATION_MATCH CSpecialAbilitiesThunderLightningStormDef::??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ
+  0046fece MATCH CAppearanceModifierGraphics::??0CAppearanceModifierGraphics@@QAE@XZ
+  0047a3ea RELOCATION_MATCH CAbilityTrackDef::??0CAbilityTrackDef@@QAE@XZ
+  004db8d7 RELOCATION_MATCH std::_Rb_tree_base<std::pair<long const, CComboMultiplierData>>::??0?$_Rb_tree_base@U?$pair@$$CBJVCComboMultiplierData@@@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@1@@Z
+  004dd12f RELOCATION_MATCH std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long>>, std::less<EClothingSuitPart>>::??0?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@ABU?$less@W4EClothingSuitPart@@@1@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@@Z
+  004df7d3 RELOCATION_MATCH std::map<EQuestCardPrerequisite, long, std::less<EQuestCardPrerequisite>>::??0?$map@W4EQuestCardPrerequisite@@JU?$less@W4EQuestCardPrerequisite@@@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@XZ
+  004e091a MATCH CHeroSuitDef::?GetSizeofClass@CHeroSuitDef@@UAEKXZ
+  004eb971 RELOCATION_MATCH std::map<EDamageAttribute, CHeroStatIncreaseData, std::less<EDamageAttribute>>::??0?$map@W4EDamageAttribute@@VCHeroStatIncreaseData@@U?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@4@@std@@QAE@XZ
+  00477460 RELOCATION_MATCH CEngineLocalDetailLayerDef::??_GCEngineLocalDetailLayerDef@@UAEPAXI@Z
+addr       parity           behav  name
+00459321   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00471832   WARN RELOC_NAME: ??4CAnimationVector@@QAEAAU0@ABU0@@Z -> 00471865 labelled 'std::vector'
+00471832   RELOCATION_MATCH PASS   operator=
+004db771   RELOCATION_MATCH PASS   pair<EQuestCardPrerequisite const, long>>
+004db8fb   RELOCATION_MATCH PASS   pair<EDamageAttribute const, CHeroStatIncreaseData>>
+004dd233   RELOCATION_MATCH PASS   less<long>>
+004df7ff   RELOCATION_MATCH PASS   less<EClothingSuitPart>>
+004e27c4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00458017   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00478706   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  00459321 RELOCATION_MATCH CThingBuildingDef::??_GCThingBuildingDef@@UAEPAXI@Z
+  00471832 RELOCATION_MATCH CAnimationSet::??4CAnimationSet@@QAEAAV0@ABV0@@Z
+  004db771 RELOCATION_MATCH std::_Rb_tree_base<std::pair<EQuestCardPrerequisite const, long>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z
+  004db8fb RELOCATION_MATCH std::_Rb_tree_base<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@1@@Z
+  004dd233 RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, CComboMultiplierData>, std::_Select1st<std::pair<long const, CComboMultiplierData>>, std::less<long>>::??0?$_Rb_tree@JU?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Select1st@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@1@@Z
+  004df7ff RELOCATION_MATCH std::map<EClothingSuitPart, long, std::less<EClothingSuitPart>>::??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ
+  004e27c4 RELOCATION_MATCH CExperienceDef::??_GCExperienceDef@@UAEPAXI@Z
+  00458017 RELOCATION_MATCH CSpecialAbilitiesThunderLightningStormDef::??_GCSpecialAbilitiesThunderLightningStormDef@@UAEPAXI@Z
+  00478706 RELOCATION_MATCH CAbilityTrackDef::??_GCAbilityTrackDef@@UAEPAXI@Z

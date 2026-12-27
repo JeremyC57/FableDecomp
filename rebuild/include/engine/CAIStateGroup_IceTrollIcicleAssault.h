@@ -41,6 +41,10 @@ class CCharString;
 class CThingAICreature;
 enum EAIStateGroupType;
 enum EScriptAIPriority;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEASSAULT_IMPLICIT_CTOR
+class CThing;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -57,13 +61,19 @@ protected:
     virtual bool IsRunnable();                                            // slot 11 0x00961FB0 ?IsRunnable@CAIStateGroup_IceTrollIcicleAssault@@MAE_NXZ
     virtual void Update();                                                // slot 12 0x009627C0 ?Update@CAIStateGroup_IceTrollIcicleAssault@@MAEXXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEASSAULT_IMPLICIT_CTOR
+    CIntelligentPointer<CThing> PTarget;
+#else
     unsigned char PTarget[0x8];                              // +0x14 CIntelligentPointer<CThing>
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEASSAULT_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x00902B5E CAIStateGroup_IceTrollIcicleAssault::Alloc, which tail-jumps to it): the out-of-line
     // default constructor 0x009013AC ??0CAIStateGroup_IceTrollIcicleAssault@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes
     // from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEASSAULT_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x009013AC), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_IceTrollIcicleAssault();                                // 0x009013AC
+#endif
 #endif
 };
 #pragma pack(pop)

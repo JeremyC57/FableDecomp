@@ -1,0 +1,6 @@
+# leaf ?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEPAPAUPKCStreamRequest@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?begin@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEPAPAUPKCStreamRequest@@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?insert@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEPAPAUPKCStreamRequest@@PAPAU3@ABQAU3@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L430
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z

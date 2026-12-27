@@ -1,0 +1,5 @@
+stand-in 009967e0 -> 00a3ab90 ?SetStreamInput@CCompressorZlib@@QAEXPBXK@Z | home self ?SetStreamInput@CCompressorZlib@@QAEXPAXK@Z
+stand-in 00996990 -> 00a3ab90 ?SetStreamInput@CCompressorZlib@@QAEXPBXK@Z | home self ?SetStreamInput@CCompressorZlib@@QAEXPAXK@Z
+stand-in 00996a40 -> 00a3ab90 ?SetStreamInput@CCompressorZlib@@QAEXPBXK@Z | home self ?SetStreamInput@CCompressorZlib@@QAEXPAXK@Z
+stand-in 00996be0 -> 009964e0 ?CopyTo@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z | home self ?ReadWithChunking@CDataInputStreamReader@@QAEXAAVCDataOutputStream@@K@
+CALLTARGETS C_STREAMTAB_1: 154 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

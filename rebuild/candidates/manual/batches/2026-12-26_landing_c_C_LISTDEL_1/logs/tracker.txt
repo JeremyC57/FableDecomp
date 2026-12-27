@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	00c227b0	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ
+MOVE	00c227c0	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ
+MOVE	00c22e80	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@VCPooledResource@@@@UAE@XZ
+MOVE	00c22e90	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@VCSoundControl@@@@UAE@XZ
+MOVE	00c22ea0	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ
+MOVE	00c23620	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+MOVE	00c23730	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+MOVE	00c23840	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+MOVE	00c23950	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+MOVE	00c23990	standin	->	agree_descriptive	1	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+MOVE	00c2aca0	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@UCSoundResource@@@@UAE@XZ
+MOVE	00c2acb0	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ
+MOVE	00c2adf0	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+MOVE	00c2af00	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

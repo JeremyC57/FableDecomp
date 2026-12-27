@@ -1,0 +1,13 @@
+SAME	0x006A08D0 new self (pickany) v 0x006A0EF0 (pickany): ??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x006DF970 new self (pickany) v 0x006DF800 (pickany): ??_GCCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x007186E0 new self (pickany) v 0x00718650 (pickany): ??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0084AC70 new self (pickany) v 0x00842DF0 (pickany): ??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0084AC70 new self (pickany) v 0x00842E40 (pickany): ??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0084AC70 new self (pickany) v 0x0084C4E0 (pickany): ??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0084B300 new self (pickany) v 0x008435B0 (pickany): ??_GCCreatureAction_UseLamp@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0084B330 new self (pickany) v 0x00843610 (pickany): ??_GCCreatureAction_UseWallMount@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0084B500 new self (pickany) v 0x0084C900 (pickany): ??_GCCreatureAction_ActivateQuest@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0084B620 new self (pickany) v 0x00843310 (pickany): ??_GCCreatureAction_PerformExpressionExtended@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00855100 new self (pickany) v 0x008546C0 (pickany): ??_GCCreatureAction_SpiritAttack@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00910C90 new self (pickany) v 0x00910C30 (pickany): ??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+HEAD	00854dd0 (pickany) v 0x004C73D0 (strong): ?GetPos@CThing@@QBEABVC3DVector@@XZ

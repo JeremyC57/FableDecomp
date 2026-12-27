@@ -1,0 +1,3 @@
+address	field	old	new
+00710900	Module	CHitLocation	C3DAnimationTransitionState
+009825c0	Module	CEvent_009825c0	NEntityEvents::CEventVillagerInteraction

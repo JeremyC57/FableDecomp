@@ -1,0 +1,935 @@
+diff --git a/rebuild/include/engine/CCreatureDef.h b/rebuild/include/engine/CCreatureDef.h
+index 36544b2299..d3a1e86f3c 100644
+--- a/rebuild/include/engine/CCreatureDef.h
++++ b/rebuild/include/engine/CCreatureDef.h
+@@ -93,6 +93,10 @@ public:
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CCREATUREDEF_DTOR   // opt-in (kit C_TABREST_1, row 0x006765A0): both PDBs mark the destructor as written
++public:
++    virtual ~CCreatureDef();                                         // 0x006768F0
++#endif
+ };
+ #else
+ class CCreatureDef : public CSubDefClassBase {
+diff --git a/rebuild/include/engine/CDefinitionManager.h b/rebuild/include/engine/CDefinitionManager.h
+index d5e1bdf0f8..f73e0f13ca 100644
+--- a/rebuild/include/engine/CDefinitionManager.h
++++ b/rebuild/include/engine/CDefinitionManager.h
+@@ -97,6 +97,9 @@ public:
+     static void __fastcall SetCreateChecksums(bool value) { g_bCheckDefDependencies = value; }
+     static void __fastcall SetCompiledDefDirectory(const CWideString& directory) { CompiledDefDirectory = directory; }
+     static void __fastcall SetUsingCompiledDefs(bool value) { g_bLoadBinaryDefinitions = value; }
++#endif
++#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_CTOR   // opt-in (kit C_TABREST_1, row 0x00CD3F00): declaration only; the spelling of Ego_r.pdb and FableWin.pdb
++    CDefinitionManager(const CWideString& compiledFileName, void (__fastcall* errorCallback)(const CCharString&));   // 0x009B0470
+ #endif
+     virtual ~CDefinitionManager();
+ #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_SAVEBINARY_PASS23
+diff --git a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp
+index d12a335c92..a84eda0bae 100644
+--- a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp
++++ b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp
+@@ -1,155 +1,55 @@
+-// CCreatureDef::CCreatureDef() -- the creature definition's default constructor: the def-class root (CResource, no manager, flag bits cleared), four empty counted pointers, two empty long vectors, the empty PhonemeAnim map, the empty DialogueVoices vector, BattleCrySound = -1, the radius-weight map and range zeroed, then PWoundMorphs / PRandomAppearanceMorph / PExpressions / PStats each reset to a freshly built default object
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006765A0, length 381 bytes (+ int3 padding), plain `ret`. Vtable 0x0125B43C (CCreatureDef,
+-// rtti-vtables.tsv); the stats object's vtable 0x012321AC is CCreatureStatsDef.
+-// Callees: CResource::CResource @ 0x009FBEC0 (the def root's base, twice), malloc @ 0x00BFEA0E (the two STLport map header nodes,
+-// 24 bytes each), operator new @ 0x00BFEA1A (0x10 CWoundMorphs, 0x3c CRandomAppearanceMorph, 0x10 CExpressionSet, 0x48 CCreatureStatsDef),
+-// CRandomAppearanceMorph::CRandomAppearanceMorph @ 0x0086C4D0, CCountedPointer<T>::Reset(T*) @ 0x00675060 (CWoundMorphs), @ 0x00676840
+-// (CRandomAppearanceMorph), @ 0x006750D0 (CExpressionSet), @ 0x00673500 (CCreatureStatsDef).
+-// Layout (retail, Ego_r.pdb CCreatureDef minus the 4-byte-smaller STLport containers): CDefClassBase root {vptr, CResource +4.., PDefManager
+-// +0x1c, GlobalIndex +0x20, three flag bits in the byte +0x24}; PWoundMorphs +0x28, PRandomAppearanceMorph +0x30, PExpressions +0x38,
+-// PStats +0x40, InitialActions +0x48, InitialAppearanceModifiers +0x54, PhonemeAnim +0x60 (header, count, compare), DialogueVoices +0x6c,
+-// the inventory longs +0x78.., BattleCrySound +0xb0, RadiusWeight {map +0xd0, weight +0xdc}, RadiusSpread +0xe0.
+-// Shape: the root ctor is inline over the out-of-line CResource ctor (PDefManager = 0, `and byte,0F8h`, then the vtable); the map ctor
+-// is the inlined STLport `_Rb_tree()` (header node from malloc, colour red, no parent, left/right self, zero count, each store through
+-// the re-read member); each Reset argument is a null-checked `new` with its inline or out-of-line ctor.
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-class CResource { public:                                     // the def root's base
+-    virtual void v00();
+-    unsigned char _body[0x1c - 4];
+-    CResource();                                       // 0x009FBEC0
+-};
+-class CDefinitionManager;
+-struct __declspec(novtable) CDefClassBase : CResource {
+-    CDefinitionManager* PDefManager;                   // +0x1c
+-    unsigned long GlobalIndex;                         // +0x20
+-    unsigned char DefaultValsApplied : 1;              // +0x24
+-    unsigned char Flag1 : 1;
+-    unsigned char Flag2 : 1;
+-    CDefClassBase() : CResource(), PDefManager(0), DefaultValsApplied(0), Flag1(0), Flag2(0) {}
+-};
+-template <class T> struct CRetailVector {              // STLport vector (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-};
+-template <class Node> struct CRetailMap {              // STLport _Rb_tree (12 bytes: header, node count, compare)
+-    Node* _M_header;
+-    unsigned long _M_node_count;
+-    unsigned char _M_compare[4];
+-    CRetailMap() : _M_header(0)                        // the alloc proxy's null start, then the header node
+-    {
+-        _M_header = (Node*)malloc(sizeof(Node));
+-        _M_node_count = 0;
+-        _M_header->_M_color = 0;
+-        _M_header->_M_parent = 0;
+-        _M_header->_M_left = _M_header;
+-        _M_header->_M_right = _M_header;
+-    }
+-};
+-struct CPhonemeAnimNode {                              // pair<CCharString, long> node, 24 bytes
+-    unsigned char _M_color;
+-    CPhonemeAnimNode* _M_parent;
+-    CPhonemeAnimNode* _M_left;
+-    CPhonemeAnimNode* _M_right;
+-    void* _M_key;
+-    long _M_value;
+-};
+-struct CStatWeightNode {                               // 24-byte node of the radius-weight map
+-    unsigned char _M_color;
+-    CStatWeightNode* _M_parent;
+-    CStatWeightNode* _M_left;
+-    CStatWeightNode* _M_right;
+-    long _M_key;
+-    float _M_value;
+-};
+-class CHeroAbilityStatWeight { public:                        // retail 16 bytes
+-    CRetailMap<CStatWeightNode> Weights;               // +0x00
+-    float Weight;                                      // +0x0c (zeroed by the def ctor body)
+-};
+-class CFloatRange { public:
+-    float Min;
+-    float Max;
+-};
+-class CDefString { public:
+-    long m_tablePos;
+-    CDefString() : m_tablePos(-1) {}
+-};
+-class CWoundMorphs { public:                                  // 0x10 bytes: a vector and two flags (only the second is set)
+-    CRetailVector<long> Morphs;
+-    bool Applied;                                      // +0x0c (left uninitialised)
+-    bool Dirty;                                        // +0x0d
+-    CWoundMorphs() : Dirty(false) {}
+-};
+-class CRandomAppearanceMorph { public:                        // 0x3c bytes
+-    unsigned char _body[0x3c];
+-    CRandomAppearanceMorph();                          // 0x0086C4D0
+-};
+-class CExpressionSet { public:                                // 0x10 bytes: a vector and two flags (only the second is set)
+-    CRetailVector<long> Expressions;
+-    bool Applied;                                      // +0x0c (left uninitialised)
+-    bool Dirty;                                        // +0x0d
+-    CExpressionSet() : Dirty(false) {}
+-};
+-class CCreatureStatsDef : public CDefClassBase { public:             // 0x48 bytes, vtable 0x012321AC
+-    unsigned char _body[0x48 - 0x28];
+-    CCreatureStatsDef() : CDefClassBase() {}
+-};
+-struct SCountBlock;
+-#include "engine/CCountedPointer.h"
+-class CCreatureDef : public CDefClassBase { public:                  // vtable 0x0125B43C
+-    CCountedPointer<CWoundMorphs>           PWoundMorphs;             // +0x28
+-    CCountedPointer<CRandomAppearanceMorph> PRandomAppearanceMorph;   // +0x30
+-    CCountedPointer<CExpressionSet>         PExpressions;             // +0x38
+-    CCountedPointer<CCreatureStatsDef>      PStats;                   // +0x40
+-    CRetailVector<long>                     InitialActions;           // +0x48
+-    CRetailVector<long>                     InitialAppearanceModifiers;   // +0x54
+-    CRetailMap<CPhonemeAnimNode>            PhonemeAnim;              // +0x60
+-    CRetailVector<CDefString>               DialogueVoices;           // +0x6c
+-    long Inventory;                                    // +0x78
+-    long ClothingInventory;                            // +0x7c
+-    long WeaponsInventory;                             // +0x80
+-    long HeroAbilitiesScreenInventory;                 // +0x84
+-    long QuestCardScreenInventory;                     // +0x88
+-    long MapScreenInventory;                           // +0x8c
+-    long StatsScreenInventory;                         // +0x90
+-    long MagicScreenInventory;                         // +0x94
+-    long ExperienceScreenInventory;                    // +0x98
+-    long TradeScreenInventory;                         // +0x9c
+-    long AugmentScreenInventory;                       // +0xa0
+-    long QuestsScreenInventory;                        // +0xa4
+-    long InGameMenuScreen;                             // +0xa8
+-    unsigned long CreatureGroup;                       // +0xac
+-    CDefString BattleCrySound;                         // +0xb0
+-    long OpinionSourceDef;                             // +0xb4
+-    long RespawnWaitInDaysMin;                         // +0xb8
+-    long RespawnWaitInDaysMax;                         // +0xbc
+-    long RespawnWaitInFramesMin;                       // +0xc0
+-    long RespawnWaitInFramesMax;                       // +0xc4
+-    bool Short;                                        // +0xc8
+-    bool FlashOnHit;
+-    bool PickPocketable;
+-    bool ChildThatCanRegionFollow;
+-    bool AllowedInProtectedTowns;                      // +0xcc
+-    bool UseActualHitPosForHitEffects;
+-    CHeroAbilityStatWeight RadiusWeight;               // +0xd0
+-    CFloatRange RadiusSpread;                          // +0xe0
+-    bool AGhostIsWhatIBe;                              // +0xe8
+-    CCreatureDef();
+-};
+-template <> void CCountedPointer<CWoundMorphs>::Reset(CWoundMorphs* object);                     // 0x00675060
+-template <> void CCountedPointer<CRandomAppearanceMorph>::Reset(CRandomAppearanceMorph* object); // 0x00676840
+-template <> void CCountedPointer<CExpressionSet>::Reset(CExpressionSet* object);                 // 0x006750D0
+-template <> void CCountedPointer<CCreatureStatsDef>::Reset(CCreatureStatsDef* object);           // 0x00673500
++// CCreatureDef::CCreatureDef() -- the creature definition's default constructor: the def-class root, four empty counted pointers, the empty vectors and maps, BattleCrySound = -1 and the zero range, then the wound morphs, the random appearance morph, the expressions and the stats, each built new
++// Leaf: ??0CCreatureDef@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006765A0, length 381 bytes (+ int3 padding), plain `ret`. Class tables: CCreatureDef 0x0125B43C and,
++//   for the stats object that it builds, CCreatureStatsDef 0x012321AC (both with RTTI).
++// Callees: CResource::CResource 0x009FBEC0 (the def root's base, twice), malloc 0x00BFEA0E (the two STLport map header nodes, 24 bytes each),
++//   operator new 0x00BFEA1A (0x10 CWoundMorphs, 0x3C CRandomAppearanceMorph, 0x10 CExpressionSet, 0x48 CCreatureStatsDef),
++//   CRandomAppearanceMorph::CRandomAppearanceMorph 0x0086C4D0, CCountedPointer<T>::Reset(T*) 0x00675060 (CWoundMorphs), 0x00676840
++//   (CRandomAppearanceMorph), 0x006750D0 (CExpressionSet), 0x00673500 (CCreatureStatsDef).
++// One file: the destructor 0x006768F0 and the deleting destructor 0x006768D0 are thin rows of this file, which stores the class table.
++// Shape: the constructors of CDefClassBase and CSubDefClassBase are expanded over the called CResource constructor; so is the implicit
++//   constructor of CCreatureStatsDef (both PDBs mark it compiler-generated); each Reset argument is a null-checked `new`. The destructor's
++//   body is empty: what 0x006768F0 does is the destruction of the members and of the bases.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CDEFCLASSBASE_CTOR_SUBDEF_FRIEND
++#define FABLE_RETAIL_CSUBDEFCLASSBASE_CTOR_INLINE
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#define FABLE_RETAIL_CCREATUREDEF_DEF_OVERRIDES
++#define FABLE_RETAIL_CCREATURESTATSDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CCREATURESTATSDEF_RTTI_DECLS
++#define FABLE_RETAIL_CCREATUREDEF_DTOR
++#define FABLE_RETAIL_CFLOATRANGE_ORIGINAL_CTOR_PASS22
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY
++#define FABLE_RETAIL_CPERSISTTRAITS_CREATURE_FULL_TYPES_PASS22
++#include "fable_string.h"
++#include "engine/CCreatureDef.h"
++#include "engine/CCreatureStatsDef.h"
++#include "engine/CWoundMorphs.h"
++#include "engine/CRandomAppearanceMorph.h"
++#include "engine/CExpressionSet.h"
++
++// The deleting destructor of the stats is written by the compiler where the class is first built. Fable.exe has it from the file of
++//   CCreatureStatsDef::Alloc 0x0044F8EB, which is compiled for size (0x0044F90F: `pop ecx`); built here first in that mode, the copy is the same.
++#pragma optimize("s", on)
++namespace {   // Fidelity: scaffolding, not retail
++CDefClassBase* BuildCreatureStats() { return new CCreatureStatsDef; }
++}
++#pragma optimize("", on)
+ 
+ CCreatureDef::CCreatureDef()
+-    : CDefClassBase()
+ {
+-    RadiusWeight.Weight = 0.0f;
+-    RadiusSpread.Min = 0.0f;
+     PWoundMorphs.Reset(new CWoundMorphs());
+     PRandomAppearanceMorph.Reset(new CRandomAppearanceMorph());
+     PExpressions.Reset(new CExpressionSet());
+     PStats.Reset(new CCreatureStatsDef());
+-}
+\ No newline at end of file
++}
++
++CCreatureDef::~CCreatureDef()
++{
++}
++
++#pragma optimize("s", on)   // the map members that VC7.1 writes at the end of the file have the size form in Fable.exe (0x00430022, 0x0043020A, 0x004506ED)
+diff --git a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006768f0.cpp b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006768f0.cpp
+index d46bbf0822..6c7f703746 100644
+--- a/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006768f0.cpp
++++ b/rebuild/src/compiled/00/67/CCreatureDef_CCreatureDef_006768f0.cpp
+@@ -1,224 +1,8 @@
+-// CCreatureDef::~CCreatureDef() -- the creature definition's destructor: free the radius-weight map, the DialogueVoices vector, the PhonemeAnim map and the two action/modifier vectors, release the PStats / PExpressions / PRandomAppearanceMorph / PWoundMorphs counted pointers, then run the CDefPointeeBase / CResource base destructors
++// CCreatureDef::~CCreatureDef() -- frees the radius-weight map, the DialogueVoices vector, the PhonemeAnim map and the two vectors of longs, releases the four counted pointers, then runs the destructors of the bases
++// Thin row of 0x006765A0: the constructor's unit, which stores the class table.
+ // Leaf: ??1CCreatureDef@@UAE@XZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x006768F0, 352 bytes (349 without padding), thiscall, ends in `jmp` to the base dtor.
+-//   Vtables: CCreatureDef 0x0125B43C (rtti-vtables.tsv; slot 0 is the landed scalar deleting dtor 0x006768D0, which
+-//   calls this), CDefPointeeBase 0x01230BA0 (the inline base dtor's store; CDefClassBase's store is dead and dropped).
+-// Callees: _Rb_tree::_M_erase(root) for map<EHeroTrainableStatType, float> 0x004506ED and map<CCharString, long>
+-//   0x0043020A (both thiscall; catalog labels "LTextTreeWalkThrough::BuildTreeArray" are propagated across folded
+-//   bodies), free 0x00BFEA14 (the map header nodes and the vector buffers), operator delete 0x00BFE9BC (the
+-//   CCPPointerInfo blocks), the CCPPointerInfo::DeleteFunc pointer (__fastcall, ecx = Data), CResource::~CResource
+-//   0x009FC550 (landed as "~CMemoryBlock": its body unlinks the resource from ResourceList +8, CResource's member).
+-// Label: catalog "CMemoryBlock_Destructor" -- this is CCreatureDef::~CCreatureDef (non-deleting, Ego_r.pdb members).
+-// Layout: as the landed CCreatureDef ctor 0x006765A0 (retail STLport vectors and maps are 12 bytes, so the PDB offsets
+-//   after PhonemeAnim run high): CDefClassBase root, PWoundMorphs +0x28, PRandomAppearanceMorph +0x30, PExpressions
+-//   +0x38, PStats +0x40, InitialActions +0x48, InitialAppearanceModifiers +0x54, PhonemeAnim +0x60, DialogueVoices
+-//   +0x6c, ..., RadiusWeight {StatWeights +0xd0, ..}.
+-// Shape: the implicit member-wise destructor over STLport 4.6 containers: ~_Rb_tree = clear() (count test, _M_erase,
+-//   leftmost/root/rightmost re-read through the header) + ~_Rb_tree_base (deallocate the header: `if (p) free(p)`);
+-//   ~_Vector_base frees a non-null buffer; ~CCountedPointer re-reads Info after the decrement, then Data = 0, Info = 0.
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
+-void __cdecl operator delete(void* p);                 // 0x00BFE9BC
+-
+-class CResourceList;
+-class CResource {                                      // 0x1c bytes (Ego_r.pdb)
+-public:
+-    virtual ~CResource();                              // 0x009FC550
+-    int            _padding_04;                        // +0x04
+-    CResourceList* ResourceList;                       // +0x08
+-    CResource*     PrevResource;                       // +0x0c
+-    CResource*     NextResource;                       // +0x10
+-    unsigned long  ResourceSize;                       // +0x14
+-    unsigned long  LastUsedFrame;                      // +0x18
+-};
+-
+-class CDefPointeeBase : public CResource {             // vtable 0x01230BA0
+-public:
+-    virtual ~CDefPointeeBase() { }
+-};
+-
+-class CDefinitionManager;
+-class CDefClassBase : public CDefPointeeBase {
+-public:
+-    CDefinitionManager* PDefManager;                   // +0x1c
+-    unsigned long       GlobalIndex;                   // +0x20
+-    unsigned char       DefaultValsApplied : 1;        // +0x24
+-    unsigned char       Setup : 1;
+-    unsigned char       Flag2 : 1;
+-};
+-
+-#include "engine/CCountedPointer.h"
+-
+-
+-class CCharString {
+-public:
+-    void* PStringData;
+-};
+-
+-class CDefString {
+-public:
+-    long TablePos;
+-};
+-
+-enum EHeroTrainableStatType { HERO_TRAINABLE_STAT_NONE };
+-
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp> struct less { };
+-
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-};
+-
+-struct _Rb_tree_node_base {
+-    bool                _M_color;
+-    _Rb_tree_node_base* _M_parent;
+-    _Rb_tree_node_base* _M_left;
+-    _Rb_tree_node_base* _M_right;
+-};
+-
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;
+-};
+-
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+-};
+-
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef _Node* _Link_type;
+-    unsigned int _M_node_count;
+-    _Compare _M_key_compare;
+-
+-    protected:
+-    _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    public:
+-    protected:
+-    _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    public:
+-    protected:
+-    _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-    public:
+-
+-private:
+-    void _M_erase(_Link_type __x);
+-public:
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-    ~_Rb_tree() { clear(); }
+-};
+-
+-template <class _Pair> struct _Select1st { };
+-
+-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+-class map {
+-public:
+-    typedef pair<const _Key, _Tp> value_type;
+-    _Rb_tree<_Key, value_type, _Select1st<value_type>, _Compare, _Alloc> _M_t;
+-};
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    ~_Vector_base()
+-    {
+-        if (_M_start != 0)
+-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+-    }
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    ~vector() { }
+-};
+-}
+-
+-class CWoundMorphs;
+-class CRandomAppearanceMorph;
+-class CExpressionSet;
+-class CCreatureStatsDef;
+-
+-class CHeroAbilityStatWeight {
+-public:
+-    std::map<EHeroTrainableStatType, float> StatWeights;   // +0x00
+-    float Weight;                                          // +0x0c
+-};
+-
+-class CFloatRange {
+-public:
+-    float Min;
+-    float Max;
+-};
+-
+-class CCreatureDef : public CDefClassBase {            // vtable 0x0125B43C
+-public:
+-    CCountedPointer<CWoundMorphs>           PWoundMorphs;             // +0x28
+-    CCountedPointer<CRandomAppearanceMorph> PRandomAppearanceMorph;   // +0x30
+-    CCountedPointer<CExpressionSet>         PExpressions;             // +0x38
+-    CCountedPointer<CCreatureStatsDef>      PStats;                   // +0x40
+-    std::vector<long>                       InitialActions;           // +0x48
+-    std::vector<long>                       InitialAppearanceModifiers;   // +0x54
+-    std::map<CCharString, long>             PhonemeAnim;              // +0x60
+-    std::vector<CDefString>                 DialogueVoices;           // +0x6c
+-    long Inventory;                                    // +0x78
+-    long ClothingInventory;                            // +0x7c
+-    long WeaponsInventory;                             // +0x80
+-    long HeroAbilitiesScreenInventory;                 // +0x84
+-    long QuestCardScreenInventory;                     // +0x88
+-    long MapScreenInventory;                           // +0x8c
+-    long StatsScreenInventory;                         // +0x90
+-    long MagicScreenInventory;                         // +0x94
+-    long ExperienceScreenInventory;                    // +0x98
+-    long TradeScreenInventory;                         // +0x9c
+-    long AugmentScreenInventory;                       // +0xa0
+-    long QuestsScreenInventory;                        // +0xa4
+-    long InGameMenuScreen;                             // +0xa8
+-    unsigned long CreatureGroup;                       // +0xac
+-    CDefString BattleCrySound;                         // +0xb0
+-    long OpinionSourceDef;                             // +0xb4
+-    long RespawnWaitInDaysMin;                         // +0xb8
+-    long RespawnWaitInDaysMax;                         // +0xbc
+-    long RespawnWaitInFramesMin;                       // +0xc0
+-    long RespawnWaitInFramesMax;                       // +0xc4
+-    bool Short;                                        // +0xc8
+-    bool FlashOnHit;
+-    bool PickPocketable;
+-    bool ChildThatCanRegionFollow;
+-    bool AllowedInProtectedTowns;                      // +0xcc
+-    bool UseActualHitPosForHitEffects;
+-    CHeroAbilityStatWeight RadiusWeight;               // +0xd0
+-    CFloatRange RadiusSpread;                          // +0xe0
+-    bool AGhostIsWhatIBe;                              // +0xe8
+-    virtual ~CCreatureDef();
+-};
+-
+-CCreatureDef::~CCreatureDef()
+-{
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006768F0, 352 bytes, thiscall, ends in `jmp` to CResource::~CResource 0x009FC550. Called by the deleting
++//   destructor 0x006768D0. Class tables: CCreatureDef 0x0125B43C, CDefPointeeBase 0x01230BA0 (the store of the expanded base destructor).
++// Callees: _Rb_tree::_M_erase for map<EHeroTrainableStatType, float> 0x004506ED and map<CCharString, long> 0x0043020A, free 0x00BFEA14,
++//   operator delete 0x00BFE9BC (the CCPPointerInfo blocks), CCPPointerInfo::DeleteFunc (__fastcall, through the pointer).
++#include "../src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp"
+diff --git a/rebuild/src/compiled/00/67/CCreatureDef_GetSizeofClass_006768c0.cpp b/rebuild/src/compiled/00/67/CCreatureDef_GetSizeofClass_006768c0.cpp
+index a0d5f7d3bc..479ac0d430 100644
+--- a/rebuild/src/compiled/00/67/CCreatureDef_GetSizeofClass_006768c0.cpp
++++ b/rebuild/src/compiled/00/67/CCreatureDef_GetSizeofClass_006768c0.cpp
+@@ -1,4 +1,16 @@
+-int __fastcall CCreatureDef_GetSizeofClass()
++// CCreatureDef::GetSizeofClass() -- the size of the definition class: 0xE8
++// Leaf: ?GetSizeofClass@CCreatureDef@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006768C0, 6 bytes: `mov eax,0E8h ; ret`; slot 20 of the class table 0x0125B43C (RTTI: CCreatureDef).
++// Name: FableWin.pdb ?GetSizeofClass@CCreatureDef@@UAEKXZ (one PDB name set); both PDBs' class records declare the override.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#define FABLE_RETAIL_CCREATUREDEF_DEF_OVERRIDES
++#include "fable_string.h"
++#include "engine/CCreatureDef.h"
++
++unsigned long CCreatureDef::GetSizeofClass()
+ {
+-    return 232;
+-}
+\ No newline at end of file
++    return sizeof(CCreatureDef);
++}
+diff --git a/rebuild/src/compiled/00/67/CCreatureDef_scalardeletingdestructor_006768d0.cpp b/rebuild/src/compiled/00/67/CCreatureDef_scalardeletingdestructor_006768d0.cpp
+index 32f362e192..79a251f46b 100644
+--- a/rebuild/src/compiled/00/67/CCreatureDef_scalardeletingdestructor_006768d0.cpp
++++ b/rebuild/src/compiled/00/67/CCreatureDef_scalardeletingdestructor_006768d0.cpp
+@@ -1,14 +1,6 @@
+-class CCreatureDef { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CCreatureDef_dtor(CCreatureDef* def);
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureDef_scalar_deleting_destructor(CCreatureDef* def, int edx_unused, unsigned int flags)
+-{
+-    CCreatureDef_dtor(def);
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++// CCreatureDef::`scalar deleting destructor'(unsigned int) -- calls the destructor, then operator delete when bit 0 of the flags is set
++// Thin row of 0x006765A0: the constructor's unit, which stores the class table.
++// Leaf: ??_GCCreatureDef@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006768D0, 30 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0125B43C (RTTI: CCreatureDef).
++// Callees: CCreatureDef::~CCreatureDef 0x006768F0, operator delete 0x00BFE9BC.
++#include "../src/compiled/00/67/CCreatureDef_CCreatureDef_006765a0.cpp"
+diff --git a/rebuild/src/compiled/00/a0/CSoundBankLH_scalardeletingdestructor_00a0bdf0.cpp b/rebuild/src/compiled/00/a0/CSoundBankLH_scalardeletingdestructor_00a0bdf0.cpp
+index 458ad2d617..78ef209b11 100644
+--- a/rebuild/src/compiled/00/a0/CSoundBankLH_scalardeletingdestructor_00a0bdf0.cpp
++++ b/rebuild/src/compiled/00/a0/CSoundBankLH_scalardeletingdestructor_00a0bdf0.cpp
+@@ -4,17 +4,4 @@
+ // Identity (proven, chunk c670): slot 0 of vtable 0x0129C9DC (RTTI CSoundBankLH), calls ??1CSoundBankLH 0x00A0B9A0.
+ // Callees: CSoundBankLH::~CSoundBankLH 0x00A0B9A0 (??1CSoundBankLH@@UAE@XZ), operator delete 0x00BFE9BC.
+ // Naming wave 16: landed as the free __fastcall CSoundBankLH_scalar_deleting_destructor
+-//   calling CSoundBankLH_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-void* __cdecl operator new(unsigned int size);       // 0x00BFEA4A
+-
+-class CSoundBankLH {
+-public:
+-    CSoundBankLH() { }
+-    virtual ~CSoundBankLH();                            // 0x00A0B9A0 (??1CSoundBankLH@@UAE@XZ)
+-};
+-
+-void* MakeOne_00a0bdf0()                                 // forces the vtable (and so the scalar deleting destructor) into the object; not part of the retail body
+-{
+-    return new CSoundBankLH;
+-}
++#include "../src/compiled/00/a0/CSoundBankLH_CSoundBankLH_00a0bac0.cpp"
+diff --git a/rebuild/src/compiled/00/cd/CScriptDefinitionManager_CScriptDefinitionManager_00cd3ec0.cpp b/rebuild/src/compiled/00/cd/CScriptDefinitionManager_CScriptDefinitionManager_00cd3ec0.cpp
+index 7cda30db8b..394cf58179 100644
+--- a/rebuild/src/compiled/00/cd/CScriptDefinitionManager_CScriptDefinitionManager_00cd3ec0.cpp
++++ b/rebuild/src/compiled/00/cd/CScriptDefinitionManager_CScriptDefinitionManager_00cd3ec0.cpp
+@@ -6,18 +6,5 @@
+ //   Ego_r.pdb / FableWin.pdb ??1CScriptDefinitionManager@@UAE@XZ, first in the class's donor run (dtor, ErrorCallback, ctor,
+ //   InitAndCompile, ??_G) exactly as retail 0x00CD3EC0 / 0x00CD3EE0 / 0x00CD3F00 / 0x00CD3F50 / 0x00CD4330.
+ // Callees: ResetGlobalScriptDef 0x00CBEEB0 (PDB ?ResetGlobalScriptDef@@YIXXZ), CDefinitionManager::~CDefinitionManager 0x009B02E0.
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CRESOURCE
+-#define FABLE_RETAIL_CRESOURCELIST
+-#define FABLE_RETAIL_CDEFINITIONMANAGER
+-#include "fable_string.h"
+-#include "engine/CScriptDefinitionManager.h"
+-
+-void __fastcall ResetGlobalScriptDef();                 // 0x00CBEEB0
+-
+-CScriptDefinitionManager::~CScriptDefinitionManager()
+-{
+-    ResetGlobalScriptDef();
+-}
++// Thin row of the constructor 0x00CD3F00 (one class, one file).
++#include "../src/compiled/00/cd/CScriptDefinitionManager_CScriptDefinitionManager_00cd3f00.cpp"
+diff --git a/rebuild/src/compiled/00/cd/CScriptDefinitionManager_CScriptDefinitionManager_00cd3f00.cpp b/rebuild/src/compiled/00/cd/CScriptDefinitionManager_CScriptDefinitionManager_00cd3f00.cpp
+index 3c2a0faac8..f80638c727 100644
+--- a/rebuild/src/compiled/00/cd/CScriptDefinitionManager_CScriptDefinitionManager_00cd3f00.cpp
++++ b/rebuild/src/compiled/00/cd/CScriptDefinitionManager_CScriptDefinitionManager_00cd3f00.cpp
+@@ -1,42 +1,39 @@
+-// CScriptDefinitionManager::CScriptDefinitionManager() -- base CDefinitionManager(CWideString(L"script.bin"), callback) then this class's vtable
++// CScriptDefinitionManager::CScriptDefinitionManager() -- the definition manager of the script definitions: compiled file "script.bin" and an empty error callback
++// Leaf: ??0CScriptDefinitionManager@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD3F00, length 55 bytes.
+-// Leaf: ??0CScriptDefinitionManager
+ // Retail bytes: push ecx ; push esi ; mov esi,ecx ; push offset L"script.bin" ; lea ecx,[esp+8] ; call CWideString::CWideString ; push offset callback ;
+ //               lea eax,[esp+8] ; push eax ; mov ecx,esi ; call CDefinitionManager::CDefinitionManager ; lea ecx,[esp+4] ; call CWideString::~CWideString ;
+ //               mov dword ptr [esi],offset vftable(0x012C2648) ; mov eax,esi ; pop esi ; pop ecx ; ret
+-// Callees: CWideString::CWideString(const wchar_t*) @ 0x0099B6B0, CDefinitionManager::CDefinitionManager(const CWideString&,
+-// void (__fastcall*)(const CCharString&)) @ 0x009B0470, CWideString::~CWideString @ 0x0099B510; the callback @ 0x00CD3EE0 is an empty
+-// function (`ret`); the literal at 0x012C2654 is L"script.bin". The vtable 0x012C2648 belongs to the no-RTTI script module.
+-// Shape: the file name comes from an inline helper returning the CWideString by value, so it is built in the one-word
+-// frame before the callback is pushed and its address re-derived for the call (a bare temporary pushes the trailing
+-// argument first); the temporary dies right after the base constructor, before the derived vtable store.
+-#include <stddef.h>
+-// Header debt: engine/CDefinitionManager.h declares no constructor, so the base is modelled locally as this constructor sees it.
++// Callees: CWideString::CWideString 0x0099B6B0, CDefinitionManager::CDefinitionManager 0x009B0470, CWideString::~CWideString 0x0099B510. The callback is
++//   ErrorCallback 0x00CD3EE0, an empty function; the text at 0x012C2654 is L"script.bin". The table 0x012C2648 has three slots and no RTTI.
++// One file: the destructor 0x00CD3EC0, ErrorCallback 0x00CD3EE0, this constructor and the deleting destructor 0x00CD4330 (which has the destructor
++//   expanded) belong to one class; the three others are thin rows of this file. VC7.1 writes the class table and the deleting destructor here.
++// Shape: the file name comes from an inline helper that returns the CWideString by value, so it is built in the one-word
++//   frame before the callback is pushed (a bare temporary pushes the last argument first); it dies right after the base constructor.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_CTOR
++#include "fable_string.h"
++#include "engine/CScriptDefinitionManager.h"
+ 
+-class CCharString;
+-class CWideString { public:
+-    wchar_t* m_pData;
+-    CWideString(const wchar_t* text);          // 0x0099B6B0
+-    ~CWideString();                            // 0x0099B510
+-};
++void __fastcall ResetGlobalScriptDef();                     // 0x00CBEEB0
+ 
+-class CDefinitionManager {                     // CDefinitionManager as this constructor sees it
+-public:
+-    virtual void v00();
+-    CDefinitionManager(const CWideString& fileName, void (__fastcall* callback)(const CCharString&));   // 0x009B0470
+-};
++CScriptDefinitionManager::~CScriptDefinitionManager()       // 0x00CD3EC0
++{
++    ResetGlobalScriptDef();
++}
+ 
+-static inline CWideString ScriptDefinitionFileName() { return CWideString(L"script.bin"); }
++void __fastcall CScriptDefinitionManager::ErrorCallback(const CCharString&)   // 0x00CD3EE0
++{
++}
+ 
+-class CScriptDefinitionManager : public CDefinitionManager { public:   // vtable 0x012C2648
+-    virtual void v00();
+-protected:
+-    static void __fastcall ErrorCallback(const CCharString& message);   // 0x00CD3EE0 (empty; Ego_r ?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z)
+-public:
+-    CScriptDefinitionManager();
+-};
++static inline CWideString ScriptDefinitionFileName() { return CWideString(L"script.bin"); }
+ 
+ CScriptDefinitionManager::CScriptDefinitionManager()
+     : CDefinitionManager(ScriptDefinitionFileName(), &ErrorCallback)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/cd/CScriptDefinitionManager_scalardeletingdestructor_00cd4330.cpp b/rebuild/src/compiled/00/cd/CScriptDefinitionManager_scalardeletingdestructor_00cd4330.cpp
+index 947d9c1e5d..de7f91f60b 100644
+--- a/rebuild/src/compiled/00/cd/CScriptDefinitionManager_scalardeletingdestructor_00cd4330.cpp
++++ b/rebuild/src/compiled/00/cd/CScriptDefinitionManager_scalardeletingdestructor_00cd4330.cpp
+@@ -1,4 +1,4 @@
+-// CScriptDefinitionManager::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the inline user destructor (own vtable store, then ResetGlobalScriptDef()) and the out-of-line ~CDefinitionManager, then operator delete when bit 0 of the flags is set; returns this
++// CScriptDefinitionManager::`scalar deleting destructor'(unsigned int) -- the destructor expanded (class table, ResetGlobalScriptDef(), the base destructor), then operator delete when bit 0 of the flags is set
+ // Leaf: ??_GCScriptDefinitionManager@@UAEPAXI@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD4330, 43 bytes (+ int3 padding), thiscall, `ret 4`; reached only through vtable
+ //   0x012C2648 slot 0.
+@@ -6,21 +6,6 @@
+ // Label: the manifest's "`vector_deleting_destructor'" is propagated across family H025 (seven bodies with the same shape: vtable store, one call,
+ //   the base destructor, the flag test; retail has no identical-code folding, so each address is one class).
+ // Callees: ResetGlobalScriptDef() (a __fastcall global) 0x00CBEEB0, CDefinitionManager::~CDefinitionManager 0x009B02E0, operator delete 0x00BFE9BC.
+-// Shape: VC7.1 resets the vptr in a user-written destructor, so the store is the class's own vtable; the destructor body is
+-//   one call (`this` is already in ecx), the base destructor follows. The deleting destructor is emitted with the vtable, in
+-//   a TU that constructs the class: MakeOne is that construction, nothing more.
+-void __fastcall ResetGlobalScriptDef();                // 0x00CBEEB0 (PDB ?ResetGlobalScriptDef@@YIXXZ)
+-class CDefinitionManager {
+-public:
+-    CDefinitionManager();
+-    virtual ~CDefinitionManager();                      // 0x009B02E0
+-};
+-class CScriptDefinitionManager : public CDefinitionManager {
+-public:
+-    CScriptDefinitionManager() { }
+-    virtual ~CScriptDefinitionManager() { ResetGlobalScriptDef(); }
+-};
+-void* MakeOne_00cd4330()
+-{
+-    return new CScriptDefinitionManager;
+-}
+\ No newline at end of file
++// Shape: VC7.1 writes this function with the class table, in the file of the constructor, and expands the destructor 0x00CD3EC0 of the same file.
++// Thin row of the constructor 0x00CD3F00 (one class, one file).
++#include "../src/compiled/00/cd/CScriptDefinitionManager_CScriptDefinitionManager_00cd3f00.cpp"
+diff --git a/rebuild/src/compiled/00/cd/NullFunction_NullFunction_00cd3ee0.cpp b/rebuild/src/compiled/00/cd/NullFunction_NullFunction_00cd3ee0.cpp
+index 8b27798532..10e6df4640 100644
+--- a/rebuild/src/compiled/00/cd/NullFunction_NullFunction_00cd3ee0.cpp
++++ b/rebuild/src/compiled/00/cd/NullFunction_NullFunction_00cd3ee0.cpp
+@@ -2,6 +2,5 @@
+ // Header port (HP7, 2026-11-29; item 2, gen_port.py): the row's local model `C00cd3ee0` replaced by the shared header
+ //   engine/CScriptDefinitionManager.h (declaration line 33); defined on the real class in
+ //   the Ego_r.pdb / FableWin.pdb spelling. Was ?M@C00cd3ee0@@QAEXXZ. Fields by offset: none.
+-#include "engine/CScriptDefinitionManager.h"
+-void __fastcall CScriptDefinitionManager::ErrorCallback(const CCharString & arg0)
+-{ }
+\ No newline at end of file
++// Thin row of the constructor 0x00CD3F00 (one class, one file).
++#include "../src/compiled/00/cd/CScriptDefinitionManager_CScriptDefinitionManager_00cd3f00.cpp"
+diff --git a/rebuild/src/compiled/00/f3/CBase_CBase_00f36c90.cpp b/rebuild/src/compiled/00/f3/CBase_CBase_00f36c90.cpp
+index 0193c2d991..878bc33a9c 100644
+--- a/rebuild/src/compiled/00/f3/CBase_CBase_00f36c90.cpp
++++ b/rebuild/src/compiled/00/f3/CBase_CBase_00f36c90.cpp
+@@ -1,9 +1,6 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CDynamicObjectHeapBase::~CDynamicObjectHeapBase() -- store the class table; there is no member to release
++// Leaf: ??1CDynamicObjectHeapBase@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F36C90, length 7 bytes (+ int3 padding), thiscall.
++// Identity: it stores the table 0x01301CD4 (RTTI CDynamicObjectHeapBase); the destructors of the heaps, 0x00AF89A0 among them, end in it.
++// Thin row of the constructor 0x00F36C60 (one class, one file).
++#include "../src/compiled/00/f3/CDynamicObjectHeapBase_CDynamicObjectHeapBase_00f36c60.cpp"
+diff --git a/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_CDynamicObjectHeapBase_00f36c60.cpp b/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_CDynamicObjectHeapBase_00f36c60.cpp
+index 7740ddf81e..796aa10983 100644
+--- a/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_CDynamicObjectHeapBase_00f36c60.cpp
++++ b/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_CDynamicObjectHeapBase_00f36c60.cpp
+@@ -1,25 +1,35 @@
+-// CDynamicObjectHeapBase::CDynamicObjectHeapBase() -- link this heap at the head of the global heap list and zero its counters and the ref-count-release flag
++// CDynamicObjectHeapBase::CDynamicObjectHeapBase() -- link this heap at the head of the global list of heaps and clear its counters and its release flag
++// Leaf: ??0CDynamicObjectHeapBase@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F36C60, length 34 bytes (+ int3 padding).
+-// Callees: none. Vtable 0x01301CD4 = CDynamicObjectHeapBase (rtti-vtables.tsv); the list head is the global at 0x0143E964. PDB CDynamicObjectHeapBase
+-// (20 bytes): AllocCount +4, TotalAllocatorBlocks +8, RefCountReleaseEnabled +0xc, HeapNext +0x10. Shape: the stores follow the body order
+-// (HeapNext from the global, the global from `this`, then the flag and the two counters sharing the ecx zero register) after the vtable
+-// store; `this` is copied to eax at the top because it is also the return value.
+-struct CDynamicObjectHeapBase {
+-    virtual void v00();
+-    long                    AllocCount;            // +0x04
+-    long                    TotalAllocatorBlocks;  // +0x08
+-    bool                    RefCountReleaseEnabled;   // +0x0c
+-    CDynamicObjectHeapBase* HeapNext;              // +0x10
+-    CDynamicObjectHeapBase();
+-};
+-
+-extern CDynamicObjectHeapBase* g_pHeapList_0143e964;   // 0x0143E964
++// Callees: none. Table 0x01301CD4 = CDynamicObjectHeapBase (RTTI). HeapList 0x0143E964 is the head of the list.
++// One file: this constructor, the destructor 0x00F36C90, RefCountedRelease 0x00F36CA0, RefCountedReleaseAllHeaps 0x00F36CC0 and the deleting
++//   destructor 0x00F36CF0 stand one after the other in Fable.exe; the four others are thin rows of this file. VC7.1 writes the class table and the
++//   deleting destructor (31 bytes, the destructor's one store expanded) in the file of the constructor.
++// Shape: HeapNext takes the old head, the head becomes `this`, then the flag and the two counters are cleared through one zero register.
++#include "engine/CDynamicObjectHeap.h"
+ 
+ CDynamicObjectHeapBase::CDynamicObjectHeapBase()
+ {
+-    HeapNext = g_pHeapList_0143e964;
+-    g_pHeapList_0143e964 = this;
++    HeapNext = HeapList;
++    HeapList = this;
+     RefCountReleaseEnabled = false;
+     AllocCount = 0;
+     TotalAllocatorBlocks = 0;
+-}
+\ No newline at end of file
++}
++
++CDynamicObjectHeapBase::~CDynamicObjectHeapBase()           // 0x00F36C90
++{
++}
++
++void CDynamicObjectHeapBase::RefCountedRelease()            // 0x00F36CA0
++{
++    RefCountReleaseEnabled = true;
++    if (AllocCount == 0)
++        Release();
++}
++
++void FABLE_FASTCALL CDynamicObjectHeapBase::RefCountedReleaseAllHeaps()   // 0x00F36CC0
++{
++    for (CDynamicObjectHeapBase* heap = HeapList; heap != 0; heap = heap->HeapNext)
++        heap->RefCountedRelease();
++}
+diff --git a/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_CDynamicObjectHeapBase_00f36cf0.cpp b/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_CDynamicObjectHeapBase_00f36cf0.cpp
+index 8a694f0792..124fa7f997 100644
+--- a/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_CDynamicObjectHeapBase_00f36cf0.cpp
++++ b/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_CDynamicObjectHeapBase_00f36cf0.cpp
+@@ -1,18 +1,6 @@
+-// CDynamicObjectHeapBase::~CDynamicObjectHeapBase() [scalar deleting destructor] -- store the vtable, free the object when bit 0 of the flags says so
+-// Leaf: ??_GCDynamicObjectHeapBase
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F36CF0, length 31 bytes (vtable 0x01301CD4 slot 0); split from catalogue row
+-// 00f36ca0 via the skipped-row ledger, chunk 907. Callees: operator delete @ 0x00BFE9BC.
+-// Shape: the compiler-generated `??_G` of an empty virtual destructor: `test [esp+4],1`, the vtable store, the
+-// conditional `push this ; call operator delete ; add esp,4`, and `this` returned in eax with `ret 4`.
+-struct CDynamicObjectHeapBase {                      // PDB: 20 bytes, vtable 0x01301CD4
+-    virtual ~CDynamicObjectHeapBase();                   // slot 0 (the deleting destructor @ 0x00F36CF0)
+-    virtual void FreeAllBlocks();                        // slot 1 (+0x04): give the heap's blocks back once nothing is allocated
+-    long                    AllocCount;                  // +0x04 live allocations
+-    long                    TotalAllocatorBlocks;        // +0x08
+-    bool                    RefCountReleaseEnabled;      // +0x0c once set, the last Free() releases the heap
+-    CDynamicObjectHeapBase* HeapNext;                    // +0x10 global singly linked list of heaps
+-};
+-
+-CDynamicObjectHeapBase::~CDynamicObjectHeapBase()
+-{
+-}
+\ No newline at end of file
++// CDynamicObjectHeapBase::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when bit 0 of the flags is set
++// Leaf: ??_GCDynamicObjectHeapBase@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F36CF0, length 31 bytes, thiscall, `ret 4`; slot 0 of the table 0x01301CD4. Callee: operator delete 0x00BFE9BC.
++// Shape: the destructor 0x00F36C90 is expanded (one store of the class table). Written by VC7.1.
++// Thin row of the constructor 0x00F36C60 (one class, one file).
++#include "../src/compiled/00/f3/CDynamicObjectHeapBase_CDynamicObjectHeapBase_00f36c60.cpp"
+diff --git a/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_RefCountedReleaseAllHeaps_00f36cc0.cpp b/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_RefCountedReleaseAllHeaps_00f36cc0.cpp
+index e57a7ff35d..6ef2a57730 100644
+--- a/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_RefCountedReleaseAllHeaps_00f36cc0.cpp
++++ b/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_RefCountedReleaseAllHeaps_00f36cc0.cpp
+@@ -1,30 +1,6 @@
+-// CDynamicObjectHeapBase::RefCountedReleaseAllHeaps() -- walk the global heap list and arm ref-counted release on every heap
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F36CC0, length 43 bytes. No callers (an unreferenced shutdown helper kept
+-// by the linker); split from catalogue row 00f36ca0 via the skipped-row ledger, chunk 907. The list head is the global at
+-// 0x0143E964 (see the constructor @ 0x00F36C60, which links each new heap at the head).
+-// Callees: each heap's virtual slot 1 (+0x04) through the inlined RefCountedRelease body (0x00F36CA0).
+-// Shape: the cursor lives in esi; the loop is entered through `jmp` over the `lea ecx,[ecx]` alignment pad; the inline
+-// body reads AllocCount, stores the flag, and calls slot 1 only when the count is zero.
+-struct CDynamicObjectHeapBase {                      // PDB: 20 bytes, vtable 0x01301CD4
+-    virtual ~CDynamicObjectHeapBase();                   // slot 0 (the deleting destructor @ 0x00F36CF0)
+-    virtual void FreeAllBlocks();                        // slot 1 (+0x04): give the heap's blocks back once nothing is allocated
+-    long                    AllocCount;                  // +0x04 live allocations
+-    long                    TotalAllocatorBlocks;        // +0x08
+-    bool                    RefCountReleaseEnabled;      // +0x0c once set, the last Free() releases the heap
+-    CDynamicObjectHeapBase* HeapNext;                    // +0x10 global singly linked list of heaps
+-    void RefCountedRelease()                             // inlined here; the out-of-line copy is 0x00F36CA0
+-    {
+-        RefCountReleaseEnabled = true;
+-        if (AllocCount == 0)
+-            FreeAllBlocks();
+-    }
+-    static void RefCountedReleaseAllHeaps();
+-};
+-
+-extern CDynamicObjectHeapBase* g_pHeapList_0143e964;     // 0x0143E964
+-
+-void CDynamicObjectHeapBase::RefCountedReleaseAllHeaps()
+-{
+-    for (CDynamicObjectHeapBase* heap = g_pHeapList_0143e964; heap != 0; heap = heap->HeapNext)
+-        heap->RefCountedRelease();
+-}
+\ No newline at end of file
++// CDynamicObjectHeapBase::RefCountedReleaseAllHeaps() -- RefCountedRelease for every heap of the global list
++// Leaf: ?RefCountedReleaseAllHeaps@CDynamicObjectHeapBase@@SIXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F36CC0, length 43 bytes. Nothing in Fable.exe calls it.
++// Callee: Release, slot 1 of each heap's table, through the expanded body of RefCountedRelease 0x00F36CA0. The list head is HeapList 0x0143E964.
++// Thin row of the constructor 0x00F36C60 (one class, one file).
++#include "../src/compiled/00/f3/CDynamicObjectHeapBase_CDynamicObjectHeapBase_00f36c60.cpp"
+diff --git a/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_RefCountedRelease_00f36ca0.cpp b/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_RefCountedRelease_00f36ca0.cpp
+index 315bb4b3d7..c3679e55d8 100644
+--- a/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_RefCountedRelease_00f36ca0.cpp
++++ b/rebuild/src/compiled/00/f3/CDynamicObjectHeapBase_RefCountedRelease_00f36ca0.cpp
+@@ -1,23 +1,8 @@
+-// CDynamicObjectHeapBase::RefCountedRelease() -- arm ref-counted release of this heap and free its blocks now if nothing is allocated
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F36CA0, length 17 bytes (the catalogue row 00f36ca0 also held the four
+-// functions at 0x00F36CC0, 0x00F36CF0, 0x00F36D10 and 0x00F36D20, split via the skipped-row ledger, chunk 907).
+-// Callers: twenty derived-heap Free() bodies in 0x00AF8xxx / 0x00B44xxx-0x00B4Axxx, each after its own
+-// `AllocCount == 0 && RefCountReleaseEnabled` test (0x00AF8763). Callees: the heap's own virtual slot 1 (+0x04).
+-// Shape: AllocCount is read into eax before the flag store, the store happens, and the branch decides between a
+-// plain `ret` and the tail jump through the vtable; the slot-1 call is the only call, so it is a `jmp`.
+-struct CDynamicObjectHeapBase {                      // PDB: 20 bytes, vtable 0x01301CD4
+-    virtual ~CDynamicObjectHeapBase();                   // slot 0 (the deleting destructor @ 0x00F36CF0)
+-    virtual void FreeAllBlocks();                        // slot 1 (+0x04): give the heap's blocks back once nothing is allocated
+-    long                    AllocCount;                  // +0x04 live allocations
+-    long                    TotalAllocatorBlocks;        // +0x08
+-    bool                    RefCountReleaseEnabled;      // +0x0c once set, the last Free() releases the heap
+-    CDynamicObjectHeapBase* HeapNext;                    // +0x10 global singly linked list of heaps
+-    void RefCountedRelease();
+-};
+-
+-void CDynamicObjectHeapBase::RefCountedRelease()
+-{
+-    RefCountReleaseEnabled = true;
+-    if (AllocCount == 0)
+-        FreeAllBlocks();
+-}
+\ No newline at end of file
++// CDynamicObjectHeapBase::RefCountedRelease() -- from now on release this heap when its last object goes, and release it at once if nothing is allocated
++// Leaf: ?RefCountedRelease@CDynamicObjectHeapBase@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F36CA0, length 17 bytes, thiscall.
++// Callers: the bodies of Free of the derived heaps in 0x00AF8xxx and 0x00B44xxx to 0x00B4Axxx, each after its own test of AllocCount and RefCountReleaseEnabled (0x00AF8763).
++// Callee: Release, slot 1 of the heap's own table.
++// Shape: AllocCount is read before the flag is stored; the call of slot 1 is the last step, so it is a jump.
++// Thin row of the constructor 0x00F36C60 (one class, one file).
++#include "../src/compiled/00/f3/CDynamicObjectHeapBase_CDynamicObjectHeapBase_00f36c60.cpp"
+diff --git a/rebuild/tests/00/67/CCreatureDef_GetSizeofClass_006768c0_test.cpp b/rebuild/tests/00/67/CCreatureDef_GetSizeofClass_006768c0_test.cpp
+index b6fd4c4a5c..72c5fcb254 100644
+--- a/rebuild/tests/00/67/CCreatureDef_GetSizeofClass_006768c0_test.cpp
++++ b/rebuild/tests/00/67/CCreatureDef_GetSizeofClass_006768c0_test.cpp
+@@ -1,11 +1,10 @@
+ #include <cstdio>
+-int __fastcall CCreatureDef_GetSizeofClass()
+-{
+-    return 232;
+-}
++#include "../src/compiled/00/67/CCreatureDef_GetSizeofClass_006768c0.cpp"
++
+ int main()
+ {
+-    if (CCreatureDef_GetSizeofClass() == 232) { std::printf("AUTO_TINY_006768c0_TEST PASS\n"); return 0; }
++    CCreatureDef* def = 0;
++    if (def->CCreatureDef::GetSizeofClass() == 232) { std::printf("AUTO_TINY_006768c0_TEST PASS\n"); return 0; }
+     std::printf("AUTO_TINY_006768c0_TEST FAIL\n");
+     return 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/f3/CDynamicObjectHeapBase_RefCountedReleaseAllHeaps_00f36cc0_test.cpp b/rebuild/tests/00/f3/CDynamicObjectHeapBase_RefCountedReleaseAllHeaps_00f36cc0_test.cpp
+index d08a45cefa..e7dbc042a1 100644
+--- a/rebuild/tests/00/f3/CDynamicObjectHeapBase_RefCountedReleaseAllHeaps_00f36cc0_test.cpp
++++ b/rebuild/tests/00/f3/CDynamicObjectHeapBase_RefCountedReleaseAllHeaps_00f36cc0_test.cpp
+@@ -7,15 +7,15 @@ struct CDynamicObjectHeapBase {
+     long AllocCount; long TotalAllocatorBlocks; bool RefCountReleaseEnabled; CDynamicObjectHeapBase* HeapNext;
+     void RefCountedRelease() { RefCountReleaseEnabled = true; if (AllocCount == 0) FreeAllBlocks(); }
+ };
+-CDynamicObjectHeapBase* g_pHeapList_0143e964 = 0;
+-static void RefCountedReleaseAllHeaps() { for (CDynamicObjectHeapBase* heap = g_pHeapList_0143e964; heap != 0; heap = heap->HeapNext) heap->RefCountedRelease(); }
++CDynamicObjectHeapBase* g_heapList = 0;
++static void RefCountedReleaseAllHeaps() { for (CDynamicObjectHeapBase* heap = g_heapList; heap != 0; heap = heap->HeapNext) heap->RefCountedRelease(); }
+ int main()
+ {
+     CDynamicObjectHeapBase a, b, c; a.AllocCount = 0; b.AllocCount = 2; c.AllocCount = 0;
+     a.RefCountReleaseEnabled = b.RefCountReleaseEnabled = c.RefCountReleaseEnabled = false;
+-    a.HeapNext = &b; b.HeapNext = &c; c.HeapNext = 0; g_pHeapList_0143e964 = &a;
++    a.HeapNext = &b; b.HeapNext = &c; c.HeapNext = 0; g_heapList = &a;
+     RefCountedReleaseAllHeaps();
+     int ok = a.RefCountReleaseEnabled && b.RefCountReleaseEnabled && c.RefCountReleaseEnabled && g_freed == 2;
+-    g_pHeapList_0143e964 = 0; RefCountedReleaseAllHeaps(); if (g_freed != 2) ok = 0;
++    g_heapList = 0; RefCountedReleaseAllHeaps(); if (g_freed != 2) ok = 0;
+     std::printf(ok ? "00f36cc0_TEST PASS\n" : "00f36cc0_TEST FAIL\n"); return ok ? 0 : 1;
+ }
+\ No newline at end of file

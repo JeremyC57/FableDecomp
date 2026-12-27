@@ -1,10 +1,11 @@
-// CConstraintRepeat_00c38470::GetMixerConfiguration() -- the address of the flag override at +0x40
-// Leaf: ?GetMixerConfiguration@CConstraintRepeat_00c38470@@UAEPAXXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38400.
-// Name: descriptive: slot 2 of the class table 0x012B53B0; the slot is GetMixerConfiguration in the LHA::CChannel type records of Ego_r.pdb and FableWin.pdb. The class carries the address of its destructor.
-#include "libpk/CConstraintRepeat_00c38470.h"
+// CSoundAtmosChannel::GetMixerConfiguration() -- the mixer settings at +0x40
+// Leaf: ?GetMixerConfiguration@CSoundAtmosChannel@@UAEPAVCMixerConfiguration@LHA@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38400, 4 bytes.
+// Identity: slot 2 of LHA::CChannel (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B53B0; the class name CSoundAtmosChannel is descriptive.
+// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?GetMixerConfiguration@CConstraintRepeat_00c38470@@UAEPAXXZ.
+#include "libpk/CSoundAtmos.h"
 
-void* CConstraintRepeat_00c38470::GetMixerConfiguration()
+LHA::CMixerConfiguration* CSoundAtmosChannel::GetMixerConfiguration()
 {
-    return &m_slot;
+    return &m_mixer;
 }

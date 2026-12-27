@@ -1,0 +1,20 @@
+orphan check: 15 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13850 live self addresses added)
+orphan check: 15 symbols lose their last address
+orphan check: 50 landed candidate objects
+orphan check: preprocessor cache 50 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 50 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CUnprovenGlobal_0129aaf4@@3QBDB: 0 landed objects define or reference it, 0 not cleared
+  ?FlyingNavigatorType@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CCharStringEmptyText@@3PADA: 0 landed objects define or reference it, 0 not cleared
+  ?g_EmptyCharString@@3PADA: 0 landed objects define or reference it, 0 not cleared
+  ?g_EmptyCharString@@3QBDB: 0 landed objects define or reference it, 0 not cleared
+  ?g_EmptyCharString_0129AAF4@@3PADA: 0 landed objects define or reference it, 0 not cleared
+  ?g_EmptyName@@3VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_EmptyString@@3QBDB: 0 landed objects define or reference it, 0 not cleared
+  ?g_HighLoadingPriority@@3W4EThreadedFilePriority@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_ThreadedFileManager@@3VCThreadedFileManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_emptyString@@3PADA: 0 landed objects define or reference it, 0 not cleared
+  ?g_emptyString@@3QBDB: 0 landed objects define or reference it, 0 not cleared
+  ?g_pEngine@@3PAVCEngine@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_primitiveDrawDistanceScale@@3MA: 0 landed objects define or reference it, 0 not cleared
+  ?g_szEmpty@@3QBDB: 0 landed objects define or reference it, 0 not cleared

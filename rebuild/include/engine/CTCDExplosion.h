@@ -3,8 +3,42 @@
 #include "engine/CTCDriverBase.h"
 #include "engine/CDefPointer.h"
 #include "engine/CExplosionDef.h"
+#ifdef FABLE_RETAIL_CDEFPOINTER_CEXPLOSIONDEF_RELEASE_SIZE_BODY
+// Opt-in (row 0x00667450): the size-mode device of engine/CDefPointer.h (one switch per T, see its CDefClassBase pair) for T = const CExplosionDef.
+// Fidelity: scaffolding for link determinism, not retail. The homes 0x004D6AD8 (Release) and 0x004D9A7F (destructor) are 24-byte size-mode copies; a /O2 TU
+// that copies a CDefPointer<const CExplosionDef> would emit its own 27-byte ones. Same bodies as the class template; callers still expand them. Not for a TU
+// with an optimize pragma above this include.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> FABLE_DEFPTR_INLINE void CDefPointer<const CExplosionDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
+}
+template<> FABLE_DEFPTR_INLINE CDefPointer<const CExplosionDef>::~CDefPointer() { Release(); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
 // Original TPI0x315c4; full native78 with PExplosionDef38; four vector reductions.
 class CTCDExplosion : public CTCDriverBase {
+#ifdef FABLE_RETAIL_VT_CTCDEXPLOSION
+public:
+    // Opt-in of the row that stores the class table 0x01242A54: every virtual function as FableWin.pdb lists it for the class, and the constructor.
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool IsDriverType(long) const;
+    virtual void OnInitialActivate();
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnKill();
+    CTCDExplosion(CThing& parent);                       // 0x004E30E7
+#endif
 #ifdef FABLE_ONHIT_TEST_ACCESS
     friend class COnHitFixture;
 public: CTCDExplosion(CThing&);

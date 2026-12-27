@@ -1,0 +1,3 @@
+00457c84.obj ??_7CSpecialAbilitiesLightningSpellDef@@6B@ retail 0123460c slots 25 OK notes 0
+  0 OK 00457c84 ??_ECSpecialAbilitiesLightningSpellDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

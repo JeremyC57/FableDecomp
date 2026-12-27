@@ -19,7 +19,7 @@ class CCrateThing { public:
 };
 
 class CTCVillage { public:
-    bool IsThereACratePutDownTask();                    // 0x00658E09
+    bool IsThereACratePutDownTask() const;                    // 0x00658E09
     bool IsWorkTime() const;   // 0x00658B20 ?IsWorkTime@CTCVillage@@QBE_NXZ (Ego_r + FableWin; agentNF25b)
 };
 

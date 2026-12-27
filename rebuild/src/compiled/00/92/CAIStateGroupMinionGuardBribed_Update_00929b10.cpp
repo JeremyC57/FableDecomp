@@ -1,3 +1,4 @@
+// Leaf: ?Update@CAIStateGroup_MinionGuardBribed@@UAEXXZ
 // CAIStateGroup_MinionGuardBribed::Update() -- hold the main player's character; while the state stays valid and the hero lives, look away from the hero (at the point mirrored through the creature) and idle, whistling (WHISTLE_GUARD_BRIBED) at random intervals; afterwards stop the whistle, clear the village's bribe frame and Terminate()
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
@@ -16,6 +17,7 @@
 // Shape: the random delays are a static CWorld random called through (&GetWorld()) (the discarded call); the in-loop sound lookup
 // inlines the vector-map lower_bound, the after-loop one calls it.
 // Name fix (agentNF5 2026-11-10): CAIStateGroupBase::AIAction_LookAtPos 0x0097D580 is protected, EAIActionReturn(EAIActionRepeat, C3DVector, long, float) (?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z, Ego_r.pdb / FableWin.pdb).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 enum EAIActionRepeat;                         // MS forward enum
 #include "fable_compiler.h"
 class CTCBase;
@@ -53,8 +55,10 @@ template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETC
     }
 };
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing { public:
-    unsigned char _pad0[0x20];
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
     unsigned long m_presentBits[9];             // +0x20
     CInterfaceMap m_interfaces;                 // +0x44
     unsigned char _pad4c[0x91 - 0x4c];
@@ -96,12 +100,7 @@ class CTCVillageMember { public:                       // interface 0x23
     CTCVillage* GetPVillage() const;                    // 0x007EE540
 };
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentPointerPlayerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingPlayerCreature>, vtable 0x01231C4C
-    virtual void v00();
-    FABLE_FORCEINLINE CIntelligentPointerPlayerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
 FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
@@ -165,7 +164,7 @@ struct CAIStateGroup_MinionGuardBribed : CAIStateGroupBase {
 
 void CAIStateGroup_MinionGuardBribed::Update()
 {
-    CIntelligentPointerPlayerCreature hero(((CThing*)PeekPlayerManager().GetMainPlayer().GetPCharacter().GetPItem()));
+    CIntelligentPointer<CThingPlayerCreature> hero((CThingPlayerCreature*)(((CThing*)PeekPlayerManager().GetMainPlayer().GetPCharacter().GetPItem())));
     unsigned long delay = GetWorld().Random(g_BribedWhistleFirstMax - g_BribedWhistleFirstMin, GetPWorldSeed());
     long nextWhistle = CWorld::GetFrame() + g_BribedWhistleFirstMin + delay;
     unsigned long sample = g_InvalidSoundHandle;

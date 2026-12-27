@@ -1,0 +1,9 @@
+# leaf ??1CAmbientSourceUpdateVisitor@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAmbientSourceVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAmbientSourceVisitor@@UAE@XZ
+EQ	EQ	00c37ef0	b,c	pickany	31	31	n	y	??_GCAmbientSourceVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAmbientSourceUpdateVisitor@@QAE@XZ
+EQ	EQ	00c37ed0	b,c	pickany	30	30	n	n	??_GCAmbientSourceUpdateVisitor@@UAEPAXI@Z
+EQ	EQ	00c37bf0	b,c	strong	80	80	n	n	?OnDeactivate@CTextSlider@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L498
+EQ	EQ	0121467d	a2	static	10	-	n	n	__ehhandler$?OnDeactivate@CTextSlider@@QAEXXZ

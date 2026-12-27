@@ -1,0 +1,55 @@
+addr       parity           behav  name
+00c23370   RELOCATION_MATCH PASS   IsKeyEqual
+00c23680   MATCH            PASS   Find
+00c24d40   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00c24d40   RELOCATION_MATCH PASS   IsLess
+00c24e70   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00c24e70   RELOCATION_MATCH PASS   IsEqual
+00c24ee0   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00c24ee0   RELOCATION_MATCH PASS   IsKeyLess
+00c30250   RELOCATION_MATCH PASS   IsKeyEqual
+01212ec0   RELOCATION_MATCH PASS   Unwind@01212ec0
+
+WINS: 7
+  00c23370 RELOCATION_MATCH PKCTRUnkeyedList<CStreamBuffer>::?IsKeyEqual@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z
+  00c23680 MATCH PKCTRList<CSoundControl>::?Find@?$PKCTRList@VCSoundControl@@@@UAEPAVCSoundControl@@PBV2@@Z
+  00c24d40 RELOCATION_MATCH PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::?IsLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+  00c24e70 RELOCATION_MATCH PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::?IsEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+  00c24ee0 RELOCATION_MATCH PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::?IsKeyLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+  00c30250 RELOCATION_MATCH PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::?IsKeyEqual@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+  01212ec0 RELOCATION_MATCH _global::Unwind@01212ec0
+addr       parity           behav  name
+00c23420   RELOCATION_MATCH PASS   IsKeyLess
+00c23790   MATCH            PASS   Find
+00c24d60   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00c24d60   RELOCATION_MATCH PASS   IsKeyEqual
+00c24ea0   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00c24ea0   RELOCATION_MATCH PASS   IsLess
+00c30210   RELOCATION_MATCH PASS   IsEqual
+00c30270   RELOCATION_MATCH PASS   IsKeyLess
+
+WINS: 6
+  00c23420 RELOCATION_MATCH PKCTRUnkeyedList<CStreamBuffer>::?IsKeyLess@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z
+  00c23790 MATCH PKCTRList<CSoundEvent>::?Find@?$PKCTRList@UCSoundEvent@@@@UAEPAUCSoundEvent@@PBU2@@Z
+  00c24d60 RELOCATION_MATCH PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::?IsKeyEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+  00c24ea0 RELOCATION_MATCH PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::?IsLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+  00c30210 RELOCATION_MATCH PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::?IsEqual@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+  00c30270 RELOCATION_MATCH PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::?IsKeyLess@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+addr       parity           behav  name
+00c23570   MATCH            PASS   Find
+00c24d10   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00c24d10   RELOCATION_MATCH PASS   IsEqual
+00c24d80   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00c24d80   RELOCATION_MATCH PASS   IsKeyLess
+00c24ec0   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00c24ec0   RELOCATION_MATCH PASS   IsKeyEqual
+00c30230   RELOCATION_MATCH PASS   IsLess
+01212ea0   RELOCATION_MATCH PASS   Unwind@01212ea0
+
+WINS: 6
+  00c23570 MATCH PKCTRList<CPooledResource>::?Find@?$PKCTRList@VCPooledResource@@@@UAEPAVCPooledResource@@PBV2@@Z
+  00c24d10 RELOCATION_MATCH PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::?IsEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+  00c24d80 RELOCATION_MATCH PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::?IsKeyLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+  00c24ec0 RELOCATION_MATCH PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::?IsKeyEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBX0@Z
+  00c30230 RELOCATION_MATCH PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::?IsLess@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z
+  01212ea0 RELOCATION_MATCH _global::Unwind@01212ea0

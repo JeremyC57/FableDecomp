@@ -1,0 +1,5 @@
+# leaf ?OnDeactivate@CTextSlider@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSliderVisitor_00c37bf0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CSliderVisitor_00c37bf0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L350
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?OnDeactivate@CTextSlider@@QAEXXZ

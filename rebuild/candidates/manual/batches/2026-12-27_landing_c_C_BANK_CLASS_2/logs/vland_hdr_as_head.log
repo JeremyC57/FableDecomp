@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00c15c70   WARN SHARED_HEADER_AVAILABLE CInstanceManager (libpk/CInstanceManager.h)
+00c15c70   RELOCATION_MATCH PASS   Update_00c15c70
+00c2e7a0   WARN SHARED_HEADER_AVAILABLE PKCAutoDeleteArray (libpk/PKCAutoDeleteArray.h)
+00c2e7a0   RELOCATION_MATCH PASS   AddEventTrigger
+01213c05   RELOCATION_MATCH PASS   Unwind@01213c05
+
+WINS: 3
+  00c15c70 RELOCATION_MATCH _unattributed::?Update@CSoundPlayer@@QAEXXZ
+  00c2e7a0 RELOCATION_MATCH CBankProcessor::?AddEventTrigger@CBankProcessor@@QAEXABUCEventRecord@@_N@Z
+  01213c05 RELOCATION_MATCH _global::??1CBankProcessor@@QAE@XZ
+addr       parity           behav  name
+00c2e0c0   WARN SHARED_HEADER_AVAILABLE CBankProcessor (libpk/CBankProcessor.h)
+00c2e0c0   RELOCATION_MATCH PASS   CBankProcessor
+01211c18   RELOCATION_MATCH PASS   Unwind@01211c18
+
+WINS: 2
+  00c2e0c0 RELOCATION_MATCH CBankProcessor::??0CBankProcessor@@QAE@PAUCBankData@@PAVCStreamSoundBank@@PAVCLoadLog@@@Z
+  01211c18 RELOCATION_MATCH _global::Unwind@01211c18
+addr       parity           behav  name
+00c2e140   WARN SHARED_HEADER_AVAILABLE CBankProcessor (libpk/CBankProcessor.h)
+00c2e140   RELOCATION_MATCH PASS   ~CBankProcessor
+01213bf0   RELOCATION_MATCH PASS   Unwind@01213bf0
+
+WINS: 2
+  00c2e140 RELOCATION_MATCH CBankProcessor::??1CBankProcessor@@QAE@XZ
+  01213bf0 RELOCATION_MATCH _global::??0CBankProcessor@@QAE@PAUCBankData@@PAVCStreamSoundBank@@PAVCLoadLog@@@Z

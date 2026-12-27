@@ -1,0 +1,21 @@
+# leaf ??0CIdleBufferList@@QAE@PAUPKCTRAllocator@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLastUse@CStreamBuffer@@QBEABKXZ
+EQ	EQ	00c227c0	a2	pickany	7	7	n	n	??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c227d0	a2,b,c	pickany	7	7	n	n	??1?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@UCStreamBuffer@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c23990	t	pickany	30	30	n	n	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+EQ	EQ	00c22ef0	a2,b,c	pickany	73	73	n	y	??1CIdleBufferList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2916
+EQ	EQ	01212e48	a2	static	10	-	n	y	__ehhandler$??1CIdleBufferList@@UAE@XZ
+EQ	EQ	00c234d0	b,c	pickany	30	30	n	y	??_GCIdleBufferList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c25190	b,c	pickany	30	30	n	n	??_G?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2962
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CIdleBufferList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCIdleBufferList@?A0x106b99ea@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2989
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3015
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCIdleBufferList@?A0x106b99ea@@YAXXZ

@@ -1,26 +1,26 @@
-// CObject_00c44b40::Method_00c44b40() -- libpk forwarder: clear the embedded object at +0x80 (its counter word zeroed by 0x00C61C50)
-// Leaf: ?Method_00c44b40@CObject_00c44b40@@QAEXXZ
-// Flags: none
+// CAmbientEmitter::ClearCells() -- empties the array of the cells the emitter plays in
+// Leaf: ?ClearCells@CAmbientEmitter@@QAEXXZ
+// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ?Method_00c44b40@CObject_00c44b40@@QAEXXZ. Descriptive: libpk has no PDB or RTTI.
+//   Its only caller 0x00C36240 is the visitor that CAmbientZone::ClearEmitterCells 0x00C36390 sends over the emitters, and the neighbour 0x00C44B50 is
+//   CAmbientEmitter::AddCell, which appends to the same array.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C44B40, 11 bytes: `add ecx,80h ; jmp 0x00C61C50`.
-// Identity: libpk (no PDB, no RTTI). The spelling is the one the landed caller binds to this address (CClass_00c36240::sub_00c36240
-//   0x00C36240 calls it as ?Method_00c44b40@CObject_00c44b40@@QAEXXZ, rebuild/oracles/reloc_bindings.tsv); one retail address, one
-//   name. The target 0x00C61C50 is landed as C00c61c50::M (`f(+8) = 0`). Both are address placeholders: no new claim (the catalog
-//   "_Cons_val<..>" was propagated; module CAmbientEmitter is a manifest guess).
-// Callees: ?M@C00c61c50@@QAEXXZ 0x00C61C50 (the landed spelling of that body).
-// Header: none exists for these libpk placeholder classes (the landed rows model them locally); only the member this row touches.
-struct C00c61c50 {
-    void M();                                             // 0x00C61C50
-private:
-    unsigned char pad[0xc];
-};
-class CObject_00c44b40 {
-public:
-    void Method_00c44b40();
-private:
-    unsigned char Unmodeled_0x00[0x80];                   // +0x00
-    C00c61c50 Member_0x80;                                // +0x80 (name unknown)
-};
-void CObject_00c44b40::Method_00c44b40()
+// Callee: CPKArray::RemoveAll 0x00C61C50, on the array at +0x80.
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
+#define FABLE_RETAIL_AMBIENT_EVENT_PASS32
+#define FABLE_RETAIL_AMBIENT_ZONE_PASS32
+#define FABLE_RETAIL_AMBIENT_CUBE_INTERPOLATE_PASS29
+#define FABLE_RETAIL_AMBIENT_CUBE_UPDATELEVEL
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_AMBIENT_EMITTER_CLEARCELLS
+#include "libpk/CAmbientEvent.h"
+
+void CAmbientEmitter::ClearCells()
 {
-    Member_0x80.M();
+    Cells.RemoveAll();
 }

@@ -1,0 +1,25 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13832 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 1238 landed candidate objects
+orphan check: 7 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 1268 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1238 hits (30 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@UCIntelligentPointerCrate@@UCIntelligentPointerThing@@PAVCTCVillage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerCrate@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerGameObject@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerGossip@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerHero@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerPlayer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerPlayerCreature@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerTask@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerThingObject@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointer_CThingConst@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CleanUpEffects@CTCBattleCharge@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PrepareToShowItems@CTCHeroReceiveItems@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveThingFromTask@CTCVillage@@QAEXUCIntelligentPointerTask@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@UAEXAAVCPersistContext@@AAVCStringParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WalkTo@CAIStateGroup_ServeFood@@QAE_NVC3DVector@@00@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WalkTo@CAIStateGroup_ServeFood@@QAE_NVC3DVector@@VCRightHandedSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CAICreaturePointerList@@QAEXABUCIntelligentPointerAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CThingPointerList@@QAEXABUCIntelligentPointer@@@Z: 0 landed objects define or reference it, 0 not cleared

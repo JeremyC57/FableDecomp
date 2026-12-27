@@ -22,38 +22,14 @@
 //   CPersistContext model (was the stand-in Transfer_009bab50).
 #pragma pack(push, 1)
 #pragma pack(pop)
-class CWideString { public:
-    void* PStringData;
-    ~CWideString();                                 // 0x0099B510
-};
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 CWideString __fastcall operator+(const CWideString& a, const unsigned short* b);   // 0x0099BF30
 namespace NBankFileManager { CWideString __fastcall GetHeaderDir(); }   // 0x009A76A0 (Ego_r; naming wave 24, was GetDataDirectory)
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();                                       // 0x0099A300
-};
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
-class CAFile : public CBaseClassNonCopyable { public:
-};
-class CDiskFileWin32 : public CAFile { public:                    // vtable 0x0122D06C, 0x1c bytes
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
-    virtual void Close();                           // 0x0099A920 (slot 2)
-    long        AccessType;                         // +0x04
-    long        Position;                           // +0x08
-    long        Length;                             // +0x0c
-    void*       WinFileHandle;                      // +0x10
-    bool        Opened;                             // +0x14
-    CWideString Pathname;                           // +0x18
-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
-    ~CDiskFileWin32() { Close(); }
-};
-class CCharString { public:
-    void* PStringData;
-    CCharString();                                     // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-    void SaveToFile(CAFile& file) const;               // 0x0099E5F0
-};
 // 0x009A08B0: Ego_r.pdb + FableWin.pdb ?GFFloatToCharString@@YI?AVCCharString@@NJ@Z (NF94, q11248; was the stand-in static CCharString::FormatDouble)
 CCharString __fastcall GFFloatToCharString(double n, long precision);
 CCharString __fastcall operator+(const CCharString& a, const CCharString& b);   // 0x0099F570
@@ -114,7 +90,7 @@ void CManager::Save(const CWideString& fileName)
     if (!Dirty)
         return;
     {
-        CDiskFileWin32 file(fileName, FILE_ACCESS_WRITE, 2);
+        CDiskFileWin32 file(fileName, FILE_ACCESS_CREATE, 2);
         CCharString text;
         CPersistContext context(text);
         {

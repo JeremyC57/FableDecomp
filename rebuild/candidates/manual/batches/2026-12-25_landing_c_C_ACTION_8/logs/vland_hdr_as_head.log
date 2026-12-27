@@ -1,0 +1,94 @@
+addr       parity           behav  name
+0085bb10   RELOCATION_MATCH PASS   CCreatureActionHero180RunningTurn
+008b7ff0   RELOCATION_MATCH PASS   CCreatureAction_PlayCombatAnimation
+008b84e0   RELOCATION_MATCH PASS   CCreatureAction_Charge
+008bb0b0   RELOCATION_MATCH PASS   CCreatureAction_CastWillForceSpell
+008bb320   RELOCATION_MATCH PASS   CCreatureAction_FinishWillForceSpell
+008bbf20   RELOCATION_MATCH PASS   CCreatureAction_CastWillGhostSwordSpell
+008bce50   RELOCATION_MATCH PASS   CCreatureAction_FinishFireballSpell
+008bcfb0   RELOCATION_MATCH PASS   CCreatureAction_TeleportOut
+008bfaa0   RELOCATION_MATCH PASS   CCreatureAction_GenericLoadProjectileWeapon
+008bfbc0   RELOCATION_MATCH PASS   CCreatureAction_UnblockableMidAttack
+008bfc80   RELOCATION_MATCH PASS   CCreatureAction_DiagonalStrafeBR
+008bfd00   RELOCATION_MATCH PASS   CCreatureAction_StrafeForward
+008bfda0   RELOCATION_MATCH PASS   CCreatureAction_Ambush
+008c4ea0   RELOCATION_MATCH PASS   CCreatureAction_ScorpionCharge
+
+WINS: 14
+  0085bb10 RELOCATION_MATCH CCreatureActionHero180RunningTurn::??0CCreatureActionHero180RunningTurn@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z
+  008b7ff0 RELOCATION_MATCH CCreatureAction_PlayCombatAnimation::??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@_N@Z
+  008b84e0 RELOCATION_MATCH CCreatureAction_Charge::??0CCreatureAction_Charge@@QAE@XZ
+  008bb0b0 RELOCATION_MATCH CCreatureAction_CastWillForceSpell::??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0@Z
+  008bb320 RELOCATION_MATCH CCreatureAction_FinishWillForceSpell::??0CCreatureAction_FinishWillForceSpell@@QAE@AAVCThingCreatureBase@@J@Z
+  008bbf20 RELOCATION_MATCH CCreatureAction_CastWillGhostSwordSpell::??0CCreatureAction_CastWillGhostSwordSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bce50 RELOCATION_MATCH CCreatureAction_FinishFireballSpell::??0CCreatureAction_FinishFireballSpell@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  008bcfb0 RELOCATION_MATCH CCreatureAction_TeleportOut::??0CCreatureAction_TeleportOut@@QAE@AAVCThingCreatureBase@@AAVCThing@@AAVC3DVector@@_N@Z
+  008bfaa0 RELOCATION_MATCH CCreatureAction_GenericLoadProjectileWeapon::??0CCreatureAction_GenericLoadProjectileWeapon@@QAE@XZ
+  008bfbc0 RELOCATION_MATCH CCreatureAction_UnblockableMidAttack::??0CCreatureAction_UnblockableMidAttack@@QAE@XZ
+  008bfc80 RELOCATION_MATCH CCreatureAction_DiagonalStrafeBR::??0CCreatureAction_DiagonalStrafeBR@@QAE@XZ
+  008bfd00 RELOCATION_MATCH CCreatureAction_StrafeForward::??0CCreatureAction_StrafeForward@@QAE@AAVCThingCreatureBase@@0@Z
+  008bfda0 RELOCATION_MATCH CCreatureAction_Ambush::??0CCreatureAction_Ambush@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@@Z
+  008c4ea0 RELOCATION_MATCH CCreatureAction_ScorpionCharge::??0CCreatureAction_ScorpionCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@M@Z
+addr       parity           behav  name
+008adfe0   RELOCATION_MATCH PASS   CCreatureAction_ForcePushInto
+008b81e0   RELOCATION_MATCH PASS   CCreatureAction_MidAttackSide
+008b8500   RELOCATION_MATCH PASS   CCreatureAction_ChargeStrike
+008bb130   RELOCATION_MATCH PASS   CCreatureAction_CastWillForceSpell
+008bbe40   RELOCATION_MATCH PASS   CCreatureAction_BuildHealLifeSpell
+008bbf90   RELOCATION_MATCH PASS   CCreatureAction_CastWillGhostSwordSpell
+008bcea0   RELOCATION_MATCH PASS   CCreatureAction_TeleportOut
+008bdd00   WARN STANDIN_LEAF ??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z (catalog CCreatureAction_CastWillForceSpell::`scalar_deleting_destructor'; names another function)
+008bdd00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008bfac0   RELOCATION_MATCH PASS   CCreatureAction_GenericLoadProjectileWeapon
+008bfc20   RELOCATION_MATCH PASS   CCreatureAction_DiagonalStrafeBL
+008bfca0   RELOCATION_MATCH PASS   CCreatureAction_DiagonalStrafeBR
+008bfd40   RELOCATION_MATCH PASS   CCreatureAction_StrafeBackward
+008bfe00   RELOCATION_MATCH PASS   CCreatureAction_BodgeSideStrike
+008c5c90   WARN STANDIN_LEAF ??_GCCreatureAction_ScorpionCharge@@UAEPAXI@Z (catalog CCreatureAction_ScorpionCharge::`scalar_deleting_destructor'; names another function)
+008c5c90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 14
+  008adfe0 RELOCATION_MATCH CCreatureAction_ForcePushInto::??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@@Z
+  008b81e0 RELOCATION_MATCH CCreatureAction_MidAttackSide::??0CCreatureAction_MidAttackSide@@QAE@XZ
+  008b8500 RELOCATION_MATCH CCreatureAction_ChargeStrike::??0CCreatureAction_ChargeStrike@@QAE@AAVCThingCreatureBase@@0@Z
+  008bb130 RELOCATION_MATCH CCreatureAction_CastWillForceSpell::??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0J_NABVCCharString@@@Z
+  008bbe40 RELOCATION_MATCH CCreatureAction_BuildHealLifeSpell::??0CCreatureAction_BuildHealLifeSpell@@QAE@AAVCThingCreatureBase@@_N@Z
+  008bbf90 RELOCATION_MATCH CCreatureAction_CastWillGhostSwordSpell::??0CCreatureAction_CastWillGhostSwordSpell@@QAE@AAVCThingCreatureBase@@J@Z
+  008bcea0 RELOCATION_MATCH CCreatureAction_TeleportOut::??0CCreatureAction_TeleportOut@@QAE@AAVCThingCreatureBase@@@Z
+  008bdd00 RELOCATION_MATCH CCreatureAction_CastWillForceSpell::??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z
+  008bfac0 RELOCATION_MATCH CCreatureAction_GenericLoadProjectileWeapon::??0CCreatureAction_GenericLoadProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
+  008bfc20 RELOCATION_MATCH CCreatureAction_DiagonalStrafeBL::??0CCreatureAction_DiagonalStrafeBL@@QAE@XZ
+  008bfca0 RELOCATION_MATCH CCreatureAction_DiagonalStrafeBR::??0CCreatureAction_DiagonalStrafeBR@@QAE@AAVCThingCreatureBase@@0@Z
+  008bfd40 RELOCATION_MATCH CCreatureAction_StrafeBackward::??0CCreatureAction_StrafeBackward@@QAE@XZ
+  008bfe00 RELOCATION_MATCH CCreatureAction_BodgeSideStrike::??0CCreatureAction_BodgeSideStrike@@QAE@XZ
+  008c5c90 RELOCATION_MATCH CCreatureAction_ScorpionCharge::??_GCCreatureAction_ScorpionCharge@@UAEPAXI@Z
+addr       parity           behav  name
+008b7f80   RELOCATION_MATCH PASS   CCreatureAction_PlayCombatAnimation
+008b84a0   RELOCATION_MATCH PASS   CCreatureAction_Charge
+008b8540   RELOCATION_MATCH PASS   CCreatureAction_ChargeStrike
+008bb200   RELOCATION_MATCH PASS   CCreatureAction_CastWillForceSpell
+008bbeb0   RELOCATION_MATCH PASS   CCreatureAction_FinishHealLifeSpell
+008bce10   RELOCATION_MATCH PASS   CCreatureAction_FinishFireballSpell
+008bcf20   RELOCATION_MATCH PASS   CCreatureAction_TeleportOut
+008be130   WARN STANDIN_LEAF ??_GCCreatureAction_TeleportOut@@UAEPAXI@Z (catalog CCreatureAction_TeleportOut::`scalar_deleting_destructor'; names another function)
+008be130   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008bfb60   RELOCATION_MATCH PASS   CCreatureAction_GenericLeaderCommand
+008bfc40   RELOCATION_MATCH PASS   CCreatureAction_DiagonalStrafeBL
+008bfce0   RELOCATION_MATCH PASS   CCreatureAction_StrafeForward
+008bfd60   RELOCATION_MATCH PASS   CCreatureAction_StrafeBackward
+008c27b0   RELOCATION_MATCH PASS   CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend
+
+WINS: 13
+  008b7f80 RELOCATION_MATCH CCreatureAction_PlayCombatAnimation::??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N@Z
+  008b84a0 RELOCATION_MATCH CCreatureAction_Charge::??0CCreatureAction_Charge@@QAE@AAVCThingCreatureBase@@0@Z
+  008b8540 RELOCATION_MATCH CCreatureAction_ChargeStrike::??0CCreatureAction_ChargeStrike@@QAE@XZ
+  008bb200 RELOCATION_MATCH CCreatureAction_CastWillForceSpell::??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@J_NABVCCharString@@@Z
+  008bbeb0 RELOCATION_MATCH CCreatureAction_FinishHealLifeSpell::??0CCreatureAction_FinishHealLifeSpell@@QAE@AAVCThingCreatureBase@@_N@Z
+  008bce10 RELOCATION_MATCH CCreatureAction_FinishFireballSpell::??0CCreatureAction_FinishFireballSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bcf20 RELOCATION_MATCH CCreatureAction_TeleportOut::??0CCreatureAction_TeleportOut@@QAE@AAVCThingCreatureBase@@AAVC3DVector@@_N@Z
+  008be130 RELOCATION_MATCH CCreatureAction_TeleportOut::??_GCCreatureAction_TeleportOut@@UAEPAXI@Z
+  008bfb60 RELOCATION_MATCH CCreatureAction_GenericLeaderCommand::??0CCreatureAction_GenericLeaderCommand@@QAE@XZ
+  008bfc40 RELOCATION_MATCH CCreatureAction_DiagonalStrafeBL::??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@0@Z
+  008bfce0 RELOCATION_MATCH CCreatureAction_StrafeForward::??0CCreatureAction_StrafeForward@@QAE@XZ
+  008bfd60 RELOCATION_MATCH CCreatureAction_StrafeBackward::??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@0@Z
+  008c27b0 RELOCATION_MATCH CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend::??0CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@QAE@AAVCThingCreatureBase@@0@Z

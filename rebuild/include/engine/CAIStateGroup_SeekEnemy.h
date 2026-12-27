@@ -16,6 +16,10 @@
 class CThingAICreature;
 class CWorld;
 enum EAIStateGroupType;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SEEKENEMY_IMPLICIT_CTOR
+class CThing;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -37,14 +41,20 @@ private:
     CIntelligentPointer<CThing> PEnemy;
 #else
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SEEKENEMY_IMPLICIT_CTOR
+    CIntelligentPointer<CThing> PEnemy;
+#else
     unsigned char PEnemy[0x8];                               // +0x14 CIntelligentPointer<CThing>
+#endif
 #endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_SEEKENEMY_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x009022C0 CAIStateGroup_SeekEnemy::Alloc, which tail-jumps to it): the out-of-line default
     // constructor 0x008FF4EC ??0CAIStateGroup_SeekEnemy@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_SEEKENEMY_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FF4EC), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_SeekEnemy();                                            // 0x008FF4EC
+#endif
 #endif
 };
 #pragma pack(pop)

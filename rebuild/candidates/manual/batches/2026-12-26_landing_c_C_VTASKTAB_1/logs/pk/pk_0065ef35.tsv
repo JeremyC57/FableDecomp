@@ -1,0 +1,10 @@
+# leaf ??_GCVillageTaskPickCrops@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00658301	c	pickany	18	18	n	n	??0CVillageTaskBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CVillageTaskBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+EQ	EQ	0048a4f0	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+EQ	EQ	006582df	b,c	pickany	34	34	n	y	??_GCVillageTaskBase@@UAEPAXI@Z
+EQ	EQ	0065eeff	b,c	strong	50	50	n	n	??0CVillageTaskPickCrops@@QAE@AAVCThingObject@@@Z
+EQ	EQ	0065ef51	a,b,c	pickany	33	33	y	y	??1CVillageTaskPickCrops@@UAE@XZ

@@ -1,0 +1,5 @@
+# leaf ??0C3DOrientationInterpolator@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRightHandedSet@@QAE@XZ
+EQ	EQ	004c2130	b,c	pickany	30	30	n	y	??_GC3DOrientationInterpolator@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	38	-	n	n	?MakeOne@?A0x4cb4b935@@YAPAXXZ

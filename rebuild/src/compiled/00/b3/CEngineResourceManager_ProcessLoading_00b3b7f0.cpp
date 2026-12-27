@@ -17,7 +17,7 @@
 //   (Ego_r 0x00B5FD80 / FableWin 0x031333B0); the self is the CEngineResourceManager member itself, not a derived _Methods view. Was a local
 //   CMeshDataBank model (UpdateLoading) and the CEngineResourceManager_Methods view; now engine/CEngineResourceManager.h retail branch with
 //   engine/CMeshDataBank.h (BASES + CTOR) and the overlay opt-ins _PROCESSLOADING_UNTIL, _PROCESSLOADINGQUEUE, _ASYNCUPDATEPENDING.
-//   The local CSystemManager view (+0x6c) and the address-named 0x01436EAC global are unchanged.
+//   The local CSystemManager view (+0x6c) is unchanged; 0x01436EAC is NEngineInternal::GPSurfaceCompositionManager (ED4).
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
@@ -44,7 +44,7 @@ class CEngineSurfaceCompositionManager {
 public:
     void ProcessLoading(bool flag, double until);        // 0x00B2AD90
 };
-extern CEngineSurfaceCompositionManager* g_pSurfaceComposition_01436eac;   // 0x01436EAC
+namespace NEngineInternal { extern CEngineSurfaceCompositionManager* GPSurfaceCompositionManager; }   // 0x01436EAC (Ego_r.pdb, FableWin.pdb)
 
 void CEngineResourceManager::ProcessLoading(bool flag, double until)
 {
@@ -59,6 +59,6 @@ void CEngineResourceManager::ProcessLoading(bool flag, double until)
         if (MeshBanks[i])
             MeshBanks[i]->ProcessLoadingQueue(flag, until);
     }
-    if (g_pSurfaceComposition_01436eac)
-        g_pSurfaceComposition_01436eac->ProcessLoading(flag, until);
+    if (NEngineInternal::GPSurfaceCompositionManager)
+        NEngineInternal::GPSurfaceCompositionManager->ProcessLoading(flag, until);
 }

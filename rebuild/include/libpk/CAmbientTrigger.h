@@ -13,6 +13,13 @@ public:
     CHandleTable* GetHandleTable(CAmbientSource* source);   // 0x00C62440
     void PlaceAt(CAmbientSource* source);                   // 0x00C62460
     void UpdateVolume(CAmbientSource* source);              // 0x00C624C0
+#ifdef FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME                // opt-in (kit C_PKLISTS_3): what the owner of the lists calls on an item
+    ~CAmbientTrigger();                                     // 0x00C62340: empty, but called in Fable.exe
+    void RemoveHandle(CAmbientSource* source);              // 0x00C62500
+#endif
+#ifdef FABLE_RETAIL_CAMBIENTTRIGGER_LIST_KEY
+    const unsigned long& GetTime() const { return m_time; }     // opt-in: the key of CAmbientTriggerList (libpk/CAmbientTriggerLists.h)
+#endif
 #ifdef FABLE_RETAIL_AMBIENT_TRIGGER_SCHEDULE
     // NE3 opt-in (kit NE3_SOUND_PARAMS_1). `this` is not used by GetContext, the twin of CPKVoiceHandle::GetContext 0x00C61CE0.
     struct CGridListenerLink* GetContext(CAmbientSource* source);   // 0x00C623F0
@@ -25,5 +32,9 @@ public:
     long          m_handle;                                 // +0x04 (-1: not playing)
     CHandleTable* GetHandleTable(CAmbientSource* source);   // 0x00C62150
     void Update(CAmbientSource* source);                    // 0x00C621B0
+#ifdef FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME
+    ~CAmbientChannel();                                     // 0x00C62140: empty, but called in Fable.exe
+    void ReleaseHandle(CAmbientSource* source);             // 0x00C62180
+#endif
 };
 #endif // FABLE_LIBPK_CAMBIENTTRIGGER_H

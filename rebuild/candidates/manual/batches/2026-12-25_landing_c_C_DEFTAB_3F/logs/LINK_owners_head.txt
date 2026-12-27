@@ -1,0 +1,9 @@
+rc=145 LNK2005/LNK1169 lines=8
+0044fd16.obj : error LNK2005: "public: __thiscall CCombatAbilityBlockCounterAttackDef::CCombatAbilityBlockCounterAttackDef(void)" (??0CCombatAbilityBlockCounterAttackDef@@QAE@XZ) already defined in 0044c535.obj
+0044fd55.obj : error LNK2005: "public: __thiscall CCombatAbilityFlourishCounterAttackDef::CCombatAbilityFlourishCounterAttackDef(void)" (??0CCombatAbilityFlourishCounterAttackDef@@QAE@XZ) already defined in 0044c54d.obj
+0044fd94.obj : error LNK2005: "public: __thiscall CCombatAbilityGetHitCounterAttackDef::CCombatAbilityGetHitCounterAttackDef(void)" (??0CCombatAbilityGetHitCounterAttackDef@@QAE@XZ) already defined in 0044c565.obj
+0044fe12.obj : error LNK2005: "public: __thiscall CCombatAbilityUseProjectileWeaponDef::CCombatAbilityUseProjectileWeaponDef(void)" (??0CCombatAbilityUseProjectileWeaponDef@@QAE@XZ) already defined in 0044c59d.obj
+00f29c50.obj : error LNK2005: "public: __thiscall CRegionScriptDef::CRegionScriptDef(void)" (??0CRegionScriptDef@@QAE@XZ) already defined in 00f29c10.obj
+0044f65a.obj : error LNK2005: "public: __thiscall CInventoryItemDef::CInventoryItemDef(void)" (??0CInventoryItemDef@@QAE@XZ) already defined in 0044c108.obj
+00f29ce0.obj : error LNK2005: "public: __thiscall CRegionScriptDef::CRegionScriptDef(void)" (??0CRegionScriptDef@@QAE@XZ) already defined in 00f29c10.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_DEFTAB_3F\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

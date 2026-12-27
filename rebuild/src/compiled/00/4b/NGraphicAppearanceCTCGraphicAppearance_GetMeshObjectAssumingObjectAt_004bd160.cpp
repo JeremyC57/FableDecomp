@@ -62,7 +62,6 @@ C3DMeshObject::~C3DMeshObject()
 class CMeshDataBank { public:
     const C3DMeshInfo* PeekMesh(unsigned long index) const;             // 0x00A24270 NF35: Ego_r + FableWin ?PeekMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z (was GetMeshInfo)
 };
-extern CMeshDataBank* g_pMeshDataBank;                      // 0x013B8A04
 
 namespace NGraphicAppearance {
 
@@ -72,7 +71,10 @@ class CMeshInfo { public:
     unsigned char PrimaryMesh : 1;                          // +0x8
 };
 
-class CTCGraphicAppearance { public:
+class CTCGraphicAppearance { 
+protected:
+    static CMeshDataBank* PMeshBank;                        // 0x013B8A04
+public:
     unsigned char _pad00[0x34];
     float         Scale;                                    // +0x34
     protected:
@@ -84,7 +86,7 @@ class CTCGraphicAppearance { public:
 void CTCGraphicAppearance::GetMeshObjectAssumingObjectAt(const CMeshInfo& info, const C3DVector& position,
                                                          const CRightHandedSet& orientation, C3DMeshObject& out) const
 {
-    const C3DMeshInfo* meshInfo = g_pMeshDataBank->PeekMesh(info.Index);
+    const C3DMeshInfo* meshInfo = PMeshBank->PeekMesh(info.Index);
     out = C3DMeshObject(meshInfo, position, orientation, info.SizeX * Scale * 0.01f);
 }
 

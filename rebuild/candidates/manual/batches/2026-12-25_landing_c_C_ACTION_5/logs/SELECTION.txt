@@ -1,0 +1,7 @@
+SELECTION_CHANGE 006a08d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z
+SELECTION_CHANGE 007186e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z
+SELECTION_CHANGE 0084ac70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z
+SELECTION_CHANGE 0084b300 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_UseLamp@@UAEPAXI@Z
+SELECTION_CHANGE 0084b330 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_UseWallMount@@UAEPAXI@Z
+SELECTION_CHANGE 00910c90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z
+SELECTION_CHANGE summary: 75 rows measured, 69 unchanged, 6 changed, 0 not measured

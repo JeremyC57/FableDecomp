@@ -128,8 +128,8 @@ STUB = os.path.join(os.environ.get('S', ''), 'stubinc_equiv'); os.makedirs(STUB,
 PPT = {}; DEPS = {}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ppcache
 PC = ppcache.Cache()   # rows whose sources, headers and flags are unchanged are not preprocessed again (ppcache.py)
-def pptext(a):   # equiv_check.py's pp(): gcc cpp text of the source, whitespace collapsed, the tree path neutralised (memoised)
-    if a in PPT: return PPT[a]
+def pptext(a, again=False):   # equiv_check.py's pp(): gcc cpp text of the source, whitespace collapsed, the tree path neutralised (memoised; `again`: read once more, nothing remembered)
+    if a in PPT and not again: return PPT[a]
     f = 'rebuild/src/compiled/' + ent[a]['Source']
     args = ['cpp', '-P', '-nostdinc', '-undef', '-D_MSC_VER=1310', '-D_M_IX86=600', '-D_WIN32', '-x', 'c++', '-I', INC, '-I', STUB, '-idirafter', INC, f]
     fd, dep = tempfile.mkstemp(suffix='.d'); os.close(fd); args += ['-MD', '-MF', dep]
@@ -140,12 +140,13 @@ def pptext(a):   # equiv_check.py's pp(): gcc cpp text of the source, whitespace
         if '..' in q: break
         os.makedirs(os.path.dirname(q), exist_ok=True); open(q, 'a').close()
     cwd = os.path.abspath('.') + os.sep; ds = [x[len(cwd):] if x.startswith(cwd) else x for x in ppcache.parse_deps(open(dep, errors='replace').read())]; os.unlink(dep)
+    if again: return ' '.join(r.stdout.split()).replace(os.path.abspath('.'), 'TREE')
     DEPS[a] = sorted(set(ds)) if r.returncode == 0 and ds else None   # a failed preprocessing is never remembered
     PPT[a] = ' '.join(r.stdout.split()).replace(os.path.abspath('.'), 'TREE'); return PPT[a]
-def fullkey(a):   # the cache key: the preprocessed text plus the catalog flags and the source path
+def fullkey(a, again=False):   # the cache key: the preprocessed text plus the catalog flags and the source path
     f = 'rebuild/src/compiled/' + ent[a]['Source']
     c = ent[a].get('Compiler', '')   # cc.py compiles a row with its catalog toolset (2026-12-19); '' keeps the earlier keys valid
-    return hashlib.sha1((pptext(a) + '\n##FLAGS##\n' + ent[a].get('CompilerFlags', '') + '\n' + f + ('\n##TOOLSET##' + c if c else '')).encode()).hexdigest()
+    return hashlib.sha1((pptext(a, again) + '\n##FLAGS##\n' + ent[a].get('CompilerFlags', '') + '\n' + f + ('\n##TOOLSET##' + c if c else '')).encode()).hexdigest()
 def ident(a): return ['cpp -P 1310 600 WIN32 v1', os.path.basename(STUB), ent[a]['Source'], ent[a].get('CompilerFlags', ''), ent[a].get('Compiler', '')]
 RX = {}   # row -> {pattern: found}, for this run
 def record(a): PC.save(a, dict(ident=ident(a), names=PC.fp, deps=[[d, PC.filesha(d)] for d in DEPS[a]], key=fullkey(a), rx=RX.get(a, {}))) if DEPS.get(a) else None
@@ -236,7 +237,7 @@ def ppkey(a):   # fullkey(a), remembered while the row's inputs are unchanged
     r = PC.find(a, ident(a)) if a not in PPT else None
     if r: PC.hits += 1; PC.used.append((a, r)); return r['key']
     k = fullkey(a); PC.misses += 1; record(a); return k
-stat = {'hit': 0, 'compiled': 0, 'unit': 0}
+stat = {'hit': 0, 'compiled': 0, 'unit': 0}; CHANGED = []; STALE = []   # rows whose text changed while this run read them; rows with a wrong preprocessor record
 THIN = re.compile(r'\s*#\s*include\s*"\.\./src/compiled/([^"]+)"\s*$'); LOCKS = {}
 def unit(a):   # (2026-12-23) a thin row only includes another row's .cpp: with the same flags and toolset its object has that row's symbols (1,837 of 1,837 cached pairs)
     seen = {a}
@@ -245,6 +246,9 @@ def unit(a):   # (2026-12-23) a thin row only includes another row's .cpp: with 
         b = min(bysrc.get('rebuild/src/compiled/' + m.group(1), ()), default=None) if m else None
         if not b or b in seen or any(ent[a].get(x, '') != ent[b].get(x, '') for x in ('CompilerFlags', 'Compiler')): return a
         a = b; seen.add(a)
+def stale(a, k):   # the key came from a preprocessor record that still fits the files as they are now: the record is wrong, not the tree
+    if a in PPT: return False
+    PC.sha = {}; r = PC.find(a, ident(a)); return bool(r) and os.path.basename(k) == f'{a}.{r["key"]}.tsv'
 def symbols(a):
     k = os.path.join(CACHE, f'{a}.{ppkey(a)}.tsv')
     if not os.path.exists(k):
@@ -262,6 +266,9 @@ def read(a, k):
         return {n for u, n in q if u == 'D'}, {n for u, n in q if u == 'U'}, None
     o = os.path.join(out, 'orphan', a + '.obj')
     if not compile_row(a, o): return None, None, None
+    # (2026-12-26, account C) the entry's names must belong to the text its key was made from: a tree that another run changed or cleaned in between gave 0x0096AF60 the
+    # names of its old text under the key of the new one, and such an entry can hide an orphan. So the text is read again after the compile, from the files.
+    if os.path.basename(k) != f'{a}.{fullkey(a, True)}.tsv': (STALE if stale(a, k) else CHANGED).append(a); return None, None, None
     stat['compiled'] += 1; _, ys = coff(o)
     d = {y['name'] for y in ys.values() if y['sec'] > 0 and y['cls'] in (2, 3)}; u = {y['name'] for y in ys.values() if y['sec'] == 0 and y['cls'] == 2}
     tmp = '%s.%d.tmp' % (k, os.getpid())   # (PLAN5) per-process tmp name: two concurrent builds share orphan_cache
@@ -275,6 +282,7 @@ def _mtime(p):   # (PLAN5) a concurrent build may evict the entry between listdi
     try: return os.path.getmtime(p)
     except OSError: return 0
 def one(a):
+    if CHANGED or STALE: return []
     res = []; d, u, o = symbols(a)
     if d is None: return [(s, a, 'compile', 'COMPILE_FAIL') for s in sorted(cand[a])]
     defd = {NA(n): n for n in d}; refd = {NA(n) for n in u}
@@ -286,6 +294,10 @@ def one(a):
     if o and os.path.exists(o): os.remove(o)
     return res
 with ThreadPoolExecutor(int(os.environ.get('ORPHAN_JOBS', '3'))) as ex: allres = [x for r in ex.map(one, sorted(cand)) for x in r]
+if CHANGED or STALE:   # no verdict from such a run, and no result of an earlier one
+    if os.path.exists(os.path.join(out, 'ORPHANS.tsv')): os.remove(os.path.join(out, 'ORPHANS.tsv'))
+    if STALE: sys.exit('orphan check: STALE preprocessor record for ' + ' '.join(STALE) + '; remove ' + ' '.join(os.path.join(PC.d, a + '.json') for a in STALE) + ' and report it')
+    sys.exit('orphan check: the tree CHANGED while it was read (' + ' '.join(CHANGED) + '): nothing written to the symbol cache for it; run again when no other run uses this tree')
 smp = random.sample(PC.used, min(len(PC.used), int(os.environ.get('PPCACHE_VERIFY', '25'))))
 def wrong(x):   # a used record against a fresh preprocessing
     a, r = x; pptext(a); return a if fullkey(a) != r['key'] or any(bool(re.search(p, PPT[a])) != v for p, v in r['rx'].items()) else None

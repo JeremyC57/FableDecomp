@@ -1,0 +1,29 @@
+orphan check: 25 symbols to census (--symbols)
+orphan check: 15302 landed candidate objects
+orphan check: preprocessor cache 16301 hits, 28 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 15295 hits (1027 of them thin rows read from their unit), 7 compiled ($S/orphan_cache)
+  ??0CClockDef@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CFlammableDef@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CMaterialDef@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CTargetingDef@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CTavernGameCardBaseDef@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CTrapDef@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCClockDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCombatDialogueDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAbilityDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEngineThemeDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCEngineThemeGroupDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCInventoryCategoryDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCJackOfBladesBattleDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCMazeBattleDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCMessageEventDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCPlayerDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCPlayerMovementDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCScorpionKingBattleDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCSpecialAbilitiesDrunkennessDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCSpecialAbilitiesGhostSwordDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTargetingDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTrapDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCUIMiscThingsDef@NUISystem@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCWaspQueenBattleDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CTavernGameCardBaseDef@@SIPAVCDefClassBase@@XZ: 1 landed objects define or reference it, 1 not cleared

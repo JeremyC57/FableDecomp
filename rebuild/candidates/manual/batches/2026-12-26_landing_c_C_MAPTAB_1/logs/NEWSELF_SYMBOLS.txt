@@ -1,0 +1,10 @@
+??0CScriptedMapBrush@@QAE@ABV0@@Z
+??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z
+??0CScriptedMapBrush@@QAE@XZ
+??1CMap@@UAE@XZ
+??1CScriptedMapBrush@@UAE@XZ
+??_ECMap@@W3AEPAXI@Z
+??_GCMap@@UAEPAXI@Z
+??_GCScriptedMapBrush@@UAEPAXI@Z
+?Clear@CMap@@IAEXXZ
+?DrawGetSeaLevel@CMap@@UBEMM@Z

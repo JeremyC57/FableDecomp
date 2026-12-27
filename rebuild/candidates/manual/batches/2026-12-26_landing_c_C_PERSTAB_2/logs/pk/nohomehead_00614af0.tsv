@@ -1,0 +1,7 @@
+??0C2DVector@@QAE@XZ
+??1CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ
+??4CUIMiniMapMarker@CTCInventoryMap@@QAEAAV01@ABV01@@Z
+?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?TransferBinaryIn@?$CPersistTraits@J@@QAEXPAVCMemoryDataInputStream@@PAJ@Z
+?TransferBinaryIn@?$CPersistTraits@M@@QAEXPAVCMemoryDataInputStream@@PAM@Z

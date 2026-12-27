@@ -12,16 +12,18 @@
 // Name fix (PLAN3 S2_E2U, RTTI vtable slot + Ego_r.pdb): the member is virtual in retail (its vftable slot, RTTI class C3DAnimFileSequenceChunk); the local model
 //   declares it public virtual const, returning const CCharString (the class already has its vptr, so nothing moves).
 extern "C" int __cdecl _snprintf(char* buffer, unsigned int count, const char* format, ...);   // 0x00BFEB96
-extern const char g_emptyLiteral_0129aaf4[];        // 0x0129AAF4: ""
 
 class CCharStringData { public:
     const char*   m_pChars;                         // +0x00
     unsigned long m_length;                         // +0x04
 };
-class CCharString { public:
+class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
+public:
     CCharStringData* m_pStringData;
     CCharString(const char* text, long length);     // 0x0099EBF0
-    const char* GetChars() const { return m_pStringData == 0 ? g_emptyLiteral_0129aaf4 : m_pStringData->m_pChars; }
+    const char* GetChars() const { return m_pStringData == 0 ? &NullChar : m_pStringData->m_pChars; }
 };
 
 class CMatrix3x4 { public: float m_row[3][4]; };           // 48 bytes

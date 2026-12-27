@@ -1,0 +1,7 @@
+# leaf ?SetStateAfterYesNoAlt@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@0101@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSubtitleRenderer@CPlayerGui@@QAEAAVCSubtitleRenderer@@XZ
+EQ	EQ	004159b0	b	pickany	27	27	n	n	??0CGameEvent@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$SetData@_N@CGameEvent@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ

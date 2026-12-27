@@ -1,0 +1,3 @@
+?GetLastPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?GetPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ

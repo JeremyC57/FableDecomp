@@ -1,0 +1,178 @@
+addr       parity           behav  name
+0044c301   RELOCATION_MATCH PASS   CSpecialAbilitiesDrainLifeDataDef
+0044c615   RELOCATION_MATCH PASS   CAbilityDef
+0044f8a5   RELOCATION_MATCH PASS   Alloc
+00453178   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00453178   RELOCATION_MATCH PASS   Transfer
+004540d3   RELOCATION_MATCH PASS   Copy
+004596ee   RELOCATION_MATCH PASS   CSimBuildingDef
+004d3452   RELOCATION_MATCH PASS   CHeroDef
+004d4199   RELOCATION_MATCH PASS   CGiftDef
+004d4c3e   RELOCATION_MATCH PASS   CSummonableCreatureDef
+004d51ff   RELOCATION_MATCH PASS   CTavernDef
+004d583d   RELOCATION_MATCH PASS   CGoldDef
+004d5cbd   RELOCATION_MATCH PASS   CTeleporterDef
+004d6165   RELOCATION_MATCH PASS   CNymphDef
+004d7ad3   RELOCATION_MATCH PASS   CReadableDef
+004d8c91   RELOCATION_MATCH PASS   Alloc
+004dd9dd   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004dd9dd   RELOCATION_MATCH PASS   Transfer
+004de50c   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004de50c   RELOCATION_MATCH PASS   Transfer
+004de9f3   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004de9f3   RELOCATION_MATCH PASS   Transfer
+004e00a3   RELOCATION_MATCH PASS   Copy
+004e0a4e   RELOCATION_MATCH PASS   Copy
+004e0f02   RELOCATION_MATCH PASS   Copy
+004e38e4   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e38e4   RELOCATION_MATCH PASS   Transfer
+004e3c24   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e3c24   RELOCATION_MATCH PASS   Transfer
+004e4648   RELOCATION_MATCH PASS   Copy
+0044ff77   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004da84f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 26
+  0044c301 RELOCATION_MATCH CSpecialAbilitiesDrainLifeDataDef::??0CSpecialAbilitiesDrainLifeDataDef@@QAE@XZ
+  0044c615 RELOCATION_MATCH CAbilityDef::??0CAbilityDef@@QAE@XZ
+  0044f8a5 RELOCATION_MATCH CSpecialAbilitiesForcePushDataDef::?Alloc@CSpecialAbilitiesForcePushDataDef@@SIPAVCDefClassBase@@XZ
+  00453178 RELOCATION_MATCH CExplosiveTrailDef::?Transfer@CExplosiveTrailDef@@UAEXAAVCPersistContext@@@Z
+  004540d3 RELOCATION_MATCH CAbilityDef::?Copy@CAbilityDef@@UAEXPBVCDefClassBase@@@Z
+  004596ee RELOCATION_MATCH CSimBuildingDef::??0CSimBuildingDef@@QAE@XZ
+  004d3452 RELOCATION_MATCH CHeroDef::??0CHeroDef@@QAE@XZ
+  004d4199 RELOCATION_MATCH CGiftDef::??0CGiftDef@@QAE@XZ
+  004d4c3e RELOCATION_MATCH CSummonableCreatureDef::??0CSummonableCreatureDef@@QAE@XZ
+  004d51ff RELOCATION_MATCH CTavernDef::??0CTavernDef@@QAE@XZ
+  004d583d RELOCATION_MATCH CGoldDef::??0CGoldDef@@QAE@XZ
+  004d5cbd RELOCATION_MATCH CTeleporterDef::??0CTeleporterDef@@QAE@XZ
+  004d6165 RELOCATION_MATCH CNymphDef::??0CNymphDef@@QAE@XZ
+  004d7ad3 RELOCATION_MATCH CReadableDef::??0CReadableDef@@QAE@XZ
+  004d8c91 RELOCATION_MATCH CDrunkennessDef::?Alloc@CDrunkennessDef@@SIPAVCDefClassBase@@XZ
+  004dd9dd RELOCATION_MATCH CSmokeGeneratorDef::?Transfer@CSmokeGeneratorDef@@UAEXAAVCPersistContext@@@Z
+  004de50c RELOCATION_MATCH CTimeAppearanceFadeDef::?Transfer@CTimeAppearanceFadeDef@@UAEXAAVCPersistContext@@@Z
+  004de9f3 RELOCATION_MATCH CTavernDef::?Transfer@CTavernDef@@UAEXAAVCPersistContext@@@Z
+  004e00a3 RELOCATION_MATCH CReadableDef::?Copy@CReadableDef@@UAEXPBVCDefClassBase@@@Z
+  004e0a4e RELOCATION_MATCH CBoastingPodiumDef::?Copy@CBoastingPodiumDef@@UAEXPBVCDefClassBase@@@Z
+  004e0f02 RELOCATION_MATCH CTavernDef::?Copy@CTavernDef@@UAEXPBVCDefClassBase@@@Z
+  004e38e4 RELOCATION_MATCH CThunderBattleDef::?Transfer@CThunderBattleDef@@UAEXAAVCPersistContext@@@Z
+  004e3c24 RELOCATION_MATCH CBalverineBattleDef::?Transfer@CBalverineBattleDef@@UAEXAAVCPersistContext@@@Z
+  004e4648 RELOCATION_MATCH CWhisperBattleDef::?Copy@CWhisperBattleDef@@UAEXPBVCDefClassBase@@@Z
+  0044ff77 RELOCATION_MATCH CAbilityDef::??_GCAbilityDef@@UAEPAXI@Z
+  004da84f RELOCATION_MATCH CSmokeGeneratorDef::??_GCSmokeGeneratorDef@@UAEPAXI@Z
+addr       parity           behav  name
+0044c317   RELOCATION_MATCH PASS   CSpecialAbilitiesForcePushDataDef
+0044c66d   RELOCATION_MATCH PASS   CGuildMasterDef
+0044ff53   RELOCATION_MATCH PASS   Alloc
+00453aae   RELOCATION_MATCH PASS   Copy
+0045654c   RELOCATION_MATCH PASS   CCameraModeDef
+00459704   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00459704   RELOCATION_MATCH PASS   Transfer
+004d3dc9   RELOCATION_MATCH PASS   CEnemyDef
+004d46e3   RELOCATION_MATCH PASS   CBoastingPodiumDef
+004d4c54   MATCH            PASS   GetSizeofClass
+004d52e8   RELOCATION_MATCH PASS   CDrunkennessDef
+004d5969   RELOCATION_MATCH PASS   CCoinGameObstacleDef
+004d5d83   RELOCATION_MATCH PASS   CHeroSpecialMovementDef
+004d7a4a   RELOCATION_MATCH PASS   CSmokeGeneratorDef
+004d885e   RELOCATION_MATCH PASS   Alloc
+004d9152   RELOCATION_MATCH PASS   Alloc
+004dd9fe   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004dd9fe   RELOCATION_MATCH PASS   Transfer
+004de545   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004de545   RELOCATION_MATCH PASS   Transfer
+004def0f   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004def0f   RELOCATION_MATCH PASS   Transfer
+004e0331   RELOCATION_MATCH PASS   Copy
+004e0cc0   RELOCATION_MATCH PASS   Copy
+004e0f1b   RELOCATION_MATCH PASS   Copy
+004e3939   RELOCATION_MATCH PASS   CWhisperBattleDef
+004e3f65   RELOCATION_MATCH PASS   CAreaOfEffectAttackDef
+007e81b0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+007e81b0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007e81b0   RELOCATION_MATCH PASS   Transfer
+004d8cb5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 25
+  0044c317 RELOCATION_MATCH CSpecialAbilitiesForcePushDataDef::??0CSpecialAbilitiesForcePushDataDef@@QAE@XZ
+  0044c66d RELOCATION_MATCH CGuildMasterDef::??0CGuildMasterDef@@QAE@XZ
+  0044ff53 RELOCATION_MATCH CAbilityDef::?Alloc@CAbilityDef@@SIPAVCDefClassBase@@XZ
+  00453aae RELOCATION_MATCH CSpecialAbilitiesDrainLifeDataDef::?Copy@CSpecialAbilitiesDrainLifeDataDef@@UAEXPBVCDefClassBase@@@Z
+  0045654c RELOCATION_MATCH CCameraModeDef::??0CCameraModeDef@@QAE@XZ
+  00459704 RELOCATION_MATCH CSimBuildingDef::?Transfer@CSimBuildingDef@@UAEXAAVCPersistContext@@@Z
+  004d3dc9 RELOCATION_MATCH CEnemyDef::??0CEnemyDef@@QAE@XZ
+  004d46e3 RELOCATION_MATCH CBoastingPodiumDef::??0CBoastingPodiumDef@@QAE@XZ
+  004d4c54 MATCH CSummonableCreatureDef::?GetSizeofClass@CSummonableCreatureDef@@UAEKXZ
+  004d52e8 RELOCATION_MATCH CDrunkennessDef::??0CDrunkennessDef@@QAE@XZ
+  004d5969 RELOCATION_MATCH CCoinGameObstacleDef::??0CCoinGameObstacleDef@@QAE@XZ
+  004d5d83 RELOCATION_MATCH CHeroSpecialMovementDef::??0CHeroSpecialMovementDef@@QAE@XZ
+  004d7a4a RELOCATION_MATCH CSmokeGeneratorDef::??0CSmokeGeneratorDef@@QAE@XZ
+  004d885e RELOCATION_MATCH CSummonableCreatureDef::?Alloc@CSummonableCreatureDef@@SIPAVCDefClassBase@@XZ
+  004d9152 RELOCATION_MATCH CTeleporterDef::?Alloc@CTeleporterDef@@SIPAVCDefClassBase@@XZ
+  004dd9fe RELOCATION_MATCH CCreatureNavigationDef::?Transfer@CCreatureNavigationDef@@UAEXAAVCPersistContext@@@Z
+  004de545 RELOCATION_MATCH CGiftDef::?Transfer@CGiftDef@@UAEXAAVCPersistContext@@@Z
+  004def0f RELOCATION_MATCH CTeleporterDef::?Transfer@CTeleporterDef@@UAEXAAVCPersistContext@@@Z
+  004e0331 RELOCATION_MATCH CHeroDef::?Copy@CHeroDef@@UAEXPBVCDefClassBase@@@Z
+  004e0cc0 RELOCATION_MATCH CSummonableCreatureDef::?Copy@CSummonableCreatureDef@@UAEXPBVCDefClassBase@@@Z
+  004e0f1b RELOCATION_MATCH CDrunkennessDef::?Copy@CDrunkennessDef@@UAEXPBVCDefClassBase@@@Z
+  004e3939 RELOCATION_MATCH CWhisperBattleDef::??0CWhisperBattleDef@@QAE@XZ
+  004e3f65 RELOCATION_MATCH CAreaOfEffectAttackDef::??0CAreaOfEffectAttackDef@@QAE@XZ
+  007e81b0 RELOCATION_MATCH CReadableDef::?Transfer@CReadableDef@@UAEXAAVCPersistContext@@@Z
+  004d8cb5 RELOCATION_MATCH CDrunkennessDef::??_GCDrunkennessDef@@UAEPAXI@Z
+addr       parity           behav  name
+0044c3d8   RELOCATION_MATCH PASS   CHairCardDef
+0044c699   RELOCATION_MATCH PASS   CExplosiveTrailDef
+00452b04   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00452b04   RELOCATION_MATCH PASS   Transfer
+00453ac7   RELOCATION_MATCH PASS   Copy
+00456779   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d33c6   RELOCATION_MATCH PASS   CLightDef
+004d4144   RELOCATION_MATCH PASS   CTimeAppearanceFadeDef
+004d4b85   RELOCATION_MATCH PASS   CExpressionSubDef
+004d512c   RELOCATION_MATCH PASS   CTavernTableDef
+004d537c   RELOCATION_MATCH PASS   CFireballSpellLevelDef
+004d597f   RELOCATION_MATCH PASS   CTavernGameCoinBaseDef
+004d5dac   RELOCATION_MATCH PASS   CResurrectionItemDef
+004d7a60   RELOCATION_MATCH PASS   CCreatureNavigationDef
+004d8874   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004da82b   RELOCATION_MATCH PASS   Alloc
+004ddeaa   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ddeaa   RELOCATION_MATCH PASS   Transfer
+004de891   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004de891   RELOCATION_MATCH PASS   Transfer
+004def3d   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004def3d   RELOCATION_MATCH PASS   Transfer
+004e077d   RELOCATION_MATCH PASS   Copy
+004e0ee3   RELOCATION_MATCH PASS   Copy
+004e38ce   RELOCATION_MATCH PASS   CThunderBattleDef
+004e3c0e   RELOCATION_MATCH PASS   CBalverineBattleDef
+004e3f7b   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e3f7b   RELOCATION_MATCH PASS   Transfer
+0044f8c9   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d9176   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 25
+  0044c3d8 RELOCATION_MATCH CHairCardDef::??0CHairCardDef@@QAE@XZ
+  0044c699 RELOCATION_MATCH CExplosiveTrailDef::??0CExplosiveTrailDef@@QAE@XZ
+  00452b04 RELOCATION_MATCH CHairCardDef::?Transfer@CHairCardDef@@UAEXAAVCPersistContext@@@Z
+  00453ac7 RELOCATION_MATCH CSpecialAbilitiesForcePushDataDef::?Copy@CSpecialAbilitiesForcePushDataDef@@UAEXPBVCDefClassBase@@@Z
+  00456779 RELOCATION_MATCH CCameraModeDef::??_GCCameraModeDef@@UAEPAXI@Z
+  004d33c6 RELOCATION_MATCH CLightDef::??0CLightDef@@QAE@XZ
+  004d4144 RELOCATION_MATCH CTimeAppearanceFadeDef::??0CTimeAppearanceFadeDef@@QAE@XZ
+  004d4b85 RELOCATION_MATCH CExpressionSubDef::??0CExpressionSubDef@@QAE@XZ
+  004d512c RELOCATION_MATCH CTavernTableDef::??0CTavernTableDef@@QAE@XZ
+  004d537c RELOCATION_MATCH CFireballSpellLevelDef::??0CFireballSpellLevelDef@@QAE@XZ
+  004d597f RELOCATION_MATCH CTavernGameCoinBaseDef::??0CTavernGameCoinBaseDef@@QAE@XZ
+  004d5dac RELOCATION_MATCH CResurrectionItemDef::??0CResurrectionItemDef@@QAE@XZ
+  004d7a60 RELOCATION_MATCH CCreatureNavigationDef::??0CCreatureNavigationDef@@QAE@XZ
+  004d8874 RELOCATION_MATCH CSummonableCreatureDef::??_GCSummonableCreatureDef@@UAEPAXI@Z
+  004da82b RELOCATION_MATCH CSmokeGeneratorDef::?Alloc@CSmokeGeneratorDef@@SIPAVCDefClassBase@@XZ
+  004ddeaa RELOCATION_MATCH CHeroDef::?Transfer@CHeroDef@@UAEXAAVCPersistContext@@@Z
+  004de891 RELOCATION_MATCH CSummonableCreatureDef::?Transfer@CSummonableCreatureDef@@UAEXAAVCPersistContext@@@Z
+  004def3d RELOCATION_MATCH CHeroSpecialMovementDef::?Transfer@CHeroSpecialMovementDef@@UAEXAAVCPersistContext@@@Z
+  004e077d RELOCATION_MATCH CGiftDef::?Copy@CGiftDef@@UAEXPBVCDefClassBase@@@Z
+  004e0ee3 RELOCATION_MATCH CTavernTableDef::?Copy@CTavernTableDef@@UAEXPBVCDefClassBase@@@Z
+  004e38ce RELOCATION_MATCH CThunderBattleDef::??0CThunderBattleDef@@QAE@XZ
+  004e3c0e RELOCATION_MATCH CBalverineBattleDef::??0CBalverineBattleDef@@QAE@XZ
+  004e3f7b RELOCATION_MATCH CAreaOfEffectAttackDef::?Transfer@CAreaOfEffectAttackDef@@UAEXAAVCPersistContext@@@Z
+  0044f8c9 RELOCATION_MATCH CSpecialAbilitiesForcePushDataDef::??_GCSpecialAbilitiesForcePushDataDef@@UAEPAXI@Z
+  004d9176 RELOCATION_MATCH CTeleporterDef::??_GCTeleporterDef@@UAEPAXI@Z

@@ -1,0 +1,9 @@
+# leaf ?UpdateAtmospheres@PKCDeferredBank@@QAEXXZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAtmosVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAtmosVisitor@@UAE@XZ
+EQ	EQ	00c15130	b,c	pickany	31	31	n	y	??_GCAtmosVisitor@@UAEPAXI@Z
+EQ	EQ	00c15100	a,a2,b,c	strong	7	7	y	y	??1CAtmosUpdateVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAtmosUpdateVisitor@@QAE@XZ
+EQ	EQ	00c15110	b,c	pickany	30	30	n	y	??_GCAtmosUpdateVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1387
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?UpdateAtmospheres@PKCDeferredBank@@QAEXXZ

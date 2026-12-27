@@ -1,0 +1,5 @@
+address	module	name	manifest_name_now	manifest_module_now
+00578797	CTCInventoryExperience	OnSerialise	Transfer	CHeroStatsBlock_00578797
+005d9bf0	CTCInventoryItem	OnSerialise	Persist	CTCInventoryItem
+0061a220	CTCInventoryQuests	GetScreenName	vfunc_0	CTCInventoryQuests
+007e88f0	CTCDCameraPoint	OnSerialise	Persist	CTCDCameraPoint

@@ -1,0 +1,19 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetPDef_005d97d0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetPDef_005d97d0.cpp
+index bbcf978..af58d19 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetPDef_005d97d0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetPDef_005d97d0.cpp
+@@ -11,6 +11,7 @@
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCINVENTORYITEM
+ #define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
++#define FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
+ #define FABLE_RETAIL_CTCINVENTORYITEM_GETPDEF_STATIC
+ #define FABLE_RETAIL_PASS22_INVENTORY_ITEMS_ORIGINAL_ENUM
+ #define FABLE_RETAIL_CLOTHING_DEFS
+@@ -23,5 +24,5 @@
+ CDefPointer<const CInventoryItemDef> __fastcall CTCInventoryItem::GetPDef(long defIndex)
+ {
+     CacheDef(defIndex);
+-    return s_CachedItemDef;
++    return MostRecentInventoryItemDef;
+ }

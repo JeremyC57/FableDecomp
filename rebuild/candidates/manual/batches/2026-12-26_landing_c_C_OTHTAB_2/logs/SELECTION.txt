@@ -1,0 +1,12 @@
+SELECTION_CHANGE 00710560 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetStartState@C3DAnimationTransitionState@@QAEXABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@@Z
+SELECTION_CHANGE 007108e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GC3DAnimationTransitionState@@UAEPAXI@Z
+SELECTION_CHANGE 00710900 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1C3DAnimationTransitionState@@UAE@XZ
+SELECTION_CHANGE 00812320 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEventHitBySpecialAbility@NEntityEvents@@UAEPAXI@Z
+SELECTION_CHANGE 0083b0f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEventHitBy@NEntityEvents@@UAEPAXI@Z
+SELECTION_CHANGE 009156c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEventChildHurtGoToMother@NEntityEvents@@QAE@PBVCThing@@@Z
+SELECTION_CHANGE 00982320 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEventVillagerInteraction@NEntityEvents@@QAE@PAVCThingAICreature@@ABV?$CDefPointer@$$CBVCVillagerInteractionsDef@@@@J@Z
+SELECTION_CHANGE 009825a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEventVillagerInteraction@NEntityEvents@@UAEPAXI@Z
+SELECTION_CHANGE 009825c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEventVillagerInteraction@NEntityEvents@@UAE@XZ
+SELECTION_CHANGE 00a3d440 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z
+SELECTION_CHANGE 00a3d460 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSharedData@C3DAnimationBlendState@@UAE@XZ
+SELECTION_CHANGE summary: 72 rows measured, 61 unchanged, 11 changed, 0 not measured

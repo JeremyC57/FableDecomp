@@ -1,0 +1,30 @@
+action	symbol	target	witness	note
+delete	??0CThingCreatureBase@@QAE@J@Z	00666090	00831f80	respell_batch C_THINGTAB_2: every binder of this spelling is respelt (0052ab20,00666090,00831f80)
+delete	??_7CAICreaturePointer@@6B@	0123e7e0	00831f80	respell_batch C_THINGTAB_2: every binder of this spelling is respelt (00831f80)
+rewitness	??_7CBuildingPointer@@6B@	01244344	0094d020	respell_batch C_THINGTAB_2: the witness is respelt; 1 binders remain
+rewitness	??_7CCreaturePointer@@6B@	0123e7d8	00693c70	respell_batch C_THINGTAB_2: the witness is respelt; 1 binders remain
+delete	??_7CCreaturePointer@@6B@	0125aaec	00835c20	respell_batch C_THINGTAB_2: every binder of this spelling is respelt (00835c20)
+delete	?Destroy@CThingAICreature@@QAEXXZ	008320c0	008359c0	respell_batch C_THINGTAB_2: every binder of this spelling is respelt (008359c0)
+delete	?Destroy@CThingDeadCreature@@QAEXXZ	00835b10	00836680	respell_batch C_THINGTAB_2: every binder of this spelling is respelt (00836680)
+delete	?FreeSelf@CThingAICreature@@QAEXXZ	004c73b0	008359c0	respell_batch C_THINGTAB_2: every binder of this spelling is respelt (008359c0)
+delete	?FreeSelf@CThingDeadCreature@@QAEXXZ	004c73b0	00836680	respell_batch C_THINGTAB_2: every binder of this spelling is respelt (00836680)
+delete	?GetPlayer_00449910@CPlayerManager@@QAEPAVCPlayer@@J@Z	00449910	006a9d10	respell_batch C_THINGTAB_2: every binder of this spelling is respelt (006a9d10)
+delete	?NotifyManager@CThingCreature@@QAEXXZ	006d5ab0	0082fe00	respell_batch C_THINGTAB_2: every binder of this spelling is respelt (0082fe00)
+delete	?destroy@CThingPlayerCreature@@QAEXXZ	006aa230	0052abf0	respell_batch C_THINGTAB_2: every binder of this spelling is respelt (0052abf0)
+delete	?free_this@CThingCreatureBase@@QAEXXZ	004c73b0	0066a6f0	respell_batch C_THINGTAB_2: every binder of this spelling is respelt (0066a6f0)
+delete	?mesh_free@@YIXPAX@Z	004c73b0	0052abf0	respell_batch C_THINGTAB_2: every binder of this spelling is respelt (0052abf0)
+delete	?nonvirt_dtor@CThingCreatureBase@@QAEXXZ	006661b0	0066a6f0	respell_batch C_THINGTAB_2: every binder of this spelling is respelt (0066a6f0)
+add	??0CThingCreatureBase@@QAE@K@Z	00666090	0052ab20	respell_batch C_THINGTAB_2: the PDB spelling, bound by 0052ab20
+add	??_GCThingPlayerCreature@@UAEPAXI@Z	0052abf0	0052abf0	respell_batch C_THINGTAB_2: the PDB spelling, bound by 0052abf0
+add	??1CThingPlayerCreature@@UAE@XZ	006aa230	0052abf0	respell_batch C_THINGTAB_2: the PDB spelling, bound by 0052abf0
+add	?IsIndestructible@CThingCreatureBase@@UBE_NXZ	00661fc0	00661fc0	respell_batch C_THINGTAB_2: the PDB spelling, bound by 00661fc0
+add	?ForceAnim@CThingCreatureBase@@UAEXABVCCharString@@_N@Z	006635d0	006635d0	respell_batch C_THINGTAB_2: the PDB spelling, bound by 006635d0
+add	?ForceAnim@CThingCreatureBase@@UAEXJ_N@Z	00663e90	00663e90	respell_batch C_THINGTAB_2: the PDB spelling, bound by 00663e90
+add	??_GCThingCreatureBase@@UAEPAXI@Z	0066a6f0	0066a6f0	respell_batch C_THINGTAB_2: the PDB spelling, bound by 0066a6f0
+add	?DrawGetThingDisplayInformation@CThingPlayerCreature@@UBE_NPAVCThingDrawInformation@@@Z	006a9d10	006a9d10	respell_batch C_THINGTAB_2: the PDB spelling, bound by 006a9d10
+add	?OnNonKillingLevelUnload@CThingAICreature@@UAEXXZ	0082fe00	0082fe00	respell_batch C_THINGTAB_2: the PDB spelling, bound by 0082fe00
+add	??1CThingAICreature@@UAE@XZ	008320c0	008320c0	respell_batch C_THINGTAB_2: the PDB spelling, bound by 008320c0
+add	?OnSetInLimbo@CThingAICreature@@MAEX_N@Z	008337b0	008337b0	respell_batch C_THINGTAB_2: the PDB spelling, bound by 008337b0
+add	??_GCThingAICreature@@UAEPAXI@Z	008359c0	008359c0	respell_batch C_THINGTAB_2: the PDB spelling, bound by 008359c0
+add	??1CThingDeadCreature@@UAE@XZ	00835b10	00835b10	respell_batch C_THINGTAB_2: the PDB spelling, bound by 00835b10
+add	??_GCThingDeadCreature@@UAEPAXI@Z	00836680	00836680	respell_batch C_THINGTAB_2: the PDB spelling, bound by 00836680

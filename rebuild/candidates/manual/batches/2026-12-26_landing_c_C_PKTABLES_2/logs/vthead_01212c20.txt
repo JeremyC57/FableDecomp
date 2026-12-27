@@ -1,0 +1,7 @@
+??_7CKeyedTreeBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CVtable_012b3860@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CVtable_012b38a8@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CVtable_012b38f0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CVtable_012b3ba8@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CVtable_012b3ec8@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

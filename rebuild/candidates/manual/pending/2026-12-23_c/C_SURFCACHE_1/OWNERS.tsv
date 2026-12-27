@@ -1,0 +1,10 @@
+address	leaf
+009fc380	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z
+009fe380	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+009ffb50	??0CManagedTextureOwner@@QAE@XZ
+009ffb80	??_GCManagedTextureOwner@@UAEPAXI@Z
+00a00600	??0CManagedTexture@@QAE@XZ
+00a00620	??_GCManagedTexture@@UAEPAXI@Z
+00b2c400	??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z
+00b2d9f0	?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z
+00b2ee00	??_GCCompositeSurfaceCache@@UAEPAXI@Z

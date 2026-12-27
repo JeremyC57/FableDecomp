@@ -1,6 +1,6 @@
 // CSoundManagerLH::DestroyPEmitter() -- deactivate an emitter, then remove and delete it from the emitter list
+// Leaf: ?DestroyPEmitter@CSoundManagerLH@@UAEXPAVCASoundEmitter@@@Z
 // Name (agentSND, 2026-11-10): vtable slot 5 (+0x14); spelling from the Fable Anniversary 360 PDB publics (CSoundManagerUN / CASoundManager at the same vtable position) with the TLC slot evidence in SLOTS.tsv; was vfunc_5.
-// Leaf: DestroyPEmitter
 // Retail: Fable.exe @ 0x00A3EB60, 82 bytes (`ret 4`; vtable 0x0129D2C4 slot 5).
 // Callees: the sound's virtual slots 2 (+0x08, no arguments) and 0 (the scalar deleting destructor,
 //          `push 1 ; call [edx]`), free 0x00BFEA14 (the STLport list node).
@@ -10,51 +10,20 @@
 // Shape: the erase loop of CTCTextureDecal::DeleteDecal (0x0070A430) over list<CSoundObjectLH*>;
 //        `delete sound` has NO null test because `sound` was dereferenced first (VC7.1 drops the
 //        test after the slot-2 call); the sound stays in ebx across the loop.
-#include <stdlib.h>
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): slot of the class table 0x0129D2C4, so virtual, with the parameters of the base class (engine/CASoundManager.h). The self was ?DestroyPEmitter@CSoundManagerLH@@QAEXPAUCSoundObjectLH@@@Z.
+#define FABLE_RETAIL_CSOUNDMANAGERLH_CLASS
+#define FABLE_RETAIL_STLP_LIST
+#include "engine/CSoundManagerLH.h"
 
-struct CSoundObjectLH {
-    virtual ~CSoundObjectLH();                  // slot 0 (scalar deleting destructor)
-    virtual void v01();
-    virtual void Stop();                        // slot 2 (+0x08)
-};
-
-struct SSoundNode {                             // STLport _List_node<CSoundObjectLH*>
-    SSoundNode* Next;
-    SSoundNode* Prev;
-    CSoundObjectLH* Value;                      // +0x08
-};
-
-struct CSTLportSoundList {                      // 4-byte STLport list: the sentinel pointer only
-    SSoundNode* Node;
-    SSoundNode* Begin() { return Node->Next; }
-    SSoundNode* End() { return Node; }
-    SSoundNode* Erase(SSoundNode* pos)
-    {
-        SSoundNode* next = pos->Next;
-        SSoundNode* prev = pos->Prev;
-        prev->Next = next;
-        next->Prev = prev;
-        free(pos);
-        return next;
-    }
-};
-
-struct CSoundManagerLH {                        // vtable 0x0129D2C4
-    virtual void v00();
-    unsigned char _pad_0x04[0x48];
-    CSTLportSoundList m_entries;                // +0x4c
-    void DestroyPEmitter(CSoundObjectLH* sound);
-};
-
-void CSoundManagerLH::DestroyPEmitter(CSoundObjectLH* sound)
+void CSoundManagerLH::DestroyPEmitter(CASoundEmitter* emitter)
 {
-    sound->Stop();
-    for (SSoundNode* it = m_entries.Begin(); it != m_entries.End(); ) {
-        if (it->Value == sound) {
-            delete sound;
-            it = m_entries.Erase(it);
+    emitter->Deactivate();
+    for (std::list<CASoundEmitter*>::iterator it = Emitters.begin(); it != Emitters.end(); ) {
+        if (*it == emitter) {
+            delete emitter;
+            it = Emitters.erase(it);
         } else {
-            it = it->Next;
+            ++it;
         }
     }
 }

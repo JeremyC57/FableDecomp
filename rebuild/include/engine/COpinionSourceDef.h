@@ -15,7 +15,9 @@
 class CPersistContext;
 class COpinionSourceDef : public CParentDefClassBase {
 public:
+#ifndef FABLE_RETAIL_COPINIONSOURCEDEF_IMPLICIT_CTOR   // opt-in (account C, 2026-12-27, row 0x00456FFE): both PDBs mark the constructor compiler-generated; the switch leaves the declaration out
     COpinionSourceDef();                                                       // 0x00456FFE
+#endif
     virtual void Transfer(CPersistContext&);                                   // 0x0045F178
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();                                    // 0x00457028
@@ -36,5 +38,5 @@ public:
     COpinionSet                               OpinionProduced;                 // +0x6C
     bool                                      ReactionFlags[79];               // +0x78
 };
-FABLE_STATIC_ASSERT(sizeof(COpinionSourceDef) == 0xC8);
+FABLE_STATIC_ASSERT_AT(39, sizeof(COpinionSourceDef) == 0xC8);
 #endif

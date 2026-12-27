@@ -1,0 +1,11 @@
+??0?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
+??1CEnginePrimitiveManager@@UAE@XZ
+??1CEnginePrimitiveRenderUtil@@UAE@XZ
+??1CShaderBase@@UAE@XZ
+??4CVertexShader@@QAEABV0@ABV0@@Z
+?AddReference@CVertexShaderData@@AAEXXZ
+?CountReferences@CVertexShaderData@@ABEKXZ
+?Get@?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ
+?GetVShaderResource@CEngineResourceManager@@QBEPBVCShaderResource@@W4EShaderBankNo@@@Z
+?PeekMeshBank@CEngineResourceManager@@QBEPBVCMeshDataBank@@W4EMeshBankNo@@@Z
+?Release@CVertexShaderData@@AAEXXZ

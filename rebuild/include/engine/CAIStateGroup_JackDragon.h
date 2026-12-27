@@ -83,8 +83,10 @@ public:
         DRAGON_STATE_STRAFE = 4,                             // descriptive
         DRAGON_STATE_INTO_GROUND_SWOOP = 5                   // descriptive
     };
+#ifndef FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00900647), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_JackDragon();                              // ??0CAIStateGroup_JackDragon@@QAE@XZ
     virtual ~CAIStateGroup_JackDragon();                     // ??1CAIStateGroup_JackDragon@@UAE@XZ
+#endif
     virtual void OnActivate();                               // ?OnActivate@CAIStateGroup_JackDragon@@UAEXXZ 0x009500E0
     virtual void Cleanup();                                  // ?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ
 protected:

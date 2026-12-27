@@ -1,0 +1,8 @@
+??0?$CDefPointer@$$CBVCMessageEventDef@@@@QAE@ABV0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CSoundPair@@QAE@XZ
+??1?$CDefPointer@$$CBVCMessageEventDef@@@@QAE@XZ
+??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CDefPointer@$$CBVCMessageEventDef@@@@QAEXXZ
+?SetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@AAEXPBVCThingCreatureBase@@@Z

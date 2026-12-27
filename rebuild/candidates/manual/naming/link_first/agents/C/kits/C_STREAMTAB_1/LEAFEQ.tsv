@@ -1,0 +1,43 @@
+address	head_leaf	new_leaf	map_old	map_new
+00405fa0	?GetPosition@CDataInputStream@@UBEKXZ	?GetPosition@CDataInputStream@@UBEKXZ
+0052ada0	??0CCompressorZlib@@QAE@XZ	??0CCompressorZlib@@QAE@XZ
+00993af0	??0CDataStream@@IAE@XZ	??0CDataStream@@IAE@XZ
+00993b10	??1CDataStream@@UAE@XZ	??1CDataStream@@UAE@XZ
+00993b20	??0CDataInputStream@@QAE@XZ	??0CDataInputStream@@QAE@XZ
+00993b50	??0CDataInputStream@@QAE@PBEJJ@Z	??0CDataInputStream@@QAE@PBEJJ@Z
+00993e00	??0CDataOutputStream@@QAE@XZ	??0CDataOutputStream@@QAE@XZ
+00993e50	?WriteUBYTE@CDataOutputStream@@QAEXE@Z	?WriteUBYTE@CDataOutputStream@@QAEXE@Z
+00993eb0	?WriteSLONG@CDataOutputStream@@QAEXJ@Z	?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+00994400	??0CFileDataOutputStream@@QAE@AAVCAFile@@@Z	??0CFileDataOutputStream@@QAE@AAVCAFile@@@Z
+00994430	??1CFileDataOutputStream@@UAE@XZ	??1CFileDataOutputStream@@UAE@XZ
+009944a0	??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z	??0CBufferedFileDataOutputStream@@QAE@AAVCAFile@@J@Z
+00994570	?OpenMemorySource@CMemoryDataInputStream@@QAEXPBXK@Z	?OpenMemorySource@CMemoryDataInputStream@@QAEXPBXK@Z
+00994700	??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z	??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z
+00994780	??1CFileDataInputStream@@UAE@XZ	??1CFileDataInputStream@@UAE@XZ
+00994b40	?GetLength@CMemoryDataOutputStream@@QBEKXZ	?GetLength@CMemoryDataOutputStream@@QBEKXZ
+00994c80	?ReadNullTerminatedString@CDataInputStreamReader@@QAE?AVCCharString@@XZ	?ReadNullTerminatedString@CDataInputStream@@UAE?AVCCharString@@XZ
+00995dc0	??0CCompressedMemoryDataInputStream@@QAE@XZ	??0CCompressedMemoryDataInputStream@@QAE@XZ
+00995df0	??1CCompressedMemoryDataInputStream@@UAE@XZ	??1CCompressedMemoryDataInputStream@@UAE@XZ
+00995e70	?PeekData@CMemoryDataOutputStream@@QBEPBXXZ	?PeekData@CMemoryDataOutputStream@@QBEPBXXZ
+009967e0	?WriteZlibCompressed@CDataOutputStream@@QAEXPBXJJ@Z	?WriteZlibCompressed@CDataOutputStream@@QAEXPBXJJ@Z	?GetWorkspaceSize@CCompressorZlib@@SAJXZ	?GetRequiredWorkspaceSize@CCompressorZlib@@SIKXZ
+009967e0	?WriteZlibCompressed@CDataOutputStream@@QAEXPBXJJ@Z	?WriteZlibCompressed@CDataOutputStream@@QAEXPBXJJ@Z	?CompressStream@CCompressorZlib@@QAEJPAEJ@Z	?CompressStream@CCompressorZlib@@QAEKPAXK@Z
+009967e0	?WriteZlibCompressed@CDataOutputStream@@QAEXPBXJJ@Z	?WriteZlibCompressed@CDataOutputStream@@QAEXPBXJJ@Z	?FinishCompressStream@CCompressorZlib@@QAEJPAEJPA_N@Z	?FinishCompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z
+00996990	??0CCompressedMemoryDataInputStream_Retail@@QAE@PBXJJ@Z	??0CCompressedMemoryDataInputStream@@QAE@PBXKJ@Z	??_7CCompressedMemoryDataInputStream_Retail@@6B@	??_7CCompressedMemoryDataInputStream@@6B@
+00996a40	?OpenMemorySource@CCompressedMemoryDataInputStream_Retail@@QAEXPBXJJ@Z	?OpenMemorySource@CCompressedMemoryDataInputStream@@QAEXPBXKJ@Z	?GetWorkspaceSize@CCompressorZlib@@SAJXZ	?GetRequiredWorkspaceSize@CCompressorZlib@@SIKXZ
+00996af0	??0CMemoryDataOutputStream@@QAE@XZ	??0CMemoryDataOutputStream@@QAE@XZ
+00996b30	??1CMemoryDataOutputStream@@UAE@XZ	??1CMemoryDataOutputStream@@UAE@XZ
+00996be0	?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z	?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z
+00996d80	??1CNamedDataStream@@UAE@XZ	??1CDataOutputStream@@UAE@XZ
+00996ea0	??_GCDataStream@@UAEPAXI@Z	??_GCDataStream@@UAEPAXI@Z
+00996ed0	??_GCDataInputStream@@UAEPAXI@Z	??_GCDataInputStream@@UAEPAXI@Z
+00996f00	??_GCDataOutputStream@@UAEPAXI@Z	??_GCDataOutputStream@@UAEPAXI@Z
+00996f30	??_GCFileDataOutputStream@@UAEPAXI@Z	??_GCFileDataOutputStream@@UAEPAXI@Z
+009971a0	??_GCFileDataInputStream@@UAEPAXI@Z	??_GCFileDataInputStream@@UAEPAXI@Z
+009971e0	??_GCBufferedFileDataOutputStream@@UAEPAXI@Z	??_GCBufferedFileDataOutputStream@@UAEPAXI@Z
+00997240	??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z	??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z
+009973c0	??_GCMemoryDataOutputStream@@UAEPAXI@Z	??_GCMemoryDataOutputStream@@UAEPAXI@Z
+009c7060	??0CCompressorZlib_Retail@@QAE@ABU0@@Z	??0CCompressorZlib@@QAE@ABV0@@Z	??_7CACompressor_Retail@@6B@	??_7CACompressor@@6B@
+009c7060	??0CCompressorZlib_Retail@@QAE@ABU0@@Z	??0CCompressorZlib@@QAE@ABV0@@Z	??0?$CRetailVector@E@@QAE@ABU0@@Z	??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z
+009c7060	??0CCompressorZlib_Retail@@QAE@ABU0@@Z	??0CCompressorZlib@@QAE@ABV0@@Z	??_7CCompressorZlib_Retail@@6B@	??_7CCompressorZlib@@6B@
+00a3acc0	??1CCompressorZlib@@UAE@XZ	??1CCompressorZlib@@UAE@XZ
+0052ae40	??_GCCompressorZlib@@UAEPAXI@Z	??_GCCompressorZlib@@UAEPAXI@Z

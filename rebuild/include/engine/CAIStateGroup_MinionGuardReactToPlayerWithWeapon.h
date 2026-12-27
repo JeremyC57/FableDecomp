@@ -8,7 +8,9 @@ class CThingPlayerCreature;
 // Ego_r ai_state_group_minion_guard_react_to_player_with_weapon.obj and both class records.
 class CAIStateGroup_MinionGuardReactToPlayerWithWeapon : public CAIStateGroupBase {
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOPLAYERWITHWEAPON_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FF418), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_MinionGuardReactToPlayerWithWeapon();
+#endif
     virtual void Initialise(CAIBrain&, CThingAICreature&, long, EScriptAIPriority, const CCharString&);
     virtual bool IsRunnable();
     virtual void Update();

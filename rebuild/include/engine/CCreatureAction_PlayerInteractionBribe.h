@@ -29,6 +29,10 @@ class CThingCreatureBase;
 #pragma pack(push, 1)
 class CCreatureAction_PlayerInteractionBribe : public CCreatureActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONBRIBE_COPY_CTOR
+    // Opt-in (account C, 2026-12-25), off by default: the copy constructor, out of line in Fable.exe (compiler-generated in Ego_r.pdb and FableWin.pdb); Clone calls it.
+    CCreatureAction_PlayerInteractionBribe(const CCreatureAction_PlayerInteractionBribe& other);                      // 0x0062F0E0
+#endif
     virtual void PerformAction();                                         // slot 3 0x00844380 ?PerformAction@CCreatureAction_PlayerInteractionBribe@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0062F0B0 ?Clone@CCreatureAction_PlayerInteractionBribe@@UBEPAVCCreatureActionBase@@XZ
     virtual bool IsToHaveEmptyHands() const;                              // slot 36 0x0062DE10 ?IsToHaveEmptyHands@CCreatureAction_PlayerInteractionBribe@@UBE_NXZ

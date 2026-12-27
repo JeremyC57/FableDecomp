@@ -46,6 +46,10 @@ public:
     // ??0CAnimationEntry@@QAE@ABV0@J@Z (retail 0x005DEC70, called out of line: the copy with a new transition-in time). Declaration only.
     CAnimationEntry(const CAnimationEntry& other, long transitionInTime);   // 0x005DEC70
 #endif
+#ifdef FABLE_RETAIL_CANIMATIONENTRY_VALUES_CTOR
+    // Opt-in (row 0x005DED00): Ego_r.pdb / FableWin.pdb ??0CAnimationEntry@@QAE@JJJJ@Z, defined out of line in the row. Declaration only.
+    CAnimationEntry(long bankIndex, long transitionInTime, long flags, long delay);   // 0x005DED00
+#endif
 #ifdef FABLE_RETAIL_CANIMATIONENTRY_ACCESSORS
     // Retail opt-in (chunk 1006, row 0x005B3E4E CTCInventoryClothing::GlobalUpdate): Ego_r.pdb / FableWin.pdb
     // ?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ (retail 0x005DC390) and ?GetTransitionTime@CAnimationEntry@@QBEJXZ (0x005DC1D0),

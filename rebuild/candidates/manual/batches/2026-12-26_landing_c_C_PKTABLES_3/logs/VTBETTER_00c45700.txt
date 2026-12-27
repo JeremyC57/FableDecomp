@@ -1,0 +1,7 @@
+  NEW_OK ??_7CAmbientSoundList@@6B@ 012b7ce8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CVtable_012b7ce8@@6B@ -> ??_7CAmbientSoundList@@6B@ 012b7ce8 in 00c45700
+  GONE_OK ??_7CVtable_012b7ce8_Base@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c45700 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRList@UCSoundResource@@@@6B@: ??_7?$PKCTRList@UCSoundResource@@@@6B@ retail 012b4190 slots 16 BAD notes 0 | BINDING_BY_KIT 012b4190: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b4190 from the landed bindings; stored by the instruction at 00c2ad06 | BAD the address 012b4190 is no landed class table: onl
+  STOP NEW_WRONG ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@: ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ retail 012b7c58 slots 17 BAD notes 0 | BINDING_BY_KIT 012b7c58: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b7c58 from the landed bindings; stored by the instruction at 00c45429 | BAD the address 012b7c58 is no landed class tab
+VTBETTER 00c45700 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2

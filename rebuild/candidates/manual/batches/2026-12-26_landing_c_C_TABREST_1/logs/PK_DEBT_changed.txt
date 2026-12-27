@@ -1,0 +1,16 @@
+006765a0 no-home debt copy changed: ??0?$CCountedPointer@VCCreatureStatsDef@@@@QAE@XZ
+006765a0 no-home debt copy changed: ??0?$CCountedPointer@VCExpressionSet@@@@QAE@XZ
+006765a0 no-home debt copy changed: ??0?$CCountedPointer@VCRandomAppearanceMorph@@@@QAE@XZ
+006765a0 no-home debt copy changed: ??0?$CCountedPointer@VCWoundMorphs@@@@QAE@XZ
+006765a0 no-home debt copy changed: ??1?$CCountedPointer@VCCreatureStatsDef@@@@QAE@XZ
+006765a0 no-home debt copy changed: ??1?$CCountedPointer@VCExpressionSet@@@@QAE@XZ
+006765a0 no-home debt copy changed: ??1?$CCountedPointer@VCRandomAppearanceMorph@@@@QAE@XZ
+006765a0 no-home debt copy changed: ??1?$CCountedPointer@VCWoundMorphs@@@@QAE@XZ
+006768f0 no-home debt copy changed: ??1?$CCountedPointer@VCCreatureStatsDef@@@@QAE@XZ
+006768f0 no-home debt copy changed: ??1?$CCountedPointer@VCExpressionSet@@@@QAE@XZ
+006768f0 no-home debt copy changed: ??1?$CCountedPointer@VCRandomAppearanceMorph@@@@QAE@XZ
+006768f0 no-home debt copy changed: ??1?$CCountedPointer@VCWoundMorphs@@@@QAE@XZ
+006768f0 no-home debt copy changed: ?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+006768f0 no-home debt copy changed: ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@I@Z
+006768f0 no-home debt copy changed: ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@2@I@Z
+006768f0 no-home debt copy changed: ?deallocate@?$allocator@VCDefString@@@std@@QAEXPAVCDefString@@I@Z

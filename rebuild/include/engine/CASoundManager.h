@@ -28,17 +28,14 @@
 //  whose only message is "There was a problem serialising the extracted meta data."; the Anniversary slot is an empty
 //  stub with no public). Slot 42 StopAllAtmos is the Anniversary name of the matching empty-stub slot (TLC body: give the
 //  audio system a null atmos map; ~CAtmosProcess calls it after DeleteAllAtmoses).
-// The old placeholder spellings (VirtualNN_<addr>, FlushLoadingQueue_00991670, SetGroupVolume = SetGainFader) are gone; a
-// virtual's name never reaches a caller's bytes or relocations (the call goes through the vtable).
+// The old placeholder spellings (VirtualNN_<addr>, FlushLoadingQueue_00991670, SetGroupVolume = SetGainFader) are gone; a virtual's name never reaches a caller's bytes or relocations (the call goes through the vtable).
 //
 // Non-virtual members (the CASoundManager TU, between slot 6 0x009915C0 and slot 3 0x00991670, on members the base
 // constructor 0x00991910 initialises to true): three bool setters that store a flag and, on a change, call a slot. Their
 // Anniversary names are EnableMusic / EnableSound / EnableAtmos (opt-in below); the default path keeps the landed spellings
 // until the coordinator respells the callers (NAME_FIXES).
-// Size: CSoundManagerLH's constructor 0x00A3EF00 calls ??0CASoundManager (0x00991910) and stores its own first member at
-// +0x4C. The base members (landed constructor model 0x00991910: init-block settings +0x04..+0x18, Volume +0x1C,
-// ExclusiveMode +0x20 (slots 12 / 13), Enabled24 / Enabled25 / Enabled26 +0x24..+0x26, ResourceBank +0x28, Banks +0x30,
-// +0x3C, Busy +0x3D; descriptive names, no PDB) are kept opaque.
+// Size: 0x40 bytes with FABLE_RETAIL_CASOUNDMANAGER_SIZE40 (see there). The base members (constructor 0x00991910: init-block settings +0x04..+0x18, Volume +0x1C,
+// ExclusiveMode +0x20 (slots 12 / 13), Enabled24..26 +0x24..+0x26, ResourceBank +0x28, Banks +0x30, +0x3C, Busy +0x3D; descriptive names, no PDB) are kept opaque.
 #include "engine/CBaseClassNonCopyable.h"
 #include "engine/CASoundEmitter.h"
 #ifdef FABLE_RETAIL_CASOUNDMANAGER_REGISTEREDBANKS
@@ -158,6 +155,9 @@ public:
     CASoundBank* GetPSoundBank(long bankID) const;                                         // 0x00991840
 #endif
     void CloseAllBanks();                                                                  // 0x009918F0
+#endif
+#ifdef FABLE_RETAIL_CASOUNDMANAGER_CTOR   // opt-in (row 0x00A3EF00): the constructor; the settings block is engine/CSoundManagerInit.h
+    CASoundManager(const struct CSoundManagerInit& init, bool exclusive);                 // 0x00991910
 #endif
     virtual ~CASoundManager();                                                            // slot  0 ??_G 0x009937B0
 protected:

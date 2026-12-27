@@ -1,0 +1,6 @@
+# leaf ??0CTCInventoryTrade@@QAE@PAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CPrimitiveHandleVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@J@std@@QAE@XZ
+NEQ	NEQ	0059c790	t	pickany	11	55	n	y	?v00@CTCInventoryTrade@@WBDA@AEXXZ

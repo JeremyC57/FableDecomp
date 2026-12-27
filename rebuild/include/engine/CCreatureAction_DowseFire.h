@@ -24,6 +24,11 @@ class CThingAICreature;
 class CThingBuilding;
 #endif
 class CCreatureAction_DowseFire : public CCreatureActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_DOWSEFIRE_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_DowseFire(CThingAICreature& creature, CThingBuilding& building, unsigned long fireNumber);   // 0x00843790
+#endif
 public:
 #ifdef FABLE_TEST_CREATURE_ACTION_LIFETIME
     CCreatureAction_DowseFire();
@@ -45,10 +50,10 @@ public:
     unsigned long FireNumber;                                // +0xb8
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_DowseFire) == 0xbc);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DowseFire, PAICreature) == 0xa8);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DowseFire, PBuilding) == 0xb0);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DowseFire, FireNumber) == 0xb8);
+FABLE_STATIC_ASSERT_AT(48, sizeof(CCreatureAction_DowseFire) == 0xbc);
+FABLE_STATIC_ASSERT_AT(49, offsetof(CCreatureAction_DowseFire, PAICreature) == 0xa8);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CCreatureAction_DowseFire, PBuilding) == 0xb0);
+FABLE_STATIC_ASSERT_AT(51, offsetof(CCreatureAction_DowseFire, FireNumber) == 0xb8);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_DowseFire {

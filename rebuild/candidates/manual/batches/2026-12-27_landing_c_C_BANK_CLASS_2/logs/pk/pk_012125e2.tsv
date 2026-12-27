@@ -1,0 +1,4 @@
+# leaf ??1CBufferedSample@@UAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2696
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CBufferedSample@@UAE@XZ
+EQ	EQ	00c1e230	b,c	pickany	30	30	n	y	??_GCBufferedSample@@UAEPAXI@Z

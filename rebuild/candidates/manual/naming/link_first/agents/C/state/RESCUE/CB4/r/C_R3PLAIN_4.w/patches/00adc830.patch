@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/ad/std_list_T_00adc830_dtor_00adc830.cpp
++++ b/rebuild/src/compiled/00/ad/std_list_T_00adc830_dtor_00adc830.cpp
+@@ -1,19 +1,16 @@
+-// std::list<T_00adc830>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00ADC250) then free the sentinel node
+-// Leaf: ??1list_T_00adc830@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/ad/CActiveFile_OnReadFinished_00adc830.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00ADC250) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00ADC830, 25 bytes.
++// std::_List_base<CVertexGroupBlock>::~_List_base() -- STLport 4.6 _list.h: clear the nodes (out-of-line clear @ 0x00ADC250), then free the sentinel node
++// Leaf: ??1?$_List_base@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00ADC830, 25 bytes; unreferenced in retail (no call, no data).
++// Identity: it calls 0x00ADC250, _List_base<CVertexGroupBlock>::clear (CVertexGroupBlockOptimiser::Blocks). The twin 0x00ADC950 has the same
++//   body: the lower one is ~_List_base, the higher one ~list, as in 0x00442330 / 0x00443290 (descriptive_names.tsv line).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE                  // 0x00ADC250
++#define FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CVERTEXGROUPBLOCK_MEMBERS
++#include "engine/CArray.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_containers.h"
++#include "engine/CVertexGroupBlock.h"
+ 
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00adc830 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00ADC250 (_List_base::clear, out of line)
+-    ~list_T_00adc830();
+-};
+-}
+-std::list_T_00adc830::~list_T_00adc830()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++template std::_List_base<CVertexGroupBlock, std::allocator<CVertexGroupBlock> >::~_List_base();

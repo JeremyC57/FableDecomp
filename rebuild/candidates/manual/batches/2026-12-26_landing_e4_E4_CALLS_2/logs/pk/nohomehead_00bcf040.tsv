@@ -1,0 +1,17 @@
+??0C3DBoundingSphere@@QAE@ABV0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??0CMatrix3x4@@QAE@XZ
+??DC3DVector@@QBE?BV0@M@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?ClipSphere@CEngineCamera@@QBE_NABVC3DVector@@M@Z
+?Dot@C3DVector@@QBE?BMABV1@@Z
+?GetBoundingSphere@C3DMeshInfo@@QBE?AVC3DBoundingSphere@@XZ
+?GetCurrentInterpolate@CEngineInternalPrimitiveBase@@QBEMXZ
+?GetInterpolated@C3DPositionInterpolator@@QBE?AVC3DVector@@M@Z
+?GetSafeBoundingRadius@C3DMeshInfo@@QBEMXZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?PeekCameraPos@CEngineCamera@@QBEABVC3DVector@@XZ
+?TransformPoint@CMatrix3x4@@QBEXABVC3DVector@@AAV2@@Z

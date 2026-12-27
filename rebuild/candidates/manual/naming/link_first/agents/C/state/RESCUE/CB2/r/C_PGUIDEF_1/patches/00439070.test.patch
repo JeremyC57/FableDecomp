@@ -1,0 +1,24 @@
+diff --git a/rebuild/tests/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070_test.cpp b/rebuild/tests/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070_test.cpp
+index 8eb9b94..819b566 100644
+--- a/rebuild/tests/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070_test.cpp
++++ b/rebuild/tests/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070_test.cpp
+@@ -190,7 +190,9 @@ double VIRTUAL_SCREEN_HEIGHT = 480.0;
+ const float DELTA_NOTIONAL_ZERO = 0.0001f;
+ static double g_comp[0x80 / 8];
+ CMainGameComponent* CMainGameComponent::PMainGameComponent = reinterpret_cast<CMainGameComponent*>(g_comp);
+-CDefPointer<const CPlayerGuiDef> CPlayerGui::PGuiDef;
++static void* g_guidef_slot;                             // PGuiDef is private: its own initializer hands its address to the test
++static CDefPointer<const CPlayerGuiDef> TakeSlot(void* slot) { g_guidef_slot = slot; return CDefPointer<const CPlayerGuiDef>(); }
++CDefPointer<const CPlayerGuiDef> CPlayerGui::PGuiDef = TakeSlot(&PGuiDef);
+ CCharString::CCharString(const char*, long) { }
+ CCharString::~CCharString() { }
+ template<> bool CDefinitionManager::GetDef<CPlayerGuiDef>(const CCharString&, CDefPointer<const CPlayerGuiDef>*) const { L("GetDef"); return true; }
+@@ -320,7 +322,7 @@ int main()
+     unsigned char amb[4] = { 255, 0, 0, 51 }, dif[4] = { 0, 255, 0, 255 }, bkl[4] = { 0, 0, 255, 255 };   // B,G,R,A
+     memcpy((char*)g_def + 0x48, amb, 4); memcpy((char*)g_def + 0x4c, dif, 4); memcpy((char*)g_def + 0x50, bkl, 4);
+     float vec[3] = { 1.0f, 2.0f, 3.0f }; memcpy((char*)g_def + 0x54, vec, 12);
+-    { void* d = g_def; memcpy(&CPlayerGui::PGuiDef, &d, 4); }
++    { void* d = g_def; memcpy(g_guidef_slot, &d, 4); }
+     SET(g_upm, 0x1c, 1.25f); SET(g_upm, 0x20, 0.5f); SET(g_upm, 0xdc, 2.0f); SET(g_upm, 0xe0, 0.25f);
+     SetDrawing(0x140, true);   // health keeps drawing (not in Illustrators)
+     SetDrawing(0x1d8, false); SetDrawing(0x220, false);

@@ -1,10 +1,10 @@
-"""callers.py KITDIR ADDR... : who calls ADDR (census), by which name; row's plan evidence"""
-import pickle,glob,sys,os,csv
-KD=sys.argv[1]; P,m=pickle.load(open(sorted(glob.glob(os.environ['L']+'/r/pairs_*.pkl'),key=os.path.getmtime)[-1],'rb')); csv.field_size_limit(10**8)
-for h in sys.argv[2:]:
-    print('==',h,'HEAD:',(P.get(h+'#self') or '')[:150]); c={}
-    for k,v in P.items():
-        if not k.endswith('#self'):
-            for q in v:
-                if q[1]==h: c.setdefault(q[0],[]).append(k+'='+(P.get(k+'#self') or '')[:90])
-    for n,v in c.items(): print('   ',n[:160],'<-',len(v),v[:3])
+# callers.py 0xADDR.. : every E8/E9 in Fable.exe's .text that goes to ADDR, with the row that holds it (needs FABLE_EXE; cwd a tree)
+import sys,os,struct,bisect
+d=open(os.environ['FABLE_EXE'],'rb').read(); pe=struct.unpack_from('<I',d,60)[0]; n=struct.unpack_from('<H',d,pe+6)[0]; o=pe+24+struct.unpack_from('<H',d,pe+20)[0]
+va,rs,rp=struct.unpack_from('<III',d,o+12); t=d[rp:rp+rs]; base=0x400000+va
+st=sorted(int(l.split('\t')[0],16) for l in open('rebuild/oracles/self_symbols.tsv') if len(l)>8 and l[8]=='\t')
+W={int(a,16) for a in sys.argv[1:]}
+for i in range(len(t)-5):
+    if t[i] in (0xe8,0xe9):
+        x=base+i+5+struct.unpack_from('<i',t,i+1)[0]
+        if x in W: print('%08x %s at %08x row %08x'%(x,'call' if t[i]==0xe8 else 'jmp',base+i,st[bisect.bisect_right(st,base+i)-1]))

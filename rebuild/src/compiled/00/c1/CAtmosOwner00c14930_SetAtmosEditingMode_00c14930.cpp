@@ -1,21 +1,14 @@
+// PKCDeferredBank::SetMapSFXRangeOverrides(bool) -- under the library's lock, whether the ranges of map sound effects may be overridden
 // Leaf: ?SetMapSFXRangeOverrides@PKCDeferredBank@@UAEX_N@Z
-// Retail 0x00C14930. one-source:LHA::CAtmosSystem::SetMapSFXRangeOverrides, FableWin TPI 70afa and Ego_r 62bce, slot 3. Slot 3 at 012b29f8 matches the LHA::CAtmosSystem declaration. Updates the range override flag at registry +0xce, following the mute and freeze flags. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14930, 49 bytes.
+// Identity: slot 3 of LHA::CAtmosSystem (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B29F8; the class name PKCDeferredBank is descriptive.
+#include "libpk/CSoundAtmos.h"
+#include "libpk/CResourceRegistry.h"
 #include "libpk/PKCProtectionInstance.h"
-extern unsigned char g_AtmosProfileSection_0143bb14[1];   // 0x0143BB14
+extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
-struct CMapRegistryState {
-    unsigned char _pad[0xce];
-    bool MapSFXRangeOverrides;                                      // +0xce
-};
-
-struct PKCDeferredBank {
-    unsigned char       _pad[4];
-    CMapRegistryState*    m_pAtmos;                  // +0x08
-    virtual void SetMapSFXRangeOverrides(bool mode);
-};
-
-void PKCDeferredBank::SetMapSFXRangeOverrides(bool mode)
+void PKCDeferredBank::SetMapSFXRangeOverrides(bool overrides)
 {
-    PKCProtectionInstance lock((PKCCriticalSection*)g_AtmosProfileSection_0143bb14);
-    m_pAtmos->MapSFXRangeOverrides = mode;
+    PKCProtectionInstance lock(&g_lock_0143bb14);
+    m_pResources->m_bSFXRangeOverrides = overrides;
 }

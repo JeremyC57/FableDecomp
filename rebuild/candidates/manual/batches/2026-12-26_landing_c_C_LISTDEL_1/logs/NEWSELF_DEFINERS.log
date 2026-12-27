@@ -1,0 +1,18 @@
+orphan check: 14 symbols to census (--symbols)
+orphan check: 2179 landed candidate objects
+orphan check: preprocessor cache 2924 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2179 hits (745 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ: 71 landed objects define or reference it, 71 not cleared
+  ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ: 43 landed objects define or reference it, 43 not cleared
+  ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ: 85 landed objects define or reference it, 85 not cleared
+  ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ: 30 landed objects define or reference it, 30 not cleared
+  ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ: 92 landed objects define or reference it, 92 not cleared
+  ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ: 71 landed objects define or reference it, 71 not cleared
+  ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ: 71 landed objects define or reference it, 71 not cleared
+  ??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z: 36 landed objects define or reference it, 36 not cleared
+  ??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z: 32 landed objects define or reference it, 32 not cleared
+  ??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z: 50 landed objects define or reference it, 50 not cleared
+  ??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z: 22 landed objects define or reference it, 22 not cleared
+  ??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z: 57 landed objects define or reference it, 57 not cleared
+  ??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z: 36 landed objects define or reference it, 36 not cleared
+  ??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z: 36 landed objects define or reference it, 36 not cleared

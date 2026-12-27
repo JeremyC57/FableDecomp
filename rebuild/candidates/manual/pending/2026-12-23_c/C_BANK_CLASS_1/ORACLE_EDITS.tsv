@@ -1,0 +1,94 @@
+address	field	old	new
+00c088c0	name	CParam_012b1b70::Visit	CPurgeOwnersVisitor::Visit
+00c08940	name	_global::CTCHero_OnBlockParrySuccess	CSoundSystem::DeleteBank
+00c08a00	name	_global::EventQueue_ProcessBlockParrySuccesses	CSoundSystem::DeleteAllBanks
+00c08d40	name	CSystem::LoadBank	CSoundSystem::LoadBank
+00c09860	name	CVtable_012b1aa0::ScalarDeletingDestructor	PKSerialiseCWriter::`scalar deleting destructor'
+00c098d0	name	_global::SetMemberConst_00c098d0	PKCTRList<CStreamSoundBank>::~PKCTRList
+00c098f0	name	CScopedObjectPointer::~CScopedObjectPointer	PKCAutoDelete<CStreamSoundBank>::~PKCAutoDelete
+00c09920	name	PKCAutoDelete<CUnprovenPKObject_00c099f0>::GetChecked	PKCAutoDelete<CStreamSoundBank>::GetChecked
+00c099f0	name	PKCAutoDelete<CUnprovenPKObject_00c099f0>::Release	PKCAutoDelete<CStreamSoundBank>::Release
+00c09db0	name	_global::SetMemberConst_00c09db0	PKCTRUnkeyedList<CStreamSoundBank>::~PKCTRUnkeyedList
+00c09e40	name	sub_00c09e40	PKCTRList<CStreamSoundBank>::MorphToArray
+00c09e50	name	sub_00c09e50	PKCTRList<CStreamSoundBank>::MorphToTree
+00c09e60	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CStreamSoundBank>::Find
+00c09e80	name	PKCTRList<CScriptHost>::Remove	PKCTRList<CStreamSoundBank>::Remove
+00c09ea0	name	CVtable_012b1c00::vfunc_9	PKCTRList<CStreamSoundBank>::Add
+00c09ec0	name	PKCTRList<CUnprovenListItem_012b1c00>::GetFirst	PKCTRList<CStreamSoundBank>::GetFirst
+00c09ed0	name	PKCTRList<CUnprovenListItem_012b1c00>::GetLast	PKCTRList<CStreamSoundBank>::GetLast
+00c09ee0	name	PKCTRList<CUnprovenListItem_012b1c00>::GetItemByIndex	PKCTRList<CStreamSoundBank>::GetItemByIndex
+00c09ef0	name	PKCTRList<CUnprovenListItem_012b1c00>::Reserve	PKCTRList<CStreamSoundBank>::Reserve
+00c09f00	name	PKCTRList<CUnprovenListItem_012b1c00>::GetCount	PKCTRList<CStreamSoundBank>::GetCount
+00c09f10	name	CVtable_012b1c00::`scalar deleting destructor'	PKCTRList<CStreamSoundBank>::`scalar deleting destructor'
+00c0a160	name	CVtable_012b1c98::~CVtable_012b1c98	CSoundSystemList::~CSoundSystemList
+00c0a1b0	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c0a1b0	PKCTRUnkeyedList<CStreamSoundBank>::TransferAllFrom
+00c0a220	name	sub_00c0a220	PKCTRUnkeyedList<CStreamSoundBank>::IsEqual
+00c0a240	name	sub_00c0a240	PKCTRUnkeyedList<CStreamSoundBank>::IsLess
+00c0a250	name	_global::PKCTRList_ErrorHandler_00c0a250	PKCTRUnkeyedList<CStreamSoundBank>::IsKeyEqual
+00c0a300	name	_global::PKCTRList_ErrorHandler_2_00c0a300	PKCTRUnkeyedList<CStreamSoundBank>::IsKeyLess
+00c0a3b0	name	_unattributed::Call_00c0a3b0	PKCTRList<CStreamSoundBank>::ForEach
+00c0a400	name	PKCTRItemAdapter<CScriptHost>::~PKCTRItemAdapter	PKCTRItemAdapter<CStreamSoundBank>::~PKCTRItemAdapter
+00c0a410	name	PKCTRItemAdapter<CScriptHost>::Visit	PKCTRItemAdapter<CStreamSoundBank>::Visit
+00c0a430	name	PKCTRItemAdapter<CScriptHost>::`scalar deleting destructor'	PKCTRItemAdapter<CStreamSoundBank>::`scalar deleting destructor'
+00c0a470	name	CVtable_012b1c98::`scalar deleting destructor'	CSoundSystemList::`scalar deleting destructor'
+00c0a530	name	CVtable_012b1de0::`scalar deleting destructor'	PKCTRUnkeyedList<CStreamSoundBank>::`scalar deleting destructor'
+00c0a660	name	CVtable_012b1c98::CVtable_012b1c98	CSoundSystemList::CSoundSystemList
+00c0e5c0	name	CVtable_012b25a8::Unlock	CStreamSoundBank::Unlock
+00c0e5e0	name	CVtable_012b25a8::Lock	CStreamSoundBank::Lock
+00c0e600	name	_global::CScriptSystem_TryActivateScript	CStreamSoundBank::SetBinaryLocation
+00c0e6b0	name	CScriptHost::GetQueuedEvent	CStreamSoundBank::GetDeferredTriggerParams
+00c0e6e0	name	CAIBrain::GetCurrentStateGroupDebugText	CStreamSoundBank::GetAlignment
+00c0e700	name	CScriptHost::CreateSample	CStreamSoundBank::CreateSample
+00c0e770	name	_global::Alloc	CStreamSoundBank::CreateMemorySample
+00c0e7e0	name	_global::Alloc	CStreamSoundBank::CreateBufferedSample
+00c0e870	name	CScriptHost::CreateDriver	CStreamSoundBank::CreateDriver
+00c0e8e0	name	CScriptHost::CreateGroup	CStreamSoundBank::CreateGroup
+00c0e950	name	CScriptHost::FindGroup	CStreamSoundBank::FindGroup
+00c0e970	name	CScriptHost::Post	CStreamSoundBank::DeleteMe
+00c0e980	name	_unattributed::Query_00c0e980	CStreamSoundBank::GetAudioDriverCount
+00c0e9e0	name	CScriptHost::QueueEvent	CStreamSoundBank::AddDeferredTrigger
+00c0ea10	name	CScriptHost::ClearEvents	CStreamSoundBank::RemoveDeferredTriggerTable
+00c0ea70	name	CHobbeTorrent::Init	CStreamSoundBank::GetDriver
+00c0ead0	name	CScriptHost::DeleteDriver	CStreamSoundBank::DeleteDriver
+00c0eaf0	name	CScriptHost::DeleteAllScripts	CStreamSoundBank::DeleteAllDrivers
+00c0eb20	name	CTCMapwho::OnDie	CStreamSoundBank::DeleteGroup
+00c0eb40	name	CScriptHost::DeleteAllWatchers	CStreamSoundBank::DeleteAllGroups
+00c0eb70	name	_global::CHobbeTorrent_Init_IfReady	CStreamSoundBank::GetAudioDriver
+00c0ec10	name	CScriptHost::DestroyOwner	CStreamSoundBank::DeleteSample
+00c0ec60	name	CScriptHost::ClearAll	CStreamSoundBank::DeleteAllSamples
+00c0ec90	name	CScriptHost::PurgeUnreferencedOwners	CStreamSoundBank::DeleteUnreferencedSamples
+00c0ece0	name	CVtable_012b221c::~CVtable_012b221c	CStreamSoundBank::~CStreamSoundBank
+00c0edf0	name	_global::CCombatAbilityStrafeDef_Clone	CStreamSoundBank::CStreamSoundBank
+00c0efe0	name	CVtable_012b2240::Visit	CFindDriverByIndex::Visit
+00c0f000	name	_global::SetMemberConst_00c0f000	CFindDriverByIndex::~CFindDriverByIndex
+00c0f010	name	CVtable_012b2238::ScalarDeletingDestructor	CDriverVisitor::`scalar deleting destructor'
+00c0f4b0	name	CVtable_012b2240::`scalar deleting destructor'	CFindDriverByIndex::`scalar deleting destructor'
+00c0ffa0	name	CVtable_012b25a8::`scalar deleting destructor'	CStreamSoundBank::`scalar deleting destructor'
+00c100f0	name	CScriptBase::Activate	CItemDispatcher::Unlock
+00c10100	name	CScriptBase::Activate	CItemDispatcher::Lock
+00c16ce0	name	RunProcessor	RunBankProcessor
+00c16f00	name	_global::ReadDeferredBank	ReadDeferredBank
+00c172f0	name	_global::Process_00c172f0	ExtractBankMetaData
+00c174a0	name	_global::LoadBankFile	LoadBankByFormat
+00c17640	name	_global::OpenBankFile	OpenBankFile
+00c1d820	name	CScriptModuleTimer::GetRemainingTimeSeconds	CStreamedSample::GetFirstBlock
+00c1d880	name	NUISystem::CDisplayElement_00c1d880::CDisplayElement_00c1d880	CStreamedSample::CStreamedSample
+00c1d8b0	name	CVtable_012b32a0::~CVtable_012b32a0	CStreamedSample::~CStreamedSample
+00c1d8c0	name	CScriptModuleTimer::UpdateState	CStreamedSample::ReadIntoBuffer
+00c1d930	name	sub_00c1d930	CStreamedSample::IsStreamed
+00c1d940	name	sub_00c1d940	CStreamedSample::IsCompressed
+00c1d950	name	CScriptModuleTimer::DispatchTimes	CStreamedSample::CopyData
+00c1d9b0	name	sub_00c1d9b0	CStreamedSample::GetStreamPosition
+00c1dd30	name	CVtable_012b32a0::`scalar deleting destructor'	CStreamedSample::`scalar deleting destructor'
+00c1e110	name	_global::CUIComponent_CreateDisplayElement	CBufferedSample::CBufferedSample
+00c1e180	name	_unattributed::~CUIComponent_00c1e180	CBufferedSample::~CBufferedSample
+00c1e1e0	name	sub_00c1e1e0	CBufferedSample::IsStreamed
+00c1e1f0	name	sub_00c1e1f0	CBufferedSample::IsCompressed
+00c1e200	name	sub_00c1e200	CBufferedSample::GetHeaderSize
+00c1e210	name	sub_00c1e210	CBufferedSample::CopyData
+00c1e220	name	sub_00c1e220	CBufferedSample::GetStreamPosition
+00c1e230	name	CVtable_012b33c0::`scalar deleting destructor'	CBufferedSample::`scalar deleting destructor'
+00c1e6d0	name	CSeaQuadElement::CSeaQuadElement	CDriverGroup::CDriverGroup
+00c1ec40	name	CVtable_012b3404::`scalar deleting destructor'	CSample::`scalar deleting destructor'
+00c31990	name	CValueHolder_00c31990::CValueHolder_00c31990	PKSerialiseCParser::PKSerialiseCParser
+00c31d90	name	NUISystem::CChangingStateComponent::AddChildDynamically	PKCAutoFile::~PKCAutoFile

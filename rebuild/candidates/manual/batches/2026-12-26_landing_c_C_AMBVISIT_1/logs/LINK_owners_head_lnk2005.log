@@ -1,0 +1,1 @@
+01215345.obj : error LNK2005: "public: void __thiscall CAmbientEmitter::UpdateVolume(void)" (?UpdateVolume@CAmbientEmitter@@QAEXXZ) already defined in 00c44dc0.obj

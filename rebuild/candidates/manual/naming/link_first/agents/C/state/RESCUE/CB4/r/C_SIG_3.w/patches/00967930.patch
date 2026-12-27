@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_PickUpJug_00967930.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_PickUpJug_00967930.cpp
+@@ -19,6 +19,7 @@
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+ #define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CThing.h"
++#include "engine/NCreatureMode.h"   // EMode
+ class CThingCreatureBase;
+ 
+ class CBaseObject;
+@@ -50,7 +51,7 @@
+ class CCreatureAction_PickUpThingAtTable : public CCreatureActionBase { public:   // retail sizeof 0xb4
+     CIntelligentPointer<CThing> PThing;             // +0xa8
+     unsigned char _pad_0xb0[4];
+-    CCreatureAction_PickUpThingAtTable(CThingCreatureBase* owner, CThing* thing, const CCharString& animation, long mode);   // 0x008440C0
++    CCreatureAction_PickUpThingAtTable(CThingCreatureBase& owner, CThing& thing, const CCharString& animation, NCreatureMode::EMode mode);   // 0x008440C0
+ };
+ 
+ static inline CCharString PickUpJugAnimationName() { return CCharString("COLLECT_JUG_FROM_BAR", -1); }   // 0x012964BC
+@@ -58,7 +59,7 @@
+ class CCreatureAction_PickUpJug : public CCreatureAction_PickUpThingAtTable { public:   // vtable 0x012963A4
+     virtual void v00();
+     CCreatureAction_PickUpJug(CThingCreatureBase* owner, CThing* jug)
+-        : CCreatureAction_PickUpThingAtTable(owner, jug, PickUpJugAnimationName(), 0x29) { }
++        : CCreatureAction_PickUpThingAtTable(*owner, *jug, PickUpJugAnimationName(), (NCreatureMode::EMode)0x29) { }
+ };
+ 
+ enum EAIActionReturn { };

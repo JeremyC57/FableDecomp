@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/4e/CShopDef_CShopDef_004e06c3.cpp
++++ b/rebuild/src/compiled/00/4e/CShopDef_CShopDef_004e06c3.cpp
+@@ -2,10 +2,10 @@
+ // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CShopDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CDefBase_0044c0c0.
+ // Retry 10: RELOCATION_MATCH -- the vector modelled as STLport _Vector_base (m_pEnd an _STLP_alloc_proxy with its own ctor); three plain pointers schedule the map's `lea` too early.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E06C3, length 62 bytes.
+-// Leaf: ??0CShopDef
++// Leaf: ??0CShopDef@@QAE@XZ
+ // Callees: the definition base constructor @ 0x0044C0C0 (vtable 0x01231D54; manifest "CShoveHaPennyRegionDef"
+ // propagated), CCharString::CCharString() @ 0x0099E4B0 (counted default string), the attitude map constructor
+-// @ 0x004DF92A (a VC6 std::map with default comparator/allocator temporaries) twice; vtable 0x01241F9C (CShopDef).
++// @ 0x004DF92A (std::map<EOpinionAttitudeType, float>::map) twice; vtable 0x01241F9C (CShopDef).
+ // Shape: base call, `lea ecx,[esi+3Ch]` hoisted above the vtable store, the string constructor, `xor eax,eax`
+ // and six zero stores (two inline VC6 vector constructors, 12 bytes each), the two map constructors on +0x64 /
+ // +0x74, `mov eax,esi`, `ret`. Retail CShopDef is 0xd0 bytes (CShopDef_GetSizeofClass 0x004E0701), the PDB's
+@@ -14,6 +14,9 @@
+ // plain init-list members (the `lea` moves above all six stores).
+ // The manifest label "CSystemManager::CSystemManager" is propagated; the vtable says CShopDef.
+ // The definition base: polymorphic, 0x28 bytes, its constructor out of line.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
+ class CSubDefClassBase {
+ public:
+     CSubDefClassBase();                           // 0x0044C0C0
+@@ -37,11 +40,9 @@
+     CAllocProxy<void*> m_pEnd;
+     CShopItemVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) {}
+ };
+-class CAttitudeMultiplierMap {
+-public:
+-    unsigned char _tree[12];
+-    CAttitudeMultiplierMap();                      // 0x004DF92A
+-};
++#include "engine/EOpinionAttitudeType.h"
++typedef std::map<EOpinionAttitudeType, float > CAttitudeMultiplierMap;
++template <> std::map<EOpinionAttitudeType, float >::map();   // 0x004DF92A
+ class CShopDef : public CSubDefClassBase {
+ public:
+     unsigned long          Name;

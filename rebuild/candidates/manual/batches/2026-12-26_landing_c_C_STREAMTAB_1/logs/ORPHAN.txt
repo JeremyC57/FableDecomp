@@ -1,0 +1,17 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13717 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 473 landed candidate objects
+orphan check: preprocessor cache 383 hits, 111 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 473 hits (21 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0?$CRetailVector@E@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCompressedMemoryDataInputStream_Retail@@QAE@PBXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CNamedDataStream@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CACompressor_Retail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCompressedMemoryDataInputStream_Retail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCompressorZlib_Retail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CMemoryDataOutputStream_GetPosition@@YIHPBE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CompressStream@CCompressorZlib@@QAEJPAEJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinishCompressStream@CCompressorZlib@@QAEJPAEJPA_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetWorkspaceSize@CCompressorZlib@@SAJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OpenMemorySource@CCompressedMemoryDataInputStream_Retail@@QAEXPBXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadNullTerminatedString@CDataInputStreamReader@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared

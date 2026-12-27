@@ -1,0 +1,54 @@
+addr       parity           behav  name
+0096fcd0   WARN RELOC_NAME: ??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z -> 007c2930 labelled 'CIntelligentPointer<const CThing>::CIntelligentPointer'
+0096fcd0   WARN RELOC_NAME: ??1CCreatureAction_SummonerLightningOrbInto@@UAE@XZ -> 00719c30 labelled '_global::Dtor_CCombatActionBaseBase_00719c30'
+0096fcd0   RELOCATION_MATCH PASS   Update
+00970280   RELOCATION_MATCH PASS   Initialise
+00970370   RELOCATION_MATCH PASS   CCreatureAction_SummonerChargeSuccess
+00970470   WARN STANDIN_LEAF ??_GCCreatureAction_SummonerLightningIdle@?A0xe26b51bd@@UAEPAXI@Z (catalog ?A0xe09fd86b::CCreatureAction_SummonerLightningIdle::`scalar_deleting_destructor'; names another function)
+00970470   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00970500   RELOCATION_MATCH PASS   Clone
+009703b0   MATCH            PASS   IsKnockdownStrike
+009704b0   WARN STANDIN_LEAF ??_GCCreatureAction_SummonerChargeSuccess@?A0x218682df@@UAEPAXI@Z (catalog ?A0xe09fd86b::CCreatureAction_SummonerChargeSuccess::`scalar_deleting_destructor'; names another function)
+009704b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 7
+  0096fcd0 RELOCATION_MATCH CAIStateGroup_SummonerLightningAttack::?Update@CAIStateGroup_SummonerLightningAttack@@UAEXXZ
+  00970280 RELOCATION_MATCH CCreatureAction_SummonerLightningIdle::?Initialise@CCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UAEXXZ
+  00970370 RELOCATION_MATCH CCreatureAction_SummonerChargeSuccess::??0CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@@Z
+  00970470 RELOCATION_MATCH ?A0xe09fd86b::CCreatureAction_SummonerLightningIdle::??_GCCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UAEPAXI@Z
+  00970500 RELOCATION_MATCH CCreatureAction_SummonerCharge::?Clone@CCreatureAction_SummonerCharge@?A0xe09fd86b@@EBEPAVCCreatureActionBase@@XZ
+  009703b0 MATCH _gapscan::?IsKnockdownStrike@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UBE_NXZ
+  009704b0 RELOCATION_MATCH ?A0xe09fd86b::CCreatureAction_SummonerChargeSuccess::??_GCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UAEPAXI@Z
+addr       parity           behav  name
+0096ff10   WARN RELOC_NAME: ??0CCreatureAction_SummonerChargeSuccess@?A0x791db3d6@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z -> 00970420 labelled 'CCombatAction_GenericResponseToDrain::CCombatAction_GenericResponseToDrain'
+0096ff10   RELOCATION_MATCH PASS   Update
+009702d0   RELOCATION_MATCH PASS   CCreatureAction_SummonerCharge
+009703d0   RELOCATION_MATCH PASS   Initialise
+00970490   WARN STANDIN_LEAF ??_GCCreatureAction_SummonerCharge@?A0x92d6dc4b@@UAEPAXI@Z (catalog ?A0xe09fd86b::CCreatureAction_SummonerCharge::`scalar_deleting_destructor'; names another function)
+00970490   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00970530   RELOCATION_MATCH PASS   Clone
+009703c0   MATCH            PASS   IsBlockable
+
+WINS: 6
+  0096ff10 RELOCATION_MATCH CAIStateGroup_SummonerCharge::?Update@CAIStateGroup_SummonerCharge@@UAEXXZ
+  009702d0 RELOCATION_MATCH CCreatureAction_SummonerCharge::??0CCreatureAction_SummonerCharge@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  009703d0 RELOCATION_MATCH CCreatureAction_SummonerChargeSuccess::?Initialise@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UAEXXZ
+  00970490 RELOCATION_MATCH ?A0xe09fd86b::CCreatureAction_SummonerCharge::??_GCCreatureAction_SummonerCharge@?A0xe09fd86b@@UAEPAXI@Z
+  00970530 RELOCATION_MATCH CCreatureAction_SummonerChargeSuccess::?Clone@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@EBEPAVCCreatureActionBase@@XZ
+  009703c0 MATCH _gapscan::?IsBlockable@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UBE_NXZ
+addr       parity           behav  name
+00970240   RELOCATION_MATCH PASS   CCreatureAction_SummonerLightningIdle
+00970320   RELOCATION_MATCH PASS   Initialise
+00970420   WARN STANDIN_LEAF ??0CCreatureAction_SummonerChargeSuccess@?A0xca0aa30c@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (catalog CCombatAction_GenericResponseToDrain::CCombatAction_GenericResponseToDrain; names another function)
+00970420   RELOCATION_MATCH PASS   CCombatAction_GenericResponseToDrain
+009704d0   RELOCATION_MATCH PASS   Clone
+00970310   MATCH            PASS   IsToFaceTargetAtStart
+00970410   MATCH            PASS   IsToFaceTargetAtStart
+
+WINS: 6
+  00970240 RELOCATION_MATCH CCreatureAction_SummonerLightningIdle::??0CCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@@Z
+  00970320 RELOCATION_MATCH CCreatureAction_SummonerCharge::?Initialise@CCreatureAction_SummonerCharge@?A0xe09fd86b@@UAEXXZ
+  00970420 RELOCATION_MATCH CCreatureAction_SummonerChargeSuccess::??0CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  009704d0 RELOCATION_MATCH CCreatureAction_SummonerLightningIdle::?Clone@CCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UBEPAVCCreatureActionBase@@XZ
+  00970310 MATCH _gapscan::?IsToFaceTargetAtStart@CCreatureAction_SummonerCharge@?A0xe09fd86b@@UBE_NXZ
+  00970410 MATCH _gapscan::?IsToFaceTargetAtStart@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UBE_NXZ

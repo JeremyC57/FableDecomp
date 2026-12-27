@@ -93,6 +93,10 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CCREATUREDEF_DTOR   // opt-in (kit C_TABREST_1, row 0x006765A0): both PDBs mark the destructor as written
+public:
+    virtual ~CCreatureDef();                                         // 0x006768F0
+#endif
 };
 #else
 class CCreatureDef : public CSubDefClassBase {

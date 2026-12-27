@@ -1,0 +1,12 @@
+LEAFEQ_SITE 01213836 section 1 +0x4: ??1CRoot_00c2bd90@@QAE@XZ -> ??1?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAE@XZ, retail 0x00c2c0c0; elsewhere ??1?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 1 of 1
+LEAFEQ_EH funclet: label $L450 in HEAD, $L2888 in new, at section 1 (.text$x) +0x13
+LEAFEQ_EH map line used: ??0CNode_00c2bd90@@QAE@J@Z -> ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??0CTCDiceGame_00c2bd90@@QAE@PAX@Z -> ??0CInstanceRegistry@@QAE@PAVPKCDeferredBank@@@Z
+LEAFEQ_EH map line used: ??1CContainerA_00c2bd90@@QAE@XZ -> ??1CEmitterSourceIndex@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRoot_00c2bd90@@QAE@XZ -> ??1?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerA_00c2bd90@@6B@ -> ??_7CEmitterSourceIndex@@6B@
+LEAFEQ_EH map line used: ??_7CContainerB_00c2bd90@@6B@ -> ??_7CEmitterKeyIndex@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CTCDiceGame_00c2bd90@@QAE@PAX@Z -> __ehhandler$??0CInstanceRegistry@@QAE@PAVPKCDeferredBank@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 10 in HEAD, 24 in new
+LEAFEQ PASS (--eh: leaf 128 bytes, 2 tied and 0 named sections, 89 bytes, 17 relocations, 7 map lines used)

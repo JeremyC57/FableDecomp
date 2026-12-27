@@ -1,0 +1,13 @@
+??$GetTC@VCTCShopKeeper@@@CThing@@QAE_NPAPAVCTCShopKeeper@@@Z
+??$GetTC@VCTCShopKeeper@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCShopKeeper@@@Z
+?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetWorkBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ
+?StatGetInterfaceType@CTCShopKeeper@@SI?AW4ETCInterfaceType@@XZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z

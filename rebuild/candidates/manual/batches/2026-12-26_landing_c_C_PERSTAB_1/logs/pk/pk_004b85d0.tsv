@@ -1,0 +1,4 @@
+# leaf ?TransferBinaryIn@?$CPersistTraits@H@@QAEXAAVCMemoryDataInputStream@@AAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	strong	20	-	n	n	?ReferenceReader@@YAXAAV?$CPersistTraits@H@@AAVCMemoryDataInputStream@@AAH@Z

@@ -1,0 +1,1 @@
+007f0640.obj : error LNK2005: "public: void __thiscall CTCResurrectionItem::OnItemUsed(class CThingCreatureBase &)" (?OnItemUsed@CTCResurrectionItem@@QAEXAAVCThingCreatureBase@@@Z) already defined in 007f04c0.obj

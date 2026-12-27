@@ -1,0 +1,4 @@
+# leaf ?FrameStart@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentParams@@@Z  source_a=yes  
+EQ	EQ	00b31d10	b,c	pickany	19	19	n	n	?SetCurrentInterpolateInfo@CEngineInternalPrimitiveBase@@SIXABVCEngineInterpolationInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?IncrementFrameCounter@CEngineInternalPrimitiveBase@@SIXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GetCount@CManagerArray@@QBEKXZ

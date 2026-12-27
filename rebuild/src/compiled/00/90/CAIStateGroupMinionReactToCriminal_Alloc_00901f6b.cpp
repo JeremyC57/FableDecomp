@@ -11,6 +11,15 @@
 #define FABLE_RETAIL_MINION_CRIMINAL_NATIVE_CTOR_PASS31
 #define FABLE_RETAIL_MINION_CRIMINAL_UPDATE_PASS24
 #define FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIMINAL_ALLOC_DECLS
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIMINAL_IMPLICIT_CTOR   // R1
+// The deleting destructors of CIntelligentPointer<CThingBuilding> and CIntelligentPointer<CThingPlayerCreature> are speed-mode code in Fable.exe (0x0050F3A0, 0x0044AA60), this file is size-mode code.
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SPEED_DELETING_DTOR_ITEM CThingBuilding
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+#define FABLE_SPEED_DELETING_DTOR_ITEM CThingPlayerCreature
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIMINAL_INITSTATEGROUP_DECL
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIMINAL_OVERRIDES
 #include "engine/CAIStateGroup_MinionReactToCriminal.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionReactToCriminal::Alloc()

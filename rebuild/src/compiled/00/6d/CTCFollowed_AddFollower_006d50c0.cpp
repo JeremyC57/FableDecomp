@@ -15,38 +15,28 @@
 //        destroyed through the base dtor; both temporaries share the 8-byte frame.
 // Layout: retail CTCFollowed (STLport 4-byte lists): Followers +0x0C, AIFollowers +0x10; retail CThing +0x10 is the
 //         thing class byte (1 = AI creature).
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CIntelligentPointer.h"
 class CThing;
 class CBaseObject;
 class CThingAICreature;
 
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                // +0x04
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    void SetPItem(CBaseObject* item);               // 0x00A01B90
-};
-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
-struct CIntelligentPointerAICreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
-    virtual void v00();
-    CIntelligentPointerAICreature(CThingAICreature* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
-
-struct CThingPointerList {                          // retail std::list: one sentinel pointer
-    void* head;
-    void push_back(const CIntelligentPointer& value);   // 0x004BA4E0
-};
-struct CAICreaturePointerList {
-    void* head;
-    void push_back(const CIntelligentPointerAICreature& value);   // 0x006604EB
-};
-
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_STATEACCESS
-#include "engine/CThing.h"
+#include "stlport/fable_containers.h"
+typedef std::list<CIntelligentPointer<CThing> > CThingPointerList;
+typedef std::list<CIntelligentPointer<CThingAICreature> > CAICreaturePointerList;
+template<> void std::list<CIntelligentPointer<CThing> >::push_back(const CIntelligentPointer<CThing>& value);                          // 0x004BA4E0, called out of line
+template<> void std::list<CIntelligentPointer<CThingAICreature> >::push_back(const CIntelligentPointer<CThingAICreature>& value);   // 0x006604EB, called out of line
 
 #include "engine/CCountedPointer.h"
 template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
@@ -76,13 +66,13 @@ class CTCFollowed { public:
 void CTCFollowed::AddFollower(CThing& follower, bool aiFollower)
 {
     if (!IsFollower(&follower)) {
-        Followers.push_back(CIntelligentPointer(&follower));
+        Followers.push_back(CIntelligentPointer<CThing>(&follower));
         AddEmoteIcon(follower);
         CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().UpdateMiniMapMarkers(false);
     }
     if (aiFollower && follower.GetType() == 1) {
         if (!IsAIFollower((const CThingAICreature*)&follower))
-            AIFollowers.push_back(CIntelligentPointerAICreature((CThingAICreature*)&follower));
+            AIFollowers.push_back(CIntelligentPointer<CThingAICreature>((CThingAICreature*)&follower));
         follower.SetAsGameStatePersisted(true);
     }
 }

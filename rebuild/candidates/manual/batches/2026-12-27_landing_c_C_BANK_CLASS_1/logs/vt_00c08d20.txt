@@ -1,0 +1,9 @@
+00c08d20.obj ??_7PKCBinaryDataWriterStream@@6B@ retail 012b1b40 slots 2 OK notes 0
+  BOUND 012b1b40 from the landed bindings; stored by the instruction at 00c08d26
+  1 OK 00c09ae0 ??_EPKCBinaryDataWriterStream@@UAEPAXI@Z ??_G by name
+00c08d20.obj ??_7PKSerialiseCWriter@@6B@ retail 012b1aa0 slots 2 OK notes 0
+  BINDING_BY_KIT 012b1aa0: HEAD binds no such name; HEAD's names of this address: ??_7CRequest_00c09110@@6B@
+  BOUND 012b1aa0 from the landed bindings; stored by the instruction at 00c09173, 00c097d2, 00c09850
+  1 OK 00c09860 ??_EPKSerialiseCWriter@@UAEPAXI@Z ??_G by name
+  END next table 012b1aa8 starts here, stored by the instruction at 00c097e2
+GATE2 OK

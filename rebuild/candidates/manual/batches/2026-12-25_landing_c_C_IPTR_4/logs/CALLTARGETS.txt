@@ -1,0 +1,21 @@
+stand-in 00487cf0 -> 0069e940 ??0CView3DThirdPerson@@QAE@XZ | home self ??0CView3DThirdPerson@NDisplayView@@QAE@XZ
+stand-in 00487cf0 -> 00640050 ?SetView@CDisplayViewManager@@QAEXPAVCView3DThirdPerson@@@Z | home self ?SetView@CDisplayViewManager@@QAEXPAUCViewBase@@@Z
+stand-in 0048a210 -> 00636e50 ?InitModes@CPlayer@@AAEXXZ | home self ?InitModes@CPlayer_Methods@@QAEXXZ
+stand-in 0048a210 -> 00487fb0 ?InitPlayerGui@CPlayer@@AAEXXZ | home self ?InitPlayerGui@CPlayer_Methods@@QAEXXZ
+stand-in 006a32b0 -> 006a2dc0 ??$__unguarded_linear_insert@PAU?$pair@JV?$CIntelligentPointer@VCThing | home self ?__unguarded_linear_insert@std@@YIXPAU?$pair@JV?$CIntelligentPointer@V
+stand-in 006ac140 -> 006ae830 ?GetAllLeafThings@CThingSearchTools@@QAEXABVCThingFilter_None@@AAUCThi | home self ??$GetAllLeafThings@VCThingAICreature@@U?$CResultList@PAVCThingAICreat
+stand-in 006c9a10 -> 006c52d0 ?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@ | home self ?TransferBinaryOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@
+stand-in 00799790 -> 00799fb0 ?GetAllThings@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAU?$vecto | home self ??$GetAllThings@VCThingMarker@@V?$vector@PAVCThing@@V?$allocator@PAVCT
+stand-in 007ba8c0 -> 007ba4f0 ?OnActionUse@CTCTavernBar@@QAEXJ@Z | home self ?FreeBarPoint@CTCTavernBar@@QAEXJ@Z
+stand-in 007c6940 -> 007c7810 ?SetTurncoatTimeLast@CTCTurncoat@@QAEXM@Z | home self ?SetTurncoatTimeLast@CTCTurncoat_Retail@@QAEXM@Z
+stand-in 007ca9e0 -> 007cbbc0 ?insert@CItemList@@QAE?AUCItemListIterator@@U2@ABU?$pair@V?$CIntellige | home self ?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@
+stand-in 007cab30 -> 007cbbc0 ?insert@CItemList@@QAE?AUCItemListIterator@@U2@ABU?$pair@V?$CIntellige | home self ?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@
+stand-in 0090ca60 -> 006af2b0 ??0CMessageEventFilter_IsOriginatedByThing@N_006af2b0@@QAE@PBVCThing@@ | home self ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z
+stand-in 0090ca60 -> 0090dee0 ?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEv | home self ??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfTyp
+stand-in 009236c0 -> 007b85f0 ?NotifyFoodServed@CTCTavernTable@@QAEXJPAVCThing@@@Z | home self ?SetOccupant@CSeatTable_007b85f0@@QAEXJPAVCThing@@@Z
+stand-in 009236c0 -> 00923510 ?MakeFood@CAIStateGroup_ServeFood@@QAEPAVCThingObject@@PBVC3DVector@@P | home self ?MakeFood@CAIStateGroup_ServeFood@@QAEPAVCThing@@PBVC3DVector@@PAV2@@Z
+stand-in 009236c0 -> 007b85f0 ?NotifyFoodServed@CTCTavernTable@@QAEXJPAVCThing@@@Z | home self ?SetOccupant@CSeatTable_007b85f0@@QAEXJPAVCThing@@@Z
+stand-in 00933310 -> 0048c740 ?IS_THING_ALIVE_Pointer@@YI_NABVCBaseIntelligentPointer@@@Z | home self ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingPlayerCreature@@@@@@YI
+stand-in 0095a2c0 -> 0091db50 ?GetEnemy@CAIStateGroup_EnemyCreatureBase@@QAEPAVCThingCreatureBase@@X | home self ?GetEnemy@CAIStateGroup_EnemyCreatureBase@@QAEPAVCThing@@XZ
+stand-in 0095e900 -> 007841c0 ?CurrentStateIsOffPodiumType@CTCCreatureGroupBoastingCrowd@@QBE_NXZ | home self ?CurrentStateIsOffPodiumType@CTCCreatureGroupBoastingCrowd_Retail@@QAE
+CALLTARGETS C_IPTR_4: 1346 references, 0 BAD, 0 BAD VALUE, 20 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

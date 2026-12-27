@@ -1,0 +1,6 @@
+00eb65a0.obj ??_7?$CPersistContext_TransferableComponent@W4ESheriffState@CV_MurderTwistFinalScript@NScript@@@@6B@ retail 012f0474 slots 2 OK notes 0
+  BINDING_BY_KIT 012f0474: HEAD binds no such name; HEAD's names of this address: ??_7?$CPersistContext_TransferableComponent@W4ESheriffState@@@@6B@
+  BOUND 012f0474 from the landed bindings; stored by the instruction at 00eb6614, 00eb664c
+  END next table 012f047c starts here, stored by the instruction at 00eb67c4
+00eb65a0.obj ??_7CPersistContext_TransferableComponentGenericType@@6B@ retail 0122d644 slots 2 OK notes 0
+GATE2 OK

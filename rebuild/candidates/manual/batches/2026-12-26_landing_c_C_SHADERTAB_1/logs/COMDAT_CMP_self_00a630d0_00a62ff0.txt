@@ -1,0 +1,9 @@
+selection	2	2	same
+size	64	64	same
+value	0	0	same
+bytes	6502edcc6f761c672a08cfd71b4f62f7c913846d	6502edcc6f761c672a08cfd71b4f62f7c913846d	same
+relocs	3	3	same
+  reloc	+a	type 6	??_7CVertexShaderData@@6B@
+  reloc	+26	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+  reloc	+33	type 20	??3@YAXPAX@Z
+IDENTICAL

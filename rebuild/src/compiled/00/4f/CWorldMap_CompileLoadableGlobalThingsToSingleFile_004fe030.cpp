@@ -1,5 +1,5 @@
 // CWorldMap::CompileLoadableGlobalThingsToSingleFile(const CWideString& filename) -- for every used, proximity-loaded map: load its global things, append them as a "NEWMAP <n>" ... "ENDMAP" script block, then delete them; finally write the whole script to one file
-// Leaf: ?CompileLoadableGlobalThingsToSingleFile@CWorldMap@
+// Leaf: ?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004FE030, 609 bytes, `ret 4` (FableWin.pdb
 //   ?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z).
 // Callees: CCharString() 0x0099E4B0, CCharString(const char*, long) 0x0099EBF0, ~CCharString 0x0099EAE0, DisplayProgress
@@ -19,19 +19,13 @@
 //   pointer cast of the local CDiskFileWin32 (not derived from CAFile in this model) becomes the matching reference cast (same debt).
 #include "fable_compiler.h"
 #include <stdlib.h>
-class CWideString { public:
-    void* PStringData;
-    ~CWideString();                                    // 0x0099B510
-};
-class CCharString { public:
-    void* PStringData;
-    CCharString();                                     // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-    const CCharString& operator+=(const CCharString& other); // 0x0099F0A0
-    const CCharString& operator+=(const char* text);         // 0x0099F100
-    void SaveToFile(class CAFile& file) const;        // 0x0099E5F0 (Ego_r / FableWin QBE, CAFile&)
-};
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE   // ~_List_base<CThing*> 0x004AB490: body visible, called out of line
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 CCharString __fastcall GFIntToCharString(long value);                          // 0x0099F830
 CCharString __fastcall operator+(const char* left, const CCharString& right);  // 0x0099F690
 CCharString __fastcall operator+(const CCharString& left, const char* right);  // 0x0099F600
@@ -58,37 +52,7 @@ template <> class vector<CCharString, allocator<CCharString> > { public:        
     }
 };
 }
-struct SListNode { SListNode* _M_next; SListNode* _M_prev; void* _M_data; };
-struct CThingList {                                    // STLport list<> (12-byte nodes)
-    SListNode* _M_node;
-    CThingList()
-    {
-        SListNode* node = (SListNode*)malloc(sizeof(SListNode));
-        node->_M_next = node;
-        node->_M_prev = node;
-        _M_node = node;
-    }
-    ~CThingList();                                     // 0x004AB490
-};
-
-class CAFile;
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();                                          // 0x0099A300
-};
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:                        // vtable 0x0122D06C, 0x1c bytes
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
-    virtual void Close();                              // 0x0099A920 (slot 2)
-    long        AccessType;
-    long        Position;
-    long        Length;
-    void*       WinFileHandle;
-    bool        Opened;
-    CWideString Pathname;                              // +0x18
-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
-    ~CDiskFileWin32() { Close(); }
-};
+class CThing;
 
 class CThingManager { public:
     unsigned char _pad[0x80];
@@ -128,20 +92,8 @@ class CWorldMap { public:
     void CompileLoadableGlobalThingsToSingleFile(const CWideString& filename);
 };
 
-// R&D I-3 sweep: a same-TU auto_inline(off) body for the list dtor 0x004AB490 (frees its own nodes) makes the per-map
-// list non-escaping, so the int->float temporary shares the list header's frame word (frame 0x48) as in retail.
-#pragma auto_inline(off)
-CThingList::~CThingList()
-{
-    SListNode* node = _M_node->_M_next;
-    while (node != _M_node) {
-        SListNode* next = node->_M_next;
-        free(node);
-        node = next;
-    }
-    free(_M_node);
-}
-#pragma auto_inline(on)
+// The body of the list destructor 0x004AB490 is visible and the call stays: the per-map list does not escape, so the int->float temporary shares the
+// frame word of the list header (frame 0x48), as in Fable.exe.
 void CWorldMap::CompileLoadableGlobalThingsToSingleFile(const CWideString& filename)
 {
     CCharString script;
@@ -151,7 +103,7 @@ void CWorldMap::CompileLoadableGlobalThingsToSingleFile(const CWideString& filen
         NProgressDisplay::DisplayProgress("Compiling global things", (float)i / (float)(Maps.size() + 1), false, false);
         CMapInfo& map = Maps[i];
         if (map.Used && map.LoadedOnPlayerProximity) {
-            CThingList things;
+            std::list<CThing*> things;
             LoadLoadableGlobalThingsForLevel(i);
             script += "NEWMAP " + GFIntToCharString(i) + "\r\n";
             std::vector<CCharString> names;
@@ -161,7 +113,7 @@ void CWorldMap::CompileLoadableGlobalThingsToSingleFile(const CWideString& filen
         }
     }
     World->GetThingManager()->SavingFlag = oldFlag;
-    CDiskFileWin32 file(filename, FILE_ACCESS_WRITE, 2);
+    CDiskFileWin32 file(filename, FILE_ACCESS_CREATE, 2);
     script.SaveToFile((CAFile&)file);
 }
 // Naming (HP3, 2026-11-29; R491-1 header unit with the binder 0x00507C30): the self is protected in Ego_r.pdb + FableWin.pdb

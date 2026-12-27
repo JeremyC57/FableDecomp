@@ -1,0 +1,6 @@
+# leaf ??1CSoundEmitterLH@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CASoundEmitter@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@2@I@Z
+EQ	EQ	00aacd00	b,c	pickany	25	25	n	n	??1?$_List_base@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@XZ
+EQ	EQ	00aacd80	b,c	pickany	25	25	n	n	??1?$list@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAE@XZ
+EQ	EQ	00aacea0	b,c	pickany	70	70	n	y	??_GCSoundEmitterLH@@UAEPAXI@Z

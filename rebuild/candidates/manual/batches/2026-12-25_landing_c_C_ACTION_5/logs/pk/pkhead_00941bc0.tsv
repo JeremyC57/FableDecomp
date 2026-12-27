@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_PlayHopscotch@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	00941b20	b,c	strong	104	104	n	n	??0CCreatureAction_PlayHopscotch@@QAE@AAVCThingCreatureBase@@@Z

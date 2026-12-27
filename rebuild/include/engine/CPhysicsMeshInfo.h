@@ -16,6 +16,9 @@ public:
     virtual unsigned long Sizeof() const;
 private:
     virtual void Reset();
+#ifdef FABLE_RETAIL_CPHYSICSMESHINFO_MESHDATA_ACCESS   // opt-in (row 0x00A2B630): its emission helper names the private class
+public:
+#endif
     class CMeshData;
     CIVCountedPointer<CMeshData> MeshData;
 };
@@ -28,7 +31,11 @@ FABLE_STATIC_ASSERT_AT(18, sizeof(CPhysicsMeshInfo) == 0x10);
 #include "engine/CResource.h"
 class CPhysicsMeshInfo::CMeshData : public CResource {      // vtable 0x0129CD78
 public:
+#ifdef FABLE_RETAIL_CPHYSICSMESHINFO_MESHDATA_CTOR_BODY    // opt-in (row 0x00A2B630, home 0x00A2AA80), off by default: the body in the class
+    CMeshData(const CPhysicsMeshInfo* owner) { Owner = const_cast<CPhysicsMeshInfo*>(owner); }
+#else
     CMeshData(const CPhysicsMeshInfo* owner);               // ??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z (FableWin)
+#endif
     virtual bool UnloadResource();                          // slot 2 ?UnloadResource@CMeshData@CPhysicsMeshInfo@@UAE_NXZ
     virtual bool IsResourceLoaded() const;                  // slot 4 ?IsResourceLoaded@CMeshData@CPhysicsMeshInfo@@UBE_NXZ
     virtual void OnResourceLoaded();                        // slot 5 ?OnResourceLoaded@CMeshData@CPhysicsMeshInfo@@UAEXXZ
@@ -36,7 +43,7 @@ public:
     CIVCountedPointer<const class CPhysicsMesh> Mesh;       // +0x24
     CPhysicsMeshInfo* Owner;                                // +0x28
 
-    static void SizeCheck() { FABLE_STATIC_ASSERT(sizeof(CMeshData) == 0x2c); }
+    static void SizeCheck() { FABLE_STATIC_ASSERT_AT(39, sizeof(CMeshData) == 0x2c); }
 };
 #endif
 #else

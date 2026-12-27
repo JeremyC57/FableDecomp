@@ -14,6 +14,10 @@
 #pragma pack(push, 1)
 class CAnimComponentStrikeResponseAnim : public CAnimComponentBase {
 public:
+#ifdef FABLE_RETAIL_CANIMCOMPONENTSTRIKERESPONSEANIM_CTOR_BODY
+    // Opt-in (row 0x005DF930): the default constructor, written in the PDBs (FableWin.pdb 0x01FA0160), with its body in the class: 0x005DF900.
+    CAnimComponentStrikeResponseAnim() { }
+#endif
     virtual EAnimComponent GetType() const;
     virtual bool Initialise(CPersistContext& context, const CCharString& token);
     virtual CAnimComponentBase* Alloc() const;

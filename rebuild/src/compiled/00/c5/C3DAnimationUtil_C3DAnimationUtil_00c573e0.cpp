@@ -1,25 +1,13 @@
-// C3DAnimationUtil::C3DAnimationUtil() -- base CNavigationLayer() then this class's vtable
-// Leaf: ??0C3DAnimationUtil@
+// CSalOutputOpenALReverb::CSalOutputOpenALReverb() -- the base constructor 0x00C57780, then the class table 0x012B8E20
+// Leaf: ??0CSalOutputOpenALReverb@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C573E0, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CNavigationLayer::CNavigationLayer ; mov dword ptr [esi],offset C3DAnimationUtil::`vftable' ; mov eax,esi ; pop esi ; ret
-// Default constructor of a polymorphic class with no members of its own to initialise: the base
-// constructor @ 0x00C57780 runs, then the compiler stores this class's vtable (0x012B8E20
-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
-// bodies of this shape.
-namespace N_00c57780 { struct CNavigationLayer {
-    virtual void v00();
-    CNavigationLayer();                           // 0x00C57780
-}; } using N_00c57780::CNavigationLayer;
+// Name: descriptive (engine/CSalOutputOpenAL.h); the constructor stores the class table 0x012B8E20.
+// Naming (kit C_SALTABS_1): the self was ??0C3DAnimationUtil@@QAE@XZ.
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#include "engine/CSalOutputOpenAL.h"
 
-struct C3DAnimationUtil : CNavigationLayer {
-    virtual void v00();                    // this class has its own vtable
-    C3DAnimationUtil();
-};
-
-C3DAnimationUtil::C3DAnimationUtil()
-    : CNavigationLayer()
+CSalOutputOpenALReverb::CSalOutputOpenALReverb()
 {
 }

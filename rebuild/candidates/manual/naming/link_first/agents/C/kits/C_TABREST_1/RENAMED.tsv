@@ -1,0 +1,5 @@
+old_symbol	target
+?CCreatureDef_GetSizeofClass@@YIHXZ	006768c0
+?CCreatureDef_scalar_deleting_destructor@@YIPAXPAVCCreatureDef@@HI@Z	006768d0
+??1T@@QAE@XZ	00f36c90
+?RefCountedReleaseAllHeaps@CDynamicObjectHeapBase@@SAXXZ	00f36cc0

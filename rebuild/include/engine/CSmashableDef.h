@@ -8,6 +8,10 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_CSMASHABLEDEF_MEMBER_TYPES
+#include "fable_string.h"
+#include "engine/CDefIndex.h"
+#endif
 #ifdef FABLE_RETAIL_CSMASHABLEDEF_VIRTUAL_MODEL
 // Opt-in (NF330, 2026-11-24; generator NF322 genmodel.py, NF325 style): the polymorphic retail class, declarations only (no bodies, no layout change). Retail vftable
 // 0x01231F7C (RTTI .?AVCSmashableDef@@ : CSubDefClassBase), 25 slots; the declared slots are this class's overrides (RTTI-port labels name CSmashableDef); every other slot stays the base's.
@@ -31,7 +35,12 @@ public:
 public:
     bool          Smashable;                                 // +0x25
     unsigned char _pad_0x26[0x2];                            // +0x26
+#ifdef FABLE_RETAIL_CSMASHABLEDEF_MEMBER_TYPES
+    // Opt-in (row 0x0044C213): the member with its original type (Ego_r.pdb), whose inline constructor sets it. No layout change.
+    CDefIndex     ReplacementObject;                         // +0x28
+#else
     long          ReplacementObject_Val;                     // +0x28 CDefIndex::Val
+#endif
     long          SmashParticleEmitter;                      // +0x2c
 #ifdef FABLE_RETAIL_CSMASHABLEDEF_CTOR_DECL
     // Opt-in (agent DEF, 2026-12-06, row 0x0044F775 CSmashableDef::Alloc): declaration only, no layout change. ??0CSmashableDef@@QAE@XZ (FableWin.pdb name set only: one PDB) is the
@@ -46,7 +55,9 @@ public:
 FABLE_STATIC_ASSERT_AT(38, sizeof(CSmashableDef) == 0x30);
 FABLE_STATIC_ASSERT_AT(39, offsetof(CSmashableDef, Smashable) == 0x25);
 FABLE_STATIC_ASSERT_AT(40, offsetof(CSmashableDef, _pad_0x26) == 0x26);
+#ifndef FABLE_RETAIL_CSMASHABLEDEF_MEMBER_TYPES
 FABLE_STATIC_ASSERT_AT(41, offsetof(CSmashableDef, ReplacementObject_Val) == 0x28);
+#endif
 FABLE_STATIC_ASSERT_AT(42, offsetof(CSmashableDef, SmashParticleEmitter) == 0x2c);
 #else
 #pragma pack(push, 1)

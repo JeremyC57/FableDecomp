@@ -7,7 +7,7 @@
 //   PathExists 0x00999230, IsRoomForFile 0x00999AB0, CDiskFileWin32 0x0099AD80 (landed CopyCustomTattooToUserDir model),
 //   CopyFileW 0x00998E70.
 // Data: L"Custom Tattoo Tutorial.txt" 0x01265BC0.
-// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005B1EFC is called with its real body. The CAFile and CDiskFileWin32 models stay.
+// B_SH_TATTOO (2026-12-22): the row-local models the notes above mention are replaced by the shared headers; 0x005B1EFC is called with its real body. The CAFile and CDiskFileWin32 models went with kit C_DISKFILE_2.
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTATTOODEF_SIZE_BODY
 #define FABLE_RETAIL_BASE_OBJECT
@@ -43,26 +43,12 @@
 #include "stlport/fable_map.h"
 #include "engine/CTCHeroMorph.h"
 
-class CAFile : public CBaseClassNonCopyable {
-public:
-    static bool __fastcall PathExists(const CWideString&);                 // 0x00999230
-    static bool __fastcall IsRoomForFile(long size, const CWideString& path);   // 0x00999AB0 (Ego_r CAFile static)
-    static void __fastcall CopyFileW(CAFile& from, CAFile& to);            // 0x00998E70 (Ego_r CAFile static)
-};
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
-class CDiskFileWin32 : public CAFile { public:                             // vtable 0x0122D06C, 0x1c bytes
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
-    virtual void Close();                                   // 0x0099A920 (slot 2)
-    long        AccessType;                                 // +0x04
-    long        Position;                                   // +0x08
-    long        Length;                                     // +0x0c
-    void*       WinFileHandle;                              // +0x10
-    bool        Opened;                                     // +0x14
-    CWideString Pathname;                                   // +0x18
-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
-    ~CDiskFileWin32() { Close(); }
-};
-
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CAFILE_COPYFILE
+#define FABLE_RETAIL_CAFILE_ISROOMFORFILE
+#include "engine/CDiskFileWin32.h"
 
 void CTCHeroMorph::InitialiseCustomTattoos() const
 {
@@ -101,8 +87,8 @@ void CTCHeroMorph::InitialiseCustomTattoos() const
         CWideString source = NResourceDirectoryNames::GetTattooDataDir() + L"Custom Tattoo Tutorial.txt";
         if (CAFile::PathExists(source)) {
             CDiskFileWin32 from(source, FILE_ACCESS_READ, 2);
-            if (CAFile::IsRoomForFile(from.Length, destination)) {
-                CDiskFileWin32 to(destination, FILE_ACCESS_WRITE, 2);
+            if (CAFile::IsRoomForFile(from.GetLength(), destination)) {
+                CDiskFileWin32 to(destination, FILE_ACCESS_CREATE, 2);
                 CAFile::CopyFileW(from, to);
             }
         }

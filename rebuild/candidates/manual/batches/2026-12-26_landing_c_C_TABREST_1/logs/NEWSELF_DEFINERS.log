@@ -1,0 +1,13 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 12727 landed candidate objects
+orphan check: preprocessor cache 13546 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 12727 hits (819 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??1CCreatureDef@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CDynamicObjectHeapBase@@UAE@XZ: 26 landed objects define or reference it, 26 not cleared
+  ??1CHeroCombatDef@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CScriptDefinitionManager@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCScriptDefinitionManager@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSoundBankLH@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ?GetSizeofClass@CCreatureDef@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RefCountedReleaseAllHeaps@CDynamicObjectHeapBase@@SIXXZ: 0 landed objects define or reference it, 0 not cleared

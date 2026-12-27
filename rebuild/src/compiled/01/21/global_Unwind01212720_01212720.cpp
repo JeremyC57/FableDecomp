@@ -1,4 +1,4 @@
-// EH unwind funclet @ 0x01212720 of CVtable_012b34bc::CVtable012b34bc_CVtable012b34bc_00c1f7e0 (parent @ 0x00C1F7E0): VC7.1 emits the
+// EH unwind funclet @ 0x01212720 of CKeyedRowItem::CKeyedRowItem (parent @ 0x00C1F7E0): VC7.1 emits the
 // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
 // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
 // block and is produced by the parent's translation unit, included below (no code of its own).

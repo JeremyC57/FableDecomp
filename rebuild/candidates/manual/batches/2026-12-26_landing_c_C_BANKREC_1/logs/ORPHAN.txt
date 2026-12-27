@@ -1,0 +1,77 @@
+orphan check: 71 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13791 live self addresses added)
+orphan check: 71 symbols lose their last address
+orphan check: 531 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: @FableRet_c3b690@4
+orphan check: preprocessor cache 410 hits, 241 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 511 hits (120 of them thin rows read from their unit), 20 compiled ($S/orphan_cache)
+  ??0CUnprovenTransferRecord_00C3B7A0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CUnprovenTransferRecord_00C3B850@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CUnprovenTransferRecord_00C3B970@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CUnprovenTransferVisitor_00C2ED90@@QAE@PAVPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CUnprovenTransferVisitor_00C2EDC0@@QAE@PAVPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CUnprovenTransferVisitor_00C2EDF0@@QAE@PAVPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SRecord_00c3b930@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CUnprovenTransferRecord_00C3B850@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CUnprovenTransferRecord_00C3B970@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CUnprovenTransferVisitor_00C2ED90@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CUnprovenTransferVisitor_00C2EDC0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CUnprovenTransferVisitor_00C2EDF0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b4964@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b496c@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b4974@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b4964@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b496c@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCVtable_012b4974@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?At@CAutoDeleteArray_00c2ebc0@@QAEPAJK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?At@CResourceItems_00c3b710@@QAEPAPAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c2f3b0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c2f3e0@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c2f410@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c3b6b0@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c3b840@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c3b960@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardWithConstant_00c31b60@CMainGameComponent@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardWithConstant_00c31b70@CMainGameComponent@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardWithConstant_00c31b80@CMainGameComponent@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsReading@CPKSerialiseParser_00c3b7a0@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?LoadAllShaders@CComplexShaderSet@X_00c3b970@@QAEHAAUCArchive@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReadFinished@CActiveFile@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c2f070@@@@QAEPAVCUnprovenPKObject_00c2f070@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c2f190@@@@QAEPAVCUnprovenPKObject_00c2f190@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c2f2b0@@@@QAEPAVCUnprovenPKObject_00c2f2b0@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B7A0@@@@QAEPAVCUnprovenTransferRecord_00C3B7A0@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B850@@@@QAEPAVCUnprovenTransferRecord_00C3B850@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release@?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B970@@@@QAEPAVCUnprovenTransferRecord_00C3B970@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@CAutoDeleteArray_00c31810@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@CResourceItems_00c3b710@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c2ef90@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c2efc0@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c2eff0@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c2f420@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Serialise@CBankCriteria_00c3b7a0@@QAE_NAAUCPKSerialiseParser_00c3b7a0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Serialise@CBankSampleInfo_00c3b850@@QAE_NAAUCPKSerialiseParser_00c3b850@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Serialise@CPKSerialiseParser_00c3b7a0@@QAE_NAAK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Serialise@CPKSerialiseParser_00c3b7a0@@QAE_NAAUCString_00c3b7a0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Serialise@CPKSerialiseParser_00c3b850@@QAE_NAAG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Serialise@CPKSerialiseParser_00c3b850@@QAE_NAAK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Serialise@CPKSerialiseParser_00c3b850@@QAE_NAAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Serialise@CPKSerialiseParser_00c3b850@@QAE_NAAUCString_00c3b850@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPKSerialisedShaderGroup_00c2ee80@@QAEHAAUPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPKSubRecordA@@QAE_NAAUPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPKSubRecordB@@QAE_NAAUPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPKSubRecordC@@QAE_NAAUPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CUnprovenRecordList_00c2f7d0@@QAE_NPAVPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CUnprovenRecordList_00c2fa20@@QAE_NPAVPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CUnprovenRecordList_00c2fc70@@QAE_NPAVPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferFloat@CArchive@X_00c3b970@@QAE_NAAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferInt@CArchive@X_00c3b970@@QAE_NAAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferShort@CArchive@X_00c3b970@@QAE_NAAG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferString@CArchive@X_00c3b970@@QAE_NAAUCString@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferUInt@CArchive@X_00c3b970@@QAE_NAAK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferVersion@PKSerialiseCParser@@QAE_NK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_00C3B7A0@CUnprovenTransferRecord_00C3B7A0@@QAE_NPAVPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_00C3B850@CUnprovenTransferRecord_00C3B850@@QAE_NPAVPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_00C3B970@CUnprovenTransferRecord_00C3B970@@QAE_NPAVPKSerialiseCParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?bil_helper@@YGXPAXH@Z: 0 landed objects define or reference it, 0 not cleared
+  @FableRet_c3b690@4: 0 landed objects define or reference it, 0 not cleared

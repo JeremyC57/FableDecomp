@@ -1,10 +1,6 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?VecDel@T@@QAEPAXI@Z
-struct T { void Dtor_00c3c5c0(); void* VecDel(unsigned flags); };
-void __cdecl operator delete(void* p);
-#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
-void* T::VecDel(unsigned flags) {
-    this->Dtor_00c3c5c0();
-    if (flags & 1) CodaFree(this);
-    return this;
-}
+// Thin row of 0x00C3C590: the unit that stores the class table.
+// Leaf: ??_GCCodaRefCounter@@UAEPAXI@Z
+// Naming (R1, 2026-12-24): the self was ?VecDel@T@@QAEPAXI@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3C600.
+// TU: VC7.1 emits this function in the unit of the row 0x00C3C590, included below with no code of its own (Option S).
+#include "../src/compiled/00/c3/CVtable012b5860_CVtable012b5860_00c3c590.cpp"

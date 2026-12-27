@@ -1,0 +1,21 @@
+moves 18 expected 18
+
+MOVE	00987e20	agree_unverified	->	agree_pdb	1	??1CPixelShader@@UAE@XZ
+MOVE	0098abf0	split_fixable	->	agree_pdb	1	??1CShaderRenderManager@@UAE@XZ
+MOVE	0098de90	rtti_identified	->	agree_pdb	1	??_GCShaderRenderManager@@UAEPAXI@Z
+MOVE	009be1e0	agree_unverified	->	agree_pdb	1	??1CVertexShader@@UAE@XZ
+MOVE	009e27e0	agree_unverified	->	agree_pdb	1	??0CVertexBufferBase@@IAE@XZ
+MOVE	00a5ed00	rtti_conflict	->	agree_pdb	1	??_GCPixelShaderData@@EAEPAXI@Z
+MOVE	00a62fc0	agree_unverified	->	agree_pdb	1	??0CVertexShaderData@@AAE@PAUIDirect3DVertexDeclaration9@@PAUIDirect3DVertexShader9@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@3@Z
+MOVE	00a63020	split_unknown	->	agree_pdb	1	??0CVertexShader@@AAE@ABV?$CArray@K@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@2@Z
+MOVE	00a630d0	rtti_conflict	->	agree_pdb	1	??_GCVertexShaderData@@EAEPAXI@Z
+MOVE	00b6d6a0	rtti_identified	->	agree_pdb	1	?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z
+MOVE	00b71880	split_fixable	->	agree_pdb	1	??1CEngineWaterRenderer@@UAE@XZ
+MOVE	00b7ee60	rtti_identified	->	agree_pdb	1	??_GCEngineWaterRenderer@@UAEPAXI@Z
+MOVE	00bd9ed0	split_fixable	->	agree_pdb	1	??1CEngineLandscapeMemoryManager@@UAE@XZ
+MOVE	00bdaec0	standin	->	agree_pdb	1	??_GCEngineLandscapeMemoryManager@@W3AEPAXI@Z
+MOVE	00bdaf60	rtti_identified	->	agree_pdb	1	??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z
+MOVE	00bdf6d0	agree_unverified	->	agree_pdb	1	?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z
+MOVE	00bdfd60	agree_unverified	->	agree_pdb	1	??_GCLocalDetailPrimitiveMesh@@UAEPAXI@Z
+MOVE	0129b3d0	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

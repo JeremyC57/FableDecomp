@@ -9,39 +9,29 @@
 //   CCharString::~CCharString() 0x0099EAE0.
 // Shape (family K028, representative 0x007EBA20): the landed G044 constructor 0x00842AF0 with a nonzero end time; with no
 //   shared zero for the float VC7.1 builds the CSoundPair() temporary before its address is pushed.
-class CAnimationEntry;
-class CCharString {
-public:
-    CCharString(const char* text, long length = -1);         // 0x0099EBF0
-    ~CCharString();                                          // 0x0099EAE0
-    void* m_pStringData;
-};
-class CSoundPair {
-public:
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-    long FirstSound;
-    long LastSound;
-};
-class CThingCreatureBase {
-public:
-    virtual ~CThingCreatureBase();
-};
-class CCreatureActionBase {
-public:
-    CCreatureActionBase(CThingCreatureBase& creature, float a, float b, const CAnimationEntry& anim, const CSoundPair& sound,
-                        long c, long d);                     // 0x00693B30
-    virtual ~CCreatureActionBase();
-    unsigned char _body[0xa8 - 4];                           // retail sizeof(CCreatureActionBase) 0xA8
-protected:
-    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature,
-                                                                const CCharString& name);   // 0x006924B0
-};
-class CCreatureAction_CallSpouseHome : public CCreatureActionBase {
-public:
-    CCreatureAction_CallSpouseHome(CThingCreatureBase& owner);
-};
-
-CCreatureAction_CallSpouseHome::CCreatureAction_CallSpouseHome(CThingCreatureBase& owner)
-    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomAnimFromName(owner, "STANDARD_CAST"), CSoundPair(), 0, 0)
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+#define FABLE_RETAIL_CCREATUREACTION_CALLSPOUSEHOME_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_CALLSPOUSEHOME_CONSTRUCTORS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThing.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_CallSpouseHome.h"
+CCreatureAction_CallSpouseHome::CCreatureAction_CallSpouseHome(CThingCreatureBase& creature)
+    : CCreatureActionBase(creature, -1.0f, 1.0f, GetRandomAnimFromName(creature, "STANDARD_CAST"), CSoundPair(), 0, 0)
 {
 }

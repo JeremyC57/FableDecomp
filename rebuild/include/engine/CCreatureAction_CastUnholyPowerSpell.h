@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_CastUnholyPowerSpell : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTUNHOLYPOWERSPELL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_CastUnholyPowerSpell(CThingCreatureBase& creature);   // 0x008BD280
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008BDC20 ?PerformAction@CCreatureAction_CastUnholyPowerSpell@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008BEC30 ?Clone@CCreatureAction_CastUnholyPowerSpell@@UBEPAVCCreatureActionBase@@XZ
@@ -28,7 +33,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastUnholyPowerSpell) == 0x114);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CCreatureAction_CastUnholyPowerSpell) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_CastUnholyPowerSpell {

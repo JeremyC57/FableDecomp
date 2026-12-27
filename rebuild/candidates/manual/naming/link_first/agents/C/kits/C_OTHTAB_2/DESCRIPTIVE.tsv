@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+delete	00710900	??1CHitLocation@@QAE@XZ	PDB name	was:??1CHitLocation@@QAE@XZ
+delete	0070cad0	?GetLastMeshAnim@CAnimSet@@QBE?AU?$CIVTypedPointer@VC3DAnimationStateBase@@@@XZ	PDB name	was:?GetLastMeshAnim@CAnimSet@@QBE?AU?$CIVTypedPointer@VC3DAnimationStateBase@@@@XZ

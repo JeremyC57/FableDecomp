@@ -1,0 +1,4 @@
+# leaf ??1CSalBuffer@@UAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L450
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalBuffer@@UAE@XZ
+EQ	EQ	00c3c810	b,c	pickany	30	30	n	y	??_GCSalBuffer@@UAEPAXI@Z

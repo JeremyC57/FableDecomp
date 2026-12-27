@@ -57,6 +57,13 @@ private:
     template<class T> bool IsTaskTaken(const CThing&,std::list<CCountedPointer<T> >&) const;
     template<class T> void RemoveThingFromTaskList(const CThing&,std::list<CCountedPointer<T> >&) const;
 #endif
+#ifdef FABLE_RETAIL_CTCVILLAGE_CLEAROUTINVALIDTASKS
+    // Opt-in (kit E4_CALLS_1, rows 0x0065BE32 and 0x0066106D..0x006610B5): Ego_r.pdb / FableWin.pdb ?ClearOutInvalidTasks@CTCVillage@@AAEXXZ and
+    // FableWin.pdb ??$ClearOutInvalidTasks@V<task class>@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@...@Z, one per task list. Private;
+    // declarations only, no layout change.
+    void ClearOutInvalidTasks();                                         // 0x0065BE32
+    template<class T> void ClearOutInvalidTasks(std::list<CCountedPointer<T> >& tasks) const;
+#endif
 #ifdef FABLE_RETAIL_CTCVILLAGE_PEEKCAMPFIRES_PASS26
 public:const std::list<CIntelligentPointer<CThing> >& PeekVillageCampfires()const{return VillageCampfires;}
 private:
@@ -93,6 +100,14 @@ public:
     bool IsTavernTime() const;                                           // 0x00658C0A
     bool GetTavernTimes(float& start, float& end) const;                 // 0x00658C5B
     bool IsTimeToGoToTavern(CThingAICreature* creature, const CWorld& world, bool run, float speed);   // 0x0065AA6F
+#endif
+#ifdef FABLE_RETAIL_CTCVILLAGE_SCHOOLTIMES
+    // Opt-in (account C, 2026-12-26, rows 0x0090FD20 / 0x0090FDB0): Ego_r.pdb / FableWin.pdb ?GetSchoolTimes@CTCVillage@@QBE_NAAM0@Z and
+    // ?IsTimeToGoToSchool@CTCVillage@@QAE_NPAVCThingAICreature@@ABVCWorld@@_N@Z, out of line; ?IsTeacherTeaching@CTCVillage@@QAE_NXZ is in
+    // FableWin.pdb alone (0x02B74430), Ego_r.exe and Fable.exe expand it (0x0090FDB0 reads +0xBC). No layout change.
+    bool GetSchoolTimes(float& start, float& end) const;                 // 0x00658ACB
+    bool IsTimeToGoToSchool(CThingAICreature* creature, const CWorld& world, bool run);   // 0x0065A8EE
+    bool IsTeacherTeaching() { return TeacherTeaching; }
 #endif
 #ifdef FABLE_RETAIL_CTCVILLAGE_TCI
     // Original FableWin01901440; native00488684 type34.
@@ -660,4 +675,15 @@ FABLE_STATIC_ASSERT_AT(491, offsetof(CTCVillage, CurrentIsHeroCriminal) == 0xe4)
 
 #endif // FABLE_RETAIL_CTCVILLAGE
 
+#ifdef FABLE_RETAIL_CTCVILLAGE_CLEAROUTINVALIDTASKS_BODY
+// Nested opt-in (kit E4_CALLS_1, rows 0x0066106D 0x0066107F 0x00661091 0x006610A3 0x006610B5): the body of the member template and the
+// predicate of its remove_if (CIsNotValid<T>, Ego_r.pdb). The empty predicate is passed by value: VC7.1 pushes the word of the dead
+// argument slot. It is a named object: a temporary `CIsNotValid<T>()` would be zeroed first.
+template<class T> class CIsNotValid { public: bool operator()(const CCountedPointer<T>& task) const; };
+template<class T> void CTCVillage::ClearOutInvalidTasks(std::list<CCountedPointer<T> >& tasks) const
+{
+    CIsNotValid<T> is_not_valid;
+    tasks.remove_if(is_not_valid);
+}
+#endif
 #endif // FABLE_ENGINE_CTCVILLAGE_H

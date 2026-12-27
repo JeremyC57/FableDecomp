@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+008c2530	??0CCombatAction_StrikeResponseJackOfBladesIntoRush@@QAE@XZ	??0CCombatAction_StrikeResponseJackOfBladesIntoRush@@QAE@XZ
+008c3b10	?CCombatAction_StrikeResponseJackOfBladesIntoRush_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseJackOfBladesIntoRush@@HI@Z	??_GCCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEPAXI@Z
+008c3c10	?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@QAEPAUCBase_006f83c0@@XZ	?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@EBEPAVCCreatureActionBase@@XZ	??0CBase_006f83c0@@QAE@ABU0@@Z	??0CCombatAction_GenericStrikeResponseBase@@QAE@ABV0@@Z

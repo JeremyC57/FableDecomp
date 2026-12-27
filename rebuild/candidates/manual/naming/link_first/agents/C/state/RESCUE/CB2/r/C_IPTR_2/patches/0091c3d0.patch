@@ -1,0 +1,44 @@
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupNymphFloatAround_Update_0091c3d0.cpp b/rebuild/src/compiled/00/91/CAIStateGroupNymphFloatAround_Update_0091c3d0.cpp
+index f43b9ff..788a542 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupNymphFloatAround_Update_0091c3d0.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupNymphFloatAround_Update_0091c3d0.cpp
+@@ -17,6 +17,7 @@
+ // Shape: the shared `push 0` serves both the StartFlyingAround argument and the action's wait flag; a planar direction with Z = 0
+ // normalised by the landed 0x007A6E20 inline Normalise, then a CRightHandedSet (Up 0,0,1; Forward) by reference.
+ // Naming (NF459, r454b unit with 0x008CA800): the CCreatureAction_NymphTeleportIntoLimbo constructor takes `CThingCreatureBase&` (PDB spelling ??0CCreatureAction_NymphTeleportIntoLimbo@@QAE@AAVCThingCreatureBase@@@Z); the construction passes `*p` for `p`, the same pointer, so the object is unchanged but for the callee name.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ #include "fable_compiler.h"
+ extern unsigned long GFastOneOverSqrtTable[128];   // 0x013CE558
+ 
+@@ -62,12 +63,8 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
+ class CThingCreatureBase : public CThing { public: };
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerCreature(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    FABLE_FORCEINLINE CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
+ #pragma pack(push, 1)
+ class CTCNymph { public:
+     unsigned char _pad0[0x40];
+@@ -78,7 +75,7 @@ class CTCNymph { public:
+     bool ReadyToSummon;                         // +0x5a
+     bool HasBeenInLimbo;                        // +0x5b
+     unsigned char _pad5c[0x68 - 0x5c];
+-    CIntelligentPointerCreature PTarget;        // +0x68
++    CIntelligentPointer<CThingCreatureBase> PTarget;        // +0x68
+     void StartFlyingAround(long frames);        // 0x0080F5E0
+     void CheckIfCanAttack(long frame);          // 0x0080F210
+     void StopFlyingAround(long mode);           // 0x0080F870
+@@ -129,7 +126,7 @@ void CAIStateGroup_NymphFloatAround::Update()
+     GetCreature()->GetTC(TCI_NYMPH, &nymph);
+     nymph->CanAttack = false;
+     nymph->ReadyToAttack = false;
+-    nymph->PTarget = CIntelligentPointerCreature(0);
++    nymph->PTarget = CIntelligentPointer<CThingCreatureBase>(0);
+     if (!nymph->FlyingAround) {
+         if (nymph->HasBeenInLimbo) {
+             if (AIAction_PerformActionAndWait(CCreatureAction_NymphTeleportIntoLimbo(*GetCreature()), false) != 2) {

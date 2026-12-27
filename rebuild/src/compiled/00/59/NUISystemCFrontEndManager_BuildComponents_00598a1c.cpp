@@ -22,10 +22,11 @@
 //   LoadProfile 0x0059899A, InitScreenStack 0x0059672A, free 0x00BFEA14.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #define FABLE_RETAIL_CREDEFINERLIST_SETACCEPTBUTTON
@@ -42,6 +43,7 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
 #define FABLE_RETAIL_CFRONTENDMANAGER_BUILDCOMPONENTS
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
 #include "stlport/fable_containers.h"
 #include "engine/CDisplayManager.h"
 #include "engine/CUserProfileManager.h"
@@ -59,6 +61,50 @@
 #include "engine/CCountedPointer.h"
 #include "stlport/fable_map.h"
 #include "engine/CFrontEndManager.h"
+
+// Fidelity: scaffolding, not retail. vector<CCharString>'s and vector<CWideString>'s members have their homes in other objects: ~vector 0x00414EA0 and 0x00412130, _M_clear
+// 0x00433040, _M_insert_overflow 0x00433530, push_back 0x0044BFF0 (speed code) and erase 0x0043336A (size code with a frame pointer); the range _Destroy is 0x00414E00. A template
+// member takes the setting that holds at the end of its unit, so the shared bodies would give other bytes than the homes. These are the same bodies, compiled
+// at their own point with the home's setting; every copy equals its home.
+#pragma optimize("", on)
+namespace std {
+template<> inline void _Destroy(CCharString* p) { p->CCharString::~CCharString(); }   // named, so that no unused deleting destructor comes with it
+template<> void __fastcall _Destroy<CCharString*>(CCharString* first,CCharString* last);   // 0x00414E00
+inline void DestroyNames(CCharString* first,CCharString* last) { for(;first!=last;++first) _Destroy(&*first); }
+template<> inline vector<CCharString>::~vector() { DestroyNames(this->_M_start,this->_M_finish); }
+template<> inline void vector<CCharString>::_M_clear() { DestroyNames(this->_M_start,this->_M_finish); this->_M_end_of_storage.deallocate(this->_M_start,this->_M_end_of_storage._M_data-this->_M_start); }
+template<> inline void vector<CCharString>::_M_insert_overflow(iterator position,const CCharString& x,const __false_type&,size_type fillLength,bool atEnd)
+{
+    const size_type oldSize=size();const size_type len=oldSize+(max)(oldSize,fillLength);
+    CCharString* newStart=this->_M_end_of_storage.allocate(len);
+    CCharString* newFinish=__uninitialized_copy(this->_M_start,position,newStart,__false_type());
+    if(fillLength==1) {_Construct(newFinish,x);++newFinish;}
+    else newFinish=__uninitialized_fill_n(newFinish,fillLength,x,__false_type());
+    if(!atEnd) newFinish=__uninitialized_copy(position,this->_M_finish,newFinish,__false_type());
+    _M_clear();_M_set(newStart,newFinish,newStart+len);
+}
+template<> __declspec(noinline) inline void vector<CCharString>::push_back(const CCharString& x)
+{
+    if(this->_M_finish!=this->_M_end_of_storage._M_data) {
+        _Construct(this->_M_finish,x);
+        ++this->_M_finish;
+    } else _M_insert_overflow(this->_M_finish,x,__false_type(),1,true);
+}
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+template<> __declspec(noinline) inline vector<CCharString>::iterator vector<CCharString>::erase(iterator first,iterator last)
+{
+    iterator source=last;
+    iterator result=first;
+    for(ptrdiff_t count=this->_M_finish-source;count>0;--count) { *result=*source;++source;++result; }
+    _Destroy(result,this->_M_finish);this->_M_finish=result;return first;
+}
+#pragma optimize("y", on)
+#pragma optimize("s", off)
+template<> inline void _Destroy(CWideString* p) { p->CWideString::~CWideString(); }
+template<> inline vector<CWideString>::~vector() { _Destroy(this->_M_start,this->_M_finish); }
+}
+#pragma optimize("s", on)
 
 using NUISystem::CComponent;
 using NUISystem::CText;
@@ -268,3 +314,4 @@ void NUISystem::CFrontEndManager::BuildComponents(bool showMediaPlayerError)
         InitScreenStack(m_mapScreens[FRONTEND_SCREEN_MAIN_MENU]);
     }
 }
+#pragma optimize("y", on)   // the TU's template members (map::operator[] 0x0059B5D7) are compiled with the frame pointer omitted

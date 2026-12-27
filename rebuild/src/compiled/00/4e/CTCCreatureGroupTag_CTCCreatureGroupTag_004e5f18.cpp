@@ -8,22 +8,18 @@
 // Shape: initialiser-list scalars are scheduled before the derived vtable store: TaggerUID (+0x28, unsigned __int64:
 // two dwords from the shared zero register) then TaggedFrame (+0x30). sizeof 0x38 = 0x34 rounded to the __int64
 // alignment.
+#define FABLE_RETAIL_KID_EVADE_PASS23
+#define FABLE_RETAIL_CTCCREATUREGROUPTAG_IMPLICIT_DTOR
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBOASTINGCROWDCONTROL
+#include "engine/CTCCreatureGroup.h"
+#include "engine/CTCCreatureGroupTag.h"
+class CCharString; class CThingAICreature; enum ETCInterfaceType;
 #pragma optimize("s", on)
 
 class CThing;
 
-class CTCCreatureGroup { public:
-    CTCCreatureGroup(CThing& owner);        // 0x004E5C2F
-    virtual void v00();
-    unsigned char _body[0x28 - 4];          // CTCBase, MemberCount, ActiveMemberCount, ShutdownOnEmpty, Members map
-};
 
-class CTCCreatureGroupTag : public CTCCreatureGroup { public:
-    unsigned __int64 TaggerUID;             // +0x28
-    unsigned long TaggedFrame;              // +0x30
-    CTCCreatureGroupTag(CThing& owner);
-    virtual void v00();
-};
 
 CTCCreatureGroupTag::CTCCreatureGroupTag(CThing& owner)
     : CTCCreatureGroup(owner), TaggerUID(0), TaggedFrame(0)

@@ -1,0 +1,10 @@
+selection	2	2	same
+size	121	121	same
+value	0	0	same
+bytes	2375c1fbda69f8a9d2fd842be64ebcad406b1e28	2375c1fbda69f8a9d2fd842be64ebcad406b1e28	same
+relocs	4	4	same
+  reloc	+d	type 20	??0CVertexShader@@QAE@XZ
+  reloc	+2d	type 20	?erase@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEPAVCVertexShader@@PAV3@0@Z
+  reloc	+45	type 20	?_M_fill_insert@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QAEXPAVCVertexShader@@IABV3@@Z
+  reloc	+53	type 6	??_7CVertexShader@@6B@
+IDENTICAL

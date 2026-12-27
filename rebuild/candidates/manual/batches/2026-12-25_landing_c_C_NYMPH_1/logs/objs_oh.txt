@@ -1,0 +1,1 @@
+$S/land_c_C_NYMPH_1/own_head/008ca780.obj $S/land_c_C_NYMPH_1/own_head/008ca7c0.obj $S/land_c_C_NYMPH_1/own_head/008ca800.obj $S/land_c_C_NYMPH_1/own_head/008ca860.obj $S/land_c_C_NYMPH_1/own_head/008ca960.obj $S/land_c_C_NYMPH_1/own_head/008ca9c0.obj $S/land_c_C_NYMPH_1/own_head/008ca9e0.obj $S/land_c_C_NYMPH_1/own_head/008caad0.obj $S/land_c_C_NYMPH_1/own_head/008cab70.obj

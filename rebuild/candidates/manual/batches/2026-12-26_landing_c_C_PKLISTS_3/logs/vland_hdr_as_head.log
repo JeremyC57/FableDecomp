@@ -1,0 +1,47 @@
+addr       parity           behav  name
+00c452f0   MATCH            PASS   TransferAllFrom
+00c467d0   RELOCATION_MATCH PASS   CRegionMap
+00c46ac0   WARN STANDIN_LEAF ??_G?$PKCTRList@USRegionNode@@@@UAEPAXI@Z (catalog PKCTRList<SRegionNode>::`scalar_deleting_destructor'; names another function)
+00c46ac0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c471c0   RELOCATION_MATCH PASS   ClearChannels
+00c474d0   WARN STANDIN_LEAF ??_GCAmbientChannel@@QAEPAXI@Z (catalog CAmbientChannel::`scalar_deleting_destructor'; names another function)
+00c474d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+01215595   RELOCATION_MATCH PASS   Unwind@01215595
+
+WINS: 6
+  00c452f0 MATCH PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::?TransferAllFrom@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z
+  00c467d0 RELOCATION_MATCH CRegionMap::??0CRegionMap@@QAE@MM@Z
+  00c46ac0 RELOCATION_MATCH PKCTRList<SRegionNode>::??_G?$PKCTRList@USRegionNode@@@@UAEPAXI@Z
+  00c471c0 RELOCATION_MATCH CAmbientSource::?ClearChannels@CAmbientSource@@QAEXXZ
+  00c474d0 RELOCATION_MATCH CAmbientChannel::??_GCAmbientChannel@@QAEPAXI@Z
+  01215595 RELOCATION_MATCH _global::Unwind@01215595
+addr       parity           behav  name
+00c453a0   MATCH            PASS   IsLess
+00c46860   RELOCATION_MATCH PASS   ~CRegionMap
+00c46d80   WARN STANDIN_LEAF ??_GCRegionNodeList@@UAEPAXI@Z (catalog CRegionNodeList::`scalar_deleting_destructor'; names another function)
+00c46d80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c474b0   WARN STANDIN_LEAF ??_GCAmbientTrigger@@QAEPAXI@Z (catalog CAmbientTrigger::`scalar_deleting_destructor'; names another function)
+00c474b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+01215575   RELOCATION_MATCH PASS   Unwind@01215575
+
+WINS: 5
+  00c453a0 MATCH PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::?IsLess@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z
+  00c46860 RELOCATION_MATCH CRegionMap::??1CRegionMap@@QAE@XZ
+  00c46d80 RELOCATION_MATCH CRegionNodeList::??_GCRegionNodeList@@UAEPAXI@Z
+  00c474b0 RELOCATION_MATCH CAmbientTrigger::??_GCAmbientTrigger@@QAEPAXI@Z
+  01215575 RELOCATION_MATCH _global::Unwind@01215575
+addr       parity           behav  name
+00c457a0   WARN STANDIN_LEAF ??_GCAmbientEventList@@UAEPAXI@Z (catalog CAmbientEventList::`scalar_deleting_destructor'; names another function)
+00c457a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c46a10   MATCH            PASS   Find
+00c47170   RELOCATION_MATCH PASS   ClearTriggers
+00c47e50   WARN STANDIN_LEAF ??_GCAmbientTriggerList@@UAEPAXI@Z (catalog CAmbientTriggerList::`scalar_deleting_destructor'; names another function)
+00c47e50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0121558a   RELOCATION_MATCH PASS   Unwind@0121558a
+
+WINS: 5
+  00c457a0 RELOCATION_MATCH CAmbientEventList::??_GCAmbientEventList@@UAEPAXI@Z
+  00c46a10 MATCH PKCTRList<SRegionNode>::?Find@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@PBU2@@Z
+  00c47170 RELOCATION_MATCH CAmbientSource::?ClearTriggers@CAmbientSource@@QAEXXZ
+  00c47e50 RELOCATION_MATCH CAmbientTriggerList::??_GCAmbientTriggerList@@UAEPAXI@Z
+  0121558a RELOCATION_MATCH _global::Unwind@0121558a

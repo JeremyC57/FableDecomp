@@ -1,0 +1,6 @@
+25
+??_7CIntelligentPointer@@6B@ ['01231c4c', '01237f14', '01237f1c', '01238c6c', '0123e7d8', '0123e7e0', '0125a858', '0125aaec', '01264bac', '0126552c']
+??_7CIntelligentPointerConstThing@@6B@ ['01237f1c', '0123e7d8']
+??_7CCreatureAction_SummonerFlameSlice@@6B@ ['01264214', '012b8fcc']
+??_7CIntelligentPointerTarget@@6B@ ['01238c6c', '0125c29c']
+??_7C3DAnimationUtil@@6B@ ['012b5ab0', '012b5d40', '012b5de0', '012b8e20']

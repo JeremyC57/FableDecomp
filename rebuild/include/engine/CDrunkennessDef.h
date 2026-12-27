@@ -17,6 +17,15 @@ public:
 // emitted in the user object debug\tc_drunkenness.obj, no Ego_r.pdb or Fable.exe copy: inline). Declaration here, the inline body at the end.
 public: static CCharString FABLE_FASTCALL StatGetTypeName();
 #endif
+#ifdef FABLE_RETAIL_CDRUNKENNESSDEF_DEF_OVERRIDES
+// Opt-in (rows 0x004D8C91 and 0x004E0F1B): the class's own functions in the class table 0x0123CB3C of Fable.exe and the static allocator, as the class records of both PDBs
+// declare them. Declarations only.
+public:
+    static CDefClassBase* FABLE_FASTCALL Alloc();             // 0x004D8C91
+    virtual void Transfer(class CPersistContext&);                 // slot 18 0x004DC96F
+    virtual void Copy(const CDefClassBase*);                  // slot 19 0x004E0F1B
+    virtual unsigned long GetSizeofClass();                   // slot 20 0x004D52FA
+#endif
 };
 FABLE_STATIC_ASSERT_AT(23, offsetof(CDrunkennessDef, DrunkennessThresholdMult) == 0x28);
 FABLE_STATIC_ASSERT_AT(24, sizeof(CDrunkennessDef) == 0x2c);

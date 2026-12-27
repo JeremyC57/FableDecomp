@@ -1,0 +1,5 @@
+# leaf ??0CEventVillagerInteraction@NEntityEvents@@QAE@PAXABUCIVCountedPointer@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??0CEventBase_NEntityEvents@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointer@@QAE@PAX@Z
+EQ	EQ	0083ce60	c	pickany	20	20	n	n	??0CIVCountedPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CIVCountedPointer@@QAE@XZ

@@ -1,0 +1,1 @@
+HOME_CHANGE 00458b9d NODUPLICATES -> ANY, as measured (~CHeroCombatDef is compiler-generated in Ego_r.pdb and FableWin.pdb; Fable.exe stores no class table in it (124 bytes; with a written destructor 130); one reference, the call 0x00458B84 in the deleting destructor 0x00458B81 (MAY list))

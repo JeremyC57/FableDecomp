@@ -53,7 +53,13 @@ public:
 #else
     virtual bool IsOpen() const;
 #endif
+#ifdef FABLE_RETAIL_CDISKFILEWIN32_GETPATHNAME_INLINE
+    // Nested opt-in (C_UITABLES_4, rows 0x009AEF60, 0x009AF480): ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ (Ego_r.pdb / FableWin.pdb) is
+    // defined in the class: slot 11 (0x0122D06C + 0x2C) is the COMDAT 0x00401690, and the calls on a local object are expanded in place.
+    virtual CWideString GetPathname() const { return Pathname; }
+#else
     virtual CWideString GetPathname() const;
+#endif
     virtual CFileInformation GetFileInformation();
     virtual CAFile* Clone() const;
 private:

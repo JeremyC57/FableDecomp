@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008ced50	b,c	pickany	30	30	n	y	??_GCCreatureAction_CastBattleCharge@@UAEPAXI@Z

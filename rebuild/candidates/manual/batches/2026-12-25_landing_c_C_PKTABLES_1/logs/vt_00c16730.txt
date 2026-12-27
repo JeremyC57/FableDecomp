@@ -1,0 +1,7 @@
+00c16730.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
+  0 OK 00a3e290 ??_ECAllocator@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00c16730.obj ??_7CDefaultAllocator@@6B@ retail 012b2ab8 slots 3 OK notes 0
+  BINDING_BY_KIT 012b2ab8: HEAD binds no such name; HEAD's names of this address: ??_7CDefaultAllocator_00c166f0@@6B@
+  BOUND 012b2ab8 from the landed bindings; stored by the instruction at 00c166f2
+  0 OK 00c16730 ??_ECDefaultAllocator@@UAEPAXI@Z ??_G by name
+GATE2 OK

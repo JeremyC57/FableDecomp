@@ -7,26 +7,29 @@
 //   CCharString::~CCharString 0x0099EAE0.
 // Shape (family L076): the landed 0x00908000 constructor -- the CSoundPair temporary zeroed in the frame by its inline
 //   constructor, the vtable stored after the base constructor, the name a scoped named CCharString local.
-// Header debt: engine/CCreatureAction_TrollGroundPound.h / CCombatActionBase.h are flat byte layouts without bases or methods; modelled locally.
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTION_TROLLGROUNDPOUND_CTOR
+#define FABLE_RETAIL_CCREATUREACTION_TROLLGROUNDPOUND_PERFORMACTION
+#define FABLE_RETAIL_VT_CCREATUREACTION_TROLLGROUNDPOUND
 #include "fable_string.h"
-#include "engine/CThing.h"
-class CThingCreatureBase : public CThing { };
-class CSoundPair {                                       // Ego_r.pdb, 8 bytes
-public:
-    long FirstSound;                                     // +0x00
-    long LastSound;                                      // +0x04
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-class CCombatActionBase {
-public:
-    virtual ~CCombatActionBase();
-    CCombatActionBase(CThingCreatureBase& creature, CThing& target, long code, const CSoundPair& sounds);   // 0x00857F30
-    void SetCombatAnimation(const CCharString& name);   // 0x008574D0
-};
-class CCreatureAction_TrollGroundPound : public CCombatActionBase {
-public:
-    CCreatureAction_TrollGroundPound(CThingCreatureBase& creature, CThingCreatureBase& target);
-};
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_TrollGroundPound.h"
 CCreatureAction_TrollGroundPound::CCreatureAction_TrollGroundPound(CThingCreatureBase& creature, CThingCreatureBase& target)
     : CCombatActionBase(creature, target, 150, CSoundPair())
 {

@@ -1,0 +1,151 @@
+VTG_EXTRA 00c08b80 ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+VTG_EXTRA 00c147b0 ??_GCMixerConfiguration@LHA@@UAEPAXI@Z
+VTG_EXTRA 00c147d0 ??1CFlagOverride@@UAE@XZ
+VTG_EXTRA 00c14d70 ?Visit@CAtmosUpdateVisitor@@UAEXPAVCSoundAtmos@@@Z
+VTG_EXTRA 00c14d80 ?UpdateAtmospheres@PKCDeferredBank@@QAEXXZ
+VTG_EXTRA 00c15100 ??1CAtmosUpdateVisitor@@UAE@XZ
+VTG_EXTRA 00c15110 ??_GCAtmosUpdateVisitor@@UAEPAXI@Z
+VTG_EXTRA 00c15130 ??_GCAtmosVisitor@@UAEPAXI@Z
+VTG_EXTRA 00c15150 ??1?$PKCTRList@VCSoundAtmosChannel@@@@UAE@XZ
+VTG_EXTRA 00c15160 ??1?$PKCTRList@VCSoundAtmos@@@@UAE@XZ
+VTG_EXTRA 00c15170 ??1?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAE@XZ
+VTG_EXTRA 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ
+VTG_EXTRA 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ
+VTG_EXTRA 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z
+VTG_EXTRA 00c151e0 ?Remove@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z
+VTG_EXTRA 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z
+VTG_EXTRA 00c15220 ?GetFirst@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@XZ
+VTG_EXTRA 00c15230 ?GetLast@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@XZ
+VTG_EXTRA 00c15240 ?GetItemByIndex@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@J@Z
+VTG_EXTRA 00c15250 ?Reserve@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXJ@Z
+VTG_EXTRA 00c15260 ?GetCount@?$PKCTRList@VCSoundAtmosChannel@@@@UAEJXZ
+VTG_EXTRA 00c15270 ??_G?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAXI@Z
+VTG_EXTRA 00c15290 ??0?$PKCTRList@VCSoundAtmos@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+VTG_EXTRA 00c152b0 ?MorphToArray@?$PKCTRList@VCSoundAtmos@@@@UAEXXZ
+VTG_EXTRA 00c152c0 ?MorphToTree@?$PKCTRList@VCSoundAtmos@@@@UAEXXZ
+VTG_EXTRA 00c152d0 ?Find@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@PBV2@@Z
+VTG_EXTRA 00c152f0 ?Remove@?$PKCTRList@VCSoundAtmos@@@@UAEXPAVCSoundAtmos@@@Z
+VTG_EXTRA 00c15310 ?Add@?$PKCTRList@VCSoundAtmos@@@@UAEXPAVCSoundAtmos@@@Z
+VTG_EXTRA 00c15330 ?GetFirst@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@XZ
+VTG_EXTRA 00c15340 ?GetLast@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@XZ
+VTG_EXTRA 00c15350 ?GetItemByIndex@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@J@Z
+VTG_EXTRA 00c15360 ?Reserve@?$PKCTRList@VCSoundAtmos@@@@UAEXJ@Z
+VTG_EXTRA 00c15370 ?GetCount@?$PKCTRList@VCSoundAtmos@@@@UAEJXZ
+VTG_EXTRA 00c15380 ??_G?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z
+VTG_EXTRA 00c153a0 ?ForEach@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAX@Z
+VTG_EXTRA 00c153f0 ??1?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAE@XZ
+VTG_EXTRA 00c15400 ?Visit@?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEXPAX@Z
+VTG_EXTRA 00c15420 ??_G?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEPAXI@Z
+VTG_EXTRA 00c15440 ??1?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAE@XZ
+VTG_EXTRA 00c15450 ?ForEach@?$PKCTRList@VCSoundAtmos@@@@UAEXPAX@Z
+VTG_EXTRA 00c154a0 ??1?$PKCTRItemAdapter@VCSoundAtmos@@@@UAE@XZ
+VTG_EXTRA 00c154b0 ?Visit@?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEXPAX@Z
+VTG_EXTRA 00c154d0 ??_G?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEPAXI@Z
+VTG_EXTRA 00c154f0 ??1CSoundAtmosBankChannelList@@UAE@XZ
+VTG_EXTRA 00c15540 ?TransferAllFrom@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ
+VTG_EXTRA 00c155b0 ?FindByKey@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEP
+VTG_EXTRA 00c155d0 ?IsEqual@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPB
+VTG_EXTRA 00c155f0 ?IsLess@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX
+VTG_EXTRA 00c15620 ?IsKeyEqual@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBE
+VTG_EXTRA 00c15640 ?IsKeyLess@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEH
+VTG_EXTRA 00c15660 ??_GCSoundAtmosBankChannelList@@UAEPAXI@Z
+VTG_EXTRA 00c156a0 ?TransferAllFrom@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAEXPAV?$PKCTRList@VCSoundAtmos@@@@@Z
+VTG_EXTRA 00c15710 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+VTG_EXTRA 00c15730 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+VTG_EXTRA 00c15740 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+VTG_EXTRA 00c157f0 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+VTG_EXTRA 00c158a0 ??_G?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAEPAXI@Z
+VTG_EXTRA 00c158e0 ??_G?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAXI@Z
+VTG_EXTRA 00c15900 ??0CSoundAtmosList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c15950 ??1CSoundAtmosList@@UAE@XZ
+VTG_EXTRA 00c159a0 ??0CSoundAtmosBankChannelList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c159f0 ??_GCSoundAtmosList@@UAEPAXI@Z
+VTG_EXTRA 00c26de0 ?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z
+VTG_EXTRA 00c2a490 ?AddEntry@CResourceRegistry@@QAEHPAVCSoundAtmos@@IMMMMM@Z
+VTG_EXTRA 00c2bb10 ?CreateInstance@CInstanceRegistry@@QAEJPAVCSoundAtmos@@JJMPBVCVector@LHA@@_N2@Z
+VTG_EXTRA 00c2c590 ?SetGainFaderSend@CFlagOverride@@UAEXI_N@Z
+VTG_EXTRA 00c2c600 ?SetPitchFaderSend@CFlagOverride@@UAEXI_N@Z
+VTG_EXTRA 00c2c6b0 ??0CFlagOverride@@QAE@XZ
+VTG_EXTRA 00c2c6e0 ??_GCFlagOverride@@UAEPAXI@Z
+VTG_EXTRA 00c2c700 ??1CAtmos@LHA@@UAE@XZ
+VTG_EXTRA 00c2c710 ??_GCAtmos@LHA@@UAEPAXI@Z
+VTG_EXTRA 00c2c730 ?GetMixerConfiguration@CSoundAtmos@@UAEPAVCMixerConfiguration@LHA@@XZ
+VTG_EXTRA 00c2c740 ?Visit@CAtmosChannelUpdateVisitor@@UAEXPAX@Z
+VTG_EXTRA 00c2c750 ?DeleteMe@CSoundAtmos@@UAEXXZ
+VTG_EXTRA 00c2c7e0 ?NewChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@AAVCBank@3@IM@Z
+VTG_EXTRA 00c2c8f0 ?DeleteChannel@CSoundAtmos@@QAEXPAVCChannel@LHA@@@Z
+VTG_EXTRA 00c2c970 ?GetChannelCount@CSoundAtmos@@UAEIXZ
+VTG_EXTRA 00c2c9d0 ?GetChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@I@Z
+VTG_EXTRA 00c2ca40 ?AddToMapSystem@CSoundAtmos@@UAEHIMMMMM@Z
+VTG_EXTRA 00c2cad0 ?Play@CSoundAtmos@@UAEHIMABVCVector@LHA@@_N1@Z
+VTG_EXTRA 00c2cb80 ?UpdateChannels@CSoundAtmos@@QAEXXZ
+VTG_EXTRA 00c2cbd0 ??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+VTG_EXTRA 00c2cc60 ??1CSoundAtmos@@UAE@XZ
+VTG_EXTRA 00c2cd40 ??1CAtmosChannelUpdateVisitor@@UAE@XZ
+VTG_EXTRA 00c2cd50 ??_GCAtmosChannelUpdateVisitor@@UAEPAXI@Z
+VTG_EXTRA 00c2cd90 ??1?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAE@XZ
+VTG_EXTRA 00c2cdc0 ?TransferAllFrom@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@
+VTG_EXTRA 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+VTG_EXTRA 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+VTG_EXTRA 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+VTG_EXTRA 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+VTG_EXTRA 00c2cfc0 ??_G?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEPAXI@Z
+VTG_EXTRA 00c2cfe0 ??0CSoundAtmosChannelList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 00c2d030 ??1CSoundAtmosChannelList@@UAE@XZ
+VTG_EXTRA 00c2d080 ??_GCSoundAtmosChannelList@@UAEPAXI@Z
+VTG_EXTRA 00c2d0a0 ??_GCSoundAtmos@@UAEPAXI@Z
+VTG_EXTRA 012119d3 ?UpdateAtmospheres@PKCDeferredBank@@QAEXXZ
+VTG_EXTRA 01211ad0 ?ForEach@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAX@Z
+VTG_EXTRA 01211af0 ?ForEach@?$PKCTRList@VCSoundAtmos@@@@UAEXPAX@Z
+VTG_EXTRA 01211b10 ??1CSoundAtmosBankChannelList@@UAE@XZ
+VTG_EXTRA 01211b30 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+VTG_EXTRA 01211b50 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+VTG_EXTRA 01211b70 ??0CSoundAtmosList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 01211b90 ??1CSoundAtmosList@@UAE@XZ
+VTG_EXTRA 01211bb0 ??0CSoundAtmosBankChannelList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 01213555 ?AddEntry@CResourceRegistry@@QAEHPAVCSoundAtmos@@IMMMMM@Z
+VTG_EXTRA 01213560 ?AddEntry@CResourceRegistry@@QAEHPAVCSoundAtmos@@IMMMMM@Z
+VTG_EXTRA 012137d0 ?CreateInstance@CInstanceRegistry@@QAEJPAVCSoundAtmos@@JJMPBVCVector@LHA@@_N2@Z
+VTG_EXTRA 012137d8 ?CreateInstance@CInstanceRegistry@@QAEJPAVCSoundAtmos@@JJMPBVCVector@LHA@@_N2@Z
+VTG_EXTRA 01213910 ?SetGainFaderSend@CFlagOverride@@UAEXI_N@Z
+VTG_EXTRA 01213922 ?SetPitchFaderSend@CFlagOverride@@UAEXI_N@Z
+VTG_EXTRA 01213940 ?DeleteMe@CSoundAtmos@@UAEXXZ
+VTG_EXTRA 01213952 ?NewChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@AAVCBank@3@IM@Z
+VTG_EXTRA 0121395a ?NewChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@AAVCBank@3@IM@Z
+VTG_EXTRA 0121396f ?DeleteChannel@CSoundAtmos@@QAEXPAVCChannel@LHA@@@Z
+VTG_EXTRA 01213981 ?GetChannelCount@CSoundAtmos@@UAEIXZ
+VTG_EXTRA 01213993 ?GetChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@I@Z
+VTG_EXTRA 012139a5 ?AddToMapSystem@CSoundAtmos@@UAEHIMMMMM@Z
+VTG_EXTRA 012139b7 ?Play@CSoundAtmos@@UAEHIMABVCVector@LHA@@_N1@Z
+VTG_EXTRA 012139c9 ?UpdateChannels@CSoundAtmos@@QAEXXZ
+VTG_EXTRA 01213a0b ??1CSoundAtmos@@UAE@XZ
+VTG_EXTRA 01213a13 ??1CSoundAtmos@@UAE@XZ
+VTG_EXTRA 01213a1e ??1CSoundAtmos@@UAE@XZ
+VTG_EXTRA 01213a29 ??1CSoundAtmos@@UAE@XZ
+VTG_EXTRA 01213a40 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+VTG_EXTRA 01213a60 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+VTG_EXTRA 01213a80 ??0CSoundAtmosChannelList@@QAE@PAUPKCTRAllocator@@@Z
+VTG_EXTRA 01213aa0 ??1CSoundAtmosChannelList@@UAE@XZ
+01213a1e.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BINDING_BY_KIT 012b463c: HEAD binds no such name; HEAD's names of this address: ??_7CScriptRoot@@6B@, ??_7CVtable_012b463c@@6B@
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+01213a1e.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BINDING_BY_KIT 012b2828: HEAD binds no such name; HEAD's names of this address: ??_7CConstraintSlot_00c38470@@6B@, ??_7CDiceQuadBase@@6B@, ??_7CFlagOverrideBase@@6B@, ??_7CVtable_012b2828@@6B@
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+01213a1e.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BINDING_BY_KIT 012b46fc: HEAD binds no such name; HEAD's names of this address: ??_7CEventScript@@6B@
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+01213a1e.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 OK notes 0
+  BINDING_BY_KIT 012b46b8: HEAD binds no such name; HEAD's names of this address: ??_7CEventContainer@@6B@, ??_7CVtable_012b46b8@@6B@
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+01213a1e.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

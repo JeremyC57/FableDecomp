@@ -1,0 +1,9 @@
+??$GetInterface@VCTCTargeted@@@CThing@@QAE_NPAPAVCTCTargeted@@J@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+?GetPlayerCharacter@CPlayer@@QBEPAVCThing@@XZ
+?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+?HasTC@CThing@@QBEKJ@Z
+?IS_THING_ALIVE@@YA_NABUCBaseIntelligentPointer@@@Z
+?IS_THING_ALIVE@@YA_NPBVCThing@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

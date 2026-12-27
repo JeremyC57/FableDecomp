@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L309 in HEAD, $L450 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CScriptDefinitionManager@@QAE@XZ -> ??1CSalBuffer@@UAE@XZ
+LEAFEQ_EH map line used: ??1CScriptDefinitionManagerBase@@QAE@XZ -> ??1CSalBufferBase@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CScriptDefinitionManager@@6B@ -> ??_7CSalBuffer@@6B@
+LEAFEQ_EH map line used: ?Shutdown_00c3c720@CScriptDefinitionManager@@QAEXXZ -> ?Release@CSalBuffer@@UAEXXZ
+LEAFEQ_EH map line used: __ehhandler$??1CScriptDefinitionManager@@QAE@XZ -> __ehhandler$??1CSalBuffer@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 79 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)

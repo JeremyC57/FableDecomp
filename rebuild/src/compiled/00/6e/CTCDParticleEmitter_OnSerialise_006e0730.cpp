@@ -1,6 +1,6 @@
 // Naming wave 35c (queue land0411b 0x009E5090): CSymbolInfo is nested in CSymbolMap (FableWin.pdb `?FindFirstSymbolWithVal@CSymbolMap@@QBEPBVCSymbolInfo@1@J@Z`, class-keyed, const).
 // CTCDParticleEmitter::OnSerialise(CPersistContext& context, bool transfer) -- persist an independent emitter: when saving (only for independent objects) its flag and its particle type by name; when loading the flag and the type name, translating the name back to the type id (a type that no longer exists kills the thing, unless front-end definitions are being compiled)
-// Leaf: OnSerialise
+// Leaf: ?OnSerialise@CTCDParticleEmitter@@UAEXAAVCPersistContext@@_N@Z
 // Naming wave 35c (caller respell): calls 0x00AEAAE0 as NParticleEngine::GetParticleEmitterDatabase() (?GetParticleEmitterDatabase@NParticleEngine@@YIAAVCParticleEmitterDatabase@1@XZ, FableWin.pdb + Ego_r.pdb); the database class is NParticleEngine::CParticleEmitterDatabase (was a static CParticleEmitterDatabase::Get()).
 //
 // Retail 0x006E0730, 330 bytes (`ret 8`).
@@ -9,7 +9,7 @@
 // CCharString() @ 0x0099E4B0, CCharString(const CCharString&) @ 0x0099EC30, operator= @ 0x0099EFB0, ~CCharString @ 0x0099EAE0,
 // CPersistContext::Transfer(const char*, CCharString&) @ 0x00411010 (save), Transfer(const char*, CCharString&, const
 // CCharString&) @ 0x004109A0 (load, "ParticleTypeName"), CSymbolMap::Lookup(const CCharString&, long*) @ 0x009E5170,
-// CThing::Kill(bool) @ 0x004C9B80. Global g_bCompileFrontendDefinitions @ 0x013B8648.
+// CThing::Kill(bool) @ 0x004C9B80. Global GOnlyBuildStaticMaps @ 0x013B8648.
 // Layout = Ego_r.pdb CTCDParticleEmitter (0x48): EmitterName +0x0c, ParticleTypeID +0x10, the flag byte +0x44 (IndependantObject is
 // its third bit); CPersistContext Mode +0x18 (saving: 1 or 3); CSymbolInfo EntryName +4; the database's symbol map is at +0.
 // Shape: if/else on IsSaving (the saving arm returns early for a dependent emitter); the loading default string is built by the
@@ -49,7 +49,7 @@ class CParticleEmitterDatabase { public:
 };
 CParticleEmitterDatabase& __fastcall GetParticleEmitterDatabase();   // 0x00AEAAE0
 }
-extern bool g_bCompileFrontendDefinitions;                  // 0x013B8648
+extern bool GOnlyBuildStaticMaps;                  // 0x013B8648
 
 // NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
 // block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase`; CTCDParticleEmitter stays the row's local
@@ -91,7 +91,7 @@ void CTCDParticleEmitter::OnSerialise(CPersistContext& context, bool transfer)
         IndependantObject = independant;
         CCharString typeName;
         context.Transfer("ParticleTypeName", typeName, EmptyCCharString());
-        if (!g_bCompileFrontendDefinitions) {
+        if (!GOnlyBuildStaticMaps) {
             NParticleEngine::CParticleEmitterDatabase* database = &NParticleEngine::GetParticleEmitterDatabase();
             database->SymbolMap.FindSymbol(typeName, ParticleTypeID);
             if (ParticleTypeID == 0)

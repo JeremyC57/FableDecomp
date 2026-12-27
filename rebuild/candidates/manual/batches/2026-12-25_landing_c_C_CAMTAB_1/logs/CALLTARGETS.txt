@@ -1,0 +1,5 @@
+stand-in 00636e90 -> 004378e0 ?ResetDrawSpiritsHealth@CPlayerGui@@QAEXXZ | home self ?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ
+no binding 0084fcf0 +12 ??_7CPhysicsTargetModelGoTo@NCameraModes@@6B@ retail 01275918 self -
+stand-in 00850580 -> 00850410 ??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraM | home self ??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPh
+stand-in 0085c950 -> 00850410 ??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraM | home self ??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPh
+CALLTARGETS C_CAMTAB_1: 485 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 1 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

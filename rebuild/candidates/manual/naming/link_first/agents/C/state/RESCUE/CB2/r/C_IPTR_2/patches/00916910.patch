@@ -1,0 +1,98 @@
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_Update_00916910.cpp b/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_Update_00916910.cpp
+index d63b774..36e3cba 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_Update_00916910.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupStayNearSchool_Update_00916910.cpp
+@@ -11,6 +11,8 @@
+ // Shape: `do { if (!valid) { Terminate(); return; } r = Move(...); } while (r == 4);` (the exits tail-merge with the
+ // outer Terminate); the move target is a named pointer read before the argument pushes.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "fable_compiler.h"
+ class CTCBase;
+ class CWorld;
+@@ -23,9 +25,11 @@ enum ETCInterfaceType { };                                   // CTCBase interfac
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ 
+ class C3DVector;
+-class CThing { public:
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CBaseObject.h"
++class CThing : public CBaseObject { public:
+     const C3DVector& GetPos() const;            // 0x004C73D0 ?GetPos@CThing@@QBEABVC3DVector@@XZ (Ego_r.pdb)
+-    unsigned char _pad0[0x20];
++    unsigned char _pad0[0x20 - 0x08];
+     unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+     CInterfaceMap m_interfaces;                 // +0x44
+     unsigned char _pad9[0xc];
+@@ -130,14 +134,9 @@ class CThing { public:
+ };
+ 
+ class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++class CThingBuilding;
+ 
+ // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+@@ -157,7 +156,12 @@ class CAIBrain { public:
+ long __fastcall GFGetCurrentFrame();            // 0x0049D870
+ unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+ 
++#include "engine/fable_ai_action_enums.h"
+ class CAIStateGroupBase { public:
++protected:
++    EAIActionReturn AIAction_MoveToThingProximity(EAIActionRepeat repeat, CIntelligentPointer<const CThing> target, float distance, bool& reached,
++        EMovementType movement, bool a, bool b, bool c, bool d, float speed);         // 0x0097E380
++public:
+     virtual ~CAIStateGroupBase();               // slot 0
+     virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+     virtual void v06(); virtual void v07(); virtual void v08();
+@@ -251,35 +255,25 @@ struct CAIStateGroup_StayNearSchool : CAIStateGroupBase {
+     bool IsRunnable();
+     virtual void Update();
+ };
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {     // CIntelligentPointer<const CThing>
+-    virtual void v00();
+-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
+-};
+-struct CAIStateGroup_StayNearSchoolU : CAIStateGroup_StayNearSchool {
+-    long AIAction_MoveToThingProximity(long repeat, CIntelligentPointerConstThing target, float distance, bool* reached,
+-        long movement, bool a, bool b, bool c, bool d, float speed);         // 0x0097E380
+-};
+-
+ void CAIStateGroup_StayNearSchool::Update()
+ {
+-    CAIStateGroup_StayNearSchoolU* self = (CAIStateGroup_StayNearSchoolU*)this;
+     CThing* school = ((CThing*)GetCreature()->PSchool.GetPItem());
+     if (school && !(school->m_flags91 & 1) && IsInSchoolHours()) {
+-        long result;
++        EAIActionReturn result;
+         do {
+             CThing* current = ((CThing*)GetCreature()->PSchool.GetPItem());
+             CTCVillager* villager;
+             if (!current || (current->m_flags91 & 1) || !GetCreature()->GetInterfaceT(&villager, 0x23)
+                     || !((CTCVillageMember*)villager)->GetPVillage()
+                     || !((CTCVillageMember*)villager)->GetPVillage()->IsSchoolTime()) {
+-                self->Terminate();
++                Terminate();
+                 return;
+             }
+             CThing* target = ((CThing*)GetCreature()->PSchool.GetPItem());
+             bool reached;
+-            result = self->AIAction_MoveToThingProximity(2, target, 15.0f, &reached, 3, true, false, true, true, 0.0f);
+-        } while (result == 4);
++            result = AIAction_MoveToThingProximity(ACTION_REPEAT_CALLBACK, target, 15.0f, reached, AI_MOVEMENT_WALKING, true, false, true, true, 0.0f);
++        } while (result == AI_ACTION_IN_PROGRESS);
+         return;
+     }
+-    self->Terminate();
++    Terminate();
+ }
+\ No newline at end of file

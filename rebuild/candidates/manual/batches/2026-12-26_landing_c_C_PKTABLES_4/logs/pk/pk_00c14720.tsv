@@ -1,0 +1,11 @@
+# leaf ??_GCStreamLoadQueue@@QAEPAXI@Z  source_a=yes  
+EQ	EQ	00c13590	c	pickany	30	30	n	n	??_GCTimerHost@@QAEPAXI@Z
+EQ	EQ	00c135b0	c	pickany	30	30	n	n	??_GCAudioResources@@QAEPAXI@Z
+EQ	EQ	00c14700	a,b,c	pickany	8	8	y	y	??1CStreamLoadQueue@@QAE@XZ
+EQ	EQ	00c14710	a2,b,c	pickany	8	8	n	n	??1CStreamCompletionQueue@@QAE@XZ
+EQ	EQ	00c14740	b,c	pickany	30	30	n	n	??_GCStreamCompletionQueue@@QAEPAXI@Z
+EQ	EQ	00c13470	b,c	strong	268	268	n	n	??1CSoundEventManager@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L2048
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L2049
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2050
+EQ	EQ	0121182b	a2	static	10	-	n	n	__ehhandler$??1CSoundEventManager@@QAE@XZ

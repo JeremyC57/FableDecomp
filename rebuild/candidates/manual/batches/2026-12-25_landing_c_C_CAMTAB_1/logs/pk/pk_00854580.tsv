@@ -1,0 +1,17 @@
+# leaf ??_GCScriptModuleOpenGate@NCameraModes@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z
+EQ	EQ	005ed120	b,c	pickany	34	34	n	n	??1CScriptModuleBase@NCameraModes@@UAE@XZ
+EQ	EQ	005ed150	b,c	pickany	55	55	n	y	??_GCScriptModuleBase@NCameraModes@@UAEPAXI@Z
+EQ	EQ	00852490	b,c	strong	38	38	n	n	??0CScriptModuleSelfTerminateBase@NCameraModes@@QAE@J@Z
+EQ	EQ	00854310	a,a2,b,c	pickany	34	34	y	y	??1CScriptModuleSelfTerminateBase@NCameraModes@@UAE@XZ
+EQ	EQ	0056c860	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z
+EQ	EQ	0048a4f0	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+EQ	EQ	00854410	b,c	pickany	55	55	n	n	??_GCScriptModuleSelfTerminateBase@NCameraModes@@UAEPAXI@Z
+EQ	EQ	008530b0	b,c	strong	102	102	n	n	??0CScriptModuleOpenChest@NCameraModes@@QAE@ABVCThing@@0J@Z
+EQ	EQ	00854500	b,c	pickany	48	48	n	n	??_GCScriptModuleOpenChest@NCameraModes@@UAEPAXI@Z
+EQ	EQ	00853120	b,c	strong	102	102	n	n	??0CScriptModuleUseLamp@NCameraModes@@QAE@ABVCThing@@0J@Z
+EQ	EQ	00854540	b,c	pickany	48	48	n	n	??_GCScriptModuleUseLamp@NCameraModes@@UAEPAXI@Z
+EQ	EQ	00853190	b,c	strong	74	74	n	n	??0CScriptModuleOpenGate@NCameraModes@@QAE@ABVCThing@@J@Z

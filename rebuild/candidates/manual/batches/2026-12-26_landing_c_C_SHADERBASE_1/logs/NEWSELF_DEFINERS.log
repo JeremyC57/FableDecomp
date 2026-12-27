@@ -1,0 +1,18 @@
+orphan check: 14 symbols to census (--symbols)
+orphan check: 25816 landed candidate objects
+orphan check: preprocessor cache 27435 hits, 82 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 25784 hits (1701 of them thin rows read from their unit), 32 compiled ($S/orphan_cache)
+  ??0CEnginePrimitiveManagerAnimatedMeshesBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CEnginePrimitiveManagerStaticMeshesBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineScreenEffectOutlineGlow@@QAE@ABVCEngineInit@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CPixelShader@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEnginePrimitiveRendererSharedData@@UAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??_GCEngineLandscapeRenderer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCShaderBase@@MAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CaptureBackBuffer@CEngineScreenEffectGlowRenderer@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetPixelShader@CShaderResource@@QBE?AVCPixelShader@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeOfVertex@CLandscapePatchTesselator@@EAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEXJ@Z: 0 landed objects define or reference it, 0 not cleared

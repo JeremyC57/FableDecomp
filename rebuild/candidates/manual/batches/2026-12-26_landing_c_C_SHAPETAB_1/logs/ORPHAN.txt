@@ -1,0 +1,12 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13789 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 32721 landed candidate objects
+orphan check: preprocessor cache 34543 hits, 167 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32663 hits (1989 of them thin rows read from their unit), 58 compiled ($S/orphan_cache)
+  ??0?$CRetailVector@UC3DVector@NShape@@@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CBasicShape@NShape@@QAE@JABU?$CRetailVector@UC3DVector@NShape@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CBasicShape@NShape@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CShape@NShape@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CBasicShape@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CBasicShape@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

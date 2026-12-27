@@ -13,20 +13,9 @@
 class CBaseObject;
 class CThing;
 
-class CBaseIntelligentPointer {
-public:
-    virtual void v00();
-    CBaseObject* PData;                                 // +0x04
-    CBaseIntelligentPointer();                          // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
-    CBaseObject* GetPItem() const;                      // 0x00A01B50
-    void SetPItem(CBaseObject* item);                   // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    virtual void v00();                                 // CIntelligentPointer<CThing>: vtable 0x01238C6C
-    CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#include "engine/CIntelligentPointer.h"
 
 #include "engine/C3DVector.h"
 
@@ -36,11 +25,14 @@ public:
     public:
         C3DVector                     Pos;        // +0x00
         CIntelligentPointer<CThing>   PEmitter;   // +0x0C
-        CGenerationPos(const CGenerationPos& other);
     };
 };
 
-CTCSmokeGenerator::CGenerationPos::CGenerationPos(const CGenerationPos& other)
-    : Pos(other.Pos), PEmitter(other.PEmitter)
-{
+namespace {
+// Scaffolding, not retail: makes this object emit the compiler-written copy constructor as the pick-any copy its callers have
+// (both PDBs flag it compiler-generated in the type record of the class). Internal to this file; never called.
+inline void DefineConstructor(const CTCSmokeGenerator::CGenerationPos& a0) { CTCSmokeGenerator::CGenerationPos a1(a0); }   // Fidelity: scaffolding, not retail; unused: first use: normal inlining
+#pragma inline_depth(0)
+void* ReferenceConstructor(const CTCSmokeGenerator::CGenerationPos& a0) { return new CTCSmokeGenerator::CGenerationPos(a0); }   // Fidelity: scaffolding, not retail; unused: a call of the constructor, so that the compiler writes its copy
+#pragma inline_depth()
 }

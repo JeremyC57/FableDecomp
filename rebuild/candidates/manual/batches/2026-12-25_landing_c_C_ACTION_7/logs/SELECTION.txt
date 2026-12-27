@@ -1,0 +1,22 @@
+SELECTION_CHANGE 008b8740 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_LeapLong@@UAEPAXI@Z
+SELECTION_CHANGE 008bdfa0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_CastWillHarvestSoulSpell@@UAEPAXI@Z
+SELECTION_CHANGE 008c3af0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_JackGetUp@@UAEPAXI@Z
+SELECTION_CHANGE 008c5cf0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_WaspQueenDiveAttack@@UAEPAXI@Z
+SELECTION_CHANGE 008caa00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_NymphShot@@UAEPAXI@Z
+SELECTION_CHANGE 008caa20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_NymphIdleAfterShot@@UAEPAXI@Z
+SELECTION_CHANGE 008e4da0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_DragonFireBeamOutOf@@UAEPAXI@Z
+SELECTION_CHANGE 008e4dc0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_DragonStrafeOutOf@@UAEPAXI@Z
+SELECTION_CHANGE 00907590 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_FodderIdle@@UAEPAXI@Z
+SELECTION_CHANGE 00907fb0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_TrollWhackGroundBase@@QAE@AAVCThingCreatureBase@@0@Z
+SELECTION_CHANGE 0094e660 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_TrollGroundPound@@UAEPAXI@Z
+SELECTION_CHANGE 00953530 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_DragonHoverOutOf@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE 00953980 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_DragonHoverInto@@UAEPAXI@Z
+SELECTION_CHANGE 0096c0a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_WhisperSommersaultForward@@UAEPAXI@Z
+SELECTION_CHANGE 0096c0c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_WhisperSommersaultBackward@@UAEPAXI@Z
+SELECTION_CHANGE 0096c760 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_ThunderLightningStorm@@UAEPAXI@Z
+SELECTION_CHANGE 009774a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_JackDeathInto@@UAEPAXI@Z
+SELECTION_CHANGE 009774c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_JackFloatUp@@UAEPAXI@Z
+SELECTION_CHANGE 009774e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_JackFall@@UAEPAXI@Z
+SELECTION_CHANGE 0097d150 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_VillagerAdvance@@UAEPAXI@Z
+SELECTION_CHANGE 0097d170 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_VillagerBackOff@@UAEPAXI@Z
+SELECTION_CHANGE summary: 83 rows measured, 62 unchanged, 21 changed, 0 not measured

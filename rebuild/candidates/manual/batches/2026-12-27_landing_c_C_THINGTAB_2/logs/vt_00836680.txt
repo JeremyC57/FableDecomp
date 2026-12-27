@@ -1,0 +1,3 @@
+00836680.obj ??_7CThingDeadCreature@@6B@ retail 01272b04 slots 71 OK notes 0
+  0 OK 00836680 ??_ECThingDeadCreature@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

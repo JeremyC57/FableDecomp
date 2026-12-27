@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	??1?$PKCTRItemAdapter@UCResourceEntry@@@@UAE@XZ	00c2b120	00c2b120	respell_batch C_RESWORLD_1: every binder of this spelling is respelt (00c2b120,00c2b150,01213690)
+delete	??_7?$PKCTRItemAdapter@UCResourceEntry@@@@6B@	012b4258	00c2b0d0	respell_batch C_RESWORLD_1: every binder of this spelling is respelt (00c2b0d0)
+delete	??_G?$PKCTRItemAdapter@UCResourceEntry@@@@UAEPAXI@Z	00c2b150	00c2b150	respell_batch C_RESWORLD_1: every binder of this spelling is respelt (00c2b150)
+delete	?Remove@?$PKCTRList@UCResourceEntry@@@@UAEXPAUCResourceEntry@@@Z	00c2ae70	00c2ae70	respell_batch C_RESWORLD_1: every binder of this spelling is respelt (00c2ae70)
+delete	?Visit@?$PKCTRItemAdapter@UCResourceEntry@@@@UAEXPAX@Z	00c2b130	00c2b130	respell_batch C_RESWORLD_1: every binder of this spelling is respelt (00c2b130)
+add	?Remove@?$PKCTRList@UCResourceWorld@@@@UAEXPAUCResourceWorld@@@Z	00c2ae70	00c2ae70	respell_batch C_RESWORLD_1: the PDB spelling, bound by 00c2ae70
+add	?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z	00c2b0d0	00c2b0d0	respell_batch C_RESWORLD_1: the PDB spelling, bound by 00c2b0d0
+add	??_7?$PKCTRItemAdapter@UCResourceWorld@@@@6B@	012b4258	00c2b0d0	respell_batch C_RESWORLD_1: the PDB spelling, bound by 00c2b0d0
+add	??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ	00c2b120	00c2b120	respell_batch C_RESWORLD_1: the PDB spelling, bound by 00c2b120
+add	?Visit@?$PKCTRItemAdapter@UCResourceWorld@@@@UAEXPAX@Z	00c2b130	00c2b130	respell_batch C_RESWORLD_1: the PDB spelling, bound by 00c2b130
+add	??_G?$PKCTRItemAdapter@UCResourceWorld@@@@UAEPAXI@Z	00c2b150	00c2b150	respell_batch C_RESWORLD_1: the PDB spelling, bound by 00c2b150

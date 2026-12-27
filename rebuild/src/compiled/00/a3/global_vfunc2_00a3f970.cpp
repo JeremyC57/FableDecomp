@@ -1,19 +1,12 @@
-// vfunc_2(void*) -- deletes the argument (free @ 0x00BFEA14 (MSVCR71 free thunk, not operator delete)); stdcall
-// Leaf: ?CBBBSoundAllocator_FreeArgument_00a3f970@@YGXPAX@Z
-// Name: CBBBSoundAllocator_FreeArgument_00a3f970 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (CBBBSoundAllocator_FreeArgument) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3F970, oracle length 14 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
+// CBBBSoundAllocator::Free(void* block) -- slot 2 of the class table 0x0129D294: the C library's free
+// Leaf: ?Free@CBBBSoundAllocator@@UAEXPAX@Z
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): the self was ?CBBBSoundAllocator_FreeArgument_00a3f970@@YGXPAX@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A3F970, 14 bytes. Name: Free is slot 2 of the base LHA::CAllocator in Ego_r.pdb and FableWin.pdb; the class is RTTI's.
 // Retail bytes:  mov eax, dword ptr [esp + 4] ; push eax ; call 0xbfea14 ; pop ecx ; ret 4
-// Tiny-body shape `FreeBlock`: a `__stdcall` wrapper that deletes its argument as a raw block (a
-// delete-expression over a trivially destructible pointee: the block is loaded into eax, pushed to
-// `free` @ 0x00BFEA14 -- the FSE label `Game_free` -- and the slot is cleaned with `pop ecx`;
-// a plain `free` call pushes the stack slot directly). The manifest label is propagated; the name is descriptive.
+#include "engine/CBBBSoundAllocator.h"
 extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
-void __stdcall CBBBSoundAllocator_FreeArgument_00a3f970(void* block)
+
+void CBBBSoundAllocator::Free(void* block)
 {
     free(block);
 }

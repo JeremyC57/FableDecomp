@@ -21,42 +21,13 @@
 // BufferSize +0x10, NeedsSaving +0x14; node value {CWideString name +0x10, CDateAndTime +0x14, checksum +0x30}.
 // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
-struct CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
-public:
-    protected: CBaseClassNonCopyable(); public:                       // 0x0099A2F0
-};
-class CCharString { public:
-    void* PStringData;
-    ~CCharString();                                // 0x0099EAE0
-};
-class CWideString {
-public:
-    CCharString ToCharString() const;   // 0x0099B2C0 (Ego_r.pdb ?ToCharString@CWideString@@QBE?AVCCharString@@XZ)
-private: public:
-    void* PStringData;
-    CWideString();                                 // 0x0099AED0
-    CWideString(const CWideString& other);         // 0x0099B720
-    ~CWideString();                                // 0x0099B510
-};
-class CAFile : public CBaseClassNonCopyable {   // RTTI 0x0122D06C chain: CDiskFileWin32 <- CAFile
-public:
-    static bool __fastcall PathExists(const CWideString&);   // 0x00999230
-};   // 0x00999230
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
-class CDiskFileWin32 : public CAFile { public:    // vtable 0x0122D06C
-    long        AccessType;                        // +0x04
-    long        Position;                          // +0x08
-    long        Length;                            // +0x0c
-    void*       WinFileHandle;                     // +0x10
-    bool        Opened;                            // +0x14
-    CWideString Pathname;                          // +0x18
-    CDiskFileWin32() { Opened = false; }
-    virtual ~CDiskFileWin32() { Close(); }
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099A6A0
-    virtual void Close();                          // 0x0099A920
-};
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 class CDateAndTime { public:
     unsigned char _body[0x1c];
 };
@@ -132,7 +103,7 @@ void CChecksumCacheFile::Save()
 {
     if (NeedsSaving) {
         CDiskFileWin32 file;
-        file.Open(Filename, FILE_ACCESS_WRITE, 2);
+        file.Open(Filename, FILE_ACCESS_CREATE, 2);
         CFileDataOutputStream stream(file);
         unsigned long start = stream.GetPosition();
         stream.WriteSLONG(0);

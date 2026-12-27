@@ -6,7 +6,7 @@
 //   ctor 0x00493AC2 (13 arguments), the renderer's AddPrimitive (slot 23, +0x5C), CSubtitleRenderer::GetTextFromEmbeddedTagGraphic
 //   0x0048DF77 and GetTextOffsetFromEmbeddedTagGraphic 0x0048DC3C (both landed), CWideString::operator!=(const wchar_t*)
 //   0x0099B150 (L"" 0x0122D70C) / ~CWideString 0x0099B510, GFACoordToVCoord 0x009E21D0 (__fastcall), CGameUI::Draw2DText
-//   0x00438010 (g_pGameUI 0x013B8790); 0.75f 0x01238174.
+//   0x00438010 (the player GUI singleton 0x013B8790); 0.75f 0x01238174.
 // Layout: the retail CSubtitleRenderer view of the landed neighbours (TextCharactersShowing +0x24, PFont +0x80,
 //   EmbeddedPrimitiveHandles +0xAC, EmbeddedGraphics +0xB8 of 16-byte CEmbeddedGraphic, AllCharactersDisplayed +0xDD);
 //   CPlayerGuiDef ControllerGraphicOffset +0x694 (PDB +0x6D0, retail 0x3C lower).
@@ -71,7 +71,7 @@ class CPlayerGuiDef { public:
 enum EEngine2DLayer { ENGINE_2D_LAYER_SUBTITLE = 0x43 };
 struct CGameUI {
 };
-extern CGameUI* g_pGameUI;                                   // 0x013B8790
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
 
 struct CEmbeddedGraphic {                                    // CSubtitleRenderer::CEmbeddedGraphic
     long      Graphic;                                       // +0x00
@@ -131,7 +131,7 @@ void CSubtitleRenderer::DrawTextEmbeddedGraphics(const CEnginePrimitivePrepareIn
                 C2DVector textPos;
                 C2DVector at = pos + GetTextOffsetFromEmbeddedTagGraphic(EmbeddedGraphics[i].Graphic);
                 GFACoordToVCoord(at, textPos);
-                reinterpret_cast<CPlayerGui*>(g_pGameUI)->Draw2DText(textPos, text, *(PFont), CRGBColour(0xff, 0xff, 0xff, 0xff), 0.75f, ENGINE_2D_LAYER_SUBTITLE, true);
+                CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Draw2DText(textPos, text, *(PFont), CRGBColour(0xff, 0xff, 0xff, 0xff), 0.75f, ENGINE_2D_LAYER_SUBTITLE, true);
             }
         }
     }

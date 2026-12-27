@@ -19,7 +19,9 @@ class CMatrix3x4;
 class CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager {
 public:
     virtual void RenderBoundingVolume(CEngineSubPrimitiveBase&);
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGEROCCLUSIONBASE_IMPLICIT_DTOR   // opt-in (row 0x00BC61F0): both PDBs flag the destructor as compiler-generated
     virtual ~CEnginePrimitiveManagerOcclusionBase();
+#endif
 public:
     CEnginePrimitiveManagerOcclusionBase(const CEnginePrimitiveManagerOcclusionBase&);
     CEnginePrimitiveManagerOcclusionBase(CArray<CEngineScene *>&);

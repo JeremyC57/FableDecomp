@@ -1,0 +1,9 @@
+00b5fab0.obj ??_7CPixelShader@@6B@ retail 0129a054 slots 3 OK notes 0
+  0 OK 0098c3d0 ??_ECPixelShader@@UAEPAXI@Z ??_G bytes EQ (55)
+00b5fab0.obj ??_7CRenderTarget@@6B@ retail 0129c800 slots 1 OK notes 0
+  0 OK 009fbd00 ??_ECRenderTarget@@UAEPAXI@Z ??_G bytes EQ (60)
+00b5fab0.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 OK notes 0
+  0 OK 00987d10 ??_ECShaderBase@@MAEPAXI@Z ??_G bytes EQ (31)
+00b5fab0.obj ??_7CSurface@@6B@ retail 0122f84c slots 1 OK notes 0
+  0 OK 0041c9c0 ??_ECSurface@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

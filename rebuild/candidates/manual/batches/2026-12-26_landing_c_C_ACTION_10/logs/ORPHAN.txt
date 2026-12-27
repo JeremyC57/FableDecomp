@@ -1,0 +1,25 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13855 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 127 landed candidate objects
+orphan check: 1 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 27 hits, 122 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 127 hits (22 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CBase_00857e40@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BalverineBreakOffFromCombat@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BalverineDropInFromSky@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BalverineDropInFromSky@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BalverineLungeAttack@N_008ccc10@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BlockBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_HobbeLungeAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_JackShotFloat@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ScorpionSummon@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ScorpionTailWithdraw@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ScorpionUnblockableLeftTurnAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ScorpionUnblockableRightTurnAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SnapDragonOutOf@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_TrollGetProjectile@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_WhisperJumpIntoSky@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_WhisperLand@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_StandUp@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerObject@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PutDownJug_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PutDownJug@@HI@Z: 0 landed objects define or reference it, 0 not cleared

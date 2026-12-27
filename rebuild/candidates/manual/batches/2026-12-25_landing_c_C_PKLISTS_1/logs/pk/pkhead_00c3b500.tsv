@@ -1,0 +1,5 @@
+# leaf ?IsLess@CSampleIndexMap@@UBEHPBX0@Z  source_a=yes  
+EQ	EQ	00c3b0b0	a,b,c	strong	4	4	y	y	?GetKey@SSampleIndexNode@@QBEABKXZ
+NOADDR	NOADDR	-	-	strong	34	-	n	n	?IsEqual@CSampleIndexMap@@UBEHPBX0@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z

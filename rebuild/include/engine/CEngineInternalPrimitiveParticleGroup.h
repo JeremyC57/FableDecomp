@@ -93,6 +93,11 @@ public:
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_ORIGINAL_TYPES
     typedef CArray<CPrimitiveIterator> TPrimitiveIteratorLookup;
     typedef std::list<long> TPrimitiveFreeIDList;
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEPARTICLEGROUP_CTOR
+public:
+    // Opt-in: FableWin.pdb ??0CEngineInternalPrimitiveParticleGroup@@QAE@XZ, expanded in 0x00BBCEB0. Forced: plain inline leaves it out of line.
+    FABLE_FORCEINLINE CEngineInternalPrimitiveParticleGroup() : CEngineInternalPrimitiveBase(ENGINE_PRIMITIVE_PARTICLE_GROUP, 0x80000) { }
+#endif
 #ifdef FABLE_RETAIL_PARTICLE_GROUP_DESTRUCTOR_PASS29
 protected:
     CEngineInternalPrimitiveParticleGroup(EEnginePrimitiveType,unsigned long);

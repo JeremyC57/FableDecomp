@@ -1,0 +1,111 @@
+step4 regrade 112 / 112
+CALLTARGETS C_PKLISTS_2: 124 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 6 funclet rows left out
+ROWDATA C_PKLISTS_2: 106 rows read, 30 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_PKLISTS_2 106 objects
+step5 C_PKLISTS_2 106 rows done
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 99 new selves (orphan cache census)
+strong-definition pre-check: 106 row objects, 12 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 105 new selves (0 homes define no copy, 0 anonymous-namespace), 10997 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00c2ad20 NODUPLICATES -> ANY NOT STATED (template) ?MorphToArray@?$PKCTRList@UCSoundResource@@@@UAEXXZ
+SELECTION_CHANGE 00c2ad30 NODUPLICATES -> ANY NOT STATED (template) ?MorphToTree@?$PKCTRList@UCSoundResource@@@@UAEXXZ
+SELECTION_CHANGE 00c2ad40 NODUPLICATES -> ANY NOT STATED (template) ?Find@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@PBU2@@Z
+SELECTION_CHANGE 00c2ad80 NODUPLICATES -> ANY NOT STATED (template) ?Add@?$PKCTRList@UCSoundResource@@@@UAEXPAUCSoundResource@@@Z
+SELECTION_CHANGE 00c2ae30 NODUPLICATES -> ANY NOT STATED (template) ?MorphToArray@?$PKCTRList@UCResourceWorld@@@@UAEXXZ
+SELECTION_CHANGE 00c2ae40 NODUPLICATES -> ANY NOT STATED (template) ?MorphToTree@?$PKCTRList@UCResourceWorld@@@@UAEXXZ
+SELECTION_CHANGE 00c2ae50 NODUPLICATES -> ANY NOT STATED (template) ?Find@?$PKCTRList@UCResourceWorld@@@@UAEPAUCResourceWorld@@PBU2@@Z
+SELECTION_CHANGE 00c2ae90 NODUPLICATES -> ANY NOT STATED (template) ?Add@?$PKCTRList@UCResourceWorld@@@@UAEXPAUCResourceWorld@@@Z
+SELECTION_CHANGE 00c2b270 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+SELECTION_CHANGE 00c2b2e0 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEPAUCSoundResource@@ABK@Z
+SELECTION_CHANGE 00c2b300 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b320 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b340 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b360 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b3d0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCResourceWorld@@@@@Z
+SELECTION_CHANGE 00c2b440 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAEPAUCResourceWorld@@ABK@Z
+SELECTION_CHANGE 00c2b460 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b480 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b4a0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b4c0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b530 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEXPAV?$PKCTRList@UCResourceWorld@@@@@Z
+SELECTION_CHANGE 00c2b5a0 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEPAUCResourceWorld@@ABQAX@Z
+SELECTION_CHANGE 00c2b5c0 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b5e0 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b600 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b620 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b6c0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEXPAV?$PKCTRList@UCGridCursor@@@@@Z
+SELECTION_CHANGE 00c2b730 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEPAUCGridCursor@@ABM@Z
+SELECTION_CHANGE 00c2b750 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b780 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b7b0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2b7e0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2c1c0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEXPAV?$PKCTRList@VCSoundEmitter@@@@@Z
+SELECTION_CHANGE 00c2c230 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEPAVCSoundEmitter@@ABVCEmitterKey@@@Z
+SELECTION_CHANGE 00c2c250 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2c270 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2c290 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2c2b0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2c310 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAEXPAV?$PKCTRList@VCSoundEmitter@@@@@Z
+SELECTION_CHANGE 00c2c380 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAEPAVCSoundEmitter@@ABQAUCEmitterSource@@@Z
+SELECTION_CHANGE 00c2c3a0 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2c3c0 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2c3e0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2c400 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2fee0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@USSampleHeader@@@@@Z
+SELECTION_CHANGE 00c2ff50 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAEPAUSSampleHeader@@ABK@Z
+SELECTION_CHANGE 00c2ff70 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2ff90 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2ffb0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c2ffd0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c30ca0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCLoadMessage@@@@@Z
+SELECTION_CHANGE 00c30d10 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAEPAUCLoadMessage@@ABK@Z
+SELECTION_CHANGE 00c30d30 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c30d50 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c30d70 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c30d90 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c36980 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAEXPAV?$PKCTRList@VCAmbientEmitter@@@@@Z
+SELECTION_CHANGE 00c369f0 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAEPAVCAmbientEmitter@@ABQAUCAmbientDef@@@Z
+SELECTION_CHANGE 00c36a10 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c36a30 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c36a50 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c36a70 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c374c0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRUnkeyedList@UCResourceWorld@@@@UAEXPAV?$PKCTRList@UCResourceWorld@@@@@Z
+SELECTION_CHANGE 00c37530 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c37550 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c37560 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c37610 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c38130 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEXPAV?$PKCTRList@VCAmbientSource@@@@@Z
+SELECTION_CHANGE 00c381a0 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEPAVCAmbientSource@@ABQAX@Z
+SELECTION_CHANGE 00c381c0 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c381e0 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c38200 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c38220 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c3aeb0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEXPAV?$PKCTRList@USDriverIndexNode@@@@@Z
+SELECTION_CHANGE 00c3af20 NODUPLICATES -> ANY NOT STATED (template) ?FindByKey@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAUSDriverIndexNode@@ABK@Z
+SELECTION_CHANGE 00c3af40 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c3af70 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c3af90 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c3afb0 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+SELECTION_CHANGE 00c45440 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRUnkeyedList@UCSoundResource@@@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+SELECTION_CHANGE 00c454b0 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c454d0 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c454e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c45590 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c47af0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z
+SELECTION_CHANGE 00c47b60 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c47b80 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c47b90 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c47c40 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01214600 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01214620 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01215420 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01215440 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01215710 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01215730 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+SELECTION_CHANGE summary: 106 rows measured, 11 unchanged, 95 changed, 0 not measured
+ 
+step6 C_PKLISTS_2: 0 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0

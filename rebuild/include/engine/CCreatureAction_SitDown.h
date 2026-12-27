@@ -24,9 +24,13 @@ class CCreatureAction_SitDown : public CCreatureActionBase {
 public:
     CCreatureAction_SitDown(CThingCreatureBase& creature, const CAnimationEntry& animation,
                             CCountedPointer<NCreatureMode::CModeSitBase> sitMode);   // 0x008AB9D0
+#ifndef FABLE_RETAIL_CCREATUREACTION_SITDOWN_IMPLICIT_DTOR   // opt-in (row 0x008ABAA0, which emits it): the implicit destructor; retail has no table store in it
     virtual ~CCreatureAction_SitDown();                                  // 0x008ABAA0
+#endif
     virtual void PerformAction();                                        // slot 3  0x00848FD0
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SITDOWN   // opt-in (account C, 2026-12-25): Clone is public in Ego_r.pdb and FableWin.pdb (UBE)
 protected:
+#endif
     virtual CCreatureActionBase* Clone() const;                          // slot 11 0x008AE2A0
 private:
     CCountedPointer<NCreatureMode::CModeSitBase> PSitMode;               // +0xa8

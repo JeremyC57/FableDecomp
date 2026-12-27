@@ -1,0 +1,5 @@
+# leaf ?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCBankPointer@@QBEPAVCParticleDataBank@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CEmitterVectorMap@@QAEPAUSEmitterEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@CEmitterVectorMap@@QAEPAUSEmitterEntry@@PBJ@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ

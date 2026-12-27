@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00762440   RELOCATION_MATCH PASS   CBasicShape
+
+WINS: 1
+  00762440 RELOCATION_MATCH CBasicShape::??0CBasicShape@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+addr       parity           behav  name
+00762ab0   RELOCATION_MATCH PASS   InitialiseFrom
+
+WINS: 1
+  00762ab0 RELOCATION_MATCH CTCShapeManager::?InitialiseFrom@CTCShapeManager@@QAEXAAV1@@Z

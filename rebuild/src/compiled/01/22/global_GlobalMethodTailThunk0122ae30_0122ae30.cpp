@@ -1,17 +1,7 @@
-// GlobalMethodTailThunk_0122ae30() -- the exit-time destruction of g_OpenAL: `mov ecx,offset object ; jmp ~CSalOpenAL`
-// Leaf: ?GlobalMethodTailThunk_0122ae30@@YIXXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0122AE30.
-// Name: the object: GameCODA SDK 2.10 CODAApi.lib SalOpenAL.obj ?g_OpenAL@@3VCSalOpenAL@@A.
-// Registered with atexit by the static initialiser 0x01224BC0.
-#define FABLE_RETAIL_CSALOPENAL_LOAD_DLL
-#define FABLE_RETAIL_CSALOPENAL_DEVICE_API
-#define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
-#define FABLE_RETAIL_CSALOPENAL_VIRTUAL_SLOTS
-#define FABLE_RETAIL_CSALOPENAL_DESTRUCTOR
-#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
-#include "engine/CSalOpenAL.h"
-
-void __fastcall GlobalMethodTailThunk_0122ae30()
-{
-    g_OpenAL.CSalOpenAL::~CSalOpenAL();
-}
+// `dynamic atexit destructor for 'g_OpenAL'' -- destroys the static g_OpenAL at exit
+// Leaf: _$E2
+// Retail: Fable.exe @ 0x0122AE30, 10 bytes: the `_$E2` that the initializer row 0x01224BC0 registers with _atexit.
+// Name: the function is compiler-generated; the static is named in the initializer row (GameCODA SDK 2.10, SalOpenAL.obj).
+// Initializer / atexit pair unit (the form of 0x0122A9E0, kit P4B_EP9): VC7.1 emits a static's atexit destructor only in the TU that defines the static, so this row is an
+//   Option S thin row of the initializer's unit: it includes that file and has no code of its own. Was a stand-in (?GlobalMethodTailThunk_0122ae30@@YIXXZ).
+#include "../src/compiled/01/22/staticinit_gAudioContext_01224bc0.cpp"

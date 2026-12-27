@@ -14,30 +14,13 @@
 // body); the stream is a 0xc-byte local over the file; Open/Write are direct calls on the locals.
 // Layout: retail CBankFileManager = Ego_r.pdb with 12-byte maps and a 4-byte list: Banks +0x04, RetailBanks +0x10,
 // UsingRetailBanks +0x14, BankAliasMap +0x18, BasePath +0x24, CreatedRetailBanks +0x28, FileVersion +0x34.
-class CBaseClassNonCopyable {
-protected:
-    CBaseClassNonCopyable();                                       // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();                                      // 0x0099A300
-};
-class CWideString { public:
-    void* PStringData;
-    CWideString();                                 // 0x0099AED0
-    ~CWideString();                                // 0x0099B510
-};
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
-class CAFile : public CBaseClassNonCopyable { };   // RTTI 0x0122D06C chain: CDiskFileWin32 <- CAFile <- CBaseClassNonCopyable
-class CDiskFileWin32 : public CAFile { public:                    // vtable 0x0122D06C
-    long        AccessType;                        // +0x04
-    long        Position;                          // +0x08
-    long        Length;                            // +0x0c
-    void*       WinFileHandle;                     // +0x10
-    bool        Opened;                            // +0x14
-    CWideString Pathname;                          // +0x18
-    CDiskFileWin32() { Opened = false; }
-    virtual ~CDiskFileWin32() { Close(); }
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099A6A0
-    virtual void Close();                          // 0x0099A920
-};
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 class CDataStream : public CBaseClassNonCopyable { public:      // RTTI .?AVCDataStream@@ (vtable 0x0129A69C)
     virtual ~CDataStream();                                     // ??1CDataStream@@UAE@XZ
 };
@@ -64,7 +47,7 @@ private:
 void CBankFileManager::CreateRetailBank(const CWideString& path)
 {
     CDiskFileWin32 file;
-    file.Open(path, FILE_ACCESS_WRITE, 2);
+    file.Open(path, FILE_ACCESS_CREATE, 2);
     CFileDataOutputStream stream(file);
     stream.Write(g_retailBankMagic, 4);
     stream.WriteULONG(FileVersion);

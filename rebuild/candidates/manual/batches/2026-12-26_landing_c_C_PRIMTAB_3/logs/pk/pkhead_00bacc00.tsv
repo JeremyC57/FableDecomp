@@ -1,0 +1,4 @@
+# leaf ??0CEngineInternalPrimitiveOcclusionGroup@@QAE@PAVCEngineSceneGridCell@@PAVCEngineSceneGrid@@KK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIVCountedPointer@@QAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CEngineInternalPrimitiveOcclusionBase@@QAE@JK@Z

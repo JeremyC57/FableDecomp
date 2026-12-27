@@ -11,7 +11,7 @@
 //   ??_7CSalBaseVoice@@6B@). The vftable it stores, 0x012B5C10, has the landed CSalBaseVoice members in its slots (Create 0x00C596E0,
 //   PlayBuffer 0x00C59720, Resume, ReleaseEnvelopes, EAXSet / EAXGet, InitPlay, SetPlayBuffer). No PDB set names it. Was the
 //   descriptive stand-in ??0CCodaVoice@@QAE@XZ (sweep1).
-// This translation unit also emits the implicit members of the base class CSalVoice, as retail's and the SDK's object do (F-NFB25-1,
+// This translation unit also emits the inline constructor and the implicit destructors of the base class CSalVoice, as retail's and the SDK's object do (F-NFB25-1,
 //   R-NFB25-3): ??0CSalVoice@@QAE@XZ (retail 0x00C596A0), ??1CSalVoice@@UAE@XZ (0x00C3E4B0), ??_GCSalVoice@@UAEPAXI@Z (0x00C596C0) and
 //   ??_7CSalVoice@@6B@ (0x012B8F78); rows 0x00C596A0 / 0x00C3E4B0 / 0x00C596C0 are this TU. It also emits the pick-any
 //   ??_GCSalBaseVoice@@UAEPAXI@Z (retail 0x00C3F470, a row of the destructor TU 0x00C3F3D0) and ??_7CSalBaseVoice@@6B@.
@@ -27,6 +27,7 @@
 #define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
 #define FABLE_RETAIL_CSALBASEVOICE_CTOR
 #define FABLE_RETAIL_CSALBASEVOICE_NO_ISCREATED
+#define FABLE_RETAIL_CSALVOICE_INLINE_CTOR
 #include "engine/CSalBaseVoice.h"
 
 CSalBaseVoice::CSalBaseVoice()

@@ -5,10 +5,10 @@
 // This query requires an active runner; callers establish it. The interface object is unused.
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
 #include "engine/CSuspendableProcessMicrothread.h"   // CASuspendableProcess::StopRunning +5
-extern CSuspendableProcessMicrothread* g_pScriptRunner; // 0x013D2838 (claim ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A)
 bool CGameScriptInterface::IsActiveThreadTerminating() const
 {
-    return g_pScriptRunner->StopRunning;
+    return CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping();
 }
 // Flatten route (flatten_pilot v4, NF324): CGameScriptInterface_IsActiveThreadTerminating -> CGameScriptInterface::IsActiveThreadTerminating, the RTTI-placed PDB member; class model: engine/CGameScriptInterface.h under FABLE_RETAIL_NSCRIPT.

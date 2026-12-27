@@ -2,7 +2,7 @@
 // Retry 10b (getter sweep + hand): the placeholder is read through an inline `GetPlaceholder()` getter (FIXES B-15) and the inline
 // CIntelligentPointer operator= copies through a named item local (`const CBaseObject* item = other.GetPItem(); SetPItem(item);`),
 // which runs GetPItem before the `lea edi,[esi+0Ch]` of PThingOrigin as retail does.
-// Leaf: SetPThingOrigin
+// Leaf: ?SetPThingOrigin@CScriptModuleBase@NCameraModes@@QAEXABVCThing@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00852750, length 160 bytes (152 + int3 padding).
@@ -16,6 +16,8 @@
 // position at +0xc); both records are plain implicit copies.
 // Layout: PDB NCameraModes::CScriptModuleBase (see 0x005ED070).
 // Naming (NF489 sr489): self ?SetPThingOrigin@CScriptModuleBase@NCameraModes@@QAEXPBVCThing@@@Z -> ?SetPThingOrigin@CScriptModuleBase@NCameraModes@@QAEXABVCThing@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 class CBaseObject;
 
 #include "engine/C3DVector.h"
@@ -54,31 +56,17 @@ struct CPlaceholder {
     C3DVector     Position;                          // +0x0c
 };
 
-class CThing { public:
-    unsigned char _pad00[0x60];
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad00[0x60 - 0x08];
     CPlaceholder* m_pPlaceholder;                    // +0x60
     CPlaceholder* GetPlaceholder() const { return m_pPlaceholder; }
     const C3DVector& GetPosition() const { return m_pPlaceholder->Position; }
     const CRightHandedSet* GetRHSet() const { return m_pPlaceholder->GetRHSet(); }
 };
 
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentPointer_CThing : CBaseIntelligentPointer {        // vtable 0x01238C6C
-    virtual void v00();
-};
-struct CIntelligentPointer_CThingConst : CBaseIntelligentPointer {   // vtable 0x01237F1C
-    virtual void v00();
-    CIntelligentPointer_CThingConst() {}
-    CIntelligentPointer_CThingConst(const CThing* thing) { SetPItem((CBaseObject*)((const CBaseObject*)thing)); }
-    CIntelligentPointer_CThingConst& operator=(const CIntelligentPointer_CThingConst& other)
-    {
-        const CBaseObject* item = other.GetPItem();
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-    const CThing* operator->() const { return (const CThing*)GetPItem(); }
-};
 
 struct CBase;
 class CGameCameraManager;
@@ -87,8 +75,8 @@ namespace NCameraModes {
 
 class CScriptModuleBase { public:                           // vtable 0x01255F74
     virtual void v00();
-    CIntelligentPointer_CThing      PCamPoint;       // +0x04
-    CIntelligentPointer_CThingConst PThingOrigin;    // +0x0c
+    CIntelligentPointer<CThing>      PCamPoint;       // +0x04
+    CIntelligentPointer<const CThing> PThingOrigin;    // +0x0c
     C3DVector                       CoordOrigin;     // +0x14
     CRightHandedSet                 CoordAxis;       // +0x20
     CBase*                          POwner;          // +0x38

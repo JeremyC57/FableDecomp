@@ -7,8 +7,8 @@
 // Shape: the inlined GetTC lookup (presence bitset +0x20, dword 5 bit 12 -> `test ch,10h`) with its bool result IGNORED, so when the
 //   bit is clear the uninitialised component slot is used (retail bug reproduced). Then the brain's creature is set as the occupier
 //   and Asleep (+0x1c) is cleared.
-// Layout: Ego_r.pdb CAIStateGroup_SleepOnFloor (32 bytes: PSleepPoint CIntelligentPointer<CThing> +0x14, Asleep +0x1c) over the
-//   shared engine/CAIStateGroupBase.h; the class has no shared header, so its two members are declared here.
+// Layout: engine/CAIStateGroup_SleepOnFloor.h (Ego_r.pdb, 32 bytes: PSleepPoint CIntelligentPointer<CThing> +0x14, Asleep +0x1c) over the
+//   shared engine/CAIStateGroupBase.h.
 // NF79 (round 7, q10956): ported onto the shared headers (macro block of the landed GoToBed rows 0x0092D6F0 / 0x0092C740); was a
 //   local CThing / CBaseIntelligentPointer / CAIBrain / CAIStateGroupBase model calling 0x0087C390 as the stand-in
 //   CVillageTaskBase::AssignCreatureToTask(CThing*) (a propagated manifest label); member names now Ego_r's (were PFloor / Sleeping).
@@ -29,14 +29,7 @@
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CAIBrain.h"
 #include "engine/CTCSinglePersonOccupiable.h"
-
-class CAIStateGroup_SleepOnFloor : public CAIStateGroupBase {
-public:
-    virtual void OnActivate();
-protected:
-    CIntelligentPointer<CThing> PSleepPoint;                             // +0x14
-    bool Asleep;                                                         // +0x1c
-};
+#include "engine/CAIStateGroup_SleepOnFloor.h"
 
 void CAIStateGroup_SleepOnFloor::OnActivate()
 {

@@ -1,0 +1,6 @@
+# leaf ??0CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008bd2e0	b,c	strong	74	74	n	n	??0CCreatureAction_BuildUpUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@VCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_BuildUpUnholyPowerSpell@@UAE@XZ
+EQ	EQ	008be230	c	pickany	30	30	n	y	??_GCCreatureAction_BuildUpUnholyPowerSpell@@UAEPAXI@Z
+EQ	EQ	008be270	b,c	pickany	30	30	n	y	??_GCCreatureAction_ReleaseAndLoopUnholyPowerSpell@@UAEPAXI@Z

@@ -1,9 +1,8 @@
-// CEventContainer::~CEventContainer() -- own vtable 0x012B46B8, the PKCTRRedblackTree member (+0x8) out of line, then the list base
-// Leaf: ??1CEventContainer@@UAE@XZ
+// CSoundAtmosChannelList::~CSoundAtmosChannelList() -- destroys the tree at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors
+// Leaf: ??1CSoundAtmosChannelList@@UAE@XZ
 // Flags: /EHsc
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D030.
-// Identity (agentNFB12 2026-12-08, run pkdtor, for acctB_b12b16): unwind funclet 0x012139EB (state 2) calls it; vtable 0x012B46B8 (??_7CEventContainer@@6B@) slot 4 is the deleting dtor 0x00C2D080 calling it. libpk: no PDB set covers it (checked Ego_r, FableWin,
-//   Ego_d); the names follow the shared libpk/CEventScript.h classes and the bound vtables. Was (no Leaf line; self ??1CVtable_012b46b8@@QAE@XZ).
-// TU: a pick-any COMDAT of the translation unit of 0x00C2CBD0 CEventScript::CEventScript, included below with no code of its own
-//   (the nf251 0x00B2AB10 / 0x00BBBBA0 thin-row pattern).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D030, 73 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C2D080, slot 4 of the table 0x012B46B8, and by the unwind funclets 0x012139EB and 0x01213A13; inline in the destructor 0x00C2CC60 of the atmosphere.
+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ??1CEventContainer@@UAE@XZ.
+// Option S thin row (no home change): the unit of 0x00C2CBD0 emits this function.
 #include "../src/compiled/00/c2/CEventScript_CEventScript_00c2cbd0.cpp"

@@ -1,0 +1,25 @@
+# leaf ?ConstructFromLevelScript@CThingAICreature@@UAE_NPBD@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CRelationshipsInit@CThingAICreature@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1CPersistContext@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QBEPAVCRelationshipsInit@CThingAICreature@@XZ
+EQ	EQ	0050f3d0	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingBuilding@@@@AAEXPBVCThingBuilding@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAEXPAU?$_List_node@VCStringParserCommentBoundaries@@@2@I@Z
+EQ	EQ	00411570	b,c	pickany	40	40	n	n	?Compare@?$CBasicString@D@@KIJPBD0@Z
+EQ	EQ	004115a0	a,b	pickany	88	88	y	y	??8?$CBasicString@D@@QBE_NPBD@Z
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ
+EQ	EQ	0050f380	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@PAVCThingBuilding@@@Z
+EQ	EQ	0050f3a0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStringParserCommentBoundaries@@@std@@U12@V?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	y	?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z
+NEQ	NEQ	00403ff0	a,b,c	pickany	472	521	y	y	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z
+EQ	EQ	004046b0	a,a2,b	pickany	62	62	y	y	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	00404710	nohome	pickany	5	-	n	n	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+EQ	EQ	004047a0	b	pickany	35	35	n	n	??1CStringParser@@UAE@XZ

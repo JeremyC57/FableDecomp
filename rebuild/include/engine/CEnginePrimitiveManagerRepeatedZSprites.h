@@ -13,7 +13,7 @@
 #endif
 #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_H
 #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_H
-#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE
+#if defined(FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE) || defined(FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_ADDREPEATEDZSPRITE)
 class CEnginePrimitiveHandle;
 namespace NEnginePrimitiveManagerRepeatedZSprites { struct CAddPrimitiveDesc; }
 #endif
@@ -122,6 +122,11 @@ public:
     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_ADDREPEATEDZSPRITE
+    // Opt-in (row 0x00BABA70): both functions public in Ego_r.pdb and FableWin.pdb. Declarations only, no layout change.
+    CEnginePrimitiveHandle AddRepeatedZSprite(const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);   // 0x00BABA70
+    void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle, const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);   // 0x00BAA780
+#endif
 private:
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_MEMBERS
     // Opt-in (row 0x00BABB50): the members of the generated layout below with their types of Ego_r.pdb, and the private BuildBuffers (both PDBs).

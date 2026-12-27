@@ -1,0 +1,54 @@
+--- a/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_CCreatureActionPerformExpression_008430b0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_CCreatureActionPerformExpression_008430b0.cpp
+@@ -41,7 +41,6 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-CAnimationEntry* __fastcall GetRandomLoadedAnim(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+ 
+ struct CBaseIntelligentPointer {
+     virtual ~CBaseIntelligentPointer();
+@@ -79,7 +78,10 @@
+     CIntelligentPointer<CThingCreatureBase> PCreature;  // +0x08
+     long TotalTime;                                     // +0x10
+     unsigned char _body[0xa8 - 0x14];
+-    CCreatureActionBase(CThingCreatureBase* owner, float duration, float fraction, const CAnimationEntry& entry,
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
++    CCreatureActionBase(CThingCreatureBase& owner, float duration, float fraction, const CAnimationEntry& entry,
+                         const CSoundPair& sounds, long group, long priority);   // 0x00693B30
+     protected:
+     void SetAnimation(const CAnimationEntry& entry, float duration, float fraction);   // 0x00693030
+@@ -106,8 +108,8 @@
+ 
+ CCreatureAction_PerformExpression::CCreatureAction_PerformExpression(CThingCreatureBase& owner, CThing* performTo,
+         const CDefPointer<const CExpressionDef>& def, long itemDefIndex, long duration, long extra1, long extra2)
+-    : CCreatureActionBase(&owner, (float)duration, 0.0f,
+-                          *GetRandomLoadedAnim(&owner, def->Animation), CSoundPair(), 0, 0),
++    : CCreatureActionBase(owner, (float)duration, 0.0f,
++                          GetRandomAnimFromName(owner, def->Animation), CSoundPair(), 0, 0),
+       PExpressionDef(def), PPerformToThing(performTo), ExpressionItemDefIndex(itemDefIndex), EmoteIconAdded(false),
+       ReplacedAction(false), Extended(false), ButtonHeld(false), SoundEffectID(0), ExtraData1(extra1), ExtraData2(extra2)
+ {
+@@ -117,15 +119,15 @@
+     }
+     if (PExpressionDef->Extendable) {
+         if (PPerformToThing.GetPItem() && PExpressionDef->AnimationToOtherInto != "") {
+-            SetAnimation(*GetRandomLoadedAnim(GetCreature(), PExpressionDef->AnimationToOtherInto), -1.0f, 0.0f);
++            SetAnimation(GetRandomAnimFromName(*GetCreature(), PExpressionDef->AnimationToOtherInto), -1.0f, 0.0f);
+             Extended = true;
+         } else if (PExpressionDef->AnimationInto != "") {
+-            SetAnimation(*GetRandomLoadedAnim(GetCreature(), PExpressionDef->AnimationInto), -1.0f, 0.0f);
++            SetAnimation(GetRandomAnimFromName(*GetCreature(), PExpressionDef->AnimationInto), -1.0f, 0.0f);
+             Extended = true;
+         } else {
+-            SetAnimation(*GetRandomLoadedAnim(GetCreature(), PExpressionDef->Animation), -1.0f, 0.0f);
++            SetAnimation(GetRandomAnimFromName(*GetCreature(), PExpressionDef->Animation), -1.0f, 0.0f);
+         }
+     } else if (PPerformToThing.GetPItem() && PExpressionDef->AnimationToOther != "") {
+-        SetAnimation(*GetRandomLoadedAnim(GetCreature(), PExpressionDef->AnimationToOther), -1.0f, 0.0f);
++        SetAnimation(GetRandomAnimFromName(*GetCreature(), PExpressionDef->AnimationToOther), -1.0f, 0.0f);
+     }
+ }
+\ No newline at end of file

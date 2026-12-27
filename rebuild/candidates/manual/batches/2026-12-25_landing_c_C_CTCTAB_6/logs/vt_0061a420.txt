@@ -1,0 +1,8 @@
+0061a420.obj ??_7CTCInventoryQuests@@6BCBase@NHeroInformationScreens@@@ retail 012585a0 slots 4 OK notes 0
+  BOUND 012585a0 from the landed bindings; stored by the instruction at 0061a444, 0061a50a
+  BASE CBase@NHeroInformationScreens@@ at offset 304 by the type descriptor
+0061a420.obj ??_7CTCInventoryQuests@@6BCTCInventoryBase@NInventory@@@ retail 012585b4 slots 88 OK notes 0
+  BOUND 012585b4 from the landed bindings; stored by the instruction at 0061a43e, 0061a504
+  BASE CTCInventoryBase@NInventory@@ at offset 0 by the type descriptor
+  0 OK 00625090 ??_ECTCInventoryQuests@@UAEPAXI@Z ??_G by name
+GATE2 OK

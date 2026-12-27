@@ -1,0 +1,39 @@
+moves 36 expected 36
+
+MOVE	008fd288	split_fixable	->	agree_pdb	1	??1CAIStateGroupBase@@UAE@XZ
+MOVE	008fd29b	rtti_identified	->	agree_pdb	1	??_GCAIStateGroupBase@@UAEPAXI@Z
+MOVE	008fda12	agree_descriptive	->	agree_pdb	1	??0?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QAE@XZ
+MOVE	008fda24	agree_unverified	->	agree_pdb	1	??1?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAE@XZ
+MOVE	008fecd0	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionReactToCriminal@@UAEPAXI@Z
+MOVE	008fed2b	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionGuardReactToCriminal@@UAEPAXI@Z
+MOVE	008fed75	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionGuardReactToBribe@@UAEPAXI@Z
+MOVE	008feef7	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionKidAnnoy@@UAEPAXI@Z
+MOVE	008fefdd	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionFaceHero@@UAEPAXI@Z
+MOVE	008ff074	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionWatchFires@@UAEPAXI@Z
+MOVE	008ff3b2	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_SitRoundCampfire@@UAEPAXI@Z
+MOVE	008ff43c	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEPAXI@Z
+MOVE	008ff514	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_SeekEnemy@@UAEPAXI@Z
+MOVE	008ff562	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_SeekScriptTarget@@UAEPAXI@Z
+MOVE	008ff5b0	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_StealthSeekEnemy@@UAEPAXI@Z
+MOVE	008ffa16	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_VillageTaskTorch@@UAEPAXI@Z
+MOVE	008ffa60	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_VillageTaskPatrol@@UAEPAXI@Z
+MOVE	008ffaaa	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_VillageTaskSecuritySweep@@UAEPAXI@Z
+MOVE	008ffb3e	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_VillageTaskHorn@@UAEPAXI@Z
+MOVE	008ffd5e	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_WorkInWarehouse@@UAEPAXI@Z
+MOVE	008ffda8	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_WorkSawingWood@@UAEPAXI@Z
+MOVE	008ffdf2	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_WorkHammerAnvil@@UAEPAXI@Z
+MOVE	008fff98	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_SitForMeal@@UAEPAXI@Z
+MOVE	008fffe2	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_PrepareMeal@@UAEPAXI@Z
+MOVE	009000ef	rtti_identified	->	agree_pdb	1	?AllowPriorityOverlap@CAIStateGroup_WanderAroundShops@@UAE_NXZ
+MOVE	009000f2	split_fixable	->	agree_pdb	1	??_GCAIStateGroup_WanderAroundShops@@UAEPAXI@Z
+MOVE	00918ee0	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_Gaze@@UAEPAXI@Z
+MOVE	0091a570	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_BuyFromSeller@@UAEPAXI@Z
+MOVE	00932980	rtti_identified	->	agree_pdb	1	?IsStillValid@CAIStateGroup_MinionGuardReactToCriminal@@UBE_NXZ
+MOVE	00933300	rtti_identified	->	agree_pdb	1	?InitStateGroup@CAIStateGroup_MinionGuardReactToBribe@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+MOVE	009445b0	rtti_identified	->	agree_pdb	1	?InitStateGroup@CAIStateGroup_WorkSawingWood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+MOVE	009445f0	rtti_identified	->	agree_pdb	1	?OnActivate@CAIStateGroup_WorkSawingWood@@MAEXXZ
+MOVE	00944690	rtti_identified	->	agree_pdb	1	?OnReplace@CAIStateGroup_WorkSawingWood@@MAEXXZ
+MOVE	00944cd0	rtti_identified	->	agree_pdb	1	?InitStateGroup@CAIStateGroup_WorkHammerAnvil@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+MOVE	00944d10	rtti_identified	->	agree_pdb	1	?OnActivate@CAIStateGroup_WorkHammerAnvil@@MAEXXZ
+MOVE	01289890	rtti_conflict	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

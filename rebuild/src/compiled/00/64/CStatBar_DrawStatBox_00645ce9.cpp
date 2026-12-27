@@ -55,6 +55,10 @@
 #define FABLE_RETAIL_CPLAYERGUI
 #define FABLE_RETAIL_CPLAYERGUI_GUIMODE
 #define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
+#define FABLE_RETAIL_CPLAYERGUI_PEEKFONTBANK
 #define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
 #define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW
 #include "fable_string.h"
@@ -73,8 +77,6 @@
 #include "engine/CPlayerGuiDef.h"
 #include "engine/NPlayerGui_CStatBar.h"
 extern CDisplayManager* GPDisplayManager;                    // 0x013B8390
-struct CGameUI { unsigned char _pad[0x138]; CFontBank* Font; };        // +0x138
-extern CGameUI* g_pGameUI;                                              // 0x013B8790
 
 void NPlayerGui::CStatBar::DrawStatBox(const CEnginePrimitivePrepareInfo& info, const CGraphicDataBank& graphic_bank,
     const C2DVector& tl_pos, long icon_graphic, long border_graphic, long effect_index, const CWideString& stat_text,
@@ -85,7 +87,7 @@ void NPlayerGui::CStatBar::DrawStatBox(const CEnginePrimitivePrepareInfo& info, 
     if (icon_graphic > 0) {
         if (mirror) {
             const CPlayerGuiDef* def = (&CPlayerGui::PeekGuiDef());
-            CFontBank* font = g_pGameUI->Font;
+            const CFontBank* font = &CPlayerGui::Get().PeekFontBank();
             C2DVector corner = tl_pos;
             corner.X = (float)GPDisplayManager->GetRenderTargetDimensions().X - corner.X;
             corner += def->StatBoxLeftOffset;

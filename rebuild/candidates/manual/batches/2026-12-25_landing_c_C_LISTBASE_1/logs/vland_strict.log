@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00402510   WARN RELOC_NAME: ?DisableVTuneCollection@@YIXXZ -> 009d81e0 labelled '_global::ClearPendingFlag_009d81e0'
+00402510   RELOCATION_MATCH PASS   GFMain
+007563e0   RELOCATION_MATCH PASS   clear
+00401620   RELOCATION_MATCH PASS   ~CAFile
+
+WINS: 3
+  00402510 RELOCATION_MATCH _global::?GFMain@@YIJPAUHINSTANCE__@@PADH@Z
+  007563e0 RELOCATION_MATCH std::map::?clear@?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ
+  00401620 RELOCATION_MATCH CAFile::??1CAFile@@UAE@XZ
+addr       parity           behav  name
+00509a20   WARN RELOC_NAME: ??$GetAllThings@VCThingPhysical@@V?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAV?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z -> 00516200 labelled 'CThingSearchTools::GetAllThings<class_CThingPhysical,_class_std::list<class_CThingPhysical_const_*,_class_std::allocator<class_CThingPhysical_const_*>>,_class_CFilter_Bind3<class_CThingFilter_OverlappingArea,_class_CThingFilter_HasNavigationInformation,_class_CThingFilter_IsInQuestOrNullQuest>>'
+00509a20   WARN RELOC_NAME: ??$__copy@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@H@std@@YIPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z -> 0051cae0 labelled 'std::__copy<class_CNavigationAreaUpdate::CNavigationLayerUpdate_*,_class_CNavigationAreaUpdate::CNavigationLayerUpdate_*,_int>'
+00509a20   WARN RELOC_NAME: ??$__copy@PAVC2DLineF@@V?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@H@std@@YI?AV?$back_insert_iterator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@PAVC2DLineF@@0V10@ABUrandom_access_iterator_tag@0@PAH@Z -> 00517480 labelled 'std::__copy<class_C2DLineF_*,_class_std::back_insert_iterator<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>>,_int>'
+00509a20   RELOCATION_MATCH PASS   GetMapNavigationAreaUpdateInfo
+008315c0   RELOCATION_MATCH PASS   ConstructFromLevelScript
+
+WINS: 2
+  00509a20 RELOCATION_MATCH CWorldMap::?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z
+  008315c0 RELOCATION_MATCH CThingAICreature::?ConstructFromLevelScript@CThingAICreature@@UAE_NPBD@Z
+addr       parity           behav  name
+007560c0   RELOCATION_MATCH PASS   clear
+0088b0c0   RELOCATION_MATCH PASS   GFLoadSkeletalMorphTargetFromFile
+
+WINS: 2
+  007560c0 RELOCATION_MATCH std::_Rb_tree::?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ
+  0088b0c0 RELOCATION_MATCH _global::?GFLoadSkeletalMorphTargetFromFile@@YIXAAVCAFile@@AAVC3DSkeletalMorphTarget@@@Z

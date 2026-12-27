@@ -1,0 +1,2 @@
+symbol	reason
+?Resize@CPersistContext_TransferableVector@@UAEXJ@Z	respell_batch: the text census greps `CPersistContext_TransferableVector::Resize`, which also matches 4 other landed rows and 16 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006193B0

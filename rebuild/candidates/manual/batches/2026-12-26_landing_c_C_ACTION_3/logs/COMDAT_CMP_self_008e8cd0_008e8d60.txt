@@ -1,0 +1,9 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	ffb0985e562337d0b716bc303a9e8b162ecc8618	ffb0985e562337d0b716bc303a9e8b162ecc8618	same
+relocs	3	3	same
+  reloc	+a	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+11	type 20	??1CCombatActionBase@@UAE@XZ
+  reloc	+1e	type 20	??3@YAXPAX@Z
+IDENTICAL

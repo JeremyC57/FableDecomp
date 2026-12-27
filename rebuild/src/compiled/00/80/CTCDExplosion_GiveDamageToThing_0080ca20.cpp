@@ -23,11 +23,16 @@
 //         DamageFalloffWithRadius +0x38, CauseFireEffectOnHitCreatures +0x65 (PDB +0x69, ExplosionRings 12 bytes in
 //         retail). Retail CThing: interface bitset +0x20 (TC 0x89 = CTCBurntEffect: word +0x30 bit 9), map +0x44,
 //         ThingTypeFlags +0x6C (bit 3 tested here).
+// Class (account C, 2026-12-25): the shared engine/CIntelligentPointer.h and std::vector in place of the local copies; the class table it writes has the one function of Fable.exe's (the deleting destructor).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_BASE_OBJECT
 #include "fable_compiler.h"
+#include "engine/CBaseObject.h"
 #include "engine/EDamageAttribute.h"                // NF70 (round 7, q10800): the attribute parameter is the PDB enum, as engine/CHitParameters.h declares it
 class CTCBase;
 class CTCParamsBase;
-class CBaseObject;
 class CThing;
 namespace NHitLocations { class CHitLocation; }
 
@@ -58,9 +63,9 @@ enum ETCInterfaceType { };                                   // CTCBase interfac
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CThing {
+class CThing : public CBaseObject {
 public:
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004();
+    virtual void v002(); virtual void v003(); virtual void v004();
     virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
     virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014();
     virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
@@ -74,7 +79,7 @@ public:
     virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059();
     virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064();
     virtual void OnHit(CHitParameters& hit);        // slot 65 (+0x104)
-    unsigned char _pad04[0x20 - 0x04];
+    unsigned char _pad08[0x20 - 0x08];
     unsigned long UsingComponents[9];               // +0x20 bitset<274>
     CInterfaceMap Interfaces;                       // +0x44
     unsigned char _pad54[0x18];
@@ -105,23 +110,8 @@ namespace NPhysicsHelpers { C3DVector __fastcall GetClosestPointOnFiniteLineToPo
 // Naming (NF439 gen, 2026-11-25): callee 0x008F5BA0 binds its PDB spelling ?GetPerpendicularDistanceFromFiniteLine@NPhysicsHelpers@@YIMABVC3DVector@@00@Z (T1 target; was the free stand-in ?Geometry_DistancePointToLineSegment@@YIMABVC3DVector@@00@Z).
 namespace NPhysicsHelpers { float __fastcall GetPerpendicularDistanceFromFiniteLine(C3DVector const& lineStart, C3DVector const& lineEnd, C3DVector const& point); }
 
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                // +0x04
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    void SetPItem(CBaseObject* item);               // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
-template <class T> struct CRetailVector {           // STLport vector (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    void push_back(const T& value);                 // 0x004AD520
-};
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
 
 class CExplosionDef { public:
     unsigned char _pad00[0x38];
@@ -150,7 +140,7 @@ public:
     unsigned char Emitters[12];                     // +0x40
     long ExplosionEvolutionTimer;                   // +0x4c
     long CurrentExplosionRing;                      // +0x50
-    CRetailVector<CIntelligentPointer<CThing> > HitThings;   // +0x54
+    std::vector<CIntelligentPointer<CThing> > HitThings;   // +0x54
     float GetDistanceFromMeAsRatioOfDamageRadius(const CThing* thing) const
     {
         return NPhysicsHelpers::GetPerpendicularDistanceFromFiniteLine(StartPos, EndPos, thing->GetPos()) / DamageRadius;

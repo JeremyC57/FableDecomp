@@ -1,0 +1,15 @@
+LEAFEQ_EH funclet: label $L622 in HEAD, $L1123 in new, at section 1 (.text$x) +0x3a
+LEAFEQ_EH map line used: ??0CActivationReceptor_00c38b20@@QAE@XZ -> ??0CInstance@@QAE@XZ
+LEAFEQ_EH map line used: ??0CScriptEntry_00c39290@@QAE@PAX0@Z -> ??0CInstanceFinalMailbox@@QAE@PAUCMessageQueue@@J@Z
+LEAFEQ_EH map line used: ??0CScriptEntry_00c39450@@QAE@PAX0@Z -> ??0CInstanceFormatMailbox@@QAE@PAUCMessageQueue@@J@Z
+LEAFEQ_EH map line used: ??0CScriptEntry_00c39610@@QAE@PAX0@Z -> ??0CInstanceFrameMailbox@@QAE@PAUCMessageQueue@@J@Z
+LEAFEQ_EH map line used: ??0CScriptEntry_00c397d0@@QAE@PAX0@Z -> ??0CInstanceStartMailbox@@QAE@PAUCMessageQueue@@J@Z
+LEAFEQ_EH map line used: ??0CScriptEntry_00c39990@@QAE@PAX0@Z -> ??0CInstanceStopMailbox@@QAE@PAUCMessageQueue@@J@Z
+LEAFEQ_EH map line used: ??0CSlotTable_00c39f10@@QAE@XZ -> ??0?$PKCOneShotQueue@VCInstanceFormatMessage@@@@QAE@XZ
+LEAFEQ_EH map line used: ??0CSlotTable_00c3a110@@QAE@XZ -> ??0?$PKCOneShotQueue@VCInstanceFrameMessage@@@@QAE@XZ
+LEAFEQ_EH map line used: ??0CSlotTable_00c3a310@@QAE@XZ -> ??0?$PKCOneShotQueue@USInstanceStartMessage@@@@QAE@XZ
+LEAFEQ_EH map line used: ??0CUnprovenBase_00c39d30@@QAE@XZ -> ??0?$PKCOneShotQueue@VCInstanceFinalMessage@@@@QAE@XZ
+LEAFEQ_EH map line used: ??0CUnprovenBase_00c3a520@@QAE@XZ -> ??0?$PKCOneShotQueue@VCInstanceStopMessage@@@@QAE@XZ
+LEAFEQ_EH map line used: __ehhandler$??0CActivationReceptor_00c38b20@@QAE@XZ -> __ehhandler$??0CInstance@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 10 in HEAD, 15 in new
+LEAFEQ PASS (--eh: leaf 265 bytes, 2 tied and 0 named sections, 158 bytes, 31 relocations, 12 map lines used)

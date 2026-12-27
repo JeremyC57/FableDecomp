@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/b2/CEngine_SetScreenColourFilter_00b23ec0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_SetScreenColourFilter_00b23ec0.cpp
+@@ -13,16 +13,19 @@
+ #include "engine/CEngineColourFilterSettings.h"
+ #include "engine/CEngine.h"
+ 
+-struct SScreenEffectState_01436e40 {
+-    unsigned char       _pad[0x0c];
+-    unsigned char       m_filterLocked;            // +0x0c
+-    unsigned char       _pad0d[3];
+-    CEngineColourFilterSettings m_filter;          // +0x10 (CEngineScreenEffectColourFilter::Settings)
+-};
+-extern SScreenEffectState_01436e40* g_pScreenEffectState_01436e40;   // 0x01436E40
++#define FABLE_RETAIL_CENGINESCREENEFFECTCOLOURFILTER
++#define FABLE_RETAIL_CENGINESCREENEFFECTCOLOURFILTER_MEMBERS
++#include "engine/CEngineScreenEffectColourFilter.h"
++namespace NEngineInternal { extern CEngineScreenEffectColourFilter* GPScreenEffectColourFilter; }   // 0x01436E40
++
++// FableWin.pdb ?SetFilterSettings@CEngineScreenEffectColourFilter@@QAEXABVCEngineColourFilterSettings@@@Z; retail expands it here.
++inline void CEngineScreenEffectColourFilter::SetFilterSettings(const CEngineColourFilterSettings& settings)
++{
++    if (!ForceColourFilter)
++        Settings = settings;
++}
+ 
+ void CEngine::SetScreenColourFilter(const CEngineColourFilterSettings& filter)
+ {
+-    if (!g_pScreenEffectState_01436e40->m_filterLocked)
+-        g_pScreenEffectState_01436e40->m_filter = filter;
+-}
+\ No newline at end of file
++    NEngineInternal::GPScreenEffectColourFilter->SetFilterSettings(filter);
++}

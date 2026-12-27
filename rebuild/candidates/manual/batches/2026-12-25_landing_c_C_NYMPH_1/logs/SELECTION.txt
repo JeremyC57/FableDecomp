@@ -1,0 +1,5 @@
+SELECTION_CHANGE 008ca960 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z
+SELECTION_CHANGE 008ca9c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z
+SELECTION_CHANGE 008ca9e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z
+SELECTION_CHANGE 008caad0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@ABV0@@Z
+SELECTION_CHANGE summary: 9 rows measured, 5 unchanged, 4 changed, 0 not measured

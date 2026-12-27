@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	0043a2a0	split_fixable	->	agree_pdb	1	?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z
+MOVE	00a643b0	standin	->	agree_pdb	1	?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ
+MOVE	01223dc0	standin	->	agree_std	1	_$E1
+MOVE	013979e8	split_fixable	->	agree_pdb	1	
+MOVE	013b89fc	split_fixable	->	agree_pdb	1	
+MOVE	013bca28	split_fixable	->	agree_pdb	1	
+MOVE	013d28d4	split_fixable	->	agree_pdb	1	
+MOVE	013d28d8	split_fixable	->	agree_pdb	1	
+MOVE	01436e48	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

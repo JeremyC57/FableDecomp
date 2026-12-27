@@ -1,0 +1,4 @@
+stand-in 008c91b0 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008c94d0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008c95b0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+CALLTARGETS C_ACTION_2: 125 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

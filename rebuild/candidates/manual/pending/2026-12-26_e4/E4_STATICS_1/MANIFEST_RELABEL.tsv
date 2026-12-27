@@ -1,0 +1,52 @@
+address	module	name	manifest_name_now	manifest_module_now
+0121a040	_global	`dynamic initializer for 'GForcedStaticMapUpdateList''	g_CStatic_012289b0_012289b0	_static_init
+0121a110	_global	`dynamic initializer for 'error''	g_CStatic_01228a50_01228a50	_static_init
+0121a430	CTBaseSingletonNoDefaultAlloc<CQuestManager>	`dynamic initializer for 'PClass''	g_CStatic_01228ca0_01228ca0	_static_init
+0121a6d0	NUISystem::CHoverable	`dynamic initializer for 'GAlreadyHovered''	g_list_013b8ad4	_static_init
+0121ae40	CAnimationEntry	`dynamic initializer for 'RegisteredComponentsByToken''	g_tree_013b8c1c	_static_init
+0121ae80	CAnimationEntry	`dynamic initializer for 'RegisteredComponentsByType''	g_CStatic_01229120_01229120	_static_init
+0121dfb0	CPhysicalPrimitiveInit	`dynamic initializer for 'RegisteredPrimitives''	g_CStatic_01229210_01229210	_static_init
+0121e070	CCreatureActionBase	`dynamic initializer for 'RegisteredActions''	g_tree_013ba8c8	_static_init
+0121e0b0	_global	`dynamic initializer for 'DEFAULT_CAMERA_MODE_DEF''	g_CStatic_01229340_01229340	_static_init
+0121e180	CTBaseSingleton<CSkeletalMorphResourceManager>	`dynamic initializer for 'PClass''	g_CStatic_01229400_01229400	_static_init
+0121e440	NAnimationEvents	`dynamic initializer for 'PGameEventManager''	g_CStatic_01229560_01229560	_static_init
+0121e450	NAnimationEvents	`dynamic initializer for 'PSoundEventManager''	g_CStatic_012295a0_012295a0	_static_init
+0121ed80	CTCCreatureModeManager::CModeBase	`dynamic initializer for 'BaseFilter''	g_CStatic_01229a10_0122ffcc	_static_init
+0121f1a0	CTCAIScratchpad	`dynamic initializer for 'GossipVillages''	g_tree_013bae50	_static_init
+0121f1e0	CTCAIScratchpad	`dynamic initializer for 'GossipFactions''	g_tree_013bae5c	_static_init
+0121f740	_global	`dynamic initializer for 'SThingNullName''	g_CCharString_013bafcc	_static_init
+01224290	CTexture	`dynamic initializer for 'BlankTexture''	g_CStatic_0122aa00_0122aa00	_static_init
+012244e0	NParticleEngine	`dynamic initializer for 'PEnvironmentInteraction''	g_CStatic_0122ac30_0122ac30	_static_init
+012248d0	CEngineClothSimulationMeshBase	`dynamic initializer for 'StaticParticleSims''	g_CStatic_0122ad80_0122ad80	_static_init
+01228930	_global	`dynamic atexit destructor for 'GGame''	`dynamic atexit destructor for 'GGame'`	_global
+012289b0	_global	`dynamic atexit destructor for 'GForcedStaticMapUpdateList''	_$E2	_global
+01228a50	_global	`dynamic atexit destructor for 'error''	Nop_ret0_01228a50	_global
+01228bf0	CGameJoystickManager	`dynamic atexit destructor for 'PClass''	Release_013b89a0	_global
+01228eec	_global	`dynamic atexit destructor for 'TITLE_NAME''	AtexitDtor_CCharString_at_013b8b4c_01228eec	_global
+01228f4d	_global	`dynamic atexit destructor for 'WEAPONS_SUBTITLE''	AtexitDtor_CCharString_at_013b8b70_01228f4d	_global
+01228f57	_global	`dynamic atexit destructor for 'CLOTHES_SUBTITLE''	AtexitDtor_CCharString_at_013b8b74_01228f57	_global
+01228f61	_global	`dynamic atexit destructor for 'ITEMS_SUBTITLE''	AtexitDtor_CCharString_at_013b8b78_01228f61	_global
+012290c0	CAnimationEntry	`dynamic atexit destructor for 'RegisteredComponentsByToken''	BinaryTree_RefcountedNode_Deleter_012290c0	_unattributed
+01229250	_global	`dynamic atexit destructor for 'UNKNOWN_THREAT_OPINION_SOURCE''	AtexitDtor_CCharString_at_013ba898_01229250	_global
+012292e0	CCreatureActionBase	`dynamic atexit destructor for 'RegisteredActions''	CSoundPair_Tree_Deleter_012292e0	_unattributed
+012294a0	CTCWife	`dynamic atexit destructor for 'CourtingAdviceGroupNames''	CreateCRC	CFontBankStateBlock
+012294d0	CTCTrophy	`dynamic atexit destructor for 'InstructionsText''	InstructionsText'` (the TU-local _$E2 of row 0x0121E3A0's TU; never bind _$E names)	`dynamic atexit destructor for 'CTCTrophy
+01229560	NAnimationEvents	`dynamic atexit destructor for 'PGameEventManager''	Release_013babb4	_global
+012295a0	NAnimationEvents	`dynamic atexit destructor for 'PSoundEventManager''	Release_013babbc	_global
+012295f0	COpinionReactionManager	`dynamic atexit destructor for 'AttitudeStrings''	CreateCRC	CFontBankStateBlock
+01229a20	CTCCreatureModeManager	`dynamic atexit destructor for 'RegisteredModes''	FreeGlobal_0x13bad44_01229a20	_global
+01229d00	CTCAIScratchpad	`dynamic atexit destructor for 'GossipVillages''	List_RecursiveDestroy_Deleter2_01229d00	_unattributed
+01229d60	CTCAIScratchpad	`dynamic atexit destructor for 'GossipFactions''	List_RecursiveDestroy_Deleter3_01229d60	_unattributed
+01229df0	CTCOracleMinigame	`dynamic atexit destructor for 'SymbolStrings''	CreateCRC	CFontBankStateBlock
+0122a1c0	_global	`dynamic atexit destructor for 'SThingNullName''	AtexitDtor_CCharString_at_013bafcc_0122a1c0	_global
+0122a680	_global	`dynamic atexit destructor for 'GSystemManager''	AtexitDtor_CSystemManager_at_013ca618_0122a680	_global
+0122a9e0	_global	`dynamic atexit destructor for 'GInkeyBuffer''	AtexitDtor_CInitBaseClass_at_013cb2f8_0122a9e0	_global
+0122a9f0	_global	`dynamic atexit destructor for 'GScratchBuffer''	AtexitDtor_CInitBaseClass_at_013cb498_0122a9f0	_global
+0122aa00	CTexture	`dynamic atexit destructor for 'BlankTexture''	Release_013cb4fc	_global
+0122ac30	NParticleEngine	`dynamic atexit destructor for 'PEnvironmentInteraction''	Release_013d2e2c	_global
+0122ad80	CEngineClothSimulationMeshBase	`dynamic atexit destructor for 'StaticParticleSims''	_$E2	_global
+0122add0	_global	`dynamic atexit destructor for 'g_soundLock''	Static_operator_new_00c1c820_on_0143bafc_0122add0	_global
+0122ade0	_global	`dynamic atexit destructor for 'g_lock_0143bb14''	Static_operator_new_00c1c820_on_0143bb14_0122ade0	_global
+0122adf0	_global	`dynamic atexit destructor for 'g_DefaultAllocator''	Static_CBase_on_0143bb34_0122adf0	_global
+0122ae30	_global	`dynamic atexit destructor for 'g_OpenAL''	Static_CEngineWaterRenderer_Destructor_on_0143bdb0_0122ae30	_global
+0122aef0	_global	`dynamic atexit destructor for 'NPCAttitudeStrings''	CreateCRC	CFontBankStateBlock

@@ -1,0 +1,7 @@
+007f06b0.obj ??_7CCombatAction_GenericStrikeResponseKnockdownRecover@@6B@ retail 0127191c slots 81 OK notes 0
+  0 OK 007f05f0 ??_ECCombatAction_GenericStrikeResponseKnockdownRecover@@UAEPAXI@Z ??_G bytes EQ (30)
+007f06b0.obj ??_7CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@6B@ retail 01271bac slots 81 OK notes 0
+  0 OK 007f06b0 ??_ECCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z ??_G bytes EQ (30)
+007f06b0.obj ??_7CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@6B@ retail 01271a64 slots 81 OK notes 0
+  0 OK 007f0640 ??_ECCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

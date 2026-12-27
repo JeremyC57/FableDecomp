@@ -1,5 +1,5 @@
-// CSoundEventManager::CountPlayingEvents() -- under the module lock, counts the active events of the pool at +0x5c that are playing on a physical or a virtual player
-// Leaf: ?CountPlayingEvents@CSoundEventManager@@QAEJXZ
+// CSoundEventManager::GetPlayingEventCount() -- under the module lock, counts the active events of the pool at +0x5c that are playing on a physical or a virtual player
+// Leaf: ?GetPlayingEventCount@CSoundEventManager@@UAEIXZ
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Flags: /EHsc
 // Naming (sweep1, 2026-10-25): libpk class set CSoundEventManager (vtable 0x012B2748) / CSoundEventSet (its +0x2C
@@ -22,38 +22,34 @@
 //   four callee-saved registers hold this, the index, the pool and the event) read back after the lock destructor;
 //   `a && (b || c)` gives the je/jne/je chain into the shared increment.
 // Label correction: the catalog's `Inventory_CountEquippedItems` is propagated.
+// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?CountPlayingEvents@CSoundEventManager@@QAEJXZ. It is slot 31 of the table 0x012B2748, and the slot has this name in the
+//   class record of LHA::CEngine in both PDBs (libpk/CSoundEventManager.h). The classes come from the shared headers.
+#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG      // the element type as the pool's Get 0x00C13620 has it
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES
+#define FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL
+#define FABLE_RETAIL_CSOUNDEVENTSET_FINDWITHFIELD
+#define FABLE_RETAIL_CSOUNDEVENTGROUP
+#define FABLE_RETAIL_CSOUNDEVENT_KEYFIELDS
+#define FABLE_RETAIL_CSOUNDEVENT_ISACTIVE
+#define FABLE_RETAIL_CSOUNDEVENT_STATE_TESTS
+#define FABLE_RETAIL_CPOOLEDRESOURCE_DEACTIVATE
+#include "engine/LHA_CEventPlayOptions.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+#include "libpk/CSoundEventManager.h"
+#include "libpk/CSoundEventGroup.h"
+#include "libpk/CPooledResource.h"
+extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
-
-struct CSoundEvent {                  // 0xb4 bytes
-    long IsActive() const;                       // 0x00C20840
-    long IsPlayingPhysical();              // 0x00C20F20 (state 6)
-    long IsVirtualPlayback();               // 0x00C20F40 (state 5)
-    bool IsPlaying() { return IsPlayingPhysical() || IsVirtualPlayback(); }
-};
-
-struct CSoundEventPool {                   // +0x5c: PKCFrallocStatic<CSoundEvent>
-    long m_0;
-    unsigned long m_count;                 // +4 (= +0x60)
-    CSoundEvent* Get(unsigned long index);   // 0x00C13620
-};
-
-struct CSoundEventManager {
-    unsigned char _pad[0x5c];              // vtable 0x012B2748, the event set at +0x2c
-    CSoundEventPool m_events;               // +0x5c
-    unsigned long GetNumEvents() { return m_events.m_count; }
-    CSoundEvent* GetEvent(unsigned long index) { return m_events.Get(index); }
-    long CountPlayingEvents();
-};
-
-long CSoundEventManager::CountPlayingEvents()
+unsigned int CSoundEventManager::GetPlayingEventCount()
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    long count = 0;
+    unsigned int count = 0;
     for (unsigned long i = 0; i < GetNumEvents(); ++i) {
         CSoundEvent* event = GetEvent(i);
-        if (event->IsActive() && event->IsPlaying())
+        if (event->IsActive() && (event->IsPlayingPhysical() || event->IsVirtualPlayback()))
             ++count;
     }
     return count;

@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C2B130 (PKCTRItemAdapter<CResourceEntry>, the adapter of PKCTRList<CResourceEntry>::ForEach): the visitor gets the item, not the entry
+// Behaviour test for 0x00C2B130 (PKCTRItemAdapter<CResourceWorld>, the adapter of PKCTRList<CResourceWorld>::ForEach): the visitor gets the item, not the entry
 #include <cstdio>
 #include <cstdlib>
 #include <new>

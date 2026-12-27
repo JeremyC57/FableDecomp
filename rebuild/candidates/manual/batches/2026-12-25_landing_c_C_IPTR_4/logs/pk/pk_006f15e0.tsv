@@ -1,0 +1,9 @@
+# leaf ??$swap@VCProng@CDefendingCombatantInfo@@@std@@YIXAAVCProng@CDefendingCombatantInfo@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CProng@CDefendingCombatantInfo@@QAE@XZ
+EQ	EQ	00668b80	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	006ef410	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z
+EQ	EQ	004d6915	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+EQ	EQ	006eff60	b,c	pickany	77	77	n	n	??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	??4CProng@CDefendingCombatantInfo@@QAEAAV01@ABV01@@Z

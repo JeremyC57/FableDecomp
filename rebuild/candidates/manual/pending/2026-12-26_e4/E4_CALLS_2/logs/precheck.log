@@ -1,0 +1,44 @@
+[gate_slot] slot 1 04:56:26 nice -n 10 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/codex_review/kits/E4_CALLS_2 $S/lanes/ED4/out_E4_CALLS_2
+fatal: not a git repository (or any of the parent directories): .git
+[step 0] 04:56:27 +1s
+[step 0b] 04:56:39 +13s
+[step 0e] 04:56:41 +15s
+header snapshot: 59 staged sources / tests (0 new); HDR_AS_HEAD 34 rows
+[step 1] 04:56:42 +16s
+include_gate: 59 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 7 src/compiled include(s) checked in 116 file(s)
+placeholder_gate: 61 staged files, 0 new placeholder identifiers
+[step 1e] 04:56:47 +21s
+header policy: 59 staged sources / tests, 0 gained warnings, 4 notes (HDR_GATE.txt)
+[step 1b] 04:56:48 +22s
+catalog edits 11
+oracle edits 5
+rows: 0; owners: 57
+[step 2] 04:56:48 +22s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 15 rows
+manifest gaps added 0 of 0
+flags pre-existing (Flags line as at HEAD, catalog not edited)
+  1
+  ('006ab0e0', "source '(none)' catalog ''")
+flags bad 0
+manifest bad []
+[step 2b] 04:56:52 +26s
+strict headers: 57 rows, 34 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 57 owners, 0 the regrade refuses
+[step 3] 04:56:54 +28s
+table lines 37 to apply; 0 adds already in the table
+{'rewitness': 5, 'delete': 24, 'add': 8} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 6 replaced (in-place rows) 11
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 742, now 742; widened or new 0
+respelt selves 17; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3b] 04:56:55 +29s
+# residual binders: 0
+[step 8] 04:57:22 +56s
+moves 26 expected 26
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 04:57:34 +68s
+KIT_E4_CALLS_2_PRECHECK_PASS

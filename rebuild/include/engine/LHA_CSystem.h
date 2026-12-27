@@ -44,6 +44,11 @@ public:
 };
 class CInitialiseMusicOptions {
 public:
+#ifdef FABLE_RETAIL_LHA_CINITIALISEMUSICOPTIONS_CTOR
+    // Opt-in (rows 0x00A3EF00, 0x00C08800, 0x00C087C0): FableWin.pdb and Ego_r.pdb declare both.
+    CInitialiseMusicOptions();                                 // 0x00C08800
+    void SetGainSendFader(unsigned int fader, bool enable);    // 0x00C087C0
+#endif
     unsigned short GainSendFaders, PitchSendFaders;
     unsigned int OutputPCMBufferCount, OutputPCMBufferSampleSize;
     unsigned int OutputPCMPreloadBufferCount, DiskByteGranularity;

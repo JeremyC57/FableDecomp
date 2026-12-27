@@ -33,6 +33,14 @@
 #define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE
 #define FABLE_RETAIL_STLP_SET_FIND_TEMPLATE
 #define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CMANAGEDTEXTURE_LOCK
+#define FABLE_RETAIL_CMANAGEDTEXTURE_CTOR_INLINE
+#define FABLE_RETAIL_CMANAGEDTEXTUREOWNER_CTOR_INLINE
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CCOMPOSITESURFACECACHE_RELEASETEXTURE
+#define FABLE_RETAIL_CCOMPOSITESURFACECACHE_SETCURRENTMORPH
+#define FABLE_RETAIL_CCOMPOSITESURFACECACHE_ISMULTIPLETEXTURES
 #include "rebuild_abi.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
@@ -45,6 +53,7 @@
 #include "engine/CRGBColour.h"
 #include "engine/CEngine.h"
 #include "engine/CEngineResourceManager.h"
+#include "engine/CCompositeSurfaceCache.h"
 #include "fable_string.h"
 
 double __fastcall GFGetTime();                                   // 0x009E1BC0 ?GFGetTime@@YINXZ
@@ -96,50 +105,6 @@ inline const CGraphicInfo* CGraphicDataBank::PeekGraphic(unsigned long index) co
     return index < GraphicList.size() ? &GraphicList[index] : 0;
 }
 
-enum ECompositeBlendType { };
-class CCompositeBlendDesc {
-public:
-    unsigned long       TextureIndex;
-    ECompositeBlendType BlendType;
-    CRGBColour          DiffuseColour;
-    CRGBColour          SpecularColour;
-};
-class CEngineTextureMorph {
-public:
-    CEngineTextureMorph() : OriginalTextureIndex(0), MorphID(0) { }
-    long                             OriginalTextureIndex;
-    long                             MorphID;
-    std::vector<CCompositeBlendDesc> Blends;
-};
-class CManagedTextureData;
-class CManagedTexture : public CBaseClass {
-public:
-    CManagedTexture() { }
-    virtual ~CManagedTexture();
-    bool Release();
-    CIVCountedPointer<CManagedTextureData> Data;
-};
-class CEngineSurfaceCompositionManager;
-class CCompositeSurfaceCache : public CManagedTextureOwner {
-public:
-    CCompositeSurfaceCache(CEngineSurfaceCompositionManager& owner) : Owner(owner), BankFileIndex(0), LastUsedFrame(0) { }
-    virtual ~CCompositeSurfaceCache();                           // 0x00B2B910
-    virtual void ReleaseTexture();
-    void SetCurrentMorph(const CEngineTextureMorph& morph) { CurrentMorph = morph; }
-    CEngineTextureMorph& GetCurrentMorph() { return CurrentMorph; }
-    bool IsMultipleTextures() const { return CurrentMorph.Blends.size() > 1; }
-private:
-    CEngineSurfaceCompositionManager& Owner;
-    CEngineTextureMorph CurrentMorph;
-    CEngineTextureMorph CachedMorph;
-    unsigned long       MipmapLevel;
-    CGraphicFrame       GraphicFrame;
-    CManagedTexture     ManagedTexture;
-    unsigned long       BankFileIndex;
-    unsigned long       LastUsedFrame;
-    double              TimeStamp;
-};
-
 namespace NEngineInternal {
 extern CEngine* GPEngine;                                        // 0x01436EA4
 extern CEngineResourceManager* GPResourceManager;                // 0x01436E98
@@ -162,6 +127,12 @@ private:
     bool             RequiresCopy;                               // +0x10d5
     unsigned char    _pad_0x10d6[0x10dc - 0x10d6];
 };
+
+// 0x00B2C400, in the same source file as this function (FableWin.pdb: engine_surface_composition_manager.obj); expanded below
+CCompositeSurfaceCache::CCompositeSurfaceCache(CEngineSurfaceCompositionManager& owner)
+    : Owner(&owner), CurrentMorph(0, 0), CachedMorph(0, 0), BankFileIndex(0), LastUsedFrame(0)
+{
+}
 
 void CEngineSurfaceCompositionManager::UpdateDiskCache(const CArray<CEngineTextureMorph>& all_morphs, bool use_timeout, float timeout, const std::set<long>* limit_to_textures)
 {

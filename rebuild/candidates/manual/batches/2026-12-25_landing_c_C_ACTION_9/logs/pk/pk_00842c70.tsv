@@ -1,0 +1,5 @@
+# leaf ??0CCreatureAction_ShopkeeperGetOut@@QAE@AAVCThingCreatureBase@@PAVCTCShop@@ABVC3DVector@@ABVCRightHandedSet@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	0049cf80	b,c	pickany	43	43	n	n	??0CRightHandedSet@@QAE@ABV0@@Z
+EQ	EQ	0084ac40	b,c	pickany	30	30	n	y	??_GCCreatureAction_ShopkeeperGetOut@@UAEPAXI@Z

@@ -1,0 +1,24 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13870 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 1621 landed candidate objects
+orphan check: preprocessor cache 1127 hits, 597 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1621 hits (103 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_SummonerCharge@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerChargeOutOf@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerChargeOutOf@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerChargeSuccess@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerLightningIdle@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_SummonerCharge@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_SummonerChargeInto@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_SummonerChargeSuccess@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_SummonerLightningIdle@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCreatureActionBase@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SummonerCharge_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_SummonerCharge@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SummonerLightningIdle_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_SummonerLightningIdle@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_SummonerCharge@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_SummonerChargeSuccess@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_SummonerLightningIdle@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetActionCode@CCurrentAction@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CCreatureAction_SummonerChargeSuccess@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetAsInDanger@CTCStealth@@QAEXPAVCThing@@J@Z: 0 landed objects define or reference it, 0 not cleared

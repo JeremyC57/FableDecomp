@@ -1,15 +1,11 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c34780(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+// CPKRiffReader deleting destructor (slot 0 of 0x012B4FAC).
+// Leaf: ??_GCPKRiffReader@@UAEPAXI@Z
+// Naming (R1, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C34790.
+#include "libpk/CPKRiffReader.h"
+namespace {   // Fidelity: scaffolding, not retail
+CPKRiffReader* MakeOne()
 {
-    CLandscapeBackgroundPatch_dtor_00c34780(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    return new CPKRiffReader;
+}
 }

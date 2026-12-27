@@ -1,0 +1,37 @@
+moves 34 expected 34
+
+MOVE	004c2e90	split_fixable	->	agree_pdb	1	??1C3DAnimationInterpolator@@UAE@XZ
+MOVE	00adebc0	split_fixable	->	agree_pdb	1	?CalculateMatrix@C3DBoundingBox@@QBEXAAVCMatrix3x4@@@Z
+MOVE	00b31fe0	split_unknown	->	split_fixable	2	?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+MOVE	00b32f70	split_unknown	->	split_fixable	2	?AddRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+MOVE	00b32ff0	split_unknown	->	split_fixable	2	?AddRepeatedZSprite@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
+MOVE	00b8ff00	split_fixable	->	agree_pdb	1	??0CEngineInternalPrimitiveBase@@QAE@JK@Z
+MOVE	00b93b30	split_fixable	->	agree_pdb	1	?AddPrimitive@CEngineSceneMap@@AAEXAAVCEngineInternalPrimitiveBase@@ABVC2DVector@@M@Z
+MOVE	00b94d30	split_unknown	->	agree_pdb	1	?AddPrimitive@CEngineScene@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z
+MOVE	00b98d50	rtti_identified	->	agree_pdb	1	?GetBoundingBoxTransform@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NAAVCMatrix3x4@@@Z
+MOVE	00b98de0	rtti_identified	->	agree_pdb	1	?CollectStats@CEngineInternalPrimitiveRepeatedStaticMesh@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z
+MOVE	00b991d0	split_unknown	->	agree_pdb	1	?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+MOVE	00b99bb0	rtti_identified	->	agree_pdb	1	?IsInsideFrustum@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NABVCEngineCamera@@_N@Z
+MOVE	00b9ab30	split_unknown	->	agree_pdb	1	?AddRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+MOVE	00b9c660	split_fixable	->	agree_pdb	1	??1CEngineInternalPrimitiveOcclusionBase@@UAE@XZ
+MOVE	00b9c710	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveRepeatedStaticMesh@@UAEPAXI@Z
+MOVE	00ba80f0	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveStaticMesh@@UAEPAXI@Z
+MOVE	00ba81b0	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitive2DStaticMesh@@UAEPAXI@Z
+MOVE	00ba8210	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveStaticMeshFromFile@@UAEPAXI@Z
+MOVE	00baa2b0	split_fixable	->	agree_pdb	1	??1CEngineInternalPrimitiveMorphInfo@@QAE@XZ
+MOVE	00baa380	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveMorphedStaticMesh@@UAEPAXI@Z
+MOVE	00baba70	split_unknown	->	agree_pdb	1	?AddRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
+MOVE	00bac6e0	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveRepeatedZSprite@@UAEPAXI@Z
+MOVE	00bacdd0	split_fixable	->	agree_pdb	1	?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z
+MOVE	00bc67d0	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveGroup@@UAEPAXI@Z
+MOVE	00bd9250	split_fixable	->	agree_pdb	1	??1CEngineInternalPrimitiveAnimatedMesh@@UAE@XZ
+MOVE	00bd94c0	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveAnimatedMesh@@UAEPAXI@Z
+MOVE	00bd96f0	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitive2DAnimatedMesh@@UAEPAXI@Z
+MOVE	00bd9920	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveAnimatedMeshFromFile@@UAEPAXI@Z
+MOVE	00bd9a40	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAXI@Z
+MOVE	00bd9a70	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAXI@Z
+MOVE	00bebc50	split_fixable	->	agree_pdb	1	??1CEngineInternalPrimitiveMeshBase@@UAE@XZ
+MOVE	00bec680	split_fixable	->	agree_pdb	1	?CollectStats@CEngineInternalPrimitiveMeshBase@@SIXABVC3DMeshInfo@@AAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z
+MOVE	012a3f4c	rtti_conflict	->	agree_pdb	1	
+MOVE	012a524c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

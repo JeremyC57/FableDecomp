@@ -1,0 +1,6 @@
+# leaf ??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_SheatheWeapons@@UAE@XZ
+EQ	EQ	008cbf00	b,c	strong	63	63	n	n	??0CCreatureAction_SummonerSheatheWeapon@@QAE@AAVCThingCreatureBase@@@Z
+EQ	EQ	008cc3f0	b,c	pickany	30	30	n	y	??_GCCreatureAction_SheatheWeapons@@UAEPAXI@Z
+EQ	EQ	008cc4e0	b,c	pickany	30	30	n	n	??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z

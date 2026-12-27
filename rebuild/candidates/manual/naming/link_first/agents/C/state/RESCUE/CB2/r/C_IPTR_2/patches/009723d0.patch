@@ -1,0 +1,72 @@
+diff --git a/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage2_IsRunnable_009723d0.cpp b/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage2_IsRunnable_009723d0.cpp
+index 2e9032a..4f14e34 100644
+--- a/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage2_IsRunnable_009723d0.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage2_IsRunnable_009723d0.cpp
+@@ -13,6 +13,19 @@
+ // into the JackOfBlades base pointer at +0x24; `mov al,1` / shared `xor al,al`. The three stage bodies differ
+ // only in the phase constant (0 / 1 / 4).
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_CDEFPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/ETCInterfaceType.h"
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
+ class CTCBase;
+ class CThing;
+ class CWorld;
+@@ -26,17 +39,14 @@ class CThingAICreature;
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ 
+-class CThingPlayerCreature : public CThing { };
++#include "stlport/fable_containers.h"
++#include "engine/CThingPlayerCreature.h"
+ 
+ class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01244344
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++class CThingCreatureBase;
+ 
+ // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+@@ -143,15 +153,10 @@ class CTCBoss { public:                                // interface 0xad
+     long GetBossPhase() const;                        // 0x007AED10
+ };
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+ 
+ struct CAIStateGroup_JackOfBladesBase : CAIStateGroupBase {
+     unsigned char _pad14[0x10];
+-    CIntelligentPointerCreature PTarget;        // +0x24
++    CIntelligentPointer<CThingCreatureBase> PTarget;        // +0x24
+ };
+ 
+ struct CAIStateGroup_JackOfBladesStage2 : CAIStateGroup_JackOfBladesBase {
+@@ -167,7 +172,7 @@ bool CAIStateGroup_JackOfBladesStage2::IsRunnable()
+     if (boss->GetBossPhase() == 1) {
+         CThing* player = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+         if (player) {
+-            PTarget = CIntelligentPointerCreature(player);
++            PTarget = CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)player);
+             SetupArena();
+             return true;
+         }

@@ -77,6 +77,7 @@
 #include "engine/CAppearanceModifierDef.h"
 #include "engine/CThingObjectDef.h"
 #include "engine/CThingBaseDef.h"
+#include "stlport/fable_vector_cwidestring_dtor.h"   // ~vector<CWideString> 0x00412130 is called, not copied here (kit C_UITABLES_4)
 
 CWideString FABLE_FASTCALL GFIntToWideString(long value);                       // 0x00405F00
 

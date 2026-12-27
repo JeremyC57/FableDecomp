@@ -1,0 +1,9 @@
+address	from	to	rule
+00925250	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in ai_state_group_kraken_attack.obj, own functions in combat_action_kraken_tentacle.obj; expanded in 0x00925170 (home_change.py MAY list)
+009252c0	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in ai_state_group_kraken_attack.obj, own functions in combat_action_kraken_tentacle.obj; expanded in 0x009251E0 (home_change.py MAY list)
+008e4b80	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in creature_modes.obj, own functions in combat_action_summoner.obj; expanded in 0x008DFEF0 (home_change.py MAY list)
+008cc370	NODUPLICATES	ANY	constructor written in the class: both PDBs have it in combat_action_summoner.obj, own functions in combat_action.obj; expanded in 0x008CBF00 (home_change.py MAY list)
+008cf920	NODUPLICATES	ANY	constructor written in the class: expanded in another source file, 0x009250F0 (CAIStateGroup_KrakenTentacleIdle::Update) (home_change.py MAY list)
+008abaa0	NODUPLICATES	ANY	destructor made by the compiler: attribute 0x107 in both PDBs (Ego_r.pdb, FableWin.pdb) (home_change.py MAY list)
+008cf990	NODUPLICATES	ANY	constructor written in the class: in Fable.exe it stands behind the last own function of the file (0x008CF8F0), among the functions made on demand (home_change.py MAY list)
+008cfa10	NODUPLICATES	ANY	constructor written in the class: in Fable.exe it stands behind the last own function of the file (0x008CF8F0), among the functions made on demand (home_change.py MAY list)

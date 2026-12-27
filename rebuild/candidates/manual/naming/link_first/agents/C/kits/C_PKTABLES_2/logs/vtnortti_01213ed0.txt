@@ -1,0 +1,16 @@
+??_7?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4ab8
+01213ed0.obj ??_7?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b4ab8 slots 18 OK notes 0
+  4 OK 00c30140 ??_E?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b4b00 starts here: its address is stored by the instruction at 00c30169
+??_7?$PKCTRList@USDriverRecord@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b49d8
+01213ed0.obj ??_7?$PKCTRList@USDriverRecord@@@@6B@ retail 012b49d8 slots 16 OK notes 0
+  4 OK 00c2f6a0 ??_E?$PKCTRList@USDriverRecord@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b4a18 starts here: its address is stored by the instruction at 00c2f6c6
+??_7CDriverRecordList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4b90
+01213ed0.obj ??_7CDriverRecordList@@6B@ retail 012b4b90 slots 18 OK notes 0
+  4 OK 00c303c0 ??_ECDriverRecordList@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b4bd8 starts here: its address is stored by the instruction at 00c3036d
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+01213ed0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

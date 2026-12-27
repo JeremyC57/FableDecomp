@@ -1,0 +1,3 @@
+004e3b6c.obj ??_7CTrollBattleDef@@6B@ retail 01242f0c slots 25 OK notes 0
+  0 OK 004e3bf2 ??_ECTrollBattleDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

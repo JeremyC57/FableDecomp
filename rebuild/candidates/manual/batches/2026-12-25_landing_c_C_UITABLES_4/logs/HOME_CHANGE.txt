@@ -1,0 +1,1 @@
+HOME_CHANGE 00401690 NODUPLICATES -> ANY, as measured (inline member of the class; Fable.exe has it expanded at 0x009AEF60 and 0x009AF480; only reference is slot 11 of the class table 0x0122D06C)

@@ -1,0 +1,56 @@
+diff --git a/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_CDrawAbilityButtonsPC_006579b0.cpp b/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_CDrawAbilityButtonsPC_006579b0.cpp
+index 381443b..aed0444 100644
+--- a/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_CDrawAbilityButtonsPC_006579b0.cpp
++++ b/rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_CDrawAbilityButtonsPC_006579b0.cpp
+@@ -1,29 +1,29 @@
+-// NPlayerGui::CDrawAbilityButtonsPC::CDrawAbilityButtonsPC(CPlayerGui*, std::vector<CDrawBase*>*) -- CDrawAbilityButtons(gui, list), own vtable, the button count at +0x28 set to 2
++// Leaf: ??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_CTOR
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONS_PASS23
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONSPC
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CEnginePrimitive2DSprite.h"
++#include "engine/NPlayerGui_CDrawAbilityButtons.h"
++// NPlayerGui::CDrawAbilityButtonsPC::CDrawAbilityButtonsPC(CPlayerGui&, std::vector<CDrawBase*>&) -- CDrawAbilityButtons(gui, list), own vtable, the button count at +0x28 set to 2
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006579B0, length 37 bytes.
+-// Callees: NPlayerGui::CDrawAbilityButtons::CDrawAbilityButtons(CPlayerGui*, vector<CDrawBase*>*) @ 0x00651A7E. Vtable 0x0125A7D8 =
++// Callees: NPlayerGui::CDrawAbilityButtons::CDrawAbilityButtons(CPlayerGui&, std::vector<CDrawBase*>&) @ 0x00651A7E. Vtable 0x0125A7D8 =
+ // NPlayerGui::CDrawAbilityButtonsPC (rtti-vtables.tsv). Shape: a speed body (the arguments are loaded into registers, not pushed through),
+-// the member store follows the vtable store. No PDB layout for the PC subclass; the member is named descriptively.
+-class CPlayerGui;
++// the member store follows the vtable store. The member is Columns of the base class (both PDBs).
+ 
+ namespace NPlayerGui {
+ 
+-class CDrawBase;
+-
+-class CDrawAbilityButtons { public:
+-    virtual void v00();
+-    unsigned char _body[0x28 - 4];                 // +0x04 .. +0x28: CDrawBase and the ability-button state
+-    CDrawAbilityButtons(CPlayerGui* gui, void* drawList);   // 0x00651A7E (vector<CDrawBase*>*)
+-};
+-
+-struct CDrawAbilityButtonsPC : CDrawAbilityButtons {   // vtable 0x0125A7D8
+-    virtual void v00();
+-    long m_buttonCount;                            // +0x28
+-    CDrawAbilityButtonsPC(CPlayerGui* gui, void* drawList);
+-};
+-
+-CDrawAbilityButtonsPC::CDrawAbilityButtonsPC(CPlayerGui* gui, void* drawList)
+-    : CDrawAbilityButtons(gui, drawList), m_buttonCount(2)
++CDrawAbilityButtonsPC::CDrawAbilityButtonsPC(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators)
++    : CDrawAbilityButtons(gui, illustrators)
+ {
++    Columns = 2;
+ }
+ 
+-}
+\ No newline at end of file
++}

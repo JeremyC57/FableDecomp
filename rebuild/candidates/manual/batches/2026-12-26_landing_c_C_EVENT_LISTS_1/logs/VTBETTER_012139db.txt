@@ -1,0 +1,12 @@
+  NEW_OK ??_7CAtmos@LHA@@6B@ 012b463c
+  NEW_OK ??_7CMixerConfiguration@LHA@@6B@ 012b2828
+  NEW_OK ??_7CSoundAtmos@@6B@ 012b46fc
+  NEW_OK ??_7CSoundAtmosChannelList@@6B@ 012b46b8
+  GONE_OK ??_7CEventContainer@@6B@ -> ??_7CSoundAtmosChannelList@@6B@ 012b46b8 in 00c2cbd0
+  GONE_OK ??_7CEventScript@@6B@ -> ??_7CSoundAtmos@@6B@ 012b46fc in 00c2cbd0
+  GONE_OK ??_7CFlagOverrideBase@@6B@ -> ??_7CMixerConfiguration@LHA@@6B@ 012b2828 in 012139db
+  GONE_OK ??_7CScriptRoot@@6B@ -> ??_7CAtmos@LHA@@6B@ 012b463c in 012139db
+  STOP NEW_WRONG ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@: ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail 012b2848 slots 16 BAD notes 0 | BINDING_BY_KIT 012b2848: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b2848 from the landed bindings; stored by the instruction at 00c15186 | BAD the address 012b2848 is no landed class table:
+  STOP NEW_WRONG ??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@: ??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail 012b4670 slots 17 BAD notes 0 | BINDING_BY_KIT 012b4670: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b4670 from the landed bindings; stored by the instruction at 00c2cda9 | BAD the address 012b4670 is no landed class
+  STOP GONE ??_7?$PKCTRList@UCEvent@@@@6B@: ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ is BAD in 012139db
+VTBETTER 012139db tables compared: HEAD 1 of 6, now 7 of 7; cured or new 4, gone 5, stopping 3

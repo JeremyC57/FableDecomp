@@ -1,0 +1,11 @@
+old	new	address	note
+??1CHeroAbilityStatPackage@@QAE@XZ	??1?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@QAE@XZ	00458b9d	the call / reference to 0x00451763 (respell_batch)
+??1CHeroAbilityStatWeight@@QAE@XZ	??1?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@QAE@XZ	00458b9d	the call / reference to 0x004517A4 (respell_batch)
+?CCreatureDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CCreatureDef@@UAEKXZ	006768c0	the self (respell_batch)
+?CCreatureDef_scalar_deleting_destructor@@YIPAXPAVCCreatureDef@@HI@Z	??_GCCreatureDef@@UAEPAXI@Z	006768d0	the self (respell_batch)
+?CCreatureDef_dtor@@YIXPAVCCreatureDef@@@Z	??1CCreatureDef@@UAE@XZ	006768d0	the call / reference to 0x006768F0 (respell_batch)
+?g_pHeapList_0143e964@@3PAUCDynamicObjectHeapBase@@A	?HeapList@CDynamicObjectHeapBase@@1PAV1@A	00f36c60	the call / reference to 0x0143E964 (respell_batch)
+??1T@@QAE@XZ	??1CDynamicObjectHeapBase@@UAE@XZ	00f36c90	the self (respell_batch)
+??_7T@@6B@	??_7CDynamicObjectHeapBase@@6B@	00f36c90	the call / reference to 0x01301CD4 (respell_batch)
+?RefCountedReleaseAllHeaps@CDynamicObjectHeapBase@@SAXXZ	?RefCountedReleaseAllHeaps@CDynamicObjectHeapBase@@SIXXZ	00f36cc0	the self (respell_batch)
+?g_pHeapList_0143e964@@3PAUCDynamicObjectHeapBase@@A	?HeapList@CDynamicObjectHeapBase@@1PAV1@A	00f36cc0	the call / reference to 0x0143E964 (respell_batch)

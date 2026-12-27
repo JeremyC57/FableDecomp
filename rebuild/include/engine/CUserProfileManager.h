@@ -190,6 +190,11 @@ public:
     // Ego_r / FableWin original public thiscall signature; native SaveGame 0x0047E2CA calls 0x0040BC50.
     void SetSaveSlotFileName(long slot, const CWideString& name);
 #endif
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_PROFILEACTIONS
+    // Opt-in (kit C_UITABLES_4, row 0x0059A238): Ego_r.pdb / FableWin.pdb, out of line in retail. Declarations only.
+    void DeleteProfile(const CWideString& profileName);                  // 0x00407040
+    void SetDefaultValuesForNewProfile();                                // 0x00409B70
+#endif
     void ProcessPendingTutorials();                                      // 0x0040BB30
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_GETPROFILEDIR
     // NF66 opt-in (rows 0x00596CCE / 0x00597006): Ego_r.pdb 0x00406C00 / FableWin.pdb 0x0187D400

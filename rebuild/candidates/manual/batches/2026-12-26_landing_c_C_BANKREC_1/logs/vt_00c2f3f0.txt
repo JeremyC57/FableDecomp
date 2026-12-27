@@ -1,0 +1,11 @@
+00c2f3f0.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
+  BINDING_BY_KIT 012b496c: HEAD binds no such name; HEAD's names of this address: ??_7CVtable_012b496c@@6B@, ??_7T@@6B@
+  BOUND 012b496c from the landed bindings; stored by the instruction at 00c2efe2, 00c2f250, 00c2f3e0
+  1 OK 00c2f460 ??_ECDriverRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b4974 starts here, stored by the instruction at 00c2f012
+00c2f3f0.obj ??_7CDriverRecordWriter@@6B@ retail 012b4984 slots 2 OK notes 0
+  BINDING_BY_KIT 012b4984: HEAD binds no such name; HEAD's names of this address: ??_7CUnprovenTransferVisitor_00C2EDC0@@6B@
+  BOUND 012b4984 from the landed bindings; stored by the instruction at 00c2ee46
+  1 OK 00c2f3f0 ??_ECDriverRecordWriter@@UAEPAXI@Z ??_G by name
+  END next table 012b498c starts here, stored by the instruction at 00c2ee66
+GATE2 OK

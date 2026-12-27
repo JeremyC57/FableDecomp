@@ -1,0 +1,18 @@
+00c227f0.obj ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail 012b3a38 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b3a38: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3a38 from the landed bindings; stored by the instruction at 00c23976
+  BAD the address 012b3a38 is no landed class table: only the kit binds it
+  4 BAD 00c23990 ??_E?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+00c227f0.obj ??_7?$PKCTRUnkeyedList@UCStreamBuffer@@@@6B@ retail 012b3e80 slots 17 BAD notes 0
+  BINDING_BY_KIT 012b3e80: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3e80 from the landed bindings; stored by the instruction at 00c251f9
+  BAD the address 012b3e80 is no landed class table: only the kit binds it
+  4 OK 00c25210 ??_E?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAEPAXI@Z ??_G by name
+00c227f0.obj ??_7CLoadingBufferList@@6B@ retail 012b38f0 slots 17 OK notes 0
+  BINDING_BY_KIT 012b38f0: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantBump@@6B@, ??_7CVtable_012b38f0@@6B@
+  BOUND 012b38f0 from the landed bindings; stored by the instruction at 00c224b5, 00c2256d, 00c2329d
+  4 OK 00c23510 ??_ECLoadingBufferList@@UAEPAXI@Z ??_G by name
+00c227f0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

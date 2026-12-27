@@ -28,7 +28,32 @@ enum ECameraPointType { };
 #endif
 #endif
 #endif // FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VTABLE
+#ifdef FABLE_RETAIL_VT_CTCCAMERAPOINT
+#include "engine/C3DVector.h"
+enum ECameraPointType;
+class CPersistContext; class CGuiVarTransferStruct;
+#endif
 class CTCCameraPointDefinitionBase:public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCCAMERAPOINT
+// Off by default. Every virtual function of the class, slots 28 to 35 in their order (FableWin.pdb class record, table 0x01269B04), and its constructor. Declarations
+// only. Not together with _VSLOTS, _VSLOTS3 or _VTABLE.
+public:
+ CTCCameraPointDefinitionBase(CThing&);                               // 0x0075C180
+ virtual ETCInterfaceType GetInterfaceType()const;
+ virtual ECameraPointType GetCameraPointType()const=0;                 // 28
+ virtual bool HasFrameUpdate()const;
+ virtual void FrameUpdate();
+ virtual bool IsLeafCriteriaMet();                                    // 29
+ virtual bool IsHeroTheSubject()const;                                // 30
+ virtual bool IsComponentSerialisable()const;
+ virtual void OnSerialise(CPersistContext&,bool);
+ virtual void SetLeafDataInWindow(CGuiVarTransferStruct&)const;       // 31
+ virtual void GetLeafDataFromWindow(const CGuiVarTransferStruct&);    // 32
+ virtual void OnSerialseLeaf(CPersistContext&);                       // 33
+protected:
+ virtual void UpdateActiveCameraPosition();                           // 34
+ virtual C3DVector GetActiveCameraPosition()const;                    // 35
+#endif
 #ifdef FABLE_RETAIL_SCRIPT_MODULE_SPLINE_UPDATE
 public:
  static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CAMERA_POINT; }
@@ -143,10 +168,27 @@ public:
  }
 #endif // FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_GETPOINTTYPE
 };
+#ifdef FABLE_RETAIL_VT_CTCCAMERAPOINT
+class CTCCameraPointShapeActivationBase:public CTCCameraPointDefinitionBase {      // table 0x0123AEDC
+public:
+ CTCCameraPointShapeActivationBase(CThing&);                          // 0x004D3A03
+protected:
+ virtual ~CTCCameraPointShapeActivationBase() { }                      // in place in the deleting destructors of the class and of its five derived classes
+public:
+ virtual bool IsLeafCriteriaMet();                                    // 0x0075D8F0
+};
+#else
 class CTCCameraPointShapeActivationBase:public CTCCameraPointDefinitionBase{};
+#endif
 class CTCCameraPointGeneralCase:public CTCCameraPointShapeActivationBase {
 public:
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return (ETCInterfaceType)63;}
+#ifdef FABLE_RETAIL_VT_CTCCAMERAPOINT
+ CTCCameraPointGeneralCase(CThing&);                                  // 0x004D3B41
+ virtual CCharString GetClassTypeName()const;
+ virtual ECameraPointType GetCameraPointType()const;
+ virtual void OnSerialseLeaf(CPersistContext&);
+#endif
  float GetStringLength()const;
  float GetCageRadius()const;
  float GetHeightOffset()const;

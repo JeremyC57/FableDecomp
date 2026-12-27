@@ -1,0 +1,1 @@
+/inc ghidra_out/fable_cgsi_api.h ghidra_out/fable_cgsi_slots.h ghidra_out/fable_engine.h ghidra_out/fable_types.h

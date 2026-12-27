@@ -1,3 +1,4 @@
+// Leaf: ?ClearDuplicateDefinitions@CKeyRedefiner@NUISystem@@QAEXABVCActionInputControl@@@Z
 // CKeyRedefiner::ClearDuplicateDefinitions(const CActionInputControl& other) -- when another redefiner's new binding collides with ours, re-bind ours as an unassigned keyboard control
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005580B0, length 189 bytes (`ret 4`).
 // Callees: AreAllowedToCoexist(EGameAction, EGameAction) @ 0x005578A0 (`__fastcall`), CKeyRedefiner::Redefine(CActionInputControl*, bool)
@@ -21,7 +22,8 @@ class CActionInputControl { public:                    // 28 bytes
         : GameAction(o.GameAction), ControllerType(o.ControllerType), KeyboardKey(o.KeyboardKey),
           XboxButton(o.XboxButton), MouseButton(o.MouseButton), ControlDirection(o.ControlDirection) { }
 };
-bool __fastcall AreAllowedToCoexist(long a, long b);   // 0x005578A0
+enum EGameAction;
+bool __fastcall AreAllowedToCoexist(EGameAction a, EGameAction b);   // 0x005578A0
 namespace NUISystem {
 struct CActionList {                            // std::list<EGameAction>: one sentinel pointer
     struct node { node* next; node* prev; long value; };
@@ -45,7 +47,7 @@ class CKeyRedefiner { public:
 
 void CKeyRedefiner::ClearDuplicateDefinitions(const CActionInputControl& other)
 {
-    if (AreAllowedToCoexist(other.GameAction, Actions.front()))
+    if (AreAllowedToCoexist((EGameAction)other.GameAction, (EGameAction)Actions.front()))
         return;
     if (Definition.ControllerType != other.ControllerType)
         return;

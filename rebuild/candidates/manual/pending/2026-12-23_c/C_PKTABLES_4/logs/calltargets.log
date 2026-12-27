@@ -1,0 +1,13 @@
+stand-in 00c08b80 -> 00c14e40 ??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LH | home self ??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z
+stand-in 00c08c50 -> 00c16050 ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@ | home self ??0C3DMeshObject_00c16050@@QAE@PAUCMeshOwner_00c16050@@PBUCMeshDesc_00
+stand-in 00c094a0 -> 00c194f0 ??0CTreeHeader@@QAE@H@Z | home self ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+stand-in 00c094a0 -> 00c1be20 ?SetSteeringOption@@YIXH_N@Z | home self ?M@C00c1be20@@QAEXXZ
+stand-in 00c094a0 -> 00c1be20 ?SetSteeringOption@@YIXH_N@Z | home self ?M@C00c1be20@@QAEXXZ
+stand-in 00c094a0 -> 00c1be00 ?SetSteeringMode@@YIXHHH@Z | home self ?M@C00c1be00@@QAEXH@Z
+stand-in 00c094a0 -> 00c1bd80 ?SetSteeringTimeStep@@YGXM@Z | home self ?SetAlphaFalloffSharpness@@YGXM@Z
+stand-in 00c094a0 -> 00c1b9a0 ?SetSteeringRange@@YGXHH@Z | home self ?SetDefaultRange@@YGXMM@Z
+stand-in 00c094a0 -> 00c1b950 ??0CSBAgents@@QAE@H@Z | home self ??0CForwardingFileManager@@QAE@PAVPKCFileManager@@@Z
+stand-in 00c094a0 -> 00c1ac40 ??0CSBDefaultAgents@@QAE@H@Z | home self ??0PKCDefaultFileManager@@QAE@PAX@Z
+stand-in 00c11520 -> 00c21e20 ?FindInChildThenSelf@CSoundEventSet@@QAEPAUCSoundEvent@@J@Z | home self ?FindInChildThenSelf@CLookupOwner_00c21e20@@QAEPAUCObject@@J@Z
+stand-in 00c196a0 -> 00c101d0 ?Find@CNamedSet@@QAEPAUCItem@@ABVCString@@PAJ@Z | home self ?Find@CNamedSet@@QAEPAUCNamedEntry@@ABUCString@@PAJ@Z
+CALLTARGETS C_PKTABLES_4: 494 references, 0 BAD, 0 BAD VALUE, 12 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 74 funclet rows left out

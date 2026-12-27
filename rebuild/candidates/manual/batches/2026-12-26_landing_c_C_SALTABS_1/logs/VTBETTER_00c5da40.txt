@@ -1,0 +1,5 @@
+  NEW_OK ??_7CCodaObjectBase@@6B@ 012b5868
+  NEW_OK ??_7CSalMutex@@6B@ 012b8fc8
+  NEW_OK ??_7CSalOutputMM@@6B@ 012b8fcc
+  STOP NEW_WRONG ??_7CSalOutput@@6B@: ??_7CSalOutput@@6B@ retail 012b8dd0 slots 10 BAD notes 0 | BINDING_BY_KIT 012b8dd0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b8dd0 from the landed bindings; stored by the instruction at 00c572b2 | BAD the address 012b8dd0 is no landed class table: only the kit binds it 
+VTBETTER 00c5da40 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 3, gone 0, stopping 1

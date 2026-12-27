@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/4d/CObstacleNavigatorExternalInterface_GetTerrainHeightAt_004df3d4_test.cpp: gains SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+NOTE	rebuild/tests/00/4d/CObstacleNavigatorExternalInterface_GetTerrainHeightAt_004df3d4_test.cpp: gains SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+NOTE	rebuild/tests/00/4d/CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed_004df46e_test.cpp: gains SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+NOTE	rebuild/tests/00/4d/CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed_004df46e_test.cpp: gains SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)

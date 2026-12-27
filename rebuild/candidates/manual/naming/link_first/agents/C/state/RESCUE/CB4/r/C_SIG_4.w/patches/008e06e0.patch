@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeDragonGetHit_FrameUpdate_008e06e0.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeDragonGetHit_FrameUpdate_008e06e0.cpp
+@@ -42,7 +42,7 @@
+     virtual ~CCombatActionBase();                  // 0x0062E900
+ };
+ class CCreatureAction_SnapDragonOutOf : public CCombatActionBase { public:
+-    CCreatureAction_SnapDragonOutOf(CThingCreatureBase* owner, CThing* thing);   // 0x008E49C0
++    CCreatureAction_SnapDragonOutOf(CThingCreatureBase& owner, CThing& thing);   // 0x008E49C0
+ };
+ 
+ struct CModeBase {                         // CTCCreatureModeManager::CModeBase, retail 0x1c
+@@ -69,6 +69,6 @@
+     CModeBase::FrameUpdate();
+     if (--Timer <= 0) {
+         CThingCreatureBase* creature = ParentThing;
+-        creature->SetCurrentAction(CCreatureAction_SnapDragonOutOf(creature, PTarget.GetPItem()));
++        creature->SetCurrentAction(CCreatureAction_SnapDragonOutOf(*creature, *PTarget.GetPItem()));
+     }
+ }
+\ No newline at end of file

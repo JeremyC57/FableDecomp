@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L2976 in HEAD, $L3502 in new, at section 1 (.text$x) +0x26
+LEAFEQ_EH map line used: ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z -> ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+LEAFEQ_EH map line used: ??0CTreeHeader@@QAE@H@Z -> ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??1CSoundSystemBase@@UAE@XZ -> ??1CSystem@LHA@@UAE@XZ
+LEAFEQ_EH map line used: ??1CSteeringContainerBase@@UAE@XZ -> ??1?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAE@XZ
+LEAFEQ_EH map line used: ??1CSteeringTree@@UAE@XZ -> ??1CSoundSystemList@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CSteeringTree@@6B@ -> ??_7CSoundSystemList@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z -> __ehhandler$??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 10 in HEAD, 18 in new
+LEAFEQ PASS (--eh: leaf 573 bytes, 2 tied and 0 named sections, 238 bytes, 57 relocations, 7 map lines used)

@@ -1,0 +1,10 @@
+# leaf ??0CEngineInternalPrimitiveBase@@QAE@JK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+EQ	EQ	00550800	b,c	pickany	7	7	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEnginePersistentPrimitiveBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CEngineFadeDistance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CEngineSceneGridPos@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CEnginePersistentPrimitiveBase@@QAE@J@Z
+EQ	EQ	00b8ffe0	b,c	pickany	31	31	n	n	??_GCEnginePersistentPrimitiveBase@@UAEPAXI@Z
+EQ	EQ	00b90000	b,c	pickany	31	31	n	y	??_GCEngineInternalPrimitiveBase@@UAEPAXI@Z

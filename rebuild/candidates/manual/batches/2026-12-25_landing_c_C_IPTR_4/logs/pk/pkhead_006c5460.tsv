@@ -1,0 +1,6 @@
+# leaf ??0CWitnessesSearchingDeed@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+EQ	EQ	004d67e3	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@XZ
+EQ	EQ	0050f440	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingAICreature@@@@QAEAAV0@ABV0@@Z
+NEQ	NEQ	004d6931	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??4CWitnessesSearchingDeed@@QAEAAV0@ABV0@@Z

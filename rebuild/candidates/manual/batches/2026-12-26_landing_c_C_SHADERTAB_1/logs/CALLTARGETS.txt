@@ -1,0 +1,9 @@
+stand-in 0098abf0 -> 0098d9f0 ??1CIndexedArray_CCharString@@QAE@XZ | home self ??1CNamedShaderTable@@QAE@XZ
+stand-in 009c0e50 -> 009bf7e0 ?CreateDevice@CDisplayManager@@QAE?AW4ECreateDeviceSuccess@@ABUCCreate | home self ?CreateDevice@CDisplayManager@@AAE?AW4ECreateDeviceSuccess@1@ABUCCreat
+stand-in 009c0e50 -> 009d9a30 ??0CRenderManager2D@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z | home self ??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z
+stand-in 009c0e50 -> 00a0a940 ?Init@CRenderManagerCore@@QAEXPAUIDirect3DDevice9@@@Z | home self ?Init@CRenderManagerCore_Init@@QAEXPAUIDirect3DDevice9@@@Z
+stand-in 009e2e30 -> 009e3580 ?resize@?$CArray@PAVCVertexBufferWin32@@@@QAEXJABQAVCVertexBufferWin32 | home self ?Resize_CRetailVector_009e3580@CRetailVector_009e3580@@QAEXKABJ@Z
+stand-in 00b870a0 -> 00a05840 ?RestoreCaptureBlockAtGlobal@@YIXPAUCRenderStateManagerCaptureView@@@Z | home self ?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ
+stand-in 00bb6520 -> 00401400 ??_I@YGXPAXIHP6EX0@Z@Z | home self ?VectorDestructorIterator@@YGXPAXIHP6IX0@Z@Z
+stand-in 00bdaec0 -> 00bdaf60 ??_ECEngineLandscapeMemoryManager@@UAEPAXI@Z | home self ??_GCEngineLandscapeMemoryManager@@UAEPAXI@Z
+CALLTARGETS C_SHADERTAB_1: 1441 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,3 @@
+# leaf ??_GCCombatAction_GenericResponseToDrain@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	0066a690	b,c	strong	58	58	n	n	??0CCombatAction_GenericResponseToDrain@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z

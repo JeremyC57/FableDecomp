@@ -1,0 +1,7 @@
+??0CParsedItem@@QAE@XZ
+??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+??1CParsedItem@@QAE@XZ
+??8CCharString@@QBE_NPBD@Z
+??ACCharString@@QBEDJ@Z
+?GetString@CCharString@@QBEPBDXZ
+?clear@?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEXXZ

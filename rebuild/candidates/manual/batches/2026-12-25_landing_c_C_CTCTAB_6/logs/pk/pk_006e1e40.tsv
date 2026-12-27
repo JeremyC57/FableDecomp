@@ -1,0 +1,12 @@
+# leaf ??_GCTCDParticleEmitter@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+EQ	EQ	00654893	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ
+EQ	EQ	006548a5	c	pickany	28	28	n	n	??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCDriverBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	006dff30	b	strong	115	115	n	n	??0CTCDParticleEmitter@@QAE@AAVCThing@@@Z

@@ -1,0 +1,12 @@
+??$?9$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@H@Z
+??0C3DVector@@QAE@MMM@Z
+??C?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+?GetOwner@CScriptModuleBase@NCameraModes@@IAEAAVCBase@2@XZ
+?GetPosition@CBase@NCameraModes@@QBEABVC3DVector@@XZ
+?GetTCGraphicAppearance@CThing@@QBEPBVCTCGraphicAppearance@NGraphicAppearance@@XZ
+?IsDead@CThing@@QBE_NXZ
+?SetFOV@CBase@NCameraModes@@QAEXM@Z
+?SetObservedPos@CBase@NCameraModes@@QAEXABVC3DVector@@@Z
+?SetPosition@CBase@NCameraModes@@QAEXABVC3DVector@@@Z

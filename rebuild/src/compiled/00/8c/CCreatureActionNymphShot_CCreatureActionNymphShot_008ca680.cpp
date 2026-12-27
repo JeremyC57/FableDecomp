@@ -2,12 +2,33 @@
 // Leaf: ??0CCreatureAction_NymphShot@@QAE@AAVCThingCreatureBase@@0@Z
 // Identity: proven; own RTTI 012824B4 and exact PDB ctor; base00857F30; protected GetSoundPair008561A0 and SetCombatAnimation008574D0 exact PDB names; own animation literal STRIKE_MEDIUM_FRONT and null sound name.
 // Signature audit: original CCharString(const char*,long) uses PDB ??0CCharString@@QAE@PBDJ@Z; old int/H alias removed, actual test constructor corrected too.
-// Layout: generated action headers flatten original CBaseClass/CBaseObject/action inheritance and omit constructor/helper APIs. Local genuine chain preserves action168/combat276; unused CThing tags supply reference conversions only. Four-byte CCharString/eight-byte CSoundPair have no shared headers.
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-class CThing{};class CThingCreatureBase:public CThing{};class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString(const char* =0,long=-1);~CCharString();};class CSoundPair{public:long FirstSound,LastSound;CSoundPair():FirstSound(0),LastSound(0){}};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer* IntelligentPointer;};class CCreatureActionBase:public CBaseObject{public:unsigned char _unmodeled08[0xa8-8];};class CCombatActionBase:public CCreatureActionBase{public:unsigned char _unmodeledA8[0x114-0xa8];CCombatActionBase(CThingCreatureBase&,CThing&,long,const CSoundPair&);CCombatActionBase(CThingCreatureBase&,long,const CSoundPair&);void SetCombatAnimation(const CCharString&);protected:static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase&,const CCharString&); public: virtual ~CCombatActionBase(); };
-class CCreatureAction_NymphShot:public CCombatActionBase{public:CCreatureAction_NymphShot(CThingCreatureBase& creature,CThingCreatureBase& enemy);};
-CCreatureAction_NymphShot::CCreatureAction_NymphShot(CThingCreatureBase& creature,CThingCreatureBase& enemy):CCombatActionBase(creature,enemy,150,GetSoundPair(creature,0)){SetCombatAnimation("STRIKE_MEDIUM_FRONT");}
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTION_NYMPHSHOT_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_NYMPHSHOT_CONSTRUCTORS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_NymphShot.h"
+CCreatureAction_NymphShot::CCreatureAction_NymphShot(CThingCreatureBase& creature, CThingCreatureBase& target)
+    : CCombatActionBase(creature, target, 150, GetSoundPair(creature, static_cast<const char*>(0)))
+{
+    {
+        CCharString name("STRIKE_MEDIUM_FRONT", -1);
+        SetCombatAnimation(name);
+    }
+}

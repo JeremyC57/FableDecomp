@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/70/CThingObject_DrawPreparePrimitivesForRendering_00703590.cpp
++++ b/rebuild/src/compiled/00/70/CThingObject_DrawPreparePrimitivesForRendering_00703590.cpp
+@@ -57,10 +57,12 @@
+     void GetPositionInterpolator(C3DPositionInterpolator& out) const;       // 0x006B0250
+     void GetOrientationInterpolator(C3DOrientationInterpolator& out) const; // 0x006B0460
+ };
+-struct CTCGraphicAppearance {
+-    void PrepareForRenderIfNeeded(const CEnginePrimitivePrepareInfo& info, C3DPositionInterpolator* position,
+-                                  C3DOrientationInterpolator* orientation);  // 0x004BE490
++namespace NGraphicAppearance {
++class CTCGraphicAppearance { public:
++    void Draw(const CEnginePrimitivePrepareInfo& info, const C3DPositionInterpolator& position,
++                                  const C3DOrientationInterpolator& orientation);  // 0x004BE490
+ };
++}
+ extern bool g_ShowWeaponTrails;                         // 0x0137548E
+ 
+ class CThingPhysical { public:
+@@ -70,7 +72,7 @@
+     CInterfaceMap         Components;                   // +0x44
+     unsigned char         _pad54[0xc];
+     CTCPhysicsBase*       PhysicsTC;                    // +0x60
+-    CTCGraphicAppearance* PTCGraphicAppearance;         // +0x64
++    NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance;         // +0x64
+     virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 0x006A64D0
+     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+     {
+@@ -153,8 +155,8 @@
+             PhysicsTC->GetOrientationInterpolator(orientation);
+         }
+         if (PTCGraphicAppearance)
+-            PTCGraphicAppearance->PrepareForRenderIfNeeded(info, &position, &orientation);
++            PTCGraphicAppearance->Draw(info, position, orientation);
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}

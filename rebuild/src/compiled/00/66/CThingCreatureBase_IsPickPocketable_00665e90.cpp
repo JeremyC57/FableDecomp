@@ -7,7 +7,7 @@
 //   CAbilityDef instantiation), CThing::GetPlayerManager @ 0x004C79F0 (`[g_0x013B8A1C]+0x30`), CPlayerManager::GetMainPlayer
 //   @ 0x00449960, CPlayer::GetPControlledCreature @ 0x00487DC0, CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x004365B0
 //   (the inlined GetInterface for CTCPerceiveThing, type 0x34 = bit 20 of the interface bitset word at +0x24),
-//   CTCPerceiveThing::GetPerceivedThing @ 0x007446A0, CTCPerceiveThing::CanSeeOrSmellPerceivedThing @ 0x00661600 (landed),
+//   CTCPerceiveThing::GetPerceivedThing @ 0x007446A0, CTCPerceiveThing::IsThingPerceived @ 0x00661600 (landed),
 //   CThing::GetPos @ 0x004C73D0, GFWorld3DDistanceSmallerThan(const C3DVector&, const C3DVector&, float) @ 0x006614F0
 //   (`__fastcall`), the def's virtual slot 1 (+4) at a zero count.
 // Layout: retail CThing PBaseDef +0x70, dead flag +0x91 bit 0, interface bitset +0x20, interface map +0x44; CCreatureDef
@@ -98,7 +98,7 @@ protected:
 class CThingPlayerCreature : public CThing { };
 class CTCPerceiveThing { public:
     const CThing* GetPerceivedThing() const;          // 0x007446A0 Ego_r/FableWin ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ (agentNF16)
-    bool CanSeeOrSmellPerceivedThing() const;   // 0x00661600
+    bool IsThingPerceived() const;   // 0x00661600
 };
 class CThingCreatureBase : public CThing { public:
     bool IsPickPocketable() const;
@@ -114,7 +114,7 @@ bool CThingCreatureBase::IsPickPocketable() const
             CThing* hero = PeekPlayerManager().GetMainPlayer().GetPControlledCreature();
             CTCPerceiveThing* perceive;
             if (hero && !(hero->m_statusFlags & 1) && GetInterface(&perceive, 0x34)) {
-                if (perceive->GetPerceivedThing() != hero || !perceive->CanSeeOrSmellPerceivedThing()) {
+                if (perceive->GetPerceivedThing() != hero || !perceive->IsThingPerceived()) {
                     if (GFWorld3DDistanceSmallerThan(GetPos(), hero->GetPos(), 2.0f)) {
                         def->ReleaseDef();
                         return true;

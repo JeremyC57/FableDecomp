@@ -1,0 +1,60 @@
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_CTCShotDefinitionDrainLife_004db15e.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionDrainLife_CTCShotDefinitionDrainLife_004db15e.cpp
+@@ -12,38 +12,31 @@
+ // AmountToHeal +0xa4 (the `fstp`), PSoulEffect +0xac (the `lea ecx`).
+ // Shape: /Os pass-through base argument; the float initialiser (`fldz ; fstp`) is stored before the
+ // vtable store with the pointer constructor's `push 0` scheduled between the fld and the fstp.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
++#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
++#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ONHITBYMELEE
++#define FABLE_RETAIL_NTHINGSHOT_CTCSHOTDEFINITIONBASE_VSLOTS3
++#define FABLE_RETAIL_MULTISHOT_LIFETIMES_PASS23
++#define FABLE_RETAIL_SHOT_BASE_CTOR_PASS33
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHING
++#include "engine/CThing.h"
++#define FABLE_RETAIL_DRAIN_LIFE_CTOR_PASS33
++#define FABLE_RETAIL_SHOT_UPDATEMOVEMENT_PASS26
++#include "engine/NThingShot_CTCShotDefinitionDrainLife.h"
+ #pragma optimize("s", on)
+-class CThing;
+ 
+ namespace NThingShot {
+ 
+-struct CTCShotDefinitionBase_Calls {
+-    virtual void v00();
+-    unsigned char _body[0x9c - 4];                          // CTCBase + the shot fields (retail 0x9c bytes)
+-    CTCShotDefinitionBase_Calls(CThing* parent);            // 0x007BF460
+-};
+-
+-struct CIntelligentPointer_CThing {                         // vptr + PData
+-    void* __vftable;
+-    void* PData;
+-    CIntelligentPointer_CThing(CThing* thing);              // 0x004A96F0
+-};
+-
+-class CTCShotDefinitionDrainLife : public CTCShotDefinitionBase_Calls { public:
+-    float                      MaxCosAngleToTurn;           // +0x9c
+-    float                      MaxAngleToTurn;              // +0xa0
+-    float                      AmountToHeal;                // +0xa4
+-    float                      Speed;                       // +0xa8
+-    CIntelligentPointer_CThing PSoulEffect;                 // +0xac
+-    virtual void v00();                                     // own vtable 0x012403F4
+-    CTCShotDefinitionDrainLife(CThing& parent);
+-};
+-
+ CTCShotDefinitionDrainLife::CTCShotDefinitionDrainLife(CThing& parent)
+-    : CTCShotDefinitionBase_Calls(&parent)
++    : CTCShotDefinitionBase(parent)
+     , AmountToHeal(0.0f)
+     , PSoulEffect(0)
+ {
+ }
+ 
+-}
+\ No newline at end of file
++}
++#pragma optimize("", on)

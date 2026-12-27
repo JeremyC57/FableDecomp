@@ -10,53 +10,22 @@
 //   0x00C0B380; the only caller (0x00C0960F) is the audio owner's constructor; the closing call is the landed
 //   CAudioParamBlock::Update 0x00C0AF20 (which cites this caller), and the sixteen 0x34-byte parameters reset to
 //   1.0 / 1.0 / zeros / 1.0 / zeros are the CRampedParam rows of that model (value, target, ..., constant term),
-//   named "G<i>" (gains) beside eight "P<j>" pitch factors. The local CString keeps its address name (its default
-//   constructor 0x00C08880 is not landed).
-class CString { public:                  // MFC-style string: one word
-    char* m_pchData;
-    CString();                    // 0x00C08880
-    CString(const char* text);    // 0x00C0BFE0
-    ~CString();                   // 0x00C0BA40
-    const CString& operator=(const CString& other);   // 0x00C0C0C0
-    CString& __fastcall operator<<(unsigned long value);   // 0x00C0DF10
-};
-
-struct CRampedParam {                      // 0x34 bytes (the landed CAudioParamBlock::Update model)
-    float m_value;                         // +0x00 current value
-    float m_target;                        // +0x04 target value
-    long m_targetRate;                     // +0x08 rate on arrival
-    long m_rate;                           // +0x0c current rate
-    long m_10;                             // +0x10
-    long m_time;                           // +0x14 elapsed ramp time
-    long m_duration;                       // +0x18 ramp duration
-    float m_constant;                      // +0x1c constant Taylor term
-    long m_coef1;                          // +0x20
-    long m_coef2;                          // +0x24
-    long m_coef3;                          // +0x28
-    long m_coef4;                          // +0x2c
-    bool m_bAngle;                         // +0x30
-    CRampedParam() : m_bAngle(false) { }
-    void Reset() { m_target = 1.0f; m_value = 1.0f; m_constant = 1.0f; m_duration = 0; m_time = 0; m_coef4 = 0; m_coef3 = 0; m_10 = 0; m_coef2 = 0; m_rate = 0; m_coef1 = 0; m_targetRate = 0; }
-};
-
-struct CSoundSystem;
-
-struct CAudioParamBlock {
-    virtual void v00();                    // slot 0: SetSlot 0x00C0B380
-    CRampedParam m_gains[16];              // +4
-    float m_pitchFactors[8];               // +0x344
-    CString m_gainNames[16];      // +0x364
-    CString m_pitchNames[8];      // +0x3a4
-    CSoundSystem* m_pOwner;                 // +0x3c4
-    CAudioParamBlock(CSoundSystem* owner);
-    void Update();                         // 0x00C0AF20
-};
+//   named "G<i>" (gains) beside eight "P<j>" pitch factors.
+// Class: libpk/CAudioParamBlock.h, engine/CString.h.
+#define FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE
+#define FABLE_RETAIL_CRAMPEDPARAM_DEFAULT_CTOR
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_ASSIGN_SETAT
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR_DECL
+#include "libpk/CAudioParamBlock.h"
 
 CAudioParamBlock::CAudioParamBlock(CSoundSystem* owner)
-    : m_pOwner(owner)
+    : m_soundSystem(owner)
 {
     for (unsigned long i = 0; i < 16; ++i) {
-        m_gains[i].Reset();
+        CRampedParam& gain = m_gains[i];
+        gain.m_target = 1.0f; gain.m_value = 1.0f; gain.m_coef[0] = 1.0f; gain.m_duration = 0; gain.m_time = 0; gain.m_coef[4] = 0; gain.m_coef[3] = 0;
+        gain.m_10 = 0; gain.m_coef[2] = 0; gain.m_rate = 0; gain.m_coef[1] = 0; gain.m_targetRate = 0;
         m_gainNames[i] = (CString("G") << i);
     }
     for (unsigned long j = 0; j < 8; ++j) {

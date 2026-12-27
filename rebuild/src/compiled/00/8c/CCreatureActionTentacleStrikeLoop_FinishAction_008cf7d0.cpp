@@ -16,111 +16,52 @@
 //   spill in its own slot and costs the frame 4 bytes (the lookup key no longer packs with the CSoundPair temporary).
 // Naming (NF459, r454b unit with 0x008CFA10): the CCreatureAction_TentacleStrikeOutOf constructor takes `CThingCreatureBase&` (PDB spelling ??0CCreatureAction_TentacleStrikeOutOf@@QAE@AAVCThingCreatureBase@@@Z); the construction passes `*p` for `p`, the same pointer, so the object is unchanged but for the callee name.
 // Naming (NF459, r454b unit with 0x008CF990): the CCreatureAction_TentacleStrikeLoop constructor takes `CThingCreatureBase&` (PDB spelling ??0CCreatureAction_TentacleStrikeLoop@@QAE@AAVCThingCreatureBase@@J@Z, both PDBs); the call passes `*p` for `p`, the same pointer.
-#include "fable_compiler.h"
-class CTCBase;
-enum ETCInterfaceType { };
+// Class (account C, 2026-12-25): the shared headers in place of the local copies of the action classes; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCKRAKENTENTACLE_TRACK_PASS26
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CCREATUREACTION_TENTACLESTRIKEOUTOF_INLINE_CTOR
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
 #include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CSoundPair { public:
-    long m_first;
-    long m_second;
-    CSoundPair() : m_first(0), m_second(0) { }
-};
-class CCombatActionBase;
-// Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x006644F0 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z (was ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z)
-class CCreatureActionBase;
-class CThingCreatureBase : public CThing { public:
-    bool SetCurrentAction(CCreatureActionBase const&);   // 0x006644F0
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return reinterpret_cast<T*>(CBaseIntelligentPointer::GetPItem()); }
-};
-class CKrakenTentacleDef { public:
-    unsigned char _pad00[0x28];
-    float TentacleSmackDownTime;                // +0x28
-};
-template <class T> class CDefPointer { public:
-    T* PDef;
-    T* operator->() const { return PDef; }
-};
-class CTCKrakenTentacle { public:
-    unsigned char _pad00[0x0c];
-    CDefPointer<const CKrakenTentacleDef> PTentacleDef;   // +0x0c
-};
-class CMainGameComponent { public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }
-protected:
-    static long ConstantFPS;                    // 0x01375550
-};
-class CWorld { public:
-    static long __fastcall GetFrame();          // 0x0049D870
-};
-class CCombatActionBase { public:
-    virtual void v00();
-    unsigned char _pad04[4];
-    CIntelligentPointer<CThingCreatureBase> PCreature;   // +0x08
-    unsigned char _pad10[0x114 - 0x10];
-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
-    virtual ~CCombatActionBase();               // 0x0062E900
-    protected: virtual void FinishAction(); public:                // 0x00859A20 (virtual slot 4)
-};
-class CCreatureAction_TentacleStrikeOutOf : public CCombatActionBase { public:   // vtable 0x0128503C
-    virtual void v00();
-    CCreatureAction_TentacleStrikeOutOf(CThingCreatureBase& owner) : CCombatActionBase(owner, 250, CSoundPair()) { }
-};
-class CCreatureAction_TentacleStrikeLoop : public CCombatActionBase { public:   // vtable 0x01284EF4
-    long  StartTick;                            // +0x114
-    bool  Interrupt;                            // +0x118
-    float StartHealth;                          // +0x11c
-    virtual void v00();
-    CCreatureAction_TentacleStrikeLoop(CThingCreatureBase& owner, long startTick);   // 0x008CF990
-    virtual void FinishAction();
-    FABLE_FORCEINLINE CTCKrakenTentacle* GetTentacle() const
-    {
-        CTCKrakenTentacle* tentacle;
-        PCreature.GetPItem()->GetInterface(&tentacle, 0xe3);
-        return tentacle;
-    }
-};
+#include "engine/CTCKrakenTentacle.h"
+#include "engine/CWorld.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_TentacleStrikeOutOf.h"
+#include "engine/CCreatureAction_TentacleStrikeLoop.h"
+
+static FABLE_FORCEINLINE CTCKrakenTentacle* GetTentacle(const CIntelligentPointer<CThingCreatureBase>& creature)   // Fidelity: scaffolding, not retail; the unchecked lookup as one expression, as in the landed FrameUpdate 0x008CF460
+{
+    CTCKrakenTentacle* tentacle;
+    creature.Get()->GetTC(TCI_KRAKEN_TENTACLE, &tentacle);
+    return tentacle;
+}
 
 void CCreatureAction_TentacleStrikeLoop::FinishAction()
 {
     CCombatActionBase::FinishAction();
-    CTCKrakenTentacle* tentacle = GetTentacle();
-    if (!Interrupt && CWorld::GetFrame() - StartTick <= (long)(tentacle->PTentacleDef->TentacleSmackDownTime * CMainGameComponent::GetConstantFPS()))
-        PCreature.GetPItem()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_TentacleStrikeLoop(*PCreature.GetPItem(), StartTick))));
+    CTCKrakenTentacle* tentacle = GetTentacle(PCreature);
+    if (!Interrupt && CWorld::GetFrame() - StartTick <= (long)(tentacle->GetTentacleDef().TentacleSmackDownTime * CMainGameComponent::GetConstantFPS()))
+        PCreature.Get()->SetCurrentAction(CCreatureAction_TentacleStrikeLoop(*PCreature.Get(), StartTick));
     else
-        PCreature.GetPItem()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_TentacleStrikeOutOf(*PCreature.GetPItem()))));
+        PCreature.Get()->SetCurrentAction(CCreatureAction_TentacleStrikeOutOf(*PCreature.Get()));
 }

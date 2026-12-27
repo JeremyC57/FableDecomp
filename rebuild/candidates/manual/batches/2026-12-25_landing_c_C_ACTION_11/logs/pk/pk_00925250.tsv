@@ -1,0 +1,5 @@
+# leaf ??0CCreatureAction_TentacleRise@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_TentacleRise@@UAE@XZ
+EQ	EQ	00925170	b,c	strong	97	97	n	n	?Update@CAIStateGroup_KrakenTentacleRise@@MAEXXZ
+EQ	EQ	00925a30	c	pickany	30	30	n	y	??_GCCreatureAction_TentacleRise@@UAEPAXI@Z

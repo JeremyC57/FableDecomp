@@ -1,0 +1,20 @@
+# leaf ??0CLoadingBufferList@@QAE@PAUPKCTRAllocator@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+EQ	EQ	00c227c0	a2	pickany	7	7	n	n	??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c227f0	a,a2,b,c	pickany	7	7	y	y	??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@UCStreamBuffer@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c23990	t	pickany	30	30	n	n	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+EQ	EQ	00c23280	a2,b,c	pickany	73	73	n	y	??1CLoadingBufferList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2915
+EQ	EQ	01212e88	a2	static	10	-	n	y	__ehhandler$??1CLoadingBufferList@@UAE@XZ
+EQ	EQ	00c23510	b,c	pickany	30	30	n	y	??_GCLoadingBufferList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRUnkeyedList@UCStreamBuffer@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c25210	b,c	pickany	30	30	n	n	??_G?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2961
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CLoadingBufferList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCLoadingBufferList@?A0x424f2b53@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2988
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3014
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCLoadingBufferList@?A0x424f2b53@@YAXXZ

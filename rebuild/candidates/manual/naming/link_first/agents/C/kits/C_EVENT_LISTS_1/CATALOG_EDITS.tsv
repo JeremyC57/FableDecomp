@@ -1,0 +1,105 @@
+address	field	old	new
+00c147b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c147b0	Module	CVtable_012b2828	LHA::CMixerConfiguration
+00c14d70	Module	_unattributed	CAtmosUpdateVisitor
+00c14d80	Module	_unattributed	PKCDeferredBank
+00c15100	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c15100	Module	_global	CAtmosUpdateVisitor
+00c15110	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c15110	Module	CVtable_012b283c	CAtmosUpdateVisitor
+00c15150	Module	_global	PKCTRList<CSoundAtmosChannel>
+00c15160	Module	_global	PKCTRList<CSoundAtmos>
+00c15170	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c15170	Module	_global	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>
+00c151a0	Module	_gapscan	PKCTRList<CSoundAtmosChannel>
+00c151b0	Module	_gapscan	PKCTRList<CSoundAtmosChannel>
+00c151c0	Module	CTCCreatureNavigation	PKCTRList<CSoundAtmosChannel>
+00c151e0	Module	CTCCreatureNavigation	PKCTRList<CSoundAtmosChannel>
+00c15200	Module	CVtable_012b2848	PKCTRList<CSoundAtmosChannel>
+00c15220	Module	PKCTRList<CUnprovenListItem_012b2848>	PKCTRList<CSoundAtmosChannel>
+00c15230	Module	PKCTRList<CUnprovenListItem_012b2848>	PKCTRList<CSoundAtmosChannel>
+00c15240	Module	PKCTRList<CUnprovenListItem_012b2848>	PKCTRList<CSoundAtmosChannel>
+00c15250	Module	PKCTRList<CUnprovenListItem_012b2848>	PKCTRList<CSoundAtmosChannel>
+00c15260	Module	PKCTRList<CUnprovenListItem_012b2848>	PKCTRList<CSoundAtmosChannel>
+00c15270	Module	CVtable_012b2848	PKCTRList<CSoundAtmosChannel>
+00c15290	Module	PKCTRList<CEventScript>	PKCTRList<CSoundAtmos>
+00c152b0	Module	_gapscan	PKCTRList<CSoundAtmos>
+00c152c0	Module	_gapscan	PKCTRList<CSoundAtmos>
+00c152d0	Module	CTCCreatureNavigation	PKCTRList<CSoundAtmos>
+00c152f0	Module	CTCCreatureNavigation	PKCTRList<CSoundAtmos>
+00c15310	Module	CVtable_012b2888	PKCTRList<CSoundAtmos>
+00c15330	Module	PKCTRList<CUnprovenListItem_012b2888>	PKCTRList<CSoundAtmos>
+00c15340	Module	PKCTRList<CUnprovenListItem_012b2888>	PKCTRList<CSoundAtmos>
+00c15350	Module	PKCTRList<CUnprovenListItem_012b2888>	PKCTRList<CSoundAtmos>
+00c15360	Module	PKCTRList<CUnprovenListItem_012b2888>	PKCTRList<CSoundAtmos>
+00c15370	Module	PKCTRList<CUnprovenListItem_012b2888>	PKCTRList<CSoundAtmos>
+00c15380	Module	CVtable_012b2888	PKCTRList<CSoundAtmos>
+00c153f0	Module	_global	PKCTRItemAdapter<CSoundAtmosChannel>
+00c15400	Module	_gapscan	PKCTRItemAdapter<CSoundAtmosChannel>
+00c15420	Module	CVtable_012b2888	PKCTRItemAdapter<CSoundAtmosChannel>
+00c15440	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c15440	Module	_global	PKCTRUnkeyedList<CSoundAtmos>
+00c154a0	Module	_global	PKCTRItemAdapter<CSoundAtmos>
+00c154b0	Module	_gapscan	PKCTRItemAdapter<CSoundAtmos>
+00c154d0	Module	CVtable_012b2888	PKCTRItemAdapter<CSoundAtmos>
+00c154f0	Module	CVtable_012b28d8	CSoundAtmosBankChannelList
+00c15540	Module	_unattributed	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>
+00c155b0	Module	CVtable_012b28d8	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>
+00c155d0	Module	_gapscan	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>
+00c155f0	Module	CVtable_012b28d8	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>
+00c15620	Module	CVtable_012b28d8	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>
+00c15640	Module	CVtable_012b28d8	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>
+00c15660	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c15660	Module	CVtable_012b28d8	CSoundAtmosBankChannelList
+00c156a0	Module	_unattributed	PKCTRUnkeyedList<CSoundAtmos>
+00c15710	Module	_gapscan	PKCTRUnkeyedList<CSoundAtmos>
+00c15730	Module	_gapscan	PKCTRUnkeyedList<CSoundAtmos>
+00c15740	Module	_global	PKCTRUnkeyedList<CSoundAtmos>
+00c157f0	Module	_global	PKCTRUnkeyedList<CSoundAtmos>
+00c158a0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c158a0	Module	CVtable_012b2920	PKCTRUnkeyedList<CSoundAtmos>
+00c158e0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c158e0	Module	CVtable_012b2968	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>
+00c15900	Module	CVtable_012b29b0	CSoundAtmosList
+00c15950	Module	CVtable_012b29b0	CSoundAtmosList
+00c159a0	Module	CVtable_012b28d8	CSoundAtmosBankChannelList
+00c159f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c159f0	Module	CVtable_012b29b0	CSoundAtmosList
+00c2a490	Module	_unattributed	CResourceRegistry
+00c2bb10	Module	CTCMapwho	CInstanceRegistry
+00c2c590	Module	_unattributed	CFlagOverride
+00c2c600	Module	_unattributed	CFlagOverride
+00c2c6b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2c6e0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2c6e0	Module	CVtable_012b4630	CFlagOverride
+00c2c700	Module	CScriptRoot	LHA::CAtmos
+00c2c710	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2c710	Module	CVtable_012b463c	LHA::CAtmos
+00c2c730	Module	_gapscan	CSoundAtmos
+00c2c740	Module	_unattributed	CAtmosChannelUpdateVisitor
+00c2c750	Module	_unattributed	CSoundAtmos
+00c2c7e0	Module	_unattributed	CSoundAtmos
+00c2c8f0	Module	_unattributed	CSoundAtmos
+00c2c970	Module	_unattributed	CSoundAtmos
+00c2c9d0	Module	_unattributed	CSoundAtmos
+00c2ca40	Module	_unattributed	CSoundAtmos
+00c2cad0	Module	_unattributed	CSoundAtmos
+00c2cb80	Module	_unattributed	CSoundAtmos
+00c2cbd0	Module	CEventScript	CSoundAtmos
+00c2cc60	Module	CEventScript	CSoundAtmos
+00c2cd40	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2cd40	Module	_global	CAtmosChannelUpdateVisitor
+00c2cd50	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2cd50	Module	CVtable_012b4664	CAtmosChannelUpdateVisitor
+00c2cd90	Module	PKCTRList<CEvent>	PKCTRUnkeyedList<CSoundAtmosChannel>
+00c2cdc0	Module	_unattributed	PKCTRUnkeyedList<CSoundAtmosChannel>
+00c2ce30	Module	_gapscan	PKCTRUnkeyedList<CSoundAtmosChannel>
+00c2ce50	Module	_gapscan	PKCTRUnkeyedList<CSoundAtmosChannel>
+00c2ce60	Module	_global	PKCTRUnkeyedList<CSoundAtmosChannel>
+00c2cf10	Module	_global	PKCTRUnkeyedList<CSoundAtmosChannel>
+00c2cfc0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2cfc0	Module	CVtable_012b4670	PKCTRUnkeyedList<CSoundAtmosChannel>
+00c2cfe0	Module	CVtable_012b46b8	CSoundAtmosChannelList
+00c2d030	Module	CEventContainer	CSoundAtmosChannelList
+00c2d080	Module	CEventContainer	CSoundAtmosChannelList
+00c2d0a0	Module	CEventScript	CSoundAtmos

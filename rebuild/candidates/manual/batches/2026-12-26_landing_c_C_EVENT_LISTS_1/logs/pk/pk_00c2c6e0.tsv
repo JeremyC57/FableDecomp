@@ -1,0 +1,6 @@
+# leaf ??_GCFlagOverride@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMixerConfiguration@LHA@@UAE@XZ
+EQ	EQ	00c147b0	b,c	pickany	31	31	n	y	??_GCMixerConfiguration@LHA@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMixerConfiguration@LHA@@QAE@XZ
+EQ	EQ	00c2c6b0	b,c	strong	27	27	n	n	??0CFlagOverride@@QAE@XZ
+EQ	EQ	00c147d0	a,b,c	pickany	7	7	y	y	??1CFlagOverride@@UAE@XZ

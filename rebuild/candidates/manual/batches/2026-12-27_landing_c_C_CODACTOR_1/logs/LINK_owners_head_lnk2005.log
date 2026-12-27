@@ -1,0 +1,1 @@
+01215000.obj : error LNK2005: "public: class CCoda3DSource * __thiscall CCodaContext::Create3DSource(unsigned int)" (?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z) already defined in 00c3db80.obj

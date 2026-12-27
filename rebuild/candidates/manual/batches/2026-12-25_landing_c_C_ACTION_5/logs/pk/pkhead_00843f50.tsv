@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_ActivateQuest@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	004a96f0	b	pickany	32	32	n	n	??0CIntelligentPointer@@QAE@PAVCThing@@@Z

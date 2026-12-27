@@ -1,0 +1,52 @@
+--- a/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_BuildDefaultSection_00bf6f80.cpp
++++ b/rebuild/src/compiled/00/bf/CLandscapeBackgroundTreeNode_BuildDefaultSection_00bf6f80.cpp
+@@ -1,8 +1,8 @@
+-// CLandscapeBackgroundTreeNode::BuildDefaultSection(unsigned short mapX, unsigned short mapY, unsigned short width, unsigned short height) -- make this node a default section: store its map rectangle, mark LOD records 1..7 loaded, create its background patch (allocated from the landscape memory manager) and let it build its default section, then reset the node's bounding box to the rectangle in world map units
+-// Leaf: BuildDefaultSection
++// CLandscapeBackgroundTreeNode::BuildDefaultSection(long mapX, long mapY, long width, long height) -- make this node a default section: store its map rectangle, mark LOD records 1..7 loaded, create its background patch (allocated from the landscape memory manager) and let it build its default section, then reset the node's bounding box to the rectangle in world map units
++// Leaf: ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF6F80, length 373 bytes, `ret 10h`.
+-// Callees: CLandscapeBackgroundPatch::operator new(unsigned int, CLandscapeBackgroundTreeNode*) @ 0x00BE5BB0
++// Callees: CLandscapeBackgroundPatch::operator new(unsigned int, CMovableResource*) @ 0x00BE5BB0
+ //   (`__fastcall`: size in ecx, owner in edx), CLandscapeBackgroundPatch::CLandscapeBackgroundPatch(CLandscapeBackgroundTreeNode*,
+ //   float, float, long, long, long, long, long, long, long, CSubPatchTreeLODLockElement*, CSubPatchTreeLODLockElement*, long,
+ //   long, long) @ 0x00BE5E70 (0x11C bytes), CLandscapeBackgroundPatch::BuildDefaultSection @ 0x00BE6880.
+@@ -41,7 +41,7 @@
+ class CSubPatchTreeLODLockElement;
+ class CLandscapeBackgroundTreeNode;
+ class CLandscapeBackgroundPatch { public:
+-    static void* __fastcall operator new(unsigned int size, CLandscapeBackgroundTreeNode* owner);   // 0x00BE5BB0
++    static void* __fastcall operator new(unsigned int size, class CMovableResource* owner);   // 0x00BE5BB0
+     CLandscapeBackgroundPatch(CLandscapeBackgroundTreeNode* parent, float minZ, float maxZ, long mapX, long mapY, long width,
+                               long height, long lodBand, long a, long b, const CSubPatchTreeLODLockElement* lockU,
+                               const CSubPatchTreeLODLockElement* lockV, long c, long d, long e);   // 0x00BE5E70
+@@ -67,10 +67,10 @@
+     unsigned short                MapY;            // +0xda
+     unsigned short                Width;           // +0xdc
+     unsigned short                Height;          // +0xde
+-    void BuildDefaultSection(unsigned short mapX, unsigned short mapY, unsigned short width, unsigned short height);
++    void BuildDefaultSection(long mapX, long mapY, long width, long height);
+ };
+ 
+-void CLandscapeBackgroundTreeNode::BuildDefaultSection(unsigned short mapX, unsigned short mapY, unsigned short width, unsigned short height)
++void CLandscapeBackgroundTreeNode::BuildDefaultSection(long mapX, long mapY, long width, long height)
+ {
+     MapX = mapX;
+     MapY = mapY;
+@@ -78,7 +78,7 @@
+     Height = height;
+     for (int i = 1; i < 8; ++i)
+         LODLoadInfo[i].Loaded = true;
+-    CLandscapeBackgroundPatch* patch = new (this) CLandscapeBackgroundPatch(this, BoundingBox.GetMinZ(), BoundingBox.GetMaxZ(), MapX, MapY,
++    CLandscapeBackgroundPatch* patch = new ((CMovableResource*)this) CLandscapeBackgroundPatch(this, BoundingBox.GetMinZ(), BoundingBox.GetMaxZ(), MapX, MapY,
+                                                                             Width, Height, 1, 0, 0, 0, 0, 0, 0, 0);
+     patch->BuildDefaultSection();
+     SubNode = patch;
+@@ -92,4 +92,4 @@
+     minCorner.X = (float)(info->OriginX + MapX);
+     minCorner.Y = (float)(info->OriginY + MapY);
+     BoundingBox.Set(minCorner, maxCorner);
+-}
+\ No newline at end of file
++}

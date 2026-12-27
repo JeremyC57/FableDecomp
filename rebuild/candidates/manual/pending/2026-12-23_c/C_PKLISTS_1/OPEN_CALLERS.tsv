@@ -1,0 +1,5 @@
+caller	home	name_bound_now	new_name_of_home	later_kit
+00c20880	00c25c60	?GetSample@CSampleRef@@QAEJXZ	?GetSample@CSampleRef@@QBEPAUCSample@@XZ	R1_HEADERS_1 or later (CSoundEvent rows with a class of their own)
+00c20950	00c25c60	?GetSample@CSampleRef@@QAEJXZ	?GetSample@CSampleRef@@QBEPAUCSample@@XZ	R1_HEADERS_1 or later (CSoundEvent rows with a class of their own)
+00c20b00	00c25c60	?GetSample@CSampleRef@@QAEJXZ	?GetSample@CSampleRef@@QBEPAUCSample@@XZ	R1_HEADERS_1 or later (CSoundEvent rows with a class of their own)
+00c21780	00c25c60	?GetSample@CSampleRef@@QAEPAUCSoundSample@@XZ	?GetSample@CSampleRef@@QBEPAUCSample@@XZ	R1_HEADERS_1 or later (CSoundEvent rows with a class of their own)

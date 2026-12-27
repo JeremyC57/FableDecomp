@@ -15,6 +15,10 @@
 #include "engine/CAIStateGroupBase.h"
 class CThingAICreature;
 class CWorld;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOCRIMINAL_IMPLICIT_CTOR
+class CThingPlayerCreature;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -38,12 +42,16 @@ private:
     long WarningsGiven, FrameWarningStarted, DeedLastWarnedAbout;
 public:
     static void CheckGuardLayout(){
-        FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionGuardReactToCriminal,PHero)==0x14);
-        FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionGuardReactToCriminal,PositionPlayerWasWhenWarned)==0x1c);
-        FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionGuardReactToCriminal,DeedLastWarnedAbout)==0x30);
+        FABLE_STATIC_ASSERT_AT(41, offsetof(CAIStateGroup_MinionGuardReactToCriminal,PHero)==0x14);
+        FABLE_STATIC_ASSERT_AT(42, offsetof(CAIStateGroup_MinionGuardReactToCriminal,PositionPlayerWasWhenWarned)==0x1c);
+        FABLE_STATIC_ASSERT_AT(43, offsetof(CAIStateGroup_MinionGuardReactToCriminal,DeedLastWarnedAbout)==0x30);
     }
 #else
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOCRIMINAL_IMPLICIT_CTOR
+    CIntelligentPointer<CThingPlayerCreature> PHero;
+#else
     unsigned char PHero[0x8];                                // +0x14 CIntelligentPointer<CThingPlayerCreature>
+#endif
     float         PositionPlayerWasWhenWarned_X;             // +0x1c C3DVector::X
     float         PositionPlayerWasWhenWarned_Y;             // +0x20 C3DVector::Y
     float         PositionPlayerWasWhenWarned_Z;             // +0x24 C3DVector::Z
@@ -57,7 +65,9 @@ public:
     // out-of-line default constructor 0x008FED07 ??0CAIStateGroup_MinionGuardReactToCriminal@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public);
     // Alloc itself comes from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOCRIMINAL_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FED07), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_MinionGuardReactToCriminal();                           // 0x008FED07
+#endif
 #endif
 };
 #pragma pack(pop)

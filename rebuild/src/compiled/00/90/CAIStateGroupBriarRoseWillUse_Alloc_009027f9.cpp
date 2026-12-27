@@ -8,8 +8,15 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CAISTATEGROUP_BRIARROSEWILLUSE
 #define FABLE_RETAIL_CAISTATEGROUP_BRIARROSEWILLUSE_ALLOC_DECLS
+#define FABLE_RETAIL_CAISTATEGROUP_BRIARROSEWILLUSE_IMPLICIT_CTOR   // R1
 #include "engine/CAIStateGroupBase.h"      // the class header needs it (and CIntelligentPointer.h) included first
 #include "engine/CIntelligentPointer.h"
+// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+#define FABLE_RETAIL_CAISTATEGROUP_BRIARROSEWILLUSE_RTTI_DECLS
+#define FABLE_RETAIL_CAISTATEGROUP_BRIARROSEWILLUSE_OVERRIDES
 #include "engine/CAIStateGroup_BriarRoseWillUse.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_BriarRoseWillUse::Alloc()

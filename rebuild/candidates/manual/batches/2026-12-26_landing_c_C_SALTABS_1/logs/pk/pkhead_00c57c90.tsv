@@ -1,0 +1,4 @@
+# leaf ?UnqueueBuffer@COpenALVoice@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+EQ	EQ	00c576e0	c	pickany	79	79	n	n	?SourceUnqueueBuffers@CSalOpenAL@@QAEXIIPAI@Z
+EQ	EQ	00c4d960	b,c	pickany	67	67	n	n	?GetError@CSalOpenAL@@QAEHXZ

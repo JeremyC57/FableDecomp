@@ -188,7 +188,8 @@ int main() { return CachedAnimsFixture::run(); }
 #include "engine/CAnimSetItPriorityLessThan.h"
 #include "engine/CAnimateThing_GetMeshBank.h"
 
-extern float g_primitiveDrawDistanceScale;                          // 0x013B8774
+#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
+#include "engine/CDisplayEngine.h"                                  // GamePrimitiveDefaultFadeRangeRatio 0x013B8774
 extern bool g_AnimationLOD;                                         // 0x01380BDA (name descriptive)
 namespace NGlobalConsole { extern bool EnableCombinationAnimations; } // 0x013756F7 (name from ONE source: Ego_d.pdb publics
                                                                     //   ?EnableCombinationAnimations@NGlobalConsole@@3_NA, no address; placed by its neighbours 0x013756F4 / F5,
@@ -202,7 +203,8 @@ namespace NGlobalConsole { extern bool EnableAnimationLoadingStallReductionTechn
 #include <string.h>
 typedef std::list<CAnimSet>::const_iterator AnimIterator;
 extern const float DELTA_NOTIONAL_ZERO=0.001f;
-float g_primitiveDrawDistanceScale;
+float CDisplayEngine::GamePrimitiveDefaultFadeRangeRatio;
+struct FadeRangeRatio : CDisplayEngine {static void Set(float ratio){GamePrimitiveDefaultFadeRangeRatio=ratio;}};
 bool g_AnimationLOD;
 namespace NGlobalConsole {bool EnableCombinationAnimations;}
 struct WorldCentre {virtual C3DVector Centre() const {return C3DVector(0,0,0);}};
@@ -388,7 +390,7 @@ ANIMATION_FIXTURE void C3DAnimationBlendState::AddCombinationBlend(const C3DAnim
 #ifndef FABLE_TEST_WITH_ANIMATION_SERVICE_STORAGE
 ANIMATION_FIXTURE const C3DVector& CThing::GetPos()const{return *reinterpret_cast<const C3DVector*>(thing+32);}
 ANIMATION_FIXTURE bool FABLE_FASTCALL GFWorld3DDistanceSmallerThan(const C3DVector&,const C3DVector& p,float d){
-    assert(&p==reinterpret_cast<C3DVector*>(thing+32) && d==(g_primitiveDrawDistanceScale+1)*24);++lodCalls;return nearLod;
+    assert(&p==reinterpret_cast<C3DVector*>(thing+32) && d==(CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio()+1)*24);++lodCalls;return nearLod;
 }
 #endif
 #ifndef FABLE_TEST_WITH_ANIMATION_SORT
@@ -475,7 +477,7 @@ static void checkStandaloneAnimationServices(){
     const C3DAnimationInfo* info=reinterpret_cast<const CMeshDataBank*>(bank)->PeekAnimation(5);
     assert(info->IsLoaded());info->TouchAnimation();
     const C3DVector& pos=reinterpret_cast<const CThing*>(thing)->GetPos();
-    nearLod=true;g_primitiveDrawDistanceScale=0;assert(GFWorld3DDistanceSmallerThan(pos,pos,24.0f));
+    nearLod=true;FadeRangeRatio::Set(0);assert(GFWorld3DDistanceSmallerThan(pos,pos,24.0f));
     std::vector<AnimIterator> data;data.reserve(5);
     std::__stable_sort_aux(data.begin(),data.end(),data.begin(),static_cast<int*>(0),CAnimSetItPriorityLessThan());
     morphStorage[7]=address(&morphToken);morphStorage[8]=0;
@@ -517,7 +519,7 @@ int main(){
         list(anim[0x54/4],heads[0],transitionNodes,t);list(anim[0x58/4],heads[1],comboNodes,c);
         list(anim[0x60/4],heads[2],&delayed,1);list(delayed.data[0],heads[3],lateNodes,l);
         anim[0xa0/4]=address(thing);nearLod=geometry!=2;g_AnimationLOD=(i&8)!=0;
-        if(geometry)thing[0x20/4]|=4;g_primitiveDrawDistanceScale=float(i%16);
+        if(geometry)thing[0x20/4]|=4;FadeRangeRatio::Set(float(i%16));
 #ifdef FABLE_TEST_WITH_ANIMATION_SERVICE_STORAGE
         thing[0x60/4]=address(thing+29);
         reinterpret_cast<float*>(thing)[32]=nearLod?1.0f:8192.0f;

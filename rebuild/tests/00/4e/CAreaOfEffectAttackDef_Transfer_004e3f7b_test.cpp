@@ -1,32 +1,43 @@
+// behaviour test for 0x004E3F7B: CAreaOfEffectAttackDef::Transfer hands its 4 members to the context, each once, in the order of the class and as its own type
+// The class is a model without a class table; the context records what it gets.
+// The pass text is the PassPattern of the catalog entry.
 #include <cstdio>
 class CPersistContext { public:
-  int count;
-  int* seen[8];
-  void Transfer(int* p) { if (count < 8) seen[count] = p; count++; }
+    int calls;
+    const void* args[8];
+    int kinds[8];
+    void Note(const void* value, int kind) { if (calls < 8) { args[calls] = value; kinds[calls] = kind; } ++calls; }
+    void Transfer(float& value) { Note(&value, 1); }
+    void Transfer(long& value) { Note(&value, 2); }
 };
-class CCameraManagerSetDef { public:
-  char pad0[0x3c];
-  int f3c;
-  int CameraManagerMain;
-  int CameraManagerCombat;
-  int CameraManagerPCMain;
+class CAreaOfEffectAttackDef { public:
+    unsigned char base[0x3c];
+    long TrapIndex;
+    long ExplosionIndex;
+    float ObstructionRadius;
+    float ObstructionLifeTime;
+    void Transfer(CPersistContext& context);
 };
-void __fastcall CAreaOfEffectAttackDef_Transfer(CCameraManagerSetDef* def, void* unused, CPersistContext* ctx) {
-  ctx->Transfer(&def->f3c);
-  ctx->Transfer(&def->CameraManagerMain);
-  ctx->Transfer(&def->CameraManagerCombat);
-  ctx->Transfer(&def->CameraManagerPCMain);
+void CAreaOfEffectAttackDef::Transfer(CPersistContext& context)
+{
+    context.Transfer(TrapIndex);
+    context.Transfer(ExplosionIndex);
+    context.Transfer(ObstructionRadius);
+    context.Transfer(ObstructionLifeTime);
 }
-int main() {
-  CCameraManagerSetDef d;
-  CPersistContext ctx; ctx.count = 0;
-  CAreaOfEffectAttackDef_Transfer(&d, 0, &ctx);
-  if (ctx.count == 4 &&
-      ctx.seen[0] == &d.f3c && ctx.seen[1] == &d.CameraManagerMain &&
-      ctx.seen[2] == &d.CameraManagerCombat && ctx.seen[3] == &d.CameraManagerPCMain) {
+static long Offset(const void* object, const void* member) { return (long)((const char*)member - (const char*)object); }
+
+int main()
+{
+    CAreaOfEffectAttackDef d;
+    CPersistContext context; context.calls = 0;
+    if (Offset(&d, &d.TrapIndex) != 0x3c || Offset(&d, &d.ExplosionIndex) != 0x40 || Offset(&d, &d.ObstructionRadius) != 0x44 || Offset(&d, &d.ObstructionLifeTime) != 0x48) { std::printf("004e3f7b_TEST FAIL layout\n"); return 1; }
+    d.Transfer(context);
+    static const long offsets[] = { 0x3c, 0x40, 0x44, 0x48 };
+    static const int kinds[] = { 2, 2, 1, 1 };
+    if (context.calls != 4) { std::printf("004e3f7b_TEST FAIL calls=%d\n", context.calls); return 1; }
+    for (int i = 0; i < 4; ++i)
+        if (Offset(&d, context.args[i]) != offsets[i] || context.kinds[i] != kinds[i]) { std::printf("004e3f7b_TEST FAIL member %d\n", i); return 1; }
     std::printf("CCameraManagerSetDef_004e3f7b_TEST PASS\n");
     return 0;
-  }
-  std::printf("FAIL count=%d\n", ctx.count);
-  return 1;
 }

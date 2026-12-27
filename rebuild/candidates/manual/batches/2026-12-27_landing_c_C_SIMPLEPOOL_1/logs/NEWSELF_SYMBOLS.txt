@@ -1,0 +1,5 @@
+??0CSimpleMemoryPool@@QAE@KK@Z
+??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z
+?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ
+?ClearMemoryBlocks@CSimpleMemoryPool@@AAEXXZ
+?Reset@CSimpleMemoryPool@@QAEXXZ

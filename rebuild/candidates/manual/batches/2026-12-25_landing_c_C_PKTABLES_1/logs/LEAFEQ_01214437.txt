@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L2544 in HEAD, $L2601 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CParam_012b50d4@@QAE@XZ -> ??1CAmbientEmitterUpdateVisitor@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CParam_012b50d4@@6B@ -> ??_7CAmbientEmitterUpdateVisitor@@6B@
+LEAFEQ_EH map line used: ?UpdateEmitters@CAmbientZone@@QAEXXZ -> ?UpdateEmitters@CAmbientZone@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$?UpdateEmitters@CAmbientZone@@QAEXXZ -> __ehhandler$?UpdateEmitters@CAmbientZone@@QAEXXZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 6 in new
+LEAFEQ PASS (--eh: leaf 65 bytes, 2 tied and 0 named sections, 54 bytes, 10 relocations, 4 map lines used)

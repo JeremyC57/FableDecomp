@@ -1,0 +1,26 @@
+address	head_leaf	new_leaf	map_old	map_new
+00987d50	??0CShaderConstantRange@@QAE@XZ	??0CShaderConstantRange@@QAE@XZ
+0098c390	??_GCShaderConstantRange@@UAEPAXI@Z	??_GCShaderConstantRange@@UAEPAXI@Z
+00b29720	??0CEngineLayerRenderer@@QAE@PAX00@Z	??0CEngineLayerRenderer@@QAE@W4EEngineRenderLayer@@W4ERenderRenderLayerFlags@@K@Z
+00b29760	?CEngineLayerRenderer_scalar_deleting_destructor@@YIPAXPAVCEngineLayerRenderer@@HI@Z	??_GCEngineLayerRenderer@@UAEPAXI@Z	?CEngineLayerRenderer_dtor@@YIXPAVCEngineLayerRenderer@@@Z	??1CEngineLayerRenderer@@UAE@XZ
+00b29780	??1CEngineLayerRenderer@@UAE@XZ	??1CEngineLayerRenderer@@UAE@XZ
+00b3eb90	??1CShaderLayoutOwner_00b3eb90@@QAE@XZ	??1CEngineVSConstantLayoutRepeatedMesh@@UAE@XZ	??1CLayoutBase@@QAE@XZ	??1CVertexShaderConstantLayout@@UAE@XZ
+00b59b60	??0CEngineLocalDetailGenerator@@QAE@_N@Z	??0CEngineLocalDetailGenerator@@QAE@_N@Z	??0CEngineBaseGenerator@@QAE@XZ	??0CEngineComponent@@QAE@XZ
+00b5bb00	??_GCEngineScreenEffectColourFilter@@UAEPAXI@Z	??_GCEngineScreenEffectColourFilter@@UAEPAXI@Z
+00b7a880	??0CTriangleStripifierBase@@QAE@XZ	??0CTriangleStripifierBase@@QAE@XZ
+00b7add0	??0CTriangleStripifier2@@QAE@XZ	??0CTriangleStripifier2@@QAE@XZ
+00bc5570	??0CEnginePrimitiveChangerManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveChangerManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bc5e10	??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z	??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z
+00bc61f0	??0CEnginePrimitiveGroupManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveGroupManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bc67b0	?CEnginePrimitiveGroupManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveGroupManager@@HI@Z	??_GCEnginePrimitiveGroupManager@@UAEPAXI@Z	?CEnginePrimitiveGroupManager_dtor@@YIXPAVCEnginePrimitiveGroupManager@@@Z	??1CEnginePrimitiveManagerOcclusionBase@@UAE@XZ
+00bdaf80	??0CShaderConstantRange@@QAE@JJ@Z	??0CShaderConstantRange@@QAE@JK@Z
+00bdaff0	??0CEngineVSConstantLayoutParticles@@QAE@XZ	??0CEngineVSConstantLayoutParticles@@QAE@XZ
+00bdb060	?CEngineVSConstantLayoutParticles_scalar_deleting_destructor@@YIPAXPAUCEngineVSConstantLayoutParticles@@HI@Z	??_GCEngineVSConstantLayoutParticles@@UAEPAXI@Z	?CEngineVSConstantLayoutParticles_dtor@@YIXPAUCEngineVSConstantLayoutParticles@@@Z	??1CVertexShaderConstantLayout@@UAE@XZ
+00bdb080	??0CEngineVSConstantLayoutRepeatedMesh@@QAE@XZ	??0CEngineVSConstantLayoutRepeatedMesh@@QAE@XZ	??0CVertexShaderConstantLayout@N_00bdbb70@@QAE@XZ	??0CEngineVSConstantLayoutBasic@@QAE@XZ
+00bdb220	?ScalarDeletingDestructor@CEngineVSConstantLayoutRepeatedMesh@@QAEPAXI@Z	??_GCEngineVSConstantLayoutRepeatedMesh@@UAEPAXI@Z	?Dtor@CEngineVSConstantLayoutRepeatedMesh@@QAEXXZ	??1CEngineVSConstantLayoutRepeatedMesh@@UAE@XZ
+00bdb260	??0CEngineVSConstantLayoutLightsBones@@QAE@XZ	??0CEngineVSConstantLayoutLightsBones@@QAE@XZ
+00bdb310	?ScalarDeletingDestructor@CEngineVSConstantLayoutLightsBones@@QAEPAXI@Z	??_GCEngineVSConstantLayoutLightsBones@@UAEPAXI@Z	?Dtor@CEngineVSConstantLayoutLightsBones@@QAEXXZ	??1CVertexShaderConstantLayout@@UAE@XZ
+00bdb400	??0CEngineVSConstantLayoutLights@@QAE@XZ	??0CEngineVSConstantLayoutLights@@QAE@XZ	??0CVertexShaderConstantLayout@N_00bdbb70@@QAE@XZ	??0CEngineVSConstantLayoutBasic@@QAE@XZ
+00bdb5a0	?ScalarDeletingDestructor@CEngineVSConstantLayoutLights@@QAEPAXI@Z	??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z	?Dtor@CEngineVSConstantLayoutLights@@QAEXXZ	??1CVertexShaderConstantLayout@@UAE@XZ
+00b7a8b0	??_GCTriangleStripifierBase@@UAEPAXI@Z	??_GCTriangleStripifierBase@@UAEPAXI@Z
+00b7ae00	??_GCTriangleStripifier2@@UAEPAXI@Z	??_GCTriangleStripifier2@@UAEPAXI@Z

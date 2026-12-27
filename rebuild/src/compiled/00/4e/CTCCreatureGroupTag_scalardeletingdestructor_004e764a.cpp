@@ -1,9 +1,5 @@
-#pragma optimize("s", on)
-extern void __fastcall CTCCreatureGroupTag_Destruct(void* tag);
-void* __fastcall CTCCreatureGroupTag_ScalarDeletingDestructor(void* tag, int, unsigned int flags)
-{
-    CTCCreatureGroupTag_Destruct(tag);
-    if (flags & 1)
-        operator delete(tag);
-    return tag;
-}
+// CTCCreatureGroupTag::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCCreatureGroupTag@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E764A, slot 0 of the class table 0x012432F4 of CTCCreatureGroupTag.
+// TU: VC7.1 writes the function beside the class table. The file of 0x004E5F18 stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/4e/CTCCreatureGroupTag_CTCCreatureGroupTag_004e5f18.cpp"

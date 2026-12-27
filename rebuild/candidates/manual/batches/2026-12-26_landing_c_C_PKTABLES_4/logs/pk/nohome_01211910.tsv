@@ -1,0 +1,6 @@
+?_Tidy@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEXXZ
+?begin@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@XZ
+?deallocate@?$allocator@PAUPKCRequest@@@std@@QAEXPAPAUPKCRequest@@I@Z
+?end@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@XZ
+?insert@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@PAPAU3@ABQAU3@@Z
+?size@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QBEIXZ

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	38	38	same
+value	0	0	same
+bytes	9c7faeefe4bd1a69e219d3a4fae91e8833fc06eb	9c7faeefe4bd1a69e219d3a4fae91e8833fc06eb	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CResource@@QAE@XZ
+  reloc	+c	type 6	??_7CMeshData@CPhysicsMeshInfo@@6B@
+IDENTICAL

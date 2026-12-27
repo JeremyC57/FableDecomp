@@ -1,0 +1,11 @@
+rc=145 LNK2005/LNK1169 lines=10
+0098c390.obj : error LNK2005: "public: __thiscall CShaderConstantRange::CShaderConstantRange(void)" (??0CShaderConstantRange@@QAE@XZ) already defined in 00987d50.obj
+00bc5e10.obj : error LNK2005: "public: __thiscall CEnginePrimitiveChangerManager::CEnginePrimitiveChangerManager(class CArray<class CEngineScene *> &)" (??0CEnginePrimitiveChangerManager@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z) already defined in 00bc5570.obj
+00bdaff0.obj : error LNK2005: "public: __thiscall CShaderConstantRange::CShaderConstantRange(long,long)" (??0CShaderConstantRange@@QAE@JJ@Z) already defined in 00bdaf80.obj
+00bdb080.obj : error LNK2005: "public: __thiscall CShaderConstantRange::CShaderConstantRange(void)" (??0CShaderConstantRange@@QAE@XZ) already defined in 00987d50.obj
+00bdb080.obj : error LNK2005: "public: __thiscall CShaderConstantRange::CShaderConstantRange(long,long)" (??0CShaderConstantRange@@QAE@JJ@Z) already defined in 00bdaf80.obj
+00bdb260.obj : error LNK2005: "public: __thiscall CShaderConstantRange::CShaderConstantRange(long,long)" (??0CShaderConstantRange@@QAE@JJ@Z) already defined in 00bdaf80.obj
+00bdb400.obj : error LNK2005: "public: __thiscall CShaderConstantRange::CShaderConstantRange(long,long)" (??0CShaderConstantRange@@QAE@JJ@Z) already defined in 00bdaf80.obj
+00b7a8b0.obj : error LNK2005: "public: __thiscall CTriangleStripifierBase::CTriangleStripifierBase(void)" (??0CTriangleStripifierBase@@QAE@XZ) already defined in 00b7a880.obj
+00b7ae00.obj : error LNK2005: "public: __thiscall CTriangleStripifier2::CTriangleStripifier2(void)" (??0CTriangleStripifier2@@QAE@XZ) already defined in 00b7add0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_PRIMTAB_4\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

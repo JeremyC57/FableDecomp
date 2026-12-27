@@ -1,0 +1,4 @@
+??0?$CCountedPointer@VCShape@NShape@@@@QAE@PAVCShape@NShape@@@Z
+?GetPointsList@CShape@NShape@@QBE?AV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@XZ
+?begin@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ
+?end@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@XZ

@@ -1,0 +1,9 @@
+00b8ff00 no-home debt copy changed: ??0CEnginePersistentPrimitiveBase@@QAE@J@Z
+00bacc00 no-home debt copy changed: ??0CEngineInternalPrimitiveOcclusionBase@@QAE@JK@Z
+00bd6b90 no-home debt copy changed: ??0CEngineInternalPrimitiveMeshBase@@QAE@JK@Z
+00bd6df0 no-home debt copy changed: ??0CEngineInternalPrimitiveMeshBase@@QAE@JK@Z
+00bd92e0 no-home debt copy changed: ??0CEngineInternalPrimitiveMeshBase@@QAE@JK@Z
+00bd94e0 no-home debt copy changed: ??0CEngineInternalPrimitiveMeshBase@@QAE@JK@Z
+00bd9710 no-home debt copy changed: ??0CEngineInternalPrimitiveMeshBase@@QAE@JK@Z
+00bd9830 no-home debt copy changed: ??0CEngineInternalPrimitiveMeshBase@@QAE@JK@Z
+00bd9940 no-home debt copy changed: ??0CEngineInternalPrimitiveMeshBase@@QAE@JK@Z

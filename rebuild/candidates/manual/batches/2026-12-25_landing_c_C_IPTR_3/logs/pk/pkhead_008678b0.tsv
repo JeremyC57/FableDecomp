@@ -1,0 +1,5 @@
+# leaf ??0CCombatAction_GenericStrikeResponseBase@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointer_CThingConst@@QAE@PBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer_CThingConst@@UAE@XZ
+EQ	EQ	0048a4f0	t	pickany	30	30	n	y	??_GCIntelligentPointer_CThingConst@@UAEPAXI@Z

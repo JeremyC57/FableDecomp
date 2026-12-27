@@ -1,0 +1,7 @@
+old_symbol	target
+??0CCreatureAction_SitDown@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@UCCountedPointer_CModeSitBase@@@Z	008ab9d0
+??1CPhysicsMeshInfo_Derived_008abaa0@@QAE@XZ	008abaa0
+??_GSPairCPhysicsMeshInfoCountedPointer_008ac330@@QAEPAXI@Z	008ac330
+?CCreatureAction_SummonerUnsheatheStrike_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerUnsheatheStrike@@HI@Z	008cc4c0
+?CCreatureAction_SummonerSheatheWeapon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerSheatheWeapon@@HI@Z	008cc4e0
+?CCreatureAction_TentacleStrikeLoop_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TentacleStrikeLoop@@HI@Z	008cfae0

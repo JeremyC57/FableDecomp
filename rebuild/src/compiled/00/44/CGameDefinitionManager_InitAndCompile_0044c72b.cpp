@@ -22,6 +22,7 @@
 #pragma optimize("s", on)
 #pragma optimize("y", off)
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE   // push_back of vector<CWideString> 0x004128A0 is called, not copied here (kit C_UITABLES_4)
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CRESOURCELIST
@@ -209,6 +210,7 @@
 #include "engine/NUISystem_CUILocaleGraphicsDef.h"
 #include "engine/NUISystem_CUIMiscThingsDef.h"
 #include "engine/CCombatSequenceDef.h"                  // HP15 (RHP13-1): CCombatSequenceDef (Alloc 0x00461EBD), the retail class
+#include "stlport/fable_vector_cwidestring_dtor.h"   // ~vector<CWideString> 0x00412130 is called, not copied here (kit C_UITABLES_4)
 
 namespace NBankFileManager { CWideString __fastcall GetHeaderDir(); }               // 0x009A76A0
 namespace NResourceDirectoryNames { CWideString __fastcall GetDefDir(); }           // 0x0041A080

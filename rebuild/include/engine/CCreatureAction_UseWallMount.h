@@ -18,6 +18,11 @@
 #include "engine/CIntelligentPointer.h"
 class CThing; class CThingCreatureBase;
 class CCreatureAction_UseWallMount : public CCreatureActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_USEWALLMOUNT_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_UseWallMount(const CCreatureAction_UseWallMount& other);   // 0x0084C0F0
+#endif
 public:
     CCreatureAction_UseWallMount(CThingCreatureBase& creature, CThing& object_to_use);    // 0x00843610
 #ifndef FABLE_RETAIL_CCREATUREACTION_USEWALLMOUNT_IMPLICIT_DTOR   // opt-in (row 0x007EDBE0): the implicit destructor, expanded by OnActionUse

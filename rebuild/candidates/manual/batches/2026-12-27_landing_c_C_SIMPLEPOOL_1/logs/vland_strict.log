@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00a25970   RELOCATION_MATCH PASS   ~C3DAnimationInfo
+00a265b0   RELOCATION_MATCH PASS   Sizeof
+00a5c5e0   MATCH            PASS   CalculateMemoryAllocatedByPool
+
+WINS: 3
+  00a25970 RELOCATION_MATCH C3DAnimationInfo::??1C3DAnimationInfo@@UAE@XZ
+  00a265b0 RELOCATION_MATCH C3DAnimationInfo::?Sizeof@C3DAnimationInfo@@UBEKXZ
+  00a5c5e0 MATCH CSimpleMemoryPool::?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ
+addr       parity           behav  name
+00a25b20   RELOCATION_MATCH PASS   Sizeof
+00a4c1c0   RELOCATION_MATCH PASS   Sizeof
+00a5c790   MATCH            PASS   Reset
+
+WINS: 3
+  00a25b20 RELOCATION_MATCH C3DAnimationInfo::CAnimationData::?Sizeof@CAnimationData@C3DAnimationInfo@@QBEKXZ
+  00a4c1c0 RELOCATION_MATCH C3DAnimation2::?Sizeof@C3DAnimation2@@QBEKXZ
+  00a5c790 MATCH CSimpleMemoryPool::?Reset@CSimpleMemoryPool@@QAEXXZ
+addr       parity           behav  name
+00a26290   RELOCATION_MATCH PASS   UpdateSize
+00a5c5c0   MATCH            PASS   SetCapacity
+00a5c850   MATCH            PASS   CalculateMemoryAllocatedByClient
+
+WINS: 3
+  00a26290 RELOCATION_MATCH C3DAnimationInfo::CAnimationData::?UpdateSize@CAnimationData@C3DAnimationInfo@@QAEXXZ
+  00a5c5c0 MATCH CSimpleMemoryPool::?SetCapacity@CSimpleMemoryPool@@QAEXK@Z
+  00a5c850 MATCH CSimpleMemoryPool::?CalculateMemoryAllocatedByClient@CSimpleMemoryPool@@QBEKXZ

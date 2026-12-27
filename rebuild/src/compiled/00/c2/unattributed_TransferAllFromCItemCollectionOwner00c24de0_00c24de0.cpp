@@ -1,18 +1,18 @@
-// Leaf: ?TransferAllFrom@CSoundControlList@@UAEXPAV?$PKCTRList@VCSoundControl@@@@@Z
-// Retail 0x00C24DE0. Slot 16 at 012b3c40 and 012b3f10 reserves the combined count and moves each item using list slots 11, 8 and 9. At set +0xd8, CSoundEvent 00c21c20 and CSoundEventGroup 00c29f70 insert into the same list. CSoundControl describes the shared slot getter used by the comparator 00c24e70.
-#include "libpk/PKCTRList.h"
-class CSoundControl;
+// PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEXPAV?$PKCTRList@VCSoundControl@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24DE0, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B3F10 (CSoundControlList) and 0x012B3C40, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?TransferAllFrom@CSoundControlList@@UAEXPAV?$PKCTRList@VCSoundControl@@@@@Z.
+#include "libpk/CSoundEventLists.h"
 
-class CSoundControlList : public PKCTRList<CSoundControl> {
-public:
-    virtual void TransferAllFrom(PKCTRList<CSoundControl>* source);
-};
-
-void CSoundControlList::TransferAllFrom(PKCTRList<CSoundControl>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CSoundControl* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::TransferAllFrom(PKCTRList<CSoundControl>* source);

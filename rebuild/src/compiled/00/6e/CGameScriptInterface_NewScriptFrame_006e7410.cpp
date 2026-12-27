@@ -1,12 +1,12 @@
 // Leaf: ?NewScriptFrame@CGameScriptInterface@@UBEXXZ
 // NF52 (round 7): the guard at 0x013D2838 is the running script process, the established
-// ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A (descriptive; the spelling of the landed 0x00A44660 / 0x00A44880 that store it)
+// ?PActiveProcess@CASuspendableProcess@@1PAV1@A (Ego_r.pdb / FableWin.pdb)
 // over engine/CSuspendableProcessMicrothread.h: StopRunning +0x05 and the slot-2 virtual SuspendSuspendableProcess (the frame yield).
 // Were the made-up Guard / GuardVT stand-ins and extern g_guard.
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // GetPActiveProcess() reads PActiveProcess 0x013D2838
 #include "engine/CSuspendableProcessMicrothread.h"
-extern CSuspendableProcessMicrothread* g_pScriptRunner;   // 0x013D2838
 
 struct Inner {
     char pad0[0x18];
@@ -37,10 +37,10 @@ public:
 
 void CGameScriptInterface::NewScriptFrame() const
 {
-    if (g_pScriptRunner->StopRunning) return;
-    g_pScriptRunner->SuspendSuspendableProcess();
+    if (CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping()) return;
+    CASuspendableProcess::GetPActiveProcess()->SuspendSuspendableProcess();
 
-    if (g_pScriptRunner->StopRunning) return;
+    if (CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping()) return;
 
     Inner* esi = reinterpret_cast<Big*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->p88->p8->p2c;
     int eax = CWorld::GetFrame();

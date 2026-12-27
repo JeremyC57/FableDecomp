@@ -1,0 +1,5 @@
+0084c900.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+0084c900.obj ??_7CCreatureAction_ActivateQuest@@6B@ retail 012752c4 slots 70 OK notes 0
+  0 OK 0084b500 ??_ECCreatureAction_ActivateQuest@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK

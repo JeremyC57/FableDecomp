@@ -1,0 +1,19 @@
+00bd92e0.obj ??_7C3DAnimationBlendState@@6B@ retail 01239838 slots 1 OK notes 0
+  0 OK 004c3cd0 ??_EC3DAnimationBlendState@@UAEPAXI@Z ??_G bytes EQ (56)
+00bd92e0.obj ??_7C3DAnimationInterpolator@@6B@ retail 01239840 slots 1 OK notes 0
+  0 OK 004c3d10 ??_EC3DAnimationInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+00bd92e0.obj ??_7C3DOrientationInterpolator@@6B@ retail 01239824 slots 1 OK notes 0
+  0 OK 004c2130 ??_EC3DOrientationInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+00bd92e0.obj ??_7C3DPositionInterpolator@@6B@ retail 0123981c slots 1 OK notes 0
+  0 OK 004c20f0 ??_EC3DPositionInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+00bd92e0.obj ??_7CEngineInternalPrimitiveAnimatedMesh@@6B@ retail 012a79b4 slots 35 OK notes 0
+  0 OK 00bd94c0 ??_ECEngineInternalPrimitiveAnimatedMesh@@UAEPAXI@Z ??_G bytes EQ (30)
+00bd92e0.obj ??_7CEngineInternalPrimitiveAnimatedMeshFromFile@@6B@ retail 012a7b74 slots 35 OK notes 0
+  0 OK 00bd9920 ??_ECEngineInternalPrimitiveAnimatedMeshFromFile@@UAEPAXI@Z ??_G bytes EQ (30)
+00bd92e0.obj ??_7CEngineInternalPrimitiveMeshBase@@6B@ retail 012a41d4 slots 33 OK notes 0
+  0 OK 00ba7ff0 ??_ECEngineInternalPrimitiveMeshBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00bd92e0.obj ??_7CEngineInternalPrimitiveMorphedAnimatedMesh@@6B@ retail 012a7c04 slots 35 OK notes 0
+  0 OK 00bd9a40 ??_ECEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAXI@Z ??_G bytes EQ (43)
+00bd92e0.obj ??_7CEngineInternalPrimitiveOcclusionBase@@6B@ retail 012a3ed4 slots 29 OK notes 0
+  0 OK 00b9c6f0 ??_ECEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

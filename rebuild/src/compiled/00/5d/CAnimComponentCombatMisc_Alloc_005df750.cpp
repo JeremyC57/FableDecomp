@@ -19,29 +19,14 @@
 //   two bools stay uninitialised (no init in the ctor; SetDefaultValue 0x005DB340 sets them).
 void* __cdecl operator new(unsigned int size);              // 0x00BFEA1A
 
-class CIVCountedPointeeBase {                                // vtable 0x012354D0 (engine/CIVCountedPointeeBase.h retail form)
-public:
-    CIVCountedPointeeBase() : IVRefCount(1) { }             // FableWin ??0CIVCountedPointeeBase@@QAE@XZ (inline in retail)
-    virtual ~CIVCountedPointeeBase() { }                    // slot 0 (scalar deleting dtor 0x004664E0)
-    virtual void Delete() const;                            // slot 1: 0x0042D930
-    mutable unsigned long IVRefCount;                       // +0x04
-};
-
-#pragma pack(push, 1)
-class CAnimComponentBase : public CIVCountedPointeeBase {
-public:
-    virtual long GetType() const;                           // slot 2
-    virtual void Initialise();                              // slot 3 (real signature takes a persist context; unused here)
-    virtual CAnimComponentBase* Alloc() const;              // slot 4
-};
-
-class CAnimComponentCombatMisc : public CAnimComponentBase {   // vtable 0x01255738
-public:
-    virtual CAnimComponentBase* Alloc() const;
-    bool MeleeFlourish;                                     // +0x08
-    bool MeleeKnockdown;                                    // +0x09
-};
-#pragma pack(pop)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_ANIMCOMPONENT
+#include "fable_string.h"
+#include "engine/CDefString.h"
+#include "engine/CAnimComponentCombatMisc.h"
 
 CAnimComponentBase* CAnimComponentCombatMisc::Alloc() const
 {

@@ -1,0 +1,5 @@
+006a3da0	?Insert@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEXABJABV?$CIntelligentPointer@VCThing@@@@@Z
+0079fe90	?Deactivate@CLightningBeam@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+00812890	??0CGroupMemberData@@QAE@PBVCThingAICreature@@_NKK@Z
+00960f80	??0CThingFilter_IsOpinionSourceWithFreshDeed@@QAE@PAVCThingAICreature@@J_K@Z
+009812c0	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z

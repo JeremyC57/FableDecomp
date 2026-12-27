@@ -1,0 +1,16 @@
+00ca7360.obj ??_7CBaseVideoRenderer@@6BCUnknown@@@ retail 012bf5d8 slots 49 OK notes 0
+  BOUND 012bf5d8 from the landed bindings; stored by the instruction at 00ca7310, 00ca7382
+  3 OK 00ca73d0 ??_ECBaseVideoRenderer@@UAEPAXI@Z ??_G by name
+  END next table 012bf69c starts here, stored by the instruction at 00ca7a3d
+00ca7360.obj ??_7CBaseVideoRenderer@@6BIAMovieSetup@@@ retail 012bf584 slots 5 OK notes 0
+  BOUND 012bf584 from the landed bindings; stored by the instruction at 00ca731d, 00ca738f
+  END next table 012bf598 starts here, stored by the instruction at 00ca7316
+00ca7360.obj ??_7CBaseVideoRenderer@@6BIBaseFilter@@@ retail 012bf598 slots 15 OK notes 0
+  BOUND 012bf598 from the landed bindings; stored by the instruction at 00ca7316, 00ca7388
+00ca7360.obj ??_7CBaseVideoRenderer@@6BIQualProp@@@ retail 012bf560 slots 9 OK notes 0
+  BOUND 012bf560 from the landed bindings; stored by the instruction at 00ca7324, 00ca7396
+  END next table 012bf584 starts here, stored by the instruction at 00ca731d
+00ca7360.obj ??_7CBaseVideoRenderer@@6BIQualityControl@@@ retail 012bf54c slots 5 OK notes 0
+  BOUND 012bf54c from the landed bindings; stored by the instruction at 00ca732e, 00ca73a0
+  END next table 012bf560 starts here, stored by the instruction at 00ca7324
+GATE2 OK

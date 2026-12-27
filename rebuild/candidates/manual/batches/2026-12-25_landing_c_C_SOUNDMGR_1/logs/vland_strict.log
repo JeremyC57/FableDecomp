@@ -1,0 +1,33 @@
+addr       parity           behav  name
+00a3f970   RELOCATION_MATCH PASS   Free
+00a3f9c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a40bd0   RELOCATION_MATCH PASS   ~vector
+00add0e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00a3f970 RELOCATION_MATCH CBBBSoundAllocator::?Free@CBBBSoundAllocator@@UAEXPAX@Z
+  00a3f9c0 RELOCATION_MATCH CBBBSoundAllocator::??_GCBBBSoundAllocator@@UAEPAXI@Z
+  00a40bd0 RELOCATION_MATCH std::vector<std::pair<std::pair<CCharString,CCharString>,CSoundAtmosChannelLH*> >::??1?$vector@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@V?$allocator@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@@2@@std@@QAE@XZ
+  00add0e0 RELOCATION_MATCH LHA::CFile::??_GCFile@LHA@@UAEPAXI@Z
+addr       parity           behav  name
+00a3f990   RELOCATION_MATCH PASS   Malloc
+00a3f9e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aacf40   RELOCATION_MATCH PASS   CASoundReceiver
+00c087c0   RELOCATION_MATCH PASS   SetGainSendFader
+
+WINS: 4
+  00a3f990 RELOCATION_MATCH CBBBSoundPhysicalAllocator::?Malloc@CBBBSoundPhysicalAllocator@@UAEPAXI@Z
+  00a3f9e0 RELOCATION_MATCH CBBBSoundPhysicalAllocator::??_GCBBBSoundPhysicalAllocator@@UAEPAXI@Z
+  00aacf40 RELOCATION_MATCH CASoundReceiver::??0CASoundReceiver@@QAE@XZ
+  00c087c0 RELOCATION_MATCH LHA::CInitialiseMusicOptions::?SetGainSendFader@CInitialiseMusicOptions@LHA@@QAEXI_N@Z
+addr       parity           behav  name
+00a3f9a0   RELOCATION_MATCH PASS   Free
+00a3ff60   RELOCATION_MATCH PASS   ~_List_base
+00aacf70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c08800   MATCH            PASS   CInitialiseMusicOptions
+
+WINS: 4
+  00a3f9a0 RELOCATION_MATCH CBBBSoundPhysicalAllocator::?Free@CBBBSoundPhysicalAllocator@@UAEXPAX@Z
+  00a3ff60 RELOCATION_MATCH std::_List_base<CASoundEmitter*>::??1?$_List_base@PAVCASoundEmitter@@V?$allocator@PAVCASoundEmitter@@@std@@@std@@QAE@XZ
+  00aacf70 RELOCATION_MATCH CASoundReceiver::??_GCASoundReceiver@@UAEPAXI@Z
+  00c08800 MATCH LHA::CInitialiseMusicOptions::??0CInitialiseMusicOptions@LHA@@QAE@XZ

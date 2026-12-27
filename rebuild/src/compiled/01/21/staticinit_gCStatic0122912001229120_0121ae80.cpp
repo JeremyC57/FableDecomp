@@ -1,18 +1,6 @@
-// dynamic initializer for CStatic_01229120 g_CStatic_01229120_01229120 @ 0x01229120 -- has nothing to run for the constructor, then registers its destructor with atexit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AE80, oracle length 12 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x1229120 ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01229120
-// living at 0x01229120: it has nothing to run for the constructor and registers the
-// destructor thunk @ 0x01229120 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-// real identifier is not recoverable. One of 43 bodies of this shape.
-struct CStatic_01229120 {
-    // trivial default constructor: nothing observable runs before the atexit registration
-    ~CStatic_01229120();                // 0x00000000, reached through the atexit thunk
-};
-
-CStatic_01229120 g_CStatic_01229120_01229120;
+// `dynamic initializer for 'CAnimationEntry::RegisteredComponentsByType'' -- the static (0x013B8C28) has nothing to construct at run time; registers its exit destructor with atexit
+// Leaf: _$E1
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121AE80, 12 bytes: `push 0x01229120 ; call _atexit ; pop ecx ; ret`.
+// Name: Ego_r.pdb animation_set.obj and FableWin.pdb have `dynamic initializer for 'CAnimationEntry::RegisteredComponentsByType''; the landed exit destructor 0x01229120 names the same static (kit E4_STATICS_1; was g_CStatic_01229120_01229120).
+// Shape: the variable is defined in the row of its exit destructor; the compiler writes both functions from that definition.
+#include "../src/compiled/01/22/global_E2_01229120.cpp"

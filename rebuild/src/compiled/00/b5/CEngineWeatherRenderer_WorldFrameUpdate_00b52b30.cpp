@@ -1,7 +1,7 @@
 // CEngineWeatherRenderer::WorldFrameUpdate(bool) -- per-frame weather update: unless forced, take the rain/snow/mist strengths from the current environment (honouring overrides), then on a full frame advance the particle time histories and the wind vector history
 // Leaf: ?WorldFrameUpdate@CEngineWeatherRenderer@@UAEX_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B52B30, 665 bytes, `ret 4`. Callees: StartRaining 0x00B51EA0, StartSnowing 0x00B51F00, FadeRainToTarget 0x00B52870, FadeSnowToTarget 0x00B52900;
-//   environment provider slot 1 / environment slot 1 through the engine state 0x01436E8C; engine globals 0x01436E48 (wind direction +0x628, speed +0x644, full-frame flag +0x650).
+//   environment provider slot 1 / environment slot 1 through the engine state 0x01436E8C; the engine environment 0x01436E48 (NextWindVector +0x628, NextWindSpeed +0x644, EnvironmentalEffectsAlwaysUpdate +0x650).
 // Layout: CEngineWeatherSettings embedded at +0x114 (Ego_r.pdb field offsets + 0x114); the PDB header lists it as an opaque Settings blob, so the members are modelled flat.
 // Shape: C3DVector needs a user copy ctor and operator* with a named result (no NRVO in VC7.1): retail keeps the ctor temporary and copies it.
 extern "C" double __cdecl fabs(double);
@@ -16,24 +16,19 @@ extern "C" double __cdecl fabs(double);
 #define FABLE_RETAIL_C3DVECTOR_SCALE_NAMED_RESULT
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINEENVIRONMENT
+#define FABLE_RETAIL_CENGINEENVIRONMENT_WIND
+#define FABLE_RETAIL_CENGINEENVIRONMENT_NEXT_WIND_PASS26
+#define FABLE_RETAIL_CENGINEENVIRONMENT_NEXT_WIND_FORCEINLINE
 #define FABLE_RETAIL_CENGINEWORLDMAP
 #define FABLE_RETAIL_CENGINEWORLDMAP_GAMEWORLD
 #include "engine/C3DVector.h"
 #include "engine/CEngineWorldMap.h"
+#include "engine/CEngineEnvironment.h"
 #include "engine/CIDrawWorld.h"
 #include "engine/CIDrawEnvironment.h"
 namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }   // 0x01436E8C
-struct SEngineGlobals_01436e48 {
-    unsigned char _pad[0x628];
-    C3DVector     WindDirection;                   // +0x628
-    unsigned char _pad634[0x10];
-    float         WindSpeed;                       // +0x644
-    unsigned char _pad648[8];
-    bool          FullFrame;                       // +0x650
-};
-extern SEngineGlobals_01436e48* g_pEngineGlobals_01436e48;   // 0x01436E48
-
-static inline float Clamp(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
+namespace NEngineInternal { extern CEngineEnvironment* GPEngineEnvironment; }   // 0x01436E48 (Ego_r.pdb, FableWin.pdb)
 
 class CEngineWeatherRenderer { public:
     unsigned char _pad04[4];
@@ -119,7 +114,7 @@ void CEngineWeatherRenderer::WorldFrameUpdate(bool full)
             Mist = true;
         }
     }
-    if (full || g_pEngineGlobals_01436e48->FullFrame) {
+    if (full || NEngineInternal::GPEngineEnvironment->PeekEnvironmentalEffectsAlwaysUpdate()) {
         RainTimePassedHistory[0] = RainTimePassedHistory[1];
         SnowTimePassedHistory[0] = SnowTimePassedHistory[1];
         MistTimePassedHistory[0] = MistTimePassedHistory[1];
@@ -127,6 +122,6 @@ void CEngineWeatherRenderer::WorldFrameUpdate(bool full)
         WindVectorHistory[0] = WindVectorHistory[1];
         SnowTimePassedHistory[1] += SnowSpeedMultiplier * ParticleTimeIncrement;
         MistTimePassedHistory[1] += MistWindSpeedMultiplier * MistSpeedMultiplier * ParticleTimeIncrement;
-        WindVectorHistory[1] = g_pEngineGlobals_01436e48->WindDirection * Clamp(g_pEngineGlobals_01436e48->WindSpeed * WeatherWindSpeedMultiplier, WeatherWindMinSpeed, WeatherWindMaxSpeed);
+        WindVectorHistory[1] = NEngineInternal::GPEngineEnvironment->GetClampedScaledNextWindVector(WeatherWindSpeedMultiplier, WeatherWindMinSpeed, WeatherWindMaxSpeed);
     }
 }

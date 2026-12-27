@@ -23,6 +23,6 @@
 long __fastcall CTCInventoryItem::GetMaxNumberOfItems(long defIndex)
 {
     if (CacheDef(defIndex))
-        return s_CachedItemDef->MaxNumberItems;
+        return MostRecentInventoryItemDef->MaxNumberItems;
     return 0;
 }

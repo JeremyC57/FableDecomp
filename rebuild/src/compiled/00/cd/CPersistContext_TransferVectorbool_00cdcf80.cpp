@@ -22,89 +22,10 @@
 //   +0x14, Mode +0x18, PLoadStream +0x24, PSaveStream +0x28 (no engine header).
 // Signatures: FableWin.pdb CPersistContext_TransferableVector<bool> (ctor(vector<bool>&), private virtual Resize / Size /
 //   TransferIn / TransferOut) and the GFSerialiseVectorBinary pair taking the streams by reference.
-class CDataOutputStream;
-class CMemoryDataInputStream;
-class CStringParser;
-class CCharString;
-class CPersistContext;
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOR_NAMED_BODY
+#include "stlport/fable_containers.h"
+#include "engine/CPersistContext.h"
 
-namespace std {
-template <class _Tp> class allocator { public: };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector { public:
-    _Tp* _M_start;                                          // +0x00
-    _Tp* _M_finish;                                         // +0x04
-    _Tp* _M_end_of_storage;                                 // +0x08
-    _Tp* begin() { return _M_start; }
-    _Tp* end() { return _M_finish; }
-    _Tp* erase(_Tp* __first, _Tp* __last);                  // 0x004676BB for bool (out of line)
-    void clear() { erase(begin(), end()); }
-};
-}
-
-template <class T> void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<T>& value);   // 0x004675F6 for bool
-template <class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T>& value);       // 0x004675C5 for bool
-
-class CPersistContext_TransferableVectorGenericType { public:
-private:
-    virtual void Resize(long count) = 0;
-    virtual long Size() = 0;
-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index) = 0;
-    virtual void TransferOut(CPersistContext& context, CCharString& text, long index) = 0;
-};
-template <class T> class CPersistContext_TransferableVector : public CPersistContext_TransferableVectorGenericType {   // vtable 0x012C2EDC
-public:
-    std::vector<T>* TransVector;
-    CPersistContext_TransferableVector(std::vector<T>& v) : TransVector(&v) {}
-private:
-    virtual void Resize(long count);
-    virtual long Size();
-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index);
-    virtual void TransferOut(CPersistContext& context, CCharString& text, long index);
-};
-
-class CPersistContext { public:
-    unsigned char           _pad00[0x14];
-    bool                    UseDefaults;          // +0x14
-    unsigned char           _pad15[3];
-    long                    Mode;                 // +0x18
-    unsigned char           _pad1c[8];
-    CMemoryDataInputStream* PLoadStream;           // +0x24
-    CDataOutputStream*      PSaveStream;           // +0x28
-protected:
-    void CheckCRC(const char* name);                                                                       // 0x00404500
-    void TransferVectorSaveText(const char* name, CPersistContext_TransferableVectorGenericType& item);     // 0x009BAC80
-    void TransferVectorLoadText(const char* name, CPersistContext_TransferableVectorGenericType& item);     // 0x009BB110
-public:
-    template <class T> void TransferVector(const char* name, std::vector<T>& value);
-};
-
-template <class T>
-void CPersistContext::TransferVector(const char* name, std::vector<T>& value)
-{
-    CheckCRC(name);
-    switch (Mode) {
-    case 4:
-        value.clear();
-        break;
-    case 3:
-        GFSerialiseVectorBinaryOut(*PSaveStream, value);
-        break;
-    case 2:
-        GFSerialiseVectorBinaryIn(*PLoadStream, value);
-        break;
-    case 1: {
-        CPersistContext_TransferableVector<T> item(value);
-        TransferVectorSaveText(name, item);
-        break;
-    }
-    case 0: {
-        CPersistContext_TransferableVector<T> item(value);
-        TransferVectorLoadText(name, item);
-        break;
-    }
-    default:
-        __assume(0);
-    }
-}
-
+template <> bool* std::vector<bool, std::allocator<bool> >::erase(bool* first, bool* last);   // 0x004676BB: out of line (declared, not defined)
 template void CPersistContext::TransferVector<bool>(const char* name, std::vector<bool>& value);

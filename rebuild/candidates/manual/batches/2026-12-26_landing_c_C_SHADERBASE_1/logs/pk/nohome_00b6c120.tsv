@@ -1,0 +1,15 @@
+??$_Construct@VCVertexShader@@V1@@std@@YAXPAVCVertexShader@@ABV1@@Z
+??$_Copy_Construct@VCVertexShader@@V1@@std@@YAXPAVCVertexShader@@ABV1@@Z
+??$_Destroy@PAVCVertexShader@@@std@@YAXPAVCVertexShader@@0@Z
+??$_Destroy@VCVertexShader@@@std@@YAXPAVCVertexShader@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0CShaderBase@@IAE@XZ
+??0CVertexShader@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1CShaderBase@@MAE@XZ
+?AddReference@CVertexShaderData@@AAEXXZ
+?_M_clear@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@IAEXPAVCVertexShader@@00@Z
+?allocate@?$allocator@VCVertexShader@@@std@@QAEPAVCVertexShader@@IPBX@Z
+?deallocate@?$allocator@VCVertexShader@@@std@@QAEXPAVCVertexShader@@I@Z
+?size@?$vector@VCVertexShader@@V?$allocator@VCVertexShader@@@std@@@std@@QBEIXZ

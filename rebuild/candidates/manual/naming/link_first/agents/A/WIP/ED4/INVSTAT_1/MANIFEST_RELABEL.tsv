@@ -1,0 +1,5 @@
+address	module	name	manifest_name_now	manifest_module_now
+0121ae20	CTCInventoryItem	`dynamic initializer for 'MostRecentThingDef''	g_CStatic_01229030_01229030	_static_init
+0121ae30	CTCInventoryItem	`dynamic initializer for 'MostRecentInventoryItemDef''	g_CStatic_01229060_01229060	_static_init
+01229030	CTCInventoryItem	`dynamic atexit destructor for 'MostRecentThingDef''	`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF''	`anonymous_namespace'::`anonymous_namespace'
+01229060	CTCInventoryItem	`dynamic atexit destructor for 'MostRecentInventoryItemDef''	`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF''	`anonymous_namespace'::`anonymous_namespace'

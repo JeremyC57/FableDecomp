@@ -1,0 +1,7 @@
+??1?$CCountedPointer@VCBankStateBlock@@@@QAE@XZ
+??A?$CArray@VCCharString@@@@QBEABVCCharString@@I@Z
+??A?$CSmallVector@VCCharString@@$07@@QBEABVCCharString@@K@Z
+??C?$CCountedPointer@VCBankStateBlock@@@@QBEPAVCBankStateBlock@@XZ
+?c_str@CCharString@@QBEPBDXZ
+?size@?$CSmallVector@VCCharString@@$07@@QBEJXZ
+?size@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEIXZ

@@ -4,7 +4,7 @@
 #include <cstdio>
 #include <cstring>
 class CCharString { public: char* m_data; CCharString(const char* s, long n); };
-namespace NParticleEngine { class CPSCSpline { public: CCharString GetGUIName(); }; }
+namespace NParticleEngine { class CPSCSpline { public: virtual CCharString GetGUIName() const; }; }
 static const char* g_s = 0; static long g_n = 0; static int g_calls = 0; static const void* g_this = 0;
 CCharString::CCharString(const char* s, long n) { g_s = s; g_n = n; ++g_calls; g_this = this; m_data = 0; }
 int main()

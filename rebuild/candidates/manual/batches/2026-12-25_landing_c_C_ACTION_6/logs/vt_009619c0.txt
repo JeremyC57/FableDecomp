@@ -1,0 +1,3 @@
+009619c0.obj ??_7CCreatureAction_BanditKingLunge@@6B@ retail 01295f64 slots 81 OK notes 0
+  0 OK 00961a50 ??_ECCreatureAction_BanditKingLunge@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

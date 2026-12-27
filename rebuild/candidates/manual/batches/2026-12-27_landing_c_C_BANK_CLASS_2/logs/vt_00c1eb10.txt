@@ -1,0 +1,5 @@
+00c1eb10.obj ??_7CSample@@6B@ retail 012b3404 slots 7 OK notes 0
+  BOUND 012b3404 from the landed bindings; stored by the instruction at 00c1eaae, 00c1eb10
+  0 OK 00c1ec40 ??_ECSample@@UAEPAXI@Z ??_G by name
+  END next table 012b3420 starts here, stored by the instruction at 00c1ed80
+GATE2 OK

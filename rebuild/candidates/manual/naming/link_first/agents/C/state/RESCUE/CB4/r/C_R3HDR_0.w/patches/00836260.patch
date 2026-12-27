@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/83/CThingDeadCreature_WorldUpdate_00836260.cpp
++++ b/rebuild/src/compiled/00/83/CThingDeadCreature_WorldUpdate_00836260.cpp
+@@ -45,6 +45,7 @@
+ #include "engine/CDefinitionManager.h"
+ #include "engine/CGameDefinitionManager.h"
+ 
++
+ class CTCBase;
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+ #include "engine/CVectorMap.h"
+@@ -62,11 +63,10 @@
+ private: public:
+     void AttachToThing(CThing& thing, long attachType, const CCharString& helperName, long helperIndex, float offset);   // 0x006E0BE0
+ };
+-class CThingBodyReorienter { public:
+-    bool IsUpdateNeeded() const;                              // 0x00863250
+-    void UpdateBodyReorienation();                      // 0x00863E10
+-    void SetFlag_00863260(bool value);                  // 0x00863260
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGBODYREORIENTER_STILLCHECKING
++#define FABLE_RETAIL_CHECK_BODY_REORIENTATION_PASS30
++#include "engine/CThingBodyReorienter.h"
+ template<class T> struct scoped_ptr {
+     T* px;
+     T* operator->() const { return px; }
+@@ -162,7 +162,7 @@
+     CThingGameObject::WorldUpdate();
+     if (BodyReorienter->IsUpdateNeeded()) {
+         BodyReorienter->UpdateBodyReorienation();
+-        BodyReorienter->SetFlag_00863260(false);
++        BodyReorienter->SetStillCheckingForReorientationAngle(false);
+     }
+     if (HasTC(0x83))
+         SetAsRenderedThisFrame(2);

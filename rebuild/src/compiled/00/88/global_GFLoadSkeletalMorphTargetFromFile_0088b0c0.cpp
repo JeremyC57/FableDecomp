@@ -10,7 +10,7 @@
 #define FABLE_RETAIL_CARRAY_PUSHBACK
 #define FABLE_RETAIL_STLP_FILL_CHAR
 #define FABLE_RETAIL_STLP_VECTOR
-#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
 #include "engine/CStringParser.h"
 #include "engine/CAFile.h"
 #include "engine/C3DSkeletalMorph.h"

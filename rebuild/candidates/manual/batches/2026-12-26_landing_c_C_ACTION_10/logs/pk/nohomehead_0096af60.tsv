@@ -1,0 +1,7 @@
+??0CCreatureAction_WhisperJumpIntoSky@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z
+??0CSoundPair@@QAE@XZ
+??1CCreatureAction_WhisperJumpIntoSky@@UAE@XZ
+??1CCreatureAction_WhisperLand@@UAE@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetCreature@CAIStateGroup_WhisperPotionCombat@@QBEPAVCThingCreatureBase@@XZ
+?JumpIntoSky@CAIStateGroup_WhisperPotionCombat@@QAE_NXZ

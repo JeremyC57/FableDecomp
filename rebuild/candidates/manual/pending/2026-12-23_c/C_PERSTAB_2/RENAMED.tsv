@@ -1,0 +1,10 @@
+old_symbol	target
+??$GFSerialiseVectorBinaryOut@UCUIMiniMapMarker@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@UCUIMiniMapMarker@@@std@@@Z	00614620
+??$GFSerialiseVectorBinaryOut@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@@Z	00614700
+?TransferBinaryIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXPAVCMemoryDataInputStream@@PAVCUIMiniMapMarker@CTCInventoryMap@@@Z	00614af0
+?resize@CRetailVector_elem28@@QAEXKABUSElement28@@@Z	00619050
+?resize@CRetailVectorSPersistRecord1C@@QAEXI@Z	00619220
+?Resize@CPersistContext_TransferableVector@@UAEXJ@Z	006193b0
+??$GFSerialiseVectorBinaryIn@UCUIMiniMapMarker@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@UCUIMiniMapMarker@@@std@@@Z	006194a0
+??$Transfer@UCUIMiniMapMarker@@@CPersistContext@@QAEXPBDAAU?$vector@UCUIMiniMapMarker@@@@@Z	00619710
+??$Transfer@UCUIRegionInfo@@@CPersistContext@@QAEXPBDAAU?$vector@UCUIRegionInfo@@@@@Z	006197d0

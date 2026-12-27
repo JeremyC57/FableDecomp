@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_IsRunnable_00968e00.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_IsRunnable_00968e00.cpp
+index 1934120..923151e 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_IsRunnable_00968e00.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_IsRunnable_00968e00.cpp
+@@ -22,6 +22,7 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
+ class CThing;
+ class CBaseObject;
+ class CThingBuilding;
++#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CIntelligentPointer.h"
+@@ -29,15 +30,10 @@ class CThingBuilding;
+ // static_casts to CBaseObject, so the row supplies the same body (base ctor, vptr 0x01244344, SetPItem) for this instantiation.
+ template<> inline CIntelligentPointer<CThingBuilding>::CIntelligentPointer(CThingBuilding* pointer) { SetPItem((CBaseObject*)pointer); }
+ 
+-class CThingAICreature { public:
+-    unsigned char _pad[0x170];
++class CThingAICreature : public CThing { public:
++    unsigned char _pad[0x170 - sizeof(CThing)];
+     CBaseIntelligentPointer PWorkplace;         // +0x170 (descriptive)
+ };
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingAICreature> (vtable 0x0123E7E0)
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
+ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -51,7 +47,7 @@ struct CTCVillager;
+ class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
+ class CTCTavernBar { public:                           // interface 0xb9
+     unsigned char _pad[0x18];
+-    CIntelligentPointerCreature PKeeper;        // +0x18
++    CIntelligentPointer<CThingAICreature> PKeeper;        // +0x18
+ };
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+@@ -88,7 +84,7 @@ bool CAIStateGroup_TavernKeeper::IsRunnable()
+         if (IS_THING_ALIVE(PPub) && village != 0 && (IS_THING_ALIVE(PBar) || GetBar())) {
+             CTCTavernBar* bar;
+             ((CThing*)PBar.GetPItem())->GetTC(TCI_TAVERN_BAR, &bar);
+-            bar->PKeeper = CIntelligentPointerCreature(PBrain->PCreature);
++            bar->PKeeper = CIntelligentPointer<CThingAICreature>((CThingAICreature*)PBrain->PCreature);
+             return true;
+         }
+     }

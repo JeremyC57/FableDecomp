@@ -1,0 +1,6 @@
+#!/bin/bash
+# final.sh KIT: the checks before a sha (W must be free; it is cleaned to origin/FullDecomp-C first)
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; K=${1:?}; bash $L/t/ready.sh $K | grep -v " 0$"; cd $W; git reset -q; git checkout -q -- .; git clean -fdq rebuild ghidra_out; git checkout -q --detach origin/FullDecomp-C; echo "W $(git log -1 --format=%h) local commits $(git log origin/FullDecomp-C..HEAD --oneline | wc -l)"
+python3 $L/t/fresh.py $K | tail -1; python3 $L/t/strays.py $K; python3 $L/t/edrows.py $K; python3 $L/t/unwself.py $K | tail -1; S=$S python3 $S/research/lencheck.py $KITS/$K 2>&1 | tail -1; python3 $L/t/selback.py $K $L/out/$K/_work/obj 2>&1 | tail -1; python3 $S/research/viewcheck.py $KITS/$K | tail -1; python3 $L/pm/defctor.py $K | tail -2; bash $S/lanes/CB2/tools/thinof_kit.sh $KITS/$K | tail -1
+bash $L/v12/fid/mark.sh $KITS/$K/stage | head -5; python3 $L/t/slot0.py $K 2>/dev/null | tail -1
+cp -r $KITS/$K/stage/rebuild .; S=$S LT=$W/tools/decomp_pipeline/linux_lane/lane_tools PYTHONPATH=$L/t timeout 200 python3 $L/t/slotself1.py $K $L/v12/flat_$K | grep -v "00bfea08 __purecall" | cut -c1-150; git checkout -q -- .; git clean -fdq rebuild; rm -r "${L:?}/v12/flat_${K:?}"; git status --short | wc -l; echo FINALEND

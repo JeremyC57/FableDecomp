@@ -60,7 +60,12 @@ public:
     // Opt-in (row 0x0073B130 CTCCreatureModeManager::RegisterModes): FableWin.pdb ?Alloc@CModeSitFloor@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z.
     static CTCCreatureModeManager::CModeBase* __fastcall Alloc(CThing& owner);
 #endif
+#ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_GROUP_CTOR_INLINE
+    // Opt-in (account C, 2026-12-26, rows 0x0090F830 / 0x008AC3C0; needs _CMODESITFLOOR_CTORS): the body in the class, as Fable.exe expands it at 0x0090F897 in another source file.
+    CModeSitFloor(CThing& thing, const CCharString& group) : CModeSitBase(thing), Filter(group) { }   // 0x008AC3C0
+#else
     CModeSitFloor(CThing& thing, const CCharString& group);              // 0x008AC3C0
+#endif
 #ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_CTORS
     // Opt-in (account C, 2026-12-24, rows 0x0073FF70 / 0x008AC3C0, which emit the class table 0x01267BBC): FableWin.pdb ??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z,
     // the typed Filter, and no user-declared destructor (retail's deleting destructor 0x00740010 expands it, as for CModeSitBench below). Same layout.

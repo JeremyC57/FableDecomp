@@ -1,0 +1,3 @@
+HOME_CHANGE 00456ffe NODUPLICATES -> ANY, as measured (constructor marked compiler-generated in Ego_r.pdb and FableWin.pdb (class records); the class declares none and the row equals Fable.exe that way)
+HOME_CHANGE 00471f60 NODUPLICATES -> ANY, as measured (constructor marked compiler-generated in Ego_r.pdb and FableWin.pdb (class records); the class declares none and the row equals Fable.exe that way)
+HOME_CHANGE 00479574 NODUPLICATES -> ANY, as measured (constructor marked compiler-generated in Ego_r.pdb and FableWin.pdb (class records); the class declares none and the row equals Fable.exe that way)

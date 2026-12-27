@@ -1,0 +1,7 @@
+006e1e40.obj ??_7?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@6B@ retail 0125a26c slots 1 OK notes 0
+  0 OK 006548a5 ??_E?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z ??_G bytes EQ (28)
+006e1e40.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+006e1e40.obj ??_7CTCDParticleEmitter@@6B@ retail 0125feec slots 30 OK notes 0
+  0 OK 006e1e40 ??_ECTCDParticleEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

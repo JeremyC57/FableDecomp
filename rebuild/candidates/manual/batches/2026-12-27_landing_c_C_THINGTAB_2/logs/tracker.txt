@@ -1,0 +1,20 @@
+moves 17 expected 17
+
+MOVE	004c73b0	split_fixable	->	agree_pdb	1	??3CThing@@KIXPAX@Z
+MOVE	0052abf0	agree_unverified	->	agree_pdb	1	??_GCThingPlayerCreature@@UAEPAXI@Z
+MOVE	00661fc0	agree_unverified	->	agree_pdb	1	?IsIndestructible@CThingCreatureBase@@UBE_NXZ
+MOVE	006635d0	agree_unverified	->	agree_pdb	1	?ForceAnim@CThingCreatureBase@@UAEXABVCCharString@@_N@Z
+MOVE	00663e90	agree_unverified	->	agree_pdb	1	?ForceAnim@CThingCreatureBase@@UAEXJ_N@Z
+MOVE	00666090	agree_unverified	->	agree_pdb	1	??0CThingCreatureBase@@QAE@K@Z
+MOVE	006661b0	split_fixable	->	agree_pdb	1	??1CThingCreatureBase@@UAE@XZ
+MOVE	0066a6f0	agree_descriptive	->	agree_pdb	1	??_GCThingCreatureBase@@UAEPAXI@Z
+MOVE	006a9d10	agree_unverified	->	agree_pdb	1	?DrawGetThingDisplayInformation@CThingPlayerCreature@@UBE_NPAVCThingDrawInformation@@@Z
+MOVE	006aa230	split_fixable	->	agree_pdb	1	??1CThingPlayerCreature@@UAE@XZ
+MOVE	006d5ab0	split_fixable	->	agree_pdb	1	?ForceAIReset@CThingAICreature@@QAEXXZ
+MOVE	0082fe00	agree_unverified	->	agree_pdb	1	?OnNonKillingLevelUnload@CThingAICreature@@UAEXXZ
+MOVE	008320c0	split_fixable	->	agree_pdb	1	??1CThingAICreature@@UAE@XZ
+MOVE	008337b0	agree_unverified	->	agree_pdb	1	?OnSetInLimbo@CThingAICreature@@MAEX_N@Z
+MOVE	008359c0	agree_unverified	->	agree_pdb	1	??_GCThingAICreature@@UAEPAXI@Z
+MOVE	00835b10	split_fixable	->	agree_pdb	1	??1CThingDeadCreature@@UAE@XZ
+MOVE	00836680	agree_unverified	->	agree_pdb	1	??_GCThingDeadCreature@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,15 @@
+# leaf ?DisplayText@CActionTalkToThing@NTCScriptedControl@@MAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8CCharString@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetParentThing@CActionBase@CTCScriptedControl@@IAEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekCutSceneMainFont@CMainGameComponent@@QBEABVCFontBank@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetText@CSubtitledMessage@@QBEABVCWideString@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsSoundPlaying@CActionTalkBase@NTCScriptedControl@@IBE_NXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?SetAsUpdatingTimer@CSubtitleRenderer@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSubtitleRenderer@CPlayerGui@@QAEAAVCSubtitleRenderer@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?GetSpeechDurationSeconds@CActionTalkBase@NTCScriptedControl@@IBEMXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CArray@VCSubtitledMessage@@@@QBEABVCSubtitledMessage@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ

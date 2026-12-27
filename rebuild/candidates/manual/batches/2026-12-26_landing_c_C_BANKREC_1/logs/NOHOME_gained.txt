@@ -1,0 +1,14 @@
+00c2ebc0,00c2f070,00c2f190,00c2f2b0,00c2f3b0,00c2f3e0,00c2f410,00c2f7d0,00c2fa20,00c2fc70,00c31810,00c3b690,00c3b930,00c3baf0,01213c60,01213c80,01213ca0,01213cc0,01213ce0,01213ceb,01213cf3,01213d30,01213d3b,01213d43,01213d80,01213d8b,01213d93,01214110	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+00c2ee20,00c2f3c0,00c2f440	??0CSampleHeaderVisitor@@QAE@XZ	listed: unbooked, unreached
+00c2ee20,00c2f3b0,00c2f3c0,00c2f440,00c2f7d0,01213ce0,01213ceb,01213cf3	??1CSampleHeaderVisitor@@UAE@XZ	listed: unbooked, unreached
+00c2ee40,00c2f3f0,00c2f460	??0CDriverRecordVisitor@@QAE@XZ	listed: unbooked, unreached
+00c2ee40,00c2f3e0,00c2f3f0,00c2f460,00c2fa20,01213d30,01213d3b,01213d43	??1CDriverRecordVisitor@@UAE@XZ	listed: unbooked, unreached
+00c2ee60,00c2f420,00c2f480	??0CEventRecordVisitor@@QAE@XZ	listed: unbooked, unreached
+00c2ee60,00c2f410,00c2f420,00c2f480,00c2fc70,01213d80,01213d8b,01213d93	??1CEventRecordVisitor@@UAE@XZ	listed: unbooked, unreached
+00c2f3b0,00c2f7d0,01213ce0,01213ceb,01213cf3	??0?$PKCAutoDelete@USSampleHeader@@@@QAE@PAUSSampleHeader@@@Z	listed: unbooked, unreached
+00c2f3b0,00c2f7d0,01213ce0,01213ceb,01213cf3	??C?$PKCAutoDelete@USSampleHeader@@@@QBEPAUSSampleHeader@@XZ	listed: unbooked, unreached
+00c2f3e0,00c2fa20,01213d30,01213d3b,01213d43	??0?$PKCAutoDelete@USDriverRecord@@@@QAE@PAUSDriverRecord@@@Z	listed: unbooked, unreached
+00c2f3e0,00c2fa20,01213d30,01213d3b,01213d43	??C?$PKCAutoDelete@USDriverRecord@@@@QBEPAUSDriverRecord@@XZ	listed: unbooked, unreached
+00c2f410,00c2fc70,01213d80,01213d8b,01213d93	??0?$PKCAutoDelete@UCEventRecord@@@@QAE@PAUCEventRecord@@@Z	listed: unbooked, unreached
+00c2f410,00c2fc70,01213d80,01213d8b,01213d93	??C?$PKCAutoDelete@UCEventRecord@@@@QBEPAUCEventRecord@@XZ	listed: unbooked, unreached
+00c3b690,00c3b710,01214e42,01214e4a	??0?$PKCAutoDeleteArray@K@@QAE@XZ	listed: unbooked, unreached

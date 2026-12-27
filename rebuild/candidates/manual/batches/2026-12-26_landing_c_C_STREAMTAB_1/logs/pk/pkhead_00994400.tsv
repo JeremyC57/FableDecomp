@@ -1,0 +1,5 @@
+# leaf ??0CFileDataOutputStream@@QAE@AAVCAFile@@@Z  source_a=yes  
+EQ	EQ	00993e00	b,c	pickany	33	33	n	n	??0CDataOutputStream@@QAE@XZ
+NEQ	NEQ	00996d80	b,c	pickany	5	25	n	n	??1CDataOutputStream@@UAE@XZ
+NEQ	NEQ	00996f00	b,c	pickany	30	46	n	y	??_GCDataOutputStream@@UAEPAXI@Z
+NEQ	NEQ	00996f30	b,c	pickany	30	52	n	y	??_GCFileDataOutputStream@@UAEPAXI@Z

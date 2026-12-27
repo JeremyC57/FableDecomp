@@ -1,0 +1,10 @@
+# leaf ??0CGameScriptThing@@QAE@PAVCWorld@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointerWords@@QAE@XZ
+NEQ	NEQ	006e7b40	b,c	pickany	20	26	n	n	??0CScriptThing@@QAE@XZ
+NEQ	NEQ	004aa840	b,c	pickany	5	66	n	n	??1CScriptThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+EQ	EQ	004a96f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ	NEQ	008d4720	b,c	pickany	40	30	n	y	??_GCGameScriptThing@@UAEPAXI@Z

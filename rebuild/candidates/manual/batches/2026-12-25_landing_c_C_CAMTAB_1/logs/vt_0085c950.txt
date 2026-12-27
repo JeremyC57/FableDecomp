@@ -1,0 +1,10 @@
+0085c950.obj ??_7?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@6B@ retail 01276aec slots 4 OK notes 0
+  3 OK 0085ca40 ??_E?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (57)
+0085c950.obj ??_7CPhysicsCoordModelBase@NCameraModes@@6B@ retail 01275908 slots 1 OK notes 0
+0085c950.obj ??_7CPhysicsCoordRigid@NCameraModes@@6B@ retail 01276ac0 slots 1 OK notes 0
+0085c950.obj ??_7CPhysicsForceModelRigid@NCameraModes@@6B@ retail 01276ac8 slots 8 OK notes 0
+0085c950.obj ??_7CPhysicsTargetModelGoTo@NCameraModes@@6B@ retail 01275918 slots 4 OK notes 0
+  3 OK 008500b0 ??_ECPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (31)
+0085c950.obj ??_7CSubComponentBase@NCameraModes@@6B@ retail 012758f4 slots 4 OK notes 0
+  3 OK 0084fc20 ??_ECSubComponentBase@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

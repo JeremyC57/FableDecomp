@@ -1,0 +1,20 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0096fcd0	CB2	self	self	hand_port	?Update@CAIStateGroup_SummonerLightningAttack@@UAEXXZ	0096fcd0	
+0096ff10	CB2	self	self	hand_port	?Update@CAIStateGroup_SummonerCharge@@UAEXXZ	0096ff10	
+00970240	CB2	self	self	hand_port	??0CCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@@Z	00970240	
+00970280	CB2	self	self	hand_port	?Initialise@CCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UAEXXZ	00970280	
+009702d0	CB2	self	self	hand_port	??0CCreatureAction_SummonerCharge@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	009702d0	
+00970310	CB2	self	self	hand_port	?IsToFaceTargetAtStart@CCreatureAction_SummonerCharge@?A0xe09fd86b@@UBE_NXZ	00970310	
+00970320	CB2	self	self	hand_port	?Initialise@CCreatureAction_SummonerCharge@?A0xe09fd86b@@UAEXXZ	00970320	
+00970370	CB2	self	self	hand_port	??0CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@@Z	00970370	
+009703b0	CB2	self	self	hand_port	?IsKnockdownStrike@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UBE_NXZ	009703b0	
+009703c0	CB2	self	self	hand_port	?IsBlockable@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UBE_NXZ	009703c0	
+009703d0	CB2	self	self	hand_port	?Initialise@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UAEXXZ	009703d0	
+00970410	CB2	self	self	hand_port	?IsToFaceTargetAtStart@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UBE_NXZ	00970410	
+00970420	CB2	self	self	hand_port	??0CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00970420	
+00970470	CB2	self	self	hand_port	??_GCCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UAEPAXI@Z	00970470	
+00970490	CB2	self	self	hand_port	??_GCCreatureAction_SummonerCharge@?A0xe09fd86b@@UAEPAXI@Z	00970490	
+009704b0	CB2	self	self	hand_port	??_GCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UAEPAXI@Z	009704b0	
+009704d0	CB2	self	self	hand_port	?Clone@CCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UBEPAVCCreatureActionBase@@XZ	009704d0	
+00970500	CB2	self	self	hand_port	?Clone@CCreatureAction_SummonerCharge@?A0xe09fd86b@@EBEPAVCCreatureActionBase@@XZ	00970500	
+00970530	CB2	self	self	hand_port	?Clone@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@EBEPAVCCreatureActionBase@@XZ	00970530	

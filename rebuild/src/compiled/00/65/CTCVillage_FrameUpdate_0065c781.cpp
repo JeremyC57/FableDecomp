@@ -181,7 +181,9 @@ class CTCVillage : public CTCBase {
     void ClearOutNullMembers();
     public:
                  // 0x0065890B
-    void ReleaseInvalidTasks();                 // 0x0065BE32
+    private:
+    void ClearOutInvalidTasks();                // 0x0065BE32
+    public:
     private:
     void UpdateCrowds();
     public:
@@ -212,7 +214,7 @@ public:
 void CTCVillage::FrameUpdate()
 {
     ClearOutNullMembers();
-    ReleaseInvalidTasks();
+    ClearOutInvalidTasks();
     UpdateCrowds();
     if (NGlobalConsole::RespawnVillage) {
         GetWorldMap().PopulateRegionWithVillagers(*ParentThing);

@@ -10,13 +10,13 @@ struct CCreature {
 static int g_reset = 0, g_baseInit = 0;
 class CCombatActionBase { public:
     CCreature* creature; const CAnimationEntry* anims[3]; const CAnimationEntry* played; float blend, speed; bool strike;
-    void ResetCombatState() { ++g_reset; }
+    void ClearCombatActionVariables() { ++g_reset; }
     void SetAnimation(const CAnimationEntry* e, float b, float s) { played = e; blend = b; speed = s; }
     void BaseInitialise() { ++g_baseInit; }
     bool IsStrikeAction() { return strike; }
     void Initialise()
     {
-        ResetCombatState();
+        ClearCombatActionVariables();
         long index = creature->GetAppropriateCombatAnimationFromList(anims);
         SetAnimation(*(anims + index), -1.0f, 1.0f);
         BaseInitialise();

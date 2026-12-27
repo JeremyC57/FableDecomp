@@ -20,7 +20,7 @@
 #define FABLE_RETAIL_CARRAY_PUSHBACK
 #define FABLE_RETAIL_STLP_FILL_CHAR
 #define FABLE_RETAIL_STLP_VECTOR
-#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
 #include "engine/CStringParser.h"
 #include "engine/CAFile.h"
 #include "engine/C3DSkeletalMorph.h"
@@ -164,7 +164,6 @@ public:
     virtual CAFile* Clone() const { require(false); return 0; }
 };
 namespace std {
-template<class T, class A> list<T,A>::~list() { }
 template<> _List_base<CStringParserCommentBoundaries, allocator<CStringParserCommentBoundaries> >::~_List_base() {
     clear();
     _M_node.deallocate(_M_node._M_data,1);

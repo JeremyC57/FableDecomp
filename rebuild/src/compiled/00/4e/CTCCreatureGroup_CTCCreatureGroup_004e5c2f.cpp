@@ -9,31 +9,25 @@
 // and the map member's constructor is called last.
 // Layout = Ego_r.pdb CTCCreatureGroup (PDB 40 bytes, retail 0x24: the map is 12 bytes): CTCBase 0xC,
 // MemberCount +0xC, ActiveMemberCount +0x10, ShutdownOnEmpty +0x14, Members
-// (map<unsigned __int64, CGroupMemberData>) +0x18. Base modelled as in the landed CTCRockTrollShield 0x007AEE10.
+// (map<unsigned __int64, CGroupMemberData>) +0x18.
 // Leaf: ??0CTCCreatureGroup@@QAE@AAVCThing@@@Z
 // Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase_Calls (which bound ??0CTCBase_Calls@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
 //   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCCreatureGroup@@QAE@AAVCThing@@@Z).
-
-#pragma optimize("s", on)
-
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-class CThing;
-
-struct CGroupMemberMap {                         // std::map<unsigned __int64, CGroupMemberData> (retail 12 bytes)
-    void* _Myhead;
-    void* _Reserved;
-    unsigned long _Mysize;
-    CGroupMemberMap();                           // 0x004E4082
-};
-
-class CTCCreatureGroup : public CTCBase { public:        // vtable 0x0124326C
-    unsigned long   MemberCount;                 // +0x0C
-    unsigned long   ActiveMemberCount;           // +0x10
-    bool            ShutdownOnEmpty;             // +0x14
-    CGroupMemberMap Members;                     // +0x18
-    CTCCreatureGroup(CThing& thing);
-};
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CTCBOASTINGCROWDCONTROL
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#include "stlport/fable_map.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CGroupMemberData.h"
+#include "engine/CTCCreatureGroup.h"
+template <> std::map<unsigned __int64, CGroupMemberData>::map();                     // 0x004E4082, a call here
+#pragma optimize("s", on)
 
 CTCCreatureGroup::CTCCreatureGroup(CThing& thing)
     : CTCBase(thing)

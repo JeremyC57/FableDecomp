@@ -1,0 +1,54 @@
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_OnReplace_0094bad0.cpp b/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_OnReplace_0094bad0.cpp
+index f07d91a..f6ea598 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_OnReplace_0094bad0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_OnReplace_0094bad0.cpp
+@@ -7,6 +7,16 @@
+ // `PStall = 0` on the member at +0x18 is the converting-temporary + inline `SetPItem(other.GetPItem())` shape;
+ // the temporary is destroyed before the creature call. No engine header; layout local (+0x14 is a long
+ // before the pointer), names descriptive.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CDEFPOINTER
+ class CThing;
+ 
+ class CThingCreatureBase;
+@@ -15,19 +25,11 @@ void __fastcall StopSpeaking(CThingCreatureBase& creature);   // 0x00864580 (NF3
+ }
+ 
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    void* m_pItem;                          // +4
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);            // 0x00A01B90
+-    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x0123E7D8
+-    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+ 
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+@@ -42,7 +44,7 @@ class CAIStateGroupBase { public:
+ 
+ struct CAIStateGroup_MinionHawkingFromStall : CAIStateGroupBase {
+     long m_hawkState;                       // +0x14
+-    CIntelligentPointer PStall;             // +0x18 CIntelligentPointer<CThingCreatureBase>
++    CIntelligentPointer<CThingCreatureBase> PStall;             // +0x18 CIntelligentPointer<CThingCreatureBase>
+     virtual void OnReplace();
+ };
+ 

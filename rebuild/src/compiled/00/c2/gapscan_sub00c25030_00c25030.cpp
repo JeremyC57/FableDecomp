@@ -1,13 +1,14 @@
-// Leaf: ?PKCTRList_IsKeyLess_00c25030@@YGHPAUA@@PAUB@@@Z
-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 3 of the libpk list tables 0x012B3C88 and 0x012B3F58.
-// Free __stdcall comparison: a->[0x0] < b->[0x18].
-#pragma pack(push,1)
-struct A {
-    unsigned int field;
-};
-struct B {
-    char pad_0[0x18];
-    unsigned int field;
-};
-#pragma pack(pop)
-int __stdcall PKCTRList_IsKeyLess_00c25030(A* a, B* b) { return a->field < b->field; }
+// PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsKeyLess -- whether the key is below the sound event's sample
+// Leaf: ?IsKeyLess@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25030, 20 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 3 of the tables 0x012B3F58 (CEventSampleList) and 0x012B3C88, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?PKCTRList_IsKeyLess_00c25030@@YGHPAUA@@PAUB@@@Z.
+#include "libpk/CSoundEventLists.h"
+
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void* key, const void* item) const
+{
+    return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*Getter)();
+}
+
+template int PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsKeyLess(const void* key, const void* item) const;

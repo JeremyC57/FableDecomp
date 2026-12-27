@@ -14,6 +14,10 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CThing;                                     // CAIStateGroup_MazeBase.h names CIntelligentPointer<CThing> (forward declaration only)
+// The deleting destructor of CIntelligentPointer<CThing> is speed-mode code in Fable.exe (0x004A9710), this file is size-mode code.
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SPEED_DELETING_DTOR_ITEM CThing
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
 #include "engine/CAIStateGroup_MazeTutorialBattleRespondToLightning.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MazeTutorialBattleRespondToLightning::Alloc()

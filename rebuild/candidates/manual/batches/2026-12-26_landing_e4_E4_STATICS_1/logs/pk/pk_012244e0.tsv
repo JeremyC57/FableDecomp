@@ -1,0 +1,4 @@
+# leaf _$E1  source_a=yes  
+EQ	EQ	004191c1	b	pickany	44	44	n	n	??1?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@XZ
+EQ	EQ	0122ac30	a	static	57	57	y	y	_$E2

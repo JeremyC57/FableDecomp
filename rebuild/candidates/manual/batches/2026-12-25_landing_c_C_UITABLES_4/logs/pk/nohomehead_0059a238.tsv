@@ -1,0 +1,10 @@
+??8CWideString@@QBE_NABV0@@Z
+??C?$CCountedPointer@VCAction@NUISystem@@@@QBEPAVCAction@NUISystem@@XZ
+??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ
+?Get@CNewFrontendGameComponent@@SIPAV1@XZ
+?GetTextBank@CNewFrontendGameComponent@@QBEABVCDataBank@NGameText@@XZ
+?IsAllocated@?$CTBaseSingleton@VCFileInstaller@@@@SI_NXZ
+?StartGame@CNewFrontendGameComponent@@QAEXXZ
+?back@?$list@PAVCActionParam@NUISystem@@@std@@QAEAAPAVCActionParam@NUISystem@@XZ
+?empty@?$list@PAVCActionParam@NUISystem@@@std@@QBE_NXZ
+?front@?$list@PAVCActionParam@NUISystem@@@std@@QAEAAPAVCActionParam@NUISystem@@XZ

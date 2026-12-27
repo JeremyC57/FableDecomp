@@ -1,0 +1,4 @@
+00c14700	00c13470	??1CStreamLoadQueue@@QAE@XZ	c14700 ['call c14723']
+00c14710	00c13470	??1CStreamCompletionQueue@@QAE@XZ	c14710 ['call c14743']
+00c14720	00c13470	??_GCStreamLoadQueue@@QAEPAXI@Z	calls 0xc14700 at 0x00c14723
+00c14740	00c13470	??_GCStreamCompletionQueue@@QAEPAXI@Z	calls 0xc14710 at 0x00c14743

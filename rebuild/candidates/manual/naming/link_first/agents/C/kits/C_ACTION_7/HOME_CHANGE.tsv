@@ -1,0 +1,3 @@
+address	from	to	rule
+00953530	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in ai_state_group_dragon.obj, the object of its user UpdateHover, and Initialise in combat_action_dragon.obj (home_change.py MAY list)
+00907fb0	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in combat_sequence_troll.obj, the object of its users, and Initialise in combat_action_troll.obj (home_change.py MAY list)

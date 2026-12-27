@@ -1,0 +1,49 @@
+--- a/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryInCBrainBehaviour_0046712b.cpp
++++ b/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryInCBrainBehaviour_0046712b.cpp
+@@ -1,5 +1,5 @@
+ // GFSerialiseVectorBinaryIn<CBrainBehaviour>(CMemoryDataInputStream& stream, vector<CBrainBehaviour>& out) -- read the element count, resize the vector to it (new elements default behaviours), then read every behaviour in place through CPersistTraits<CBrainBehaviour>
+-// Leaf: ??$GFSerialiseVectorBinaryIn@VCBrainBehaviour@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCBrainBehaviour@@@std@@@Z
++// Leaf: ??$GFSerialiseVectorBinaryIn@VCBrainBehaviour@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0046712B, 159 bytes, __fastcall (stream in ecx, out in edx), plain `ret`; y-off + size TU
+ //         (EBP frame, `leave`), like the landed GFSerialiseVectorBinaryIn<NInventory::CItem> 0x005C2AD8.
+ // Callees: CPersistTraits<CBrainBehaviour>::CPersistTraits() @ 0x004670F5 (landed), CDataInputStream::ReadWithSrcChunkOverflow
+@@ -49,7 +49,8 @@
+ };
+ 
+ namespace std {
+-template <class _Tp> class vector {
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+ public:
+     typedef unsigned int size_type;
+     _Tp* _M_start;
+@@ -75,7 +76,7 @@
+ template <> struct CPersistTraits<CBrainBehaviour> {
+     CBrainBehaviour DefaultVal;
+     CPersistTraits();                                                                       // 0x004670F5
+-    void TransferBinaryIn(CMemoryDataInputStreamReader* stream, CBrainBehaviour* value);   // 0x004671CA
++    void TransferBinaryIn(CMemoryDataInputStream& stream, CBrainBehaviour& value);   // 0x004671CA
+ };
+ 
+ FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
+@@ -86,14 +87,14 @@
+ }
+ 
+ template <class T>
+-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, std::vector<T>& out)
++void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<T>& out)
+ {
+     CPersistTraits<T> traits;
+     long count;
+-    ReadCount(stream, &count);
++    ReadCount((CMemoryDataInputStreamReader&)stream, &count);
+     out.resize(count);
+     for (long i = 0; i < count; ++i)
+-        traits.TransferBinaryIn(&stream, &out[i]);
++        traits.TransferBinaryIn(stream, out[i]);
+ }
+ 
+-template void __fastcall GFSerialiseVectorBinaryIn<CBrainBehaviour>(CMemoryDataInputStreamReader& stream, std::vector<CBrainBehaviour>& out);
+\ No newline at end of file
++template void __fastcall GFSerialiseVectorBinaryIn<CBrainBehaviour>(CMemoryDataInputStream& stream, std::vector<CBrainBehaviour>& out);
+\ No newline at end of file

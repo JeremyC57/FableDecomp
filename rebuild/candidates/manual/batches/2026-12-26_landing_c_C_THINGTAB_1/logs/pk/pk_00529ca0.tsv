@@ -1,0 +1,9 @@
+# leaf ??_GCThingPhysicalSwitch@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CThingGameObject@@QAE@K@Z
+EQ	EQ	005298c0	c	pickany	28	28	n	n	??_GCThingGameObject@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??0CThingPhysicalSwitch@@QAE@XZ
+EQ	EQ	0052ad50	b,c	strong	80	80	n	n	?Alloc@CThingPhysicalSwitch@@SIPAVCClass@@XZ

@@ -1,0 +1,2 @@
+00455f3c.obj ??_7?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@6B@ retail 012338fc slots 3 OK notes 0
+GATE2 OK

@@ -1,0 +1,38 @@
+--- a/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_UpdateRenderedLastFrameFlag_004bc620.cpp
++++ b/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_UpdateRenderedLastFrameFlag_004bc620.cpp
+@@ -1,5 +1,5 @@
+-// NGraphicAppearance::CTCGraphicAppearance::UpdateRenderedLastFrameFlag() -- stamp the current world frame, then RenderedLastFrame = whether any drawn primitive was rendered last frame
+-// Leaf: ?UpdateRenderedLastFrameFlag@CTCGraphicAppearance@NGraphicAppearance@@QAEXXZ
++// NGraphicAppearance::CTCGraphicAppearance::UpdateRenderedLastFrameFlag() const -- stamp the current world frame, then RenderedLastFrame = whether any drawn primitive was rendered last frame
++// Leaf: ?UpdateRenderedLastFrameFlag@CTCGraphicAppearance@NGraphicAppearance@@IBEXXZ
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004BC620, length 69 bytes. Callees: the world-frame getter @ 0x0049D870
+ // (`__fastcall`, returns the global at 0x013B89BC; landed under the propagated name GFGetPreMainMemoryUsed), each primitive's
+@@ -96,7 +96,7 @@
+     unsigned long  LightingChannel;                     // +0x40 CEnginePrimitiveThemeChannelDesc
+     CEngineGraphic MainGraphic;                         // +0x44
+     unsigned short ActivePersistenceFlags;              // +0x52
+-    long           FrameUpdatedWasRenderedFlag;         // +0x54
++    mutable long   FrameUpdatedWasRenderedFlag;         // +0x54
+     unsigned char  UpdatePrimitiveReasons;              // +0x58
+     unsigned char  SelfIlluminating : 1;                // +0x59 bit 0
+     unsigned char  ForceResendEveryRenderFrame : 1;     //        bit 1
+@@ -104,14 +104,15 @@
+     unsigned char  DisableOcclusionTesting : 1;         //        bit 3
+     unsigned char  DrawAfterWater : 1;                  //        bit 4
+     unsigned char  CachedStaticFocalPos : 1;            //        bit 5
+-    unsigned char  RenderedLastFrame : 1;               //        bit 6
++    mutable unsigned char RenderedLastFrame : 1;        //        bit 6
+     unsigned char  PrimitivesDrawn : 1;                 //        bit 7
+     unsigned char  Alpha;                               // +0x5a
+     signed char    ByPassColorFilter;                   // +0x5b
+-    void UpdateRenderedLastFrameFlag();
++protected:
++    void UpdateRenderedLastFrameFlag() const;
+ };
+ 
+-void CTCGraphicAppearance::UpdateRenderedLastFrameFlag()
++void CTCGraphicAppearance::UpdateRenderedLastFrameFlag() const
+ {
+     FrameUpdatedWasRenderedFlag = CWorld::GetFrame();
+     if (PrimitivesDrawn) {

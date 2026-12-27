@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/64/NPlayerGuiCDrawMorality_Draw_006448a4.cpp: new local class CDrawMorality (no shared header)
+NOTE	rebuild/tests/00/64/NPlayerGuiCDrawMorality_Draw_006448a4_test.cpp: gains SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+NOTE	rebuild/tests/00/64/NPlayerGuiCDrawMorality_Draw_006448a4_test.cpp: new local class CDrawMorality (no shared header)
+NOTE	rebuild/src/compiled/00/64/NPlayerGuiCDrawScriptScreenText_Draw_0064560d.cpp: new local class CScreenMessage (no shared header)
+NOTE	rebuild/src/compiled/00/83/CThingAICreature_AutoSetupSexuality_008330d0.cpp: 1 declarations added to the local model of CThingCreatureBase, which has a shared header

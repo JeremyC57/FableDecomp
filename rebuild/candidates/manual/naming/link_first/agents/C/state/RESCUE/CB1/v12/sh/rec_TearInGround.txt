@@ -1,0 +1,12 @@
+## NThingShot::CTCShotDefinitionTearInGround bases [('NThingShot::CTCShotDefinitionBase', 0)]
+   publ static   CTCBase *Alloc(CThing &)
+   publ static   CCharString StatGetClassTypeName()
+   publ virtual   CCharString GetClassTypeName() const
+   publ -  art CTCShotDefinitionTearInGround(const NThingShot::CTCShotDefinitionTearInGround &)
+   publ -   CTCShotDefinitionTearInGround(CThing &)
+   prot virtual   void InitMovement()
+   prot virtual   void UpdateMovement()
+   prot virtual   void OnPassingTarget()
+   publ virtual  art ~CTCShotDefinitionTearInGround()
+   publ -  art NThingShot::CTCShotDefinitionTearInGround &operator=(const NThingShot::CTCShotDefinitionTearInGround &)
+   publ intro 0 art __vecDelDtor(unsigned int)

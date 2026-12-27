@@ -1,0 +1,9 @@
+# leaf ??0CScriptModuleBase@NCameraModes@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointer_CThing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer_CThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointer_CThingConst@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer_CThingConst@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CRightHandedSet@@QAE@XZ
+EQ	EQ	004a9710	t	pickany	30	30	n	y	??_GCIntelligentPointer_CThing@@UAEPAXI@Z
+EQ	EQ	0048a4f0	t	pickany	30	30	n	y	??_GCIntelligentPointer_CThingConst@@UAEPAXI@Z

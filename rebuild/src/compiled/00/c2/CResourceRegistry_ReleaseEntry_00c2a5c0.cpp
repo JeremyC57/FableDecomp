@@ -1,5 +1,5 @@
-// CResourceRegistry::ReleaseEntry(CResourceEntry* entry) -- destroys an entry, then destroys its owning resource map when the map's entry list reports itself empty
-// Leaf: ?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceEntry@@@Z
+// CResourceRegistry::ReleaseEntry(CResourceWorld* entry) -- destroys an entry, then destroys its owning resource map when the map's entry list reports itself empty
+// Leaf: ?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceWorld@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2A5C0, length 58 bytes. `this` is never read (`ret 4`).
 // Naming (sweep1, 2026-10-25): was landed as CTCParticleAttacher::HandleMessage (a propagated manifest label);
 //   descriptive (no PDB covers libpk). FINDINGS chunk 436: both callers are CResourceRegistry members -- the landed
@@ -10,38 +10,19 @@
 // slot 15 (+0x3c, long).
 // Shape: the owner (the entry's first word) is read into edi before the entry dies; each `delete` is written out as the
 // destructor call plus operator delete (no null test, `add esp,4` after each).
-void __cdecl operator delete(void* block);          // 0x00BFE9BC
+#define FABLE_RETAIL_CGRIDCURSOR_LIFETIME
+#define FABLE_RETAIL_CRESOURCEWORLD_LIFETIME
+#define FABLE_RETAIL_CRESOURCEREGISTRY_RELEASE_ENTRY
+#include "libpk/CResourceRegistry.h"
+void __cdecl operator delete(void* block) throw();       // MSVCR71 import thunk 0x00BFE9BC
 
-struct CEntryList {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual long IsInUse();                         // slot 15 (+0x3c)
-};
-
-struct CResourceMap {
-    unsigned char _pad00[0x10];
-    CEntryList    m_entries;                        // +0x10
-    ~CResourceMap();                                // 0x00C37130
-};
-
-struct CResourceEntry {
-    CResourceMap* m_pOwner;                         // +0x00
-    ~CResourceEntry();                              // 0x00C36590
-};
-
-class CResourceRegistry {
-public:
-    void ReleaseEntry(CResourceEntry* entry);
-};
-
-void CResourceRegistry::ReleaseEntry(CResourceEntry* entry)
+void CResourceRegistry::ReleaseEntry(CResourceWorld* entry)
 {
-    CResourceMap* owner = entry->m_pOwner;
-    entry->~CResourceEntry();
+    CGridCursor* owner = entry->m_pCursor;
+    entry->~CResourceWorld();
     operator delete(entry);
-    if (owner->m_entries.IsInUse() == 0) {
-        owner->~CResourceMap();
+    if (owner->Items.GetCount() == 0) {
+        owner->~CGridCursor();
         operator delete(owner);
     }
 }

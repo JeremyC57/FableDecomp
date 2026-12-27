@@ -25,10 +25,8 @@ N={}
 for a in rows:
     m=re.search(r'^// Leaf:\s*(\?\S+)',T[a],re.M)
     if m: N[a]=m[1]
-if os.path.exists(R+'HAND0.tsv'):
-    for l in open(R+'HAND0.tsv'):
-        q=l.rstrip('\n').split('\t')
-        if len(q)>2: N[q[0]]=q[2]
+sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import hand0
+N.update({_a:_n for _a,(_o,_n) in hand0.own(R).items()})
 open(R+'cc/kit.tsv','w').write(''.join('%s\t%s\n'%x for x in N.items()))
 with open(R+'cc/homes.tsv','w') as f:
     for a,z in N.items(): f.write('%s\t%s\n'%(a,z))
@@ -45,7 +43,17 @@ D,K=sys.argv[1:]; key=lambda l:(l.split('\t')[0],l.split('\t')[-1]); rd=lambda f
 old={key(l) for l in rd('head.out')}; new=[l for l in rd('new.out') if key(l) not in old]; t=open(D+'/new.out').read()
 for l in open(D+'/pick.txt'):
     if l.startswith(('STALE','HEADER','NO HEAD','rows')): print(K,l.strip())
-if 'Traceback' in open(D+'/new.err').read()+open(D+'/head.err').read(): print(K,'READER FAILED')
+if 'Traceback' in open(D+'/new.err').read()+open(D+'/head.err').read() or 'READ ALL' not in t or 'READ ALL' not in open(D+'/head.out').read(): print(K,'READER FAILED')
+rf='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/extra/%s/DIFFCOPY_REF.tsv'%K   # 2026-12-26: copies that A let in as open work (C_STREAMTAB_1); the gate proves each of them again (harmless_copy.py)
+import os
+nm={(q[1],q[2]) for q in (l.rstrip('\n').split('\t') for l in open(rf)) if len(q)>3} if os.path.exists(rf) else set()
+opn=[l for l in new if any(a in l.split('\t')[0]+' '+l.split('\t')[1] and s==l.split('\t')[-1] for a,s in nm)]; new=[l for l in new if l not in opn]
+for l in opn: print('OPEN COPY',l[:260])
 for l in new: print('NEWDIFF',l[:260])
+H='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/%s/HAND0.tsv'%K; import os
+kn={q[2] for q in (l.rstrip('\n').split('\t') for l in open(H)) if len(q)>2 and q[1]!=q[2]} if os.path.exists(H) else set()   # CB1's kitname.sh: a differing copy under a name that the kit gives, at HEAD too
+hit=[l for l in rd('new.out') if l.split('\t')[-1] in kn]
+for l in hit: print('KITNAME',l[:260])
+print(K,'kit names',len(kn),'hits',len(hit))
 print(K,'copies equal',t.count('\nEQUAL ')+t.startswith('EQUAL '),'differing as at HEAD',len(rd('new.out'))-len(new),'COPIES DIFFERENT, NEW',len(new))
 P

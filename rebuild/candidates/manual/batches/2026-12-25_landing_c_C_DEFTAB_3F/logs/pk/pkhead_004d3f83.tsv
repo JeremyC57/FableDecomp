@@ -1,0 +1,5 @@
+# leaf ??0COpinionOfHeroDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CDefIndex@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NEQ	NEQ	004d83ef	b,c	pickany	28	34	n	y	??_GCOpinionOfHeroDef@@UAEPAXI@Z

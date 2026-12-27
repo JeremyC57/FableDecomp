@@ -1,0 +1,7 @@
+00843790.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+  0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00843790.obj ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ retail 01244344 slots 1 OK notes 0
+  0 OK 0050f3a0 ??_E?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00843790.obj ??_7CCreatureAction_DowseFire@@6B@ retail 01274d0c slots 70 OK notes 0
+  0 OK 0084b3e0 ??_ECCreatureAction_DowseFire@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK

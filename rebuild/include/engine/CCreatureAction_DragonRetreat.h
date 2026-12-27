@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_DragonRetreat : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONRETREAT_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_DragonRetreat(CThingCreatureBase& owner, const CCharString& animName);   // 0x008F4EF0
+#endif
 public:
     virtual long GetAnimDelayTime() const;                                // slot 6 0x008F5620 ?GetAnimDelayTime@CCreatureAction_DragonRetreat@@UBEJXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008F5790 ?Clone@CCreatureAction_DragonRetreat@@UBEPAVCCreatureActionBase@@XZ
@@ -28,7 +33,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_DragonRetreat) == 0x114);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CCreatureAction_DragonRetreat) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_DragonRetreat {

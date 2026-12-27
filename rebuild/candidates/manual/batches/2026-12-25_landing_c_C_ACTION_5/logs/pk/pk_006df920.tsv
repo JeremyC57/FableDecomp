@@ -1,0 +1,9 @@
+# leaf ??1CCreatureAction_SheatheTrophy@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+EQ	EQ	0048c5c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	0048c950	b	pickany	75	75	n	n	??1CCreatureAction_SheatheItemToInventory@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_SheatheTrophy@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CCreatureAction_SheatheTrophy@@QAE@AAVCThingCreatureBase@@@Z
+EQ	EQ	006df9b0	c	pickany	96	96	n	n	??_GCCreatureAction_SheatheTrophy@@UAEPAXI@Z
+EQ	EQ	006dd980	c	strong	153	153	n	n	?FinishAction@CCreatureAction_ShowToSheatheTrophy@@UAEXXZ
+EQ	EQ	006dfce0	b,c	strong	47	47	n	n	?Clone@CCreatureAction_SheatheTrophy@@UBEPAVCCreatureActionBase@@XZ

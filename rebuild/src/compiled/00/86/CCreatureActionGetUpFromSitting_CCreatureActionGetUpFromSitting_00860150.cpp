@@ -11,6 +11,7 @@
 //   CSoundPair / CCombatActionBase / CCreatureAction_GetUpFromSitting models (a strong definition). Now the ONE shared inline body from the
 //   header (NF86 opt-in FABLE_RETAIL_CCREATUREACTION_GETUPFROMSITTING_CTOR_INLINE, the body NF84 wrote in 0x0085FF10), so this object and
 //   0x0085FF10's both carry it as a pick-any COMDAT (selection 2; comdat.py) and no object defines a nodup copy.
+// Class (account C, 2026-12-25): the switches of the shared headers that declare every virtual function; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -24,6 +25,12 @@
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
 #define FABLE_RETAIL_CCOMBATACTIONBASE_SETCOMBATANIMATION
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTION_GETUPFROMSITTING_RTTI_DECLS
 #define FABLE_RETAIL_CCREATUREACTION_GETUPFROMSITTING_CTOR_INLINE
 #include "fable_string.h"
 #include "engine/CThing.h"

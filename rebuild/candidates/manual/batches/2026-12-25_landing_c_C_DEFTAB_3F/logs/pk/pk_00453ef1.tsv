@@ -1,0 +1,3 @@
+# leaf ??4CCombatAbilityMeleeAttackData@@QAEAAV0@ABV0@@Z  source_a=yes  
+EQ	EQ	00453f18	a,b,c	pickany	39	39	y	y	??4CCombatAbilityData@@QAEAAV0@ABV0@@Z
+EQ	EQ	00453ed2	b,c	strong	31	31	n	n	?Copy@CCombatAbilityFlourishCounterAttackDef@@UAEXPBVCDefClassBase@@@Z

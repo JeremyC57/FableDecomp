@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/8b/CCreatureActionDiagonalStrafeBR_CCreatureActionDiagonalStrafeBR_008bfca0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionDiagonalStrafeBR_CCreatureActionDiagonalStrafeBR_008bfca0.cpp
+@@ -24,7 +24,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase& owner, CThing& thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_DiagonalStrafeBR : public CCombatActionBase { public:
+@@ -33,6 +33,6 @@
+ };
+ 
+ CCreatureAction_DiagonalStrafeBR::CCreatureAction_DiagonalStrafeBR(CThingCreatureBase& owner, CThingCreatureBase& target)
+-    : CCombatActionBase(&owner, (CThing*)&target, 50, CSoundPair())
++    : CCombatActionBase(owner, (CThing&)target, 50, CSoundPair())
+ {
+ }
+\ No newline at end of file

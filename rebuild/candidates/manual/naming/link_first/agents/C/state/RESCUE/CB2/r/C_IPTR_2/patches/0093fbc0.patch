@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskSecuritySweep_IsRunnable_0093fbc0.cpp b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskSecuritySweep_IsRunnable_0093fbc0.cpp
+index b4f405a..25530f6 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskSecuritySweep_IsRunnable_0093fbc0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskSecuritySweep_IsRunnable_0093fbc0.cpp
+@@ -17,17 +17,25 @@
+ // GetCreature() (PBrain->PCreature) accessor; with both, the pointer's lea follows the GetPItem call and the creature
+ // argument is pushed straight from ecx as retail.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CThing.h"
+ 
+ class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++#define FABLE_SIZE_DELETING_DTOR_ITEM CVillageTaskSecuritySweep
++#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
++#include "engine/CVillageTaskSecuritySweep.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x0128B098
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
++class CThing;
++class CVillageTaskSecuritySweep;
+ 
+ class CTCVillage { public:
+     CThing* GetSecuritySweepThing(CThing* creature);   // 0x006590F4
+@@ -55,7 +63,7 @@ class CAIStateGroupBase { public:
+ 
+ struct CAIStateGroup_VillageTaskSecuritySweep : CAIStateGroupBase {
+     CTCVillager* PVillager;                     // +0x14 the creature's villager component
+-    CIntelligentPointerThing PTaskThing;        // +0x18 CIntelligentPointer<CThing>
++    CIntelligentPointer<CVillageTaskSecuritySweep> PTaskThing;        // +0x18 CIntelligentPointer<CThing>
+     virtual bool IsRunnable();
+ };
+ 
+@@ -64,6 +72,6 @@ bool CAIStateGroup_VillageTaskSecuritySweep::IsRunnable()
+     PTaskThing = 0;
+     CTCVillage* village = ((CTCVillageMember*)PVillager)->GetPVillage();
+     if (village != 0 && GetCreature()->HasTC(TCI_PERCEIVE_THING))
+-        PTaskThing = village->GetSecuritySweepThing(GetCreature());
++        PTaskThing = (CVillageTaskSecuritySweep*)village->GetSecuritySweepThing(GetCreature());
+     return ((CThing*)PTaskThing.GetPItem()) != 0;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,161 @@
+moves 158 expected 158
+
+MOVE	00c088d0	split_unknown	->	agree_descriptive	1	?DeleteAtmosSystem@CSoundSystem@@QAEXXZ
+MOVE	00c08940	split_unknown	->	agree_descriptive	1	?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	00c08a00	split_unknown	->	agree_descriptive	1	?DeleteAllBanks@CSoundSystem@@QAEXXZ
+MOVE	00c08d40	standin	->	agree_descriptive	1	?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+MOVE	00c09860	standin	->	agree_descriptive	1	??_GPKSerialiseCWriter@@UAEPAXI@Z
+MOVE	00c098d0	split_unknown	->	agree_descriptive	1	??1?$PKCTRList@VCStreamSoundBank@@@@UAE@XZ
+MOVE	00c09920	standin	->	agree_descriptive	1	?GetChecked@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ
+MOVE	00c099f0	standin	->	agree_descriptive	1	?Release@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ
+MOVE	00c09db0	split_unknown	->	agree_descriptive	1	??1?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAE@XZ
+MOVE	00c09e40	generated_linkonly	->	agree_descriptive	1	?MorphToArray@?$PKCTRList@VCStreamSoundBank@@@@UAEXXZ
+MOVE	00c09e50	generated_linkonly	->	agree_descriptive	1	?MorphToTree@?$PKCTRList@VCStreamSoundBank@@@@UAEXXZ
+MOVE	00c09e60	generated_linkonly	->	agree_descriptive	1	?Find@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@PBV2@@Z
+MOVE	00c09ea0	generated_linkonly	->	agree_descriptive	1	?Add@?$PKCTRList@VCStreamSoundBank@@@@UAEXPAVCStreamSoundBank@@@Z
+MOVE	00c09ec0	standin	->	agree_descriptive	1	?GetFirst@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@XZ
+MOVE	00c09ed0	standin	->	agree_descriptive	1	?GetLast@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@XZ
+MOVE	00c09ee0	standin	->	agree_descriptive	1	?GetItemByIndex@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@J@Z
+MOVE	00c09ef0	standin	->	agree_descriptive	1	?Reserve@?$PKCTRList@VCStreamSoundBank@@@@UAEXJ@Z
+MOVE	00c09f00	standin	->	agree_descriptive	1	?GetCount@?$PKCTRList@VCStreamSoundBank@@@@UAEJXZ
+MOVE	00c09f10	standin	->	agree_descriptive	1	??_G?$PKCTRList@VCStreamSoundBank@@@@UAEPAXI@Z
+MOVE	00c0a160	split_unknown	->	agree_descriptive	1	??1CSoundSystemList@@UAE@XZ
+MOVE	00c0a220	generated_linkonly	->	agree_descriptive	1	?IsEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+MOVE	00c0a240	generated_linkonly	->	agree_descriptive	1	?IsLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+MOVE	00c0a250	standin	->	agree_descriptive	1	?IsKeyEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+MOVE	00c0a300	standin	->	agree_descriptive	1	?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+MOVE	00c0a470	standin	->	agree_descriptive	1	??_GCSoundSystemList@@UAEPAXI@Z
+MOVE	00c0a530	generated_linkonly	->	agree_descriptive	1	??_G?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEPAXI@Z
+MOVE	00c0a660	standin	->	agree_descriptive	1	??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	00c0e5c0	split_unknown	->	agree_descriptive	1	?Unlock@CStreamSoundBank@@QAEXXZ
+MOVE	00c0e5e0	split_unknown	->	agree_descriptive	1	?Lock@CStreamSoundBank@@QAEXXZ
+MOVE	00c0e600	standin	->	agree_descriptive	1	?SetBinaryLocation@CStreamSoundBank@@UAE_NPBG@Z
+MOVE	00c0e6e0	split_unknown	->	agree_descriptive	1	?GetAlignment@CStreamSoundBank@@QBEKXZ
+MOVE	00c0e700	agree_unverified	->	agree_descriptive	1	?CreateSample@CStreamSoundBank@@QAEPAUCSample@@PBUCAudioFormat@@K@Z
+MOVE	00c0e8e0	agree_unverified	->	agree_descriptive	1	?CreateGroup@CStreamSoundBank@@QAEPAUCDriverGroup@@K@Z
+MOVE	00c0e980	standin	->	agree_descriptive	1	?GetAudioDriverCount@CStreamSoundBank@@UAEIXZ
+MOVE	00c0ea10	split_unknown	->	agree_descriptive	1	?RemoveDeferredTriggerTable@CStreamSoundBank@@UAEXXZ
+MOVE	00c0ea70	split_unknown	->	agree_descriptive	1	?GetDriver@CStreamSoundBank@@QAEPAUCDriver@@K@Z
+MOVE	00c0eaf0	split_unknown	->	agree_descriptive	1	?DeleteAllDrivers@CStreamSoundBank@@QAEXXZ
+MOVE	00c0eb40	split_unknown	->	agree_descriptive	1	?DeleteAllGroups@CStreamSoundBank@@QAEXXZ
+MOVE	00c0eb70	standin	->	agree_descriptive	1	?GetAudioDriver@CStreamSoundBank@@UAEPAVCDriver@LHA@@I@Z
+MOVE	00c0ec60	split_unknown	->	agree_descriptive	1	?DeleteAllSamples@CStreamSoundBank@@QAEXXZ
+MOVE	00c0ece0	split_unknown	->	agree_descriptive	1	??1CStreamSoundBank@@UAE@XZ
+MOVE	00c0edf0	split_unknown	->	agree_descriptive	1	??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+MOVE	00c0efe0	standin	->	agree_descriptive	1	?Visit@CFindDriverByIndex@@UAEXPAUCDriver@@@Z
+MOVE	00c0f000	split_unknown	->	agree_descriptive	1	??1CFindDriverByIndex@@UAE@XZ
+MOVE	00c0f010	standin	->	agree_descriptive	1	??_GCDriverVisitor@@UAEPAXI@Z
+MOVE	00c0f4b0	standin	->	agree_descriptive	1	??_GCFindDriverByIndex@@UAEPAXI@Z
+MOVE	00c0ffa0	standin	->	agree_descriptive	1	??_GCStreamSoundBank@@UAEPAXI@Z
+MOVE	00c100f0	split_unknown	->	agree_descriptive	1	?Unlock@CItemDispatcher@@QAEXXZ
+MOVE	00c10100	split_unknown	->	agree_descriptive	1	?Lock@CItemDispatcher@@QAEXXZ
+MOVE	00c16ce0	split_unknown	->	agree_descriptive	1	?RunBankProcessor@@YGXPAVCStreamSoundBank@@PAUCBankData@@PAVCLoadLog@@PBUSBankRequest@@@Z
+MOVE	00c16d90	split_unknown	->	agree_descriptive	1	?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCStreamSoundBank@@@Z
+MOVE	00c16f00	split_unknown	->	agree_descriptive	1	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+MOVE	00c17260	standin	->	agree_descriptive	1	?LoadBank@@YGXPAVCLoadLog@@PAXPAVPKSerialiseCWriter@@@Z
+MOVE	00c172f0	standin	->	agree_descriptive	1	?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z
+MOVE	00c17400	split_unknown	->	agree_descriptive	1	?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+MOVE	00c174a0	split_unknown	->	agree_descriptive	1	?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z
+MOVE	00c17640	split_unknown	->	agree_descriptive	1	?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+MOVE	00c17820	split_unknown	->	agree_descriptive	1	?SerialiseBankMetaData@@YI_NPAUCBankData@@PAVPKSerialiseCWriter@@@Z
+MOVE	00c1d7d0	split_unknown	->	agree_descriptive	1	?GetAlignedPosition@CStreamedSample@@QAEKXZ
+MOVE	00c1d810	split_unknown	->	agree_descriptive	1	?GetReadLength@CStreamedSample@@QAEKXZ
+MOVE	00c1d850	split_unknown	->	agree_descriptive	1	?GetBlockCount@CStreamedSample@@QAEKXZ
+MOVE	00c1d880	split_unknown	->	agree_descriptive	1	??0CStreamedSample@@QAE@PAVCStreamSoundBank@@KABUCAudioFormat@@@Z
+MOVE	00c1d8b0	split_unknown	->	agree_descriptive	1	??1CStreamedSample@@UAE@XZ
+MOVE	00c1d930	generated_linkonly	->	agree_descriptive	1	?IsStreamed@CStreamedSample@@UAEJXZ
+MOVE	00c1d940	generated_linkonly	->	agree_descriptive	1	?IsCompressed@CStreamedSample@@UAEJXZ
+MOVE	00c1d9b0	generated_linkonly	->	agree_descriptive	1	?GetStreamPosition@CStreamedSample@@UAEJXZ
+MOVE	00c1dd30	standin	->	agree_descriptive	1	??_GCStreamedSample@@UAEPAXI@Z
+MOVE	00c1e110	split_unknown	->	agree_descriptive	1	??0CBufferedSample@@QAE@PAVCStreamSoundBank@@KJJABUCAudioFormat@@@Z
+MOVE	00c1e180	split_unknown	->	agree_descriptive	1	??1CBufferedSample@@UAE@XZ
+MOVE	00c1e1e0	generated_linkonly	->	agree_descriptive	1	?IsStreamed@CBufferedSample@@UAEJXZ
+MOVE	00c1e1f0	generated_linkonly	->	agree_descriptive	1	?IsCompressed@CBufferedSample@@UAEJXZ
+MOVE	00c1e200	generated_linkonly	->	agree_descriptive	1	?GetHeaderSize@CBufferedSample@@UAEJXZ
+MOVE	00c1e210	generated_linkonly	->	agree_descriptive	1	?CopyData@CBufferedSample@@UAEJPAX@Z
+MOVE	00c1e220	generated_linkonly	->	agree_descriptive	1	?GetStreamPosition@CBufferedSample@@UAEJXZ
+MOVE	00c1e230	generated_linkonly	->	agree_descriptive	1	??_GCBufferedSample@@UAEPAXI@Z
+MOVE	00c1eaa0	split_unknown	->	agree_descriptive	1	??0CSample@@QAE@PAVCStreamSoundBank@@ABUCAudioFormat@@@Z
+MOVE	00c1eb10	split_unknown	->	agree_descriptive	1	??1CSample@@UAE@XZ
+MOVE	00c1ec40	standin	->	agree_descriptive	1	??_GCSample@@UAEPAXI@Z
+MOVE	00c2ee80	split_unknown	->	agree_descriptive	1	?Transfer@CBankData@@QAE_NAAUPKSerialiseCParser@@@Z
+MOVE	00c31990	split_unknown	->	agree_descriptive	1	??0PKSerialiseCParser@@QAE@PAVPKSerialiseCWriter@@@Z
+MOVE	00c31d80	split_unknown	->	agree_descriptive	1	??0PKCAutoFile@@QAE@PAVCAudioFile@@@Z
+MOVE	00c31d90	split_unknown	->	agree_descriptive	1	??1PKCAutoFile@@QAE@XZ
+MOVE	00c31db0	split_unknown	->	agree_descriptive	1	?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ
+MOVE	01210a00	agree_unverified	->	agree_std	1	?DeleteAtmosSystem@CSoundSystem@@QAEXXZ
+MOVE	01210a12	standin	->	agree_std	1	?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z
+MOVE	01210a24	standin	->	agree_std	1	?DeleteAllBanks@CSoundSystem@@QAEXXZ
+MOVE	01210a94	standin	->	agree_std	1	?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+MOVE	01210a9f	standin	->	agree_std	1	?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+MOVE	01210aad	standin	->	agree_std	1	?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+MOVE	01210ab8	standin	->	agree_std	1	?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+MOVE	01210ac3	standin	->	agree_std	1	?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+MOVE	01210ace	standin	->	agree_std	1	?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+MOVE	01210af0	standin	->	agree_std	1	?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+MOVE	01210c40	standin	->	agree_std	1	?GetChecked@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ
+MOVE	01210c60	standin	->	agree_std	1	?Release@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ
+MOVE	01210ce0	standin	->	agree_std	1	??1CSoundSystemList@@UAE@XZ
+MOVE	01210d00	standin	->	agree_std	1	?IsKeyEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+MOVE	01210d20	standin	->	agree_std	1	?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+MOVE	01210da0	standin	->	agree_std	1	??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z
+MOVE	01210fe0	standin	->	agree_std	1	?SetBinaryLocation@CStreamSoundBank@@UAE_NPBG@Z
+MOVE	01210ff2	agree_unverified	->	agree_std	1	?CreateSample@CStreamSoundBank@@QAEPAUCSample@@PBUCAudioFormat@@K@Z
+MOVE	0121101c	standin	->	agree_unverified	1	?CreateBufferedSample@CStreamSoundBank@@QAEPAUCSample@@PBUCAudioFormat@@KJJ@Z
+MOVE	01211046	agree_unverified	->	agree_std	1	?CreateGroup@CStreamSoundBank@@QAEPAUCDriverGroup@@K@Z
+MOVE	0121105b	standin	->	agree_std	1	?GetAudioDriverCount@CStreamSoundBank@@UAEIXZ
+MOVE	0121106d	agree_unverified	->	agree_std	1	?GetDriver@CStreamSoundBank@@QAEPAUCDriver@@K@Z
+MOVE	0121107f	standin	->	agree_std	1	?GetAudioDriver@CStreamSoundBank@@UAEPAVCDriver@LHA@@I@Z
+MOVE	01211091	standin	->	agree_std	1	??1CStreamSoundBank@@UAE@XZ
+MOVE	01211099	standin	->	agree_std	1	??1CStreamSoundBank@@UAE@XZ
+MOVE	012110a4	standin	->	agree_std	1	??1CStreamSoundBank@@UAE@XZ
+MOVE	012110af	standin	->	agree_std	1	??1CStreamSoundBank@@UAE@XZ
+MOVE	012110ba	standin	->	agree_std	1	??1CStreamSoundBank@@UAE@XZ
+MOVE	012110c5	standin	->	agree_std	1	??1CStreamSoundBank@@UAE@XZ
+MOVE	012110d0	standin	->	agree_std	1	??1CStreamSoundBank@@UAE@XZ
+MOVE	012110db	standin	->	agree_std	1	??1CStreamSoundBank@@UAE@XZ
+MOVE	012110e3	standin	->	agree_std	1	??1CStreamSoundBank@@UAE@XZ
+MOVE	012110eb	standin	->	agree_std	1	??1CStreamSoundBank@@UAE@XZ
+MOVE	012110f3	standin	->	agree_std	1	??1CStreamSoundBank@@UAE@XZ
+MOVE	01211105	standin	->	agree_std	1	??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+MOVE	0121110d	standin	->	agree_std	1	??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+MOVE	01211118	standin	->	agree_std	1	??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+MOVE	01211123	standin	->	agree_std	1	??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+MOVE	0121112b	standin	->	agree_std	1	??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+MOVE	01211136	standin	->	agree_std	1	??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+MOVE	0121113e	standin	->	agree_std	1	??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+MOVE	01211149	standin	->	agree_std	1	??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+MOVE	01211151	standin	->	agree_std	1	??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+MOVE	0121115c	standin	->	agree_std	1	??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+MOVE	01211164	standin	->	agree_std	1	??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+MOVE	01211dac	standin	->	agree_std	1	?RunBankProcessor@@YGXPAVCStreamSoundBank@@PAUCBankData@@PAVCLoadLog@@PBUSBankRequest@@@Z
+MOVE	01211dc1	agree_unverified	->	agree_std	1	?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCStreamSoundBank@@@Z
+MOVE	01211de8	agree_unverified	->	agree_std	1	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+MOVE	01211df3	agree_unverified	->	agree_std	1	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+MOVE	01211dfe	agree_unverified	->	agree_std	1	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+MOVE	01211e13	standin	->	agree_std	1	?LoadBank@@YGXPAVCLoadLog@@PAXPAVPKSerialiseCWriter@@@Z
+MOVE	01211e25	standin	->	agree_std	1	?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z
+MOVE	01211e30	standin	->	agree_std	1	?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z
+MOVE	01211e45	agree_unverified	->	agree_std	1	?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+MOVE	01211e57	standin	->	agree_std	1	?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z
+MOVE	01211e62	standin	->	agree_std	1	?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z
+MOVE	01211e6d	standin	->	agree_std	1	?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z
+MOVE	01211e82	agree_unverified	->	agree_std	1	?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+MOVE	012125d0	standin	->	agree_std	1	??0CBufferedSample@@QAE@PAVCStreamSoundBank@@KJJABUCAudioFormat@@@Z
+MOVE	012125e2	standin	->	agree_std	1	??1CBufferedSample@@UAE@XZ
+MOVE	01214170	agree_unverified	->	agree_std	1	?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ
+MOVE	012b1a64	split_unknown	->	agree_descriptive	1	
+MOVE	012b1aa0	standin	->	agree_descriptive	1	
+MOVE	012b1ab0	split_unknown	->	agree_descriptive	1	
+MOVE	012b1c00	-	->	agree_unverified	1	
+MOVE	012b1c98	split_unknown	->	agree_descriptive	1	
+MOVE	012b1de0	-	->	agree_unverified	1	
+MOVE	012b221c	split_unknown	->	agree_descriptive	1	
+MOVE	012b2238	split_unknown	->	agree_descriptive	1	
+MOVE	012b2240	standin	->	agree_descriptive	1	
+MOVE	012b25a8	split_unknown	->	agree_descriptive	1	
+MOVE	012b2aa8	-	->	agree_unverified	1	
+MOVE	012b32a0	split_unknown	->	agree_descriptive	1	
+MOVE	012b33c0	split_unknown	->	agree_descriptive	1	
+MOVE	012b33dc	-	->	agree_unverified	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

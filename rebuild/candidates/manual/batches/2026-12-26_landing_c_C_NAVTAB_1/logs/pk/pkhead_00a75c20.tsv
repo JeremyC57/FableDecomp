@@ -1,0 +1,5 @@
+# leaf ??1CNavQuadTreeNode@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CANavQuadTreeNode@@UAE@XZ
+EQ	EQ	00a19c00	b,c	pickany	36	36	n	y	??_GCANavQuadTreeNode@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetBlockedNode@CNavQuadTree@@SIPAVCNavBlockedQuadTreeNode@@XZ
+EQ	EQ	00a7d900	b,c	pickany	30	30	n	y	??_GCNavQuadTreeNode@@UAEPAXI@Z

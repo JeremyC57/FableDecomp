@@ -29,18 +29,12 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-namespace NEntityEvents {
-class __declspec(novtable) CEventBase { public:
-    virtual void v00();
-    long m_data;                                // +0x04
-    CEventBase() : m_data(0) {}
-};
-}
-namespace NEntityEvents {
-class CEventItemUsed : public NEntityEvents::CEventBase { public:            // 0x10 bytes, vtable 0x0125C820
-    CIntelligentPointer<CThing> User;              // +0x08
-    CEventItemUsed(CThing* user) : User(user) {}
-};
+#define FABLE_RETAIL_CEVENTTRIGGERED_CANONICAL_BASE
+#include "engine/NEntityEvents_CEventTriggered.h"
+// The constructor 0x006A0750 is a function of this unit: PerformAction has it expanded, and the linker keeps the one definition.
+NEntityEvents::CEventItemUsed::CEventItemUsed(CThing& thing)
+    : UsedBy(&thing)
+{
 }
 class CTCEntityEvents { public:
     void AddEvent(NEntityEvents::CEventBase* event);           // 0x008113C0
@@ -74,7 +68,7 @@ void CCreatureAction_UseObject::PerformAction()
     CThing* used = ((CThing*)PUsedThing.GetPItem());
     if (used->HasTC(TCI_ENTITY_EVENTS)) {
         CTCEntityEvents* events = ((CTCEntityEvents*)&used->GetTC(TCI_ENTITY_EVENTS));
-        events->AddEvent(new NEntityEvents::CEventItemUsed(((CThing*)PCreature.GetPItem())));
+        events->AddEvent(new NEntityEvents::CEventItemUsed(*((CThing*)PCreature.GetPItem())));
     }
     else
         ((CThing*)PUsedThing.GetPItem());

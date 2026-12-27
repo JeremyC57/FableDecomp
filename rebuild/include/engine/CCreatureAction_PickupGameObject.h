@@ -12,6 +12,11 @@
 // retail offsets. The destructor is the implicit one (0x007EB2B0: member, then ~CCreatureActionBase, no vtable store). Needs
 // engine/CIntelligentPointer.h (FABLE_RETAIL_CINTELLIGENTPOINTER) and engine/CCreatureActionBase.h first.
 class CCreatureAction_PickupGameObject : public CCreatureActionBase {                      // vtable 0x01270C3C
+#ifdef FABLE_RETAIL_CCREATUREACTION_PICKUPGAMEOBJECT_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_PickupGameObject(const CCreatureAction_PickupGameObject& other);   // 0x007EB260
+#endif
 public:
     CCreatureAction_PickupGameObject(CThingCreatureBase& creature, CThing& object);   // 0x007EB030 (Ego_r.pdb / FableWin.pdb ??0CCreatureAction_PickupGameObject@@QAE@...)
     CIntelligentPointer<CThing> PObject;                        // +0xA8

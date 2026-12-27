@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/44/CGamePlayerInterface_CGamePlayerInterface_00446be0.cpp: 1 declarations added to the local model of CGamePlayerInterface, which has a shared header
+NOTE	rebuild/src/compiled/00/9f/CInputManager_CInputManager_009f5c80.cpp: 2 declarations added to the local model of CInputManager, which has a shared header

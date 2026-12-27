@@ -1,0 +1,12 @@
+# leaf ??1CLineCountedMemoryDataOutputStream_00c2be10@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CContainerBase_00c2be10@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainerA_00c2be10@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L546
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainerA_00c2be10@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainerB_00c2be10@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L563
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainerB_00c2be10@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L576
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L579
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L590
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CLineCountedMemoryDataOutputStream_00c2be10@@QAE@XZ

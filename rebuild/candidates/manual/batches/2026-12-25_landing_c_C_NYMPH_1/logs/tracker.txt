@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	008ca7c0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008ca860	agree_unverified	->	agree_pdb	1	??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@AAVCThingCreatureBase@@PBVC3DVector@@@Z
+MOVE	008ca960	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z
+MOVE	008ca9c0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z
+MOVE	008ca9e0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z
+MOVE	008cab70	rtti_identified	->	agree_pdb	1	?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

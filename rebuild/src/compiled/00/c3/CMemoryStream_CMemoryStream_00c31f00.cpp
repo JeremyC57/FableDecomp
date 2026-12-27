@@ -10,24 +10,5 @@
 //   (buffer +4, cursor +8, remaining +0xc); the base IDataStream (vtable 0x012B4E00: _purecall, 0x00C31E90) has the
 //   inline virtual destructor. Other callers 0x00C17A65 / 0x00C17AB1. Descriptive names (no PDB covers libpk).
 // Callee: scalar operator delete @ 0x00BFE9BC.
-struct IDataStream {                        // vtable 0x012B4E00
-    virtual bool Read(void* dest, unsigned long size) = 0;   // slot 0
-    virtual ~IDataStream() { }              // slot 1
-};
-
-struct CMemoryStream : IDataStream {        // vtable 0x012B4E08
-    char* m_pBuffer;                        // +0x04
-    char* m_pCursor;                        // +0x08
-    unsigned long m_remaining;              // +0x0C
-    virtual bool Read(void* dest, unsigned long size);   // 0x00C31EB0
-    virtual ~CMemoryStream();
-};
-
-CMemoryStream::~CMemoryStream()
-{
-    if (m_pBuffer) {
-        ::operator delete(m_pBuffer);
-        m_pCursor = 0;
-        m_pBuffer = 0;
-    }
-}
+// Thin row: the destructor is defined in the file of 0x00C31F60, included below; no code of its own.
+#include "../src/compiled/00/c3/CMemoryStream_CMemoryStream_00c31f60.cpp"

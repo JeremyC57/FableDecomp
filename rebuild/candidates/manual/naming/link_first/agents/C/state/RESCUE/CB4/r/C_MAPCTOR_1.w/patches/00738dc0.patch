@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/73/stdset_set_00738dc0.cpp
++++ b/rebuild/src/compiled/00/73/stdset_set_00738dc0.cpp
+@@ -120,6 +120,12 @@
+         _M_node_count = __x._M_node_count;
+     }
+ };
++// Fidelity: scaffolding, not retail. STLport's body of the tree base constructor, compiled for size as its home 0x00451303 is; the copy constructor
++//   below still expands it.
++#pragma optimize("s", on)
++template<> inline _Rb_tree_base<EWeaponClass, allocator<EWeaponClass > >::_Rb_tree_base(const allocator<EWeaponClass >& __a)
++    : _M_header(_M_node_allocator_type(__a), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
++#pragma optimize("", on)
+ template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
+ class set {
+ public:

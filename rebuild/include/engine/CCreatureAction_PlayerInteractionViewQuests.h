@@ -15,6 +15,10 @@
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF330 NOTES).
 // Needs (defined by the including row, above its first #include): FABLE_RETAIL_BASE_OBJECT, FABLE_RETAIL_CCREATUREACTIONBASE.
 #include "engine/CCreatureActionBase.h"
+#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONVIEWQUESTS_CTOR
+#include "engine/CIntelligentPointer.h"
+class CThing; class CThingCreatureBase; class CThingAICreature;
+#endif
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_PlayerInteractionViewQuests : public CCreatureActionBase {
@@ -24,11 +28,20 @@ public:
     virtual bool IsToHaveEmptyHands() const;                              // slot 36 0x007EB520 ?IsToHaveEmptyHands@CCreatureAction_PlayerInteractionViewQuests@@UBE_NXZ
     virtual bool IsToReplaceItemIfRemoved() const;                        // slot 37 0x007EB530 ?IsToReplaceItemIfRemoved@CCreatureAction_PlayerInteractionViewQuests@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONVIEWQUESTS_CTOR
+    // Opt-in (account C, 2026-12-25), off by default: the constructor (Ego_r.pdb and FableWin.pdb) and the member with its type of the class record. Same offset and size.
+    CCreatureAction_PlayerInteractionViewQuests(CThingCreatureBase& owner, CThing* target);   // 0x007EB490
+#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONVIEWQUESTS_COPY_CTOR
+    CCreatureAction_PlayerInteractionViewQuests(const CCreatureAction_PlayerInteractionViewQuests& other);                      // 0x007EB600
+#endif
+    CIntelligentPointer<CThing> PTarget;    // +0xa8
+#else
     unsigned char PTarget[0x8];                              // +0xa8 CIntelligentPointer<CThing>
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_PlayerInteractionViewQuests) == 0xb0);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PlayerInteractionViewQuests, PTarget) == 0xa8);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_PlayerInteractionViewQuests) == 0xb0);
+FABLE_STATIC_ASSERT_AT(31, offsetof(CCreatureAction_PlayerInteractionViewQuests, PTarget) == 0xa8);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_PlayerInteractionViewQuests {

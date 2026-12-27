@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/6e/CTCDParticleEmitter_CreateParticleWaitingFor_006e14e0.cpp
++++ b/rebuild/src/compiled/00/6e/CTCDParticleEmitter_CreateParticleWaitingFor_006e14e0.cpp
+@@ -18,10 +18,12 @@
+ //   combined word; the always-update test is the inline alive test plus a third GetPItem; the parameters are dropped with
+ //   the counted pointer's inline clear (count block re-read after the decrement, block then object zeroed).
+ #include "engine/C3DVector.h"
++
+ class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_STATEACCESS
+ #include "engine/CThing.h"
++namespace NParticleEngine { template <class K, class V> class CParticleUpdateParameters; }
+ struct CParticleUpdateParameters { unsigned char _body[0x24]; };
+ struct CParticleCreationParameters {
+     bool  InterpolatingParticle;                // +0x00
+@@ -56,7 +58,7 @@
+     void SetParticleCreationDisabled(bool disabled) { ParticleCreationDisabled = disabled; }
+     void Sleep() { WaitingToSleep = true; }
+     void SetAlwaysUpdate(bool alwaysUpdate) { AlwaysUpdate = alwaysUpdate; }
+-    void SetUpdateParameters(const CParticleUpdateParameters& parameters);   // 0x00AF0610
++    void SetUpdateParameters(const CParticleUpdateParameters<unsigned long, unsigned long>& parameters);   // 0x00AF0610
+ };
+ }
+ // NF158 (q4754 family): in-place respell of the row's existing local model (same class token, now `class` in its PDB namespace).
+@@ -141,7 +143,7 @@
+         emitter = NParticleEngine::GetParticleEmitterManager().CreateEmitter(ParticleTypeID, thing->GetPos(), false, params->RHSet);
+     if (emitter) {
+         if (PCreationParameters->UpdateParametersSet)
+-            emitter->SetUpdateParameters(PCreationParameters->UpdateParameters);
++            emitter->SetUpdateParameters((const NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>&)PCreationParameters->UpdateParameters);
+         emitter->SetParticleCreationDisabled(PCreationParameters->ParticleCreationDisabled);
+         if (PCreationParameters->ParticleCreationDisabled)
+             emitter->Sleep();
+@@ -155,4 +157,4 @@
+         WaitingForParticleToLoad = false;
+         PCreationParameters.Clear();
+     }
+-}
+\ No newline at end of file
++}

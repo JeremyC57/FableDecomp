@@ -1,0 +1,66 @@
+diff --git a/rebuild/src/compiled/00/68/CInputProcessZTarget_ProcessInput_00688eb0.cpp b/rebuild/src/compiled/00/68/CInputProcessZTarget_ProcessInput_00688eb0.cpp
+index 72cec2b..4c626e7 100644
+--- a/rebuild/src/compiled/00/68/CInputProcessZTarget_ProcessInput_00688eb0.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessZTarget_ProcessInput_00688eb0.cpp
+@@ -11,9 +11,9 @@
+ //   CProcessedInput::SetAsPerformedEvent @ 0x00A0D390; DeactivateZTarget @ 0x00688BA0; the targeting interface's slot 33 (+0x84).
+ // Layout: Ego_r.pdb CInputProcessZTarget (0x40): CInputProcessGameBase (PGamePlayerInterface +0x24), PCreature +0x28,
+ //   PHeroCombatDef +0x30, DeactivateHoldTimer +0x34, PTarget +0x38. CThing interface bits +0x20 / map +0x44 (interface 8) as the
+-//   landed CTCWound ctor 0x00757680; CIntelligentPointer as the landed 0x008C99C0 (temporary vtable 0x01237F1C).
++//   landed CTCWound ctor 0x00757680; CIntelligentPointer<const CThing> as the landed 0x008C99C0 (temporary vtable 0x01237F1C).
+ // Shape: IS_THING_ALIVE inlined (three GetPItem calls), the GetInterface out-parameter idiom; the target assignment goes through
+-//   a scoped stack CIntelligentPointer (destroyed before the timer store and SetAsPerformedEvent).
++//   a scoped stack CIntelligentPointer<const CThing> (destroyed before the timer store and SetAsPerformedEvent).
+ #include "fable_compiler.h"
+ class CInputEvent;
+ class CProcessedInput {
+@@ -53,19 +53,9 @@ struct CTCHeroTargeting {                          // interface 8 (descriptive)
+                                                    //   engine/CTCTargetingBase.h; NF28: was the descriptive GetTargetThing)
+ };
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                               // +4
+-    CBaseIntelligentPointer();                     // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                    // 0x00A01C10
+-    CBaseObject* GetPItem() const;                      // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);                   // 0x00A01B90
+-};
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+-bool __fastcall operator!=(const CBaseIntelligentPointer& pointer, const CThing* thing);   // 0x00689270
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++template <class T> bool __fastcall operator!=(const CIntelligentPointer<T>& pointer, const CBaseObject* object);   // 0x00689270
+ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -100,7 +90,7 @@ public:
+     CBaseIntelligentPointer PCreature;             // +0x28
+     void*                   PHeroCombatDef;        // +0x30
+     long                    DeactivateHoldTimer;   // +0x34
+-    CBaseIntelligentPointer PTarget;               // +0x38
++    CIntelligentPointer<const CThing> PTarget;     // +0x38
+     private:
+     void DeactivateZTarget(CProcessedInput& processed);
+     public:
+@@ -118,7 +108,7 @@ void CInputProcessZTarget::ProcessInput(const CInputEvent& event, CProcessedInpu
+         if (IS_THING_ALIVE(PCreature) && ((CThing*)PCreature.GetPItem())->GetInterface(&targeting, 8))
+             target = targeting->GetPTargetedThing();
+         {
+-            CIntelligentPointer pointer;
++            CIntelligentPointer<const CThing> pointer;
+             pointer.SetPItem((CBaseObject*)target);
+             PTarget.SetPItem((CBaseObject*)(((CThing*)pointer.GetPItem())));
+         }
+@@ -128,7 +118,7 @@ void CInputProcessZTarget::ProcessInput(const CInputEvent& event, CProcessedInpu
+     if (IsEventButtonReleased(event) && IsEventGameAction((EGameAction)(0x4a), event)) {
+         CTCHeroTargeting* targeting;
+         if (IS_THING_ALIVE(PCreature) && ((CThing*)PCreature.GetPItem())->GetInterface(&targeting, 8)) {
+-            if (!(PTarget != targeting->GetPTargetedThing()) && DeactivateHoldTimer != -1) {
++            if (!(PTarget != (const CBaseObject*)targeting->GetPTargetedThing()) && DeactivateHoldTimer != -1) {
+                 DeactivateHoldTimer = -1;
+                 DeactivateZTarget(processed);
+             }

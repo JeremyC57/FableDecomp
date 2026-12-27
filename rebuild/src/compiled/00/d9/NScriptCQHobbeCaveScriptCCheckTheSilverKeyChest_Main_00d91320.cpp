@@ -7,52 +7,12 @@
 //   same-TU stand-in), the game script interface slots 7 / 57 / 72 and the script-thing imp's slot 75 (IsAlive).
 // Layout: local models (no engine/ header for the nested script classes): Game +0x04, Me +0x08, ParentClass +0x14.
 #include <string.h>
-#pragma auto_inline(off)
 namespace NScript { class CPredicateBase; }
-long __fastcall Compare(const char* a, const char* b)       // 0x00411570 (the landed body, stand-in)
-{
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
-}
-#pragma auto_inline(on)
-#pragma pack(push, 1)
-struct CBasicStringChar {                       // CBasicString<char>, 13 bytes
-    char*         PData;                        // +0x00
-    unsigned long StringLength;                 // +0x04
-    unsigned long DataLength : 31;              // +0x08
-    bool          UseFastExtend : 1;            // +0x0c
-    bool operator==(const char* text) const { return Compare(PData, text) ? false : true; }   // 0x004115A0 (inlined here)
-};
-class CCharStringData { public:                        // 17 bytes
-    CBasicStringChar Data;                      // +0x00
-    long             NoRefs;                    // +0x0d
-};
-#pragma pack(pop)
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString();                                          // 0x0099E4B0
-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-    bool operator==(const char* text) const
-    {
-        if (PStringData == 0) {
-            if (strcmp(text, "") == 0)
-                return true;
-            return false;
-        }
-        return PStringData->Data == text;
-    }
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+#include "fable_string.h"
 class CScriptThing { public:                            // vtable 0x01238C8C, 12 bytes
     struct CImp {
     virtual void v000();

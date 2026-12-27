@@ -1,0 +1,11 @@
+# leaf ??_GCAIStateGroup_Gaze@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	008fd255	b,c	pickany	26	26	n	n	??0CAIStateGroupBase@@QAE@XZ
+EQ	EQ	008fd288	a2,b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+EQ	EQ	008fd29b	b,c	pickany	28	28	n	n	??_GCAIStateGroupBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingGameObject@@@@UAE@XZ
+EQ	EQ	00918170	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingGameObject@@@@QAE@XZ
+EQ	EQ	008bd570	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThingGameObject@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	12	-	n	n	??0CAIStateGroupBaseScaffold@?A0x63f1caab@@QAE@XZ
+EQ	EQ	00918150	b,c	pickany	27	27	n	n	??1CAIStateGroup_Gaze@@UAE@XZ
+EQ	EQ	00918190	b,c	strong	156	156	n	n	??0CAIStateGroup_Gaze@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	29	-	n	n	?DestroyGaze@?A0x63f1caab@@YAXPAVCAIStateGroup_Gaze@@@Z

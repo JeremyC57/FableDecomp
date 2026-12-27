@@ -1,5 +1,5 @@
 // _global::GFParseCommandLine(char* commandLine) -- parse the -options of the command line: -staticmap "world", -q <n>, -build_retail_static_maps, -enable_map_optimizations; a named world skips the front end
-// Leaf: ?GFParseCommandLine@@
+// Leaf: ?GFParseCommandLine@@YIXPBD@Z
 // Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004138D0, 894 bytes (+2 int3), plain `ret`; /Gr __fastcall (the line in ecx).
 // Callees: CStringParser(char*, callback, const CCharString&, long) 0x00414E30 (landed; retail parser 0x28 bytes, vtable
@@ -25,7 +25,6 @@
 extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-extern const char g_emptyLiteral_0129aaf4[];       // 0x0129AAF4: "" (the string library's shared empty literal; this TU's own "" is 0x0122D70E)
 class CCharStringData { public:
     char*         PData;                           // +0x0
     unsigned long Length;                          // +0x4
@@ -38,13 +37,15 @@ public:
     bool operator!=(const unsigned short* text) const;  // 0x0099B150
 };
 class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 public:
     CCharStringData* PStringData;
     CCharString();                                 // 0x0099E4B0
     CCharString(const char* text, long length = -1);    // 0x0099EBF0
     ~CCharString();                                // 0x0099EAE0
     CWideString ToWideString() const;              // 0x0099E480
-    const char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->PData; }   // the shared "" 0x0129AAF4
+    const char* GetString() const { return PStringData == 0 ? &NullChar : PStringData->PData; }   // the shared "" 0x0129AAF4
     bool EqualsNoCase(const CCharString& other) const { return _stricmp(GetString(), other.GetString()) == 0; }
 };
 

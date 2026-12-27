@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_ReleaseUnholyPowerSpell : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_RELEASEUNHOLYPOWERSPELL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_ReleaseUnholyPowerSpell(CThingCreatureBase& creature);   // 0x008BD330
+#endif
 public:
 #ifdef FABLE_RETAIL_CCREATUREACTION_UNHOLYPOWER
     CCreatureAction_ReleaseUnholyPowerSpell(CThingCreatureBase& creature);

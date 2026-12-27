@@ -1,0 +1,2 @@
+?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z	0099a6a0
+?Write@CDiskFileWin32@@QAEXPBXJPAVCASuspendableProcess@@@Z	0099aa90

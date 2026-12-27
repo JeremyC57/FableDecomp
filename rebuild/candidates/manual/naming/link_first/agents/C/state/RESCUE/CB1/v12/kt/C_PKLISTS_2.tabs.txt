@@ -1,0 +1,400 @@
+## 00c2ad20 obj_old
+GATE2 OK
+## 00c2ad20 obj
+GATE2 OK
+## 00c2ad30 obj_old
+GATE2 OK
+## 00c2ad30 obj
+GATE2 OK
+## 00c2ad40 obj_old
+GATE2 OK
+## 00c2ad40 obj
+GATE2 OK
+## 00c2ad80 obj_old
+GATE2 OK
+## 00c2ad80 obj
+GATE2 OK
+## 00c2ada0 obj_old
+GATE2 OK
+## 00c2ada0 obj
+GATE2 OK
+## 00c2adb0 obj_old
+GATE2 OK
+## 00c2adb0 obj
+GATE2 OK
+## 00c2adc0 obj_old
+GATE2 OK
+## 00c2adc0 obj
+GATE2 OK
+## 00c2add0 obj_old
+GATE2 OK
+## 00c2add0 obj
+GATE2 OK
+## 00c2ade0 obj_old
+GATE2 OK
+## 00c2ade0 obj
+GATE2 OK
+## 00c2ae30 obj_old
+GATE2 OK
+## 00c2ae30 obj
+GATE2 OK
+## 00c2ae40 obj_old
+GATE2 OK
+## 00c2ae40 obj
+GATE2 OK
+## 00c2ae50 obj_old
+GATE2 OK
+## 00c2ae50 obj
+GATE2 OK
+## 00c2ae90 obj_old
+GATE2 OK
+## 00c2ae90 obj
+GATE2 OK
+## 00c2aeb0 obj_old
+GATE2 OK
+## 00c2aeb0 obj
+GATE2 OK
+## 00c2aec0 obj_old
+GATE2 OK
+## 00c2aec0 obj
+GATE2 OK
+## 00c2aed0 obj_old
+GATE2 OK
+## 00c2aed0 obj
+GATE2 OK
+## 00c2aee0 obj_old
+GATE2 OK
+## 00c2aee0 obj
+GATE2 OK
+## 00c2aef0 obj_old
+GATE2 OK
+## 00c2aef0 obj
+GATE2 OK
+## 00c2b270 obj_old
+GATE2 OK
+## 00c2b270 obj
+GATE2 OK
+## 00c2b2e0 obj_old
+GATE2 OK
+## 00c2b2e0 obj
+GATE2 OK
+## 00c2b300 obj_old
+GATE2 OK
+## 00c2b300 obj
+GATE2 OK
+## 00c2b320 obj_old
+GATE2 OK
+## 00c2b320 obj
+GATE2 OK
+## 00c2b340 obj_old
+GATE2 OK
+## 00c2b340 obj
+GATE2 OK
+## 00c2b360 obj_old
+GATE2 OK
+## 00c2b360 obj
+GATE2 OK
+## 00c2b3d0 obj_old
+GATE2 OK
+## 00c2b3d0 obj
+GATE2 OK
+## 00c2b440 obj_old
+GATE2 OK
+## 00c2b440 obj
+GATE2 OK
+## 00c2b460 obj_old
+GATE2 OK
+## 00c2b460 obj
+GATE2 OK
+## 00c2b480 obj_old
+GATE2 OK
+## 00c2b480 obj
+GATE2 OK
+## 00c2b4a0 obj_old
+GATE2 OK
+## 00c2b4a0 obj
+GATE2 OK
+## 00c2b4c0 obj_old
+GATE2 OK
+## 00c2b4c0 obj
+GATE2 OK
+## 00c2b530 obj_old
+GATE2 OK
+## 00c2b530 obj
+GATE2 OK
+## 00c2b5a0 obj_old
+GATE2 OK
+## 00c2b5a0 obj
+GATE2 OK
+## 00c2b5c0 obj_old
+GATE2 OK
+## 00c2b5c0 obj
+GATE2 OK
+## 00c2b5e0 obj_old
+GATE2 OK
+## 00c2b5e0 obj
+GATE2 OK
+## 00c2b600 obj_old
+GATE2 OK
+## 00c2b600 obj
+GATE2 OK
+## 00c2b620 obj_old
+GATE2 OK
+## 00c2b620 obj
+GATE2 OK
+## 00c2b6c0 obj_old
+GATE2 OK
+## 00c2b6c0 obj
+GATE2 OK
+## 00c2b730 obj_old
+GATE2 OK
+## 00c2b730 obj
+GATE2 OK
+## 00c2b750 obj_old
+GATE2 OK
+## 00c2b750 obj
+GATE2 OK
+## 00c2b780 obj_old
+GATE2 OK
+## 00c2b780 obj
+GATE2 OK
+## 00c2b7b0 obj_old
+GATE2 OK
+## 00c2b7b0 obj
+GATE2 OK
+## 00c2b7e0 obj_old
+GATE2 OK
+## 00c2b7e0 obj
+GATE2 OK
+## 00c2c1c0 obj_old
+GATE2 OK
+## 00c2c1c0 obj
+GATE2 OK
+## 00c2c230 obj_old
+GATE2 OK
+## 00c2c230 obj
+GATE2 OK
+## 00c2c250 obj_old
+GATE2 OK
+## 00c2c250 obj
+GATE2 OK
+## 00c2c270 obj_old
+GATE2 OK
+## 00c2c270 obj
+GATE2 OK
+## 00c2c290 obj_old
+GATE2 OK
+## 00c2c290 obj
+GATE2 OK
+## 00c2c2b0 obj_old
+GATE2 OK
+## 00c2c2b0 obj
+GATE2 OK
+## 00c2c310 obj_old
+GATE2 OK
+## 00c2c310 obj
+GATE2 OK
+## 00c2c380 obj_old
+GATE2 OK
+## 00c2c380 obj
+GATE2 OK
+## 00c2c3a0 obj_old
+GATE2 OK
+## 00c2c3a0 obj
+GATE2 OK
+## 00c2c3c0 obj_old
+GATE2 OK
+## 00c2c3c0 obj
+GATE2 OK
+## 00c2c3e0 obj_old
+GATE2 OK
+## 00c2c3e0 obj
+GATE2 OK
+## 00c2c400 obj_old
+GATE2 OK
+## 00c2c400 obj
+GATE2 OK
+## 00c2fee0 obj_old
+GATE2 OK
+## 00c2fee0 obj
+GATE2 OK
+## 00c2ff50 obj_old
+GATE2 OK
+## 00c2ff50 obj
+GATE2 OK
+## 00c2ff70 obj_old
+GATE2 OK
+## 00c2ff70 obj
+GATE2 OK
+## 00c2ff90 obj_old
+GATE2 OK
+## 00c2ff90 obj
+GATE2 OK
+## 00c2ffb0 obj_old
+GATE2 OK
+## 00c2ffb0 obj
+GATE2 OK
+## 00c2ffd0 obj_old
+GATE2 OK
+## 00c2ffd0 obj
+GATE2 OK
+## 00c30ca0 obj_old
+GATE2 OK
+## 00c30ca0 obj
+GATE2 OK
+## 00c30d10 obj_old
+GATE2 OK
+## 00c30d10 obj
+GATE2 OK
+## 00c30d30 obj_old
+GATE2 OK
+## 00c30d30 obj
+GATE2 OK
+## 00c30d50 obj_old
+GATE2 OK
+## 00c30d50 obj
+GATE2 OK
+## 00c30d70 obj_old
+GATE2 OK
+## 00c30d70 obj
+GATE2 OK
+## 00c30d90 obj_old
+GATE2 OK
+## 00c30d90 obj
+GATE2 OK
+## 00c36980 obj_old
+GATE2 OK
+## 00c36980 obj
+GATE2 OK
+## 00c369f0 obj_old
+GATE2 OK
+## 00c369f0 obj
+GATE2 OK
+## 00c36a10 obj_old
+GATE2 OK
+## 00c36a10 obj
+GATE2 OK
+## 00c36a30 obj_old
+GATE2 OK
+## 00c36a30 obj
+GATE2 OK
+## 00c36a50 obj_old
+GATE2 OK
+## 00c36a50 obj
+GATE2 OK
+## 00c36a70 obj_old
+GATE2 OK
+## 00c36a70 obj
+GATE2 OK
+## 00c374c0 obj_old
+GATE2 OK
+## 00c374c0 obj
+GATE2 OK
+## 00c37530 obj_old
+GATE2 OK
+## 00c37530 obj
+GATE2 OK
+## 00c37550 obj_old
+GATE2 OK
+## 00c37550 obj
+GATE2 OK
+## 00c37560 obj_old
+GATE2 OK
+## 00c37560 obj
+GATE2 OK
+## 00c37610 obj_old
+GATE2 OK
+## 00c37610 obj
+GATE2 OK
+## 00c38130 obj_old
+GATE2 OK
+## 00c38130 obj
+GATE2 OK
+## 00c381a0 obj_old
+GATE2 OK
+## 00c381a0 obj
+GATE2 OK
+## 00c381c0 obj_old
+GATE2 OK
+## 00c381c0 obj
+GATE2 OK
+## 00c381e0 obj_old
+GATE2 OK
+## 00c381e0 obj
+GATE2 OK
+## 00c38200 obj_old
+GATE2 OK
+## 00c38200 obj
+GATE2 OK
+## 00c38220 obj_old
+GATE2 OK
+## 00c38220 obj
+GATE2 OK
+## 00c3ab20 obj_old
+GATE2 OK
+## 00c3ab20 obj
+GATE2 OK
+## 00c3aeb0 obj_old
+GATE2 OK
+## 00c3aeb0 obj
+GATE2 OK
+## 00c3af20 obj_old
+GATE2 OK
+## 00c3af20 obj
+GATE2 OK
+## 00c3af40 obj_old
+GATE2 OK
+## 00c3af40 obj
+GATE2 OK
+## 00c3af70 obj_old
+GATE2 OK
+## 00c3af70 obj
+GATE2 OK
+## 00c3af90 obj_old
+GATE2 OK
+## 00c3af90 obj
+GATE2 OK
+## 00c3afb0 obj_old
+GATE2 OK
+## 00c3afb0 obj
+GATE2 OK
+## 00c45440 obj_old
+GATE2 OK
+## 00c45440 obj
+GATE2 OK
+## 00c454b0 obj_old
+GATE2 OK
+## 00c454b0 obj
+GATE2 OK
+## 00c454d0 obj_old
+GATE2 OK
+## 00c454d0 obj
+GATE2 OK
+## 00c454e0 obj_old
+GATE2 OK
+## 00c454e0 obj
+GATE2 OK
+## 00c45590 obj_old
+GATE2 OK
+## 00c45590 obj
+GATE2 OK
+## 00c47af0 obj_old
+GATE2 OK
+## 00c47af0 obj
+GATE2 OK
+## 00c47b60 obj_old
+GATE2 OK
+## 00c47b60 obj
+GATE2 OK
+## 00c47b80 obj_old
+GATE2 OK
+## 00c47b80 obj
+GATE2 OK
+## 00c47b90 obj_old
+GATE2 OK
+## 00c47b90 obj
+GATE2 OK
+## 00c47c40 obj_old
+GATE2 OK
+## 00c47c40 obj
+GATE2 OK

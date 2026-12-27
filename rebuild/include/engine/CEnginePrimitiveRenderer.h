@@ -119,6 +119,11 @@ public:
     void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
                                const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);        // 0x00B32000
 #endif
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDREPEATED
+    // Opt-in (rows 0x00B32F70, 0x00B32FF0; needs the forward declarations of _UPDATEREPEATED): Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change.
+    CEnginePrimitiveHandle AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);       // 0x00B32F70
+    CEnginePrimitiveHandle AddRepeatedZSprite(const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);         // 0x00B32FF0
+#endif
 #ifdef FABLE_RETAIL_LOCAL_DETAIL_RENDER_PASS29
     void UpdateStaticMeshAlpha(const class CEnginePrimitiveHandle&, long);
 #endif
@@ -346,6 +351,11 @@ public:
                                   const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);      // 0x00B31FE0
     void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
                                const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);        // 0x00B32000
+#endif
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDREPEATED
+    // Opt-in (rows 0x00B32F70, 0x00B32FF0; needs the forward declarations of _UPDATEREPEATED): Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change.
+    CEnginePrimitiveHandle AddRepeatedStaticMesh(const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);       // 0x00B32F70
+    CEnginePrimitiveHandle AddRepeatedZSprite(const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);         // 0x00B32FF0
 #endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_ADDSTATICMESH
     // Opt-in (wf1 row 0x00BFA920): Ego_r.pdb / FableWin.pdb

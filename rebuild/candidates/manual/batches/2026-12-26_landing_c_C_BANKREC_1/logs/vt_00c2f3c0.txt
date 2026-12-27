@@ -1,0 +1,11 @@
+00c2f3c0.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
+  BINDING_BY_KIT 012b4964: HEAD binds no such name; HEAD's names of this address: ??_7CVtable_012b4964@@6B@, ??_7T@@6B@
+  BOUND 012b4964 from the landed bindings; stored by the instruction at 00c2efb2, 00c2f130, 00c2f3b0
+  1 OK 00c2f440 ??_ECSampleHeaderVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b496c starts here, stored by the instruction at 00c2efe2
+00c2f3c0.obj ??_7CSampleHeaderWriter@@6B@ retail 012b497c slots 2 OK notes 0
+  BINDING_BY_KIT 012b497c: HEAD binds no such name; HEAD's names of this address: ??_7CUnprovenTransferVisitor_00C2ED90@@6B@
+  BOUND 012b497c from the landed bindings; stored by the instruction at 00c2ee26
+  1 OK 00c2f3c0 ??_ECSampleHeaderWriter@@UAEPAXI@Z ??_G by name
+  END next table 012b4984 starts here, stored by the instruction at 00c2ee46
+GATE2 OK

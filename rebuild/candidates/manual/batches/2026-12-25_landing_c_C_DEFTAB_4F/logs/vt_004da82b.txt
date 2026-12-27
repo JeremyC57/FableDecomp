@@ -1,0 +1,5 @@
+004da82b.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004da82b.obj ??_7CSmokeGeneratorDef@@6B@ retail 0123e924 slots 25 OK notes 0
+  0 OK 004da84f ??_ECSmokeGeneratorDef@@UAEPAXI@Z ??_G bytes EQ (34)
+GATE2 OK

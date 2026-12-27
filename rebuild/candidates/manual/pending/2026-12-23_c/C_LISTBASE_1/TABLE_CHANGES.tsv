@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	004046b0	00501d30	respell_batch C_LISTBASE_1: every binder of this spelling is respelt (00402510,00501d30,00756d00,007ae3d0,0088b0c0)
+delete	?NullChar@CCharString@@2DB	0129aaf4	00501d30	respell_batch C_LISTBASE_1: every binder of this spelling is respelt (00501d30)
+delete	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ	007563e0	00756d00	respell_batch C_LISTBASE_1: every binder of this spelling is respelt (007563e0,00756d00)
+delete	?clear@?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ	007560c0	007560c0	respell_batch C_LISTBASE_1: every binder of this spelling is respelt (007560c0)
+add	?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	00501d30	00501d30	respell_batch C_LISTBASE_1: the PDB spelling, bound by 00501d30
+add	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ	007560c0	007560c0	respell_batch C_LISTBASE_1: the PDB spelling, bound by 007560c0
+add	?clear@?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ	007563e0	007563e0	respell_batch C_LISTBASE_1: the PDB spelling, bound by 007563e0
+add	?ConstructFromLevelScript@CThingAICreature@@UAE_NPBD@Z	008315c0	008315c0	respell_batch C_LISTBASE_1: the PDB spelling, bound by 008315c0

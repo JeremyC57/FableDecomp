@@ -75,33 +75,7 @@ public:
     void FreeAll();                                        // 0x00A5C720
     unsigned char _body[0x1C];
 };
-class CRenderStateManager {
-public:
-    struct CStateInfo;
-    struct CStateStackElement {
-        CStateInfo* State;
-        unsigned long Value;
-    };
-    void RestoreCaptureBlock();                            // 0x00A05840
-    void CreateCaptureBlock()                              // inline (no PDB entry): push the bookmark marker
-    {
-        StateStack[StateStackSize].State = (CStateInfo*)BookmarkDummyState;
-        StateStackSize++;
-        CurrentBookmarkMask <<= 1;
-    }
-    void* __vftable_or_pad;                                // +0x0000
-    void* PD3DDevice;                                      // +0x0004
-    CStateStackElement StateStack[1024];                   // +0x0008
-    CStateInfo* StateUpdateList[256];                      // +0x2008
-    CStateInfo* AllStatesList[256];                        // +0x2408
-    long StateStackSize;                                   // +0x2808
-    long StateUpdateListSize;                              // +0x280C
-    long AllStatesListSize;                                // +0x2810
-    unsigned long CurrentBookmarkMask;                     // +0x2814
-    unsigned char DeviceState[0x120C];                     // +0x2818
-    unsigned char BookmarkDummyState[0x14];                // +0x3A24 CStateInfo
-};
-extern CRenderStateManager* g_pRenderStateManager_013cb508;   // 0x013CB508
+#include "engine/CRenderStateCaptureBlock.h"
 
 #include "engine/CArray.h"
 
@@ -145,7 +119,7 @@ public:
 
 void CEngine::RenderFrame(const CEngineInterpolationInfo& info)
 {
-    g_pRenderStateManager_013cb508->CreateCaptureBlock();
+    CRenderStateScopedCaptureBlock captureBlock;
 
     InterpolatedWorldTime = NonInterpolatedWorldTime + info.Current.WFInterpolate / WorldFramesPerSecond;
     SetDefaultRenderStates();
@@ -169,5 +143,4 @@ void CEngine::RenderFrame(const CEngineInterpolationInfo& info)
 
     FrameMemoryPool.FreeAll();
     ++CurrentRenderFrame;
-    g_pRenderStateManager_013cb508->RestoreCaptureBlock();
 }

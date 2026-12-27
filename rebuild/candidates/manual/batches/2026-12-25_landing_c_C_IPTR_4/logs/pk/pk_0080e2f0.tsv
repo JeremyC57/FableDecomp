@@ -1,0 +1,16 @@
+# leaf ??$remove_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0x96630afd@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0x96630afd@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0input_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??RCIsFirstElementEqualTo@?A0x96630afd@@QBE_NABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004a9730	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	006a2ba0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	0080dec0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	0080e1a0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIsFirstElementEqualTo@?A0x96630afd@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CIsFirstElementEqualTo@?A0x96630afd@@QAE@ABV01@@Z
+EQ	EQ	0080e060	a	pickany	291	291	y	y	??$__find_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0x96630afd@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0x96630afd@@ABUrandom_access_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	71	-	n	n	??$find_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0x96630afd@@@std@@YAPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0x96630afd@@@Z

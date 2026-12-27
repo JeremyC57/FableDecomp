@@ -1,0 +1,22 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0066a690	CB2	self	self	hand_port	??0CCombatAction_GenericResponseToDrain@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0066a690	
+0066a760	CB2	self	self	hand_port	??_GCCombatAction_GenericResponseToDrain@@UAEPAXI@Z	0066a760	
+0066a880	CB2	self	self	hand_port	?Clone@CCombatAction_GenericResponseToDrain@@UBEPAVCCreatureActionBase@@XZ	0066a880	
+00693dc0	CB2	self	self	hand_port	??0CCreatureActionBase@@IAE@JJ@Z	00693dc0	
+0074dac0	CB2	self	self	hand_port	??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0074dac0	
+008561c0	CB2	self	self	hand_port	?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ	008561c0	
+00857520	CB2	self	self	hand_port	?Initialise@CCombatActionBase@@UAEXXZ	00857520	
+00857e40	CB2	self	self	hand_port	??0CCombatActionBase@@IAE@J@Z	00857e40	
+00857f30	CB2	self	self	hand_port	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	00857f30	
+00858030	CB2	self	self	hand_port	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z	00858030	
+0087fd20	CB2	self	self	hand_port	??0CCombatAction_KickThingOnGround@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0087fd20	
+0087fdf0	CB2	self	self	hand_port	??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0087fdf0	
+00880080	CB2	self	self	hand_port	??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z	00880080	
+008800a0	CB2	self	self	hand_port	??_GCCombatAction_StabThing@@UAEPAXI@Z	008800a0	
+00880120	CB2	self	self	hand_port	??0CCombatAction_KickThingOnGround@@QAE@ABV0@@Z	00880120	
+008801c0	CB2	self	self	hand_port	??0CCombatAction_StabThing@@QAE@ABV0@@Z	008801c0	
+008cbca0	CB2	self	self	hand_port	??0CCreatureAction_SummonerFlameSlice@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008cbca0	
+008eda90	CB2	self	self	hand_port	??0CCombatAction_FallStunned@@QAE@AAVCThingCreatureBase@@PAV1@ABVCCharString@@@Z	008eda90	
+008f4d00	CB2	self	self	hand_port	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z	008f4d00	
+009621f0	CB2	self	self	hand_port	?Update@CAIStateGroup_IceTrollIcicleAttack@@MAEXXZ	009621f0	
+00962920	CB2	self	self	hand_port	??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00962920	

@@ -1,0 +1,16 @@
+old_symbol	target
+??1CPixelShader@@QAE@XZ	00987e20
+?ScalarDeletingDestructor@CShaderRenderManager@@QAEPAXI@Z	0098de90
+??1CVertexShader@@QAE@XZ	009be1e0
+??0CVertexBufferBase@@QAE@XZ	009e27e0
+??_GCPixelShaderData@@UAEPAXI@Z	00a5ed00
+??0CVertexShaderData@@QAE@PAX0JJJ@Z	00a62fc0
+??0CVertexShaderConstructorView@@QAE@PBUCShaderBytecodeArray@@PBUD3DVertexElement@@PBX2@Z	00a63020
+??_GCVertexShaderData@@UAEPAXI@Z	00a630d0
+?SetEffectQuality@CEngineWaterRenderer@@QAE_NPBUCEffectQualitySettings_00b6d6a0@@@Z	00b6d6a0
+?ScalarDeletingDestructor@CEngineWaterRenderer@@QAEPAXI@Z	00b7ee60
+?Override_00bdaf60@CMulti_00bdaf60@@W3AEXXZ	00bdaec0
+?CEngineLandscapeMemoryManager_scalar_deleting_destructor@@YIPAXPAVCEngineLandscapeMemoryManager@@HI@Z	00bdaf60
+?RenderUpdate@CLocalDetailPrimitiveBase@@QAEXHHHHH@Z	00bdf6d0
+??_GCMovableResource@@UAEPAXI@Z	00bdf720
+?CLocalDetailPrimitiveMesh_scalar_deleting_destructor@@YIPAXPAUCLocalDetailPrimitiveMesh@@HI@Z	00bdfd60

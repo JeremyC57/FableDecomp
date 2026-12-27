@@ -1,0 +1,9 @@
+??0CCombatAction_GenericStrikeResponse@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z
+??0CCombatAction_GenericStrikeResponseBase@@QAE@ABV0@@Z
+??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z
+??_GCCombatAction_GenericStrikeResponseBase@@UAEPAXI@Z
+?AIAction_RunAwayFrom@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CIntelligentPointer@$$CBVCThing@@@@ABVCCreatureActionBase@@@Z
+?Clone@CCombatAction_GenericStrikeResponse@@EBEPAVCCreatureActionBase@@XZ
+?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z
+?SetTarget@CCombatActionBase@@QAEXAAVCThing@@@Z
+?UnattachObject@CTCWallMount@@QAEPAVCThing@@PAJ@Z

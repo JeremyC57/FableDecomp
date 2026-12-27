@@ -1,0 +1,5 @@
+# leaf ??_GCDefaultAllocator@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAllocator@LHA@@UAE@XZ
+EQ	EQ	00a3e290	b,c	pickany	31	31	n	n	??_GCAllocator@LHA@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAllocator@LHA@@QAE@XZ
+EQ	EQ	00c166f0	b,c	strong	9	9	n	n	??0CDefaultAllocator@@QAE@XZ

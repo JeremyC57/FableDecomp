@@ -14,18 +14,9 @@
 // Shape: member arrays of a class with a destructor are destroyed last-declared first; the EH state is 0 while the first
 // array is still alive and -1 for its own destruction; `this` is spilled to the frame for the unwind funclet. A virtual
 // function with a non-virtual destructor keeps the plain `??1` (as the landed 0x00C23FE0).
-class CString {                                    // 4 bytes: the library's MFC-style string
-public:
-    char* m_pchData;
-    ~CString();                                    // 0x00C0BA40
-};
-struct CAudioParamBlock {                          // vtable 0x012B1E84
-    virtual void v00();                            // slot 0: SetSlot 0x00C0B380
-    unsigned char    _pad04[0x364 - 4];            // +0x004 the 16 ramped gains and the 8 pitch factors
-    CString          m_gainNames[16];              // +0x364
-    CString          m_pitchNames[8];              // +0x3a4
-    ~CAudioParamBlock();
-};
+#define FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#include "libpk/CAudioParamBlock.h"
 
 CAudioParamBlock::~CAudioParamBlock()
 {

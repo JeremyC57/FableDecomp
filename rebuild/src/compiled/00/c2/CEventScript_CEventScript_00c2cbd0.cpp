@@ -1,15 +1,14 @@
-// CEventScript::CEventScript(CScriptOwner* owner) -- libpk event script constructor: the pure script-root interface
-// (vtable 0x012B463C, EH state 0), the owner kept at +0x04, the event container at +0x08 (a PKCTRList over its embedded
-// PKCTRRedblackTree built with no allocator, states 1-2), the flag override at +0x38 (0x00C2C6B0, state 3); then the
-// script registers itself with the owner's script registry (owner +0x10, PKCTRList::Add, slot 9).
-// Leaf: ??0CEventScript@@QAE@PAUCScriptOwner@@@Z
+// CSoundAtmos::CSoundAtmos(PKCDeferredBank*) -- an atmosphere without channels that no fader setting changes; adds itself to the system's list
+// Leaf: ??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
 // Flags: /EHsc
-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_OWNER_MEMBER
-#include "libpk/CEventScript.h"
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2CBD0, 132 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B46FC, the implementation of LHA::CAtmos (type records of FableWin.pdb and Ego_r.pdb). PKCDeferredBank's member 0x00C14C40 (LHA::CAtmosSystem::NewAtmos) makes it.
+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ??0CEventScript@@QAE@PAUCScriptOwner@@@Z.
+// The unit also emits the inline destructors and the deleting destructors of the class, its bases and its members: they are thin rows of it.
+#include "libpk/CSoundAtmos.h"
 
-CEventScript::CEventScript(CScriptOwner* owner)
-    : m_pOwner(owner)
+CSoundAtmos::CSoundAtmos(PKCDeferredBank* system)
+    : m_pSystem(system), m_channels(0)
 {
-    m_pOwner->m_registry.Add(this);
+    m_pSystem->m_atmospheres.Add(this);
 }

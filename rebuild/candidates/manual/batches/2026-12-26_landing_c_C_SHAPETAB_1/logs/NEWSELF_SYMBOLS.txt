@@ -1,0 +1,10 @@
+??0CBasicShape@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+??1CBasicShape@NShape@@UAE@XZ
+??1CClosedShapeBase@NShape@@UAE@XZ
+??1CSubdivisionTriangle@NShape@@UAE@XZ
+??_GCBasicShape@NShape@@UAEPAXI@Z
+??_GCClosedShapeBase@NShape@@UAEPAXI@Z
+??_GCShape@NShape@@UAEPAXI@Z
+??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z
+?InitialiseFrom@CTCShapeManager@@QAEXAAV1@@Z
+?StatOnSerialise@CShape@NShape@@SIXAAVCTCShapeManager@@AAVCPersistContext@@JABVC2DCoordI@@AAVC2DBoxF@@@Z

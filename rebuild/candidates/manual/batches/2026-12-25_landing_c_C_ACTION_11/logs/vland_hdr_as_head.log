@@ -1,0 +1,75 @@
+addr       parity           behav  name
+008ab9d0   RELOCATION_MATCH PASS   CCreatureAction_SitDown
+008ae2a0   RELOCATION_MATCH PASS   Clone
+008cbee0   RELOCATION_MATCH PASS   CCreatureAction_SummonerUnsheatheStrike
+008cc4c0   WARN STANDIN_LEAF ??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z (catalog CCreatureAction_SummonerUnsheatheStrike::`scalar_deleting_destructor'; names another function)
+008cc4c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008cf700   WARN SHARED_HEADER_AVAILABLE CTCKrakenTentacle (engine/CTCKrakenTentacle.h)
+008cf700   RELOCATION_MATCH PASS   FinishAction
+008cf920   RELOCATION_MATCH PASS   CCreatureAction_TentacleIdle
+008cfae0   WARN STANDIN_LEAF ??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z (catalog CCreatureAction_TentacleStrikeLoop::`scalar_deleting_destructor'; names another function)
+008cfae0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009250f0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009250f0   RELOCATION_MATCH PASS   Update
+00925250   RELOCATION_MATCH PASS   CCreatureAction_TentacleRise
+008cfb00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 10
+  008ab9d0 RELOCATION_MATCH CCreatureAction_SitDown::??0CCreatureAction_SitDown@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@V?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@@Z
+  008ae2a0 RELOCATION_MATCH CCreatureAction_SitDown::?Clone@CCreatureAction_SitDown@@UBEPAVCCreatureActionBase@@XZ
+  008cbee0 RELOCATION_MATCH CCreatureAction_SummonerUnsheatheStrike::??0CCreatureAction_SummonerUnsheatheStrike@@QAE@XZ
+  008cc4c0 RELOCATION_MATCH CCreatureAction_SummonerUnsheatheStrike::??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z
+  008cf700 RELOCATION_MATCH CCreatureAction_TentacleStrikeInto::?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ
+  008cf920 RELOCATION_MATCH CCreatureAction_TentacleIdle::??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z
+  008cfae0 RELOCATION_MATCH CCreatureAction_TentacleStrikeLoop::??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z
+  009250f0 RELOCATION_MATCH CAIStateGroup_KrakenTentacleIdle::?Update@CAIStateGroup_KrakenTentacleIdle@@MAEXXZ
+  00925250 RELOCATION_MATCH CCreatureAction_TentacleRise::??0CCreatureAction_TentacleRise@@QAE@AAVCThingCreatureBase@@@Z
+  008cfb00 RELOCATION_MATCH CCreatureAction_TentacleStrikeOutOf::??_GCCreatureAction_TentacleStrikeOutOf@@UAEPAXI@Z
+addr       parity           behav  name
+008abaa0   RELOCATION_MATCH PASS   ~CCreatureAction_SitDown
+008cbd50   RELOCATION_MATCH PASS   CCreatureAction_SummonerSummonOutOf
+008cbf00   RELOCATION_MATCH PASS   CCreatureAction_SummonerSheatheWeapon
+008cc4e0   WARN STANDIN_LEAF ??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z (catalog CCreatureAction_SummonerSheatheWeapon::`scalar_deleting_destructor'; names another function)
+008cc4e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008cf7d0   RELOCATION_MATCH PASS   FinishAction
+008cf990   RELOCATION_MATCH PASS   CCreatureAction_TentacleStrikeLoop
+008dfef0   RELOCATION_MATCH PASS   FrameUpdate
+00925170   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00925170   RELOCATION_MATCH PASS   Update
+009252c0   RELOCATION_MATCH PASS   CCreatureAction_TentacleStrikeInto
+008e4de0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 10
+  008abaa0 RELOCATION_MATCH CCreatureAction_SitDown::??1CCreatureAction_SitDown@@UAE@XZ
+  008cbd50 RELOCATION_MATCH CCreatureAction_SummonerSummonOutOf::??0CCreatureAction_SummonerSummonOutOf@@QAE@AAVCThingCreatureBase@@@Z
+  008cbf00 RELOCATION_MATCH CCreatureAction_SummonerSheatheWeapon::??0CCreatureAction_SummonerSheatheWeapon@@QAE@AAVCThingCreatureBase@@@Z
+  008cc4e0 RELOCATION_MATCH CCreatureAction_SummonerSheatheWeapon::??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z
+  008cf7d0 RELOCATION_MATCH CCreatureAction_TentacleStrikeLoop::?FinishAction@CCreatureAction_TentacleStrikeLoop@@UAEXXZ
+  008cf990 RELOCATION_MATCH CCreatureAction_TentacleStrikeLoop::??0CCreatureAction_TentacleStrikeLoop@@QAE@AAVCThingCreatureBase@@J@Z
+  008dfef0 RELOCATION_MATCH NCreatureMode::CModeSummonerDie::?FrameUpdate@CModeSummonerDie@NCreatureMode@@UAEXXZ
+  00925170 RELOCATION_MATCH CAIStateGroup_KrakenTentacleRise::?Update@CAIStateGroup_KrakenTentacleRise@@MAEXXZ
+  009252c0 RELOCATION_MATCH CCreatureAction_TentacleStrikeInto::??0CCreatureAction_TentacleStrikeInto@@QAE@AAVCThingCreatureBase@@@Z
+  008e4de0 RELOCATION_MATCH CCreatureAction_SummonerDead::??_GCCreatureAction_SummonerDead@@UAEPAXI@Z
+addr       parity           behav  name
+008ac330   WARN STANDIN_LEAF ??_GCCreatureAction_SitDown@@UAEPAXI@Z (catalog CCreatureAction_SitDown::`scalar_deleting_destructor'; names another function)
+008ac330   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008cbd90   RELOCATION_MATCH PASS   CCreatureAction_SummonerLightningOrbInto
+008cc370   RELOCATION_MATCH PASS   CCreatureAction_SheatheWeapons
+008cf610   RELOCATION_MATCH PASS   FinishAction
+008cf8f0   RELOCATION_MATCH PASS   CCreatureAction_TentacleStrikeGetHit
+008cfa10   RELOCATION_MATCH PASS   CCreatureAction_TentacleStrikeOutOf
+008e4b80   RELOCATION_MATCH PASS   CCreatureAction_SummonerDead
+009251e0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009251e0   RELOCATION_MATCH PASS   Update
+008cfac0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  008ac330 RELOCATION_MATCH CCreatureAction_SitDown::??_GCCreatureAction_SitDown@@UAEPAXI@Z
+  008cbd90 RELOCATION_MATCH CCreatureAction_SummonerLightningOrbInto::??0CCreatureAction_SummonerLightningOrbInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  008cc370 RELOCATION_MATCH CCreatureAction_SheatheWeapons::??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z
+  008cf610 RELOCATION_MATCH CCreatureAction_TentacleRise::?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ
+  008cf8f0 RELOCATION_MATCH CCreatureAction_TentacleStrikeGetHit::??0CCreatureAction_TentacleStrikeGetHit@@QAE@XZ
+  008cfa10 RELOCATION_MATCH CCreatureAction_TentacleStrikeOutOf::??0CCreatureAction_TentacleStrikeOutOf@@QAE@AAVCThingCreatureBase@@@Z
+  008e4b80 RELOCATION_MATCH CCreatureAction_SummonerDead::??0CCreatureAction_SummonerDead@@QAE@AAVCThingCreatureBase@@@Z
+  009251e0 RELOCATION_MATCH CAIStateGroup_KrakenTentacleAttack::?Update@CAIStateGroup_KrakenTentacleAttack@@MAEXXZ
+  008cfac0 RELOCATION_MATCH CCreatureAction_TentacleIdle::??_GCCreatureAction_TentacleIdle@@UAEPAXI@Z

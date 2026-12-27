@@ -1,0 +1,6 @@
+address	field	old	new
+00c2ae70	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CResourceWorld>::Remove
+00c2b0d0	name	_unattributed::Call_00c2b0d0	PKCTRList<CResourceWorld>::ForEach
+00c2b120	name	PKCTRItemAdapter<CResourceEntry>::~PKCTRItemAdapter	PKCTRItemAdapter<CResourceWorld>::~PKCTRItemAdapter
+00c2b130	name	PKCTRItemAdapter<CResourceEntry>::Visit	PKCTRItemAdapter<CResourceWorld>::Visit
+00c2b150	name	PKCTRItemAdapter<CResourceEntry>::`scalar deleting destructor'	PKCTRItemAdapter<CResourceWorld>::`scalar_deleting_destructor'

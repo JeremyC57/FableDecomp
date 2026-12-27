@@ -1,0 +1,3 @@
+# leaf ??0CPlayerDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?ReferenceConstructor@?A0x10f048b9@@YAXPAVCPlayerDef@@@Z
+NEQ	NEQ	004595e3	b,c	pickany	30	28	n	y	??_GCPlayerDef@@UAEPAXI@Z

@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c2d920	?GetPCMBufferSize@CSoundFormat@@QAEKXZ	?GetPCMBufferSize@CAudioFormat@@QAEKXZ	?BytesToSamples@CSoundFormat@@QAEKK@Z	?BytesToSamples@CAudioFormat@@QAEKK@Z
+00c2d920	?GetPCMBufferSize@CSoundFormat@@QAEKXZ	?GetPCMBufferSize@CAudioFormat@@QAEKXZ	?SamplesToBytes@CSoundFormat@@QAEKK@Z	?SamplesToBytes@CAudioFormat@@QAEKK@Z

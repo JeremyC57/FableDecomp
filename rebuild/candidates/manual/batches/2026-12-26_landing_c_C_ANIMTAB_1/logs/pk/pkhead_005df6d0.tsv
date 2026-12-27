@@ -1,0 +1,3 @@
+# leaf ?Alloc_CAnimComponentCombatComboChain@@YAPAVCAnimComponentCombatComboChain@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimComponentCombatComboChain_Base@@QAE@XZ
+EQ	EQ	005df6b0	b,c	pickany	16	16	n	n	??0CAnimComponentCombatComboChain@@QAE@XZ

@@ -7,31 +7,6 @@
 //   CCharString&) 0x008561A0 (protected static `__fastcall`, Ego_r.pdb ?GetSoundPair@CCombatActionBase@@KI?AVCSoundPair@@...),
 //   CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) 0x00858030, ~CCharString 0x0099EAE0.
 //   Literal 0x0127AC80 "SWORD_SWING".
-// Shape (family K041, representative 0x008C38B0): the landed H030 combat-action constructors (e.g. 0x008CA5A0) with the
-//   owner-only base constructor: the literal converts to a CCharString temporary first, the CSoundPair comes back through
-//   the hidden pointer, the string dies after the base call, then the vtable store.
-#define FABLE_RETAIL_CCHARSTRING
-#include "engine/CThing.h"
-class CThingCreatureBase : public CThing { };
-
-class CSoundPair { public:                               // a user constructor makes the 8-byte result return through the hidden pointer
-    long FirstSound;
-    long LastSound;
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-class CCombatActionBase {
-public:
-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
-    virtual ~CCombatActionBase();
-protected:
-    static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& owner, const CCharString& name);   // 0x008561A0
-};
-class CCombatAction_WillForcePushInto : public CCombatActionBase {
-public:
-    CCombatAction_WillForcePushInto(CThingCreatureBase& owner);
-    virtual ~CCombatAction_WillForcePushInto();
-};
-CCombatAction_WillForcePushInto::CCombatAction_WillForcePushInto(CThingCreatureBase& owner)
-    : CCombatActionBase(owner, 150, GetSoundPair(owner, "SWORD_SWING"))
-{
-}
+// Body: written in the class: FableWin.pdb and Ego_r.pdb have it in combat_action_rival_heroes.obj, and 0x00974110 of ai_state_group_jack_of_blades_stage1.obj has it expanded in place.
+// Unit (account C, 2026-12-25): CAIStateGroup_JackOfBladesBase::Summon 0x00974110, which has the body expanded in place and whose object makes this function (no code of its own).
+#include "../src/compiled/00/97/CAIStateGroupJackOfBladesBase_Summon_00974110.cpp"

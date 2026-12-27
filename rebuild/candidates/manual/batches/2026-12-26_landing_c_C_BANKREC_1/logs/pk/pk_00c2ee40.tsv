@@ -1,0 +1,5 @@
+# leaf ??0CDriverRecordWriter@@QAE@PAUPKSerialiseCParser@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDriverRecordVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CDriverRecordVisitor@@UAE@XZ
+EQ	EQ	00c2f460	b,c	pickany	31	31	n	n	??_GCDriverRecordVisitor@@UAEPAXI@Z
+EQ	EQ	00c2f3f0	b,c	pickany	30	30	n	y	??_GCDriverRecordWriter@@UAEPAXI@Z

@@ -1,0 +1,5 @@
+address	field	old	new
+0065dce8	CompilerFlags	/O2 /Oy /W3 /Os	/O2 /Oy /W3
+0065edba	CompilerFlags	-	/O2 /Oy /W3 /d2inlS10
+0065edf0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS10
+0065ee0c	CompilerFlags	-	/O2 /Oy /W3 /d2inlS10

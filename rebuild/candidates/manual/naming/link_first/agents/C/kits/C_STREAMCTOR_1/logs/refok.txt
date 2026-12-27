@@ -1,0 +1,1 @@
+REFOK C_STREAMCTOR_1: the stops of steps 5 and 6 are the 34 recorded copies (02:09:25; harmless_copy.py allows each, 34 table results are as recorded); every other step of the pre-check is clean

@@ -1,0 +1,7 @@
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAUCTCBase_Retail@@J@Z
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?GetSubtitleRenderer@CPlayerGui@@QAEAAVCSubtitleRenderer@@XZ
+?GetTC@@YAPAUCTCBase_Retail@@PAUCThing_Retail@@J@Z
+?HasTC@CThing_Retail@@QBEKJ@Z
+?SetCutsceneAsSkippable@CSubtitleRenderer@@QAEX_N@Z

@@ -1,0 +1,15 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?ClipWorldSpaceBoundingBox@CEngineCamera@@QBE_NABVC3DBoundingBox@@@Z
+?Dot@C3DVector@@QBE?BMABV1@@Z
+?GetDistance@CPlane@@QBEMXZ
+?GetNormal@CPlane@@QBEABVC3DVector@@XZ
+?GetRepeatedMeshDrawDistanceFactor@CEnginePrimitiveRendererSharedData@@QAEMXZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?PeekCameraPos@CEngineCamera@@QBEABVC3DVector@@XZ
+?PeekMaxCoord@C3DBoundingBox@@QBEABVC3DVector@@XZ
+?PeekMinCoord@C3DBoundingBox@@QBEABVC3DVector@@XZ
+?sqrt@@YAMM@Z
+_sqrtf

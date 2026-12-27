@@ -52,6 +52,10 @@ public:
 #else
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
 #endif
+#ifdef FABLE_RETAIL_CMESHBANKMANAGER_FLUSHUNUSEDBANKS
+    // Opt-in (row 0x004A6AB0): ?FlushUnusedBanks@CMeshBankManager@@QAEXXZ in the PDBs. Declaration only.
+    void FlushUnusedBanks();                                 // 0x00A09E70
+#endif
     unsigned char _pad_0x04[0x4];                            // +0x04
     unsigned char MeshDataBanks[0x4];                        // +0x08 list<CMeshBankManager::CMeshDataBankInfo,std::allocator<CMeshBankManager::CMeshDataBankInfo>_>
 };
@@ -64,4 +68,17 @@ FABLE_STATIC_ASSERT_AT(29, offsetof(CMeshBankManager, __vftable) == 0x0);
 #endif
 FABLE_STATIC_ASSERT_AT(31, offsetof(CMeshBankManager, MeshDataBanks) == 0x8);
 
+#ifdef FABLE_RETAIL_CMESHBANKMANAGER_MESHDATABANK_POINTER_DTOR_SIZE_BODY
+// Opt-in (rows 0x004A67D0, 0x004A6AB0): ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ = 0x00429BF9 (`jmp 0x0042918C`), the text of the class
+// template with FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA, for size as the function's own row. Include this header before a use of the pointer.
+#include "engine/CCountedPointer.h"
+class CMeshDataBank;
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> inline CCountedPointer<CMeshDataBank>::~CCountedPointer() { ReleaseData(); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
 #endif // FABLE_ENGINE_CMESHBANKMANAGER_H

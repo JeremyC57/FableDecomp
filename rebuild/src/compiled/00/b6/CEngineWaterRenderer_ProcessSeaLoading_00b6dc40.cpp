@@ -31,7 +31,7 @@
 #include "engine/CStaticMapBankFile.h"
 #include "engine/CMemoryDataInputStream.h"
 
-extern EThreadedFilePriority g_HighLoadingPriority;
+extern long StaticMapLoadingPriority;                 // 0x0139A728
 
 void CEngineWaterRenderer::ReleaseSeaBuffers()
 {
@@ -73,7 +73,7 @@ bool CEngineWaterRenderer::ProcessSeaLoading()
             if (smap_index) {
                 LoadedOrLoadingSeaBodyID = RequestedSeaBodyID;
                 LoadingSeaEntry = StaticMapBankFile->GetAsyncEntry(smap_index);
-                LoadingSea = LoadingSeaEntry->BeginReadDataAutoAlloc(0, LoadingSeaEntry->GetDataSize(), g_HighLoadingPriority);
+                LoadingSea = LoadingSeaEntry->BeginReadDataAutoAlloc(0, LoadingSeaEntry->GetDataSize(), (EThreadedFilePriority)StaticMapLoadingPriority);
                 return true;
             } else {
                 return false;

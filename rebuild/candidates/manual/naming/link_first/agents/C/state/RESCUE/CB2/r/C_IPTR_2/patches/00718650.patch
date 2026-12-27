@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00718650.cpp b/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00718650.cpp
+index 45a978b..08aa3ca 100644
+--- a/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00718650.cpp
++++ b/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00718650.cpp
+@@ -4,6 +4,7 @@
+ #define FABLE_RETAIL_CCREATUREACTION_AIMMISSILEWEAPON
+ // Retail script-resource actor functions.
+ #define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGAICREATURE

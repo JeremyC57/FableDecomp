@@ -1,6 +1,6 @@
 // CSoundManagerLH::Create3DEmitter() -- when an emitter can be allocated, create a 3-D CSoundEmitterLH at the position, list it and activate it
+// Leaf: ?Create3DEmitter@CSoundManagerLH@@UAEPAVCASoundEmitter@@ABVC3DVector@@@Z
 // Name (agentSND, 2026-11-10): vtable slot 4 (+0x10); spelling from the Fable Anniversary 360 PDB publics (CSoundManagerUN / CASoundManager at the same vtable position) with the TLC slot evidence in SLOTS.tsv; was vfunc_4.
-// Leaf: Create3DEmitter
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe @ 0x00A3ECB0, 119 bytes (+ int3 padding), thiscall `ret 4`. Slot 4 of the CSoundManagerLH vtable
 //   0x0129D2C4 (the vtable's only reference to the function; landed siblings vfunc_1/5/6 0x00A3E430/0x00A3EB60/
@@ -13,88 +13,19 @@
 // Shape: `new` with its null arm (`xor ebx,ebx`); STLport list push_back = insert(end(), x) inline (end() read before
 //   the node is malloc'd, placement-new null test on &node->_M_data, the four link stores); back() re-reads the
 //   sentinel for both the slot-1 call and the return value; the `return 0` written last keeps its block at the end.
-extern "C" void* __cdecl malloc(unsigned int size);         // MSVCR71 import thunk 0x00BFEA0E
-void* __cdecl operator new(unsigned int size);               // MSVCR71 import thunk 0x00BFEA1A
-inline void* operator new(unsigned int, void* p) { return p; }
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): slot 4 of the class table 0x0129D2C4 with the type of the base (engine/CASoundManager.h). The self was ?Create3DEmitter@CSoundManagerLH@@UAEPAVCSoundEmitterLH@@ABVC3DVector@@@Z.
+#define FABLE_RETAIL_CSOUNDMANAGERLH_CLASS
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CSOUNDEMITTERLH_CLASS
+#include "engine/CSoundManagerLH.h"
+#include "engine/CSoundEmitterLH.h"
 
-#include "engine/C3DVector.h"
-
-class CSoundManagerLH;
-
-class CSoundEmitterLH {                                     // vtable 0x0129E6EC, 0x20 bytes
-public:
-    virtual void v00();
-    virtual void Start();                                   // slot 1 (+0x04)
-    unsigned char _04[0x1c];                                // +0x04..+0x1f
-    CSoundEmitterLH(CSoundManagerLH* owner, const C3DVector& position);   // 0x00AAC580
-};
-
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-
-struct _List_node_base {
-    _List_node_base* _M_next;
-    _List_node_base* _M_prev;
-};
-template <class _Tp> struct _List_node : public _List_node_base {
-    _Tp _M_data;
-};
-template <class _Tp> struct _List_iterator {
-    _List_node_base* _M_node;
-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
-    _List_iterator& operator--() { _M_node = _M_node->_M_prev; return *this; }
-};
-
-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
-public:
-    typedef _List_node<_Tp>     _Node;
-    typedef _List_iterator<_Tp> iterator;
-    _List_node_base* _M_node;                               // retail list = the sentinel pointer only
-
-    _Node* _M_create_node(const _Tp& __x)
-    {
-        _Node* __p = (_Node*)malloc(sizeof(_Node));
-        new (&__p->_M_data) _Tp(__x);
-        return __p;
-    }
-    iterator end() { return iterator(_M_node); }
-    _Tp& back() { return *(--end()); }
-    iterator insert(iterator __position, const _Tp& __x)
-    {
-        _Node* __tmp = _M_create_node(__x);
-        _List_node_base* __n = __position._M_node;
-        _List_node_base* __p = __n->_M_prev;
-        __tmp->_M_next = __n;
-        __tmp->_M_prev = __p;
-        __p->_M_next = __tmp;
-        __n->_M_prev = __tmp;
-        return iterator(__tmp);
-    }
-    void push_back(const _Tp& __x) { insert(end(), __x); }
-};
-}
-
-class CSoundManagerLH {                                     // vtable 0x0129D2C4
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual CSoundEmitterLH* Create3DEmitter(const C3DVector& position);
-    virtual void v05();
-    virtual bool CanAllocateEmitter();                                 // slot 6 (+0x18): entries below the limit
-    unsigned char _04[0x48];                                // +0x04..+0x4b
-    std::list<CSoundEmitterLH*> m_entries;                 // +0x4c
-};
-
-CSoundEmitterLH* CSoundManagerLH::Create3DEmitter(const C3DVector& position)
+CASoundEmitter* CSoundManagerLH::Create3DEmitter(const C3DVector& position)
 {
     if (CanAllocateEmitter()) {
-        m_entries.push_back(new CSoundEmitterLH(this, position));
-        m_entries.back()->Start();
-        return m_entries.back();
+        Emitters.push_back(new CSoundEmitterLH(this, position));
+        Emitters.back()->Activate();
+        return Emitters.back();
     }
     return 0;
 }

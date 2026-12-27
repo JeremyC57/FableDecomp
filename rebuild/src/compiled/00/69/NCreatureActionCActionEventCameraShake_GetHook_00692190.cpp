@@ -1,19 +1,7 @@
-// NCreatureAction::CActionEventCameraShake::GetHook() -- the animation hook name this creature-action event listens for: "RUMBLE"
+// NCreatureAction::CActionEventCameraShake::GetHook() const -- the name by which the animation data calls the event: "RUMBLE"
 // Leaf: ?GetHook@CActionEventCameraShake@NCreatureAction@@UBE?AVCCharString@@XZ
-// Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/69/CActionDoCreatureAction_GetActionName_00692190.cpp: vtable slot 2 of NCreatureAction::CActionEventCameraShake; Ego_r.pdb lists GetHook as a per-class method of the CActionEvent classes (Alloc/Dispatch/GetHook/SetDataFromString) and the literal "RUMBLE" is an animation hook tag; method name inferred from that list (not from a slot dump)
-class CCharString { public:
-    // real member ctor => __fastcall(->__fastcall): this in ECX, (lit,-1) pushed, callee-cleaned.
-    CCharString(const char* lit, long len);
-    int dummy;
-};
-
-namespace NCreatureAction {
-struct CActionEventCameraShake {
-    virtual CCharString GetHook() const;
-};
-}
-
-CCharString NCreatureAction::CActionEventCameraShake::GetHook() const
-{
-    return CCharString("RUMBLE", -1);
-}
+// Flags: /O2 /Oy /W3 /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00692190, 25 bytes; slot 2 of the class table 0x0125C0FC.
+// Name: FableWin.pdb and Ego_r.pdb, in creature_action_base.obj; Dispatch and SetDataFromString of these classes stand in creature_action_events.obj, so this body is in the header.
+// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
+#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"

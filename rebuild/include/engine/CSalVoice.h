@@ -5,6 +5,10 @@
 #include "engine/CodaSourceTypes.h"
 class CCodaSource;struct _GUID;
 class CSalVoice:public CCodaObject {
+#ifdef FABLE_RETAIL_CSALVOICE_INLINE_CTOR
+public:
+ CSalVoice() { }        // 0x00C596A0; opt-in: the GameCODA library flags it as compiler-generated, no PDB of the game has the class; the constructor is written out
+#endif
 #if defined(FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS) && defined(FABLE_RETAIL_CSALVOICE_PURE_SLOTS)
  // Retail opt-in (NFB24 probe, NFB25 run salvoice): the retail CSalVoice vftable 0x012B8F78 (stored by ??0CSalVoice 0x00C596A0; 17 slots)
  // has __purecall 0x00BFEA08 in slots 1-3 and 7-16: every virtual but the destructor (slot 0, 0x00C596C0) and the three bool getters

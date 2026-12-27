@@ -1,0 +1,44 @@
+action	symbol	target	witness	note
+delete	?AIAction_MoveToThingProximity@CAIStateGroup_StayNearSchoolU@@QAEJJUCIntelligentPointerConstThing@@MPA_NJ_N222M@Z	0097e380	00916910	respell_batch C_AISTATE_7: every binder of this spelling is respelt (00916910)
+delete	?CAIStateGroupBehaviourBase_Destruct@@YIXPAX@Z	008fe006	009009ce	respell_batch C_AISTATE_7: every binder of this spelling is respelt (009009ce)
+delete	?CAIStateGroup_MinionBehaviourSad_Destruct@@YIXPAX@Z	008fe006	0090284d	respell_batch C_AISTATE_7: every binder of this spelling is respelt (0090284d)
+delete	?IsInSchoolHours@CAIStateGroup_StayNearSchool@@QAE_NXZ	00916790	009167f0	respell_batch C_AISTATE_7: every binder of this spelling is respelt (009167f0,00916910)
+rewitness	?PeekPMaterial@CThingBuilding@@QAE?AV?$CDefPointer@VCMaterialDef@@@@XZ	0082d2d0	00946b50	respell_batch C_AISTATE_7: the witness is respelt; 1 binders remain
+add	??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z	008fda2e	008fda2e	respell_batch C_AISTATE_7: the PDB spelling, bound by 008fda2e
+add	??0CAIStateGroup_StayNearSchool@@QAE@XZ	008fdac8	008fdac8	respell_batch C_AISTATE_7: the PDB spelling, bound by 008fdac8
+add	??1CAIStateGroupBehaviourBase@@UAE@XZ	008fe006	008fe006	respell_batch C_AISTATE_7: the PDB spelling, bound by 008fe006
+add	??_GCAIStateGroup_MinionReactToUnconsciousPerson@@UAEPAXI@Z	008ff108	008ff108	respell_batch C_AISTATE_7: the PDB spelling, bound by 008ff108
+add	??_GCAIStateGroup_MinionReactToEnemy@@UAEPAXI@Z	008ff152	008ff152	respell_batch C_AISTATE_7: the PDB spelling, bound by 008ff152
+add	??0CAIStateGroup_MinionSitAtSchool@@QAE@XZ	008ff2ec	008ff2ec	respell_batch C_AISTATE_7: the PDB spelling, bound by 008ff2ec
+add	??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z	008ff2fe	008ff2fe	respell_batch C_AISTATE_7: the PDB spelling, bound by 008ff2fe
+add	??_GCAIStateGroup_MinionBehaviourGreetCreature@@UAEPAXI@Z	00900981	00900981	respell_batch C_AISTATE_7: the PDB spelling, bound by 00900981
+add	??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z	009009ce	009009ce	respell_batch C_AISTATE_7: the PDB spelling, bound by 009009ce
+add	??_GCAIStateGroup_MinionReactToBurglary@@UAEPAXI@Z	00900a91	00900a91	respell_batch C_AISTATE_7: the PDB spelling, bound by 00900a91
+add	??_GCAIStateGroup_BoastingCrowdMember@@UAEPAXI@Z	009010e8	009010e8	respell_batch C_AISTATE_7: the PDB spelling, bound by 009010e8
+add	??_GCAIStateGroup_SleepOnFloor@@UAEPAXI@Z	00901841	00901841	respell_batch C_AISTATE_7: the PDB spelling, bound by 00901841
+add	?GetLeafConfrontationSpeech@CAIStateGroup_MinionBehaviourSad@@UBE?AW4EReactionSpeechType@@XZ	00902849	00902849	respell_batch C_AISTATE_7: the PDB spelling, bound by 00902849
+add	??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z	0090284d	0090284d	respell_batch C_AISTATE_7: the PDB spelling, bound by 0090284d
+add	?GetPOwnerObject@CAIStateGroup_MinionSitAtSchool@@MAE_NPAPAVCThing@@@Z	0090f7a0	0090f7a0	respell_batch C_AISTATE_7: the PDB spelling, bound by 0090f7a0
+add	?AllocChairSittingMode@CAIStateGroup_MinionSitAtSchool@@MBEPAVCModeSitBase@NCreatureMode@@XZ	0090f7d0	0090f7d0	respell_batch C_AISTATE_7: the PDB spelling, bound by 0090f7d0
+add	?InitCreaturePosition@CAIStateGroup_MinionSitAtSchool@@MAE_NXZ	0090fc50	0090fc50	respell_batch C_AISTATE_7: the PDB spelling, bound by 0090fc50
+add	?IsStateGroupStillValid@CAIStateGroup_MinionSitAtSchool@@MBE_NXZ	0090fcd0	0090fcd0	respell_batch C_AISTATE_7: the PDB spelling, bound by 0090fcd0
+add	?IsRunnable@CAIStateGroup_MinionSitAtSchool@@MAE_NXZ	0090fd20	0090fd20	respell_batch C_AISTATE_7: the PDB spelling, bound by 0090fd20
+add	?Update@CAIStateGroup_MinionSitAtSchool@@MAEXXZ	0090fdb0	0090fdb0	respell_batch C_AISTATE_7: the PDB spelling, bound by 0090fdb0
+add	?IsRunnable@CAIStateGroup_StayNearSchool@@UAE_NXZ	009167f0	009167f0	respell_batch C_AISTATE_7: the PDB spelling, bound by 009167f0
+add	?IsInSchoolHours@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@IBE_NXZ	00916790	009167f0	respell_batch C_AISTATE_7: the PDB spelling, bound by 009167f0
+add	?Update@CAIStateGroup_StayNearSchool@@UAEXXZ	00916910	00916910	respell_batch C_AISTATE_7: the PDB spelling, bound by 00916910
+add	?Update@CAIStateGroup_MinionReactToUnconsciousPerson@@UAEXXZ	009378f0	009378f0	respell_batch C_AISTATE_7: the PDB spelling, bound by 009378f0
+add	?IsRunnable@CAIStateGroup_MinionReactToUnconsciousPerson@@UAE_NXZ	00937d20	00937d20	respell_batch C_AISTATE_7: the PDB spelling, bound by 00937d20
+add	?IsRunnable@CAIStateGroup_MinionReactToEnemy@@UAE_NXZ	00937f70	00937f70	respell_batch C_AISTATE_7: the PDB spelling, bound by 00937f70
+add	?IsRunnable@CAIStateGroup_MinionBehaviourGreetCreature@@UAE_NXZ	009575c0	009575c0	respell_batch C_AISTATE_7: the PDB spelling, bound by 009575c0
+add	?IsRunnable@CAIStateGroup_MinionReactToBurglary@@UAE_NXZ	00957f20	00957f20	respell_batch C_AISTATE_7: the PDB spelling, bound by 00957f20
+add	?IsRunnable@CAIStateGroup_BoastingCrowdMember@@MAE_NXZ	0095e790	0095e790	respell_batch C_AISTATE_7: the PDB spelling, bound by 0095e790
+add	?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ	0095e870	0095e870	respell_batch C_AISTATE_7: the PDB spelling, bound by 0095e870
+add	?OnActivate@CAIStateGroup_SleepOnFloor@@UAEXXZ	00969a80	00969a80	respell_batch C_AISTATE_7: the PDB spelling, bound by 00969a80
+add	?OnReplace@CAIStateGroup_SleepOnFloor@@UAEXXZ	00969ae0	00969ae0	respell_batch C_AISTATE_7: the PDB spelling, bound by 00969ae0
+add	?Update@CAIStateGroup_SleepOnFloor@@UAEXXZ	00969cb0	00969cb0	respell_batch C_AISTATE_7: the PDB spelling, bound by 00969cb0
+add	?IsRunnable@CAIStateGroup_SleepOnFloor@@UAE_NXZ	00969e70	00969e70	respell_batch C_AISTATE_7: the PDB spelling, bound by 00969e70
+add	?InitLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ	0096f010	0096f010	respell_batch C_AISTATE_7: the PDB spelling, bound by 0096f010
+add	?OnActivateLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ	0096f020	0096f020	respell_batch C_AISTATE_7: the PDB spelling, bound by 0096f020
+add	?Update@CAIStateGroup_MinionBehaviourSad@@UAEXXZ	0096f050	0096f050	respell_batch C_AISTATE_7: the PDB spelling, bound by 0096f050
+add	?IsRunnableLeaf@CAIStateGroup_MinionBehaviourSad@@UAE_NXZ	0096f240	0096f240	respell_batch C_AISTATE_7: the PDB spelling, bound by 0096f240

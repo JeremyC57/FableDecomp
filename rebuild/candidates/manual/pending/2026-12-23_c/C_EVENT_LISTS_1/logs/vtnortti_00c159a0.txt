@@ -1,0 +1,16 @@
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b2848
+00c159a0.obj ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail 012b2848 slots 16 OK notes 0
+  4 OK 00c15270 ??_E?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b2888 starts here: its address is stored by the instruction at 00c15296
+??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b2968
+00c159a0.obj ??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@ retail 012b2968 slots 18 OK notes 0
+  4 OK 00c158e0 ??_E?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b29b0 starts here: its address is stored by the instruction at 00c14e8a
+??_7CSoundAtmosBankChannelList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b28d8
+00c159a0.obj ??_7CSoundAtmosBankChannelList@@6B@ retail 012b28d8 slots 18 OK notes 0
+  4 OK 00c15660 ??_ECSoundAtmosBankChannelList@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b2920 starts here: its address is stored by the instruction at 00c15689
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+00c159a0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

@@ -17,6 +17,13 @@
 #define FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND
 #include "stlport/fable_map.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
+#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_WHEEL
+#define FABLE_RETAIL_CCOMBATWHEEL_RINGQUERIES
+#include "engine/CDefendingCombatantInfo.h"                 // CCombatWheel
 class CThingCreatureBase {
 public:
     unsigned char    _pad[0x18];
@@ -24,12 +31,6 @@ public:
     unsigned __int64 GetUID() const { return UniqueID; }
 public:
     bool IsInMeleeAsAttacker() const;   // 0x00662410
-};
-
-template <class T> struct CRetailVector {                   // retail std::vector: {first, last, end_of_storage}
-    T* first;
-    T* last;
-    T* end_of_storage;
 };
 
 class CAttackingCombatantInfo {
@@ -40,17 +41,11 @@ public:
     unsigned char _rest[0x30 - 0x0c];
 };
 
-struct CCombatRing;
-struct CCombatWheel {                                       // CDefendingCombatantInfo::CCombatWheel
-    CRetailVector<CCombatRing> CombatRings;                 // +0x00
-    void SetAttackerProngAsBlocked(const CThingCreatureBase& attacker, CAttackingCombatantInfo& attackerInfo);   // 0x006E9200
-};
-
 struct CCombatantInfo {                                     // retail layout (Ego_r.pdb names; 12-byte vectors/maps)
     const CThingCreatureBase* Parent;                       // +0x00
     CAttackingCombatantInfo AttackerInfo;                   // +0x04
     unsigned char Attackers[0x0c];                          // +0x34
-    CCombatWheel CombatWheel;                               // +0x40
+    CDefendingCombatantInfo::CCombatWheel CombatWheel;                               // +0x40
 };
 
 

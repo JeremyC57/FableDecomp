@@ -1,0 +1,7 @@
+??_7CEventTriggers@LHA@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b2f68
+00c19e40.obj ??_7CEventTriggers@LHA@@6B@ retail 012b2f68 slots 8 OK notes 0
+  END next table 012b2f88 starts here: its address is stored by the instruction at 00c19dd3
+??_7PKCEventTriggers@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b2f98
+00c19e40.obj ??_7PKCEventTriggers@@6B@ retail 012b2f98 slots 8 OK notes 0
+  END next table 012b2fb8 starts here: its address is stored by the instruction at 00c19f60
+GATE2 OK

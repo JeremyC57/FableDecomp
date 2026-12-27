@@ -4,45 +4,26 @@
 //   the catalog label agrees (twin of the landed CMemoryAllocatorFixedSize::GetAllocatedArea 0x00A66100).
 // Layout: Ego_r.pdb CMemoryAllocatorBase Alignment +0xC14, AlignmentShift +0xC18; CMemoryAllocatorVariableSize PFirstChunk
 //   +0xC1C; CMemoryAreaChunk PNextChunk +0x20, PFirstAllocatedArea +0x30; CMemoryArea PNextArea +0.
-// Globals: 0x013D28D8 / 0x013D28D4 take AlignmentShift / Alignment (spelled as the landed siblings 0x00A651E0, 0x00A64560
-//   spell them; the real static names are not in the PDB dumps).
+// Globals: 0x013D28D8 / 0x013D28D4 take AlignmentShift / Alignment.
 // Shape: the members stored straight to the globals and the aligned header size read back FROM THE GLOBALS on the found
 //   exit (VC forwards the stored registers: Alignment stays in ebx, the index is loaded lazily into edi); the local-copy form
 //   of the landed GetAllocationSizeIncludingHeader swaps ebx/edi here. The count is compared with the index at the top of
 //   the inner walk.
-extern unsigned long g_LastAllocatorChunkCounter_013d28d8;   // 0x013D28D8
-extern unsigned long g_LastAllocatorUsage_013d28d4;          // 0x013D28D4
-
-class CMemoryAllocatorVariableSize {
-public:
-    class CMemoryAreaChunk;
-    class CMemoryArea {
-    public:
-        CMemoryArea* PNextArea;                         // +0x00
-    };
-    class CMemoryAreaChunk {
-    public:
-        unsigned char     _pad00[0x20];
-        CMemoryAreaChunk* PNextChunk;                   // +0x20
-        unsigned char     _pad24[0xc];
-        CMemoryArea*      PFirstAllocatedArea;          // +0x30
-    };
-    virtual void* GetAllocatedArea(long index);
-    unsigned char     _pad04[0xc10];
-    unsigned long     Alignment;                        // +0xC14
-    unsigned long     AlignmentShift;                   // +0xC18
-    CMemoryAreaChunk* PFirstChunk;                      // +0xC1C
-};
+// Naming (ED4, 2026-12-26): 0x013D28D8 / 0x013D28D4 are the protected statics ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA and
+//   ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb), stored by the inline SetCurrentAlignment of
+//   engine/CMemoryAllocatorBase.h. The row uses the shared class.
+#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
+#include "engine/CMemoryAllocatorVariableSize.h"
 
 void* CMemoryAllocatorVariableSize::GetAllocatedArea(long index)
 {
-    g_LastAllocatorChunkCounter_013d28d8 = AlignmentShift;
-    g_LastAllocatorUsage_013d28d4 = Alignment;
+    SetCurrentAlignment();
     long count = 0;
     for (CMemoryAreaChunk* chunk = PFirstChunk; chunk; chunk = chunk->PNextChunk) {
         for (CMemoryArea* area = chunk->PFirstAllocatedArea; area; area = area->PNextArea) {
             if (count == index)
-                return (char*)area + (((g_LastAllocatorUsage_013d28d4 + 0x1f) >> g_LastAllocatorChunkCounter_013d28d8) << g_LastAllocatorChunkCounter_013d28d8);
+                return area->GetDataStart();
             ++count;
         }
     }

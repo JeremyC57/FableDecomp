@@ -1,0 +1,3 @@
+00902f9d.obj ??_7CAIStateGroup_CreatureUseCoverBase@@6B@ retail 0128d31c slots 24 OK notes 0
+  0 OK 00902f9d ??_ECAIStateGroup_CreatureUseCoverBase@@MAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

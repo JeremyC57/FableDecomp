@@ -178,7 +178,8 @@ public:
     CGlobalDef*   PGlobalDef;                           // +0xD0 CDefPointer<const CGlobalDef>::Object
 };
 bool __fastcall GFWorld3DDistanceSmallerThan(const C3DVector& a, const C3DVector& b, float distance);   // 0x006614F0
-extern float g_primitiveDrawDistanceScale;              // 0x013B8774
+#define FABLE_RETAIL_CDISPLAYENGINE_FADERANGERATIO
+#include "engine/CDisplayEngine.h"              // GetGamePrimitiveDefaultFadeRangeRatio() reads 0x013B8774
 extern bool  g_ShowWeaponTrails;                        // 0x0137548E
 
 #include "engine/CVectorMap.h"
@@ -250,7 +251,7 @@ bool CThingCreatureBase::DrawPreparePrimitivesForRendering(const CEnginePrimitiv
         GetTC(TC_CREATURE_FLY_ON_SPLINE).DrawPreparePrimitivesForRendering(info);
     if (CThingPhysical::DrawPreparePrimitivesForRendering(info)) {
     if (PTCGraphicAppearance) {
-        float distance = g_primitiveDrawDistanceScale;
+        float distance = CDisplayEngine::GetGamePrimitiveDefaultFadeRangeRatio();
         distance = PTCGraphicAppearance->GetFadeDistance() * (distance + 1.0f);
         CWorld& world = GetWorld();
         if (GFWorld3DDistanceSmallerThan(world.GetGameLODCentre(), GetPos(), distance)) {

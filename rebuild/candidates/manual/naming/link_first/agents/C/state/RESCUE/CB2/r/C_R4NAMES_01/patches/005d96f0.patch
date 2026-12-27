@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUIInventoryCategory_005d96f0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUIInventoryCategory_005d96f0.cpp
+index 4985f16..a363c28 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUIInventoryCategory_005d96f0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetUIInventoryCategory_005d96f0.cpp
+@@ -11,6 +11,7 @@
+ #define FABLE_RETAIL_CTCINVENTORYITEM
+ #define FABLE_RETAIL_CTCINVENTORYITEM_CATEGORY
+ #define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
++#define FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
+ #define FABLE_RETAIL_PASS22_INVENTORY_ITEMS_ORIGINAL_ENUM
+ #define FABLE_RETAIL_CLOTHING_DEFS
+ #include "fable_compiler.h"
+@@ -23,6 +24,6 @@
+ EUIInventoryCategory __fastcall CTCInventoryItem::GetUIInventoryCategory(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return *(const EUIInventoryCategory*)s_CachedItemDef->UIInventoryCategory;
++        return *(const EUIInventoryCategory*)MostRecentInventoryItemDef->UIInventoryCategory;
+     return UI_INVENTORY_CATEGORY_OTHER;
+ }

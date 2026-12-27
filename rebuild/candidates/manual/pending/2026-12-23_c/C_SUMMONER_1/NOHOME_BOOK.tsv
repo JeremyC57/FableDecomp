@@ -1,0 +1,4 @@
+symbol	shape	source	note
+??_GCCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UAEPAXI@Z	addr:00970470	kit:C_SUMMONER_1	anonymous-namespace name: the ?A0x hash is each compiled file's own, so the copy in another row of the unit has no self line
+??_GCCreatureAction_SummonerCharge@?A0xe09fd86b@@UAEPAXI@Z	addr:00970490	kit:C_SUMMONER_1	anonymous-namespace name: the ?A0x hash is each compiled file's own, so the copy in another row of the unit has no self line
+??_GCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UAEPAXI@Z	addr:009704b0	kit:C_SUMMONER_1	anonymous-namespace name: the ?A0x hash is each compiled file's own, so the copy in another row of the unit has no self line

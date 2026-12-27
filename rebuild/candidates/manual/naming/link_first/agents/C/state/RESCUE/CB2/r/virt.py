@@ -1,6 +1,7 @@
 """virt.py CLASS..: virtual functions of a class (decorated names of FableWin.pdb and Ego_r.pdb function lists) as declarations"""
 import re,subprocess
 G='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tt/act2/vt/ghidra_out/'; T={p:open(G+f).read() for p,f in (('F','fablewin_obj_functions.tsv'),('E','egor_obj_functions.tsv'))}
+for p,f in (('F','FableWin.txt'),('E','Ego_r.txt')): T[p]+=open('/tmp/claude-0/s/912842151751/scratchpad/research/pdbnames/'+f,errors='replace').read()   # the object lists leave names out
 def virt(c):
     d={}
     for p in T:

@@ -1,5 +1,5 @@
 """cmpcopies.py OUT ROW...: compile HEAD and worktree text of each row; whole-object symbol diff; every copy gone: who used it, retail binding"""
-import os,sys,json,subprocess,hashlib,collections,concurrent.futures as cf
+import os,sys,re,json,subprocess,hashlib,collections,concurrent.futures as cf
 W=os.environ['W'];LT=os.environ['LT'];sys.path[:0]=[LT+'/naming_batch',LT+'/coordinator']
 import decl_check as DC, census_pairs as CP
 from objeq_rename import N
@@ -22,10 +22,19 @@ os.chdir(W); ent=CP.catalog(W)
 fl=lambda a,e=None:[f for f in (e or ent)[a].get('CompilerFlags','').split() if f not in('/O2','/Oy','/W3')]
 entH=CP.catalog(os.environ['HT']) if os.environ.get('HT') else ent   # flags of the HEAD side
 CC=LT+'/c32x/fx/cc.py'
+def _DEP(txt):
+    h=hashlib.sha1(); n=0; I=os.path.normpath(O+'/../inc/engine')
+    for f in sorted(os.listdir(I)) if os.path.isdir(I) else []:
+        h.update(open(I+'/'+f,'rb').read()); n=1
+    x=re.search(rb'#include "\.\./(src/compiled/[^"]+)"',txt)
+    while x and os.path.exists('rebuild/'+x[1].decode()):
+        q=open('rebuild/'+x[1].decode(),'rb').read(); h.update(q); n=1; x=re.search(rb'#include "\.\./(src/compiled/[^"]+)"',q)
+    return h.hexdigest() if n else ''
 def cc(a,which):
     src='rebuild/src/compiled/'+ent[a]['Source']; ob='%s/%s.%s.obj'%(O,a,which)
     txt=open(src,'rb').read() if which=='new' else subprocess.run(['git','show','HEAD:'+src],capture_output=True).stdout
     k=hashlib.sha1(txt+' '.join(fl(a,entH if which=='head' and a in entH else ent)).encode()).hexdigest()
+    if which=='new' and _DEP(txt): k=hashlib.sha1((k+_DEP(txt)).encode()).hexdigest()   # 2026-12-26: a thin row changes with its parent, every row with the kit's headers
     if os.path.exists(ob) and os.path.exists(ob+'.k') and open(ob+'.k').read()==k: return ob
     if which=='head':      # always in the HEAD tree: with the trial tree's headers a row with unchanged text reads falsely as same (2026-12-23)
         t=(os.environ.get('HT') or W+'_h')  # HEAD tree worktree for HEAD text

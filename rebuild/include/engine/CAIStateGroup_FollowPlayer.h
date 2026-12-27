@@ -9,10 +9,18 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 #include "engine/CAIStateGroupBase.h"
+#ifdef FABLE_RETAIL_CAISTATEGROUP_FOLLOWPLAYER_IMPLICIT_CTOR
+class CThingPlayerCreature;
+#include "engine/CIntelligentPointer.h"
+#endif
 class CAIStateGroup_FollowPlayer : public CAIStateGroupBase {
 public:
     virtual void OnActivate();                                           // slot 2 0x0094EF70
+#ifdef FABLE_RETAIL_CAISTATEGROUP_FOLLOWPLAYER_IMPLICIT_CTOR
+    CIntelligentPointer<CThingPlayerCreature> Player;
+#else
     unsigned char Player[0x8];                                           // +0x14 CIntelligentPointer<CThingPlayerCreature>
+#endif
     float         Proximity;                                             // +0x1c
 #ifdef FABLE_RETAIL_CAISTATEGROUP_FOLLOWPLAYER_RTTI_DECLS
     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
@@ -30,7 +38,14 @@ public:
     // it the class is abstract. Declarations only, no layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_FOLLOWPLAYER_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00900412), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_FollowPlayer();                                         // 0x00900412
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_FOLLOWPLAYER_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+public:
+    virtual bool IsRunnable();                                                   // slot 11 0x0094EF90
+public:
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
     public: virtual void Update();
 #endif

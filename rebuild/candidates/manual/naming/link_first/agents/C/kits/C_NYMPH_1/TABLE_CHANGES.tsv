@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@@Z	008ca780	008ca780	respell_batch C_NYMPH_1: the PDB spelling, bound by 008ca780
+add	??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@0@Z	008ca7c0	008ca7c0	respell_batch C_NYMPH_1: the PDB spelling, bound by 008ca7c0
+add	??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@AAVCThingCreatureBase@@PBVC3DVector@@@Z	008ca860	008ca860	respell_batch C_NYMPH_1: the PDB spelling, bound by 008ca860
+add	??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z	008ca960	008ca960	respell_batch C_NYMPH_1: the PDB spelling, bound by 008ca960
+add	??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z	008ca9c0	008ca9c0	respell_batch C_NYMPH_1: the PDB spelling, bound by 008ca9c0
+add	??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z	008ca9e0	008ca9e0	respell_batch C_NYMPH_1: the PDB spelling, bound by 008ca9e0
+add	?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ	008cab70	008cab70	respell_batch C_NYMPH_1: the PDB spelling, bound by 008cab70

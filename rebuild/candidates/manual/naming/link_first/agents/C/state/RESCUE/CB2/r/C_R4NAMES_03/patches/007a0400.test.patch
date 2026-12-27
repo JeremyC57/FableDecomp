@@ -1,0 +1,25 @@
+diff --git a/rebuild/tests/00/7a/CTCWillLightning_StartLoopingSound_007a0400_test.cpp b/rebuild/tests/00/7a/CTCWillLightning_StartLoopingSound_007a0400_test.cpp
+index 16255f8..0770406 100644
+--- a/rebuild/tests/00/7a/CTCWillLightning_StartLoopingSound_007a0400_test.cpp
++++ b/rebuild/tests/00/7a/CTCWillLightning_StartLoopingSound_007a0400_test.cpp
+@@ -10,7 +10,7 @@ CCharString::~CCharString() { ++g_dtors; }
+ class CDefStringTable { public: CCharString GetString(long id) const; };
+ CCharString CDefStringTable::GetString(long id) const { CCharString s; s.PStringData = (void*)id; return s; }
+ CDefStringTable GDefStringTable;
+-unsigned long g_InvalidSoundHandle = 0xffffffffUL;
++extern const unsigned long INVALID_SAMPLE_ID = 0xffffffffUL;   // 0x0129D25C
+ class CTCBase;
+ class CTCSoundPlayer { public: unsigned long PlayAttachedCriteria(const CCharString& name, bool a1, bool a2, bool a3, long a4); };   // 0x0066BD00 (Ego_r.pdb)
+ unsigned long CTCSoundPlayer::PlayAttachedCriteria(const CCharString& name, bool a1, bool a2, bool a3, long a4)
+@@ -50,9 +50,9 @@ int main()
+     CThing t; memset(&t, 0, sizeof(t));
+     t.m_interfaces.first = e; t.m_interfaces.last = e + 1;
+     CTCWillLightning w; memset(&w, 0, sizeof(w));
+-    w.ParentThing = &t; w.m_lspDef = &def; w.LoopingSound = g_InvalidSoundHandle;
++    w.ParentThing = &t; w.m_lspDef = &def; w.LoopingSound = INVALID_SAMPLE_ID;
+     w.StartLoopingSound();                                  // component bit absent: nothing
+-    bool ok = g_plays == 0 && w.LoopingSound == g_InvalidSoundHandle;
++    bool ok = g_plays == 0 && w.LoopingSound == INVALID_SAMPLE_ID;
+     t.m_presentBits[0] |= 1UL << 16;
+     w.StartLoopingSound();
+     ok = ok && g_plays == 1 && g_played_id == 9 && w.LoopingSound == 42 && g_dtors >= 1;

@@ -1,0 +1,5 @@
+owner	old	new	target
+00c31e80	??1T@@QAE@XZ	??1IDataStream@@UAE@XZ	00c31e80
+00c31e80	??_7T@@6B@	??_7IDataStream@@6B@	012b4e00
+00c31e90	??_GCVtable_012b4e00@@UAEPAXI@Z	??_GIDataStream@@UAEPAXI@Z	00c31e90
+00c31e90	??_7CVtable_012b4e00@@6B@	??_7IDataStream@@6B@	012b4e00

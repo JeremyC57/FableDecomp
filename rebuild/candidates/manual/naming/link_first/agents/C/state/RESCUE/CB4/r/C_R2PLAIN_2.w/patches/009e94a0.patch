@@ -1,0 +1,42 @@
+--- a/rebuild/src/compiled/00/9e/CMemoryFile_Open_009e94a0.cpp
++++ b/rebuild/src/compiled/00/9e/CMemoryFile_Open_009e94a0.cpp
+@@ -1,5 +1,5 @@
+ // CMemoryFile::Open(const CWideString& pathname, FileAccessType access, unsigned long flags) -- open a memory file: when the file exists on disk read it whole into the buffer, otherwise (read-only access) throw a "File does not exist" file exception; then record the name, rewind and mark it open
+-// Leaf: ?Open@CMemoryFile
++// Leaf: ?Open@CMemoryFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E94A0, length 324 bytes (padded to 336), `ret 0Ch`.
+ // Callees: ConvertPathToFullPath @ 0x00999110 and PathExists @ 0x00999230 (both `__fastcall`; the first returns a CWideString through
+ //   ecx with the path in edx), CDiskFileWin32(const CWideString&, FileAccessType, unsigned long) @ 0x0099AD80 / Read @ 0x0099A960 /
+@@ -12,6 +12,8 @@
+ //   the 12-byte STLport vector<unsigned char>), Opened +0x1c, Pathname +0x20 -- engine/CMemoryFile.h is the PDB layout (16-byte
+ //   container), so a local model is used. String "File does not exist: " @ 0x0129C37C.
+ // Shape: the exception path follows the landed Read (no EH frame: the TU has no /EHsc, the throw leaves locals undestroyed).
++#include "stlport/fable_containers.h"
++template <> void std::vector<unsigned char, std::allocator<unsigned char> >::resize(unsigned int, unsigned char const &);   // 0x00486189
+ class CCharString { public:
+     void* PStringData;
+     CCharString(const char* text, long length);         // 0x0099EBF0
+@@ -76,7 +78,6 @@
+     T* _M_end_of_storage;
+     T* begin() { return _M_start; }
+     unsigned long size() const { return _M_finish - _M_start; }
+-    void resize(unsigned long n, const T& value);       // 0x00486189
+ };
+ 
+ class CMemoryFile {
+@@ -97,7 +98,7 @@
+     if (CAFile::PathExists(fullPath)) {
+         CDiskFileWin32 file(pathname, access, flags);
+         Length = file.Length;
+-        DataBuffer.resize(file.Length, 0);
++        reinterpret_cast<std::vector<unsigned char, std::allocator<unsigned char> >&>(DataBuffer).resize(file.Length, 0);
+         if (Length > 0)
+             file.Read(DataBuffer.begin(), file.Length, 0);
+         AccessType = access;
+@@ -112,4 +113,4 @@
+     Position = 0;
+     Length = DataBuffer.size();
+     Opened = true;
+-}
+\ No newline at end of file
++}

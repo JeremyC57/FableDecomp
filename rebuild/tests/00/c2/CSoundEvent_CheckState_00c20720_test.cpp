@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <new>
+#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
 #define FABLE_RETAIL_STATE_OWNER_PASS33
 #define FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
 #define FABLE_RETAIL_EVENT_RETRY_QUEUE_PASS33

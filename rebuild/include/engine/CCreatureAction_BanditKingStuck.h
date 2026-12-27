@@ -28,15 +28,24 @@ public:
     virtual bool IsOverrideableByActionOfSamePriority() const;            // slot 24 0x008C9570 ?IsOverrideableByActionOfSamePriority@CCreatureAction_BanditKingStuck@@UBE_NXZ
     virtual bool IsToCauseRecoil() const;                                 // slot 46 0x008C80E0 ?IsToCauseRecoil@CCreatureAction_BanditKingStuck@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_BANDITKINGSTUCK_POINTER_MEMBERS    // off by default (account C, 2026-12-25): the two pointers with the type of the PDBs
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGSTUCK
+    CCreatureAction_BanditKingStuck(CThingCreatureBase& creature, CThing& target, long timesToLoop, CThing* pObstruction, CThing* pStuckEffect);   // 0x008C94D0 ??0CCreatureAction_BanditKingStuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@JPAV2@2@Z (Ego_r.pdb, FableWin.pdb)
+#endif
+    long          TimesToLoop;                               // +0x114
+    CIntelligentPointer<CThing> PStuckEffect;                // +0x118
+    CIntelligentPointer<CThing> PObstruction;                // +0x120
+#else
     long          TimesToLoop;                               // +0x114
     unsigned char PStuckEffect[0x8];                         // +0x118 CIntelligentPointer<CThing>
     unsigned char PObstruction[0x8];                         // +0x120 CIntelligentPointer<CThing>
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BanditKingStuck) == 0x128);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BanditKingStuck, TimesToLoop) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BanditKingStuck, PStuckEffect) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BanditKingStuck, PObstruction) == 0x120);
+FABLE_STATIC_ASSERT_AT(36, sizeof(CCreatureAction_BanditKingStuck) == 0x128);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CCreatureAction_BanditKingStuck, TimesToLoop) == 0x114);
+FABLE_STATIC_ASSERT_AT(38, offsetof(CCreatureAction_BanditKingStuck, PStuckEffect) == 0x118);
+FABLE_STATIC_ASSERT_AT(39, offsetof(CCreatureAction_BanditKingStuck, PObstruction) == 0x120);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BanditKingStuck {

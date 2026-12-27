@@ -20,13 +20,18 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_BattleChargeTurnRight : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGETURNRIGHT_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_BattleChargeTurnRight(CThingCreatureBase& creature);   // 0x008CE690
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008CECB0 ?PerformAction@CCreatureAction_BattleChargeTurnRight@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CF230 ?Clone@CCreatureAction_BattleChargeTurnRight@@UBEPAVCCreatureActionBase@@XZ
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BattleChargeTurnRight) == 0x114);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCreatureAction_BattleChargeTurnRight) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BattleChargeTurnRight {

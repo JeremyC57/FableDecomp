@@ -1,0 +1,64 @@
+diff --git a/rebuild/src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp b/rebuild/src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp
+index 221245c..7279fe8 100644
+--- a/rebuild/src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp
++++ b/rebuild/src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp
+@@ -18,32 +18,30 @@
+ //   (31 bytes: `dec [ecx+4] ; jne`), the count in a non-polymorphic base at +4 with an inline RemoveReference(), and a
+ //   `vo-latile long` count probe (load/dec/store, but the static still re-loaded). Retail's unfolded register decrement
+ //   with an explicit `test` is the vo-latile signature; vo-latile cannot land, so the row is parked.
+-class CDefPointeeBase { public:                               // counted def object: vptr, reference count at +4
+-    virtual void v00();
+-    virtual void Destroy();                            // slot 1 (+4)
+-    long m_refCount;                                   // +0x04
+-};
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ 
+-class CPlayerGuiDef : public CDefPointeeBase { public: };            // the "PLAYER_GUI_PC" definition
+-
+-template <class T> class CDefPointer { public:
+-    T* Object;
+-    ~CDefPointer()
+-    {
+-        if (Object) {
+-            T* object = Object;
+-            const long& count = Object->m_refCount;
+-            --Object->m_refCount;
+-            if (count == 0)
+-                object->Destroy();
+-            Object = 0;
+-        }
+-    }
+-};
+-
+-class CPlayerGui {
+-public:
+-    static CDefPointer<CPlayerGuiDef> PGuiDef;         // 0x013B878C
+-};
+-
+-CDefPointer<CPlayerGuiDef> CPlayerGui::PGuiDef;
+\ No newline at end of file
++CDefPointer<const CPlayerGuiDef> CPlayerGui::PGuiDef;   // 0x013B878C

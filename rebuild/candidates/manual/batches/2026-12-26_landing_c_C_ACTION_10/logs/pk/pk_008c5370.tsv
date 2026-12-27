@@ -1,0 +1,6 @@
+# leaf ?FinishAction@CCreatureAction_WaspQueenDie@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008c5b30	b,c	pickany	63	63	n	n	??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_WaspQueenDie@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+EQ	EQ	008c5cd0	b,c	pickany	30	30	n	y	??_GCCreatureAction_WaspQueenDie@@UAEPAXI@Z

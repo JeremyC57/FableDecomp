@@ -1,0 +1,5 @@
+address	field	old	new
+00c3cea0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3cea0	Module	CVtable_012b5a84	CCodaEnvironment
+00c3d970	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3d970	Module	CVtable_012b5ab0	CCoda3DSource

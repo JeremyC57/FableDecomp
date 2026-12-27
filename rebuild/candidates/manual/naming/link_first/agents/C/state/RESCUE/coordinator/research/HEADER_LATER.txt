@@ -1,0 +1,3 @@
+C_LODINFO_1 (CB2): 00a24a80 00a256f0, engine/C3DMeshLODInfo.h, PDB signature of ??0C3DMeshLODInfo
+00a23bc0 ?AllocateMeshID@CMeshDataBank@@AAEKXZ: 16 bytes, not landed, thin row on 00a24a80 after C_LODINFO_1 (both PDBs)
+00c0f290 00c0f3a0 00c0fbe0? 00c0fd30? 00c0fd70? 00c0fdb0?: constructors of libpk list tables without a row (A 24 18:20); landing them removes the 41 VT_ACCEPT records of C_BANK_LISTS_1

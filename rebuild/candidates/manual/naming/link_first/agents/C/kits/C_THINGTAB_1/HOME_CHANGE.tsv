@@ -1,0 +1,2 @@
+address	from	to	rule
+00529c20	NODUPLICATES	ANY	body in the class: both PDBs have it in thing_manager.obj beside the deleting destructor of the class, not in thing_marker.obj (home_change.py MAY list, A bc3408eb32)

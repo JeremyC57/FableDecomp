@@ -1,18 +1,6 @@
-// dynamic initializer for CStatic_0122ad80 g_CStatic_0122ad80_0122ad80 @ 0x0122AD80 -- has nothing to run for the constructor, then registers its destructor with atexit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x012248D0, oracle length 12 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x122ad80 ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_0122ad80
-// living at 0x0122AD80: it has nothing to run for the constructor and registers the
-// destructor thunk @ 0x0122AD80 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-// real identifier is not recoverable. One of 43 bodies of this shape.
-struct CStatic_0122ad80 {
-    // trivial default constructor: nothing observable runs before the atexit registration
-    ~CStatic_0122ad80();                // 0x00000000, reached through the atexit thunk
-};
-
-CStatic_0122ad80 g_CStatic_0122ad80_0122ad80;
+// `dynamic initializer for 'CEngineClothSimulationMeshBase::StaticParticleSims'' -- the static (0x014378B8) has nothing to construct at run time; registers its exit destructor with atexit
+// Leaf: _$E1
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x012248D0, 12 bytes: `push 0x0122ad80 ; call _atexit ; pop ecx ; ret`.
+// Name: Ego_r.pdb Engine_Simulation_Manager.obj and FableWin.pdb have `dynamic initializer for 'CEngineClothSimulationMeshBase::StaticParticleSims''; the landed exit destructor 0x0122AD80 names the same static (kit E4_STATICS_1; was g_CStatic_0122ad80_0122ad80).
+// Shape: the variable is defined in the row of its exit destructor; the compiler writes both functions from that definition.
+#include "../src/compiled/01/22/global_E2_0122ad80.cpp"

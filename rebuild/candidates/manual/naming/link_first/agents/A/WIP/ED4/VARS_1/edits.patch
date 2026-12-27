@@ -1,0 +1,2266 @@
+diff --git a/rebuild/include/engine/CEngineEnvironment.h b/rebuild/include/engine/CEngineEnvironment.h
+index b866a82a63..3cbb393927 100644
+--- a/rebuild/include/engine/CEngineEnvironment.h
++++ b/rebuild/include/engine/CEngineEnvironment.h
+@@ -35,10 +35,24 @@ public:
+ #endif
+     virtual unsigned long PeekSceneFilterFlags() const;
+ #ifdef FABLE_RETAIL_CENGINEENVIRONMENT_WIND
++#ifdef FABLE_RETAIL_CENGINEENVIRONMENT_ALWAYSUPDATE_SET
++    // Retail opt-in (row 0x00B23B90 CEngine::SetEnvironmentalEffectsAlwaysUpdate): FableWin.pdb
++    // ?SetEnvironmentalEffectsAlwaysUpdate@CEngineEnvironment@@QAEX_N@Z, inline in retail (the byte store at +0x650).
++    void SetEnvironmentalEffectsAlwaysUpdate(bool on) { EnvironmentalEffectsAlwaysUpdate = on; }
++#endif
++#ifdef FABLE_RETAIL_CENGINEENVIRONMENT_INTERPOLATEDWINDSKEW
++    // Retail opt-in (row 0x00B990B0 UpdateBoneMatrixForWindSheer): FableWin.pdb
++    // ?PeekInterpolatedWindSkewHistory@CEngineEnvironment@@QBEPBVC3DVector@@XZ, inline in retail (the address +0x31c).
++    const C3DVector* PeekInterpolatedWindSkewHistory() const { return InterpolatedWindSkewHistory; }
++#endif
+     // The clamp is spelled as WorldFrameUpdate 0x00B52B30 spells its own (below the minimum: the minimum; above the maximum: the maximum).
+ #ifdef FABLE_RETAIL_CENGINEENVIRONMENT_NEXT_WIND_PASS26
+     // FableWin 02D3A480 reads +650, and 02D3A4A0 clamps the scaled +644 wind speed.
+     const bool PeekEnvironmentalEffectsAlwaysUpdate() { return EnvironmentalEffectsAlwaysUpdate; }
++#ifdef FABLE_RETAIL_CENGINEENVIRONMENT_NEXT_WIND_FORCEINLINE
++    // Retail opt-in (row 0x00B52B30): the same body, expanded there in retail (0x00B52D39..0x00B52DC1); plain `inline` leaves the call.
++    FABLE_FORCEINLINE
++#endif
+     C3DVector GetClampedScaledNextWindVector(float scale, float min_speed, float max_speed) const {
+         float speed=NextWindSpeed*scale;
+         return NextWindVector*(speed < min_speed ? min_speed : (speed > max_speed ? max_speed : speed));
+diff --git a/rebuild/include/engine/CMemoryAllocatorVariableSize.h b/rebuild/include/engine/CMemoryAllocatorVariableSize.h
+index d4cea7354e..4de08a185c 100644
+--- a/rebuild/include/engine/CMemoryAllocatorVariableSize.h
++++ b/rebuild/include/engine/CMemoryAllocatorVariableSize.h
+@@ -63,6 +63,11 @@ public:
+     public:
+ #endif
+         void Init(void* memory, long size, CMemoryAllocatorVariableSize* parent);   // 0x00A65410
++#ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_CONSOLIDATEADJACENT
++        // Retail opt-in (row 0x00A65590): Ego_r.pdb and FableWin.pdb
++        // ?ConsolidateAdjacentFreeAreas@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAVCMemoryArea@2@@Z. Declaration only.
++        void ConsolidateAdjacentFreeAreas(CMemoryArea* area);
++#endif
+ #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_DELETECHUNK
+         // Retail opt-in (row 0x00A65A50): ?FreeArea@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAVCMemoryArea@2@@Z.
+         void FreeArea(CMemoryArea* area);   // 0x00A658E0
+diff --git a/rebuild/include/engine/CPackedUIntArray.h b/rebuild/include/engine/CPackedUIntArray.h
+index 882e6f045f..9a55bb7402 100644
+--- a/rebuild/include/engine/CPackedUIntArray.h
++++ b/rebuild/include/engine/CPackedUIntArray.h
+@@ -36,6 +36,11 @@ private:
+             memcpy(&dest, src, n);
+     }
+     static unsigned long BitMasks[];                                 // 0x013979E8
++#ifdef FABLE_RETAIL_CPACKEDUINTARRAY_PACKARRAY
++    // Retail opt-in (row 0x00A62C90, needs the block above): Ego_r.pdb and FableWin.pdb ?PackArray@CPackedUIntArray@@AAEXPBXKJK@Z
++    // (private). Declaration only.
++    void PackArray(const void* src_array, unsigned long src_bits, long src_stride, unsigned long count);   // 0x00A62C90
++#endif
+ #endif
+ private:
+     unsigned long* PackedInts;                                      // +0x00
+diff --git a/rebuild/include/engine/CPlayerGui.h b/rebuild/include/engine/CPlayerGui.h
+index 6fd3cdad47..f07cef42bf 100644
+--- a/rebuild/include/engine/CPlayerGui.h
++++ b/rebuild/include/engine/CPlayerGui.h
+@@ -564,6 +564,12 @@ public:
+ public:
+     void ForceOpen();
+ #endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_ADDSCRIPTSCREENTEXT_DECL
++    // Opt-in (kit E4_VARS_1, row 0x00892810): Ego_r.pdb and FableWin.pdb
++    // ?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z, landed at 0x0043A2A0. Declaration only.
++public:
++    void AddScriptScreenText(const CWideString& text, const C2DVector& position, const CRGBColour& colour, const CCharString& font_name);   // 0x0043A2A0
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(291, sizeof(CPlayerGui)==0x338);
+ 
+diff --git a/rebuild/src/compiled/00/40/EULA_DoEULAThings_00401fe0.cpp b/rebuild/src/compiled/00/40/EULA_DoEULAThings_00401fe0.cpp
+index 70cb764b89..7895210433 100644
+--- a/rebuild/src/compiled/00/40/EULA_DoEULAThings_00401fe0.cpp
++++ b/rebuild/src/compiled/00/40/EULA_DoEULAThings_00401fe0.cpp
+@@ -1,10 +1,10 @@
+ // EULA::DoEULAThings() -- load eula.dll, run its EBUEula export with the registry-key location and the EULA / warranty file names; 1 when accepted (the library is then freed), else 0
+-// Leaf: DoEULAThings
++// Leaf: ?DoEULAThings@EULA@@YIHXZ
+ // Retail: Fable.exe @ 0x00401FE0, 136 bytes, `__fastcall` with no arguments, plain `ret` (FableWin.pdb ?DoEULAThings@EULA@@YIHXZ:
+ // a namespace function returning int). Replaces the landed asm_bake oracle rebuild/src/compiled/00/40/EULA_DoEULAThings_00401fe0.cpp.
+ // Callees: imports LoadLibraryW 0x0143FE38, GetProcAddress 0x0143FE44, FreeLibrary 0x0143FE3C; CWideString::ToCharString
+-// 0x0099B2C0 (by-value CCharString through a hidden pointer) on the global 0x013BCA28, ~CCharString 0x0099EAE0; the export
+-// is `__stdcall` (it pops its four arguments). Data: L"eula.dll" 0x0122D680, "EBUEula" 0x0122D678, "" 0x0129AAF4, the two
++// 0x0099B2C0 (by-value CCharString through a hidden pointer) on CSystemRegistry::GAME_REG_KEY 0x013BCA28, ~CCharString 0x0099EAE0; the export
++// is `__stdcall` (it pops its four arguments). Data: L"eula.dll" 0x0122D680, "EBUEula" 0x0122D678, CCharString::NullChar 0x0129AAF4, the two
+ // file-name pointers 0x01374F54 / 0x01374F58. wchar_t is not a VC7.1 built-in here: the wide literal is `unsigned short`.
+ // Shape: the load failure returns the zero already in eax; the export call and the acceptance test nest inside positive
+ // `if`s so both failures share the `xor eax,eax` tail; `== 1` as a named bool (`dec ; neg ; sbb ; inc`) computed before the
+@@ -13,25 +13,11 @@ extern "C" __declspec(dllimport) void* __stdcall LoadLibraryW(const unsigned sho
+ extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* procName);   // import 0x0143FE44
+ extern "C" __declspec(dllimport) int __stdcall FreeLibrary(void* module);                               // import 0x0143FE3C
+ 
+-class CCharStringData { public:
+-    const char*   Text;                     // +0x00
+-    unsigned long Length;                   // +0x04
+-};
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;           // +0x00
+-    ~CCharString();                         // 0x0099EAE0
+-    const char* GetString() const { return PStringData == 0 ? "" : PStringData->Text; }
+-};
+-class CWideString {
+-public:
+-    CCharString ToCharString() const;   // 0x0099B2C0 (Ego_r.pdb ?ToCharString@CWideString@@QBE?AVCCharString@@XZ)
+-private:
+-public:
+-    void* PStringData;
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++#include "engine/CSystemRegistry.h"        // GAME_REG_KEY 0x013BCA28 (Ego_d.pdb ?GAME_REG_KEY@CSystemRegistry@@2VCWideString@@B)
+ 
+-extern CWideString g_RegistryKeyLocation;  // 0x013BCA28
+ extern const char* g_EULAFileName;          // 0x01374F54
+ extern const char* g_WarrantyFileName;      // 0x01374F58
+ 
+@@ -47,7 +33,7 @@ int __fastcall DoEULAThings()
+     EBUEulaProc eula = (EBUEulaProc)GetProcAddress(library, "EBUEula");
+     if (eula != 0)
+     {
+-        bool accepted = eula(((CWideString*)&g_RegistryKeyLocation)->ToCharString().GetString(), g_EULAFileName, g_WarrantyFileName, 1) == 1;
++        bool accepted = eula(CSystemRegistry::GAME_REG_KEY.ToCharString().GetAsCharArray(), g_EULAFileName, g_WarrantyFileName, 1) == 1;
+         if (accepted)
+         {
+             FreeLibrary(library);
+diff --git a/rebuild/src/compiled/00/47/global_SavedConfirmed_0047db73.cpp b/rebuild/src/compiled/00/47/global_SavedConfirmed_0047db73.cpp
+index 6b6961ff94..8093ef0279 100644
+--- a/rebuild/src/compiled/00/47/global_SavedConfirmed_0047db73.cpp
++++ b/rebuild/src/compiled/00/47/global_SavedConfirmed_0047db73.cpp
+@@ -1,4 +1,5 @@
+ #pragma optimize("s",on)
++// Leaf: ?SavedConfirmed@@YIXXZ
+ // SavedConfirmed @ 0x0047db73  (69 bytes)  __fastcall, void, 0 params.
+ //
+ // Retail idiom:
+@@ -10,14 +11,13 @@
+ //   w.p = c;                            ; mov [ebp-4],esi
+ //   if (w.Check()) {                    ; lea ecx,[ebp-4]; call c3 -> al
+ //       ((D*)((char*)c + 0x20))->Do(0xC6);   ; push 0xC6; lea ecx,[esi+0x20]; call c4
+-//       g_pGlobalGui->Notify();         ; mov ecx,ds:0x13b8790; call c5
++//       CPlayerGui singleton->ToggleLiveGui();   ; mov ecx,ds:0x13b8790; call c5
+ //   }
+ 
+ // NF47 (round 7): 0x013B86A0 is ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static, read through the inline
+ //   CMainGameComponent::Get(), engine/CMainGameComponent.h), its PPlayerManager +0x1C through the inline PeekPlayerManager(); the first two callees are
+ //   Ego_r/FableWin ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ 0x00449960 (engine/CPlayerManager.h) and
+-//   ?GetPPlayerCharacterThing@CPlayer@@QBEPAVCThing@@XZ 0x00487B70 (engine/CPlayer.h). The later callees (Wrapper::Check 0x0040DCE0,
+-//   D::Do 0x00410DE0, GlobalGui::Notify 0x00438310 on 0x013B8790) are still the row's stand-ins; was the stand-in A* g_A with its BSrc::GetB / C::GetC stand-ins.
++//   ?GetPPlayerCharacterThing@CPlayer@@QBEPAVCThing@@XZ 0x00487B70 (engine/CPlayer.h). Was the stand-in A* g_A with its BSrc::GetB / C::GetC stand-ins.
+ // NF200 (2026-11-20, q4522): the stand-in Wrapper::Check (?Check@Wrapper@@QAE_NXZ, a thiscall on a one-pointer struct) is the shared
+ //   IS_THING_ALIVE<CThing*> of engine/ThingAlive.h (FableWin.pdb 0x018962E0 ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z, __fastcall by
+ //   const reference, out of line at 0x0040DCE0; FABLE_RETAIL_IS_THING_ALIVE_NOINLINE keeps the visible body out of line as retail calls it;
+@@ -47,10 +47,7 @@
+ #include "engine/CThing.h"
+ #include "engine/ThingAlive.h"
+ 
+-struct GlobalGui {
+-};
+-
+-extern GlobalGui* g_pGlobalGui;  // ds:0x13b8790
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ 
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+@@ -62,6 +59,6 @@ void __fastcall SavedConfirmed()
+ 
+     if (IS_THING_ALIVE(static_cast<CThing*>(c))) {
+         c->HasTC(TCI_IN_GAME_MENU);
+-        reinterpret_cast<CPlayerGui*>(g_pGlobalGui)->ToggleLiveGui();
++        CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().ToggleLiveGui();
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/48/CSubtitleRenderer_Draw2DText_0048f1f4.cpp b/rebuild/src/compiled/00/48/CSubtitleRenderer_Draw2DText_0048f1f4.cpp
+index d63cd1d116..e094b24c6f 100644
+--- a/rebuild/src/compiled/00/48/CSubtitleRenderer_Draw2DText_0048f1f4.cpp
++++ b/rebuild/src/compiled/00/48/CSubtitleRenderer_Draw2DText_0048f1f4.cpp
+@@ -84,11 +84,11 @@ private:
+ 
+ enum EEngine2DLayer { ENGINE_2D_LAYER_SUBTITLE = 0x43 };
+ 
+-struct CPlayerGui {                                // the game UI object; Ego_r CPlayerGui::Draw2DText
++class CPlayerGui { public:                                // the game UI object; Ego_r CPlayerGui::Draw2DText
+     void Draw2DText(const C2DVector& pos, const CWideString& text, const CFontBank& font, const CRGBColour& colour,
+                     float scale, EEngine2DLayer layer, bool flag);   // 0x00438010
+ };
+-extern CPlayerGui* g_pGameUI;                         // 0x013B8790
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ 
+ void CSubtitleRenderer::Draw2DText(const C2DVector& pos, const CWideString& text, const CFontBank& font, const CRGBColour& colour,
+                                    bool flag, float unused, float scale, bool raiseLayer)
+@@ -98,5 +98,5 @@ void CSubtitleRenderer::Draw2DText(const C2DVector& pos, const CWideString& text
+         layer = 0x40;
+     if (raiseLayer)
+         --layer;
+-    g_pGameUI->Draw2DText(pos, text, font, colour, scale, (EEngine2DLayer)layer, flag);
++    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Draw2DText(pos, text, font, colour, scale, (EEngine2DLayer)layer, flag);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/48/CSubtitleRenderer_DrawTextEmbeddedGraphics_0048f230.cpp b/rebuild/src/compiled/00/48/CSubtitleRenderer_DrawTextEmbeddedGraphics_0048f230.cpp
+index 89b5aab007..39446955a7 100644
+--- a/rebuild/src/compiled/00/48/CSubtitleRenderer_DrawTextEmbeddedGraphics_0048f230.cpp
++++ b/rebuild/src/compiled/00/48/CSubtitleRenderer_DrawTextEmbeddedGraphics_0048f230.cpp
+@@ -6,7 +6,7 @@
+ //   ctor 0x00493AC2 (13 arguments), the renderer's AddPrimitive (slot 23, +0x5C), CSubtitleRenderer::GetTextFromEmbeddedTagGraphic
+ //   0x0048DF77 and GetTextOffsetFromEmbeddedTagGraphic 0x0048DC3C (both landed), CWideString::operator!=(const wchar_t*)
+ //   0x0099B150 (L"" 0x0122D70C) / ~CWideString 0x0099B510, GFACoordToVCoord 0x009E21D0 (__fastcall), CGameUI::Draw2DText
+-//   0x00438010 (g_pGameUI 0x013B8790); 0.75f 0x01238174.
++//   0x00438010 (the player GUI singleton 0x013B8790); 0.75f 0x01238174.
+ // Layout: the retail CSubtitleRenderer view of the landed neighbours (TextCharactersShowing +0x24, PFont +0x80,
+ //   EmbeddedPrimitiveHandles +0xAC, EmbeddedGraphics +0xB8 of 16-byte CEmbeddedGraphic, AllCharactersDisplayed +0xDD);
+ //   CPlayerGuiDef ControllerGraphicOffset +0x694 (PDB +0x6D0, retail 0x3C lower).
+@@ -71,7 +71,7 @@ class CPlayerGuiDef { public:
+ enum EEngine2DLayer { ENGINE_2D_LAYER_SUBTITLE = 0x43 };
+ struct CGameUI {
+ };
+-extern CGameUI* g_pGameUI;                                   // 0x013B8790
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ 
+ struct CEmbeddedGraphic {                                    // CSubtitleRenderer::CEmbeddedGraphic
+     long      Graphic;                                       // +0x00
+@@ -131,7 +131,7 @@ void CSubtitleRenderer::DrawTextEmbeddedGraphics(const CEnginePrimitivePrepareIn
+                 C2DVector textPos;
+                 C2DVector at = pos + GetTextOffsetFromEmbeddedTagGraphic(EmbeddedGraphics[i].Graphic);
+                 GFACoordToVCoord(at, textPos);
+-                reinterpret_cast<CPlayerGui*>(g_pGameUI)->Draw2DText(textPos, text, *(PFont), CRGBColour(0xff, 0xff, 0xff, 0xff), 0.75f, ENGINE_2D_LAYER_SUBTITLE, true);
++                CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Draw2DText(textPos, text, *(PFont), CRGBColour(0xff, 0xff, 0xff, 0xff), 0.75f, ENGINE_2D_LAYER_SUBTITLE, true);
+             }
+         }
+     }
+diff --git a/rebuild/src/compiled/00/4a/CWorld_PrepareForLoad_004a0220.cpp b/rebuild/src/compiled/00/4a/CWorld_PrepareForLoad_004a0220.cpp
+index 7764627b3b..c122f2904f 100644
+--- a/rebuild/src/compiled/00/4a/CWorld_PrepareForLoad_004a0220.cpp
++++ b/rebuild/src/compiled/00/4a/CWorld_PrepareForLoad_004a0220.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ?PrepareForLoad@CWorld@@QAEXXZ (Ego_r.pdb)
+ // Retail: Fable.exe @ 0x004A0220, 324 bytes, plain `ret`.
+ // Body: PlayerManager->GetMainPlayer() (0x00449970)->RemoveMode(0x2B) (0x00634190), ->PrepareForLoad() (0x00487550);
+-// g_pPlayerGui (0x013B8790)->GetPHeroInfoScreensManager() (0x00437CD0)->Close() (0x0066E73D, name unconfirmed) and
++// the CPlayerGui singleton (0x013B8790)->GetPHeroInfoScreensManager() (0x00437CD0)->Close() (0x0066E73D, name unconfirmed) and
+ // ->PrepareForLoad() (0x00438460); music: ClearUIOverridingMusicSet 0x006BE030, ClearCinematicOverridingMusicSet
+ // 0x006BDF90, ClearOverridingMusicSet 0x006BDEF0 (the three 0xA0-byte siblings, in Ego_r.pdb order), EnableDangerMusic(false)
+ // 0x006BDE50, ResetMusicEntriesOffsets 0x006BD870 (unconfirmed); PEnvironment->SetEnvironmentStatic?(true) (0x006B32B0,
+@@ -30,11 +30,7 @@
+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+ #include "stlport/fable_containers.h"
+ enum EPlayerMode;                                  // MS forward enum (CPlayer::RemoveMode 0x00634190 takes it)
+-class CCPPointerInfo { public:
+-    long  RefCount;
+-    void  (__fastcall* DeleteFunc)(void* data);
+-    void* Data;
+-};
++#include "engine/CCountedPointer.h"
+ class CPlayer {
+ public:
+     void RemoveMode(EPlayerMode mode);                         // 0x00634190 (EPlayerMode)
+@@ -55,7 +51,7 @@ public:
+     NHeroInformationScreens::CManager* GetPHeroInfoScreensManager() const;   // 0x00437CD0
+     void PrepareForLoad();                              // 0x00438460
+ };
+-extern CPlayerGui* g_pPlayerGui;                        // 0x013B8790
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ class CMusicManager {
+ public:
+     void ResetMusicEntriesOffsets();                    // 0x006BD870 (unconfirmed)
+@@ -71,22 +67,6 @@ public:
+     void TransitionToDefaultThemeAllChannels(long, float);   // 0x006B3950
+ };
+ class CAtmosProcess;
+-template <class T> class CCountedPointer { public:
+-    T*              Data;
+-    CCPPointerInfo* Info;
+-    void Clear()
+-    {
+-        if (Info) {
+-            --Info->RefCount;
+-            if (Info->RefCount == 0) {
+-                Info->DeleteFunc(Info->Data);
+-                delete Info;
+-            }
+-        }
+-        Info = 0;
+-        Data = 0;
+-    }
+-};
+ class CWorldMap {
+ public:
+     void PrepareForLoad();                              // 0x004FF560
+@@ -157,15 +137,15 @@ void CWorld::PrepareForLoad()
+ {
+     PlayerManager->GetMainPlayer().RemoveMode((EPlayerMode)(0x2b));
+     PlayerManager->GetMainPlayer().PrepareForLoad();
+-    g_pPlayerGui->GetPHeroInfoScreensManager()->Close();
+-    g_pPlayerGui->PrepareForLoad();
++    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetPHeroInfoScreensManager()->Close();
++    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().PrepareForLoad();
+     PMusicManager->ClearUIOverridingMusicSet();
+     PMusicManager->ClearCinematicOverridingMusicSet();
+     PMusicManager->ClearOverridingMusicSet();
+     PMusicManager->EnableDangerMusic(false);
+     PMusicManager->ResetMusicEntriesOffsets();
+     PEnvironment->SetRainEnabled(true);
+-    PAtmosProcessor.Clear();
++    PAtmosProcessor.ReleaseData();
+     PEnvironment->TransitionToDefaultThemeAllChannels(1, 0.0f);
+     PEnvironment->TransitionToDefaultThemeAllChannels(2, 0.0f);
+     PEnvironment->TransitionToDefaultThemeAllChannels(3, 0.0f);
+diff --git a/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterYesNoAlt_005eadc0.cpp b/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterYesNoAlt_005eadc0.cpp
+index db4df23195..8d1e6e7d5e 100644
+--- a/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterYesNoAlt_005eadc0.cpp
++++ b/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterYesNoAlt_005eadc0.cpp
+@@ -15,25 +15,13 @@
+ //   YesState / NoState / AltState (+0xA8 / +0xAC / +0xB0) take the three state arguments and the game state moves to
+ //   0x2E keeping the previous one; a skip raised meanwhile takes the skip path. The four by-value CWideStrings are
+ //   destroyed on return. Parameter names noText / altText are descriptive (the PDB keeps only types).
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);           // 0x0099EBF0
+-    ~CCharString();                                            // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* PStringData;
+-    CWideString(const unsigned short* text);                   // 0x0099B6B0
+-    CWideString(const CWideString& other);
+-    ~CWideString();                                            // 0x0099B510
+-};
+-class CFontBank;
+-class CSubtitleRenderer { public:
+-    void SetText(const CFontBank& font, const CWideString& title, const CWideString& speaker, const CWideString& text,
+-                 const CWideString& altText, unsigned long flags, float time, bool b0, bool b1);   // 0x00492F69
+-    void SetText(const CFontBank& font, const CWideString& title, const CWideString& speaker, const CWideString& text,
+-                 const CWideString& altText, const CWideString& altText2, unsigned long flags, float time, bool b0,
+-                 bool b1);                                     // 0x00492973
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXT
++#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXT_CHAR
++#include "engine/CPlayerGui.h"   // Get() reads CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass 0x013B8790 (Ego_r.pdb, FableWin.pdb)
+ struct CGameEventData {
+     unsigned char Bytes[0x24];
+ };
+@@ -58,19 +46,13 @@ private: public:
+     CFontBank*    PFont;                                       // +0x1614c
+     void AddGameEvent(const CGameEvent& event);                      // 0x0041649C (NF166 q11995: Ego_r.pdb / FableWin.pdb by const reference)
+ };
+-struct CSubtitleOwner { unsigned char _pad[0x18]; CSubtitleRenderer Renderer; };
+-extern CSubtitleOwner* g_pSubtitleOwner;                       // 0x013B8790
+ // Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernSkipYesNo): Ego_d.pdb data symbol (one PDB name set,
+ //   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FB00 / 0x0088FB10 write and read it); engine/CTCAIScratchpad.h declares
+ //   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+-#define CWideString CWideStringHdr   // the row keeps its own model below
+-#define CCharString CCharStringHdr
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCAIScratchpad.h"
+-#undef CWideString
+-#undef CCharString
+ // Naming (N3 S1_SIG3): Ego_r + FableWin ?SetStateAfterYesNoAlt@CTCTavernGame@@IAEX...W4ETavernGameStates@1@...: protected, the enum nested.
+ class CTCTavernGame {
+ public:
+@@ -105,7 +87,7 @@ void CTCTavernGame::SetStateAfterYesNoAlt(CWideString title, CWideString text, E
+         OnYesNoSkipped();
+     } else {
+         PlaySoundW("TAVERN_GAME_OBJECT_SELECTION_CHANGE");
+-        g_pSubtitleOwner->Renderer.SetText(*CMainGameComponent::Get()->PFont, title, L"", text, noText, altText, 0x84, 0.0f, false, true);
++        CPlayerGui::Get().GetSubtitleRenderer().SetText(*CMainGameComponent::Get()->PFont, title, L"", text, noText, altText, 0x84, 0.0f, false, true);
+         CGameEvent event(9);
+         event.SetData(false);
+         CMainGameComponent::Get()->AddGameEvent(event);
+diff --git a/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterYesNo_005eaf30.cpp b/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterYesNo_005eaf30.cpp
+index 0f75efc359..d91b9bf1a7 100644
+--- a/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterYesNo_005eaf30.cpp
++++ b/rebuild/src/compiled/00/5e/CTCTavernGame_SetStateAfterYesNo_005eaf30.cpp
+@@ -17,22 +17,12 @@
+ // retail's first block); the event's bool payload goes through an inline by-value `SetData(T value)` (Copy(sizeof(T),
+ // &value)) so it is homed in its own aligned frame word and stored last, as retail; a named bool before the event
+ // gives a byte in a shared word (326v326).
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);           // 0x0099EBF0
+-    ~CCharString();                                            // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* PStringData;
+-    CWideString(const unsigned short* text);                   // 0x0099B6B0
+-    CWideString(const CWideString& other);
+-    ~CWideString();                                            // 0x0099B510
+-};
+-class CFontBank;
+-class CSubtitleRenderer { public:
+-    void SetText(const CFontBank& font, const CWideString& title, const CWideString& speaker, const CWideString& text,
+-                 const CWideString& altText, unsigned long flags, float time, bool b0, bool b1);   // 0x00492F69
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXT
++#include "engine/CPlayerGui.h"   // Get() reads CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass 0x013B8790 (Ego_r.pdb, FableWin.pdb)
+ struct CGameEventData {
+     unsigned char Bytes[0x24];
+ };
+@@ -57,19 +47,13 @@ private: public:
+     CFontBank*    PFont;                                       // +0x1614c
+     void AddGameEvent(const CGameEvent& event);                      // 0x0041649C (NF166 q11995: Ego_r.pdb / FableWin.pdb by const reference)
+ };
+-struct CSubtitleOwner { unsigned char _pad[0x18]; CSubtitleRenderer Renderer; };
+-extern CSubtitleOwner* g_pSubtitleOwner;                       // 0x013B8790
+ // Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernSkipYesNo): Ego_d.pdb data symbol (one PDB name set,
+ //   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FB00 / 0x0088FB10 write and read it); engine/CTCAIScratchpad.h declares
+ //   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+-#define CWideString CWideStringHdr   // the row keeps its own model below
+-#define CCharString CCharStringHdr
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCAIScratchpad.h"
+-#undef CWideString
+-#undef CCharString
+ // Naming (N3 S1_SIG3): Ego_r + FableWin ?SetStateAfterYesNo@CTCTavernGame@@IAEX...W4ETavernGameStates@1@...: protected, the enum nested.
+ class CTCTavernGame {
+ public:
+@@ -104,7 +88,7 @@ void CTCTavernGame::SetStateAfterYesNo(CWideString title, CWideString text, ETav
+         OnYesNoSkipped();
+     } else {
+         PlaySoundW("TAVERN_GAME_OBJECT_SELECTION_CHANGE");
+-        g_pSubtitleOwner->Renderer.SetText(*CMainGameComponent::Get()->PFont, title, L"", text, altText, 0x84, 0.0f, false, true);
++        CPlayerGui::Get().GetSubtitleRenderer().SetText(*CMainGameComponent::Get()->PFont, title, L"", text, altText, 0x84, 0.0f, false, true);
+         CGameEvent event(9);
+         event.SetData(false);
+         CMainGameComponent::Get()->AddGameEvent(event);
+diff --git a/rebuild/src/compiled/00/64/CStatBar_DrawStatBox_00645ce9.cpp b/rebuild/src/compiled/00/64/CStatBar_DrawStatBox_00645ce9.cpp
+index e38524c925..0368a2c241 100644
+--- a/rebuild/src/compiled/00/64/CStatBar_DrawStatBox_00645ce9.cpp
++++ b/rebuild/src/compiled/00/64/CStatBar_DrawStatBox_00645ce9.cpp
+@@ -55,6 +55,10 @@
+ #define FABLE_RETAIL_CPLAYERGUI
+ #define FABLE_RETAIL_CPLAYERGUI_GUIMODE
+ #define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_CPLAYERGUI_PEEKFONTBANK
+ #define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+ #define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW
+ #include "fable_string.h"
+@@ -73,8 +77,6 @@
+ #include "engine/CPlayerGuiDef.h"
+ #include "engine/NPlayerGui_CStatBar.h"
+ extern CDisplayManager* GPDisplayManager;                    // 0x013B8390
+-struct CGameUI { unsigned char _pad[0x138]; CFontBank* Font; };        // +0x138
+-extern CGameUI* g_pGameUI;                                              // 0x013B8790
+ 
+ void NPlayerGui::CStatBar::DrawStatBox(const CEnginePrimitivePrepareInfo& info, const CGraphicDataBank& graphic_bank,
+     const C2DVector& tl_pos, long icon_graphic, long border_graphic, long effect_index, const CWideString& stat_text,
+@@ -85,7 +87,7 @@ void NPlayerGui::CStatBar::DrawStatBox(const CEnginePrimitivePrepareInfo& info,
+     if (icon_graphic > 0) {
+         if (mirror) {
+             const CPlayerGuiDef* def = (&CPlayerGui::PeekGuiDef());
+-            CFontBank* font = g_pGameUI->Font;
++            const CFontBank* font = &CPlayerGui::Get().PeekFontBank();
+             C2DVector corner = tl_pos;
+             corner.X = (float)GPDisplayManager->GetRenderTargetDimensions().X - corner.X;
+             corner += def->StatBoxLeftOffset;
+diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCCrimeStatBar_DrawStatBarOnLeft_00646010.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCCrimeStatBar_DrawStatBarOnLeft_00646010.cpp
+index 9a614b6b49..7d2a9044c5 100644
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCCrimeStatBar_DrawStatBarOnLeft_00646010.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCCrimeStatBar_DrawStatBarOnLeft_00646010.cpp
+@@ -43,10 +43,10 @@ class CDisplayManager { public: const C2DExtentsI GetRenderTargetDimensions(); }
+ extern CDisplayManager* GPDisplayManager;                    // 0x013B8390
+ class CFontBank { public: float GetStringWidth(const CWideString& text) const; };   // 0x0048DA62
+ enum EEngine2DLayer { ENGINE_2D_LAYER_SUBTITLE = 0x43 };
+-struct CPlayerGui {
++class CPlayerGui { public:
+     void Draw2DText(const C2DVector& pos, const CWideString& text, const CFontBank& font, const CRGBColour& colour, float scale, EEngine2DLayer layer, bool flag);   // 0x00438010
+ };
+-extern CPlayerGui* g_pGameUI;                                              // 0x013B8790
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ struct CCrimeStatBarDef {
+     unsigned char   _pad000[0x424];
+     CRGBColour      TextColour;                                         // +0x424
+@@ -90,7 +90,7 @@ void CCrimeStatBar::DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo& info, c
+     textPos.X = (width - Font->GetStringWidth(GFIntToWideString((long)Value))) * 0.5f;
+     C2DVector screen;
+     GFACoordToVCoord(textPos, screen);
+-    CPlayerGui* gameUI = g_pGameUI;
++    CPlayerGui* gameUI = &CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get();
+     gameUI->Draw2DText(screen, GFIntToWideString((long)Value), *Font, CRGBColour(textColour.R, textColour.G, textColour.B, alpha), 1.0f, ENGINE_2D_LAYER_SUBTITLE, false);
+ }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfo_DrawOracleSymbols_0064f6dc.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfo_DrawOracleSymbols_0064f6dc.cpp
+index ce0abe580c..12c4777761 100644
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfo_DrawOracleSymbols_0064f6dc.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfo_DrawOracleSymbols_0064f6dc.cpp
+@@ -6,7 +6,7 @@
+ // Sprite ctor493AC2 exact 16-parameter signature donor49C7E3; full84byte PDB/native layout.
+ // Engine nativeVT12A0F3C slot23/+5C = B23BC0 SetPersistentPrimitive(handle&,constprimitive&,ulong), nonconst.
+ // Resize443F90; PeekGuiDef438570; alpha255 float1230014 and ftolBFEA70.
+-// Leaf: DrawOracleSymbols
++// Leaf: ?DrawOracleSymbols@DrawQuestNative@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+ #pragma optimize("y",off)
+ #pragma optimize("s",on)
+ // NF56 (round 7, queue q10427): OraclePrimitiveHandles is STLport 4.6.2 std::vector<CEnginePrimitiveHandle> (stlport/fable_containers.h,
+@@ -32,7 +32,8 @@ struct CEnginePrimitive2DSprite:CEnginePrimitive {C2DBoxF ClipBox;EEngine2DLayer
+ class CEnginePrimitiveHandle { public:int Unrecovered00;CEnginePersistentPrimitiveBase*Data;}; // actual PDB padding0 and CIVCountedPointer Data4
+ struct EngineMethods:CIEngine {typedef void(EngineMethods::*SetMethod)(CEnginePrimitiveHandle&,const CEnginePrimitive&,unsigned long);void SetPersistentPrimitive(CEnginePrimitiveHandle&h,const CEnginePrimitive&p,unsigned long f){(this->*static_cast<SetMethod*>(__vftable)[23])(h,p,f);}};
+ class CEnginePrimitivePrepareInfo { public:unsigned char Unrecovered00[0x34];EngineMethods*Engine;};
+-struct PlayerGuiAlphaView {unsigned char Unrecovered00[0x2a0];float Alpha;};extern PlayerGuiAlphaView*GlobalPlayerGui;
++struct PlayerGuiAlphaView {unsigned char Unrecovered00[0x2a0];float Alpha;};
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ struct GuiOracleDefView {unsigned char Unrecovered00[0x594];C2DVector OracleSymbolPos,OracleSymbolOffset;};GuiOracleDefView* __fastcall PeekGuiDef();namespace NPlayerGui{C2DVector __fastcall GFAnchorToTopRight(const C2DVector&);}using NPlayerGui::GFAnchorToTopRight;/*NF308: PDB scope*/
+ struct OracleNode {OracleNode*Next,*Previous;long Graphic;};
+ struct OracleList {OracleNode*Head;bool empty()const{return Head->Next==Head;}unsigned long size()const{unsigned long n=0;for(OracleNode*p=Head->Next;p!=Head;p=p->Next)++n;return n;}};
+@@ -49,5 +50,5 @@ FABLE_STATIC_ASSERT(offsetof(DrawQuestNative,OraclePrimitiveHandles)==0x44);
+ #endif
+ void DrawQuestNative::DrawOracleSymbols(const CEnginePrimitivePrepareInfo&info){
+  if(OracleSymbols.empty())return;Drawing=true;GuiOracleDefView*def=PeekGuiDef();OraclePrimitiveHandles.resize(OracleSymbols.size());C2DVector position=GFAnchorToTopRight(def->OracleSymbolPos);OracleNode*p=OracleSymbols.Head->Next;if(p==OracleSymbols.Head)return;unsigned long i=0;const C2DVector uvEnd(0,0),uvStart(0,0);
+- do{CEnginePrimitive2DSprite sprite(0,C2DVector(position),NativeOracleLayer,p->Graphic,0,NativeSpriteBlend,NativeNoInterpolation,0,0,(unsigned char)(GlobalPlayerGui->Alpha*255.0f),255,255,255,2,uvStart,uvEnd);info.Engine->SetPersistentPrimitive(OraclePrimitiveHandles[i],sprite,0xc0);p=p->Next;position+=def->OracleSymbolOffset;++i;}while(p!=OracleSymbols.Head);
++ do{CEnginePrimitive2DSprite sprite(0,C2DVector(position),NativeOracleLayer,p->Graphic,0,NativeSpriteBlend,NativeNoInterpolation,0,0,(unsigned char)(reinterpret_cast<PlayerGuiAlphaView&>(CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get()).Alpha*255.0f),255,255,255,2,uvStart,uvEnd);info.Engine->SetPersistentPrimitive(OraclePrimitiveHandles[i],sprite,0xc0);p=p->Next;position+=def->OracleSymbolOffset;++i;}while(p!=OracleSymbols.Head);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_DrawChangeText_00645f2e.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_DrawChangeText_00645f2e.cpp
+index 0c11611cd3..8cc0250f13 100644
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_DrawChangeText_00645f2e.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_DrawChangeText_00645f2e.cpp
+@@ -1,8 +1,8 @@
+ // NPlayerGui::CStatBar::DrawChangeText(const C2DVector&, const CWideString&, const CRGBColour&) -- draws a stat change text in the bar's font with the colour's alpha scaled by the game UI's global alpha
+ // Leaf: ?DrawChangeText@CStatBar@NPlayerGui@@IAEXABVC2DVector@@ABVCWideString@@ABVCRGBColour@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00645F2E, 95 bytes. Callees: __ftol2 @ 0x00BFEA70 (the scaled alpha),
+-// CGameUI::Draw2DText @ 0x00438010 (forwards to CDraw2DText::AddText @ 0x0064B6DA through the +0x238 member:
+-// pos, text, font, colour, scale, layer, flag). Global: the game UI singleton pointer @ 0x013B8790 (its float at
++// CPlayerGui::Draw2DText @ 0x00438010 (forwards to CDraw2DText::AddText @ 0x0064B6DA through the +0x238 member:
++// pos, text, font, colour, scale, layer, flag). Global: the player GUI singleton @ 0x013B8790 (its float at
+ // +0x2A0 is the global UI alpha).
+ // Layout: CStatBar's font pointer at +0x60. CRGBColour is the PDB's B, G, R, A byte record; the faded colour is a
+ // local the compiler homes in the colour argument's dead slot ([ebp+10h], also the int slot for `fild`).
+@@ -22,16 +22,14 @@ class CRGBColour { public:
+ 
+ enum EEngine2DLayer { ENGINE_2D_LAYER_TEXT = 0x43 };
+ 
+-struct CGameUI {
+-    unsigned char _pad00[0x2A0];
+-    float         m_globalAlpha;                  // +0x2A0
+-};
+-extern CGameUI* g_pGameUI;                         // 0x013B8790
+-
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x00438010 ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z (was ?Draw2DText@CGameUI@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z)
+-class CPlayerGui { public: void Draw2DText(C2DVector const&, CWideString const&, CFontBank const&, CRGBColour const&, float, EEngine2DLayer, bool); };
++class CPlayerGui { public: void Draw2DText(C2DVector const&, CWideString const&, CFontBank const&, CRGBColour const&, float, EEngine2DLayer, bool);
++    unsigned char _pad00[0x2A0];
++    float         Alpha;                          // +0x2A0
++};
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ namespace NPlayerGui {
+ 
+ class CStatBar { public:
+@@ -42,8 +40,8 @@ class CStatBar { public:
+ 
+ void CStatBar::DrawChangeText(const C2DVector& pos, const CWideString& text, const CRGBColour& colour)
+ {
+-    CRGBColour faded(colour.R, colour.G, colour.B, (unsigned char)(colour.A * g_pGameUI->m_globalAlpha));
+-    reinterpret_cast<CPlayerGui*>(g_pGameUI)->Draw2DText(pos, text, *(m_pFont), faded, 1.0f, ENGINE_2D_LAYER_TEXT, true);
++    CRGBColour faded(colour.R, colour.G, colour.B, (unsigned char)(colour.A * CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Alpha));
++    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Draw2DText(pos, text, *(m_pFont), faded, 1.0f, ENGINE_2D_LAYER_TEXT, true);
+ }
+ 
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_DrawStatBoxWithText_00646a46.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_DrawStatBoxWithText_00646a46.cpp
+index 3502594e13..cd31a57717 100644
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_DrawStatBoxWithText_00646a46.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCStatBar_DrawStatBoxWithText_00646a46.cpp
+@@ -8,9 +8,9 @@
+ // Callees: the static CStatBar::DrawStatBox 0x00645853 (__fastcall, info/handles passed through in ecx/edx; the landed
+ // 0x00645CE9 declaration), PeekGuiDef 0x00438570, GFACoordToVCoord(const C2DVector&, C2DVector&) 0x009E21D0 (__fastcall),
+ // CDisplayManager::GetRenderTargetDimensions 0x009BEDC0 (display 0x013B8390), GFAXToVX(float) 0x009E1DA0,
+-// CFontBank::GetVStringWidth 0x0043E4D0, CFontBank::Preload (virtual slot 4, +0x10; result dropped), CGameUI::Draw2DText
++// CFontBank::GetVStringWidth 0x0043E4D0, CFontBank::Preload (virtual slot 4, +0x10; result dropped), CPlayerGui::Draw2DText
+ // 0x00438010 (game UI 0x013B8790; the landed DrawChangeText 0x00645F2E declaration).
+-// Layout: CGameUI Font +0x138 (the landed DrawStatBox model); CPlayerGuiDef MoneyTextOffset at +0x4AC (Ego_r.pdb +0x4DC,
++// Layout: CPlayerGui PFont +0x138 (PeekFontBank, engine/CPlayerGui.h); CPlayerGuiDef MoneyTextOffset at +0x4AC (Ego_r.pdb +0x4DC,
+ // twelve PDB vectors 4 bytes wider before it); CRGBColour is the B, G, R, A byte record (constructor r, g, b, a).
+ // Shape: the font is read before PeekGuiDef; the actual-screen text position is a NAMED local built with the (x, y)
+ // constructor as `offset + pos` per coordinate (Y first, right to left; a temporary would share the later dimensions
+@@ -32,6 +32,10 @@
+ #define FABLE_RETAIL_CPLAYERGUI
+ #define FABLE_RETAIL_CPLAYERGUI_GUIMODE
+ #define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_CPLAYERGUI_PEEKFONTBANK
+ #define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+ #define FABLE_RETAIL_CFONTBANK
+ #define FABLE_RETAIL_CFONTBANK_VSTRINGWIDTH
+@@ -54,18 +58,12 @@ extern CDisplayManager* GPDisplayManager;                              // 0x013B
+ void FABLE_FASTCALL GFACoordToVCoord(const C2DVector& in, C2DVector& out);  // 0x009E21D0
+ float FABLE_FASTCALL GFAXToVX(float x);                                     // 0x009E1DA0
+ 
+-struct CGameUI {
+-    unsigned char _pad[0x138];
+-    CFontBank*    Font;                                                 // +0x138
+-};
+-extern CGameUI* g_pGameUI;                                              // 0x013B8790
+-
+ void FABLE_FASTCALL NPlayerGui::CStatBar::DrawStatBoxWithText(const CEnginePrimitivePrepareInfo& info,
+     std::vector<CEnginePrimitiveHandle>& handles, const C2DVector& pos, long graphic, const CWideString& text, long value,
+     unsigned char alpha, bool rightAlign)
+ {
+     DrawStatBox(info, handles, pos, graphic, text, value, alpha, rightAlign, false, true);
+-    CFontBank* font = g_pGameUI->Font;
++    const CFontBank* font = &CPlayerGui::Get().PeekFontBank();
+     const CPlayerGuiDef& def = CPlayerGui::PeekGuiDef();
+     C2DVector screenPos(def.MoneyTextOffset.X + pos.X, def.MoneyTextOffset.Y + pos.Y);
+     C2DVector textPos;
+@@ -74,5 +72,5 @@ void FABLE_FASTCALL NPlayerGui::CStatBar::DrawStatBoxWithText(const CEnginePrimi
+         textPos.X = GFAXToVX((float)GPDisplayManager->GetRenderTargetDimensions().X) - textPos.X
+                   - font->GetVStringWidth(text);
+     font->Preload(text, false);
+-    ((CPlayerGui*)g_pGameUI)->Draw2DText(textPos, text, *(CFontBank const*)font, CRGBColour(255, 255, 255, 255), 1.0f, ENGINE_2D_LAYER_0, false);
++    CPlayerGui::Get().Draw2DText(textPos, text, *font, CRGBColour(255, 255, 255, 255), 1.0f, ENGINE_2D_LAYER_0, false);
+ }
+diff --git a/rebuild/src/compiled/00/77/CTCHeroCentre_OnHeroCloseDoor_0077d3e0.cpp b/rebuild/src/compiled/00/77/CTCHeroCentre_OnHeroCloseDoor_0077d3e0.cpp
+index 85ca3ef223..d72efaef29 100644
+--- a/rebuild/src/compiled/00/77/CTCHeroCentre_OnHeroCloseDoor_0077d3e0.cpp
++++ b/rebuild/src/compiled/00/77/CTCHeroCentre_OnHeroCloseDoor_0077d3e0.cpp
+@@ -3,8 +3,7 @@ class CPlayerGui {
+ public:
+     void Open();   // 0x004374B0
+ };
+-struct CSingletonTarget;
+-extern CSingletonTarget* g_singleton_13b8790;
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ 
+ class CTCHeroCentre { public: void OnHeroCloseDoor(); public:
+     char pad[0x10];
+@@ -16,7 +15,7 @@ void CTCHeroCentre::OnHeroCloseDoor()
+     switch (this->CurrentGUIMode) {
+     case 1:
+         this->CurrentGUIMode = 0;
+-        ((CPlayerGui*)(g_singleton_13b8790))->Open();
++        CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Open();
+         break;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_DisplayGameInfoText_00892a80.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_DisplayGameInfoText_00892a80.cpp
+index 5425804687..f7a713b5da 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_DisplayGameInfoText_00892a80.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_DisplayGameInfoText_00892a80.cpp
+@@ -24,7 +24,7 @@ class CFontBank;
+ class CSubtitleRenderer { public: void SetText(CFontBank const&a0, CWideString const&a1, CWideString const&a2, CWideString const&a3, CWideString const&a4, CWideString const&a5, unsigned long a6, float a7, bool a8, bool a9); private:   // 0x00492973
+ };
+ struct CMainGameComponentFontView { unsigned char _prefix[0x1614c]; CFontBank* Font; };   // +0x1614C
+-extern CPlayerGui* g_pPlayerGui;                        // 0x013B8790
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ struct CGameScriptInterface_Methods : CGameScriptInterface {
+ 
+ };
+@@ -35,5 +35,5 @@ void CGameScriptInterface::DisplayGameInfoText(const CWideString& text) const
+     CWideString c(L"");
+     CWideString b(L"");
+     CWideString a(L"");
+-    reinterpret_cast<CSubtitleRenderer*>(g_pPlayerGui->SubtitleRenderer)->SetText(*(reinterpret_cast<CMainGameComponentFontView*>(Component)->Font), text, a, b, c, d, 0x2a, 0.0f, true, true);
++    reinterpret_cast<CSubtitleRenderer*>(CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SubtitleRenderer)->SetText(*(reinterpret_cast<CMainGameComponentFontView*>(Component)->Font), text, a, b, c, d, 0x2a, 0.0f, true, true);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_DisplayGameInfo_008929d0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_DisplayGameInfo_008929d0.cpp
+index dbbd9fd8e9..32458f8f27 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_DisplayGameInfo_008929d0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_DisplayGameInfo_008929d0.cpp
+@@ -26,7 +26,7 @@ class CSubtitleRenderer { public:
+                  unsigned long colour, float time, bool b1, bool b2);   // 0x00493049
+ };
+ struct CMainGameComponentFontView { unsigned char _prefix[0x1614c]; CFontBank* Font; };   // +0x1614C
+-extern CPlayerGui* g_pPlayerGui;                        // 0x013B8790
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ struct CGameScriptInterface_Methods : CGameScriptInterface {
+ 
+ };
+@@ -37,6 +37,6 @@ void CGameScriptInterface::DisplayGameInfo(const CCharString& text) const
+     CCharString c("");
+     CCharString b("");
+     CCharString a("");
+-    reinterpret_cast<CSubtitleRenderer*>(g_pPlayerGui->SubtitleRenderer)->SetText(
++    reinterpret_cast<CSubtitleRenderer*>(CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SubtitleRenderer)->SetText(
+         *reinterpret_cast<CMainGameComponentFontView*>(Component)->Font, text, a, b, c, d, 0x2a, 0.0f, true, true);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_HeroReceiveMessageFromGuildMaster_008918c0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_HeroReceiveMessageFromGuildMaster_008918c0.cpp
+index 55ed3c379a..8e5ed22d92 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_HeroReceiveMessageFromGuildMaster_008918c0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_HeroReceiveMessageFromGuildMaster_008918c0.cpp
+@@ -164,7 +164,7 @@ struct CGameUI_Retail {                          // the game UI singleton behind
+     CMiniMapDisplay_Retail* GetMiniMapDisplay(); // 0x00437CE0 (+0x160 -> +0x28; the label "CVertexBufferWin32::DoSizeof" is propagated)
+     void ShowOnScreenMessage(const CWideString& text, long a, long b, long c);   // 0x0043A2A0 (labelled ShowOnScreenMessage_FormatDisplay)
+ };
+-extern CGameUI_Retail* g_pGameUI_013b8790;      // 0x013B8790
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ struct CMainGameComponent_Retail {
+     unsigned char    _pad[0x1614c];
+     CFontBank_Retail* m_pFontBank;               // +0x1614c
+@@ -194,7 +194,7 @@ void CGameScriptInterface::HeroReceiveMessageFromGuildMaster(const CCharString&
+         }
+         if (allowed) {
+             long id = GetScriptSpriteBySymbol(symbol);
+-            ((CPlayerGui*)g_pGameUI_013b8790)->AddGuildSealMessage(text, id, flag);
++            CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().AddGuildSealMessage(text, id, flag);
+         }
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_IsCreatureGenerationEnabledForRegion_00892d80.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_IsCreatureGenerationEnabledForRegion_00892d80.cpp
+index c99226c54e..1458eb75e4 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_IsCreatureGenerationEnabledForRegion_00892d80.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_IsCreatureGenerationEnabledForRegion_00892d80.cpp
+@@ -3,7 +3,7 @@
+ // Callees: the quest-manager test @ 0x004AFC60 on the global @ 0x013B89FC (labelled COptimisedPrimitive::DetectFoldOver, propagated), CCharString::operator!=(const char*) @ 0x0099E960 ("" @ 0x0122D70E),
+ // CWorld virtual slot 13 (PeekWorldMap, +0x34), CWorldMap::GetRegionNumberFromName @ 0x004FC210, CWorld virtual slot 12 (GetWorldMap, +0x30), the region record getter @ 0x004FB490.
+ // Shape: the first test returns the callee's own false `al`.
+-// Leaf: IsCreatureGenerationEnabledForRegion
++// Leaf: ?IsCreatureGenerationEnabledForRegion@CGameScriptInterface@@UBE_NABVCCharString@@@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ #include "fable_compiler.h"
+ #include <string.h>
+@@ -144,18 +144,11 @@ struct CRegionDef_Retail {                          // a counted def object (cou
+     unsigned char _pad08[0x6c];
+     CDefString    m_wanderingPopulationScriptDef;   // +0x74
+ };
+-template<class T> class CCountedPointer { public:
+-    T* Data;
+-    CCountedPointer(const CCountedPointer& other) : Data(other.Data) { if (Data) ++Data->m_refCount; }
+-    ~CCountedPointer() { if (Data && --Data->m_refCount == 0) Data->DeleteThis(); }
+-    T* operator->() const { return Data; }
+-    bool IsNull() const { return Data == 0; }
+-};
+ class CRegion { public:                             // 0x58-byte world-map region record
+     unsigned char _pad00[0x18];
+     CCharString   m_name;                           // +0x18
+     unsigned char _pad1c[8];
+-    CCountedPointer<CRegionDef_Retail> m_pDef;      // +0x24
++    CRegionDef_Retail* m_pDef;                      // +0x24 (one word: a counted def pointer)
+     unsigned char _pad28[0x2d];
+     bool          m_creatureGenerationEnabled;      // +0x55
+ };
+@@ -185,9 +178,6 @@ class CWorld { public:
+     unsigned char                _pad64[0x70];
+     bool                         m_creatureGeneratorsEnabled;   // +0xd4 (global switch)
+ };
+-struct CQuestManager_Retail {
+-};
+-extern CQuestManager_Retail* g_pQuestManager;       // 0x013B89FC
+ class CWorld;
+ struct CDefinitionManager_Retail;
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+@@ -199,9 +189,10 @@ struct CDefinitionManager_Retail;
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x004AFC60 ?IsCreatureGenerationEnabled@CQuestManager@@QBE_NXZ (was ?IsCreatureGenerationAllowed@CQuestManager_Retail@@QAE_NXZ)
+ class CQuestManager { public: bool IsCreatureGenerationEnabled() const; };
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (Ego_r.pdb, FableWin.pdb)
+ bool CGameScriptInterface::IsCreatureGenerationEnabledForRegion(const CCharString& regionName) const
+ {
+-    if (!reinterpret_cast<const CQuestManager*>(g_pQuestManager)->IsCreatureGenerationEnabled())
++    if (!CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().IsCreatureGenerationEnabled())
+         return false;
+     if (regionName != "") {
+         long region = World->PeekWorldMap().GetRegionNumberFromName(regionName);
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_RemoveAllQuestInfoElements_00891c30.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_RemoveAllQuestInfoElements_00891c30.cpp
+index 7aef5ff1d6..9b9c25582c 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_RemoveAllQuestInfoElements_00891c30.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_RemoveAllQuestInfoElements_00891c30.cpp
+@@ -3,14 +3,15 @@
+ //   free stand-in ?CGameScriptInterface_RemoveAllQuestInfoElements@@YIXPAX@Z); the retail RTTI vftable placement (ghidra_out/labels_rtti_port.tsv) names this PDB member here.
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"   // switch route: the real class model
+-struct QuestMgr;
+ // Naming (NF481 gen): 0x00647319 ?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ (was ?QuestMgr_RemoveAll@@YIXPAUQuestMgr@@@Z, MEMBER)
+ namespace NPlayerGui { class CDrawQuestInfo { public: void Clear(void); }; }  /* NF481: PDB declaration (bodiless, r3) */
+ 
+-struct GameObj;
+-extern GameObj* g_gameObj;
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_QUEST_DRAW
++#include "engine/CPlayerGui.h"   // Get() reads CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass 0x013B8790 (Ego_r.pdb, FableWin.pdb)
+ 
+ void CGameScriptInterface::RemoveAllQuestInfoElements() const
+ {
+-    reinterpret_cast<NPlayerGui::CDrawQuestInfo*>(*(QuestMgr**)((char*)g_gameObj + 0x1c8))->Clear();
++    CPlayerGui::Get().GetQuestInfo().Clear();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_SetCutsceneActionMode_008922c0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_SetCutsceneActionMode_008922c0.cpp
+index ff01de423f..e997377fbd 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_SetCutsceneActionMode_008922c0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_SetCutsceneActionMode_008922c0.cpp
+@@ -2,12 +2,12 @@
+ #define FABLE_RETAIL_NSCRIPT   // alias route: engine/CGameScriptInterface.h declares SetCutsceneActionMode under this class-model switch
+ #include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
+ class CCharString;
+-struct Inner { void SetMode(bool, const CCharString&); };
+-extern Inner* g_cutscene;
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x004908DA ?SetCutsceneActionMode@CSubtitleRenderer@@QAEX_NABVCCharString@@@Z (was ?SetMode@Inner@@QAEX_NABVCCharString@@@Z)
+ class CSubtitleRenderer { public: void SetCutsceneActionMode(bool, CCharString const&); };
++#include "engine/CPlayerGui.h"   // SubtitleRenderer +0x18
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ void CGameScriptInterface::SetCutsceneActionMode(bool a, const CCharString& name) const {
+-    reinterpret_cast<CSubtitleRenderer*>(((Inner*)((char*)g_cutscene + 0x18)))->SetCutsceneActionMode(a, name);
++    reinterpret_cast<CSubtitleRenderer*>(CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SubtitleRenderer)->SetCutsceneActionMode(a, name);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_SetCutsceneMode_0089d600.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_SetCutsceneMode_0089d600.cpp
+index 73d14b26ce..cfdae0b9a1 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_SetCutsceneMode_0089d600.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_SetCutsceneMode_0089d600.cpp
+@@ -1,6 +1,6 @@
+ // CGameScriptInterface::SetCutsceneMode(bool inCutscene, bool flag) const -- tell the player GUI's subtitle renderer about the cutscene, store the GUI's +0xf8 flag, reset the live hero's kind-0x30 component and forward the mode to the virtual at slot 400
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0089D600, length 142 bytes.
+-// Callees: CSubtitleRenderer::SetAsInCutscene @ 0x0049319C (g_pPlayerGui @ 0x013B8790, member at +0x18), CPlayerManager::GetMainPlayer @ 0x00449970
++// Callees: CSubtitleRenderer::SetAsInCutscene @ 0x0049319C (the player GUI singleton @ 0x013B8790, member at +0x18), CPlayerManager::GetMainPlayer @ 0x00449970
+ //          (Component +0x08 -> +0x1c), CPlayer::GetPControlledCreature @ 0x00487DC0, the component-map LowerBound @ 0x0040F020,
+ //          the kind-0x30 component's reset @ 0x007338A0 (manifest "CAIStateGroup_MinionReactToNoise::Cleanup" is propagated),
+ //          this's virtual slot 400 (+0x640, 0x00890B90 SetEnvironmentalEffectsAlwaysUpdate in the landed naming).
+@@ -101,16 +101,9 @@ FABLE_FORCEINLINE bool IsThingAlive(const CScriptThing& thing)   // the thing ex
+     CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
+     return t && !t->m_dead;
+ }
+-class CSubtitleRenderer { public: public:
+-    void SetAsInCutscene(bool);   // 0x0049319C
+-};   // 0x0049319C
+-struct CPlayerGuiCalls_Retail {
+-    unsigned char _pad[0x18];
+-    CSubtitleRenderer m_subtitles;          // +0x18
+-    unsigned char _pad19[0xf8 - 0x19];
+-    bool m_inCutscene;                             // +0xf8
+-};
+-extern CPlayerGuiCalls_Retail* g_pPlayerGui;       // 0x013B8790
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CSUBTITLERENDERER_CUTSCENE
++#include "engine/CPlayerGui.h"   // Get() reads CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass 0x013B8790 (Ego_r.pdb, FableWin.pdb)
+ struct CMainGameComponent_Retail {
+     unsigned char _pad[0x1c];
+     CPlayerManager* PlayerManager;          // +0x1c
+@@ -125,8 +118,8 @@ class CTCCombat { public: public:
+ 
+ void CGameScriptInterface::SetCutsceneMode(bool inCutscene, bool flag) const
+ {
+-    g_pPlayerGui->m_subtitles.SetAsInCutscene(inCutscene);
+-    g_pPlayerGui->m_inCutscene = flag;
++    CPlayerGui::Get().GetSubtitleRenderer().SetAsInCutscene(inCutscene);
++    CPlayerGui::Get().GetSubtitleRenderer().SetCutsceneAsSkippable(flag);
+     CThing_Retail* hero = ((CMainGameComponent_Retail*)Component)->PlayerManager->GetMainPlayer().GetPControlledCreature();
+     if (hero && !hero->m_dead && hero->HasTC(0x30))
+         ((CTCCombat*)GetTC(hero, 0x30))->UnsetBlocking();
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_SetHUDEnabled_00892050.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_SetHUDEnabled_00892050.cpp
+index 34d0a7ca07..32711f544c 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_SetHUDEnabled_00892050.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_SetHUDEnabled_00892050.cpp
+@@ -4,16 +4,15 @@
+ #define FABLE_RETAIL_CPLAYERGUI_FORCEOPEN_DECL
+ #include "engine/CGameScriptInterface.h"
+ #include "engine/CPlayerGui.h"
+-struct CHud;
+-extern CHud* g_hud;
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ 
+ 
+ 
+ void CGameScriptInterface::SetHUDEnabled(bool enabled) const
+ {
+     if (enabled)
+-        ((CPlayerGui*)g_hud)->ForceOpen();
++        CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().ForceOpen();
+     else
+-        ((CPlayerGui*)g_hud)->ForceClose();
++        CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().ForceClose();
+ }
+ // Flatten route (flatten_pilot v4, NF324): CGameScriptInterface_SetHUDEnabled -> CGameScriptInterface::SetHUDEnabled, the RTTI-placed PDB member; class model: engine/CGameScriptInterface.h under FABLE_RETAIL_NSCRIPT.
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_SetQuestInfoName_00891940.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_SetQuestInfoName_00891940.cpp
+index 2c4dfef949..e1712b22b7 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_SetQuestInfoName_00891940.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_SetQuestInfoName_00891940.cpp
+@@ -99,9 +99,9 @@ class CDrawQuestInfo { public:
+ class CPlayerGui { public:
+     unsigned char _pad000[0x1c8];
+     CCountedPointer<NPlayerGui::CDrawQuestInfo> PDrawQuestInfo;   // +0x1C8
+-    NPlayerGui::CDrawQuestInfo& GetQuestInfo() { return *PDrawQuestInfo.Data; }
++    NPlayerGui::CDrawQuestInfo& GetQuestInfo() { return *PDrawQuestInfo; }
+ };
+-extern CPlayerGui* g_pPlayerGui;                    // 0x013B8790
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ 
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+@@ -114,6 +114,6 @@ void CGameScriptInterface::SetQuestInfoName(const char* symbol) const
+     unsigned long tag = bank->FindIndexBySymbolCRC(CCharString(symbol, -1).GetCRC());
+     if (tag > 0) {
+         CIVCountedPointer<const NGameText::CTextEntry> entry = bank->GetPTextEntry(tag, true);
+-        g_pPlayerGui->GetQuestInfo().Name = entry->GetText();
++        CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetQuestInfo().Name = entry->GetText();
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_SetQuestInfoText_00891a00.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_SetQuestInfoText_00891a00.cpp
+index b6079fa401..c5dc0d22ab 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_SetQuestInfoText_00891a00.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_SetQuestInfoText_00891a00.cpp
+@@ -99,9 +99,9 @@ class CDrawQuestInfo { public:
+ class CPlayerGui { public:
+     unsigned char _pad000[0x1c8];
+     CCountedPointer<NPlayerGui::CDrawQuestInfo> PDrawQuestInfo;   // +0x1C8
+-    NPlayerGui::CDrawQuestInfo& GetQuestInfo() { return *PDrawQuestInfo.Data; }
++    NPlayerGui::CDrawQuestInfo& GetQuestInfo() { return *PDrawQuestInfo; }
+ };
+-extern CPlayerGui* g_pPlayerGui;                    // 0x013B8790
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ 
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+@@ -114,6 +114,6 @@ void CGameScriptInterface::SetQuestInfoText(const char* symbol) const
+     unsigned long tag = bank->FindIndexBySymbolCRC(CCharString(symbol, -1).GetCRC());
+     if (tag > 0) {
+         CIVCountedPointer<const NGameText::CTextEntry> entry = bank->GetPTextEntry(tag, true);
+-        g_pPlayerGui->GetQuestInfo().Text = entry->GetText();
++        CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetQuestInfo().Text = entry->GetText();
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_SetRegionExitAsActive_0089eec0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_SetRegionExitAsActive_0089eec0.cpp
+index 45f1955de1..ecaf485d9d 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_SetRegionExitAsActive_0089eec0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_SetRegionExitAsActive_0089eec0.cpp
+@@ -56,8 +56,8 @@ struct CRegionExit_Retail {
+ class CPlayerGui { public:
+     void UpdateMiniMapMarkers(bool flag);          // 0x004378C0
+ };
+-extern CPlayerGui* g_pPlayerGui;                   // 0x013B8790
+ #include "engine/CCountedPointer.h"
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptThing.h"
+@@ -88,7 +88,7 @@ void CGameScriptInterface::SetRegionExitAsActive(const CScriptThing& thing, bool
+         CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
+         if (t->HasTC(100)) {
+             ((CRegionExit_Retail*)t->m_pRegionLink)->m_active = active;
+-            g_pPlayerGui->UpdateMiniMapMarkers(false);
++            CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().UpdateMiniMapMarkers(false);
+         }
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_ShowOnScreenMessage_00892810.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_ShowOnScreenMessage_00892810.cpp
+index 4a7e131a1a..fcd92535e6 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_ShowOnScreenMessage_00892810.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_ShowOnScreenMessage_00892810.cpp
+@@ -1,10 +1,10 @@
+ // CGameScriptInterface::ShowOnScreenMessage(const C2DVector& position, const CCharString& text, const CRGBColour& colour, const CCharString& fontName) const -- show the text through the game UI singleton (0x013B8790, 0x0043A2A0) as a wide string (CCharString::ToWideString @ 0x0099E480) with the three other arguments; the temporary is destroyed afterwards (0x0099B510)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00892810, length 55 bytes.
+-// Callees: CCharString::ToWideString @ 0x0099E480 (hidden result pointer), the game UI call @ 0x0043A2A0 (labelled ShowOnScreenMessage_FormatDisplay), CWideString::~CWideString @ 0x0099B510. Shape: no frame: the wide temporary is homed in the dead slot of the last argument, the UI pointer taken into esi before the pushes, `ret 10h`.
++// Callees: CCharString::ToWideString @ 0x0099E480 (hidden result pointer), CPlayerGui::AddScriptScreenText @ 0x0043A2A0, CWideString::~CWideString @ 0x0099B510. Shape: no frame: the wide temporary is homed in the dead slot of the last argument, the UI pointer taken into esi before the pushes, `ret 10h`.
+ // Leaf: ?ShowOnScreenMessage@CGameScriptInterface@@UBEXABVC2DVector@@ABVCCharString@@ABVCRGBColour@@1@Z
+ // Name fix (PLAN3 S2_E2Y, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CGameScriptInterface);
+ //   the local model declares it public virtual const, taking the PDB (const C2DVector&, const CCharString&, const CRGBColour&, const CCharString&) (forward-declared;
+-//   the third of the three overloads: 0x00892780 and 0x008927B0 hold the other two, in Ego_r order); its stand-in callee keeps its HEAD spelling and takes the reference's address as the same 32-bit word it took before (same code).
++//   the third of the three overloads: 0x00892780 and 0x008927B0 hold the other two, in Ego_r order); its callee is CPlayerGui::AddScriptScreenText (Ego_r.pdb, FableWin.pdb).
+ struct CDisplayEngine_Retail;
+ struct CPlayerManager_Retail;
+ struct CMainGameComponent_Retail;
+@@ -34,29 +34,9 @@ class CCharString { public:
+ struct CThing_Retail;
+ struct CFontBank_Retail;
+ class CRGBColour;
+-struct CSubtitleRenderer_Retail {               // embedded at CGameUI+0x18 (`add ecx,18h`)
+-    void SetText(CFontBank_Retail* font, const CCharString& text, unsigned long colour, float time, bool a, bool b);   // 0x00492ED1
+-    void SetText(CFontBank_Retail* font, const CCharString& text, const CCharString& name, const CCharString& a, const CCharString& b, unsigned long colour, float time, bool c, bool d);   // 0x00492FB4
+-};
+-struct CMiniMapDisplay_Retail {
+-    void AddMarker(CThing_Retail* thing, long id);         // 0x0082A890 (CMiniMapDisplay::AddMarker)
+-    void SetMarkerGraphic(CThing_Retail* thing, long id);  // 0x0082A340 (CMiniMapDisplay::SetMarkerGraphic)
+-    void RemoveMarker(CThing_Retail* thing);               // 0x0082A380 (the label is propagated)
+-};
+-struct CDrawQuestInfo_Retail {
+-    long AddBarHealth(CThing_Retail* thing, const CRGBColour& colour, const CCharString& name, float value);   // 0x0064F885 (CDrawQuestInfo::AddBarHealth)
+-};
+-struct CGameUI_Retail {                          // the game UI singleton behind the pointer at 0x013B8790
+-    unsigned char            _pad00[0x18];
+-    CSubtitleRenderer_Retail m_subtitles;        // +0x18
+-    unsigned char            _pad19[0x1af];
+-    CDrawQuestInfo_Retail*   m_pQuestInfo;       // +0x1c8
+-    CDrawQuestInfo_Retail* GetQuestInfo() { return m_pQuestInfo; }
+-    CMiniMapDisplay_Retail* GetMiniMapDisplay(); // 0x00437CE0 (+0x160 -> +0x28; the label "CVertexBufferWin32::DoSizeof" is propagated)
+-    void ShowGuildMasterMessage(const CCharString& text, long id, bool flag);   // 0x00437800 (the label is propagated)
+-    void ShowOnScreenMessage(const CWideString& text, long a, long b, long c);   // 0x0043A2A0 (labelled ShowOnScreenMessage_FormatDisplay)
+-};
+-extern CGameUI_Retail* g_pGameUI_013b8790;      // 0x013B8790
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_ADDSCRIPTSCREENTEXT_DECL
++#include "engine/CPlayerGui.h"   // Get() reads CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass 0x013B8790 (Ego_r.pdb, FableWin.pdb)
+ struct CMainGameComponent_Retail {
+     unsigned char    _pad[0x1614c];
+     CFontBank_Retail* m_pFontBank;               // +0x1614c
+@@ -78,6 +58,5 @@ public:
+ 
+ void CGameScriptInterface::ShowOnScreenMessage(const C2DVector& position, const CCharString& text, const CRGBColour& colour, const CCharString& fontName) const
+ {
+-    CGameUI_Retail* ui = g_pGameUI_013b8790;
+-    ui->ShowOnScreenMessage(text.ToWideString(), reinterpret_cast<long>(&position), reinterpret_cast<long>(&colour), reinterpret_cast<long>(&fontName));
++    CPlayerGui::Get().AddScriptScreenText(text.ToWideString(), position, colour, fontName);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetPerceivingHeroEntityList_008a8440.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetPerceivingHeroEntityList_008a8440.cpp
+index 7a69c1785f..f35e61e0da 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetPerceivingHeroEntityList_008a8440.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetPerceivingHeroEntityList_008a8440.cpp
+@@ -38,15 +38,14 @@ struct ThingVector{CThingNative **Start,**Finish,**Capacity;ThingVector():Start(
+ //   PDrawPerceivers +0x1B8); declared by the shared header (opt-in). The row keeps its three-pointer view of the output vector.
+ #define FABLE_RETAIL_CPLAYERGUI_GETPERCEIVEDTHINGS
+ #include "engine/CPlayerGui.h" //00437910 ->0064D3A5 via gui+1B8
+-struct HeroPerceptionManager;
+-extern HeroPerceptionManager* g_HeroPerceptionManager; //013B8790 (the player GUI; the global keeps its landed spelling)
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x004C7E50 ?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ (was ?GetScriptThing@CThingNative@@QAE?AVCScriptThing@@XZ)
+ class CThing { public: CScriptThing GetScriptThing() const; };
+ bool CGameScriptInterface::GetPerceivingHeroEntityList(std::vector<CScriptThing>& output)const{
+  bool found=false;output.erase(output.begin(),output.end());CThingPlayerCreature* hero=PlayerManager->GetMainPlayer().GetPControlledCreature();if(hero&&!(hero->DeletedFlags&1)){
+- ThingVector things;reinterpret_cast<CPlayerGui*>(g_HeroPerceptionManager)->GetPerceivedThings(reinterpret_cast<std::vector<const CThing*>&>(things));for(CThingNative** it=things.Start;it!=things.Finish;++it){CThingNative* thing=*it;if(thing&&!(thing->DeletedFlags&1)&&(thing->UsingComponents[1]&0x100000)){
++ ThingVector things;CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetPerceivedThings(reinterpret_cast<std::vector<const CThing*>&>(things));for(CThingNative** it=things.Start;it!=things.Finish;++it){CThingNative* thing=*it;if(thing&&!(thing->DeletedFlags&1)&&(thing->UsingComponents[1]&0x100000)){
+  const ComponentMap* map=&thing->Components;const ComponentEntry* entry=map->LowerBound((ETCInterfaceType)52);const ComponentEntry* end=map->Finish;const CTCPerceiveThing* perceive=static_cast<CTCPerceiveThing*>(((void*)(entry==end||entry->first>52?end:entry)->second));if(perceive->LineOfSight||perceive->AwarenessTimer!=0.0f||perceive->ExtendedLineOfSight){output.push_back(reinterpret_cast<const CThing*>(thing)->GetScriptThing());found=true;}
+  }}
+  }return found;
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorBase_PublishAlignment_00a643b0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorBase_PublishAlignment_00a643b0.cpp
+index 72458e29ef..8c524222f7 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorBase_PublishAlignment_00a643b0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorBase_PublishAlignment_00a643b0.cpp
+@@ -1,23 +1,19 @@
+-// CMemoryAllocatorBase::PublishAlignment() -- copy this allocator's AlignmentShift and Alignment into the two allocator-module globals the area helpers read
+-// Leaf: PublishAlignment
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A643B0, 24 bytes, `ret`. Unreferenced out-of-line copy of an inline helper:
+-//   the same two stores open many CMemoryAllocatorVariableSize bodies (the globals 0x013D28D8 / 0x013D28D4 have 37
+-//   absolute references each in 0x00A64xxx-0x00A65xxx, e.g. the landed GetLargestFreeAreaSize 0x00A64500).
+-// Name: descriptive (catalogued FUN_00a643b0); the globals carry the alignment shift and the alignment of the
+-//   allocator currently being worked on (the landed sources model them as g_LastAllocatorChunkCounter_013d28d8 /
+-//   g_LastAllocatorUsage_013d28d4; the engine header names the source members Alignment +0xC14 / AlignmentShift +0xC18).
+-// Shape: AlignmentShift is stored first, then Alignment, each through its own register.
++// CMemoryAllocatorBase::SetCurrentAlignment() -- copy this allocator's AlignmentShift and Alignment into the class statics that the area helpers read
++// Leaf: ?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A643B0, 24 bytes, `ret`. Nothing in the image refers to this out-of-line copy: the same two
++//   stores open many CMemoryAllocatorVariableSize bodies, where the compiler expands it (first: GetNoFreeAreas 0x00A64530).
++// Name (ED4, 2026-12-26): FableWin.pdb ?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ (one PDB), in
++//   lib_memory_allocator_variable_size.obj. The statics 0x013D28D8 / 0x013D28D4 are ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA
++//   and ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb). Was the made-up CMemoryAllocatorBaseMethods::PublishAlignment
++//   over g_CurrentAlignmentShift / g_CurrentAlignment.
++// Shape: AlignmentShift is stored first, then Alignment, each through its own register. The body is the shared header's inline one, so
++//   this object and every object that expands it carry the same pick-any copy.
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
+ #include "engine/CMemoryAllocatorBase.h"
+ 
+-extern unsigned long g_CurrentAlignmentShift;     // 0x013D28D8
+-extern unsigned long g_CurrentAlignment;          // 0x013D28D4
+-
+-struct CMemoryAllocatorBaseMethods : CMemoryAllocatorBase {
+-    void PublishAlignment();
+-};
+-
+-void CMemoryAllocatorBaseMethods::PublishAlignment()
+-{
+-    g_CurrentAlignmentShift = AlignmentShift;
+-    g_CurrentAlignment = Alignment;
+-}
+\ No newline at end of file
++namespace {
++// Fidelity: scaffolding, not retail: the smallest use of the header's inline body, so this object emits it as a pick-any COMDAT
++// (as in the row 0x00A64C10). Internal to this file.
++void UseSetCurrentAlignment(CMemoryAllocatorBase& allocator) { allocator.SetCurrentAlignment(); }
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllAllocatedAreas_00a65260.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllAllocatedAreas_00a65260.cpp
+index b795b762fb..b788a9c0d4 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllAllocatedAreas_00a65260.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllAllocatedAreas_00a65260.cpp
+@@ -3,80 +3,23 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65260, 112 bytes (padding included).
+ // Shape: the alignment globals (0x013D28D8 shift, 0x013D28D4 alignment) are refreshed, then a nested
+ // walk over PFirstChunk (+0xc1c) / PNextChunk (+0x20) and each chunk's PFirstAllocatedArea (+0x30) /
+-// PNextArea list; each entry is GetDataStart(area) = area + ALIGNED_SIZE(sizeof(CMemoryArea)) computed
++// PNextArea list; each entry is GetDataStart(area) = area + GetHeaderSize() (32 rounded up) computed
+ // from the globals, which are re-read after every array store (the store may alias them). The
+ // capacity argument is not checked by this build.
+-struct CMemoryAreaChunk;
+-class CMemoryAllocatorVariableSize;
+-
+-// Process-wide copies of the active allocator's alignment, refreshed on entry to the allocator's
+-// public methods (0x013D28D4 alignment, 0x013D28D8 alignment shift).
+-extern unsigned long g_CurrentAlignment;        // 0x013D28D4
+-extern unsigned long g_CurrentAlignmentShift;   // 0x013D28D8
+-
+-// Round a header size up to the current alignment: ((size + align - 1) >> shift) << shift.
+-#define ALIGNED_SIZE(size) ((((size) + g_CurrentAlignment - 1) >> g_CurrentAlignmentShift) << g_CurrentAlignmentShift)
+-
+-struct CMemoryArea {                            // PDB: 32 bytes
+-    CMemoryArea*      PNextArea;                // +0x00
+-    CMemoryArea*      PRightChild;              // +0x04
+-    CMemoryArea*      PPreviousArea;            // +0x08
+-    CMemoryArea*      PParentArea;              // +0x0c
+-    CMemoryArea*      PLeftChild;               // +0x10
+-    CMemoryAreaChunk* PParentChunk;             // +0x14
+-    long              DataSize;                 // +0x18
+-    unsigned char     Colour;                   // +0x1c
+-    unsigned char     ID;                       // +0x1d
+-};
+-
+-struct CMemoryAreaChunk {                       // PDB: 52 bytes
+-    long              TotalDataSize;            // +0x00
+-    long              NoFreeAreas;              // +0x04
+-    long              NoAllocatedAreas;         // +0x08
+-    long              FreeDataSize;             // +0x0c
+-    long              LargestFreeAreaSize;      // +0x10
+-    long              SmallestFreeAreaSize;     // +0x14
+-    CMemoryAllocatorVariableSize* PParentAllocator;   // +0x18
+-    bool              Permanent;                // +0x1c
+-    bool              DemandPaged;              // +0x1d
+-    CMemoryAreaChunk* PNextChunk;               // +0x20
+-    CMemoryAreaChunk* PPreviousChunk;           // +0x24
+-    CMemoryArea*      PFirstFreeArea;           // +0x28
+-    CMemoryArea*      PLastFreeArea;            // +0x2c
+-    CMemoryArea*      PFirstAllocatedArea;      // +0x30
+-};
+-
+-struct CMemoryAllocatorBase {                   // PDB: 3100 bytes
+-    virtual void v00();
+-    unsigned char     PerformanceStats[0xc10];  // +0x04 CPerformanceStats
+-    unsigned long     Alignment;                // +0xc14
+-    unsigned long     AlignmentShift;           // +0xc18
+-};
+-
+-class CMemoryAllocatorVariableSize : public CMemoryAllocatorBase { public:   // PDB: 3128 bytes, vtable 0x0129DB1C
+-    CMemoryAreaChunk* PFirstChunk;              // +0xc1c
+-    long              MinChunkSize;             // +0xc20
+-    long              NoFreesSinceConsolidation;// +0xc24
+-    unsigned long     Flags;                    // +0xc28
+-    unsigned long     InternalFlags;            // +0xc2c
+-    unsigned long     ExtraMemUsedByOS;         // +0xc30
+-    CMemoryArea*      PTreeRoot;                // +0xc34
+-    virtual unsigned long GetAllAllocatedAreas(void** areas, unsigned long maxAreas);   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
+-};
+-
+-static inline void* GetDataStart(CMemoryArea* area)
+-{
+-    return (char*)area + ALIGNED_SIZE(sizeof(CMemoryArea));
+-}
++// Naming (ED4, 2026-12-26): 0x013D28D8 / 0x013D28D4 are the protected statics ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA and
++//   ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb), stored by the inline SetCurrentAlignment of
++//   engine/CMemoryAllocatorBase.h. The row uses the shared class.
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+ unsigned long CMemoryAllocatorVariableSize::GetAllAllocatedAreas(void** areas, unsigned long maxAreas)
+ {
+-    g_CurrentAlignmentShift = AlignmentShift;
+-    g_CurrentAlignment = Alignment;
++    SetCurrentAlignment();
+     unsigned long count = 0;
+     for (CMemoryAreaChunk* chunk = PFirstChunk; chunk; chunk = chunk->PNextChunk) {
+         for (CMemoryArea* area = chunk->PFirstAllocatedArea; area; area = area->PNextArea)
+-            areas[count++] = GetDataStart(area);
++            areas[count++] = area->GetDataStart();
+     }
+     return count;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllocatedArea_00a652d0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllocatedArea_00a652d0.cpp
+index 24ad98e014..4be9af1ae4 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllocatedArea_00a652d0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllocatedArea_00a652d0.cpp
+@@ -4,47 +4,28 @@
+ //   the catalog label agrees (twin of the landed CMemoryAllocatorFixedSize::GetAllocatedArea 0x00A66100).
+ // Layout: Ego_r.pdb CMemoryAllocatorBase Alignment +0xC14, AlignmentShift +0xC18; CMemoryAllocatorVariableSize PFirstChunk
+ //   +0xC1C; CMemoryAreaChunk PNextChunk +0x20, PFirstAllocatedArea +0x30; CMemoryArea PNextArea +0.
+-// Globals: 0x013D28D8 / 0x013D28D4 take AlignmentShift / Alignment (spelled as the landed siblings 0x00A651E0, 0x00A64560
+-//   spell them; the real static names are not in the PDB dumps).
++// Globals: 0x013D28D8 / 0x013D28D4 take AlignmentShift / Alignment.
+ // Shape: the members stored straight to the globals and the aligned header size read back FROM THE GLOBALS on the found
+ //   exit (VC forwards the stored registers: Alignment stays in ebx, the index is loaded lazily into edi); the local-copy form
+ //   of the landed GetAllocationSizeIncludingHeader swaps ebx/edi here. The count is compared with the index at the top of
+ //   the inner walk.
+-extern unsigned long g_LastAllocatorChunkCounter_013d28d8;   // 0x013D28D8
+-extern unsigned long g_LastAllocatorUsage_013d28d4;          // 0x013D28D4
+-
+-class CMemoryAllocatorVariableSize {
+-public:
+-    class CMemoryAreaChunk;
+-    class CMemoryArea {
+-    public:
+-        CMemoryArea* PNextArea;                         // +0x00
+-    };
+-    class CMemoryAreaChunk {
+-    public:
+-        unsigned char     _pad00[0x20];
+-        CMemoryAreaChunk* PNextChunk;                   // +0x20
+-        unsigned char     _pad24[0xc];
+-        CMemoryArea*      PFirstAllocatedArea;          // +0x30
+-    };
+-    virtual void* GetAllocatedArea(long index);
+-    unsigned char     _pad04[0xc10];
+-    unsigned long     Alignment;                        // +0xC14
+-    unsigned long     AlignmentShift;                   // +0xC18
+-    CMemoryAreaChunk* PFirstChunk;                      // +0xC1C
+-};
++// Naming (ED4, 2026-12-26): 0x013D28D8 / 0x013D28D4 are the protected statics ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA and
++//   ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb), stored by the inline SetCurrentAlignment of
++//   engine/CMemoryAllocatorBase.h. The row uses the shared class.
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+ void* CMemoryAllocatorVariableSize::GetAllocatedArea(long index)
+ {
+-    g_LastAllocatorChunkCounter_013d28d8 = AlignmentShift;
+-    g_LastAllocatorUsage_013d28d4 = Alignment;
++    SetCurrentAlignment();
+     long count = 0;
+     for (CMemoryAreaChunk* chunk = PFirstChunk; chunk; chunk = chunk->PNextChunk) {
+         for (CMemoryArea* area = chunk->PFirstAllocatedArea; area; area = area->PNextArea) {
+             if (count == index)
+-                return (char*)area + (((g_LastAllocatorUsage_013d28d4 + 0x1f) >> g_LastAllocatorChunkCounter_013d28d8) << g_LastAllocatorChunkCounter_013d28d8);
++                return area->GetDataStart();
+             ++count;
+         }
+     }
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllocationSizeIncludingHeader_00a651e0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllocationSizeIncludingHeader_00a651e0.cpp
+index eccf513576..0a2e976df3 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllocationSizeIncludingHeader_00a651e0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllocationSizeIncludingHeader_00a651e0.cpp
+@@ -1,27 +1,17 @@
+-// CMemoryAllocatorVariableSize::GetAllocationSizeIncludingHeader(void* block) -- publish the two usage counters to the statistics globals, then the size (+0x18) of the area header that precedes the block by the aligned header size (`(usage + 0x1f) >> shift << shift`) plus that header size
++// CMemoryAllocatorVariableSize::GetAllocationSizeIncludingHeader(void* block) -- publish the alignment to the class statics, then the size (+0x18) of the area header that precedes the block by the aligned header size (`(usage + 0x1f) >> shift << shift`) plus that header size
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A651E0, length 48 bytes.
+ // Leaf: ?GetAllocationSizeIncludingHeader@CMemoryAllocatorVariableSize@@UAEKPAX@Z
+ // Shape: `this` moved to eax so the shift count sits in cl, the rounded header size kept in edx for the add, `ret 4`.
+-struct SAreaHeader_00a651e0 {
+-    unsigned char _pad00[0x18];
+-    long          m_size;                          // +0x18
+-};
+-extern unsigned long g_LastAllocatorChunkCounter_013d28d8;   // 0x013D28D8
+-extern unsigned long g_LastAllocatorUsage_013d28d4;          // 0x013D28D4
+-
+-class CMemoryAllocatorVariableSize { public:
+-    unsigned char _pad00[0xc10];
+-    unsigned long m_usage;                         // +0xc14: the header size
+-    unsigned long m_alignmentShift;                // +0xc18
+-    virtual unsigned long GetAllocationSizeIncludingHeader(void* block);
+-};
++// Naming (ED4, 2026-12-26): 0x013D28D8 / 0x013D28D4 are the protected statics ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA and
++//   ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb), stored by the inline SetCurrentAlignment of
++//   engine/CMemoryAllocatorBase.h. The row uses the shared class.
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+ unsigned long CMemoryAllocatorVariableSize::GetAllocationSizeIncludingHeader(void* block)
+ {
+-    unsigned long shift = m_alignmentShift;
+-    g_LastAllocatorChunkCounter_013d28d8 = shift;
+-    unsigned long usage = m_usage;
+-    g_LastAllocatorUsage_013d28d4 = usage;
+-    unsigned long headerSize = ((usage + 0x1f) >> shift) << shift;
+-    return ((SAreaHeader_00a651e0*)((char*)block - headerSize))->m_size + headerSize;
+-}
+\ No newline at end of file
++    SetCurrentAlignment();
++    CMemoryArea* area = (CMemoryArea*)((char*)block - CMemoryArea::GetHeaderSize());
++    return area->DataSize + CMemoryArea::GetHeaderSize();
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllocationSize_00a651b0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllocationSize_00a651b0.cpp
+index 4d6eba3617..1d7c03aa54 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllocationSize_00a651b0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetAllocationSize_00a651b0.cpp
+@@ -1,27 +1,17 @@
+-// CMemoryAllocatorVariableSize::GetAllocationSize(void* block) -- publish the two usage counters to the statistics globals, then read the size (+0x18) of the area header that precedes the block by the aligned header size (`(usage + 0x1f) >> shift << shift`)
++// CMemoryAllocatorVariableSize::GetAllocationSize(void* block) -- publish the alignment to the class statics, then read the size (+0x18) of the area header that precedes the block by the aligned header size (`(usage + 0x1f) >> shift << shift`)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A651B0, length 48 bytes.
+ // Leaf: ?GetAllocationSize@CMemoryAllocatorVariableSize@@UAEKPAX@Z
+ // Shape: `this` moved to eax so the shift count sits in cl, `ret 4`.
+-struct SAreaHeader_00a651b0 {
+-    unsigned char _pad00[0x18];
+-    long          m_size;                          // +0x18
+-};
+-extern unsigned long g_LastAllocatorChunkCounter_013d28d8;   // 0x013D28D8
+-extern unsigned long g_LastAllocatorUsage_013d28d4;          // 0x013D28D4
+-
+-class CMemoryAllocatorVariableSize { public:
+-    unsigned char _pad00[0xc10];
+-    unsigned long m_usage;                         // +0xc14: the header size
+-    unsigned long m_alignmentShift;                // +0xc18
+-    virtual unsigned long GetAllocationSize(void* block);
+-};
++// Naming (ED4, 2026-12-26): 0x013D28D8 / 0x013D28D4 are the protected statics ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA and
++//   ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb), stored by the inline SetCurrentAlignment of
++//   engine/CMemoryAllocatorBase.h. The row uses the shared class.
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+ unsigned long CMemoryAllocatorVariableSize::GetAllocationSize(void* block)
+ {
+-    unsigned long shift = m_alignmentShift;
+-    g_LastAllocatorChunkCounter_013d28d8 = shift;
+-    unsigned long usage = m_usage;
+-    g_LastAllocatorUsage_013d28d4 = usage;
+-    SAreaHeader_00a651b0* header = (SAreaHeader_00a651b0*)((char*)block - (((usage + 0x1f) >> shift) << shift));
+-    return header->m_size;
+-}
+\ No newline at end of file
++    SetCurrentAlignment();
++    CMemoryArea* area = (CMemoryArea*)((char*)block - CMemoryArea::GetHeaderSize());
++    return area->DataSize;
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetNoAllocatedAreas_00a64560.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetNoAllocatedAreas_00a64560.cpp
+index 4f60af1857..1363e98aa9 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetNoAllocatedAreas_00a64560.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetNoAllocatedAreas_00a64560.cpp
+@@ -1,35 +1,19 @@
+-// CMemoryAllocatorVariableSize::GetNoAllocatedAreas() -- publish the two usage counters (+0xc18 / +0xc14) to the allocator statistics globals (0x013D28D8 / 0x013D28D4), walk the chunk list (+0xc1c, next at +0x20) without counting anything, and return 0 (the per-chunk count was compiled out)
++// CMemoryAllocatorVariableSize::GetNoAllocatedAreas() -- publish the alignment shift and the alignment (+0xc18 / +0xc14) to the class statics (0x013D28D8 / 0x013D28D4), walk the chunk list (+0xc1c, next at +0x20) without counting anything, and return 0 (the per-chunk count was compiled out)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A64560, length 48 bytes.
+ // Leaf: ?GetNoAllocatedAreas@CMemoryAllocatorVariableSize@@UAEKXZ
+ // Shape: no frame, the empty walk kept (`mov eax,[eax+20h] ; test ; jne`), `xor eax,eax ; ret`.
+-struct SVarChunk_00a64560 {                           // a chunk of the variable-size allocator: areas +4, largest free +0x10, next at +0x20, first free area at +0x30
+-    long               m_0;
+-    long               m_noAreas;                  // +0x04
+-    long               m_8;
+-    long               m_c;
+-    unsigned long      m_largestFreeArea;          // +0x10
+-    unsigned char      _pad14[0xc];
+-    SVarChunk_00a64560*   m_pNext;                    // +0x20
+-    unsigned char      _pad24[0xc];
+-    void*              m_pFirstFreeArea;           // +0x30
+-};
+-extern long g_LastAllocatorChunkCounter_013d28d8;   // 0x013D28D8
+-extern long g_LastAllocatorUsage_013d28d4;          // 0x013D28D4
+-
+-class CMemoryAllocatorVariableSize { public:
+-    unsigned char _pad00[0xc10];
+-    long              m_usage;                     // +0xc14
+-    long              m_chunkCounter;              // +0xc18
+-    SVarChunk_00a64560*  m_pFirstChunk;               // +0xc1c
+-    virtual unsigned long GetNoAllocatedAreas();
+-};
++// Naming (ED4, 2026-12-26): 0x013D28D8 / 0x013D28D4 are the protected statics ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA and
++//   ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb), stored by the inline SetCurrentAlignment of
++//   engine/CMemoryAllocatorBase.h. The row uses the shared class.
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+ unsigned long CMemoryAllocatorVariableSize::GetNoAllocatedAreas()
+ {
+-    g_LastAllocatorChunkCounter_013d28d8 = m_chunkCounter;
+-    g_LastAllocatorUsage_013d28d4 = m_usage;
+-    long total = 0;
+-    for (SVarChunk_00a64560* chunk = m_pFirstChunk; chunk; chunk = chunk->m_pNext)
++    SetCurrentAlignment();
++    unsigned long total = 0;
++    for (CMemoryAreaChunk* chunk = PFirstChunk; chunk; chunk = chunk->PNextChunk)
+         total += 0;
+     return total;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetTotalMemoryAllocated_00a64db0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetTotalMemoryAllocated_00a64db0.cpp
+index 65b20c9bd4..7620e137d0 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetTotalMemoryAllocated_00a64db0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetTotalMemoryAllocated_00a64db0.cpp
+@@ -6,51 +6,22 @@
+ //   PNextChunk +0x20, PFirstAllocatedArea +0x30; CMemoryArea (0x20) next at +0, payload size at +0x18.
+ // Shape: the alignment helper is STATIC and reads the globals just stored, so VC forwards the stored values (shift in ecx,
+ //   alignment in esi) instead of re-reading the members; both aligned sizes ((n + align - 1) >> shift << shift) are hoisted out of the loop.
+-#include "fable_compiler.h"
+-extern unsigned long g_AllocatorAlignmentShift;   // 0x013D28D8
+-extern unsigned long g_AllocatorAlignment;        // 0x013D28D4
+-
+-struct CMemoryArea {
+-    CMemoryArea*  PNext;                           // +0x00 next area on the chunk's list
+-    unsigned char _pad04[0x14];
+-    unsigned long Size;                            // +0x18 payload size
+-    unsigned char _pad1c[4];
+-};
+-struct CMemoryAreaChunk {
+-    long              TotalDataSize;               // +0x00
+-    long              NoFreeAreas;                 // +0x04
+-    long              NoAllocatedAreas;            // +0x08
+-    long              FreeDataSize;                // +0x0c
+-    long              LargestFreeAreaSize;         // +0x10
+-    long              SmallestFreeAreaSize;        // +0x14
+-    void*             PParentAllocator;            // +0x18
+-    bool              Permanent;                   // +0x1c
+-    bool              DemandPaged;                 // +0x1d
+-    CMemoryAreaChunk* PNextChunk;                  // +0x20
+-    CMemoryAreaChunk* PPreviousChunk;              // +0x24
+-    CMemoryArea*      PFirstFreeArea;              // +0x28
+-    CMemoryArea*      PLastFreeArea;               // +0x2c
+-    CMemoryArea*      PFirstAllocatedArea;         // +0x30
+-};
+-class CMemoryAllocatorVariableSize { public:
+-    unsigned char _base[0xc10];                // vptr + CPerformanceStats
+-    unsigned long     Alignment;                   // +0xc14
+-    unsigned long     AlignmentShift;              // +0xc18
+-    CMemoryAreaChunk* PFirstChunk;                 // +0xc1c
+-    static FABLE_FORCEINLINE unsigned long AlignSize(unsigned long size) { return ((size + g_AllocatorAlignment - 1) >> g_AllocatorAlignmentShift) << g_AllocatorAlignmentShift; }
+-    virtual unsigned long GetTotalMemoryAllocated();
+-};
++// Naming (ED4, 2026-12-26): 0x013D28D8 / 0x013D28D4 are the protected statics ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA and
++//   ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb), stored by the inline SetCurrentAlignment of
++//   engine/CMemoryAllocatorBase.h. The row uses the shared class.
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+ unsigned long CMemoryAllocatorVariableSize::GetTotalMemoryAllocated()
+ {
+-    g_AllocatorAlignmentShift = AlignmentShift;
+-    g_AllocatorAlignment = Alignment;
++    SetCurrentAlignment();
+     unsigned long total = 0;
+     for (CMemoryAreaChunk* chunk = PFirstChunk; chunk; chunk = chunk->PNextChunk) {
+         unsigned long data = 0;
+-        for (CMemoryArea* area = chunk->PFirstAllocatedArea; area; area = area->PNext)
+-            data += area->Size;
+-        total += chunk->NoAllocatedAreas * AlignSize(sizeof(CMemoryArea)) + AlignSize(sizeof(CMemoryAreaChunk)) + data;
++        for (CMemoryArea* area = chunk->PFirstAllocatedArea; area; area = area->PNextArea)
++            data += area->DataSize;
++        total += chunk->NoAllocatedAreas * CMemoryArea::GetHeaderSize() + CMemoryAreaChunk::GetHeaderSize() + data;
+     }
+     return total;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetTotalMemoryControlledByAllocator_00a65210.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetTotalMemoryControlledByAllocator_00a65210.cpp
+index 17b22a179b..5223e59d28 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetTotalMemoryControlledByAllocator_00a65210.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetTotalMemoryControlledByAllocator_00a65210.cpp
+@@ -1,31 +1,19 @@
+-// CMemoryAllocatorVariableSize::GetTotalMemoryControlledByAllocator() -- publish the two usage counters to the statistics globals, then sum over the chunks (+0xc1c, next at +0x20) their size (+0) plus the two aligned header sizes (`(usage + 0x33)` and `(usage + 0x1f)`, each `>> shift << shift`)
++// CMemoryAllocatorVariableSize::GetTotalMemoryControlledByAllocator() -- publish the alignment to the class statics, then sum over the chunks (+0xc1c, next at +0x20) their size (+0) plus the two aligned header sizes (`(usage + 0x33)` and `(usage + 0x1f)`, each `>> shift << shift`)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65210, length 80 bytes.
+ // Leaf: ?GetTotalMemoryControlledByAllocator@CMemoryAllocatorVariableSize@@UAEKXZ
+ // Shape: `this` moved to edx so the shift count sits in cl, the header sum computed once in ecx before the aligned loop, `ret`.
+-struct SVarChunk_00a65210 {
+-    unsigned long       m_size;                    // +0x00
+-    unsigned char       _pad04[0x1c];
+-    SVarChunk_00a65210* m_pNext;                   // +0x20
+-};
+-extern unsigned long g_LastAllocatorChunkCounter_013d28d8;   // 0x013D28D8
+-extern unsigned long g_LastAllocatorUsage_013d28d4;          // 0x013D28D4
+-
+-class CMemoryAllocatorVariableSize { public:
+-    unsigned char _pad00[0xc10];
+-    unsigned long       m_usage;                   // +0xc14: the header size
+-    unsigned long       m_alignmentShift;          // +0xc18
+-    SVarChunk_00a65210* m_pFirstChunk;             // +0xc1c
+-    virtual unsigned long GetTotalMemoryControlledByAllocator();
+-};
++// Naming (ED4, 2026-12-26): 0x013D28D8 / 0x013D28D4 are the protected statics ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA and
++//   ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb), stored by the inline SetCurrentAlignment of
++//   engine/CMemoryAllocatorBase.h. The row uses the shared class.
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+ unsigned long CMemoryAllocatorVariableSize::GetTotalMemoryControlledByAllocator()
+ {
+-    unsigned long shift = m_alignmentShift;
+-    g_LastAllocatorChunkCounter_013d28d8 = shift;
+-    unsigned long usage = m_usage;
+-    g_LastAllocatorUsage_013d28d4 = usage;
++    SetCurrentAlignment();
+     unsigned long total = 0;
+-    for (SVarChunk_00a65210* chunk = m_pFirstChunk; chunk; chunk = chunk->m_pNext)
+-        total += chunk->m_size + (((usage + 0x33) >> shift) << shift) + (((usage + 0x1f) >> shift) << shift);   // loop-invariant: hoisted after the entry test
++    for (CMemoryAreaChunk* chunk = PFirstChunk; chunk; chunk = chunk->PNextChunk)
++        total += chunk->TotalDataSize + CMemoryAreaChunk::GetHeaderSize() + CMemoryArea::GetHeaderSize();   // loop-invariant: hoisted after the entry test
+     return total;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_NewChunkDemandPaged_00a65830.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_NewChunkDemandPaged_00a65830.cpp
+index 59f2944c8d..388fa3c942 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_NewChunkDemandPaged_00a65830.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_NewChunkDemandPaged_00a65830.cpp
+@@ -1,88 +1,31 @@
+ // CMemoryAllocatorVariableSize::NewChunkDemandPaged(void*, long) -- turn a caller-supplied (demand-paged) block into a chunk: header at the start, the rest initialised as one free area, chunk pushed on the front of the chunk list
++// Leaf: ?NewChunkDemandPaged@CMemoryAllocatorVariableSize@@IAEPAVCMemoryAreaChunk@1@PAXJ@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65830, 108 bytes.
+ // Shape: the area size is computed into a local BEFORE the DemandPaged (+0x1d) byte store, which
+ // may alias the alignment globals, so the header size is recomputed for the pointer argument (a
+ // single expression CSEs it); then CMemoryAreaChunk::Init (0x00A65410) over the block past
+-// the aligned chunk header (ALIGNED_SIZE(52): `add 33h ; shr cl ; shl cl`, computed once per argument
++// the aligned chunk header (GetHeaderSize(), 52 rounded up: `add 33h ; shr cl ; shl cl`, computed once per argument
+ // because the alignment globals 0x013D28D4/0x013D28D8 are re-read), size minus the same header, and
+ // this allocator as parent; then the chunk is linked in front of PFirstChunk (+0xc1c, re-read after
+ // the store) and returned.
+-class CMemoryAllocatorVariableSize;
++// Naming (ED4, 2026-12-26): 0x013D28D8 / 0x013D28D4 are the protected statics ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA and
++//   ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb), stored by the inline SetCurrentAlignment of
++//   engine/CMemoryAllocatorBase.h. The row uses the shared class.
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_CTOR
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+-// Process-wide copies of the active allocator's alignment, refreshed on entry to the allocator's
+-// public methods (0x013D28D4 alignment, 0x013D28D8 alignment shift).
+-extern unsigned long g_CurrentAlignment;        // 0x013D28D4
+-extern unsigned long g_CurrentAlignmentShift;   // 0x013D28D8
+-
+-// Round a header size up to the current alignment: ((size + align - 1) >> shift) << shift.
+-#define ALIGNED_SIZE(size) ((((size) + g_CurrentAlignment - 1) >> g_CurrentAlignmentShift) << g_CurrentAlignmentShift)
+-
+-// Nested (naming wave 12): Ego_r.pdb nests CMemoryArea / CMemoryAreaChunk in CMemoryAllocatorVariableSize.
+-struct CMemoryAllocatorBase {                   // PDB: 3100 bytes
+-    virtual void v00();
+-    unsigned char     PerformanceStats[0xc10];  // +0x04 CPerformanceStats
+-    unsigned long     Alignment;                // +0xc14
+-    unsigned long     AlignmentShift;           // +0xc18
+-};
+-class CMemoryAllocatorVariableSize : public CMemoryAllocatorBase { public:   // PDB: 3128 bytes, vtable 0x0129DB1C
+-    class CMemoryArea;
+-    class CMemoryAreaChunk;
+-    friend class CMemoryAreaChunk;
+-    CMemoryAreaChunk* PFirstChunk;              // +0xc1c
+-    long              MinChunkSize;             // +0xc20
+-    long              NoFreesSinceConsolidation;// +0xc24
+-    unsigned long     Flags;                    // +0xc28
+-    unsigned long     InternalFlags;            // +0xc2c
+-    unsigned long     ExtraMemUsedByOS;         // +0xc30
+-    CMemoryArea*      PTreeRoot;                // +0xc34
+-protected:
+-    CMemoryAreaChunk* NewChunkDemandPaged(void* memory, long size);
+-public:
+-};
+-class CMemoryAllocatorVariableSize::CMemoryArea { public:                            // PDB: 32 bytes
+-    CMemoryArea*      PNextArea;                // +0x00
+-    CMemoryArea*      PRightChild;              // +0x04
+-    CMemoryArea*      PPreviousArea;            // +0x08
+-    CMemoryArea*      PParentArea;              // +0x0c
+-    CMemoryArea*      PLeftChild;               // +0x10
+-    CMemoryAreaChunk* PParentChunk;             // +0x14
+-    long              DataSize;                 // +0x18
+-    unsigned char     Colour;                   // +0x1c
+-    unsigned char     ID;                       // +0x1d
+-};
+-class CMemoryAllocatorVariableSize::CMemoryAreaChunk { public:                       // PDB: 52 bytes
+-    long              TotalDataSize;            // +0x00
+-    long              NoFreeAreas;              // +0x04
+-    long              NoAllocatedAreas;         // +0x08
+-    long              FreeDataSize;             // +0x0c
+-    long              LargestFreeAreaSize;      // +0x10
+-    long              SmallestFreeAreaSize;     // +0x14
+-    CMemoryAllocatorVariableSize* PParentAllocator;   // +0x18
+-    bool              Permanent;                // +0x1c
+-    bool              DemandPaged;              // +0x1d
+-    CMemoryAreaChunk* PNextChunk;               // +0x20
+-    CMemoryAreaChunk* PPreviousChunk;           // +0x24
+-    CMemoryArea*      PFirstFreeArea;           // +0x28
+-    CMemoryArea*      PLastFreeArea;            // +0x2c
+-    CMemoryArea*      PFirstAllocatedArea;      // +0x30
+-    void Init(void* memory, long size, CMemoryAllocatorVariableSize* parent);   // 0x00A65410
+-};
+-typedef CMemoryAllocatorVariableSize::CMemoryArea CMemoryArea;
+-typedef CMemoryAllocatorVariableSize::CMemoryAreaChunk CMemoryAreaChunk;
+-
+-
+-
+-
+-CMemoryAreaChunk* CMemoryAllocatorVariableSize::NewChunkDemandPaged(void* memory, long size)
++CMemoryAllocatorVariableSize::CMemoryAreaChunk* CMemoryAllocatorVariableSize::NewChunkDemandPaged(void* memory, long size)
+ {
+     CMemoryAreaChunk* chunk = (CMemoryAreaChunk*)memory;
+-    long areaSize = size - ALIGNED_SIZE(sizeof(CMemoryAreaChunk));
++    long areaSize = size - CMemoryAreaChunk::GetHeaderSize();
+     chunk->DemandPaged = true;
+-    chunk->Init((char*)chunk + ALIGNED_SIZE(sizeof(CMemoryAreaChunk)), areaSize, this);
++    chunk->Init((char*)chunk + CMemoryAreaChunk::GetHeaderSize(), areaSize, this);
+     chunk->PNextChunk = PFirstChunk;
+     if (PFirstChunk)
+         PFirstChunk->PPreviousChunk = chunk;
+     chunk->PPreviousChunk = 0;
+     PFirstChunk = chunk;
+     return chunk;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_Validate_00a65330.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_Validate_00a65330.cpp
+index 649f044f2e..dea1ddab38 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_Validate_00a65330.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_Validate_00a65330.cpp
+@@ -1,4 +1,4 @@
+-// CMemoryAllocatorVariableSize::Validate() -- publish the two usage counters to the statistics globals, then for every area of every chunk (+0xc1c, next at +0x20; areas from +0x30, next at +0) ask the global allocator (0x013CAA90, 0x009F1F40) to check the payload (header + the aligned header size, both re-read from the globals each time)
++// CMemoryAllocatorVariableSize::Validate() -- publish the alignment to the class statics, then for every area of every chunk (+0xc1c, next at +0x20; areas from +0x30, next at +0) ask the global allocator (0x013CAA90, 0x009F1F40) to check the payload (header + the aligned header size, both re-read from the globals each time)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65330, length 96 bytes.
+ // Leaf: ?Validate@CMemoryAllocatorVariableSize@@UAEXXZ
+ // Callees: 0x009F1F40 (thiscall on the global allocator). Shape: the aligned header size recomputed from the two GLOBALS inside the loop (the call may change them), the chunk in edi, the area in esi, `ret`.
+@@ -7,38 +7,22 @@
+ //   the shared engine/CMemoryAllocator.h; the empty check 0x009F1F40 is ?InternalValidateArea@CMemoryAllocator@@QAEXPAX@Z (Ego_r.pdb / FableWin.pdb, public; Ego_r donor order
+ //   GetNoAllocations / SetCurrentTrackingID / GetCurrentTrackingID / InternalValidateArea / InternalValidate = retail 0x009F1F10 / 1F20 / 1F30 /
+ //   1F40 / 1F50 by body). Was ?ValidateBlock@CMemoryAllocator_00a65330@@QAEXPAX@Z on ?g_pGlobalAllocator_013caa90@@3PAUCMemoryAllocator_00a65330@@A.
+-struct SArea_00a65330 {
+-    SArea_00a65330* m_pNext;                       // +0x00
+-};
+-struct SVarChunk_00a65330 {
+-    unsigned char       _pad00[0x20];
+-    SVarChunk_00a65330* m_pNext;                   // +0x20
+-    unsigned char       _pad24[0xc];
+-    SArea_00a65330*     m_pFirstArea;              // +0x30
+-};
+-extern unsigned long g_LastAllocatorChunkCounter_013d28d8;   // 0x013D28D8
+-extern unsigned long g_LastAllocatorUsage_013d28d4;          // 0x013D28D4
++// Naming (ED4, 2026-12-26): 0x013D28D8 / 0x013D28D4 are the protected statics ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA and
++//   ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb), stored by the inline SetCurrentAlignment of
++//   engine/CMemoryAllocatorBase.h. The row uses the shared class.
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
+ #define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
+ #define FABLE_RETAIL_CMEMORYALLOCATOR_INTERNALVALIDATEAREA
+ #include "rebuild_abi.h"
+ #include "engine/CMemoryAllocator.h"   // NF161 (q4196): was the stand-in CMemoryAllocator_00a65330 + extern g_pGlobalAllocator_013caa90
+-
+-class CMemoryAllocatorVariableSize { public:
+-    unsigned char _pad00[0xc10];
+-    unsigned long       m_usage;                   // +0xc14: the header size
+-    unsigned long       m_alignmentShift;          // +0xc18
+-    SVarChunk_00a65330* m_pFirstChunk;             // +0xc1c
+-    virtual void Validate();
+-};
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+ void CMemoryAllocatorVariableSize::Validate()
+ {
+-    unsigned long shift = m_alignmentShift;
+-    g_LastAllocatorChunkCounter_013d28d8 = shift;
+-    unsigned long usage = m_usage;
+-    g_LastAllocatorUsage_013d28d4 = usage;
+-    for (SVarChunk_00a65330* chunk = m_pFirstChunk; chunk; chunk = chunk->m_pNext) {
+-        for (SArea_00a65330* area = chunk->m_pFirstArea; area; area = area->m_pNext)
+-            CMemoryAllocator::Get()->InternalValidateArea((char*)area + (((g_LastAllocatorUsage_013d28d4 + 0x1f) >> g_LastAllocatorChunkCounter_013d28d8) << g_LastAllocatorChunkCounter_013d28d8));
++    SetCurrentAlignment();
++    for (CMemoryAreaChunk* chunk = PFirstChunk; chunk; chunk = chunk->PNextChunk) {
++        for (CMemoryArea* area = chunk->PFirstAllocatedArea; area; area = area->PNextArea)
++            CMemoryAllocator::Get()->InternalValidateArea(area->GetDataStart());
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAreaChunk_ConsolidateAdjacentFreeAreas_00a65590.cpp b/rebuild/src/compiled/00/a6/CMemoryAreaChunk_ConsolidateAdjacentFreeAreas_00a65590.cpp
+index a95250782a..afb18882a5 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAreaChunk_ConsolidateAdjacentFreeAreas_00a65590.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAreaChunk_ConsolidateAdjacentFreeAreas_00a65590.cpp
+@@ -1,88 +1,37 @@
+ // CMemoryAreaChunk::ConsolidateAdjacentFreeAreas -- merge physically adjacent free areas and restart the size-ordered free-list scan.
+-// Retail 0x00A65590, 248 bytes. No generated/quarantine CMemoryArea or CMemoryAreaChunk header exists.
++// Leaf: ?ConsolidateAdjacentFreeAreas@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAVCMemoryArea@2@@Z
++// Retail 0x00A65590, 248 bytes.
+ // Native PDB layouts reused from independently landed Init/RemoveAreaFromFreeList.
+ // Globals 0x013D28D4 alignment, 0x013D28D8 shift; calls 0x00A65060 unlink and 0x00A650F0 reinsert.
+-#include <stddef.h>
+-#include "rebuild_abi.h"
+-class CMemoryAllocatorVariableSize;
++// Naming (ED4, 2026-12-26): 0x013D28D8 / 0x013D28D4 are the protected statics ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA and
++//   ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb), stored by the inline SetCurrentAlignment of
++//   engine/CMemoryAllocatorBase.h. The row uses the shared class.
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOC_FROM_AREA
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_CONSOLIDATEADJACENT
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+-// Process-wide copies of the active allocator's alignment, refreshed on entry to the allocator's
+-// public methods (0x013D28D4 alignment, 0x013D28D8 alignment shift).
+-extern unsigned long g_CurrentAlignment;        // 0x013D28D4
+-extern unsigned long g_CurrentAlignmentShift;   // 0x013D28D8
+-
+-// Round a header size up to the current alignment: ((size + align - 1) >> shift) << shift.
+-#define ALIGNED_SIZE(size) ((((size) + g_CurrentAlignment - 1) >> g_CurrentAlignmentShift) << g_CurrentAlignmentShift)
+-
+-// Nested (naming wave 12): Ego_r.pdb nests CMemoryArea / CMemoryAreaChunk in CMemoryAllocatorVariableSize.
+-class CMemoryAllocatorVariableSize { public:
+-    class CMemoryArea;
+-    class CMemoryAreaChunk;
+-};
+-class CMemoryAllocatorVariableSize::CMemoryArea { public:                            // PDB: 32 bytes
+-    CMemoryArea*      PNextArea;                // +0x00
+-    CMemoryArea*      PRightChild;              // +0x04
+-    CMemoryArea*      PPreviousArea;            // +0x08
+-    CMemoryArea*      PParentArea;              // +0x0c
+-    CMemoryArea*      PLeftChild;               // +0x10
+-    CMemoryAreaChunk* PParentChunk;             // +0x14
+-    long              DataSize;                 // +0x18
+-    unsigned char     Colour;                   // +0x1c
+-    unsigned char     ID;                       // +0x1d
+-    void Init(CMemoryAreaChunk* owner,long size) {
+-        PNextArea=0; PRightChild=0; PPreviousArea=0; PParentArea=0; PLeftChild=0;
+-        Colour=0; PParentChunk=owner; DataSize=size;
+-    }
+-};
+-class CMemoryAllocatorVariableSize::CMemoryAreaChunk { public:                       // PDB: 52 bytes
+-    long              TotalDataSize;            // +0x00
+-    long              NoFreeAreas;              // +0x04
+-    long              NoAllocatedAreas;         // +0x08
+-    long              FreeDataSize;             // +0x0c
+-    long              LargestFreeAreaSize;      // +0x10
+-    long              SmallestFreeAreaSize;     // +0x14
+-    CMemoryAllocatorVariableSize* PParentAllocator;   // +0x18
+-    bool              Permanent;                // +0x1c
+-    bool              DemandPaged;              // +0x1d
+-    CMemoryAreaChunk* PNextChunk;               // +0x20
+-    CMemoryAreaChunk* PPreviousChunk;           // +0x24
+-    CMemoryArea*      PFirstFreeArea;           // +0x28
+-    CMemoryArea*      PLastFreeArea;            // +0x2c
+-    CMemoryArea*      PFirstAllocatedArea;      // +0x30
+-    void ConsolidateAdjacentFreeAreas(CMemoryArea* area);
+-protected:
+-    void RemoveAreaFromFreeList(CMemoryArea* area); // 0x00A65060
+-    void InsertAreaIntoFreeList(CMemoryArea* area);   // 0x00A650F0
+-public:
+-};
+-typedef CMemoryAllocatorVariableSize::CMemoryArea CMemoryArea;
+-typedef CMemoryAllocatorVariableSize::CMemoryAreaChunk CMemoryAreaChunk;
+-
+-
+-
+-FABLE_STATIC_ASSERT(sizeof(CMemoryArea)==32);
+-FABLE_STATIC_ASSERT(offsetof(CMemoryArea,DataSize)==0x18);
+-FABLE_STATIC_ASSERT(sizeof(CMemoryAreaChunk)==52);
+-FABLE_STATIC_ASSERT(offsetof(CMemoryAreaChunk,PFirstFreeArea)==0x28);
+-void CMemoryAreaChunk::ConsolidateAdjacentFreeAreas(CMemoryArea* input) {
+-    CMemoryArea* current=PFirstFreeArea;
+-    CMemoryArea* area=input;
+-    while(current) {
+-        CMemoryArea* next=current->PNextArea;
+-        if((char*)area+area->DataSize+ALIGNED_SIZE(sizeof(CMemoryArea))==(char*)current) {
++void CMemoryAllocatorVariableSize::CMemoryAreaChunk::ConsolidateAdjacentFreeAreas(CMemoryArea* input)
++{
++    CMemoryArea* current = PFirstFreeArea;
++    CMemoryArea* area = input;
++    while (current) {
++        CMemoryArea* next = current->PNextArea;
++        if ((char*)area + area->GetTotalSize() == (char*)current) {
+             RemoveAreaFromFreeList(area);
+             RemoveAreaFromFreeList(current);
+-            area->Init(this, area->DataSize+current->DataSize+ALIGNED_SIZE(sizeof(CMemoryArea)));
++            CMemoryArea::Create(area, this, area->GetDataSize() + current->GetTotalSize());
+             InsertAreaIntoFreeList(area);
+-            next=PFirstFreeArea;
+-        } else if((char*)current+current->DataSize+ALIGNED_SIZE(sizeof(CMemoryArea))==(char*)area) {
++            next = PFirstFreeArea;
++        } else if ((char*)current + current->GetTotalSize() == (char*)area) {
+             RemoveAreaFromFreeList(area);
+             RemoveAreaFromFreeList(current);
+-            current->Init(this, area->DataSize+current->DataSize+ALIGNED_SIZE(sizeof(CMemoryArea)));
++            CMemoryArea::Create(current, this, area->GetDataSize() + current->GetTotalSize());
+             InsertAreaIntoFreeList(current);
+-            area=current;
+-            next=PFirstFreeArea;
++            area = current;
++            next = PFirstFreeArea;
+         }
+-        current=next;
++        current = next;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAreaChunk_Init_00a65410.cpp b/rebuild/src/compiled/00/a6/CMemoryAreaChunk_Init_00a65410.cpp
+index f2c5540955..120bb3e392 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAreaChunk_Init_00a65410.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAreaChunk_Init_00a65410.cpp
+@@ -1,78 +1,21 @@
+ // CMemoryAreaChunk::Init(void*, long, CMemoryAllocatorVariableSize*) -- set up a chunk over a raw block: clear the lists and counters, turn the whole block into one free area and file it in the free list
++// Leaf: ?Init@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAXJPAV2@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65410, 112 bytes (padding included).
+ // Shape: the parent pointer first, then the list heads (+0x20..+0x30) and counters (+4, +8, +0x10,
+ // +0x14) zeroed from one register; the first CMemoryArea sits at the start of the block and gets
+-// size - ALIGNED_SIZE(sizeof(CMemoryArea)) (the `add 1Fh ; shr cl ; shl cl` rounding with the
++// size - CMemoryArea::GetHeaderSize() (the `add 1Fh ; shr cl ; shl cl` rounding with the
+ // alignment globals 0x013D28D4/0x013D28D8); TotalDataSize takes that size, FreeDataSize is 0 until
+ // InsertAreaIntoFreeList (0x00A650F0) adds the area. Layouts from the PDB (CMemoryAreaChunk 52 bytes,
+ // CMemoryArea 32 bytes).
+-class CMemoryAllocatorVariableSize;
++// Naming (ED4, 2026-12-26): 0x013D28D8 / 0x013D28D4 are the protected statics ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA and
++//   ?CurrentAlignment@CMemoryAllocatorBase@@1KA (Ego_r.pdb, FableWin.pdb), stored by the inline SetCurrentAlignment of
++//   engine/CMemoryAllocatorBase.h. The row uses the shared class.
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOC_FROM_AREA
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+-// Process-wide copies of the active allocator's alignment, refreshed on entry to the allocator's
+-// public methods (0x013D28D4 alignment, 0x013D28D8 alignment shift).
+-extern unsigned long g_CurrentAlignment;        // 0x013D28D4
+-extern unsigned long g_CurrentAlignmentShift;   // 0x013D28D8
+-
+-// Round a header size up to the current alignment: ((size + align - 1) >> shift) << shift.
+-#define ALIGNED_SIZE(size) ((((size) + g_CurrentAlignment - 1) >> g_CurrentAlignmentShift) << g_CurrentAlignmentShift)
+-
+-// Nested (naming wave 12): Ego_r.pdb nests CMemoryArea / CMemoryAreaChunk in CMemoryAllocatorVariableSize.
+-struct CMemoryAllocatorBase {                   // PDB: 3100 bytes
+-    virtual void v00();
+-    unsigned char     PerformanceStats[0xc10];  // +0x04 CPerformanceStats
+-    unsigned long     Alignment;                // +0xc14
+-    unsigned long     AlignmentShift;           // +0xc18
+-};
+-class CMemoryAllocatorVariableSize : public CMemoryAllocatorBase { public:   // PDB: 3128 bytes, vtable 0x0129DB1C
+-    class CMemoryArea;
+-    class CMemoryAreaChunk;
+-    friend class CMemoryAreaChunk;
+-    CMemoryAreaChunk* PFirstChunk;              // +0xc1c
+-    long              MinChunkSize;             // +0xc20
+-    long              NoFreesSinceConsolidation;// +0xc24
+-    unsigned long     Flags;                    // +0xc28
+-    unsigned long     InternalFlags;            // +0xc2c
+-    unsigned long     ExtraMemUsedByOS;         // +0xc30
+-    CMemoryArea*      PTreeRoot;                // +0xc34
+-};
+-class CMemoryAllocatorVariableSize::CMemoryArea { public:                            // PDB: 32 bytes
+-    CMemoryArea*      PNextArea;                // +0x00
+-    CMemoryArea*      PRightChild;              // +0x04
+-    CMemoryArea*      PPreviousArea;            // +0x08
+-    CMemoryArea*      PParentArea;              // +0x0c
+-    CMemoryArea*      PLeftChild;               // +0x10
+-    CMemoryAreaChunk* PParentChunk;             // +0x14
+-    long              DataSize;                 // +0x18
+-    unsigned char     Colour;                   // +0x1c
+-    unsigned char     ID;                       // +0x1d
+-};
+-class CMemoryAllocatorVariableSize::CMemoryAreaChunk { public:                       // PDB: 52 bytes
+-    long              TotalDataSize;            // +0x00
+-    long              NoFreeAreas;              // +0x04
+-    long              NoAllocatedAreas;         // +0x08
+-    long              FreeDataSize;             // +0x0c
+-    long              LargestFreeAreaSize;      // +0x10
+-    long              SmallestFreeAreaSize;     // +0x14
+-    CMemoryAllocatorVariableSize* PParentAllocator;   // +0x18
+-    bool              Permanent;                // +0x1c
+-    bool              DemandPaged;              // +0x1d
+-    CMemoryAreaChunk* PNextChunk;               // +0x20
+-    CMemoryAreaChunk* PPreviousChunk;           // +0x24
+-    CMemoryArea*      PFirstFreeArea;           // +0x28
+-    CMemoryArea*      PLastFreeArea;            // +0x2c
+-    CMemoryArea*      PFirstAllocatedArea;      // +0x30
+-    void Init(void* memory, long size, CMemoryAllocatorVariableSize* parent);
+-protected:
+-    void InsertAreaIntoFreeList(CMemoryArea* area);   // 0x00A650F0
+-public:
+-};
+-typedef CMemoryAllocatorVariableSize::CMemoryArea CMemoryArea;
+-typedef CMemoryAllocatorVariableSize::CMemoryAreaChunk CMemoryAreaChunk;
+-
+-
+-
+-
+-void CMemoryAreaChunk::Init(void* memory, long size, CMemoryAllocatorVariableSize* parent)
++void CMemoryAllocatorVariableSize::CMemoryAreaChunk::Init(void* memory, long size, CMemoryAllocatorVariableSize* parent)
+ {
+     PParentAllocator = parent;
+     PNextChunk = 0;
+@@ -84,17 +27,9 @@ void CMemoryAreaChunk::Init(void* memory, long size, CMemoryAllocatorVariableSiz
+     NoAllocatedAreas = 0;
+     LargestFreeAreaSize = 0;
+     SmallestFreeAreaSize = 0;
+-    long dataSize = size - ALIGNED_SIZE(sizeof(CMemoryArea));
+-    CMemoryArea* area = (CMemoryArea*)memory;
+-    area->PNextArea = 0;
+-    area->PRightChild = 0;
+-    area->PPreviousArea = 0;
+-    area->PParentArea = 0;
+-    area->PLeftChild = 0;
+-    area->Colour = 0;
+-    area->PParentChunk = this;
+-    area->DataSize = dataSize;
++    long dataSize = size - CMemoryArea::GetHeaderSize();
++    CMemoryArea* area = CMemoryArea::Create(memory, this, dataSize);
+     TotalDataSize = dataSize;
+     FreeDataSize = 0;
+     InsertAreaIntoFreeList(area);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CPackedUIntArray_PackArray_00a62c90.cpp b/rebuild/src/compiled/00/a6/CPackedUIntArray_PackArray_00a62c90.cpp
+index c0f6522a50..a1f6290bd4 100644
+--- a/rebuild/src/compiled/00/a6/CPackedUIntArray_PackArray_00a62c90.cpp
++++ b/rebuild/src/compiled/00/a6/CPackedUIntArray_PackArray_00a62c90.cpp
+@@ -2,7 +2,7 @@
+ // CPackedUIntArray::PackArray(const void*, unsigned long, long, unsigned long) -- read Size strided source values of `bits` bits, subtract the bias and pack them Bits bits apiece, low bits first, into the PackedInts words
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A62C90, length 240 bytes (`ret 10h`; the word count argument is unused).
+ // Callees: none (memcpy is the intrinsic rep movsd/movsb copy). Globals: the low-bit mask table
+-//          PackedBitMasks[33] @ 0x013979E8 (named as in the landed CountBits 0x00A62B70).
++//          CPackedUIntArray::BitMasks @ 0x013979E8 (Ego_r.pdb, FableWin.pdb ?BitMasks@CPackedUIntArray@@0PAKA).
+ // Layout (PDB): PackedInts +0, Size +4, Bits (byte) +8, Bias +0xc.
+ // Shape: the locals are declared wordIndex, p, bytes, word, bitPos, value, mask (VC7.1 colours and slots them by
+ //   declaration order; an exhaustive order search picked this one); the source read is the CountBits twin -- a dword load when the entry is 4 bytes, else a memcpy of
+@@ -10,19 +10,9 @@
+ // The biased value is OR-ed in at the current bit position; when the word fills, it is stored and the
+ // value's spill-over bits (shifted right by Bits - (pos - 32)) start the next one. A partly filled last
+ // word is stored after the loop.
+-#include <string.h>
+-
+-extern unsigned long PackedBitMasks[33];   // 0x013979E8, mask for each bit count
+-
+-struct CPackedUIntArray {
+-    unsigned long* PackedInts;              // +0x00
+-    unsigned long  Size;                    // +0x04
+-    unsigned char  Bits;                    // +0x08
+-    unsigned long  Bias;                    // +0x0c
+-    private:
+-    void PackArray(const void* data, unsigned long bits, long stride, unsigned long words);
+-    public:
+-};
++#define FABLE_RETAIL_CPACKEDUINTARRAY_CALCULATEBIAS
++#define FABLE_RETAIL_CPACKEDUINTARRAY_PACKARRAY
++#include "engine/CPackedUIntArray.h"
+ 
+ void CPackedUIntArray::PackArray(const void* data, unsigned long bits, long stride, unsigned long words)
+ {
+@@ -32,12 +22,9 @@ void CPackedUIntArray::PackArray(const void* data, unsigned long bits, long stri
+     unsigned long word = 0;
+     unsigned long bitPos = 0;
+     unsigned long value = 0;
+-    unsigned long mask = PackedBitMasks[bits];
++    unsigned long mask = BitMasks[bits];
+     for (unsigned long i = 0; i < Size; ++i) {
+-        if (bytes == 4)
+-            value = *(const unsigned long*)p;
+-        else if (bytes > 0)
+-            memcpy(&value, p, bytes);
++        ReadNBytes(value, p, bytes);
+         value &= mask;
+         value -= Bias;
+         p += stride;
+diff --git a/rebuild/src/compiled/00/b2/CEngine_AddCustomMorphTexture_00b23ce0.cpp b/rebuild/src/compiled/00/b2/CEngine_AddCustomMorphTexture_00b23ce0.cpp
+index 278526e0cc..10cf329786 100644
+--- a/rebuild/src/compiled/00/b2/CEngine_AddCustomMorphTexture_00b23ce0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_AddCustomMorphTexture_00b23ce0.cpp
+@@ -7,7 +7,7 @@
+ //   ?AddCustomMorphTexture@CEngine@@UBEKAAVCTexture@@ABVCCharString@@@Z (the virtual CIEngine method, `this` never read).
+ // Callee: CEngineSurfaceCompositionManager::AddCustomMorphTexture @ 0x00B2C4E0, Ego_r + FableWin ?AddCustomMorphTexture@CEngineSurfaceCompositionManager@@QAEKAAVCTexture@@ABVCCharString@@@Z;
+ //   its `ret 8h` pops the same 2 stack arguments, so VC7.1 passes them through untouched and tail-jumps.
+-// Global: the engine component pointer 0x01436EAC (CEngineSurfaceCompositionManager*) under its landed spelling g_pEngineSurfaceCompositionManager; it has no PDB data symbol
++// Global: the engine component pointer 0x01436EAC (CEngineSurfaceCompositionManager*) = ?GPSurfaceCompositionManager@NEngineInternal@@3PAVCEngineSurfaceCompositionManager@@A (Ego_r.pdb, FableWin.pdb)
+ //   (CEngine::AddEngineComponent<T>(T*, T*&, unsigned char) publishes each component into its own global).
+ // Shape: a virtual member of a local CEngine model: the shared engine/CEngine.h carries the vptr as a data member, so it cannot
+ //   declare the CIEngine virtual (same model as the landed siblings 0x00B239C0 / 0x00B23CB0 / 0x00B25D20).
+@@ -17,7 +17,7 @@ class CCharString;
+ class CEngineSurfaceCompositionManager { public:
+     unsigned long AddCustomMorphTexture(CTexture& texture, const CCharString& name);   // 0x00B2C4E0
+ };
+-extern CEngineSurfaceCompositionManager* g_pEngineSurfaceCompositionManager;   // 0x01436EAC
++namespace NEngineInternal { extern CEngineSurfaceCompositionManager* GPSurfaceCompositionManager; }   // 0x01436EAC (Ego_r.pdb, FableWin.pdb)
+ 
+ class CEngine { public:                      // vtable 0x012A0F3C, slot 36
+     virtual unsigned long AddCustomMorphTexture(CTexture& texture, const CCharString& name) const;
+@@ -25,5 +25,5 @@ class CEngine { public:                      // vtable 0x012A0F3C, slot 36
+ 
+ unsigned long CEngine::AddCustomMorphTexture(CTexture& texture, const CCharString& name) const
+ {
+-    return g_pEngineSurfaceCompositionManager->AddCustomMorphTexture(texture, name);
++    return NEngineInternal::GPSurfaceCompositionManager->AddCustomMorphTexture(texture, name);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b2/CEngine_SetEnvironmentalEffectsAlwaysUpdate_00b23b90.cpp b/rebuild/src/compiled/00/b2/CEngine_SetEnvironmentalEffectsAlwaysUpdate_00b23b90.cpp
+index 42d108a676..e56a3a81bf 100644
+--- a/rebuild/src/compiled/00/b2/CEngine_SetEnvironmentalEffectsAlwaysUpdate_00b23b90.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_SetEnvironmentalEffectsAlwaysUpdate_00b23b90.cpp
+@@ -8,10 +8,13 @@
+ // CEngine_Methods::SetEnvironmentalEffectsAlwaysUpdate @ 0x00b23b90
+ // mov al,[esp+4]; mov ecx,ds:g_obj; mov [ecx+0x650],al; ret 4
+ // Store the bool flag into a field of a globally-held object.
++#define FABLE_RETAIL_CENGINEENVIRONMENT
++#define FABLE_RETAIL_CENGINEENVIRONMENT_WIND
++#define FABLE_RETAIL_CENGINEENVIRONMENT_ALWAYSUPDATE_SET
+ #include "engine/CEngine.h"  // retyped onto the PDB layout; byte parity re-verified
+ #include "rebuild_abi.h"
+-struct CEnvHost { char pad[0x650]; unsigned char flag; };
+-extern CEnvHost *g_envHost_b23b90;
++#include "engine/CEngineEnvironment.h"
++namespace NEngineInternal { extern CEngineEnvironment* GPEngineEnvironment; }   // 0x01436E48 (Ego_r.pdb, FableWin.pdb)
+ void CEngine::SetEnvironmentalEffectsAlwaysUpdate(bool on) {
+-    g_envHost_b23b90->flag = (unsigned char)on;
++    NEngineInternal::GPEngineEnvironment->SetEnvironmentalEffectsAlwaysUpdate(on);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b2/CEngine_UpdateTextureMorphCache_00b239c0.cpp b/rebuild/src/compiled/00/b2/CEngine_UpdateTextureMorphCache_00b239c0.cpp
+index 548c56e71e..f2f27853be 100644
+--- a/rebuild/src/compiled/00/b2/CEngine_UpdateTextureMorphCache_00b239c0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_UpdateTextureMorphCache_00b239c0.cpp
+@@ -29,7 +29,7 @@ class CEngineSurfaceCompositionManager { public:
+     void UpdateDiskCache(const CArray<CEngineTextureMorph>& morphs, bool flag, float value, const CLongSet* indices);   // 0x00B2D9F0
+ };
+ 
+-extern CEngineSurfaceCompositionManager*   g_pSurfaceComposition_01436eac;   // 0x01436EAC
++namespace NEngineInternal { extern CEngineSurfaceCompositionManager* GPSurfaceCompositionManager; }   // 0x01436EAC (Ego_r.pdb, FableWin.pdb)
+ 
+ class CEngine { public:
+     virtual void UpdateTextureMorphCache(const CArray<CEngineTextureMorph>& morphs, bool flag, float value, const CLongSet* indices);
+@@ -38,5 +38,5 @@ class CEngine { public:
+ void CEngine::UpdateTextureMorphCache(const CArray<CEngineTextureMorph>& morphs, bool flag, float value, const CLongSet* indices)
+ {
+     NEngineInternal::GPResourceManager->GetGraphicBank((EGraphicBankNo)0)->ChangeScene();
+-    g_pSurfaceComposition_01436eac->UpdateDiskCache(morphs, flag, value, indices);
++    NEngineInternal::GPSurfaceCompositionManager->UpdateDiskCache(morphs, flag, value, indices);
+ }
+diff --git a/rebuild/src/compiled/00/b3/CEngineResourceManager_ProcessLoading_00b3b7f0.cpp b/rebuild/src/compiled/00/b3/CEngineResourceManager_ProcessLoading_00b3b7f0.cpp
+index 3163b6eaca..e8d0e01d6e 100644
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_ProcessLoading_00b3b7f0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_ProcessLoading_00b3b7f0.cpp
+@@ -17,7 +17,7 @@
+ //   (Ego_r 0x00B5FD80 / FableWin 0x031333B0); the self is the CEngineResourceManager member itself, not a derived _Methods view. Was a local
+ //   CMeshDataBank model (UpdateLoading) and the CEngineResourceManager_Methods view; now engine/CEngineResourceManager.h retail branch with
+ //   engine/CMeshDataBank.h (BASES + CTOR) and the overlay opt-ins _PROCESSLOADING_UNTIL, _PROCESSLOADINGQUEUE, _ASYNCUPDATEPENDING.
+-//   The local CSystemManager view (+0x6c) and the address-named 0x01436EAC global are unchanged.
++//   The local CSystemManager view (+0x6c) is unchanged; 0x01436EAC is NEngineInternal::GPSurfaceCompositionManager (ED4).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CRESOURCELIST
+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+@@ -44,7 +44,7 @@ class CEngineSurfaceCompositionManager {
+ public:
+     void ProcessLoading(bool flag, double until);        // 0x00B2AD90
+ };
+-extern CEngineSurfaceCompositionManager* g_pSurfaceComposition_01436eac;   // 0x01436EAC
++namespace NEngineInternal { extern CEngineSurfaceCompositionManager* GPSurfaceCompositionManager; }   // 0x01436EAC (Ego_r.pdb, FableWin.pdb)
+ 
+ void CEngineResourceManager::ProcessLoading(bool flag, double until)
+ {
+@@ -59,6 +59,6 @@ void CEngineResourceManager::ProcessLoading(bool flag, double until)
+         if (MeshBanks[i])
+             MeshBanks[i]->ProcessLoadingQueue(flag, until);
+     }
+-    if (g_pSurfaceComposition_01436eac)
+-        g_pSurfaceComposition_01436eac->ProcessLoading(flag, until);
++    if (NEngineInternal::GPSurfaceCompositionManager)
++        NEngineInternal::GPSurfaceCompositionManager->ProcessLoading(flag, until);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b3/CEngineResourceManager_ResizeHiresTextureMemory_00b3b4f0.cpp b/rebuild/src/compiled/00/b3/CEngineResourceManager_ResizeHiresTextureMemory_00b3b4f0.cpp
+index ff5afa853b..9b423fa85c 100644
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_ResizeHiresTextureMemory_00b3b4f0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_ResizeHiresTextureMemory_00b3b4f0.cpp
+@@ -48,7 +48,7 @@ class CEngineSurfaceCompositionManager {
+ public:
+     void ChangeSceneForTextureBank();                    // 0x00B2AD80
+ };
+-extern CEngineSurfaceCompositionManager* g_pSurfaceComposition_01436eac;   // 0x01436EAC
++namespace NEngineInternal { extern CEngineSurfaceCompositionManager* GPSurfaceCompositionManager; }   // 0x01436EAC (Ego_r.pdb, FableWin.pdb)
+ 
+ class CEngineResourceManager {
+ public:
+@@ -61,7 +61,7 @@ public:
+ bool CEngineResourceManager::ResizeHiresTextureMemory(long sizeKB)
+ {
+     m_pGraphicBank->ChangeScene();
+-    g_pSurfaceComposition_01436eac->ChangeSceneForTextureBank();
++    NEngineInternal::GPSurfaceCompositionManager->ChangeSceneForTextureBank();
+     CPixelFormat format;
+     format.Initialise(D3DFMT_DXT1);
+     long textureSize = CTextureManager::CalculateTextureSize(0x200, 0x200, true, format);
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_WorldFrameUpdate_00b52b30.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_WorldFrameUpdate_00b52b30.cpp
+index aa9474dfd3..26246466f2 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_WorldFrameUpdate_00b52b30.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherRenderer_WorldFrameUpdate_00b52b30.cpp
+@@ -1,7 +1,7 @@
+ // CEngineWeatherRenderer::WorldFrameUpdate(bool) -- per-frame weather update: unless forced, take the rain/snow/mist strengths from the current environment (honouring overrides), then on a full frame advance the particle time histories and the wind vector history
+ // Leaf: ?WorldFrameUpdate@CEngineWeatherRenderer@@UAEX_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B52B30, 665 bytes, `ret 4`. Callees: StartRaining 0x00B51EA0, StartSnowing 0x00B51F00, FadeRainToTarget 0x00B52870, FadeSnowToTarget 0x00B52900;
+-//   environment provider slot 1 / environment slot 1 through the engine state 0x01436E8C; engine globals 0x01436E48 (wind direction +0x628, speed +0x644, full-frame flag +0x650).
++//   environment provider slot 1 / environment slot 1 through the engine state 0x01436E8C; the engine environment 0x01436E48 (NextWindVector +0x628, NextWindSpeed +0x644, EnvironmentalEffectsAlwaysUpdate +0x650).
+ // Layout: CEngineWeatherSettings embedded at +0x114 (Ego_r.pdb field offsets + 0x114); the PDB header lists it as an opaque Settings blob, so the members are modelled flat.
+ // Shape: C3DVector needs a user copy ctor and operator* with a named result (no NRVO in VC7.1): retail keeps the ctor temporary and copies it.
+ extern "C" double __cdecl fabs(double);
+@@ -16,24 +16,19 @@ extern "C" double __cdecl fabs(double);
+ #define FABLE_RETAIL_C3DVECTOR_SCALE_NAMED_RESULT
+ #define FABLE_RETAIL_CARRAY
+ #define FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CENGINEENVIRONMENT
++#define FABLE_RETAIL_CENGINEENVIRONMENT_WIND
++#define FABLE_RETAIL_CENGINEENVIRONMENT_NEXT_WIND_PASS26
++#define FABLE_RETAIL_CENGINEENVIRONMENT_NEXT_WIND_FORCEINLINE
+ #define FABLE_RETAIL_CENGINEWORLDMAP
+ #define FABLE_RETAIL_CENGINEWORLDMAP_GAMEWORLD
+ #include "engine/C3DVector.h"
+ #include "engine/CEngineWorldMap.h"
++#include "engine/CEngineEnvironment.h"
+ #include "engine/CIDrawWorld.h"
+ #include "engine/CIDrawEnvironment.h"
+ namespace NEngineInternal { extern CEngineWorldMap* GPEngineWorldMap; }   // 0x01436E8C
+-struct SEngineGlobals_01436e48 {
+-    unsigned char _pad[0x628];
+-    C3DVector     WindDirection;                   // +0x628
+-    unsigned char _pad634[0x10];
+-    float         WindSpeed;                       // +0x644
+-    unsigned char _pad648[8];
+-    bool          FullFrame;                       // +0x650
+-};
+-extern SEngineGlobals_01436e48* g_pEngineGlobals_01436e48;   // 0x01436E48
+-
+-static inline float Clamp(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
++namespace NEngineInternal { extern CEngineEnvironment* GPEngineEnvironment; }   // 0x01436E48 (Ego_r.pdb, FableWin.pdb)
+ 
+ class CEngineWeatherRenderer { public:
+     unsigned char _pad04[4];
+@@ -119,7 +114,7 @@ void CEngineWeatherRenderer::WorldFrameUpdate(bool full)
+             Mist = true;
+         }
+     }
+-    if (full || g_pEngineGlobals_01436e48->FullFrame) {
++    if (full || NEngineInternal::GPEngineEnvironment->PeekEnvironmentalEffectsAlwaysUpdate()) {
+         RainTimePassedHistory[0] = RainTimePassedHistory[1];
+         SnowTimePassedHistory[0] = SnowTimePassedHistory[1];
+         MistTimePassedHistory[0] = MistTimePassedHistory[1];
+@@ -127,6 +122,6 @@ void CEngineWeatherRenderer::WorldFrameUpdate(bool full)
+         WindVectorHistory[0] = WindVectorHistory[1];
+         SnowTimePassedHistory[1] += SnowSpeedMultiplier * ParticleTimeIncrement;
+         MistTimePassedHistory[1] += MistWindSpeedMultiplier * MistSpeedMultiplier * ParticleTimeIncrement;
+-        WindVectorHistory[1] = g_pEngineGlobals_01436e48->WindDirection * Clamp(g_pEngineGlobals_01436e48->WindSpeed * WeatherWindSpeedMultiplier, WeatherWindMinSpeed, WeatherWindMaxSpeed);
++        WindVectorHistory[1] = NEngineInternal::GPEngineEnvironment->GetClampedScaledNextWindVector(WeatherWindSpeedMultiplier, WeatherWindMinSpeed, WeatherWindMaxSpeed);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_UpdateBoneMatrixForWindSheer_00b990b0.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_UpdateBoneMatrixForWindSheer_00b990b0.cpp
+index c40c35a979..f8aca723d8 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_UpdateBoneMatrixForWindSheer_00b990b0.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_UpdateBoneMatrixForWindSheer_00b990b0.cpp
+@@ -1,13 +1,17 @@
+ // CEnginePrimitiveManagerRepeatedStaticMeshes::UpdateBoneMatrixForWindSheer(CEngineInternalPrimitiveRepeatedStaticMesh*, C4DVector*, unsigned char*, long) -- for each object, write the delayed wind-sheer offset (X, Y of the history slot named by the object's delay byte, scaled by the primitive's WindScaleFactor) into the Z/W of its bone-matrix row
++// Leaf: ?UpdateBoneMatrixForWindSheer@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PAVC4DVector@@PBEJ@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B990B0, length 288 bytes (`ret 10h`, `this` unused).
+-// Callees: none. Globals: the engine system @ 0x01436E48 holds the wind-sheer history (12-byte C3DVector records) at +0x31c.
++// Callees: none. Globals: the engine environment @ 0x01436E48 holds the InterpolatedWindSkewHistory (12-byte C3DVector records) at +0x31c.
+ // Layout: engine/CEngineInternalPrimitiveRepeatedStaticMesh.h (WindScaleFactor +0xa0); the manager is engine/
+ // CEnginePrimitiveManagerRepeatedStaticMeshes.h (declared there under FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_RENDERSUB; Ego_r.pdb ?UpdateBoneMatrixForWindSheer@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PAVC4DVector@@PBEJ@Z). The row array is
+ // engine/C4DVector.h C4DVector (16-byte stride, Z +8, W +0xc).
+ // Shape: a plain counted `for` loop; VC7.1 unrolls it by four (index in edx, row pointer in eax) and finishes the
+ // remainder in a rolled tail. `fld [wind] ; fmul [scale]` = `wind.X * scale` (the member operand is not hoisted).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEENVIRONMENT
++#define FABLE_RETAIL_CENGINEENVIRONMENT_WIND
++#define FABLE_RETAIL_CENGINEENVIRONMENT_INTERPOLATEDWINDSKEW
+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_RENDERSUB
+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_RENDERSUB_NESTEDCLIP
+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGEROCCLUSIONBASE_PREPARETEST
+@@ -155,17 +159,14 @@
+ #include "engine/C3DPrimitive2.h"
+ #include "engine/CEngineInternalPrimitiveRepeatedStaticMesh.h"
+ 
+-struct SEngineSystem_01436e48 {
+-    unsigned char _pad[0x31c];
+-    C3DVector     WindSheerHistory[1];             // +0x31c (indexed by the per-object wind delay byte)
+-};
+-extern SEngineSystem_01436e48* g_pEngineSystem_01436e48;   // 0x01436E48
++#include "engine/CEngineEnvironment.h"
++namespace NEngineInternal { extern CEngineEnvironment* GPEngineEnvironment; }   // 0x01436E48 (Ego_r.pdb, FableWin.pdb)
+ 
+ void CEnginePrimitiveManagerRepeatedStaticMeshes::UpdateBoneMatrixForWindSheer(
+     CEngineInternalPrimitiveRepeatedStaticMesh& primitive, C4DVector* matrices, const unsigned char* wind_delays, long count)
+ {
+     float u0 = 0.0f;
+-    C3DVector* history = g_pEngineSystem_01436e48->WindSheerHistory;
++    const C3DVector* history = NEngineInternal::GPEngineEnvironment->PeekInterpolatedWindSkewHistory();   // indexed by the per-object wind delay byte
+     for (long i = 0; i < count; ++i) {
+         const C3DVector& wind = history[wind_delays[i]];
+         matrices[i].Z = wind.X * primitive.WindScaleFactor;
+diff --git a/rebuild/tests/00/47/global_SavedConfirmed_0047db73_test.cpp b/rebuild/tests/00/47/global_SavedConfirmed_0047db73_test.cpp
+index 1a26583d15..b5a6faa0b1 100644
+--- a/rebuild/tests/00/47/global_SavedConfirmed_0047db73_test.cpp
++++ b/rebuild/tests/00/47/global_SavedConfirmed_0047db73_test.cpp
+@@ -1,7 +1,7 @@
+ // Behaviour test for SavedConfirmed @ 0x0047DB73 (NF47 round 7): the row now reads ?PMainGameComponent@CMainGameComponent@@1PAV1@A
+ // through engine/CMainGameComponent.h and calls ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ and
+ // ?GetPPlayerCharacterThing@CPlayer@@QBEPAVCThing@@XZ (engine/CPlayerManager.h / engine/CPlayer.h), so the test defines those symbols
+-// as recording doubles over opaque storage. D / GlobalGui are the row's own remaining stand-ins (unchanged doubles).
++// as recording doubles over opaque storage.
+ // NF200 (2026-11-20): the Wrapper::Check stand-in is gone; the row calls the shared IS_THING_ALIVE<CThing*> (engine/ThingAlive.h, its
+ // pick-any COMDAT is in the row object), which reads CThing::Dead, so the thing store is a real CThing-sized buffer and the test flips
+ // the Dead bit (+0x91 bit 0, engine/CThing.h) instead of a Wrapper double.
+@@ -21,12 +21,11 @@
+ 
+ #include <cstdio>
+ 
+-struct GlobalGui {
+-};
+ // Naming (NF442, ruling q2): the row now calls the callee by its PDB spelling, so this double is respelt with it (callee only).
+ class CPlayerGui { public: void ToggleLiveGui(); };
+-
+-GlobalGui* g_pGlobalGui;
++// The row reads the player GUI through CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (0x013B8790): the test owns that static.
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"
++template<> CCountedPointer<CPlayerGui> CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass(new CPlayerGui);
+ CMainGameComponent* CMainGameComponent::PMainGameComponent = 0;
+ 
+ static unsigned char g_mainStore[0x40];
+@@ -68,8 +67,6 @@ template struct GrabMainStatic<&CMainGameComponent::PMainGameComponent>;
+ 
+ int main()
+ {
+-    static GlobalGui theGui;
+-    g_pGlobalGui = &theGui;
+     if (!g_ppMain) { std::printf("FAIL static address\n"); return 1; }
+     *reinterpret_cast<void**>(g_mainStore + 0x1C) = g_managerStore;   // PPlayerManager: the scoped_ptr word +0x1C
+     *g_ppMain = reinterpret_cast<CMainGameComponent*>(g_mainStore);
+diff --git a/rebuild/tests/00/77/CTCHeroCentre_OnHeroCloseDoor_0077d3e0_test.cpp b/rebuild/tests/00/77/CTCHeroCentre_OnHeroCloseDoor_0077d3e0_test.cpp
+index 1acf06acb7..4248242499 100644
+--- a/rebuild/tests/00/77/CTCHeroCentre_OnHeroCloseDoor_0077d3e0_test.cpp
++++ b/rebuild/tests/00/77/CTCHeroCentre_OnHeroCloseDoor_0077d3e0_test.cpp
+@@ -1,18 +1,18 @@
+ #include <cstdio>
+ 
+-struct CSingletonTarget { int called; };
+-
+-static CSingletonTarget g_target = {0};
+-CSingletonTarget* g_singleton_13b8790 = &g_target;
+-
+ class CPlayerGui {
+ public:
+     void Open();
++    int called;
+ };
++// The row reads the player GUI through CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (0x013B8790): the test owns that static.
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"
++static CPlayerGui* MakeGui() { CPlayerGui* gui = new CPlayerGui; gui->called = 0; return gui; }
++static CPlayerGui& g_target = *MakeGui();
++template<> CCountedPointer<CPlayerGui> CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass(&g_target);
+ void CPlayerGui::Open()
+ {
+-    CSingletonTarget* self = (CSingletonTarget*)this; (void)self;
+-    self->called++;
++    called++;
+ }
+ 
+ class CTCHeroCentre { public: void OnHeroCloseDoor(); public:

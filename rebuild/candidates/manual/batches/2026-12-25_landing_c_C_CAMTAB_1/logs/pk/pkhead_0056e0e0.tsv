@@ -1,0 +1,7 @@
+# leaf ??1CBase@NCameraModes@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ReleaseTemporary@CCameraModeDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CSubComponentVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1CPhysicsState@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@VCCameraModeDef@@@@QAE@XZ
+EQ	EQ	0056e1f0	b,c	pickany	30	30	n	y	??_GCBase@NCameraModes@@UAEPAXI@Z

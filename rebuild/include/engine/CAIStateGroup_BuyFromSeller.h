@@ -20,6 +20,10 @@ public:
     static CAIStateGroupBase* FABLE_FASTCALL Alloc();
 #endif
     virtual void Update();
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BUYFROMSELLER_VIRTUALS   // opt-in (account C, 2026-12-27, row 0x00919A40): the two other overrides, public in both PDBs
+    virtual void Cleanup();                                                  // slot 9  0x00919A00
+    virtual bool IsRunnable();                                               // slot 11 0x0091A390
+#endif
 private:
     long FrameLastBought;
     void BoughtSomething() { FrameLastBought = CWorld::GetFrame(); }

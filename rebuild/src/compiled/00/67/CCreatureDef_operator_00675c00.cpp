@@ -1,5 +1,5 @@
 // CCreatureDef::operator=(const CCreatureDef&) -- self-checked def assignment: deep-copies the four counted-pointer payloads (wound morphs, random appearance morph, expression set, creature stats), then the action/appearance vectors, phoneme map, dialogue voices, the inventory/screen defs, respawn timings, flags, radius weight/spread; returns *this
-// Leaf: ??4CCreatureDef
+// Leaf: ??4CCreatureDef@@QAEAAV0@ABV0@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00675C00, length 544 bytes.
 // Callees: vector<CWoundMorphs::CEntry>::operator= @ 0x00674520, CRandomAppearanceMorph::operator=
@@ -19,28 +19,10 @@
 // retail stores it (+0x98..+0xa4 before +0x94/+0x90) and UseActualHitPosForHitEffects ahead of the
 // other bools.
 
-struct CWoundMorphEntryVector {             // retail std::vector<CWoundMorphs::CEntry> (12 bytes)
-    void* m_first; void* m_last; void* m_end;
-    CWoundMorphEntryVector& operator=(const CWoundMorphEntryVector& other);   // 0x00674520
-};
-struct CExpressionEntryVector {             // retail std::vector<CExpressionSet::CEntry> (12 bytes)
-    void* m_first; void* m_last; void* m_end;
-    CExpressionEntryVector& operator=(const CExpressionEntryVector& other);   // 0x00674400
-};
-struct CKeyPairCompareLess {};              // empty key compare
-
-struct CWoundMorphMap {                     // CVectorMap<EBodyLocation, CWoundMorphs::CEntry, ...>
-    CWoundMorphEntryVector m_entries;       // +0x0
-    CKeyPairCompareLess m_compare;          // +0xc
-    bool m_sorted;                          // +0xd
-};
-struct CExpressionMap {                     // CVectorMap<EExpressionType, CExpressionSet::CEntry, ...>
-    CExpressionEntryVector m_entries;       // +0x0
-    CKeyPairCompareLess m_compare;          // +0xc
-    bool m_sorted;                          // +0xd
-};
-class CWoundMorphs { public: CWoundMorphMap Morphs; };
-class CExpressionSet { public: CExpressionMap Expressions; };
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#include "stlport/fable_containers.h"
+#include "engine/CWoundMorphs.h"                 // Morphs: vector operator= 0x00674520, then the sorted flag
+#include "engine/CExpressionSet.h"               // Expressions: vector operator= 0x00674400, then the sorted flag
 class CRandomAppearanceMorph { public:
     unsigned char _body[0x40];
     CRandomAppearanceMorph& operator=(const CRandomAppearanceMorph& other);   // 0x00675B60
@@ -63,8 +45,6 @@ class CCreatureStatsDef : public CDefClassBase { public:
 
 // NF48 (round 7): the member vectors are STLport 4.6.2 std::vector<long> (was CLongVector; operator= 0x00454886), std::vector<CDefString> (was CDefStringVector; operator= 0x0046078C) from the shared stlport/fable_containers.h
 // (local stand-ins before); FABLE_RETAIL_STLP_VECTOR_ASSIGN declares the out-of-line operator=.
-#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
-#include "stlport/fable_containers.h"
 #include "engine/CCountedPointer.h"
 
 // NF108 (2026-11-19, q6236): the local CPhonemeAnimMap stand-in replaced by the shared STLport std::map<CCharString, long> (stlport/fable_map.h):

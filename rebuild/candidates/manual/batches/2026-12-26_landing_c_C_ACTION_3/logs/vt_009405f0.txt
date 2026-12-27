@@ -1,0 +1,5 @@
+009405f0.obj ??_7?$CIntelligentPointer@VCThingObject@@@@6B@ retail 0125a858 slots 1 OK notes 0
+  0 OK 0065d7ba ??_E?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z ??_G bytes EQ (28)
+009405f0.obj ??_7CCreatureAction_PickCrop@@6B@ retail 012925f4 slots 70 OK notes 0
+  0 OK 00940680 ??_ECCreatureAction_PickCrop@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

@@ -1,0 +1,7 @@
+LEAFEQ_EH HOME_CHANGE 00c0a300 NODUPLICATES -> ANY (member of the class template PKCTRUnkeyedList (IsKeyLess); loads the text 0x012B1D14 (PKCTRList.h) at 0x00C0A321; the only references are slot 3 of 0x012B1C98 and of 0x012B1DE0; MAY list, A 2026-12-26)
+LEAFEQ_EH funclet: label $L328 in HEAD, $L620 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?PKCTRList_ErrorHandler_2_00c0a300@@YGJPAX0@Z -> ?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+LEAFEQ_EH map line used: ?g_pfnErrorReport@@3P6IXPBD@ZA -> ?g_pfnAssertHook@@3P6IXPBD@ZA
+LEAFEQ_EH map line used: __ehhandler$?PKCTRList_ErrorHandler_2_00c0a300@@YGJPAX0@Z -> __ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 175 bytes, 2 tied and 0 named sections, 54 bytes, 24 relocations, 3 map lines used)

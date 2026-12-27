@@ -1,0 +1,25 @@
+selection	2	2	same
+size	192	192	same
+value	0	0	same
+bytes	cdc82b4bb3ae422167ffa601c29664b270c75101	cdc82b4bb3ae422167ffa601c29664b270c75101	same
+relocs	19	19	same
+  reloc	+2	type 6	__except_list
+  reloc	+9	type 6	__ehhandler$?Release@?$PKCAutoDelete@UCEventRecord@@@@QAEPAUCEventRecord@@XZ
+  reloc	+11	type 6	__except_list
+  reloc	+25	type 6	?_afxPchNil@@3PADA
+  reloc	+2e	type 6	??_C@_0DD@PHGJELJM@d?3?2dev?2audio?2ver_fable_1?45_b?2lib@
+  reloc	+3f	type 20	??6CString@@QAIAAV0@PBD@Z
+  reloc	+44	type 6	??_C@_01ODHLEDKK@?$CI?$AA@
+  reloc	+4b	type 20	??6CString@@QAIAAV0@PBD@Z
+  reloc	+57	type 20	??6CString@@QAIAAV0@J@Z
+  reloc	+5c	type 6	??_C@_04OJEGKOEN@?$CJ?5?3?5?$AA@
+  reloc	+63	type 20	??6CString@@QAIAAV0@PBD@Z
+  reloc	+68	type 6	??_C@_0BN@MONHCOPM@Shouls?5have?5checked?5first?4?4?4?$AA@
+  reloc	+6f	type 20	??6CString@@QAIAAV0@PBD@Z
+  reloc	+74	type 6	??_C@_01EEMJAFIK@?6?$AA@
+  reloc	+7b	type 20	??6CString@@QAIAAV0@PBD@Z
+  reloc	+80	type 6	?g_pfnAssertHook@@3P6IXPBD@ZA
+  reloc	+9b	type 20	??1CString@@QAE@XZ
+  reloc	+a4	type 20	??0CDebugBreak@@QAE@XZ
+  reloc	+b8	type 6	__except_list
+IDENTICAL

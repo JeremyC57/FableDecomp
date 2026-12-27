@@ -1,0 +1,41 @@
+action	symbol	target	witness	note
+delete	??1CMember_004406d0@@QAE@XZ	004406d0	00903456	respell_batch C_AISTATE_4: every binder of this spelling is respelt (00903456)
+delete	??1CMember_00903046@@QAE@XZ	00903046	00903265	respell_batch C_AISTATE_4: every binder of this spelling is respelt (00903265)
+delete	?CAIStateGroup_JackOfBladesStage1_Destruct@@YIXPAX@Z	00903265	00903249	respell_batch C_AISTATE_4: every binder of this spelling is respelt (00903249)
+delete	?CAIStateGroup_ScorpionKing_Destruct@@YIXPAX@Z	00903456	0090343a	respell_batch C_AISTATE_4: every binder of this spelling is respelt (0090343a)
+delete	?CAIStateGroup_Thunder_Destruct@@YIXPAX@Z	0090190f	009018f3	respell_batch C_AISTATE_4: every binder of this spelling is respelt (009018f3)
+delete	?IsStillRunnable@CAIStateGroup_MinionReactToTrespassing_Methods@@QAE_N_N@Z	009580e0	00958720	respell_batch C_AISTATE_4: every binder of this spelling is respelt (00958720)
+delete	_ForwardTarget_0094b730	0094b730	00900216	respell_batch C_AISTATE_4: every binder of this spelling is respelt (00900216)
+add	?IsStateGroupStillValid@CAIStateGroup_SitInPub@@MBE_NXZ	00900216	00900216	respell_batch C_AISTATE_4: the PDB spelling, bound by 00900216
+add	?IsPubTime@CAIStateGroup_SitInPub@@ABE_NXZ	0094b730	00900216	respell_batch C_AISTATE_4: the PDB spelling, bound by 00900216
+add	??_GCAIStateGroup_SitInPub@@UAEPAXI@Z	0090021b	0090021b	respell_batch C_AISTATE_4: the PDB spelling, bound by 0090021b
+add	??_GCAIStateGroup_FollowPlayer@@UAEPAXI@Z	0090043a	0090043a	respell_batch C_AISTATE_4: the PDB spelling, bound by 0090043a
+add	??_GCAIStateGroup_BalverineJumpAtFleeingEnemy@@UAEPAXI@Z	00900576	00900576	respell_batch C_AISTATE_4: the PDB spelling, bound by 00900576
+add	??_GCAIStateGroup_JackDragon@@UAEPAXI@Z	009006c1	009006c1	respell_batch C_AISTATE_4: the PDB spelling, bound by 009006c1
+add	??_GCAIStateGroup_BriarRose@@UAEPAXI@Z	009008e9	009008e9	respell_batch C_AISTATE_4: the PDB spelling, bound by 009008e9
+add	??_GCAIStateGroup_BriarRoseWillUse@@UAEPAXI@Z	00900937	00900937	respell_batch C_AISTATE_4: the PDB spelling, bound by 00900937
+add	??_GCAIStateGroup_MinionReactToTrespassing@@UAEPAXI@Z	00900adb	00900adb	respell_batch C_AISTATE_4: the PDB spelling, bound by 00900adb
+add	?GetStateGroupType@CAIStateGroup_CreatureRangedCombat2@@MBE?AW4EAIStateGroupType@@XZ	00900e42	00900e42	respell_batch C_AISTATE_4: the PDB spelling, bound by 00900e42
+add	??_GCAIStateGroup_CreatureRangedCombat2@@UAEPAXI@Z	00900e46	00900e46	respell_batch C_AISTATE_4: the PDB spelling, bound by 00900e46
+add	??_GCAIStateGroup_RangedCombatUsePreferredFirePoint@@UAEPAXI@Z	00900f27	00900f27	respell_batch C_AISTATE_4: the PDB spelling, bound by 00900f27
+add	??_GCAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@UAEPAXI@Z	00900f86	00900f86	respell_batch C_AISTATE_4: the PDB spelling, bound by 00900f86
+add	??_GCAIStateGroup_ReactToDeadLeader@@UAEPAXI@Z	00900fd4	00900fd4	respell_batch C_AISTATE_4: the PDB spelling, bound by 00900fd4
+add	??_GCAIStateGroup_CreatureSeekEnemyUnderground@@UAEPAXI@Z	0090109e	0090109e	respell_batch C_AISTATE_4: the PDB spelling, bound by 0090109e
+add	??_GCAIStateGroup_BanditKingCharge@@UAEPAXI@Z	0090124e	0090124e	respell_batch C_AISTATE_4: the PDB spelling, bound by 0090124e
+add	??_GCAIStateGroup_BanditKingLunge@@UAEPAXI@Z	0090129c	0090129c	respell_batch C_AISTATE_4: the PDB spelling, bound by 0090129c
+add	??_GCAIStateGroup_BanditKingThrowWeapons@@UAEPAXI@Z	009012ea	009012ea	respell_batch C_AISTATE_4: the PDB spelling, bound by 009012ea
+add	??_GCAIStateGroup_IceTrollPoundGroundAttack@@UAEPAXI@Z	00901386	00901386	respell_batch C_AISTATE_4: the PDB spelling, bound by 00901386
+add	??_GCAIStateGroup_IceTrollIcicleAssault@@UAEPAXI@Z	009013d4	009013d4	respell_batch C_AISTATE_4: the PDB spelling, bound by 009013d4
+add	??_GCAIStateGroup_MinionFollowThing@@UAEPAXI@Z	009014b4	009014b4	respell_batch C_AISTATE_4: the PDB spelling, bound by 009014b4
+add	??_GCAIStateGroup_Thunder@@UAEPAXI@Z	009018f3	009018f3	respell_batch C_AISTATE_4: the PDB spelling, bound by 009018f3
+add	??1CAIStateGroup_Thunder@@UAE@XZ	0090190f	009018f3	respell_batch C_AISTATE_4: the PDB spelling, bound by 009018f3
+add	??_GCAIStateGroup_ScreamerPursueTarget@@UAEPAXI@Z	00901aad	00901aad	respell_batch C_AISTATE_4: the PDB spelling, bound by 00901aad
+add	??_GCAIStateGroup_SummonerSummon@@UAEPAXI@Z	00901ead	00901ead	respell_batch C_AISTATE_4: the PDB spelling, bound by 00901ead
+add	??_GCAIStateGroup_JackOfBladesStage1@@UAEPAXI@Z	00903249	00903249	respell_batch C_AISTATE_4: the PDB spelling, bound by 00903249
+add	??1CAIStateGroup_JackOfBladesStage1@@UAE@XZ	00903265	00903249	respell_batch C_AISTATE_4: the PDB spelling, bound by 00903249
+add	??_GCAIStateGroup_JackOfBladesStage2@@UAEPAXI@Z	00903296	00903296	respell_batch C_AISTATE_4: the PDB spelling, bound by 00903296
+add	??_GCAIStateGroup_ScorpionKing@@UAEPAXI@Z	0090343a	0090343a	respell_batch C_AISTATE_4: the PDB spelling, bound by 0090343a
+add	??1CAIStateGroup_ScorpionKing@@UAE@XZ	00903456	0090343a	respell_batch C_AISTATE_4: the PDB spelling, bound by 0090343a
+add	?InitStateGroup@CAIStateGroup_CreatureRangedCombat2@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	0091e970	0091e970	respell_batch C_AISTATE_4: the PDB spelling, bound by 0091e970
+add	?IsRunnable@CAIStateGroup_MinionReactToTrespassing@@UAE_NXZ	00958720	00958720	respell_batch C_AISTATE_4: the PDB spelling, bound by 00958720
+add	?IsStillRunnable@CAIStateGroup_MinionReactToTrespassing@@AAE_N_N@Z	009580e0	00958720	respell_batch C_AISTATE_4: the PDB spelling, bound by 00958720

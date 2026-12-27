@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L351 in HEAD, $L498 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CSliderVisitor_00c37bf0@@QAE@XZ -> ??1CAmbientSourceUpdateVisitor@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CSliderVisitor_00c37bf0@@6B@ -> ??_7CAmbientSourceUpdateVisitor@@6B@
+LEAFEQ_EH map line used: ?OnDeactivate@CTextSlider@@QAEXXZ -> ?OnDeactivate@CTextSlider@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$?OnDeactivate@CTextSlider@@QAEXXZ -> __ehhandler$?OnDeactivate@CTextSlider@@QAEXXZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 6 in new
+LEAFEQ PASS (--eh: leaf 80 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 4 map lines used)

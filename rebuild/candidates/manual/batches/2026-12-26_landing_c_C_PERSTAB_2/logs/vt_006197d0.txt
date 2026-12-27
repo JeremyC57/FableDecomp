@@ -1,0 +1,3 @@
+006197d0.obj ??_7?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@6B@ retail 01257178 slots 4 OK notes 0
+006197d0.obj ??_7CPersistContext_TransferableVectorGenericType@@6B@ retail 0122dee8 slots 4 OK notes 0
+GATE2 OK

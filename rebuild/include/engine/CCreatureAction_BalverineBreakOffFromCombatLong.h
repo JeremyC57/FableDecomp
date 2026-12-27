@@ -31,6 +31,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_BalverineBreakOffFromCombatLong : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINEBREAKOFFFROMCOMBATLONG_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_BalverineBreakOffFromCombatLong();   // 0x008CCD10
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CD3D0 ?Clone@CCreatureAction_BalverineBreakOffFromCombatLong@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008CC760 ?Initialise@CCreatureAction_BalverineBreakOffFromCombatLong@@UAEXXZ

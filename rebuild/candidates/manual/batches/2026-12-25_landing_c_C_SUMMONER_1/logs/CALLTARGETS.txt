@@ -1,0 +1,4 @@
+stand-in 0096ff10 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 009702d0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 00970420 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+CALLTARGETS C_SUMMONER_1: 102 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

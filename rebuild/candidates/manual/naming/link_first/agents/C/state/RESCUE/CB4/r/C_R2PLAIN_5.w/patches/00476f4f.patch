@@ -1,0 +1,58 @@
+--- a/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00476f4f.cpp
++++ b/rebuild/src/compiled/00/47/CArraystdpairunsignedlong_pushback_00476f4f.cpp
+@@ -1,9 +1,6 @@
+-#pragma optimize("s",on)
+ // Genuine C++ reconstruction of retail 0x00476f4f
+-// CArray<std::pair<unsigned_long, ...> >::resize  (manifest labels it
+-// "push_back"; the body is the classic resize(_Newsize, const T&) dispatch,
+-// identical in shape to the byte-matched sibling 0x00475e92 -- only the element
+-// STRIDE differs: here sizeof(T) == 0xc4 (196) instead of 8).
++// Leaf: ?resize@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEXIABVCEnvironmentThemeDef@@@Z
++// std::vector<CEnvironmentThemeDef>::resize(n, value): the shape of 0x00475E92, with sizeof(T) == 0xc4 (196) instead of 8.
+ //
+ // Retail disasm:
+ //   mov eax,[ecx+4]          ; _Last   (this+0x04)
+@@ -45,31 +42,14 @@
+ // erase / _Insert_n are members of the same container (this in ecx), declared
+ // but not defined so cl emits the direct relocation-masked calls with ecx
+ // preserved as `this`.
+-
+-struct Pair196 {
+-    unsigned long first;   // +0x00
+-    unsigned long pad[48]; // +0x04 .. +0xc0  (second member, 192 bytes)
+-};                         // sizeof == 0xc4 (196)
+-
+-struct CArrayPair196 {
+-    Pair196* _First;  // +0x00
+-    Pair196* _Last;   // +0x04
+-
+-    Pair196* begin() const { return _First; }
+-    Pair196* end() const   { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    // Out-of-line members -> direct __fastcall calls, ecx = this.
+-    void erase(Pair196* _F, Pair196* _L);
+-    void _Insert_n(Pair196* _Where, unsigned int _Count, const Pair196& _Val);
+-
+-    void resize(unsigned int _Newsize, const Pair196& _Val);
+-};
+-
+-void CArrayPair196::resize(unsigned int _Newsize, const Pair196& _Val)
+-{
+-    if (_Newsize < size())
+-        erase(begin() + _Newsize, end());
+-    else
+-        _Insert_n(end(), _Newsize - size(), _Val);
+-}
+\ No newline at end of file
++// Body: the shared STLport template, explicit instantiation (form of the landed row 0x00477DEA of the same function)
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINELOCALDETAILOBJECTDEF
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++#include "engine/CEnvironmentThemeDef.h"
++template void std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef> >::resize(unsigned int, CEnvironmentThemeDef const&);

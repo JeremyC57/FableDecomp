@@ -298,7 +298,7 @@ def parentless(inc, src2a, ok):
     """the rows of including_rows() that have no changed source left: every row whose source they include went back, so their object is HEAD's again"""
     return sorted(x for x, ps in inc.items() if not any(src2a.get(p) in ok for p in ps))
 
-AUTHOR_FILES = ('HOME_CHANGE.tsv', 'LEAFEQ_SITE.tsv', 'NUMBER_SYMBOL.tsv', 'TEXT_SITE.tsv')   # written by the kit author beside KIT.tsv: a stated selection change; one relocation of a funclet row; a typed-in address that becomes a symbol; a text constant that becomes a named variable
+AUTHOR_FILES = ('HOME_CHANGE.tsv', 'TO_STRONG.tsv', 'LEAFEQ_SITE.tsv', 'NUMBER_SYMBOL.tsv', 'TEXT_SITE.tsv')   # written by the kit author beside KIT.tsv: a stated selection change; one relocation of a funclet row; a typed-in address that becomes a symbol; a text constant that becomes a named variable
 def funclet_kit(d, a, rows, leafeq):
     """the directory funclet_row.py and leafeq_eh.py read as the kit, before the kit is assembled: the rows of this build, the LEAFEQ.tsv lines proven so
     far (funclet rows come last, so their parents' lines are there), the OPTION_S.tsv lines assemble() will write, and the author's files (AUTHOR_FILES)"""
@@ -332,9 +332,10 @@ def number_adds(num, ok, tabset, tch):
     return out
 def site_options(d, o, pairs):
     """the --site options of a funclet row when LEAFEQ_SITE.tsv of the kit names it (kit/leafeq_site.py). pairs: (new name, address) of this build so far;
-    the table after the kit is HEAD's with these, as the gate reads the real one"""
+    the table after the kit is HEAD's with these, as the gate reads the real one. A pair without an address (a HAND line with target `-`) is no table line
+    (C, 2026-12-25): as an empty address it counted as a second one of its name"""
     if not any(x[0] == o for x in LS.read(d)[0]): return []
-    return ['--site', o, os.environ.get('FABLE_EXE', 'Fable.exe'), *tables(d, pairs)]
+    return ['--site', o, os.environ.get('FABLE_EXE', 'Fable.exe'), *tables(d, [x for x in pairs if x[1]])]
 def funclet_plan(o, head, new, units, proven, sself, hsy, mp, parent_text, leafeq=()):
     """step 3 for an EH funclet row whose whole object differs: ((head leaf, new leaf), callee pairs, offset, '') for leafeq --eh, or (None, [], None, why).
     units, proven: funclet_row.unit_rows and leafeq_rows; hsy: the symbols of the row's HEAD object; mp: (X, P, line) of its respelt names; leafeq: the
@@ -1173,7 +1174,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     # the gate the kit lands under
     if a.local_gate:
         shutil.copy(os.path.join(KT, 'land_check.sh'), os.path.join(out, 'land_check.sh')); os.makedirs(os.path.join(out, 'tools'), exist_ok=True)
-        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'leafeq_eh.py', 'leafeq_site.py', 'number_symbol.py', 'text_site.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py', 'harmless_copy.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
+        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'size_stretch.py', 'leafeq_eh.py', 'leafeq_site.py', 'number_symbol.py', 'text_site.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py', 'harmless_copy.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
         shutil.copy(os.path.join(CO, 'objeq_rename.py'), os.path.join(out, 'tools', 'objeq_rename.py'))
     else: shutil.copy(os.path.join(KT, 'land_check.stub.sh'), os.path.join(out, 'land_check.sh'))
     # check the prediction with the tracker on the worktree, the kit's tables applied (then restored)

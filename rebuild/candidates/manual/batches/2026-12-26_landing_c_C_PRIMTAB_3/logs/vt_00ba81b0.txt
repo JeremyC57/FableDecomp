@@ -1,0 +1,11 @@
+00ba81b0.obj ??_7C3DOrientationInterpolator@@6B@ retail 01239824 slots 1 OK notes 0
+  0 OK 004c2130 ??_EC3DOrientationInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+00ba81b0.obj ??_7CEngineInternalPrimitive2DStaticMesh@@6B@ retail 012a42e4 slots 34 OK notes 0
+  0 OK 00ba81b0 ??_ECEngineInternalPrimitive2DStaticMesh@@UAEPAXI@Z ??_G bytes EQ (43)
+00ba81b0.obj ??_7CEngineInternalPrimitiveMeshBase@@6B@ retail 012a41d4 slots 33 OK notes 0
+  0 OK 00ba7ff0 ??_ECEngineInternalPrimitiveMeshBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00ba81b0.obj ??_7CEngineInternalPrimitiveOcclusionBase@@6B@ retail 012a3ed4 slots 29 OK notes 0
+  0 OK 00b9c6f0 ??_ECEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00ba81b0.obj ??_7CEngineInternalPrimitiveStaticMesh@@6B@ retail 012a425c slots 33 OK notes 0
+  0 OK 00ba80f0 ??_ECEngineInternalPrimitiveStaticMesh@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

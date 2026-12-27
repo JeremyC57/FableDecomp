@@ -1,0 +1,10 @@
+??0?$CAllocProxy@PAUCIntelligentPointerThing@@@@QAE@PAUCIntelligentPointerThing@@@Z
+??0?$CAllocProxy@PAVCEnginePrimitiveHandle@@@@QAE@PAVCEnginePrimitiveHandle@@@Z
+??0?$CAllocProxy@PAVCQuestCardItem@@@@QAE@PAVCQuestCardItem@@@Z
+??0?$CNodeAllocProxy@USQuestComponentNode@@@@QAE@PAUSQuestComponentNode@@@Z
+??0?$vector@UCIntelligentPointerThing@@@@QAE@XZ
+??0?$vector@VCEnginePrimitiveHandle@@@@QAE@XZ
+??0?$vector@VCQuestCardItem@@@@QAE@XZ
+??0CQuestComponentMap@@QAE@XZ
+??0CQuestComponentTreeBase@@QAE@XZ
+?allocate@?$CNodeAllocProxy@USQuestComponentNode@@@@QAEPAUSQuestComponentNode@@I@Z

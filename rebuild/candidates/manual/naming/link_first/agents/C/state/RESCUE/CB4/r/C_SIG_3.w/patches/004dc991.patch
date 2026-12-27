@@ -1,0 +1,71 @@
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_CTCShotDefinitionProjectile_004dc991.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionProjectile_CTCShotDefinitionProjectile_004dc991.cpp
+@@ -10,6 +10,7 @@
+ // Shape: size TU (`push dword ptr [esp+0Ch]`, `and dword ptr [edi+4],0`) = `#pragma optimize("s", on)`; the handle is a
+ // member object with a `__forceinline` default constructor (a plain inline one is called out of line under "s"; CBaseClass() out of line, its own vtable, a null counted pointer from
+ // the embedded CIVCountedPointer's inline constructor), addressed through edi.
++#define FABLE_RETAIL_CTCBASE
+ #include "fable_compiler.h"
+ // The shared handle in place of a local model without a destructor body: that model left a copy of ~CEnginePrimitiveHandle 0x0041C4A0 here that released nothing.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -31,22 +32,53 @@
+ class CThing;
+ 
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
++#include "engine/CTCBase.h"
++class C3DVector; class CCharString; class CThing; enum ECollideType; enum EHeroExperienceStatCategory; enum ETCInterfaceType;
+ 
+ namespace NThingShot {
+ 
+-class CTCShotDefinitionBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x9c - 4];           // CTCBase + the shot fields (retail 0x9c bytes)
+-    CTCShotDefinitionBase(CThing* parent);   // 0x007BF460
++class CTCShotDefinitionBase : public CTCBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual ETCInterfaceType GetInterfaceType() const;
++    virtual ~CTCShotDefinitionBase();
++    virtual void OnRemove();
++    virtual void OnKill();
++    virtual void OnCollision(ECollideType, const C3DVector &, const C3DVector &, CThing *);
++    virtual void OnHitByMelee(CThing &, CThing *, const C3DVector &, const C3DVector &, bool, bool);
++    virtual bool GetStatToModifyOnHit(EHeroExperienceStatCategory &);
++    virtual float GetShotDamage() const;
++    virtual long GetWeaponTrailGraphic() const;
++protected:
++    virtual void InitMovement();
++    virtual void InitAttachedEffects();
++    virtual void UpdateMovement();
++    virtual void UpdateFacingDirection();
++    virtual void UpdateCollision(bool &);
++    virtual void UpdateEffects();
++    virtual void UpdateCreatureAwarenessOfMe();
++    virtual void OnSubShotTrigger();
++    virtual void OnPassingTarget();
++    virtual bool IsNegatedHit() const;
++    virtual bool IsCreateParticleEffectOnHit() const;
++ public:
++    unsigned char _body[0x90];           // CTCBase + the shot fields (retail 0x9c bytes)
++    CTCShotDefinitionBase(CThing& parent);   // 0x007BF460
+ };
+ 
+ struct CTCShotDefinitionProjectile : CTCShotDefinitionBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual CCharString GetClassTypeName() const;
++protected:
++    virtual void InitMovement();
++    virtual void UpdateMovement();
++public:
+     CEnginePrimitiveHandle Line1;            // +0x9c (PDB +0xa0)
+-    virtual void v00();
+-    CTCShotDefinitionProjectile(CThing* parent);
++    CTCShotDefinitionProjectile(CThing& parent);
+ };
+ 
+-CTCShotDefinitionProjectile::CTCShotDefinitionProjectile(CThing* parent)
++CTCShotDefinitionProjectile::CTCShotDefinitionProjectile(CThing& parent)
+     : CTCShotDefinitionBase(parent)
+ {
+ }

@@ -5,21 +5,15 @@
 //   by value (hidden result in ecx).
 // Name fix (agentNF36 2026-11-16): was the stand-in free function GetActionName / CAIStateGroupNameTag. FableWin.pdb name set holds
 //   ?GetName@CAIStateGroup_ButterflyWander@@SI?AVCCharString@@XZ; the StateGroupInfo initializer 0x0121F86F (landed) already binds it; literal "SG_BUTTERFLY_WANDER" at 0x0128954C.
-class CCharString
-{
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
+// Class (account C, 2026-12-26): engine/CAIStateGroup_ButterflyWander.h; before, a local class of this name.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_C3DVECTOR
+#include "fable_string.h"
+#include "engine/CAIStateGroup_ButterflyWander.h"
 
-class CAIStateGroup_ButterflyWander                     // no shared header; only the static name accessor is modelled
+CCharString FABLE_FASTCALL CAIStateGroup_ButterflyWander::GetName()
 {
-public:
-    static CCharString __fastcall GetName();
-};
-
-CCharString __fastcall CAIStateGroup_ButterflyWander::GetName()
-{
-    return CCharString("SG_BUTTERFLY_WANDER", -1);   // "SG_BUTTERFLY_WANDER"
+    return CCharString("SG_BUTTERFLY_WANDER", -1);
 }

@@ -184,6 +184,11 @@ public:
     bool IsInitialised() const { return FrameData != 0; }
     // UnInitialise / operator= as retail's uncalled COMDATs 0x00B2EEC0 / 0x0041C0E0: release through the data's Release (the zero store
     // stays inside the null test; operator= has none, the pointer is overwritten), then share the other frame's data.
+#ifdef FABLE_RETAIL_CGRAPHICFRAME_UNINITIALISE_DECLARED
+    // Opt-in (row 0x009FE380 CFrameData::CFrameData, off by default): only declared, so that the object holds no copy of the body beside its homes
+    // 0x0041C150 / 0x0041C700 / 0x00A00B90. ?UnInitialise@CGraphicFrame@@QAEXXZ in Ego_r.pdb and FableWin.pdb.
+    void UnInitialise();
+#else
     void UnInitialise()
     {
         if (FrameData) {
@@ -191,6 +196,7 @@ public:
             FrameData = 0;
         }
     }
+#endif
     // operator= is FABLE_FORCEINLINE (owner 2026-11-01 rule): no Ego_r.pdb copy, retail's out-of-line copy 0x0041C0E0 has no caller, and
     // plain `inline` leaves it called once Release is expanded into it (c1 101, score 115..127 at f 0.35..0.5; UpdateDiskCacheTexture).
 #if defined(FABLE_RETAIL_CGRAPHICFRAME_ASSIGN_OWNER_PASS32)

@@ -1,0 +1,3 @@
+005c2d16.obj ??_7CTCInventoryBase@NInventory@@6B@ retail 01253dbc slots 86 OK notes 0
+  0 OK 005c2d16 ??_ECTCInventoryBase@NInventory@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

@@ -1,0 +1,8 @@
+0046649a no-home debt copy changed: ??0CIVCountedPointeeBase@@QAE@ABV0@@Z
+0084aee0 no-home debt copy changed: ??0CEventBase@NEntityEvents@@QAE@XZ
+0088c160 no-home debt copy changed: ??1?$CDefPointer@$$CBVCBrainDef@@@@QAE@XZ
+00a175a0 no-home debt copy changed: ??0?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@1@@Z
+00a175a0 no-home debt copy changed: ??0?$list@VCNavQuadTreeMap@@V?$allocator@VCNavQuadTreeMap@@@std@@@std@@QAE@ABV?$allocator@VCNavQuadTreeMap@@@1@@Z
+00a175a0 no-home debt copy changed: ??0CNavigatorQueueManager@@QAE@XZ
+00a2b610 no-home debt copy changed: ?Release@CIVCountedPointeeBase@@QBEJXZ
+00a2b630 no-home debt copy changed: ?Release@CIVCountedPointeeBase@@QBEJXZ

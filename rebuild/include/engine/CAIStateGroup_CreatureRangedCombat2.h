@@ -37,7 +37,9 @@ private:
     // no layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_CREATURERANGEDCOMBAT2_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00900E1E), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_CreatureRangedCombat2();                                // 0x00900E1E
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(24, sizeof(CAIStateGroup_CreatureRangedCombat2) == 0x20);

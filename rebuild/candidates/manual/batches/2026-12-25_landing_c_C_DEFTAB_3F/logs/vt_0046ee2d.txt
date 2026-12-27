@@ -1,0 +1,3 @@
+0046ee2d.obj ??_7CQuickAccessItemButtonGuiDef@@6B@ retail 012360a4 slots 25 OK notes 0
+  0 OK 0046ef6b ??_ECQuickAccessItemButtonGuiDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

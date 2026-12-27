@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	008fda2e	agree_unverified	->	agree_pdb	1	??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
+MOVE	008fe006	split_unknown	->	agree_pdb	1	??1CAIStateGroupBehaviourBase@@UAE@XZ
+MOVE	008ff108	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionReactToUnconsciousPerson@@UAEPAXI@Z
+MOVE	008ff152	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionReactToEnemy@@UAEPAXI@Z
+MOVE	008ff2fe	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z
+MOVE	00900981	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionBehaviourGreetCreature@@UAEPAXI@Z
+MOVE	009009ce	rtti_identified	->	agree_pdb	1	??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z
+MOVE	00900a91	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionReactToBurglary@@UAEPAXI@Z
+MOVE	009010e8	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_BoastingCrowdMember@@UAEPAXI@Z
+MOVE	00901841	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_SleepOnFloor@@UAEPAXI@Z
+MOVE	00902849	rtti_identified	->	agree_pdb	1	?GetLeafConfrontationSpeech@CAIStateGroup_MinionBehaviourSad@@UBE?AW4EReactionSpeechType@@XZ
+MOVE	0090284d	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z
+MOVE	00916790	split_fixable	->	agree_pdb	1	?IsInSchoolHours@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@IBE_NXZ
+MOVE	0095e870	rtti_identified	->	agree_pdb	1	?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

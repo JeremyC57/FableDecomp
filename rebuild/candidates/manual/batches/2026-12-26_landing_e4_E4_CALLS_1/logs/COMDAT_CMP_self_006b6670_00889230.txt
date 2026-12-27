@@ -1,0 +1,7 @@
+selection	2	2	same
+size	65	65	same
+value	0	0	same
+bytes	9324fd951e100d3ba6465acf990866828a6dba7b	9324fd951e100d3ba6465acf990866828a6dba7b	same
+relocs	1	1	same
+  reloc	+1c	type 20	??0?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00968070 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_PutDownJug@@UAEPAXI@Z
+SELECTION_CHANGE 0096c010 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_WhisperJumpIntoSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+SELECTION_CHANGE summary: 53 rows measured, 51 unchanged, 2 changed, 0 not measured

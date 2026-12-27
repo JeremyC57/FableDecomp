@@ -1,0 +1,7 @@
+# leaf ?GetSaveDisplayNameFromFileName@CUserProfileManager@@QBE?AVCWideString@@ABV2@J@Z  source_a=yes  
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+EQ	EQ	0099e4c0	b	pickany	15	15	n	n	??BCCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	?StartsWith@CCharString@@QBE_NABV1@@Z
+NOADDR	NOADDR	-	-	pickany	83	-	n	n	??8CWideString@@QBE_NABV0@@Z
+EQ	EQ	004065f0	c	pickany	23	23	n	n	?GetManualSaveBaseFileName@CUserProfileManager@@QBE?AVCWideString@@XZ
+EQ	EQ	00406690	b	pickany	23	23	n	n	?GetAutoSaveFileName@CUserProfileManager@@QBE?AVCWideString@@XZ

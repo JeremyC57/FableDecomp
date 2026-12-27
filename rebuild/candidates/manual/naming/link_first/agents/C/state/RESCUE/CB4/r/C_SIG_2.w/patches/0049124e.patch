@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/49/CSubtitleRenderer_GetActionNameFromEmbeddedTag_0049124e.cpp
++++ b/rebuild/src/compiled/00/49/CSubtitleRenderer_GetActionNameFromEmbeddedTag_0049124e.cpp
+@@ -155,7 +155,7 @@
+ };
+ class CUserProfileManager { public:
+     static CUserProfileManager& __fastcall Get();  // 0x0040D2A0
+-    bool GetAssignedInputForAction(EGameAction action, bool primary, CActionInputControl* control);   // 0x00408C90
++    bool GetAssignedInputForAction(EGameAction action, bool primary, CActionInputControl& control);   // 0x00408C90
+     bool GetAssignedInputForMovementAction(EGameAction action, bool primary, const C2DVector& direction, CActionInputControl& control);   // 0x00408D90
+ };
+ #define FABLE_RETAIL_CGAMEPLAYERINTERFACE_GETACTIONNAME
+@@ -176,8 +176,8 @@
+     if (it != def.GameActionValues.end()) {
+         EGameAction action = it->second;
+         CActionInputControl control;
+-        if (CUserProfileManager::Get().GetAssignedInputForAction(action, true, &control)
+-            || CUserProfileManager::Get().GetAssignedInputForAction(action, false, &control)) {
++        if (CUserProfileManager::Get().GetAssignedInputForAction(action, true, control)
++            || CUserProfileManager::Get().GetAssignedInputForAction(action, false, control)) {
+             if (CGamePlayerInterface::GetActionName(control, actionName, false))
+                 return true;
+         }

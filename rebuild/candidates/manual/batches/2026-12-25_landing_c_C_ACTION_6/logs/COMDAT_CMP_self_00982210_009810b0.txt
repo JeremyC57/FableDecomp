@@ -1,0 +1,15 @@
+selection	2	2	same
+size	194	194	same
+value	0	0	same
+bytes	23929fb26be8ed75c3328cab47263ddf88a08ef3	23929fb26be8ed75c3328cab47263ddf88a08ef3	same
+relocs	9	9	same
+  reloc	+a	type 6	??_C@_0O@CCNJGJDE@STANDARD_IDLE?$AA@
+  reloc	+13	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+3b	type 20	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z
+  reloc	+4b	type 20	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z
+  reloc	+54	type 20	??1CCharString@@QAE@XZ
+  reloc	+5e	type 6	??_7CCreatureAction_SendMessage@@6B@
+  reloc	+98	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+a5	type 6	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+  reloc	+aa	type 20	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+IDENTICAL

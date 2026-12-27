@@ -1,0 +1,8 @@
+# leaf ??_GCClosedShapeBase@NShape@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CRetailVector_pod@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CRetailVector_pod@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0CShape@NShape@@QAE@J@Z
+EQ	EQ	00764f70	b,c	pickany	43	43	n	n	??1CShape@NShape@@UAE@XZ
+EQ	EQ	00764fc0	b,c	pickany	63	63	n	y	??_GCShape@NShape@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0CClosedShapeBase@NShape@@QAE@J@Z
+NOADDR	NOADDR	-	-	strong	51	-	n	n	?NewClosedShapeBase@@YAPAUCClosedShapeBase@NShape@@J@Z

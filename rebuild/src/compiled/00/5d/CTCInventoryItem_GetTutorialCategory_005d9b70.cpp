@@ -24,6 +24,6 @@ enum ETutorialCategory;                                   // MS forward enum (th
 ETutorialCategory __fastcall CTCInventoryItem::GetTutorialCategory(long defIndex)
 {
     if (CacheDef(defIndex))
-        return *(const ETutorialCategory*)s_CachedItemDef->TutorialCategory;
+        return *(const ETutorialCategory*)MostRecentInventoryItemDef->TutorialCategory;
     return (ETutorialCategory)0;
 }

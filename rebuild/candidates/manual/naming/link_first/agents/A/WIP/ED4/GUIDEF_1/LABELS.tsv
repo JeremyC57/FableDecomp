@@ -1,0 +1,3 @@
+address	name	evidence
+0121a360	CPlayerGui::`dynamic initializer for 'PGuiDef''	PDB name
+01228b70	CPlayerGui::`dynamic atexit destructor for 'PGuiDef''	PDB name

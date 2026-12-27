@@ -1,0 +1,3 @@
+# leaf ?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceWorld@@@Z  source_a=yes  
+EQ	EQ	00c2aa70	b,c	pickany	30	30	n	n	??_GCResourceWorld@@QAEPAXI@Z
+EQ	EQ	00c2aa90	b,c	pickany	30	30	n	n	??_GCGridCursor@@QAEPAXI@Z

@@ -1,0 +1,5 @@
+00940240.obj ??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@ retail 0125a8a4 slots 1 OK notes 0
+  0 OK 0065e3a3 ??_E?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00940240.obj ??_7?$CIntelligentPointer@VCVillageTaskPickCrops@@@@6B@ retail 0128b0a0 slots 1 OK notes 0
+  0 OK 008feab1 ??_E?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

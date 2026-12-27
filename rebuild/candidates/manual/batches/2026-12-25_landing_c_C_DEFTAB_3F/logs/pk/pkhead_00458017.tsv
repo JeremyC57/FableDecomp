@@ -1,0 +1,4 @@
+# leaf ??_GCSpecialAbilitiesThunderLightningStormDef@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+EQ	EQ	00457f73	b	pickany	26	26	n	n	??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	22	-	n	n	?EmitCSpecialAbilitiesThunderLightningStormDef@@YAPAVCDefClassBase@@XZ

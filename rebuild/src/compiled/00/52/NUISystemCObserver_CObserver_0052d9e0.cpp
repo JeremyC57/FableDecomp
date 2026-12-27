@@ -5,59 +5,19 @@
 // Catalog label CFrontEndManager::Initialize is wrong.
 // Body: vptr; STLport set<EEvent> EventsToObserve: _Rb_tree_base header = 0, then header = malloc(0x14) (0x00BFEA0E),
 // node count 0, _M_empty_initialize (colour red, root 0, leftmost = rightmost = header); PreventObservation = false.
-// Layout: retail STLport set is 12 bytes (header +4, count +8, compare +0xc), so PreventObservation is at +0x10;
-// engine/CObserver.h carries the Ego_r.pdb 16-byte set and +0x14, so the class is modelled locally.
+// Layout: retail STLport set is 12 bytes (header +4, count +8, compare +0xc), so PreventObservation is at +0x10.
+// Class table 0x01246020, 8 slots: the deleting destructor 0x0052E2F0 (this file emits it too), _purecall for ProcessEvent, 0x0052D900 IsObservingEvent,
+//   0x0052DA20 ObserveEvent, 0x0052D940 IgnoreEvent, 0x0052D9A0 IgnoreAllEvents, 0x0052D7B0 ObserveAllEvents, 0x0041C580 SetPreventObserving.
 // Opt: /O2 (16-aligned entry; the size TU leaves the set constructor out of line).
-#include <stdlib.h>
-namespace std {
-template <class T> struct less {};
-template <class T> class allocator {};
-template <class V> struct _Identity {};
-struct _Rb_tree_node_base {
-    bool                _M_color;                        // +0x00 (_Rb_tree_Color_type, red = false)
-    _Rb_tree_node_base* _M_parent;                       // +0x04
-    _Rb_tree_node_base* _M_left;                         // +0x08
-    _Rb_tree_node_base* _M_right;                        // +0x0c
-};
-template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
-    V _M_value_field;                                    // +0x10
-};
-template <class V, class A> class _Rb_tree_base {
-public:
-    _Rb_tree_node<V>* _M_header;
-    _Rb_tree_base() : _M_header(0) { _M_header = (_Rb_tree_node<V>*)malloc(sizeof(_Rb_tree_node<V>)); }
-};
-template <class K, class V, class KoV, class C, class A> class _Rb_tree : public _Rb_tree_base<V, A> {
-public:
-    size_t _M_node_count;
-    C      _M_key_compare;
-    _Rb_tree() : _M_node_count(0) { _M_empty_initialize(); }
-    private:
-    void _M_empty_initialize()
-    {
-        this->_M_header->_M_color = false;
-        this->_M_header->_M_parent = 0;
-        this->_M_header->_M_left = this->_M_header;
-        this->_M_header->_M_right = this->_M_header;
-    }
-    public:
-};
-template <class K, class C = less<K>, class A = allocator<K> > class set {
-public:
-    _Rb_tree<K, K, _Identity<K>, C, A> _M_t;
-};
-}
-namespace NUISystem {
-enum EEvent { EVENT_NONE };
-class CObserver {
-public:
-    CObserver();
-    virtual ~CObserver();
-    std::set<EEvent> EventsToObserve;                    // +0x04
-    bool             PreventObservation;                 // +0x10
-};
-CObserver::CObserver()
+#include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+void __cdecl operator delete(void* block);         // 0x00BFE9BC
+namespace NUISystem { enum EEvent; }
+template <> std::set<NUISystem::EEvent>::~set();       // 0x0052E1E0
+#define FABLE_RETAIL_COBSERVER_DESTRUCTOR
+#include "engine/NUISystem_CComponent.h"
+NUISystem::CObserver::CObserver()
     : PreventObservation(false)
 {
-}
 }

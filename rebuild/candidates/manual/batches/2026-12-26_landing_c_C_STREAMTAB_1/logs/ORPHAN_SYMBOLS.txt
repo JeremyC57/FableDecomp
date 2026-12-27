@@ -1,0 +1,12 @@
+??0?$CRetailVector@E@@QAE@ABU0@@Z	005290e0
+??0CCompressedMemoryDataInputStream_Retail@@QAE@PBXJJ@Z	00996990
+??1CNamedDataStream@@UAE@XZ	00996d80
+??_7CACompressor_Retail@@6B@	0129b424
+??_7CCompressedMemoryDataInputStream_Retail@@6B@	0129a758
+??_7CCompressorZlib_Retail@@6B@	01245974
+?CMemoryDataOutputStream_GetPosition@@YIHPBE@Z	009945b0
+?CompressStream@CCompressorZlib@@QAEJPAEJ@Z	00a3a7f0
+?FinishCompressStream@CCompressorZlib@@QAEJPAEJPA_N@Z	00a3a8c0
+?GetWorkspaceSize@CCompressorZlib@@SAJXZ	00a3a7d0
+?OpenMemorySource@CCompressedMemoryDataInputStream_Retail@@QAEXPBXJJ@Z	00996a40
+?ReadNullTerminatedString@CDataInputStreamReader@@QAE?AVCCharString@@XZ	00994c80

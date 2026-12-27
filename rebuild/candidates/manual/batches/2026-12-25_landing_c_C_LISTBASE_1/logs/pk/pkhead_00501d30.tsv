@@ -1,0 +1,25 @@
+# leaf ?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0CExceptionBase@@QAE@PBD@Z
+EQ	EQ	004fac70	b,c	pickany	5	5	n	n	??0CGenericException@@QAE@PBD@Z
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+EQ	EQ	004016b0	b,c	pickany	51	51	n	y	??_GCDiskFileWin32@@UAEPAXI@Z
+EQ	EQ	00414e30	b,c	pickany	88	88	n	n	??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z
+EQ	EQ	004047a0	b	pickany	35	35	n	n	??1CStringParser@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CParsedItem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CParsedItem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?allocate@?$vector@DV?$allocator@D@std@@@std@@SAPADI@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?fill@?$vector@DV?$allocator@D@std@@@std@@SAPADPADI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@DV?$allocator@D@std@@@std@@QAEPADXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@XZ
+EQ	EQ	00411570	b,c	pickany	40	40	n	n	?Compare@?$CBasicString@D@@KIJPBD0@Z
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z
+EQ	EQ	004047d0	c	pickany	56	56	n	y	??_GCStringParser@@UAEPAXI@Z
+NEQ	NEQ	00410f30	b,c	pickany	77	77	n	n	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$vector@DV?$allocator@D@std@@@std@@QAEAADI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEAAVCWideString@@I@Z
+EQ	EQ	004115a0	a,b	pickany	88	88	y	y	??8?$CBasicString@D@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??8CCharString@@QBE_NPBD@Z

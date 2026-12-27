@@ -4,36 +4,17 @@
 // pass-through `push dword ptr [esp+8]` (/Os), then the CTCInventoryItem vtable 0x01240004 is stored and
 // every member is zeroed from one `xor eax,eax`: PDef (CDefPointer<const CInventoryItemDef>, +0x0C),
 // PInventory (+0x10), InventoryUIDToAttachTo (unsigned __int64, +0x18/+0x1C) and DefaultItem (+0x20).
-// Layout = engine/CTCInventoryItem.h (Ego_r.pdb, 0x28 bytes); that header flattens the polymorphic
-// CTCBase base into a POD, so the class is modelled locally with the same offsets.
-// Leaf: ??0CTCInventoryItem
+// Layout = engine/CTCInventoryItem.h (Ego_r.pdb, 0x28 bytes).
+// Leaf: ??0CTCInventoryItem@@QAE@AAVCThing@@@Z
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CTCINVENTORYITEM_PDEF
+#define FABLE_RETAIL_VT_CTCINVENTORYITEM
+#include "fable_string.h"
+#include "engine/CTCInventoryItem.h"
 #pragma optimize("s", on)
-
-class CThing;
-struct CTCInventoryBase;
-class CInventoryItemDef;
-
-class CTCBase { public:
-    virtual void v00();
-    CThing* ParentThing;                           // +0x04
-    bool    ToBeRemoved;                           // +0x08
-    bool    IsInGlobalUpdateTCs;                   // +0x09
-    CTCBase(CThing& owner);                        // 0x00686800
-};
-
-struct CInventoryItemDefPointer {                  // CDefPointer<const CInventoryItemDef>
-    const CInventoryItemDef* Object;
-    CInventoryItemDefPointer() : Object(0) { }
-};
-
-class CTCInventoryItem : public CTCBase { public:                // vtable 0x01240004
-    CInventoryItemDefPointer PDef;                 // +0x0C
-    CTCInventoryBase* PInventory;                  // +0x10
-    unsigned __int64 InventoryUIDToAttachTo;       // +0x18
-    bool DefaultItem;                              // +0x20
-    virtual void v00();
-    CTCInventoryItem(CThing& owner);
-};
 
 CTCInventoryItem::CTCInventoryItem(CThing& owner)
     : CTCBase(owner), PInventory(0), InventoryUIDToAttachTo(0), DefaultItem(false)

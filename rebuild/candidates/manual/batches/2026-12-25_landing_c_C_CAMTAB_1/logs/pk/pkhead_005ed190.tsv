@@ -1,0 +1,4 @@
+# leaf ??0CScriptModuleGoToLookInDirection@NCameraModes@@QAE@ABVC3DVector@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?Magnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?Normalise@C3DVector@@QAEXXZ

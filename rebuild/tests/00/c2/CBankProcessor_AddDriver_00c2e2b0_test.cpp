@@ -1,3 +1,4 @@
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
 #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
 #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
@@ -145,7 +146,7 @@ inline CString& __fastcall CString::operator<<(const char* text){
 inline CString& __fastcall CString::operator<<(unsigned long v){
     check(v==27 && stage==3); stage=4; return *this;
 }
-inline CDriver* CScriptHost::CreateDriver(CSample* s,const CSoundPlayParameters& p){
+inline CDriver* CStreamSoundBank::CreateDriver(CSample* s,const CSoundPlayParameters& p){
     check((void*)this==owner->m_pManager && (void*)s==&sample && &p==current && stage==1);
     stage=5;return (CDriver*)&driver;
 }
@@ -156,11 +157,11 @@ inline void CIndexMap_00c3ab50::Add(CLoadLog* log,void* p,unsigned long id){
 int main(){
     retainSetters();
     require(&CIndexMap_00c3b160::Get); require(&CIndexMap_00c3ab50::Add);
-    require(&CLoadLog::AddMessage); require(&CScriptHost::CreateDriver);
+    require(&CLoadLog::AddMessage); require(&CStreamSoundBank::CreateDriver);
     CString& (__fastcall CString::*text)(const char*)=&CString::operator<<;
     CString& (__fastcall CString::*number)(unsigned long)=&CString::operator<<;
     require(text); require(number);
-    Image<CBankProcessor> proc; Image<CLoadLog> log; Image<CScriptHost> host;
+    Image<CBankProcessor> proc; Image<CLoadLog> log; Image<CStreamSoundBank> host;
     owner=proc.reset(); owner->m_pLog=log.reset(); owner->m_pManager=host.reset();
     CSoundPlayParameters force;
     for(unsigned n=0;n<16384;++n){

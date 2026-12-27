@@ -1,0 +1,14 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13784 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 157 landed candidate objects
+orphan check: preprocessor cache 0 hits, 165 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 157 hits (8 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CActionEventAddObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionEventExplosion_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionEventRemoveObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActionEventTriggerParticle_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CActionEventBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CActionEventCameraShake@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CActionEventShot@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CActionEventSound@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDataFromString@CActionEventAddObject@@QAE_NABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared

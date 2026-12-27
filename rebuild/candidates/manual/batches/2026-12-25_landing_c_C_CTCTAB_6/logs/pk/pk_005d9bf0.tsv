@@ -1,0 +1,4 @@
+# leaf ?OnSerialise@CTCInventoryItem@@UAEXAAVCPersistContext@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetUniqueID@CThing@@QBE_KXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+EQ	EQ	004aef50	b,c	pickany	22	22	n	n	?IsSaving@CPersistContext@@QBE_NXZ

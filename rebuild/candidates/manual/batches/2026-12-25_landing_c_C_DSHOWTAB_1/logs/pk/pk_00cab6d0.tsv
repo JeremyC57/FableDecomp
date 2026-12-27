@@ -1,0 +1,6 @@
+# leaf ??_GCMediaSample@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0IUnknown@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0IMediaSample@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0IMediaSample2@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	117	-	n	n	??0CMediaSample@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?MakeOne@?A0x41213be5@@YAPAXPAVCMediaSample@@@Z

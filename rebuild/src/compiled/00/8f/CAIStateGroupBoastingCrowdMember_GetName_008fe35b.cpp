@@ -6,21 +6,15 @@
 // Identity (namepass 2026-10-26): static init call 0x12210dc registers this GetName with Alloc 0x902aa0 (pushed before it); Alloc 0x902aa0 -> ctor 0x9010c4 stores (last) the vtable of CAIStateGroup_BoastingCrowdMember at this+0; literal "SG_BOASTING_CROWD_MEMBER"; PDB name set ?GetName@CAIStateGroup_BoastingCrowdMember@@SI?AVCCharString@@XZ and ?Alloc@CAIStateGroup_BoastingCrowdMember@@SIPAVCAIStateGroupBase@@XZ.
 // Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
 //   FableCharStringResult_008fe35b::build).
-class CCharString
-{
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
+// Class (account C, 2026-12-26): engine/CAIStateGroup_BoastingCrowdMember.h; before, a local class of this name.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "fable_string.h"
+#include "engine/CAIStateGroup_BoastingCrowdMember.h"
 
-class CAIStateGroup_BoastingCrowdMember
+CCharString FABLE_FASTCALL CAIStateGroup_BoastingCrowdMember::GetName()
 {
-public:
-    static CCharString __fastcall GetName();
-};
-
-CCharString __fastcall CAIStateGroup_BoastingCrowdMember::GetName()
-{
-    return CCharString("SG_BOASTING_CROWD_MEMBER", -1);   // "SG_BOASTING_CROWD_MEMBER"
+    return CCharString("SG_BOASTING_CROWD_MEMBER", -1);
 }

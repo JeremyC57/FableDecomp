@@ -1,18 +1,15 @@
-// Forward to vtable slot 5 of the sub-object pointer at this+0x4, passing
-// `this` and the stack argument. __fastcall this=ecx (ret 4).
-//
-// Body ported onto the shared headers from the Codex pass 33 unit respell/00c22fa0 (naming pass, 2026-12-14). The comments above are the landed
-// row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
-// Leaf: ?Add@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXPAVCUnprovenListItem_012b3a38@@@Z
-// Flags: /O2 /Oy /W3
-// Descriptive: libpk list slot 9. The item spelling follows the landed GetFirst and GetCount forwarders.
+// PKCTRList<CStreamBuffer>::Add -- the list forwards to its container implementation (+4)
+// Leaf: ?Add@?$PKCTRList@UCStreamBuffer@@@@UAEXPAUCStreamBuffer@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C22FA0, 21 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 9 of the abstract table 0x012B3A38.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?Add@?$PKCTRList@VCUnprovenListItem_012b3a38@@@@UAEXPAVCUnprovenListItem_012b3a38@@@Z.
 #include "libpk/PKCTRList.h"
 
-class CUnprovenListItem_012b3a38;
+struct CStreamBuffer;
 
-template<class T> void PKCTRList<T>::Add(T* item)
+template <class T> void PKCTRList<T>::Add(T* item)
 {
     m_pImpl->Add(this, item);
 }
 
-template void PKCTRList<CUnprovenListItem_012b3a38>::Add(CUnprovenListItem_012b3a38* item);
+template void PKCTRList<CStreamBuffer>::Add(CStreamBuffer* item);

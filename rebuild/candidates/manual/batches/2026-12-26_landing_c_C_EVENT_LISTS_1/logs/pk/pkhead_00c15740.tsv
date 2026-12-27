@@ -1,0 +1,4 @@
+# leaf ?NScript_CreatePredicateChain_00c15740@@YGJPAX0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CString@@QAE@PAD@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L327
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?NScript_CreatePredicateChain_00c15740@@YGJPAX0@Z

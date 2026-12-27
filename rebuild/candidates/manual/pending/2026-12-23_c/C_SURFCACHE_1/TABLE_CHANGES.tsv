@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	??0CBaseNative@@QAE@XZ	0099a2d0	009fe380	respell_batch C_SURFCACHE_1: every binder of this spelling is respelt (009fe380)
+delete	??0CResourceNative@@QAE@XZ	009fbec0	009fe380	respell_batch C_SURFCACHE_1: every binder of this spelling is respelt (009fe380)
+delete	?AddResource_009fc380@CResourceBank@@QAEXPAVCResource@@@Z	009fc380	009fe380	respell_batch C_SURFCACHE_1: every binder of this spelling is respelt (009fe380)
+delete	?Dtor@CCompositeSurfaceCache@@QAEXXZ	00b2b910	00b2ee00	respell_batch C_SURFCACHE_1: every binder of this spelling is respelt (00b2ee00)
+delete	?SetResourceSize@CResourceNative@@QAEXK@Z	009fbf20	009fe380	respell_batch C_SURFCACHE_1: every binder of this spelling is respelt (009fe380)
+delete	?g_FrameDataVtable@@3PAPAXA	0129c89c	009fe380	respell_batch C_SURFCACHE_1: every binder of this spelling is respelt (009fe380)
+delete	?g_ManagedTextureVtable@@3PAPAXA	0129c880	009fe380	respell_batch C_SURFCACHE_1: every binder of this spelling is respelt (009fe380)
+add	??0CManagedTexture@@QAE@XZ	00a00600	00a00600	respell_batch C_SURFCACHE_1: the PDB spelling, bound by 00a00600
+add	??_GCManagedTexture@@UAEPAXI@Z	00a00620	00a00620	respell_batch C_SURFCACHE_1: the PDB spelling, bound by 00a00620
+add	??_GCCompositeSurfaceCache@@UAEPAXI@Z	00b2ee00	00b2ee00	respell_batch C_SURFCACHE_1: the PDB spelling, bound by 00b2ee00

@@ -1,3 +1,9 @@
+// Leaf: ??0CTCSmashableBarrier@@QAE@AAVCThing@@@Z
+#define FABLE_RETAIL_VT_CTCSMASHABLEBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CTCSmashableBase.h"
+#include "engine/CTCSmashableBarrier.h"
+class CCharString;
 #pragma optimize("s",on)
 // CTCSmashableBarrier::CTCSmashableBarrier(CThing*) -- base CTCCameraCollision(argument) then this class's vtable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DB024, oracle length 24 bytes.
@@ -13,17 +19,9 @@
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
 class CThing;
 
-class CTCCameraCollision { public:
-    virtual void v00();
-    CTCCameraCollision(CThing* argument);            // 0x007EEBE0
-};
 
-class CTCSmashableBarrier : public CTCCameraCollision { public:
-    virtual void v00();
-    CTCSmashableBarrier(CThing& argument);
-};
 
 CTCSmashableBarrier::CTCSmashableBarrier(CThing& argument)
-    : CTCCameraCollision(&argument)
+    : CTCSmashableBase(argument)
 {
 }

@@ -1,0 +1,50 @@
+--- a/rebuild/src/compiled/00/80/CTCNymph_StartFlyingAround_0080f5e0.cpp
++++ b/rebuild/src/compiled/00/80/CTCNymph_StartFlyingAround_0080f5e0.cpp
+@@ -26,6 +26,7 @@
+ #include "engine/C3DVector.h"
+ 
+ 
++namespace NGraphicAppearance { class CTCGraphicAppearance; }
+ class CTCBaseComponent;
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+ class CTCBase;
+@@ -47,8 +48,8 @@
+     CInterfaceBits present;                                 // +0x20
+     CInterfaceMap m_interfaces;                             // +0x44
+     unsigned char _pad54[0x10];
+-    struct CTCGraphicAppearance* GraphicAppearance;         // +0x64
+-    struct CTCGraphicAppearance* GetGraphicAppearance() const { return GraphicAppearance; }
++    NGraphicAppearance::CTCGraphicAppearance* GraphicAppearance;         // +0x64
++    NGraphicAppearance::CTCGraphicAppearance* GetGraphicAppearance() const { return GraphicAppearance; }
+     unsigned char _pad68[0x70 - 0x68];
+     CDefClassBase* PDef;                                    // +0x70
+     unsigned char _pad74[0x91 - 0x74];
+@@ -76,13 +77,15 @@
+ 
+ 
+ class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
+-struct CTCGraphicAppearance {
+-    bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector* position,
+-                        CRightHandedSet* orientation, float scale);   // 0x004C08C0
++namespace NGraphicAppearance {
++class CTCGraphicAppearance { public:
++    bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector& position,
++                        CRightHandedSet& orientation, float scale) const;   // 0x004C08C0
+ };
++}
+ inline bool CThing::GetDummyObject(const CCharString& name, C3DVector* position, CRightHandedSet* orientation)
+ {
+-    return GraphicAppearance->GetDummyObject(name, 0, 0, position, orientation, 1.0f);
++    return GraphicAppearance->GetDummyObject(name, 0, 0, *position, *orientation, 1.0f);
+ }
+ class CTCDParticleEmitter { public:
+     static CThing* __fastcall Create(long effect, const C3DVector& position, bool attached);   // 0x006E0880
+@@ -157,7 +160,7 @@
+     thingDef->GetSubDef(&effects) && effects->GetEffectFromString("INLIMBO", effect);
+     {
+         CRightHandedSet orientation;
+-        bool notFound = !ParentThing->GetGraphicAppearance()->GetDummyObject("DUMMY_CENTRE", 0, 0, &InitialPos, &orientation, 1.0f);
++        bool notFound = !ParentThing->GetGraphicAppearance()->GetDummyObject("DUMMY_CENTRE", 0, 0, InitialPos, orientation, 1.0f);
+         if (notFound)
+             InitialPos = ParentThing->GetPos();
+     }

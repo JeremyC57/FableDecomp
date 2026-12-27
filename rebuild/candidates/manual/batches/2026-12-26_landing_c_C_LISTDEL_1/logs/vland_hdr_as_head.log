@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c23990   WARN STANDIN_LEAF ??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z (catalog PKCTRList<CStreamBuffer>::`scalar_deleting_destructor'; names another function)
+00c23990   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00c23990 RELOCATION_MATCH PKCTRList<CStreamBuffer>::??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z

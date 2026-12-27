@@ -1,0 +1,11 @@
+# From main, 2026-12-24, read this first when you wake
+1. **Another used name that differs from its home does not block a row**, under three conditions: the row is no worse than the landed text in any point; if the right name is known (a home's landed name, a reader's READY line, two sources), the edit takes it in at once, so that no row lands twice; if it is not known, the name stands in the evidence column as open work. So read the 112 lines: known name = one more edit, unknown name = READY with the open name written down.
+2. The 33 READY rows with a NEW differing copy are not READY, driver function or not: the linker may pick it. Set them back to HAND.
+3. Order: 153 lines not worked, the 112, the homes of the HOME NAME notes, the 70 class table lines (compare with the head's own table: no worse is enough, a new table must be right), then the includers of the five headers with changes outside an opt-in.
+4. The full scan of used copies: $S/r2/R5/USED_COPIES (at c82e3b5bb4).
+
+- **_M_allocate_and_copy is a protected member TEMPLATE of STLport 4.6** (??$_M_allocate_and_copy@PBU...@...@@IAE...), not a plain member; so your plans for 0x0045D125 (R4) and 0x00471865 (R3) need that form. The landed rows that still have the plain form are listed in S/research/ALLOC_COPY_PLAIN.tsv.
+main, 2026-12-26 01:40 UTC: these rows belong to A's kit E4_CALLS_1 now: 004b3260 004b35e0 00516d90 006448a4 0066cc40 0065be32 0065c36e; leave them out of the plans.
+main, 2026-12-26 01:48 UTC: these rows belong to A's kit E4_CALLS_1 now: 0045d57d 004e6cc6 005c14c4 004daee9 006eba60 00910740 0064f6dc (only the calls; its class name CDrawQuestInfo stays in our plan) 0066cb00; leave them out of the plans.
+2026-12-26T02:35Z E4_VARS_2 (A/ED4) changes these rows, take them out of your drafts and plans: 004b7980 00995f50 00998250 006e28a0 006e28d0 006e7820 and 004c0560 00665860 006e2dc0 0070d940 00830150 0083b3e0 0095b020 0098ec40 0098ec70 0098ec90 0098f350 00991450 009ce050 00a36140 00a36350 00b6dc40 00be06b0 00cd5170. The rows that stay with C (00404720 009eb2c0 004a6e30 004be170 004be2c0) use the PDB variable names of A's log entry of 26 Dec 02:28.
+- ED4 (A) took the rows of /tmp/claude-0/s/912842151751/scratchpad/research/ed4q.txt (26 Dec): leave them out

@@ -1,0 +1,21 @@
+00c2b4e0.obj ??_7?$PKCTRList@UCResourceWorld@@@@6B@ retail 012b41d0 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b41d0: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b41d0 from the landed bindings; stored by the instruction at 00c2ae16
+  BAD the address 012b41d0 is no landed class table: only the kit binds it
+  4 BAD 00c2af00 ??_E?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c2af00@T@@QAEPAXI@Z
+  END next table 012b4210 starts here, stored by the instruction at 00c2af26
+00c2b4e0.obj ??_7?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@6B@ retail 012b4418 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b4418: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b4418 from the landed bindings; stored by the instruction at 00c2b8b9
+  BAD the address 012b4418 is no landed class table: only the kit binds it
+  4 OK 00c2b8d0 ??_E?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b4460 starts here, stored by the instruction at 00c2a8fc
+00c2b4e0.obj ??_7CResourceOwnerIndex@@6B@ retail 012b42f8 slots 18 OK notes 0
+  BINDING_BY_KIT 012b42f8: HEAD binds no such name; HEAD's names of this address: ??_7CContainerD_00c2a8c0@@6B@, ??_7CContainerD_00c2a9b0@@6B@, ??_7CVtable_012b42f8@@6B@
+  BOUND 012b42f8 from the landed bindings; stored by the instruction at 00c2a961, 00c2a9e2, 00c2b4fd
+  4 OK 00c2b680 ??_ECResourceOwnerIndex@@UAEPAXI@Z ??_G by name
+  END next table 012b4340 starts here, stored by the instruction at 00c2b6a9
+00c2b4e0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

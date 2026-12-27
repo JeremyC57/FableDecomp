@@ -1,0 +1,22 @@
+addr       parity           behav  name
+00c2ae70   MATCH            PASS   Remove
+00c2b130   MATCH            PASS   Visit
+
+WINS: 2
+  00c2ae70 MATCH PKCTRList<CResourceWorld>::?Remove@?$PKCTRList@UCResourceWorld@@@@UAEXPAUCResourceWorld@@@Z
+  00c2b130 MATCH PKCTRItemAdapter<CResourceWorld>::?Visit@?$PKCTRItemAdapter@UCResourceWorld@@@@UAEXPAX@Z
+addr       parity           behav  name
+00c2b0d0   RELOCATION_MATCH PASS   ForEach
+00c2b150   WARN STANDIN_LEAF ??_G?$PKCTRItemAdapter@UCResourceWorld@@@@UAEPAXI@Z (catalog PKCTRItemAdapter<CResourceWorld>::`scalar_deleting_destructor'; names another function)
+00c2b150   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  00c2b0d0 RELOCATION_MATCH PKCTRList<CResourceWorld>::?ForEach@?$PKCTRList@UCResourceWorld@@@@UAEXPAX@Z
+  00c2b150 RELOCATION_MATCH PKCTRItemAdapter<CResourceWorld>::??_G?$PKCTRItemAdapter@UCResourceWorld@@@@UAEPAXI@Z
+addr       parity           behav  name
+00c2b120   RELOCATION_MATCH PASS   ~PKCTRItemAdapter
+01213690   RELOCATION_MATCH PASS   Unwind@01213690
+
+WINS: 2
+  00c2b120 RELOCATION_MATCH PKCTRItemAdapter<CResourceWorld>::??1?$PKCTRItemAdapter@UCResourceWorld@@@@UAE@XZ
+  01213690 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z

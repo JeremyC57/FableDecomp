@@ -19,6 +19,8 @@
 // Layout: Ego_r.pdb CAIStateGroup_GoToPub base: PPub +0x14, PTable +0x24, PTankard +0x34, SeatIndex +0x3c, Pos +0x40, RHSet
 //   +0x4c, ActionPointIndex +0x64; CThing interface bitset +0x20, map +0x44, Dead +0x91 bit 0; table list component
 //   (interface 0x21) STLport list node at +0x0c.
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
 #include "fable_compiler.h"
 #define FABLE_RETAIL_STLP_LIST                              // list size / front / pop_front (stlport/fable_containers.h)
 #define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE   // ~_List_base visible but out of line, as retail calls 0x00792240
@@ -42,19 +44,10 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 class CThingObject : public CThing { public: };
 class CThingAICreature : public CThing { public: };
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v01();
-    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+class CThing;
 FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     return ((CThing*)p.GetPItem()) != 0 && !((CThing*)p.GetPItem())->IsDead();

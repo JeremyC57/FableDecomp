@@ -1,0 +1,15 @@
+old_symbol	target
+?GetLastMeshAnim@CAnimSet@@QBE?AU?$CIVTypedPointer@VC3DAnimationStateBase@@@@XZ	0070cad0
+?GetStartMeshAnim@CAnimSet@@QBE?AU?$CIVTypedPointer@VC3DAnimationStateBase@@@@XZ	0070cc70
+?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	007108e0
+??1CHitLocation@@QAE@XZ	00710900
+??1CEventHitBase@NEntityEvents@@QAE@XZ	00811be0
+?CEventHitBySpecialAbility_scalar_deleting_destructor@@YIPAXPAUCEventHitBySpecialAbility@@HI@Z	00812320
+??0CEventHitBy@@QAE@PAVCHitParameters@@@Z	0083af30
+?ScalarDeletingDestructor@CEventHitBy@@QAEPAXI@Z	0083b0f0
+??0CEventVillagerInteraction@NEntityEvents@@QAE@PAXABUCIVCountedPointer@@J@Z	00982320
+?CEventVillagerInteraction_scalar_deleting_destructor@@YIPAXPAUCEventVillagerInteraction@@HI@Z	009825a0
+??1CEvent_009825c0@@QAE@XZ	009825c0
+??0C3DAnimationTransitionState@@QAE@ABUCIVCountedPointer@@0M@Z	00a3be70
+?CSharedData_scalar_deleting_destructor@@YIPAXPAUCSharedData@@HI@Z	00a3d440
+??_GCIVCountedPointeeBase_Derived_00b84070@@UAEPAXI@Z	00b84070

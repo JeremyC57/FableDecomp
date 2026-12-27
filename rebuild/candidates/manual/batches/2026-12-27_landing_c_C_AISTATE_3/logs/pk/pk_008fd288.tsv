@@ -1,0 +1,6 @@
+# leaf ??1CAIStateGroupBase@@UAE@XZ  source_a=yes  
+EQ	EQ	008fd255	b,c	pickany	26	26	n	n	??0CAIStateGroupBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAIStateGroupBaseScaffold@?A0xcc9c1c29@@UAE@XZ
+EQ	EQ	008fd29b	b,c	pickany	28	28	n	n	??_GCAIStateGroupBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyOne@?A0xcc9c1c29@@YAXPAVCAIStateGroupBaseScaffold@1@@Z
+NOADDR	NOADDR	-	-	strong	12	-	n	n	??0CAIStateGroupBaseScaffold@?A0xcc9c1c29@@QAE@XZ

@@ -1,0 +1,50 @@
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupKidWatchHopscotch_IsRunnable_00941210.cpp b/rebuild/src/compiled/00/94/CAIStateGroupKidWatchHopscotch_IsRunnable_00941210.cpp
+index f0bdaa7..44a00a7 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupKidWatchHopscotch_IsRunnable_00941210.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupKidWatchHopscotch_IsRunnable_00941210.cpp
+@@ -38,20 +38,9 @@ class CThingCreatureBase : public CThingPhysical { public:
+ };
+ class CThingObject : public CThing { public: };
+ 
+-class CBaseObject;
+-struct CBaseIntelligentPointer {                // 8 bytes: vptr + the pointee link
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    void SetPItem(CBaseObject*a0);          // 0x00A01B90
+-    CBaseObject* GetPItem() const;                   // 0x00A01B50
+-};
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    template<class U> CIntelligentPointer(U* const& thing) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)thing); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
+ 
+ class CThingPhysicsMeshInfo { public:
+     unsigned short BankIndex;                   // +0x00
+@@ -111,7 +100,7 @@ public:
+ };
+ 
+ struct CAIStateGroup_KidWatchHopscotch : CAIStateGroupBase {
+-    CIntelligentPointer PHopscotchBoard;        // +0x14
++    CIntelligentPointer<CThing> PHopscotchBoard;        // +0x14
+     C3DVector HopscotchCentre;                  // +0x1c
+     float HopscotchRadius;                      // +0x28
+     long CreationFrame;                         // +0x2c
+@@ -143,7 +132,11 @@ bool CAIStateGroup_KidWatchHopscotch::IsRunnable()
+             C3DVector pos = PBrain->PCreature->PeekPos();
+             if (!PeekThingSearchTools().GetPBestThing(CIsHopscotchBoard(), CThingCompare_Nearest(pos), &board))
+                 return false;
+-            PHopscotchBoard = board;
++            {
++                CIntelligentPointer<CThing> pointer;
++                pointer.Set(board);
++                PHopscotchBoard.Set(pointer.Get());
++            }
+         }
+         const CTCPhysicsBase* physics;
+         ((CThing*)PHopscotchBoard.GetPItem())->PeekTC(TCI_PHYSICS, &physics);

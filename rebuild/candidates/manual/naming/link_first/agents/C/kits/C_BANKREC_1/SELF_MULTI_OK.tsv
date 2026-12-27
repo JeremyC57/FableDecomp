@@ -1,0 +1,25 @@
+symbol	address	reason
+??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z	01213c60	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2EBC0.
+??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z	00c2ebc0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2EBC0.
+?Release@?$PKCAutoDelete@USSampleHeader@@@@QAEPAUSSampleHeader@@XZ	01213c80	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2F070.
+?Release@?$PKCAutoDelete@USSampleHeader@@@@QAEPAUSSampleHeader@@XZ	00c2f070	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2F070.
+?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ	01213ca0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2F190.
+?Release@?$PKCAutoDelete@USDriverRecord@@@@QAEPAUSDriverRecord@@XZ	00c2f190	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2F190.
+?Release@?$PKCAutoDelete@UCEventRecord@@@@QAEPAUCEventRecord@@XZ	01213cc0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2F2B0.
+?Release@?$PKCAutoDelete@UCEventRecord@@@@QAEPAUCEventRecord@@XZ	00c2f2b0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2F2B0.
+?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z	01213ce0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2F7D0.
+?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z	00c2f7d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2F7D0.
+?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z	01213ceb	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2F7D0.
+?Transfer@?$CRecordList@USSampleHeader@@@@QAE_NPAUPKSerialiseCParser@@@Z	01213cf3	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2F7D0.
+?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z	01213d30	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2FA20.
+?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z	00c2fa20	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2FA20.
+?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z	01213d3b	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2FA20.
+?Transfer@?$CRecordList@USDriverRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z	01213d43	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2FA20.
+?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z	01213d80	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2FC70.
+?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z	00c2fc70	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2FC70.
+?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z	01213d8b	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2FC70.
+?Transfer@?$CRecordList@UCEventRecord@@@@QAE_NPAUPKSerialiseCParser@@@Z	01213d93	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C2FC70.
+?Resize@?$PKCAutoDeleteArray@K@@QAEXK@Z	01214110	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C31810.
+?Resize@?$PKCAutoDeleteArray@K@@QAEXK@Z	00c31810	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C31810.
+??1CEventRecord@@QAE@XZ	01214e30	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3B6B0.
+??1CEventRecord@@QAE@XZ	00c3b6b0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3B6B0.

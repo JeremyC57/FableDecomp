@@ -1,3 +1,4 @@
+// Leaf: ?GetMapNumberFromScriptName@CWorldMap@@QBEJABVCCharString@@@Z
 // CWorldMap::GetMapNumberFromScriptName(const CCharString&) const -- index of the map whose level script name matches (case-insensitive), 0 when none
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe @ 0x004FB880, 150 bytes. PDB ?GetMapNumberFromScriptName@CWorldMap@@QBEJABVCCharString@@@Z
@@ -14,12 +15,14 @@
 // strings go through the null-first inline text accessor (name first, it is the second argument); the element's
 // script name is bound to a named reference (an inline expression turns the name's null test into a select).
 extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
-extern char g_CCharStringEmptyText[];      // 0x0129AAF4 ("")
 
 class CCharStringData { public: char* Text; };
-class CCharString { public:
+class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
+public:
     CCharStringData* PStringData;
-    const char* GetText() const { if (PStringData == 0) return g_CCharStringEmptyText; return PStringData->Text; }
+    const char* GetText() const { if (PStringData == 0) return &NullChar; return PStringData->Text; }
 };
 
 class CMapInfo { public:

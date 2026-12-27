@@ -1,5 +1,5 @@
 // std::swap(CDefendingCombatantInfo::CProng& a, CDefendingCombatantInfo::CProng& b) -- exchange two combat-ring prongs (blocked flag, prong position, blockage timer, occupier pointer) through a by-value temporary
-// Leaf: ??$swap@
+// Leaf: ??$swap@VCProng@CDefendingCombatantInfo@@@std@@YIXAAVCProng@CDefendingCombatantInfo@@0@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006F15E0, 199 bytes (+ int3 padding), /Gr `__fastcall` (a in ecx -> edi, b in edx
 //   -> esi), plain `ret`; 0x1c-byte frame temporary.
@@ -13,6 +13,7 @@
 //   `SetPItem(o.GetPItem())`; its assignment is `SetPItem(o.GetPItem())`; C3DVector has a memberwise user copy
 //   constructor, so assignment copies it as a block through a pointer (`lea ebx,[esi+1] ; mov eax,ebx`). The
 //   temporary's pointer dies through the base destructor (generated derived destructor, no vtable reset).
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 class CBaseObject;
 class CThingCreatureBase;
 
@@ -20,22 +21,11 @@ class CThingCreatureBase;
 #include "engine/C3DVector.h"
 #pragma pack(pop)
 
-class CBaseIntelligentPointer {
-public:
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* PItem;                                 // +0x04
-    CBaseIntelligentPointer();                          // 0x00A01B10
-    CBaseObject* GetPItem() const;                      // 0x00A01B50
-    void SetPItem(CBaseObject* item);                   // 0x00A01B90
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
 
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x0123E7D8 for CThingCreatureBase
-public:
-    virtual void v01();
-    CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-};
 
 class CDefendingCombatantInfo {
 public:

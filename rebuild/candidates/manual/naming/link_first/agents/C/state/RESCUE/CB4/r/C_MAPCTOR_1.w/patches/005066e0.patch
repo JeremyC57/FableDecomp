@@ -1,0 +1,90 @@
+--- a/rebuild/src/compiled/00/50/CWorldMap_CWorldMap_005066e0.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_CWorldMap_005066e0.cpp
+@@ -43,11 +43,8 @@
+     CBaseClassNonCopyable();                           // 0x0099A2F0
+     virtual ~CBaseClassNonCopyable();                  // 0x0099A300
+ };
+-class CIDrawWorldMap {
+-public:
+-    CIDrawWorldMap() { }
+-    virtual ~CIDrawWorldMap() { }
+-};
++#define FABLE_RETAIL_CIDRAWWORLDMAP_INLINE_DTOR
++#include "engine/CIDrawWorldMap.h"
+ 
+ #include "engine/CCountedPointer.h"
+ class CBaseObjectPointer;
+@@ -214,6 +211,22 @@
+ };
+ }
+ 
++// Fidelity: scaffolding, not retail. STLport's bodies of the three map<CCharString, long> constructors, compiled for size as their homes
++//   0x00430022, 0x0043019F and 0x00430345 are; the constructor below still expands them.
++#pragma optimize("s", on)
++namespace std {
++typedef pair<const CCharString, long> SBrushValue;
++typedef _Rb_tree<CCharString, SBrushValue, _Select1st<SBrushValue>, less<CCharString>, allocator<SBrushValue> > SBrushTree;
++template<> inline _Rb_tree_base<SBrushValue, allocator<SBrushValue> >::_Rb_tree_base(const allocator<SBrushValue>& a) : _M_header(a, 0)
++{ _M_header._M_data = _M_header.allocate(1); }
++template<> inline SBrushTree::_Rb_tree(const less<CCharString>& comp, const allocator<SBrushValue>& a)
++    : _Rb_tree_base<SBrushValue, allocator<SBrushValue> >(a), _M_node_count(0), _M_key_compare(comp) { _M_empty_initialize(); }
++template<> inline map<CCharString, long>::map() : _M_t(less<CCharString>(), allocator<SBrushValue>()) { }
++}
++#pragma optimize("", on)
++
++class CAFile; class CASuspendableProcess; class CMap; class C2DCoordI; class CDrawMapInfo;
++namespace std { template <class _Key, class _Compare, class _Alloc> class set; }
+ class CWorldMap : public CBaseClassNonCopyable, public CIDrawWorldMap {
+ public:
+ #pragma pack(push, 1)
+@@ -227,6 +240,50 @@
+ #pragma pack(pop)
+     CWorldMap(const CMainGameComponent& component, CWorld& world, const C2DBoxI& area, unsigned long granularityShift);
+     virtual ~CWorldMap();                               // 0x00506940
++    // Both class tables with every slot, in the order of the PDB class record (engine/CWorldMap.h): 0x01244AEC (31 slots) and 0x01244AB4 (12 slots).
++    virtual void DeleteAllLevels();
++    virtual void DeleteAllRegions();
++    virtual void LoadFromFile(CAFile&, long);
++    virtual void SaveToFile(CAFile&);
++    virtual void RemoveLevel(long);
++    virtual void LoadTopologyFromFile(long, CCountedPointer<CAFile>, CASuspendableProcess&);
++    virtual void PostLoadTopology(long);
++    virtual void ForceLoad(long);
++    virtual void ForceUnload(long);
++    virtual bool IsMapLoaded(long) const;
++    virtual bool IsMapUsed(long) const;
++    virtual long GetGranularity() const;
++    virtual const C2DBoxI& GetDimensions() const;
++    virtual CMap& GetMapAt(const C2DCoordI&);
++    virtual const CMap& PeekMapAt(const C2DCoordI&) const;
++    virtual long GetMapNumberAt(const C2DCoordI&) const;
++    virtual long GetMapNumberAt(const C3DVector&) const;
++    virtual CMap& GetMap(long);
++    virtual const CMap& PeekMap(long) const;
++    virtual void GetAllMapsInArea(const C2DBoxI&, std::vector<unsigned long, std::allocator<unsigned long> >&) const;
++    virtual void GetAllLoadedMapsInArea(const C2DBoxI&, std::vector<unsigned long, std::allocator<unsigned long> >&) const;
++    virtual void PostRegionLoad(long);
++    virtual C2DCoordI GetMapPos(long) const;
++    virtual bool IsMapChangeable(long) const;
++    virtual bool IsPosChangeable(const C2DCoordI&) const;
++    virtual std::set<CCharString, std::less<CCharString>, std::allocator<CCharString> > GetLoadableSections() const;
++    virtual void Update();
++    virtual void HeightAreaChanged(const C2DBoxI*);
++    virtual long DrawGetFrame() const;
++    virtual long DrawGetNoMaps() const;
++    virtual CDrawMapInfo DrawGetMapInfo(long) const;
++    virtual C2DBoxI DrawGetDimensions() const;
++    virtual long DrawGetGranularity() const;
++    virtual bool DrawIsPosInMap(const C3DVector&) const;
++    virtual float DrawGetSizeZAt(const C3DVector&, float) const;
++    virtual C3DVector DrawConvertWorldMapCoordsToLocalCoords(long, const C3DVector&) const;
++    virtual long DrawGetMyPlayerMapNumber() const;
++    virtual bool DrawFindLastUnblockedGroundPositionAndReportCollision(const C3DVector&, const C3DVector&, C3DVector&) const;
++    virtual bool DrawFindLastUnblockedThemePositionAndReportCollision(const C3DVector&, const C3DVector&, C3DVector&) const;
++protected:
++    virtual void LoadScriptBrushesFromFile(long, CCountedPointer<CAFile>);
++    virtual long AllocateNewMap();
++public:
+     CWorld*                                         World;                    // +0x08
+     const CMainGameComponent*                       Component;                // +0x0C
+     scoped_ptr<NThingMap::CThingMapManager>         PThingMapManager;         // +0x10

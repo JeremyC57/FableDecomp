@@ -17,19 +17,22 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGCREATUREBASE_ATTACKEDBY
+#define FABLE_RETAIL_CTHINGCREATUREBASE_CLEARATTACKEDBY_BODY
 #define FABLE_RETAIL_C3DVECTOR
 #include "fable_string.h"
 #include "engine/C3DVector.h"
 #include "engine/CThing.h"
 #include "engine/CThingCreatureBase.h"
 
-void CThingCreatureBase::ClearAttackedByCreature()
-{
-    PLastAttackedByCreature = 0;
-}
+// The body is in the class (engine/CThingCreatureBase.h, CLEARATTACKEDBY_BODY): Fable.exe expands it in CThingPlayerCreature::
+// ResetThingReactions (0x006AC184), another source file (thing_player_creature.obj), where FableWin.exe calls it by name.
+#pragma inline_depth(0)
+void ReferenceClearAttackedByCreature(CThingCreatureBase& creature) { creature.ClearAttackedByCreature(); } // Fidelity: scaffolding, not retail; unused: a call of it, so that the compiler writes it out of line
+#pragma inline_depth()

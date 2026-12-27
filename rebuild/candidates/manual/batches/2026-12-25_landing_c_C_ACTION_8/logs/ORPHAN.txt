@@ -1,0 +1,13 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13834 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 39 landed candidate objects
+orphan check: preprocessor cache 7 hits, 49 preprocessed, 7 hits repeated in full, 0 differ
+orphan check: symbol cache 39 hits (17 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_CastWillForceSpell@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_CastWillForceSpell@@QAE@PAVCThingCreatureBase@@PAVCThing@@J_NABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_Charge@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ChargeStrike@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_CastWillForceSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastWillForceSpell@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScorpionCharge_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionCharge@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_TeleportOut_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TeleportOut@@HI@Z: 0 landed objects define or reference it, 0 not cleared

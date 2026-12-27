@@ -1,0 +1,2 @@
+0069de30 no-home debt copy changed: ??0CStringAndCageBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM@Z
+008733d0 no-home debt copy changed: ??0CStringAndCageBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM@Z

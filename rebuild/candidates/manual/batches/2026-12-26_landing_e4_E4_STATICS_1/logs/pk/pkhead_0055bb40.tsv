@@ -1,0 +1,7 @@
+# leaf ?GIsAnyAlreadyHovered@CHoverable@NUISystem@@SI_NAAVC2DBoxI@2@PAVCComponent@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QBEAAPAVCHoverable@2@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAEAAU012@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QBE_NABU012@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE@PAU?$SListNode@PAVCHoverable@NUISystem@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailList@PAVCHoverable@NUISystem@@@NUISystem@@QAE?AUiterator@12@XZ

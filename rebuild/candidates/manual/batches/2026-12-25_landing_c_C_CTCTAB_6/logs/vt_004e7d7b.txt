@@ -1,0 +1,8 @@
+004e7d7b.obj ??_7CTCInventoryClothing@@6BCBase@NHeroInformationScreens@@@ retail 01243558 slots 4 OK notes 0
+  BOUND 01243558 from the landed bindings; stored by the instruction at 004e7cea, 005b705a
+  BASE CBase@NHeroInformationScreens@@ at offset 304 by the type descriptor
+004e7d7b.obj ??_7CTCInventoryClothing@@6BCTCInventoryBase@NInventory@@@ retail 0124356c slots 87 OK notes 0
+  BOUND 0124356c from the landed bindings; stored by the instruction at 004e7ce4, 005b7054
+  BASE CTCInventoryBase@NInventory@@ at offset 0 by the type descriptor
+  0 OK 004e7d7b ??_ECTCInventoryClothing@@UAEPAXI@Z ??_G by name
+GATE2 OK

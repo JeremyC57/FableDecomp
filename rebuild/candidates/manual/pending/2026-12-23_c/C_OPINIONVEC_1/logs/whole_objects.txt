@@ -1,0 +1,15 @@
+# Whole objects of the 13 rows, head against kit, with the path hash ?A0x........ set to zero
+0x0047955B 13 sections, 133 bytes, 6 relocations, 29 symbols: the same
+0x0067C370 29 sections, 408 bytes, 36 relocations, 73 symbols: the same
+0x0067C4D0 74 sections, 2180 bytes, 147 relocations, 200 symbols: the same
+0x0067C520 74 sections, 2180 bytes, 147 relocations, 200 symbols: the same
+0x0067C6D0 52 sections, 1730 bytes, 130 relocations, 144 symbols: the same
+0x0067C720 93 sections, 3741 bytes, 194 relocations, 241 symbols: the same
+0x0067C7E0 93 sections, 3741 bytes, 194 relocations, 241 symbols: the same
+0x0067C8B0 93 sections, 3741 bytes, 194 relocations, 241 symbols: the same
+0x0067C9F0 52 sections, 1730 bytes, 130 relocations, 144 symbols: the same
+0x0067CA70 52 sections, 1730 bytes, 130 relocations, 144 symbols: the same
+0x0067CB20 52 sections, 1730 bytes, 130 relocations, 144 symbols: the same
+0x0067D610 74 sections, 2180 bytes, 147 relocations, 200 symbols: the same
+0x0067D6B0 80 sections, 2726 bytes, 155 relocations, 215 symbols: the same
+WHOLEOBJ rows 13 different 0

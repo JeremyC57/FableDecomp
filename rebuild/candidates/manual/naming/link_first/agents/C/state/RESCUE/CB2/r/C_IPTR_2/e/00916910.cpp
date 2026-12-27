@@ -156,7 +156,12 @@ class CAIBrain { public:
 long __fastcall GFGetCurrentFrame();            // 0x0049D870
 unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
 
+#include "engine/fable_ai_action_enums.h"
 class CAIStateGroupBase { public:
+protected:
+    EAIActionReturn AIAction_MoveToThingProximity(EAIActionRepeat repeat, CIntelligentPointer<const CThing> target, float distance, bool& reached,
+        EMovementType movement, bool a, bool b, bool c, bool d, float speed);         // 0x0097E380
+public:
     virtual ~CAIStateGroupBase();               // slot 0
     virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08();
@@ -250,31 +255,25 @@ struct CAIStateGroup_StayNearSchool : CAIStateGroupBase {
     bool IsRunnable();
     virtual void Update();
 };
-struct CAIStateGroup_StayNearSchoolU : CAIStateGroup_StayNearSchool {
-    long AIAction_MoveToThingProximity(long repeat, CIntelligentPointer<const CThing> target, float distance, bool* reached,
-        long movement, bool a, bool b, bool c, bool d, float speed);         // 0x0097E380
-};
-
 void CAIStateGroup_StayNearSchool::Update()
 {
-    CAIStateGroup_StayNearSchoolU* self = (CAIStateGroup_StayNearSchoolU*)this;
     CThing* school = ((CThing*)GetCreature()->PSchool.GetPItem());
     if (school && !(school->m_flags91 & 1) && IsInSchoolHours()) {
-        long result;
+        EAIActionReturn result;
         do {
             CThing* current = ((CThing*)GetCreature()->PSchool.GetPItem());
             CTCVillager* villager;
             if (!current || (current->m_flags91 & 1) || !GetCreature()->GetInterfaceT(&villager, 0x23)
                     || !((CTCVillageMember*)villager)->GetPVillage()
                     || !((CTCVillageMember*)villager)->GetPVillage()->IsSchoolTime()) {
-                self->Terminate();
+                Terminate();
                 return;
             }
             CThing* target = ((CThing*)GetCreature()->PSchool.GetPItem());
             bool reached;
-            result = self->AIAction_MoveToThingProximity(2, target, 15.0f, &reached, 3, true, false, true, true, 0.0f);
-        } while (result == 4);
+            result = AIAction_MoveToThingProximity(ACTION_REPEAT_CALLBACK, target, 15.0f, reached, AI_MOVEMENT_WALKING, true, false, true, true, 0.0f);
+        } while (result == AI_ACTION_IN_PROGRESS);
         return;
     }
-    self->Terminate();
+    Terminate();
 }

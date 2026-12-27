@@ -1,0 +1,101 @@
+VTG_EXTRA 00c3ee10 ?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+VTG_EXTRA 00c3efa0 ??0CSalMixerLimiter@@QAE@XZ
+VTG_EXTRA 00c3f000 ?Reset@CSalMixerLimiter@@UAEXXZ
+VTG_EXTRA 00c3f030 ??1CSalMixerLimiter@@UAE@XZ
+VTG_EXTRA 00c3f090 ??_GCSalMixerLimiter@@UAEPAXI@Z
+VTG_EXTRA 00c3f660 ??0CSalMixerLimiterMMX@@QAE@XZ
+VTG_EXTRA 00c3f680 ??1CSalMixerLimiterMMX@@UAE@XZ
+VTG_EXTRA 00c3f690 ??_GCSalMixerLimiterMMX@@UAEPAXI@Z
+VTG_EXTRA 00c3f7b0 ??0CSalMixerLimiterSSE2@@QAE@XZ
+VTG_EXTRA 00c3f7d0 ??_GCSalMixerLimiterSSE2@@UAEPAXI@Z
+VTG_EXTRA 00c3f7f0 ??1CSalMixerLimiterSSE2@@UAE@XZ
+VTG_EXTRA 00c3f9d0 ?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+VTG_EXTRA 00c573e0 ??0CSalOutputOpenALReverb@@QAE@XZ
+VTG_EXTRA 00c57400 ?GetMinBufferSamples@CSalOutputOpenAL@@UBEIXZ
+VTG_EXTRA 00c57410 ??1CSalOutputOpenALReverb@@UAE@XZ
+VTG_EXTRA 00c57420 ?CreateReverbBuffer@CSalOutputOpenALReverb@@UAE_NI@Z
+VTG_EXTRA 00c57440 ??_GCSalOutputOpenALReverb@@UAEPAXI@Z
+VTG_EXTRA 00c57460 ?Create@CSalOutputOpenAL@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
+VTG_EXTRA 00c57490 ?Release@CSalOutputOpenAL@@UAEXXZ
+VTG_EXTRA 00c574a0 ?FrameLock@CSalOutputOpenAL@@UAEPAXXZ
+VTG_EXTRA 00c57780 ??0CSalOutputOpenAL@@QAE@XZ
+VTG_EXTRA 00c577b0 ??1CSalOutputOpenAL@@UAE@XZ
+VTG_EXTRA 00c57800 ?CreateBuffer@CSalOutputOpenAL@@UAE_NII@Z
+VTG_EXTRA 00c579c0 ?ReleaseBuffer@CSalOutputOpenAL@@UAEXXZ
+VTG_EXTRA 00c57af0 ?FrameIsReady@CSalOutputOpenAL@@UAE_NXZ
+VTG_EXTRA 00c57b60 ?QueueFrame@CSalOutputOpenAL@@IAEXXZ
+VTG_EXTRA 00c57c90 ?UnqueueFrame@CSalOutputOpenAL@@IAEXXZ
+VTG_EXTRA 00c57d60 ??_GCSalOutputOpenAL@@UAEPAXI@Z
+VTG_EXTRA 00c57d80 ?FrameUnlock@CSalOutputOpenAL@@UAEXPAX@Z
+VTG_EXTRA 00c57ef0 ??1CSalMixer@@UAE@XZ
+VTG_EXTRA 00c57f00 ?MixFrameClear@CSalMixer@@UAEXXZ
+VTG_EXTRA 00c57f20 ?MixFrame@CSalMixer@@UAEXPBMPAH@Z
+VTG_EXTRA 00c57f60 ?MixFrame@CSalMixer@@UAEXPBMPAHG@Z
+VTG_EXTRA 00c57fc0 ?MixFrame@CSalMixer@@UAEXPBMPAHM@Z
+VTG_EXTRA 00c58000 ?MixFrame@CSalMixer@@UAEXPBHPAH@Z
+VTG_EXTRA 00c58040 ?MixFrame@CSalMixer@@UAEXPBHPAHG@Z
+VTG_EXTRA 00c580c0 ?MixFrame@CSalMixer@@UAEXPBFPAHG@Z
+VTG_EXTRA 00c58140 ?MixFrameFade@CSalMixer@@UAEXPBFPAHGF@Z
+VTG_EXTRA 00c591c0 ?GetFrame@CSalMixerLimiter@@UAEXPAFI@Z
+VTG_EXTRA 00c591f0 ??0CSalMixer@@QAE@XZ
+VTG_EXTRA 00c59240 ?Reset@CSalMixer@@UAEXXZ
+VTG_EXTRA 00c59250 ??_GCSalMixer@@UAEPAXI@Z
+VTG_EXTRA 00c592c0 ??1CSalLimiter@@UAE@XZ
+VTG_EXTRA 00c592d0 ?Reset@CSalLimiter@@QAEXXZ
+VTG_EXTRA 00c592f0 ?ProcessAGCSample@CSalLimiter@@AAEXXZ
+VTG_EXTRA 00c593c0 ?ProcessFrame@CSalLimiter@@QAEXPAFIPBHI@Z
+VTG_EXTRA 00c59570 ??0CSalLimiter@@QAE@XZ
+VTG_EXTRA 00c595a0 ??_GCSalLimiter@@UAEPAXI@Z
+VTG_EXTRA 00c5c050 ?MixFrameClear@CSalMixerLimiterMMX@@UAEXXZ
+VTG_EXTRA 00c5c070 ?MixFrame@CSalMixerLimiterMMX@@UAEXPBFPAHG@Z
+VTG_EXTRA 00c5c090 ?MixFrameFade@CSalMixerLimiterMMX@@UAEXPBFPAHGF@Z
+VTG_EXTRA 00c5d490 ?MixFrame@CSalMixerLimiterSSE2@@UAEXPBMPAH@Z
+VTG_EXTRA 00c5d4b0 ?MixFrame@CSalMixerLimiterSSE2@@UAEXPBHPAH@Z
+VTG_EXTRA 00c5d510 ?MixFrame@CSalMixerLimiterSSE2@@UAEXPBFPAHG@Z
+VTG_EXTRA 00c5d530 ?MixFrameFade@CSalMixerLimiterSSE2@@UAEXPBFPAHGF@Z
+VTG_EXTRA 00c5d5f0 ?Create@CSalOutputMM@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
+VTG_EXTRA 00c5d600 ?Release@CSalOutputMM@@UAEXXZ
+VTG_EXTRA 00c5d610 ?ReleaseBuffer@CSalOutputMM@@UAEXXZ
+VTG_EXTRA 00c5d690 ?FrameIsReady@CSalOutputMM@@UAE_NXZ
+VTG_EXTRA 00c5d6a0 ?FrameLock@CSalOutputMM@@UAEPAXXZ
+VTG_EXTRA 00c5d6b0 ?FrameUnlock@CSalOutputMM@@UAEXPAX@Z
+VTG_EXTRA 00c5d720 ?WaveCallback@CSalOutputMM@@CGXPAUHWAVEOUT__@@IKKK@Z
+VTG_EXTRA 00c5d750 ??0CSalOutputMM@@QAE@XZ
+VTG_EXTRA 00c5d780 ?GetMinBufferSamples@CSalOutputMM@@UBEIXZ
+VTG_EXTRA 00c5d790 ??1CSalOutputMM@@UAE@XZ
+VTG_EXTRA 00c5d7f0 ?CreateBuffer@CSalOutputMM@@UAE_NII@Z
+VTG_EXTRA 00c5da40 ??_GCSalOutputMM@@UAEPAXI@Z
+VTG_EXTRA 00c5ee10 ?Create@CSalOutputNull@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z
+VTG_EXTRA 00c5ee50 ?ReleaseBuffer@CSalOutputNull@@UAEXXZ
+VTG_EXTRA 00c5eea0 ?FrameLock@CSalOutputNull@@UAEPAXXZ
+VTG_EXTRA 00c5eec0 ??0CSalOutputNull@@QAE@XZ
+VTG_EXTRA 00c5eee0 ?GetMinBufferSamples@CSalOutputNull@@UBEIXZ
+VTG_EXTRA 00c5eef0 ??1CSalOutputNull@@UAE@XZ
+VTG_EXTRA 00c5ef40 ??_GCSalOutputNull@@UAEPAXI@Z
+VTG_EXTRA 01215160 ?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+VTG_EXTRA 0121516b ?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+VTG_EXTRA 01215180 ??0CSalMixerLimiter@@QAE@XZ
+VTG_EXTRA 012151a0 ??0CSalMixerLimiter@@QAE@XZ
+VTG_EXTRA 012162d0 ??1CSalOutputOpenAL@@UAE@XZ
+VTG_EXTRA 01216310 ??1CSalOutputMM@@UAE@XZ
+VTG_EXTRA 01216318 ??1CSalOutputMM@@UAE@XZ
+VTG_EXTRA 012163b0 ??1CSalOutputNull@@UAE@XZ
+00c5da40.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 OK notes 0
+  BOUND 012b5868 from the landed bindings; stored by the instruction at 00c3c830, 00c3c848, 00c3c892
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G by name
+  END next table 012b586c starts here, stored by the instruction at 00c3c8a4
+00c5da40.obj ??_7CSalMutex@@6B@ retail 012b8fc8 slots 1 OK notes 0
+  BOUND 012b8fc8 from the landed bindings; stored by the instruction at 00c5d557, 00c5d570, 00c5d5b7
+  0 OK 00c5d5b0 ??_ECSalMutex@@UAEPAXI@Z ??_G by name
+  END next table 012b8fcc starts here, stored by the instruction at 00c5d756
+00c5da40.obj ??_7CSalOutput@@6B@ retail 012b8dd0 slots 10 BAD notes 0
+  BINDING_BY_KIT 012b8dd0: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b8dd0 from the landed bindings; stored by the instruction at 00c572b2
+  BAD the address 012b8dd0 is no landed class table: only the kit binds it
+  0 OK 00c572d0 ??_ECSalOutput@@UAEPAXI@Z ??_G by name
+  END next table 012b8df8 starts here, stored by the instruction at 00c572f4
+00c5da40.obj ??_7CSalOutputMM@@6B@ retail 012b8fcc slots 10 OK notes 0
+  BINDING_BY_KIT 012b8fcc: HEAD binds no such name; HEAD's names of this address: ??_7CCreatureAction_SummonerFlameSlice@@6B@, ??_7CLockedHandler_00c5d750@@6B@
+  BOUND 012b8fcc from the landed bindings; stored by the instruction at 00c5d756, 00c5d7ad
+  0 OK 00c5da40 ??_ECSalOutputMM@@UAEPAXI@Z ??_G by name
+GATE2 BAD

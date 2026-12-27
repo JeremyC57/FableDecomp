@@ -1,0 +1,12 @@
+selection	2	2	same
+size	66	66	same
+value	0	0	same
+bytes	bf20fa925c8391f61addd1f7257635b66b16ef79	bf20fa925c8391f61addd1f7257635b66b16ef79	same
+relocs	6	6	same
+  reloc	+5	type 20	??0CBaseClass@@QAE@XZ
+  reloc	+10	type 6	??_7C3DAnimationInterpolator@@6B@
+  reloc	+15	type 20	??0CBaseClass@@QAE@XZ
+  reloc	+1b	type 6	??_7C3DAnimationBlendState@@6B@
+  reloc	+2c	type 20	??0CBaseClass@@QAE@XZ
+  reloc	+32	type 6	??_7C3DAnimationBlendState@@6B@
+IDENTICAL

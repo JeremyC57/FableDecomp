@@ -1,0 +1,53 @@
+01212e1e.obj ??_7CBusyBufferList@@6B@ retail 012b38a8 slots 18 OK notes 0
+  BINDING_BY_KIT 012b38a8: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantColour@@6B@, ??_7CVtable_012b38a8@@6B@
+  BOUND 012b38a8 from the landed bindings; stored by the instruction at 00c22493, 00c22590, 00c2313d
+  4 OK 00c234f0 ??_ECBusyBufferList@@UAEPAXI@Z ??_G by name
+  END next table 012b38f0 starts here, stored by the instruction at 00c224b5
+01212e1e.obj ??_7CCachedBufferList@@6B@ retail 012b3ba8 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3ba8: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantShadow@@6B@, ??_7CVtable_012b3ba8@@6B@
+  BOUND 012b3ba8 from the landed bindings; stored by the instruction at 00c2244f, 00c225d6, 00c249fd
+  4 OK 00c24c40 ??_ECCachedBufferList@@UAEPAXI@Z ??_G by name
+  END next table 012b3bf0 starts here, stored by the instruction at 00c24b5c
+01212e1e.obj ??_7CEventPriorityList@@6B@ retail 012b3ac8 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3ac8: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantPointA@@6B@, ??_7CVtable_012b3ac8@@6B@
+  BOUND 012b3ac8 from the landed bindings; stored by the instruction at 00c2265a, 00c2267d, 00c226a0
+  4 OK 00c24be0 ??_ECEventPriorityList@@UAEPAXI@Z ??_G by name
+  END next table 012b3b10 starts here, stored by the instruction at 00c22637
+01212e1e.obj ??_7CEventSampleList@@6B@ retail 012b3f58 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3f58: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantDirectional@@6B@, ??_7CVtable_012b3f58@@6B@
+  BOUND 012b3f58 from the landed bindings; stored by the instruction at 00c226c3, 00c253a0, 00c253dd
+  4 OK 00c25680 ??_ECEventSampleList@@UAEPAXI@Z ??_G by name
+  END next table 012b3fa0 starts here, stored by the instruction at 00c25a31
+01212e1e.obj ??_7CIdleBufferList@@6B@ retail 012b3860 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3860: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantFog@@6B@, ??_7CVtable_012b3860@@6B@
+  BOUND 012b3860 from the landed bindings; stored by the instruction at 00c22471, 00c225b3, 00c22f0d
+  4 OK 00c234d0 ??_ECIdleBufferList@@UAEPAXI@Z ??_G by name
+  END next table 012b38a8 starts here, stored by the instruction at 00c22493
+01212e1e.obj ??_7CListeningEventList@@6B@ retail 012b3b10 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3b10: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantPointB@@6B@, ??_7CVtable_012b3b10@@6B@
+  BOUND 012b3b10 from the landed bindings; stored by the instruction at 00c22637, 00c2469d, 00c25490
+  4 OK 00c24c00 ??_ECListeningEventList@@UAEPAXI@Z ??_G by name
+  END next table 012b3b58 starts here, stored by the instruction at 00c225f9
+01212e1e.obj ??_7CLoadingBufferList@@6B@ retail 012b38f0 slots 17 OK notes 0
+  BINDING_BY_KIT 012b38f0: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantBump@@6B@, ??_7CVtable_012b38f0@@6B@
+  BOUND 012b38f0 from the landed bindings; stored by the instruction at 00c224b5, 00c2256d, 00c2329d
+  4 OK 00c23510 ??_ECLoadingBufferList@@UAEPAXI@Z ??_G by name
+01212e1e.obj ??_7CPlaybackPriorityList@@6B@ retail 012b3b58 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3b58: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantSpot@@6B@, ??_7CVtable_012b3b58@@6B@
+  BOUND 012b3b58 from the landed bindings; stored by the instruction at 00c225f9, 00c247fd, 00c254e0
+  4 OK 00c24c20 ??_ECPlaybackPriorityList@@UAEPAXI@Z ??_G by name
+  END next table 012b3ba0 starts here, stored by the instruction at 00c2495c
+01212e1e.obj ??_7CPooledResourceList@@6B@ retail 012b3ec8 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3ec8: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantMain@@6B@, ??_7CVtable_012b3ec8@@6B@
+  BOUND 012b3ec8 from the landed bindings; stored by the instruction at 00c22300, 00c22745, 00c25260
+  4 OK 00c25640 ??_ECPooledResourceList@@UAEPAXI@Z ??_G by name
+  END next table 012b3f10 starts here, stored by the instruction at 00c226e6
+01212e1e.obj ??_7CSoundControlList@@6B@ retail 012b3f10 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3f10: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantAmbient@@6B@, ??_7CVtable_012b3f10@@6B@
+  BOUND 012b3f10 from the landed bindings; stored by the instruction at 00c226e6, 00c25300, 00c2533d
+  4 OK 00c25660 ??_ECSoundControlList@@UAEPAXI@Z ??_G by name
+  END next table 012b3f58 starts here, stored by the instruction at 00c226c3
+01212e1e.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

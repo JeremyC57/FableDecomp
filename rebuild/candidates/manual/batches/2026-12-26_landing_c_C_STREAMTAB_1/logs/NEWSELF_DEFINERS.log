@@ -1,0 +1,15 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 15391 landed candidate objects
+orphan check: preprocessor cache 16016 hits, 601 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 15327 hits (1226 of them thin rows read from their unit), 64 compiled ($S/orphan_cache)
+  ??0CCompressedMemoryDataInputStream@@QAE@PBXKJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCompressorZlib@@QAE@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CFileDataOutputStream@@QAE@AAVCAFile@@@Z: 8 landed objects define or reference it, 8 not cleared
+  ??1CDataOutputStream@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?CompressStream@CCompressorZlib@@QAEKPAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinishCompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetLength@CMemoryDataOutputStream@@QBEKXZ: 46 landed objects define or reference it, 46 not cleared
+  ?GetPosition@CMemoryDataOutputStream@@UBEKXZ: 6 landed objects define or reference it, 6 not cleared
+  ?OpenMemorySource@CCompressedMemoryDataInputStream@@QAEXPBXKJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadNullTerminatedString@CDataInputStream@@UAE?AVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?WriteSLONG@CDataOutputStream@@QAEXJ@Z: 342 landed objects define or reference it, 342 not cleared

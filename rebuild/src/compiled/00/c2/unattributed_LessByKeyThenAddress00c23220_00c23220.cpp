@@ -1,18 +1,18 @@
-// Leaf: ?LessByUsersThenAddress@CBusyBufferList@@SG_NPBUSKeyed@@0@Z
-// Retail 0x00C23220. Slot 1 at 012b38a8 and 012b3e38 compares unsigned keys and breaks ties by address. CSoundEventSet.h places BusyBuffers at +0x2b8. CStreamBuffer.h identifies the +0x10 word as the number of users.
-struct SKeyed {
-    unsigned char _pad[0x10];
-    unsigned long m_key;                   // +0x10
-};
+// PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::IsLess -- the order of two of the stream buffers: by user count, then by their own addresses
+// Leaf: ?IsLess@?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C23220, 29 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B38A8 (CBusyBufferList) and 0x012B3E38, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?LessByUsersThenAddress@CBusyBufferList@@SG_NPBUSKeyed@@0@Z.
+#include "libpk/CSoundEventLists.h"
 
-class CBusyBufferList {
-public:
-    static bool __stdcall LessByUsersThenAddress(const SKeyed* a, const SKeyed* b);
-};
-
-bool __stdcall CBusyBufferList::LessByUsersThenAddress(const SKeyed* a, const SKeyed* b)
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
 {
-    if (a->m_key != b->m_key)
-        return a->m_key < b->m_key;
-    return a < b;
+    const T* x = static_cast<const T*>(a);
+    const T* y = static_cast<const T*>(b);
+    if ((x->*Getter)() == (y->*Getter)())
+        return x < y;
+    return (x->*Getter)() < (y->*Getter)();
 }
+
+template int PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::IsLess(const void* a, const void* b) const;

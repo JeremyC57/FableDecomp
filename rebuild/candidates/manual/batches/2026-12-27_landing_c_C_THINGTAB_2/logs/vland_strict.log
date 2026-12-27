@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0082fe00   WARN STANDIN_LEAF ?OnNonKillingLevelUnload@CThingAICreature@@UAEXXZ (catalog CThingCreature::EndCutFade; names another function)
+0082fe00   RELOCATION_MATCH PASS   EndCutFade
+
+WINS: 1
+  0082fe00 RELOCATION_MATCH CThingCreature::?OnNonKillingLevelUnload@CThingAICreature@@UAEXXZ

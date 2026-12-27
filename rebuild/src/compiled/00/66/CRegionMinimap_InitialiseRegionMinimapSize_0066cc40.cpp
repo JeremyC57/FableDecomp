@@ -1,46 +1,35 @@
-// CRegionMinimap_Methods::InitialiseRegionMinimapSize  0x0066cc40  __fastcall void(CWorldMap*, CRegion*)
+// CRegionMinimap::InitialiseRegionMinimapSize(const CWorldMap& world_map, const CRegion& region) -- grow the region map box by every loaded map of the region
+// Leaf: ?InitialiseRegionMinimapSize@CRegionMinimap@@QAEXABVCWorldMap@@ABVCRegion@@@Z
+// Retail: Fable.exe @ 0x0066CC40. The name is the PDBs'; was CRegionMinimap_Methods::InitialiseRegionMinimapSize(CWorldMap*, CRegion*).
+// Callees: vector<long> copy constructor 0x00514160 (a copy of CRegion::Maps, the first member of CRegion), CWorldMap virtual slots 10 (+0x28)
+//   IsMapLoaded and 19 (+0x4C) PeekMap (engine/CWorldMap.h), CRegionMinimap::SetRegionMapExtents 0x0066C630, free 0x00BFEA14 (~vector).
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CREGION
+#include "stlport/fable_containers.h"
+#include "engine/CRegion.h"
+#define FABLE_RETAIL_CREGIONMINIMAP_SETEXTENTS_DECL
 #include "engine/CRegionMinimap.h"  // retyped onto the PDB layout; byte parity re-verified
-class CRegion;
+class CMap;
 
-struct RegionVec {
-    CRegion** begin;
-    CRegion** end;
-    CRegion** cap;                 // third field -> 16-byte local frame
-    void Build(CRegion* region);   // 0x514160 __fastcall(CRegion*)
-};
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-// CWorldMap: model the two virtual slots at +0x28 and +0x4c.
-// 0x28/4 = slot 10, 0x4c/4 = slot 19.
-class CWorldMap { public:
+class CWorldMap { public:                      // the two virtual slots used here, at +0x28 and +0x4C
     virtual void  s0();  virtual void s1();  virtual void s2();  virtual void s3();
     virtual void  s4();  virtual void s5();  virtual void s6();  virtual void s7();
     virtual void  s8();  virtual void s9();
-    virtual char  TestRegion(CRegion* r);      // slot 10  (+0x28)
+    virtual bool  IsMapLoaded(long map_id) const;      // slot 10  (+0x28)
     virtual void  s11(); virtual void s12(); virtual void s13(); virtual void s14();
     virtual void  s15(); virtual void s16(); virtual void s17(); virtual void s18();
-    virtual int   GetRegionExtent(CRegion* r); // slot 19  (+0x4c)
+    virtual const CMap& PeekMap(long map_id) const;    // slot 19  (+0x4C)
 };
 
-struct CRegionMinimap_Methods : CRegionMinimap {
-    void SetRegionMapExtents(int val);
-    // 0x66c630 __fastcall(int)
-    void InitialiseRegionMinimapSize(CWorldMap* worldMap, CRegion* region);
-};
-
-void CRegionMinimap_Methods::InitialiseRegionMinimapSize(CWorldMap* worldMap, CRegion* region)
+void CRegionMinimap::InitialiseRegionMinimapSize(const CWorldMap& world_map, const CRegion& region)
 {
-    RegionVec vec;
-    vec.Build(region);
-    CRegion** begin = vec.begin;
-    int count = (int)(vec.end - begin);
-    for (int i = 0; i < count; ++i) {
-        CRegion* r = begin[i];
-        if (worldMap->TestRegion(r)) {
-            int v = worldMap->GetRegionExtent(r);
-            this->SetRegionMapExtents(v);
-        }
-        begin = vec.begin; // reload
+    std::vector<long> maps(region.GetMaps());
+    long count = maps.size();
+    for (long i = 0; i < count; ++i) {
+        long map_id = maps[i];
+        if (world_map.IsMapLoaded(map_id))
+            SetRegionMapExtents(world_map.PeekMap(map_id));
     }
-    if (vec.begin) free(vec.begin);
 }

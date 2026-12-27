@@ -10,11 +10,11 @@
 //   file; ReadBankData 0x00C30F60 binds ?Load@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCallback@@@Z); no libpk header declares it, so
 //   the one-member declaration below, as 0x00C3BB40 / 0x00C30F60 declare it. The segment reader is libpk/CSegmentFile.h's CSegmentFile
 //   (OpenSegment 0x00C2D9C0 / Read 0x00C2DA00 under FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23), the string engine/CString.h and the log
-//   libpk/CScriptHost.h's CLoadLog (the include block of 0x00C30F60); were the address-named class and Reader / CString / CLoadLog stand-ins.
+//   libpk/CStreamSoundBank.h's CLoadLog (the include block of 0x00C30F60); were the address-named class and Reader / CString / CLoadLog stand-ins.
+#define FABLE_RETAIL_BANK_CLASS
 #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 #include "libpk/CBankProcessor.h"
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
-#include "libpk/CScriptHost.h"
+#include "libpk/CStreamSoundBank.h"
 struct Callback{virtual void Resource(CLoadLog*,const void*)=0;};
 struct CAudioBankTableReader{CSegmentFile* reader;void Load(CLoadLog*,Callback*);};
 void CAudioBankTableReader::Load(CLoadLog* context,Callback* callback){

@@ -1,0 +1,4 @@
+# leaf ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector_00c2cad0@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L396
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z

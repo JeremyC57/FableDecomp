@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/91/CTCNymph_ClearReadyToAttackFlags_0091c080.cpp b/rebuild/src/compiled/00/91/CTCNymph_ClearReadyToAttackFlags_0091c080.cpp
+index ed2613d..621370e 100644
+--- a/rebuild/src/compiled/00/91/CTCNymph_ClearReadyToAttackFlags_0091c080.cpp
++++ b/rebuild/src/compiled/00/91/CTCNymph_ClearReadyToAttackFlags_0091c080.cpp
+@@ -4,33 +4,36 @@
+ // @ 0x00A01B50, ~CBaseIntelligentPointer @ 0x00A01C10 -- all on the 8-byte frame temporary (vtable 0x0123E7D8).
+ //
+ // Shape: the two byte flags at +0x58 / +0x59 are cleared first (scheduled between the temporary's address
+-// formation and its constructor call), then `PBuilding = 0` goes through a converting CIntelligentPointer
++// formation and its constructor call), then `PBuilding = 0` goes through a converting CIntelligentPointer<CThingCreatureBase>
+ // temporary (base constructor, vtable store, SetPItem(0)), the inline `SetPItem(other.GetPItem())` assignment
+ // and the temporary's destructor. The manifest label "CAIStateGroup_MinionPutOutFires::Cleanup" is
+ // propagated (that class is 28 bytes, pointer at +0x14); the owner is modelled locally and named descriptively.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CDEFPOINTER
+ class CThing;
+ 
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    CBaseObject* GetPItem() const;                   // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);                // 0x00A01B90
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingCreatureBase.h"
++class CThingCreatureBase;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x0123E7D8
+-    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+ 
+ struct CAIStateGroupWithBuilding_0091c080 {
+     unsigned char _pad[0x58];                   // vtable, CAIStateGroupBase members, earlier state
+     bool m_flag58;                              // +0x58
+     bool m_flag59;                              // +0x59
+     unsigned char _pad5a[0xe];
+-    CIntelligentPointer PBuilding;              // +0x68
++    CIntelligentPointer<CThingCreatureBase> PBuilding;              // +0x68
+     void Cleanup();
+ };
+ 

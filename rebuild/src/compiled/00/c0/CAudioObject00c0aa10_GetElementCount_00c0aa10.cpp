@@ -1,22 +1,15 @@
-// CAudioObject_00c0aa10::GetElementCount() -- take the audio library's global profile lock and return the constant 16 once the lock is released
-// Leaf: GetElementCount
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C0AA10, length 34 bytes (vtable slot @ 0x012B1E90 of a no-RTTI audio-library interface).
-// Callees: PKCProtectionInstance::PKCProtectionInstance(void*) @ 0x00C0FFC0 / ~PKCProtectionInstance @ 0x00C0FFE0 (the 8-byte scoped lock: section + entry tick).
-// Shape: `sub esp,8` for the lock, the constructor on the global section @ 0x0143BB14, the destructor, then the
-// constant in eax. No call can throw between the two, so no EH frame is needed even in the /EHsc module. The
-// manifest label "CTCElectrocutedEffect::OnInitialActivate" is propagated across byte-identical lock bodies;
-// the slots that follow in the vtable are SetName 0x00C0AA40, SetElement 0x00C0AB60 and GetElement 0x00C0AAD0,
-// and a later slot (0x00C0AC00) returns 8 the same way: constant capacity/count queries. The class is named by address.
+// CAudioParamBlock::GetGainSendFaderCount() -- under the audio lock: the number of gain faders, 16
+// Leaf: ?GetGainSendFaderCount@CAudioParamBlock@@UAEIXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C0AA10, 34 bytes. Slot 3 of the class table 0x012B1E84.
+// Name: slot 3 of LHA::CMixer in the type records of FableWin.pdb and Ego_r.pdb; the class CAudioParamBlock is descriptive.
+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ?GetElementCount@CAudioObject_00c0aa10@@QAEJXZ.
+#define FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE
 #include "libpk/PKCProtectionInstance.h"
-extern unsigned char g_AudioProfileSection_0143bb14[1];   // 0x0143BB14
+#include "libpk/CAudioParamBlock.h"
+extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
 
-struct CAudioObject_00c0aa10 {
-    long GetElementCount();
-};
-
-long CAudioObject_00c0aa10::GetElementCount()
+unsigned int CAudioParamBlock::GetGainSendFaderCount()
 {
-    PKCProtectionInstance lock((PKCCriticalSection*)g_AudioProfileSection_0143bb14);
+    PKCProtectionInstance lock(&g_lock_0143bb14);
     return 16;
 }

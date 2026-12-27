@@ -1,0 +1,7 @@
+??1CManagerPointerArray@@QAE@XZ
+??1CScenePointerArray@@QAE@XZ
+?CopyTrivial@@YAPAXPBX0PAX@Z
+?begin@CScenePointerArray@@QAEPAPAVCEngineScene@@XZ
+?clear@CScenePointerArray@@QAEXXZ
+?end@CScenePointerArray@@QAEPAPAVCEngineScene@@XZ
+?erase@CScenePointerArray@@QAEPAPAVCEngineScene@@PAPAV2@0@Z

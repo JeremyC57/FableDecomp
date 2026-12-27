@@ -1,0 +1,7 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c1e280	CDriver	CalculateNumBytesToHold16BitData	PathFinding_QueryDistance	_global
+00c1e300	CDriver	SyncLoad16BitData	Read	CVtable_012b33f0
+00c1e4d0	CDriver	GetNumChannels	GetShortValue	CAudioOwner_00c1e4d0
+00c1e500	CDriver	GetApproxDurationInSecs	GetValue_00c1e500	_unattributed
+00c1e570	CDriver	GetSampleRate	GetAtmosOwnerId	CAtmosOwner_00c1e570
+00c2d920	CAudioFormat	GetPCMBufferSize	GetPCMBufferSize	CSoundFormat

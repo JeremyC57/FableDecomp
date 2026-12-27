@@ -1,0 +1,7 @@
+# leaf ?Suspend@CSalOpenAL@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+EQ	EQ	00c4d7d0	b,c	pickany	50	50	n	n	?Resume@CSalOpenAL@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?IsSuspended@CSalOpenAL@@ABE_NXZ
+EQ	EQ	00c4d960	b,c	pickany	67	67	n	n	?GetError@CSalOpenAL@@QAEHXZ
+EQ	EQ	00c4d8c0	b,c	pickany	65	65	n	n	?DeleteBuffers@CSalOpenAL@@QAEXIPAI@Z
+NOADDR	NOADDR	-	-	strong	546	-	n	n	?Destroy@CAudioBuffer@@QAEXXZ

@@ -1,0 +1,9 @@
+# leaf ??1CPKRiffReader@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0StreamReader@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1StreamReader@@UAE@XZ
+EQ	EQ	00c34710	b,c	pickany	36	36	n	y	??_GStreamReader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CPKRiffReader@@QAE@XZ
+EQ	EQ	00c34790	b,c	pickany	30	30	n	n	??_GCPKRiffReader@@UAEPAXI@Z
+EQ	EQ	00c347b0	b,c	strong	177	177	n	n	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L425
+EQ	EQ	01214318	a2	static	10	-	n	n	__ehhandler$?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z

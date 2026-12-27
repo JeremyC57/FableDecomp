@@ -1,0 +1,8 @@
+selection	2	2	same
+size	58	58	same
+value	0	0	same
+bytes	8798b162c8ee028d2596f76d65b1496c4c3e3f39	8798b162c8ee028d2596f76d65b1496c4c3e3f39	same
+relocs	2	2	same
+  reloc	+27	type 20	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z
+  reloc	+2d	type 6	??_7CCreatureAction_TrollWhackGroundBase@@6B@
+IDENTICAL

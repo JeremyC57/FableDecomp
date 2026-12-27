@@ -1,0 +1,3 @@
+0085ff10.obj ??_7CCreatureAction_GetUpFromSitting@@6B@ retail 01276c2c slots 81 OK notes 0
+  0 OK 008601f0 ??_ECCreatureAction_GetUpFromSitting@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

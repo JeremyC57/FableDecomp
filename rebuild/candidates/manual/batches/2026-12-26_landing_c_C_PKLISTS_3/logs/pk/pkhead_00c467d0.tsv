@@ -1,0 +1,6 @@
+# leaf ??0CRegionMap@@QAE@MM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCellVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CNodeAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CRegionCollector@@QAE@PAVCRegionList@@M@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L397
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CRegionMap@@QAE@MM@Z

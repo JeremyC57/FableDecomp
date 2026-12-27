@@ -44,6 +44,13 @@ typedef long HRESULT;
 #ifdef FABLE_RETAIL_CRENDERMANAGERCORE_SYSTEMFONT
 #include "engine/CSystemFont.h"
 #endif
+#ifdef FABLE_RETAIL_CRENDERMANAGERCORE_SCREENPIXELFORMAT
+// Opt-in (row 0x00A0AFE0, the constructor): the member at +0x3A48 with its class (Ego_r.pdb), so that its own constructor sets it. No layout change.
+#ifndef FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT
+#endif
+#include "engine/CPixelFormat.h"
+#endif
 class C2DBoxF;
 class C2DBoxI;
 class CDisplayManager;
@@ -541,7 +548,11 @@ public:
     CDisplayManager*       DisplayManager;                               // +0x3a3c
     float                  LastRenderEndTime;                            // +0x3a40
     long                   NoTrisPerSecond;                              // +0x3a44
+#ifdef FABLE_RETAIL_CRENDERMANAGERCORE_SCREENPIXELFORMAT
+    CPixelFormat           ScreenPixelFormat;                            // +0x3a48
+#else
     long                   ScreenPixelFormat_FormatIndex;                // +0x3a48 CPixelFormat::FormatIndex
+#endif
 #ifdef FABLE_RETAIL_CRENDERMANAGERCORE_SYSTEMFONT
     // Chunk 761 (row 0x00A0B060 ~CRenderManagerCore): the typed member (engine/CSystemFont.h, same 8 bytes); its implicit destructor
     // is the out-of-line ~CInitBaseClass 0x0099A410 call. Needs FABLE_RETAIL_CINITBASECLASS.

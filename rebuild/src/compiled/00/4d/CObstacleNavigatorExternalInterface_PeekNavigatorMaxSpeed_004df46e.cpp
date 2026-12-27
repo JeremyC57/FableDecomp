@@ -1,10 +1,11 @@
-// Leaf: ?CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed@@YGMPAX@Z
-// Float literals (NF418, 2026-11-25): retail's merged __real@ pool constants were modelled as data: g_terrainHeight (table ?g_terrainHeight@@3MA -> 0x0122DEDC) -> 0.0f. Spelled at the use
-//   site; VC7.1 references a plain float literal through __real@<bits> (COMDAT, exe-wide merged), e.g. `return 0.0f;` -> fld [__real@00000000].
+// CObstacleNavigatorExternalInterface::PeekNavigatorMaxSpeed(const C3DVector&) const -- returns 0.0f
+// Leaf: ?PeekNavigatorMaxSpeed@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DF46E, slot 10 of the class table 0x01241D04.
+// Both PDBs have the name (tc_register.obj).
+#pragma optimize("s", on)
+#include "engine/CObstacleNavigatorExternalInterface.h"
 
-float __stdcall CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed(void* pos)
+float CObstacleNavigatorExternalInterface::PeekNavigatorMaxSpeed(const C3DVector&) const
 {
-    (void)pos;
     return 0.0f;
 }
-// Stand-in (owner rule 2026-11-05): CObstacleNavigatorExternalInterface_PeekNavigatorMaxSpeed for CObstacleNavigatorExternalInterface::PeekNavigatorMaxSpeed; RTTI vtable slot ?PeekNavigatorMaxSpeed@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z + PDB name set (fablewin).

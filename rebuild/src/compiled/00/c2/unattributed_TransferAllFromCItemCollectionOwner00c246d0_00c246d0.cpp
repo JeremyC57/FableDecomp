@@ -1,18 +1,18 @@
-// Leaf: ?TransferAllFrom@CListeningEventList@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z
-// Retail 0x00C246D0. Slot 16 at 012b3b10 and 012b3d18 reserves the combined count and moves each item using list slots 11, 8 and 9. CSoundEventSet.h places ListeningEvents at +0x1c8. Initialise 00c21c20 adds the event there, with CSampleRef at +0x18 compared by 00c24760.
-#include "libpk/PKCTRList.h"
-struct CSoundEvent;
+// PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C246D0, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B3B10 (CListeningEventList) and 0x012B3D18, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?TransferAllFrom@CListeningEventList@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z.
+#include "libpk/CSoundEventLists.h"
 
-class CListeningEventList : public PKCTRList<CSoundEvent> {
-public:
-    virtual void TransferAllFrom(PKCTRList<CSoundEvent>* source);
-};
-
-void CListeningEventList::TransferAllFrom(PKCTRList<CSoundEvent>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CSoundEvent* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::TransferAllFrom(PKCTRList<CSoundEvent>* source);

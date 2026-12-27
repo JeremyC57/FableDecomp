@@ -14,7 +14,13 @@ public:
 #else
  CIsHornTaskWithThisHorn(CIntelligentPointer<CThing> p0):PHorn(p0){}
 #endif
+#ifdef FABLE_RETAIL_CISHORNTASKWITHTHISHORN_CALL_OUTOFLINE
+ // Opt-in (row 0x0065BE6C): FableWin.pdb ??RCIsHornTaskWithThisHorn@@QBE_NV?$CCountedPointer@VCVillageTaskHorn@@@@@Z is a function of its own in Fable.exe,
+ // 0x0065F116, called from std::__find_if 0x0065F96D. Declaration only; the row defines it.
+ bool operator()(CCountedPointer<CVillageTaskHorn> p0) const;
+#else
  bool operator()(CCountedPointer<CVillageTaskHorn> p0) const{return p0->GetHorn()==PHorn.Get();}
+#endif
 private:
  CIntelligentPointer<CThing> PHorn;
 public:

@@ -1,0 +1,5 @@
+008a9610.obj ??_7CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@6B@ retail 01271bac slots 81 OK notes 0
+  0 OK 007f06b0 ??_ECCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z ??_G bytes EQ (30)
+008a9610.obj ??_7CCombatAction_RecoverFromStunned@@6B@ retail 0127851c slots 81 OK notes 0
+  0 OK 008ae280 ??_ECCombatAction_RecoverFromStunned@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

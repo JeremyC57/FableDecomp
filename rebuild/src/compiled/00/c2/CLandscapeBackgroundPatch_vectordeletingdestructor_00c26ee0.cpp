@@ -1,15 +1,7 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c26f00(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c26f00(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
+// PKCStreamWorkerThread::`scalar deleting destructor'(unsigned int) -- compiler-generated, slot 0 of the class table 0x012B4024: calls ~PKCStreamWorkerThread 0x00C26F00
+// Leaf: ??_GPKCStreamWorkerThread@@UAEPAXI@Z
+// Flags: /EHsc
+// Naming (kit C_PKTABLES_1, 2026-12-25): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C26EE0.
+// Thin row: the file of 0x00C27070, included below, emits the class table with this function; no code of its own.
+#include "../src/compiled/00/c2/unattributed_CPredicateChain00c27070ctor_00c27070.cpp"

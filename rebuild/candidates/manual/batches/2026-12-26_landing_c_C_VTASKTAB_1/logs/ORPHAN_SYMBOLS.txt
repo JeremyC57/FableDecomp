@@ -1,0 +1,8 @@
+??0CVillageTask@@QAE@XZ	0099a380
+?AssignCreatureToTask@CVillageTaskHorn@@QAEXPAVCBaseObject@@@Z	00860750
+?AssignCreatureToTask@CVillageTaskPickCrops@@QAEXPAVCBaseObject@@@Z	00860c00
+?AssignCreatureToTask@CVillageTaskSecuritySweep@@QAEXPAVCBaseObject@@@Z	00860e20
+?AssignCreatureToTask@CVillageTaskTorch@@QAEXPAVCBaseObject@@@Z	00860560
+?CVillageTaskBase_Destruct@@YIXPAX@Z	0099a430
+?IsTaskAvailable@CVillageTaskTorch_Methods@@QAE_NXZ	0065edac
+?g_CVillageTaskBase_vftable@@3QAXA	0125a830

@@ -1,0 +1,1 @@
+0065edba.obj : error LNK2005: "public: __thiscall CVillageTaskHorn::CVillageTaskHorn(class CThing &)" (??0CVillageTaskHorn@@QAE@AAVCThing@@@Z) already defined in 0065be6c.obj

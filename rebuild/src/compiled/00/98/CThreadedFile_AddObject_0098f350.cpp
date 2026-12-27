@@ -2,7 +2,7 @@
 // Leaf: ?AddObject@CThreadedFile@@QAEKABVCThreadedFileObjectDesc@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0098F350, length 19 bytes (+ int3 padding), thiscall `ret 4`.
 // Callee: CThreadedFileManager::AddObject(const CThreadedFileObjectDesc&, CThreadedFile&) @ 0x0098F0F0 (landed, `ret 8`)
-//         on g_ThreadedFileManager @ 0x013BC870.
+//         on Manager @ 0x013BC870.
 // Callers: CBankFileAsync::RestartReads 0x009D5A90 and CBankFileAsyncEntry::SetupRead 0x009D5970 (landed; they declare
 // this body as CThreadedFile::AddObject / QueueRead) and 0x009D5650.
 // Shape: arguments pushed right to left -- `this` (ecx) first, then the descriptor -- and the manager's result passes
@@ -14,9 +14,10 @@ class CThreadedFileManager {
 public:
     unsigned long AddObject(const CThreadedFileObjectDesc& desc, CThreadedFile& file);   // 0x0098F0F0 (Ego_r + FableWin: CThreadedFile&)
 };
-extern CThreadedFileManager g_ThreadedFileManager;    // 0x013BC870
 
 class CThreadedFile {
+private:
+    static CThreadedFileManager Manager;           // 0x013BC870
 public:
     void* m_vtable;                                    // +0x00
     long  DeviceID;                                    // +0x04
@@ -25,5 +26,5 @@ public:
 
 unsigned long CThreadedFile::AddObject(const CThreadedFileObjectDesc& desc)
 {
-    return g_ThreadedFileManager.AddObject(desc, *this);
+    return Manager.AddObject(desc, *this);
 }

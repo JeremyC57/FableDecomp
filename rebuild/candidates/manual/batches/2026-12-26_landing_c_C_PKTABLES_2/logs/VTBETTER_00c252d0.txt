@@ -1,0 +1,7 @@
+  NEW_OK ??_7CSoundControlList@@6B@ 012b3f10
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CVtable_012b3f10@@6B@ -> ??_7CSoundControlList@@6B@ 012b3f10 in 00c252d0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@6B@: ??_7?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@6B@ retail 012b3c40 slots 18 BAD notes 0 | BINDING_BY_KIT 012b3c40: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b3c40 from the landed bindings; stored by the instruction at 00c24dc9 | BAD the address 012b3c40 is no lande
+  STOP NEW_WRONG ??_7?$PKCTRList@VCSoundControl@@@@6B@: ??_7?$PKCTRList@VCSoundControl@@@@6B@ retail 012b3978 slots 16 BAD notes 0 | BINDING_BY_KIT 012b3978: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b3978 from the landed bindings; stored by the instruction at 00c23646 | BAD the address 012b3978 is no landed class table: only
+  STOP GONE ??_7CVtable_012b3f10_Base@@6B@: ??_7?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@6B@ is BAD in 00c252d0
+VTBETTER 00c252d0 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 2, stopping 3

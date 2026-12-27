@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/82/CMap_DrawGetSeaLevel_00827870_test.cpp: 1 declarations added to the local model of CMap, which has a shared header

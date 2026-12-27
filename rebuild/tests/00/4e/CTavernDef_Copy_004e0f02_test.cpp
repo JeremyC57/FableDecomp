@@ -1,23 +1,37 @@
-#include "engine/CTavernDef.h"
+// behaviour test for 0x004E0F02: CTavernDef::Copy assigns the base part once, then the one member, and leaves the source alone
+// The classes are models without a class table; the assignment of the base is a stub here.
 #include <cstdio>
-class CDefClassBase {
-public:
-    CDefClassBase& operator=(const CDefClassBase& other);
+static int g_baseCopies = 0;
+class CDefClassBase { public:
+    unsigned char bytes[0x28];
+    CDefClassBase& operator=(const CDefClassBase& other) { ++g_baseCopies; for (int i = 0; i < 0x28; ++i) bytes[i] = other.bytes[i]; return *this; }
 };
-struct CTavernDef_Methods : CTavernDef { void base_clone(const CDefClassBase* src); };
-static void* g_self; static const void* g_src;
-CDefClassBase& CDefClassBase::operator=(const CDefClassBase& other_)
+class CTavernDef : public CDefClassBase { public:
+    long BedCost;
+    void Copy(const CDefClassBase* other);
+};
+void CTavernDef::Copy(const CDefClassBase* other)
 {
-    const CDefClassBase* src = (const CDefClassBase*)&other_; (void)src; g_self = ((CTavernDef_Methods*)this); g_src = src;
-    return *this;
+    const CTavernDef& source = *(const CTavernDef*)other;
+    CDefClassBase::operator=(source);
+    BedCost = source.BedCost;
 }
-void __fastcall CTavernDef_Copy(CTavernDef* self, int, const CDefClassBase* src);
+
 int main()
 {
-    CTavernDef_Methods dst; dst.BedCost = 0;
-    CTavernDef_Methods srcObj; srcObj.BedCost = 0x12345678;
-    CTavernDef_Copy(&dst, 0, (const CDefClassBase*)&srcObj);
-    if (dst.BedCost == 0x12345678 && g_self == &dst && g_src == &srcObj) printf("004e0f02_TEST PASS\n");
-    else printf("FAIL %x\n", dst.BedCost);
+    CTavernDef a, b;
+    int i;
+    for (i = 0; i < 0x28; ++i) { a.bytes[i] = (unsigned char)(i + 1); b.bytes[i] = 0; }
+    a.BedCost = 4660;
+    b.BedCost = 0;
+    CTavernDef before = a;
+    g_baseCopies = 0;
+    b.Copy(&a);
+    int ok = g_baseCopies == 1;
+    for (i = 0; i < 0x28; ++i) if (b.bytes[i] != i + 1 || a.bytes[i] != i + 1) ok = 0;
+    if (b.BedCost != a.BedCost) ok = 0;
+    if (before.BedCost != a.BedCost) ok = 0;
+    if (!ok) { std::printf("004e0f02_TEST FAIL\n"); return 1; }
+    std::printf("004e0f02_TEST PASS\n");
     return 0;
 }

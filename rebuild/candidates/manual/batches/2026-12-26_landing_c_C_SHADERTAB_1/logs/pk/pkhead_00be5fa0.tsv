@@ -1,0 +1,5 @@
+# leaf ??0CLandscapeBackgroundPatch@@QAE@PAVCLandscapeBackgroundTreeNode@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMovableResource@@QAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NEQ	NEQ	009d5110	b,c	pickany	30	31	n	n	??_GCMovableResource@@UAEPAXI@Z
+NEQ	NEQ	00be8e60	b,c	pickany	30	38	n	y	??_GCLandscapeBackgroundPatch@@UAEPAXI@Z

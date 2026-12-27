@@ -22,6 +22,11 @@ struct IDirect3DTexture9;
 #include "engine/ESurfacePool.h"
 
 class CTexture {
+#ifdef FABLE_RETAIL_CTEXTURE_BLANKTEXTURE
+    // Opt-in (kit E4_STATICS_1, rows 0x01224290 0x0122AA00): ?BlankTexture@CTexture@@0V?$CCountedPointer@VCTexture@@@@A (Ego_d.pdb; Ego_r.pdb and
+    // FableWin.pdb have its dynamic initializer in lib_texture.obj). Private; the includer includes engine/CCountedPointer.h first.
+    static CCountedPointer<CTexture> BlankTexture;                         // 0x013CB4FC
+#endif
 #if defined(FABLE_RETAIL_CTEXTURE_CALC_BYTE_LENGTH_PASS32) || defined(FABLE_RETAIL_CTEXTURE_CREATE_BYTE_LENGTH_PASS32)
     void CalcByteLength();
 #ifdef FABLE_RETAIL_CTEXTURE_CREATE_BYTE_LENGTH_PASS32

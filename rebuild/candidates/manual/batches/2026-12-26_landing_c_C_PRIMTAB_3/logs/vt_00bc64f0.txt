@@ -1,0 +1,7 @@
+00bc64f0.obj ??_7CEngineInternalPrimitiveGroup@@6B@ retail 012a66e4 slots 29 OK notes 0
+  0 OK 00bc67d0 ??_ECEngineInternalPrimitiveGroup@@UAEPAXI@Z ??_G bytes EQ (40)
+00bc64f0.obj ??_7CEngineInternalPrimitiveOcclusionBase@@6B@ retail 012a3ed4 slots 29 OK notes 0
+  0 OK 00b9c6f0 ??_ECEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00bc64f0.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

@@ -1,0 +1,4 @@
+# leaf ??0CVertexShaderData@@QAE@PAX0JJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CVertexShaderDataBase@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CVertexShaderDataBase@@UAE@XZ
+NEQ	NEQ	00a630d0	t	pickany	30	64	n	y	??_GCVertexShaderData@@UAEPAXI@Z

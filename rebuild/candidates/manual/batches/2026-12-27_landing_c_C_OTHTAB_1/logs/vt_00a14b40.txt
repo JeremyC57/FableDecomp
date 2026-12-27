@@ -1,0 +1,3 @@
+00a14b40.obj ??_7CAsyncLoadingMemoryPool@@6B@ retail 0129ca6c slots 4 OK notes 0
+  0 OK 00a14b40 ??_ECAsyncLoadingMemoryPool@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

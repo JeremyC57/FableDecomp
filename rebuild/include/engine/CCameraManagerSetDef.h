@@ -27,6 +27,11 @@ public:
 // ?Alloc@CCameraManagerSetDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
 public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 #endif
+#ifdef FABLE_RETAIL_CCAMERAMANAGERSETDEF_ASSIGN
+    // Opt-in (row 0x0045D57D): ??4CCameraManagerSetDef@@QAEAAV0@ABV0@@Z, compiler-generated in the type records of Ego_r.pdb and FableWin.pdb. The row
+    // writes the member-wise body out as an inline function. Declaration only; no layout change.
+public: CCameraManagerSetDef& operator=(const CCameraManagerSetDef& other);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(26, sizeof(CCameraManagerSetDef) == 0x4c);
 #endif // FABLE_RETAIL_DEF_CLASS_BASE

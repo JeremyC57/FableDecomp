@@ -1,0 +1,5 @@
+008fefdd.obj ??_7?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@6B@ retail 01237f14 slots 1 OK notes 0
+  0 OK 0048a4d0 ??_E?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@UAEPAXI@Z ??_G bytes EQ (30)
+008fefdd.obj ??_7CAIStateGroup_MinionFaceHero@@6B@ retail 0128b3d4 slots 14 OK notes 0
+  0 OK 008fefdd ??_ECAIStateGroup_MinionFaceHero@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

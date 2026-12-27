@@ -1,6 +1,7 @@
 // Leaf: ?UpdateVolume@CAmbientEmitter@@QAEXXZ
 // Flags: /O2 /Oy /W3 /EHsc
 // Descriptive: ambient volume path. See PROOF.md.
+#define FABLE_RETAIL_AMBIENT_VOLUME_DTOR_DECL   // this file defines ~CAmbientVolumeVisitor
 #define FABLE_RETAIL_AMBIENT_VOLUME_PASS33
 #define FABLE_RETAIL_AMBIENT_VISITORS_PASS33
 #define FABLE_RETAIL_AMBIENT_GAIN_PASS33
@@ -25,4 +26,9 @@ void CAmbientEmitter::UpdateVolume()
     float level = Zone->Cube.GetLevel();
     CAmbientVolumeVisitor scale(GetAdjustedVolume() * level);
     Channels.ForEach(&scale);
+}
+
+// 0x00C45070: nothing to release, only the store of the base's class table 0x012B4150 is left. Its deleting destructor is 0x00C45080 (kit C_AMBVISIT_1).
+CAmbientVolumeVisitor::~CAmbientVolumeVisitor()
+{
 }

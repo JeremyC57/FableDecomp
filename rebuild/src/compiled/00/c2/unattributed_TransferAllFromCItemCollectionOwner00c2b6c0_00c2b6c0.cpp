@@ -1,18 +1,18 @@
-// Leaf: ?TransferAllFrom@CGridCursorList@@UAEXPAV?$PKCTRList@UCGridCursor@@@@@Z
-// Retail 0x00C2B6C0. Slot 16 at 012b4340 and 012b4460 reserves the combined count, then drains the source through slots 11 and 8, adding each item through slot 9. Constructor 00c2a8c0 installs 012b4460 at +8. The visitor 012b4178 calls CGridCursor::Update through 00c2a470. CGridCursor.h gives CellSize at +4, read by 00c2b780.
-#include "libpk/PKCTRList.h"
-struct CGridCursor;
+// PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEXPAV?$PKCTRList@UCGridCursor@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2B6C0, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B4460 (CGridCursorList) and 0x012B4340, the keyed list below it. Classes: libpk/CGridCursorList.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_2, 2026-12-25): the self was ?TransferAllFrom@CGridCursorList@@UAEXPAV?$PKCTRList@UCGridCursor@@@@@Z.
+#include "libpk/CGridCursorList.h"
 
-class CGridCursorList : public PKCTRList<CGridCursor> {
-public:
-    virtual void TransferAllFrom(PKCTRList<CGridCursor>* source);
-};
-
-void CGridCursorList::TransferAllFrom(PKCTRList<CGridCursor>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CGridCursor* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::TransferAllFrom(PKCTRList<CGridCursor>* source);

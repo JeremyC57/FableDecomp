@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/90/NTCScriptedControlCActionFollowCreature_scalardeletingdestructor_009054a0.cpp b/rebuild/src/compiled/00/90/NTCScriptedControlCActionFollowCreature_scalardeletingdestructor_009054a0.cpp
+index b865998..d8d10bd 100644
+--- a/rebuild/src/compiled/00/90/NTCScriptedControlCActionFollowCreature_scalardeletingdestructor_009054a0.cpp
++++ b/rebuild/src/compiled/00/90/NTCScriptedControlCActionFollowCreature_scalardeletingdestructor_009054a0.cpp
+@@ -1,15 +1,21 @@
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
++// public: virtual void * __thiscall NTCScriptedControl::CActionFollowCreature::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCActionFollowCreature@NTCScriptedControl@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x009054A0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #pragma optimize("t", on)
+ #include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptThing.h"
+-extern void __fastcall CActionFollowCreature_Destruct(void* action);
+-void* __fastcall CActionFollowCreature_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CScriptThing*)(static_cast<unsigned char*>(action) + 12))->CScriptThing::~CScriptThing();
+-    CActionFollowCreature_Destruct(action);
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++#include "engine/CBaseClassNonCopyable.h"
++namespace NTCScriptedControl {
++class CActionBase : public CBaseClassNonCopyable {   // 16 bytes (layout only)
++public:
++    unsigned char _pad04[0xc - 4];
++};
++class CActionFollowCreature : public CActionBase {
++public:
++    CScriptThing Target;                          // +0x0C (descriptive)
++};
++}
++// forces the deleting destructor into the object; not part of the retail body
++void* MakeOne_009054a0() { return new NTCScriptedControl::CActionFollowCreature; }

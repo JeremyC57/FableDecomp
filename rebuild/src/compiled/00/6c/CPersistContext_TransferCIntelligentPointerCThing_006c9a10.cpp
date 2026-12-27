@@ -16,33 +16,16 @@ class CBaseObject;
 class CDataOutputStream;
 class CMemoryDataInputStream;
 
-class CBaseIntelligentPointer {
-public:
-    CBaseIntelligentPointer();                         // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                // 0x00A01C10
-    CBaseObject* GetPItem() const;                     // 0x00A01B50
-    void SetPItem(CBaseObject* item);                  // 0x00A01B90
-    CBaseObject* PItem;                                // +4
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C
-public:
-    CIntelligentPointer& operator=(const CIntelligentPointer& other);   // out-of-line copy 0x004A9760
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
+#include "engine/CIntelligentPointer.h"
+#include "engine/CPersistContext_TransferableComponent.h"   // vtable 0x0125E9D0
 class CThing;
 
 template <class T> struct CPersistTraits {
     T DefaultVal;
     void TransferBinaryOut(CDataOutputStream* stream, const T& value);      // 0x006C52D0 for this T
     void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);        // 0x006C8780 for this T
-};
-
-class CPersistContext_TransferableComponentGenericType { public:
-    virtual void TransferIn();
-};
-template <class T> struct CPersistContext_TransferableComponent : CPersistContext_TransferableComponentGenericType {   // vtable 0x0125E9D0
-    T* Value;
-    CPersistContext_TransferableComponent(T& value) : Value(&value) {}
-    virtual void TransferIn();
 };
 
 class CPersistContext { public:

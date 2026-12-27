@@ -1,0 +1,10 @@
+old	new	address	note
+??1CShape@NShape@@QAE@XZ	??1CSubdivisionTriangle@NShape@@UAE@XZ	00761bd0	the self (respell_batch)
+??0CBasicShape@NShape@@QAE@JABU?$CRetailVector@UC3DVector@NShape@@@@@Z	??0CBasicShape@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	00762440	the self (respell_batch)
+??0?$CRetailVector@UC3DVector@NShape@@@@QAE@ABU0@@Z	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z	00762440	the call / reference to 0x006F0810 (respell_batch)
+??1CBasicShape@NShape@@QAE@XZ	??1CBasicShape@NShape@@UAE@XZ	00762480	the self (respell_batch)
+?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z	?InitialiseFrom@CTCShapeManager@@QAEXAAV1@@Z	00762ab0	the self (respell_batch)
+??0CPointVector@@QAE@ABU0@@Z	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z	00762ab0	the call / reference to 0x006F0810 (respell_batch)
+??1CShape@NShape@@QAE@XZ	??1CClosedShapeBase@NShape@@UAE@XZ	00765050	the self (respell_batch)
+?ScalarDeletingDestructor@CBasicShape@@QAEPAXI@Z	??_GCBasicShape@NShape@@UAEPAXI@Z	00765b10	the self (respell_batch)
+?Dtor@CBasicShape@@QAEXXZ	??1CBasicShape@NShape@@UAE@XZ	00765b10	the call / reference to 0x00762480 (respell_batch)

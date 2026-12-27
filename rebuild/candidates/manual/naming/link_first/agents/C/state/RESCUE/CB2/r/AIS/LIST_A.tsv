@@ -1,0 +1,175 @@
+address	class	kind	Ego_r.pdb	FableWin.pdb	Alloc row	other places that store the class table in Fable.exe
+008fd255	CAIStateGroupBase	default constructor	compiler-generated	compiler-generated	-	0x009126C0 ['0x9126cd'] 0x00918190 ['0x91819f'] 0x00919A40 ['0x919a4d']
+008fd30b	CAIStateGroup_MinionWorkInInn	default constructor	compiler-generated	compiler-generated	008febe1	0x008FEBE1 ['0x8febf9']
+008fd38f	CAIStateGroup_MinionGuardFollowPlayer	default constructor	compiler-generated	compiler-generated	008fed9b	0x008FED9B ['0x8fedb3']
+008fd3c7	CAIStateGroup_MinionGossip	default constructor	compiler-generated	compiler-generated	008fee09	0x008FEE09 ['0x8fee21']
+008fd3f8	CAIStateGroup_BanditGossip	default constructor	compiler-generated	compiler-generated	008fee49	0x008FEE49 ['0x8fee61']
+008fd62c	CAIStateGroup_MinionGuardHeardYellForHelp	default constructor	compiler-generated	compiler-generated	008ff3d8	0x008FF3D8 ['0x8ff3f0']
+008fd664	CAIStateGroup_MinionGuardReactToBodyFoundMessage	default constructor	compiler-generated	compiler-generated	008ff462	0x008FF462 ['0x8ff47a']
+008fd804	CAIStateGroup_FireflyWander	default constructor	compiler-generated	compiler-generated	008ff80e	0x008FF80E ['0x8ff826']
+008fd829	CAIStateGroup_SmallBirdWander	default constructor	compiler-generated	compiler-generated	008ff84e	0x008FF84E ['0x8ff866']
+008fd84e	CAIStateGroup_BirdFlyToFood	default constructor	compiler-generated	compiler-generated	008ff88e	0x008FF88E ['0x8ff8a6']
+008fd8b2	CAIStateGroup_BirdStartled	default constructor	compiler-generated	compiler-generated	008ff90e	0x008FF90E ['0x8ff926']
+008fda5d	CAIStateGroup_MoveGoodsBase	default constructor	written (public)	written (public)	-	-
+008fdac8	CAIStateGroup_StayNearSchool	default constructor	compiler-generated	compiler-generated	008ffe18	0x008FFE18 ['0x8ffe30']
+008fdaed	CAIStateGroup_ThrowLogsOnFire	default constructor	compiler-generated	compiler-generated	008ffe58	0x008FFE58 ['0x8ffe70']
+008fdb12	CAIStateGroup_IdleAtHome	default constructor	compiler-generated	compiler-generated	008ffe98	0x008FFE98 ['0x8ffeb0']
+008fdb27	CAIStateGroup_Clean	default constructor	written (public)	written (public)	-	-
+008fdb55	CAIStateGroup_CleanHouse	default constructor	compiler-generated	compiler-generated	008ffef4	0x008FFEF4 ['0x8fff0c']
+008fdb7d	CAIStateGroup_CleanWork	default constructor	compiler-generated	compiler-generated	008fff34	0x008FFF34 ['0x8fff4c']
+008fdd72	CAIStateGroup_HandyMan	default constructor	compiler-generated	compiler-generated	009002ef	0x009002EF ['0x900307']
+008fde9e	CAIStateGroup_NymphAttack	default constructor	compiler-generated	compiler-generated	00900607	0x00900607 ['0x90061f']
+008fe06f	CAIStateGroup_MinionReactToNoise	default constructor	compiler-generated	compiler-generated	00900b01	0x00900B01 ['0x900b19']
+008fe202	CAIStateGroup_MinionLeaveRegion	default constructor	compiler-generated	compiler-generated	00900d9e	0x00900D9E ['0x900db6']
+008fe30c	CAIStateGroup_CreatureGoUnderground	default constructor	compiler-generated	compiler-generated	00900ffa	0x00900FFA ['0x901012']
+008fe331	CAIStateGroup_CreatureIdleUnderground	default constructor	compiler-generated	compiler-generated	0090103a	0x0090103A ['0x901052']
+008fe3cd	CAIStateGroup_BeetleToggleHover	default constructor	compiler-generated	compiler-generated	009011e6	0x009011E6 ['0x9011fe']
+008fe616	CAIStateGroup_ServeFood	default constructor	compiler-generated	compiler-generated	-	-
+008fe65c	CAIStateGroup_ServeFoodAtTavern	default constructor	compiler-generated	compiler-generated	00901a49	0x00901A49 ['0x901a61']
+008fe79e	CAIStateGroup_SetupWares	default constructor	compiler-generated	compiler-generated	00901c53	0x00901C53 ['0x901c6b']
+008fe7c3	CAIStateGroup_BanditPlayDice	default constructor	compiler-generated	compiler-generated	00901c93	0x00901C93 ['0x901cab']
+008fe7f0	CAIStateGroup_BanditPlot	default constructor	compiler-generated	compiler-generated	00901cd3	0x00901CD3 ['0x901ceb']
+008fe862	CAIStateGroup_ApprenticeHero	default constructor	compiler-generated	compiler-generated	00901d93	-
+008fe8a6	CAIStateGroup_SkillPractice	default constructor	compiler-generated	compiler-generated	00901dc5	0x00901DC5 ['0x901ddd']
+008fe8cb	CAIStateGroup_OnHeroPush	default constructor	compiler-generated	compiler-generated	00901e05	0x00901E05 ['0x901e1d']
+008fe8f0	CAIStateGroup_AvoidRegionExit	default constructor	compiler-generated	compiler-generated	00901e45	0x00901E45 ['0x901e5d']
+008feb3d	CAIStateGroup_MinionWander	default constructor	compiler-generated	compiler-generated	00901ed3	0x00901ED3 ['0x901eeb']
+008feb6b	CAIStateGroup_GoToBed	default constructor	compiler-generated	compiler-generated	00901ef7	-
+008febb3	CAIStateGroup_MinionSleep	default constructor	compiler-generated	compiler-generated	00901f0d	0x00901F0D ['0x901f25']
+008fec21	CAIStateGroup_MinionFindPersonalSpace	default constructor	compiler-generated	compiler-generated	00901f31	-
+008fec9c	CAIStateGroup_MinionReactToCriminal	default constructor	compiler-generated	compiler-generated	00901f6b	-
+008fed07	CAIStateGroup_MinionGuardReactToCriminal	default constructor	compiler-generated	compiler-generated	00901f81	-
+008fed51	CAIStateGroup_MinionGuardReactToBribe	default constructor	compiler-generated	compiler-generated	00901f97	-
+008fee89	CAIStateGroup_MinionMotherProtectFamily	default constructor	compiler-generated	compiler-generated	00901fd1	-
+008feed3	CAIStateGroup_MinionKidAnnoy	default constructor	compiler-generated	compiler-generated	00901fe7	-
+008fef1d	CAIStateGroup_MinionKidGroupTag	default constructor	compiler-generated	compiler-generated	00901ffd	0x00901FFD ['0x902015']
+008fefb9	CAIStateGroup_MinionFaceHero	default constructor	compiler-generated	compiler-generated	0090209e	-
+008ff003	CAIStateGroup_MinionPutOutFires	default constructor	compiler-generated	compiler-generated	009020b4	-
+008ff04d	CAIStateGroup_MinionWatchFires	default constructor	compiler-generated	compiler-generated	009020ca	-
+008ff09a	CAIStateGroup_MinionReactToCorpse	default constructor	compiler-generated	compiler-generated	009020e0	-
+008ff0e4	CAIStateGroup_MinionReactToUnconsciousPerson	default constructor	compiler-generated	compiler-generated	009020f6	-
+008ff12e	CAIStateGroup_MinionReactToEnemy	default constructor	compiler-generated	compiler-generated	0090210c	-
+008ff1f8	CAIStateGroup_UsesSeat	default constructor	written (protected)	written (protected)	-	-
+008ff247	CAIStateGroup_MinionSitOnSeatBase	default constructor	compiler-generated	compiler-generated	-	-
+008ff2bb	CAIStateGroup_MinionSitAtInn	default constructor	compiler-generated	compiler-generated	00902180	0x00902180 ['0x902198']
+008ff2ec	CAIStateGroup_MinionSitAtSchool	default constructor	compiler-generated	compiler-generated	009021a4	0x009021A4 ['0x9021bc']
+008ff35a	CAIStateGroup_MinionSitAtHome	default constructor	compiler-generated	compiler-generated	009021f9	0x009021F9 ['0x902211']
+008ff38b	CAIStateGroup_SitRoundCampfire	default constructor	compiler-generated	compiler-generated	0090221d	-
+008ff418	CAIStateGroup_MinionGuardReactToPlayerWithWeapon	default constructor	compiler-generated	compiler-generated	00902294	-
+008ff4a2	CAIStateGroup_BanditSitRoundCampfire	default constructor	compiler-generated	compiler-generated	009022aa	-
+008ff4ec	CAIStateGroup_SeekEnemy	default constructor	compiler-generated	compiler-generated	009022c0	-
+008ff53a	CAIStateGroup_SeekScriptTarget	default constructor	compiler-generated	compiler-generated	009022d6	-
+008ff588	CAIStateGroup_StealthSeekEnemy	default constructor	compiler-generated	compiler-generated	009022ec	-
+008ff5d6	CAIStateGroup_NonVillageGuardPatrol	default constructor	compiler-generated	compiler-generated	00902302	-
+008ff720	CAIStateGroup_EnemyCreatureBase	default constructor	compiler-generated	compiler-generated	-	-
+008ff7e0	CAIStateGroup_ButterflyWander	default constructor	compiler-generated	compiler-generated	00902318	0x00902318 ['0x902330']
+008ff94e	CAIStateGroup_MeleeCombatNearbyBase	default constructor	compiler-generated	compiler-generated	-	-
+008ff9f2	CAIStateGroup_VillageTaskTorch	default constructor	compiler-generated	compiler-generated	009023b6	-
+008ffa3c	CAIStateGroup_VillageTaskPatrol	default constructor	compiler-generated	compiler-generated	009023cc	-
+008ffa86	CAIStateGroup_VillageTaskSecuritySweep	default constructor	compiler-generated	compiler-generated	009023e2	-
+008ffad0	CAIStateGroup_VillageTaskPickCrops	default constructor	compiler-generated	compiler-generated	009023f8	-
+008ffb1a	CAIStateGroup_VillageTaskHorn	default constructor	compiler-generated	compiler-generated	0090240e	-
+008ffba4	CAIStateGroup_KidWatchHopscotch	default constructor	compiler-generated	compiler-generated	00902424	-
+008ffbee	CAIStateGroup_KidPlayHopscotch	default constructor	compiler-generated	compiler-generated	0090243a	-
+008ffc78	CAIStateGroup_KidReactToBlockage	default constructor	compiler-generated	compiler-generated	00902450	-
+008ffcc2	CAIStateGroup_WorkAtSchool	default constructor	compiler-generated	compiler-generated	00902466	0x00902466 ['0x90247e']
+008ffcf0	CAIStateGroup_TellStory	default constructor	compiler-generated	compiler-generated	0090248a	0x0090248A ['0x9024a2']
+008ffd3a	CAIStateGroup_WorkInWarehouse	default constructor	compiler-generated	compiler-generated	009024ae	-
+008ffd84	CAIStateGroup_WorkSawingWood	default constructor	compiler-generated	compiler-generated	009024c4	-
+008ffdce	CAIStateGroup_WorkHammerAnvil	default constructor	compiler-generated	compiler-generated	009024da	-
+008fff74	CAIStateGroup_SitForMeal	default constructor	compiler-generated	compiler-generated	009024f0	-
+008fffbe	CAIStateGroup_PrepareMeal	default constructor	compiler-generated	compiler-generated	00902506	-
+00900008	CAIStateGroup_LightHomeCandle	default constructor	compiler-generated	compiler-generated	0090251c	-
+0090004b	CAIStateGroup_LightWorkCandle	default constructor	compiler-generated	compiler-generated	00902532	0x00902532 ['0x90254a']
+009000bc	CAIStateGroup_WanderAroundShops	default constructor	compiler-generated	compiler-generated	00902556	-
+00900129	CAIStateGroup_StayNearFoodHall	default constructor	compiler-generated	compiler-generated	0090256c	-
+00900173	CAIStateGroup_GoToPub	default constructor	compiler-generated	compiler-generated	00902582	-
+009001f2	CAIStateGroup_SitInPub	default constructor	compiler-generated	compiler-generated	0090259b	-
+00900241	CAIStateGroup_MinionHawkingFromStall	default constructor	written (public)	written (public)	00900269	-
+009002a5	CAIStateGroup_SellToBuyer	default constructor	compiler-generated	compiler-generated	009025b1	-
+0090032f	CAIStateGroup_GameMaster	default constructor	compiler-generated	compiler-generated	009025c7	0x009025C7 ['0x9025e2']
+0090035d	CAIStateGroup_TrollBase	default constructor	compiler-generated	compiler-generated	-	-
+009003a0	CAIStateGroup_EarthTroll	default constructor	compiler-generated	compiler-generated	00902620	0x00902620 ['0x902638']
+00900412	CAIStateGroup_FollowPlayer	default constructor	compiler-generated	compiler-generated	00902644	-
+0090054e	CAIStateGroup_BalverineJumpAtFleeingEnemy	default constructor	compiler-generated	compiler-generated	00902670	-
+0090059c	CAIStateGroup_NymphFloatAround	default constructor	compiler-generated	compiler-generated	00902686	-
+00900647	CAIStateGroup_JackDragon	default constructor	compiler-generated	compiler-generated	0090269c	-
+00900720	CAIStateGroup_MazeBase	default constructor	compiler-generated	compiler-generated	-	-
+00900760	CAIStateGroup_MazeRangedCombat	default constructor	compiler-generated	compiler-generated	009026e7	0x009026E7 ['0x9026ff']
+00900792	CAIStateGroup_MazeDefensiveMeleeCombat	default constructor	compiler-generated	compiler-generated	0090270b	0x0090270B ['0x902723']
+009007f9	CAIStateGroup_MazeTutorialBattle	default constructor	compiler-generated	compiler-generated	00902753	0x00902753 ['0x90276b']
+0090085d	CAIStateGroup_MazeTutorialBattleRespondToLightning	default constructor	compiler-generated	compiler-generated	0090279b	0x0090279B ['0x9027b3']
+009008c1	CAIStateGroup_BriarRose	default constructor	compiler-generated	compiler-generated	009027e3	-
+0090090f	CAIStateGroup_BriarRoseWillUse	default constructor	compiler-generated	compiler-generated	009027f9	-
+0090095d	CAIStateGroup_MinionBehaviourGreetCreature	default constructor	compiler-generated	compiler-generated	0090280f	-
+009009a7	CAIStateGroupBehaviourBase	default constructor	compiler-generated	compiler-generated	-	-
+009009ea	CAIStateGroup_MinionBehaviourCrowdBase	default constructor	compiler-generated	compiler-generated	-	-
+00900a6d	CAIStateGroup_MinionReactToBurglary	default constructor	compiler-generated	compiler-generated	009028a1	-
+00900ab7	CAIStateGroup_MinionReactToTrespassing	default constructor	compiler-generated	compiler-generated	009028b7	-
+00900b41	CAIStateGroup_MinionReactToCrime	default constructor	compiler-generated	compiler-generated	009028cd	-
+00900bef	CAIStateGroup_HoverMovementBase	default constructor	compiler-generated	compiler-generated	-	0x008FE0CD ['0x8fe0e1'] 0x008FE105 ['0x8fe10a'] 0x008FE14D ['0x8fe162'] 0x00900C19 ['0x900c1e'] 0x00900C54 ['0x900c59'] 0x00900C8F ['0x900c94'] 0x00900D06 ['0x900d0b'] 0x00900D41 ['0x900d46'] 0x00900D7C ['0x900d81'] 0x0090292E ['0x90293d'] 0x00903383 ['0x903398']
+00900c01	CAIStateGroup_HoverWander	default constructor	compiler-generated	compiler-generated	0090295a	0x0090295A ['0x902972']
+00900c3b	CAIStateGroup_HoverAttack	default constructor	compiler-generated	compiler-generated	0090297e	0x0090297E ['0x902996']
+00900c76	CAIStateGroup_HoverAttackUnlessTargetIsFleeing	default constructor	compiler-generated	compiler-generated	009029a2	0x009029A2 ['0x9029ba']
+00900cf1	CAIStateGroup_HoverKeepInArea	default constructor	compiler-generated	compiler-generated	009029c6	0x009029C6 ['0x9029de']
+00900d28	CAIStateGroup_HoverAttackArea	default constructor	compiler-generated	compiler-generated	009029ea	0x009029EA ['0x902a02']
+00900d63	CAIStateGroup_HoverHornetQueenTakeDamage	default constructor	compiler-generated	compiler-generated	00902a0e	0x00902A0E ['0x902a26']
+00900e1e	CAIStateGroup_CreatureRangedCombat2	default constructor	compiler-generated	compiler-generated	00902a32	-
+00900eec	CAIStateGroup_RangedCombatUsePreferredFirePoint	default constructor	compiler-generated	compiler-generated	00902a48	-
+00900f5e	CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets	default constructor	compiler-generated	compiler-generated	00902a5e	-
+00900fac	CAIStateGroup_ReactToDeadLeader	default constructor	compiler-generated	compiler-generated	00902a74	-
+0090107a	CAIStateGroup_CreatureSeekEnemyUnderground	default constructor	compiler-generated	compiler-generated	00902a8a	-
+009010c4	CAIStateGroup_BoastingCrowdMember	default constructor	compiler-generated	compiler-generated	00902aa0	-
+0090110e	CAIStateGroup_OpinionReactionRoot	default constructor	written (public)	written (public)	00901139	-
+00901178	CAIStateGroup_DeedReactionRoot	default constructor	compiler-generated	compiler-generated	00902ab6	-
+009011b8	CAIStateGroup_DeedReactionRootFromSleep	default constructor	compiler-generated	compiler-generated	00902acc	0x00902ACC ['0x902ae4']
+00901226	CAIStateGroup_BanditKingCharge	default constructor	compiler-generated	compiler-generated	00902af0	-
+00901274	CAIStateGroup_BanditKingLunge	default constructor	compiler-generated	compiler-generated	00902b06	-
+009012c2	CAIStateGroup_BanditKingThrowWeapons	default constructor	compiler-generated	compiler-generated	00902b1c	-
+00901310	CAIStateGroup_IceTrollIcicleAttack	default constructor	compiler-generated	compiler-generated	00902b32	-
+0090135e	CAIStateGroup_IceTrollPoundGroundAttack	default constructor	compiler-generated	compiler-generated	00902b48	-
+009013ac	CAIStateGroup_IceTrollIcicleAssault	default constructor	compiler-generated	compiler-generated	00902b5e	-
+009013fa	CAIStateGroup_VersusEnemyBase	default constructor	compiler-generated	compiler-generated	-	-
+0090143e	CAIStateGroup_VersusScorpionKing	default constructor	compiler-generated	compiler-generated	00902ba2	-
+0090148c	CAIStateGroup_MinionFollowThing	default constructor	compiler-generated	compiler-generated	00902bb8	-
+0090151a	CAIStateGroup_StealStealableItem	default constructor	written (public)	written (public)	00901564	-
+009015b9	CAIStateGroup_RecoverStealableItem	default constructor	written (public)	written (public)	00901603	-
+00901658	CAIStateGroup_CarryCrateAndFollow	default constructor	compiler-generated	compiler-generated	00902bce	-
+009016d9	CAIStateGroup_TavernServer	default constructor	compiler-generated	compiler-generated	00902be4	-
+00901783	CAIStateGroup_TavernKeeper	default constructor	compiler-generated	compiler-generated	00902bfd	-
+0090181d	CAIStateGroup_SleepOnFloor	default constructor	compiler-generated	compiler-generated	00902c13	-
+00901867	CAIStateGroup_WhisperRetreat	default constructor	compiler-generated	compiler-generated	00902c29	-
+009018b8	CAIStateGroup_Thunder	default constructor	compiler-generated	compiler-generated	00902c3f	-
+009019aa	CAIStateGroup_EatAtTable	default constructor	compiler-generated	compiler-generated	-	-
+00901a18	CAIStateGroup_ServeFoodAtHome	default constructor	compiler-generated	compiler-generated	00902cb8	0x00902CB8 ['0x902cd0']
+00901a89	CAIStateGroup_ScreamerPursueTarget	default constructor	compiler-generated	compiler-generated	00902ced	-
+00901e85	CAIStateGroup_SummonerSummon	default constructor	compiler-generated	compiler-generated	00902d5b	-
+00902122	CAIStateGroup_MinionSitOnSeat	default constructor	compiler-generated	compiler-generated	00902d71	0x00902D71 ['0x902d89']
+009021c8	CAIStateGroup_MinionSitOutside	default constructor	compiler-generated	compiler-generated	00902d95	0x00902D95 ['0x902dad']
+009025ee	CAIStateGroup_RockTroll	default constructor	compiler-generated	compiler-generated	00902ddd	0x00902DDD ['0x902df5']
+009026b5	CAIStateGroup_MazeTeleport	default constructor	compiler-generated	compiler-generated	00902e01	0x00902E01 ['0x902e19']
+00902825	CAIStateGroup_MinionBehaviourSad	default constructor	compiler-generated	compiler-generated	00902e25	-
+00902873	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral	default constructor	compiler-generated	compiler-generated	00902e3b	0x00902E3B ['0x902e53']
+00902907	CAIStateGroup_HoverWanderAroundThing	default constructor	compiler-generated	compiler-generated	00902e5f	-
+00902b74	CAIStateGroup_VersusRockTroll	default constructor	compiler-generated	compiler-generated	00902e75	0x00902E75 ['0x902e8d']
+00902d03	CAIStateGroup_SummonerLightningAttack	default constructor	compiler-generated	compiler-generated	00902ebd	-
+00902d2f	CAIStateGroup_SummonerCharge	default constructor	compiler-generated	compiler-generated	00902f17	-
+00902fb9	CAIStateGroup_CreatureUseCoverBase	default constructor	compiler-generated	compiler-generated	-	0x00902F71 ['0x902f79']
+00902fe8	CAIStateGroup_JackOfBladesBase	default constructor	compiler-generated	compiler-generated	-	-
+00903095	CAIStateGroup_JackOfBladesStage2	default constructor	compiler-generated	compiler-generated	00903280	-
+009030b9	CAIStateGroup_JackOfBladesStage3	default constructor	compiler-generated	compiler-generated	009032bc	0x009032BC ['0x9032d4']
+009030cb	CAIStateGroup_Guildmaster	default constructor	compiler-generated	compiler-generated	009032fc	-
+0090310e	CAIStateGroup_HoverHornetQueen	default constructor	compiler-generated	compiler-generated	00903351	-
+0090313f	CAIStateGroup_CreatureAdvanceInCover	default constructor	compiler-generated	compiler-generated	009033a4	0x009033A4 ['0x9033bc']
+0090315b	CAIStateGroup_CreatureTakeCover	default constructor	compiler-generated	compiler-generated	009033e4	0x009033E4 ['0x9033fc']
+00903177	CAIStateGroup_ScorpionKing	default constructor	compiler-generated	compiler-generated	00903424	-
+009031ba	CAIStateGroup_WhisperPotionCombat	default constructor	compiler-generated	compiler-generated	00903479	-
+009031de	CAIStateGroup_CreatureFindCover	default constructor	compiler-generated	compiler-generated	009034b5	0x009034B5 ['0x9034cd']
+00903216	CAIStateGroup_JackOfBladesStage1	default constructor	compiler-generated	compiler-generated	009034d9	-
+009126c0	CAIStateGroup_FlyingThingBase	default constructor	written (public)	written (public)	-	-
+00918190	CAIStateGroup_Gaze	default constructor	written (public)	written (public)	-	-
+00918230	CAIStateGroup_GazeOutside	default constructor	written (public)	written (public)	008fdbb5	-
+009182b0	CAIStateGroup_GazeAtHome	default constructor	written (public)	written (public)	008fdbde	-
+009182d0	CAIStateGroup_GazeAtWork	default constructor	written (public)	written (public)	008fdc07	-
+00919a40	CAIStateGroup_BuyFromSeller	default constructor	written (public)	written (public)	008fdd23	-
+00927c00	CAIStateGroup_ShopkeeperWatchPlayer	default constructor	written (public)	written (public)	008fe762	-

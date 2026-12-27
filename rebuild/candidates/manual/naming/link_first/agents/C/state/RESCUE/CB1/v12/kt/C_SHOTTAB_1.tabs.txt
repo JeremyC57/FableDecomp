@@ -1,0 +1,630 @@
+## 004d53a8 obj_old
+GATE2 OK
+## 004d53a8 obj
+GATE2 OK
+## 004d53bb obj_old
+GATE2 OK
+## 004d53bb obj
+GATE2 OK
+## 004d53db obj_old
+GATE2 OK
+## 004d53db obj
+GATE2 OK
+## 004d53ee obj_old
+GATE2 OK
+## 004d53ee obj
+GATE2 OK
+## 004d5401 obj_old
+GATE2 OK
+## 004d5401 obj
+GATE2 OK
+## 004d5414 obj_old
+GATE2 OK
+## 004d5414 obj
+GATE2 OK
+## 004d5434 obj_old
+GATE2 OK
+## 004d5434 obj
+GATE2 OK
+## 004d5447 obj_old
+GATE2 OK
+## 004d5447 obj
+GATE2 OK
+## 004d545a obj_old
+004d545a.obj ??_7CTCShotDefinitionThrow@@6B@ retail 0123cdc4 slots 1 BAD notes 0
+  BOUND 0123cdc4 from the landed bindings; stored by the instruction at 004d5466
+  BAD the type descriptor in front of 0123cdc4 names CTCShotDefinitionThrow@NThingShot@@
+  0 BAD 004d8dbc ?v00@CTCShotDefinitionThrow@@UAEXXZ want ?CTCShotDefinitionThrow_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 43, 1 emitted (our table is short)
+GATE2 BAD
+## 004d545a obj
+004d545a.obj ??_7CTCShotDefinitionThrow@NThingShot@@6B@ retail 0123cdc4 slots 44 OK notes 0
+  0 OK 004d8dbc ??_ECTCShotDefinitionThrow@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004d548a obj_old
+GATE2 OK
+## 004d548a obj
+GATE2 OK
+## 004d549f obj_old
+GATE2 OK
+## 004d549f obj
+GATE2 OK
+## 004d54b2 obj_old
+004d54b2.obj ??_7CTCShotDefinitionThrowPredictive@@6B@ retail 0123ce9c slots 1 BAD notes 0
+  BOUND 0123ce9c from the landed bindings; stored by the instruction at 004d54be
+  BAD the type descriptor in front of 0123ce9c names CTCShotDefinitionThrowPredictive@NThingShot@@
+  0 BAD 004d8df8 ?v00@CTCShotDefinitionThrowPredictive@@UAEXXZ want ?CTCShotDefinitionThrowPredictive_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 33, 1 emitted (our table is short)
+GATE2 BAD
+## 004d54b2 obj
+004d54b2.obj ??_7CTCShotDefinitionThrowPredictive@NThingShot@@6B@ retail 0123ce9c slots 44 OK notes 0
+  0 OK 004d8df8 ??_ECTCShotDefinitionThrowPredictive@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004d54ca obj_old
+GATE2 OK
+## 004d54ca obj
+GATE2 OK
+## 004d54da obj_old
+GATE2 OK
+## 004d54da obj
+GATE2 OK
+## 004d54ed obj_old
+GATE2 OK
+## 004d54ed obj
+GATE2 OK
+## 004d5500 obj_old
+004d5500.obj ??_7CTCShotDefinitionTearInGround@@6B@ retail 0123cf9c slots 1 BAD notes 0
+  BOUND 0123cf9c from the landed bindings; stored by the instruction at 004d550c
+  BAD the type descriptor in front of 0123cf9c names CTCShotDefinitionTearInGround@NThingShot@@
+  0 BAD 004d8e34 ?v00@CTCShotDefinitionTearInGround@@UAEXXZ want ?CTCShotDefinitionTearInGround_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 41, 1 emitted (our table is short)
+GATE2 BAD
+## 004d5500 obj
+004d5500.obj ??_7CTCShotDefinitionTearInGround@NThingShot@@6B@ retail 0123cf9c slots 44 OK notes 0
+  0 OK 004d8e34 ??_ECTCShotDefinitionTearInGround@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004d5519 obj_old
+GATE2 OK
+## 004d5519 obj
+GATE2 OK
+## 004d5529 obj_old
+GATE2 OK
+## 004d5529 obj
+GATE2 OK
+## 004d553c obj_old
+GATE2 OK
+## 004d553c obj
+GATE2 OK
+## 004d554f obj_old
+GATE2 OK
+## 004d554f obj
+GATE2 OK
+## 004d5562 obj_old
+GATE2 OK
+## 004d5562 obj
+GATE2 OK
+## 004d5575 obj_old
+004d5575.obj ??_7CTCShotDefinitionDragonFireball@@6B@ retail 0123d0cc slots 1 BAD notes 0
+  BOUND 0123d0cc from the landed bindings; stored by the instruction at 004d5581
+  BAD the type descriptor in front of 0123d0cc names CTCShotDefinitionDragonFireball@NThingShot@@
+  0 BAD 004d8e70 ?v00@CTCShotDefinitionDragonFireball@@UAEXXZ want ?CTCShotDefinitionDragonFireball_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 33, 1 emitted (our table is short)
+GATE2 BAD
+## 004d5575 obj
+004d5575.obj ??_7CTCShotDefinitionDragonFireball@NThingShot@@6B@ retail 0123d0cc slots 44 OK notes 0
+  0 OK 004d8e70 ??_ECTCShotDefinitionDragonFireball@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004d558d obj_old
+GATE2 OK
+## 004d558d obj
+GATE2 OK
+## 004d8d9c obj_old
+GATE2 OK
+## 004d8d9c obj
+GATE2 OK
+## 004d8dbc obj_old
+GATE2 OK
+## 004d8dbc obj
+004d8dbc.obj ??_7CTCShotDefinitionThrow@NThingShot@@6B@ retail 0123cdc4 slots 44 OK notes 0
+  0 OK 004d8dbc ??_ECTCShotDefinitionThrow@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004d8dd8 obj_old
+GATE2 OK
+## 004d8dd8 obj
+GATE2 OK
+## 004d8df8 obj_old
+GATE2 OK
+## 004d8df8 obj
+004d8df8.obj ??_7CTCShotDefinitionThrowPredictive@NThingShot@@6B@ retail 0123ce9c slots 44 OK notes 0
+  0 OK 004d8df8 ??_ECTCShotDefinitionThrowPredictive@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004d8e14 obj_old
+GATE2 OK
+## 004d8e14 obj
+GATE2 OK
+## 004d8e34 obj_old
+GATE2 OK
+## 004d8e34 obj
+004d8e34.obj ??_7CTCShotDefinitionTearInGround@NThingShot@@6B@ retail 0123cf9c slots 44 OK notes 0
+  0 OK 004d8e34 ??_ECTCShotDefinitionTearInGround@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004d8e50 obj_old
+GATE2 OK
+## 004d8e50 obj
+GATE2 OK
+## 004d8e70 obj_old
+GATE2 OK
+## 004d8e70 obj
+004d8e70.obj ??_7CTCShotDefinitionDragonFireball@NThingShot@@6B@ retail 0123d0cc slots 44 OK notes 0
+  0 OK 004d8e70 ??_ECTCShotDefinitionDragonFireball@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004db15e obj_old
+004db15e.obj ??_7CTCShotDefinitionDrainLife@NThingShot@@6B@ retail 012403f4 slots 1 BAD notes 0
+  0 BAD 004db1a6 ?v00@CTCShotDefinitionDrainLife@NThingShot@@UAEXXZ want ?CTCShotDefinitionDrainLife_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 43, 1 emitted (our table is short)
+GATE2 BAD
+## 004db15e obj
+004db15e.obj ??_7CTCShotDefinitionDrainLife@NThingShot@@6B@ retail 012403f4 slots 44 OK notes 0
+  0 OK 004db1a6 ??_ECTCShotDefinitionDrainLife@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004db18b obj_old
+GATE2 OK
+## 004db18b obj
+GATE2 OK
+## 004db19b obj_old
+GATE2 OK
+## 004db19b obj
+GATE2 OK
+## 004db1a0 obj_old
+GATE2 OK
+## 004db1a0 obj
+GATE2 OK
+## 004db1a3 obj_old
+GATE2 OK
+## 004db1a3 obj
+GATE2 OK
+## 004db1a6 obj_old
+GATE2 OK
+## 004db1a6 obj
+004db1a6.obj ??_7CTCShotDefinitionDrainLife@NThingShot@@6B@ retail 012403f4 slots 44 OK notes 0
+  0 OK 004db1a6 ??_ECTCShotDefinitionDrainLife@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dc991 obj_old
+004dc991.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004dc991.obj ??_7CTCShotDefinitionProjectile@NThingShot@@6B@ retail 01240ccc slots 1 BAD notes 0
+  0 BAD 004dea77 ?v00@CTCShotDefinitionProjectile@NThingShot@@UAEXXZ want ?CTCShotDefinitionProjectile_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 35, 1 emitted (our table is short)
+GATE2 BAD
+## 004dc991 obj
+004dc991.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004dc991.obj ??_7CTCShotDefinitionProjectile@NThingShot@@6B@ retail 01240ccc slots 44 OK notes 0
+  0 OK 004dea77 ??_ECTCShotDefinitionProjectile@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dc9c2 obj_old
+GATE2 OK
+## 004dc9c2 obj
+GATE2 OK
+## 004dc9d2 obj_old
+004dc9d2.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 OK
+## 004dc9d2 obj
+004dc9d2.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004dc9d2.obj ??_7CTCShotDefinitionProjectile@NThingShot@@6B@ retail 01240ccc slots 44 OK notes 0
+  0 OK 004dea77 ??_ECTCShotDefinitionProjectile@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dca3a obj_old
+004dca3a.obj ??_7CTCShotDefinitionSpreadShotProjectile@@6B@ retail 01240d84 slots 1 BAD notes 0
+  BOUND 01240d84 from the landed bindings; stored by the instruction at 004dca46
+  BAD the type descriptor in front of 01240d84 names CTCShotDefinitionSpreadShotProjectile@NThingShot@@
+  0 BAD 004deab3 ?v00@CTCShotDefinitionSpreadShotProjectile@@UAEXXZ want ?CTCShotDefinitionSpreadShotProjectile_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 33, 1 emitted (our table is short)
+GATE2 BAD
+## 004dca3a obj
+004dca3a.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004dca3a.obj ??_7CTCShotDefinitionSpreadShotProjectile@NThingShot@@6B@ retail 01240d84 slots 44 OK notes 0
+  0 OK 004deab3 ??_ECTCShotDefinitionSpreadShotProjectile@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dca52 obj_old
+GATE2 OK
+## 004dca52 obj
+GATE2 OK
+## 004dca62 obj_old
+004dca62.obj ??_7CTCShotDefinitionNymphFun@NThingShot@@6B@ retail 01240e3c slots 1 BAD notes 0
+  0 OK 004deaef ??_ECTCShotDefinitionNymphFun@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCShotDefinitionNymphFun_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 35, 1 emitted (our table is short)
+GATE2 BAD
+## 004dca62 obj
+004dca62.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004dca62.obj ??_7CTCShotDefinitionNymphFun@NThingShot@@6B@ retail 01240e3c slots 44 OK notes 0
+  0 OK 004deaef ??_ECTCShotDefinitionNymphFun@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dca81 obj_old
+GATE2 OK
+## 004dca81 obj
+GATE2 OK
+## 004dca91 obj_old
+004dca91.obj ??_7CTCShotDefinitionProjectilePredictive@@6B@ retail 01240ef4 slots 1 BAD notes 0
+  BOUND 01240ef4 from the landed bindings; stored by the instruction at 004dca9d
+  BAD the type descriptor in front of 01240ef4 names CTCShotDefinitionProjectilePredictive@NThingShot@@
+  0 BAD 004deb2b ?v00@CTCShotDefinitionProjectilePredictive@@UAEXXZ want ?CTCShotDefinitionProjectilePredictive_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 40, 1 emitted (our table is short)
+GATE2 BAD
+## 004dca91 obj
+004dca91.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004dca91.obj ??_7CTCShotDefinitionProjectilePredictive@NThingShot@@6B@ retail 01240ef4 slots 44 OK notes 0
+  0 OK 004deb2b ??_ECTCShotDefinitionProjectilePredictive@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dcaa9 obj_old
+GATE2 OK
+## 004dcaa9 obj
+GATE2 OK
+## 004dcab9 obj_old
+004dcab9.obj ??_7CTCShotDefinitionForcePushBall@NThingShot@@6B@ retail 01240fac slots 1 BAD notes 0
+  0 BAD 004deb67 ?v00@CTCShotDefinitionForcePushBall@NThingShot@@UAEXXZ want ?CTCShotDefinitionForcePushBall_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 34, 1 emitted (our table is short)
+GATE2 BAD
+## 004dcab9 obj
+004dcab9.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004dcab9.obj ??_7CTCShotDefinitionForcePushBall@NThingShot@@6B@ retail 01240fac slots 44 OK notes 0
+  0 OK 004deb67 ??_ECTCShotDefinitionForcePushBall@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dcad9 obj_old
+GATE2 OK
+## 004dcad9 obj
+GATE2 OK
+## 004dcae9 obj_old
+004dcae9.obj ??_7CTCShotDefinitionFireballSpell@@6B@ retail 01241064 slots 1 BAD notes 0
+  BOUND 01241064 from the landed bindings; stored by the instruction at 004dcaf5, 007bd7d7
+  BAD the type descriptor in front of 01241064 names CTCShotDefinitionFireballSpell@NThingShot@@
+  0 BAD 004dcb20 ?v00@CTCShotDefinitionFireballSpell@@UAEXXZ want ?CTCShotDefinitionFireballSpell_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 30, 1 emitted (our table is short)
+GATE2 BAD
+## 004dcae9 obj
+004dcae9.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004dcae9.obj ??_7CTCShotDefinitionFireballSpell@NThingShot@@6B@ retail 01241064 slots 44 OK notes 0
+  0 OK 004dcb20 ??_ECTCShotDefinitionFireballSpell@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dcb01 obj_old
+GATE2 OK
+## 004dcb01 obj
+GATE2 OK
+## 004dcb11 obj_old
+GATE2 OK
+## 004dcb11 obj
+GATE2 OK
+## 004dcb20 obj_old
+GATE2 OK
+## 004dcb20 obj
+004dcb20.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004dcb20.obj ??_7CTCShotDefinitionFireballSpell@NThingShot@@6B@ retail 01241064 slots 44 OK notes 0
+  0 OK 004dcb20 ??_ECTCShotDefinitionFireballSpell@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dcb3c obj_old
+GATE2 OK
+## 004dcb3c obj
+GATE2 OK
+## 004dea57 obj_old
+GATE2 OK
+## 004dea57 obj
+GATE2 OK
+## 004dea77 obj_old
+GATE2 OK
+## 004dea77 obj
+004dea77.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004dea77.obj ??_7CTCShotDefinitionProjectile@NThingShot@@6B@ retail 01240ccc slots 44 OK notes 0
+  0 OK 004dea77 ??_ECTCShotDefinitionProjectile@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004dea93 obj_old
+GATE2 OK
+## 004dea93 obj
+GATE2 OK
+## 004deab3 obj_old
+GATE2 OK
+## 004deab3 obj
+004deab3.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004deab3.obj ??_7CTCShotDefinitionSpreadShotProjectile@NThingShot@@6B@ retail 01240d84 slots 44 OK notes 0
+  0 OK 004deab3 ??_ECTCShotDefinitionSpreadShotProjectile@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004deacf obj_old
+GATE2 OK
+## 004deacf obj
+GATE2 OK
+## 004deaef obj_old
+GATE2 OK
+## 004deaef obj
+004deaef.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004deaef.obj ??_7CTCShotDefinitionNymphFun@NThingShot@@6B@ retail 01240e3c slots 44 OK notes 0
+  0 OK 004deaef ??_ECTCShotDefinitionNymphFun@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004deb0b obj_old
+GATE2 OK
+## 004deb0b obj
+GATE2 OK
+## 004deb2b obj_old
+GATE2 OK
+## 004deb2b obj
+004deb2b.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004deb2b.obj ??_7CTCShotDefinitionProjectilePredictive@NThingShot@@6B@ retail 01240ef4 slots 44 OK notes 0
+  0 OK 004deb2b ??_ECTCShotDefinitionProjectilePredictive@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004deb47 obj_old
+GATE2 OK
+## 004deb47 obj
+GATE2 OK
+## 004deb67 obj_old
+GATE2 OK
+## 004deb67 obj
+004deb67.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+004deb67.obj ??_7CTCShotDefinitionForcePushBall@NThingShot@@6B@ retail 01240fac slots 44 OK notes 0
+  0 OK 004deb67 ??_ECTCShotDefinitionForcePushBall@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004deb83 obj_old
+GATE2 OK
+## 004deb83 obj
+GATE2 OK
+## 00704150 obj_old
+GATE2 OK
+## 00704150 obj
+GATE2 OK
+## 00770e50 obj_old
+00770e50.obj ??_7CTCSolidToThing@@6B@ retail 0126a62c slots 1 BAD notes 1
+  0 BAD 00771030 ??_ECTCSolidToThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 1 emitted (our table is short)
+GATE2 BAD
+## 00770e50 obj
+00770e50.obj ??_7CTCSolidToThing@@6B@ retail 0126a62c slots 28 OK notes 0
+  0 OK 00771030 ??_ECTCSolidToThing@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK
+## 00771030 obj_old
+GATE2 OK
+## 00771030 obj
+00771030.obj ??_7CTCSolidToThing@@6B@ retail 0126a62c slots 28 OK notes 0
+  0 OK 00771030 ??_ECTCSolidToThing@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK
+## 007bbb35 obj_old
+GATE2 OK
+## 007bbb35 obj
+GATE2 OK
+## 007bbb36 obj_old
+GATE2 OK
+## 007bbb36 obj
+GATE2 OK
+## 007bbc47 obj_old
+GATE2 OK
+## 007bbc47 obj
+GATE2 OK
+## 007bbc65 obj_old
+007bbc65.obj ??_7CTCShotDefinitionMultiArrow@NThingShot@@6B@ retail 0126df34 slots 1 BAD notes 0
+  0 BAD 007be696 ?v00@CTCShotDefinitionMultiArrow@NThingShot@@UAEXXZ want ?ScalarDeletingDestructor@CTCShotDefinitionMultiArrow@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 35, 1 emitted (our table is short)
+GATE2 BAD
+## 007bbc65 obj
+007bbc65.obj ??_7CTCShotDefinitionMultiArrow@NThingShot@@6B@ retail 0126df34 slots 44 OK notes 0
+  0 OK 007be696 ??_ECTCShotDefinitionMultiArrow@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 007bbdca obj_old
+GATE2 OK
+## 007bbdca obj
+GATE2 OK
+## 007bbe24 obj_old
+GATE2 OK
+## 007bbe24 obj
+GATE2 OK
+## 007bc8fc obj_old
+GATE2 OK
+## 007bc8fc obj
+GATE2 OK
+## 007bcf67 obj_old
+007bcf67.obj ??_7CTCShotDefinitionQueenHornetShot@@6B@ retail 0126dfec slots 1 BAD notes 0
+  BOUND 0126dfec from the landed bindings; stored by the instruction at 007bcf73
+  BAD the type descriptor in front of 0126dfec names CTCShotDefinitionQueenHornetShot@NThingShot@@
+  0 BAD 007be9ec ?v00@CTCShotDefinitionQueenHornetShot@@UAEXXZ want ?CTCShotDefinitionQueenHornetShot_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 28, 1 emitted (our table is short)
+GATE2 BAD
+## 007bcf67 obj
+007bcf67.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+007bcf67.obj ??_7CTCShotDefinitionQueenHornetShot@NThingShot@@6B@ retail 0126dfec slots 44 OK notes 0
+  0 OK 007be9ec ??_ECTCShotDefinitionQueenHornetShot@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 007bd7ca obj_old
+007bd7ca.obj ??_7CTCShotDefinitionFireballSpell@NThingShot@@6B@ retail 01241064 slots 1 BAD notes 1
+  0 BAD 004dcb20 ??_ECTCShotDefinitionFireballSpell@NThingShot@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 30, 1 emitted (our table is short)
+GATE2 BAD
+## 007bd7ca obj
+007bd7ca.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+007bd7ca.obj ??_7CTCShotDefinitionFireballSpell@NThingShot@@6B@ retail 01241064 slots 44 OK notes 0
+  0 OK 004dcb20 ??_ECTCShotDefinitionFireballSpell@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 007bd80a obj_old
+007bd80a.obj ??_7CTCShotDefinitionDrainLife@NThingShot@@6B@ retail 012403f4 slots 1 BAD notes 1
+  0 BAD 004db1a6 ??_ECTCShotDefinitionDrainLife@NThingShot@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (80; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 43, 1 emitted (our table is short)
+GATE2 BAD
+## 007bd80a obj
+007bd80a.obj ??_7CTCShotDefinitionDrainLife@NThingShot@@6B@ retail 012403f4 slots 44 OK notes 0
+  0 OK 004db1a6 ??_ECTCShotDefinitionDrainLife@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 007bdac7 obj_old
+GATE2 OK
+## 007bdac7 obj
+GATE2 OK
+## 007bdb66 obj_old
+GATE2 OK
+## 007bdb66 obj
+GATE2 OK
+## 007bdcfc obj_old
+GATE2 OK
+## 007bdcfc obj
+GATE2 OK
+## 007bde31 obj_old
+GATE2 OK
+## 007bde31 obj
+GATE2 OK
+## 007be05c obj_old
+007be05c.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 OK
+## 007be05c obj
+007be05c.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 007be0f9 obj_old
+GATE2 OK
+## 007be0f9 obj
+GATE2 OK
+## 007be3e0 obj_old
+007be3e0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 OK
+## 007be3e0 obj
+007be3e0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 007be4e0 obj_old
+007be4e0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 OK
+## 007be4e0 obj
+007be4e0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 007be5e0 obj_old
+GATE2 OK
+## 007be5e0 obj
+GATE2 OK
+## 007be696 obj_old
+GATE2 OK
+## 007be696 obj
+007be696.obj ??_7CTCShotDefinitionMultiArrow@NThingShot@@6B@ retail 0126df34 slots 44 OK notes 0
+  0 OK 007be696 ??_ECTCShotDefinitionMultiArrow@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 007be9d5 obj_old
+GATE2 OK
+## 007be9d5 obj
+GATE2 OK
+## 007be9ec obj_old
+GATE2 OK
+## 007be9ec obj
+007be9ec.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+007be9ec.obj ??_7CTCShotDefinitionQueenHornetShot@NThingShot@@6B@ retail 0126dfec slots 44 OK notes 0
+  0 OK 007be9ec ??_ECTCShotDefinitionQueenHornetShot@NThingShot@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 007bed10 obj_old
+GATE2 OK
+## 007bed10 obj
+GATE2 OK
+## 007bedd0 obj_old
+GATE2 OK
+## 007bedd0 obj
+GATE2 OK
+## 007befb0 obj_old
+GATE2 OK
+## 007befb0 obj
+GATE2 OK
+## 007bf2b0 obj_old
+007bf2b0.obj ??_7CTCShotDefinitionBase@NThingShot@@6B@ retail 0126e1a4 slots 1 BAD notes 0
+  0 OK 007c2cf0 ??_ECTCShotDefinitionBase@NThingShot@@UAEPAXI@Z ??_G bytes EQ (30); HOME_NAME ?CTCShotDefinitionBase_scalar_deleting_destructor@@YIPAXPAUCTCShotDefinitionBase@@HI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 33, 1 emitted (our table is short)
+GATE2 BAD
+## 007bf2b0 obj
+007bf2b0.obj ??_7CTCShotDefinitionBase@NThingShot@@6B@ retail 0126e1a4 slots 44 OK notes 0
+  0 OK 007c2cf0 ??_ECTCShotDefinitionBase@NThingShot@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 007bf350 obj_old
+GATE2 OK
+## 007bf350 obj
+GATE2 OK
+## 007bf3d0 obj_old
+GATE2 OK
+## 007bf3d0 obj
+GATE2 OK
+## 007bf460 obj_old
+007bf460.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 BAD notes 0
+  0 BAD 0048a4f0 ?v00@?$CIntelligentPointer@$$CBVCThing@@@@UAEXXZ want ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+007bf460.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 BAD notes 0
+  0 BAD 004a9710 ?v00@?$CIntelligentPointer@VCThing@@@@UAEXXZ want ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+007bf460.obj ??_7CTCShotDefinitionBase@NThingShot@@6B@ retail 0126e1a4 slots 1 BAD notes 0
+  0 BAD 007c2cf0 ?v00@CTCShotDefinitionBase@NThingShot@@UAEXXZ want ?CTCShotDefinitionBase_scalar_deleting_destructor@@YIPAXPAUCTCShotDefinitionBase@@HI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 33, 1 emitted (our table is short)
+GATE2 BAD
+## 007bf460 obj
+007bf460.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+007bf460.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+007bf460.obj ??_7CTCShotDefinitionBase@NThingShot@@6B@ retail 0126e1a4 slots 44 OK notes 0
+  0 OK 007c2cf0 ??_ECTCShotDefinitionBase@NThingShot@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 007c21a0 obj_old
+??_7CIntelligentPointerConstThing@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 01237f1c,0123e7d8
+GATE2 BAD
+## 007c21a0 obj
+007c21a0.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 007c2480 obj_old
+007c2480.obj ??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@ retail 0125ffdc slots 1 OK notes 0
+  0 OK 006e2550 ??_E?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (30); HOME_NAME ?CParticleUpdateParameters_scalar_deleting_destructor@@YIPAXPAUCParticleUpdateParameters@@HI@Z
+GATE2 OK
+## 007c2480 obj
+007c2480.obj ??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@ retail 0125ffdc slots 1 OK notes 0
+  0 OK 006e2550 ??_E?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (30); HOME_NAME ?CParticleUpdateParameters_scalar_deleting_destructor@@YIPAXPAUCParticleUpdateParameters@@HI@Z
+GATE2 OK
+## 007c25a0 obj_old
+007c25a0.obj ??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@ retail 0125ffdc slots 1 OK notes 0
+  0 OK 006e2550 ??_E?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (30); HOME_NAME ?CParticleUpdateParameters_scalar_deleting_destructor@@YIPAXPAUCParticleUpdateParameters@@HI@Z
+??_7CIntelligentPointerThing@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 01231c4c,01237f1c,01238c6c,01244344,0128b098,0128b0a0,0128b0a8
+GATE2 BAD
+## 007c25a0 obj
+007c25a0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+007c25a0.obj ??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@ retail 0125ffdc slots 1 OK notes 0
+  0 OK 006e2550 ??_E?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (30); HOME_NAME ?CParticleUpdateParameters_scalar_deleting_destructor@@YIPAXPAUCParticleUpdateParameters@@HI@Z
+GATE2 OK
+## 007c2cf0 obj_old
+GATE2 OK
+## 007c2cf0 obj
+007c2cf0.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+007c2cf0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+007c2cf0.obj ??_7CTCShotDefinitionBase@NThingShot@@6B@ retail 0126e1a4 slots 44 OK notes 0
+  0 OK 007c2cf0 ??_ECTCShotDefinitionBase@NThingShot@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

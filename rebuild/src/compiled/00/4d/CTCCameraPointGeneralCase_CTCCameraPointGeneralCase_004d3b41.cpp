@@ -11,26 +11,10 @@
 // AllowRightStickRotation +0x4d, AllowZTarget +0x4e (AutoGoBehind +0x4f and AutoGoBehindTime +0x50 are left alone).
 // Shape: /Os pass-through base argument. 0x0122DCDC holds 2.0f.
 #pragma optimize("s", on)
-class CThing;
-
-struct CTCCameraPointShapeActivationBase {
-    virtual void v00();
-    unsigned char _body[0x40 - 4];                          // CTCBase + the camera-point definition fields
-    CTCCameraPointShapeActivationBase(CThing& parent);      // 0x004D3A03
-};
-
-class CTCCameraPointGeneralCase : public CTCCameraPointShapeActivationBase { public:
-    float CameraStringLength;                               // +0x40
-    float CameraCageRadius;                                 // +0x44
-    float CameraHeightOffset;                               // +0x48
-    bool  AllowRightStickZoom;                              // +0x4c
-    bool  AllowRightStickRotation;                          // +0x4d
-    bool  AllowZTarget;                                     // +0x4e
-    bool  AutoGoBehind;                                     // +0x4f
-    float AutoGoBehindTime;                                 // +0x50
-    virtual void v00();                                     // own vtable 0x0123B194
-    CTCCameraPointGeneralCase(CThing& parent);
-};
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_VT_CTCCAMERAPOINT
+#include "engine/CTCCameraPointGeneralCase.h"   // the base class with every virtual function
+class CCharString;
 
 CTCCameraPointGeneralCase::CTCCameraPointGeneralCase(CThing& parent)
     : CTCCameraPointShapeActivationBase(parent)

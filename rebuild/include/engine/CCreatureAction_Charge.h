@@ -31,6 +31,12 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_Charge : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_CHARGE_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_Charge(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x008B84A0
+    CCreatureAction_Charge();   // 0x008B84E0
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008B8A60 ?Clone@CCreatureAction_Charge@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008B6910 ?Initialise@CCreatureAction_Charge@@UAEXXZ
@@ -38,7 +44,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_Charge) == 0x114);
+FABLE_STATIC_ASSERT_AT(41, sizeof(CCreatureAction_Charge) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_Charge {

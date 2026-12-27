@@ -16,7 +16,20 @@
 // Ego_r.pdb ??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@J_NABVCCharString@@@Z, out of line in retail at 0x008BB200;
 // the implicit destructor reaches ~CCombatActionBase 0x0062E900. Needs engine/CCombatActionBase.h (retail) and fable_string.h first.
 class CCreatureAction_CastWillForceSpell : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTWILLFORCESPELL_CONSTRUCTORS
 public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_CastWillForceSpell(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008BB0B0
+    CCreatureAction_CastWillForceSpell(CThingCreatureBase& owner, CThingCreatureBase& target, long levelToCast, bool immediateCast, const CCharString& animationName);   // 0x008BB130
+#endif
+public:
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_CASTWILLFORCESPELL
+    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
+public:
+    virtual CCreatureActionBase* Clone() const;
+    virtual void Initialise();
+    virtual void PerformAction();
+#endif
     CCreatureAction_CastWillForceSpell(CThingCreatureBase& creature, long level_to_cast, bool one_anim_cast, const CCharString& anim_name);   // 0x008BB200
 protected:
     bool ImmediateCast;                                                  // +0x114

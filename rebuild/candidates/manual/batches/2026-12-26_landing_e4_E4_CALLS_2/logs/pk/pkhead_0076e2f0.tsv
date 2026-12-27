@@ -1,0 +1,11 @@
+# leaf ?CalculateInterpolatedWeaponHelpers@CTCWeaponTrail@@ABEXJMAAVC3DVector@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??8CBasicStringChar@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??8@YA_NABVCCharString@@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CHelperNameVector@@QBEPAUCHelperNamePair@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACHelperNameVector@@QBEABUCHelperNamePair@@J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NEQ	NEQ	004c31e0	c	pickany	29	29	n	n	??0C3DMeshObject@@QAE@XZ
+NEQ	NEQ	004c3250	c	pickany	30	87	n	y	??_GC3DMeshObject@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRightHandedSet@@QAE@XZ
+EQ	EQ	004365b0	a,b,c	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCCarryable@@@CThing@@QBE_NPAPAVCTCCarryable@@J@Z

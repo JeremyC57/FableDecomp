@@ -1,11 +1,11 @@
 #ifndef FABLE_LIBPK_CBANKPROCESSOR_H
 #define FABLE_LIBPK_CBANKPROCESSOR_H
 #if defined(FABLE_RETAIL_BANK_SAMPLE_TRIGGERS_PASS23) || defined(FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23)
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
+#define FABLE_RETAIL_BANK_LOAD_LOG
 #define FABLE_RETAIL_CLOADLOG_MESSAGE_PASS23
 #define FABLE_RETAIL_CSTRING_BANK_TRIGGER_PASS23
 #define FABLE_RETAIL_CSTRING_MAKEUPPER
-#include "libpk/CScriptHost.h"
+#include "libpk/CStreamSoundBank.h"
 #include "libpk/PKCTRList.h"
 #include "libpk/PKCTRRedblackTree.h"
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
@@ -14,7 +14,11 @@
 #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
 // Opt-in (rows 0x00C2F7D0 / 0x00C2FA20 / 0x00C2FC70; use with SSAMPLEHEADER_FORMAT and BANK_PLAY_FIELDS_PASS33 for the full records):
 // the parser and the records' out-of-line constructor, destructor and serialiser. Descriptive; libpk has no PDB. Declarations only.
+#ifdef FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER
+#include "engine/PKSerialiseCParser.h"
+#else
 class PKSerialiseCParser {public:void* Reader;void* Writer;bool IsReading();bool TransferSize(unsigned long*);}; // 0x00C31960, 0x00C31B50
+#endif
 #endif
 // Actual consumed record prefixes; no guessed full serialized tails.
 #ifdef FABLE_RETAIL_SSAMPLEHEADER_FORMAT
@@ -22,6 +26,9 @@ class PKSerialiseCParser {public:void* Reader;void* Writer;bool IsReading();bool
 // length, data offset, the WAVEFORMATEX channels / format tag / sample rate, the loop points in samples, negative = none). Descriptive
 // member names (libpk has no PDB). The first two members and their offsets are unchanged.
 struct SSampleHeader {unsigned long m_number;CString m_fileName;
+#ifdef FABLE_RETAIL_LIBPK_BANK_RECORD_KEYS   // the keys of the record lists (libpk/CBankRecordLists.h)
+ const unsigned long& GetNumber() const {return m_number;}
+#endif
 #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
  SSampleHeader();~SSampleHeader();bool Serialise(PKSerialiseCParser& parser); // 0x00C3B930, 0x00C3B840, 0x00C3B850
 #endif
@@ -31,9 +38,24 @@ struct SSampleHeader {unsigned long m_number;CString m_fileName;};
 #endif
 #ifdef FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
 struct SDriverRecord {
+#ifdef FABLE_RETAIL_LIBPK_BANK_RECORD_KEYS   // the keys of the record lists (libpk/CBankRecordLists.h)
+ const unsigned long& GetNumber() const {return m_number;}
+#endif
 #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
  SDriverRecord();~SDriverRecord();bool Serialise(PKSerialiseCParser& parser); // 0x00C3BAF0, 0x00C3B960, 0x00C3B970
 #endif
+#ifdef FABLE_RETAIL_SDRIVERRECORD_NAME    // the fields as 0x00C3B970 transfers them
+ unsigned long m_number,m_sample;
+ CString m_name;                                                      // +0x08: a string (0x00C3BAF0, 0x00C3B960, 0x00C3B970)
+ unsigned short driverGroup,group;
+ unsigned long priority;
+ long loopCount;
+ unsigned short pitchSendFaders,gainSendFaders,gain,pitch;
+ unsigned short flagWord;                                             // +0x20: the byte `flags` and the one after it
+ unsigned short pitchVar;
+ float minDist,maxDist;
+ long frequencyDivisor;
+#else
  unsigned long m_number,m_sample,unused;
  unsigned short driverGroup,group;
  unsigned priority;
@@ -43,13 +65,22 @@ struct SDriverRecord {
  unsigned short pitchVar;
  float minDist,maxDist;
  int frequencyDivisor;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(154, sizeof(SDriverRecord)==0x30);
 #else
 struct SDriverRecord {unsigned long m_number,m_sample;};
 #endif
 #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
+#ifdef FABLE_RETAIL_CEVENTRECORD_ARRAY
+#include "libpk/PKCAutoDeleteArray.h"
+struct CEventRecord {CString m_name;PKCAutoDeleteArray<unsigned long> m_values; // the same 0x0C bytes
+#else
 struct CEventRecord {CString m_name;unsigned long* m_pValues;unsigned long m_valueCount; // 0x0C bytes: copy ctor 0x00C3B710
+#endif
+#ifdef FABLE_RETAIL_LIBPK_BANK_RECORD_KEYS   // the keys of the record lists (libpk/CBankRecordLists.h)
+ const CString& GetName() const {return m_name;}
+#endif
 #ifdef FABLE_RETAIL_CBANKPROCESSOR_ADDEVENT
  CEventRecord(const CEventRecord& other);                            // 0x00C3B710
 #endif
@@ -75,6 +106,9 @@ template<class T>class CBankRecordList:public PKCTRList<T>{public:
  unsigned char Unrecovered08[8];
 #endif
 };
+#ifdef FABLE_RETAIL_CBANKDATA_RECORD_LISTS   // defined in libpk/CBankRecordLists.h, over the list classes of the constructors
+struct CBankData;
+#else
 struct CBankData {
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
  CBankData();~CBankData();
@@ -85,6 +119,7 @@ struct CBankData {
  bool Prepare();                                                     // 0x00C2ED50
 #endif
 CBankRecordList<SSampleHeader>m_samples;CBankRecordList<SDriverRecord>m_drivers;CBankRecordList<CEventRecord>m_events;};
+#endif
 struct SIndexNode_00c3abd0{void*m_pValue;unsigned long m_index;};
 // NativeC3ABF0 installs012b5578,impl4=&Tree8,constructs actual40BTreeC194F0.
 class CIndexMap_00c3abd0:public PKCTRList<SIndexNode_00c3abd0>{public:
@@ -184,13 +219,17 @@ class CSampleIndexMap:public PKCTRList<SSampleIndexNode>{public:
 };
 #endif
 struct CBankProcessor{
+#ifdef FABLE_RETAIL_BANK_CLASS
+ CBankProcessor(CBankData*,CStreamSoundBank*,CLoadLog*);~CBankProcessor();
+#else
  CBankProcessor(CBankData*,void*,CLoadLog*);~CBankProcessor();
+#endif
 #ifdef FABLE_RETAIL_CBANKPROCESSOR_ADDSAMPLE
  // NF65 overlay opt-in (row 0x00C2E190): the sample step (descriptive, libpk has no PDB; the landed AddSamples 0x00C2E270 calls it per
- // record) and the manager +0x04 typed as the CScriptHost whose CreateSample 0x00C0E700 it calls (needs FABLE_RETAIL_CSCRIPTHOST_CREATESAMPLE).
+ // record) and the manager +0x04 typed as the CStreamSoundBank whose CreateSample 0x00C0E700 it calls.
  // Same size and offsets. Declaration only.
  void AddSample(const SSampleHeader* header);                       // 0x00C2E190
- CBankData*m_pData;CScriptHost*m_pManager;CLoadLog*m_pLog;
+ CBankData*m_pData;CStreamSoundBank*m_pManager;CLoadLog*m_pLog;
 #else
  CBankData*m_pData;void*m_pManager;CLoadLog*m_pLog;
 #endif
@@ -218,7 +257,7 @@ struct CBankProcessor{
 #endif
  bool m_bSampleNameTriggers,m_bNamedTriggers;
  void AddSampleNameTriggers();
-#ifdef FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS
+#if defined(FABLE_RETAIL_SCRIPT_HOST_DRIVER_GROUPS) || defined(FABLE_RETAIL_BANK_CLASS)
  void AddDriverToGroup(unsigned long number,unsigned long group);     // 00C2E5A0
 #endif
 #ifdef FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
@@ -251,7 +290,9 @@ struct CBankProcessor{
 #endif
 };
 #ifdef FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#ifndef FABLE_RETAIL_CBANKDATA_RECORD_LISTS
 FABLE_STATIC_ASSERT_AT(108, sizeof(CBankData)==0x30);
+#endif
 FABLE_STATIC_ASSERT_AT(109, sizeof(CSampleIndexMap)==0x30);
 FABLE_STATIC_ASSERT_AT(110, sizeof(CBankProcessor)==0x7c);
 FABLE_STATIC_ASSERT_AT(111, offsetof(CBankProcessor,m_samples)==0x3c);

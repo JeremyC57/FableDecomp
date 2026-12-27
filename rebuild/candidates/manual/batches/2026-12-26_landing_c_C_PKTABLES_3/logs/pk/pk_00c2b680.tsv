@@ -1,0 +1,21 @@
+# leaf ??_GCResourceOwnerIndex@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetOwner@CResourceWorld@@QBEABQAXXZ
+EQ	EQ	00c2acb0	a2	pickany	7	7	n	n	??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c2acf0	a2,b,c	pickany	7	7	n	n	??1?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@UCResourceWorld@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c2af00	t	pickany	30	30	n	n	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+EQ	EQ	00c2b4e0	a,b,c	pickany	73	73	y	y	??1CResourceOwnerIndex@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1038
+EQ	EQ	01213718	a2	static	10	-	n	y	__ehhandler$??1CResourceOwnerIndex@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c2b8d0	b,c	pickany	30	30	n	n	??_G?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEPAXI@Z
+EQ	EQ	00c2ba30	b,c	pickany	79	79	n	n	??0CResourceOwnerIndex@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1084
+EQ	EQ	012137b8	a2	static	10	-	n	n	__ehhandler$??0CResourceOwnerIndex@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCResourceOwnerIndex@?A0xe07e85c5@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1111
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1137
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCResourceOwnerIndex@?A0xe07e85c5@@YAXXZ

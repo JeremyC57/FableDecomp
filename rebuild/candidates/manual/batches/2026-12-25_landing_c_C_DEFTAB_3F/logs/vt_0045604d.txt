@@ -1,0 +1,3 @@
+0045604d.obj ??_7CHeroAbilityDef@@6B@ retail 01233974 slots 25 OK notes 0
+  0 OK 0045608d ??_ECHeroAbilityDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

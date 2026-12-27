@@ -52,6 +52,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_ReleaseTimeSpell : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_RELEASETIMESPELL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_ReleaseTimeSpell(void* haste_key, CThingCreatureBase& creature, const CCharString& animation);   // 0x008CDFF0
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008CEBB0 ?PerformAction@CCreatureAction_ReleaseTimeSpell@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x008CDD40 ?FinishAction@CCreatureAction_ReleaseTimeSpell@@UAEXXZ
@@ -63,8 +68,8 @@ public:
     void*         HasteKey;                                  // +0x114
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ReleaseTimeSpell) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ReleaseTimeSpell, HasteKey) == 0x114);
+FABLE_STATIC_ASSERT_AT(66, sizeof(CCreatureAction_ReleaseTimeSpell) == 0x118);
+FABLE_STATIC_ASSERT_AT(67, offsetof(CCreatureAction_ReleaseTimeSpell, HasteKey) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_ReleaseTimeSpell {

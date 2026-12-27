@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/94/CCreatureActionGetItemOutOfPocket_CCreatureActionGetItemOutOfPocket_00945410.cpp
++++ b/rebuild/src/compiled/00/94/CCreatureActionGetItemOutOfPocket_CCreatureActionGetItemOutOfPocket_00945410.cpp
+@@ -29,7 +29,7 @@
+ class CCreatureActionBase { public:                // retail sizeof 0xa8
+     virtual void v00();
+     unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation,
++    CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                 // 0x00693B30
+ };
+ 
+@@ -40,7 +40,7 @@
+ };
+ 
+ CCreatureAction_GetItemOutOfPocket::CCreatureAction_GetItemOutOfPocket(CThingCreatureBase& owner, long itemDefIndex)
+-    : CCreatureActionBase(&owner, -1.0f, 0.5f, GetRandomLoadedAnim(&owner, "ST_GET_ITEM_OUT_OF_POCKET"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.5f, *GetRandomLoadedAnim(&owner, "ST_GET_ITEM_OUT_OF_POCKET"), CSoundPair(), 0, 0)
+     , ItemDefIndex(itemDefIndex)
+ {
+ }
+\ No newline at end of file

@@ -26,11 +26,11 @@ class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #include "engine/CIntelligentPointer.h"
 class CThingCreatureBase;
-struct CLightningBeam {
-    long m_lsState;                              // +0x00 ELightningState
-    void Deactivate(CIntelligentPointer<CThingCreatureBase> player); // 0x0079FE90
-};
 class CTCWillLightning { public:
+    class CLightningBeam { public:
+        long m_lsState;                          // +0x00 ELightningState
+        void Deactivate(CIntelligentPointer<CThingCreatureBase> player); // 0x0079FE90
+    };
     void* __vftable;                             // +0x00
     unsigned char _pad_0x04[0x60 - 0x04];
     float m_fTime;                               // +0x60

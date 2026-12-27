@@ -1,0 +1,8 @@
+??_ECShaderBase@@UAEPAXI@Z	00987d10
+??_GCShaderBase@@UAEPAXI@Z	00987d10
+?CLandscapePatchTesselator_GetSizeOfVertex@@YIHXZ	00b6c980
+?Dtor@CEngineLandscapeRenderer@@QAEXXZ	00b67920
+?PeekSceneFilterFlags@CEngineLandscapeRenderer@@QBEKXZ	00b6ca10
+?ScalarDeletingDestructor@CEngineLandscapeRenderer@@QAEPAXI@Z	00b6cab0
+?SetBridgeVertexBufferSize@CLandscapePatchTesselator_Methods@@QAEXJ@Z	00b6ccf0
+?SetSize@CBridgeVertexBufferMethods@@QAEXJPAUCBridgeVertexBufferResult@@@Z	00b6cd10

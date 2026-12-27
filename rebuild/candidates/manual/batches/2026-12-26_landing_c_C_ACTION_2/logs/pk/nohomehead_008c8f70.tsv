@@ -1,0 +1,10 @@
+??0CCreatureAction_BanditKingUnstuck@@QAE@PAVCThingCreatureBase@@@Z
+??0CIntelligentPointer@@QAE@XZ
+??0CSoundPair@@QAE@XZ
+??1CCreatureAction_BanditKingUnstuck@@UAE@XZ
+??1CIntelligentPointer@@UAE@XZ
+??_GCIntelligentPointer@@UAEPAXI@Z
+?GetCreature@CCombatActionBase@@QBEPAVCThingCreatureBase@@XZ
+?GetPItem@CCreaturePointer@@QBEPAVCThingCreatureBase@@XZ
+?IS_THING_ALIVE@@YA_NABUCBaseIntelligentPointer@@@Z
+?IsDead@CThing@@QBE_NXZ

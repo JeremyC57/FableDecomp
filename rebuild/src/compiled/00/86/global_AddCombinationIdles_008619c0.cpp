@@ -1,5 +1,5 @@
 // AddCombinationIdles(const CThingCreatureBase& creature, CAnimateThing& animate) -- when the animate thing has no combination animation of set type 25 yet and the creature has an "ST_IDLE_COMB" animation in any group, add a random loaded one as a non-looping combination animation
-// Leaf: ?AddCombinationIdles@?A0x
+// Leaf: ?AddCombinationIdles@?A0x38b2fdb5@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008619C0, length 187 bytes (+5 int3). `__fastcall` free function in an anonymous
 //   namespace (creature in ecx, animate thing in edx), plain `ret`. The leaf is a prefix: the anonymous-namespace hash is
 //   per TU (retail ?A0x9eb7a2f3).
@@ -23,17 +23,8 @@
 //   namespace: a global-scope definition after an anonymous-namespace declaration emits `?AddCombinationIdles@@YI...`.
 #define FABLE_RETAIL_CCHARSTRING
 #include "engine/CThing.h"
-class CAnimFilterBase {
-public:
-    virtual bool Passes(long group) const;              // slot 0 (descriptive)
-    virtual CAnimFilterBase* Clone() const;             // slot 1
-    virtual ~CAnimFilterBase() { }                      // slot 2
-};
-class CAnimFilterAnyGroup : public CAnimFilterBase {    // vtable 0x0127261C
-public:
-    virtual bool Passes(long group) const;              // 0x00834CC0
-    virtual CAnimFilterBase* Clone() const;             // 0x008350D0
-};
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "engine/CAnimFilterAnyGroup.h"
 
 class CAnimationEntry {
 public:

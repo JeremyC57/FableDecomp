@@ -1,0 +1,8 @@
+??0?$scoped_ptr@VCPhysicsCoordModelBase@NCameraModes@@@NCameraModes@@QAE@XZ
+??0?$scoped_ptr@VCPhysicsForceModelBase@NCameraModes@@@NCameraModes@@QAE@XZ
+??0CPhysicsCoordModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z
+??0CPhysicsCoordRigid@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z
+??0CPhysicsForceModelRigid@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z
+??0CSubComponentBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
+?reset@?$scoped_ptr@VCPhysicsCoordModelBase@NCameraModes@@@NCameraModes@@QAEXPAVCPhysicsCoordModelBase@2@@Z
+?reset@?$scoped_ptr@VCPhysicsForceModelBase@NCameraModes@@@NCameraModes@@QAEXPAVCPhysicsForceModelBase@2@@Z

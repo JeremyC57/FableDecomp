@@ -1,0 +1,15 @@
+# leaf ??1CAmbientEmitter@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRoot_00c44f80@@QAE@XZ
+EQ	EQ	00c456b0	a	pickany	73	73	y	y	??1CContainerA_00c44f80@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L619
+EQ	EQ	01215488	a2	static	10	-	n	y	__ehhandler$??1CContainerA_00c44f80@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainerB_00c44f80@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L636
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainerB_00c44f80@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L649
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L650
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L651
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L652
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L654
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L665
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CAmbientEmitter@@QAE@XZ

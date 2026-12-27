@@ -1,0 +1,259 @@
+[step 0] 14:16:22 +1s
+[step 0b] 14:16:40 +19s
+[step 0e] 14:16:50 +29s
+header snapshot: 24 staged sources / tests (0 new); HDR_AS_HEAD 10 rows
+[step 1] 14:16:51 +30s
+include_gate: 24 changed path(s), 6 includer line(s) (0 not carried, 0 flags_differ); 6 src/compiled include(s) checked in 55 file(s)
+placeholder_gate: 29 staged files, 0 new placeholder identifiers
+[step 1e] 14:16:56 +35s
+header policy: 24 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 14:16:57 +36s
+catalog edits 4
+oracle edits 1
+rows: 0; owners: 25
+[step 2] 14:16:57 +36s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 1 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 14:17:00 +39s
+strict headers: 25 rows, 10 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 25 owners, 0 the regrade refuses
+[step 3] 14:17:02 +41s
+table lines 14 to apply; 0 adds already in the table
+{'delete': 7, 'add': 7} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 13 replaced (in-place rows) 11
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 737, now 737; widened or new 0
+respelt selves 17; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3d] 14:17:03 +42s
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13865 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 40134 landed candidate objects
+orphan check: preprocessor cache 41927 hits, 490 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 40074 hits (2283 of them thin rows read from their unit), 60 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0?$map@VCWideString@@_N@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Action@CFrontEndManager@NUISystem@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CHoverable_ProcessEvent@@YIXPAXHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CFrontEndManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?EditActive_013b8ab0@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?GetProfileNames@CFrontEndManager@NUISystem@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CFrontEndManager@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CFrontEndManager@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?top@CScreenStack@NUISystem@@QAEAAPAVCComponent@2@XZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 14:17:54 +93s
+# residual binders: 0
+[step 4] 14:17:58 +97s
+regrade 26 / 26 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 14:18:33 +132s
+CALLTARGETS C_UITABLES_4: 6110 references, 0 BAD, 0 BAD VALUE, 29 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 14:18:33 +132s
+ROWDATA C_UITABLES_4: 25 rows read, 636 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 14:18:33 +132s
+header includers to check 2654 via 29 headers
+header equivalence: 2654 includers, 5 differ (kit rows only: yes)
+[step 4w] 14:19:19 +178s
+datum witnesses: none
+[step 4p] 14:19:19 +178s
+einit proc anchors: none; einit thunks: none
+[step 5] 14:19:19 +178s
+00401690 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+0044c72b no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0055b9d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+005953e2 no-home pick-any copies gained 52: booked and graded EQ 0, listed (unbooked, unreached) 52, stopping 0 (static / strong copies with no address, not graded: 0)
+005955ab no-home debt copy changed: ?EndsWith@CCharString@@QBE_NABV1@@Z
+005955ab no-home pick-any copies gained 75: booked and graded EQ 0, listed (unbooked, unreached) 75, stopping 0 (static / strong copies with no address, not graded: 0)
+00596763 no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABU01@@Z
+00596763 no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z
+00596763 no-home debt copy changed: ??0?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@QAE@ABW4FRONTEND_SCREEN@@ABQAVCComponent@NUISystem@@@Z
+00596763 no-home debt copy changed: ??R?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@std@@QBEABW4FRONTEND_SCREEN@@ABU?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@1@@Z
+00596763 no-home debt copy changed: ??R?$less@W4FRONTEND_SCREEN@@@std@@QBE_NABW4FRONTEND_SCREEN@@0@Z
+00596763 no-home debt copy changed: ?end@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@XZ
+00596763 no-home debt copy changed: ?end@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@XZ
+00596763 no-home debt copy changed: ?key_comp@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QBE?AU?$less@W4FRONTEND_SCREEN@@@2@XZ
+00596763 no-home debt copy changed: ?key_comp@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QBE?AU?$less@W4FRONTEND_SCREEN@@@2@XZ
+00596763 no-home debt copy changed: ?lower_bound@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00596763 no-home debt copy changed: ?lower_bound@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00596763 no-home debt copy changed: ?push@?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z
+00596763 no-home pick-any copies gained 12: booked and graded EQ 0, listed (unbooked, unreached) 12, stopping 0 (static / strong copies with no address, not graded: 0)
+00596cce no-home debt copy changed: ??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCScrollableList@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+00596cce no-home debt copy changed: ??$_Construct@VCWideString@@V1@@std@@YAXPAVCWideString@@ABV1@@Z
+00596cce no-home debt copy changed: ??$_Destroy@PAVCWideString@@@std@@YAXPAVCWideString@@0@Z
+00596cce no-home debt copy changed: ??$_Destroy@VCWideString@@@std@@YAXPAVCWideString@@@Z
+00596cce no-home debt copy changed: ??$__destroy@PAVCWideString@@V1@@std@@YAXPAVCWideString@@00@Z
+00596cce no-home debt copy changed: ??$__destroy_aux@PAVCWideString@@@std@@YAXPAVCWideString@@0ABU__false_type@0@@Z
+00596cce no-home debt copy changed: ??$__uninitialized_fill_n@PAVCWideString@@IV1@@std@@YAPAVCWideString@@PAV1@IABV1@ABU__false_type@0@@Z
+00596cce no-home debt copy changed: ??$max@I@std@@YAABIABI0@Z
+00596cce no-home debt copy changed: ??0?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+00596cce no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABU01@@Z
+00596cce no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z
+00596cce no-home debt copy changed: ??0?$_STLP_alloc_proxy@PAVCWideString@@V1@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@PAVCWideString@@@Z
+00596cce no-home debt copy changed: ??0?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@QAE@ABW4FRONTEND_SCREEN@@ABQAVCComponent@NUISystem@@@Z
+00596cce no-home debt copy changed: ??A?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEAAVCWideString@@I@Z
+00596cce no-home debt copy changed: ??R?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@std@@QBEABW4FRONTEND_SCREEN@@ABU?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@1@@Z
+00596cce no-home debt copy changed: ??R?$less@W4FRONTEND_SCREEN@@@std@@QBE_NABW4FRONTEND_SCREEN@@0@Z
+00596cce no-home debt copy changed: ?EndsWith@CCharString@@QBE_NABV1@@Z
+00596cce no-home debt copy changed: ?_M_set@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@00@Z
+00596cce no-home debt copy changed: ?allocate@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@IPBX@Z
+00596cce no-home debt copy changed: ?allocate@?$allocator@VCWideString@@@std@@QAEPAVCWideString@@IPBX@Z
+00596cce no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCComponent@NUISystem@@@2@I@Z
+00596cce no-home debt copy changed: ?deallocate@?$allocator@VCWideString@@@std@@QAEXPAVCWideString@@I@Z
+00596cce no-home debt copy changed: ?end@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@XZ
+00596cce no-home debt copy changed: ?end@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@XZ
+00596cce no-home debt copy changed: ?end@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@XZ
+00596cce no-home debt copy changed: ?key_comp@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QBE?AU?$less@W4FRONTEND_SCREEN@@@2@XZ
+00596cce no-home debt copy changed: ?key_comp@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QBE?AU?$less@W4FRONTEND_SCREEN@@@2@XZ
+00596cce no-home debt copy changed: ?lower_bound@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00596cce no-home debt copy changed: ?lower_bound@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00596cce no-home pick-any copies gained 48: booked and graded EQ 0, listed (unbooked, unreached) 48, stopping 0 (static / strong copies with no address, not graded: 0)
+00597006 no-home debt copy changed: ??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCScrollableList@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+00597006 no-home debt copy changed: ??$_Construct@VCWideString@@V1@@std@@YAXPAVCWideString@@ABV1@@Z
+00597006 no-home debt copy changed: ??$_Destroy@PAVCWideString@@@std@@YAXPAVCWideString@@0@Z
+00597006 no-home debt copy changed: ??$_Destroy@VCWideString@@@std@@YAXPAVCWideString@@@Z
+00597006 no-home debt copy changed: ??$__destroy@PAVCWideString@@V1@@std@@YAXPAVCWideString@@00@Z
+00597006 no-home debt copy changed: ??$__destroy_aux@PAVCWideString@@@std@@YAXPAVCWideString@@0ABU__false_type@0@@Z
+00597006 no-home debt copy changed: ??$__uninitialized_fill_n@PAVCWideString@@IV1@@std@@YAPAVCWideString@@PAV1@IABV1@ABU__false_type@0@@Z
+00597006 no-home debt copy changed: ??$max@I@std@@YAABIABI0@Z
+00597006 no-home debt copy changed: ??0?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+00597006 no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABU01@@Z
+00597006 no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z
+00597006 no-home debt copy changed: ??0?$_STLP_alloc_proxy@PAVCWideString@@V1@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@PAVCWideString@@@Z
+00597006 no-home debt copy changed: ??0?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@QAE@ABW4FRONTEND_SCREEN@@ABQAVCComponent@NUISystem@@@Z
+00597006 no-home debt copy changed: ??A?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEAAVCWideString@@I@Z
+00597006 no-home debt copy changed: ??R?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@std@@QBEABW4FRONTEND_SCREEN@@ABU?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@1@@Z
+00597006 no-home debt copy changed: ??R?$less@W4FRONTEND_SCREEN@@@std@@QBE_NABW4FRONTEND_SCREEN@@0@Z
+00597006 no-home debt copy changed: ?EndsWith@CCharString@@QBE_NABV1@@Z
+00597006 no-home debt copy changed: ?_M_set@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@00@Z
+00597006 no-home debt copy changed: ?allocate@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@IPBX@Z
+00597006 no-home debt copy changed: ?allocate@?$allocator@VCWideString@@@std@@QAEPAVCWideString@@IPBX@Z
+00597006 no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCComponent@NUISystem@@@2@I@Z
+00597006 no-home debt copy changed: ?deallocate@?$allocator@VCWideString@@@std@@QAEXPAVCWideString@@I@Z
+00597006 no-home debt copy changed: ?end@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@XZ
+00597006 no-home debt copy changed: ?end@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@XZ
+00597006 no-home debt copy changed: ?end@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@XZ
+00597006 no-home debt copy changed: ?key_comp@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QBE?AU?$less@W4FRONTEND_SCREEN@@@2@XZ
+00597006 no-home debt copy changed: ?key_comp@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QBE?AU?$less@W4FRONTEND_SCREEN@@@2@XZ
+00597006 no-home debt copy changed: ?lower_bound@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00597006 no-home debt copy changed: ?lower_bound@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00597006 no-home pick-any copies gained 48: booked and graded EQ 0, listed (unbooked, unreached) 48, stopping 0 (static / strong copies with no address, not graded: 0)
+00597bf2 no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABU01@@Z
+00597bf2 no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z
+00597bf2 no-home debt copy changed: ??0?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@QAE@ABW4FRONTEND_SCREEN@@ABQAVCComponent@NUISystem@@@Z
+00597bf2 no-home debt copy changed: ??R?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@std@@QBEABW4FRONTEND_SCREEN@@ABU?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@1@@Z
+00597bf2 no-home debt copy changed: ??R?$less@W4FRONTEND_SCREEN@@@std@@QBE_NABW4FRONTEND_SCREEN@@0@Z
+00597bf2 no-home debt copy changed: ?end@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@XZ
+00597bf2 no-home debt copy changed: ?end@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@XZ
+00597bf2 no-home debt copy changed: ?key_comp@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QBE?AU?$less@W4FRONTEND_SCREEN@@@2@XZ
+00597bf2 no-home debt copy changed: ?key_comp@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QBE?AU?$less@W4FRONTEND_SCREEN@@@2@XZ
+00597bf2 no-home debt copy changed: ?lower_bound@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00597bf2 no-home debt copy changed: ?lower_bound@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00597bf2 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+00598463 no-home debt copy changed: ?lower_bound@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00598463 no-home debt copy changed: ?lower_bound@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00598463 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00598a1c no-home debt copy changed: ?lower_bound@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00598a1c no-home debt copy changed: ?lower_bound@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00598a1c no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00599d5c no-home pick-any copies gained 76: booked and graded EQ 0, listed (unbooked, unreached) 76, stopping 0 (static / strong copies with no address, not graded: 0)
+00599e3f no-home debt copy changed: ??$_Construct@VCWideString@@V1@@std@@YAXPAVCWideString@@ABV1@@Z
+00599e3f no-home debt copy changed: ??$_Destroy@PAVCWideString@@@std@@YAXPAVCWideString@@0@Z
+00599e3f no-home debt copy changed: ??$_Destroy@VCWideString@@@std@@YAXPAVCWideString@@@Z
+00599e3f no-home debt copy changed: ??$__destroy@PAVCWideString@@V1@@std@@YAXPAVCWideString@@00@Z
+00599e3f no-home debt copy changed: ??$__destroy_aux@PAVCWideString@@@std@@YAXPAVCWideString@@0ABU__false_type@0@@Z
+00599e3f no-home debt copy changed: ??$__uninitialized_fill_n@PAVCWideString@@IV1@@std@@YAPAVCWideString@@PAV1@IABV1@ABU__false_type@0@@Z
+00599e3f no-home debt copy changed: ??$max@I@std@@YAABIABI0@Z
+00599e3f no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABU01@@Z
+00599e3f no-home debt copy changed: ??0?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@1@@Z
+00599e3f no-home debt copy changed: ??0?$_STLP_alloc_proxy@PAVCWideString@@V1@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@PAVCWideString@@@Z
+00599e3f no-home debt copy changed: ??0?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@QAE@ABW4FRONTEND_SCREEN@@ABQAVCComponent@NUISystem@@@Z
+00599e3f no-home debt copy changed: ??R?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@std@@QBEABW4FRONTEND_SCREEN@@ABU?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@1@@Z
+00599e3f no-home debt copy changed: ??R?$less@W4FRONTEND_SCREEN@@@std@@QBE_NABW4FRONTEND_SCREEN@@0@Z
+00599e3f no-home debt copy changed: ?EndsWith@CCharString@@QBE_NABV1@@Z
+00599e3f no-home debt copy changed: ?_M_set@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@00@Z
+00599e3f no-home debt copy changed: ?allocate@?$allocator@VCWideString@@@std@@QAEPAVCWideString@@IPBX@Z
+00599e3f no-home debt copy changed: ?begin@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@XZ
+00599e3f no-home debt copy changed: ?begin@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@XZ
+00599e3f no-home debt copy changed: ?deallocate@?$allocator@VCWideString@@@std@@QAEXPAVCWideString@@I@Z
+00599e3f no-home debt copy changed: ?end@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@XZ
+00599e3f no-home debt copy changed: ?end@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@XZ
+00599e3f no-home debt copy changed: ?key_comp@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QBE?AU?$less@W4FRONTEND_SCREEN@@@2@XZ
+00599e3f no-home debt copy changed: ?key_comp@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QBE?AU?$less@W4FRONTEND_SCREEN@@@2@XZ
+00599e3f no-home debt copy changed: ?lower_bound@?$_Rb_tree@W4FRONTEND_SCREEN@@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4FRONTEND_SCREEN@@@3@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00599e3f no-home debt copy changed: ?lower_bound@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@@2@ABW4FRONTEND_SCREEN@@@Z
+00599e3f no-home pick-any copies gained 44: booked and graded EQ 0, listed (unbooked, unreached) 44, stopping 0 (static / strong copies with no address, not graded: 0)
+0059a238 no-home debt copy changed: ??8CWideString@@QBE_NABV0@@Z
+0059a238 no-home pick-any copies gained 27: booked and graded EQ 0, listed (unbooked, unreached) 27, stopping 0 (static / strong copies with no address, not graded: 0)
+0059b5c2 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0059b641 no-home pick-any copies gained 61: booked and graded EQ 0, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 0)
+005ad571 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+005b76d1 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+005b8743 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+005ce0e6 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+005d1f0c no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00689df0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009aef60 no-home pick-any copies gained 17: booked and graded EQ 0, listed (unbooked, unreached) 17, stopping 0 (static / strong copies with no address, not graded: 0)
+009af480 no-home pick-any copies gained 17: booked and graded EQ 0, listed (unbooked, unreached) 17, stopping 0 (static / strong copies with no address, not graded: 0)
+005cd6b7 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 472 NOADDR 1845 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 76; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 493 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 14:20:49 +268s
+vtgate2: 9 objects with a vftable, 9 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 14:20:59 +278s
+new-self definers (N4_TOOLS3): 17 landed objects outside the kit define 3 of the 20 new selves (orphan cache census)
+strong-definition pre-check: 25 row objects, 509 self hits compiled, 0 clashes, 11 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 3 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 20 new selves (0 homes define no copy, 0 anonymous-namespace), 521 candidate objects read (67 landed compiled, 0 not compilable), 31 define the self: 31 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 14:22:42 +381s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 14:22:42 +381s
+rename equality 0055b9d0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 0059b5c2: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+  00689df0: $L / $T / goto label lines: kit 0, regenerated 15
+rename equality 00689df0: OBJEQ_RENAME PASS (16 map lines, 34 sections, 81 symbols)
+[step 7d] 14:22:43 +382s
+SELECTION_CHANGE 00401690 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ
+SELECTION_CHANGE 0059b641 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCFrontEndManager@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE summary: 25 rows measured, 23 unchanged, 2 changed, 0 not measured
+HOME_CHANGE 00401690 NODUPLICATES -> ANY, as measured (inline member of the class; Fable.exe has it expanded at 0x009AEF60 and 0x009AF480; only reference is slot 11 of the class table 0x0122D06C)
+leaf equality 00401690: LEAFEQ PASS (22 bytes, 1 relocations, map 1 lines)
+leaf equality 0044c72b: LEAFEQ PASS (8995 bytes, 1041 relocations, map 1 lines)
+leaf equality 005953e2: LEAFEQ PASS (203 bytes, 9 relocations, map 3 lines)
+leaf equality 005955ab: LEAFEQ PASS (558 bytes, 38 relocations, map 1 lines)
+leaf equality 00596763: LEAFEQ PASS (266 bytes, 12 relocations, map 1 lines)
+leaf equality 00596cce: LEAFEQ PASS (824 bytes, 54 relocations, map 1 lines)
+leaf equality 00597006: LEAFEQ PASS (546 bytes, 33 relocations, map 1 lines)
+leaf equality 00597bf2: LEAFEQ PASS (517 bytes, 30 relocations, map 1 lines)
+leaf equality 00598463: LEAFEQ PASS (1335 bytes, 95 relocations, map 1 lines)
+leaf equality 00598a1c: LEAFEQ PASS (4928 bytes, 369 relocations, map 18 lines)
+leaf equality 00599d5c: LEAFEQ PASS (227 bytes, 17 relocations, map 2 lines)
+leaf equality 00599e3f: LEAFEQ PASS (1017 bytes, 46 relocations, map 1 lines)
+leaf equality 0059a238: LEAFEQ PASS (1486 bytes, 68 relocations, map 3 lines)
+leaf equality 0059b641: LEAFEQ PASS (28 bytes, 2 relocations, map 2 lines)
+leaf equality 005ad571: LEAFEQ PASS (4414 bytes, 303 relocations, map 1 lines)
+leaf equality 005b76d1: LEAFEQ PASS (4210 bytes, 262 relocations, map 1 lines)
+leaf equality 005b8743: LEAFEQ PASS (3838 bytes, 232 relocations, map 1 lines)
+leaf equality 005ce0e6: LEAFEQ PASS (15910 bytes, 1536 relocations, map 1 lines)
+leaf equality 005d1f0c: LEAFEQ PASS (17873 bytes, 1648 relocations, map 1 lines)
+leaf equality 009aef60: LEAFEQ PASS (625 bytes, 43 relocations, map 1 lines)
+leaf equality 009af480: LEAFEQ PASS (605 bytes, 41 relocations, map 1 lines)
+leaf equality 005cd6b7: LEAFEQ PASS (176 bytes, 7 relocations, map 1 lines)
+[step 7b] 14:22:58 +397s
+owner link: 25 new owner objects + 0 definers: rc=145 LNK2005/LNK1169 lines=2; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=9; LNK2005 symbols or definers gained 0
+[step 8] 14:23:00 +399s
+moves 10 expected 10
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 14:23:14 +413s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 14:23:14 +413s
+[step end] 14:23:14 +413s
+steps (s): 0=18 0b=10 0e=1 1=5 1e=1 1b=0 2=3 2b=2 3=1 3d=51 3b=4 4=35 4c=0 4d=0 4b=46 4w=0 4p=0 5=90 6=10 6b=103 7=0 7c=1 7d=15 7b=2 8=14 9=0 10=0 total=413
+KIT_C_UITABLES_4_GATES_PASS

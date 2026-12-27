@@ -8,7 +8,7 @@
 // Names: the method and its signature are the LHA::CEngine bank overload of PlayEvent at vftable +0x38 (Ego_r LF_CLASS 0x62CC0,
 //   FableWin 0x70BEC; the receipt is Codex park50 LHA_ABI.tsv, a one-source lead on this lane: descriptive line). CSoundEventManager
 //   is the libpk descriptive class (no PDB). Callees are their landed selfs; the lock is g_settingsLock (wfm4 AUDIO choice, debt).
-// Source: Codex park50 streamed-event candidate, ported onto the HEAD libpk models (CStreamSoundBank, not CScriptHost) under the
+// Source: Codex park50 streamed-event candidate, ported onto the HEAD libpk models (CStreamSoundBank) under the
 //   add-only opt-in FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT (P50STREAM).
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
 #define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50

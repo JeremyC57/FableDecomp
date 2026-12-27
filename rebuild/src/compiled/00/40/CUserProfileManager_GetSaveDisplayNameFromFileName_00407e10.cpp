@@ -1,5 +1,5 @@
 // CUserProfileManager::GetSaveDisplayNameFromFileName(const CWideString&, long) const -- "AutoSave" shows as the autosave display name, a manual save ("Save..." or containing " - Save") as the numbered manual-save display name, anything else as itself
-// Leaf: GetSaveDisplayNameFromFileName
+// Leaf: ?GetSaveDisplayNameFromFileName@CUserProfileManager@@QBE?AVCWideString@@ABV2@J@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00407E10, 437 bytes (448 with padding), hidden result, `ret 0Ch`.
 // Callees: CWideString(const wchar_t*) 0x0099B6B0 / (const CWideString&) 0x0099B720 / ~CWideString 0x0099B510,
 //   __char_traits_base<wchar_t, wint_t>::compare 0x00403C60 (the inline ==), CWideString::ToCharString 0x0099B2C0, ~CCharString 0x0099EAE0,
@@ -13,9 +13,11 @@
 //   reads both starts first and compares the two signed lengths.
 #include "fable_compiler.h"
 struct StringRep { char* data; long len; };
-extern char g_EmptyCharString[1];                       // 0x0129AAF4
 extern "C" int __cdecl strncmp(const char* a, const char* b, unsigned int count);   // 0x00BFEAF8
-class CCharString { public:
+class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
+public:
     StringRep* rep;
     ~CCharString();                                     // 0x0099EAE0
     long GetLength() const
@@ -27,7 +29,7 @@ class CCharString { public:
     operator const char*() const
     {
         if (rep == 0)
-            return g_EmptyCharString;
+            return &NullChar;
         return rep->data;
     }
     FABLE_FORCEINLINE bool StartsWith(const CCharString& prefix) const { return strncmp(*this, prefix, prefix.GetLength()) == 0; }

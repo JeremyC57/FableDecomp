@@ -1,0 +1,5 @@
+Kit C_BANKREC_1 (draft, 25 Dec): 43 rows (all.lst), generators gen.py + gen2.py (gen2 runs gen; rerun overwrites src and inc). All 43 EQUAL, no wrong binding; handrun.out done. Bases: C_PKTABLES_1, C_PKLISTS_1 (CBankProcessor.h, CBankRecordLists.h), C_PKTABLES_2 (00c17940 calls ?Transfer@CBankData@@QAE_NAAUPKSerialiseCParser@@@Z, IDataStream.h).
+Tables: 012b4964 012b496c 012b4974 (pure Visit + ??_G; HEAD has 1 slot), 012b497c 84 8c.
+New header libpk/CBankRecordVisitors.h; changed engine/PKSerialiseCParser.h, libpk/PKCAutoDeleteArray.h, libpk/CBankProcessor.h, libpk/CBankRecordLists.h.
+/EHsc: 00c2f3b0 00c2f3e0 00c2f410 (thin of the Transfer rows). Destructors of the writers stay strong. OPEN_CALLERS: 00c17820 -> 00c2ee80 (?Test@CMessageEventThingFilter…).
+No claim yet: 00c2f3b0 00c2f3c0 00c2f3e0 00c2f3f0 00c2f410. TO DO: unwind rows (01213ce0 .. 01213d93, of 00c31810 00c2ebc0 00c3b710 00c3b6b0 00c2f070…), tests, KIT, descriptive lines, README.

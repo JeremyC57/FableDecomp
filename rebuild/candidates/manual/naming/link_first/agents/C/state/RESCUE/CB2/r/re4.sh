@@ -1,0 +1,2 @@
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; . $L/e_g.sh; export L FABLE_EXE
+for K in C_ACTION_7 C_ACTION_8 C_ACTION_9 C_ACTION_10; do export X2="-IZ:$L/r/$K/inc"; bash $L/r/trn19.sh $K re4.out $(cat $L/r/$K/in.txt); echo "$K equal $(grep -c '^0.* EQUAL' $L/r/$K/re4.out) of $(wc -l < $L/r/$K/in.txt)"; bash $L/r/copychk.sh $K > $L/r/$K/copychk.txt; grep "COPIES\|stale" $L/r/$K/copychk.txt; done; echo RE4_DONE

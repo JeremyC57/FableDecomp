@@ -84,11 +84,11 @@ private:
 
 enum EEngine2DLayer { ENGINE_2D_LAYER_SUBTITLE = 0x43 };
 
-struct CPlayerGui {                                // the game UI object; Ego_r CPlayerGui::Draw2DText
+class CPlayerGui { public:                                // the game UI object; Ego_r CPlayerGui::Draw2DText
     void Draw2DText(const C2DVector& pos, const CWideString& text, const CFontBank& font, const CRGBColour& colour,
                     float scale, EEngine2DLayer layer, bool flag);   // 0x00438010
 };
-extern CPlayerGui* g_pGameUI;                         // 0x013B8790
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
 
 void CSubtitleRenderer::Draw2DText(const C2DVector& pos, const CWideString& text, const CFontBank& font, const CRGBColour& colour,
                                    bool flag, float unused, float scale, bool raiseLayer)
@@ -98,5 +98,5 @@ void CSubtitleRenderer::Draw2DText(const C2DVector& pos, const CWideString& text
         layer = 0x40;
     if (raiseLayer)
         --layer;
-    g_pGameUI->Draw2DText(pos, text, font, colour, scale, (EEngine2DLayer)layer, flag);
+    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Draw2DText(pos, text, font, colour, scale, (EEngine2DLayer)layer, flag);
 }

@@ -1,0 +1,9 @@
+NOTE	rebuild/src/compiled/00/c1/unattributed_VisitPart00c19d90_00c19d90.cpp: new local class PKCEventTriggers (no shared header)
+NOTE	rebuild/src/compiled/00/c1/PKCDefaultFileManager_PKCDefaultFileManager_00c1a230.cpp: 1 declarations added to the local model of PKCDefaultFileManager, which has a shared header
+NOTE	rebuild/src/compiled/00/c1/PKCDefaultFileManager_PKCDefaultFileManager_00c1ac40.cpp: 1 declarations added to the local model of PKCDefaultFileManager, which has a shared header
+NOTE	rebuild/src/compiled/00/c2/unattributed_CPredicateChain00c26c10ctor_00c26c10.cpp: new local class CRequestWorker (no shared header)
+NOTE	rebuild/src/compiled/00/c2/unattributed_CPredicateChain00c27070ctor_00c27070.cpp: new local class CStreamRequestWorker (no shared header)
+NOTE	rebuild/tests/00/c3/CVtable012b4f60_GetSize_00c33070_test.cpp: gains SHARED_HEADER_AVAILABLE CForwardingAudioFile (libpk/CForwardingAudioFile.h)
+NOTE	rebuild/tests/00/c3/CVtable012b4f60_Read_00c33080_test.cpp: gains SHARED_HEADER_AVAILABLE CForwardingAudioFile (libpk/CForwardingAudioFile.h)
+NOTE	rebuild/tests/00/c3/CVtable012b4f60_GetUnitSize_00c33090_test.cpp: gains SHARED_HEADER_AVAILABLE CForwardingAudioFile (libpk/CForwardingAudioFile.h)
+NOTE	rebuild/tests/00/c3/CVtable012b4f60_CVtable012b4f60_00c330a0_test.cpp: gains SHARED_HEADER_AVAILABLE CForwardingAudioFile (libpk/CForwardingAudioFile.h)

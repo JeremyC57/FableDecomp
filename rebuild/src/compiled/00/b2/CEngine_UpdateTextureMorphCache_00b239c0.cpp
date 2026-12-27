@@ -29,7 +29,7 @@ class CEngineSurfaceCompositionManager { public:
     void UpdateDiskCache(const CArray<CEngineTextureMorph>& morphs, bool flag, float value, const CLongSet* indices);   // 0x00B2D9F0
 };
 
-extern CEngineSurfaceCompositionManager*   g_pSurfaceComposition_01436eac;   // 0x01436EAC
+namespace NEngineInternal { extern CEngineSurfaceCompositionManager* GPSurfaceCompositionManager; }   // 0x01436EAC (Ego_r.pdb, FableWin.pdb)
 
 class CEngine { public:
     virtual void UpdateTextureMorphCache(const CArray<CEngineTextureMorph>& morphs, bool flag, float value, const CLongSet* indices);
@@ -38,5 +38,5 @@ class CEngine { public:
 void CEngine::UpdateTextureMorphCache(const CArray<CEngineTextureMorph>& morphs, bool flag, float value, const CLongSet* indices)
 {
     NEngineInternal::GPResourceManager->GetGraphicBank((EGraphicBankNo)0)->ChangeScene();
-    g_pSurfaceComposition_01436eac->UpdateDiskCache(morphs, flag, value, indices);
+    NEngineInternal::GPSurfaceCompositionManager->UpdateDiskCache(morphs, flag, value, indices);
 }

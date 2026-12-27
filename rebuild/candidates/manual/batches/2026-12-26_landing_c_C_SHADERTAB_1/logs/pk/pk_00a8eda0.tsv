@@ -1,0 +1,8 @@
+# leaf ?SetupVertexBuffer@C3DPrimitive2@@AAE_NW4EVertexType@@KKK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CVertexCompressionParams@@QAE@XZ
+EQ	EQ	009e27e0	b,c	pickany	61	61	n	n	??0CVertexBufferBase@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CVertexBufferBase@@UAE@XZ
+EQ	EQ	00a8e160	b,c	pickany	61	61	n	n	??0CVertexBufferWin32@@QAE@XZ
+EQ	EQ	009e2890	b,c	pickany	43	43	n	y	??_GCVertexBufferWin32@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?reset@CVertexBufferOwner@@QAEXPAVCVertexBufferWin32@@@Z
+EQ	EQ	009e2b20	b,c	pickany	30	30	n	n	??_GCVertexBufferBase@@UAEPAXI@Z

@@ -1,0 +1,42 @@
+00c227d0	00c25550	??1?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAE@XZ	reached at ['call c25193', 'jmp 1212c47', 'jmp 1212de1', 'jmp 1212e43', 'jmp 12131f3']
+00c227e0	00c255a0	??1?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAE@XZ	reached at ['call c251d3', 'jmp 1212c5d', 'jmp 1212dd9', 'jmp 1212e63', 'jmp 1213213']
+00c227f0	00c255f0	??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ	reached at ['call c25213', 'jmp 1212c73', 'jmp 1212dd1', 'jmp 1212e83', 'jmp 1213233']
+00c22eb0	00c25410	??1?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ	reached at ['call c25093', 'jmp 1212e01', 'jmp 1212e09', 'jmp 1212e11', 'jmp 1212ff3', 'jmp 1213173']
+00c22ec0	00c25460	??1?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAE@XZ	reached at ['call c250d3', 'jmp 1212df9', 'jmp 1213013', 'jmp 1213193']
+00c22ed0	00c254b0	??1?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ	reached at ['call c25113', 'jmp 1212df1', 'jmp 1213033', 'jmp 12131b3']
+00c22ee0	00c25500	??1?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ	reached at ['call c25153', 'jmp 1212c31', 'jmp 1212de9', 'jmp 1213073', 'jmp 12131d3']
+00c234d0	00c25550	??_GCIdleBufferList@@UAEPAXI@Z	calls 0xc22ef0 at 0x00c234d3
+00c234f0	00c255a0	??_GCBusyBufferList@@UAEPAXI@Z	calls 0xc23120 at 0x00c234f3
+00c23510	00c255f0	??_GCLoadingBufferList@@UAEPAXI@Z	calls 0xc23280 at 0x00c23513
+00c24310	00c25230	??1?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAE@XZ	reached at ['call c24da3', 'jmp 1212b4d', 'jmp 1212e29', 'jmp 12130b3', 'jmp 12130d3']
+00c243c0	00c252d0	??1?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAE@XZ	reached at ['call c24f03', 'jmp 1212e21', 'jmp 12130f3', 'jmp 1213113']
+00c24470	00c25370	??1?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAE@XZ	reached at ['call c25053', 'jmp 1212e19', 'jmp 1213133', 'jmp 1213153']
+00c24be0	00c25410	??_GCEventPriorityList@@UAEPAXI@Z	calls 0xc24520 at 0x00c24be3
+00c24c00	00c25460	??_GCListeningEventList@@UAEPAXI@Z	calls 0xc24680 at 0x00c24c03
+00c24c20	00c254b0	??_GCPlaybackPriorityList@@UAEPAXI@Z	calls 0xc247e0 at 0x00c24c23
+00c24c40	00c25500	??_GCCachedBufferList@@UAEPAXI@Z	calls 0xc249e0 at 0x00c24c43
+00c24da0	00c25230	??_G?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEPAXI@Z	calls 0xc24310 at 0x00c24da3
+00c24f00	00c252d0	??_G?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEPAXI@Z	calls 0xc243c0 at 0x00c24f03
+00c25050	00c25370	??_G?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEPAXI@Z	calls 0xc24470 at 0x00c25053
+00c25090	00c25410	??_G?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z	calls 0xc22eb0 at 0x00c25093
+00c250d0	00c25460	??_G?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAEPAXI@Z	calls 0xc22ec0 at 0x00c250d3
+00c25110	00c254b0	??_G?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z	calls 0xc22ed0 at 0x00c25113
+00c25150	00c25500	??_G?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z	calls 0xc22ee0 at 0x00c25153
+00c25190	00c25550	??_G?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAEPAXI@Z	calls 0xc227d0 at 0x00c25193
+00c251d0	00c255a0	??_G?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAEPAXI@Z	calls 0xc227e0 at 0x00c251d3
+00c25210	00c255f0	??_G?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAEPAXI@Z	calls 0xc227f0 at 0x00c25213
+00c25640	00c25230	??_GCPooledResourceList@@UAEPAXI@Z	calls 0xc25280 at 0x00c25643
+00c25660	00c252d0	??_GCSoundControlList@@UAEPAXI@Z	calls 0xc25320 at 0x00c25663
+00c25680	00c25370	??_GCEventSampleList@@UAEPAXI@Z	calls 0xc253c0 at 0x00c25683
+00c2fbc0	00c30450	??1?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ	reached at ['call c30143', 'jmp 1213df3', 'jmp 1213e53', 'jmp 1213ed3', 'jmp 1213efb']
+00c2fe10	00c304a0	??1?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ	reached at ['call c30293', 'jmp 1213e13', 'jmp 1213e73', 'jmp 1213f13', 'jmp 1213f3b']
+00c30140	00c30450	??_G?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z	calls 0xc2fbc0 at 0x00c30143
+00c30290	00c304a0	??_G?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEPAXI@Z	calls 0xc2fe10 at 0x00c30293
+00c303c0	00c30450	??_GCDriverRecordList@@UAEPAXI@Z	calls 0xc30300 at 0x00c303c3
+00c303e0	00c304a0	??_GCEventRecordList@@UAEPAXI@Z	calls 0xc30350 at 0x00c303e3
+00c31e80	00c31f60	??1IDataStream@@UAE@XZ	reached at ['jmp 1214193', 'jmp 12141a5']
+00c31e90	00c31f60	??_GIDataStream@@UAEPAXI@Z	calls 0xbfe9bc at 0x00c31ea1
+00c32040	00c31f60	??_GCMemoryStream@@UAEPAXI@Z	calls 0xc31f00 at 0x00c32043
+00c3b370	00c3b580	??1?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ	reached at ['call c3b563', 'jmp 1214dc3', 'jmp 1214de3', 'jmp 1214e03', 'jmp 1214e1d']
+00c3b560	00c3b580	??_G?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z	calls 0xc3b370 at 0x00c3b563
+00c3b620	00c3b580	??_GCSampleIndexList@@UAEPAXI@Z	calls 0xc3b5d0 at 0x00c3b623

@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/4e/CQuestCardDef_CQuestCardDef_004e00bc.cpp
++++ b/rebuild/src/compiled/00/4e/CQuestCardDef_CQuestCardDef_004e00bc.cpp
+@@ -6,7 +6,7 @@
+ // The chunk label (CSpecialAbilitiesSummonSpellDef) is propagated: the vtable stored here, 0x01241E44, is
+ // CQuestCardDef (rtti-vtables.tsv; its slot 20, GetSizeofClass, is 0x004E00E9, right behind this body).
+ // Callees: 0x0044C0C0 (the base def constructor; manifest label CShoveHaPennyRegionDef is a hint only),
+-// 0x004DF7D3 (the Prerequisites map constructor; its label CopyBackBufferToTexture is propagated garbage).
++// 0x004DF7D3 (the Prerequisites map constructor, std::map<EQuestCardPrerequisite, long>::map).
+ // Layout from the PDB (Ego_r, 124 bytes; the base ends at +0x28 in both builds, a retail vector is 12
+ // bytes): the text ids +0x28..+0x34, RegionName +0x38, TeleporterRegionName +0x3c, InventoryCategory /
+ // RenownReward / GoldReward +0x40..+0x48, RewardObjects +0x4c, four flags +0x58..+0x5b, Prerequisites +0x5c.
+@@ -14,6 +14,9 @@
+ // module, `#pragma optimize("s", on)`), the vector's three zero stores, the map's out-of-line constructor.
+ // CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+ //   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
+ class CDefString { public:                             // a def-name table index, -1 = none
+     long m_index;
+     CDefString() : m_index(-1) { }
+@@ -39,10 +42,9 @@
+ };
+ 
+ 
+-struct CPrerequisiteMap {                       // map<EQuestCardPrerequisite, long>
+-    long m_words[4];
+-    CPrerequisiteMap();                         // 0x004DF7D3
+-};
++enum EQuestCardPrerequisite;
++typedef std::map<EQuestCardPrerequisite, long > CPrerequisiteMap;
++template <> std::map<EQuestCardPrerequisite, long >::map();   // 0x004DF7D3
+ 
+ class CQuestCardDef : public CSubDefClassBase { public:
+     long                QuestName;                          // +0x28

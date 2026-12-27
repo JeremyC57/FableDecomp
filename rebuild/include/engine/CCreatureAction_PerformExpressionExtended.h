@@ -27,9 +27,11 @@ private:
  bool ReplacedAction;
  unsigned long SoundEffectID;
 public:
+#ifndef FABLE_RETAIL_CCREATUREACTION_PERFORMEXPRESSIONEXTENDED_IMPLICIT_DTOR   // opt-in (account C, 2026-12-25), off by default: the implicit destructor, expanded in the deleting destructor 0x0084B620
  virtual ~CCreatureAction_PerformExpressionExtended();               // 0x0084ADC0
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_PerformExpressionExtended)==200);
+FABLE_STATIC_ASSERT_AT(32, sizeof(CCreatureAction_PerformExpressionExtended)==200);
 #endif
 #else
 #ifndef FABLE_ENGINE_CCREATUREACTION_PERFORMEXPRESSIONEXTENDED_H
@@ -94,15 +96,15 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_PerformExpressionExtended) == 0xc8);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PerformExpressionExtended, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PerformExpressionExtended, PExpressionDef_Object) == 0xa8);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PerformExpressionExtended, PPerformToThing) == 0xac);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PerformExpressionExtended, ExpressionItemDefIndex) == 0xb4);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PerformExpressionExtended, EmoteIconAdded) == 0xb8);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PerformExpressionExtended, FrameCount) == 0xbc);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PerformExpressionExtended, ReplacedAction) == 0xc0);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PerformExpressionExtended, SoundEffectID) == 0xc4);
+FABLE_STATIC_ASSERT_AT(97, sizeof(CCreatureAction_PerformExpressionExtended) == 0xc8);
+FABLE_STATIC_ASSERT_AT(98, offsetof(CCreatureAction_PerformExpressionExtended, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(99, offsetof(CCreatureAction_PerformExpressionExtended, PExpressionDef_Object) == 0xa8);
+FABLE_STATIC_ASSERT_AT(100, offsetof(CCreatureAction_PerformExpressionExtended, PPerformToThing) == 0xac);
+FABLE_STATIC_ASSERT_AT(101, offsetof(CCreatureAction_PerformExpressionExtended, ExpressionItemDefIndex) == 0xb4);
+FABLE_STATIC_ASSERT_AT(102, offsetof(CCreatureAction_PerformExpressionExtended, EmoteIconAdded) == 0xb8);
+FABLE_STATIC_ASSERT_AT(103, offsetof(CCreatureAction_PerformExpressionExtended, FrameCount) == 0xbc);
+FABLE_STATIC_ASSERT_AT(104, offsetof(CCreatureAction_PerformExpressionExtended, ReplacedAction) == 0xc0);
+FABLE_STATIC_ASSERT_AT(105, offsetof(CCreatureAction_PerformExpressionExtended, SoundEffectID) == 0xc4);
 
 #endif // FABLE_ENGINE_CCREATUREACTION_PERFORMEXPRESSIONEXTENDED_H
 #endif

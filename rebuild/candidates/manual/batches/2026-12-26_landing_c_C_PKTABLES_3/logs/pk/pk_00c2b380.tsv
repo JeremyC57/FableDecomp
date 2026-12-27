@@ -1,0 +1,21 @@
+# leaf ??1CResourceKeyIndex@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetHandle@CResourceWorld@@QBEABKXZ
+EQ	EQ	00c2acb0	a2	pickany	7	7	n	n	??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c2ace0	a2,b,c	pickany	7	7	n	n	??1?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@UCResourceWorld@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c2af00	t	pickany	30	30	n	n	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1038
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CResourceKeyIndex@@UAE@XZ
+EQ	EQ	00c2b660	b,c	pickany	30	30	n	y	??_GCResourceKeyIndex@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c2b890	b,c	pickany	30	30	n	n	??_G?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAEPAXI@Z
+EQ	EQ	00c2b9e0	b,c	pickany	79	79	n	n	??0CResourceKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1084
+EQ	EQ	01213798	a2	static	10	-	n	n	__ehhandler$??0CResourceKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCResourceKeyIndex@?A0x5c30672d@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1111
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1137
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCResourceKeyIndex@?A0x5c30672d@@YAXXZ

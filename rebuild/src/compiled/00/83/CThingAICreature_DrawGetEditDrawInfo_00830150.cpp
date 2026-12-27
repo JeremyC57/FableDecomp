@@ -38,7 +38,6 @@ public:
     CDefString GetDefNameFromGlobalIndex(long)const;
 };
 class CGameDefinitionManager:public CDefinitionManager { };
-extern const char CUnprovenGlobal_0129aaf4[];
 #pragma pack(push,1)
 template<class T>class CBasicString {
 protected:T*PData;unsigned char unobservedBasicStringState[9];
@@ -49,6 +48,8 @@ public:CBasicString<char>Data;protected:long NoRefs;
 };
 class CCharString {
 protected:
+    static const char NullChar;                        // 0x0129AAF4
+protected:
     CCharStringData*PStringData;
 public:
     CCharString();
@@ -56,7 +57,7 @@ public:
     CCharString(const CCharString&);
     ~CCharString();
     const CCharString& operator=(const CCharString&);
-    const char* GetAsCharArray()const { return PStringData==0?CUnprovenGlobal_0129aaf4:PStringData->Data.PeekData(); }
+    const char* GetAsCharArray()const { return PStringData==0?&NullChar:PStringData->Data.PeekData(); }
 };
 // Layout: receiver-only table projection, no full object-size claim.
 class CDefStringTable { public:CCharString GetString(long)const; };

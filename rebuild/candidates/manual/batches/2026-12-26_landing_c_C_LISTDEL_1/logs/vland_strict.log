@@ -1,0 +1,41 @@
+addr       parity           behav  name
+00c227b0   RELOCATION_MATCH PASS   ~PKCTRList
+00c22e90   RELOCATION_MATCH PASS   ~PKCTRList
+00c23730   WARN STANDIN_LEAF ??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z (catalog PKCTRList<CSoundControl>::`scalar_deleting_destructor'; names another function)
+00c23730   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2aca0   RELOCATION_MATCH PASS   ~PKCTRList
+00c2af00   WARN STANDIN_LEAF ??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z (catalog PKCTRList<CResourceWorld>::`scalar_deleting_destructor'; names another function)
+00c2af00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  00c227b0 RELOCATION_MATCH PKCTRList<CCodaPlayback>::??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ
+  00c22e90 RELOCATION_MATCH PKCTRList<CSoundControl>::??1?$PKCTRList@VCSoundControl@@@@UAE@XZ
+  00c23730 RELOCATION_MATCH PKCTRList<CSoundControl>::??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+  00c2aca0 RELOCATION_MATCH PKCTRList<CSoundResource>::??1?$PKCTRList@UCSoundResource@@@@UAE@XZ
+  00c2af00 RELOCATION_MATCH PKCTRList<CResourceWorld>::??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+addr       parity           behav  name
+00c227c0   RELOCATION_MATCH PASS   ~PKCTRList
+00c22ea0   RELOCATION_MATCH PASS   ~PKCTRList
+00c23840   WARN STANDIN_LEAF ??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z (catalog PKCTRList<CSoundEvent>::`scalar_deleting_destructor'; names another function)
+00c23840   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2acb0   RELOCATION_MATCH PASS   ~PKCTRList
+
+WINS: 4
+  00c227c0 RELOCATION_MATCH PKCTRList<CStreamBuffer>::??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ
+  00c22ea0 RELOCATION_MATCH PKCTRList<CSoundEvent>::??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ
+  00c23840 RELOCATION_MATCH PKCTRList<CSoundEvent>::??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+  00c2acb0 RELOCATION_MATCH PKCTRList<CResourceWorld>::??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ
+addr       parity           behav  name
+00c22e80   RELOCATION_MATCH PASS   ~PKCTRList
+00c23620   WARN STANDIN_LEAF ??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z (catalog PKCTRList<CPooledResource>::`scalar_deleting_destructor'; names another function)
+00c23620   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c23950   WARN STANDIN_LEAF ??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z (catalog PKCTRList<CCodaPlayback>::`scalar_deleting_destructor'; names another function)
+00c23950   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2adf0   WARN STANDIN_LEAF ??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z (catalog PKCTRList<CSoundResource>::`scalar_deleting_destructor'; names another function)
+00c2adf0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  00c22e80 RELOCATION_MATCH PKCTRList<CPooledResource>::??1?$PKCTRList@VCPooledResource@@@@UAE@XZ
+  00c23620 RELOCATION_MATCH PKCTRList<CPooledResource>::??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+  00c23950 RELOCATION_MATCH PKCTRList<CCodaPlayback>::??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+  00c2adf0 RELOCATION_MATCH PKCTRList<CSoundResource>::??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z

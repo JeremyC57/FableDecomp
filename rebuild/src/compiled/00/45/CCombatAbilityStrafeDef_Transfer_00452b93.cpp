@@ -1,25 +1,27 @@
+// CCombatAbilityStrafeDef::Transfer(CPersistContext& context) -- persist the strafing data: RotationSpeed, then the CCombatAbilityData part
 // Leaf: ?Transfer@CCombatAbilityStrafeDef@@UAEXAAVCPersistContext@@@Z
-#pragma optimize("s",on)
-struct CFieldA { int a; };
-struct CFieldB { int b; };
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00452B93.
+// Name: slot 18 of the class table; Ego_r.pdb and FableWin.pdb.
+// Callees: CPersistContext::Transfer<T>, the last one for CCombatAbilityData @ 0x00452B4D.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#define FABLE_RETAIL_CCOMBATABILITYSTRAFINGDATA
+#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF
+#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_ALLOC
+#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_DEF_OVERRIDES
+#include "fable_string.h"
+#include "engine/CSubDefClassBase.h"
+#pragma optimize("s", on)
+#include "engine/CCombatAbilityStrafeDef.h"
 
 class CPersistContext { public:
     template <class T> void Transfer(T& value);
-    void TransferB(CFieldB* p);
 };
 
-class CCombatAbilityStrafeDef { public:
-    unsigned char _pad28[0x24];
-    CFieldB f28;
-    unsigned char _pad40[0x40 - 0x28 - sizeof(CFieldB)];
-    CFieldA f40;
-    virtual void Transfer(class CPersistContext&);
-};
-
-void CCombatAbilityStrafeDef::Transfer(class CPersistContext& ctx)
+void CCombatAbilityStrafeDef::Transfer(CPersistContext& context)
 {
-    CCombatAbilityStrafeDef* def = this;
-    ctx.Transfer(*(float*)(&def->f40));
-    ctx.TransferB(&def->f28);
+    context.Transfer(CombatAbility.RotationSpeed);
+    context.Transfer<CCombatAbilityData>(CombatAbility);
 }
-// Flatten route (flatten_pilot v4, NF324): CCombatAbilityStrafeDef_Transfer -> CCombatAbilityStrafeDef::Transfer, the RTTI-placed PDB member; class model: the row's local class model.

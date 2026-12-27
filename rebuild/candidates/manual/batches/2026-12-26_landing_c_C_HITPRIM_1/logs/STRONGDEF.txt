@@ -1,0 +1,3 @@
+SAME	0x0067F710 new self (pickany) v 0x0067F9B0 (pickany): ??_GCPhysicalPrimitiveSphere@NHitLocations@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0067F770 new self (pickany) v 0x0067F9B0 (pickany): ??_GCPhysicalPrimitiveCylinder@NHitLocations@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0067F7B0 new self (pickany) v 0x0067F9B0 (pickany): ??_GCPhysicalPrimitiveMesh@NHitLocations@@UAEPAXI@Z [comdat_cmp IDENTICAL]

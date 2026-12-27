@@ -1,27 +1,28 @@
-extern unsigned int g_texFormatTable[];
+// CDisplayManager::IsValidTextureFormat(const CPixelFormat& format) -- ask Direct3D whether a texture of this format can be made on the current display mode
+// Leaf: ?IsValidTextureFormat@CDisplayManager@@QAE_NABVCPixelFormat@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009BE8F0, 53 bytes. The table is ?GD3DFormats@@3QBVCD3DFormatInfo@@B 0x0129BA40.
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_CDISPLAYMANAGER_ISVALIDTEXTUREFORMAT
+#define FABLE_RETAIL_VOLUME_SERIALIZATION_PASS30
+#define FABLE_RETAIL_CSURFACE
+#define FABLE_RETAIL_CSURFACE_BITMAP
+#define FABLE_RETAIL_CSURFACE_ASSIGN
+#define FABLE_RETAIL_CSURFACE_GETD3DSURFACE
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_SIGNED
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_CTORS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_SCOPED_PTR
+#include "engine/C2DExtentsI.h"
+#include "engine/CPixelFormat.h"
+#include "engine/Direct3DSurface9.h"
+#include "engine/IDirect3DDevice9.h"
+#include "engine/IDirect3D9.h"
+#include "engine/CDisplayManager.h"
 
-struct CDispVtbl {
-    int (__stdcall *fns[64])(void*, unsigned int, unsigned int, unsigned int, int, int, unsigned int);
-};
-
-class CDisplayManager { public:
-    char pad0[0x54];
-    void* dev;        // +0x54
-    char pad1[0x5c-0x58];
-    unsigned int f5c; // +0x5c
-    unsigned int f60; // +0x60
-    char pad2[0x1c4-0x64];
-    unsigned int f1c4; // +0x1c4
-};
-
-struct FmtHolder { unsigned int fmt; };
-
-bool __fastcall CDisplayManager_IsValidTextureFormat(CDisplayManager* manager, void* edx, FmtHolder* h)
+bool CDisplayManager::IsValidTextureFormat(const CPixelFormat& format)
 {
-    unsigned int idx = h->fmt;
-    unsigned int entry = g_texFormatTable[idx * 9];
-    void* dev = manager->dev;
-    CDispVtbl** vt = (CDispVtbl**)dev;
-    int r = (*vt)->fns[0x28/4](dev, manager->f60, manager->f5c, manager->f1c4, 0, 3, entry);
-    return r >= 0;
+    return D3D->CheckDeviceFormat(D3DDeviceCaps.AdapterOrdinal, D3DDeviceCaps.DeviceType, CurrentMode.Format, 0, D3DRTYPE_TEXTURE, format.GetAsD3DPixelFormat()) >= 0;
 }

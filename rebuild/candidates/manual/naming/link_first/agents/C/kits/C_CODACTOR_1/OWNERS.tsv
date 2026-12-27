@@ -1,0 +1,5 @@
+address	leaf
+00c3cea0	??0CCodaEnvironment@@QAE@XZ
+00c3d970	??0CCoda3DSource@@QAE@XZ
+00c3db80	?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+01215000	?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z

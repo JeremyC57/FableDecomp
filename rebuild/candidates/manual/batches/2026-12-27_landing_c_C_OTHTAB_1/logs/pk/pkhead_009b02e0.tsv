@@ -1,0 +1,12 @@
+# leaf ??1CDefinitionManager@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@K@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CVectorMap@K@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCSymbolMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CRetailVector@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@E@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@UCInstantiatedDefInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1?$CRetailMap@UCRecompiledDefNode@@@@QAE@XZ
+EQ	EQ	0040ec50	b,c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CVectorMap@U?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$CRetailVector@VCWideString@@@@QAE@XZ

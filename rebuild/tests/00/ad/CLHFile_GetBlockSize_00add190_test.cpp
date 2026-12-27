@@ -17,14 +17,14 @@ class CFile {
 public:
     virtual bool GetSize(unsigned long* size) = 0;
     virtual bool Read(void* dest, long block, long count, void* callback, void* context, bool high) = 0;
-    virtual long GetBlockSize() = 0;
+    virtual unsigned int GetBlockSize() = 0;
 };
 }
 class CLHFile : public LHA::CFile {
 public:
     virtual bool GetSize(unsigned long* size);
     virtual bool Read(void* dest, long block, long count, void* callback, void* context, bool high);
-    virtual long GetBlockSize();
+    virtual unsigned int GetBlockSize();
     CThreadedFile* File;
     void* FileCount;
 };

@@ -1,18 +1,18 @@
-// Leaf: ?TransferAllFrom@CAmbientSourceList@@UAEXPAV?$PKCTRList@VCAmbientSource@@@@@Z
-// Retail 0x00C38130. Slot 16 at 012b52e0 reserves the combined count and moves each item through list slots 11, 8 and 9. Slots 10 to 15 match 012b5298. Emitter constructor 00c37c90 installs 012b5328 at +0x28. CreateEntry 00c37990 creates the 0x68-byte object at 00c47340 and registers it here. The constructor starts CAmbientSource::CreateTriggers at 00c47050.
-#include "libpk/PKCTRList.h"
-class CAmbientSource;
+// PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEXPAV?$PKCTRList@VCAmbientSource@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38130, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B5328 (CAmbientSourceList) and 0x012B52E0, the keyed list below it. Classes: libpk/CAmbientSourceList.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_2, 2026-12-25): the self was ?TransferAllFrom@CAmbientSourceList@@UAEXPAV?$PKCTRList@VCAmbientSource@@@@@Z.
+#include "libpk/CAmbientSourceList.h"
 
-class CAmbientSourceList : public PKCTRList<CAmbientSource> {
-public:
-    virtual void TransferAllFrom(PKCTRList<CAmbientSource>* source);
-};
-
-void CAmbientSourceList::TransferAllFrom(PKCTRList<CAmbientSource>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CAmbientSource* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>::TransferAllFrom(PKCTRList<CAmbientSource>* source);

@@ -14,9 +14,13 @@
 //        user destructor in the derived class, so no vtable re-store); `village ? true : false` written at both uses
 //        gives one `setne bl` pushed whole for the call and merged into the bit field (a named bool goes through the
 //        frame).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 class CBaseObject;
-class CThing { public:
-    unsigned char _pad_0x00[0x10];
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad_0x00[0x10 - 0x08];
     unsigned char ThingType;                    // +0x10 (descriptive; 1 = creature)
     unsigned char _pad_0x11[0x81];
     unsigned char DeletedOnOwnerLevelOutOfScope : 1;   // +0x92 bit 0
@@ -30,25 +34,7 @@ class CThing { public:
     void SetAsGameStatePersisted(bool persisted);   // 0x004C7880
 };
 
-struct CBaseIntelligentPointer {                // 8 bytes: vptr + item
-    virtual void v00();
-    CBaseObject* m_pItem;
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* GetPItem() const;              // 0x00A01B50
-    void SetPItem(CBaseObject* item);           // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer() { }
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CBaseObject* item = other.GetPItem();
-        SetPItem(item);
-        return *this;
-    }
-};
+#include "engine/CIntelligentPointer.h"
 
 class CTCVillage { public:
     void*   __vftable;                          // +0x00

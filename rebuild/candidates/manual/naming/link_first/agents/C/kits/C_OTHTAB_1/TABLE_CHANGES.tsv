@@ -1,0 +1,118 @@
+action	symbol	target	witness	note
+delete	??0CAIBrainBase@@QAE@JJM@Z	00a44740	0088c160	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (0088c160)
+delete	??0CASuspendableProcess@@QAE@_NJJ@Z	00a445d0	00a44740	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00a445d0,00a44740)
+delete	??0CGameScriptThing@@QAE@PAVCWorld@@@Z	008cff60	00704a80	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00704a80,008cff60)
+delete	??0CLevelLoaderBase_00a44740@@QAE@JJM@Z	00a44740	006c26b0	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (006c26b0)
+delete	??0CNavigatorBase_00a373b0@@QAE@J@Z	00a373b0	00a15670	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00a15670)
+delete	??1CBase_00a02db0@@QAE@XZ	00a02db0	00a14b40	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00a14b40)
+delete	??1CDefinitionManager@@QAE@XZ	009b02e0	00450bff	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00450bff,009b02e0)
+delete	??1CResourceList@@QAE@XZ	009fc5c0	009b02e0	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (009b02e0,009fc5c0,00a6a440)
+delete	??1CSuspendableProcessMicrothread@@UAE@XZ	00a44620	00a44a40	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00a44a40)
+delete	??4CBrainUpdateZoneVector@@QAEAAU0@ABU0@@Z	00462cb0	0088c160	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (0088c160)
+delete	??_7CEventShownItem@@6B@	012723d8	008116d0	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (008116d0)
+delete	?CAIBrain_dtor@@YIXPAVCAIBrain@@@Z	0088bbe0	0088cf00	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (0088cf00)
+delete	?CEventExpressionPerformedTo_dtor@@YIXPAUCEventExpressionPerformedTo@@@Z	0084b690	0084b670	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (0084b670)
+delete	?CEventShownItem_dtor@@YIXPAUCEventShownItem@@@Z	008116d0	00812130	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00812130)
+delete	?CGameDefinitionManager_dtor@@YIXPAX@Z	00450bff	00450be3	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00450be3)
+delete	?CLevelLoader_Destruct@@YIXPAX@Z	00a44620	006c2e90	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (006c2e90)
+delete	?CMovableResourceMemoryPool_dtor@@YIXPAVCMovableResourceMemoryPool@@@Z	00a02db0	00a62f90	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00a62f90)
+delete	?Create@CNavigatorFlyer@@SIPAVCNavigatorBase@@PAVCNavigatorManager@@PAVCNavigatorExternalInterface@@@Z	00a18f70	006cc6b0	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (006cc6b0)
+delete	?CreateMicroThread@@YIPAUMicroThreadInfo@@P6AXPAX@Z0@Z	009d8710	00a44740	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00a44740,00a447d0)
+delete	?DeleteData@@YIXPAVCGameScriptThing@@@Z	007044b0	00704a80	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00704a80)
+delete	?DeleteMicroThread@@YIXPAUMicroThreadInfo@@@Z	009d8640	00a44620	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00a44620,00a447d0)
+delete	?Dtor@CGameCameraManager@@QAEXXZ	00699bf0	0069e790	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (0069e790)
+delete	?Dtor@CJoystick@@QAEXXZ	009e4420	009e4980	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (009e4980)
+delete	?Dtor@CNavigatorFlyer@@QAEXXZ	00a47180	00a19b20	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00a19b20)
+delete	?Enumerate@CEngineSceneGrid_00b320a0@@QAEXAAUCEngineSceneEnumeratorResetVisibilityRatio@@@Z	00b93290	00b320a0	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00b320a0)
+delete	?GUID_SysKeyboard@@3UGUID_Retail@@B	012aca94	00ab64e0	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00ab64e0)
+delete	?GetNullScriptThing@GameScriptThingManager@@QAE?AUScriptMethods@@XZ	00704730	008d1890	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (008d1890,008d1b80,008d1dd0,008d21b0)
+delete	?MicrothreadEntry@@YAXPAX@Z	00a446a0	00a44740	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00a44740,00a447d0)
+delete	?Run_00a1b470@Sub@@QAEXXZ	00a1b470	00a1bfc0	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00a1bfc0)
+delete	?SetExclusiveMode@CKeyboardDX@@QAE_N_N@Z	00ab6450	00ab64e0	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00ab64e0)
+delete	?SetExclusiveMode@CMouseDX@@QAE_N_N@Z	00ab5710	00ab5d00	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00ab5d00)
+delete	?SetImp@CScriptThing@@QAEXUCCountedPointer@@@Z	007046d0	00704a80	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00704a80)
+delete	?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z	00a01b90	0084b010	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (0084b010)
+delete	?c_dfDIKeyboard@@3QBEB	012ae004	00ab64e0	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00ab64e0)
+delete	?resize@CByteVector@@QAEXIABE@Z	00486189	00a3aea0	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00a3aea0)
+delete	_ForwardTarget_00a36f90	00a36f90	00a17590	respell_batch C_OTHTAB_1: every binder of this spelling is respelt (00a17590)
+add	??_GCGameDefinitionManager@@UAEPAXI@Z	00450be3	00450be3	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00450be3
+add	??1CGameDefinitionManager@@UAE@XZ	00450bff	00450be3	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00450be3
+add	??1CGameCameraManager@@UAE@XZ	00699bf0	00699bf0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00699bf0
+add	??_GCGameCameraManager@@UAEPAXI@Z	0069e790	0069e790	respell_batch C_OTHTAB_1: the PDB spelling, bound by 0069e790
+add	??_GCLevelLoader@@UAEPAXI@Z	006c2e90	006c2e90	respell_batch C_OTHTAB_1: the PDB spelling, bound by 006c2e90
+add	?OnCreate@CTCCreatureNavigation@@UAEXXZ	006cc6b0	006cc6b0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 006cc6b0
+add	?Create@CNavigatorFlyer@@SIPAV1@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z	00a18f70	006cc6b0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 006cc6b0
+add	??0CGameScriptThing@@AAE@AAVCWorld@@@Z	008cff60	00704a80	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00704a80
+add	?OnAdd@CEventKnockedOut@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z	00811470	00811470	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00811470
+add	?OnAdd@CEventDied@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z	008115a0	008115a0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 008115a0
+add	??1CEventShownItem@NEntityEvents@@UAE@XZ	008116d0	008116d0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 008116d0
+add	??_GCEventShownItem@NEntityEvents@@UAEPAXI@Z	00812130	00812130	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00812130
+add	??1CBase@NHeroStatModifierEvent@@QAE@XZ	0083ad90	0083ad90	respell_batch C_OTHTAB_1: the PDB spelling, bound by 0083ad90
+add	??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z	0084b670	0084b670	respell_batch C_OTHTAB_1: the PDB spelling, bound by 0084b670
+add	??1CEventExpressionPerformedTo@NEntityEvents@@UAE@XZ	0084b690	0084b670	respell_batch C_OTHTAB_1: the PDB spelling, bound by 0084b670
+add	??1CAIBrain@@UAE@XZ	0088bbe0	0088bbe0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 0088bbe0
+add	??_GCAIBrain@@UAEPAXI@Z	0088cf00	0088cf00	respell_batch C_OTHTAB_1: the PDB spelling, bound by 0088cf00
+add	?IsOpenDoor@CGameScriptThing@@UBE_NXZ	008d0820	008d0820	respell_batch C_OTHTAB_1: the PDB spelling, bound by 008d0820
+add	?MsgWhoHitMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ	008d1890	008d1890	respell_batch C_OTHTAB_1: the PDB spelling, bound by 008d1890
+add	?MsgWhoTalkedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ	008d1b80	008d1b80	respell_batch C_OTHTAB_1: the PDB spelling, bound by 008d1b80
+add	?MsgWhoExpressedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ	008d1dd0	008d1dd0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 008d1dd0
+add	?MsgWhoKnockedMeOut@CGameScriptThing@@UBE?AVCScriptThing@@XZ	008d21b0	008d21b0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 008d21b0
+add	?GetScriptCounter@CGameScriptThing@@UAEJXZ	008d4690	008d4690	respell_batch C_OTHTAB_1: the PDB spelling, bound by 008d4690
+add	?ModifyHeroStats@CKnockedThingUnconscious@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z	008f5bf0	008f5bf0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 008f5bf0
+add	?ModifyHeroStats@CKilledThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z	008f5c20	008f5c20	respell_batch C_OTHTAB_1: the PDB spelling, bound by 008f5c20
+add	??_GCSystemManager@@UAEPAXI@Z	009a75a0	009a75a0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 009a75a0
+add	??_GCDefinitionManager@@UAEPAXI@Z	009b9270	009b9270	respell_batch C_OTHTAB_1: the PDB spelling, bound by 009b9270
+add	??_GCACompressor@@UAEPAXI@Z	009c6f40	009c6f40	respell_batch C_OTHTAB_1: the PDB spelling, bound by 009c6f40
+add	?DeleteMicroThread@MicroThread@@YIXPAVMicroThreadInfo@1@@Z	009d8640	009d8640	respell_batch C_OTHTAB_1: the PDB spelling, bound by 009d8640
+add	??_GCJoystick@@UAEPAXI@Z	009e4980	009e4980	respell_batch C_OTHTAB_1: the PDB spelling, bound by 009e4980
+add	??_GCResourceList@@UAEPAXI@Z	009fc700	009fc700	respell_batch C_OTHTAB_1: the PDB spelling, bound by 009fc700
+add	??_GCResourceBank@@UAEPAXI@Z	009fc750	009fc750	respell_batch C_OTHTAB_1: the PDB spelling, bound by 009fc750
+add	??1CHandleBasedMemoryPool@@UAE@XZ	00a02db0	00a02db0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a02db0
+add	??_GCHandleBasedMemoryPool@@UAEPAXI@Z	00a03aa0	00a03aa0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a03aa0
+add	??0CSystemFont@@QAE@XZ	00a0a8f0	00a0a8f0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a0a8f0
+add	??_GCRenderManagerCore@@UAEPAXI@Z	00a0b590	00a0b590	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a0b590
+add	??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z	00a14b40	00a14b40	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a14b40
+add	?AddNewClassType@CNavigatorManager@@UAEXABVCClassTypeInit@@@Z	00a17590	00a17590	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a17590
+add	??_GCNavigatorManager@@UAEPAXI@Z	00a175a0	00a175a0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a175a0
+add	?MoveToNavLineOfSightProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	00a18f00	00a18f00	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a18f00
+add	?CalculateRouteFromTo@CNavigatorFlyer@@UAEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@@Z	00a18f20	00a18f20	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a18f20
+add	?CreateLineList@CNavigatorBase@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	00a19ac0	00a19ac0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a19ac0
+add	??_GCNavigatorFlyer@@UAEPAXI@Z	00a19b20	00a19b20	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a19b20
+add	?CreateLineList@CNavigatorAStar@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	00a1bfc0	00a1bfc0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a1bfc0
+add	?CreateLineList@CSteeringAgent@@QAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	00a1b470	00a1bfc0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a1bfc0
+add	??_GCNavigatorAStar@@UAEPAXI@Z	00a224d0	00a224d0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a224d0
+add	??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z	00a2aa80	00a2aa80	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a2aa80
+add	??0CACompressor@@QAE@PAXJ@Z	00a3ae70	00a3ae70	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a3ae70
+add	??0CASuspendableProcess@@QAE@_NJM@Z	00a445d0	00a445d0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a445d0
+add	?ThreadEntry@CSuspendableProcessMicrothread@@CAXPAX@Z	00a446a0	00a44740	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a44740
+add	?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@Q6AXPAX@ZQAX@Z	009d8710	00a44740	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a44740
+add	?Restart@CSuspendableProcessMicrothread@@UAEXXZ	00a447d0	00a447d0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a447d0
+add	??_GCSuspendableProcessMicrothread@@MAEPAXI@Z	00a44a40	00a44a40	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a44a40
+add	??_GC3DAnimationStats@@UAEPAXI@Z	00a555a0	00a555a0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a555a0
+add	??0CMovableResourceMemoryPool@@QAE@XZ	00a62e20	00a62e20	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a62e20
+add	?CanMoveResource@CMovableResourceMemoryPool@@MAE_NPAXJ@Z	00a62f70	00a62f70	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a62f70
+add	??_GCMovableResourceMemoryPool@@UAEPAXI@Z	00a62f90	00a62f90	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a62f90
+add	?SetHasInputFocus@CKeyboard@@UAEX_N@Z	00a66ac0	00a66ac0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a66ac0
+add	?SetPos@CMouseDX@@UAEXPBVC2DVector@@@Z	00ab4700	00ab4700	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00ab4700
+add	?SetExclusiveMode@CMouseDX@@UAE_N_N@Z	00ab5710	00ab5d00	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00ab5d00
+add	??_GCMouseDX@@UAEPAXI@Z	00ab5fa0	00ab5fa0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00ab5fa0
+add	??1CKeyboardDX@@UAE@XZ	00ab5fc0	00ab5fc0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00ab5fc0
+add	_GUID_SysKeyboard	012aca94	00ab64e0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00ab64e0
+add	?SetExclusiveMode@CKeyboardDX@@UAE_N_N@Z	00ab6450	00ab64e0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00ab64e0
+add	_c_dfDIKeyboard	012ae004	00ab64e0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00ab64e0
+add	??_GCKeyboardDX@@UAEPAXI@Z	00ab6a50	00ab6a50	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00ab6a50
+add	??1CJoystickDX@@UAE@XZ	00ab6a90	00ab6a90	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00ab6a90
+add	?GetJoystickDeviceNumber@CJoystickDX@@UBEJXZ	00ab7900	00ab7900	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00ab7900
+add	?AddRumble@CJoystickDX@@UAEXJABVCInitRumble@CJoystick@@_N@Z	00ab7930	00ab7930	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00ab7930
+add	?ClearAllRumbles@CJoystickDX@@UAEXXZ	00ab7940	00ab7940	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00ab7940
+add	??_GCJoystickDX@@UAEPAXI@Z	00ab7950	00ab7950	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00ab7950
+add	??0CEngineSceneEnumerator@@QAE@XZ	00b31d80	00b31d80	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00b31d80
+add	??_GCEngineSceneEnumerator@@UAEPAXI@Z	00b31dc0	00b31dc0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00b31dc0
+add	?ResetVisibilityRatios@CEnginePrimitiveRenderer@@AAEXXZ	00b320a0	00b320a0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00b320a0
+add	?EnumerateScene@CEngineScene@@QAEXAAVCEngineSceneEnumerator@@@Z	00b93290	00b320a0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00b320a0
+add	??0CEngineSceneEnumeratorResetVisibilityRatio@@QAE@W4EEngineOcclusionLayer@@@Z	00b36c00	00b36c00	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00b36c00
+add	??_GCEngineSceneEnumeratorResetVisibilityRatio@@UAEPAXI@Z	00b36c20	00b36c20	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00b36c20
+add	?ProcessPrimitive@CEngineSceneEnumeratorResetVisibilityRatio@@UAEXAAVCEngineInternalPrimitiveBase@@@Z	00b900a0	00b900a0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00b900a0
+add	??_GCASuspendableProcess@@UAEPAXI@Z	00a44a20	00a44a20	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a44a20
+add	??_GCKeyboard@@UAEPAXI@Z	00a66ae0	00a66ae0	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a66ae0
+add	??_GCTextureManager@@UAEPAXI@Z	00a6c000	00a6c000	respell_batch C_OTHTAB_1: the PDB spelling, bound by 00a6c000

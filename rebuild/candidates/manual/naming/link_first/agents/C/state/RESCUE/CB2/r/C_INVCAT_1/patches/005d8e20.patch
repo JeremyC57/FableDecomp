@@ -1,0 +1,54 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_RemoveFromInventory_005d8e20.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_RemoveFromInventory_005d8e20.cpp
+index d0965cf..68ef798 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_RemoveFromInventory_005d8e20.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_RemoveFromInventory_005d8e20.cpp
+@@ -1,28 +1,23 @@
+-// CTCInventoryItem::RemoveFromInventory  retail 0x005d8e20
+-// __fastcall void(CTCInventoryItem* this)
+-
+-struct COwner
+-{
+-    // non-virtual member called at 0x5bc499, __fastcall, one int arg
+-    void Release(int slot);
+-};
+-
+-class CTCInventoryItem
+-{ public:
+-    int    field0;      // +0x00
+-    int    slot;        // +0x04  (arg pushed to the call)
+-    int    field8;      // +0x08
+-    int    fieldC;      // +0x0C
+-    COwner* owner;      // +0x10  (this for the call; zeroed after)
+-
+-    void RemoveFromInventory();
+-};
+-
++// CTCInventoryItem::RemoveFromInventory() -- takes the item's thing out of its inventory and forgets the inventory
++// Leaf: ?RemoveFromInventory@CTCInventoryItem@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005D8E20. Callee: CTCInventoryBase::RemoveItemFromInventory(CThing&) 0x005BC499 (protected).
++// Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYITEM
++#define FABLE_RETAIL_GIVE_ITEM_ACTION_PASS26
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_ITEM_FRIEND
++#include "engine/NInventory_CTCInventoryBase.h"
++#include "engine/CTCInventoryItem.h"
+ void CTCInventoryItem::RemoveFromInventory()
+ {
+-    if (this->owner != 0)
+-    {
+-        this->owner->Release(this->slot);
+-        this->owner = 0;
++    if (PInventory) {
++        PInventory->RemoveItemFromInventory(*ParentThing);
++        PInventory = 0;
+     }
+-}
+\ No newline at end of file
++}

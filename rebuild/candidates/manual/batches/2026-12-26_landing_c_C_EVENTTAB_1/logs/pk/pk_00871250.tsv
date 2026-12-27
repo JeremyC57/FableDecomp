@@ -1,0 +1,5 @@
+# leaf ?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$IS_THING_ALIVE@PBVCThingCreatureBase@@@@YI_NABQBVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetPCreature@CCreatureActionBase@@QAEPBVCThingCreatureBase@@XZ

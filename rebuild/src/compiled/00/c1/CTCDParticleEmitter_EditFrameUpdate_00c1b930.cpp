@@ -1,16 +1,10 @@
-// slot4 is at vtable offset 0x10 => it is the 5th virtual (index 4).
-// Model with a class carrying 5 virtuals; the 5th takes one int by value.
-struct Obj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4(int a);   // vtbl+0x10
-};
+// CForwardingFileManager::ReleaseFileObject: deletes a wrapper (0x00C33050 hands itself over). Descriptive.
+// Leaf: ?ReleaseFileObject@CForwardingFileManager@@QAEXPAVCAudioFile@@@Z
+// Naming (R1, 2026-12-24): the self was ?EditFrameUpdate@@YGXPAUObj@@@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1B930.
+#include "libpk/CForwardingAudioFile.h"
 
-void __stdcall EditFrameUpdate(Obj* p)
+void CForwardingFileManager::ReleaseFileObject(CAudioFile* file)
 {
-    if (p) {
-        p->v4(1);
-    }
+    delete file;
 }

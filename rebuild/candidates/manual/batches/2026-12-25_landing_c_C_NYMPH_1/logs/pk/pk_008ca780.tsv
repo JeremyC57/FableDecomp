@@ -1,0 +1,9 @@
+# leaf ??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_NymphTeleportLimboBase@@UAE@XZ
+EQ	EQ	008ca7c0	b,c	strong	58	58	n	n	??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@0@Z
+EQ	EQ	008ca800	b,c	strong	90	90	n	n	??0CCreatureAction_NymphTeleportIntoLimbo@@QAE@AAVCThingCreatureBase@@@Z
+EQ	EQ	008ca860	b,c	strong	96	96	n	n	??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@AAVCThingCreatureBase@@PBVC3DVector@@@Z
+EQ	EQ	008ca960	b,c	pickany	30	30	n	y	??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z
+EQ	EQ	008ca9c0	b,c	pickany	30	30	n	n	??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z
+EQ	EQ	008ca9e0	b,c	pickany	30	30	n	n	??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z

@@ -1,0 +1,4 @@
+owner	target	X	P	reason
+00c37970	00c47300	?CTCOnHeroPush_ProcessStateTransition@CObject_00c47300@@QAEXXZ	?Update@CAmbientSource@@QAEXXZ	header policy: gains SHARED_HEADER_AVAILABLE CAmbientSource (libpk/CAmbientSource.h)
+00c31e80	012b4e00	??_7T@@6B@	??_7IDataStream@@6B@	not edited
+00c31e90	012b4e00	??_7CVtable_012b4e00@@6B@	??_7IDataStream@@6B@	not edited

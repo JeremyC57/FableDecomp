@@ -23,12 +23,9 @@ struct CDefPointerVillageMemberDef {
     CDefPointerVillageMemberDef() : Object(0) { }
 };
 
-struct CIntelligentPointer {
-    void* __vftable;                        // +0x00
-    void* PData;                            // +0x04
-    CIntelligentPointer(CThing* thing);     // 0x004A96F0
-};
-
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE   // 0x004A96F0
+#include "engine/CIntelligentPointer.h"
 class CTCVillageMember : public CTCBase {
 // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
@@ -41,7 +38,7 @@ public:
     virtual bool IsComponentSerialisable() const;
  public:
     CDefPointerVillageMemberDef PDef;       // +0x0C
-    CIntelligentPointer         PVillage;   // +0x10
+    CIntelligentPointer<CThing>  PVillage;   // +0x10
     unsigned __int64            VillageUID; // +0x18
     CTCVillageMember(CThing& thing);
     public: virtual ~CTCVillageMember();   // its own function in retail

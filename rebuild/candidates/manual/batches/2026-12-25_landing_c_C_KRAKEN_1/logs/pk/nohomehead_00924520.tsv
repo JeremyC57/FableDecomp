@@ -1,0 +1,10 @@
+??$GetTC@VCTCKraken@@@CThing@@QAE_NPAPAVCTCKraken@@@Z
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+??1CCreatureAction_KrakenLowAttackLoop@?A0x7ce05c33@@UAE@XZ
+??1CCreatureAction_KrakenLowAttackOutOf@?A0x7ce05c33@@UAE@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ
+??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+?IsDead@CThing@@QBE_NXZ
+?end@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@XZ

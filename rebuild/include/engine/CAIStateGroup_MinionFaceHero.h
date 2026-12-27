@@ -30,7 +30,14 @@ private:
     // ?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ (Ego_r.pdb + FableWin.pdb; public virtual): CAIStateGroupBase::Update is pure, so
     // without it the class is abstract. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONFACEHERO_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FEFB9), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_MinionFaceHero();                                       // 0x008FEFB9
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONFACEHERO_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+public:
+    virtual void Cleanup();                                                      // slot 9  0x00935530
+public:
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
     public: virtual void Update();
 #endif

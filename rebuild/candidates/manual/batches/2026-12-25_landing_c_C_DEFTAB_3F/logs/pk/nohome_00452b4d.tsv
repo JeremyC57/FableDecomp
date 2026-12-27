@@ -1,0 +1,5 @@
+??0?$CPersistTraits@VCCombatAbilityData@@@@QAE@XZ
+??1?$CPersistTraits@VCCombatAbilityData@@@@QAE@XZ
+??1CCombatAbilityData@@UAE@XZ
+?TransferBinaryIn@?$CPersistTraits@VCCombatAbilityData@@@@QAEXAAVCMemoryDataInputStream@@AAVCCombatAbilityData@@@Z
+?TransferBinaryOut@?$CPersistTraits@VCCombatAbilityData@@@@QAEXAAVCDataOutputStream@@ABVCCombatAbilityData@@@Z

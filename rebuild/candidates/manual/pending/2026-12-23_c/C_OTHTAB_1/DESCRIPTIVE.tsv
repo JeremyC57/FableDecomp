@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+delete	008116d0	??1CEventShownItem@@QAE@XZ		was:??1CEventShownItem@@QAE@XZ C_OTHTAB_1: now ??1CEventShownItem@NEntityEvents@@UAE@XZ (Ego_r.pdb Ego_d.pdb FableWin.pdb)
+replace	012ae004	_c_dfDIKeyboard	sdk:dinput.h	DirectX SDK header dinput.h, line 634 of the Summer 2004 SDK: extern "C" const DIDATAFORMAT c_dfDIKeyboard; passed to IDirectInputDevice8W::SetDataFormat by the keyboard constructor 0x00AB5FC0; beside _c_dfDIMouse 0x012ADBF4 of the same library; in no PDB name set; was:?c_dfDIKeyboard@@3QBEB C_OTHTAB_1

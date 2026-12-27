@@ -1,18 +1,5 @@
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-#pragma optimize("t", on)
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CCreatureActionBase {
-public:
-    virtual ~CCreatureActionBase();   // 0x00693EF0
-};
-void* __fastcall CCreatureAction_PlayerInteractionGreet_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
-{
-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 168))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    ((CCreatureActionBase*)(action))->CCreatureActionBase::~CCreatureActionBase();
-    if (flags & 1)
-        operator delete(action);
-    return action;
-}
+// CCreatureAction_PlayerInteractionGreet::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCCreatureAction_PlayerInteractionGreet@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0062DB90, 43 bytes, thiscall, `ret 4`; slot 0 of the class table 0x012592D4 (RTTI .?AVCCreatureAction_PlayerInteractionGreet@@). Name: FableWin.pdb.
+// Unit (account C, 2026-12-25): the file of the constructor 0x0062DAD0, whose object emits the class table and with it this function (no code of its own).
+#include "../src/compiled/00/62/CCreatureActionPlayerInteractionGreet_CCreatureActionPlayerInteractionGreet_0062dad0.cpp"

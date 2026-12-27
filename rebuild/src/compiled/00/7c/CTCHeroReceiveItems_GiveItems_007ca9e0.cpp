@@ -1,5 +1,5 @@
 // CTCHeroReceiveItems::GiveItems(const vector<pair<long, CCharString> >& items, CThing& container, bool sendMessage) -- create each positive-def item at the hero, put it in limbo and queue it for display, then remember the container and start the display at its position
-// Leaf: GiveItems
+// Leaf: ?GiveItems@CTCHeroReceiveItems@@QAEXABUCGiveItemVector@@AAVCThing@@_N@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007CA9E0, 334 bytes (+ int3 padding), `ret 0Ch`, `and esp,-8` frame.
 //   Ego_r.pdb: `?GiveItems@CTCHeroReceiveItems@@QAEXABV?$vector@U?$pair@JVCCharString@@@std@@...@std@@AAVCThing@@_N@Z`.
@@ -16,6 +16,8 @@
 //   container is stored by assigning a CIntelligentPointer<CThing> temporary.
 // Layout: retail CTCHeroReceiveItems as the landed ctor 0x007CA830 (Items +0x0c, SendMessage +0x28, PContainer +0x29;
 //   the intelligent-pointer class is 1-aligned); retail CThing dead bit +0x91.
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
 #include <stddef.h>
 class CThing;
 class CThingObject;
@@ -41,26 +43,10 @@ class CTCBase { public:
     bool IsInGlobalUpdateTCs;                           // +0x09
 };
 #pragma pack(push, 1)
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseObject* m_pItem;                               // +0x04
-    CBaseIntelligentPointer();                          // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
-    CBaseObject* GetPItem() const;                           // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                        // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtables 0x0125A858 / 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer() { }
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)((CThing*)item)); }
-    CIntelligentPointer(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = ((CThing*)other.GetPItem());
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
 template <class T1, class T2> struct pair {
     T1 first;
     T2 second;
@@ -100,7 +86,9 @@ class CTCHeroReceiveItems : public CTCBase { public:
     bool ForceClear;                                    // +0x27
     bool SendMessage;                                   // +0x28
     CIntelligentPointer<CThing> PContainer;             // +0x29
+private:
     void PrepareToShowItems(const C3DVector& position); // 0x007CA670
+public:
     void GiveItems(const CGiveItemVector& items, CThing& container, bool sendMessage);
 };
 

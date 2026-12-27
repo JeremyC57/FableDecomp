@@ -85,6 +85,19 @@ public:
 public:
     virtual bool WorldUpdate();                                          // slot 19, 0x0083D060
 #endif
+#ifdef FABLE_RETAIL_CTHINGMARKER_OVERRIDES
+    // Opt-in (account C, 2026-12-26, rows 0x0052AD00 / 0x0083D460): the overrides of the class table 0x01245524 that have no switch of their own above.
+    // Slots from Fable.exe, spellings and access from both PDBs. Declarations and one empty body, no layout change.
+public:
+    virtual bool DrawGetEditDrawInfo(float, class CEditEngineDrawInfo*) const;   // slot 25, 0x0083D070
+#ifndef FABLE_RETAIL_CTHINGMARKER_DRAW_PASS29
+    virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);   // slot 36, 0x0083D2E0
+#endif
+#ifndef FABLE_RETAIL_CTHINGMARKER_DEFINITION
+    virtual unsigned long GetProperties() const;                         // slot 48, 0x0083D280
+#endif
+    virtual void ModifyHealth(float, bool) { }                           // slot 59, 0x00529C20 (written in the class: both PDBs have it in thing_manager.obj)
+#endif
 };
 FABLE_STATIC_ASSERT_AT(66, sizeof(CThingMarker)==0xd0);
 #endif

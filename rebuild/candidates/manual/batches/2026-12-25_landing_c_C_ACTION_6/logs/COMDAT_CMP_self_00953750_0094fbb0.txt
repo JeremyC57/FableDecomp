@@ -1,0 +1,8 @@
+selection	2	2	same
+size	32	32	same
+value	0	0	same
+bytes	4b98fd6567beaeac0bcdaaa3cd8952e0b4098d47	4b98fd6567beaeac0bcdaaa3cd8952e0b4098d47	same
+relocs	2	2	same
+  reloc	+10	type 20	??0CCreatureAction_DragonFireBlastBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  reloc	+16	type 6	??_7CCreatureAction_DragonFireBlastForward@@6B@
+IDENTICAL

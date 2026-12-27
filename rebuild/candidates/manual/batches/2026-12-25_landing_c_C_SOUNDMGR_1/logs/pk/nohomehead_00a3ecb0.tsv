@@ -1,0 +1,8 @@
+??0?$_List_iterator@PAVCSoundEmitterLH@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@PAVCSoundEmitterLH@@@std@@QBEAAPAVCSoundEmitterLH@@XZ
+??F?$_List_iterator@PAVCSoundEmitterLH@@@std@@QAEAAU01@XZ
+?_M_create_node@?$list@PAVCSoundEmitterLH@@V?$allocator@PAVCSoundEmitterLH@@@std@@@std@@QAEPAU?$_List_node@PAVCSoundEmitterLH@@@2@ABQAVCSoundEmitterLH@@@Z
+?back@?$list@PAVCSoundEmitterLH@@V?$allocator@PAVCSoundEmitterLH@@@std@@@std@@QAEAAPAVCSoundEmitterLH@@XZ
+?end@?$list@PAVCSoundEmitterLH@@V?$allocator@PAVCSoundEmitterLH@@@std@@@std@@QAE?AU?$_List_iterator@PAVCSoundEmitterLH@@@2@XZ
+?insert@?$list@PAVCSoundEmitterLH@@V?$allocator@PAVCSoundEmitterLH@@@std@@@std@@QAE?AU?$_List_iterator@PAVCSoundEmitterLH@@@2@U32@ABQAVCSoundEmitterLH@@@Z
+?push_back@?$list@PAVCSoundEmitterLH@@V?$allocator@PAVCSoundEmitterLH@@@std@@@std@@QAEXABQAVCSoundEmitterLH@@@Z

@@ -1,0 +1,11 @@
+old_symbol	target
+??0CCreatureAction_AlertAllNearbyToThing@@QAE@PAVCThingCreatureBase@@JJ@Z	00842370
+??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z	00842570
+??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@11J_NJJ@Z	00842740
+??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@_NJJ@Z	00842960
+??0CCreatureAction_DowseFire@@QAE@PAVCThingAICreature@@PAVCThingBuilding@@K@Z	00843790
+??0CCreatureAction_FireMissileTest@@QAE@PAVCThingCreatureBase@@PBVCThing@@JPAVCAnimationEntry@@MJJ@Z	008d5200
+??0CCreatureAction_FireMissileTest@@QAE@PAVCThingCreatureBase@@JPAVCAnimationEntry@@MJJ@Z	008d5280
+?FetchGoods@CAIStateGroup_MoveGoodsBase@@QAE_NV?$CIntelligentPointer@VCThing@@@@MUCLongVector@@PAUCAIFilterBase@@PAVCThing@@@Z	00915890
+??0CCreatureAction_PickUpGoods@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z	00916590
+?Get@CAIFilterBase@@QAE_NXZ	00916a50

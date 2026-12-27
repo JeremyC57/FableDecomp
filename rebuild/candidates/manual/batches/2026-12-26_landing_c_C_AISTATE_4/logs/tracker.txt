@@ -1,0 +1,35 @@
+moves 32 expected 32
+
+MOVE	00900216	rtti_identified	->	agree_pdb	1	?IsStateGroupStillValid@CAIStateGroup_SitInPub@@MBE_NXZ
+MOVE	0090021b	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_SitInPub@@UAEPAXI@Z
+MOVE	0090043a	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_FollowPlayer@@UAEPAXI@Z
+MOVE	00900576	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_BalverineJumpAtFleeingEnemy@@UAEPAXI@Z
+MOVE	009006c1	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_JackDragon@@UAEPAXI@Z
+MOVE	009008e9	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_BriarRose@@UAEPAXI@Z
+MOVE	00900937	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_BriarRoseWillUse@@UAEPAXI@Z
+MOVE	00900adb	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionReactToTrespassing@@UAEPAXI@Z
+MOVE	00900e42	rtti_identified	->	agree_pdb	1	?GetStateGroupType@CAIStateGroup_CreatureRangedCombat2@@MBE?AW4EAIStateGroupType@@XZ
+MOVE	00900e46	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_CreatureRangedCombat2@@UAEPAXI@Z
+MOVE	00900f27	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_RangedCombatUsePreferredFirePoint@@UAEPAXI@Z
+MOVE	00900f86	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@UAEPAXI@Z
+MOVE	00900fd4	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_ReactToDeadLeader@@UAEPAXI@Z
+MOVE	0090124e	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_BanditKingCharge@@UAEPAXI@Z
+MOVE	0090129c	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_BanditKingLunge@@UAEPAXI@Z
+MOVE	009012ea	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_BanditKingThrowWeapons@@UAEPAXI@Z
+MOVE	00901386	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_IceTrollPoundGroundAttack@@UAEPAXI@Z
+MOVE	009013d4	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_IceTrollIcicleAssault@@UAEPAXI@Z
+MOVE	009014b4	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_MinionFollowThing@@UAEPAXI@Z
+MOVE	009018f3	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_Thunder@@UAEPAXI@Z
+MOVE	0090190f	split_unknown	->	agree_pdb	1	??1CAIStateGroup_Thunder@@UAE@XZ
+MOVE	00901ead	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_SummonerSummon@@UAEPAXI@Z
+MOVE	00903046	split_fixable	->	agree_pdb	1	??1CAIStateGroup_JackOfBladesBase@@UAE@XZ
+MOVE	00903249	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_JackOfBladesStage1@@UAEPAXI@Z
+MOVE	00903265	split_unknown	->	agree_pdb	1	??1CAIStateGroup_JackOfBladesStage1@@UAE@XZ
+MOVE	00903296	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_JackOfBladesStage2@@UAEPAXI@Z
+MOVE	0090343a	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_ScorpionKing@@UAEPAXI@Z
+MOVE	00903456	split_unknown	->	agree_pdb	1	??1CAIStateGroup_ScorpionKing@@UAE@XZ
+MOVE	0091e970	rtti_identified	->	agree_pdb	1	?InitStateGroup@CAIStateGroup_CreatureRangedCombat2@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+MOVE	0094b730	split_unknown	->	agree_pdb	1	?IsPubTime@CAIStateGroup_SitInPub@@ABE_NXZ
+MOVE	009580e0	split_fixable	->	agree_pdb	1	?IsStillRunnable@CAIStateGroup_MinionReactToTrespassing@@AAE_N_N@Z
+MOVE	00958720	rtti_identified	->	agree_pdb	1	?IsRunnable@CAIStateGroup_MinionReactToTrespassing@@UAE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

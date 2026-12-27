@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/73/CTCSpotLight_FrameUpdate_00731bf0.cpp
++++ b/rebuild/src/compiled/00/73/CTCSpotLight_FrameUpdate_00731bf0.cpp
+@@ -11,6 +11,7 @@
+ // unrounded product); the speed is a named float copied before the calls; the clamp is `if (< low) low; else if (> 1) 1`
+ // with the accumulated value kept on the x87 stack.
+ #include "engine/CTCSpotLight.h"
++
+ struct CSpotLightInfo {
+     unsigned char _pad00[0x10];
+     float Flicker;                                      // +0x10
+@@ -20,8 +21,9 @@
+     float Flicker;                                      // +0x38
+     float FlickerSpeed;                                 // +0x3c
+ };
+-class CTCBase { public:                                        // the engine header flattens the CTCBase part; only this call is modelled
+-    unsigned long* GetPLocalSeed();                     // 0x00686DB0
++class CTCBase { protected:                                        // the engine header flattens the CTCBase part; only this call is modelled
++    unsigned long* GetPLocalSeed() const;
++    friend void __fastcall CTCSpotLight_FrameUpdate(CTCSpotLight* light);                     // 0x00686DB0
+ };
+ float __fastcall GFFloatRandom(float range, unsigned long* seed);  // 0x004978A0
+ 
+@@ -39,4 +41,4 @@
+         else if (light->AccumilativeFlickerFactor > 1.0f)
+             light->AccumilativeFlickerFactor = 1.0f;
+     }
+-}
+\ No newline at end of file
++}

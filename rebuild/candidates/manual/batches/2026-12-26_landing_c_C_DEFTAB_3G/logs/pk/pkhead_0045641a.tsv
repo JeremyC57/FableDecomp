@@ -1,0 +1,4 @@
+# leaf ??1CAppearanceModifierDef@@UAE@XZ  source_a=yes  
+EQ	EQ	0046fedb	b,c	pickany	14	14	n	n	??1CAppearanceModifierGraphics@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+NEQ	NEQ	0042d9a0	c	pickany	34	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z

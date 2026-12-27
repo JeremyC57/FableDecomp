@@ -19,8 +19,12 @@ public:
 private:
  void Construct(const C3DVector&);
 public:
+#ifndef FABLE_RETAIL_CTCDINTERNALMARKER_IMPLICIT_DTOR
  virtual ~CTCDInternalMarker();
+#else
+ // Opt-in (row 0x004D85E3, the deleting destructor): no user-declared destructor. Retail's deleting destructor calls ~CTCBase 0x00686830, so the class has only the compiler-generated one.
+#endif
  CTCDInternalMarker& operator=(const CTCDInternalMarker&);
 };
-FABLE_STATIC_ASSERT(sizeof(CTCDInternalMarker)==12);
+FABLE_STATIC_ASSERT_AT(25, sizeof(CTCDInternalMarker)==12);
 #endif

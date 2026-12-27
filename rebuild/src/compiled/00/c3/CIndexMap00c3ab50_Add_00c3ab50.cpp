@@ -13,13 +13,12 @@
 //   returned stream pointer; `new` + constructor is null-checked and the result (or 0) goes straight to Insert.
 void* __cdecl operator new(unsigned int size);                 // 0x00BFEA1A
 
-// NF53: the log is the shared libpk CLoadLog (libpk/CScriptHost.h: ?AddMessage@CLoadLog@@QAEAAVCString@@XZ 0x00C307E0, returning
+// NF53: the log is the shared libpk CLoadLog (libpk/CLoadLog.h: ?AddMessage@CLoadLog@@QAEAAVCString@@XZ 0x00C307E0, returning
 //   the new line's CString by reference) and the string the shared engine/CString.h (FABLE_RETAIL_CSTRING_BUILDERS appenders);
 //   was the CMessageLog_00c3ab50 / local CString stand-ins.
-#define FABLE_RETAIL_CSEGMENTFILE_DEFERRED_BANK_PASS23
 #define FABLE_RETAIL_CLOADLOG_MESSAGE_PASS23
 #define FABLE_RETAIL_CSTRING_BUILDERS
-#include "libpk/CScriptHost.h"
+#include "libpk/CLoadLog.h"
 
 struct SIndexNode_00c3ab50 {                           // 8 bytes
     void* m_pValue;                                         // +0x00

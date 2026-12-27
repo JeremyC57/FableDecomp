@@ -1,0 +1,2 @@
+HOME_CHANGE 009ffb50 NODUPLICATES -> ANY, as measured (compiler-generated default constructor in both PDBs; the class has no Alloc factory, so its empty body stands in the class (home_change.py MAY list))
+HOME_CHANGE 00a00600 NODUPLICATES -> ANY, as measured (inline constructor in the class body: Fable.exe expands it in two other source files, at 0x009FE3A2 (lib_graphic_data_bank) and in the texture manager; FableWin.pdb has it as function 333 of engine_surface_composition_manager.obj, among those made on demand (home_change.py MAY list))

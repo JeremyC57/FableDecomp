@@ -1,0 +1,11 @@
+selection	2	2	same
+size	45	45	same
+value	0	0	same
+bytes	7e8f946691e3d81b6396032f93465380bc528ba6	7e8f946691e3d81b6396032f93465380bc528ba6	same
+relocs	5	5	same
+  reloc	+a	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+12	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+1a	type 20	??1CCharString@@QAE@XZ
+  reloc	+21	type 6	??_7CAnimFilterBase@@6B@
+  reloc	+29	type 20	??1CModeStandBase@@UAE@XZ
+IDENTICAL

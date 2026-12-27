@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/92/CAIStateGroupSetupWares_InitCreaturePosition_00927ea0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupSetupWares_InitCreaturePosition_00927ea0.cpp
+@@ -66,7 +66,8 @@
+     bool IsOpeningHours() const;                    // 0x00773950
+     void RemoveStockItemsFromShop();            // 0x00773E10
+     void StockDisplay();                        // 0x00774C60
+-    void SetStockState(long state);             // 0x00773C00
++    enum ESTOCK_STATE { STOCKED_YES = 0, STOCKED_NO = 1, STOCKED_DONTKNOW = 2 };   // both PDBs, engine/CTCShop.h
++    void SetStockState(ESTOCK_STATE state);             // 0x00773C00
+     bool IsPermanentlyStocked() const;                // 0x007721A0
+ };
+ class CTCShopKeeper { public:                          // interface type 0x90 component
+@@ -83,7 +84,7 @@
+             if (shop->IsOpeningHours()) {
+                 shop->RemoveStockItemsFromShop();
+                 shop->StockDisplay();
+-                shop->SetStockState(0);
++                shop->SetStockState(CTCShop::STOCKED_YES);
+             } else if (!shop->IsPermanentlyStocked()) {
+                 shop->RemoveStockItemsFromShop();
+             }

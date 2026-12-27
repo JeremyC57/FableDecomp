@@ -1,0 +1,2 @@
+table	slot	home	symbol	unit	copy_sha1	reason
+0123675c	0	00485420	??_GCMemoryDataInputStream@@UAEPAXI@Z	00993b50	01ce069deea023d405108990774195e2c60b8b84	owner 2026-12-26 "Allow both if retail supports them"; in the range of lib_data_stream.obj Fable.exe expands ~CDataStream 14 times and calls it 0 times, outside it 91 calls and 0 expansions (Ego_r.pdb 12/0, 141/0); hash computed by the coordinator from the 34 objects of the draft C_STREAMCTOR_1

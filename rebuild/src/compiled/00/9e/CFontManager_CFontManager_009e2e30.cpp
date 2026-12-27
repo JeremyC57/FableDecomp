@@ -1,8 +1,8 @@
 // CFontManager::CFontManager(const CCharString& fontBankName, const CCharString& streamingFontBankName) -- create the font and streaming-font data banks and their symbol maps, open each named bank and build its symbol map, then allocate the eight font vertex buffers
-// Leaf: ??0CFontManager
+// Leaf: ??0CFontManager@@QAE@ABVCCharString@@0@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009E2E30, 449 bytes, `ret 8`, vtable 0x0129BA38.
-// Callees: CBaseObject::CBaseObject 0x0099A2F0 (the catalog's NHeroInformationScreens::CBase label is a shared body),
+// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0 (the catalog's NHeroInformationScreens::CBase label is a shared body),
 //   operator new 0x00BFEA1A, CFontDataBank() 0x00A63630, CSymbolMap() 0x009E5200, CStreamingFontDataBank() 0x00A5F290,
 //   CCountedPointer<T>::Reset 0x009E3090 / 0x009B1F50 / 0x009E3100, CBankFile::CreateSymbolMap 0x009CC530,
 //   CStreamingFontDataBank::InitStreamingEntry 0x00A5EF50, CArray<CVertexBufferWin32*>::resize 0x009E3580,
@@ -23,10 +23,6 @@ class CCharString { public:
     CCharStringData* PStringData;
     bool IsEmpty() const { return PStringData == 0 || PStringData->Data.StringLength == 0; }
 };
-namespace N_0099a2f0 { struct CBaseObject {
-    CBaseObject();                                       // 0x0099A2F0
-    virtual ~CBaseObject();
-}; } using N_0099a2f0::CBaseObject;
 #include "engine/CCountedPointer.h"
 class CSymbolMap { public:
     unsigned char Data[0x24];
@@ -46,42 +42,14 @@ class CStreamingFontDataBank : public CBankFile { public:
     CStreamingFontDataBank();                            // 0x00A5F290
     void InitStreamingEntry(CSymbolMap& map);            // 0x00A5EF50
 };
-// NF149 (q4552): the existing local CVertexBufferWin32 model's Initialise is respelled in place on the PDB parameter types (Ego_r.pdb +
-// FableWin.pdb ?Initialise@CVertexBufferWin32@@QAE_NW4EVertexType@@JJKW4EVertexBufferPool@@@Z, the shared enum headers); it bound
-// ?Initialise@CVertexBufferWin32@@QAE_NJJJKJ@Z. The model stays local: moving it onto engine/CVertexBufferWin32.h makes the inlined buffer
-// constructor bind 0x0099A2F0 as ??0CBaseClassNonCopyable@@IAE@XZ beside CFontManager's own N_0099a2f0::CBaseObject base call (RELOC_IDENTITY);
-// CFontManager needs its own header port first (engine/CFontManager.h has no base / members yet).
+// The buffer classes come from engine/CVertexBufferWin32.h; CFontManager's base is CBaseClassNonCopyable (RTTI base list of Fable.exe),
+// so the base constructor 0x0099A2F0 and the buffer's inline constructor bind one name.
 #include "engine/EVertexType.h"
 #include "engine/EVertexBufferPool.h"
-struct IDirect3DVertexBuffer9;
-class CVertexCompressionParams { public:                        // 32 bytes
-    float Scale[4];
-    float Offset[4];
-    CVertexCompressionParams()
-    {
-        Scale[0] = 1.0f; Scale[1] = 1.0f; Scale[2] = 1.0f; Scale[3] = 1.0f;
-        Offset[0] = 0.0f; Offset[1] = 0.0f; Offset[2] = 0.0f; Offset[3] = 0.0f;
-    }
-};
-struct CVertexBufferBase : CBaseObject {                 // PDB, 0x34 bytes
-    IDirect3DVertexBuffer9*  PVertexBuffer;              // +0x04
-    unsigned long            Length;                     // +0x08
-    long                     Type;                       // +0x0c EVertexType
-    unsigned char            Stride;                     // +0x10
-    CVertexCompressionParams CompressionParams;          // +0x14
-    CVertexBufferBase() : Length(0), Type(0) { }
-    virtual ~CVertexBufferBase();
-};
-class CVertexBufferWin32 : public CVertexBufferBase { public:          // vtable 0x0129BA20
-    CVertexBufferWin32(long vertexType, long count, long stride, unsigned long usage, long pool)
-    {
-        PVertexBuffer = 0;
-        Stride = 0;
-        Initialise((EVertexType)vertexType, count, stride, usage, (EVertexBufferPool)pool);
-    }
-    virtual ~CVertexBufferWin32();
-    bool Initialise(EVertexType vertexType, long count, long stride, unsigned long usage, EVertexBufferPool pool);   // 0x00A63150
-};
+#define FABLE_RETAIL_CVERTEXBUFFERWIN32
+#define FABLE_RETAIL_CVERTEXBUFFERWIN32_CTOR_INITIALISE
+#define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL   // the copy of the base constructor in this object equals its home 0x009E27E0
+#include "engine/CVertexBufferWin32.h"
 template <class T> class CArray { public:
     T*   Data;
     long Size;
@@ -90,7 +58,7 @@ template <class T> class CArray { public:
     void resize(long size, const T& value);             // 0x009E3580
     T& operator[](long i) { return Data[i]; }
 };
-class CFontManager : public CBaseObject { public:                      // vtable 0x0129BA38
+class CFontManager : public CBaseClassNonCopyable { public:                      // vtable 0x0129BA38
     CCountedPointer<CFontDataBank>          PFontDataBank;            // +0x04
     CCountedPointer<CStreamingFontDataBank> PStreamingFontDataBank;   // +0x0c
     CCountedPointer<CSymbolMap>             PSymbols;                 // +0x14
@@ -122,5 +90,5 @@ CFontManager::CFontManager(const CCharString& fontBankName, const CCharString& s
     CurrentVB = 0;
     VertexBuffers.resize(8, 0);
     for (long i = 0; i < 8; ++i)
-        VertexBuffers[i] = new CVertexBufferWin32(0x144, 0x12c, 0x1c, 8, 1);
+        VertexBuffers[i] = new CVertexBufferWin32((EVertexType)0x144, 0x12c, 0x1c, 8, (EVertexBufferPool)1);
 }

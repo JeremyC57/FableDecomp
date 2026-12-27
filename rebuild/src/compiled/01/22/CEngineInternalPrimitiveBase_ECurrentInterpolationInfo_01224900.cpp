@@ -14,6 +14,7 @@
 //   has no shared header (engine/CIEngine.h forward-declares it): the PDB layout below, its constructor out of line as in retail.
 #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CLASS
 #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATIONINFO
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE
 #include "engine/CEngineInternalPrimitiveBase.h"
 
 class CEngineInterpolationInfoSet {                 // Ego_r.pdb, 12 bytes

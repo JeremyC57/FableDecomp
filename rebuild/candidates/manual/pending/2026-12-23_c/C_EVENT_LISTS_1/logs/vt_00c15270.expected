@@ -1,0 +1,10 @@
+00c15270.obj ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail 012b2848 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b2848: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b2848 from the landed bindings; stored by the instruction at 00c15186
+  BAD the address 012b2848 is no landed class table: only the kit binds it
+  4 OK 00c15270 ??_E?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2888 starts here, stored by the instruction at 00c15296
+00c15270.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_JACKOFBLADESUNBLOCKABLEMIDATTACKNOBLEND_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x008C27B0
+#endif
 public:
     virtual long GetAnimDelayTime() const;                                // slot 6 0x008C3AE0 ?GetAnimDelayTime@CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@UBEJXZ
     virtual long GetAnimationTransitionInTime() const;                    // slot 8 0x008C3AD0 ?GetAnimationTransitionInTime@CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@UBEJXZ
@@ -31,7 +36,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend) == 0x114);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend {

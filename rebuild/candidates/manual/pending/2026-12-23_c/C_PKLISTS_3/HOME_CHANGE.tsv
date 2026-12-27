@@ -1,0 +1,7 @@
+address	from	to	rule
+00c45660	NODUPLICATES	ANY	inline constructor of CAmbientEventList; stands in Fable.exe directly before the inline destructor and behind the template members of the same object (MAY list, A 2026-12-25)
+00c456b0	NODUPLICATES	ANY	inline destructor of CAmbientEventList; Fable.exe has it expanded in 0x00C44F80 (MAY list, A 2026-12-25)
+00c46ce0	NODUPLICATES	ANY	inline constructor of CRegionNodeList; stands in Fable.exe directly before the inline destructor and behind the template members of the same object (MAY list, A 2026-12-25)
+00c46d30	NODUPLICATES	ANY	inline destructor of CRegionNodeList; Fable.exe has it expanded in 0x00C46860 (MAY list, A 2026-12-25)
+00c47d10	NODUPLICATES	ANY	inline constructor of CAmbientTriggerList; Fable.exe has it expanded in 0x00C47340 (MAY list, A 2026-12-25)
+00c47d60	NODUPLICATES	ANY	inline destructor of CAmbientTriggerList; Fable.exe has it expanded in 0x00C473F0 (MAY list, A 2026-12-25)

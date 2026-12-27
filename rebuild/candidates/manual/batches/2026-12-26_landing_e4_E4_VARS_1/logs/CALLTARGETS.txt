@@ -1,0 +1,4 @@
+stand-in 004a0220 -> 006bd870 ?ResetMusicEntriesOffsets@CMusicManager@@QAEXXZ | home self ?ResetMusicEntriesOffsets@CMusicManager_006bd870@@QAEXXZ
+stand-in 0064f6dc -> 00438570 ?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ | home self ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
+stand-in 00b3b7f0 -> 00b2ad90 ?ProcessLoading@CEngineSurfaceCompositionManager@@QAEX_NN@Z | home self ?ProcessLoading@CEngineSurfaceCompositionManager_Retail@@QAEX_NN@Z
+CALLTARGETS E4_VARS_1: 338 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

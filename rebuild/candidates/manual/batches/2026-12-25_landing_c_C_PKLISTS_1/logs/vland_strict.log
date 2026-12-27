@@ -1,0 +1,248 @@
+addr       parity           behav  name
+00c22f40   MATCH            PASS   MorphToArray
+00c22f80   MATCH            PASS   Remove
+00c22fd0   MATCH            PASS   GetLast
+00c23000   MATCH            PASS   GetCount
+00c230a0   MATCH            PASS   IsEqual
+00c23100   MATCH            PASS   IsKeyLess
+00c23200   MATCH            PASS   IsEqual
+00c23260   MATCH            PASS   IsKeyLess
+00c23360   MATCH            PASS   IsLess
+00c235b0   MATCH            PASS   Add
+00c235f0   MATCH            PASS   GetItemByIndex
+00c23660   MATCH            PASS   MorphToArray
+00c236e0   MATCH            PASS   GetFirst
+00c23710   MATCH            PASS   Reserve
+00c23780   MATCH            PASS   MorphToTree
+00c23800   MATCH            PASS   GetLast
+00c23830   MATCH            PASS   GetCount
+00c238a0   MATCH            PASS   Find
+00c23900   MATCH            PASS   GetFirst
+00c23930   MATCH            PASS   Reserve
+00c245e0   MATCH            PASS   FindByKey
+00c24640   MATCH            PASS   IsKeyEqual
+00c24740   MATCH            PASS   FindByKey
+00c247a0   RELOCATION_MATCH PASS   IsKeyEqual
+00c248a0   MATCH            PASS   FindByKey
+00c24900   MATCH            PASS   IsKeyEqual
+00c24990   RELOCATION_MATCH PASS   ~PKCTRItemAdapter
+00c24a30   MATCH            PASS   TransferAllFrom
+00c24ae0   MATCH            PASS   IsLess
+00c24c80   MATCH            PASS   TransferAllFrom
+00c24e50   MATCH            PASS   FindByKey
+00c24fd0   MATCH            PASS   IsEqual
+00c25030   MATCH            PASS   IsKeyLess
+00c25d50   WARN STANDIN_LEAF ??M@YI_NABVCSampleRef@@0@Z (catalog global::operator<; names another function)
+00c25d50   RELOCATION_MATCH PASS   operator<
+00c300c0   MATCH            PASS   IsEqual
+00c30120   MATCH            PASS   IsKeyLess
+00c3b0b0   MATCH            PASS   GetKey
+00c3b4d0   RELOCATION_MATCH PASS   IsEqual
+00c3b540   RELOCATION_MATCH PASS   IsKeyLess
+01213050   RELOCATION_MATCH PASS   Unwind@01213050
+
+WINS: 40
+  00c22f40 MATCH PKCTRList<CStreamBuffer>::?MorphToArray@?$PKCTRList@UCStreamBuffer@@@@UAEXXZ
+  00c22f80 MATCH PKCTRList<CStreamBuffer>::?Remove@?$PKCTRList@UCStreamBuffer@@@@UAEXPAUCStreamBuffer@@@Z
+  00c22fd0 MATCH PKCTRList<CStreamBuffer>::?GetLast@?$PKCTRList@UCStreamBuffer@@@@UAEPAUCStreamBuffer@@XZ
+  00c23000 MATCH PKCTRList<CStreamBuffer>::?GetCount@?$PKCTRList@UCStreamBuffer@@@@UAEJXZ
+  00c230a0 MATCH PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::?IsEqual@?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UBEHPBX0@Z
+  00c23100 MATCH PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::?IsKeyLess@?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UBEHPBX0@Z
+  00c23200 MATCH PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::?IsEqual@?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UBEHPBX0@Z
+  00c23260 MATCH PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::?IsKeyLess@?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UBEHPBX0@Z
+  00c23360 MATCH PKCTRUnkeyedList<CStreamBuffer>::?IsLess@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z
+  00c235b0 MATCH PKCTRList<CPooledResource>::?Add@?$PKCTRList@VCPooledResource@@@@UAEXPAVCPooledResource@@@Z
+  00c235f0 MATCH PKCTRList<CPooledResource>::?GetItemByIndex@?$PKCTRList@VCPooledResource@@@@UAEPAVCPooledResource@@J@Z
+  00c23660 MATCH PKCTRList<CSoundControl>::?MorphToArray@?$PKCTRList@VCSoundControl@@@@UAEXXZ
+  00c236e0 MATCH PKCTRList<CSoundControl>::?GetFirst@?$PKCTRList@VCSoundControl@@@@UAEPAVCSoundControl@@XZ
+  00c23710 MATCH PKCTRList<CSoundControl>::?Reserve@?$PKCTRList@VCSoundControl@@@@UAEXJ@Z
+  00c23780 MATCH PKCTRList<CSoundEvent>::?MorphToTree@?$PKCTRList@UCSoundEvent@@@@UAEXXZ
+  00c23800 MATCH PKCTRList<CSoundEvent>::?GetLast@?$PKCTRList@UCSoundEvent@@@@UAEPAUCSoundEvent@@XZ
+  00c23830 MATCH PKCTRList<CSoundEvent>::?GetCount@?$PKCTRList@UCSoundEvent@@@@UAEJXZ
+  00c238a0 MATCH PKCTRList<CCodaPlayback>::?Find@?$PKCTRList@UCCodaPlayback@@@@UAEPAUCCodaPlayback@@PBU2@@Z
+  00c23900 MATCH PKCTRList<CCodaPlayback>::?GetFirst@?$PKCTRList@UCCodaPlayback@@@@UAEPAUCCodaPlayback@@XZ
+  00c23930 MATCH PKCTRList<CCodaPlayback>::?Reserve@?$PKCTRList@UCCodaPlayback@@@@UAEXJ@Z
+  00c245e0 MATCH PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::?FindByKey@?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAEPAUCSoundEvent@@ABK@Z
+  00c24640 MATCH PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::?IsKeyEqual@?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z
+  00c24740 MATCH PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::?FindByKey@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAEPAUCSoundEvent@@ABVCSampleRef@@@Z
+  00c247a0 RELOCATION_MATCH PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::?IsKeyEqual@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UBEHPBX0@Z
+  00c248a0 MATCH PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::?FindByKey@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEPAUCCodaPlayback@@ABK@Z
+  00c24900 MATCH PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::?IsKeyEqual@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z
+  00c24990 RELOCATION_MATCH PKCTRItemAdapter<CCodaPlayback>::??1?$PKCTRItemAdapter@UCCodaPlayback@@@@UAE@XZ
+  00c24a30 MATCH PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::?TransferAllFrom@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEXPAV?$PKCTRList@UCStreamBuffer@@@@@Z
+  00c24ae0 MATCH PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::?IsLess@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c24c80 MATCH PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::?TransferAllFrom@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEXPAV?$PKCTRList@VCPooledResource@@@@@Z
+  00c24e50 MATCH PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::?FindByKey@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEPAVCSoundControl@@ABK@Z
+  00c24fd0 MATCH PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::?IsEqual@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z
+  00c25030 MATCH PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::?IsKeyLess@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z
+  00c25d50 RELOCATION_MATCH global::??M@YI_NABVCSampleRef@@0@Z
+  00c300c0 MATCH PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::?IsEqual@?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c30120 MATCH PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::?IsKeyLess@?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c3b0b0 MATCH SSampleIndexNode::?GetKey@SSampleIndexNode@@QBEABKXZ
+  00c3b4d0 RELOCATION_MATCH PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::?IsEqual@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+  00c3b540 RELOCATION_MATCH PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::?IsKeyLess@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+  01213050 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z
+addr       parity           behav  name
+00c22f50   MATCH            PASS   MorphToTree
+00c22fa0   MATCH            PASS   Add
+00c22fe0   MATCH            PASS   GetItemByIndex
+00c23010   MATCH            PASS   TransferAllFrom
+00c230c0   MATCH            PASS   IsLess
+00c23170   MATCH            PASS   TransferAllFrom
+00c23220   MATCH            PASS   IsLess
+00c232d0   MATCH            PASS   TransferAllFrom
+00c23550   MATCH            PASS   MorphToArray
+00c235d0   MATCH            PASS   GetFirst
+00c23600   MATCH            PASS   Reserve
+00c23670   MATCH            PASS   MorphToTree
+00c236f0   MATCH            PASS   GetLast
+00c23720   MATCH            PASS   GetCount
+00c237d0   MATCH            PASS   Add
+00c23810   MATCH            PASS   GetItemByIndex
+00c23880   MATCH            PASS   MorphToArray
+00c238c0   MATCH            PASS   Remove
+00c23910   MATCH            PASS   GetLast
+00c23940   MATCH            PASS   GetCount
+00c24600   MATCH            PASS   IsEqual
+00c24660   MATCH            PASS   IsKeyLess
+00c24760   RELOCATION_MATCH PASS   IsEqual
+00c247c0   RELOCATION_MATCH PASS   IsKeyLess
+00c248c0   MATCH            PASS   IsEqual
+00c24920   MATCH            PASS   IsKeyLess
+00c249a0   MATCH            PASS   Visit
+00c24aa0   MATCH            PASS   FindByKey
+00c24b00   MATCH            PASS   IsKeyEqual
+00c24cf0   MATCH            PASS   FindByKey
+00c24f40   MATCH            PASS   TransferAllFrom
+00c24ff0   MATCH            PASS   IsLess
+00c25c60   MATCH            PASS   GetSample
+00c30030   MATCH            PASS   TransferAllFrom
+00c300e0   MATCH            PASS   IsLess
+00c30180   MATCH            PASS   TransferAllFrom
+00c3b440   MATCH            PASS   TransferAllFrom
+00c3b500   RELOCATION_MATCH PASS   IsLess
+01212ea0   RELOCATION_MATCH PASS   Unwind@01212ea0
+
+WINS: 39
+  00c22f50 MATCH PKCTRList<CStreamBuffer>::?MorphToTree@?$PKCTRList@UCStreamBuffer@@@@UAEXXZ
+  00c22fa0 MATCH PKCTRList<CStreamBuffer>::?Add@?$PKCTRList@UCStreamBuffer@@@@UAEXPAUCStreamBuffer@@@Z
+  00c22fe0 MATCH PKCTRList<CStreamBuffer>::?GetItemByIndex@?$PKCTRList@UCStreamBuffer@@@@UAEPAUCStreamBuffer@@J@Z
+  00c23010 MATCH PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::?TransferAllFrom@?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCStreamBuffer@@@@@Z
+  00c230c0 MATCH PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::?IsLess@?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UBEHPBX0@Z
+  00c23170 MATCH PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::?TransferAllFrom@?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCStreamBuffer@@@@@Z
+  00c23220 MATCH PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::?IsLess@?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UBEHPBX0@Z
+  00c232d0 MATCH PKCTRUnkeyedList<CStreamBuffer>::?TransferAllFrom@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAEXPAV?$PKCTRList@UCStreamBuffer@@@@@Z
+  00c23550 MATCH PKCTRList<CPooledResource>::?MorphToArray@?$PKCTRList@VCPooledResource@@@@UAEXXZ
+  00c235d0 MATCH PKCTRList<CPooledResource>::?GetFirst@?$PKCTRList@VCPooledResource@@@@UAEPAVCPooledResource@@XZ
+  00c23600 MATCH PKCTRList<CPooledResource>::?Reserve@?$PKCTRList@VCPooledResource@@@@UAEXJ@Z
+  00c23670 MATCH PKCTRList<CSoundControl>::?MorphToTree@?$PKCTRList@VCSoundControl@@@@UAEXXZ
+  00c236f0 MATCH PKCTRList<CSoundControl>::?GetLast@?$PKCTRList@VCSoundControl@@@@UAEPAVCSoundControl@@XZ
+  00c23720 MATCH PKCTRList<CSoundControl>::?GetCount@?$PKCTRList@VCSoundControl@@@@UAEJXZ
+  00c237d0 MATCH PKCTRList<CSoundEvent>::?Add@?$PKCTRList@UCSoundEvent@@@@UAEXPAUCSoundEvent@@@Z
+  00c23810 MATCH PKCTRList<CSoundEvent>::?GetItemByIndex@?$PKCTRList@UCSoundEvent@@@@UAEPAUCSoundEvent@@J@Z
+  00c23880 MATCH PKCTRList<CCodaPlayback>::?MorphToArray@?$PKCTRList@UCCodaPlayback@@@@UAEXXZ
+  00c238c0 MATCH PKCTRList<CCodaPlayback>::?Remove@?$PKCTRList@UCCodaPlayback@@@@UAEXPAUCCodaPlayback@@@Z
+  00c23910 MATCH PKCTRList<CCodaPlayback>::?GetLast@?$PKCTRList@UCCodaPlayback@@@@UAEPAUCCodaPlayback@@XZ
+  00c23940 MATCH PKCTRList<CCodaPlayback>::?GetCount@?$PKCTRList@UCCodaPlayback@@@@UAEJXZ
+  00c24600 MATCH PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::?IsEqual@?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z
+  00c24660 MATCH PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::?IsKeyLess@?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z
+  00c24760 RELOCATION_MATCH PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::?IsEqual@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UBEHPBX0@Z
+  00c247c0 RELOCATION_MATCH PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::?IsKeyLess@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UBEHPBX0@Z
+  00c248c0 MATCH PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::?IsEqual@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z
+  00c24920 MATCH PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::?IsKeyLess@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z
+  00c249a0 MATCH PKCTRItemAdapter<CCodaPlayback>::?Visit@?$PKCTRItemAdapter@UCCodaPlayback@@@@UAEXPAX@Z
+  00c24aa0 MATCH PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::?FindByKey@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAUCStreamBuffer@@ABQAUCSample@@@Z
+  00c24b00 MATCH PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::?IsKeyEqual@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c24cf0 MATCH PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::?FindByKey@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEPAVCPooledResource@@ABK@Z
+  00c24f40 MATCH PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::?TransferAllFrom@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z
+  00c24ff0 MATCH PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::?IsLess@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z
+  00c25c60 MATCH CSampleRef::?GetSample@CSampleRef@@QBEPAUCSample@@XZ
+  00c30030 MATCH PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::?TransferAllFrom@?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@USDriverRecord@@@@@Z
+  00c300e0 MATCH PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::?IsLess@?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c30180 MATCH PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::?TransferAllFrom@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEXPAV?$PKCTRList@UCEventRecord@@@@@Z
+  00c3b440 MATCH PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::?TransferAllFrom@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEXPAV?$PKCTRList@USSampleIndexNode@@@@@Z
+  00c3b500 RELOCATION_MATCH PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::?IsLess@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+  01212ea0 RELOCATION_MATCH _global::Unwind@01212ea0
+addr       parity           behav  name
+00c22f60   MATCH            PASS   Find
+00c22fc0   MATCH            PASS   GetFirst
+00c22ff0   MATCH            PASS   Reserve
+00c23080   MATCH            PASS   FindByKey
+00c230e0   MATCH            PASS   IsKeyEqual
+00c231e0   MATCH            PASS   FindByKey
+00c23240   MATCH            PASS   IsKeyEqual
+00c23340   MATCH            PASS   IsEqual
+00c23560   MATCH            PASS   MorphToTree
+00c235e0   MATCH            PASS   GetLast
+00c23610   MATCH            PASS   GetCount
+00c236c0   MATCH            PASS   Add
+00c23700   MATCH            PASS   GetItemByIndex
+00c23770   MATCH            PASS   MorphToArray
+00c237f0   MATCH            PASS   GetFirst
+00c23820   MATCH            PASS   Reserve
+00c23890   MATCH            PASS   MorphToTree
+00c238e0   MATCH            PASS   Add
+00c23920   MATCH            PASS   GetItemByIndex
+00c24570   MATCH            PASS   TransferAllFrom
+00c24620   MATCH            PASS   IsLess
+00c246d0   MATCH            PASS   TransferAllFrom
+00c24780   RELOCATION_MATCH PASS   IsLess
+00c24830   MATCH            PASS   TransferAllFrom
+00c248e0   MATCH            PASS   IsLess
+00c24940   RELOCATION_MATCH PASS   ForEach
+00c249c0   WARN STANDIN_LEAF ??_G?$PKCTRItemAdapter@UCCodaPlayback@@@@UAEPAXI@Z (catalog PKCTRItemAdapter<CCodaPlayback>::`scalar_deleting_destructor'; names another function)
+00c249c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c24ac0   MATCH            PASS   IsEqual
+00c24b20   MATCH            PASS   IsKeyLess
+00c24de0   MATCH            PASS   TransferAllFrom
+00c24fb0   MATCH            PASS   FindByKey
+00c25010   MATCH            PASS   IsKeyEqual
+00c25ce0   WARN STANDIN_LEAF ??8@YI_NABVCSampleRef@@0@Z (catalog global::operator==; names another function)
+00c25ce0   RELOCATION_MATCH PASS   operator==
+00c300a0   MATCH            PASS   FindByKey
+00c30100   MATCH            PASS   IsKeyEqual
+00c301f0   MATCH            PASS   FindByKey
+00c3b4b0   MATCH            PASS   FindByKey
+00c3b520   RELOCATION_MATCH PASS   IsKeyEqual
+01212ec0   RELOCATION_MATCH PASS   Unwind@01212ec0
+
+WINS: 39
+  00c22f60 MATCH PKCTRList<CStreamBuffer>::?Find@?$PKCTRList@UCStreamBuffer@@@@UAEPAUCStreamBuffer@@PBU2@@Z
+  00c22fc0 MATCH PKCTRList<CStreamBuffer>::?GetFirst@?$PKCTRList@UCStreamBuffer@@@@UAEPAUCStreamBuffer@@XZ
+  00c22ff0 MATCH PKCTRList<CStreamBuffer>::?Reserve@?$PKCTRList@UCStreamBuffer@@@@UAEXJ@Z
+  00c23080 MATCH PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::?FindByKey@?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAEPAUCStreamBuffer@@ABK@Z
+  00c230e0 MATCH PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::?IsKeyEqual@?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UBEHPBX0@Z
+  00c231e0 MATCH PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::?FindByKey@?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAEPAUCStreamBuffer@@ABK@Z
+  00c23240 MATCH PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::?IsKeyEqual@?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UBEHPBX0@Z
+  00c23340 MATCH PKCTRUnkeyedList<CStreamBuffer>::?IsEqual@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z
+  00c23560 MATCH PKCTRList<CPooledResource>::?MorphToTree@?$PKCTRList@VCPooledResource@@@@UAEXXZ
+  00c235e0 MATCH PKCTRList<CPooledResource>::?GetLast@?$PKCTRList@VCPooledResource@@@@UAEPAVCPooledResource@@XZ
+  00c23610 MATCH PKCTRList<CPooledResource>::?GetCount@?$PKCTRList@VCPooledResource@@@@UAEJXZ
+  00c236c0 MATCH PKCTRList<CSoundControl>::?Add@?$PKCTRList@VCSoundControl@@@@UAEXPAVCSoundControl@@@Z
+  00c23700 MATCH PKCTRList<CSoundControl>::?GetItemByIndex@?$PKCTRList@VCSoundControl@@@@UAEPAVCSoundControl@@J@Z
+  00c23770 MATCH PKCTRList<CSoundEvent>::?MorphToArray@?$PKCTRList@UCSoundEvent@@@@UAEXXZ
+  00c237f0 MATCH PKCTRList<CSoundEvent>::?GetFirst@?$PKCTRList@UCSoundEvent@@@@UAEPAUCSoundEvent@@XZ
+  00c23820 MATCH PKCTRList<CSoundEvent>::?Reserve@?$PKCTRList@UCSoundEvent@@@@UAEXJ@Z
+  00c23890 MATCH PKCTRList<CCodaPlayback>::?MorphToTree@?$PKCTRList@UCCodaPlayback@@@@UAEXXZ
+  00c238e0 MATCH PKCTRList<CCodaPlayback>::?Add@?$PKCTRList@UCCodaPlayback@@@@UAEXPAUCCodaPlayback@@@Z
+  00c23920 MATCH PKCTRList<CCodaPlayback>::?GetItemByIndex@?$PKCTRList@UCCodaPlayback@@@@UAEPAUCCodaPlayback@@J@Z
+  00c24570 MATCH PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::?TransferAllFrom@?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z
+  00c24620 MATCH PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::?IsLess@?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z
+  00c246d0 MATCH PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::?TransferAllFrom@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z
+  00c24780 RELOCATION_MATCH PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::?IsLess@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UBEHPBX0@Z
+  00c24830 MATCH PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::?TransferAllFrom@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCCodaPlayback@@@@@Z
+  00c248e0 MATCH PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::?IsLess@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z
+  00c24940 RELOCATION_MATCH PKCTRList<CCodaPlayback>::?ForEach@?$PKCTRList@UCCodaPlayback@@@@UAEXPAX@Z
+  00c249c0 RELOCATION_MATCH PKCTRItemAdapter<CCodaPlayback>::??_G?$PKCTRItemAdapter@UCCodaPlayback@@@@UAEPAXI@Z
+  00c24ac0 MATCH PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::?IsEqual@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c24b20 MATCH PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::?IsKeyLess@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c24de0 MATCH PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::?TransferAllFrom@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEXPAV?$PKCTRList@VCSoundControl@@@@@Z
+  00c24fb0 MATCH PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::?FindByKey@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEPAUCSoundEvent@@ABQAVCSoundSample@@@Z
+  00c25010 MATCH PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::?IsKeyEqual@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z
+  00c25ce0 RELOCATION_MATCH global::??8@YI_NABVCSampleRef@@0@Z
+  00c300a0 MATCH PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::?FindByKey@?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAEPAUSDriverRecord@@ABK@Z
+  00c30100 MATCH PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>::?IsKeyEqual@?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c301f0 MATCH PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>::?FindByKey@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEPAUCEventRecord@@ABVCString@@@Z
+  00c3b4b0 MATCH PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::?FindByKey@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAUSSampleIndexNode@@ABK@Z
+  00c3b520 RELOCATION_MATCH PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::?IsKeyEqual@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+  01212ec0 RELOCATION_MATCH _global::Unwind@01212ec0

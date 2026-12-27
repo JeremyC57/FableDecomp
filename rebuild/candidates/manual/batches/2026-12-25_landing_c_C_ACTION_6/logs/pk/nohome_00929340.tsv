@@ -1,0 +1,14 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??1CCreatureAction_SheatheWeapons@@UAE@XZ
+??1CCreatureAction_UnsheatheWeapons@@UAE@XZ
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetCurrentPlayer@CTCDiceGame@@QAEPAVCThing@@XZ
+?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ
+?GetNumberOfPlayers@CTCDiceGame@@QAEJXZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?SetNumberOfPlayers@CTCDiceGame@@QAEXJ@Z

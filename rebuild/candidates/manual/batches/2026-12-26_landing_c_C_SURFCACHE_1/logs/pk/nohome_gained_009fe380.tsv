@@ -1,0 +1,15 @@
+??0?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+??0?$CIVCountedPointer@VCManagedTextureData@@@@QAE@XZ
+??0CGraphicFrame@@QAE@XZ
+??1?$CIVCountedPointer@VCManagedTextureData@@@@QAE@XZ
+??1CGraphicFrame@@QAE@XZ
+??1CManagedTextureOwner@@UAE@XZ
+?GetBank@CGraphicInfo@@ABEPAVCGraphicDataBank@@XZ
+?GetBank@CGraphicInfoFrame@@ABEPAVCGraphicDataBank@@XZ
+?GetCurrentFrame@CResourceBank@@QBEKXZ
+?GetCurrentFrame@CResourceList@@QBEKXZ
+?IsNull@?$CIVCountedPointer@VCManagedTextureData@@@@QBE_NXZ
+?IsValid@CManagedTexture@@QBE_NXZ
+?Release@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Sizeof@CGraphicFrame@@QBEKXZ

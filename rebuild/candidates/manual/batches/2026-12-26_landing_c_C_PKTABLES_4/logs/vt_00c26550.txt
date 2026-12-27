@@ -1,0 +1,4 @@
+00c26550.obj ??_7CPooledResource@@6B@ retail 012b3fdc slots 12 OK notes 0
+  BOUND 012b3fdc from the landed bindings; stored by the instruction at 00c26550, 00c266ec
+  END next table 012b400c starts here, stored by the instruction at 00c26752
+GATE2 OK

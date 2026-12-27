@@ -1,0 +1,9 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 202 landed candidate objects
+orphan check: preprocessor cache 307 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 202 hits (105 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_GCCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@EBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsToCauseRecoil@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsToEvadeAllHits@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsToUseRotationInAnimation@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared

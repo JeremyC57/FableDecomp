@@ -1,6 +1,30 @@
 #ifndef FABLE_ENGINE_CCOMBATACTION_GENERICRESPONSETOEXPLOSION_H
 #define FABLE_ENGINE_CCOMBATACTION_GENERICRESPONSETOEXPLOSION_H
-#ifdef FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION
+#if defined(FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION_CLASS_BODIES)
+// Opt-in (row 0x00667450 CThingCreatureBase::ReactToGenericStrike, off by default): the class as both PDBs have it, with the bodies that stand
+// in the class: Ego_r.pdb and FableWin.pdb have them in thing_creature_base.obj, while Initialise and FinishAction stand in
+// combat_action_generic_response.obj. The copy constructor and the destructor are the compiler's in both PDBs and are not declared.
+// Class table 0x0125AEDC (81 slots); 0x138 bytes in Fable.exe.
+#include "engine/CIntelligentPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/CCombatActionBase.h"
+class CCombatAction_GenericResponseToExplosion : public CCombatActionBase {
+public:
+    CCombatAction_GenericResponseToExplosion(CThingCreatureBase& creature, CThing& explosion, const C3DVector& point_of_hit, const C3DVector& hit_dir)
+        : CCombatActionBase(creature, 250, CSoundPair()), PExplosion(&explosion), PointOfHit(point_of_hit), HitDir(hit_dir), FlipFacing(false) { }   // 0x0066A5B0
+    virtual void Initialise();                                 // slot 12 0x00867200
+    virtual void FinishAction();                               // slot 4 0x00867D20
+    virtual bool IsUsingAnimationMovement() const { return true; }              // slot 57 0x0066A650
+    virtual bool IsOverrideableByActionOfSamePriority() const { return true; }  // slot 24 0x0066A660
+private:
+    virtual CCreatureActionBase* Clone() const { return new CCombatAction_GenericResponseToExplosion(*this); }   // slot 11 0x0066A7B0
+    CIntelligentPointer<CThing> PExplosion;                    // +0x114
+    C3DVector PointOfHit;                                      // +0x11C
+    C3DVector HitDir;                                          // +0x128
+    bool FlipFacing;                                           // +0x134
+};
+FABLE_STATIC_ASSERT_AT(1, sizeof(CCombatAction_GenericResponseToExplosion) == 0x138);
+#elif defined(FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION)
 // Retail opt-in (Codex pass 11 consolidation 2): the retail CCombatAction_GenericResponseToExplosion model (row 0x00667450 CThingCreatureBase::ReactToGenericStrike); see below.
 #include "engine/CCombatActionBase.h"
 // Original TPI0x3c03e, native size138: PExplosion114, PointOfHit11c, HitDir128, FlipFacing134.

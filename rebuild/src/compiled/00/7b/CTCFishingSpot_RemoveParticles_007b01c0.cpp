@@ -1,5 +1,5 @@
 // CTCFishingSpot::RemoveParticles() -- kill each live particle thing (the two splash particles and the fish particle), clear its pointer, then mark the spot disabled
-// Leaf: RemoveParticles
+// Leaf: ?RemoveParticles@CTCFishingSpot@@IAEXXZ
 //
 // Retail 0x007B01C0, 320 bytes incl. padding (plain `ret`). Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50,
 // CThing::Kill(bool) @ 0x004C9B80, CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, ::SetPItem @ 0x00A01B90,
@@ -15,24 +15,10 @@ class CBaseObject;
 
 #include "engine/CThing.h"
 
-struct CBaseIntelligentPointer {                            // 8 bytes: vtable + item pointer
-    virtual void v00();
-    CBaseObject* m_pItem;                                   // +4
-    CBaseIntelligentPointer();                              // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
-    CBaseObject* GetPItem() const;                               // 0x00A01B50
-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        T* item = ((CThing*)other.GetPItem());
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+class CThing;
 
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {

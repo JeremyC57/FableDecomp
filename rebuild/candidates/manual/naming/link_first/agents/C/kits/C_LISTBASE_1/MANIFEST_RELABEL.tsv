@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+007560c0	std::_Rb_tree	clear	RbTree_Clear_007560c0	_global
+007563e0	std::map	clear	RbTree_Clear_007563e0	_global

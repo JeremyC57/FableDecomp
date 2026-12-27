@@ -1,0 +1,126 @@
+addr       parity           behav  name
+00694020   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00694020   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+00694020   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00694020   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+00694020   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+00694020   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00694020   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00694020   WARN RELOC_NAME: ?Copy@@YIPAUCActionEventPointer@@PAU1@00ABUSRandomTag@@PAJ@Z -> 006962c0 labelled '_global::Move_CountedPointer_006962c0'
+00694020   WARN RELOC_NAME: ?Destroy_range@@YIXPAUCActionEventPointer@@0ABUSRandomTag@@@Z -> 00696790 labelled 'std::__destroy_aux<CCountedPointer<NCreatureAction::CActionEventBase>*>'
+00694020   RELOCATION_MATCH PASS   FrameUpdate
+0070c900   RELOCATION_MATCH PASS   GetMeshAnim
+00710560   MATCH            PASS   SetStartState
+008110a0   RELOCATION_MATCH PASS   CEventHitThing
+0084ae00   RELOCATION_MATCH PASS   CEventReceivedMoney
+009825c0   RELOCATION_MATCH PASS   ~CEventVillagerInteraction
+00a3cb90   RELOCATION_MATCH PASS   __uninitialized_copy
+00a3d060   RELOCATION_MATCH PASS   _M_insert_overflow
+00a3d570   RELOCATION_MATCH PASS   resize
+00b81e00   RELOCATION_MATCH PASS   CEnginePrimitiveSimulationInfo
+006a0750   RELOCATION_MATCH PASS   CEventItemUsed
+0084b080   RELOCATION_MATCH PASS   CEventOpenedChest
+00a3d440   WARN STANDIN_LEAF ??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z (catalog C3DAnimationBlendState::CSharedData::`scalar_deleting_destructor'; names another function)
+00a3d440   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 13
+  00694020 RELOCATION_MATCH CCreatureActionBase::?FrameUpdate@CCreatureActionBase@@MAEXXZ
+  0070c900 RELOCATION_MATCH CAnimSet::?GetMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@M@Z
+  00710560 MATCH C3DAnimationTransitionState::?SetStartState@C3DAnimationTransitionState@@QAEXABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@@Z
+  008110a0 RELOCATION_MATCH NEntityEvents::CEventHitThing::??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z
+  0084ae00 RELOCATION_MATCH NEntityEvents::CEventReceivedMoney::??0CEventReceivedMoney@NEntityEvents@@QAE@AAVCThing@@J@Z
+  009825c0 RELOCATION_MATCH NEntityEvents::CEventVillagerInteraction::??1CEventVillagerInteraction@NEntityEvents@@UAE@XZ
+  00a3cb90 RELOCATION_MATCH std::??$__uninitialized_copy@PAVC3DAnimationStateAlpha@@PAV1@@std@@YIPAVC3DAnimationStateAlpha@@PAV1@00ABU__false_type@0@@Z
+  00a3d060 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@IAEXPAVC3DAnimationStateAlpha@@ABV3@ABU__false_type@2@I_N@Z
+  00a3d570 RELOCATION_MATCH std::vector::?resize@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXI@Z
+  00b81e00 RELOCATION_MATCH CEnginePrimitiveSimulationInfo::??0CEnginePrimitiveSimulationInfo@@QAE@XZ
+  006a0750 RELOCATION_MATCH NEntityEvents::CEventItemUsed::??0CEventItemUsed@NEntityEvents@@QAE@AAVCThing@@@Z
+  0084b080 RELOCATION_MATCH NEntityEvents::CEventOpenedChest::??0CEventOpenedChest@NEntityEvents@@QAE@AAVCThing@@@Z
+  00a3d440 RELOCATION_MATCH C3DAnimationBlendState::CSharedData::??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z
+addr       parity           behav  name
+0069fe60   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+0069fe60   WARN SHARED_HEADER_AVAILABLE CTCActionUseScriptedHook (engine/CTCActionUseScriptedHook.h)
+0069fe60   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0069fe60   WARN SHARED_HEADER_AVAILABLE CCreatureAction_UseObject (engine/CCreatureAction_UseObject.h)
+0069fe60   RELOCATION_MATCH PASS   PerformAction
+0070cad0   RELOCATION_MATCH PASS   GetStartMeshAnim
+007108e0   WARN RELOC_NAME: ??1C3DAnimationTransitionState@@UAE@XZ -> 00710900 labelled 'CHitLocation::~CHitLocation'
+007108e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00811760   RELOCATION_MATCH PASS   CEventHitBase
+00915290   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00915290   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00915290   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00915290   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+00915290   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00915290   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+00915290   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_KidHurtSelfRunToMother (engine/CAIStateGroup_KidHurtSelfRunToMother.h)
+00915290   RELOCATION_MATCH PASS   SendMessageToMother
+00a3be70   RELOCATION_MATCH PASS   C3DAnimationTransitionState
+00a3cbe0   RELOCATION_MATCH PASS   __uninitialized_fill_n
+00a3d190   RELOCATION_MATCH PASS   _M_fill_insert
+00a6d550   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a6d550   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a6d550   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a6d550   WARN SHARED_HEADER_AVAILABLE C3DTriangle2 (engine/C3DTriangle2.h)
+00a6d550   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a6d550   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00a6d550   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00a6d550   WARN SHARED_HEADER_AVAILABLE CCircle (engine/CCircle.h)
+00a6d550   WARN SHARED_HEADER_AVAILABLE C3DMeshVolume (engine/C3DMeshVolume.h)
+00a6d550   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a6d550   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a6d550   WARN SHARED_HEADER_AVAILABLE CPhysicsMesh (engine/CPhysicsMesh.h)
+00a6d550   RELOCATION_MATCH PASS   ~CPhysicsMesh
+00b84070   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00811be0   RELOCATION_MATCH PASS   ~CEventHitBase
+009156c0   RELOCATION_MATCH PASS   CEventChildHurtGoToMother
+
+WINS: 12
+  0069fe60 RELOCATION_MATCH CCreatureAction_UseObject::?PerformAction@CCreatureAction_UseObject@@UAEXXZ
+  0070cad0 RELOCATION_MATCH CAnimSet::?GetStartMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@XZ
+  007108e0 RELOCATION_MATCH C3DAnimationTransitionState::??_GC3DAnimationTransitionState@@UAEPAXI@Z
+  00811760 RELOCATION_MATCH NEntityEvents::CEventHitBase::??0CEventHitBase@NEntityEvents@@QAE@ABVCHitParameters@@@Z
+  00915290 RELOCATION_MATCH CAIStateGroup_KidHurtSelfRunToMother::?SendMessageToMother@CAIStateGroup_KidHurtSelfRunToMother@@AAEXXZ
+  00a3be70 RELOCATION_MATCH C3DAnimationTransitionState::??0C3DAnimationTransitionState@@QAE@ABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@0M@Z
+  00a3cbe0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVC3DAnimationStateAlpha@@IV1@@std@@YIPAVC3DAnimationStateAlpha@@PAV1@IABV1@ABU__false_type@0@@Z
+  00a3d190 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXPAVC3DAnimationStateAlpha@@IABV3@@Z
+  00a6d550 RELOCATION_MATCH CPhysicsMesh::??1CPhysicsMesh@@UAE@XZ
+  00b84070 RELOCATION_MATCH _unattributed::??_GCEnginePrimitiveSimulationInfo@@UAEPAXI@Z
+  00811be0 RELOCATION_MATCH CEventHitBase::??1CEventHitBase@NEntityEvents@@UAE@XZ
+  009156c0 RELOCATION_MATCH NEntityEvents::CEventChildHurtGoToMother::??0CEventChildHurtGoToMother@NEntityEvents@@QAE@PBVCThing@@@Z
+addr       parity           behav  name
+0070be40   RELOCATION_MATCH PASS   GetProgressFromAlpha
+0070cc70   RELOCATION_MATCH PASS   GetEndMeshAnim
+00710900   WARN STANDIN_LEAF ??1C3DAnimationTransitionState@@UAE@XZ (catalog CHitLocation::~CHitLocation; names another function)
+00710900   RELOCATION_MATCH PASS   ~CHitLocation
+008448e0   WARN SHARED_HEADER_AVAILABLE CTCChest (engine/CTCChest.h)
+008448e0   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+008448e0   RELOCATION_MATCH PASS   PerformAction
+00982320   RELOCATION_MATCH PASS   CEventVillagerInteraction
+00a3c260   RELOCATION_MATCH PASS   SetBaseAnimation
+00a3cc30   RELOCATION_MATCH PASS   __uninitialized_copy
+00a3d460   RELOCATION_MATCH PASS   ~CSharedData
+00a9f0d0   WARN SHARED_HEADER_AVAILABLE CLipSyncPhoneme (engine/CLipSyncPhoneme.h)
+00a9f0d0   WARN SHARED_HEADER_AVAILABLE CLipSyncFrameData (engine/CLipSyncFrameData.h)
+00a9f0d0   WARN SHARED_HEADER_AVAILABLE C3DAnimationBlendState (engine/C3DAnimationBlendState.h)
+00a9f0d0   WARN SHARED_HEADER_AVAILABLE C3DAnimationManager (engine/C3DAnimationManager.h)
+00a9f0d0   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00a9f0d0   RELOCATION_MATCH PASS   AddLipSyncAnimation
+01229630   RELOCATION_MATCH PASS   _$E2
+00811c30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009825a0   WARN STANDIN_LEAF ??_GCEventVillagerInteraction@NEntityEvents@@UAEPAXI@Z (catalog NEntityEvents::CEventVillagerInteraction::`scalar_deleting_destructor'; names another function)
+009825a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 12
+  0070be40 RELOCATION_MATCH CAnimateThing::?GetProgressFromAlpha@CAnimateThing@@ABEMMM@Z
+  0070cc70 RELOCATION_MATCH CAnimSet::?GetEndMeshAnim@CAnimSet@@QBE?AV?$CIVCountedPointer@VC3DAnimationStateBase@@@@XZ
+  00710900 RELOCATION_MATCH C3DAnimationTransitionState::??1C3DAnimationTransitionState@@UAE@XZ
+  008448e0 RELOCATION_MATCH CCreatureAction_OpenChest::?PerformAction@CCreatureAction_OpenChest@@UAEXXZ
+  00982320 RELOCATION_MATCH NEntityEvents::CEventVillagerInteraction::??0CEventVillagerInteraction@NEntityEvents@@QAE@PAVCThingAICreature@@ABV?$CDefPointer@$$CBVCVillagerInteractionsDef@@@@J@Z
+  00a3c260 RELOCATION_MATCH C3DAnimationBlendState::?SetBaseAnimation@C3DAnimationBlendState@@QAEXABVC3DAnimationState@@@Z
+  00a3cc30 RELOCATION_MATCH std::??$__uninitialized_copy@PBVC3DAnimationStateAlpha@@PAV1@@std@@YIPAVC3DAnimationStateAlpha@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00a3d460 RELOCATION_MATCH C3DAnimationBlendState::CSharedData::??1CSharedData@C3DAnimationBlendState@@UAE@XZ
+  00a9f0d0 RELOCATION_MATCH C3DAnimationManager::?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z
+  01229630 RELOCATION_MATCH _global::_$E2
+  00811c30 RELOCATION_MATCH NEntityEvents::CEventHitBase::??_GCEventHitBase@NEntityEvents@@UAEPAXI@Z
+  009825a0 RELOCATION_MATCH NEntityEvents::CEventVillagerInteraction::??_GCEventVillagerInteraction@NEntityEvents@@UAEPAXI@Z

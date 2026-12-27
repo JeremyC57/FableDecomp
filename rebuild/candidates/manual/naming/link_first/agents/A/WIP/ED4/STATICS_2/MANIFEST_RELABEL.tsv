@@ -1,0 +1,31 @@
+address	module	name	manifest_name_now	manifest_module_now
+01221840	LHNetworkLib::LSocketServer	`dynamic initializer for 'ListOfSocketContainers''	g_list_013bb664	_static_init
+0122a230	LHNetworkLib::LSocketServer	`dynamic atexit destructor for 'ListOfSocketContainers''	Static_SortTreeRecursively_on_013bb664_0122a230	_global
+01224320	CNavigatorExternalInterface	`dynamic initializer for 'AgentLists''	g_list_013d2834	_static_init
+0122aaa0	CNavigatorExternalInterface	`dynamic atexit destructor for 'AgentLists''	Static_SortTreeRecursively_on_013d2834_0122aaa0	_global
+0121f430	CTCAvoidRegionExit	`dynamic initializer for 'DistMap''	g_tree_013baf00	_static_init
+01229e80	CTCAvoidRegionExit	`dynamic atexit destructor for 'DistMap''	Cleanup_LTextTreeWalker_0_01229e80	_unattributed
+01223d40	CAFile	`dynamic initializer for 'DebugReadOnlyDrives''	g_tree_013bca04	_static_init
+0122a4f0	CAFile	`dynamic atexit destructor for 'DebugReadOnlyDrives''	Cleanup_LTextTreeWalker_5_0122a4f0	_unattributed
+012240c0	NProfileTimer	`dynamic initializer for 'ProfilingInfo''	g_tree_013ca86c	_static_init
+0122a7c0	NProfileTimer	`dynamic atexit destructor for 'ProfilingInfo''	Cleanup_LTextTreeWalker_6_0122a7c0	_unattributed
+0121ef30	_global	`dynamic initializer for 'DoorTypeSymbolMap''	g_CStatic_009e5200_013badb4	_static_init
+01229b20	_global	`dynamic atexit destructor for 'DoorTypeSymbolMap''	AtexitDtor_CStringKeyedTable_006fd040_at_013badb4_01229b20	_global
+0121a630	_global	`dynamic initializer for 'AttitudeSymbols''	g_CStatic_00a38500_013b8a54	_static_init
+01228dd0	_global	`dynamic atexit destructor for 'AttitudeSymbols''	AtexitDtor_CPatchTesselationEdgeStrip_at_013b8a54_01228dd0	_global
+01224140	_global	`dynamic initializer for 'GVertexShaderConstantLayoutEmpty''	sub_01224140	_gapscan
+0122a820	_global	`dynamic atexit destructor for 'GVertexShaderConstantLayoutEmpty''	AtexitDtor_CVertexShaderConstantLayout_at_013ca8a8_0122a820	_global
+00999e50	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>	_M_erase	FreeTree_CTreeOwner_00999e50	_unattributed
+00999f50	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>	clear	RbTree_Clear_00999f50	_global
+00999f90	std::_Rb_tree_base<char, std::allocator<char>>	_Rb_tree_base	_Rb_tree_base	std::_Rb_tree_base<node0x14_00999f90>
+00999fe0	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>	_Rb_tree	_Rb_tree	std::_Rb_tree<CUnprovenKey_00999e50,CUnprovenValue_00999e50,CUnprovenKeyOfValue_00999e50,std::less<CUnprovenKey_00999e50>,std::allocator<CUnprovenValue_00999e50> >
+0099a020	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>	~_Rb_tree	~CRetailTree_erase00999e50	CRetailTree_erase00999e50
+0099a0b0	std::set<char, std::less<char>, std::allocator<char>>	set	CUnprovenContainer_00999e50	CUnprovenContainer_00999e50
+0099a0f0	std::set<char, std::less<char>, std::allocator<char>>	~set	~CRetailTree_erase00999e50	CRetailTree_erase00999e50
+0099a140	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>	_M_copy	_M_copy	std::_Rb_tree
+0099a1f0	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>	operator=	operator=	std::_Rb_tree<CUnprovenKey_00999e50, CUnprovenValue_00999e50, CUnprovenKeyOfValue_00999e50, std::less<CUnprovenKey_00999e50>, std::allocator<CUnprovenValue_00999e50>>
+009d8460	std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo>>, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>	_M_erase	FreeTree_CTreeOwner_009d8460	_unattributed
+009d84a0	std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo>>, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>	clear	RbTree_Clear_009d84a0	_global
+009d84e0	std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo>>, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>	~_Rb_tree	~CRetailTree_erase009d8460	CRetailTree_erase009d8460
+0090b750	std::_List_base<LHNetworkLib::LSocketServer*, std::allocator<LHNetworkLib::LSocketServer*>>	~_List_base	StdList_Clear_0090b750	_global
+00a47ef0	std::_List_base<std::vector<CSteeringAgent const*, std::allocator<CSteeringAgent const*>>*, std::allocator<std::vector<CSteeringAgent const*, std::allocator<CSteeringAgent const*>>*>>	~_List_base	StdList_Clear_00a47ef0	_global

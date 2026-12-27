@@ -11,7 +11,11 @@
 #include "libpk/CVirtualPlayer.h"
 struct CPhysicalPlayer;
 #ifdef FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
+#ifdef FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
+struct CSoundEvent;
+#else
 class CSoundEvent;
+#endif
 class CString;
 struct SPlayDesc {
     long Mode;
@@ -52,12 +56,17 @@ struct CSoundPosition;
 #ifdef FABLE_RETAIL_CSOUNDEVENTGROUP
 // Layout: native C21BA0 table012B3674; C23A1E array stride0xB4.
 // The first nine virtual slots are declared; later unused slots are not modeled.
-#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
+#if defined(FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT) || defined(FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG)   // STRUCT_TAG: the tag alone, for the event pool and the event lists
 struct CSoundEvent {                 // P50STREAM opt-in: struct key (see CSoundEventList.h)
 #else
 class CSoundEvent {
 #endif
 public:
+#if defined(FABLE_RETAIL_LIBPK_LIST_KEYS) && defined(FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32)   // the keys of the event lists (libpk/CSoundEventLists.h)
+    const unsigned long& GetPriority() const { return Priority; }
+    CSoundSample* const& GetSample() const { return Sample.Sample; }
+    const CSampleRef& GetSampleRef() const { return Sample; }
+#endif
     virtual long* GetIndexSlot();
     virtual void EventStop(CSoundEventManager* manager);
     virtual void SetUserGain(CSoundEventManager* manager,float gain);
@@ -166,7 +175,14 @@ public:
     unsigned char UnrecoveredState2c[4];
 #ifdef FABLE_RETAIL_CSOUNDEVENT_ISACTIVE
     // NF63 (round 7): the state test at 0x00C20840 (state word +0xAC != 0), landed as ?IsActive@CSoundEvent@@QAEJXZ (0x00C123B0 binds it).
+#ifdef FABLE_RETAIL_CSOUNDEVENT_STATE_TESTS         // opt-in (kit C_PKTABLES_4): the four tests of the state word, IsActive const as its row has it
+    long IsActive() const;                                              // 0x00C20840
+    long IsWaiting();                                                   // 0x00C20EF0 (states 2 to 4)
+    long IsPlayingPhysical();                                           // 0x00C20F20 (state 6)
+    long IsVirtualPlayback();                                           // 0x00C20F40 (state 5)
+#else
     long IsActive();                                                    // 0x00C20840
+#endif
 #endif
     bool IsPlaying(CSoundEventManager*);
     void Stop(CSoundEventManager*);

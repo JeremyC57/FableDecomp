@@ -1,0 +1,41 @@
+--- a/rebuild/src/compiled/00/46/CMeleeCombatAbilityDef_operator_00462451.cpp
++++ b/rebuild/src/compiled/00/46/CMeleeCombatAbilityDef_operator_00462451.cpp
+@@ -1,6 +1,7 @@
+ // CMeleeCombatAbilityDef::operator=(const CMeleeCombatAbilityDef&) -- memberwise copy: CParentDefClassBase part, flourish anim names, damage multiplier, flags, valid weapon classes, knockdown/evade flags, required stats and combo bounds; returns *this
+ #pragma optimize("s", on)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00462451, length 117 bytes.
++// Leaf: ??4CMeleeCombatAbilityDef@@QAEAAV0@ABV0@@Z
+ // Pragma: #pragma optimize("s", on) -- the def module is size-optimised (every copy goes through eax/al).
+ // Callees: CParentDefClassBase::operator= @ 0x00431ED0, vector<EWeaponClass>::operator= @ 0x004624C6,
+ //          CHeroAbilityStatPackage::operator= @ 0x004621E9 (landed as a CRetailTree map assignment: the
+@@ -26,12 +27,18 @@
+     long m_index;
+ };
+ 
+-struct CWeaponClassVector {             // retail std::vector<EWeaponClass> (12 bytes)
+-    long* m_first;
+-    long* m_last;
+-    long* m_end;
+-    CWeaponClassVector& operator=(const CWeaponClassVector& other);   // 0x004624C6
++enum EWeaponClass;
++namespace std {
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc> class vector;
++template <> class vector<EWeaponClass, allocator<EWeaponClass> > { public:
++    EWeaponClass* _M_start;
++    EWeaponClass* _M_finish;
++    EWeaponClass* _M_end_of_storage;
++    vector& operator=(const vector& other);                  // 0x004624C6
+ };
++}
++typedef std::vector<EWeaponClass, std::allocator<EWeaponClass> > CWeaponClassVector;
+ 
+ 
+ class CMeleeCombatAbilityDef : public CParentDefClassBase { public:  // vtable 0x01234D5C
+@@ -70,4 +77,4 @@
+     ComboMultiplierLowerBound = other.ComboMultiplierLowerBound;
+     ComboMultiplierUpperBound = other.ComboMultiplierUpperBound;
+     return *this;
+-}
+\ No newline at end of file
++}

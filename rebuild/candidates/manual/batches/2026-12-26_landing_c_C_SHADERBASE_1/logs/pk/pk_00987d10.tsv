@@ -1,0 +1,5 @@
+# leaf ??_GCShaderBase@@MAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CShaderBase@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@MAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnyShader@?A0x8afeec8b@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne@?A0x8afeec8b@@YAPAXXZ

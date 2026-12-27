@@ -26,6 +26,7 @@
 //   CWideString(fileName) temporary is built after it, a named local takes a new frame slot: probes 3 / 4).
 // Layout: CThreadedFile restates the Ego_r.pdb members (no engine/CThreadedFile.h); CCountedPointer from engine/CCountedPointer.h.
 //   LHA::CFile vtable 0x0129F06C = four _purecall slots + the virtual destructor (slot 4).
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): the class and its table 0x0129F094 come from engine/CLHFile.h, with the slot names of LHA::CFile in both PDBs.
 #include "fable_compiler.h"
 #include "engine/CCountedPointer.h"
 #include <string.h>
@@ -84,55 +85,32 @@ public:
     bool                  OpenedForWrite;                          // +0x18
     bool                  OpenFlag;                                // +0x19
 };
-namespace LHA {
-class CFileReadCallback;
-class CFile {                                                      // vtable 0x0129F06C
-public:
-    virtual bool GetSize(unsigned long* size) = 0;
-    virtual bool Read(unsigned long block, unsigned long blockCount, unsigned long reserved, void* buffer,
-                      void* userData, CFileReadCallback* callback) = 0;
-    virtual long GetBlockSize() = 0;
-    virtual void Close() = 0;
-    virtual ~CFile() { }
-};
-}
-class CLHFileManager;                                              // RTTI .?AVCLHFileManager@@ : LHA::CFileManager
+#include "engine/CLHFile.h"
 
-class CLHFile : public LHA::CFile {                                // vtable 0x0129F094
-public:
-    CCountedPointer<CThreadedFile> m_pFile;                        // +0x04
-    unsigned long                  m_unknown0C;                    // +0x0C
-    bool                           m_bIsWMA;                       // +0x10
-    CLHFile(CLHFileManager* manager, const char* fileName);
-    CLHFile(CLHFileManager* manager, const unsigned short* fileName);
-    virtual bool GetSize(unsigned long* size);
-    virtual bool Read(unsigned long block, unsigned long blockCount, unsigned long reserved, void* buffer,
-                      void* userData, LHA::CFileReadCallback* callback);
-    virtual long GetBlockSize();
-    virtual void Close();
-    virtual ~CLHFile();                                            // 0x00ADD1F0 (landed)
-};
+CLHFile::~CLHFile()                                                  // 0x00ADD1F0
+{
+}
 
 CLHFile::CLHFile(CLHFileManager*, const char* fileName)
-    : m_unknown0C(0)
+    : Unknown0C(0)
 {
-    m_pFile.Reset(new CThreadedFile);
-    m_bIsWMA = false;
+    File.Reset(new CThreadedFile);
+    IsWMA = false;
     CCharString ext;
     CAFile::SplitPath(CCharString(fileName), 0, 0, 0, &ext);
     if (ext.GetAsUpperCase() == ".WMA")
-        m_bIsWMA = true;
-    m_pFile->Open(CCharString(fileName).ToWideString(), true);
+        IsWMA = true;
+    File->Open(CCharString(fileName).ToWideString(), true);
 }
 
 CLHFile::CLHFile(CLHFileManager*, const unsigned short* fileName)
-    : m_unknown0C(0)
+    : Unknown0C(0)
 {
-    m_pFile.Reset(new CThreadedFile);
-    m_bIsWMA = false;
+    File.Reset(new CThreadedFile);
+    IsWMA = false;
     CWideString ext;
     CAFile::SplitPath(CWideString(fileName), 0, 0, 0, &ext);
     if (ext.ToCharString().GetAsUpperCase() == ".WMA")
-        m_bIsWMA = true;
-    m_pFile->Open(fileName, true);
+        IsWMA = true;
+    File->Open(fileName, true);
 }

@@ -1,0 +1,11 @@
+# leaf ?VisitPart@CClothingSuitMap_00c19d90@@QAEJPAX0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVisitorBase_00c19d90@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVisitorBase_00c19d90@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CNodeVisitor_00c19d90@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CPartVisitor_00c19d90@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CNodeVisitor_00c19d90@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CPartVisitor_00c19d90@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L491
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L492
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L493
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?VisitPart@CClothingSuitMap_00c19d90@@QAEJPAX0@Z

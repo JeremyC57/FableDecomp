@@ -1,0 +1,14 @@
+??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ
+??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ
+??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ
+??1?$PKCTRList@UCSoundResource@@@@UAE@XZ
+??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ
+??1?$PKCTRList@VCPooledResource@@@@UAE@XZ
+??1?$PKCTRList@VCSoundControl@@@@UAE@XZ
+??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z

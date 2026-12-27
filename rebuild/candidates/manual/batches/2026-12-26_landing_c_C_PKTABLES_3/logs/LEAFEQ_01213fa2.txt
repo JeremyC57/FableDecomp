@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L339 in HEAD, $L852 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CNode_00c308f0@@QAE@J@Z -> ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??0CThingGraphicByPassFlagState@@QAE@XZ -> ??0CLoadLog@@QAE@XZ
+LEAFEQ_EH map line used: ??1CRoot_00c308f0@@QAE@XZ -> ??1?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CThingGraphicByPassFlagState@@6B@ -> ??_7CLoadMessageList@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CThingGraphicByPassFlagState@@QAE@XZ -> __ehhandler$??0CLoadLog@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 15 in new
+LEAFEQ PASS (--eh: leaf 78 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 5 map lines used)

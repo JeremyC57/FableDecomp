@@ -1,0 +1,4 @@
+# leaf ?AlignedPreScale@CMatrix4x4@@QAEXABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C4DVector@@QAE@ABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??RCMatrix4x4@@QAEAAMHH@Z

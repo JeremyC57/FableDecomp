@@ -1,0 +1,38 @@
+orphan check: 32 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13702 live self addresses added)
+orphan check: 32 symbols lose their last address
+orphan check: 4445 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _ForwardTarget_008fd288
+orphan check: preprocessor cache 4149 hits, 733 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 4444 hits (437 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CAIStateGroup_WorkBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CAIStateGroup_WorkBase@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroupBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_Gaze_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionFaceHero_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionGuardReactToBribe_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionGuardReactToCriminal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionGuardReactToPlayerWithWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionKidAnnoy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionReactToCriminal_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionWatchFires_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_PrepareMeal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_SeekEnemy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_SeekScriptTarget_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_SitForMeal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_SitRoundCampfire_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_StealthSeekEnemy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_VillageTaskHorn_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_VillageTaskPatrol_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_VillageTaskSecuritySweep_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_VillageTaskTorch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_WanderAroundShops_AllowPriorityOverlap@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_WorkHammerAnvil_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_WorkInWarehouse_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_WorkSawingWood_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyItem@CAIStateGroup_WorkSawingWood_Methods@@QAEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CAIStateGroup_BuyFromSeller@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CAIStateGroup_BuyFromSeller@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Terminate@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Terminate@CAIStateGroup_WorkSawingWood_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_008fd288: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,5 @@
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?IsActive@CTCCreatureGroupBoastingCrowd@@QBE_NXZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z

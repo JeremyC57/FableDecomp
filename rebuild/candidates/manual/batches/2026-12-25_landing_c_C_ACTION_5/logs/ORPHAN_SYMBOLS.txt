@@ -1,0 +1,16 @@
+??0CCreatureAction_AimMissileWeapon@@QAE@PAVCThingCreatureBase@@@Z	00718710
+??0CCreatureAction_GiveMoneyToThing@@QAE@PAVCThingCreatureBase@@PAVCThing@@J@Z	007ed450
+??0CCreatureAction_UnsheatheItemFromInventory@@QAE@PAVCThingCreatureBase@@ABVCCharString@@PAVCThing@@JJPAVCCreatureActionBase@@@Z	0069f0f0
+??0CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAE@PAVCCreatureActionBase@@PAVCThingCreatureBase@@ABVCCharString@@PAVCThing@@JJ0@Z	0069f1f0
+??1CBase_005cc091@@QAE@XZ	005cc091
+??1CCreatureAction_GiveMoneyToThing@@QAE@XZ	007ed420
+??_GCBase_005cc091_Derived_006df970@@QAEPAXI@Z	006df970
+??_GCCreatureAction_PerformExpressionExtended@@QAEPAXI@Z	0084b620
+?CCreatureAction_AimMissileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	007186e0
+?CCreatureAction_DeclarePlayerACriminal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00910c90
+?CCreatureAction_UnsheatheItemFromInventoryWithHasteAction_dtor@@YIXPAVCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@@Z	005cc091
+?CCreatureAction_UnsheatheItemFromInventoryWithHasteAction_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@HI@Z	006a08d0
+?CCreatureAction_UseLamp_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	0084b300
+?CCreatureAction_UseWallMount_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	0084b330
+?Dtor@CCreatureAction_PlayAnimationWithLookTurning@@QAEXXZ	00693ef0
+?ScalarDeletingDestructor@CCreatureAction_PlayAnimationWithLookTurning@@QAEPAXI@Z	0084ac70

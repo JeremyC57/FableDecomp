@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/7f/CTCKrakenTentacle_RemoveObstruction_007f0810.cpp b/rebuild/src/compiled/00/7f/CTCKrakenTentacle_RemoveObstruction_007f0810.cpp
+index 1a9b4b3..405a782 100644
+--- a/rebuild/src/compiled/00/7f/CTCKrakenTentacle_RemoveObstruction_007f0810.cpp
++++ b/rebuild/src/compiled/00/7f/CTCKrakenTentacle_RemoveObstruction_007f0810.cpp
+@@ -5,23 +5,14 @@
+ // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x4), CThing::Kill(bool) @ 0x004C9B80, CBaseIntelligentPointer ctor
+ // @ 0x00A01B10 / SetPItem @ 0x00A01B90 (x2) / dtor @ 0x00A01C10; CIntelligentPointer<CThing> vtable 0x01238C6C.
+ // Layout: PDB CTCKrakenTentacle (0x50) matches retail here: PObstruction +0x18, QueuedStrikeTick +0x2C.
+-// Shape: IS_THING_ALIVE inlined around Kill(true) only; the clear through a default-constructed stack CIntelligentPointer
++// Shape: IS_THING_ALIVE inlined around Kill(true) only; the clear through a default-constructed stack CIntelligentPointer<CThing>
+ // (landed 0x008C99C0 form) and the tick reset are unconditional; the temporary sits in its own `{}` block so the tick store
+ // follows its destructor call (at function scope VC7.1 hoists the store above the dtor).
+ #include "engine/CThing.h"
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                        // +4
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);            // 0x00A01B90
+-};
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThing;
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -50,7 +41,7 @@ void CTCKrakenTentacle::RemoveObstruction()
+     if (IS_THING_ALIVE(PObstruction))
+         ((CThing*)PObstruction.GetPItem())->Kill(true);
+     {
+-        CIntelligentPointer none;
++        CIntelligentPointer<CThing> none;
+         none.SetPItem(0);
+         PObstruction.SetPItem((CBaseObject*)(((CThing*)none.GetPItem())));
+     }

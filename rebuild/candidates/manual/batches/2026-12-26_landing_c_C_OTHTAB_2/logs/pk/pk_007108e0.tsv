@@ -1,0 +1,13 @@
+# leaf ??_GC3DAnimationTransitionState@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00550800	b,c	pickany	7	7	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	004664e0	b	pickany	31	31	n	n	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1C3DAnimationStateBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@VC3DAnimationStateBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VC3DAnimationStateBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C3DAnimationStateBase@@QAE@XZ
+EQ	EQ	00550820	b,c	pickany	31	31	n	n	??_GC3DAnimationStateBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VC3DAnimationStateBase@@@@QAE@XZ
+EQ	EQ	00a3be70	b,c	strong	57	57	n	n	??0C3DAnimationTransitionState@@QAE@ABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@0M@Z

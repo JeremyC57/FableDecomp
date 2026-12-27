@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_InterpolateTo_00b22310.cpp
+@@ -7,7 +7,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B22310, 537 bytes (+ int3 padding), `ret 8` (virtual).
+ // Callees: CArray<C3DVector> copy 0x006F0810 / operator= 0x0075B8D0, GFInterpolateArray<C3DVector> 0x00B15BD0 (__fastcall,
+ //   hidden result in ecx, first array in edx), free 0x00BFEA14, operator new 0x00BFEA1A / delete 0x00BFE9BC,
+-//   CSplineRandomOffsetData(CCardinalSpline*) 0x00B21DD0 / InterpolateTo 0x00B211B0 / operator= 0x00B20B60,
++//   CSplineRandomOffsetData(CCardinalSpline*) 0x00B21DD0 / InterpolateTo 0x00B211B0 / Copy 0x00B20B60,
+ //   CSplinePosParamData(CCardinalSpline*) 0x00B21A00 / InterpolateTo 0x00B217D0, CArray<unsigned long>::operator=
+ //   0x0045BC09, CCountedPointer<..>::Reset(T*) 0x00B23240 / 0x00B23170. Floats 1.0 0x0122DED8, 0.5 0x0122F59C.
+ // Layout: the landed CPSCSplineBase::DatabaseCopy 0x00B22530 model (Spline +0x10, Tension +0x1c, SplineRandomOffsetData
+@@ -69,7 +69,7 @@
+         unsigned char _body[0x48];
+         CSplineRandomOffsetData(CCardinalSpline* initialSpline);   // 0x00B21DD0
+         void InterpolateTo(const CSplineRandomOffsetData& other, float t);   // 0x00B211B0
+-        CSplineRandomOffsetData& operator=(const CSplineRandomOffsetData& other);   // 0x00B20B60
++        void Copy(const CSplineRandomOffsetData& other);           // 0x00B20B60
+     };
+     class CSplinePosParamData { public:                       // 0x18 bytes
+         CParticleSystem*      PParentParticleSystem;   // +0x00
+@@ -106,7 +106,7 @@
+     } else if (source->SplineRandomOffsetData.Data) {
+         if (t > 0.5f) {
+             SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(&Spline));
+-            *SplineRandomOffsetData.Data = *source->SplineRandomOffsetData.Data;
++            SplineRandomOffsetData->Copy(*source->SplineRandomOffsetData.Data);
+         }
+     }
+ 
+@@ -121,4 +121,4 @@
+         }
+     }
+ }
+-}
+\ No newline at end of file
++}

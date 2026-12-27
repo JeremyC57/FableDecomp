@@ -1,0 +1,5 @@
+009020ca.obj ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ retail 01244344 slots 1 OK notes 0
+  0 OK 0050f3a0 ??_E?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z ??_G bytes EQ (30)
+009020ca.obj ??_7CAIStateGroup_MinionWatchFires@@6B@ retail 0128b44c slots 14 OK notes 0
+  0 OK 008ff074 ??_ECAIStateGroup_MinionWatchFires@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

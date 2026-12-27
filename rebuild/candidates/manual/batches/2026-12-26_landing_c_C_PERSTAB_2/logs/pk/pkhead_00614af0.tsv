@@ -1,0 +1,9 @@
+# leaf ?TransferBinaryIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXPAVCMemoryDataInputStream@@PAVCUIMiniMapMarker@CTCInventoryMap@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C2DVector@@QAE@XZ
+EQ	EQ	005fa530	b,c	pickany	43	43	n	n	??0CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	129	-	n	n	?TransferBinaryIn@?$CPersistTraits@J@@QAEXPAVCMemoryDataInputStream@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	109	-	n	n	?TransferBinaryIn@?$CPersistTraits@M@@QAEXPAVCMemoryDataInputStream@@PAM@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??4CUIMiniMapMarker@CTCInventoryMap@@QAEAAV01@ABV01@@Z

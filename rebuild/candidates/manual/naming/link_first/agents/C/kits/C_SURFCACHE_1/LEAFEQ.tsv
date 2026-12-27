@@ -1,0 +1,15 @@
+address	head_leaf	new_leaf	map_old	map_new
+009fc380	?AddResource@CResourceBank_Retail@@QAEXPAVCResource@@@Z	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z
+009fe380	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	??0CResourceNative@@QAE@XZ	??0CResource@@QAE@XZ
+009fe380	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	?g_FrameDataVtable@@3PAPAXA	??_7CFrameData@CGraphicInfoFrame@@6B@
+009fe380	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	??0CBaseNative@@QAE@XZ	??0CBaseClass@@QAE@XZ
+009fe380	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	?g_ManagedTextureVtable@@3PAPAXA	??_7CManagedTexture@@6B@
+009fe380	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	?SetResourceSize@CResourceNative@@QAEXK@Z	?SetResourceSize@CResource@@QAEXK@Z
+009fe380	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	?AddResource_009fc380@CResourceBank@@QAEXPAVCResource@@@Z	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z
+009ffb50	??0CManagedTextureOwner@@QAE@XZ	??0CManagedTextureOwner@@QAE@XZ
+009ffb80	??_GCManagedTextureOwner@@UAEPAXI@Z	??_GCManagedTextureOwner@@UAEPAXI@Z
+00a00600	??0CManagedTexture@@QAE@XZ	??0CManagedTexture@@QAE@XZ
+00a00620	??_GCManagedTexture@@UAEPAXI@Z	??_GCManagedTexture@@UAEPAXI@Z
+00b2c400	??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z	??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z
+00b2d9f0	?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z	?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z
+00b2ee00	?ScalarDeletingDestructor@CCompositeSurfaceCache@@QAEPAXI@Z	??_GCCompositeSurfaceCache@@UAEPAXI@Z	?Dtor@CCompositeSurfaceCache@@QAEXXZ	??1CCompositeSurfaceCache@@UAE@XZ

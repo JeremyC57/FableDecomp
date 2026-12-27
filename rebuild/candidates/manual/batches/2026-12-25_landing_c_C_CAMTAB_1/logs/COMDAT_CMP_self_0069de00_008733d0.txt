@@ -1,0 +1,9 @@
+selection	2	2	same
+size	36	36	same
+value	0	0	same
+bytes	1ea7d4c3909e6229c96ffa20ef1034856a794951	1ea7d4c3909e6229c96ffa20ef1034856a794951	same
+relocs	3	3	same
+  reloc	+5	type 6	??_7CStringAndCageBase@NCameraModes@@6B@
+  reloc	+a	type 20	??1CBase@NCameraModes@@UAE@XZ
+  reloc	+17	type 20	??3@YAXPAX@Z
+IDENTICAL

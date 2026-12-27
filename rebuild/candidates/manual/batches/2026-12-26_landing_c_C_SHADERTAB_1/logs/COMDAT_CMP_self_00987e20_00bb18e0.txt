@@ -1,0 +1,8 @@
+selection	2	2	same
+size	35	35	same
+value	0	0	same
+bytes	e92e493abd5230bb07ed008a6582942fa36be28a	e92e493abd5230bb07ed008a6582942fa36be28a	same
+relocs	2	2	same
+  reloc	+a	type 6	??_7CPixelShader@@6B@
+  reloc	+1d	type 6	??_7CShaderBase@@6B@
+IDENTICAL

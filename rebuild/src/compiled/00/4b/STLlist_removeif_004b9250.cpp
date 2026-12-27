@@ -1,5 +1,5 @@
 // std::list::remove_if(CIsQuestCardWithDefName pred) -- STLport list<CQuestManager::CQuestCard>: erase every quest card whose def name equals the predicate's string
-// Leaf: ??$remove_if@VCIsQuestCardWithDefName@@@?$list@
+// Leaf: ??$remove_if@VCIsQuestCardWithDefName@@@?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAEXVCIsQuestCardWithDefName@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004B9250, 117 bytes (+ int3 padding), __fastcall `ret 4` (the 4-byte predicate by value).
 // Identity: STLport 4.6 member-template list::remove_if with the inline single-node erase, as its FeatIndex twin 0x004B91A0.
 //   Ego_r.pdb CIsQuestCardWithDefName { CCharString* DefName; }; CQuestCard as there (DefName +0 = node +8).
@@ -11,42 +11,10 @@
 //   memory and reuses the `next` it loaded before the test for the unlink (declared only, the erase re-reads both links).
 extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
 
-class CCharStringData { public:                                // the shared string block
-    const char*   m_pData;                              // +0x00
-    unsigned long m_length;                             // +0x04
-};
-
-#pragma auto_inline(off)
-long __fastcall Compare(const char* a, const char* b)   // 0x00411570 (the landed body; see Shape)
-{
-    for (;;) {
-        char ca = *a;
-        if (ca == 0 && *b == 0)
-            return 0;
-        char cb = *b;
-        if (ca < cb)
-            return -1;
-        if (ca > cb)
-            return 1;
-        ++a;
-        ++b;
-    }
-}
-#pragma auto_inline(on)
-
-class CCharString {
-public:
-    CCharStringData* PData;
-    ~CCharString();                                     // 0x0099EAE0
-    bool operator==(const CCharString& other) const
-    {
-        if (PData == other.PData)
-            return true;
-        if (PData && other.PData && PData->m_length == other.PData->m_length)
-            return Compare(PData->m_pData, other.PData->m_pData) ? false : true;
-        return false;
-    }
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_CCHARSTRING_SAVE_SECTION_COMPARE
+#include "fable_string.h"
 
 class CQuestManager {
 public:

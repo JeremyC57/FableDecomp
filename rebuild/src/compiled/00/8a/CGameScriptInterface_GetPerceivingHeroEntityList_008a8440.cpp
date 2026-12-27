@@ -38,15 +38,14 @@ struct ThingVector{CThingNative **Start,**Finish,**Capacity;ThingVector():Start(
 //   PDrawPerceivers +0x1B8); declared by the shared header (opt-in). The row keeps its three-pointer view of the output vector.
 #define FABLE_RETAIL_CPLAYERGUI_GETPERCEIVEDTHINGS
 #include "engine/CPlayerGui.h" //00437910 ->0064D3A5 via gui+1B8
-struct HeroPerceptionManager;
-extern HeroPerceptionManager* g_HeroPerceptionManager; //013B8790 (the player GUI; the global keeps its landed spelling)
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x004C7E50 ?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ (was ?GetScriptThing@CThingNative@@QAE?AVCScriptThing@@XZ)
 class CThing { public: CScriptThing GetScriptThing() const; };
 bool CGameScriptInterface::GetPerceivingHeroEntityList(std::vector<CScriptThing>& output)const{
  bool found=false;output.erase(output.begin(),output.end());CThingPlayerCreature* hero=PlayerManager->GetMainPlayer().GetPControlledCreature();if(hero&&!(hero->DeletedFlags&1)){
- ThingVector things;reinterpret_cast<CPlayerGui*>(g_HeroPerceptionManager)->GetPerceivedThings(reinterpret_cast<std::vector<const CThing*>&>(things));for(CThingNative** it=things.Start;it!=things.Finish;++it){CThingNative* thing=*it;if(thing&&!(thing->DeletedFlags&1)&&(thing->UsingComponents[1]&0x100000)){
+ ThingVector things;CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetPerceivedThings(reinterpret_cast<std::vector<const CThing*>&>(things));for(CThingNative** it=things.Start;it!=things.Finish;++it){CThingNative* thing=*it;if(thing&&!(thing->DeletedFlags&1)&&(thing->UsingComponents[1]&0x100000)){
  const ComponentMap* map=&thing->Components;const ComponentEntry* entry=map->LowerBound((ETCInterfaceType)52);const ComponentEntry* end=map->Finish;const CTCPerceiveThing* perceive=static_cast<CTCPerceiveThing*>(((void*)(entry==end||entry->first>52?end:entry)->second));if(perceive->LineOfSight||perceive->AwarenessTimer!=0.0f||perceive->ExtendedLineOfSight){output.push_back(reinterpret_cast<const CThing*>(thing)->GetScriptThing());found=true;}
  }}
  }return found;

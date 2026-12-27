@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionQueenHornetShot_Alloc_004d5414.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionQueenHornetShot_Alloc_004d5414.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?Alloc@CTCShotDefinitionQueenHornetShot@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+ #pragma optimize("s",on)
+ // NThingShot::CTCShotDefinitionQueenHornetShot::Alloc(CThing&) -- factory: new CTCShotDefinitionQueenHornetShot(owner)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D5414, oracle length 32 bytes.
+@@ -10,12 +11,18 @@
+ // argument, returning the new object (or null). One of 338 bodies of this shape; the class
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ 
+-struct CTCShotDefinitionQueenHornetShot {
++class CThing;
++class CTCBase;
++namespace NThingShot {
++class CTCShotDefinitionQueenHornetShot { public:
++    static CTCBase* __fastcall Alloc(CThing& thing);
+     unsigned char _body[0xa4];       // sizeof(CTCShotDefinitionQueenHornetShot) = 0xa4
+-    CTCShotDefinitionQueenHornetShot(void* owner);                   // 0x007BCF67
++    CTCShotDefinitionQueenHornetShot(CThing& owner);                   // 0x007BCF67
+ };
++}
+ 
+-CTCShotDefinitionQueenHornetShot* __fastcall CTCShotDefinitionQueenHornetShot_Alloc(void* owner)
++// Naming: ?Alloc@CTCShotDefinitionQueenHornetShot@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z is the name of this factory in the PDBs (Ego_r and FableWin); the registry at 0x004EE23F calls it by that name.
++CTCBase* __fastcall NThingShot::CTCShotDefinitionQueenHornetShot::Alloc(CThing& thing)
+ {
+-    return new CTCShotDefinitionQueenHornetShot(owner);
++    return (CTCBase*)new NThingShot::CTCShotDefinitionQueenHornetShot(thing);
+ }
+\ No newline at end of file

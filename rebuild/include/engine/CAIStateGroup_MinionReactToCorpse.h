@@ -20,7 +20,9 @@ private:
     // default constructor 0x008FF09A ??0CAIStateGroup_MinionReactToCorpse@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
     // ?Alloc@CAIStateGroup_MinionReactToCorpse@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCORPSE_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FF09A), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_MinionReactToCorpse();                                  // 0x008FF09A
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
 #endif
 };

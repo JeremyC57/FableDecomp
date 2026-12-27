@@ -1,7 +1,7 @@
 // Behaviour test for SavedConfirmed @ 0x0047DB73 (NF47 round 7): the row now reads ?PMainGameComponent@CMainGameComponent@@1PAV1@A
 // through engine/CMainGameComponent.h and calls ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ and
 // ?GetPPlayerCharacterThing@CPlayer@@QBEPAVCThing@@XZ (engine/CPlayerManager.h / engine/CPlayer.h), so the test defines those symbols
-// as recording doubles over opaque storage. D / GlobalGui are the row's own remaining stand-ins (unchanged doubles).
+// as recording doubles over opaque storage.
 // NF200 (2026-11-20): the Wrapper::Check stand-in is gone; the row calls the shared IS_THING_ALIVE<CThing*> (engine/ThingAlive.h, its
 // pick-any COMDAT is in the row object), which reads CThing::Dead, so the thing store is a real CThing-sized buffer and the test flips
 // the Dead bit (+0x91 bit 0, engine/CThing.h) instead of a Wrapper double.
@@ -21,12 +21,11 @@
 
 #include <cstdio>
 
-struct GlobalGui {
-};
 // Naming (NF442, ruling q2): the row now calls the callee by its PDB spelling, so this double is respelt with it (callee only).
 class CPlayerGui { public: void ToggleLiveGui(); };
-
-GlobalGui* g_pGlobalGui;
+// The row reads the player GUI through CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (0x013B8790): the test owns that static.
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+template<> CCountedPointer<CPlayerGui> CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass(new CPlayerGui);
 CMainGameComponent* CMainGameComponent::PMainGameComponent = 0;
 
 static unsigned char g_mainStore[0x40];
@@ -68,8 +67,6 @@ template struct GrabMainStatic<&CMainGameComponent::PMainGameComponent>;
 
 int main()
 {
-    static GlobalGui theGui;
-    g_pGlobalGui = &theGui;
     if (!g_ppMain) { std::printf("FAIL static address\n"); return 1; }
     *reinterpret_cast<void**>(g_mainStore + 0x1C) = g_managerStore;   // PPlayerManager: the scoped_ptr word +0x1C
     *g_ppMain = reinterpret_cast<CMainGameComponent*>(g_mainStore);

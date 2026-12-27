@@ -1,0 +1,25 @@
+01210bae	The parent builds the CSoundSystem of libpk/CSoundSystemOwner.h.
+01210bb6	The parent builds the CSoundSystem of libpk/CSoundSystemOwner.h.
+01210bbe	The parent builds the CSoundSystem of libpk/CSoundSystemOwner.h.
+01210bc9	The parent builds the CSoundSystem of libpk/CSoundSystemOwner.h.
+01210bd4	The parent builds the CSoundSystem of libpk/CSoundSystemOwner.h.
+01210bdc	The parent builds the CSoundSystem of libpk/CSoundSystemOwner.h.
+01210be7	The parent builds the CSoundSystem of libpk/CSoundSystemOwner.h.
+01210bf2	The parent builds the CSoundSystem of libpk/CSoundSystemOwner.h.
+01210bfd	The parent builds the CSoundSystem of libpk/CSoundSystemOwner.h.
+01210c08	The parent builds the CSoundSystem of libpk/CSoundSystemOwner.h.
+01210c13	The parent builds the CSoundSystem of libpk/CSoundSystemOwner.h.
+01211cc0	It destroys the local PKCProtectionInstance (0x00C0FFE0).
+01211cd2	It destroys the local PKCProtectionInstance (0x00C0FFE0).
+01211dc1	It destroys the local CBankData (0x00C2EF30).
+01211de8	It destroys the local CSegmentFile (0x00C2DBE0).
+01211df3	It destroys the CString of a segment name (0x00C0BA40).
+01211dfe	It destroys the CString of a segment name (0x00C0BA40).
+01211e13	It destroys the local CBankData (0x00C2EF30).
+01211e45	It destroys the local owner of the CBankData (0x00C17910).
+01211e82	It destroys the local CLoadLog (0x00C30940).
+01213bf0	It destroys the driver map at +0x0C (0x00C3AC40).
+01214170	It destroys the local CString (0x00C0BA40).
+01214e60	It destroys the local CString (0x00C0BA40).
+01214e75	It destroys the local CString (0x00C0BA40).
+01211ce4	It frees the memory of the CStreamSoundBank (operator delete 0x00BFE9BC).

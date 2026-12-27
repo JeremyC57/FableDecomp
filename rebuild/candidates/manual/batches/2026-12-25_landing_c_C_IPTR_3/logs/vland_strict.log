@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00868330   WARN STANDIN_LEAF ??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z (catalog CCombatAction_GenericStrikeResponse::`scalar_deleting_destructor'; names another function)
+00868330   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00868330 RELOCATION_MATCH CCombatAction_GenericStrikeResponse::??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z
+addr       parity           behav  name
+00883a30   WARN STANDIN_LEAF ??0CIntelligentPointer_01238c6c@@QAE@J@Z (catalog CIntelligentPointer<CThing>::CIntelligentPointer; address-only name)
+00883a30   RELOCATION_MATCH PASS   CIntelligentPointer
+
+WINS: 1
+  00883a30 RELOCATION_MATCH CIntelligentPointer<CThing>::??0CIntelligentPointer_01238c6c@@QAE@J@Z
+addr       parity           behav  name
+008840b0   WARN STANDIN_LEAF ??0CIntelligentPointer_01238c6c@@QAE@XZ (catalog CIntelligentPointer<CThing>::CIntelligentPointer; address-only name)
+008840b0   RELOCATION_MATCH PASS   CIntelligentPointer
+
+WINS: 1
+  008840b0 RELOCATION_MATCH CIntelligentPointer<CThing>::??0CIntelligentPointer_01238c6c@@QAE@XZ

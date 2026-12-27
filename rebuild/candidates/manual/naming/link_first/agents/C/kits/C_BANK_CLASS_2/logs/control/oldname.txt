@@ -1,0 +1,12 @@
+file name	rebuild/src/compiled/01/21/global_Unwind01210ff2_01210ff2.cpp:9	#include "../src/compiled/00/c0/CScriptHost_CreateSample_00c0e700.cpp"
+file name	rebuild/src/compiled/01/21/global_Unwind01211031_01211031.cpp:9	#include "../src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp"
+file name	rebuild/src/compiled/01/21/global_Unwind01211046_01211046.cpp:10	#include "../src/compiled/00/c0/CScriptHost_CreateGroup_00c0e8e0.cpp"
+file name	rebuild/tests/00/c0/CScriptHost_ClearEvents_00c0ea10_test.cpp:6	#include "../src/compiled/00/c0/CScriptHost_ClearEvents_00c0ea10.cpp"
+file name	rebuild/tests/00/c0/CScriptHost_CreateDriver_00c0e870_test.cpp:6	#include "../src/compiled/00/c0/CScriptHost_CreateDriver_00c0e870.cpp"
+file name	rebuild/tests/00/c0/CScriptHost_CreateSample_00c0e700_test.cpp:6	#include "../src/compiled/00/c0/CScriptHost_CreateSample_00c0e700.cpp"
+file name	rebuild/tests/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40_test.cpp:6	#include "../src/compiled/00/c0/CScriptHost_DeleteAllWatchers_00c0eb40.cpp"
+file name	rebuild/tests/00/c0/CScriptHost_GetQueuedEvent_00c0e6b0_test.cpp:6	#include "../src/compiled/00/c0/CScriptHost_GetQueuedEvent_00c0e6b0.cpp"
+file name	rebuild/tests/00/c0/CScriptHost_Post_00c0e970_test.cpp:6	#include "../src/compiled/00/c0/CScriptHost_Post_00c0e970.cpp"
+file name	rebuild/tests/00/c0/CScriptHost_PurgeUnreferencedOwners_00c0ec90_test.cpp:6	#include "../src/compiled/00/c0/CScriptHost_PurgeUnreferencedOwners_00c0ec90.cpp"
+file name	rebuild/tests/00/c0/CScriptHost_QueueEvent_00c0e9e0_test.cpp:6	#include "../src/compiled/00/c0/CScriptHost_QueueEvent_00c0e9e0.cpp"
+files read 121393, lines with the word as part of a file name 11, other lines 0

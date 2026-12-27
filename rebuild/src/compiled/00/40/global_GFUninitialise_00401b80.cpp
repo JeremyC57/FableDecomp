@@ -39,7 +39,9 @@ class CIME { public:
 
 extern CGame GGame;                               // 0x013B83D0 (Ego_r / FableWin dynamic initializer 'GGame')
 namespace NBankFileManager { extern CBankFileManager GBankFileManager; }   // 0x013CA79C (Ego_r.pdb, FableWin.pdb)
-extern CThreadedFileManager g_ThreadedFileManager;   // 0x013BC870
+#define FABLE_RETAIL_CTHREADEDFILE
+#define FABLE_RETAIL_CTHREADEDFILE_GETMANAGER            // CThreadedFile::Manager 0x013BC870
+#include "fable_threaded_file.h"
 
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_RELEASE
 #include "engine/CUserProfileManager.h"                     // CX1: 0x00406DF0 is Ego_r.pdb / FableWin.pdb ?Release@CUserProfileManager@@SIXXZ
@@ -52,7 +54,7 @@ void __cdecl GFUninitialise()
     CUserProfileManager::Release();
     NBankFileManager::GBankFileManager.Close();
     GFGetSystemManager()->Uninitialise();
-    g_ThreadedFileManager.Uninitialise();
+    CThreadedFile::GetManager()->Uninitialise();
     UninitializeStreamingFontTextureCache();
     NUISystem::CIME::Get().Shutdown();
 }

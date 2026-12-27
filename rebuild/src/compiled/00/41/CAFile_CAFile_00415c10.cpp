@@ -7,6 +7,7 @@
 // pick-any, as the copy in every other unit.
 #define FABLE_RETAIL_CDISKFILEWIN32
 #define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#define FABLE_RETAIL_CAFILE_INLINE_CTOR
 #include "engine/CDiskFileWin32.h"
 
 // Fidelity: scaffolding, not retail. Making the derived class has the compiler write the constructor of its base. Never called.

@@ -6,12 +6,12 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0064560D, length 532 bytes (`ret 4`); frame-pointer /Os UI draw TU.
 // Callees: CGameUI::Draw2DText 0x00438010, CFontBankManager::GetFont 0x009E2C80 (@ 0x013B838C, counted-pointer result, dtor 0x004057A0),
 //   CBasicString<char>::operator==(const char*) 0x004115A0, PeekGuiDef 0x00438570, GFACoordToVCoord 0x009E21D0, script line
-//   IsHighlighted 0x004381B0 / GetText 0x004380A0 (by value), CWideString dtor 0x0099B510.
+//   IsHardCoded 0x004381B0 / GetText 0x004380A0 (by value), CWideString dtor 0x0099B510.
 // Layout: PlayerGui (+4) is the CGameUI: ShowScriptText +0x2bc, ScriptTexts list +0x324, ScriptLines list +0x328 (direct STLport lists);
 //   gui definition: ScriptTextPos +0x8e0, ScriptTextColour +0x8e8, ScriptTextFont +0x8f8, ScriptTextLineStep +0x8fc, max lines +0x904;
 //   resources (+0x10) default font +0x1614c. Modelled locally (no shared header covers these draw objects).
 // Shape: /Os via optimize("y",off)+("s",on); the inline CCharString== is __forceinline (else it is called out of line under /Os); the
-//   second loop walks an iterator object with a user copy ctor (retail keeps the node in the frame) and reads a `SScriptLine&` local;
+//   second loop walks an iterator object with a user copy ctor (retail keeps the node in the frame) and reads a `NPlayerGui::CScreenMessage&` local;
 //   the pen advance builds a C2DVector delta first (retail's step.Y*n temp).
 #include "fable_compiler.h"
 #pragma optimize("y", off)
@@ -82,16 +82,16 @@ struct SScriptTextNode {
     SScriptTextNode* Prev;
     SScriptScreenText Data;
 };
-struct SScriptLine {                                // list element (node +8)
+namespace NPlayerGui { class CScreenMessage { public:                                // list element (node +8)
     unsigned char _pad00[0xc];
-    long          LineCount;                        // +0x0c
-    bool IsHighlighted() const;                     // 0x004381B0
+    long          LinesInText;                      // +0x0c
+    bool IsHardCoded() const;                       // 0x004381B0
     CWideString GetText() const;                    // 0x004380A0
-};
+}; }
 struct SScriptLineNode {
     SScriptLineNode* Next;
     SScriptLineNode* Prev;
-    SScriptLine      Data;
+    NPlayerGui::CScreenMessage      Data;
 };
 template <class N> struct CListIter {
     N* _M_node;
@@ -175,16 +175,16 @@ void CDrawScriptScreenText::Draw(const CEnginePrimitivePrepareInfo& info)
         GFACoordToVCoord(*(&def->ScriptTextLineStep), step);
         long count = 0;
         for (CListIter<SScriptLineNode> it = lines.ibegin(); it != lines.iend(); ++it) {
-            SScriptLine& line = it._M_node->Data;
-            if (line.IsHighlighted())
+            NPlayerGui::CScreenMessage& line = it._M_node->Data;
+            if (line.IsHardCoded())
                 reinterpret_cast<CPlayerGui*>(PlayerGui)->Draw2DText(pos, line.GetText(), *(font), CRGBColour(0x80, 0x80, 0x80, 0xff), 1.0f, ENGINE_2D_LAYER_TEXT, true);
             else
                 reinterpret_cast<CPlayerGui*>(PlayerGui)->Draw2DText(pos, line.GetText(), *(font), def->ScriptTextColour, 1.0f, ENGINE_2D_LAYER_TEXT, true);
-            float n = (float)line.LineCount;
+            float n = (float)line.LinesInText;
             C2DVector delta(step.X * n, step.Y * n);
             pos.X += delta.X;
             pos.Y += delta.Y;
-            count += line.LineCount;
+            count += line.LinesInText;
             if (count >= def->ScriptTextMaxLines)
                 break;
         }

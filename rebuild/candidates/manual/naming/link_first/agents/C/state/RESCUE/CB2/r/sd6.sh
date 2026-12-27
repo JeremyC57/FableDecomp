@@ -7,9 +7,8 @@ L='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/'; K=sys.argv[1]; R=L+'r/'+
 rows=open(R+'in.txt').read().split(); H={}
 for l in open('rebuild/oracles/self_symbols.tsv'):
     q=l.rstrip('\n').split('\t'); H.setdefault(q[0],q[1] if len(q)>1 else '')
-for l in open(R+'HAND0.tsv') if os.path.exists(R+'HAND0.tsv') else []:
-    q=l.rstrip('\n').split('\t')
-    if len(q)>2: H[q[0]]=q[2]
+import sys; sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import hand0
+H.update({_a:_n for _a,(_o,_n) in hand0.own(R).items()})
 F={re.search(r'([0-9a-f]{8})\.cpp',l)[1]:l.strip() for l in open(L+'r/files.txt') if re.search(r'([0-9a-f]{8})\.cpp',l)}
 E=dict(re.findall(r'(?m)^([0-9a-f]{8}) EQUAL (\S+)',open(R+'try.out',errors='replace').read())) if os.path.exists(R+'try.out') else {}
 s=[];o=['thin\tparent'];f=['staged_path\tsha1\tlines\tscratch_location\tkind\thead_sha1']; miss=[]

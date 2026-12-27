@@ -1,0 +1,13 @@
+selection	2	2	same
+size	92	92	same
+value	0	0	same
+bytes	97192d46c25ac21aefc78be4b526e23110a1ce0d	97192d46c25ac21aefc78be4b526e23110a1ce0d	same
+relocs	7	7	same
+  reloc	+3	type 6	__ehhandler$??1CSalMixerLimiter@@UAE@XZ
+  reloc	+9	type 6	__except_list
+  reloc	+11	type 6	__except_list
+  reloc	+1e	type 6	??1CSalLimiter@@UAE@XZ
+  reloc	+39	type 20	??_M@YGXPAXIHP6EX0@Z@Z
+  reloc	+48	type 20	??1CSalMixer@@UAE@XZ
+  reloc	+54	type 6	__except_list
+IDENTICAL

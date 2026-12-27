@@ -24,7 +24,9 @@ enum EOpinionAttitudeType { };
 class CPersistContext;
 class COpinionDeedReactionDef : public CParentDefClassBase {
 public:
+#ifndef FABLE_RETAIL_COPINIONDEEDREACTIONDEF_IMPLICIT_CTOR   // opt-in (account C, 2026-12-27, rows 0x00479574 / 0x00471F60): both PDBs mark the default and the copy constructor compiler-generated; the switch leaves the declaration out
     COpinionDeedReactionDef();                       // 0x00479574 (??0COpinionDeedReactionDef@@QAE@XZ)
+#endif
 #ifdef FABLE_RETAIL_COPINIONDEEDREACTIONDEF_COPY_DECL
     // Opt-in (B6, row 0x00456DA4): the copy constructor, out of line in retail and landed. Declaration only.
     COpinionDeedReactionDef(const COpinionDeedReactionDef&);           // 0x00471F60

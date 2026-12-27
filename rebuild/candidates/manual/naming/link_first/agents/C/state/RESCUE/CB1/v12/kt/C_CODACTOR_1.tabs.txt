@@ -1,0 +1,43 @@
+## 00c3cea0 obj_old
+00c3cea0.obj ??_7CVtable_012b5a84@@6B@ retail 012b5a84 slots 1 BAD notes 0
+  BOUND 012b5a84 from the landed bindings; stored by the instruction at 00c3cea8, 00c3cedd, 00c3de51
+  0 BAD 00c3d0f0 ??_ECVtable_012b5a84@@UAEPAXI@Z want ??_ECCodaEnvironment@@UAEPAXI@Z
+  END next table 012b5a88 starts here, stored by the instruction at 00c3cf5d
+GATE2 BAD
+## 00c3cea0 obj
+00c3cea0.obj ??_7CCodaEnvironment@@6B@ retail 012b5a84 slots 1 OK notes 0
+  BOUND 012b5a84 from the landed bindings; stored by the instruction at 00c3cea8, 00c3cedd, 00c3de51
+  0 OK 00c3d0f0 ??_ECCodaEnvironment@@UAEPAXI@Z ??_G by name
+  END next table 012b5a88 starts here, stored by the instruction at 00c3cf5d
+GATE2 OK
+## 00c3d970 obj_old
+00c3d970.obj ??_7C3DAnimationUtil@@6B@ retail 012b5ab0 slots 1 BAD notes 0
+  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
+  0 BAD 00c3d910 ?v00@C3DAnimationUtil@@UAEXXZ want ??_ECCoda3DSource@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00c3d990 is a manifest function start
+GATE2 BAD
+## 00c3d970 obj
+00c3d970.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
+  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
+  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c3db80 obj_old
+00c3db80.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
+  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
+  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c3db80 obj
+00c3db80.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
+  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
+  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 01215000 obj_old
+01215000.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
+  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
+  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 01215000 obj
+01215000.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
+  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
+  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
+GATE2 OK

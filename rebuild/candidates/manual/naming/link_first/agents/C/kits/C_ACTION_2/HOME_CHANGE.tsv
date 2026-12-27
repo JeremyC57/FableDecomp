@@ -1,0 +1,2 @@
+address	from	to	rule
+008c9620	NODUPLICATES	ANY	constructor written in the class: stands in the run of class-body functions 0x008C9560 to 0x008C9620, in front of the deleting destructors at 0x008C9670; FableWin.pdb has it behind functions made on demand for CCreatureAction_BanditKingStuck (home_change.py MAY list)

@@ -1,0 +1,5 @@
+  NEW_OK ??_7CEmitterKeyIndex@@6B@ 012b4510
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@6B@: ??_7?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@6B@ retail 012b45a0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b45a0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b45a0 from the landed bindings; stored by the instruction at 00c2c449 | BAD the
+  STOP NEW_WRONG ??_7?$PKCTRList@VCSoundEmitter@@@@6B@: ??_7?$PKCTRList@VCSoundEmitter@@@@6B@ retail 012b44c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b44c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b44c8 from the landed bindings; stored by the instruction at 00c2bfb6 | BAD the address 012b44c8 is no landed class table: only
+VTBETTER 00c2c2d0 tables compared: HEAD 0 of 0, now 4 of 4; cured or new 2, gone 0, stopping 2

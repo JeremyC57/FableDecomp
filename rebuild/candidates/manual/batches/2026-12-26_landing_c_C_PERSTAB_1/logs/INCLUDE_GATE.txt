@@ -1,0 +1,3 @@
+includer	007934f0	rebuild/src/compiled/00/79/DivineWrathCreatureMap_operator_007934f0.cpp	../src/compiled/00/78/CTCDivineWrath_FrameUpdate_0078fd60.cpp	rebuild/src/compiled/00/78/CTCDivineWrath_FrameUpdate_0078fd60.cpp	carried
+includer	00798330	rebuild/src/compiled/00/79/UnholyPowerCreatureMap_operator_00798330.cpp	../src/compiled/00/79/CTCUnholyPower_FrameUpdate_00795300.cpp	rebuild/src/compiled/00/79/CTCUnholyPower_FrameUpdate_00795300.cpp	carried
+include_gate: 58 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 119 file(s)

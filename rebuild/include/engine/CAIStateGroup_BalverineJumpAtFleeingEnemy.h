@@ -39,7 +39,9 @@ protected:
     // Declarations only, no layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_BALVERINEJUMPATFLEEINGENEMY_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x0090054E), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_BalverineJumpAtFleeingEnemy();                          // 0x0090054E
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
 #endif
 };

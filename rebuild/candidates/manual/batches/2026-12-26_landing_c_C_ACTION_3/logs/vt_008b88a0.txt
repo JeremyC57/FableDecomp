@@ -1,0 +1,5 @@
+008b88a0.obj ??_7CCreatureAction_PlayCombatAnimation@@6B@ retail 0127a604 slots 81 OK notes 0
+  0 OK 008b8700 ??_ECCreatureAction_PlayCombatAnimation@@UAEPAXI@Z ??_G bytes EQ (30)
+008b88a0.obj ??_7CCreatureAction_PlayCombatAnimationWithLooking@@6B@ retail 0127a74c slots 81 OK notes 0
+  0 OK 008b8720 ??_ECCreatureAction_PlayCombatAnimationWithLooking@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

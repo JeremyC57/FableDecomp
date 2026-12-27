@@ -1,0 +1,7 @@
+# leaf ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRequest_00c09110@@UAE@XZ
+EQ	EQ	00c09860	b,c	pickany	31	31	n	y	??_GCRequest_00c09110@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b1b40@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2401
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2402
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00994930   RELOCATION_MATCH PASS   CMemoryDataInputStream
+
+WINS: 1
+  00994930 RELOCATION_MATCH CMemoryDataInputStream::??0CMemoryDataInputStream@@QAE@PBXK@Z
+addr       parity           behav  name
+00995ee0   RELOCATION_MATCH PASS   CMemoryDataInputStream
+
+WINS: 1
+  00995ee0 RELOCATION_MATCH CMemoryDataInputStream::??0CMemoryDataInputStream@@QAE@ABVCMemoryDataOutputStream@@@Z
+addr       parity           behav  name
+00995f50   RELOCATION_MATCH PASS   CMemoryDataInputStream
+
+WINS: 1
+  00995f50 RELOCATION_MATCH CMemoryDataInputStream::??0CMemoryDataInputStream@@QAE@ABVCCharString@@@Z

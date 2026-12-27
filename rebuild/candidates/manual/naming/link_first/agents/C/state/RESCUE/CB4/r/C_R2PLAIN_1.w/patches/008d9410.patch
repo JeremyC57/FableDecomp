@@ -1,0 +1,48 @@
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeUnderground_FrameUpdate_008d9410.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeUnderground_FrameUpdate_008d9410.cpp
+@@ -17,7 +17,7 @@
+ #include "fable_compiler.h"
+ class CTCBase;
+ 
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
++#include "engine/ETCInterfaceType.h"
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ 
+@@ -73,26 +73,25 @@
+     CIntelligentPointer<CThing> PLinkedThing;  // +0x0c
+ };
+ 
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/CTCCreatureModeManager.h"
++
+ namespace NCreatureMode {
+ 
+-struct CModeBase {                         // CTCCreatureModeManager::CModeBase
+-    virtual ~CModeBase();
+-    CThing* m_pThing;                      // +0x04
+-    void FrameUpdate();                    // 0x0073AC50
+-};
+ 
+-struct CModeUnderground : CModeBase {
++struct CModeUnderground : CTCCreatureModeManager::CModeBase {
+     virtual void FrameUpdate();
+ };
+ 
+ void CModeUnderground::FrameUpdate()
+ {
+-    CModeBase::FrameUpdate();
++    CTCCreatureModeManager::CModeBase::FrameUpdate();
+     const CTCLinkedThing* link;
+-    if (m_pThing->GetConstInterface(&link, 0x111)) {
++    if (ParentThing.GetConstInterface(&link, 0x111)) {
+         if (!link->PLinkedThing.GetPItem() || link->PLinkedThing.GetPItem()->Dead)
+-            m_pThing->Kill(false);
++            ParentThing.Kill(false);
+     }
+ }
+ 
+-} // namespace NCreatureMode
+\ No newline at end of file
++} // namespace NCreatureMode

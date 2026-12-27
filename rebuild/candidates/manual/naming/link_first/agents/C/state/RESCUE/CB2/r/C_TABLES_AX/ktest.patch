@@ -1,0 +1,726 @@
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70.cpp
+index ef6f1d3..44b831b 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70.cpp
+@@ -1,30 +1,5 @@
+-// CMemoryAllocatorFixedSize::DeleteChunk(SChunk* chunk) -- unlink a chunk from the allocator's doubly linked chunk list (+8 prev, +0xc next): the neighbours re-linked, then the head (+0xc1c) and tail (+0xc20) advanced when they pointed at it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65E70, length 80 bytes.
+-// Leaf: DeleteChunk
+-// Shape: no frame, the chunk in eax, `ret 4`.
+-struct SFixedChunk_00a65e70 {                      // a chunk of the fixed-size allocator: a doubly linked list (+8 prev, +0xc next), areas at +0x14
+-    unsigned char       _pad00[8];
+-    SFixedChunk_00a65e70* m_pPrev;                 // +0x08
+-    SFixedChunk_00a65e70* m_pNext;                 // +0x0c
+-    unsigned char       _pad10[4];
+-    unsigned char*      m_pFirstArea;              // +0x14
+-};
+-
+-struct CMemoryAllocatorFixedSize {
+-    unsigned char       _pad00[0xc1c];
+-    SFixedChunk_00a65e70* m_pFirstChunk;           // +0xc1c
+-    SFixedChunk_00a65e70* m_pLastChunk;            // +0xc20
+-    void DeleteChunk(SFixedChunk_00a65e70* chunk);
+-};
+-
+-void CMemoryAllocatorFixedSize::DeleteChunk(SFixedChunk_00a65e70* chunk)
+-{
+-    if (chunk->m_pPrev)
+-        chunk->m_pPrev->m_pNext = chunk->m_pNext;
+-    if (chunk->m_pNext)
+-        chunk->m_pNext->m_pPrev = chunk->m_pPrev;
+-    if (m_pFirstChunk == chunk)
+-        m_pFirstChunk = chunk->m_pPrev;
+-    if (m_pLastChunk == chunk)
+-        m_pLastChunk = chunk->m_pNext;
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::RemoveChunkFromList(CMemoryAreaChunk*) -- unlinks a chunk from the chunk list
++// Leaf: ?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65E70.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp b/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp
+index be51568..66f7c5c 100644
+--- a/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp
++++ b/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp
+@@ -1,28 +1,5 @@
+-// CGuiWindowManager::AddWindow(CGuiWindow* window) -- append the window to the tail of the manager's doubly linked window list (+0xc1c tail, +0xc20 head; window links at +8 prev / +0xc next)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65EC0, length 64 bytes.
+-// Callees: none. Shape: the tail re-read from `this` after every store through the window (no alias analysis), the empty test taken before the tail store and resolved after it.
+-// The twin @ 0x00A65F00 links at the head instead. No PDB layout for the retail CGuiWindowManager at +0xc1c; member names are descriptive.
+-class CGuiWindow { public:
+-    unsigned char _pad[8];
+-    CGuiWindow* PPrevWindow;                       // +0x08
+-    CGuiWindow* PNextWindow;                       // +0x0c
+-};
+-
+-class CGuiWindowManager { public:
+-    unsigned char _pad[0xc1c];
+-    CGuiWindow* PLastWindow;                       // +0xc1c (the tail of the window list)
+-    CGuiWindow* PFirstWindow;                      // +0xc20 (the head)
+-    void AddWindow(CGuiWindow* window);
+-};
+-
+-void CGuiWindowManager::AddWindow(CGuiWindow* window)
+-{
+-    window->PPrevWindow = PLastWindow;
+-    if (PLastWindow)
+-        PLastWindow->PNextWindow = window;
+-    window->PNextWindow = 0;
+-    CGuiWindow* last = PLastWindow;
+-    PLastWindow = window;
+-    if (!last)
+-        PFirstWindow = window;
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::InsertChunkAtListHead(CMemoryAreaChunk*) -- links a chunk at the head of the chunk list
++// Leaf: ?InsertChunkAtListHead@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65EC0.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp b/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp
+index 478c9dd..56498b5 100644
+--- a/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp
++++ b/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp
+@@ -1,28 +1,5 @@
+-// CGuiWindowManager::AddWindowToFront(CGuiWindow* window) -- insert the window at the head of the manager's doubly linked window list (+0xc20 head, +0xc1c tail; window links at +8 prev / +0xc next)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65F00, length 64 bytes.
+-// Callees: none. Shape: the head re-read from `this` after every store through the window (no alias analysis), the empty test taken before the head store and resolved after it.
+-// The twin @ 0x00A65EC0 (the chunk's "AddWindow") links at the tail. No PDB layout for the retail CGuiWindowManager at +0xc1c; member names are descriptive.
+-class CGuiWindow { public:
+-    unsigned char _pad[8];
+-    CGuiWindow* PPrevWindow;                       // +0x08
+-    CGuiWindow* PNextWindow;                       // +0x0c
+-};
+-
+-class CGuiWindowManager { public:
+-    unsigned char _pad[0xc1c];
+-    CGuiWindow* PLastWindow;                       // +0xc1c (the tail of the window list)
+-    CGuiWindow* PFirstWindow;                      // +0xc20 (the head)
+-    void AddWindowToFront(CGuiWindow* window);
+-};
+-
+-void CGuiWindowManager::AddWindowToFront(CGuiWindow* window)
+-{
+-    window->PNextWindow = PFirstWindow;
+-    if (PFirstWindow)
+-        PFirstWindow->PPrevWindow = window;
+-    window->PPrevWindow = 0;
+-    CGuiWindow* first = PFirstWindow;
+-    PFirstWindow = window;
+-    if (!first)
+-        PLastWindow = window;
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::InsertChunkAtListTail(CMemoryAreaChunk*) -- links a chunk at the tail of the chunk list
++// Leaf: ?InsertChunkAtListTail@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65F00.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0.cpp
+index bfe5889..d0a01e2 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0.cpp
+@@ -1,45 +1,32 @@
+-// 00a65ff0 CMemoryAllocatorFixedSize::CMemoryAllocatorFixedSize
++// CMemoryAllocatorFixedSize::CMemoryAllocatorFixedSize(void* heap, unsigned long chunk_size, unsigned long area_size, unsigned long alignment,
++//   unsigned long flags, unsigned long internal_flags) -- derive the area, header and chunk sizes from the alignment; the chunk list starts empty
+ // Leaf: ??0CMemoryAllocatorFixedSize@@QAE@PAXKKKKK@Z
+-// Flags:
+-#include "rebuild_abi.h"
+-#define CMemoryAllocatorBase CMemoryAllocatorBaseFields
+-#include "engine/CMemoryAllocatorBase.h"
+-#undef CMemoryAllocatorBase
+-#define CMemoryAllocatorFixedSize CMemoryAllocatorFixedSizeFields
+-#define CMemoryAreaChunk CMemoryAreaChunkFields
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A65FF0. Class table 0x0129DB64. Callee: CMemoryAllocatorBase::CMemoryAllocatorBase(unsigned long).
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_CTOR
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_OPERATOR_DELETE
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CLASS
+ #include "engine/CMemoryAllocatorFixedSize.h"
+-#undef CMemoryAreaChunk
+-#undef CMemoryAllocatorFixedSize
+-// Layout: true polymorphic base restored; unread statistics storage retains its original physical extent.
+-class CMemoryAllocatorBase{
+-public:
+- class CPerformanceStats{public:unsigned long AllocsThisFrame,TotalAllocs,TotalFrames,MaxAllocsPerFrame;unsigned long TotalAllocsPerID[256],TotalAllocsPerIDLastFrame[256],TotalAllocsPerIDThisFrame[256];CPerformanceStats(){Clear();}void Clear(){AllocsThisFrame=TotalAllocs=TotalFrames=MaxAllocsPerFrame=0;for(unsigned long i=0;i<256;++i)TotalAllocsPerID[i]=0;}};
+-protected:CPerformanceStats PerformanceStats;unsigned long Alignment,AlignmentShift;
+-public:CMemoryAllocatorBase(unsigned long);
+- virtual void*Allocate(unsigned long)=0;
+- virtual void Deallocate(void*)=0;
+- virtual unsigned long GetAllAllocatedAreas(void**,unsigned long)=0;
+- virtual unsigned long GetAllocationSize(void*)=0;
+- virtual unsigned long GetAllocationSizeIncludingHeader(void*)=0;
+- virtual unsigned long GetLargestFreeAreaSize()=0;
+- virtual unsigned long GetTotalMemoryControlledByAllocator()=0;
+- virtual unsigned long GetTotalMemoryAllocated()=0;
+- virtual unsigned long GetNoFreeAreas()=0;
+- virtual unsigned long GetNoAllocatedAreas()=0;
+- virtual float GetFragmentation()=0;
+- virtual void*GetAllocatedArea(long)=0;
+- virtual unsigned long GetHeaderOverhead()=0;
+- virtual void ConsolidateFreeAreas();
+- virtual void Validate()=0;
+- unsigned long Align(unsigned long size)const{return((size+Alignment-1)>>AlignmentShift)<<AlignmentShift;}
+-};
+-class CMemoryAllocatorFixedSize:public CMemoryAllocatorBase{
+-protected:class CMemoryAreaChunk;
+- CMemoryAreaChunk*PFirstChunk,*PLastChunk,*PCurrentAllocatorChunk;unsigned long AreaSize,StatAreaSize,ChunkHeaderSize,NoAreasPerChunk,ChunkSize,Flags,InternalFlags,ExtraMemUsedByOS;long NoEmptyChunks;
+-public:CMemoryAllocatorFixedSize(void*,unsigned long,unsigned long,unsigned long,unsigned long,unsigned long);
+- virtual unsigned long GetNoAllocatedAreas();virtual unsigned long GetNoFreeAreas();virtual void Validate();
+- virtual~CMemoryAllocatorFixedSize();
+- virtual void*Allocate(unsigned long);virtual void Deallocate(void*);virtual unsigned long GetAllocationSizeIncludingHeader(void*);virtual void*GetAllocatedArea(long);virtual unsigned long GetHeaderOverhead();virtual unsigned long GetLargestFreeAreaSize();virtual unsigned long GetAllocationSize(void*);virtual void ConsolidateFreeAreas();virtual unsigned long GetTotalMemoryControlledByAllocator();virtual unsigned long GetTotalMemoryAllocated();virtual unsigned long GetAllAllocatedAreas(void**,unsigned long);virtual float GetFragmentation();
+-};
+-CMemoryAllocatorFixedSize::CMemoryAllocatorFixedSize(void*,unsigned long chunkSize,unsigned long areaSize,unsigned long alignment,unsigned long flags,unsigned long internalFlags):CMemoryAllocatorBase(alignment),PCurrentAllocatorChunk(0),AreaSize((areaSize+4+alignment-1)/alignment*alignment-4),StatAreaSize(AreaSize+4),ChunkHeaderSize(Align(0x1c)-4),NoAreasPerChunk((chunkSize-ChunkHeaderSize)/StatAreaSize),ChunkSize(NoAreasPerChunk*StatAreaSize+ChunkHeaderSize),Flags(flags),InternalFlags(internalFlags),ExtraMemUsedByOS(0),NoEmptyChunks(0){PFirstChunk=0;PLastChunk=0;}
+-FABLE_STATIC_ASSERT(sizeof(CMemoryAllocatorBase)==sizeof(CMemoryAllocatorBaseFields));FABLE_STATIC_ASSERT(sizeof(CMemoryAllocatorFixedSize)==sizeof(CMemoryAllocatorFixedSizeFields));
+\ No newline at end of file
++
++// The destructor is expanded in the deleting destructor 0x00A66600, which the compiler writes here with the class table.
++inline CMemoryAllocatorFixedSize::~CMemoryAllocatorFixedSize()
++{
++}
++
++CMemoryAllocatorFixedSize::CMemoryAllocatorFixedSize(void*, unsigned long chunk_size, unsigned long area_size, unsigned long alignment,
++                                                     unsigned long flags, unsigned long internal_flags)
++    : CMemoryAllocatorBase(alignment)
++    , PCurrentAllocatorChunk(0)
++    , AreaSize((area_size + 4 + alignment - 1) / alignment * alignment - 4)
++    , StatAreaSize(AreaSize + 4)
++    , ChunkHeaderSize(Align(0x1c) - 4)
++    , NoAreasPerChunk((chunk_size - ChunkHeaderSize) / StatAreaSize)
++    , ChunkSize(NoAreasPerChunk * StatAreaSize + ChunkHeaderSize)
++    , Flags(flags)
++    , InternalFlags(internal_flags)
++    , ExtraMemUsedByOS(0)
++    , NoEmptyChunks(0)
++{
++    PFirstChunk = 0;
++    PLastChunk = 0;
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160.cpp
+index 59c00a6..b066041 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160.cpp
+@@ -1,41 +1,5 @@
+-// CMemoryAllocatorFixedSize::DeleteChunk(CMemoryAreaChunk* chunk) -- retire one chunk: clear the current-allocation chunk if it is this one, unlink it from the doubly linked chunk list (head/tail advanced), and return its raw block to the process heap
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A66160, length 105 bytes.
+-// Callees: KERNEL32 GetProcessHeap (IAT 0x0143FD3C), HeapFree (IAT 0x0143FE8C) -- HeapFree(GetProcessHeap(), HEAP_NO_SERIALIZE, chunk->ThisChunkMem).
+-// Layout (PDB): CMemoryAreaChunk (fixed-size flavour, 0x18) ThisChunkMem +0, NoAllocatedAreas +4, PNextChunk +8, PPreviousChunk +0xc,
+-//   PFirstFreeArea +0x10, PFirstAllocatedArea +0x14; CMemoryAllocatorFixedSize PFirstChunk +0xc1c, PLastChunk +0xc20, PCurrentAllocatorChunk +0xc24.
+-//   (engine/CMemoryAllocatorFixedSize.h is all padding for this range, so the PDB members are modelled locally.)
+-// Shape: member-first compares (`cmp [ecx+0C24h],eax`), the imports through their IAT slots (`__declspec(dllimport)`), `ret 4`.
+-extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap();                                    // IAT 0x0143FD3C
+-extern "C" __declspec(dllimport) int __stdcall HeapFree(void* heap, unsigned long flags, void* mem);   // IAT 0x0143FE8C
+-
+-struct CMemoryArea;
+-struct CMemoryAreaChunk {
+-    void*             ThisChunkMem;                // +0x00 the raw heap block the chunk was carved from
+-    long              NoAllocatedAreas;            // +0x04
+-    CMemoryAreaChunk* PNextChunk;                  // +0x08
+-    CMemoryAreaChunk* PPreviousChunk;              // +0x0c
+-    CMemoryArea*      PFirstFreeArea;              // +0x10
+-    CMemoryArea*      PFirstAllocatedArea;         // +0x14
+-};
+-struct CMemoryAllocatorFixedSize {
+-    unsigned char     _base[0xc1c];                // CMemoryAllocatorBase (vptr, CPerformanceStats, Alignment, AlignmentShift)
+-    CMemoryAreaChunk* PFirstChunk;                 // +0xc1c
+-    CMemoryAreaChunk* PLastChunk;                  // +0xc20
+-    CMemoryAreaChunk* PCurrentAllocatorChunk;      // +0xc24
+-    void DeleteChunk(CMemoryAreaChunk* chunk);
+-};
+-
+-void CMemoryAllocatorFixedSize::DeleteChunk(CMemoryAreaChunk* chunk)
+-{
+-    if (PCurrentAllocatorChunk == chunk)
+-        PCurrentAllocatorChunk = 0;
+-    if (chunk->PNextChunk)
+-        chunk->PNextChunk->PPreviousChunk = chunk->PPreviousChunk;
+-    if (chunk->PPreviousChunk)
+-        chunk->PPreviousChunk->PNextChunk = chunk->PNextChunk;
+-    if (PFirstChunk == chunk)
+-        PFirstChunk = chunk->PNextChunk;
+-    if (PLastChunk == chunk)
+-        PLastChunk = chunk->PPreviousChunk;
+-    HeapFree(GetProcessHeap(), 1, chunk->ThisChunkMem);
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::DeleteChunk(CMemoryAreaChunk*) -- unlinks a chunk and gives its block back to the process heap
++// Leaf: ?DeleteChunk@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A66160.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0.cpp
+index 8cd075d..5a1a9d5 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0.cpp
+@@ -1,37 +1,17 @@
+ // CMemoryAllocatorFixedSize::CreateChunk(void* mem) -- carve a chunk out of a raw heap block: align the header up to the allocator's alignment, clear it, then thread every area of the chunk onto the chunk's free list (each new area pushed at the head; area header = own index, next index, previous index, allocated flag; 0xFF ends a chain); returns the chunk
++// Leaf: ?CreateChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@PAX@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A661D0, length 137 bytes. No callees.
+ // Layout (PDB): CMemoryAllocatorBase Alignment +0xc14, AlignmentShift +0xc18; CMemoryAllocatorFixedSize StatAreaSize +0xc2c (the area stride,
+ //   as in the landed GetAllocatedArea 0x00A66100), ChunkHeaderSize +0xc30, NoAreasPerChunk +0xc34; CMemoryAreaChunk (0x18) as in DeleteChunk.
+ // Shape: the header address is `(mem + Alignment - 1) >> shift << shift`; the area's four header bytes are stored next, previous, own index,
+ //   flag (in that source order); the head's own index is read into the next byte through an if/else, and ebx doubles as the zero register.
+-struct CMemoryArea {
+-    unsigned char Index;                           // +0 the area's index within its chunk
+-    unsigned char NextIndex;                       // +1 next area on the free/allocated chain (0xFF = none)
+-    unsigned char PrevIndex;                       // +2 previous area on the chain
+-    unsigned char Allocated;                       // +3
+-};
+-struct CMemoryAreaChunk {
+-    void* ThisChunkMem;
+-    long NoAllocatedAreas;
+-    CMemoryAreaChunk* PNextChunk;
+-    CMemoryAreaChunk* PPreviousChunk;
+-    CMemoryArea* PFirstFreeArea;
+-    CMemoryArea* PFirstAllocatedArea;
+-};
+-struct CMemoryAllocatorFixedSize {
+-    unsigned char _base[0xc14];                    // vptr + CPerformanceStats
+-    unsigned long Alignment;          // +0xc14
+-    unsigned long AlignmentShift;     // +0xc18
+-    CMemoryAreaChunk* PFirstChunk;
+-    CMemoryAreaChunk* PLastChunk;
+-    CMemoryAreaChunk* PCurrentAllocatorChunk;
+-    unsigned long AreaSize;           // +0xc28 (PFirstChunk +0xc1c, PLastChunk +0xc20, PCurrentAllocatorChunk +0xc24 above)
+-    unsigned long StatAreaSize;       // +0xc2c
+-    unsigned long ChunkHeaderSize;    // +0xc30
+-    unsigned long NoAreasPerChunk;    // +0xc34
+-    CMemoryAreaChunk* CreateChunk(void* mem);
+-};
+-CMemoryAreaChunk* CMemoryAllocatorFixedSize::CreateChunk(void* mem)
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CLASS
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CHUNKS
++#include "fable_compiler.h"
++#include "engine/CMemoryAllocatorFixedSize.h"
++
++CMemoryAllocatorFixedSize::CMemoryAreaChunk* CMemoryAllocatorFixedSize::CreateChunk(void* mem)
+ {
+     CMemoryAreaChunk* chunk = (CMemoryAreaChunk*)((((unsigned long)mem + Alignment - 1) >> AlignmentShift) << AlignmentShift);
+     chunk->ThisChunkMem = mem;
+@@ -42,18 +22,18 @@ CMemoryAreaChunk* CMemoryAllocatorFixedSize::CreateChunk(void* mem)
+     chunk->NoAllocatedAreas = 0;
+     CMemoryArea* area = (CMemoryArea*)((unsigned char*)chunk + ChunkHeaderSize);
+     for (unsigned long i = 0; i < NoAreasPerChunk; ++i) {
+-        area->NextIndex = 0xff;
+-        area->PrevIndex = 0xff;
+-        area->Index = (unsigned char)i;
+-        area->Allocated = 0;
++        area->NextAreaID = 0xff;
++        area->PreviousAreaID = 0xff;
++        area->AreaID = (unsigned char)i;
++        area->AllocatorID = 0;
+         if (chunk->PFirstFreeArea == 0)
+-            area->NextIndex = 0xff;
++            area->NextAreaID = 0xff;
+         else
+-            area->NextIndex = chunk->PFirstFreeArea->Index;
++            area->NextAreaID = chunk->PFirstFreeArea->AreaID;
+         if (chunk->PFirstFreeArea)
+-            chunk->PFirstFreeArea->PrevIndex = (unsigned char)i;
++            chunk->PFirstFreeArea->PreviousAreaID = (unsigned char)i;
+         chunk->PFirstFreeArea = area;
+         area = (CMemoryArea*)((unsigned char*)area + StatAreaSize);
+     }
+     return chunk;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0.cpp
+index d440eb9..e3e8d68 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0.cpp
+@@ -1,51 +1,5 @@
+-// CMemoryAllocatorFixedSize::Deallocate(void*) -- return an area to its chunk free list.
+-// Native 0x00a662a0, 242 bytes. PDB fixed-size CMemoryArea is four bytes (distinct from variable-size area).
+-// Actual allocator header is complete; extension adds methods without changing layout.
+-#include "fable_compiler.h"
+-#include "engine/CMemoryAllocatorFixedSize.h"
+-struct CMemoryArea { unsigned char AreaID, NextAreaID, PreviousAreaID, AllocatorID;
+- FABLE_FORCEINLINE CMemoryArea* GetNext(unsigned long size) { return NextAreaID!=255 ? (CMemoryArea*)((char*)this+(NextAreaID-AreaID)*size) : 0; }
+- FABLE_FORCEINLINE CMemoryArea* GetPrevious(unsigned long size) { return PreviousAreaID!=255 ? (CMemoryArea*)((char*)this+(PreviousAreaID-AreaID)*size) : 0; }
+- FABLE_FORCEINLINE void SetNext(unsigned char id) { NextAreaID=id; }
+- FABLE_FORCEINLINE void SetPrevious(unsigned char id) { PreviousAreaID=id; }
+-};
+-struct CMemoryAreaChunk {
+- void* ThisChunkMem; long NoAllocatedAreas; CMemoryAreaChunk *PNextChunk,*PPreviousChunk;
+- CMemoryArea *PFirstFreeArea,*PFirstAllocatedArea;
+-};
+-struct FixedSizeAllocator : CMemoryAllocatorFixedSize {
+- CMemoryAreaChunk* NewChunk(); // 0x00a663d0
+- void UnlinkChunk(CMemoryAreaChunk*); // 0x00a65e70
+- void AppendChunk(CMemoryAreaChunk*); // 0x00a65f00, this retained from UnlinkChunk native callee
+- void Deallocate(void*);
+- void PrependChunk(CMemoryAreaChunk*); // 0x00a65ec0
+- void DeleteEmptyChunk(CMemoryAreaChunk*); // 0x00a66160
+-};
+-#pragma auto_inline(off)
+-void FixedSizeAllocator::UnlinkChunk(CMemoryAreaChunk* c) {
+- if(c->PNextChunk) c->PNextChunk->PPreviousChunk=c->PPreviousChunk;
+- if(c->PPreviousChunk) c->PPreviousChunk->PNextChunk=c->PNextChunk;
+- if(PFirstChunk==c) PFirstChunk=c->PNextChunk;
+- if(PLastChunk==c) PLastChunk=c->PPreviousChunk;
+-}
+-void FixedSizeAllocator::PrependChunk(CMemoryAreaChunk* c) {
+- c->PNextChunk=PFirstChunk; if(PFirstChunk) PFirstChunk->PPreviousChunk=c;
+- c->PPreviousChunk=0; CMemoryAreaChunk* oldFirst=PFirstChunk; PFirstChunk=c; if(!oldFirst) PLastChunk=c;
+-}
+-void FixedSizeAllocator::Deallocate(void* p) {
+- CMemoryArea* a=(CMemoryArea*)p-1;
+- CMemoryAreaChunk* c=!a ? 0 : (CMemoryAreaChunk*)((char*)a-a->AreaID*StatAreaSize-ChunkHeaderSize);
+- if(a->PreviousAreaID!=255) {
+-  a->GetPrevious(StatAreaSize)->SetNext(a->NextAreaID);
+- } else c->PFirstAllocatedArea=a->NextAreaID!=255 ? (CMemoryArea*)((char*)a+(a->NextAreaID-a->AreaID)*StatAreaSize) : 0;
+- if(a->NextAreaID!=255) {
+-  a->GetNext(StatAreaSize)->SetPrevious(a->PreviousAreaID);
+- }
+- if(c->PFirstFreeArea) {
+-  c->PFirstFreeArea->PreviousAreaID=a->AreaID;
+-  a->NextAreaID=c->PFirstFreeArea->AreaID;
+- } else a->NextAreaID=255;
+- c->PFirstFreeArea=a; --c->NoAllocatedAreas;
+- if(NoAreasPerChunk-c->NoAllocatedAreas==1 && PFirstChunk!=c) { UnlinkChunk(c); PrependChunk(c); }
+- if(c->NoAllocatedAreas==0 && ++NoEmptyChunks>1) DeleteEmptyChunk(c);
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::Deallocate(void*) -- gives an area back to its chunk
++// Leaf: ?Deallocate@CMemoryAllocatorFixedSize@@UAEXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A662A0.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0.cpp
+index bdd0c46..e624f7d 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0.cpp
+@@ -1,58 +1,5 @@
+-// CMemoryAllocatorFixedSize::NewChunk() -- allocate ChunkSize bytes from the OS, build a chunk in them and link it at the head of the chunk list as one more empty chunk; on failure poke the global memory manager's out-of-memory hook and return 0
+-// Leaf: NewChunk
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A663D0, 122 bytes, plain `ret` (PDB ?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ).
+-// Callees: CMemoryAllocatorFixedSize::InternalAlloc(unsigned long, void**) @ 0x00A65F40, CreateChunk(void*) @ 0x00A661D0,
+-//   the global memory manager (pointer @ 0x013CAA90) hook @ 0x009F1F00 (an empty `ret` in the retail build).
+-//   Caller: CMemoryAllocatorFixedSize::Allocate @ 0x00A66450 (landed, which names this NewChunk too).
+-// Layout: engine/CMemoryAllocatorFixedSize.h (PFirstChunk +0xc1c, PLastChunk +0xc20, ChunkSize +0xc38, NoEmptyChunks
+-//   +0xc48); the fixed-size CMemoryAreaChunk is the PDB's 24-byte record (PNextChunk +8, PPreviousChunk +0xc).
+-// Shape: `void* mem; if (InternalAlloc(ChunkSize, &mem)) { chunk = CreateChunk(mem); InsertChunkAtListHead(chunk);
+-//   ++NoEmptyChunks; return chunk; }` with the list insert inline (PFirstChunk re-read after each store); the out-of-
+-//   memory hook path returns 0 at the end.
+-// Naming (NF161, 2026-11-20, q4196): the global allocator 0x013CAA90 is the protected static ?PMemoryAllocator@CMemoryAllocator@@1PAV1@A
+-//   (Ego_r.pdb / FableWin.pdb / Ego_d.pdb), reached through the public inline ?Get@CMemoryAllocator@@SIPAV1@XZ (FableWin.pdb / Ego_d.pdb) of
+-//   the shared engine/CMemoryAllocator.h; the out-of-memory hook 0x009F1F00 is ?OnFailedAllocation@CMemoryAllocator@@QAEXXZ (the header's VARIABLESIZE spelling, bound by
+-//   the landed 0x00A65720). Was ?OnOutOfMemory@CGlobalMemoryManager@@QAEXXZ on ?g_pGlobalMemoryManager@@3PAUCGlobalMemoryManager@@A.
+-#include "engine/CMemoryAllocatorFixedSize.h"
+-
+-struct CMemoryAreaChunk {                               // CMemoryAllocatorFixedSize::CMemoryAreaChunk (24 bytes)
+-    void*             ThisChunkMem;                     // +0x00
+-    long              NoAllocatedAreas;                 // +0x04
+-    CMemoryAreaChunk* PNextChunk;                       // +0x08
+-    CMemoryAreaChunk* PPreviousChunk;                   // +0x0c
+-    void*             PFirstFreeArea;                   // +0x10
+-    void*             PFirstAllocatedArea;              // +0x14
+-};
+-
+-#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
+-#include "rebuild_abi.h"
+-#include "engine/CMemoryAllocator.h"   // NF161 (q4196): was the stand-in CGlobalMemoryManager + extern g_pGlobalMemoryManager
+-
+-struct CMemoryAllocatorFixedSizeChunks : CMemoryAllocatorFixedSize {
+-    unsigned long InternalAlloc(unsigned long size, void** mem);    // 0x00A65F40
+-    CMemoryAreaChunk* CreateChunk(void* mem);                        // 0x00A661D0
+-    void InsertChunkAtListHead(CMemoryAreaChunk* chunk)
+-    {
+-        chunk->PNextChunk = PFirstChunk;
+-        if (PFirstChunk)
+-            PFirstChunk->PPreviousChunk = chunk;
+-        chunk->PPreviousChunk = 0;
+-        if (!PFirstChunk)
+-            PLastChunk = chunk;
+-        PFirstChunk = chunk;
+-    }
+-    CMemoryAreaChunk* NewChunk();
+-};
+-
+-CMemoryAreaChunk* CMemoryAllocatorFixedSizeChunks::NewChunk()
+-{
+-    void* mem;
+-    if (InternalAlloc(ChunkSize, &mem)) {
+-        CMemoryAreaChunk* chunk = CreateChunk(mem);
+-        InsertChunkAtListHead(chunk);
+-        ++NoEmptyChunks;
+-        return chunk;
+-    }
+-    CMemoryAllocator::Get()->OnFailedAllocation();
+-    return 0;
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::NewChunk() -- allocates a chunk and links it at the head
++// Leaf: ?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A663D0.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp
+index 91fb69d..f583eab 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp
+@@ -1,48 +1,141 @@
+-// CMemoryAllocatorFixedSize::Allocate(unsigned long) -- remove a free area and link it allocated.
+-// Native 0x00a66450, 250 bytes. PDB fixed-size CMemoryArea is four bytes (distinct from variable-size area).
+-// Actual allocator header is complete; extension adds methods without changing layout.
++// CMemoryAllocatorFixedSize::Allocate(unsigned long) -- hands out an area of the current chunk
++// Leaf: ?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A66450.
++// Unit: the chunk-list half of retail's CMemoryAllocatorFixedSize unit, in retail's order: RemoveChunkFromList 0x00A65E70, InsertChunkAtListHead 0x00A65EC0,
++//   InsertChunkAtListTail 0x00A65F00, DeleteChunk 0x00A66160, Deallocate 0x00A662A0, NewChunk 0x00A663D0, Allocate 0x00A66450. The other six rows include this file.
++// Names: Ego_r.pdb has all seven with the nested types CMemoryArea and CMemoryAreaChunk; the class, its two nested records and the protected methods stand in
++//   engine/CMemoryAllocatorFixedSize.h (opt-ins _CLASS and _CHUNKS).
++// Shape: retail calls the three list functions from Deallocate and Allocate (auto_inline off keeps the calls) but has the insertion expanded in NewChunk and the
++//   removal expanded in DeleteChunk; both are written out there.
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CLASS
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CHUNKS
++#include "fable_compiler.h"
+ #include "engine/CMemoryAllocatorFixedSize.h"
+-struct CMemoryArea { unsigned char AreaID, NextAreaID, PreviousAreaID, AllocatorID; };
+-struct CMemoryAreaChunk {
+- void* ThisChunkMem; long NoAllocatedAreas; CMemoryAreaChunk *PNextChunk,*PPreviousChunk;
+- CMemoryArea *PFirstFreeArea,*PFirstAllocatedArea;
+-};
+-struct FixedSizeAllocator : CMemoryAllocatorFixedSize {
+- CMemoryAreaChunk* NewChunk(); // 0x00a663d0
+- void UnlinkChunk(CMemoryAreaChunk*); // 0x00a65e70
+- void AppendChunk(CMemoryAreaChunk*); // 0x00a65f00, this retained from UnlinkChunk native callee
+- void* Allocate(unsigned long);
+-};
++#include "engine/CMemoryAllocator.h"
++extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap();                                    // IAT 0x0143FD3C
++extern "C" __declspec(dllimport) int __stdcall HeapFree(void* heap, unsigned long flags, void* mem);   // IAT 0x0143FE8C
+ #pragma auto_inline(off)
+-void FixedSizeAllocator::UnlinkChunk(CMemoryAreaChunk* c) {
+- if(c->PNextChunk) c->PNextChunk->PPreviousChunk=c->PPreviousChunk;
+- if(c->PPreviousChunk) c->PPreviousChunk->PNextChunk=c->PNextChunk;
+- if(PFirstChunk==c) PFirstChunk=c->PNextChunk;
+- if(PLastChunk==c) PLastChunk=c->PPreviousChunk;
++
++void CMemoryAllocatorFixedSize::RemoveChunkFromList(CMemoryAreaChunk* chunk)      // 0x00A65E70
++{
++    if (chunk->PNextChunk)
++        chunk->PNextChunk->PPreviousChunk = chunk->PPreviousChunk;
++    if (chunk->PPreviousChunk)
++        chunk->PPreviousChunk->PNextChunk = chunk->PNextChunk;
++    if (PFirstChunk == chunk)
++        PFirstChunk = chunk->PNextChunk;
++    if (PLastChunk == chunk)
++        PLastChunk = chunk->PPreviousChunk;
++}
++void CMemoryAllocatorFixedSize::InsertChunkAtListHead(CMemoryAreaChunk* chunk)    // 0x00A65EC0
++{
++    chunk->PNextChunk = PFirstChunk;
++    if (PFirstChunk)
++        PFirstChunk->PPreviousChunk = chunk;
++    chunk->PPreviousChunk = 0;
++    CMemoryAreaChunk* first = PFirstChunk;
++    PFirstChunk = chunk;
++    if (!first)
++        PLastChunk = chunk;
++}
++void CMemoryAllocatorFixedSize::InsertChunkAtListTail(CMemoryAreaChunk* chunk)    // 0x00A65F00
++{
++    chunk->PPreviousChunk = PLastChunk;
++    if (PLastChunk)
++        PLastChunk->PNextChunk = chunk;
++    chunk->PNextChunk = 0;
++    CMemoryAreaChunk* last = PLastChunk;
++    PLastChunk = chunk;
++    if (!last)
++        PFirstChunk = chunk;
++}
++void CMemoryAllocatorFixedSize::DeleteChunk(CMemoryAreaChunk* chunk)              // 0x00A66160: retail has the list removal expanded here
++{
++    if (PCurrentAllocatorChunk == chunk)
++        PCurrentAllocatorChunk = 0;
++    if (chunk->PNextChunk)
++        chunk->PNextChunk->PPreviousChunk = chunk->PPreviousChunk;
++    if (chunk->PPreviousChunk)
++        chunk->PPreviousChunk->PNextChunk = chunk->PNextChunk;
++    if (PFirstChunk == chunk)
++        PFirstChunk = chunk->PNextChunk;
++    if (PLastChunk == chunk)
++        PLastChunk = chunk->PPreviousChunk;
++    HeapFree(GetProcessHeap(), 1, chunk->ThisChunkMem);
++}
++void CMemoryAllocatorFixedSize::Deallocate(void* p)                               // 0x00A662A0
++{
++    CMemoryArea* a = (CMemoryArea*)p - 1;
++    CMemoryAreaChunk* c = !a ? 0 : (CMemoryAreaChunk*)((char*)a - a->AreaID * StatAreaSize - ChunkHeaderSize);
++    if (a->PreviousAreaID != 255) {
++        a->GetPrevious(StatAreaSize)->SetNextAreaID(a->NextAreaID);
++    } else
++        c->PFirstAllocatedArea = a->NextAreaID != 255 ? (CMemoryArea*)((char*)a + (a->NextAreaID - a->AreaID) * StatAreaSize) : 0;
++    if (a->NextAreaID != 255)
++        a->GetNext(StatAreaSize)->SetPreviousAreaID(a->PreviousAreaID);
++    if (c->PFirstFreeArea) {
++        c->PFirstFreeArea->PreviousAreaID = a->AreaID;
++        a->NextAreaID = c->PFirstFreeArea->AreaID;
++    } else
++        a->NextAreaID = 255;
++    c->PFirstFreeArea = a;
++    --c->NoAllocatedAreas;
++    if (NoAreasPerChunk - c->NoAllocatedAreas == 1 && PFirstChunk != c) {
++        RemoveChunkFromList(c);
++        InsertChunkAtListHead(c);
++    }
++    if (c->NoAllocatedAreas == 0 && ++NoEmptyChunks > 1)
++        DeleteChunk(c);
++}
++CMemoryAllocatorFixedSize::CMemoryAreaChunk* CMemoryAllocatorFixedSize::NewChunk()   // 0x00A663D0: the insertion at the head is expanded here
++{
++    void* mem;
++    if (InternalAlloc(ChunkSize, &mem)) {
++        CMemoryAreaChunk* chunk = CreateChunk(mem);
++        chunk->PNextChunk = PFirstChunk;
++        if (PFirstChunk)
++            PFirstChunk->PPreviousChunk = chunk;
++        chunk->PPreviousChunk = 0;
++        if (!PFirstChunk)
++            PLastChunk = chunk;
++        PFirstChunk = chunk;
++        ++NoEmptyChunks;
++        return chunk;
++    }
++    CMemoryAllocator::Get()->OnFailedAllocation();
++    return 0;
++}
++void* CMemoryAllocatorFixedSize::Allocate(unsigned long)                          // 0x00A66450
++{
++    if (!PCurrentAllocatorChunk || NoAreasPerChunk - PCurrentAllocatorChunk->NoAllocatedAreas == 0) {
++        PCurrentAllocatorChunk = PFirstChunk;
++        if (!PCurrentAllocatorChunk || NoAreasPerChunk - PCurrentAllocatorChunk->NoAllocatedAreas == 0) {
++            NewChunk();
++            PCurrentAllocatorChunk = PFirstChunk;
++        }
++    }
++    CMemoryAreaChunk* c = PCurrentAllocatorChunk;
++    CMemoryArea* a = c->PFirstFreeArea;
++    long previous = c->NoAllocatedAreas;
++    if (a) {
++        c->PFirstFreeArea = a->NextAreaID != 255 ? (CMemoryArea*)((char*)a + (a->NextAreaID - a->AreaID) * StatAreaSize) : 0;
++        if (c->PFirstAllocatedArea) {
++            a->NextAreaID = c->PFirstAllocatedArea->AreaID;
++            c->PFirstAllocatedArea->PreviousAreaID = a->AreaID;
++        } else
++            a->NextAreaID = 255;
++        c->PFirstAllocatedArea = a;
++        ++c->NoAllocatedAreas;
++        a->PreviousAreaID = 255;
++        if (!previous)
++            --NoEmptyChunks;
++        if (NoAreasPerChunk - PCurrentAllocatorChunk->NoAllocatedAreas == 0) {
++            RemoveChunkFromList(PCurrentAllocatorChunk);
++            InsertChunkAtListTail(PCurrentAllocatorChunk);
++        }
++        PCurrentAllocatorChunk = PFirstChunk;
++        return a + 1;
++    }
++    return 0;
+ }
+-void* FixedSizeAllocator::Allocate(unsigned long) {
+- if (!PCurrentAllocatorChunk || NoAreasPerChunk-PCurrentAllocatorChunk->NoAllocatedAreas==0) {
+-  PCurrentAllocatorChunk=PFirstChunk;
+-  if (!PCurrentAllocatorChunk || NoAreasPerChunk-PCurrentAllocatorChunk->NoAllocatedAreas==0) {
+-   NewChunk(); PCurrentAllocatorChunk=PFirstChunk;
+-  }
+- }
+- CMemoryAreaChunk* c=PCurrentAllocatorChunk;
+- CMemoryArea* a=c->PFirstFreeArea;
+- long previous=c->NoAllocatedAreas;
+- if (a) {
+- c->PFirstFreeArea=a->NextAreaID!=255 ? (CMemoryArea*)((char*)a+(a->NextAreaID-a->AreaID)*StatAreaSize) : 0;
+- if (c->PFirstAllocatedArea) {
+-  a->NextAreaID=c->PFirstAllocatedArea->AreaID;
+-  c->PFirstAllocatedArea->PreviousAreaID=a->AreaID;
+- } else a->NextAreaID=255;
+- c->PFirstAllocatedArea=a; ++c->NoAllocatedAreas; a->PreviousAreaID=255;
+- if (!previous) --NoEmptyChunks;
+- if (NoAreasPerChunk-PCurrentAllocatorChunk->NoAllocatedAreas==0) {
+-  UnlinkChunk(PCurrentAllocatorChunk); AppendChunk(PCurrentAllocatorChunk);
+- }
+- PCurrentAllocatorChunk=PFirstChunk;
+- return a+1;
+- }
+- return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/include/engine/CMemoryAllocatorBase.h b/rebuild/include/engine/CMemoryAllocatorBase.h
+index 15a7079256..ef3812ee8e 100644
+--- a/rebuild/include/engine/CMemoryAllocatorBase.h
++++ b/rebuild/include/engine/CMemoryAllocatorBase.h
+@@ -14,8 +14,31 @@
+ inline unsigned long FABLE_FASTCALL GFAlignShift(unsigned long value,unsigned long alignment,unsigned long shift)
+ {return ((value+alignment-1)>>shift)<<shift;}
+ class CMemoryAllocatorBase {
++#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_CTOR
++ // Retail opt-in (rows 0x00A65AD0, 0x00A65930): the constructor, Ego_r.pdb and FableWin.pdb ??0CMemoryAllocatorBase@@QAE@K@Z (declaration
++ // only), and the member class whose inline constructor it expands, FableWin.pdb ??0CPerformanceStats@CMemoryAllocatorBase@@QAE@XZ.
++public:
++ class CPerformanceStats {
++ public:
++  unsigned long AllocsThisFrame;
++  unsigned long TotalAllocs;
++  unsigned long TotalFrames;
++  unsigned long MaxAllocsPerFrame;
++  unsigned long TotalAllocsPerID[256];
++  unsigned long TotalAllocsPerIDLastFrame[256];
++  unsigned long TotalAllocsPerIDThisFrame[256];
++  CPerformanceStats() : AllocsThisFrame(0), TotalAllocs(0), TotalFrames(0), MaxAllocsPerFrame(0)
++  {
++   for (int i = 0; i < 256; ++i) TotalAllocsPerID[i] = 0;
++  }
++ };
++ CMemoryAllocatorBase(unsigned long alignment);                           // 0x00A65AD0
++protected:
++ CPerformanceStats PerformanceStats;
++#else
+ protected:
+  unsigned char PerformanceStats[0xc10];
++#endif
+  unsigned long Alignment,AlignmentShift;
+  static unsigned long CurrentAlignment,CurrentAlignmentShift;
+ public:
+@@ -39,6 +62,10 @@ public:
+  // public static __fastcall class allocation function. Declaration only.
+  static void* FABLE_FASTCALL operator new(unsigned int size);
+ #endif
++#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_OPERATOR_DELETE
++ // Retail opt-in (row 0x00A66750): Ego_r.pdb and FableWin.pdb ??3CMemoryAllocatorBase@@SIXPAX@Z. Declaration only.
++ static void FABLE_FASTCALL operator delete(void* p);
++#endif
+ #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
+  // Retail opt-in (Codex pass 17): original SetCurrentAlignment body, both PDBs.
+  void SetCurrentAlignment(){CurrentAlignmentShift=AlignmentShift;CurrentAlignment=Alignment;}
+@@ -46,7 +73,7 @@ public:
+  static unsigned long FABLE_FASTCALL StaticAlign(unsigned long value){return GFAlignShift(value,CurrentAlignment,CurrentAlignmentShift);}
+  unsigned long Align(unsigned long value)const{return GFAlignShift(value,Alignment,AlignmentShift);}
+ };
+-FABLE_STATIC_ASSERT(sizeof(CMemoryAllocatorBase)==0xc1c);
++FABLE_STATIC_ASSERT_AT(49, sizeof(CMemoryAllocatorBase)==0xc1c);
+ #else
+ #pragma pack(push, 1)
+ struct CMemoryAllocatorBase {
+@@ -57,11 +84,11 @@ struct CMemoryAllocatorBase {
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CMemoryAllocatorBase) == 0xc1c);
+-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorBase, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorBase, PerformanceStats) == 0x4);
+-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorBase, Alignment) == 0xc14);
+-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorBase, AlignmentShift) == 0xc18);
++FABLE_STATIC_ASSERT_AT(60, sizeof(CMemoryAllocatorBase) == 0xc1c);
++FABLE_STATIC_ASSERT_AT(61, offsetof(CMemoryAllocatorBase, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(62, offsetof(CMemoryAllocatorBase, PerformanceStats) == 0x4);
++FABLE_STATIC_ASSERT_AT(63, offsetof(CMemoryAllocatorBase, Alignment) == 0xc14);
++FABLE_STATIC_ASSERT_AT(64, offsetof(CMemoryAllocatorBase, AlignmentShift) == 0xc18);
+ 
+ #endif
+ #endif // FABLE_ENGINE_CMEMORYALLOCATORBASE_H

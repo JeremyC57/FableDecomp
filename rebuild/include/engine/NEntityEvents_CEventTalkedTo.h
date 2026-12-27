@@ -20,6 +20,10 @@ class CEventTalkedTo : public CEventBase {
 public:
     CEventTalkedTo(CThing& talked_to_by);                        // 0x0084AF90
     virtual EEventType GetType() const;                                  // slot 1, 0x0084AFD0
+#ifdef FABLE_RETAIL_CEVENTTALKEDTO_GETTERS   // opt-in (account C, 2026-12-26, row 0x008D1B80): FableWin.pdb ?StatGetType@CEventTalkedTo@NEntityEvents@@SI?AW4EEventType@2@XZ and ?GetPTalkedToBy@CEventTalkedTo@NEntityEvents@@QBEPAVCThing@@XZ, inline in Fable.exe (0x008D1C46 type 2, 0x00A01B50 on +8)
+    static EEventType __fastcall StatGetType() { return (EEventType)2; }
+    CThing* GetPTalkedToBy() const { return TalkedToBy.Get(); }
+#endif
 private:
     CIntelligentPointer<CThing> TalkedToBy;                     // +0x08
 };

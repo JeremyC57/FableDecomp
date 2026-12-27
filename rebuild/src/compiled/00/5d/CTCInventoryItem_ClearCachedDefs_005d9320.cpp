@@ -40,5 +40,5 @@ void __fastcall CTCInventoryItem::ClearCachedDefs()
 {
     MostRecentDefIndexCached = 0;
     MostRecentThingDef.Reset(0);
-    s_CachedItemDef.Reset(0);
+    MostRecentInventoryItemDef.Reset(0);
 }

@@ -1,0 +1,5 @@
+# leaf ??0CEngineClothSimulationMeshBase@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveMeshBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?NextSimulationId@SPhysicsSettings@@QAEEXZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??0CEngineSimulationBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0SParticleSimArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetIdentity@CMatrix3x4@@QAEXXZ

@@ -1,0 +1,13 @@
+# leaf ??_GCEngineParticleSimulationRenderData@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CVertexCompressionParams@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??0CVertexBufferBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CVertexBufferBase@@UAE@XZ
+EQ	EQ	00a8e160	b,c	pickany	61	61	n	n	??0CVertexBufferWin32@@QAE@XZ
+NEQ	NEQ	009e2890	b,c	pickany	30	43	n	n	??_GCVertexBufferWin32@@UAEPAXI@Z
+EQ	EQ	00bb1db0	b,c	pickany	18	18	n	n	??0CParticleSimulationRenderData@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CParticleSimulationRenderData@@UAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	a,b	pickany	49	49	y	y	??_I@YGXPAXIHP6EX0@Z@Z
+EQ	EQ	00bb1df0	b,c	pickany	30	30	n	n	??_GCParticleSimulationRenderData@@UAEPAXI@Z
+EQ	EQ	009e2b20	b,c	pickany	30	30	n	n	??_GCVertexBufferBase@@UAEPAXI@Z
+EQ	EQ	00bb63a0	b,c	strong	128	128	n	n	??0CEngineParticleSimulationRenderData@@QAE@XZ

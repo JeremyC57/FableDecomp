@@ -1,0 +1,5 @@
+address	field	old	new
+0044fa6d	Module	CDefPointeeBase_Derived_0044fa6d	CTattooDef
+00452b4d	Module	_global	CPersistContext
+004e017a	Module	CDefPointeeBase_Derived_004e017a	CBuyableHouseDef
+004e11f8	Module	CDefPointeeBase_Derived_004e11f8	CTavernGameSpotTheAdditionDef

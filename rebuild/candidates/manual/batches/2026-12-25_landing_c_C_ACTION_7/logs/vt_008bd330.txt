@@ -1,0 +1,3 @@
+008bd330.obj ??_7CCreatureAction_ReleaseUnholyPowerSpell@@6B@ retail 0127ef8c slots 81 OK notes 0
+  0 OK 008be250 ??_ECCreatureAction_ReleaseUnholyPowerSpell@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

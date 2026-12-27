@@ -1,0 +1,62 @@
+orphan check: 58 symbols leave the tables; 1 of them are still a landed row's live self (Leaf line, naming_status reader; 13803 live self addresses added)
+orphan check: 57 symbols lose their last address
+orphan check: 36063 landed candidate objects
+orphan check: preprocessor cache 37984 hits, 707 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36045 hits (2628 of them thin rows read from their unit), 18 compiled ($S/orphan_cache)
+  ??0COcclusionBase_00c20390@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0COcclusion_00c21ba0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSoundEventSet@@QAE@MMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSteeringHelper68@@QAE@PAUCSoundSystem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b2f98@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b401c@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b4030@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CWorker_00c26c10@@QAE@PAUCLink_012b4018@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CWorker_00c27070@@QAE@PAUCLink_012b402c@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SFloatRange_00c1bd20@@QAE@MM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1PKCCriticalSection_00c14560@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1PKCCriticalSection_00c14630@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1PKCWorkerQueue_00c14560@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1PKCWorkerQueue_00c14630@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CLink_012b4018@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CLink_012b402c@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CListener_00c21ba0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b2f98@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b401c@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b4030@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00c14700@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CountPlayingEvents@CSoundEventManager@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CountWaitingEvents@CSoundEventManager@@QAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor_00c14710@T@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Find@CObjectMap@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Get@T@@QAEDH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDamageValue@CDamageQuery_00c19850@@QAEJPAUCHero_00c19850@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMemberAddress_00c26740@T@@QAEPAUSub@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAVCBank@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Join@PKCThread_00c14560@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Join@PKCThread_00c14630@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PostMessage@CMailboxQueue_00c26cd0@@QAEXPAUCMailboxMessage_00c26cd0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Push@CWorkerQueue_00c26cd0@@QAEXPAUPKCRequest@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Push@CWorkerQueue_00c27130@@QAEXPAUPKCStreamRequest@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Query@CClothingSuitPartMap_00c19cb0@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Query@CClothingSuitPartMap_00c19d20@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?QueryClampedValue_00c198c0@@YGJPAUCEntry_00c198c0@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?QueryDamage@CHeroExperience_00c19760@@QAEJPAUIStats_00c19760@@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resolve@CClothingSuitMap_00c19ad0@@QAEJPAX00@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resolve@CClothingSuitMap_00c19b70@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resolve@CClothingSuitMap_00c19c10@@QAEJPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResolveEntry@CClothingSuitMap_00c19ad0@@QAEJPAUCEntry_00c19ad0@@PAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResolveEntry@CClothingSuitMap_00c19b70@@QAEJPAUCEntry_00c19b70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResolveEntry@CClothingSuitMap_00c19c10@@QAEJPAUCEntry_00c19c10@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnTrue_00c26610@T@@QAE_NH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReturnZero_00c266d0@T@@QAEHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor_00c14740@T@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDword_00c26600@CClass_00c26600@@QAEXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDword_00c26620@CClass_00c26620@@QAEXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDword_00c266a0@CClass_00c266a0@@QAEXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Shutdown@CSoundEventManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?StopEventsWithField10@CSoundEventManager@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StopEventsWithField24@CSoundEventManager@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared

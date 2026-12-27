@@ -1,0 +1,16 @@
+SELECTION_CHANGE 0074dd20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_UndeadIdleUnderground@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE 0074ddf0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z
+SELECTION_CHANGE 007ed420 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CCreatureAction_GiveMoneyToThing@@UAE@XZ
+SELECTION_CHANGE 00855db0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_BlockCounter@@UAEPAXI@Z
+SELECTION_CHANGE 008be0d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_CastWillFireballSpell@@UAEPAXI@Z
+SELECTION_CHANGE 008c38b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCombatAction_WillForcePushInto@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE 008c3b50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAction_WillForcePushInto@@UAEPAXI@Z
+SELECTION_CHANGE 008ced70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_BuildUpBattleCharge@@UAEPAXI@Z
+SELECTION_CHANGE 008e4800 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_ForcePushOutOf@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE 008e4d00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_ForcePushOutOf@@UAEPAXI@Z
+SELECTION_CHANGE 008e8d00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_BriarRoseInvulnerableTeleport@@UAEPAXI@Z
+SELECTION_CHANGE 00953750 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_DragonFireBlastForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+SELECTION_CHANGE 00957340 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAEPAXI@Z
+SELECTION_CHANGE 00957370 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z
+SELECTION_CHANGE 00982210 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_SendMessage@@QAE@AAVCThingCreatureBase@@ABV?$CDefPointer@$$CBVCMessageEventDef@@@@PAV1@ABVC3DVector@@J@Z
+SELECTION_CHANGE summary: 117 rows measured, 102 unchanged, 15 changed, 0 not measured

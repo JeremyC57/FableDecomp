@@ -1,15 +1,29 @@
-// StaticDestruction::Destroy_s_CachedItemDef() -- Release the cached definition at shutdown.
+// `dynamic atexit destructor for 'CTCInventoryItem::MostRecentInventoryItemDef'' -- releases the cached definition at exit
 // Leaf: _$E2
-// Identity: probable. Actual atexit registration and body identify static CDefPointer cleanup for global013b8c18. Original CDefPointer stores CDefPointeeBase*, count is unsigned long, Release() const returns long and dispatches Delete() const at slot1. CacheDef005d94b0 gets CThingBaseDef via0042af3c, then CInventoryItemDef via005bade1; stores first/second result to013b8c14/013b8c18. Existing s_Cached names retained as descriptive member spellings, not PDB-proven. CThingDef is a prior false label; original CThingBaseDef is corroborated by GetDef template/name sets. Static-only owner projection retains real CTCBase ancestry; instance suffix and unused virtual declarations omitted, no owner instantiated.
-// Layout: actual Resource28/CIV8 hierarchy, Object pointer and original unsigned reference count. Pointee type is forward declared because no derived field is used. ENullDef enumerator spelling descriptive; no engine this receiver.
-#include "fable_compiler.h"
-#ifndef _MSC_VER
-#define __forceinline inline
-#endif
-class CIVCountedPointeeBase{public:CIVCountedPointeeBase():IVRefCount(1){}virtual ~CIVCountedPointeeBase(){}virtual void Delete()const;mutable unsigned long IVRefCount;void AddRef()const{++IVRefCount;}long GetRefCount()const{return (long)IVRefCount;}long Release()const{long result=(long)--IVRefCount;if(result==0)Delete();return result;}};
-class CResourceList;class CResource:public CIVCountedPointeeBase{public:CResourceList* ResourceList;CResource* PrevResource;CResource* NextResource;unsigned long ResourceSize,LastUsedFrame;CResource():ResourceList(0),PrevResource(0),NextResource(0),ResourceSize(0),LastUsedFrame(0){}virtual ~CResource();};class CDefPointeeBase:public CResource{public:virtual void Delete()const;};enum ENullDef{ENullDef_DescriptiveNull=0};
-template<class T>class CDefPointer{public:CDefPointeeBase* Object;CDefPointer(ENullDef=ENullDef_DescriptiveNull):Object(0){}CDefPointer(const CDefPointer& other):Object(other.Object){if(Object)Object->AddRef();}CDefPointer(T* object):Object((CDefPointeeBase*)object){if(Object)Object->AddRef();}FABLE_FORCEINLINE ~CDefPointer(){if(Object){Object->Release();Object=0;}}CDefPointer& operator=(const CDefPointer& other){if(Object!=other.Object){if(Object){Object->Release();Object=0;}Object=other.Object;if(Object)Object->AddRef();}return *this;}T* operator->()const{return (T*)Object;}};
-class CInventoryItemDef;
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-class CBaseClassNonCopyable:public CBaseClass{};class CThing;class CTCBase:public CBaseClassNonCopyable{public:CThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;};class CTCInventoryItem:public CTCBase{public:static CDefPointer<const CInventoryItemDef> s_CachedItemDef;};
-CDefPointer<const CInventoryItemDef> CTCInventoryItem::s_CachedItemDef;
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x01229060, 40 bytes. Name: FableWin.pdb 0x0400EE60, Ego_r.pdb 0x0101BAD0 (tc_inventory_item.obj); registered by the
+//   initializer 0x0121AE30, which the same definition writes.
+// Data: the private static CTCInventoryItem::MostRecentInventoryItemDef (0x013B8C18); CacheDef 0x005D94B0 stores the CThingBaseDef in 0x013B8C14 and the CInventoryItemDef in
+//   0x013B8C18.
+// Shape: the inline ~CDefPointer in place: release the pointee, call its slot 1 (Delete) at a count of zero, clear the pointer.
+// Classes: engine/CDefPointer.h, engine/CTCInventoryItem.h. The size option at the end of the file is for the compiler's copy of ~CDefPointer that nothing
+//   refers to; the two functions of the static come out the same with and without it.
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
+#define FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_IN_STATIC
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#include "fable_string.h"
+#include "engine/CDefPointer.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CInventoryItemDef.h"
+#include "engine/CTCInventoryItem.h"
+
+CDefPointer<const CInventoryItemDef> CTCInventoryItem::MostRecentInventoryItemDef;
+
+#pragma optimize("s", on)

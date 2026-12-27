@@ -1,0 +1,34 @@
+00aab9a0.obj : error LNK2005: "public: virtual __thiscall CSoundEmitterLH::~CSoundEmitterLH(void)" (??1CSoundEmitterLH@@UAE@XZ) already defined in 00aab980.obj
+00aab9a0.obj : error LNK2005: "public: __thiscall CSoundEmitterLH::CSoundEmitterLH(class CSoundManagerLH *)" (??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@@Z) already defined in 00aab980.obj
+00aab9a0.obj : error LNK2005: "public: __thiscall CSoundEmitterLH::CSoundEmitterLH(class CSoundManagerLH *,class C3DVector const &)" (??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@ABVC3DVector@@@Z) already defined in 00aab980.obj
+00aac4f0.obj : error LNK2005: "public: virtual __thiscall CSoundEmitterLH::~CSoundEmitterLH(void)" (??1CSoundEmitterLH@@UAE@XZ) already defined in 00aab980.obj
+00aac4f0.obj : error LNK2005: "public: __thiscall CSoundEmitterLH::CSoundEmitterLH(class CSoundManagerLH *)" (??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@@Z) already defined in 00aab980.obj
+00aac4f0.obj : error LNK2005: "public: __thiscall CSoundEmitterLH::CSoundEmitterLH(class CSoundManagerLH *,class C3DVector const &)" (??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@ABVC3DVector@@@Z) already defined in 00aab980.obj
+00aac530.obj : error LNK2005: "public: virtual __thiscall CSoundEmitterLH::~CSoundEmitterLH(void)" (??1CSoundEmitterLH@@UAE@XZ) already defined in 00aab980.obj
+00aac530.obj : error LNK2005: "public: __thiscall CSoundEmitterLH::CSoundEmitterLH(class CSoundManagerLH *)" (??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@@Z) already defined in 00aab980.obj
+00aac530.obj : error LNK2005: "public: __thiscall CSoundEmitterLH::CSoundEmitterLH(class CSoundManagerLH *,class C3DVector const &)" (??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@ABVC3DVector@@@Z) already defined in 00aab980.obj
+00aac580.obj : error LNK2005: "public: virtual __thiscall CSoundEmitterLH::~CSoundEmitterLH(void)" (??1CSoundEmitterLH@@UAE@XZ) already defined in 00aab980.obj
+00aac580.obj : error LNK2005: "public: __thiscall CSoundEmitterLH::CSoundEmitterLH(class CSoundManagerLH *)" (??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@@Z) already defined in 00aab980.obj
+00aac580.obj : error LNK2005: "public: __thiscall CSoundEmitterLH::CSoundEmitterLH(class CSoundManagerLH *,class C3DVector const &)" (??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@ABVC3DVector@@@Z) already defined in 00aab980.obj
+00aacea0.obj : error LNK2005: "public: virtual __thiscall CSoundEmitterLH::~CSoundEmitterLH(void)" (??1CSoundEmitterLH@@UAE@XZ) already defined in 00aab980.obj
+00aacea0.obj : error LNK2005: "public: __thiscall CSoundEmitterLH::CSoundEmitterLH(class CSoundManagerLH *)" (??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@@Z) already defined in 00aab980.obj
+00aacea0.obj : error LNK2005: "public: __thiscall CSoundEmitterLH::CSoundEmitterLH(class CSoundManagerLH *,class C3DVector const &)" (??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@ABVC3DVector@@@Z) already defined in 00aab980.obj
+00aacf70.obj : error LNK2005: "public: __thiscall CSoundReceiverLH::CSoundReceiverLH(class CSoundManagerLH *)" (??0CSoundReceiverLH@@QAE@PAVCSoundManagerLH@@@Z) already defined in 00aacf40.obj
+00aad020.obj : error LNK2005: "public: __thiscall CSoundReceiverLH::CSoundReceiverLH(class CSoundManagerLH *)" (??0CSoundReceiverLH@@QAE@PAVCSoundManagerLH@@@Z) already defined in 00aacf40.obj
+00aad0d0.obj : error LNK2005: "public: __thiscall CSoundReceiverLH::CSoundReceiverLH(class CSoundManagerLH *)" (??0CSoundReceiverLH@@QAE@PAVCSoundManagerLH@@@Z) already defined in 00aacf40.obj
+00bed440.obj : error LNK2005: "public: void __thiscall CEngineInternalPrimitiveMorphInfo::InitialiseCompositeSurfaces(class std::vector<class CEngineTextureMorph,class std::allocator<class CEngineTextureMorph> > const &)" (?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z) already defined in 00becba0.obj
+00c3f640.obj : error LNK2005: "public: __thiscall CSalSw2DVoice::CSalSw2DVoice(void)" (??0CSalSw2DVoice@@QAE@XZ) already defined in 00c3f600.obj
+00c3f760.obj : error LNK2005: "public: __thiscall CSalSw2DVoice::CSalSw2DVoice(void)" (??0CSalSw2DVoice@@QAE@XZ) already defined in 00c3f600.obj
+00c564e0.obj : error LNK2005: "public: virtual class CSalVoice * __thiscall CSalOpenAL::Create3DVoice(void)" (?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ) already defined in 00c564c0.obj
+00c56830.obj : error LNK2005: "public: virtual class CSalVoice * __thiscall CSalOpenAL::Create2DVoice(void)" (?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ) already defined in 00c56810.obj
+00c56850.obj : error LNK2005: "public: virtual class CSalVoice * __thiscall CSalOpenAL::Create2DVoice(void)" (?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ) already defined in 00c56810.obj
+00c56860.obj : error LNK2005: "public: virtual class CSalVoice * __thiscall CSalOpenAL::Create3DVoice(void)" (?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ) already defined in 00c564c0.obj
+00c568c0.obj : error LNK2005: "public: virtual class CSalVoice * __thiscall CSalOpenAL::Create3DVoice(void)" (?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ) already defined in 00c564c0.obj
+00c568e0.obj : error LNK2005: "public: virtual class CSalVoice * __thiscall CSalOpenAL::Create3DVoice(void)" (?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ) already defined in 00c564c0.obj
+00c56cd0.obj : error LNK2005: "public: virtual class CSalVoice * __thiscall CSalOpenAL::Create2DVoice(void)" (?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ) already defined in 00c56810.obj
+00c596a0.obj : error LNK2005: "public: __thiscall CSalBaseVoice::CSalBaseVoice(void)" (??0CSalBaseVoice@@QAE@XZ) already defined in 00c3e4b0.obj
+00c596c0.obj : error LNK2005: "public: __thiscall CSalBaseVoice::CSalBaseVoice(void)" (??0CSalBaseVoice@@QAE@XZ) already defined in 00c3e4b0.obj
+00c59ba0.obj : error LNK2005: "public: __thiscall CSalBaseVoice::CSalBaseVoice(void)" (??0CSalBaseVoice@@QAE@XZ) already defined in 00c3e4b0.obj
+01215220.obj : error LNK2005: "public: __thiscall CSalSw2DVoice::CSalSw2DVoice(void)" (??0CSalSw2DVoice@@QAE@XZ) already defined in 00c3f600.obj
+01216270.obj : error LNK2005: "public: virtual class CSalVoice * __thiscall CSalOpenAL::Create3DVoice(void)" (?Create3DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ) already defined in 00c564c0.obj
+01216290.obj : error LNK2005: "public: virtual class CSalVoice * __thiscall CSalOpenAL::Create2DVoice(void)" (?Create2DVoice@CSalOpenAL@@UAEPAVCSalVoice@@XZ) already defined in 00c56810.obj

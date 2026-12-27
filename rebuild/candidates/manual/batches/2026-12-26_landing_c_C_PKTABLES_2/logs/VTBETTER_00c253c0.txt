@@ -1,0 +1,7 @@
+  NEW_OK ??_7CEventSampleList@@6B@ 012b3f58
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CBase_012b1ab0@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c253c0
+  GONE_OK ??_7CVtable_012b3f58@@6B@ -> ??_7CEventSampleList@@6B@ 012b3f58 in 00c253c0
+  STOP NEW_WRONG ??_7?$PKCTRList@UCSoundEvent@@@@6B@: ??_7?$PKCTRList@UCSoundEvent@@@@6B@ retail 012b39b8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b39b8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b39b8 from the landed bindings; stored by the instruction at 00c23756 | BAD the address 012b39b8 is no landed class table: only t
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@6B@ retail 012b3c88 slots 18 BAD notes 0 | BINDING_BY_KIT 012b3c88: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b3c88 from the landed bindings; stored by the instruction at 00c24f29 | BAD
+VTBETTER 00c253c0 tables compared: HEAD 1 of 2, now 4 of 4; cured or new 2, gone 2, stopping 2

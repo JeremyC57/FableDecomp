@@ -21,32 +21,14 @@
 // before the stream's and the file's inline destructors.
 // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
-struct CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
-public:
-    protected: CBaseClassNonCopyable(); public:                       // 0x0099A2F0
-};
-class CWideString { public:
-    void* PStringData;
-    CWideString();                                 // 0x0099AED0
-    ~CWideString();                                // 0x0099B510
-};
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 bool __fastcall PathExists(const CWideString& path);   // 0x00999230
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
-class CAFile : public CBaseClassNonCopyable { };   // RTTI 0x0122D06C chain: CDiskFileWin32 <- CAFile <- CBaseClassNonCopyable
-class CDiskFileWin32 : public CAFile { public:                    // vtable 0x0122D06C
-    long        AccessType;                        // +0x04
-    long        Position;                          // +0x08
-    long        Length;                            // +0x0c
-    void*       WinFileHandle;                     // +0x10
-    bool        Opened;                            // +0x14
-    CWideString Pathname;                          // +0x18
-    CDiskFileWin32() { Opened = false; }
-    virtual ~CDiskFileWin32() { Close(); }
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099A6A0
-    virtual void Close();                          // 0x0099A920
-};
 struct CFileDataOutputStream {                     // 0xc bytes
     void* m_pFile;
     long m_position;
@@ -96,7 +78,7 @@ void CDefStringTable::SaveTable(bool lock)
 {
     if (!Locked) {
         CDiskFileWin32 file;
-        file.Open(TableFilename, FILE_ACCESS_WRITE, 4);
+        file.Open(TableFilename, FILE_ACCESS_CREATE, 4);
         CFileDataOutputStream stream(file);
         WriteTable(*reinterpret_cast<CDataOutputStream*>(&stream));
         if (lock) {

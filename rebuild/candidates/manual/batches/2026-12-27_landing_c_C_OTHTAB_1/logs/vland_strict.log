@@ -1,0 +1,102 @@
+addr       parity           behav  name
+00450be3   WARN STANDIN_LEAF ??_GCGameDefinitionManager@@UAEPAXI@Z (catalog CGameDefinitionManager::`scalar_deleting_destructor'; names another function)
+00450be3   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00839940   WARN RELOC_NAME: ??0CInitRumble@CJoystick@@QAE@MMMM_N@Z -> 006a92b0 labelled 'CRecord_006a92b0::CRecord_006a92b0'
+00839940   WARN RELOC_NAME: ?GetPHitMaterialDef@CHitParameters@@QBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ -> 0083af60 labelled 'CThing::GetPBaseDef'
+00839940   RELOCATION_MATCH PASS   OnHit
+0084b670   WARN STANDIN_LEAF ??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z (catalog NEntityEvents::CEventExpressionPerformedTo::`scalar_deleting_destructor'; names another function)
+0084b670   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008d1b80   RELOCATION_MATCH PASS   MsgWhoTalkedToMe
+008d4690   MATCH            PASS   GetScriptCounter
+009041a0   RELOCATION_MATCH PASS   StopFollowingThing
+009fc750   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a18f00   MATCH            PASS   MoveToNavLineOfSightProximity
+00a224d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a62f70   MATCH            PASS   CanMoveResource
+00ab7900   MATCH            PASS   GetJoystickDeviceNumber
+00b31dc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a44a20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a62f90   WARN STANDIN_LEAF ??_GCMovableResourceMemoryPool@@UAEPAXI@Z (catalog CMovableResourceMemoryPool::`scalar_deleting_destructor'; names another function)
+00a62f90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 14
+  00450be3 RELOCATION_MATCH CGameDefinitionManager::??_GCGameDefinitionManager@@UAEPAXI@Z
+  00839940 RELOCATION_MATCH CThingGameObject::?OnHit@CThingGameObject@@UAEXAAVCHitParameters@@@Z
+  0084b670 RELOCATION_MATCH NEntityEvents::CEventExpressionPerformedTo::??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z
+  008d1b80 RELOCATION_MATCH CGameScriptThing::?MsgWhoTalkedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+  008d4690 MATCH CGameScriptThing::?GetScriptCounter@CGameScriptThing@@UAEJXZ
+  009041a0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
+  009fc750 RELOCATION_MATCH CResourceBank::??_GCResourceBank@@UAEPAXI@Z
+  00a18f00 MATCH CNavigatorFlyer::?MoveToNavLineOfSightProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
+  00a224d0 RELOCATION_MATCH CNavigatorAStar::??_GCNavigatorAStar@@UAEPAXI@Z
+  00a62f70 MATCH CMovableResourceMemoryPool::?CanMoveResource@CMovableResourceMemoryPool@@MAE_NPAXJ@Z
+  00ab7900 MATCH CJoystickDX::?GetJoystickDeviceNumber@CJoystickDX@@UBEJXZ
+  00b31dc0 RELOCATION_MATCH CEngineSceneEnumerator::??_GCEngineSceneEnumerator@@UAEPAXI@Z
+  00a44a20 RELOCATION_MATCH CASuspendableProcess::??_GCASuspendableProcess@@UAEPAXI@Z
+  00a62f90 RELOCATION_MATCH CMovableResourceMemoryPool::??_GCMovableResourceMemoryPool@@UAEPAXI@Z
+addr       parity           behav  name
+006c2e90   WARN STANDIN_LEAF ??_GCLevelLoader@@UAEPAXI@Z (catalog CLevelLoader::`scalar_deleting_destructor'; names another function)
+006c2e90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0083ad90   RELOCATION_MATCH PASS   ~CBase
+008d0820   RELOCATION_MATCH PASS   IsOpenDoor
+008d1dd0   RELOCATION_MATCH PASS   MsgWhoExpressedToMe
+008d4720   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009a75a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a0b060   RELOCATION_MATCH PASS   ~CRenderManagerCore
+00a18f20   MATCH            PASS   CalculateRouteFromTo
+00a2b610   WARN STANDIN_LEAF ??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z (catalog CPhysicsMeshInfo::CMeshData::`scalar_deleting_destructor'; names another function)
+00a2b610   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a66ac0   MATCH            PASS   SetHasInputFocus
+00ab7930   MATCH            PASS   AddRumble
+00b36c20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a66ae0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ab7850   RELOCATION_MATCH PASS   CJoystickDX
+
+WINS: 14
+  006c2e90 RELOCATION_MATCH CLevelLoader::??_GCLevelLoader@@UAEPAXI@Z
+  0083ad90 RELOCATION_MATCH NHeroStatModifierEvent::CBase::??1CBase@NHeroStatModifierEvent@@QAE@XZ
+  008d0820 RELOCATION_MATCH CGameScriptThing::?IsOpenDoor@CGameScriptThing@@UBE_NXZ
+  008d1dd0 RELOCATION_MATCH CGameScriptThing::?MsgWhoExpressedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+  008d4720 RELOCATION_MATCH CGameScriptThing::??_GCGameScriptThing@@UAEPAXI@Z
+  009a75a0 RELOCATION_MATCH CSystemManager::??_GCSystemManager@@UAEPAXI@Z
+  00a0b060 RELOCATION_MATCH CRenderManagerCore::??1CRenderManagerCore@@UAE@XZ
+  00a18f20 MATCH CNavigatorFlyer::?CalculateRouteFromTo@CNavigatorFlyer@@UAEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@@Z
+  00a2b610 RELOCATION_MATCH CPhysicsMeshInfo::CMeshData::??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z
+  00a66ac0 MATCH CKeyboard::?SetHasInputFocus@CKeyboard@@UAEX_N@Z
+  00ab7930 MATCH CJoystickDX::?AddRumble@CJoystickDX@@UAEXJABVCInitRumble@CJoystick@@_N@Z
+  00b36c20 RELOCATION_MATCH CEngineSceneEnumeratorResetVisibilityRatio::??_GCEngineSceneEnumeratorResetVisibilityRatio@@UAEPAXI@Z
+  00a66ae0 RELOCATION_MATCH CKeyboard::??_GCKeyboard@@UAEPAXI@Z
+  00ab7850 RELOCATION_MATCH CJoystickDX::??0CJoystickDX@@QAE@AAVCInputManagerDX@@_N@Z
+addr       parity           behav  name
+00812130   WARN STANDIN_LEAF ??_GCEventShownItem@NEntityEvents@@UAEPAXI@Z (catalog NEntityEvents::CEventShownItem::`scalar_deleting_destructor'; names another function)
+00812130   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0084aee0   RELOCATION_MATCH PASS   CEventShownItem
+008d1890   RELOCATION_MATCH PASS   MsgWhoHitMe
+008d21b0   RELOCATION_MATCH PASS   MsgWhoKnockedMeOut
+008d4740   RELOCATION_MATCH PASS   ~CGameScriptThing
+009d8640   WARN STANDIN_LEAF ?DeleteMicroThread@MicroThread@@YIXPAVMicroThreadInfo@1@@Z (catalog CCountedPointer<CJoystick>::DeleteData; names another function)
+009d8640   MATCH            PASS   DeleteData
+00a17590   RELOCATION_MATCH PASS   AddNewClassType
+00a19ac0   MATCH            PASS   CreateLineList
+00a62e20   RELOCATION_MATCH PASS   CMovableResourceMemoryPool
+00ab6a90   RELOCATION_MATCH PASS   ~CJoystickDX
+00ab7940   MATCH            PASS   ClearAllRumbles
+00b900a0   MATCH            PASS   ProcessPrimitive
+00a6c000   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ab7950   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 14
+  00812130 RELOCATION_MATCH NEntityEvents::CEventShownItem::??_GCEventShownItem@NEntityEvents@@UAEPAXI@Z
+  0084aee0 RELOCATION_MATCH NEntityEvents::CEventShownItem::??0CEventShownItem@NEntityEvents@@QAE@AAVCThing@@0@Z
+  008d1890 RELOCATION_MATCH CGameScriptThing::?MsgWhoHitMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+  008d21b0 RELOCATION_MATCH CGameScriptThing::?MsgWhoKnockedMeOut@CGameScriptThing@@UBE?AVCScriptThing@@XZ
+  008d4740 RELOCATION_MATCH CGameScriptThing::??1CGameScriptThing@@UAE@XZ
+  009d8640 MATCH _global::?DeleteMicroThread@MicroThread@@YIXPAVMicroThreadInfo@1@@Z
+  00a17590 RELOCATION_MATCH CNavigatorManager::?AddNewClassType@CNavigatorManager@@UAEXABVCClassTypeInit@@@Z
+  00a19ac0 MATCH CNavigatorBase::?CreateLineList@CNavigatorBase@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+  00a62e20 RELOCATION_MATCH CMovableResourceMemoryPool::??0CMovableResourceMemoryPool@@QAE@XZ
+  00ab6a90 RELOCATION_MATCH CJoystickDX::??1CJoystickDX@@UAE@XZ
+  00ab7940 MATCH CJoystickDX::?ClearAllRumbles@CJoystickDX@@UAEXXZ
+  00b900a0 MATCH CEngineSceneEnumeratorResetVisibilityRatio::?ProcessPrimitive@CEngineSceneEnumeratorResetVisibilityRatio@@UAEXAAVCEngineInternalPrimitiveBase@@@Z
+  00a6c000 RELOCATION_MATCH CTextureManager::??_GCTextureManager@@UAEPAXI@Z
+  00ab7950 RELOCATION_MATCH CJoystickDX::??_GCJoystickDX@@UAEPAXI@Z

@@ -1,0 +1,5 @@
+old_symbol	target
+?CHoverable_ProcessEvent@@YIXPAXHH@Z	0055b9d0
+?Action@CFrontEndManager@NUISystem@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0059a238
+?Update@CFrontEndManager@@QAEXH@Z	0059b5c2
+?ScalarDeletingDestructor@CFrontEndManager@@QAEPAXI@Z	0059b641

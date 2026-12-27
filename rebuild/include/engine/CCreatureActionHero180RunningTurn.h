@@ -17,9 +17,20 @@
 class CSoundPair;
 class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_CCREATUREACTIONHERO180RUNNINGTURN_CONSTRUCTORS
+#include "engine/C3DVector.h"
+#endif
+#ifdef FABLE_RETAIL_CCREATUREACTIONHERO180RUNNINGTURN_CONSTRUCTORS
+#include "engine/C3DVector.h"
+#endif
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureActionHero180RunningTurn : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTIONHERO180RUNNINGTURN_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureActionHero180RunningTurn(CThingCreatureBase& owner, const C3DVector& requiredFacing);   // 0x0085BB10
+#endif
 public:
     virtual void FinishAction();                                          // slot 4 0x0085B890 ?FinishAction@CCreatureActionHero180RunningTurn@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0085BCB0 ?Clone@CCreatureActionHero180RunningTurn@@UBEPAVCCreatureActionBase@@XZ
@@ -27,15 +38,21 @@ public:
     virtual bool IsClearingMovementVector() const;                        // slot 35 0x0085BBE0 ?IsClearingMovementVector@CCreatureActionHero180RunningTurn@@UBE_NXZ
     virtual bool CanAnimationTransitionOut() const;                       // slot 67 0x0085B880 ?CanAnimationTransitionOut@CCreatureActionHero180RunningTurn@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTIONHERO180RUNNINGTURN_CONSTRUCTORS
+    C3DVector     RequiredFacing;   // the member in its own type
+#else
     float         RequiredFacing_X;                          // +0x114 C3DVector::X
     float         RequiredFacing_Y;                          // +0x118 C3DVector::Y
     float         RequiredFacing_Z;                          // +0x11c C3DVector::Z
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureActionHero180RunningTurn) == 0x120);
-FABLE_STATIC_ASSERT(offsetof(CCreatureActionHero180RunningTurn, RequiredFacing_X) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureActionHero180RunningTurn, RequiredFacing_Y) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureActionHero180RunningTurn, RequiredFacing_Z) == 0x11c);
+FABLE_STATIC_ASSERT_AT(35, sizeof(CCreatureActionHero180RunningTurn) == 0x120);
+#ifndef FABLE_RETAIL_CCREATUREACTIONHERO180RUNNINGTURN_CONSTRUCTORS
+FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureActionHero180RunningTurn, RequiredFacing_X) == 0x114);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CCreatureActionHero180RunningTurn, RequiredFacing_Y) == 0x118);
+FABLE_STATIC_ASSERT_AT(38, offsetof(CCreatureActionHero180RunningTurn, RequiredFacing_Z) == 0x11c);
+#endif
 #else
 #pragma pack(push, 1)
 class CCreatureActionHero180RunningTurn {

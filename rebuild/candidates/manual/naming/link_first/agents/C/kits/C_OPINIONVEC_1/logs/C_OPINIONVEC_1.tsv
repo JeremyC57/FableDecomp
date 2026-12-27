@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00456ffe	CB2	self	self	hand_port	??0COpinionSourceDef@@QAE@XZ	00456ffe	
+00471f60	CB2	self	self	hand_port	??0COpinionDeedReactionDef@@QAE@ABV0@@Z	00471f60	
+0047200d	CB2	self	self	hand_port	??_GCOpinionDeedReactionDef@@UAEPAXI@Z	0047200d	
+00472033	CB2	self	self	hand_port	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	00472033	
+00479574	CB2	self	self	hand_port	??0COpinionDeedReactionDef@@QAE@XZ	00479574	
+006c5d70	CB2	self	self	hand_port	??1CTCHeroOpinionDeedLog@@UAE@XZ	006c5d70	
+006c9c30	CB2	self	self	hand_port	??_GCTCHeroOpinionDeedLog@@UAEPAXI@Z	006c9c30	

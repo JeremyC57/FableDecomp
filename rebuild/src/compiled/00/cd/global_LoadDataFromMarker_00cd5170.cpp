@@ -12,7 +12,7 @@
 //   0x0099EC70, Append(char, unsigned long) 0x0099F3B0; GFIsCharStringNumber 0x0099E620, GFCharStringToInt 0x0099E7F0;
 //   STLport vector<CDataMarkerOutput::CElement>::_M_insert_overflow 0x00CDBDC0 (protected: IAE).
 // Data: "" (the literal 0x0122D70E, CElement's two strings); 0x0129AAF4 is the other "" (the inline GetAsCharArray of
-//   a string with no data block) -- a second address, so it is the extern g_emptyLiteral_0129aaf4 (landed spelling).
+//   a string with no data block) -- a second address, so it is CCharString::NullChar (Ego_r.pdb / FableWin.pdb).
 // Layout (Ego_r.pdb): CCharString { CCharStringData* PStringData }, CCharStringData { CBasicString<char> Data
 //   { char* PData +0, unsigned long StringLength +4, ... }, long NoRefs +0xd }; CDataMarkerOutput { vector<CElement>
 //   Elements } (STLport in retail, 12 bytes), CElement { CCharString VariableName, CCharString DataAsString, unsigned long
@@ -34,9 +34,10 @@ class CCharStringData {
 public:
     CBasicString_char Data;                             // +0x00
 };
-extern const char g_emptyLiteral_0129aaf4[];            // 0x0129AAF4: ""
 
 class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 public:
     CCharString(const char* text, long length = -1);    // 0x0099EBF0
     CCharString(const CCharString& other);              // 0x0099EC30
@@ -45,7 +46,7 @@ public:
     CCharString GetSubString(unsigned long start, unsigned long end) const;       // 0x0099EC70
     void Append(char c, unsigned long count);                                     // 0x0099F3B0
     long GetLength() const { return PStringData == 0 ? 0 : (long)PStringData->Data.StringLength; }
-    const char* GetAsCharArray() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->Data.PData; }
+    const char* GetAsCharArray() const { return PStringData == 0 ? &NullChar : PStringData->Data.PData; }
     CCharStringData* PStringData;
 };
 bool __fastcall GFIsCharStringNumber(const CCharString& text);   // 0x0099E620

@@ -1,0 +1,3 @@
+004e3939.obj ??_7CWhisperBattleDef@@6B@ retail 01242d6c slots 25 OK notes 0
+  0 OK 004e3970 ??_ECWhisperBattleDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

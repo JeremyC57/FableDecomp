@@ -1,0 +1,87 @@
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_KillBossHelpers_0095aa00.cpp b/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_KillBossHelpers_0095aa00.cpp
+index 7d7c8fb..0f25496 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_KillBossHelpers_0095aa00.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_KillBossHelpers_0095aa00.cpp
+@@ -1,44 +1,46 @@
+-// CAIStateGroup_HoverHornetQueen::KillBossHelpers() -- gets the creature's boss component (interface type 0xAD) and calls its KillHelpers
+-// Leaf: KillBossHelpers
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+-// Retail: Fable.exe @ 0x0095AA00, 81 bytes. Only caller: CAIStateGroup_HoverHornetQueen::OnReplace
+-//         (0x0095AB30, vtable 0x0128D484 slot 10) -- a direct `call` with `this` first thing.
+-// Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (inlined GetInterface),
+-//          CTCBoss::KillHelpers 0x007AF490 (manifest label, also called at 0x0097561B).
+-// Label: the manifest's "CTCTavernTable::FreeServingPoint" is propagated over the byte-identical
+-// GetInterface shape (as the landed CTCTavernTable::FreePoint 0x007B9090); here `this`+4 is the
+-// state group's PBrain and brain+0x18 its Creature (engine/CAIBrain.h), so it is a hornet-queen
+-// state-group helper; the method name is descriptive.
+-// Shape: the landed out-parameter GetInterface template (0x007B9090): type 0xAD tests bit 13 of the
++// CAIStateGroup_HoverHornetQueen::ClearUpBabies() -- gets the creature's boss component (interface type 0xAD) and has it kill its helpers
++// Leaf: ?ClearUpBabies@CAIStateGroup_HoverHornetQueen@@IAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0095AA00, 81 bytes. Only caller: OnReplace 0x0095AB30, first thing.
++// Name: Ego_r.pdb and FableWin.pdb (protected). In Ego_r.pdb's object it stands before OnReplace too, with 102 bytes, and it is the one
++//   function of the class without arguments and result that fits: it only passes the job on to CTCBoss::KillHelpers.
++// Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (inlined GetTC), CTCBoss::KillHelpers 0x007AF490.
++// Shape: the out-parameter GetTC template (as 0x007B9090): type 0xAD tests bit 13 of the
+ // presence word at +0x34 (`test ch,20h`), the key lives in the `push ecx` slot, the map pointer is a
+ // named local (esi); on a miss the never-written component local is read from that same slot
+ // (`mov eax,[esp]`) -- the callee is called on it anyway, so both arms end in the call.
+-// `this` is modelled through engine/CAIStateGroupBase.h (PBrain +0x04): the flat
+-// engine/CAIStateGroup_HoverHornetQueen.h hides PBrain in `_pad_0x04`.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBOSS_KILLHELPERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE
++#define FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_ATTACK_PASS23
++#define FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_ONREPLACE
++#include "fable_string.h"
++#include "engine/fable_ai_action_enums.h"
++#include "engine/C3DVector.h"
++#include "engine/CThingAICreature.h"
+ #include "engine/CAIStateGroupBase.h"
+ #include "engine/CAIBrain.h"
++#include "engine/CTCBoss.h"
++#include "engine/CAIStateGroup_HoverHornetQueen.h"
+ 
+-class CTCBase;
+-
+-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#include "engine/CThing.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CThingAICreature : public CThing { public:
+-};
+-
+-class CTCBoss { public:
+-    void KillHelpers();                         // 0x007AF490
+-};
+-
+-struct CAIStateGroup_HoverHornetQueen : CAIStateGroupBase {
+-    void KillBossHelpers();
+-};
+-
+-void CAIStateGroup_HoverHornetQueen::KillBossHelpers()
++void CAIStateGroup_HoverHornetQueen::ClearUpBabies()
+ {
+     CTCBoss* boss;
+-    PBrain->Creature->GetTC(TCI_BOSS, &boss);
++    GetCreature().GetTC(TCI_BOSS, &boss);
+     boss->KillHelpers();
+-}
+\ No newline at end of file
++}

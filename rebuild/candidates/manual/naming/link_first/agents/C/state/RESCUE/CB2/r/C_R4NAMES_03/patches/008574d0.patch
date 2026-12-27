@@ -1,0 +1,52 @@
+diff --git a/rebuild/src/compiled/00/85/CCombatActionBase_SetCombatAnimation_008574d0.cpp b/rebuild/src/compiled/00/85/CCombatActionBase_SetCombatAnimation_008574d0.cpp
+index cbbac5b..dc8ba8c 100644
+--- a/rebuild/src/compiled/00/85/CCombatActionBase_SetCombatAnimation_008574d0.cpp
++++ b/rebuild/src/compiled/00/85/CCombatActionBase_SetCombatAnimation_008574d0.cpp
+@@ -18,12 +18,12 @@
+ // (the inlined members run on it); the call's arguments are pushed before the GetPItem object fetch.
+ #include <string.h>
+ 
++#include "stlport/fable_containers.h"
+ class CCharString;
+ class CAnimationEntry;
+-struct CAnimationEntryVector;
+ 
+ class CThingCreatureBase { public:
+-    bool GetPossibleCombatAnimations(const CCharString& name, CAnimationEntryVector& anims) const;   // 0x006668A0
++    bool GetPossibleCombatAnimations(const CCharString& name, std::vector<const CAnimationEntry*>& anims) const;   // 0x006668A0
+ };
+ 
+ class CBaseObject;
+@@ -35,24 +35,7 @@ struct CCreaturePointer {                       // CIntelligentPointer<CThingCre
+     CThingCreatureBase* operator->() const { return ((CThingCreatureBase*)((CBaseIntelligentPointer*)this)->GetPItem()); }
+ };
+ 
+-struct CAnimationEntryVector {                  // retail vector<const CAnimationEntry*>: three words
+-    const CAnimationEntry** m_pFirst;
+-    const CAnimationEntry** m_pLast;
+-    const CAnimationEntry** m_pEnd;
+-
+-    static const CAnimationEntry** CopyDown(const CAnimationEntry** src, const CAnimationEntry** srcEnd, const CAnimationEntry** dest)
+-    {
+-        if (src == srcEnd)
+-            return dest;
+-        unsigned long bytes = (char*)srcEnd - (char*)src;
+-        return (const CAnimationEntry**)((char*)memmove(dest, src, bytes) + bytes);
+-    }
+-    void Erase(const CAnimationEntry** eraseFirst, const CAnimationEntry** eraseLast)
+-    {
+-        m_pLast = CopyDown(eraseLast, m_pLast, eraseFirst);
+-    }
+-    void clear() { Erase(m_pFirst, m_pLast); }
+-};
++typedef std::vector<const CAnimationEntry*> CAnimationEntryVector;   // three words
+ 
+ class CCombatActionBase { public:
+     unsigned char         _pad_0x00[0x08];
+@@ -66,4 +49,4 @@ void CCombatActionBase::SetCombatAnimation(const CCharString& name)
+ {
+     CombatAnimations.clear();
+     PCreature->GetPossibleCombatAnimations(name, CombatAnimations);
+-}
+\ No newline at end of file
++}

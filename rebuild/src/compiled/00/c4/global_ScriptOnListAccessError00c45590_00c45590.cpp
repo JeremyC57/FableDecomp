@@ -1,39 +1,26 @@
-// Leaf: ?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z
-// Flags: /O2 /Oy /W3 /EHsc
-// Retail 0x00C45590. Unkeyed list slot 3 at 012b7ce8 logs PKCTRList.h line 44 at 012b1cdc, breaks and returns zero. 00c44eb0 installs this table at emitter +0x50. 00c44ce0 adds CSoundResource pointers returned by the bank.
-#include "libpk/PKCTRList.h"
-struct CSoundResource;
+// PKCTRUnkeyedList<CSoundResource>::IsKeyLess -- an unkeyed list has no key: reports the error with its file and line, breaks into the debugger and answers 0
+// Leaf: ?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C45590, 175 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 3 of the tables 0x012B7CE8 (CAmbientSoundList) and 0x012B7C58, the list class below it. Classes: libpk/CResourceLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_2, 2026-12-25): the self was ?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z.
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#include "engine/CString.h"           // CString, CDebugBreak, g_pfnAssertHook
+#include "libpk/CResourceLists.h"
 
-class CAmbientSoundList : public PKCTRList<CSoundResource> {
-public:
-    virtual int IsKeyEqual(const void* key, const void* item) const;
-    virtual int IsKeyLess(const void* key, const void* item) const;
-    virtual void TransferAllFrom(PKCTRList<CSoundResource>* source);
-};
-
-class CString { public:                      // 4 bytes: the message buffer
-    char* m_pBuffer;
-    CString(char* buffer) : m_pBuffer(buffer) { }
-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
-    CString& __fastcall operator<<(long value);         // 0x00C0DF00
-    ~CString();                       // 0x00C0BA40
-};
-
-struct CDebugBreak {                       // empty class whose constructor breaks into the debugger
-    CDebugBreak();                         // 0x00C16750
-};
-
-extern char* _afxPchNil;               // 0x0139C900
-extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
-
-int CAmbientSoundList::IsKeyLess(const void*, const void*) const
+template <class T>
+int PKCTRUnkeyedList<T>::IsKeyLess(const void*, const void*) const
 {
     {
-        CString s(_afxPchNil);
-        s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCTRList.h" << "(" << 44 << ") : " << "Error: Cannot resolve access to a key object in a list!" << "\n";
-        if (g_pfnErrorReport)
-            g_pfnErrorReport(s.m_pBuffer);
+        CString line;
+        line << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCTRList.h" << "(" << (long)44 << ") : " << "Error: Cannot resolve access to a key object in a list!" << "\n";
+        if (g_pfnAssertHook)
+            g_pfnAssertHook(line.m_pchData);
     }
     CDebugBreak();
     return 0;
 }
+
+template int PKCTRUnkeyedList<CSoundResource>::IsKeyLess(const void* key, const void* item) const;

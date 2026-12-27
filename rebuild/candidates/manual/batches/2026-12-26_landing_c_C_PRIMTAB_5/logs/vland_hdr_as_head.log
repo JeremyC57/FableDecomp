@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00b18020   RELOCATION_MATCH PASS   CPSCAttractor
+00b1ae90   WARN STANDIN_LEAF ??_GCPSCLight@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CPSCLight::`scalar_deleting_destructor'; names another function)
+00b1ae90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b1b470   WARN SHARED_HEADER_AVAILABLE CPSCSpline (engine/CPSCSpline.h)
+00b1b470   RELOCATION_MATCH PASS   GetGUIName
+00b215a0   RELOCATION_MATCH PASS   Initialise
+
+WINS: 4
+  00b18020 RELOCATION_MATCH NParticleEngine::CPSCAttractor::??0CPSCAttractor@NParticleEngine@@QAE@XZ
+  00b1ae90 RELOCATION_MATCH NParticleEngine::CPSCLight::??_GCPSCLight@NParticleEngine@@UAEPAXI@Z
+  00b1b470 RELOCATION_MATCH NParticleEngine::CPSCSpline::?GetGUIName@CPSCSpline@NParticleEngine@@UBE?AVCCharString@@XZ
+  00b215a0 RELOCATION_MATCH CPSCSplineBase::?Initialise@CPSCSplineBase@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
+addr       parity           behav  name
+00b18760   WARN STANDIN_LEAF ??_GCPSCAttractor@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CPSCAttractor::`scalar_deleting_destructor'; names another function)
+00b18760   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b1b030   RELOCATION_MATCH PASS   GetUpdateParam
+00b1b490   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b230c0   WARN STANDIN_LEAF ??_GCPSCSplineBase@NParticleEngine@@UAEPAXI@Z (catalog NParticleEngine::CPSCSingleSprite::`scalar deleting destructor'; names another function)
+00b230c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00b18760 RELOCATION_MATCH NParticleEngine::CPSCAttractor::??_GCPSCAttractor@NParticleEngine@@UAEPAXI@Z
+  00b1b030 RELOCATION_MATCH NParticleEngine::CPSCSpline::?GetUpdateParam@CPSCSpline@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z
+  00b1b490 RELOCATION_MATCH NParticleEngine::CPSCSpline::??_GCPSCSpline@NParticleEngine@@UAEPAXI@Z
+  00b230c0 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::??_GCPSCSplineBase@NParticleEngine@@UAEPAXI@Z
+addr       parity           behav  name
+00b1a640   RELOCATION_MATCH PASS   CPSCLight
+00b1b350   RELOCATION_MATCH PASS   CPSCSpline
+00b21530   RELOCATION_MATCH PASS   CPSCSplineBase
+
+WINS: 3
+  00b1a640 RELOCATION_MATCH NParticleEngine::CPSCLight::??0CPSCLight@NParticleEngine@@QAE@XZ
+  00b1b350 RELOCATION_MATCH NParticleEngine::CPSCSpline::??0CPSCSpline@NParticleEngine@@QAE@XZ
+  00b21530 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::??0CPSCSplineBase@NParticleEngine@@QAE@XZ

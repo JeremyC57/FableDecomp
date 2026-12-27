@@ -1,0 +1,21 @@
+# leaf ??_G?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetName@CEventRecord@@QBEABVCString@@XZ
+EQ	EQ	00c2f3a0	a2,b,c	pickany	7	7	n	n	??1?$PKCTRList@UCEventRecord@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c2fe10	a,b,c	pickany	7	7	y	y	??1?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ
+EQ	EQ	00c2f6c0	c	pickany	18	18	n	n	??0?$PKCTRList@UCEventRecord@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c2f7b0	b,c	pickany	30	30	n	n	??_G?$PKCTRList@UCEventRecord@@@@UAEPAXI@Z
+EQ	EQ	00c30350	a2,b,c	pickany	73	73	n	n	??1CEventRecordList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2032
+EQ	EQ	01213e18	a2	static	10	-	n	n	__ehhandler$??1CEventRecordList@@UAE@XZ
+EQ	EQ	00c303e0	b,c	pickany	30	30	n	n	??_GCEventRecordList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c304a0	b,c	pickany	79	79	n	n	??0CEventRecordList@@QAE@J@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2078
+EQ	EQ	01213e78	a2	static	10	-	n	n	__ehhandler$??0CEventRecordList@@QAE@J@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCEventRecordList@?A0x4dd6ffed@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2105
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2131
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCEventRecordList@?A0x4dd6ffed@@YAXXZ

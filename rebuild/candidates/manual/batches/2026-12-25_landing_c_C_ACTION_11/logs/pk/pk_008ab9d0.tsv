@@ -1,0 +1,7 @@
+# leaf ??0CCreatureAction_SitDown@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@V?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008aa6a0	b	pickany	25	25	n	n	??0?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@ABV0@@Z
+EQ	EQ	008ab320	b	pickany	53	53	n	n	??1?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@XZ
+EQ	EQ	008abaa0	b,c	pickany	75	75	n	n	??1CCreatureAction_SitDown@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	77	-	n	n	?ReferenceDestructor@?A0xa0ed676e@@YAXAAVCCreatureAction_SitDown@@@Z
+EQ	EQ	008ac330	b,c	pickany	96	96	n	y	??_GCCreatureAction_SitDown@@UAEPAXI@Z

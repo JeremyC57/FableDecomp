@@ -1,0 +1,5 @@
+# leaf ??_GCSoundEmitterLH@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEmitterArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CEmitterArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CSoundEmitterLH@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	59	-	n	n	?Create_CSoundEmitterLH@@YAPAUCSoundEmitterLH@@XZ

@@ -1,0 +1,14 @@
+??0CExceptionBase@@QAE@PBD@Z
+??0CParsedItem@@QAE@XZ
+??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ
+??1CParsedItem@@QAE@XZ
+??8CCharString@@QBE_NPBD@Z
+??A?$vector@DV?$allocator@D@std@@@std@@QAEAADI@Z
+??A?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEAAVCWideString@@I@Z
+?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z
+?PeekData@?$CBasicString@D@@QBEPBDXZ
+?allocate@?$vector@DV?$allocator@D@std@@@std@@SAPADI@Z
+?begin@?$vector@DV?$allocator@D@std@@@std@@QAEPADXZ
+?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@XZ
+?fill@?$vector@DV?$allocator@D@std@@@std@@SAPADPADI@Z
+?size@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEIXZ

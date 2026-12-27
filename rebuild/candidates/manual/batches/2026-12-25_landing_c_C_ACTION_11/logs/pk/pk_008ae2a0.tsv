@@ -1,0 +1,6 @@
+# leaf ?Clone@CCreatureAction_SitDown@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+EQ	EQ	008ab320	b	pickany	53	53	n	n	??1?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CCreatureAction_SitDown@@QAE@ABV0@@Z
+EQ	EQ	008abaa0	b,c	pickany	75	75	n	n	??1CCreatureAction_SitDown@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	77	-	n	n	?ReferenceDestructor@?A0xe523fa3e@@YAXAAVCCreatureAction_SitDown@@@Z
+EQ	EQ	008ac330	b,c	pickany	96	96	n	y	??_GCCreatureAction_SitDown@@UAEPAXI@Z

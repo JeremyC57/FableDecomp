@@ -1,0 +1,3 @@
+symbol	address	reason
+_$E2	01229030	compiler name of the exit destructor of one static (CTCInventoryItem::MostRecentThingDef); the number counts the functions of one file and is not visible outside it
+_$E2	01229060	compiler name of the exit destructor of one static (CTCInventoryItem::MostRecentInventoryItemDef); the number counts the functions of one file and is not visible outside it

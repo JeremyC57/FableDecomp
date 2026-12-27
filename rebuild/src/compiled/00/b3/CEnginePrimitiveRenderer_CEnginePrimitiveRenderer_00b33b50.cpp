@@ -9,6 +9,7 @@
 //   each temporary's Info in edi across the call, 0x00B3411E); GetMeshBank twice (one load, CSE). FITTED: none.
 //   Globals: NEngineInternal::GPPrimitiveRendererSharedData 0x01436E78 (coordinator / lessons C19 spelling), NEngineInternal::GPPrimitiveTypeInfo
 //   0x01436E84 and g_pEngineDef_01436e20 0x01436E20 (landed bindings; no PDB name found).
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
 #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
 #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_MEMBERS

@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CSoundPair@@QAE@JJ@Z
+EQ	EQ	008ae260	c	pickany	30	30	n	y	??_GCCreatureAction_ForcePushInto@@UAEPAXI@Z

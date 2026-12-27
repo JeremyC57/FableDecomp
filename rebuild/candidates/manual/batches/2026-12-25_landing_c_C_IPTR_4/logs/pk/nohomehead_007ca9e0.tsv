@@ -1,0 +1,10 @@
+??0?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@@QAE@ABV?$CIntelligentPointer@VCThingObject@@@@AB_N@Z
+??0CItemListIterator@@QAE@PAUSItemNode@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+??1?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@@QAE@XZ
+??ACGiveItemVector@@QBEABUSGiveItem@@I@Z
+?IsDead@CThing@@QBE_NXZ
+?end@CItemList@@QAE?AUCItemListIterator@@XZ
+?push_back@CItemList@@QAEXABU?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@@@Z
+?size@CGiveItemVector@@QBEIXZ

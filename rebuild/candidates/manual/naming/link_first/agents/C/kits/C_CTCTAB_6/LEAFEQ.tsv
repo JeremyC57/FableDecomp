@@ -1,6 +1,6 @@
 address	head_leaf	new_leaf	map_old	map_new
 004d3a03	??0CTCCameraPointShapeActivationBase@@QAE@AAVCThing@@@Z	??0CTCCameraPointShapeActivationBase@@QAE@AAVCThing@@@Z
-004d3a3e	?CTCCameraPointShapeActivationBase_scalar_deleting_destructor@@YIPAXPAUCTCCameraPointShapeActivationBase@@HI@Z	??_GCTCCameraPointShapeActivationBase@@UAEPAXI@Z	?g_CTCCameraPointShapeActivationBase_vftable@@3QAXA	??_7CTCCameraPointShapeActivationBase@@6B@
+004d3a3e	?CTCCameraPointShapeActivationBase_scalar_deleting_destructor@@YIPAXPAUCTCCameraPointShapeActivationBase@@HI@Z	??_GCTCCameraPointShapeActivationBase@@MAEPAXI@Z	?g_CTCCameraPointShapeActivationBase_vftable@@3QAXA	??_7CTCCameraPointShapeActivationBase@@6B@
 004d3a73	??0CTCCameraPointFixedPoint@@QAE@AAVCThing@@@Z	??0CTCCameraPointFixedPoint@@QAE@AAVCThing@@@Z
 004d3ab5	??0CTCCameraPointFixedDolly@@QAE@AAVCThing@@@Z	??0CTCCameraPointFixedDolly@@QAE@AAVCThing@@@Z
 004d3af4	??0CTCCameraPointTrack@@QAE@AAVCThing@@@Z	??0CTCCameraPointTrack@@QAE@AAVCThing@@@Z

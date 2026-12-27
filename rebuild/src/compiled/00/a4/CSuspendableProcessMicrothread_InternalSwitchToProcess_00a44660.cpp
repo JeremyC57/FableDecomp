@@ -5,8 +5,8 @@
 // Name: Ego_r.pdb / FableWin.pdb `?InternalSwitchToProcess@CSuspendableProcessMicrothread@@KIXAAV1@@Z` (name set); the landed
 //   caller CSuspendableProcessMicrothread::RunSuspendableProcess 0x00A44880 declares it the same way.
 // Callees: MicroThread::SwitchToMicroThread(MicroThreadInfo*) 0x009D87F0 (`__fastcall`, bool, PDB
-//   `?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z`). Global: the running process 0x013D2838 (the landed
-//   neighbours call it g_pScriptRunner).
+//   `?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z`). Global: the running process 0x013D2838,
+//   CASuspendableProcess::PActiveProcess (Ego_r.pdb / FableWin.pdb).
 // Layout (PDB): CSuspendableProcessMicrothread is 0x14 bytes, PMicrothread (MicroThreadInfo*) +0x10.
 // Shape: an UNOPTIMISED TU (`#pragma optimize("", off)`, as the landed ctor 0x00A44740, Restart 0x00A447D0,
 //   SuspendSuspendableProcess 0x00A44840 and RunSuspendableProcess 0x00A44880): ebp frame, the reference spilled to [ebp-4]
@@ -18,6 +18,8 @@ bool __fastcall SwitchToMicroThread(MicroThreadInfo* info);     // 0x009D87F0
 }
 
 class CASuspendableProcess {
+protected:
+    static CASuspendableProcess* PActiveProcess;     // 0x013D2838
 public:
     virtual ~CASuspendableProcess();                 // 0x00A44610
     bool  Running;                                   // +0x04
@@ -35,11 +37,10 @@ protected:
     static void __fastcall InternalSwitchToProcess(CSuspendableProcessMicrothread& process);
 };
 
-extern CSuspendableProcessMicrothread* g_pScriptRunner;     // 0x013D2838
 
 void __fastcall CSuspendableProcessMicrothread::InternalSwitchToProcess(CSuspendableProcessMicrothread& process)
 {
-    g_pScriptRunner = &process;
+    PActiveProcess = &process;
     MicroThread::SwitchToMicroThread(process.PMicrothread);
-    g_pScriptRunner = 0;
+    PActiveProcess = 0;
 }

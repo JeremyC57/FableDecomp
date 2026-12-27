@@ -1,0 +1,186 @@
+action	symbol	target	witness	note
+delete	??0CEntry_00c2bb10@@QAE@PAUCTCMapwho_00c2bb10@@PAX111PBUCPosition_00c2bb10@@JJ@Z	00c37c90	00c2bb10	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2bb10)
+delete	??0CEvent_00c2c7e0@@QAE@PAUCCombatEventSource_00c2c7e0@@PAUCResolvedKey_00c2c7e0@@PAX@Z	00c38570	00c2c7e0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2c7e0)
+delete	??0CFindKey_00c2bb10@@QAE@PAX0@Z	00c38330	00c2bb10	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2bb10)
+delete	??0CPosition_00c2bb10@@QAE@XZ	00c20390	00c2bb10	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2bb10)
+delete	??0CProperty_00c2a490@@QAE@PAUCRecord_00c2a490@@PAXJ1111@Z	00c364a0	00c2a490	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2a490)
+delete	??0CRecord_00c2a490@@QAE@PAUCTCPropertyContainer_00c2a490@@J@Z	00c372c0	00c2a490	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2a490)
+delete	??1?$PKCTRItemAdapter@UCEvent@@@@UAE@XZ	00c153f0	00c153f0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c153f0,00c15420,01211ad0)
+delete	??1?$PKCTRItemAdapter@VCEventScript@@@@UAE@XZ	00c154a0	00c154a0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c154a0,00c154d0,01211af0)
+delete	??1?$PKCTRList@VCEventScript@@@@UAE@XZ	00c15160	00c15380	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15160,00c15380)
+delete	??1CEventContainer@@UAE@XZ	00c2d030	00c2d080	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2d030,00c2d080,012139eb)
+delete	??1CEventScript@@UAE@XZ	00c2cc60	00c2d0a0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2cc60,00c2d0a0)
+delete	??1CFindKey_00c2bb10@@QAE@XZ	00c38350	00c2bb10	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2bb10,012137d0)
+delete	??_7?$PKCTRItemAdapter@UCEvent@@@@6B@	012b28c8	00c153a0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c153a0)
+delete	??_7?$PKCTRItemAdapter@VCEventScript@@@@6B@	012b28d0	00c15450	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15450)
+delete	??_7?$PKCTRList@VCEventScript@@@@6B@	012b2888	00c15290	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15290)
+delete	??_7CContainerRoot@@6B@	012b1ab0	00c2cc60	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2cc60)
+delete	??_7CEventContainer@@6B@	012b46b8	00c2cc60	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2cbd0,00c2cc60,00c2d030)
+delete	??_7CEventScript@@6B@	012b46fc	00c2cc60	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2cbd0,00c2cc60)
+delete	??_7CFlagOverrideBase@@6B@	012b2828	00c2cc60	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c147d0,00c2cc60)
+delete	??_7CParam_012b283c@@6B@	012b283c	00c14d80	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c14d80)
+delete	??_7CParam_012b4664@@6B@	012b4664	00c2cb80	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2cb80)
+delete	??_7CScriptRoot@@6B@	012b463c	00c2cc60	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2c700,00c2cc60)
+delete	??_7CVtable_012b2828@@6B@	012b2828	00c147b0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c147b0)
+delete	??_7CVtable_012b2834@@6B@	012b2834	00c15130	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15130)
+delete	??_7CVtable_012b28d8@@6B@	012b28d8	00c154f0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c154f0,00c159a0)
+delete	??_7CVtable_012b29b0@@6B@	012b29b0	00c15900	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15900,00c15950)
+delete	??_7CVtable_012b463c@@6B@	012b463c	00c2c710	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2c710)
+delete	??_7CVtable_012b46b8@@6B@	012b46b8	00c2cfe0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2cfe0)
+delete	??_7T@@6B@	012b2834	00c15100	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15100)
+delete	??_7T@@6B@	012b465c	00c2cd40	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2cd40)
+delete	??_G?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z	00c15420	00c15420	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15420)
+delete	??_G?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z	00c154d0	00c154d0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c154d0)
+delete	??_G?$PKCTRList@VCEventScript@@@@UAEPAXI@Z	00c15380	00c15380	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15380)
+delete	?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z	00c15310	00c15310	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15310)
+delete	?Add_00c15200@T@@QAEXH@Z	00c15200	00c15200	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15200)
+delete	?CLandscapeBackgroundPatch_dtor_00c147d0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c147d0	00c2c6e0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2c6e0)
+delete	?CLandscapeBackgroundPatch_dtor_00c15170@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c15170	00c158e0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c158e0)
+delete	?CLandscapeBackgroundPatch_dtor_00c15950@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c15950	00c159f0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c159f0)
+delete	?Create@CEventFactory_00c2ca40@@QAEPAXPAUCCombat_00c2ca40@@PAX11111@Z	00c2a490	00c2ca40	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2ca40)
+delete	?Create@CFactory_00c2cad0@@QAEPAXPAUCCombat_00c2cad0@@JPAX1PBUC3DVector_00c2cad0@@11@Z	00c2bb10	00c2cad0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2cad0)
+delete	?Destroy@CTCMapwho_00c2bb10@@QAEXPAUCEntry_00c2bb10@@@Z	00c2baf0	00c2bb10	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2bb10)
+delete	?Dtor_00c15100@T@@QAEXXZ	00c15100	00c15110	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15110)
+delete	?Dtor_00c15150@T@@QAEXXZ	00c15150	00c15270	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15270)
+delete	?Dtor_00c15440@T@@QAEXXZ	00c15440	00c158a0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c158a0)
+delete	?Dtor_00c154f0@T@@QAEXXZ	00c154f0	00c15660	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15660)
+delete	?Dtor_00c2cd40@T@@QAEXXZ	00c2cd40	00c2cd50	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2cd50)
+delete	?Dtor_00c2cd90@T@@QAEXXZ	00c2cd90	00c2cfc0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2cfc0)
+delete	?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z	00c152d0	00c152d0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c152d0)
+delete	?Find_00c151c0@T@@QAE_NPAX@Z	00c151c0	00c151c0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c151c0)
+delete	?ForwardToMemberVirtual_00c155b0@T@@QAEXH@Z	00c155b0	00c155b0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c155b0)
+delete	?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ	00c2c730	00c2c730	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2c730)
+delete	?HandleEvent@CEventScript@@QAEXPAUCEvent@@@Z	00c2c8f0	00c2cc60	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2cc60)
+delete	?Method_00c2cb80@CObject_00c2cb80@@QAEXXZ	00c2cb80	00c14d70	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c14d70)
+delete	?Method_00c38550@CObject_00c38550@@QAEXXZ	00c38550	00c2c740	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2c740)
+delete	?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ	00c152b0	00c152b0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c152b0)
+delete	?MorphToArray_00c151a0@T@@QAEXXZ	00c151a0	00c151a0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c151a0)
+delete	?MorphToTree@?$PKCTRList@VCEventScript@@@@UAEXXZ	00c152c0	00c152c0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c152c0)
+delete	?MorphToTree_00c151b0@T@@QAEXXZ	00c151b0	00c151b0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c151b0)
+delete	?PKCTRList_IsEqual_00c155d0@@YG_NPAX0@Z	00c155d0	00c155d0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c155d0)
+delete	?PKCTRList_IsEqual_00c15710@@YG_NPAX0@Z	00c15710	00c15710	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15710)
+delete	?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z	00c2ce30	00c2ce30	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2ce30)
+delete	?PKCTRList_IsLess_00c15730@@YGHII@Z	00c15730	00c15730	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15730)
+delete	?PKCTRList_IsLess_00c2ce50@@YGHII@Z	00c2ce50	00c2ce50	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2ce50)
+delete	?ReadLeafData_00c2c590@@YIXPAX_NPAF2@Z	00c0aee0	00c2c590	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2c590)
+delete	?ReadLeafData_00c2c600@@YIXPAX_NPAF2@Z	00c0af00	00c2c600	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2c600)
+delete	?Remove@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z	00c151e0	00c151e0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c151e0)
+delete	?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z	00c152f0	00c152f0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c152f0)
+delete	?ScalarDeletingDestructor_00c15110@T@@QAEPAXI@Z	00c15110	00c15110	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15110)
+delete	?ScalarDeletingDestructor_00c15270@T@@QAEPAXI@Z	00c15270	00c15270	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15270)
+delete	?ScalarDeletingDestructor_00c158a0@T@@QAEPAXI@Z	00c158a0	00c158a0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c158a0)
+delete	?ScalarDeletingDestructor_00c2cd50@T@@QAEPAXI@Z	00c2cd50	00c2cd50	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2cd50)
+delete	?ScalarDeletingDestructor_00c2cfc0@T@@QAEPAXI@Z	00c2cfc0	00c2cfc0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c2cfc0)
+delete	?Visit@?$PKCTRItemAdapter@UCEvent@@@@UAEXPAX@Z	00c15400	00c15400	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c15400)
+delete	?Visit@?$PKCTRItemAdapter@VCEventScript@@@@UAEXPAX@Z	00c154b0	00c154b0	respell_batch C_EVENT_LISTS_1: every binder of this spelling is respelt (00c154b0)
+add	??_GCMixerConfiguration@LHA@@UAEPAXI@Z	00c147b0	00c147b0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c147b0
+add	??_7CMixerConfiguration@LHA@@6B@	012b2828	00c147b0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c147b0
+add	??1CFlagOverride@@UAE@XZ	00c147d0	00c147d0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c147d0
+add	?Visit@CAtmosUpdateVisitor@@UAEXPAVCSoundAtmos@@@Z	00c14d70	00c14d70	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c14d70
+add	?UpdateChannels@CSoundAtmos@@QAEXXZ	00c2cb80	00c14d70	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c14d70
+add	?UpdateAtmospheres@PKCDeferredBank@@QAEXXZ	00c14d80	00c14d80	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c14d80
+add	??_7CAtmosUpdateVisitor@@6B@	012b283c	00c14d80	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c14d80
+add	??1CAtmosUpdateVisitor@@UAE@XZ	00c15100	00c15100	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15100
+add	??_7CAtmosVisitor@@6B@	012b2834	00c15100	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15100
+add	??_GCAtmosUpdateVisitor@@UAEPAXI@Z	00c15110	00c15110	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15110
+add	??_GCAtmosVisitor@@UAEPAXI@Z	00c15130	00c15130	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15130
+add	??1?$PKCTRList@VCSoundAtmosChannel@@@@UAE@XZ	00c15150	00c15150	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15150
+add	??1?$PKCTRList@VCSoundAtmos@@@@UAE@XZ	00c15160	00c15160	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15160
+add	??1?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAE@XZ	00c15170	00c15170	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15170
+add	?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ	00c151a0	00c151a0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c151a0
+add	?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ	00c151b0	00c151b0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c151b0
+add	?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z	00c151c0	00c151c0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c151c0
+add	?Remove@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z	00c151e0	00c151e0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c151e0
+add	?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z	00c15200	00c15200	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15200
+add	?GetFirst@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@XZ	00c15220	00c15220	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15220
+add	?GetLast@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@XZ	00c15230	00c15230	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15230
+add	?GetItemByIndex@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@J@Z	00c15240	00c15240	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15240
+add	?Reserve@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXJ@Z	00c15250	00c15250	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15250
+add	?GetCount@?$PKCTRList@VCSoundAtmosChannel@@@@UAEJXZ	00c15260	00c15260	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15260
+add	??_G?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAXI@Z	00c15270	00c15270	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15270
+add	??0?$PKCTRList@VCSoundAtmos@@@@QAE@PAVPKCContainer_00c17b70@@@Z	00c15290	00c15290	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15290
+add	??_7?$PKCTRList@VCSoundAtmos@@@@6B@	012b2888	00c15290	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15290
+add	?MorphToArray@?$PKCTRList@VCSoundAtmos@@@@UAEXXZ	00c152b0	00c152b0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c152b0
+add	?MorphToTree@?$PKCTRList@VCSoundAtmos@@@@UAEXXZ	00c152c0	00c152c0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c152c0
+add	?Find@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@PBV2@@Z	00c152d0	00c152d0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c152d0
+add	?Remove@?$PKCTRList@VCSoundAtmos@@@@UAEXPAVCSoundAtmos@@@Z	00c152f0	00c152f0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c152f0
+add	?Add@?$PKCTRList@VCSoundAtmos@@@@UAEXPAVCSoundAtmos@@@Z	00c15310	00c15310	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15310
+add	?GetFirst@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@XZ	00c15330	00c15330	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15330
+add	?GetLast@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@XZ	00c15340	00c15340	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15340
+add	?GetItemByIndex@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@J@Z	00c15350	00c15350	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15350
+add	?Reserve@?$PKCTRList@VCSoundAtmos@@@@UAEXJ@Z	00c15360	00c15360	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15360
+add	?GetCount@?$PKCTRList@VCSoundAtmos@@@@UAEJXZ	00c15370	00c15370	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15370
+add	??_G?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z	00c15380	00c15380	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15380
+add	?ForEach@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAX@Z	00c153a0	00c153a0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c153a0
+add	??_7?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@6B@	012b28c8	00c153a0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c153a0
+add	??1?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAE@XZ	00c153f0	00c153f0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c153f0
+add	?Visit@?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEXPAX@Z	00c15400	00c15400	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15400
+add	??_G?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEPAXI@Z	00c15420	00c15420	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15420
+add	??1?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAE@XZ	00c15440	00c15440	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15440
+add	?ForEach@?$PKCTRList@VCSoundAtmos@@@@UAEXPAX@Z	00c15450	00c15450	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15450
+add	??_7?$PKCTRItemAdapter@VCSoundAtmos@@@@6B@	012b28d0	00c15450	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15450
+add	??1?$PKCTRItemAdapter@VCSoundAtmos@@@@UAE@XZ	00c154a0	00c154a0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c154a0
+add	?Visit@?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEXPAX@Z	00c154b0	00c154b0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c154b0
+add	??_G?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEPAXI@Z	00c154d0	00c154d0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c154d0
+add	??1CSoundAtmosBankChannelList@@UAE@XZ	00c154f0	00c154f0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c154f0
+add	??_7CSoundAtmosBankChannelList@@6B@	012b28d8	00c154f0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c154f0
+add	?TransferAllFrom@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@@@Z	00c15540	00c15540	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15540
+add	?FindByKey@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAVCSoundAtmosChannel@@ABQAVCBank@LHA@@@Z	00c155b0	00c155b0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c155b0
+add	?IsEqual@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z	00c155d0	00c155d0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c155d0
+add	?IsLess@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z	00c155f0	00c155f0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c155f0
+add	?IsKeyEqual@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z	00c15620	00c15620	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15620
+add	?IsKeyLess@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z	00c15640	00c15640	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15640
+add	??_GCSoundAtmosBankChannelList@@UAEPAXI@Z	00c15660	00c15660	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15660
+add	?TransferAllFrom@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAEXPAV?$PKCTRList@VCSoundAtmos@@@@@Z	00c156a0	00c156a0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c156a0
+add	?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z	00c15710	00c15710	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15710
+add	?IsLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z	00c15730	00c15730	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15730
+add	?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z	00c15740	00c15740	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15740
+add	?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z	00c157f0	00c157f0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c157f0
+add	??_G?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAEPAXI@Z	00c158a0	00c158a0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c158a0
+add	??_G?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAXI@Z	00c158e0	00c158e0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c158e0
+add	??0CSoundAtmosList@@QAE@PAUPKCTRAllocator@@@Z	00c15900	00c15900	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15900
+add	??_7CSoundAtmosList@@6B@	012b29b0	00c15900	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15900
+add	??1CSoundAtmosList@@UAE@XZ	00c15950	00c15950	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c15950
+add	??0CSoundAtmosBankChannelList@@QAE@PAUPKCTRAllocator@@@Z	00c159a0	00c159a0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c159a0
+add	??_GCSoundAtmosList@@UAEPAXI@Z	00c159f0	00c159f0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c159f0
+add	?AddEntry@CResourceRegistry@@QAEHPAVCSoundAtmos@@IMMMMM@Z	00c2a490	00c2a490	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2a490
+add	?CreateInstance@CInstanceRegistry@@QAEJPAVCSoundAtmos@@JJMPBVCVector@LHA@@_N2@Z	00c2bb10	00c2bb10	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2bb10
+add	?SetGainFaderSend@CFlagOverride@@UAEXI_N@Z	00c2c590	00c2c590	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c590
+add	?SetPitchFaderSend@CFlagOverride@@UAEXI_N@Z	00c2c600	00c2c600	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c600
+add	??_GCFlagOverride@@UAEPAXI@Z	00c2c6e0	00c2c6e0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c6e0
+add	??1CAtmos@LHA@@UAE@XZ	00c2c700	00c2c700	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c700
+add	??_7CAtmos@LHA@@6B@	012b463c	00c2c700	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c700
+add	??_GCAtmos@LHA@@UAEPAXI@Z	00c2c710	00c2c710	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c710
+add	?GetMixerConfiguration@CSoundAtmos@@UAEPAVCMixerConfiguration@LHA@@XZ	00c2c730	00c2c730	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c730
+add	?Visit@CAtmosChannelUpdateVisitor@@UAEXPAX@Z	00c2c740	00c2c740	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c740
+add	?Update@CSoundAtmosChannel@@QAEXXZ	00c38550	00c2c740	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c740
+add	?DeleteMe@CSoundAtmos@@UAEXXZ	00c2c750	00c2c750	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c750
+add	?NewChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@AAVCBank@3@IM@Z	00c2c7e0	00c2c7e0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c7e0
+add	??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z	00c38570	00c2c7e0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c7e0
+add	?DeleteChannel@CSoundAtmos@@QAEXPAVCChannel@LHA@@@Z	00c2c8f0	00c2c8f0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c8f0
+add	?GetChannelCount@CSoundAtmos@@UAEIXZ	00c2c970	00c2c970	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c970
+add	?GetChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@I@Z	00c2c9d0	00c2c9d0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2c9d0
+add	?AddToMapSystem@CSoundAtmos@@UAEHIMMMMM@Z	00c2ca40	00c2ca40	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2ca40
+add	?Play@CSoundAtmos@@UAEHIMABVCVector@LHA@@_N1@Z	00c2cad0	00c2cad0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2cad0
+add	??_7CAtmosChannelUpdateVisitor@@6B@	012b4664	00c2cb80	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2cb80
+add	??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z	00c2cbd0	00c2cbd0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2cbd0
+add	??_7CSoundAtmosChannelList@@6B@	012b46b8	00c2cbd0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2cbd0
+add	??_7CSoundAtmos@@6B@	012b46fc	00c2cbd0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2cbd0
+add	??1CSoundAtmos@@UAE@XZ	00c2cc60	00c2cc60	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2cc60
+add	??1CAtmosChannelUpdateVisitor@@UAE@XZ	00c2cd40	00c2cd40	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2cd40
+add	??_GCAtmosChannelUpdateVisitor@@UAEPAXI@Z	00c2cd50	00c2cd50	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2cd50
+add	??1?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAE@XZ	00c2cd90	00c2cd90	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2cd90
+add	?TransferAllFrom@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@@@Z	00c2cdc0	00c2cdc0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2cdc0
+add	?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z	00c2ce30	00c2ce30	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2ce30
+add	?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z	00c2ce50	00c2ce50	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2ce50
+add	?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z	00c2ce60	00c2ce60	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2ce60
+add	?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z	00c2cf10	00c2cf10	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2cf10
+add	??_G?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEPAXI@Z	00c2cfc0	00c2cfc0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2cfc0
+add	??0CSoundAtmosChannelList@@QAE@PAUPKCTRAllocator@@@Z	00c2cfe0	00c2cfe0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2cfe0
+add	??1CSoundAtmosChannelList@@UAE@XZ	00c2d030	00c2d030	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2d030
+add	??_GCSoundAtmosChannelList@@UAEPAXI@Z	00c2d080	00c2d080	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2d080
+add	??_GCSoundAtmos@@UAEPAXI@Z	00c2d0a0	00c2d0a0	respell_batch C_EVENT_LISTS_1: the PDB spelling, bound by 00c2d0a0
+add	??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@	012b2848	00c15270	C_EVENT_LISTS_1: the class table of the kit's class; its slot 4 is 0x00C15270, the class's deleting destructor
+add	??_7?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@6B@	012b2968	00c158e0	C_EVENT_LISTS_1: the class table of the kit's class; its slot 4 is 0x00C158E0, the class's deleting destructor
+add	??_7?$PKCTRUnkeyedList@VCSoundAtmos@@@@6B@	012b2920	00c158a0	C_EVENT_LISTS_1: the class table of the kit's class; its slot 4 is 0x00C158A0, the class's deleting destructor
+add	??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@	012b4670	00c2cfc0	C_EVENT_LISTS_1: the class table of the kit's class; its slot 4 is 0x00C2CFC0, the class's deleting destructor

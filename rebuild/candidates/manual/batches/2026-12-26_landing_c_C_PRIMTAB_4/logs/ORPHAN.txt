@@ -1,0 +1,23 @@
+orphan check: 18 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13736 live self addresses added)
+orphan check: 18 symbols lose their last address
+orphan check: 682 landed candidate objects
+orphan check: preprocessor cache 462 hits, 320 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 682 hits (100 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CEngineBaseGenerator@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineLayerRenderer@@QAE@PAX00@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CShaderConstantRange@@QAE@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVertexShaderConstantLayout@N_00bdbb70@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CLayoutBase@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CShaderLayoutOwner_00b3eb90@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineLayerRenderer_dtor@@YIXPAVCEngineLayerRenderer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineLayerRenderer_scalar_deleting_destructor@@YIPAXPAVCEngineLayerRenderer@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveGroupManager_dtor@@YIXPAVCEnginePrimitiveGroupManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveGroupManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveGroupManager@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineVSConstantLayoutParticles_dtor@@YIXPAUCEngineVSConstantLayoutParticles@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineVSConstantLayoutParticles_scalar_deleting_destructor@@YIPAXPAUCEngineVSConstantLayoutParticles@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineVSConstantLayoutLights@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineVSConstantLayoutLightsBones@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineVSConstantLayoutRepeatedMesh@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineVSConstantLayoutLights@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineVSConstantLayoutLightsBones@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineVSConstantLayoutRepeatedMesh@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

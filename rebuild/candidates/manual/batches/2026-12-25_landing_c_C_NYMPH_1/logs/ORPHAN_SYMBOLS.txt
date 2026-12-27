@@ -1,0 +1,5 @@
+??0CCreatureAction_NymphTeleportLimboBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008ca7c0
+?CCreatureAction_NymphTeleportIntoLimbo_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphTeleportIntoLimbo@@HI@Z	008ca9c0
+?CCreatureAction_NymphTeleportLimboBase_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphTeleportLimboBase@@HI@Z	008ca960
+?CCreatureAction_NymphTeleportOutOfLimbo_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphTeleportOutOfLimbo@@HI@Z	008ca9e0
+?Clone@CCreatureAction_NymphTeleportIntoLimbo@@QAEPAVCCombatActionBase@@XZ	008cab70

@@ -1,0 +1,12 @@
+??$AllocateType@VCMatrix4x4@@@CSimpleMemoryPool@@QAEPAVCMatrix4x4@@K@Z
+??RCMatrix4x4@@QAEAAMHH@Z
+??RCMatrix4x4@@QBE?BMHH@Z
+?AlignedSetMultiply@CMatrix4x4@@QAEXABV1@0@Z
+?AlignedSetMultiplyTransposed@CMatrix4x4@@QAEXABV1@0@Z
+?GetAnimationManager@C3DMeshInfo@@QBEAAVC3DAnimationManager@@XZ
+?GetAnimationManager@CMeshDataBank@@QBEAAVC3DAnimationManager@@XZ
+?GetBoneCount@C3DMesh2@@QBEKXZ
+?GetCurrentInterpolate@CEngineInternalPrimitiveBase@@QBEMXZ
+?GetFrameMemoryPool@CEngine@@QAEPAVCSimpleMemoryPool@@XZ
+?GetRenderInfo@CEngineInternalPrimitiveAnimatedMesh@@QAEPAVCEngineRenderInfoAnimatedMesh@@XZ
+?PeekBank@CMeshDataBankEntry@@IBEPBVCMeshDataBank@@XZ

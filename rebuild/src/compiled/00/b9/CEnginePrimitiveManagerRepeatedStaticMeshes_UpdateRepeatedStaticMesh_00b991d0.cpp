@@ -1,5 +1,4 @@
-// Flags: 
-// Leaf: ?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes_Methods@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
+// Leaf: ?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z
 // CEnginePrimitiveManagerRepeatedStaticMeshes::UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle&, const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc&) -- replace a repeated-static-mesh primitive's descriptor fields, derived fade values, and conditional mesh load
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail body: 0x00B991D0, 0x127 bytes. Native callers: 0x00B9AB96 (new repeated-mesh primitive) and 0x00B31FE6 (renderer forwards to manager at +0x290).
@@ -8,6 +7,7 @@
 // CAddMeshDesc fields follow ghidra_out/struct_layouts_egor.tsv (size 0x68), including CEngineFadeDistance.FadeBeginDistance/MaxDrawDistance. CEnginePrimitiveHandle has no generated header: its actual RTTI vtable is 0x0122F598 and native callers establish its Data pointer at +4. This is a data-only ABI view; the selected function does not call its virtuals or construct it.
 // 0x01436E80 is a global object pointer used elsewhere as the view record. This body reads only its byte at +4; the byte's native meaning is unresolved, so it stays an unnamed descriptive view field.
 // 0x00A256F0 is the native C3DMeshInfo::BeginLoading(C3DMeshInfo*, unsigned long, bool, bool) call, confirmed by manifest signature. 0x00A23C50 is only known from the call sequence as ECX=MeshInfo, one stack argument, and a three-byte RET 4 body; the neutral call view below does not claim its owner or meaning.
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_REPEATEDMESH_DECLS
 #include "engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h"
 #include "engine/CEngineInternalPrimitiveBase.h"
 #include "engine/CEngineInternalPrimitiveRepeatedStaticMesh.h"
@@ -97,12 +97,7 @@ namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer
 // The members read here are modelled by the local SViewRecord_01436E80 view of that object (name debt: the shared
 // engine/CEnginePrimitiveRenderer.h retail branch).
 
-struct CEnginePrimitiveManagerRepeatedStaticMeshes_Methods : CEnginePrimitiveManagerRepeatedStaticMeshes {
-    void UpdateRepeatedStaticMesh(const CEnginePrimitiveHandle& handle,
-        const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc);
-};
-
-void CEnginePrimitiveManagerRepeatedStaticMeshes_Methods::UpdateRepeatedStaticMesh(
+void CEnginePrimitiveManagerRepeatedStaticMeshes::UpdateRepeatedStaticMesh(
     const CEnginePrimitiveHandle& handle,
     const NEnginePrimitiveManagerRepeatedStaticMeshes::CAddMeshDesc& desc)
 {

@@ -4,7 +4,7 @@
 // Identity (proven): the type mask 0x8007 is CThingMarker's, the filter called is CThingFilter_HasScriptName::operator() 0x006A7E30 and its overflow 0x00436AC0 is the landed vector<CThing*>::_M_insert_overflow (family F005); its caller is CModeBriarRoseConcentrate::OnActivate 0x008E8060;
 //   Ego_r.pdb/FableWin.pdb ??$GetAllThings@VCThingMarker@@V?$vector@...VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEX...@Z is the only matching
 //   instantiation. The manifest's "GetAllThings<...>" spelling is propagated.
-// Callees: CThingSearchTools::PeekAllThings() const 0x0049C770, CThingFilter_HasScriptName::operator()(const CThing&) const 0x006A7E30,
+// Callees: CThingSearchTools::PeekClassList() const 0x0049C770, CThingFilter_HasScriptName::operator()(const CThing&) const 0x006A7E30,
 //   vector<CThing*>::_M_insert_overflow(pointer, const value_type&, const __true_type&, size_type, bool) 0x00436AC0.
 // Shape (family M175, representative 0x006437D0): the landed GetAllThings 0x0062E840 loop (scan test, the type-mask test,
 //   the filter, push_back of a by-value ThingCast temporary homed in the dead argument slot); the POD overflow body is the
@@ -112,12 +112,15 @@ protected:
     }
 };
 }
+namespace std { template <class _Tp, class _Alloc> class list; }
+class CClass;
 class CWorldMap;
 class CThingManager;
 struct CThingMapManager;
 class CThingSearchTools {                                 // Ego_r.pdb members (retail 0x18 bytes)
+protected:
+    const std::list<CClass*, std::allocator<CClass*> >& PeekClassList() const;   // 0x0049C770
 public:
-    CThingList* PeekAllThings() const;                    // 0x0049C770
     template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result) const;
     CWorldMap* WorldMap;                                  // +0x00
     CThingMapManager* PThingMapManager;                   // +0x04
@@ -127,7 +130,7 @@ public:
 template <class TThing, class TContainer, class TFilter>
 void CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) const
 {
-    CThingList* things = PeekAllThings();
+    CThingList* things = (CThingList*)&PeekClassList();
     for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
     {
         CThing* thing = *it;

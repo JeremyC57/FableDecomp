@@ -1,0 +1,7 @@
+# leaf ??1CTCGraphicAppearanceSprite@NGraphicAppearance@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+EQ	EQ	0077c3e0	b,c	strong	83	83	n	n	??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@AAVCThing@@@Z
+EQ	EQ	0077c7e0	c	pickany	76	76	n	y	??_GCTCGraphicAppearanceSprite@NGraphicAppearance@@UAEPAXI@Z

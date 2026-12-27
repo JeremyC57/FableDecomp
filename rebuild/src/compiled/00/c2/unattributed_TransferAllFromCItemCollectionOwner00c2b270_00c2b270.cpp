@@ -1,18 +1,18 @@
-// Leaf: ?TransferAllFrom@CResourceSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
-// Retail 0x00C2B270. Slot 16 at 012b4268 and 012b4388 reserves the combined count and moves each item using list slots 11, 8 and 9. Registry constructor 00c2a8c0 installs the table at +0x38. Slots 10 to 15 match 012b7ce8, used at 00c44ce0 for CSoundResource pointers returned by the bank.
-#include "libpk/PKCTRList.h"
-struct CSoundResource;
+// PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2B270, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B4268 (CResourceSoundList) and 0x012B4388, the keyed list below it. Classes: libpk/CResourceLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_2, 2026-12-25): the self was ?TransferAllFrom@CResourceSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z.
+#include "libpk/CResourceLists.h"
 
-class CResourceSoundList : public PKCTRList<CSoundResource> {
-public:
-    virtual void TransferAllFrom(PKCTRList<CSoundResource>* source);
-};
-
-void CResourceSoundList::TransferAllFrom(PKCTRList<CSoundResource>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CSoundResource* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::TransferAllFrom(PKCTRList<CSoundResource>* source);

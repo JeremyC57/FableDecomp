@@ -1,0 +1,11 @@
+# leaf ??0CAnimFilterOf3Groups@@QAE@ABVCCharString@@00@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+EQ	EQ	0041cce4	b,c	pickany	29	29	n	y	??_GCAnimFilterBase@@UAEPAXI@Z
+EQ	EQ	00739df0	b,c	pickany	35	35	n	n	??1CAnimFilterOf3Groups@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?DestroyOne@?A0xc96ede00@@YAXPAVCAnimFilterOf3Groups@@@Z
+EQ	EQ	0073e190	b,c	pickany	55	55	n	y	??_GCAnimFilterOf3Groups@@UAEPAXI@Z

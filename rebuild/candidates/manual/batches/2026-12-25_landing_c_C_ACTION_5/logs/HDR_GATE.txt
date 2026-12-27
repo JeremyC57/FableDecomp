@@ -1,0 +1,4 @@
+NOTE	rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeSkills_0092a8a0.cpp: 2 declarations added to the local model of CCombatActionBase, which has a shared header
+NOTE	rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeSkills_0092a8a0.cpp: 2 declarations added to the local model of CCreatureAction_FireMissileWeapon, which has a shared header
+NOTE	rebuild/src/compiled/00/92/CAIStateGroupSkillPractice_PracticeSkills_0092b3e0.cpp: 2 declarations added to the local model of CCombatActionBase, which has a shared header
+NOTE	rebuild/src/compiled/00/92/CAIStateGroupSkillPractice_PracticeSkills_0092b3e0.cpp: 2 declarations added to the local model of CCreatureAction_FireMissileWeapon, which has a shared header

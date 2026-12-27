@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureActionHeroRunningStop : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTIONHERORUNNINGSTOP_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureActionHeroRunningStop(CThingCreatureBase& creature);   // 0x0085BBA0
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0085BD20 ?Clone@CCreatureActionHeroRunningStop@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x0085B8B0 ?Initialise@CCreatureActionHeroRunningStop@@UAEXXZ
@@ -28,7 +33,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureActionHeroRunningStop) == 0x114);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CCreatureActionHeroRunningStop) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureActionHeroRunningStop {

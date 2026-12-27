@@ -1,0 +1,14 @@
+??_7?$PKCTRList@UCSoundResource@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4190
+012154c0.obj ??_7?$PKCTRList@UCSoundResource@@@@6B@ retail 012b4190 slots 16 OK notes 0
+  4 OK 00c2adf0 ??_E?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b41d0 starts here: its address is stored by the instruction at 00c2ae16
+??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b7c58
+012154c0.obj ??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ retail 012b7c58 slots 17 OK notes 0
+  4 OK 00c45640 ??_E?$PKCTRUnkeyedList@UCSoundResource@@@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CAmbientSoundList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b7ce8
+012154c0.obj ??_7CAmbientSoundList@@6B@ retail 012b7ce8 slots 17 OK notes 0
+  4 OK 00c457c0 ??_ECAmbientSoundList@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+012154c0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

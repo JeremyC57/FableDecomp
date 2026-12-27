@@ -1,0 +1,8 @@
+# leaf ?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetVSConstantLayout@CShaderBankEntry@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CShaderBase@@QAE@XZ
+NEQ	NEQ	009be1e0	b,c	pickany	5	35	n	n	??1CVertexShader@@UAE@XZ
+NEQ	NEQ	00987d10	b,c	pickany	30	31	n	n	??_GCShaderBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCShaderBase@@@@QAEAAPAVCShaderBase@@I@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CVertexShader@@QAE@ABV0@@Z
+NEQ	NEQ	009c1ae0	b,c	pickany	30	55	n	y	??_GCVertexShader@@UAEPAXI@Z

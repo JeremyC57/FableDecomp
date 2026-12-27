@@ -18,6 +18,13 @@
 #pragma pack(push, 1)
 class CCreatureAction_CastAssassinRush:public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_CASTASSASSINRUSH
+    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
+public:
+    virtual CCreatureActionBase* Clone() const;
+    virtual void Initialise();
+    virtual void PerformAction();
+#endif
  // Both PDBs: ??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@M_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z
  // (Ego_r 0x00905670, FableWin 0x017C5939 / 0x029F92D0); retail 0x008CE1B0.
  CCreatureAction_CastAssassinRush(CThingCreatureBase&,const C3DVector&,float,bool,long,CCountedPointer<CCreatureActionBase>);

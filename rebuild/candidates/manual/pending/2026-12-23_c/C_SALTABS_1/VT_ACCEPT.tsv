@@ -1,0 +1,7 @@
+address	verdict
+00c57780	??_7CSalOutput@@6B@ 0x012B8DD0, 10 slots: no landed row binds the address, no type descriptor (libpk has no RTTI); every slot read and equal (logs/vtnortti_00c57780.txt)
+00c57d60	??_7CSalOutput@@6B@ 0x012B8DD0, 10 slots: no landed row binds the address, no type descriptor (libpk has no RTTI); every slot read and equal (logs/vtnortti_00c57d60.txt)
+00c5d750	??_7CSalOutput@@6B@ 0x012B8DD0, 10 slots: no landed row binds the address, no type descriptor (libpk has no RTTI); every slot read and equal (logs/vtnortti_00c5d750.txt)
+00c5da40	??_7CSalOutput@@6B@ 0x012B8DD0, 10 slots: no landed row binds the address, no type descriptor (libpk has no RTTI); every slot read and equal (logs/vtnortti_00c5da40.txt)
+00c5eec0	??_7CSalOutput@@6B@ 0x012B8DD0, 10 slots: no landed row binds the address, no type descriptor (libpk has no RTTI); every slot read and equal (logs/vtnortti_00c5eec0.txt)
+00c5ef40	??_7CSalOutput@@6B@ 0x012B8DD0, 10 slots: no landed row binds the address, no type descriptor (libpk has no RTTI); every slot read and equal (logs/vtnortti_00c5ef40.txt)

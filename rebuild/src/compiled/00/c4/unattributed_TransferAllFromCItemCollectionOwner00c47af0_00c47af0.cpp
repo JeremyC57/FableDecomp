@@ -1,20 +1,18 @@
-// Leaf: ?TransferAllFrom@CAmbientChannelList@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z
-// Retail 0x00C47AF0. Slot 16 at 012b7fd0 reserves the combined count, drains the source through slots 11 and 8 and adds each item through slot 9. 00c47340 creates this list at source +0x38. 00c470e0 adds CAmbientChannel records here.
-#include "libpk/PKCTRList.h"
-class CAmbientChannel;
+// PKCTRUnkeyedList<CAmbientChannel>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47AF0, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B7FD0 (CAmbientChannelList) and 0x012B7F40, the list class below it. Classes: libpk/CAmbientTriggerLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_2, 2026-12-25): the self was ?TransferAllFrom@CAmbientChannelList@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z.
+#include "libpk/CAmbientTriggerLists.h"
 
-class CAmbientChannelList : public PKCTRList<CAmbientChannel> {
-public:
-    virtual int IsKeyEqual(const void* key, const void* item) const;
-    virtual int IsKeyLess(const void* key, const void* item) const;
-    virtual void TransferAllFrom(PKCTRList<CAmbientChannel>* source);
-};
-
-void CAmbientChannelList::TransferAllFrom(PKCTRList<CAmbientChannel>* source)
+template <class T>
+void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CAmbientChannel* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRUnkeyedList<CAmbientChannel>::TransferAllFrom(PKCTRList<CAmbientChannel>* source);

@@ -1,0 +1,54 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupRecoverStealableItem_IsRunnable_00965320.cpp b/rebuild/src/compiled/00/96/CAIStateGroupRecoverStealableItem_IsRunnable_00965320.cpp
+index 90df534..050c8f4 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupRecoverStealableItem_IsRunnable_00965320.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupRecoverStealableItem_IsRunnable_00965320.cpp
+@@ -26,17 +26,9 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
+ 
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {        // CIntelligentPointer<CThing> (vtable 0x01238C6C)
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing> (vtable 0x01237F1C)
+-    virtual void v00();
+-    CIntelligentPointerConstThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerConstThing& operator=(const CIntelligentPointerConstThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
++class CThing;
+ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -73,9 +65,9 @@ class CAIStateGroupBase { public:
+     unsigned char _pad_0x13;
+ };
+ struct CAIStateGroup_RecoverStealableItem : CAIStateGroupBase {
+-    CIntelligentPointerThing PStealableItem;    // +0x14
+-    CIntelligentPointerConstThing PTargetPoint; // +0x1c
+-    CIntelligentPointerThing PPreviouslyCarriedItem;   // +0x24
++    CIntelligentPointer<CThing> PStealableItem;    // +0x14
++    CIntelligentPointer<const CThing> PTargetPoint; // +0x1c
++    CIntelligentPointer<CThing> PPreviouslyCarriedItem;   // +0x24
+     bool GotActionPoint;                        // +0x2c
+     long ActionPointIndex;                      // +0x30
+     bool ReachedDestination;                    // +0x34
+@@ -98,13 +90,13 @@ bool CAIStateGroup_RecoverStealableItem::IsRunnable()
+             GotActionPoint = false;
+             ReachedDestination = false;
+             PickUpActionID = -1;
+-            PStealableItem = CIntelligentPointerThing(0);
+-            PTargetPoint = CIntelligentPointerConstThing(FindPTargetPoint());
++            PStealableItem = CIntelligentPointer<CThing>(0);
++            PTargetPoint = CIntelligentPointer<const CThing>(FindPTargetPoint());
+             if (IS_THING_ALIVE(PTargetPoint)) {
+                 const CTCTargetPoint* target;
+                 ((CThing*)PTargetPoint.GetPItem())->PeekTC(TCI_STEALABLE_ITEM_LOCATION, &target);
+                 CThing* point = ((CThing*)PTargetPoint.GetPItem());
+-                PStealableItem = CIntelligentPointerThing(FindPStealableItemOutsideTargetPointRange(point->GetPos(), target->Range));
++                PStealableItem = CIntelligentPointer<CThing>(FindPStealableItemOutsideTargetPointRange(point->GetPos(), target->Range));
+             }
+             return IS_THING_ALIVE(PStealableItem) && IS_THING_ALIVE(PTargetPoint);
+         }

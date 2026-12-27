@@ -1,0 +1,4 @@
+# leaf ?GetInventoryType@CTCInventoryItem@@SI?AW4ETCInterfaceType@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCInventoryItemDef@@@@QBEPBVCInventoryItemDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCInventoryItemDef@@@@QBEPBVCInventoryItemDef@@XZ
+EQ	EQ	005d9c60	b,c	strong	41	41	n	n	?IsClothing@CTCInventoryItem@@SI_NJ@Z

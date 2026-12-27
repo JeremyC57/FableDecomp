@@ -1,0 +1,7 @@
+stand-in 00ca6080 -> 00cacbe0 ?GetInterface@@YGJPAUIUnknown@@PAPAX@Z | home self _GetInterface@8
+stand-in 00ca6080 -> 00cacbe0 ?GetInterface@@YGJPAUIUnknown@@PAPAX@Z | home self _GetInterface@8
+stand-in 00ca6080 -> 00cacbe0 ?GetInterface@@YGJPAUIUnknown@@PAPAX@Z | home self _GetInterface@8
+stand-in 00ca71e0 -> 00ca7200 ??1CRendererInputPin@@UAE@XZ | home self ?CLandscapeBackgroundPatch_dtor_00ca7200@@YIXPAVCLandscapeBackgroundPa
+stand-in 00caa410 -> 00caa3c0 ?ReallyFree@CMemAllocator@@IAEXXZ | home self ?ReallyFree@CMemAllocator@@QAEXXZ
+stand-in 00cac640 -> 00caa3c0 ?ReallyFree@CMemAllocator@@IAEXXZ | home self ?ReallyFree@CMemAllocator@@QAEXXZ
+CALLTARGETS C_DSHOWTAB_1: 256 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 29 funclet rows left out

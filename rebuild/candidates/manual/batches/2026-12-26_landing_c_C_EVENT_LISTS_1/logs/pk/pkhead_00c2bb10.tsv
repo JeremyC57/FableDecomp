@@ -1,0 +1,5 @@
+# leaf ?CreateInstance@CTCMapwho_00c2bb10@@QAEPAXPAX000PBUCVector3_00c2bb10@@JJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??4CPosition_00c2bb10@@QAEAAU0@ABUCVector3_00c2bb10@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L412
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L413
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateInstance@CTCMapwho_00c2bb10@@QAEPAXPAX000PBUCVector3_00c2bb10@@JJ@Z

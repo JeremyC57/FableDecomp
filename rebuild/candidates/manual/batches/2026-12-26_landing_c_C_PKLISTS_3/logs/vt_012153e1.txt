@@ -1,0 +1,12 @@
+012153e1.obj ??_7CAmbientEventList@@6B@ retail 012b7ca0 slots 18 OK notes 0
+  BINDING_BY_KIT 012b7ca0: HEAD binds no such name; HEAD's names of this address: ??_7CContainerA_00c44f80@@6B@, ??_7CVtable_012b7ca0@@6B@
+  BOUND 012b7ca0 from the landed bindings; stored by the instruction at 00c44ff6, 00c45690, 00c456cd
+  4 OK 00c457a0 ??_ECAmbientEventList@@UAEPAXI@Z ??_G by name
+  END next table 012b7ce8 starts here, stored by the instruction at 00c44f13
+012153e1.obj ??_7CAmbientSoundList@@6B@ retail 012b7ce8 slots 17 OK notes 0
+  BOUND 012b7ce8 from the landed bindings; stored by the instruction at 00c44f13, 00c44fd6, 00c45730
+  4 OK 00c457c0 ??_ECAmbientSoundList@@UAEPAXI@Z ??_G by name
+012153e1.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

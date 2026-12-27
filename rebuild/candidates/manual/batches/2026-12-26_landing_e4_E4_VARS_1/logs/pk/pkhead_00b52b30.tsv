@@ -1,0 +1,10 @@
+# leaf ?WorldFrameUpdate@CEngineWeatherRenderer@@UAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekGameWorld@CEngineWorldMap@@QBEPBVCIDrawWorld@@XZ
+NOADDR	NOADDR	-	-	static	45	-	n	n	?Clamp@@YAMMMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$allocator@UCThemeChannel@CIDrawEnvironmentParams@@@std@@@std@@QBEPBUCThemeChannel@CIDrawEnvironmentParams@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$CArray@UCThemeChannel@CIDrawEnvironmentParams@@@@QBEABUCThemeChannel@CIDrawEnvironmentParams@@I@Z

@@ -1,0 +1,10 @@
+address	from	to	rule
+00c1f550	NODUPLICATES	ANY	implicit destructor of an item class: it stores only the table of the base 0x012B3420 (MAY list; owner by name, 2026-12-23, EXTRA_RULES)
+00c1f5a0	NODUPLICATES	ANY	implicit destructor of an item class: it stores only the table of the base 0x012B3420 (MAY list; owner by name, 2026-12-23, EXTRA_RULES)
+00c1f5f0	NODUPLICATES	ANY	implicit destructor of an item class: it stores only the table of the base 0x012B3420 (MAY list; owner by name, 2026-12-23, EXTRA_RULES)
+00c1ff20	NODUPLICATES	ANY	implicit destructor of an item class: it stores only the table of the base 0x012B3420 (MAY list; owner by name, 2026-12-23, EXTRA_RULES)
+00c1ff90	NODUPLICATES	ANY	implicit destructor of an item class: it stores only the table of the base 0x012B3420 (MAY list; owner by name, 2026-12-23, EXTRA_RULES)
+00c20000	NODUPLICATES	ANY	implicit destructor of an item class: it stores only the table of the base 0x012B3420 (MAY list; owner by name, 2026-12-23, EXTRA_RULES)
+00c200d0	NODUPLICATES	ANY	implicit destructor of an item class: it stores only the table of the base 0x012B3420 (MAY list; owner by name, 2026-12-23, EXTRA_RULES)
+00c20150	NODUPLICATES	ANY	implicit destructor of an item class: it stores only the table of the base 0x012B3420 (MAY list; owner by name, 2026-12-23, EXTRA_RULES)
+00c201d0	NODUPLICATES	ANY	implicit destructor of an item class: it stores only the table of the base 0x012B3420 (MAY list; owner by name, 2026-12-23, EXTRA_RULES)

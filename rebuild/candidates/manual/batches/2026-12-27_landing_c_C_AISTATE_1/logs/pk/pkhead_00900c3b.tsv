@@ -1,0 +1,5 @@
+# leaf ??0CAIStateGroup_HoverAttack@@QAE@XZ  source_a=yes  
+EQ	EQ	00900bef	b,c	pickany	18	18	n	n	??0CAIStateGroup_HoverMovementBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAIStateGroup_HoverMovementBase@@UAE@XZ
+NEQ	NEQ	008fe105	t	pickany	30	34	n	n	??_GCAIStateGroup_HoverMovementBase@@UAEPAXI@Z
+NEQ	NEQ	00900c54	b,c	pickany	30	34	n	y	??_GCAIStateGroup_HoverAttack@@UAEPAXI@Z

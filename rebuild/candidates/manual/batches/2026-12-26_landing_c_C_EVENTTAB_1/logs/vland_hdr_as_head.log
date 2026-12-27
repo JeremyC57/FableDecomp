@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00871250   RELOCATION_MATCH PASS   Dispatch
+
+WINS: 1
+  00871250 RELOCATION_MATCH NCreatureAction::CActionEventCameraShake::?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+addr       parity           behav  name
+008718b0   RELOCATION_MATCH PASS   Dispatch
+
+WINS: 1
+  008718b0 RELOCATION_MATCH NCreatureAction::CActionEventAddObject::?Dispatch@CActionEventAddObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+addr       parity           behav  name
+00871a10   RELOCATION_MATCH PASS   Dispatch
+
+WINS: 1
+  00871a10 RELOCATION_MATCH NCreatureAction::CActionEventRemoveObject::?Dispatch@CActionEventRemoveObject@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z

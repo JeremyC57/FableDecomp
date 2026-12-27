@@ -1,0 +1,2 @@
+stand-in 00b81450 -> 00b835d0 ?erase@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@@std@@QAEPA | home self ?erase@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocato
+CALLTARGETS E4_STATICS_1: 55 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 41 funclet rows left out

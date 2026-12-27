@@ -1,33 +1,7 @@
-// CManagedTexture::CManagedTexture() -- base CBase_0099a2d0(), this vtable, then 1 members zeroed
+// CManagedTexture::CManagedTexture() -- the base constructor, the class table, the empty surface pointer
 // Leaf: ??0CManagedTexture@@QAE@XZ
-// Option S owner (NF500 vtunit, R499-6): 0x00A00620 CManagedTexture::`scalar deleting destructor' (??_GCManagedTexture@@UAEPAXI@Z) is the pick-any COMDAT
-//   this TU emits beside the vftable; it is graded as the thin row 00/a0/CManagedTexture_scalardeletingdestructor_00a00620.cpp.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00600, oracle length 25 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset CManagedTexture::`vftable' ; mov [esi+0x4],0 ; mov eax,esi ; pop esi ; ret
-// Default constructor: base CBaseClass() @ 0x0099A2D0, this class's vtable (0x0129C880, named
-// through rtti-vtables.tsv), then the 1 consecutive dword members at +0x4..+0x4
-// are zeroed. The vtable store comes BEFORE the stores only when the zeroed
-// members belong to an embedded member object whose inline constructor is inlined here (a plain
-// init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
-// body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-struct SZeroed {                        // the zeroed block is one embedded member object
-    long m_00;                          // +0x4
-    SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
-};
-
-class CManagedTexture : public CBaseClass { public:
-    SZeroed m_data;                        // +0x4
-    CManagedTexture();
-    virtual ~CManagedTexture();                // NF500 vtunit (R499-6): declared only; ??1CManagedTexture@@UAE@XZ is its own row (0x00A69E20)
-};
-
-CManagedTexture::CManagedTexture()
-    : CBaseClass()
-    , m_data()
-{
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A00600, 25 bytes: CBaseClass::CBaseClass() 0x0099A2D0, the class table 0x0129C880, the dword at +4 zeroed.
+// The body stands in the class (engine/CManagedTexture.h, FABLE_RETAIL_CMANAGEDTEXTURE_CTOR_INLINE): Fable.exe expands it at 0x00B2C446, 0x00B2DB1E and 0x009FE3A2.
+// Thin row: the function has no code of its own here. It is a COMDAT of the object of 0x00B2D9F0 CEngineSurfaceCompositionManager::UpdateDiskCache, byte for byte and with the
+//   same relocations as in Fable.exe. FableWin.pdb has the function in the same object, engine_surface_composition_manager.obj.
+#include "../src/compiled/00/b2/CEngineSurfaceCompositionManager_UpdateDiskCache_00b2d9f0.cpp"

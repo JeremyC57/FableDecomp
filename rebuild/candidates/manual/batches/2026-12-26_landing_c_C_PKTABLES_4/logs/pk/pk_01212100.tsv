@@ -1,0 +1,4 @@
+# leaf ?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z  source_a=yes  EH funclet slice
+EQ	EQ	00c19680	b,c	strong	20	20	y	y	?GetScope@PKCEventTriggers@@QAEPAUCItemDispatcher@@PAVCBank@LHA@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3796
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z

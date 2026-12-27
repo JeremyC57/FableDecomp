@@ -1,0 +1,9 @@
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CEventContainer@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CEventScript@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CFlagOverrideBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CScriptRoot@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c147d0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

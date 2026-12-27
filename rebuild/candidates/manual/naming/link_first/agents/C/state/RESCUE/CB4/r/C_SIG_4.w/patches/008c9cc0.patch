@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionHobbeLungeAttack_CCreatureActionHobbeLungeAttack_008c9cc0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionHobbeLungeAttack_CCreatureActionHobbeLungeAttack_008c9cc0.cpp
+@@ -34,15 +34,15 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase& owner, CThing& thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_HobbeLungeAttack : public CCombatActionBase { public:
+     virtual void v00();
+-    CCreatureAction_HobbeLungeAttack(CThingCreatureBase* owner, CThing* thing);
++    CCreatureAction_HobbeLungeAttack(CThingCreatureBase& owner, CThingCreatureBase& thing);
+ };
+ 
+-CCreatureAction_HobbeLungeAttack::CCreatureAction_HobbeLungeAttack(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 150, GetSoundPair(*owner, "ATTACK"))
++CCreatureAction_HobbeLungeAttack::CCreatureAction_HobbeLungeAttack(CThingCreatureBase& owner, CThingCreatureBase& thing)
++    : CCombatActionBase(owner, reinterpret_cast<CThing&>(thing), 150, GetSoundPair(owner, "ATTACK"))
+ {
+ }
+\ No newline at end of file

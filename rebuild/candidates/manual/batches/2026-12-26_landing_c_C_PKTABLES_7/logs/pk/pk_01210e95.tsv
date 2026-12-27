@@ -1,0 +1,3 @@
+# leaf ?GetGainSendFader@CAudioParamBlock@@UAEMI@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L538
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetGainSendFader@CAudioParamBlock@@UAEMI@Z

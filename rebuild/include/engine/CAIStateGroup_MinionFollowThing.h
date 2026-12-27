@@ -15,7 +15,9 @@ enum EMovementType;                                                      // MS f
 class CAIStateGroup_MinionFollowThing : public CAIStateGroupBase {
 public:
 #ifdef FABLE_RETAIL_MINION_FOLLOW_CONSTRUCT_PASS32
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONFOLLOWTHING_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x0090148C), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_MinionFollowThing();
+#endif
 #endif
     static CAIStateGroupBase* FABLE_FASTCALL Alloc();
     static CCharString FABLE_FASTCALL GetName();
@@ -43,7 +45,9 @@ private:
     // layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONFOLLOWTHING_IMPLICIT_CTOR
     CAIStateGroup_MinionFollowThing();                                    // 0x0090148C
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(38, sizeof(CAIStateGroup_MinionFollowThing) == 0x28);

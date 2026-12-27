@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/69/CCreatureActionBase_CCreatureActionBase_00693dc0.cpp: 1 declarations added to the local model of CCreatureActionBase, which has a shared header
+NOTE	rebuild/tests/00/8e/CCombatActionFallStunned_CCombatActionFallStunned_008eda90_test.cpp: gains SHARED_HEADER_AVAILABLE CCombatAction_FallStunned (engine/CCombatAction_FallStunned.h)

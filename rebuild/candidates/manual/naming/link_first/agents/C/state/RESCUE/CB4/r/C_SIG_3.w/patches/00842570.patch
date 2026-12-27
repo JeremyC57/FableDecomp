@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/84/CCreatureActionPlayAnimation_CCreatureActionPlayAnimation_00842570.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPlayAnimation_CCreatureActionPlayAnimation_00842570.cpp
+@@ -14,7 +14,7 @@
+ class CCreatureActionBase { public:                // retail sizeof 0xa8
+     virtual void v00();
+     unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
++    CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+ };
+ 
+ class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:   // vtable 0x01273A0C; members = engine header names (PDB +0xb4.. sit 0xc high)
+@@ -25,11 +25,11 @@
+     long NumberOfTimesToLoop;               // +0xac
+     bool AnimMayNeedCameraPositionUpdatedInSpeakAndWait;   // +0xb0
+     virtual void v00();
+-    CCreatureAction_PlayAnimation(CThingCreatureBase* owner, CAnimationEntry* animation, const CSoundPair& sound,
++    CCreatureAction_PlayAnimation(CThingCreatureBase& owner, const CAnimationEntry& animation, const CSoundPair& sound,
+                                   bool useAnimationMovement, bool usePhysics, bool cameraUpdate, long c, long d);
+ };
+ 
+-CCreatureAction_PlayAnimation::CCreatureAction_PlayAnimation(CThingCreatureBase* owner, CAnimationEntry* animation, const CSoundPair& sound,
++CCreatureAction_PlayAnimation::CCreatureAction_PlayAnimation(CThingCreatureBase& owner, const CAnimationEntry& animation, const CSoundPair& sound,
+                                                              bool useAnimationMovement, bool usePhysics, bool cameraUpdate, long c, long d)
+     : CCreatureActionBase(owner, -1.0f, 1.0f, animation, sound, c, d)
+     , UseAnimationMovement(useAnimationMovement)

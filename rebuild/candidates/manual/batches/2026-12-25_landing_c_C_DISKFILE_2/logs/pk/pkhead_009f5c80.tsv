@@ -1,0 +1,12 @@
+# leaf ??1CInputManager@@UAE@XZ  source_a=yes  
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+EQ	EQ	004016b0	b,c	pickany	51	51	n	y	??_GCDiskFileWin32@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CInputEventPackageVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CJoystickPointerVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCMouse@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$scoped_ptr@VCKeyboard@@@@QAE@XZ
+EQ	EQ	009f61c0	c	pickany	30	30	n	n	??_GCInputEvent@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$DestroyRange@VCInputEvent@@@@YAXPAVCInputEvent@@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1CInputEventVector@@QAE@XZ
+EQ	EQ	009f6fc0	c	pickany	30	30	n	y	??_GCInputManager@@UAEPAXI@Z

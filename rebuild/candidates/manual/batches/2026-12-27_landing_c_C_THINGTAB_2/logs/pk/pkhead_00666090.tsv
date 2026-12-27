@@ -1,0 +1,17 @@
+# leaf ??0CThingCreatureBase@@QAE@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CThingPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CThingPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CCreaturePointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreaturePointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CThingGameObject@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCreatureDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CActionPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CActionList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CInteractionPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CReorienterPointer@@QAE@PAVCThingBodyReorienter@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CThingGameObject@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@PAVCEnginePrimitiveHandle@@@@QAE@PAVCEnginePrimitiveHandle@@@Z
+EQ	EQ	004a9710	t	pickany	30	30	n	y	??_GCThingPointer@@UAEPAXI@Z
+NEQ	NEQ	004d6915	t	pickany	30	28	n	y	??_GCCreaturePointer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CPrimitiveHandleVector@@QAE@XZ

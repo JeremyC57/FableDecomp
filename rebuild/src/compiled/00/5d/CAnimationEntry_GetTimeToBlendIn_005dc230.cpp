@@ -18,25 +18,21 @@
 
 // The bullet-time controller hanging off the game object (+0x68): a pointer at +0x04 and an "active" byte
 // at +0x0c decide whether the time scale applies; GetTimeScale() @ 0x004C5FA0 returns the x87 multiplier.
-struct CBulletTime {
-    unsigned char _pad0[4];
-    void* m_pController;                        // +0x04
-    unsigned char _pad1[4];
-    bool m_active;                              // +0x0c
-    bool IsActive() const { return m_active || m_pController != 0; }
-};
-
-class CGame { public:
-    unsigned char _pad[0x68];
-    CBulletTime* m_pBulletTime;                 // +0x68
-};
-
-struct CApplication {
-    unsigned char _pad[0x24];
-    CGame* m_pGame;                             // +0x24
-};
-
-extern CApplication* g_pApplication;            // 0x013B86A0
+#define FABLE_RETAIL_STLP_SET_EMPTY
+#define FABLE_RETAIL_STLP_MAP_EMPTY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_BULLETTIME_CONST
+#define FABLE_RETAIL_CBULLETTIMEMANAGER
+#define FABLE_RETAIL_CBULLETTIMEMANAGER_INTERPOLATE
+#define FABLE_RETAIL_CBULLETTIMEMANAGER_SLOWDOWNMULTIPLIER
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
+#include "fable_string.h"
+#include "engine/CWorld.h"
+#include "engine/CBulletTimeManager.h"
+#include "engine/CMainGameComponent.h"
 
 class CAnimComponentTransitionInTime { public:
     unsigned char _pad[8];                      // vptr, ref count
@@ -63,14 +59,13 @@ class CAnimationEntry { public:
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x004C5FA0 ?GetBulletTimeSlowdownMultiplier@CBulletTimeManager@@QBEMXZ (was ?GetTimeScale@CBulletTime@@QAEMXZ)
-class CBulletTimeManager { public: float GetBulletTimeSlowdownMultiplier() const; };
 long CAnimationEntry::GetTimeToBlendIn(const CThing& thing) const
 {
     long time = GetAnimationTransitionInTime();
     if (thing.IsAffectedByBulletTime()) {
-        CBulletTime* bulletTime = g_pApplication->m_pGame->m_pBulletTime;
-        if (bulletTime->IsActive())
-            return (long)(reinterpret_cast<const CBulletTimeManager*>(bulletTime)->GetBulletTimeSlowdownMultiplier() * time);
+        CBulletTimeManager& bulletTime = CMainGameComponent::Get()->GetWorld().GetBulletTimeManager();
+        if (bulletTime.IsBulletTimeActive())
+            return (long)(bulletTime.GetBulletTimeSlowdownMultiplier() * time);
     }
     return time;
 }

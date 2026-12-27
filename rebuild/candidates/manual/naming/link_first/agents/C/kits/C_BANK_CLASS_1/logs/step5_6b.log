@@ -1,0 +1,69 @@
+step4 regrade 320 / 320
+CALLTARGETS C_BANK_CLASS_1: 1010 references, 0 BAD, 0 BAD VALUE, 40 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 114 funclet rows left out
+ROWDATA C_BANK_CLASS_1: 281 rows read, 77 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_BANK_CLASS_1 281 objects
+step5 C_BANK_CLASS_1 217 rows done
+new-self definers (N4_TOOLS3): 16 landed objects outside the kit define 8 of the 106 new selves (orphan cache census)
+strong-definition pre-check: 217 row objects, 1186 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 168 new selves (14 homes define no copy, 0 anonymous-namespace), 32538 candidate objects read (103 landed compiled, 0 not compilable), 208 define the self: 208 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00c098d0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRList@VCStreamSoundBank@@@@UAE@XZ
+SELECTION_CHANGE 00c098f0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCAutoDelete@VCStreamSoundBank@@@@QAE@XZ
+SELECTION_CHANGE 00c09db0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAE@XZ
+SELECTION_CHANGE 00c09e40 NODUPLICATES -> ANY NOT STATED (template) ?MorphToArray@?$PKCTRList@VCStreamSoundBank@@@@UAEXXZ
+SELECTION_CHANGE 00c09e50 NODUPLICATES -> ANY NOT STATED (template) ?MorphToTree@?$PKCTRList@VCStreamSoundBank@@@@UAEXXZ
+SELECTION_CHANGE 00c09e60 NODUPLICATES -> ANY NOT STATED (template) ?Find@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@PBV2@@Z
+SELECTION_CHANGE 00c09ea0 NODUPLICATES -> ANY NOT STATED (template) ?Add@?$PKCTRList@VCStreamSoundBank@@@@UAEXPAVCStreamSoundBank@@@Z
+SELECTION_CHANGE 00c09f10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRList@VCStreamSoundBank@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c0a160 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSoundSystemList@@UAE@XZ
+SELECTION_CHANGE 00c0a1b0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEXPAV?$PKCTRList@VCStreamSoundBank@@@@@Z
+SELECTION_CHANGE 00c0a220 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0a240 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0a250 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0a300 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0a470 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSoundSystemList@@UAEPAXI@Z
+SELECTION_CHANGE 00c0a530 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c0a660 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c0f000 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CFindDriverByIndex@@UAE@XZ
+SELECTION_CHANGE 00c0f4b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCFindDriverByIndex@@UAEPAXI@Z
+SELECTION_CHANGE 00c0ffa0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCStreamSoundBank@@UAEPAXI@Z
+SELECTION_CHANGE 00c1dd30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCStreamedSample@@UAEPAXI@Z
+SELECTION_CHANGE 00c1e230 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCBufferedSample@@UAEPAXI@Z
+SELECTION_CHANGE 00c1ec40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSample@@UAEPAXI@Z
+SELECTION_CHANGE 01210ce0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CSoundSystemList@@UAE@XZ
+SELECTION_CHANGE 01210d00 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01210d20 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01210da0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE summary: 217 rows measured, 190 unchanged, 27 changed, 0 not measured
+ 
+00c094a0 as recorded in VT_ACCEPT.tsv
+00c09db0 as recorded in VT_ACCEPT.tsv
+00c09f10 as recorded in VT_ACCEPT.tsv
+00c0a160 as recorded in VT_ACCEPT.tsv
+00c0a470 as recorded in VT_ACCEPT.tsv
+00c0a530 as recorded in VT_ACCEPT.tsv
+00c0a660 as recorded in VT_ACCEPT.tsv
+00c165a0 same verdict as HEAD
+00c1e5a0 same verdict as HEAD
+00c30f60 same verdict as HEAD
+01210bae as recorded in VT_ACCEPT.tsv
+01210bb6 as recorded in VT_ACCEPT.tsv
+01210bbe as recorded in VT_ACCEPT.tsv
+01210bc9 as recorded in VT_ACCEPT.tsv
+01210bd4 as recorded in VT_ACCEPT.tsv
+01210bdc as recorded in VT_ACCEPT.tsv
+01210be7 as recorded in VT_ACCEPT.tsv
+01210bf2 as recorded in VT_ACCEPT.tsv
+01210bfd as recorded in VT_ACCEPT.tsv
+01210c08 as recorded in VT_ACCEPT.tsv
+01210c13 as recorded in VT_ACCEPT.tsv
+01210ce0 as recorded in VT_ACCEPT.tsv
+01210da0 as recorded in VT_ACCEPT.tsv
+01211ce4 same verdict as HEAD
+0121406c same verdict as HEAD
+01214077 same verdict as HEAD
+step6 C_BANK_CLASS_1: 96 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0

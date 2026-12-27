@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/b2/CPSCSplineBase_Initialise_00b215a0_test.cpp: gains SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)

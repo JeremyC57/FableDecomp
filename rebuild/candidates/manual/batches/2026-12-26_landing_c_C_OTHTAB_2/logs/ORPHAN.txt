@@ -1,0 +1,28 @@
+orphan check: 22 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13843 live self addresses added)
+orphan check: 22 symbols lose their last address
+orphan check: 4992 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: ?sorted_combination_anims@?1??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4V?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@A
+orphan check: preprocessor cache 5143 hits, 306 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 4974 hits (457 of them thin rows read from their unit), 18 compiled ($S/orphan_cache)
+  ??0C3DAnimationTransitionState@@QAE@ABUCIVCountedPointer@@0M@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEventHitBase@@QAE@PAVCHitParameters@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEventHitBy@@QAE@PAVCHitParameters@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CEventVillagerInteraction@NEntityEvents@@QAE@PAXABUCIVCountedPointer@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CEvent_009825c0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CHitLocation@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CListMember_00b83df0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEventHitBy@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCIVCountedPointeeBase_Derived_00b84070@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEventHitBySpecialAbility_dtor@@YIXPAUCEventHitBySpecialAbility@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEventHitBySpecialAbility_scalar_deleting_destructor@@YIPAXPAUCEventHitBySpecialAbility@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEventVillagerInteraction_dtor@@YIXPAUCEventVillagerInteraction@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEventVillagerInteraction_scalar_deleting_destructor@@YIPAXPAUCEventVillagerInteraction@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapeBackgroundPatch_dtor_00710900@@YIXPAVCLandscapeBackgroundPatch@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSharedData_dtor@@YIXPAUCSharedData@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSharedData_scalar_deleting_destructor@@YIPAXPAUCSharedData@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEventHitBy@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLastMeshAnim@CAnimSet@@QBE?AU?$CIVTypedPointer@VC3DAnimationStateBase@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPWeapon@CTCWeaponHolder_77@@QAEPAVCThing@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetStartMeshAnim@CAnimSet@@QBE?AU?$CIVTypedPointer@VC3DAnimationStateBase@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEventHitBy@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sorted_combination_anims@?1??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4V?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@A: 0 landed objects define or reference it, 0 not cleared

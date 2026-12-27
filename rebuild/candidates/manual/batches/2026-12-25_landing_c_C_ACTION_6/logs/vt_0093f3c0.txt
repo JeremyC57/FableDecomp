@@ -1,0 +1,5 @@
+0093f3c0.obj ??_7?$CIntelligentPointer@$$CBVCThingTrackNode@@@@6B@ retail 0125a894 slots 1 OK notes 1
+  0 OK 0065e117 ??_E?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0093f3c0.obj ??_7?$CIntelligentPointer@VCVillageTaskPatrol@@@@6B@ retail 0128b090 slots 1 OK notes 1
+  0 OK 008fea79 ??_E?$CIntelligentPointer@VCVillageTaskPatrol@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 OK

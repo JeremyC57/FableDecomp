@@ -6,43 +6,30 @@
 // CThingSearchTools::GetAllLeafThings<CThing, list<CThing*>, CThingFilter_None> @ 0x006AE830 (manifest: the vector
 // instantiation, but the body appends 12-byte list nodes), CBaseIntelligentPointer ctor @ 0x00A01B10, SetPItem
 // @ 0x00A01B90, GetPItem @ 0x00A01B50, dtor @ 0x00A01C10. CIntelligentPointer<CThingCreatureBase> vtable 0x0123E7D8.
-// Shape: the STLport list built in a local node then stored; `thing->m_reactionTarget = CIntelligentPointer<CThingCreatureBase>(0)`
-// per node (converting constructor = base ctor + vtable + SetPItem, then operator= = SetPItem(GetPItem())); the
-// inline STLport clear and node free at the end.
-// Shape: the CIntelligentPointer operator= names the GetPItem() CALL result (`item = other.GetPItem(); SetPItem(item);`), which
-//   keeps the member's address (this of SetPItem) after the source's GetPItem call and colours the registers as retail; the
-//   inline `SetPItem(other.GetPItem())` form evaluates the inlined member's `this` first.
-class CThingCreatureBase;
+// Shape: the STLport list built in a local node then stored; CThingCreatureBase::ClearAttackedByCreature (0x006691C0, expanded) per
+// element: PLastAttackedByCreature = 0 through a CIntelligentPointer<CThingCreatureBase> temporary; the inline STLport clear and node
+// free at the end.
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_MANAGERACCESS
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ATTACKEDBY
+#define FABLE_RETAIL_CTHINGCREATUREBASE_CLEARATTACKEDBY_BODY
 extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
 extern "C" void __cdecl free(void* p);                      // 0x00BFEA14
-inline void* operator new(unsigned int, void* where) { return where; }
 
-class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseObject* m_pItem;                                   // +0x04
-    CBaseIntelligentPointer();                              // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
-    CBaseObject* GetPItem() const;                          // 0x00A01B50
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x0123E7D8 for CThing
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { CBaseObject* item = other.GetPItem(); SetPItem(item); return *this; }
-    virtual void v00();
-};
-
-class CThingSearchTools;
-class CThing { public:
-    unsigned char _pad00[0x91];
-    unsigned char m_flags;                                  // +0x91 (bit 2 active, 3 in world, 0 dead, 5 limbo)
-    unsigned char _pad92[0xf4 - 0x92];
-    CIntelligentPointer<CThingCreatureBase> m_reactionTarget;          // +0xf4 (descriptive)
-protected:
-    // NF155 (q5082): Ego_r.pdb / FableWin.pdb ?GetThingSearchTools@CThing@@IAEAAVCThingSearchTools@@XZ (protected, out of line at
-    // 0x004C7A50, engine/CThing.h); was declared on CThingPlayerCreature returning a pointer.
-    CThingSearchTools& GetThingSearchTools();               // 0x004C7A50
-};
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE_RESETTHINGREACTIONS
+#include "engine/CThingPlayerCreature.h"
 
 struct SThingNode {                                         // STLport list<CThing*> node, 12 bytes
     SThingNode* _M_next;
@@ -88,8 +75,7 @@ void CThingSearchTools::GetAllLeafThings(const CThingFilter_None&, CThingList& o
     CThingList* all = GetThingList(1);
     for (SThingNode* n = all->_M_node->_M_next; n != all->_M_node; n = n->_M_next) {
         CThing* thing = n->_M_data;
-        unsigned char flags = thing->m_flags;
-        if ((flags & 4) && (flags & 8) && ((unsigned char)~flags & 1) && !(flags & 0x20)) {
+        if (thing->IsIncludedInThingScans()) {
             SThingNode* pos = out._M_node;
             SThingNode* node = (SThingNode*)malloc(sizeof(SThingNode));
             new (&node->_M_data) CThing*(thing);
@@ -103,18 +89,12 @@ void CThingSearchTools::GetAllLeafThings(const CThingFilter_None&, CThingList& o
 }
 #pragma auto_inline(on)
 
-class CThingPlayerCreature : public CThing { public:
-    protected:
-    void ResetThingReactions();
-    public:
-};
-
 void CThingPlayerCreature::ResetThingReactions()
 {
     CThingList things;
     GetThingSearchTools().GetAllLeafThings(CThingFilter_None(), things);
     for (SThingNode* node = things._M_node->_M_next; node != things._M_node; node = node->_M_next) {
-        CThing* thing = node->_M_data;
-        thing->m_reactionTarget = CIntelligentPointer<CThingCreatureBase>(0);
+        CThingCreatureBase* creature = static_cast<CThingCreatureBase*>(node->_M_data);
+        creature->ClearAttackedByCreature();
     }
 }

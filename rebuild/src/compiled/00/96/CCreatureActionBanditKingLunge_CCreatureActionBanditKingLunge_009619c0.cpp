@@ -10,41 +10,29 @@
 //   engine/CCombatActionBase.h (TARGETCTOR: the Ego_r.pdb (creature, target, priority, sound) constructor 0x00857F30) and engine/CSoundPair.h.
 //   Evidence: Ego_r.pdb + FableWin.pdb ??0CCreatureAction_BanditKingLunge@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (the class's only
 //   non-copy constructor); the ported caller CAIStateGroup_BanditKingLunge::Update 0x00961880 binds it.
-#define FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS  // NF264 (q12750): CCombatActionBase::AllowsCombinationAnims override, so emitted tables bind slot 66 = 0x0062EA10 as retail
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
-#define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
-#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_CTCSTEALTH_STATTYPE
 #define FABLE_RETAIL_CCREATUREACTIONBASE
-#define FABLE_RETAIL_CAISTATEGROUPBASE
-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
-#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
-#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
-#define FABLE_RETAIL_CAISTATEGROUPBASE_COMBATPERFORMACTION
-#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
 #define FABLE_RETAIL_CCREATUREACTION_BANDITKINGLUNGE
-#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
-#include "rebuild_abi.h"
-#include "engine/CThing.h"
+#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGLUNGE_RTTI_DECLS
+#define FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGLUNGE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 #include "engine/CThingCreatureBase.h"
-#include "engine/CSoundPair.h"
+#include "engine/CCreatureActionBase.h"
 #include "engine/CCombatActionBase.h"
 #include "engine/CCreatureAction_BanditKingLunge.h"
-
 CCreatureAction_BanditKingLunge::CCreatureAction_BanditKingLunge(CThingCreatureBase& creature, CThing& target)
     : CCombatActionBase(creature, target, 150, CSoundPair())
 {

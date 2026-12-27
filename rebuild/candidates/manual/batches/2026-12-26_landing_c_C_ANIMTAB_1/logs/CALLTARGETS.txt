@@ -1,0 +1,15 @@
+stand-in 0041e6d3 -> 0056a980 ?BoastTaken@CTCBoastUI@@QAEXPBVCBoast@CQuestManager@@@Z | home self ?BoastTaken@CTCBoastUI@@QAEXPBUCBoast@@@Z
+stand-in 0041e6d3 -> 005b4ea8 ?AddClothingToMannequin@CTCInventoryClothing@@QAEXJ@Z | home self ?fn_005b4ea8@@YIHPAUIC@@HH@Z
+stand-in 0041e6d3 -> 00429cfb ??E?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Non | home self ?Fixup@T@@QAEPAU1@XZ
+stand-in 0041e6d3 -> 0042d191 ??4?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$C | home self ?M@S@@QAEPAU1@PAX@Z
+stand-in 0041e6d3 -> 00408360 ?SetDefaultValuesGameplay@CUserProfileManager@@QAEXXZ | home self ?CPlayerGui_ForceClose@@YIXPAVCPlayerGui@@@Z
+stand-in 0041e6d3 -> 005f4519 ?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXW4EHeroAbility@@KJ | home self ?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXJKKPAUCComponent@@
+stand-in 005dbda0 -> 00995030 ?ReadC2DVector@CMemoryDataInputStream@@QAE?AVC2DVector@@XZ | home self ?Read2DVector@CDataInputStream@@QAE?AVC2DVector@@XZ
+stand-in 00830dd0 -> 00663510 ?InitialiseMovementSpeed@CThingAICreature@@QAEXPAMABVCCharString@@@Z | home self ?InitialiseMovementSpeed@CThingCreatureBase@@QAEXAAMABVCCharString@@@Z
+stand-in 008e7040 -> 006d6570 ?GetComboMultiplier@CTCHeroStats@@QBEJXZ | home self ?GetExperiencePickUpMultiplier@CTCHeroExperience@@QBEJXZ
+stand-in 008e7040 -> 00851b50 ?IsMetBy@CHeroAbilityStatPackage@@QBE_NPBVCTCHeroStats@@@Z | home self ?IsValid@CHeroAbilityStatPackage@@QBE_NABVCTCHeroExperience@@@Z
+stand-in 008e7040 -> 005da7f0 ?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ | home self ?GetWeaponClass@@YIHPAUCCategory@@@Z
+stand-in 008e7040 -> 00661ec0 ?GetCombatManager@CThingCreatureBase@@QBEPAVCCombatManager@@XZ | home self ?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ
+stand-in 008e7040 -> 006e9360 ?GetCombatantInfo@CCombatManager@@QAEPAUCCombatantInfo@@PBVCThingCreat | home self ?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@ABVCThingCreat
+stand-in 008e7040 -> 006ef790 ??ECAttackerIterator@@QAEAAU0@XZ | home self ??E?$_Rb_tree_iterator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_
+CALLTARGETS C_ANIMTAB_1: 1996 references, 0 BAD, 0 BAD VALUE, 14 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

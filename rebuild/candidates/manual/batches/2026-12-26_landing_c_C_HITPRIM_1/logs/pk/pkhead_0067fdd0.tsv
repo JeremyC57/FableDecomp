@@ -1,0 +1,7 @@
+# leaf ?Alloc@CPhysicalPrimitiveCylinder@NHitLocations@@UBEPAVCPhysicalPrimitiveBase@2@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefString@NHitLocations@@QAE@XZ
+EQ	EQ	0067f560	b,c	pickany	7	7	n	n	??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ
+EQ	EQ	0067f570	b,c	pickany	31	31	n	y	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPhysicalPrimitiveBase@NHitLocations@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CPhysicalPrimitiveCylinder@NHitLocations@@QAE@XZ
+EQ	EQ	0067f770	b,c	pickany	31	31	n	y	??_GCPhysicalPrimitiveCylinder@NHitLocations@@UAEPAXI@Z

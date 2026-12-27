@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/84/CCreatureActionDrink_CCreatureActionDrink_00843510.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionDrink_CCreatureActionDrink_00843510.cpp
+@@ -47,7 +47,7 @@
+ class CCreatureActionBase { public:                // retail sizeof 0xa8
+     virtual void v00();
+     unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation,
++    CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                 // 0x00693B30
+ };
+ 
+@@ -59,7 +59,7 @@
+ };
+ 
+ CCreatureAction_Drink::CCreatureAction_Drink(CThingCreatureBase& owner, CThing& drink)
+-    : CCreatureActionBase(&owner, -1.0f, 0.0f, GetRandomLoadedAnim(&owner, "SCRIPT_HERO_DRINK"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, *GetRandomLoadedAnim(&owner, "SCRIPT_HERO_DRINK"), CSoundPair(), 0, 0)
+     , PThingToDrink(&drink)
+     , PThingPreviouslyCarrying()
+ {

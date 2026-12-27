@@ -1,6 +1,6 @@
 // std::remove_if(std::pair<CIntelligentPointer<CThing>,long>* first, std::pair<CIntelligentPointer<CThing>,long>* last, CIsFirstElementEqualTo pred) -- STLport remove_if over the explosion's (thing, emitter id) pairs: drop every entry whose thing is pred's thing, returning the new end
 // Grade: RELOCATION_MATCH (near-miss retry agent901) -- the real STLport __find_if body (4-way unrolled + remainder switch) noinline in the TU with the tag unnamed homes the tag temporary on the live predicate slot
-// Leaf: ??$remove_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@
+// Leaf: ??$remove_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0x5e0655bb@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0x5e0655bb@@@Z
 // Retail: Fable.exe @ 0x0080E2F0, 182 bytes, `ret 8`: __fastcall (the algorithm TUs are /Gr), first in ecx, last in edx,
 //   the 8-byte predicate by value on the stack (destroyed by the callee: `call 0x00A01C10` on its slot).
 // Caller: 0x0080D7DF (the CTCDExplosion TU, the Emitters vector<pair<CIntelligentPointer<CThing>,long>> at +0x40).
@@ -18,20 +18,9 @@
 //   GetPItem())); the implicit predicate destructor is the base dtor alone.
 class CBaseObject;
 class CThing;
-class CBaseIntelligentPointer {
-public:
-    virtual void v00();
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-    CBaseObject* PData;                                  // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    virtual void v00();                                  // this instantiation's vtable 0x01238C6C
-    CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#include "engine/CIntelligentPointer.h"
 namespace std {
 template <class T1, class T2> struct pair {
     T1 first;                                            // +0x00
@@ -48,13 +37,15 @@ namespace {
 class CIsFirstElementEqualTo {                           // 8 bytes (Ego_r.pdb)
 public:
     CIntelligentPointer<CThing> Value;                   // +0x00
-    bool operator()(const std::pair<CIntelligentPointer<CThing>, long>& entry) const;
+    bool operator()(const std::pair<CIntelligentPointer<CThing>, long>& entry) const
+    {
+        return entry.first.GetPItem() == Value.GetPItem();
+    }
 };
 }
 namespace std {
 // __find_if @ 0x0080E060: the real STLport random-access body in the TU, never inlined, the tag parameter unnamed (the
 // GOTCHAS empty-tag rule) -- VC7.1 then homes the tag temporary on the live predicate argument slot as retail.
-#pragma auto_inline(off)
 template <class RandomAccessIter, class Predicate>
 __declspec(noinline) RandomAccessIter __fastcall __find_if(RandomAccessIter first, RandomAccessIter last, Predicate pred,
                                                           const random_access_iterator_tag&)
@@ -84,7 +75,6 @@ __declspec(noinline) RandomAccessIter __fastcall __find_if(RandomAccessIter firs
         return last;
     }
 }
-#pragma auto_inline(on)
 template <class InputIter, class OutputIter, class Predicate>
 OutputIter __fastcall remove_copy_if(InputIter first, InputIter last, OutputIter result, Predicate pred);           // 0x0080DF90
 

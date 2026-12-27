@@ -1,0 +1,5 @@
+??1?$PKCTRItemAdapter@UCResourceEntry@@@@UAE@XZ	00c2b120
+??_7?$PKCTRItemAdapter@UCResourceEntry@@@@6B@	012b4258
+??_G?$PKCTRItemAdapter@UCResourceEntry@@@@UAEPAXI@Z	00c2b150
+?Remove@?$PKCTRList@UCResourceEntry@@@@UAEXPAUCResourceEntry@@@Z	00c2ae70
+?Visit@?$PKCTRItemAdapter@UCResourceEntry@@@@UAEXPAX@Z	00c2b130

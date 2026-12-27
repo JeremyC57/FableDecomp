@@ -16,7 +16,8 @@
 #include "engine/CThingMapManager.h"
 #include "engine/NThingMap_CThingMap.h"
 #include "engine/CRenderManager2D.h"
-extern CRenderManager2D* g_pRenderManager2D;
+#include "engine/CRenderManager.h"
+extern CRenderManager* GPRenderManager;                 // 0x013B8384
 extern double VIRTUAL_SCREEN_WIDTH,VIRTUAL_SCREEN_HEIGHT;
 float FABLE_FASTCALL GFAXToVX(float);
 float FABLE_FASTCALL GFAYToVY(float);
@@ -32,7 +33,7 @@ void NThingMap::CThingMapManager::DebugDraw(const C2DCoordI& pos,long layer) con
    float halfHeight=GFAYToVY(3.0f);
    C2DCoordI local(pos.X-map->GetArea().GetTLPos().X,pos.Y-map->GetArea().GetTLPos().Y);
    C2DVector point(GFAXToVX((float)local.X)+origin.X,GFAYToVY((float)local.Y)+origin.Y);
-   g_pRenderManager2D->Draw2DBox(C2DBoxF(point.X-halfWidth,point.Y-halfHeight,point.X+halfWidth,point.Y+halfHeight),CRGBColour(255,255,255),0);
+   GPRenderManager->Draw2DBox(C2DBoxF(point.X-halfWidth,point.Y-halfHeight,point.X+halfWidth,point.Y+halfHeight),CRGBColour(255,255,255),0);
   }
   ++count;
  }

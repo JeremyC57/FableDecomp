@@ -2,20 +2,22 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
 #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
 #include "libpk/CSoundSystem.h"
 
 static bool observe;
 static unsigned stage;
 static unsigned destroyed;
-inline CLockPair_00c10100::CLockPair_00c10100() {}
-inline CLockPair_00c10100::~CLockPair_00c10100() {}
-inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) {}
+inline CItemDispatcher::CItemDispatcher() : m_items(0), m_names(0) {}
+inline CItemDispatcher::~CItemDispatcher() {}
+inline PKCTRMorphable::PKCTRMorphable(long) {}
+inline PKCTRMorphable::~PKCTRMorphable() {}
+inline CSoundSystem::CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*) : m_banks(0) {}
 inline CSoundSystem::~CSoundSystem() { ++destroyed; }
 inline PKCTRRedblackTree::PKCTRRedblackTree(PKCTRAllocator* allocator) { assert(allocator==0); }
 inline PKCTRRedblackTree::~PKCTRRedblackTree() { if (observe) assert(stage++==5); }
 inline PKCContainer_00c17b70::~PKCContainer_00c17b70() {}
-inline void CVtable_012b1c98::TransferAllFrom(CSoundList*) { abort(); }
 inline int PKCTRRedblackTree::IsArray() { abort(); return 0; }
 inline int PKCTRRedblackTree::IsTree() { abort(); return 0; }
 inline void PKCTRRedblackTree::MorphToArray(void*) { abort(); }
@@ -44,10 +46,31 @@ inline long PKCContainer_00c17b70::GetCount() { abort(); return 0; }
 inline void* PKCContainer_00c17b70::GetFirst() { abort(); return 0; }
 inline void* PKCContainer_00c17b70::GetLast() { abort(); return 0; }
 inline void PKCContainer_00c17b70::ForEach(void*) { abort(); }
-inline int CVtable_012b1c98::IsEqual(const void*,const void*) const { abort(); return 0; }
-inline int CVtable_012b1c98::IsLess(const void*,const void*) const { abort(); return 0; }
-inline int CVtable_012b1c98::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
-inline int CVtable_012b1c98::IsKeyLess(const void*,const void*) const { abort(); return 0; }
+template<class T> inline int PKCTRUnkeyedList<T>::IsEqual(const void*,const void*) const { abort(); return 0; }
+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsEqual(const void*,const void*) const { abort(); return 0; }
+template<class T> inline int PKCTRUnkeyedList<T>::IsLess(const void*,const void*) const { abort(); return 0; }
+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsLess(const void*,const void*) const { abort(); return 0; }
+template<class T> inline int PKCTRUnkeyedList<T>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyEqual(const void*,const void*) const { abort(); return 0; }
+template<class T> inline int PKCTRUnkeyedList<T>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
+template<class T,class K,const K& (T::*G)() const> inline int PKCTRKeyedList<T,K,G>::IsKeyLess(const void*,const void*) const { abort(); return 0; }
+template<class T> inline void PKCTRUnkeyedList<T>::TransferAllFrom(PKCTRList<T>*) { abort(); }
+template<class T,class K,const K& (T::*G)() const> inline void PKCTRKeyedList<T,K,G>::TransferAllFrom(PKCTRList<T>*) { abort(); }
+template<class T,class K,const K& (T::*G)() const> inline T* PKCTRKeyedList<T,K,G>::FindByKey(const K&) { abort(); return 0; }
+inline int PKCTRMorphable::IsArray() { abort(); return 0; }
+inline int PKCTRMorphable::IsTree() { abort(); return 0; }
+inline void PKCTRMorphable::MorphToArray(void*) { abort(); }
+inline void PKCTRMorphable::MorphToTree(void*) { abort(); }
+inline void PKCTRMorphable::Reserve(long) { abort(); }
+inline void PKCTRMorphable::Add(void*,void*) { abort(); }
+inline void PKCTRMorphable::Remove(void*,void*) { abort(); }
+inline void* PKCTRMorphable::Find(void*,const void*) { abort(); return 0; }
+inline void* PKCTRMorphable::FindByKey(void*,const void*) { abort(); return 0; }
+inline void* PKCTRMorphable::GetItemByIndex(long) { abort(); return 0; }
+inline long PKCTRMorphable::GetCount() { abort(); return 0; }
+inline void* PKCTRMorphable::GetFirst() { abort(); return 0; }
+inline void* PKCTRMorphable::GetLast() { abort(); return 0; }
+inline void PKCTRMorphable::ForEach(void*) { abort(); }
 template<class T> inline void PKCTRList<T>::MorphToArray() { abort(); }
 template<class T> inline void PKCTRList<T>::MorphToTree() { abort(); }
 template<class T> inline T* PKCTRList<T>::Find(const T*) { abort(); return 0; }
@@ -86,6 +109,15 @@ inline void CSoundSystem::SetBankParsingBufferSize(unsigned int) { abort(); }
 inline LHA::CDebugSystem* CSoundSystem::GetDebugSystem() { abort(); return 0; }
 inline void CSoundSystem::DeleteMe() { abort(); }
 
+// What the row writes and reads of the atmosphere system: the constructor's parameters and the map system's +0xD0. The row itself uses the class of
+// libpk/CSoundAtmos.h (0xA4 bytes); its lists and 18 virtual functions would need stand-ins here that nothing calls.
+struct PKCDeferredBank {
+    struct MapOwner { unsigned char State[0xd0]; LHA::CGameMap* GameMap; };
+    PKCDeferredBank(CSoundSystem*, const LHA::CInitialiseAtmosOptions&, int);
+    unsigned char Head[8];
+    MapOwner* Owner;
+    unsigned char State[0x98];
+};
 static PKCDeferredBank::MapOwner mapOwner;
 static LHA::CInitialiseAtmosOptions config;
 inline PKCDeferredBank::PKCDeferredBank(CSoundSystem* p,const LHA::CInitialiseAtmosOptions& options,int n)

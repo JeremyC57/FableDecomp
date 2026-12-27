@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/84/CCreatureActionShopkeeperGetOut_CCreatureActionShopkeeperGetOut_00842c70.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionShopkeeperGetOut_CCreatureActionShopkeeperGetOut_00842c70.cpp
+@@ -32,7 +32,7 @@
+ class CCreatureActionBase { public:                // retail sizeof 0xa8
+     virtual void v00();
+     unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, const CAnimationEntry& animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
++    CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+ };
+ 
+ #include "engine/C3DVector.h"
+@@ -52,7 +52,7 @@
+ };
+ 
+ CCreatureAction_ShopkeeperGetOut::CCreatureAction_ShopkeeperGetOut(CThingCreatureBase& owner, CTCShop* shop, const C3DVector& pos, const CRightHandedSet& rhSet, long goods)
+-    : CCreatureActionBase(&owner, -1.0f, 1.0f, GetAnimationFromName(&owner, "GET_OUT"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 1.0f, GetAnimationFromName(&owner, "GET_OUT"), CSoundPair(), 0, 0)
+     , TCShop(shop)
+     , Goods(goods)
+     , Pos(pos)

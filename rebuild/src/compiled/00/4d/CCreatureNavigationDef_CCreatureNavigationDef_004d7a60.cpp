@@ -1,33 +1,28 @@
+// CCreatureNavigationDef::CCreatureNavigationDef() -- the implicit constructor: the constructor of the base class, then the class table 0x0123E98C
 // Leaf: ??0CCreatureNavigationDef@@QAE@XZ
-// CCreatureNavigationDef::CCreatureNavigationDef() -- base CSubDefClassBase() then this class's vtable
-// Name fix (NF381): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CCreatureNavigationDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; was CShoveHaPennyRegionDef, whose own ctor is 0x007D10F0 in tc_tavern_game_shove_ha_penny.obj).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D7A60, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CCreatureNavigationDef::`vftable' ; mov eax,esi ; pop esi ; ret
-// Default constructor of a polymorphic class with no members of its own to initialise: the base
-// constructor @ 0x0044C0C0 runs, then the compiler stores this class's vtable (0x0123E98C
-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
-// bodies of this shape.
-class CSubDefClassBase { public:
-    virtual void v00();
-    CSubDefClassBase();                           // 0x0044C0C0
-};
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D7A60, 18 bytes.
+// Name: FableWin.pdb 0x01B97007 (one PDB). Ego_r.pdb and FableWin.pdb mark the constructor as the compiler's own, so none is declared.
+// Table: 0x0123E98C, written whole; the class is that of the shared header, with the switches of its Alloc 0x004DA871.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCREATURENAVIGATIONDEF
+#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_SUBDEF_BASE
+#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_ALLOC
+#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_DEF_VIRTUALS
+#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_RTTI_DECLS
+#define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE   // with it the copy below brings the deleting destructor of the base in the form of its home 0x0044F620
+#include "fable_string.h"
+#include "engine/CCreatureNavigationDef.h"
 
-class CCreatureNavigationDef : public CSubDefClassBase { public:
-    virtual void v00();                    // this class has its own vtable
-    CCreatureNavigationDef();
-};
-
-inline CCreatureNavigationDef::CCreatureNavigationDef()
-    : CSubDefClassBase()
-{
+namespace {   // Fidelity: scaffolding, not retail: the copy makes VC7.1 write the class table and with it the deleting destructor here, for size as in the home 0x004DA895. Never called.
+#pragma optimize("s",on)
+void* CopyOne(const CCreatureNavigationDef& def) { return new CCreatureNavigationDef(def); }
+#pragma optimize("",on)
 }
-
 namespace {
 // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
 #pragma inline_depth(0)
-void* ReferenceConstructor() { return new CCreatureNavigationDef(); }
+void* ReferenceConstructor() { return new CCreatureNavigationDef; }
 #pragma inline_depth()
 }

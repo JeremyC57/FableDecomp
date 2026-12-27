@@ -9,12 +9,14 @@
 // exact seven-argument const-reference signature PDB donor68982B. Only verified VT prefix declared.
 // 438570 PeekGuiDef,122DEDC floatzero,1230014 float255,BFEA70 float-to-integer runtime.
 // Raw PDB CRGBColour_u_0_s_0 proves B0,G1,R2,A3.
-// Leaf: Draw
+// Leaf: ?Draw@CDrawMorality@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 // Float literals (NF418, 2026-11-25): retail's merged __real@ pool constants were modelled as data: g_FloatZero (table _g_FloatZero -> 0x0122DEDC) -> 0.0f; g_AlphaScale255 (table _g_AlphaScale255 -> 0x01230014) -> 255.0f. Spelled at the use
 //   site; VC7.1 references a plain float literal through __real@<bits> (COMDAT, exe-wide merged), e.g. `return 0.0f;` -> fld [__real@00000000].
 #pragma optimize("y",off)
 #pragma optimize("s",on)
-#include "engine/CPlayerGui.h"
+class CPlayerGuiDef;
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF_DECL
+#include "engine/CPlayerGui.h"                   // CPlayerGui::PeekGuiDef 0x00438570
 #include "engine/_quarantine/CPlayerGuiDef.h"
 #include "engine/_quarantine/CGraphicDataBank.h"
 class CEnginePrimitivePrepareInfo;
@@ -34,11 +36,10 @@ struct PlayerGuiDefNative {
  long MoralityGoodGraphic,MoralityEvilGraphic,MoralityGoodEffect,MoralityEvilEffect;
  unsigned char StatUpdateColours[12];LongArray StatUpdateGraphics;
 };
-PlayerGuiDefNative* __fastcall PeekGuiDef(); // genuine zero-argument fastcall00438570; native view of CPlayerGuiDef
-struct DrawMoralityNative {
+namespace NPlayerGui { class CDrawMorality { public:
  void*VTable;PlayerGuiNative*PlayerGui;void*PlayerManager;void*World;void*Component;CGraphicDataBank*Bank;bool Drawing;
  void Draw(const CEnginePrimitivePrepareInfo&);
-};
+}; }
 #ifdef _MSC_VER
 FABLE_STATIC_ASSERT(offsetof(StatBarNative,Value)==0x10);
 FABLE_STATIC_ASSERT(offsetof(StatBarNative,GraphicFrame)==0x50);
@@ -48,10 +49,10 @@ FABLE_STATIC_ASSERT(offsetof(PlayerGuiDefNative,MoneyTextColour)==0x4c0);
 FABLE_STATIC_ASSERT(offsetof(PlayerGuiDefNative,MoralityGoodPos)==0x4fc);
 FABLE_STATIC_ASSERT(offsetof(PlayerGuiDefNative,MoralityGoodGraphic)==0x530);
 FABLE_STATIC_ASSERT(offsetof(PlayerGuiDefNative,StatUpdateGraphics)==0x54c);
-FABLE_STATIC_ASSERT(offsetof(DrawMoralityNative,Drawing)==0x18);
+FABLE_STATIC_ASSERT(offsetof(NPlayerGui::CDrawMorality,Drawing)==0x18);
 #endif
-void DrawMoralityNative::Draw(const CEnginePrimitivePrepareInfo&info){
- Drawing=true;PlayerGuiDefNative*def=PeekGuiDef();StatBarNative*bar=PlayerGui->Morality;
+void NPlayerGui::CDrawMorality::Draw(const CEnginePrimitivePrepareInfo&info){
+ Drawing=true;PlayerGuiDefNative*def=(PlayerGuiDefNative*)&CPlayerGui::PeekGuiDef();StatBarNative*bar=PlayerGui->Morality;
  bar->SetGraphicFrame(def->StatUpdateGraphics.Start[5]);
  if(bar->GetValue()!=0.0f){C2DVector pos,offset;bool positive;
   if(bar->GetValue()>0.0f){pos=def->MoralityGoodPos;offset=def->MoneyTextRightOffset;bar->GraphicFrame=def->MoralityGoodGraphic;positive=true;}

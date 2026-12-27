@@ -1,0 +1,9 @@
+??0?$_STLP_alloc_proxy@PAPBVCSteeringAgent@@PBV1@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@ABV?$allocator@PBVCSteeringAgent@@@1@PAPBVCSteeringAgent@@@Z
+??0?$_Vector_base@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@ABV?$allocator@PBVCSteeringAgent@@@1@@Z
+??0?$allocator@PBVCSteeringAgent@@@std@@QAE@ABV01@@Z
+??0?$allocator@PBVCSteeringAgent@@@std@@QAE@XZ
+??0?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@ABV?$allocator@PBVCSteeringAgent@@@1@@Z
+??1?$_STLP_alloc_proxy@PAPBVCSteeringAgent@@PBV1@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@XZ
+??1?$allocator@PBVCSteeringAgent@@@std@@QAE@XZ
+??1CNavigatorExternalInterface@@UAE@XZ
+?deallocate@?$allocator@PBVCSteeringAgent@@@std@@QAEXPAPBVCSteeringAgent@@I@Z

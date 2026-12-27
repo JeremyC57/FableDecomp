@@ -15,25 +15,13 @@
 //   YesState / NoState / AltState (+0xA8 / +0xAC / +0xB0) take the three state arguments and the game state moves to
 //   0x2E keeping the previous one; a skip raised meanwhile takes the skip path. The four by-value CWideStrings are
 //   destroyed on return. Parameter names noText / altText are descriptive (the PDB keeps only types).
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);           // 0x0099EBF0
-    ~CCharString();                                            // 0x0099EAE0
-};
-class CWideString { public:
-    void* PStringData;
-    CWideString(const unsigned short* text);                   // 0x0099B6B0
-    CWideString(const CWideString& other);
-    ~CWideString();                                            // 0x0099B510
-};
-class CFontBank;
-class CSubtitleRenderer { public:
-    void SetText(const CFontBank& font, const CWideString& title, const CWideString& speaker, const CWideString& text,
-                 const CWideString& altText, unsigned long flags, float time, bool b0, bool b1);   // 0x00492F69
-    void SetText(const CFontBank& font, const CWideString& title, const CWideString& speaker, const CWideString& text,
-                 const CWideString& altText, const CWideString& altText2, unsigned long flags, float time, bool b0,
-                 bool b1);                                     // 0x00492973
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#include "fable_string.h"
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXT
+#define FABLE_RETAIL_CSUBTITLERENDERER_SETTEXT_CHAR
+#include "engine/CPlayerGui.h"   // Get() reads CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass 0x013B8790 (Ego_r.pdb, FableWin.pdb)
 struct CGameEventData {
     unsigned char Bytes[0x24];
 };
@@ -58,19 +46,13 @@ private: public:
     CFontBank*    PFont;                                       // +0x1614c
     void AddGameEvent(const CGameEvent& event);                      // 0x0041649C (NF166 q11995: Ego_r.pdb / FableWin.pdb by const reference)
 };
-struct CSubtitleOwner { unsigned char _pad[0x18]; CSubtitleRenderer Renderer; };
-extern CSubtitleOwner* g_pSubtitleOwner;                       // 0x013B8790
 // Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernSkipYesNo): Ego_d.pdb data symbol (one PDB name set,
 //   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FB00 / 0x0088FB10 write and read it); engine/CTCAIScratchpad.h declares
 //   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
-#define CWideString CWideStringHdr   // the row keeps its own model below
-#define CCharString CCharStringHdr
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCAIScratchpad.h"
-#undef CWideString
-#undef CCharString
 // Naming (N3 S1_SIG3): Ego_r + FableWin ?SetStateAfterYesNoAlt@CTCTavernGame@@IAEX...W4ETavernGameStates@1@...: protected, the enum nested.
 class CTCTavernGame {
 public:
@@ -105,7 +87,7 @@ void CTCTavernGame::SetStateAfterYesNoAlt(CWideString title, CWideString text, E
         OnYesNoSkipped();
     } else {
         PlaySoundW("TAVERN_GAME_OBJECT_SELECTION_CHANGE");
-        g_pSubtitleOwner->Renderer.SetText(*CMainGameComponent::Get()->PFont, title, L"", text, noText, altText, 0x84, 0.0f, false, true);
+        CPlayerGui::Get().GetSubtitleRenderer().SetText(*CMainGameComponent::Get()->PFont, title, L"", text, noText, altText, 0x84, 0.0f, false, true);
         CGameEvent event(9);
         event.SetData(false);
         CMainGameComponent::Get()->AddGameEvent(event);

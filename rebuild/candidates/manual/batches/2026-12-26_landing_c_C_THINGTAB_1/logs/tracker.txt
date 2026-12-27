@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	005299a0	agree_unverified	->	agree_pdb	1	??_GCThingBuilding@@UAEPAXI@Z
+MOVE	00529ab0	agree_unverified	->	agree_pdb	1	??_GCThingHolySite@@UAEPAXI@Z
+MOVE	00529ad0	split_fixable	->	agree_pdb	1	??1CThingHolySite@@UAE@XZ
+MOVE	00529c20	agree_unverified	->	agree_pdb	1	?ModifyHealth@CThingMarker@@UAEXM_N@Z
+MOVE	00529c30	agree_unverified	->	agree_pdb	1	??_GCThingMarker@@UAEPAXI@Z
+MOVE	00529ca0	agree_unverified	->	agree_pdb	1	??_GCThingPhysicalSwitch@@UAEPAXI@Z
+MOVE	0082d1d0	agree_unverified	->	agree_pdb	1	?DrawGetThingDisplayInformation@CThingBuilding@@UBE_NPAVCThingDrawInformation@@@Z
+MOVE	00838a00	split_fixable	->	agree_pdb	1	??1CThingGameObject@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

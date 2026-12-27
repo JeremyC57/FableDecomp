@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	0081e7e0	agree_unverified	->	agree_pdb	1	?Clear@CMap@@IAEXXZ
+MOVE	00820e20	split_unknown	->	agree_pdb	1	??1CMap@@UAE@XZ
+MOVE	00824580	split_unknown	->	agree_std	1	?clear@?$_List_base@VCScriptedMapBrush@@V?$allocator@VCScriptedMapBrush@@@std@@@std@@QAEXXZ
+MOVE	00824dd0	split_fixable	->	agree_pdb	1	??0?$vector@VCScriptedMapCell@CScriptedMapBrush@@V?$allocator@VCScriptedMapCell@CScriptedMapBrush@@@std@@@std@@QAE@ABV01@@Z
+MOVE	00825cf0	split_unknown	->	agree_std	1	?erase@?$vector@VCScriptedMapBrushUpdateArea@CMap@@V?$allocator@VCScriptedMapBrushUpdateArea@CMap@@@std@@@std@@QAEPAVCScriptedMapBrushUpdateArea@CMap@@PAV34@0@Z
+MOVE	00826000	split_fixable	->	agree_pdb	1	??0?$set@_KU?$less@_K@std@@V?$allocator@_K@2@@std@@QAE@ABV01@@Z
+MOVE	008267c0	split_fixable	->	agree_pdb	1	??0?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@4@@std@@QAE@ABV01@@Z
+MOVE	008270c0	rtti_identified	->	agree_pdb	1	??_GCScriptedMapBrush@@UAEPAXI@Z
+MOVE	00827870	rtti_identified	->	agree_pdb	1	?DrawGetSeaLevel@CMap@@UBEMM@Z
+MOVE	008278b0	split_fixable	->	agree_pdb	1	??_GCMap@@UAEPAXI@Z
+MOVE	008f6050	split_fixable	->	agree_pdb	1	?Clear@CHeightMap@@AAEXXZ
+MOVE	01272494	split_fixable	->	agree_pdb	1	
+MOVE	01272524	split_fixable	->	agree_pdb	1	
+MOVE	0127252c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

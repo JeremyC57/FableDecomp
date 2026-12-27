@@ -1,0 +1,4 @@
+# leaf ?DrawGetEditDrawInfo@CThingVillage@@UBE_NMPAVCEditEngineDrawInfo@@@Z  source_a=yes  
+EQ	EQ	0099e4c0	b	pickany	15	15	n	n	??BCCharString@@QBEPBDXZ
+EQ	EQ	00415dd0	b,c	pickany	25	25	n	n	??BCDefString@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Set@CRGBColour@@QAEXEEEE@Z

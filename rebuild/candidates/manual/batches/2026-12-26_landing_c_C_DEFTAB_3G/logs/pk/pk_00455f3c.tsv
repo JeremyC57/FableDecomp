@@ -1,0 +1,6 @@
+# leaf ??$TransferSubComponent@VCTCNoiseDef@@@CPersistContext@@QAEXPBDAAVCTCNoiseDef@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CPersistContext_TransferableSubComponentGenericType@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@QAE@AAVCTCNoiseDef@@@Z
+EQ	EQ	00455fa0	b,c	pickany	8	8	n	y	?Transfer@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAEXAAVCPersistContext@@@Z
+EQ	EQ	00455fa8	b,c	pickany	12	12	n	y	?AreDefaultValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAE_NXZ
+EQ	EQ	00455fb4	b,c	pickany	22	22	n	y	?SetDefaulValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAEX_N@Z

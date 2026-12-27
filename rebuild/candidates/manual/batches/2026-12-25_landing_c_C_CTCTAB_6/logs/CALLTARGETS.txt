@@ -1,0 +1,8 @@
+stand-in 004e2747 -> 004e2763 ??1CTCDHeroSuit@@UAE@XZ | home self ??1CEngineInternalPrimitiveMeshBase_004e2763@@QAE@XZ
+stand-in 004e3401 -> 004db72d ??0?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocato | home self ?ListNode_InitSelfLinked_14@@YIPAPAXPAPAXPAX1@Z
+stand-in 004e3ec5 -> 004e3ee1 ??1CTCDExplosion@@UAE@XZ | home self ??1CTCDExplosion@@QAE@XZ
+stand-in 004e5c2f -> 004e4082 ??0?$map@_KVCGroupMemberData@@U?$less@_K@std@@V?$allocator@U?$pair@$$C | home self ?CDisplayManager_CopyBackBufferToTexture@@YIPAVCTexture@@PAVCDisplayMa
+stand-in 004e7cc3 -> 004df7ff ??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$a | home self ?map@map_T_004df7ff@std@@QAEPAU12@XZ
+stand-in 0057846f -> 0057988c ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Selec | home self ??1list_T_0057988c@std@@QAE@XZ
+stand-in 0075fc20 -> 0075fc40 ??1CTCCameraPointScriptedSpline@@UAE@XZ | home self ?CTCCameraPointScriptedSpline_Destroy@@YIXPAVCTCCameraPointScriptedSpl
+CALLTARGETS C_CTCTAB_6: 304 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

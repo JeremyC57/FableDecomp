@@ -17,7 +17,6 @@ class CThing;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 #include "engine/CThing.h"
-class CThing const;
 
 
 struct SThingPointerWithFlag_00883180 {

@@ -1,0 +1,21 @@
+01213030.obj ??_7?$PKCTRList@UCCodaPlayback@@@@6B@ retail 012b39f8 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b39f8: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b39f8 from the landed bindings; stored by the instruction at 00c23866
+  BAD the address 012b39f8 is no landed class table: only the kit binds it
+  4 BAD 00c23950 ??_E?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c23950@T@@QAEPAXI@Z
+  END next table 012b3a38 starts here, stored by the instruction at 00c23976
+01213030.obj ??_7?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@6B@ retail 012b3d60 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b3d60: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b3d60 from the landed bindings; stored by the instruction at 00c250f9
+  BAD the address 012b3d60 is no landed class table: only the kit binds it
+  4 OK 00c25110 ??_E?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b3da8 starts here, stored by the instruction at 00c25139
+01213030.obj ??_7CPlaybackPriorityList@@6B@ retail 012b3b58 slots 18 OK notes 0
+  BINDING_BY_KIT 012b3b58: HEAD binds no such name; HEAD's names of this address: ??_7CVSConstantSpot@@6B@, ??_7CVtable_012b3b58@@6B@
+  BOUND 012b3b58 from the landed bindings; stored by the instruction at 00c225f9, 00c247fd, 00c254e0
+  4 OK 00c24c20 ??_ECPlaybackPriorityList@@UAEPAXI@Z ??_G by name
+  END next table 012b3ba0 starts here, stored by the instruction at 00c2495c
+01213030.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

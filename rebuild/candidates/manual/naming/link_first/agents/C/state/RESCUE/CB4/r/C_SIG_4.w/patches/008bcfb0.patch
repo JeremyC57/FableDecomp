@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/8b/CCreatureActionTeleportOut_CCreatureActionTeleportOut_008bcfb0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionTeleportOut_CCreatureActionTeleportOut_008bcfb0.cpp
+@@ -27,8 +27,8 @@
+     unsigned char _pad04[4];                // +0x04
+     CBaseIntelligentPointer PCreature;      // +0x08 CIntelligentPointer<CThingCreatureBase>
+     unsigned char _pad10[0x114 - 0x10];     // +0x10
+-    CCombatActionBase(CThingCreatureBase* owner, long actionCode, const CSoundPair& sound);                 // 0x00858030
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);  // 0x00857F30
++    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);                 // 0x00858030
++    CCombatActionBase(CThingCreatureBase& owner, CThing& thing, long actionCode, const CSoundPair& sound);  // 0x00857F30
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+@@ -40,7 +40,7 @@
+ };
+ 
+ CCreatureAction_TeleportOut::CCreatureAction_TeleportOut(CThingCreatureBase& owner, CThing& thing, C3DVector& target, bool instant)
+-    : CCombatActionBase(&owner, &thing, 250, CSoundPair())
++    : CCombatActionBase(owner, thing, 250, CSoundPair())
+     , TargetPos(target)
+     , Instant(instant)
+ {

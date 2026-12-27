@@ -1,0 +1,94 @@
+VTG_EXTRA 00c094a0 ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+VTG_EXTRA 00c11520 ?EventSet3DPos@CSoundEventManager@@UAEXIABVCVector@LHA@@@Z
+VTG_EXTRA 00c11ac0 ?FindEvent@CSoundEventManager@@UAEHIABVCET@LHA@@@Z
+VTG_EXTRA 00c11d00 ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+VTG_EXTRA 00c123b0 ?StopAllEvents@CSoundEventManager@@UAEXXZ
+VTG_EXTRA 00c12460 ?StopEventsWithUserData@CSoundEventManager@@UAEXI@Z
+VTG_EXTRA 00c12520 ?StopEmitterEvents@CSoundEventManager@@UAEXI@Z
+VTG_EXTRA 00c125e0 ?GetWaitingEventCount@CSoundEventManager@@UAEIXZ
+VTG_EXTRA 00c12680 ?GetPlayingEventCount@CSoundEventManager@@UAEIXZ
+VTG_EXTRA 00c131c0 ?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z
+VTG_EXTRA 00c133d0 ?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z
+VTG_EXTRA 00c13470 ??1CSoundEventManager@@QAE@XZ
+VTG_EXTRA 00c14560 ??1CStreamRequestWorker@@QAE@XZ
+VTG_EXTRA 00c14630 ??1CRequestWorker@@QAE@XZ
+VTG_EXTRA 00c14700 ??1CStreamLoadQueue@@QAE@XZ
+VTG_EXTRA 00c14710 ??1CStreamCompletionQueue@@QAE@XZ
+VTG_EXTRA 00c14720 ??_GCStreamLoadQueue@@QAEPAXI@Z
+VTG_EXTRA 00c14740 ??_GCStreamCompletionQueue@@QAEPAXI@Z
+VTG_EXTRA 00c19680 ?GetScope@PKCEventTriggers@@QAEPAUCItemDispatcher@@PAVCBank@LHA@@@Z
+VTG_EXTRA 00c196a0 ?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
+VTG_EXTRA 00c19760 ?GetEntryDriver@PKCEventTriggers@@QAEPAUCDriver@@PAVCNamedEntry@@II@Z
+VTG_EXTRA 00c19850 ?GetEntrySubEventCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@@Z
+VTG_EXTRA 00c198c0 ?GetEntryVariationCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@I@Z
+VTG_EXTRA 00c19970 ?GetHashCode@PKCEventTriggers@@UAEIPBD@Z
+VTG_EXTRA 00c199a0 ?GetRange@PKCEventTriggers@@UAEMABVCET@LHA@@@Z
+VTG_EXTRA 00c19ad0 ?GetDriver@PKCEventTriggers@@UAEPAVCDriver@LHA@@ABVCET@3@II@Z
+VTG_EXTRA 00c19b70 ?GetSubEventCount@PKCEventTriggers@@UAEHABVCET@LHA@@@Z
+VTG_EXTRA 00c19c10 ?GetVariationCount@PKCEventTriggers@@UAEHABVCET@LHA@@I@Z
+VTG_EXTRA 00c19cb0 ?GetTextEventTriggerCount@PKCEventTriggers@@UAEHPAVCBank@LHA@@@Z
+VTG_EXTRA 00c19d20 ?GetNumEventTriggerCount@PKCEventTriggers@@UAEHPAVCBank@LHA@@@Z
+VTG_EXTRA 00c19d90 ?GetEventTriggers@PKCEventTriggers@@UAEHPAVCBank@LHA@@AAVCCallback@CEventTriggers@3@@Z
+VTG_EXTRA 00c19e40 ??0PKCEventTriggers@@QAE@PAUCSoundSystem@@@Z
+VTG_EXTRA 00c21ba0 ??0CSoundEvent@@QAE@XZ
+VTG_EXTRA 00c26550 ??1CPooledResource@@QAE@XZ
+VTG_EXTRA 00c26600 ?SetUserGain@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z
+VTG_EXTRA 00c26610 ?QueryPlaying@CPooledResource@@UAE_NPAUCSoundEventManager@@@Z
+VTG_EXTRA 00c26620 ?SetUserPitch@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z
+VTG_EXTRA 00c26650 ?Set3DPosition@CPooledResource@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+VTG_EXTRA 00c26670 ?GetPositionFlag@CPooledResource@@UAE_NPAUCSoundEventManager@@@Z
+VTG_EXTRA 00c26680 ?SetPositionParameters@CPooledResource@@UAEXPAUCSoundEventManager@@MM@Z
+VTG_EXTRA 00c266a0 ?ApplyPan@CPooledResource@@UAEXPAUCSoundEventManager@@M@Z
+VTG_EXTRA 00c266b0 ?GetPosition@CPooledResource@@UAEMPAUCSoundEventManager@@PAJ@Z
+VTG_EXTRA 00c266d0 ?GetPlaybackKind@CPooledResource@@UAEJPAUCSoundEventManager@@@Z
+VTG_EXTRA 00c266e0 ??0CPooledResource@@QAE@XZ
+VTG_EXTRA 00c26740 ?GetIndexSlot@CPooledResource@@UBEABKXZ
+VTG_EXTRA 00c26a30 ??0CStreamLoadQueue@@QAE@PAUCSoundEventManager@@@Z
+VTG_EXTRA 00c26a60 ?PostRequest@CStreamLoadQueue@@UAEXEPAUPKCRequest@@@Z
+VTG_EXTRA 00c26cd0 ?Push@CRequestWorker@@QAEXPAUPKCRequest@@@Z
+VTG_EXTRA 00c26e90 ??0CStreamCompletionQueue@@QAE@PAUCSoundEventManager@@@Z
+VTG_EXTRA 00c26ec0 ?PostRequest@CStreamCompletionQueue@@UAEXEPAUPKCStreamRequest@@@Z
+VTG_EXTRA 00c27130 ?Push@CStreamRequestWorker@@QAEXPAUPKCStreamRequest@@@Z
+VTG_EXTRA 00c34320 ??0CQuadHolder@@QAE@XZ
+VTG_EXTRA 0121162e ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+VTG_EXTRA 01211639 ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+VTG_EXTRA 01211647 ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+VTG_EXTRA 01211652 ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+VTG_EXTRA 0121165d ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+VTG_EXTRA 01211668 ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+VTG_EXTRA 012116d7 ?StopAllEvents@CSoundEventManager@@UAEXXZ
+VTG_EXTRA 012116e9 ?StopEventsWithUserData@CSoundEventManager@@UAEXI@Z
+VTG_EXTRA 012116fb ?StopEmitterEvents@CSoundEventManager@@UAEXI@Z
+VTG_EXTRA 0121170d ?GetWaitingEventCount@CSoundEventManager@@UAEIXZ
+VTG_EXTRA 0121171f ?GetPlayingEventCount@CSoundEventManager@@UAEIXZ
+VTG_EXTRA 012118e0 ??1CStreamRequestWorker@@QAE@XZ
+VTG_EXTRA 012118e8 ??1CStreamRequestWorker@@QAE@XZ
+VTG_EXTRA 012118f3 ??1CStreamRequestWorker@@QAE@XZ
+VTG_EXTRA 012118fe ??1CStreamRequestWorker@@QAE@XZ
+VTG_EXTRA 01211910 ??1CRequestWorker@@QAE@XZ
+VTG_EXTRA 01211918 ??1CRequestWorker@@QAE@XZ
+VTG_EXTRA 01211923 ??1CRequestWorker@@QAE@XZ
+VTG_EXTRA 0121192e ??1CRequestWorker@@QAE@XZ
+VTG_EXTRA 01212100 ?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
+VTG_EXTRA 01212112 ?GetEntryDriver@PKCEventTriggers@@QAEPAUCDriver@@PAVCNamedEntry@@II@Z
+VTG_EXTRA 01212124 ?GetEntrySubEventCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@@Z
+VTG_EXTRA 01212136 ?GetEntryVariationCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@I@Z
+VTG_EXTRA 01212148 ?GetRange@PKCEventTriggers@@UAEMABVCET@LHA@@@Z
+VTG_EXTRA 0121215a ?GetDriver@PKCEventTriggers@@UAEPAVCDriver@LHA@@ABVCET@3@II@Z
+VTG_EXTRA 0121216c ?GetSubEventCount@PKCEventTriggers@@UAEHABVCET@LHA@@@Z
+VTG_EXTRA 0121217e ?GetVariationCount@PKCEventTriggers@@UAEHABVCET@LHA@@I@Z
+VTG_EXTRA 01212190 ?GetTextEventTriggerCount@PKCEventTriggers@@UAEHPAVCBank@LHA@@@Z
+VTG_EXTRA 012121a2 ?GetNumEventTriggerCount@PKCEventTriggers@@UAEHPAVCBank@LHA@@@Z
+VTG_EXTRA 01213300 ?Push@CRequestWorker@@QAEXPAUPKCRequest@@@Z
+VTG_EXTRA 012133a0 ?Push@CStreamRequestWorker@@QAEXPAUPKCStreamRequest@@@Z
+01210be7.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 1 BAD notes 0
+  BOUND 012b1e24 from the landed bindings; stored by the instruction at 00c093a1, 00c094c9
+  0 BAD 00c09270 ??_ECSoundSystem@@UAEPAXI@Z want ?Process@CSoundSystem@@UAEXXZ
+  RETAIL_LONGER next dword 00c09110 is a manifest function start
+??_7CSoundSystemBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CSteeringContainerBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+01210be7.obj ??_7CSteeringTree@@6B@ retail 012b1c98 slots 1 BAD notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  0 BAD 00c0a220 ??_ECSteeringTree@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c0a220@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c0a240 is a manifest function start
+GATE2 BAD

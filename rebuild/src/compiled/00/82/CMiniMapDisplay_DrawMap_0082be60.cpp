@@ -91,7 +91,8 @@ class CPlayerGuiDef { public:
     unsigned char _pad00[0x94c];
     CMinimapMap   Minimaps;                        // +0x94C
 };
-CPlayerGuiDef* __fastcall PeekGuiDef();            // 0x00438570
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF_DECL
+#include "engine/CPlayerGui.h"                   // CPlayerGui::PeekGuiDef 0x00438570
 
 class CMiniMapDisplay { public:
     void*                   __vftable;
@@ -116,7 +117,7 @@ void CMiniMapDisplay::DrawMap(const CEnginePrimitivePrepareInfo& info, const C2D
     long layer = 0x44;
     if (!front)
         layer = 0x47;
-    CPlayerGuiDef* def = PeekGuiDef();
+    CPlayerGuiDef* def = const_cast<CPlayerGuiDef*>(&CPlayerGui::PeekGuiDef());
     if (MiniMapIsPrisonCourtyard1 && hero->GetPos().Z > 51.0f) {
         CMinimapNode* node;
         {

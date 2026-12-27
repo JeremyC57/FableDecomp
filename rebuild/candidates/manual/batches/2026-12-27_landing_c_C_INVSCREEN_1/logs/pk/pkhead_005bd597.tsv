@@ -1,0 +1,6 @@
+# leaf ?CloseInventory@CTCInventoryBase_Retail@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?CloseInventory@CCategory_Retail@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@CCategoryVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACCategoryVector@@QAEAAUCCategory_Retail@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ

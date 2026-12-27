@@ -1,0 +1,10 @@
+# leaf ??0C3DAnimationInterpolator@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@PAVCSharedData@C3DAnimationBlendState@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@XZ
+EQ	EQ	004c2dd0	b,c	pickany	25	25	n	n	??0C3DAnimationBlendState@@QAE@XZ
+EQ	EQ	004c2df0	b	pickany	35	35	n	n	??1C3DAnimationBlendState@@UAE@XZ
+EQ	EQ	004c3d10	c	pickany	30	30	n	y	??_GC3DAnimationInterpolator@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	86	-	n	n	?MakeOne@?A0xbce73120@@YAPAXXZ
+EQ	EQ	004c3cd0	b,c	pickany	56	56	n	y	??_GC3DAnimationBlendState@@UAEPAXI@Z

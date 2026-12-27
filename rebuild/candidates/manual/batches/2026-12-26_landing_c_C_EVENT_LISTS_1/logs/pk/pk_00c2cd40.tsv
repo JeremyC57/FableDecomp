@@ -1,0 +1,9 @@
+# leaf ??1CAtmosChannelUpdateVisitor@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b465c@@UAE@XZ
+EQ	EQ	00c2cd70	b,c	pickany	31	31	n	y	??_GCVtable_012b465c@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVtable_012b465c@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAtmosChannelUpdateVisitor@@QAE@XZ
+EQ	EQ	00c2cd50	b,c	pickany	30	30	n	n	??_GCAtmosChannelUpdateVisitor@@UAEPAXI@Z
+EQ	EQ	00c2cb80	b,c	strong	65	65	n	n	?UpdateChannels@CSoundAtmos@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1388
+EQ	EQ	012139d1	a2	static	10	-	n	n	__ehhandler$?UpdateChannels@CSoundAtmos@@QAEXXZ

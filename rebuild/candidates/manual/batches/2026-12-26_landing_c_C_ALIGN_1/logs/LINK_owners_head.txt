@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+00477460.obj : error LNK2005: "public: __thiscall CEngineLocalDetailLayerDef::CEngineLocalDetailLayerDef(void)" (??0CEngineLocalDetailLayerDef@@QAE@XZ) already defined in 004799a0.obj
+004e27c4.obj : error LNK2005: "public: __thiscall CExperienceDef::CExperienceDef(void)" (??0CExperienceDef@@QAE@XZ) already defined in 004e0860.obj
+004e27e0.obj : error LNK2005: "public: __thiscall CExperienceDef::CExperienceDef(void)" (??0CExperienceDef@@QAE@XZ) already defined in 004e0860.obj
+004e281f.obj : error LNK2005: "public: __thiscall CHeroSuitDef::CHeroSuitDef(void)" (??0CHeroSuitDef@@QAE@XZ) already defined in 004e0900.obj
+004eba84.obj : error LNK2005: "public: __thiscall CAnimatingObjectDef::CAnimatingObjectDef(void)" (??0CAnimatingObjectDef@@QAE@XZ) already defined in 004ea1f0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ALIGN_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

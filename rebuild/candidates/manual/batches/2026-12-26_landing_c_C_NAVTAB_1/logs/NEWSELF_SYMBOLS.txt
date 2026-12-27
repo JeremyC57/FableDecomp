@@ -1,0 +1,12 @@
+??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@_N@Z
+??1CNavQuadTreeNode@@UAE@XZ
+??_GCNavNavigableLeafNode@@UAEPAXI@Z
+??_GCNavQuadTreeNode@@UAEPAXI@Z
+??_GCObstacleNavigatorExternalInterface@@UAEPAXI@Z
+?GetPNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+?GetTerrainHeightAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z
+?IsActive@CProgressDisplay@@UBE_NXZ
+?OnInitialActivate@CTCObstacle@@UAEXXZ
+?PeekNavigatorMaxSpeed@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z

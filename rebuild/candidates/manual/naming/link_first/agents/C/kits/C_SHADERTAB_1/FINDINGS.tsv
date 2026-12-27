@@ -1,0 +1,5 @@
+address	source	move	note
+00a5ed00	tracker	rtti_conflict->split_fixable	predicted rtti_conflict->agree_pdb
+00a630d0	tracker	rtti_conflict->split_fixable	predicted rtti_conflict->agree_pdb
+00bdaec0	tracker	standin->catalog_standin	predicted standin->agree_pdb
+00bdaf60	tracker	rtti_identified->agree_pdb	predicted no move

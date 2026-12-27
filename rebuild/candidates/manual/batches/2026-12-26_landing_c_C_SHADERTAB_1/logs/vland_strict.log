@@ -1,0 +1,64 @@
+addr       parity           behav  name
+009e2830   RELOCATION_MATCH PASS   CVertexBufferWin32
+009e3560   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a8e160   RELOCATION_MATCH PASS   CVertexBufferWin32
+00b73760   RELOCATION_MATCH PASS   CEngineWaterRenderer
+00b8f930   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb1db0   RELOCATION_MATCH PASS   CParticleSimulationRenderData
+00bba480   RELOCATION_MATCH PASS   CEnginePrimitiveManagerDecal
+00bc14e0   RELOCATION_MATCH PASS   CEnginePrimitiveManagerParticleSpriteGroup
+00bdaec0   WARN RELOC_NAME: ??_ECEngineLandscapeMemoryManager@@UAEPAXI@Z -> 00bdaf60 labelled 'CEngineLandscapeMemoryManager::`scalar_deleting_destructor''
+00bdaec0   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+
+WINS: 9
+  009e2830 RELOCATION_MATCH CVertexBufferWin32::??0CVertexBufferWin32@@QAE@W4EVertexType@@JJKW4EVertexBufferPool@@@Z
+  009e3560 RELOCATION_MATCH CFontManager::??_GCFontManager@@UAEPAXI@Z
+  00a8e160 RELOCATION_MATCH CVertexBufferWin32::??0CVertexBufferWin32@@QAE@XZ
+  00b73760 RELOCATION_MATCH CEngineWaterRenderer::??0CEngineWaterRenderer@@QAE@ABVCEngineInit@@@Z
+  00b8f930 RELOCATION_MATCH CEngineOcclusionManager::??_GCEngineOcclusionManager@@UAEPAXI@Z
+  00bb1db0 RELOCATION_MATCH CParticleSimulationRenderData::??0CParticleSimulationRenderData@@QAE@XZ
+  00bba480 RELOCATION_MATCH CEnginePrimitiveManagerDecal::??0CEnginePrimitiveManagerDecal@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bc14e0 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteGroup::??0CEnginePrimitiveManagerParticleSpriteGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bdaec0 RELOCATION_MATCH _unattributed::??_ECEngineLandscapeMemoryManager@@W3AEPAXI@Z
+addr       parity           behav  name
+009e2890   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a5ed00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b56690   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b8dcd0   RELOCATION_MATCH PASS   SelectFlareTestVertexBuffer
+00babb50   RELOCATION_MATCH PASS   CEnginePrimitiveManagerRepeatedZSprites
+00bb1df0   WARN STANDIN_LEAF ??_GCParticleSimulationRenderData@@UAEPAXI@Z (catalog CParticleSimulationRenderData::`scalar_deleting_destructor'; names another function)
+00bb1df0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bbbba0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bc2260   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bdf6d0   MATCH            PASS   RenderUpdate
+
+WINS: 9
+  009e2890 RELOCATION_MATCH CVertexBufferWin32::??_GCVertexBufferWin32@@UAEPAXI@Z
+  00a5ed00 RELOCATION_MATCH CPixelShaderData::??_GCPixelShaderData@@EAEPAXI@Z
+  00b56690 RELOCATION_MATCH CEngineWeatherRenderer::??_GCEngineWeatherRenderer@@UAEPAXI@Z
+  00b8dcd0 RELOCATION_MATCH CEngineOcclusionManager::?SelectFlareTestVertexBuffer@CEngineOcclusionManager@@AAEXK@Z
+  00babb50 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::??0CEnginePrimitiveManagerRepeatedZSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+  00bb1df0 RELOCATION_MATCH CParticleSimulationRenderData::??_GCParticleSimulationRenderData@@UAEPAXI@Z
+  00bbbba0 RELOCATION_MATCH CEnginePrimitiveManagerDecal::??_GCEnginePrimitiveManagerDecal@@UAEPAXI@Z
+  00bc2260 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteGroup::??_GCEnginePrimitiveManagerParticleSpriteGroup@@UAEPAXI@Z
+  00bdf6d0 MATCH CLocalDetailPrimitiveBase::?RenderUpdate@CLocalDetailPrimitiveBase@@UAEXABVCEngineCamera@@_NKPBVCLocalDetailObjectCollectionType@@M@Z
+addr       parity           behav  name
+009e2b20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a630d0   WARN STANDIN_LEAF ??_GCVertexShaderData@@EAEPAXI@Z (catalog CVertexShaderData::`scalar_deleting_destructor'; names another function)
+00a630d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b625e0   RELOCATION_MATCH PASS   CEngineSkyRenderer
+00b8ebc0   RELOCATION_MATCH PASS   operator=
+00bac970   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bb9980   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00bbbbc0   RELOCATION_MATCH PASS   ~CEnginePrimitiveManagerDecal
+00bda3d0   RELOCATION_MATCH PASS   AllocateVertexBuffer
+
+WINS: 8
+  009e2b20 RELOCATION_MATCH CVertexBufferBase::??_GCVertexBufferBase@@UAEPAXI@Z
+  00a630d0 RELOCATION_MATCH CVertexShaderData::??_GCVertexShaderData@@EAEPAXI@Z
+  00b625e0 RELOCATION_MATCH CEngineSkyRenderer::??0CEngineSkyRenderer@@QAE@ABVCEngineInit@@@Z
+  00b8ebc0 RELOCATION_MATCH CCountedPointer<CVertexBufferWin32>::??4?$CCountedPointer@VCVertexBufferWin32@@@@QAEAAV0@ABV0@@Z
+  00bac970 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::??_GCEnginePrimitiveManagerRepeatedZSprites@@UAEPAXI@Z
+  00bb9980 RELOCATION_MATCH CEnginePrimitiveManagerParticleDecalGroup::??_GCEnginePrimitiveManagerParticleDecalGroup@@UAEPAXI@Z
+  00bbbbc0 RELOCATION_MATCH CEnginePrimitiveManagerDecal::??1CEnginePrimitiveManagerDecal@@UAE@XZ
+  00bda3d0 RELOCATION_MATCH CEngineLandscapeMemoryManager::?AllocateVertexBuffer@CEngineLandscapeMemoryManager@@QAEPAVCVertexBufferWin32@@PAVCMovableResource@@W4EVertexType@@JJK@Z

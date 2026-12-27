@@ -1,0 +1,3 @@
+00816000 no-home debt copy changed: ??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+00816150 no-home debt copy changed: ??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+00816410 no-home debt copy changed: ?allocate@?$allocator@M@std@@QAEPAMIPBX@Z

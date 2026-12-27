@@ -1,0 +1,21 @@
+00c38240.obj ??_7?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@6B@ retail 012b52e0 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b52e0: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b52e0 from the landed bindings; stored by the instruction at 00c38119
+  BAD the address 012b52e0 is no landed class table: only the kit binds it
+  4 OK 00c38240 ??_E?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEPAXI@Z ??_G by name
+  END next table 012b5328 starts here, stored by the instruction at 00c37d10
+00c38240.obj ??_7?$PKCTRList@VCAmbientSource@@@@6B@ retail 012b5298 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b5298: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b5298 from the landed bindings; stored by the instruction at 00c37f56
+  BAD the address 012b5298 is no landed class table: only the kit binds it
+  4 OK 00c38040 ??_E?$PKCTRList@VCAmbientSource@@@@UAEPAXI@Z ??_G by name
+  END next table 012b52d8 starts here, stored by the instruction at 00c3808c
+00c38240.obj ??_7CAmbientSourceList@@6B@ retail 012b5328 slots 18 OK notes 0
+  BINDING_BY_KIT 012b5328: HEAD binds no such name; HEAD's names of this address: ??_7CContainer_00c37c90@@6B@, ??_7CContainer_00c37da0@@6B@, ??_7CVtable_012b5328@@6B@
+  BOUND 012b5328 from the landed bindings; stored by the instruction at 00c37d10, 00c37e2d, 00c38290
+  4 OK 00c38300 ??_ECAmbientSourceList@@UAEPAXI@Z ??_G by name
+  END next table 012b5370 starts here, stored by the instruction at 00c37cbe
+00c38240.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

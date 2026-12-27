@@ -6,7 +6,7 @@
 //   Ego_r quest_manager.obj #92 (the four Activate/Deactivate Day/Night bodies follow OnQuestStartScreenDisplayed #90 = retail
 //   0x004B2FE0 in the same order, Activate 589 / Deactivate 465 B in Ego_r v 499 / 379 here).
 // Retail 0x004B3260, 379 bytes. Callees: malloc 0x00BFEA0E / free 0x00BFEA14 (the set's header node), the set erase
-// 0x004ABA70, CQuestManager::BuildLoadSections 0x004B2CA0 (as in the landed CWorldMap::GetLoadableSections
+// 0x004ABA70, CQuestManager::GetActiveQuestSectionNames 0x004B2CA0 (as in the landed CWorldMap::GetLoadableSections
 // 0x004FF490), CCharString(const CCharString&) 0x0099EC30 / ~CCharString 0x0099EAE0,
 // GetDayOrNightOnlyStringFromFullSectionName 0x004AF350, Compare 0x00411570 (the landed body, auto_inline(off)),
 // the world's GetThingManager (slot 3, +0x0C), CThingManager::DeleteThingsWithSectionName 0x0051FC20.
@@ -21,65 +21,23 @@
 // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): the suffix globals are the public static consts of CTCDayOrNightOnlySupport (Ego_r.pdb +
 //   FableWin.pdb `dynamic initializer for 'CTCDayOrNightOnlySupport::...'', initializers landed by agentFAM09; Anniv360 @@2VCCharString@@B):
 //   0x013BAC18 CTCDayOrNightOnlySupport::DAY_ONLY_SUFFIX ("DayOnly", initializer 0x0121E5C0), was g_DayOnlySuffix.
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27   // the copy of _Rb_global<bool>::_M_increment equals 0x004292C0
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY           // _Rb_tree<CCharString>::_M_erase 0x004ABA70
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_DECL_ONLY    // _Rb_tree<CCharString>::insert_unique 0x004AC380
 #define CQuestManager CQuestManagerDonor
 #include "engine/CQuestManager.h"
 #undef CQuestManager
-extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
-extern "C" void __cdecl free(void* p);               // 0x00BFEA14
 // LF7 (link-first, Compare_00411570 family): the local CBasicString / CCharStringData / CCharString model and the made-up same-TU strong stand-in
 //   `long __fastcall Compare_00411570(const char*, const char*)` are replaced by the shared fable_string.h; the comparison calls
 //   ?Compare@?$CBasicString@D@@KIJPBD0@Z, the PDB name of 0x00411570 (the landed home), whose body stays visible through FABLE_RETAIL_CBASICSTRING_COMPARE_BODY (the 0x00D21B40 form) as a pick-any copy identical to the home.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
 #include "fable_string.h"
+#include "stlport/fable_map.h"
 class CTCDayOrNightOnlySupport { public:                   // the day/night-only suffix statics (class key V, both PDBs)
     static const CCharString DAY_ONLY_SUFFIX;     // 0x013BAC18 ?DAY_ONLY_SUFFIX@CTCDayOrNightOnlySupport@@2VCCharString@@B "DayOnly"
-};
-struct CSectionNode { unsigned char Color; CSectionNode* Parent; CSectionNode* Left; CSectionNode* Right; CCharString Value; };
-struct CSectionSet {                                 // STLport set<CCharString> (12 bytes)
-    CSectionNode* Head;
-    unsigned long Count;
-    unsigned long Compare;
-    CSectionSet()
-    {
-        Head = 0;
-        Head = (CSectionNode*)malloc(20);
-        Count = 0;
-        Head->Color = 0;
-        Head->Parent = 0;
-        Head->Left = Head;
-        Head->Right = Head;
-    }
-    void Erase(CSectionNode* node);                  // 0x004ABA70
-    ~CSectionSet()
-    {
-        if (Count) {
-            Erase(Head->Parent);
-            Head->Left = Head;
-            Head->Parent = 0;
-            Head->Right = Head;
-            Count = 0;
-        }
-        if (Head)
-            free(Head);
-    }
-    static CSectionNode* Increment(CSectionNode* node)
-    {
-        if (node->Right != 0) {
-            node = node->Right;
-            while (node->Left != 0)
-                node = node->Left;
-        } else {
-            CSectionNode* y = node->Parent;
-            while (node == y->Right) {
-                node = y;
-                y = y->Parent;
-            }
-            if (node->Right != y)
-                node = y;
-        }
-        return node;
-    }
 };
 class CThingManager { public:
     void DeleteThingsWithSectionName(const CCharString& section);   // 0x0051FC20
@@ -90,7 +48,7 @@ class CWorld { public:
 };
 class CQuestManager : public CQuestManagerDonor {
  public:
-    void BuildLoadSections(CSectionSet* sections);   // 0x004B2CA0
+    void GetActiveQuestSectionNames(std::set<CCharString>& names) const;   // 0x004B2CA0
     CCharString GetDayOrNightOnlyStringFromFullSectionName(const CCharString& section) const;   // 0x004AF350
     void DeactivateDayQuest();
 };
@@ -99,10 +57,10 @@ void CQuestManager::DeactivateDayQuest()
 {
     if (!DayActive)
         return;
-    CSectionSet sections;
-    BuildLoadSections(&sections);
-    for (CSectionNode* node = sections.Head->Left; node != sections.Head; node = CSectionSet::Increment(node)) {
-        CCharString section(node->Value);
+    std::set<CCharString> sections;
+    GetActiveQuestSectionNames(sections);
+    for (std::set<CCharString>::iterator it = sections.begin(); it != sections.end(); ++it) {
+        CCharString section(*it);
         bool dayOnly = GetDayOrNightOnlyStringFromFullSectionName(section) == CTCDayOrNightOnlySupport::DAY_ONLY_SUFFIX;
         if (dayOnly)
             World->GetThingManager()->DeleteThingsWithSectionName(section);

@@ -1,0 +1,2 @@
+2026-12-26: slotself's five lines on 012b7df8 come from HEAD's wrong binding (??_7?$PKCTRList@USRegionNode@@@@6B@ -> 012b7df8, witness 00c46860). The kit's HAND line of 00c46860
+renames it, so the binding goes with the build. The base's own table is 0x012B7D68 (stored at 0x00C469D8, slot 4 = 00c46ac0): it needs its address in VT_ACCEPT.tsv like the other PKCTRList<T>.

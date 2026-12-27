@@ -1,47 +1,34 @@
 // CGraphicInfoFrame::CFrameData::CFrameData(const CGraphicInfoFrame*) -- construct frame resources and register resource size with the graphic bank
 // Leaf: ??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
-// Naming (PLAN5 agent A, P4A_B2A): the callee 0x00A69E60 binds its self spelling ?Sizeof@CManagedTexture@@QBEKXZ (the callee row's own leaf; was ?Sizeof@CManagedTexture@@QAEJXZ).
-// Retail009fe380181bytes. Actual flattened CResource/CResourceList/CGraphicFrame headers; absent CFrameData/CManagedTexture headers modeled from PDB.
-// Bank native ResourceBank+164, CurrentFrame+194; donor bank base shrinks by STL layout differences.
-// Callees CResource ctor009fbec0,CBase ctor0099a2d0,GraphicFrameData::Sizeof009fcbf0,ManagedTexture::Sizeof00a69e60,SetResourceSize009fbf20,ResourceBank::AddResource009fc380.
-#include "engine/CResource.h"
-#include "engine/CResourceList.h"
-#include "engine/CGraphicFrame.h"
-#define CGraphicDataBank CGraphicDataBankDonor
-#include "engine/_quarantine/CGraphicDataBank.h"
-#undef CGraphicDataBank
-// Donor bank has opaque inherited bytes: native ResourceBank+164 and CurrentFrame+194 are verified by009fe380 and CResourceList+2c; donor derived fields start254 and disagree.
-class CGraphicFrameData { public:unsigned long Sizeof() const;}; //009fcbf0
-extern void* g_FrameDataVtable[]; //0129c89c CGraphicInfoFrame::CFrameData
-extern void* g_ManagedTextureVtable[]; //0129c880 CManagedTexture
-struct CBaseNative {void* Vtable;CBaseNative();}; //0099a2d0
-class CManagedTexture : public CBaseNative { public:
- void* Data;
- CManagedTexture(){Vtable=g_ManagedTextureVtable;Data=0;}
- unsigned long Sizeof() const; //00a69e60
-};
-struct CResourceNative : CResource {CResourceNative();void SetResourceSize(unsigned long);}; //009fbec0,009fbf20
-class CResourceBank { public:void* Vtable;CResourceList ResourceList;void AddResource_009fc380(CResource*);}; //009fc380
-class CGraphicDataBank { public:unsigned char Base[0x164];CResourceBank Resources;};
-struct CGraphicHeader {unsigned char Data[0x1c];};
-class CGraphicInfo { public:CGraphicHeader Header;long TextureType;CGraphicDataBank* Bank;long Index;void* Frames;};
-class CGraphicInfoFrame {public:long Reserved;unsigned short FrameNum;signed char SmallMipmapLevel;void* Data;CGraphicInfo* GraphicInfo;class CFrameData;};
-// CGraphicInfoFrame::CFrameData (RTTI .?AVCFrameData@CGraphicInfoFrame@@ at vtable 0x0129C89C; Ego_r/FableWin.pdb
-// ??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z, i.e. the ctor takes a const CGraphicInfoFrame*).
-struct CFrameMember : CGraphicFrame {
- long Sizeof() const{return FrameData?FrameData->Sizeof()+4:4;}
- CFrameMember(CResource* owner){owner->__vftable=g_FrameDataVtable;FrameData=0;}
-};
-class CGraphicInfoFrame::CFrameData : public CResourceNative {
-public:
- CFrameMember Frame;CManagedTexture ManagedTexture,LoadingManagedTexture;void* FileData[2];signed char CurrentMipmapLevel,LoadingMipmapLevel,TouchedMipmapLevel;unsigned long TouchedFrame;const CGraphicInfoFrame* GraphicInfoFrame;
- long Sizeof(){long n=Frame.Sizeof()+0x44;if(LoadingManagedTexture.Data)n+=LoadingManagedTexture.Sizeof();return n;}
- CFrameData(const CGraphicInfoFrame*);
-};
-CGraphicInfoFrame::CFrameData::CFrameData(const CGraphicInfoFrame* frame):Frame(this) {
- FileData[0]=0;FileData[1]=0;GraphicInfoFrame=frame;
- CurrentMipmapLevel=-1;TouchedMipmapLevel=127;
- TouchedFrame=frame->GraphicInfo->Bank->Resources.ResourceList.CurrentFrame-1;
- SetResourceSize(Sizeof());
- frame->GraphicInfo->Bank->Resources.AddResource_009fc380(this);
+// Retail: Fable.exe @ 0x009FE380, 181 bytes. Class table 0x0129C89C (RTTI .?AVCFrameData@CGraphicInfoFrame@@). Ego_r.pdb / FableWin.pdb: the constructor takes a const CGraphicInfoFrame*.
+// Classes: engine/CGraphicInfo.h, engine/CGraphicInfoFrame.h, engine/CManagedTexture.h, engine/CResourceBank.h (account C, 2026-12-26; were classes of this file with the two class tables as arrays).
+// Callees: CResource::CResource 0x009FBEC0, CBaseClass::CBaseClass 0x0099A2D0 (twice, from CManagedTexture::CManagedTexture 0x00A00600, expanded), CGraphicFrameData::Sizeof 0x009FCBF0,
+//   CManagedTexture::Sizeof 0x00A69E60, CResource::SetResourceSize 0x009FBF20, CResourceBank::AddResource 0x009FC380.
+// Bank: the CResourceBank of CGraphicDataBank stands at +0x164, its CurrentFrame at +0x194 (0x009FE3D7, 0x009FE421).
+#define FABLE_RETAIL_CGRAPHICINFOFRAME_FREE
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_VT_CMANAGEDTEXTUREOWNER   // the destructor of the owner is the compiler's, as both PDBs mark it
+#define FABLE_RETAIL_CMANAGEDTEXTURE_CTOR_INLINE
+#define FABLE_RETAIL_CMANAGEDTEXTURE_LOCK
+#define FABLE_RETAIL_CGRAPHICFRAME
+#define FABLE_RETAIL_CGRAPHICFRAME_CTOR
+#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
+#define FABLE_RETAIL_CGRAPHICFRAME_SIZEOF
+#define FABLE_RETAIL_CGRAPHICFRAME_UNINITIALISE_DECLARED
+#include "engine/CGraphicInfo.h"
+inline CGraphicDataBank* CGraphicInfoFrame::GetBank() const { return GraphicInfo->GetBank(); }   // as engine/CGraphicInfo.h's FABLE_RETAIL_CGRAPHICINFOFRAME_TOUCHFRAME
+CGraphicInfoFrame::CFrameData::CFrameData(const CGraphicInfoFrame* info_frame)
+    : GraphicInfoFrame(info_frame)
+{
+    CurrentMipmapLevel = -1;
+    TouchedMipmapLevel = 127;
+    TouchedFrame = info_frame->GetBank()->GetCurrentFrame() - 1;
+    SetResourceSize(Sizeof());
+    info_frame->GetBank()->AddResource(*this);
 }

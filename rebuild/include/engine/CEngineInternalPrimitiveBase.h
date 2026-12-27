@@ -102,13 +102,29 @@ public:
 #ifdef FABLE_RETAIL_DEBUG_BONE_PASS29
 private:
 #endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE
+    // Opt-in (kit E4_CALLS_2): private, as in ?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A.
+private:
+#endif
  static CEngineInterpolationInfo CurrentInterpolationInfo;                    // 0x0143B8E0
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE
+public:
+#endif
 #ifdef FABLE_RETAIL_DEBUG_BONE_PASS29
 public:
 #endif
  float GetCurrentInterpolate()const{return CurrentInterpolationInfo.InterpolationSetList[InterpolationSet].WFInterpolate;}
 #endif
  void SetEnable(bool enable){Enable=enable;}
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SCENE_ADDPRIMITIVE
+ // Opt-in (row 0x00B94D30 CEngineScene::AddPrimitive). FableWin.pdb ?GetEnable@CEngineInternalPrimitiveBase@@QBE_NXZ and ?GetRenderLayerMask@..@@QBEKXZ,
+ // both expanded in the row (0x00B94D4A `test al,1`, 0x00B94D3F); AddToList is out of line. Bodies and one declaration, no layout change.
+ bool GetEnable()const{return Enable;}
+#ifndef FABLE_RETAIL_SCENEGRID_VISIBILITY_PASS27
+ unsigned long GetRenderLayerMask()const{return RenderLayerMask;}
+ void AddToList(CEngineInternalPrimitiveBase** list);                    // 0x00B8FDF0
+#endif
+#endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ISPERSISTENT
  // Retail opt-in (chunk 2028, row 0x00B9A4A0 CEnginePrimitiveManagerRepeatedStaticMeshes::RenderPrimitive): FableWin.pdb
  // ?IsPersistent@CEngineInternalPrimitiveBase@@QBE_NXZ (no Ego_r.pdb or Fable.exe copy; 0x00B9A528 `test byte ptr [ebx+34h],2` = NonPersistent).
@@ -220,7 +236,13 @@ public:
     // Nested opt-in (chunk 899, row 0x01224900): the static data member Ego_r.pdb / FableWin.pdb name through
     // `dynamic initializer for 'CEngineInternalPrimitiveBase::CurrentInterpolationInfo'' (the 112-byte CEngineInterpolationInfo
     // @ 0x0143B8E0 that CEnginePrimitiveRenderer::FrameStart 0x00B32660 refreshes each frame). Access is not recorded (public).
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE
+private:                                                        // kit E4_CALLS_2: private, as in ?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A
+#endif
     static CEngineInterpolationInfo CurrentInterpolationInfo;   // 0x0143B8E0
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE
+public:
+#endif
 #endif
     unsigned long                  EnginePrimitiveFlags;           // +0x0c
     float                          AlphaMipBias;                   // +0x10
@@ -283,7 +305,12 @@ public:
 #endif
 #ifdef FABLE_RETAIL_RENDERER_FRAME_INTERPOLATION_PASS32
     // FableWin 02DA8B40 and Ego_d Engine_Primitive_Renderer.obj. Retail 00B31D10.
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCURRENTINTERPOLATEINFO_INLINE
+    // Opt-in (kit E4_CALLS_2, rows 0x00B31D10 0x00B32660): the body in the class. FableWin.pdb has it in Engine_Primitive_Renderer.obj, not in the class's own object.
+    static void FABLE_FASTCALL SetCurrentInterpolateInfo(const CEngineInterpolationInfo& info) { CurrentInterpolationInfo = info; }
+#else
     static void FABLE_FASTCALL SetCurrentInterpolateInfo(const CEngineInterpolationInfo& info);
+#endif
 private:
     static CEngineInterpolationInfo CurrentInterpolationInfo;
 public:

@@ -1,18 +1,18 @@
-// Leaf: ?LessBySampleThenAddress@CEventSampleList@@SG_NPBUSKeyed@@0@Z
-// Retail 0x00C24FF0. Slot 1 at 012b3c88 and 012b3f58 compares unsigned keys and breaks ties by address. CSoundEventSet.h places WaitingForData at +0x108, built at 00c222d0. The comparator uses the sample pointer at event +0x18 and StopWaitingForData 00c20920 removes the event.
-struct SKeyed {
-    unsigned char _pad[0x18];
-    unsigned long m_key;                   // +0x18
-};
+// PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsLess -- the order of two of the sound events: by sample, then by their own addresses
+// Leaf: ?IsLess@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24FF0, 29 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B3F58 (CEventSampleList) and 0x012B3C88, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?LessBySampleThenAddress@CEventSampleList@@SG_NPBUSKeyed@@0@Z.
+#include "libpk/CSoundEventLists.h"
 
-class CEventSampleList {
-public:
-    static bool __stdcall LessBySampleThenAddress(const SKeyed* a, const SKeyed* b);
-};
-
-bool __stdcall CEventSampleList::LessBySampleThenAddress(const SKeyed* a, const SKeyed* b)
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
 {
-    if (a->m_key != b->m_key)
-        return a->m_key < b->m_key;
-    return a < b;
+    const T* x = static_cast<const T*>(a);
+    const T* y = static_cast<const T*>(b);
+    if ((x->*Getter)() == (y->*Getter)())
+        return x < y;
+    return (x->*Getter)() < (y->*Getter)();
 }
+
+template int PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::IsLess(const void* a, const void* b) const;

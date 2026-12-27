@@ -1,0 +1,17 @@
+00a3b510.obj ??_7CTextureRenderer@@6BCUnknown@@@ retail 0129d08c slots 49 OK notes 0
+  BOUND 0129d08c from the landed bindings; stored by the instruction at 00a3b533, 00a3b97c
+  BASE CUnknown@@ at offset 0 by the type descriptor
+  3 OK 00a3bdc0 ??_ECTextureRenderer@@UAEPAXI@Z ??_G by name
+00a3b510.obj ??_7CTextureRenderer@@6BIAMovieSetup@@@ retail 0129d030 slots 5 OK notes 0
+  BOUND 0129d030 from the landed bindings; stored by the instruction at 00a3b540, 00a3b989
+  BASE IAMovieSetup@@ at offset 16 by the type descriptor
+00a3b510.obj ??_7CTextureRenderer@@6BIBaseFilter@@@ retail 0129d04c slots 15 OK notes 0
+  BOUND 0129d04c from the landed bindings; stored by the instruction at 00a3b539, 00a3b982
+  BASE IBaseFilter@@ at offset 12 by the type descriptor
+00a3b510.obj ??_7CTextureRenderer@@6BIQualProp@@@ retail 0129d008 slots 9 OK notes 0
+  BOUND 0129d008 from the landed bindings; stored by the instruction at 00a3b547, 00a3b990
+  BASE IQualProp@@ at offset 224 by the type descriptor
+00a3b510.obj ??_7CTextureRenderer@@6BIQualityControl@@@ retail 0129cff0 slots 5 OK notes 0
+  BOUND 0129cff0 from the landed bindings; stored by the instruction at 00a3b551, 00a3b99a
+  BASE IQualityControl@@ at offset 228 by the type descriptor
+GATE2 OK

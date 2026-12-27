@@ -1,0 +1,41 @@
+addr       parity           behav  name
+0081e250   WARN STANDIN_LEAF ??_GCIDrawMap@@UAEPAXI@Z (catalog CIDrawMap::ScalarDeletingDestructor; names another function)
+0081e250   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00820e20   WARN STANDIN_LEAF ??1CMap@@UAE@XZ (catalog _global::CParticleMorphs_Destructor; names another function)
+00820e20   RELOCATION_MATCH PASS   CParticleMorphs_Destructor
+00827870   MATCH            PASS   DrawGetSeaLevel
+0082e600   RELOCATION_MATCH PASS   CScriptedMapBrush
+008270c0   WARN STANDIN_LEAF ??_GCScriptedMapBrush@@UAEPAXI@Z (catalog CScriptedMapBrush::`scalar_deleting_destructor'; names another function)
+008270c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  0081e250 RELOCATION_MATCH CIDrawMap::??_GCIDrawMap@@UAEPAXI@Z
+  00820e20 RELOCATION_MATCH _global::??1CMap@@UAE@XZ
+  00827870 MATCH CMap::?DrawGetSeaLevel@CMap@@UBEMM@Z
+  0082e600 RELOCATION_MATCH CScriptedMapBrush::??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z
+  008270c0 RELOCATION_MATCH CScriptedMapBrush::??_GCScriptedMapBrush@@UAEPAXI@Z
+addr       parity           behav  name
+0081e7e0   RELOCATION_MATCH PASS   Clear
+008224e0   RELOCATION_MATCH PASS   CMap
+00827880   WARN RELOC_NAME: ??_ECMap@@UAEPAXI@Z -> 008278b0 labelled 'CMap::`scalar_deleting_destructor''
+00827880   RELOCATION_MATCH PASS   `vector deleting destructor'
+0082e6e0   RELOCATION_MATCH PASS   CScriptedMapBrush
+
+WINS: 4
+  0081e7e0 RELOCATION_MATCH CMap::?Clear@CMap@@IAEXXZ
+  008224e0 RELOCATION_MATCH CMap::??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKJABVC2DBoxI@@AAVCAFile@@PAVCASuspendableProcess@@@Z
+  00827880 RELOCATION_MATCH CMap::??_ECMap@@W3AEPAXI@Z
+  0082e6e0 RELOCATION_MATCH CScriptedMapBrush::??0CScriptedMapBrush@@QAE@XZ
+addr       parity           behav  name
+00820cc0   RELOCATION_MATCH PASS   CMap
+00827040   RELOCATION_MATCH PASS   CScriptedMapBrush
+008278b0   WARN RELOC_NAME: ??1CMap@@UAE@XZ -> 00820e20 labelled '_global::CParticleMorphs_Destructor'
+008278b0   WARN STANDIN_LEAF ??_GCMap@@UAEPAXI@Z (catalog CMap::`scalar_deleting_destructor'; names another function)
+008278b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0082e780   RELOCATION_MATCH PASS   ~CScriptedMapBrush
+
+WINS: 4
+  00820cc0 RELOCATION_MATCH CMap::??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKABVC2DCoordI@@ABVCMapInit@@@Z
+  00827040 RELOCATION_MATCH CScriptedMapBrush::??0CScriptedMapBrush@@QAE@ABV0@@Z
+  008278b0 RELOCATION_MATCH CMap::??_GCMap@@UAEPAXI@Z
+  0082e780 RELOCATION_MATCH CScriptedMapBrush::??1CScriptedMapBrush@@UAE@XZ

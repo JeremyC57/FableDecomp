@@ -1,0 +1,6 @@
+00e257c0.obj ??_7?$CPersistContext_TransferableComponent@W4EscortTraderManagerPhase@CQR_EscortTrader_ManagerScript@NScript@@@@6B@ retail 012e1da4 slots 2 OK notes 0
+  BINDING_BY_KIT 012e1da4: HEAD binds no such name; HEAD's names of this address: ??_7?$CPersistContext_TransferableComponent@W4EOrchardFarmTraderEscortPhase@@@@6B@
+  BOUND 012e1da4 from the landed bindings; stored by the instruction at 00e25834, 00e2586c
+  END next table 012e1dac starts here, stored by the instruction at 00e259e6
+00e257c0.obj ??_7CPersistContext_TransferableComponentGenericType@@6B@ retail 0122d644 slots 2 OK notes 0
+GATE2 OK

@@ -1,0 +1,3 @@
+# leaf ?IsRunnable@CAIStateGroup_CreatureGoUnderground@@MAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ

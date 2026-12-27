@@ -1,5 +1,5 @@
 // CReplaceSerialise<CFileFormatLevel,COldFileFormatLevel3>::ReadFromFile(CAFile& file, CASuspendableProcess* process) -- read the level record; an older record version is read into a scratch block, upgraded and copied over this one
-// Leaf: ReadFromFile
+// Leaf: ?ReadFromFile@?$CReplaceSerialise@VCFileFormatLevel@@VCOldFileFormatLevel3@@@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0051A240, 175 bytes, `ret 8` -- parked by hand chunk 332 (164v175); this is chunk 333's
 //   CReplaceSerialise model (RELOCATION_MATCH through a direct-from-exe grade, not yet through the batch oracle).
 // Shape: the dead `movzx eax,al ; mov [esp+14h],eax` frame word is the inlined GetMaxSize(version, 0) chain (CFileFormatLevel 4 ->
@@ -9,17 +9,9 @@ class CASuspendableProcess;
 void* __cdecl operator new[](unsigned int size);         // 0x00BFEB22 (the lane <new> lacks it)
 void __cdecl operator delete[](void* block);              // 0x00BFEB1C
 
-class CAFile {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual void Read(void* buffer, long size, CASuspendableProcess* process);   // slot 3 (+0x0C)
-    virtual void v04();
-    virtual void SetPosition(long position);                                    // slot 5 (+0x14)
-    virtual void v06();
-    virtual long GetPosition();                                                 // slot 7 (+0x1C)
-    void ReadVar(int* value, CASuspendableProcess* process);                    // 0x00516D90 ReadVar<int>
-    void ReadVar(unsigned char* value, CASuspendableProcess* process);          // 0x00516E10 ReadVar<unsigned char>
-};
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CAFILE_READVAR_DECL
+#include "engine/CAFile.h"                              // ReadVar<unsigned long> 0x00516D90, ReadVar<unsigned char> 0x00516E10
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #pragma pack(push, 1)
@@ -40,11 +32,11 @@ public:
 
 template <class T, class TOld> void CReplaceSerialise<T, TOld>::ReadFromFile(CAFile& file, CASuspendableProcess* process)
 {
-    int length;
-    file.ReadVar(&length, process);
+    unsigned long length;
+    file.ReadVar(length, process);
     long position = file.GetPosition();
     unsigned char version;
-    file.ReadVar(&version, process);
+    file.ReadVar(version, process);
     file.SetPosition(position);
     if (version == GetClassVersionNumber())
     {

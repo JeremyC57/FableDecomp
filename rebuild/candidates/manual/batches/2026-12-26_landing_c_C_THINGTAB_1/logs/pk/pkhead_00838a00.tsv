@@ -1,0 +1,4 @@
+# leaf ??1CThingGameObject@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetThingManager@CThing@@IAEAAVCThingManager@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NEQ	NEQ	005298c0	c	pickany	61	28	n	y	??_GCThingGameObject@@UAEPAXI@Z

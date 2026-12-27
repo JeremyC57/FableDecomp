@@ -1,0 +1,10 @@
+old	new	address	note
+?AddResource@CResourceBank_Retail@@QAEXPAVCResource@@@Z	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z	009fc380	the self (respell_batch)
+??0CResourceNative@@QAE@XZ	??0CResource@@QAE@XZ	009fe380	the call / reference to 0x009FBEC0 (respell_batch)
+?g_FrameDataVtable@@3PAPAXA	??_7CFrameData@CGraphicInfoFrame@@6B@	009fe380	the call / reference to 0x0129C89C (respell_batch)
+??0CBaseNative@@QAE@XZ	??0CBaseClass@@QAE@XZ	009fe380	the call / reference to 0x0099A2D0 (respell_batch)
+?g_ManagedTextureVtable@@3PAPAXA	??_7CManagedTexture@@6B@	009fe380	the call / reference to 0x0129C880 (respell_batch)
+?SetResourceSize@CResourceNative@@QAEXK@Z	?SetResourceSize@CResource@@QAEXK@Z	009fe380	the call / reference to 0x009FBF20 (respell_batch)
+?AddResource_009fc380@CResourceBank@@QAEXPAVCResource@@@Z	?AddResource@CResourceBank@@QAEXAAVCResource@@@Z	009fe380	the call / reference to 0x009FC380 (respell_batch)
+?ScalarDeletingDestructor@CCompositeSurfaceCache@@QAEPAXI@Z	??_GCCompositeSurfaceCache@@UAEPAXI@Z	00b2ee00	the self (respell_batch)
+?Dtor@CCompositeSurfaceCache@@QAEXXZ	??1CCompositeSurfaceCache@@UAE@XZ	00b2ee00	the call / reference to 0x00B2B910 (respell_batch)

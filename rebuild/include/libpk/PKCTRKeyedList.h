@@ -43,3 +43,21 @@ public:
     virtual T* FindByKey(const V& key);                                 // slot 17: the first item found with the key
 };
 #endif
+
+#if defined(FABLE_RETAIL_PKCTRUNKEYEDLIST) && !defined(FABLE_LIBPK_PKCTRUNKEYEDLIST)
+#define FABLE_LIBPK_PKCTRUNKEYEDLIST
+// PKCTRUnkeyedList<T> -- the list whose items have no key: IsEqual and IsLess compare the addresses of the items, and the two key comparators only report "Error: Cannot resolve access
+// to a key object in a list!" (PKCTRList.h, lines 39 and 44, says their assertion). Descriptive, like PKCTRKeyedList: libpk has no PDB or RTTI. Read in retail for the channels of an
+// atmosphere: the tables 0x012B4670 (this class) and 0x012B46B8 (CSoundAtmosChannelList) hold the same functions but for slot 4, the deleting destructor (0x00C2CFC0 / 0x00C2D080).
+template <class T>
+class PKCTRUnkeyedList : public PKCTRList<T> {
+public:
+    explicit PKCTRUnkeyedList(PKCContainer_00c17b70* impl) : PKCTRList<T>(impl) { }
+    virtual ~PKCTRUnkeyedList() { }
+    virtual int IsEqual(const void* a, const void* b) const;            // slot 0
+    virtual int IsLess(const void* a, const void* b) const;             // slot 1
+    virtual int IsKeyEqual(const void* key, const void* item) const;    // slot 2
+    virtual int IsKeyLess(const void* key, const void* item) const;     // slot 3
+    virtual void TransferAllFrom(PKCTRList<T>* source);                 // slot 16, the last one: there is no FindByKey
+};
+#endif

@@ -1,0 +1,4 @@
+# leaf ??0CActionEventShot@NCreatureAction@@QAE@XZ  source_a=yes  
+EQ	EQ	006920f0	b,c	pickany	22	22	n	n	??0CActionEventBase@NCreatureAction@@IAE@XZ
+EQ	EQ	006953c0	b,c	pickany	30	30	n	n	??_GCActionEventBase@NCreatureAction@@UAEPAXI@Z
+EQ	EQ	006955b0	b,c	pickany	30	30	n	y	??_GCActionEventShot@NCreatureAction@@UAEPAXI@Z

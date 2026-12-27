@@ -1,0 +1,1 @@
+00bb6520.obj : error LNK2005: "public: __thiscall CEngineParticleSimulationRenderData::CEngineParticleSimulationRenderData(void)" (??0CEngineParticleSimulationRenderData@@QAE@XZ) already defined in 00bb1db0.obj

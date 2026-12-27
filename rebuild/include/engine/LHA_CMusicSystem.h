@@ -22,5 +22,17 @@ public:
     virtual void SetDiskFrontBufferCount(unsigned int count) = 0;                          // slot 11 (+0x2C)
     virtual void SetDiskBackBufferCount(unsigned int count) = 0;                           // slot 12 (+0x30)
 };
+#ifdef FABLE_RETAIL_LHA_CMUSICPLAYOPTIONS
+// Opt-in (row 0x00A3E4B0): FableWin.pdb and Ego_r.pdb, size 24. Both list a user-written default constructor; Fable.exe shows no value of it, so it is not declared.
+class CMusicPlayOptions {
+public:
+    float SeekOffset;                                                                      // +0x00
+    unsigned int SeekType;                                                                 // +0x04
+    float BalanceGain;                                                                     // +0x08
+    int LoopCount;                                                                         // +0x0C
+    unsigned int FadeIn;                                                                   // +0x10
+    unsigned int FadeOut;                                                                  // +0x14
+};
+#endif
 }
 #endif

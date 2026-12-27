@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+009006dd.obj : error LNK2005: "void * __fastcall CAIStateGroup_JackDragon_ScalarDeletingDestructor(void *,int,unsigned int)" (?CAIStateGroup_JackDragon_ScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 009006c1.obj
+00900f43.obj : error LNK2005: "void * __fastcall CAIStateGroup_RangedCombatUsePreferredFirePoint_ScalarDeletingDestructor(void *,int,unsigned int)" (?CAIStateGroup_RangedCombatUsePreferredFirePoint_ScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00900f27.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_AISTATE_4\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

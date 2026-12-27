@@ -1,0 +1,34 @@
+012139f6.obj ??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail 012b2848 slots 16 BAD notes 0
+  BINDING_BY_KIT 012b2848: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b2848 from the landed bindings; stored by the instruction at 00c15186
+  BAD the address 012b2848 is no landed class table: only the kit binds it
+  4 OK 00c15270 ??_E?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAXI@Z ??_G by name
+  END next table 012b2888 starts here, stored by the instruction at 00c15296
+012139f6.obj ??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail 012b4670 slots 17 BAD notes 0
+  BINDING_BY_KIT 012b4670: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b4670 from the landed bindings; stored by the instruction at 00c2cda9
+  BAD the address 012b4670 is no landed class table: only the kit binds it
+  4 OK 00c2cfc0 ??_E?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEPAXI@Z ??_G by name
+012139f6.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BINDING_BY_KIT 012b463c: HEAD binds no such name; HEAD's names of this address: ??_7CScriptRoot@@6B@, ??_7CVtable_012b463c@@6B@
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+012139f6.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BINDING_BY_KIT 012b2828: HEAD binds no such name; HEAD's names of this address: ??_7CConstraintSlot_00c38470@@6B@, ??_7CDiceQuadBase@@6B@, ??_7CFlagOverrideBase@@6B@, ??_7CVtable_012b2828@@6B@
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+012139f6.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BINDING_BY_KIT 012b46fc: HEAD binds no such name; HEAD's names of this address: ??_7CEventScript@@6B@
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+012139f6.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 OK notes 0
+  BINDING_BY_KIT 012b46b8: HEAD binds no such name; HEAD's names of this address: ??_7CEventContainer@@6B@, ??_7CVtable_012b46b8@@6B@
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+012139f6.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

@@ -1,0 +1,15 @@
+??_7?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b3df0
+00c25550.obj ??_7?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@6B@ retail 012b3df0 slots 18 OK notes 0
+  4 OK 00c25190 ??_E?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b3e38 starts here: its address is stored by the instruction at 00c251b9
+??_7?$PKCTRList@UCStreamBuffer@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b3a38
+00c25550.obj ??_7?$PKCTRList@UCStreamBuffer@@@@6B@ retail 012b3a38 slots 16 OK notes 0
+  4 OK 00c23990 ??_E?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CIdleBufferList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b3860
+00c25550.obj ??_7CIdleBufferList@@6B@ retail 012b3860 slots 18 OK notes 0
+  4 OK 00c234d0 ??_ECIdleBufferList@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b38a8 starts here: its address is stored by the instruction at 00c22493
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+00c25550.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

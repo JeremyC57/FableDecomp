@@ -1,13 +1,20 @@
-struct CSubField { int v; };
-class CSpecialAbilitiesDrainLifeDataDef { public:
-    unsigned char _pad_0x0[0x28]; // to 0x28
-    CSubField sub; // +0x28
-};
+// CSpecialAbilitiesDrainLifeDataDef::Copy(const CDefClassBase* other) -- copy every member of another CSpecialAbilitiesDrainLifeDataDef
+// Leaf: ?Copy@CSpecialAbilitiesDrainLifeDataDef@@UAEXPBVCDefClassBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00453AAE.
+// Name: slot 19 of the class table 0x012320DC; Ego_r.pdb 0x004FA1CE, FableWin.pdb 0x0193F5A6.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
+#define FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDATADEF_ALLOC
+#define FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDATADEF_DEF_VIRTUALS
+#define FABLE_RETAIL_DRAIN_PULSE_PASS29
+#include "fable_string.h"
+#include "engine/CSpecialAbilitiesDrainLifeDataDef.h"
+#pragma optimize("s", on)
 
-void __fastcall CSpecialAbilitiesDrainLifeDataDef_Copy(CSpecialAbilitiesDrainLifeDataDef* self, int _edx, const CSpecialAbilitiesDrainLifeDataDef* other)
+void CSpecialAbilitiesDrainLifeDataDef::Copy(const CDefClassBase* other)
 {
-    ((CDefClassBase*)self)->operator=(*(const CDefClassBase*)other);
-    self->sub = other->sub;
+    const CSpecialAbilitiesDrainLifeDataDef& source = *(const CSpecialAbilitiesDrainLifeDataDef*)other;
+    CDefClassBase::operator=(source);
+    Damage = source.Damage;
 }

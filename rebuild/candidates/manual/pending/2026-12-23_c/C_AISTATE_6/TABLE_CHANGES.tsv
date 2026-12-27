@@ -1,0 +1,24 @@
+action	symbol	target	witness	note
+delete	?CAIStateGroup_NymphFloatAround_Destruct@@YIXPAX@Z	009005ec	009005d0	respell_batch C_AISTATE_6: every binder of this spelling is respelt (009005d0)
+add	??0CAIStateGroup_FireflyWander@@QAE@XZ	008fd804	008fd804	respell_batch C_AISTATE_6: the PDB spelling, bound by 008fd804
+add	??0CAIStateGroup_SmallBirdWander@@QAE@XZ	008fd829	008fd829	respell_batch C_AISTATE_6: the PDB spelling, bound by 008fd829
+add	??0CAIStateGroup_BirdFlyToFood@@QAE@XZ	008fd84e	008fd84e	respell_batch C_AISTATE_6: the PDB spelling, bound by 008fd84e
+add	??0CAIStateGroup_CleanWork@@QAE@XZ	008fdb7d	008fdb7d	respell_batch C_AISTATE_6: the PDB spelling, bound by 008fdb7d
+add	??0CAIStateGroup_CreatureGoUnderground@@QAE@XZ	008fe30c	008fe30c	respell_batch C_AISTATE_6: the PDB spelling, bound by 008fe30c
+add	??0CAIStateGroup_CreatureIdleUnderground@@QAE@XZ	008fe331	008fe331	respell_batch C_AISTATE_6: the PDB spelling, bound by 008fe331
+add	??0CAIStateGroup_ButterflyWander@@QAE@XZ	008ff7e0	008ff7e0	respell_batch C_AISTATE_6: the PDB spelling, bound by 008ff7e0
+add	??_GCAIStateGroup_SmallBirdWander@@UAEPAXI@Z	008ff872	008ff872	respell_batch C_AISTATE_6: the PDB spelling, bound by 008ff872
+add	??_GCAIStateGroup_CleanWork@@UAEPAXI@Z	008fff58	008fff58	respell_batch C_AISTATE_6: the PDB spelling, bound by 008fff58
+add	??_GCAIStateGroup_NymphFloatAround@@UAEPAXI@Z	009005d0	009005d0	respell_batch C_AISTATE_6: the PDB spelling, bound by 009005d0
+add	??1CAIStateGroup_NymphFloatAround@@UAE@XZ	009005ec	009005d0	respell_batch C_AISTATE_6: the PDB spelling, bound by 009005d0
+add	?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	00911f20	00911f20	respell_batch C_AISTATE_6: the PDB spelling, bound by 00911f20
+add	?Update@CAIStateGroup_FireflyWander@@UAEXXZ	00911f80	00911f80	respell_batch C_AISTATE_6: the PDB spelling, bound by 00911f80
+add	?IsRunnable@CAIStateGroup_NymphFloatAround@@UAE_NXZ	0091c0d0	0091c0d0	respell_batch C_AISTATE_6: the PDB spelling, bound by 0091c0d0
+add	?OnReplace@CAIStateGroup_NymphFloatAround@@UAEXXZ	0091c130	0091c130	respell_batch C_AISTATE_6: the PDB spelling, bound by 0091c130
+add	?Update@CAIStateGroup_NymphFloatAround@@UAEXXZ	0091c3d0	0091c3d0	respell_batch C_AISTATE_6: the PDB spelling, bound by 0091c3d0
+add	?Update@CAIStateGroup_CreatureIdleUnderground@@MAEXXZ	00920770	00920770	respell_batch C_AISTATE_6: the PDB spelling, bound by 00920770
+add	?OnReplace@CAIStateGroup_CreatureIdleUnderground@@UAEXXZ	00920960	00920960	respell_batch C_AISTATE_6: the PDB spelling, bound by 00920960
+add	?OnActivate@CAIStateGroup_CreatureSeekEnemyUnderground@@UAEXXZ	00920990	00920990	respell_batch C_AISTATE_6: the PDB spelling, bound by 00920990
+add	?OnReplace@CAIStateGroup_CreatureSeekEnemyUnderground@@UAEXXZ	00920dc0	00920dc0	respell_batch C_AISTATE_6: the PDB spelling, bound by 00920dc0
+add	?Initialise@CAIStateGroup_ButterflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	0093cfe0	0093cfe0	respell_batch C_AISTATE_6: the PDB spelling, bound by 0093cfe0
+add	?Update@CAIStateGroup_ButterflyWander@@UAEXXZ	0093d030	0093d030	respell_batch C_AISTATE_6: the PDB spelling, bound by 0093d030

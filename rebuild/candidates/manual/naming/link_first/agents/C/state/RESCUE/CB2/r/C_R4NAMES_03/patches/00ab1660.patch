@@ -1,0 +1,46 @@
+diff --git a/rebuild/src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp b/rebuild/src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp
+index 558b8dd..605a871 100644
+--- a/rebuild/src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp
++++ b/rebuild/src/compiled/00/ab/C3DAnimationBuilder_C3DAnimationBuilder_00ab1660.cpp
+@@ -13,33 +13,16 @@
+ //   placement copy and the overflow call) handed to the inlined STLport push_back; the empty __false_type tag gets the
+ //   high byte of the second frame word; VC7.1 tail-duplicates the last temporary's destructor and the return.
+ 
+-class CCharString {
+-public:
+-    void* PStringData;                             // +0x00
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    CCharString(const CCharString& other);         // 0x0099EC30
+-    ~CCharString();                                // 0x0099EAE0
+-};
+-
+-class CBaseClassNonCopyable {
+-protected:                                         // ctor and virtual dtor are protected (IAE / MAE)
+-    CBaseClassNonCopyable();                       // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();
+-};
+-
++// The class is the one of the shared header; its destructor is the implicit one, so the compiler writes the deleting destructor 0x00AB3550 here.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
++#define FABLE_RETAIL_C3DANIMATIONBUILDER_BASE
+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x00433530
+-#include "engine/CArray.h"
+-
+-
+-class C3DAnimationBuilder : public CBaseClassNonCopyable {     // vtable 0x0129E9C8
+-public:
+-    CArray<CCharString> AddedBonePrefixes;         // +0x04
+-    C3DAnimationBuilder();
+-    virtual ~C3DAnimationBuilder();
+-};
++#include "engine/C3DAnimationBuilder.h"
+ 
+ C3DAnimationBuilder::C3DAnimationBuilder()
+ {
+     AddedBonePrefixes.push_back("x");
+     AddedBonePrefixes.push_back("sub");
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,4 @@
+# leaf ?FrameUpdate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer@@UAE@XZ
+EQ	EQ	008e8c20	c	pickany	22	22	n	n	??1CCreatureAction_BriarRoseConcentrateInto@@UAE@XZ

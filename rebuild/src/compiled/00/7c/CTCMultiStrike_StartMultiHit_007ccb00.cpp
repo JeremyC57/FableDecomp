@@ -1,5 +1,5 @@
 // CTCMultiStrike::StartMultiHit(const CHitParameters& hit, CThing* target) -- remember the target, the hit location, weapon, point and direction of the hit, start the strike (first hit, delay from the def's per-level DelayTimeSecs), spawn the def's HIT_EFFECT at the target, clear the weapon's strike effects, rumble the main player's joystick and feed the experience multi-hit combo
-// Leaf: StartMultiHit
+// Leaf: ?StartMultiHit@CTCMultiStrike@@QAEXABVCHitParameters@@PAVCThing@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -15,6 +15,10 @@
 // Layout: CTCMultiStrike as Ego_r.pdb (landed FrameUpdate 0x007CCE20); retail CHitParameters is 8 bytes below Ego_r after
 //   its 12-byte map/vector: Position +0x02, Direction +0x0E, PHitLocation +0x48, PWeapon +0x58; the multi-strike def's
 //   DelayTimeSecs vector at +0x6C (retail).
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
 #include "fable_compiler.h"
 // NF49 (round 7): the def classes come from the shared headers (were local CCharString / CDefPointeeBase / CDefPointer / CSpecialEffectsDef / CDefClassBase models with same-TU stand-in bodies over made-up Lookup_CSpecialEffectsDef_CalcAndLookup / FindDef_CDefClassBase_GetSubDef_0 callees): the call at
 // 0x00669580 is the member template ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
@@ -61,32 +65,18 @@ template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETC
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
 #pragma pack(push, 1)
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                   // +0x04
-    CBaseIntelligentPointer();                         // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                        // 0x00A01C10
-    CBaseObject* GetPItem() const;                          // 0x00A01B50
-    void SetPItem(CBaseObject* item);                  // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        SetPItem((CBaseObject*)other.GetPItem());
-        return *this;
-    }
-};
+#include "engine/CIntelligentPointer.h"
 #pragma pack(pop)
 
 class CPlayer {
 public:
     bool IsMainPlayer() const;                         // 0x00487520
 };
-class CThing {
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject {
 public:
-    unsigned char _pad00[0x20];
+    unsigned char _pad00[0x20 - 0x08];
     unsigned long m_presentBits[9];                    // +0x20
     CInterfaceMap m_interfaces;                        // +0x44
     FABLE_FORCEINLINE bool HasTC(long type) const

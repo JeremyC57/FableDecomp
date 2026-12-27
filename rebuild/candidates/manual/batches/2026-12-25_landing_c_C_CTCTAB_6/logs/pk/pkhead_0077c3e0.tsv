@@ -1,0 +1,3 @@
+# leaf ??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NEQ	NEQ	0077c4d0	t	pickany	8	611	n	y	?v00@CTCGraphicAppearanceSprite@NGraphicAppearance@@WM@AEXXZ

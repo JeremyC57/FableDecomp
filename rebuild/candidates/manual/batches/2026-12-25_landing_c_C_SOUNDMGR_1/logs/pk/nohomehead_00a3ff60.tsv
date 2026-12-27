@@ -1,0 +1,3 @@
+??$_Destroy@PAVCSoundObjectLH@@@std@@YAXPAPAVCSoundObjectLH@@@Z
+?clear@?$_List_base@PAVCSoundObjectLH@@V?$allocator@PAVCSoundObjectLH@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@PAVCSoundObjectLH@@@std@@@std@@QAEXPAU?$_List_node@PAVCSoundObjectLH@@@2@I@Z

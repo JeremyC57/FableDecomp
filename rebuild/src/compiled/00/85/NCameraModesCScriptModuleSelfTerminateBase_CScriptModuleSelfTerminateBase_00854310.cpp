@@ -12,40 +12,5 @@
 // Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10 (twice).
 // Layout: Ego_r.pdb CScriptModuleSelfTerminateBase (0x54) = CScriptModuleBase + WFDuration +0x4C, EndFrame +0x50 (no dtor members).
 // Shape: an implicit destructor (no user ~ in the class); the qualified explicit call emits it out of line.
-class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CThing;
-#include "engine/C3DVector.h"
-class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
-class CGameCameraManager;
-namespace NCameraModes {
-class CBase;
-class CScriptModuleBase {
-public:
-    virtual ~CScriptModuleBase()
-    {
-        POwner = 0;
-        PCameraManager = 0;
-    }
-    CIntelligentPointer<CThing> PCamPoint;
-    CIntelligentPointer<const CThing> PThingOrigin;
-    C3DVector CoordOrigin;
-    CRightHandedSet CoordAxis;
-    CBase* POwner;
-    CGameCameraManager* PCameraManager;
-    bool SelfTerminate;
-    bool ShortenOnCollision;
-    long CutOutOverride;
-    float FOVOverride;
-};
-}
-namespace NCameraModes {
-class CScriptModuleSelfTerminateBase : public CScriptModuleBase {
-public:
-    CScriptModuleSelfTerminateBase(long duration);
-    long WFDuration;
-    long EndFrame;
-};
-}
-void DestroyModule(NCameraModes::CScriptModuleSelfTerminateBase* p) { p->NCameraModes::CScriptModuleSelfTerminateBase::~CScriptModuleSelfTerminateBase(); }
+// TU: thin row of 0x008530B0, whose object makes this function. No code of its own.
+#include "../src/compiled/00/85/NCameraModesCScriptModuleOpenChest_CScriptModuleOpenChest_008530b0.cpp"

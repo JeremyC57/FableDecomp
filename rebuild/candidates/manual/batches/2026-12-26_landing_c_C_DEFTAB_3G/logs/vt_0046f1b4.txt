@@ -1,0 +1,3 @@
+0046f1b4.obj ??_7CAbilityButtonGuiDef@@6B@ retail 0123610c slots 25 OK notes 0
+  0 OK 0046f483 ??_ECAbilityButtonGuiDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

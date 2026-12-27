@@ -10,57 +10,12 @@
 // Label correction: the landed row was CGuiVarTransferFloat::CGuiVarTransferFloat(float, CGuiFloat) (propagated), which modelled the
 //   allocator's vtable as the class's own, the list as a "transfer base" and the CGridCircle walker temporary as a `Bind` call
 //   on a by-value wrapper argument. VC7.1 builds the walker temporary in the dead `cellSize` argument slot by itself (`lea ecx,[esp+34h]`).
-// Naming: the region-list type is named descriptively here; agent439's 0x00C46860 calls it PKCTRList<SRegionNode>, but its vtable
-//   0x012B7DF8 holds none of the libpk PKCTRList.h asserts (see NOTES.md).
-// Callees: CRegionList::CRegionList 0x00C46CE0 (with the allocator, i.e. `this`), CGridCircle::CGridCircle 0x00C46900 (radius /
+// Callees: CRegionNodeList::CRegionNodeList 0x00C46CE0 (with the allocator, i.e. `this`), CGridCircle::CGridCircle 0x00C46900 (radius /
 //   cellSize, &collector); the inline allocator and collector constructors store vtables 0x012B2F60 and 0x012B7D64 (the abstract
 //   CCellVisitor base's own store is dead and dropped).
-struct C2DVectorI {
-    long X;
-    long Y;
-};
-
-class CCellVisitor {                            // the grid walker's cell callback (agent439's 0x00C46900 model)
-public:
-    virtual void Visit(const C2DVectorI& cell) = 0;     // slot 0
-};
-
-class CGridCircle {
-public:
-    CGridCircle(float radius, CCellVisitor* visitor);   // 0x00C46900 (visits every cell within the radius)
-};
-
-class CNodeAllocator {                          // vtable 0x012B2F60 (agent439: a member, not a base)
-public:
-    virtual void Free(void* node);              // slot 0 (0x00C19640)
-    virtual void* Alloc();                      // slot 1 (0x00C19650, `new 14h`)
-};
-
-class CRegionList {                             // the region node list, vtable 0x012B7DF8 (0x30 bytes)
-public:
-    CRegionList(CNodeAllocator* allocator);     // 0x00C46CE0
-    ~CRegionList();                             // 0x00C46D30 (the EH state-0 unwind)
-    void*         m_vptr;                       // +0x00
-    void*         m_pImpl;                      // +0x04 (-> m_impl)
-    unsigned char m_impl[0x28];                 // +0x08
-};
-
-class CRegionCollector : public CCellVisitor {  // the 12-byte stack collector, vtable 0x012B7D64
-public:
-    CRegionCollector(CRegionList* regions, float cellSize) : m_pRegions(regions), m_cellSize(cellSize) { }
-    virtual void Visit(const C2DVectorI& cell); // slot 0 (0x00C466F0: interns the four corners of each cell)
-    CRegionList* m_pRegions;
-    float        m_cellSize;
-};
-
-class CRegionMap {
-public:
-    CNodeAllocator m_allocator;                 // +0x00
-    CRegionList    m_regions;                   // +0x04
-    float          m_cellSize;                  // +0x34
-    float          m_radius;                    // +0x38
-    CRegionMap(float radius, float cellSize);
-};
+// Table (kit C_PKLISTS_3, 2026-12-25): the row writes 0x012B2F60 of PKCTRAllocator and 0x012B7D64 of CRegionCollector through libpk/CRegionMap.h; before with local classes whose
+//   slots had other names than their homes 0x00C19640, 0x00C19650 and 0x00C466F0.
+#include "libpk/CRegionMap.h"
 
 CRegionMap::CRegionMap(float radius, float cellSize)
     : m_regions(&m_allocator)

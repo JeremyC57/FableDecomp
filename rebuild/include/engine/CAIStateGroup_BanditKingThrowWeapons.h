@@ -20,7 +20,9 @@ private:
     // no layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_BANDITKINGTHROWWEAPONS_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x009012C2), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_BanditKingThrowWeapons();                               // 0x009012C2
+#endif
 #endif
 };
 #else

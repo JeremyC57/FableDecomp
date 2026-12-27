@@ -1,0 +1,8 @@
+?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ
+?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z
+?GetApproxDurationInSecs@CDriver@@UAEMXZ
+?GetNumChannels@CDriver@@UAEHXZ
+?GetPCMBufferSize@CAudioFormat@@QAEKXZ
+?GetSampleRate@CDriver@@UAEHXZ
+?OnRecord@CWaveDataReader@@UAEXPAVCLoadLog@@PBX@Z
+?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z

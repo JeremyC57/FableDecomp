@@ -34,7 +34,13 @@ public:
     long             OpenParticleEffect;                     // +0x28
     bool             DisplayMessageOnEmpty;                  // +0x2c
     unsigned char    _pad_0x2d[0x3];                         // +0x2d
+#ifdef FABLE_RETAIL_CCHESTDEF_MEMBER_TYPES
+    // Opt-in (rows 0x004D3826 and 0x004D8072): the member with its Ego_r.pdb type, so that the compiler's own constructor and destructor call those of
+    // CCharString (0x0099E4B0, 0x0099EAE0). Same offset and size. Needs FABLE_RETAIL_CCHARSTRING and fable_string.h before this header.
+    CCharString      OpenAnimationForCreature;               // +0x30
+#else
     CCharStringData* OpenAnimationForCreature_PStringData;   // +0x30 CCharString::PStringData
+#endif
     long             OpenerObject;                           // +0x34
     long             OpenersRequired;                        // +0x38
 };
@@ -45,7 +51,11 @@ FABLE_STATIC_ASSERT_AT(39, offsetof(CChestDef, _pad_0x26) == 0x26);
 FABLE_STATIC_ASSERT_AT(40, offsetof(CChestDef, OpenParticleEffect) == 0x28);
 FABLE_STATIC_ASSERT_AT(41, offsetof(CChestDef, DisplayMessageOnEmpty) == 0x2c);
 FABLE_STATIC_ASSERT_AT(42, offsetof(CChestDef, _pad_0x2d) == 0x2d);
+#ifdef FABLE_RETAIL_CCHESTDEF_MEMBER_TYPES
+FABLE_STATIC_ASSERT_AT(43, offsetof(CChestDef, OpenAnimationForCreature) == 0x30);
+#else
 FABLE_STATIC_ASSERT_AT(43, offsetof(CChestDef, OpenAnimationForCreature_PStringData) == 0x30);
+#endif
 FABLE_STATIC_ASSERT_AT(44, offsetof(CChestDef, OpenerObject) == 0x34);
 FABLE_STATIC_ASSERT_AT(45, offsetof(CChestDef, OpenersRequired) == 0x38);
 #else

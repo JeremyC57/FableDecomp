@@ -1,0 +1,51 @@
+00a3bd00.obj : error LNK2005: "public: virtual __thiscall CTextureRenderer::~CTextureRenderer(void)" (??1CTextureRenderer@@UAE@XZ) already defined in 00a3b970.obj
+00a3bdc0.obj : error LNK2005: "public: virtual __thiscall CTextureRenderer::~CTextureRenderer(void)" (??1CTextureRenderer@@UAE@XZ) already defined in 00a3b970.obj
+00ca53c0.obj : error LNK2005: "public: __thiscall CRendererInputPin::CRendererInputPin(class CBaseRenderer *,long *,unsigned short const *)" (??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z) already defined in 00ca4f40.obj
+00ca53f0.obj : error LNK2005: "public: __thiscall CRendererInputPin::CRendererInputPin(class CBaseRenderer *,long *,unsigned short const *)" (??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z) already defined in 00ca4f40.obj
+00ca5510.obj : error LNK2005: "public: __thiscall CRendererInputPin::CRendererInputPin(class CBaseRenderer *,long *,unsigned short const *)" (??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z) already defined in 00ca4f40.obj
+00ca6170.obj : error LNK2005: "public: __thiscall CRendererInputPin::CRendererInputPin(class CBaseRenderer *,long *,unsigned short const *)" (??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z) already defined in 00ca4f40.obj
+00ca6180.obj : error LNK2005: "public: __thiscall CRendererInputPin::CRendererInputPin(class CBaseRenderer *,long *,unsigned short const *)" (??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z) already defined in 00ca4f40.obj
+00ca6190.obj : error LNK2005: "public: __thiscall CRendererInputPin::CRendererInputPin(class CBaseRenderer *,long *,unsigned short const *)" (??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z) already defined in 00ca4f40.obj
+00ca62d0.obj : error LNK2005: "public: __thiscall CBaseRenderer::CBaseRenderer(struct _GUID const &,unsigned short const *,struct IUnknown *,long *)" (??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z) already defined in 00ca61d0.obj
+00ca6a30.obj : error LNK2005: "public: virtual class CBasePin * __thiscall CBaseRenderer::GetPin(int)" (?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z) already defined in 00ca48c0.obj
+00ca71e0.obj : error LNK2005: "public: __thiscall CRendererInputPin::CRendererInputPin(class CBaseRenderer *,long *,unsigned short const *)" (??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z) already defined in 00ca4f40.obj
+00ca7340.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00ca6370.obj
+00ca73d0.obj : error LNK2005: "public: virtual __thiscall CBaseVideoRenderer::~CBaseVideoRenderer(void)" (??1CBaseVideoRenderer@@UAE@XZ) already defined in 00ca7310.obj
+00caa720.obj : error LNK2005: "public: virtual __thiscall CDynamicOutputPin::~CDynamicOutputPin(void)" (??1CDynamicOutputPin@@UAE@XZ) already defined in 00ca9690.obj
+00caa730.obj : error LNK2005: "public: virtual __thiscall CDynamicOutputPin::~CDynamicOutputPin(void)" (??1CDynamicOutputPin@@UAE@XZ) already defined in 00ca9690.obj
+00caa740.obj : error LNK2005: "public: virtual __thiscall CDynamicOutputPin::~CDynamicOutputPin(void)" (??1CDynamicOutputPin@@UAE@XZ) already defined in 00ca9690.obj
+00caa770.obj : error LNK2005: "public: virtual __thiscall CDynamicOutputPin::~CDynamicOutputPin(void)" (??1CDynamicOutputPin@@UAE@XZ) already defined in 00ca9690.obj
+00caaf90.obj : error LNK2005: "public: virtual __thiscall CEnumPins::~CEnumPins(void)" (??1CEnumPins@@UAE@XZ) already defined in 00ca7a20.obj
+00cab750.obj : error LNK2005: "public: virtual __thiscall CDynamicOutputPin::~CDynamicOutputPin(void)" (??1CDynamicOutputPin@@UAE@XZ) already defined in 00ca9690.obj
+00cabc60.obj : error LNK2005: "public: virtual __thiscall CMemAllocator::~CMemAllocator(void)" (??1CMemAllocator@@UAE@XZ) already defined in 00caa410.obj
+00cac170.obj : error LNK2005: "public: __thiscall CEnumMediaTypes::CEnumMediaTypes(class CBasePin *,class CEnumMediaTypes *)" (??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z) already defined in 00cabf70.obj
+012169c0.obj : error LNK2005: "public: __thiscall CBaseRenderer::CBaseRenderer(struct _GUID const &,unsigned short const *,struct IUnknown *,long *)" (??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z) already defined in 00ca61d0.obj
+012169c8.obj : error LNK2005: "public: __thiscall CBaseRenderer::CBaseRenderer(struct _GUID const &,unsigned short const *,struct IUnknown *,long *)" (??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z) already defined in 00ca61d0.obj
+012169d3.obj : error LNK2005: "public: __thiscall CBaseRenderer::CBaseRenderer(struct _GUID const &,unsigned short const *,struct IUnknown *,long *)" (??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z) already defined in 00ca61d0.obj
+012169f0.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00ca6370.obj
+012169f8.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00ca6370.obj
+01216a03.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00ca6370.obj
+01216a0e.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00ca6370.obj
+01216a19.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00ca6370.obj
+01216a24.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00ca6370.obj
+01216a32.obj : error LNK2005: "public: virtual __thiscall CBaseRenderer::~CBaseRenderer(void)" (??1CBaseRenderer@@UAE@XZ) already defined in 00ca6370.obj
+01216ad0.obj : error LNK2005: "public: virtual class CBasePin * __thiscall CBaseRenderer::GetPin(int)" (?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z) already defined in 00ca48c0.obj
+01216ad8.obj : error LNK2005: "public: virtual class CBasePin * __thiscall CBaseRenderer::GetPin(int)" (?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z) already defined in 00ca48c0.obj
+01216c00.obj : error LNK2005: "public: virtual __thiscall CEnumPins::~CEnumPins(void)" (??1CEnumPins@@UAE@XZ) already defined in 00ca7a20.obj
+01216dc0.obj : error LNK2005: "public: virtual __thiscall CMemAllocator::~CMemAllocator(void)" (??1CMemAllocator@@UAE@XZ) already defined in 00caa410.obj
+01216e60.obj : error LNK2005: "public: virtual __thiscall CBaseFilter::~CBaseFilter(void)" (??1CBaseFilter@@UAE@XZ) already defined in 00caaac0.obj
+01216e80.obj : error LNK2005: "public: virtual long __stdcall CBaseFilter::Stop(void)" (?Stop@CBaseFilter@@UAGJXZ) already defined in 00caab30.obj
+01216ea0.obj : error LNK2005: "public: virtual long __stdcall CBaseFilter::Pause(void)" (?Pause@CBaseFilter@@UAGJXZ) already defined in 00caabe0.obj
+01216fa0.obj : error LNK2005: "public: __thiscall CDynamicOutputPin::CDynamicOutputPin(char *,class CBaseFilter *,class CCritSec *,long *,unsigned short const *)" (??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z) already defined in 00cab770.obj
+01216fa8.obj : error LNK2005: "public: __thiscall CDynamicOutputPin::CDynamicOutputPin(char *,class CBaseFilter *,class CCritSec *,long *,unsigned short const *)" (??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z) already defined in 00cab770.obj
+01217020.obj : error LNK2005: "public: __thiscall CEnumPins::CEnumPins(class CBaseFilter *,class CEnumPins *)" (??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z) already defined in 00cabe00.obj
+012170a0.obj : error LNK2005: "public: __thiscall CEnumMediaTypes::CEnumMediaTypes(class CBasePin *,class CEnumMediaTypes *)" (??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z) already defined in 00cabf70.obj
+012170a0.obj : error LNK2005: "public: virtual long __stdcall CBasePin::EnumMediaTypes(struct IEnumMediaTypes * *)" (?EnumMediaTypes@CBasePin@@UAGJPAPAUIEnumMediaTypes@@@Z) already defined in 00cac170.obj
+012170c0.obj : error LNK2005: "public: __thiscall CDynamicOutputPin::CDynamicOutputPin(unsigned short *,class CBaseFilter *,class CCritSec *,long *,unsigned short const *)" (??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z) already defined in 00cac300.obj
+012170c8.obj : error LNK2005: "public: __thiscall CDynamicOutputPin::CDynamicOutputPin(unsigned short *,class CBaseFilter *,class CCritSec *,long *,unsigned short const *)" (??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z) already defined in 00cac300.obj
+01217100.obj : error LNK2005: "protected: virtual long __thiscall CMemAllocator::Alloc(void)" (?Alloc@CMemAllocator@@MAEJXZ) already defined in 00cac640.obj
+01217140.obj : error LNK2005: "public: static class CUnknown * __stdcall CMemAllocator::CreateInstance(struct IUnknown *,long *)" (?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z) already defined in 00cac9d0.obj
+01217260.obj : error LNK2005: "public: virtual __thiscall CCmdQueue::~CCmdQueue(void)" (??1CCmdQueue@@UAE@XZ) already defined in 00caf580.obj
+0121726b.obj : error LNK2005: "public: virtual __thiscall CCmdQueue::~CCmdQueue(void)" (??1CCmdQueue@@UAE@XZ) already defined in 00caf580.obj
+01217276.obj : error LNK2005: "public: virtual __thiscall CCmdQueue::~CCmdQueue(void)" (??1CCmdQueue@@UAE@XZ) already defined in 00caf580.obj
+01217281.obj : error LNK2005: "public: virtual __thiscall CCmdQueue::~CCmdQueue(void)" (??1CCmdQueue@@UAE@XZ) already defined in 00caf580.obj

@@ -15,11 +15,9 @@
 class CCharString; enum ETCInterfaceType;
 class CThing;
 
-struct CIntelligentPointer_CThing {                         // vptr + PData
-    void* __vftable;
-    void* PData;
-    CIntelligentPointer_CThing(CThing* thing);              // 0x004A96F0
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE   // 0x004A96F0
+#include "engine/CIntelligentPointer.h"
 
 class CTCDiceGame : public CTCBase {
 // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
@@ -28,7 +26,7 @@ public:
     virtual CCharString GetClassTypeName() const;
  public:
     long                       NumberOfPlayers;             // +0x0c
-    CIntelligentPointer_CThing CurrentPlayer;               // +0x10
+    CIntelligentPointer<CThing> CurrentPlayer;              // +0x10
     CTCDiceGame(CThing& parent);
     public: virtual ~CTCDiceGame();   // its own function in retail
 };

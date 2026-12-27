@@ -1,0 +1,5 @@
+??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?Get@CNewFrontendGameComponent@@SIPAV1@XZ
+?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
+?GetTextBank@CNewFrontendGameComponent@@QBEABVCDataBank@NGameText@@XZ

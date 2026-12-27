@@ -1,0 +1,9 @@
+??1CEngineVSConstantLayoutBasic@@UAE@XZ
+?SetLightArray@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+?SetLightAttenuations@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+?SetLightGlobals@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+?SetLightSize@CVertexShaderConstantLayout@@QAEXK@Z
+?SetShadowedSpotlightAttenuation@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+?SetShadowedSpotlightColour@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+?SetShadowedSpotlightFalloffTransform@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+?SetUser@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z

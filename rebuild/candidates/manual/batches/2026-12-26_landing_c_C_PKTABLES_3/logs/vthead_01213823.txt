@@ -1,0 +1,4 @@
+??_7CContainerA_00c2bd90@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CContainerB_00c2bd90@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CRoot_00c2bd90@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

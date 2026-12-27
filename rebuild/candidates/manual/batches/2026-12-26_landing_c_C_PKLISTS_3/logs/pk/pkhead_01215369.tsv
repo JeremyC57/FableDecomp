@@ -1,0 +1,11 @@
+# leaf ??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CRoot_00c44eb0@@QAE@PAUCNode_00c44eb0@@@Z
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??0CContainer_00c44eb0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L458
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CContainer_00c44eb0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L475
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L476
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L480
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L477
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L478
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z

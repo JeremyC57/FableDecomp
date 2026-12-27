@@ -1,0 +1,15 @@
+??0CRelationshipsInit@CThingAICreature@@QAE@XZ
+??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStringParserCommentBoundaries@@@std@@U12@V?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+??1CPersistContext@@QAE@XZ
+??8CCharString@@QBE_NPBD@Z
+??C?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QBEPAVCRelationshipsInit@CThingAICreature@@XZ
+??C?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ
+?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z
+?Get@?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ
+?PeekData@?$CBasicString@D@@QBEPBDXZ
+?SetPointer@?$CIntelligentPointer@VCThingBuilding@@@@AAEXPBVCThingBuilding@@@Z
+?clear@?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAEXPAU?$_List_node@VCStringParserCommentBoundaries@@@2@I@Z

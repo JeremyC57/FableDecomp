@@ -1,0 +1,12 @@
+??0?$_STLP_alloc_proxy@PAVCPrizeScoreDef@@V1@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@ABV?$allocator@VCPrizeScoreDef@@@1@PAVCPrizeScoreDef@@@Z
+??0?$_Vector_base@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@ABV?$allocator@VCPrizeScoreDef@@@1@@Z
+??0?$allocator@VCPrizeScoreDef@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCPrizeScoreDef@@@std@@QAE@XZ
+??0?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@ABV?$allocator@VCPrizeScoreDef@@@1@@Z
+??1?$_STLP_alloc_proxy@PAVCPrizeScoreDef@@V1@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCPrizeScoreDef@@@std@@QAE@XZ
+??1CDefClassBase@@UAE@XZ
+??1CDefPointeeBase@@UAE@XZ
+??1CSubDefClassBase@@UAE@XZ
+?deallocate@?$allocator@VCPrizeScoreDef@@@std@@QAEXPAVCPrizeScoreDef@@I@Z

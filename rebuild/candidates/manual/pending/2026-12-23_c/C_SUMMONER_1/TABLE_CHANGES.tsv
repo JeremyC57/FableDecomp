@@ -1,0 +1,28 @@
+action	symbol	target	witness	note
+delete	??0CCreatureAction_SummonerChargeOutOf@@QAE@PAVCThingCreatureBase@@@Z	00970370	0096ff10	respell_batch C_SUMMONER_1: every binder of this spelling is respelt (0096ff10)
+delete	??0CCreatureAction_SummonerChargeOutOf@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	00970420	0096ff10	respell_batch C_SUMMONER_1: every binder of this spelling is respelt (0096ff10)
+delete	??0CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@QAE@PAVCThingCreatureBase@@@Z	00970240	0096fcd0	respell_batch C_SUMMONER_1: every binder of this spelling is respelt (0096fcd0)
+delete	??_7CCreatureAction_SummonerCharge@@6B@	012971ec	009702d0	respell_batch C_SUMMONER_1: every binder of this spelling is respelt (009702d0,00970500)
+delete	??_7CCreatureAction_SummonerChargeInto@@6B@	012971ec	0096ff10	respell_batch C_SUMMONER_1: every binder of this spelling is respelt (0096ff10)
+delete	??_7CCreatureAction_SummonerChargeSuccess@@6B@	0129733c	00970370	respell_batch C_SUMMONER_1: every binder of this spelling is respelt (00970370,00970530)
+delete	??_7CCreatureAction_SummonerLightningIdle@@6B@	0129708c	00970240	respell_batch C_SUMMONER_1: every binder of this spelling is respelt (00970240,009704d0)
+delete	?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCreatureActionBase@@_N@Z	0097da40	0096fcd0	respell_batch C_SUMMONER_1: every binder of this spelling is respelt (0096fcd0,0096ff10)
+delete	?GetActionCode@CCurrentAction@@QAEJXZ	00692620	0096ff10	respell_batch C_SUMMONER_1: every binder of this spelling is respelt (0096ff10)
+delete	?SetAsInDanger@CTCStealth@@QAEXPAVCThing@@J@Z	00747b80	0096ff10	respell_batch C_SUMMONER_1: every binder of this spelling is respelt (0096ff10)
+add	?Update@CAIStateGroup_SummonerLightningAttack@@UAEXXZ	0096fcd0	0096fcd0	respell_batch C_SUMMONER_1: the PDB spelling, bound by 0096fcd0
+add	??0CCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@@Z	00970240	0096fcd0	respell_batch C_SUMMONER_1: the PDB spelling, bound by 0096fcd0
+add	?Update@CAIStateGroup_SummonerCharge@@UAEXXZ	0096ff10	0096ff10	respell_batch C_SUMMONER_1: the PDB spelling, bound by 0096ff10
+add	??_7CCreatureAction_SummonerCharge@?A0xe09fd86b@@6B@	012971ec	0096ff10	respell_batch C_SUMMONER_1: the PDB spelling, bound by 0096ff10
+add	??0CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00970420	0096ff10	respell_batch C_SUMMONER_1: the PDB spelling, bound by 0096ff10
+add	??0CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@@Z	00970370	0096ff10	respell_batch C_SUMMONER_1: the PDB spelling, bound by 0096ff10
+add	??_7CCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@6B@	0129708c	00970240	respell_batch C_SUMMONER_1: the PDB spelling, bound by 00970240
+add	?Initialise@CCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UAEXXZ	00970280	00970280	respell_batch C_SUMMONER_1: the PDB spelling, bound by 00970280
+add	??0CCreatureAction_SummonerCharge@?A0xe09fd86b@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	009702d0	009702d0	respell_batch C_SUMMONER_1: the PDB spelling, bound by 009702d0
+add	?Initialise@CCreatureAction_SummonerCharge@?A0xe09fd86b@@UAEXXZ	00970320	00970320	respell_batch C_SUMMONER_1: the PDB spelling, bound by 00970320
+add	?Initialise@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UAEXXZ	009703d0	009703d0	respell_batch C_SUMMONER_1: the PDB spelling, bound by 009703d0
+add	??_GCCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UAEPAXI@Z	00970470	00970470	respell_batch C_SUMMONER_1: the PDB spelling, bound by 00970470
+add	??_GCCreatureAction_SummonerCharge@?A0xe09fd86b@@UAEPAXI@Z	00970490	00970490	respell_batch C_SUMMONER_1: the PDB spelling, bound by 00970490
+add	??_GCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UAEPAXI@Z	009704b0	009704b0	respell_batch C_SUMMONER_1: the PDB spelling, bound by 009704b0
+add	?Clone@CCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UBEPAVCCreatureActionBase@@XZ	009704d0	009704d0	respell_batch C_SUMMONER_1: the PDB spelling, bound by 009704d0
+add	?Clone@CCreatureAction_SummonerCharge@?A0xe09fd86b@@EBEPAVCCreatureActionBase@@XZ	00970500	00970500	respell_batch C_SUMMONER_1: the PDB spelling, bound by 00970500
+add	?Clone@CCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@EBEPAVCCreatureActionBase@@XZ	00970530	00970530	respell_batch C_SUMMONER_1: the PDB spelling, bound by 00970530

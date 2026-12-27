@@ -1,0 +1,29 @@
+orphan check: 25 symbols to census (--symbols)
+orphan check: 34201 landed candidate objects
+orphan check: preprocessor cache 35938 hits, 169 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34165 hits (1906 of them thin rows read from their unit), 36 compiled ($S/orphan_cache)
+  ??0CEngineBillboardGenerator@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CEngineClothRenderer@@QAE@XZ: 5 landed objects define or reference it, 5 not cleared
+  ??0CEngineClothSimulation2DAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEngineClothSimulationAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEngineClothSimulationStaticMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveStaticMesh@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CEnginePrimitiveManagerFlareSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??0CEnginePrimitiveRenderUtil@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineSimulationBase@@IAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineSubPrimitiveRenderer@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CParticleContext@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineBillboardGenerator@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineClothRenderer@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineClothSimulationAnimatedMesh@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineClothSimulationMeshBase@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineSubPrimitiveRenderer@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSimpleMemoryPool@@UAE@XZ: 13 landed objects define or reference it, 13 not cleared
+  ??_ECEngineBillboardGenerator@@W3AEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_ECEngineSubPrimitiveRenderer@@W3AEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineBillboardGenerator@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineClothRenderer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineClothSimulationAnimatedMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnginePrimitiveManagerLines@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineSubPrimitiveRenderer@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

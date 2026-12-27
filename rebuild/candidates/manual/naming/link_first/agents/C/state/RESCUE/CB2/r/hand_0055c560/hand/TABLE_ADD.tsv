@@ -1,0 +1,2 @@
+delete	?g_mousePositionX@@3MA	013b8ad8	0055c560	the only binder 0x0055C560 is respelt (hand, DATA_ADDEND)
+delete	?g_mousePositionY@@3MA	013b8adc	0055c560	the only binder 0x0055C560 is respelt; the word at +4 is GPosition.Y (hand, DATA_ADDEND)

@@ -1,0 +1,30 @@
+addr       parity           behav  name
+00458b9d   RELOCATION_MATCH PASS   ~CHeroCombatDef
+006768f0   RELOCATION_MATCH PASS   ~CCreatureDef
+00cd4330   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00458b9d RELOCATION_MATCH CHeroCombatDef::??1CHeroCombatDef@@UAE@XZ
+  006768f0 RELOCATION_MATCH CCreatureDef::??1CCreatureDef@@UAE@XZ
+  00cd4330 RELOCATION_MATCH CScriptDefinitionManager::??_GCScriptDefinitionManager@@UAEPAXI@Z
+addr       parity           behav  name
+006765a0   RELOCATION_MATCH PASS   CCreatureDef
+00a0bdf0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cd3ec0   RELOCATION_MATCH PASS   ~CScriptDefinitionManager
+
+WINS: 3
+  006765a0 RELOCATION_MATCH CCreatureDef::??0CCreatureDef@@QAE@XZ
+  00a0bdf0 RELOCATION_MATCH CSoundBankLH::??_GCSoundBankLH@@UAEPAXI@Z
+  00cd3ec0 RELOCATION_MATCH CScriptDefinitionManager::??1CScriptDefinitionManager@@UAE@XZ
+addr       parity           behav  name
+006768d0   WARN STANDIN_LEAF ??_GCCreatureDef@@UAEPAXI@Z (catalog CCreatureDef::`scalar_deleting_destructor'; names another function)
+006768d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00cd3f00   WARN RELOC_NAME: ?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z -> 00cd3ee0 labelled 'NullFunction'
+00cd3f00   RELOCATION_MATCH PASS   CScriptDefinitionManager
+00cd3ee0   WARN STANDIN_LEAF ?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z (catalog NullFunction; names another function)
+00cd3ee0   MATCH            PASS   NullFunction
+
+WINS: 3
+  006768d0 RELOCATION_MATCH CCreatureDef::??_GCCreatureDef@@UAEPAXI@Z
+  00cd3f00 RELOCATION_MATCH CScriptDefinitionManager::??0CScriptDefinitionManager@@QAE@XZ
+  00cd3ee0 MATCH NullFunction::?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z

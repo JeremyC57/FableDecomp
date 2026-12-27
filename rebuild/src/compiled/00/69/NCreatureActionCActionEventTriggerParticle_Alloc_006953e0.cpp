@@ -1,37 +1,7 @@
-// NCreatureAction::CActionEventTriggerParticle::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const -- a new CActionEventTriggerParticle for an action instance (0 when the allocation fails)
+// NCreatureAction::CActionEventTriggerParticle::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const -- a new CActionEventTriggerParticle for an action
 // Leaf: ?Alloc@CActionEventTriggerParticle@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x006953E0, 26 bytes, thiscall, `ret 0Ch`.
-// Identity (proven): slot 3 of vtable 0x0125C0D8 (RTTI .?AVCActionEventTriggerParticle@NCreatureAction@@); FableWin.pdb
-//   ?Alloc@CActionEventTriggerParticle@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z. The manifest's
-//   "vfunc_3" is a placeholder.
-// Callees: operator new 0x00BFEA1A (0x24 bytes), CActionEventTriggerParticle::CActionEventTriggerParticle(long, CThingCreatureBase&, CGameCameraManager&) 0x00695400
-//   (landed; a tail jump).
-// Shape (family M195, representative 0x006953E0): `return new CActionEventTriggerParticle(activationFrame, thing, camera);` -- the constructor is out
-//   of line here, so VC7.1 null-tests new's result and jumps to the constructor with this call's own arguments still in place
-//   (its `ret 0Ch` returns for both). Unlike the landed CActionEventRemoveObject::Alloc 0x00695710, whose constructor inlines.
-void* __cdecl operator new(unsigned int size);            // 0x00BFEA1A
-class CThingCreatureBase;
-class CGameCameraManager;
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-namespace NCreatureAction {
-class CActionEventBase : public CBaseClass {
-public:
-    virtual void UnprovenSlot01();
-    virtual void UnprovenSlot02();
-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const = 0;
-    bool Finished;                                        // +0x04
-    long ActivationFrame;                                 // +0x08
-    CThingCreatureBase* PThing;                           // +0x0C
-    CGameCameraManager* PCameraManager;                   // +0x10
-};
-class CActionEventTriggerParticle : public CActionEventBase {
-public:
-    CActionEventTriggerParticle(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera);   // 0x00695400
-    virtual CActionEventBase* Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const;
-    unsigned char Members[0x24 - 0x14];               // +0x14
-};
-CActionEventBase* CActionEventTriggerParticle::Alloc(long activationFrame, CThingCreatureBase& thing, CGameCameraManager& camera) const
-{
-    return new CActionEventTriggerParticle(activationFrame, thing, camera);
-}
-}
+// Flags: /O2 /Oy /W3 /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006953E0, 26 bytes; slot 3 of the class table 0x0125C0D8.
+// Name: FableWin.pdb and Ego_r.pdb, in creature_action_base.obj; Dispatch and SetDataFromString of these classes stand in creature_action_events.obj, so this body is in the header.
+// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
+#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"

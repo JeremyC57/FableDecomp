@@ -1,0 +1,2 @@
+symbol	reason
+_Forward	respell_batch: the text census greps `?::?`, which also matches 1882 other landed rows and 831 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008FDA24

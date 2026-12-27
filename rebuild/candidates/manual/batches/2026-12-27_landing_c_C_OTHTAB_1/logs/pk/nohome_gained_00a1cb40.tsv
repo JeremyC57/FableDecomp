@@ -1,0 +1,9 @@
+??$__destroy@PAPAVCAStarState@CNavigatorAStar@@PAV12@@std@@YAXPAPAVCAStarState@CNavigatorAStar@@00@Z
+??$__destroy_aux@PAPAVCAStarState@CNavigatorAStar@@@std@@YAXPAPAVCAStarState@CNavigatorAStar@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCAStarState@CNavigatorAStar@@PAV12@V?$allocator@PAVCAStarState@CNavigatorAStar@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCNavWayPoint@@@std@@U12@V?$allocator@U?$_List_node@VCNavWayPoint@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@PAVCAStarState@CNavigatorAStar@@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCNavWayPoint@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@std@@@std@@QAE@XZ

@@ -16,11 +16,19 @@
 //          modelled locally with a polymorphic base (PBrain +0x04, PThing intelligent pointer +0x1c as in the header):
 //          the function makes a virtual call through slot 22.
 // Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+#include "stlport/fable_containers.h"
 #include "fable_compiler.h"
 #include "engine/EAIAction.h"
 class CTCBase;
 class CThingCreatureBase;
 
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
@@ -34,19 +42,11 @@ class CTCCreatureNavigation { public:                  // interface 7
 };
 
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                // 0x00A01B90
-};
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();
-    FABLE_FORCEINLINE CIntelligentPointer(const CBaseIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingGameObject.h"
+class CThing;
+class CThingGameObject;
 FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
@@ -103,7 +103,7 @@ struct CAIStateGroup_HoverMovementBase : CAIStateGroupBase {
 };
 
 struct CAIStateGroup_HoverWanderAroundThing : CAIStateGroup_HoverMovementBase {
-    CBaseIntelligentPointer PThing;             // +0x1c CIntelligentPointer<CThingGameObject const>
+    CIntelligentPointer<const CThingGameObject> PThing;             // +0x1c CIntelligentPointer<CThingGameObject const>
     virtual void Update();
 };
 
@@ -115,7 +115,7 @@ void CAIStateGroup_HoverWanderAroundThing::Update()
         C3DVector target;
         if (IS_THING_ALIVE(PThing)
             && navigation->GetNearbyWanderPosition(((CThing*)PThing.GetPItem())->GetPos(), 5.0f, target, false)) {
-            if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(PThing), 0x11, 0.05f) != 2) {
+            if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, PThing, 0x11, 0.05f) != 2) {
                 Terminate();
                 return;
             }

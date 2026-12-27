@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_CastWillFireballSpell@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??0CCreatureAction_CastSpellBase@@QAE@PAVCThingCreatureBase@@J@Z

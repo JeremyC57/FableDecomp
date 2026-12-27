@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	??_7CMemoryBlock@@6B@	0129d568	00a5c7e0	respell_batch C_SIMPLEPOOL_1: every binder of this spelling is respelt (00a5c7e0,00a5c890)
+add	?UpdateSize@CAnimationData@C3DAnimationInfo@@QAEXXZ	00a26290	00a26290	respell_batch C_SIMPLEPOOL_1: the PDB spelling, bound by 00a26290
+add	?Sizeof@C3DAnimationInfo@@UBEKXZ	00a265b0	00a265b0	respell_batch C_SIMPLEPOOL_1: the PDB spelling, bound by 00a265b0
+add	??0CMemoryBlock@CSimpleMemoryPool@@QAE@K@Z	00a5c670	00a5c670	respell_batch C_SIMPLEPOOL_1: the PDB spelling, bound by 00a5c670
+add	??_GCMemoryBlock@CSimpleMemoryPool@@UAEPAXI@Z	00a5c9b0	00a5c9b0	respell_batch C_SIMPLEPOOL_1: the PDB spelling, bound by 00a5c9b0

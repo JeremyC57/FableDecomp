@@ -43,7 +43,8 @@ public:
 };
 float __cdecl floor(float value);                  // 0x00689370 (float overload of MSVCR71 floor)
 extern const float DELTA_NOTIONAL_ZERO;            // 0x0129BA3C ?DELTA_NOTIONAL_ZERO@@3MB
-extern bool EditActive_013b8ab0;                   // 0x013B8AB0 (set by NUISystem::CEditBox::SetActive 0x005401B0)
+#define FABLE_RETAIL_CEDITBOX_ISANEDITBOXACTIVE_ONLY   // CEditBox::IsAnEditBoxActive 0x013B8AB0 (set by CEditBox::SetActive 0x005401B0)
+#include "engine/NUISystem_CEditBox.h"
 namespace NUISystem {
 enum EEvent { };
 class CObserver;
@@ -192,7 +193,7 @@ void CInputProcessInventory::ProcessInput(const CInputEvent& event, CProcessedIn
     CTCInventoryMap* map = 0;
     MyPlayer->GetPControlledCreature()->GetTC(TCI_INVENTORY_MAP, &map);
     NInventory::CTCInventoryBase* inventory = GetPInventory();
-    bool typing = EditActive_013b8ab0 || NUISystem::CKeyRedefiner::s_pSelected;
+    bool typing = NUISystem::CEditBox::IsAnEditBoxActive || NUISystem::CKeyRedefiner::s_pSelected;
     if (event.GetType() == 1 && typing) {
         NUISystem::CManager::GetInstance()->SetKeyPressed(event.GetChar());
         NUISystem::CManager::GetInstance()->SetEvent((NUISystem::EEvent)0x21);
@@ -345,7 +346,7 @@ notRedefined:
             }
             processed.SetAsPerformedEvent();
         } else if (IsEventGameAction((EGameAction)0x48, event)) {
-            if (!EditActive_013b8ab0 && !NUISystem::CManager::GetInstance()->IsExclusivelyObserved())
+            if (!NUISystem::CEditBox::IsAnEditBoxActive && !NUISystem::CManager::GetInstance()->IsExclusivelyObserved())
                 CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().ToggleLiveGui();
             processed.SetAsPerformedEvent();
         } else if (IsEventGameAction((EGameAction)0x58, event)) {

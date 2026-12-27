@@ -1,0 +1,17 @@
+addr       parity           behav  name
+008f55e0   MATCH            PASS   GetAnimDelayTime
+008f5610   MATCH            PASS   IsMovementUsingPhysics
+
+WINS: 2
+  008f55e0 MATCH CCreatureAction_DragonFlight::?GetAnimDelayTime@CCreatureAction_DragonFlight@@UBEJXZ
+  008f5610 MATCH CCreatureAction_DragonFlight::?IsMovementUsingPhysics@CCreatureAction_DragonFlight@@UBE_NXZ
+addr       parity           behav  name
+008f55f0   MATCH            PASS   IsToFaceTarget
+
+WINS: 1
+  008f55f0 MATCH CCreatureAction_DragonFlight::?IsToFaceTarget@CCreatureAction_DragonFlight@@UBE_NXZ
+addr       parity           behav  name
+008f5600   MATCH            PASS   IsUsingAnimationMovement
+
+WINS: 1
+  008f5600 MATCH CCreatureAction_DragonFlight::?IsUsingAnimationMovement@CCreatureAction_DragonFlight@@UBE_NXZ

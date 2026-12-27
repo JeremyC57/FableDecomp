@@ -1,0 +1,15 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13882 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 2113 landed candidate objects
+orphan check: 2 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 2229 hits, 33 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2100 hits (149 of them thin rows read from their unit), 13 compiled ($S/orphan_cache)
+  ??_7CIntelligentPointerConstCreature@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointer_01238c6c@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AIAction_RunAwayFrom@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@UCIntelligentPointerConstThing@@PAVCCreatureActionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_GenericStrikeResponseBase_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_GenericStrikeResponse_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericStrikeResponse@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatAction_GenericStrikeResponse@@QAEPAVCCombatAction_GenericStrikeResponseBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetNoDummyObjects@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNoHelperPoints@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CParticleList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared

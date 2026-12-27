@@ -1,0 +1,30 @@
+orphan check: 26 symbols to census (--symbols)
+orphan check: 40958 landed candidate objects
+orphan check: preprocessor cache 42863 hits, 62 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 40923 hits (1967 of them thin rows read from their unit), 35 compiled ($S/orphan_cache)
+  ??$?0V?$CIntelligentPointer@VCThing@@@@H@?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@H@1@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAE@ABU01@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@V?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@V?$CIntelligentPointer@VCThingAICreature@@@@PBVCTCVillage@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CActiveDialogueInfo@NSpeechGainManager@@QAE@ABV01@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CGenerationPos@CTCSmokeGenerator@@QAE@ABV01@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??0CGroupMemberData@@QAE@ABV0@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CMarkerInfo@CMiniMapDisplay@@QAE@ABV01@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0Coin@@QAE@ABV0@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?CleanUpEffects@CTCBattleCharge@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ClearAttackedByCreature@CThingCreatureBase@@QAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?DetachFromShop@CTCShopKeeper@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetBar@CAIStateGroup_GoToPub@@IAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetEmptyJugSlot@CTCTavernBar@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ3@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GiveItem@CTCHeroReceiveItems@@QAEXAAVCThingObject@@_N@Z: 5 landed objects define or reference it, 5 not cleared
+  ?HasEmptyJugSlot@CTCTavernBar@@QAE_NAAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Init@CInputProcessDebugControls@@UAEXXZ: 66 landed objects define or reference it, 66 not cleared
+  ?IsRunnable@CAIStateGroup_HoverAttackArea@@UAE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsRunnableLeaf@CAIStateGroup_CreatureTakeCover@@UAE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?LoadPlayerCharacterFromGameState@CPlayer_Methods@@QAE_NABUCPlayerSave@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReplace@CAIStateGroup_Gaze@@MAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?OnWallMountUseAction@CTCWallMountEffects@@QAE_NAAVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?PrepareToShowItems@CTCHeroReceiveItems@@AAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CAIStateGroup_HoverWanderAroundThing@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?WalkTo@CAIStateGroup_ServeFood@@IAE_NVC3DVector@@VCRightHandedSet@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -11,7 +11,19 @@
 //   pointer, +0x10 filled flag (descriptive names; landed 0x0084A180 has the +0x10 byte); strings 0x0126DCC0/0x0126DCD4 + "_0".
 // Shape: GetEmptyJugSlot's body over function-local pos/rh/pointIndex (C3DVector and CRightHandedSet without constructors)
 //   and a register slot counter; on success the claimed point is handed straight back through OnActionUse.
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGOBJECT
 class CTCBase;
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CCHARSTRING
@@ -19,26 +31,15 @@ class CTCBase;
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CThingObject : public CThing { };
+#include "stlport/fable_containers.h"
+#include "engine/CThingObject.h"
 #include "engine/C3DVector.h"
 class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
 
 CCharString __fastcall GFIntToCharString(long value);   // 0x0099F830
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                // +4
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                    // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingObject>, vtable 0x0125A858
-    virtual void v00();
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.CBaseIntelligentPointer::GetPItem()))); }
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-};
+#include "engine/CIntelligentPointer.h"
+class CThingObject;
 struct CJugVector {                                 // retail STLport vector<CIntelligentPointer<CThingObject> > (12 bytes)
     CIntelligentPointer<CThingObject>* first;
     CIntelligentPointer<CThingObject>* last;
@@ -62,7 +63,7 @@ class CTCTavernBar { public:
     FABLE_FORCEINLINE CIntelligentPointer<CThingObject> GetJug(long index) const
     {
         if ((unsigned long)index >= Jugs.size())
-            return CIntelligentPointer<CThingObject>(0);
+            return CIntelligentPointer<CThingObject>((CThingObject*)0);
         CIntelligentPointer<CThingObject>* first = Jugs.first;
         return first[index];
     }
@@ -81,7 +82,7 @@ bool CTCTavernBar::HasEmptyJugSlot(CThing& user)
     for (long slot = 0; (unsigned long)slot < Jugs.size(); ++slot) {
         CIntelligentPointer<CThingObject> jug = GetJug(slot);
         if (jug.GetPItem()) {
-            CThingObject* item = jug.GetPItem();
+            CThingObject* item = jug.Get();
             if (!item->HasTC(TCI_TAVERN_JUG))
                 continue;
             CTCJug* tc = ((CTCJug*)&item->GetTC(TCI_TAVERN_JUG));

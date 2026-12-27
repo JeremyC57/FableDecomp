@@ -1,0 +1,6 @@
+??$GetInterface@UCTCCreatureNavigation_Retail@@@CThingCreatureBase@@QAE_NPAPAUCTCCreatureNavigation_Retail@@J@Z
+??0CNavigatorExternalInterface@@QAE@XZ
+??1CNavigatorExternalInterface@@UAE@XZ
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAUCTCBase_Retail@@J@Z
+?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@QAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+?HasTC@CThingCreatureBase@@QBEKJ@Z

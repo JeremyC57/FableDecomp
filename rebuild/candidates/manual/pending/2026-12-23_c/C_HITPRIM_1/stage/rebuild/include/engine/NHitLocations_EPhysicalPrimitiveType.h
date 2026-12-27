@@ -1,0 +1,12 @@
+#ifndef FABLE_ENGINE_NHITLOCATIONS_EPHYSICALPRIMITIVETYPE_H
+#define FABLE_ENGINE_NHITLOCATIONS_EPHYSICALPRIMITIVETYPE_H
+// Names and values from Ego_r.pdb; the three GetType functions of Fable.exe return 1, 2 and 3 (0x0067F700, 0x0067F760, 0x0067F5D0).
+namespace NHitLocations {
+enum EPhysicalPrimitiveType {
+    PHYSICAL_PRIMITIVE_TYPE_NULL = 0,
+    PHYSICAL_PRIMITIVE_TYPE_SPHERE = 1,
+    PHYSICAL_PRIMITIVE_TYPE_CYLINDER = 2,
+    PHYSICAL_PRIMITIVE_TYPE_MESH = 3
+};
+}
+#endif

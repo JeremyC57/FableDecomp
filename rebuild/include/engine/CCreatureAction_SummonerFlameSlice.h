@@ -14,6 +14,10 @@ public:
 #else
     CCreatureAction_SummonerFlameSlice() : CCombatActionBase(150) { }
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERFLAMESLICE_TARGETCTOR
+    // Off by default (account C, 2026-12-26): the constructor with a target (Ego_r.pdb, FableWin.pdb), out of line in Fable.exe. Declaration only.
+    CCreatureAction_SummonerFlameSlice(CThingCreatureBase& owner, CThing& target);   // 0x008CBCA0
+#endif
 #ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERFLAMESLICE
     // Off by default (account C, 2026-12-25): the other virtual functions of the class (Ego_r.pdb and FableWin.pdb class record); FinishAction has its own switch below.
     virtual CCreatureActionBase* Clone() const;

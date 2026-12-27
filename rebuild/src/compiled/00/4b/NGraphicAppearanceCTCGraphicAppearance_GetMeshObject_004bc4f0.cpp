@@ -69,7 +69,6 @@ class CMeshDataBank {
 public:
     const C3DMeshInfo* PeekMesh(unsigned long index) const;             // 0x00A24270 NF35: Ego_r + FableWin ?PeekMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z (was GetMeshInfo)
 };
-extern CMeshDataBank* g_pMeshDataBank;                      // 0x013B8A04
 
 #define VSLOT(n) virtual void vslot##n();
 #define VSLOT10(n) VSLOT(n##0) VSLOT(n##1) VSLOT(n##2) VSLOT(n##3) VSLOT(n##4) VSLOT(n##5) VSLOT(n##6) VSLOT(n##7) VSLOT(n##8) VSLOT(n##9)
@@ -96,6 +95,8 @@ public:
 };
 
 class CTCGraphicAppearance {
+protected:
+    static CMeshDataBank* PMeshBank;                        // 0x013B8A04
 public:
     void*         __vfptr;                                  // +0x00
     CThing*       ParentThing;                              // +0x04 (CTCBase)
@@ -108,7 +109,7 @@ void CTCGraphicAppearance::GetMeshObject(const CMeshInfo& info, float interpolat
 {
     const CTCPhysicsBase* physics = ParentThing->GetPhysicsTC();
     C3DVector position = GetRenderPositionForThing(*ParentThing, interpolation);
-    const C3DMeshInfo* meshInfo = g_pMeshDataBank->PeekMesh(info.Index);
+    const C3DMeshInfo* meshInfo = PMeshBank->PeekMesh(info.Index);
     if (interpolation == 1.0f)
         out = C3DMeshObject(meshInfo, position, physics->GetRHSet(), info.SizeX * Scale * 0.01f);
     else

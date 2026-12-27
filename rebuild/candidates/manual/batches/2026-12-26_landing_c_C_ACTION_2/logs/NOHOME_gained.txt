@@ -1,0 +1,11 @@
+008c8c30,008c8f70,008c91e0,008c94d0	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+008c8c30,008c8f70,008c91e0	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	listed: unbooked, unreached
+008c8c30,008c8f70,008c91e0	??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	listed: unbooked, unreached
+008c8c30	??D?$CDefPointer@$$CBVCBossDef@@@@QBEABVCBossDef@@XZ	listed: unbooked, unreached
+008c8c30	?Get@?$CDefPointer@$$CBVCBossDef@@@@QBEPBVCBossDef@@XZ	listed: unbooked, unreached
+008c8c30,008c8f70,008c91e0	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	listed: unbooked, unreached
+008c8c30,008c8f70,008c91e0	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	listed: unbooked, unreached
+008c8c30	?GetBossDef@CTCBoss@@QBEABVCBossDef@@XZ	listed: unbooked, unreached
+008c8c30,008c8f70,008c91e0	?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z	listed: unbooked, unreached
+008c8f70,008c91e0,008c94d0	?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z	listed: unbooked, unreached
+008c96d0	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached

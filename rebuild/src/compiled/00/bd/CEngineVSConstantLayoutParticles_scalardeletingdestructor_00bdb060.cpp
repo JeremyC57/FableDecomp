@@ -1,14 +1,5 @@
-struct CEngineVSConstantLayoutParticles {
-    void* vftable;
-};
-
-void __fastcall CEngineVSConstantLayoutParticles_dtor(CEngineVSConstantLayoutParticles* particles);
-void operator delete(void*);
-
-void* __fastcall CEngineVSConstantLayoutParticles_scalar_deleting_destructor(CEngineVSConstantLayoutParticles* particles, int edx_unused, unsigned int flags)
-{
-    CEngineVSConstantLayoutParticles_dtor(particles);
-    if (flags & 1)
-        operator delete(particles);
-    return particles;
-}
+// CEngineVSConstantLayoutParticles::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012A7CC8: run the destructor, then free the object when flag bit 0 is set
+// Leaf: ??_GCEngineVSConstantLayoutParticles@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00BDB060.
+// TU: VC7.1 writes it beside the class table, in the unit of the constructor 0x00BDAFF0, included below with no code of its own (Option S).
+#include "../src/compiled/00/bd/CEngineVSConstantLayoutParticles_CEngineVSConstantLayoutParticles_00bdaff0.cpp"

@@ -1,0 +1,9 @@
+selection	2	2	same
+size	34	34	same
+value	0	0	same
+bytes	edc7ee887e37218271fa23d2783eae2560509391	edc7ee887e37218271fa23d2783eae2560509391	same
+relocs	3	3	same
+  reloc	+5	type 6	??_7CTCCameraPointShapeActivationBase@@6B@
+  reloc	+a	type 20	??1CTCBase@@UAE@XZ
+  reloc	+17	type 20	??3@YAXPAX@Z
+IDENTICAL

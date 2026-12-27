@@ -1,0 +1,7 @@
+00c21ba0.obj ??_7CSoundEvent@@6B@ retail 012b3674 slots 12 OK notes 0
+  BOUND 012b3674 from the landed bindings; stored by the instruction at 00c207f2, 00c21bc1
+00c21ba0.obj ??_7CVirtualPlayer@@6B@ retail 012b37dc slots 8 OK notes 0
+  BINDING_BY_KIT 012b37dc: HEAD binds no such name; HEAD's names of this address: ??_7CListener_00c21ba0@@6B@
+  BOUND 012b37dc from the landed bindings; stored by the instruction at 00c21be0, 00c21d62
+  END next table 012b37fc starts here, stored by the instruction at 00c21d80
+GATE2 OK

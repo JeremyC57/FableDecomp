@@ -1,0 +1,10 @@
+012119d3.obj ??_7CAtmosUpdateVisitor@@6B@ retail 012b283c slots 2 OK notes 0
+  BINDING_BY_KIT 012b283c: HEAD binds no such name; HEAD's names of this address: ??_7CParam_012b283c@@6B@
+  BOUND 012b283c from the landed bindings; stored by the instruction at 00c14d96, 00c150f2
+  1 OK 00c15110 ??_ECAtmosUpdateVisitor@@UAEPAXI@Z ??_G by name
+012119d3.obj ??_7CAtmosVisitor@@6B@ retail 012b2834 slots 2 OK notes 0
+  BINDING_BY_KIT 012b2834: HEAD binds no such name; HEAD's names of this address: ??_7CVtable_012b2834@@6B@, ??_7T@@6B@
+  BOUND 012b2834 from the landed bindings; stored by the instruction at 00c150d2, 00c150e0, 00c15100
+  1 OK 00c15130 ??_ECAtmosVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b283c starts here, stored by the instruction at 00c14d96
+GATE2 OK

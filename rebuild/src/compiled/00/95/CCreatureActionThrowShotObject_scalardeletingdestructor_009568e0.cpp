@@ -9,6 +9,12 @@
 //   The anonymous-namespace helper below expands it (placement new), so this object emits ??_7CCreatureAction_ThrowShotObject@@6B@ and
 //   ??_G pick-any, as the landed 0x009551A0 / 0x009566C0 / 0x00956960 objects already do (same macro set, so the COMDAT copies are
 //   identical). Internal to this TU; never called.
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCREATUREACTION_THROWSHOTOBJECT_FACETARGET
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SCREAMER_VTABLE_PASS27
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING

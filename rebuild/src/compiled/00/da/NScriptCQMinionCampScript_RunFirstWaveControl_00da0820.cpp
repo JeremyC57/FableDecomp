@@ -1,3 +1,4 @@
+// Leaf: ?RunFirstWaveControl@CQ_MinionCampScript@NScript@@QAEXXZ
 // CQ_MinionCampScript::RunFirstWaveControl() -- during the first wave, whenever neither hero attacker is alive, pick the two minion guards nearest the hero that are not already attacking and assign them as the new hero attackers
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00DA0820, length 776 bytes; spawned by CQ_MinionCampScript::PhaseOne 0x00DA05D0.
 // Callees: CScriptBase::IsActiveThreadTerminating 0x00CB7940, CCharString(const char*, long) 0x0099EBF0 / ~CCharString
@@ -24,25 +25,7 @@ class CCPPointerInfo;
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
-inline void Destroy(CScriptThing* first, CScriptThing* last)
-{
-    for (; first != last; ++first)
-        first->~CScriptThing();
-}
-struct CScriptThingVector {                             // STLport vector<CScriptThing>, 12 bytes in retail
-    CScriptThing* _M_start;
-    CScriptThing* _M_finish;
-    CScriptThing* _M_end_of_storage;
-    CScriptThingVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CScriptThingVector()
-    {
-        Destroy(_M_start, _M_finish);
-        if (_M_start)
-            free(_M_start);
-    }
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    CScriptThing& operator[](unsigned int n) { return _M_start[n]; }
-};
+#include "stlport/fable_containers.h"
 float __fastcall GetSquaredDistanceBetweenThings(const CScriptThing& a, const CScriptThing& b);   // 0x00CBE583
 class CGameScriptInterface { public:                       // the quest's game script interface (slots: ghidra_out/cgsi_slots_aligned.tsv)
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006();
@@ -57,7 +40,7 @@ class CGameScriptInterface { public:                       // the quest's game s
     virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069();
     virtual CScriptThing& GetHero();   // slot 70 (+0x118) GetHero
     virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074();
-    virtual long GetAllThingsWithScriptName(const CCharString& name, CScriptThingVector& things) const;   // slot 75 (+0x12c) GetAllThingsWithScriptName
+    virtual long GetAllThingsWithScriptName(const CCharString& name, std::vector<CScriptThing>& things) const;   // slot 75 (+0x12c) GetAllThingsWithScriptName
 };
 namespace NScript {
 }   // namespace NScript (CScriptBase is global in retail)
@@ -88,7 +71,7 @@ void CQ_MinionCampScript::RunFirstWaveControl()
         if ((HeroAttackerOne.IsNull() || !HeroAttackerOne.IsAlive()) && (HeroAttackerTwo.IsNull() || !HeroAttackerTwo.IsAlive())) {
             if (IsActiveThreadTerminating())
                 return;
-            CScriptThingVector guards;
+            std::vector<CScriptThing> guards;
             Game->GetAllThingsWithScriptName("MC_MinionGuard", guards);
             unsigned int count = guards.size();
             CScriptThing* nearest = 0;

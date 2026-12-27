@@ -1,0 +1,21 @@
+00c3f030.obj : error LNK2005: "public: __thiscall CLimitedMixBuffer::CLimitedMixBuffer(void)" (??0CLimitedMixBuffer@@QAE@XZ) already defined in 00c3efa0.obj
+00c3f690.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 00c3f090.obj
+00c3f7b0.obj : error LNK2005: "public: __thiscall C3DAnimationUtil::C3DAnimationUtil(void)" (??0C3DAnimationUtil@@QAE@XZ) already defined in 00c3f660.obj
+00c3f7f0.obj : error LNK2005: _Forward already defined in 00c3f680.obj
+00c573e0.obj : error LNK2005: "public: __thiscall C3DAnimationUtil::C3DAnimationUtil(void)" (??0C3DAnimationUtil@@QAE@XZ) already defined in 00c3f660.obj
+00c59250.obj : error LNK2005: "public: __thiscall CMixBuffer::CMixBuffer(void)" (??0CMixBuffer@@QAE@XZ) already defined in 00c591f0.obj
+00c5ef40.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 00c3f090.obj
+01215160.obj : error LNK2005: "public: bool __thiscall CAnimationOwner_00c3ee10::CreateNavigationLayer(struct SGroupDesc_00c3ee10 const *)" (?CreateNavigationLayer@CAnimationOwner_00c3ee10@@QAE_NPBUSGroupDesc_00c3ee10@@@Z) already defined in 00c3ee10.obj
+0121516b.obj : error LNK2005: "public: bool __thiscall CAnimationOwner_00c3ee10::CreateNavigationLayer(struct SGroupDesc_00c3ee10 const *)" (?CreateNavigationLayer@CAnimationOwner_00c3ee10@@QAE_NPBUSGroupDesc_00c3ee10@@@Z) already defined in 00c3ee10.obj
+01215180.obj : error LNK2005: "public: __thiscall CLimitedMixBuffer::CLimitedMixBuffer(void)" (??0CLimitedMixBuffer@@QAE@XZ) already defined in 00c3efa0.obj
+012151a0.obj : error LNK2005: "public: __thiscall CLimitedMixBuffer::CLimitedMixBuffer(void)" (??0CLimitedMixBuffer@@QAE@XZ) already defined in 00c3efa0.obj
+012151a0.obj : error LNK2005: "class CLimitedMixBuffer * __cdecl Create_CLimitedMixBuffer(void)" (?Create_CLimitedMixBuffer@@YAPAVCLimitedMixBuffer@@XZ) already defined in 00c3f030.obj
+01215280.obj : error LNK2005: "private: bool __thiscall CSalPlatform::CreateSw(struct _CRESOURCEDESC const *,struct CPLATFORMDESC const *)" (?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z) already defined in 00c3f9d0.obj
+0121528e.obj : error LNK2005: "private: bool __thiscall CSalPlatform::CreateSw(struct _CRESOURCEDESC const *,struct CPLATFORMDESC const *)" (?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z) already defined in 00c3f9d0.obj
+0121529c.obj : error LNK2005: "private: bool __thiscall CSalPlatform::CreateSw(struct _CRESOURCEDESC const *,struct CPLATFORMDESC const *)" (?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z) already defined in 00c3f9d0.obj
+012152aa.obj : error LNK2005: "private: bool __thiscall CSalPlatform::CreateSw(struct _CRESOURCEDESC const *,struct CPLATFORMDESC const *)" (?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z) already defined in 00c3f9d0.obj
+012152b8.obj : error LNK2005: "private: bool __thiscall CSalPlatform::CreateSw(struct _CRESOURCEDESC const *,struct CPLATFORMDESC const *)" (?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z) already defined in 00c3f9d0.obj
+012162d0.obj : error LNK2005: "public: __thiscall CActionParamCountedPointer_00c577b0::~CActionParamCountedPointer_00c577b0(void)" (??1CActionParamCountedPointer_00c577b0@@QAE@XZ) already defined in 00c577b0.obj
+01216310.obj : error LNK2005: "public: __thiscall CCreatureAction_SummonerFlameSlice::~CCreatureAction_SummonerFlameSlice(void)" (??1CCreatureAction_SummonerFlameSlice@@QAE@XZ) already defined in 00c5d790.obj
+01216318.obj : error LNK2005: "public: __thiscall CCreatureAction_SummonerFlameSlice::~CCreatureAction_SummonerFlameSlice(void)" (??1CCreatureAction_SummonerFlameSlice@@QAE@XZ) already defined in 00c5d790.obj
+012163b0.obj : error LNK2005: "public: __thiscall CActionParamCountedPointer_00c5eef0::~CActionParamCountedPointer_00c5eef0(void)" (??1CActionParamCountedPointer_00c5eef0@@QAE@XZ) already defined in 00c5eef0.obj

@@ -11,6 +11,11 @@ class CManagedTextureOwner : public CResource {
 public:
     virtual void ReleaseTexture() = 0;                                                                                       // slot 10 0x00BFEA08
     // the destructor is implicit (compiler-made in the PDBs)
+#ifdef FABLE_RETAIL_CMANAGEDTEXTUREOWNER_CTOR_INLINE
+    // Opt-in (account C, 2026-12-26, rows 0x00B2D9F0 / 0x00B2C400 / 0x009FFB50): ??0CManagedTextureOwner@@QAE@XZ (Ego_r.pdb, FableWin.pdb:
+    // compiler-generated; written out here because the class has no Alloc factory). No layout change.
+    CManagedTextureOwner() { }                                                                                               // 0x009FFB50
+#endif
 };
 #endif
 #endif

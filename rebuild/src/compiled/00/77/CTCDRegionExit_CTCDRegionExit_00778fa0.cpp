@@ -15,42 +15,14 @@
 // Shape: plain initialisers (the three `true` bytes share cl and are scheduled before the vtable store,
 // the zeroes share eax, the 1.0f radius is an immediate), the pointer member addressed once in edi,
 // the cutscene call is the constructor body.
-#include "engine/ECutsceneBehaviour.h"
-class CThing;
-class CThing { public:
-    void SetCutscenePauseBehaviour(ECutsceneBehaviour behaviour);   // 0x004C78A0 (Ego_r + FableWin: ECutsceneBehaviour)
-};
-
-#pragma pack(push, 1)
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_VT_CTCDRIVERBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_CUTSCENEPAUSE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-#pragma pack(pop)
-
-struct CTCDriverBase {                                // CTCBase layout (0xc bytes), vtable 0x0126A79C
-    virtual void v00();
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-    CTCDriverBase(CThing& thing);                     // 0x00771200
-};
-
-class CTCDRegionExit : public CTCDriverBase { public:               // vtable 0x0126AB54
-    bool                Active;                             // +0x0c
-    bool                InLetterBoxMode;                    // +0x0d
-    bool                WaitingForConfirmation;             // +0x0e
-    bool                WaitingForActivationOrPlayerToLeave;// +0x0f
-    bool                WaitingForPlayerToLeaveMessageArea; // +0x10
-    float               Radius;                             // +0x14
-    float               MessageRadius;                      // +0x18
-    unsigned __int64    EntranceConnectedToUID;             // +0x20
-    bool                ReversedOnMiniMap;                  // +0x28
-    bool                HiddenOnMiniMap;                    // +0x29
-    CIntelligentPointer<CThing> PEntranceConnectedTo;               // +0x2a
-    virtual void v00();
-    CTCDRegionExit(CThing& thing);
-};
+#define FABLE_RETAIL_VT_CTCDREGIONEXIT
+#include "engine/CThing.h"
+#include "engine/CTCDRegionExit.h"
 
 CTCDRegionExit::CTCDRegionExit(CThing& thing)
     : CTCDriverBase(thing)

@@ -44,6 +44,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_QueenHornetShootBabies : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_QUEENHORNETSHOOTBABIES_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_QueenHornetShootBabies(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x0095CB80
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0095CD00 ?Clone@CCreatureAction_QueenHornetShootBabies@@UBEPAVCCreatureActionBase@@XZ
     virtual bool IsStrikeAction() const;                                  // slot 15 0x0095CC00 ?IsStrikeAction@CCreatureAction_QueenHornetShootBabies@@UBE_NXZ
@@ -51,7 +56,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_QueenHornetShootBabies) == 0x114);
+FABLE_STATIC_ASSERT_AT(54, sizeof(CCreatureAction_QueenHornetShootBabies) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_QueenHornetShootBabies {

@@ -1,0 +1,65 @@
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetHighlightedItem_005bcae3.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetHighlightedItem_005bcae3.cpp
+index ef30304..dcf55f2 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetHighlightedItem_005bcae3.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetHighlightedItem_005bcae3.cpp
+@@ -1,3 +1,7 @@
++// protected: long __thiscall NInventory::CTCInventoryBase::GetHighlightedItem(void) const
++// Leaf: ?GetHighlightedItem@CTCInventoryBase@NInventory@@IBEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BCAE3.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #pragma optimize("s",on)
+ // CTCInventoryBase::GetHighlightedItem  (retail 0x005bcae3)
+ //
+@@ -5,35 +9,26 @@
+ // mov ecx, [eax+0x20]        ; begin ptr
+ // cmp ecx, [eax+0x24]        ; end ptr
+ // je  ret0
+-// mov ecx, [eax+0x70]        ; highlight index
++// mov ecx, [eax+0x70]        ; SelectedCategoryIndex
+ // imul ecx, ecx, 0x2c        ; * sizeof(element)=44
+ // add ecx, [eax+0x20]        ; element = begin + idx*44
+-// jmp element->GetHandle()   ; tail call, __fastcall on element*
++// jmp CCategory::GetHighlightedItem ; tail call, 0x005BC988
+ // ret0: xor eax,eax ; ret
+ 
+-struct InvItem {                 // 44-byte element (0x2c)
+-    char data[0x2c];
+-    long GetHandle();            // __fastcall on element ptr
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_GETHIGHLIGHTEDITEM
++#define FABLE_RETAIL_STLP_VECTOR_INDEX_START
++#include "engine/NInventory_CTCInventoryBase.h"
+ 
+-struct InvVec {
+-    InvItem* first;   // +0x00 (this+0x20)
+-    InvItem* last;    // +0x04 (this+0x24)
+-    bool empty() const { return first == last; }
+-};
+-
+-struct CTCInventoryBase {
+-    char pad00[0x20];
+-    InvVec items;     // +0x20 { first@0x20, last@0x24 }
+-    char pad28[0x70 - 0x28];
+-    int   highlight;  // +0x70
+-
+-    long GetHighlightedItem();
+-};
+-
+-long CTCInventoryBase::GetHighlightedItem()
++long NInventory::CTCInventoryBase::GetHighlightedItem() const
+ {
+-    if (!this->items.empty())
+-        return this->items.first[this->highlight].GetHandle();
++    if (!Categories.empty())
++        return Categories[SelectedCategoryIndex].GetHighlightedItem();   // 0x005BC988
+     return 0;
+-}
+\ No newline at end of file
++}

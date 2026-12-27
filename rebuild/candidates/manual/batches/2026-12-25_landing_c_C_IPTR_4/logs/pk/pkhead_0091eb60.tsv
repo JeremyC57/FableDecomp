@@ -1,0 +1,6 @@
+# leaf ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?FindEntry@CThing@@QAEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@J@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CIsRunnableModule@NCreatureAI@@QAE@PAVCWorld@@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CIsRunnableModuleCarryingProjectileWeapon@NCreatureAI@@QAE@PAVCWorld@@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ

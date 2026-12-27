@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+00816410.obj : error LNK2005: "public: void __thiscall NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(class CThing const &,class C3DVector &,class C3DVector &)const " (?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z) already defined in 008158d0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_HITPRIM_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

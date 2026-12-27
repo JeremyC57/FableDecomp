@@ -1,0 +1,2 @@
+??_GCWorld@@UAEPAXI@Z
+?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z

@@ -1,0 +1,3 @@
+# leaf ??0CAIStateGroup_MinionSitOnSeat@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?ReferenceConstructor@?A0x8db25f80@@YAPAXXZ
+NEQ	NEQ	00902140	b,c	pickany	30	28	n	y	??_GCAIStateGroup_MinionSitOnSeat@@UAEPAXI@Z

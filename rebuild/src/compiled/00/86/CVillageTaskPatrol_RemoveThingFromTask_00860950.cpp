@@ -1,5 +1,5 @@
 // CVillageTaskPatrol::RemoveThingFromTask(const CThing& thing, bool& removeTask) -- unlocks the task; if the thing is the patrol's start node the start is cleared and the whole task must go (removeTask = true), otherwise the assigned creature is cleared (removeTask = false)
-// Leaf: RemoveThingFromTask
+// Leaf: ?RemoveThingFromTask@CVillageTaskPatrol@@UAEXABVCThing@@AA_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00860950, 160 bytes (padded to 176), `ret 8`.
 //   PDB name ?RemoveThingFromTask@CVillageTaskPatrol@@UAEXABVCThing@@AA_N@Z.
 // Callees: CBaseIntelligentPointer ctor 0x00A01B10, GetPItem 0x00A01B50, SetPItem 0x00A01B90, dtor 0x00A01C10.
@@ -14,19 +14,13 @@
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
 #include "engine/CThing.h"
 class CThingTrackNode : public CThing { public: };
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseObject* m_pItem;                          // +0x04
-    CBaseIntelligentPointer();                     // 0x00A01B10
-    CBaseObject* GetPItem() const;                 // 0x00A01B50
-    void SetPItem(CBaseObject* item);              // 0x00A01B90
-    virtual ~CBaseIntelligentPointer();                    // 0x00A01C10
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+#define FABLE_SIZE_DELETING_DTOR_ITEM_DECLARED
+#define FABLE_SIZE_DELETING_DTOR_ITEM const CThingTrackNode
+#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
+class CThing;
 class CVillageTaskPatrol { public:
     virtual void v00();
     void*                                          m_pVillage;              // +0x04

@@ -1,0 +1,17 @@
+??$_Construct@VC3DAnimationStateAlpha@@V1@@std@@YAXPAVC3DAnimationStateAlpha@@ABV1@@Z
+??$_Destroy@PAVC3DAnimationStateAlpha@@@std@@YAXPAVC3DAnimationStateAlpha@@0@Z
+??$_Destroy@VC3DAnimationStateAlpha@@@std@@YAXPAVC3DAnimationStateAlpha@@@Z
+??$__destroy_aux@PAVC3DAnimationStateAlpha@@@std@@YAXPAVC3DAnimationStateAlpha@@0ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0C3DAnimationState@@QAE@ABV0@@Z
+??0C3DAnimationStateAlpha@@QAE@ABV0@@Z
+??0C3DAnimationStateBase@@QAE@ABV0@@Z
+??0CIVCountedPointeeBase@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1C3DAnimationState@@UAE@XZ
+??1C3DAnimationStateBase@@UAE@XZ
+?_M_clear@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@IAEXPAVC3DAnimationStateAlpha@@00@Z
+?allocate@?$allocator@VC3DAnimationStateAlpha@@@std@@QAEPAVC3DAnimationStateAlpha@@I@Z
+?deallocate@?$allocator@VC3DAnimationStateAlpha@@@std@@QAEXPAVC3DAnimationStateAlpha@@I@Z
+?size@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QBEIXZ

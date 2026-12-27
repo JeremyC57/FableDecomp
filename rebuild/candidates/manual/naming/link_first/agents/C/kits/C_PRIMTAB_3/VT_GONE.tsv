@@ -1,0 +1,5 @@
+address	head_table	emitter	emitter_table
+00baba70	??_7CEnginePrimitiveHandleNative@@6B@	00baba70	??_7CEnginePrimitiveHandle@@6B@
+00baba70	??_7CEngineInternalRepeatedZSpriteNative@@6B@	00baba70	??_7CEngineInternalPrimitiveRepeatedZSprite@@6B@
+00b9ab30	??_7CEnginePrimitiveHandleNative@@6B@	00b9ab30	??_7CEnginePrimitiveHandle@@6B@
+00b9ab30	??_7CEngineInternalRepeatedStaticMeshNative@@6B@	00b9ab30	??_7CEngineInternalPrimitiveRepeatedStaticMesh@@6B@

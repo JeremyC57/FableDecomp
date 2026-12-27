@@ -47,6 +47,12 @@ public:
     CTCDoor(CThing& thing);                                              // 0x00730630
 #endif
     virtual void Copy(const CTCBase&);                                   // 12 0x007305A0
+#ifdef FABLE_RETAIL_CTCDOOR_ISOPEN   // opt-in (account C, 2026-12-26, row 0x008D0820): ?IsOpen@CTCDoor@@QBE_NXZ (FableWin.pdb; public and written in both class records), inline in Fable.exe (0x008D086E: +0x12, +0x13, +0x10)
+#ifndef FABLE_RETAIL_CTCDOOR_VANDALISM
+    static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_DOOR; }
+#endif
+    bool IsOpen() const { return !Opening && !Closing && CurrentOpen; }
+#endif
 #ifdef FABLE_RETAIL_CTCDOOR_VANDALISM
     // Nested opt-in (chunk 794, row 0x007039A0 CThingObject::OnHit): Ego_r.pdb ?PostVandalismCrimeIfDestroyed@CTCDoor@@QBE_NXZ, out of line in
     // retail at 0x007305F0 (the landed row), and the interface key. Declarations only: no layout change.

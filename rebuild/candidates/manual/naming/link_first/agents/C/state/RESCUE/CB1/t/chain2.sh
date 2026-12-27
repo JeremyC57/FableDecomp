@@ -1,0 +1,10 @@
+#!/bin/bash
+# chain2.sh KIT: chain.sh after its PRE STOP, for a kit whose pre-check stops only because an earlier kit has not landed (the pre-check runs again after that). Was: waits for the end of build_check.sh KIT (CHECKED), then moves.sh and the pre-check again, afterpre.sh, step 7b, vtown.py, access.py; ends CHAIN END. W must not be touched before.
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; N=${1:?}; cd $W || exit 1
+c() { git reset -q; git checkout -q -- .; git clean -fdq rebuild ghidra_out; }
+while ! grep -q "PRE STOP" $L/pm/chain_$N.out; do sleep 5; done
+c; bash $L/t/afterpre.sh $N > $L/pm/ap_$N.out 2>&1; cut -c1-220 $L/pm/ap_$N.out
+c; cp -r $KITS/$N/stage/. $W/; TREE=$W bash $L/t/step7b.sh $N $L/s56_$N $L/s56_$N/b7 | cut -c1-300; c
+export LT=$W/tools/decomp_pipeline/linux_lane/lane_tools; mkdir -p $L/v12/flat_$N; find $L/v12/flat_$N -name "*.obj" -type l -delete; for a in $(cat $KITS/$N/rows.txt); do ln -sfn $L/s56_$N/lv/${a:0:2}/${a:2:2}/$a/$a.obj $L/v12/flat_$N/$a.obj; done
+cp -r $KITS/$N/stage/. $W/; git status --porcelain | wc -l; OWNERS=$KITS/$N/OWNERS.tsv python3 $S/research/vtown.py $L/v12/flat_$N $(cat $KITS/$N/rows.txt) > $L/pm/vtown_$N.out 2>&1; tail -n 3 $L/pm/vtown_$N.out | cut -c1-200; grep -c BAD $L/pm/vtown_$N.out
+S=$S python3 $S/research/access.py $N $L/v12/flat_$N/ | tail -n 4 | cut -c1-220; c; echo "CHAIN END $N"

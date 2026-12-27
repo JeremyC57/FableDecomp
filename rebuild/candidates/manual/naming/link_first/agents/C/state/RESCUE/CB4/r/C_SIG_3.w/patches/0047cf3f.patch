@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/47/CPersistTraits_TransferBinaryIn_0047cf3f.cpp
++++ b/rebuild/src/compiled/00/47/CPersistTraits_TransferBinaryIn_0047cf3f.cpp
+@@ -26,10 +26,10 @@
+ 
+ template <class T> struct CPersistTraits {
+     T DefaultVal;
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, T* value);
++    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);
+ };
+ 
+-template <> void CPersistTraits<C3DVector>::TransferBinaryIn(CMemoryDataInputStream* stream, C3DVector* value)
++template <> void CPersistTraits<C3DVector>::TransferBinaryIn(CMemoryDataInputStream& stream, C3DVector& value)
+ {
+-    *value = stream->Read3DVector();
++    value = stream.Read3DVector();
+ }
+\ No newline at end of file

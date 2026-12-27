@@ -1,0 +1,10 @@
+selection	2	2	same
+size	80	80	same
+value	0	0	same
+bytes	ce49c5142ea67cdcb51ec82de8d1d2065a542ca4	ce49c5142ea67cdcb51ec82de8d1d2065a542ca4	same
+relocs	4	4	same
+  reloc	+5	type 20	??0CScriptModuleBase@NCameraModes@@QAE@XZ
+  reloc	+10	type 6	??_7CScriptModuleGoToLookAt@NCameraModes@@6B@
+  reloc	+15	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+1f	type 6	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+IDENTICAL

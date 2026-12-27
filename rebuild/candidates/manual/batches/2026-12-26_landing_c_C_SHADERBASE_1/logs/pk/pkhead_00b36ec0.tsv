@@ -1,0 +1,9 @@
+# leaf ??1CEnginePrimitiveRendererSharedData@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@UAE@XZ
+EQ	EQ	00987d10	t	pickany	31	31	n	y	??_GCShaderBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?CountReferences@CPixelShaderData@@ABEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Release@CPixelShaderData@@AAEXXZ
+EQ	EQ	00987e20	b,c	pickany	35	35	n	n	??1CPixelShader@@UAE@XZ
+EQ	EQ	0098c3d0	b,c	pickany	55	55	n	y	??_GCPixelShader@@UAEPAXI@Z
+NEQ	NEQ	00b36ce0	b,c	strong	458	466	n	n	??0CEnginePrimitiveRendererSharedData@@QAE@XZ
+EQ	EQ	00b37410	t	pickany	30	30	n	n	??_GCEnginePrimitiveRendererSharedData@@UAEPAXI@Z

@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C2B120 (PKCTRItemAdapter<CResourceEntry>, the adapter of PKCTRList<CResourceEntry>::ForEach): one destructor run, no free
+// Behaviour test for 0x00C2B120 (PKCTRItemAdapter<CResourceWorld>, the adapter of PKCTRList<CResourceWorld>::ForEach): one destructor run, no free
 #include <cstdio>
 #include <cstdlib>
 #include <new>

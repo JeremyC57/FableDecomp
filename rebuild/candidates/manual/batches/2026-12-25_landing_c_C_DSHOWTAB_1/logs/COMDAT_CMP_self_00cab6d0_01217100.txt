@@ -1,0 +1,9 @@
+selection	2	2	same
+size	44	44	same
+value	0	0	same
+bytes	f55ad50e3b05446e5fb6fbafde2d11788b4ee8c6	f55ad50e3b05446e5fb6fbafde2d11788b4ee8c6	same
+relocs	3	3	same
+  reloc	+a	type 6	??_7CMediaSample@@6B@
+  reloc	+12	type 20	?DeleteMediaType@@YGXPAU_AMMediaType@@@Z
+  reloc	+1f	type 20	??3@YAXPAX@Z
+IDENTICAL

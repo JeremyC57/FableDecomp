@@ -1,0 +1,18 @@
+# leaf ??_GCEnginePrimitiveSimulationInfo@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+EQ	EQ	00550800	b,c	pickany	7	7	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CArray@V?$CCountedPointer@VCEngineSimulationBase@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CEnginePrimitiveSimulationInfo@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	21	-	n	n	?KillOne@?A0xfb8fdab9@@YAXPAVCEnginePrimitiveSimulationInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@V1@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@QAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@V1@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@1@PAV?$CCountedPointer@VCEngineSimulationBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@V?$CCountedPointer@VCEngineSimulationBase@@@@@@QAE@XZ
+EQ	EQ	00b81e00	b,c	strong	27	27	n	n	??0CEnginePrimitiveSimulationInfo@@QAE@XZ

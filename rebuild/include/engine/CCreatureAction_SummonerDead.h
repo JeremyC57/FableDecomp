@@ -20,6 +20,15 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_SummonerDead : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERDEAD_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+#ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERDEAD_INLINE_CTOR
+    CCreatureAction_SummonerDead(CThingCreatureBase& creature) : CCombatActionBase(creature, 250, CSoundPair()) { }
+#else
+    CCreatureAction_SummonerDead(CThingCreatureBase& creature);   // 0x008E4B80
+#endif
+#endif
 public:
     virtual void FinishAction();                                          // slot 4 0x008CAD00 ?FinishAction@CCreatureAction_SummonerDead@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008E5190 ?Clone@CCreatureAction_SummonerDead@@UBEPAVCCreatureActionBase@@XZ
@@ -28,7 +37,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SummonerDead) == 0x114);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CCreatureAction_SummonerDead) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_SummonerDead {

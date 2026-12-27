@@ -1,0 +1,6 @@
+012132c8.obj ??_7PKCWorkerThread@@6B@ retail 012b4010 slots 2 OK notes 0
+  BINDING_BY_KIT 012b4010: HEAD binds no such name; HEAD's names of this address: ??_7CChainNode_00c26c10@@6B@
+  BOUND 012b4010 from the landed bindings; stored by the instruction at 00c26783, 00c26c8f
+  0 OK 00c26a80 ??_EPKCWorkerThread@@UAEPAXI@Z ??_G by name
+  END next table 012b4018 starts here, stored by the instruction at 00c267c6
+GATE2 OK

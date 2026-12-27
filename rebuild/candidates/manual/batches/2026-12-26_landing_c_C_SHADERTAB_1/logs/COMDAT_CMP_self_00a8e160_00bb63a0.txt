@@ -1,0 +1,8 @@
+selection	2	2	same
+size	61	61	same
+value	0	0	same
+bytes	92ce40a8d4d2f82f4bda180ab4a078f896beadc4	92ce40a8d4d2f82f4bda180ab4a078f896beadc4	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CBaseClassNonCopyable@@IAE@XZ
+  reloc	+35	type 6	??_7CVertexBufferWin32@@6B@
+IDENTICAL

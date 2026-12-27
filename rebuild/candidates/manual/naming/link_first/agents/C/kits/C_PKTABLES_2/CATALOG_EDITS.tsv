@@ -1,0 +1,126 @@
+address	field	old	new
+00c21f30	Module	CTCInventoryAbilities	CSoundEventSet
+00c227d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c227d0	Module	_global	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>
+00c227e0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c227e0	Module	_global	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>
+00c227f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c227f0	Module	_global	PKCTRUnkeyedList<CStreamBuffer>
+00c22820	Module	CTexture	PKCFrallocStatic<CSoundEvent>
+00c22eb0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c22eb0	Module	_global	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>
+00c22ec0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c22ec0	Module	_global	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>
+00c22ed0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c22ed0	Module	_global	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>
+00c22ee0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c22ee0	Module	_global	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>
+00c22ef0	Module	CVtable_012b3860	CIdleBufferList
+00c23120	Module	CVtable_012b38a8	CBusyBufferList
+00c23280	Module	CVtable_012b38f0	CLoadingBufferList
+00c234d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c234d0	Module	CVtable_012b3860	CIdleBufferList
+00c234f0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c234f0	Module	CVtable_012b38a8	CBusyBufferList
+00c23510	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c23510	Module	CVtable_012b38f0	CLoadingBufferList
+00c239b0	Module	_unattributed	PKCFrallocStatic<CSoundEvent>
+00c23ba0	Module	CVtable_012b3a94	PKCFrallocStatic<CSoundEvent>
+00c23be0	Module	PKCFrallocStatic<class_CSoundEvent>	PKCFrallocStatic<CSoundEvent>
+00c23c00	Module	PKCFrallocStatic<class_CSoundEvent>	PKCFrallocStatic<CSoundEvent>
+00c24310	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c24310	Module	_global	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>
+00c243c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c243c0	Module	_global	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>
+00c24470	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c24470	Module	_global	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>
+00c24520	Module	CVtable_012b3ac8	CEventPriorityList
+00c24680	Module	CVtable_012b3b10	CListeningEventList
+00c247e0	Module	CVtable_012b3b58	CPlaybackPriorityList
+00c249e0	Module	CVtable_012b3ba8	CCachedBufferList
+00c24be0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c24be0	Module	CVtable_012b3ac8	CEventPriorityList
+00c24c00	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c24c00	Module	CVtable_012b3b10	CListeningEventList
+00c24c20	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c24c20	Module	CVtable_012b3b58	CPlaybackPriorityList
+00c24c40	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c24c40	Module	CVtable_012b3ba8	CCachedBufferList
+00c24da0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c24da0	Module	CVtable_012b3bf8	PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>
+00c24f00	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c24f00	Module	CVtable_012b3c40	PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>
+00c25050	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c25050	Module	CVtable_012b3c88	PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>
+00c25090	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c25090	Module	CVtable_012b3cd0	PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>
+00c250d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c250d0	Module	CVtable_012b3d18	PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>
+00c25110	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c25110	Module	CVtable_012b3d60	PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>
+00c25150	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c25150	Module	CVtable_012b3da8	PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>
+00c25190	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c25190	Module	CVtable_012b3df0	PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>
+00c251d0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c251d0	Module	CVtable_012b3e38	PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>
+00c25210	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c25210	Module	CVtable_012b3e80	PKCTRUnkeyedList<CStreamBuffer>
+00c25230	Module	CVtable_012b3ec8	CPooledResourceList
+00c25280	Module	CVtable_012b3ec8	CPooledResourceList
+00c252d0	Module	CVtable_012b3f10	CSoundControlList
+00c25320	Module	CVtable_012b3f10	CSoundControlList
+00c25370	Module	CVtable_012b3f58	CEventSampleList
+00c253c0	Module	CVtable_012b3f58	CEventSampleList
+00c25410	Module	CVtable_012b3ac8	CEventPriorityList
+00c25460	Module	CVtable_012b3b10	CListeningEventList
+00c254b0	Module	CVtable_012b3b58	CPlaybackPriorityList
+00c25500	Module	CVtable_012b3ba8	CCachedBufferList
+00c25550	Module	CVtable_012b3860	CIdleBufferList
+00c255a0	Module	CVtable_012b38a8	CBusyBufferList
+00c255f0	Module	CVtable_012b38f0	CLoadingBufferList
+00c25640	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c25640	Module	CVtable_012b3ec8	CPooledResourceList
+00c25660	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c25660	Module	CVtable_012b3f10	CSoundControlList
+00c25680	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c25680	Module	CVtable_012b3f58	CEventSampleList
+00c29ee0	Module	CSteeringGroup	CSoundEventGroup
+00c2fbc0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2fbc0	Module	_global	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>
+00c2fe10	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c2fe10	Module	_global	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>
+00c30140	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c30140	Module	CVtable_012b4ab8	PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>
+00c30290	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c30290	Module	CVtable_012b4b00	PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>
+00c30300	Module	CVtable_012b4b90	CDriverRecordList
+00c30350	Module	CVtable_012b4bd8	CEventRecordList
+00c303c0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c303c0	Module	CVtable_012b4b90	CDriverRecordList
+00c303e0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c303e0	Module	CVtable_012b4bd8	CEventRecordList
+00c30450	Module	CVtable_012b4b90	CDriverRecordList
+00c304a0	Module	CVtable_012b4bd8	CEventRecordList
+00c305e0	Module	_unattributed	CRecordList<SDriverRecord>
+00c30640	Module	_unattributed	CRecordList<SDriverRecord>
+00c306d0	Module	_unattributed	CRecordList<CEventRecord>
+00c30730	Module	_unattributed	CRecordList<CEventRecord>
+00c31e80	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c31e80	Module	_global	IDataStream
+00c31e90	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c31e90	Module	CVtable_012b4e00	IDataStream
+00c31eb0	Module	CVtable_012b4e08	CMemoryStream
+00c32040	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c32040	Module	CLandscapeBackgroundPatch	CMemoryStream
+00c3b180	Module	_unattributed	CSampleIndexMap
+00c3b1d0	Module	_unattributed	CSampleIndexMap
+00c3b370	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3b370	Module	_global	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>
+00c3b560	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3b560	Module	CVtable_012b5608	PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>
+00c3b580	Module	CVtable_012b5650	CSampleIndexList
+00c3b5d0	Module	CVtable_012b5650	CSampleIndexList
+00c3b620	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3b620	Module	CVtable_012b5650	CSampleIndexList
+00c426c0	Module	CCompressorZlib	StreamReader

@@ -1,0 +1,4 @@
+# leaf ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1178
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1179
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z

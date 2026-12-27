@@ -20,12 +20,16 @@ for k in sys.argv[1:]:
         c=R+'e/%s.cpp'%a
         if os.path.exists(c): new|=set(re.findall(r'(?m)^// Leaf: *(\?\S+)',open(c,encoding='latin-1').read()))
     for a in rows:
-        o=R+'e/%s.obj'%a
-        if not os.path.exists(o): o=R+'cc/new/%s.obj'%a
+        o=next((x for x in (R+'cmp/%s.new.obj'%a,R+'cc/new/%s.obj'%a,R+'e/%s.obj'%a) if os.path.exists(x)),'')   # 2026-12-26: the object of rk1.sh first; a trial object of a thin row stands on HEAD's parent
         if not os.path.exists(o): continue
         t=subprocess.run(['llvm-objdump','-t',o],capture_output=True,text=True).stdout
         for m in re.finditer(r'\(sec +([1-9]\d*)\).* (\?\?_G\S+)$',t,re.M):
             if m[2] not in H|new|N|LF and '?A0x' not in m[2] and not m[2].startswith('??_G?$'): miss.setdefault(m[2],[]).append(a)
+    # 2026-12-26: a destructor that is not slot 0 (animation filters: slot 2) has its home by the Leaf line of its row all the same
+    if miss:
+        out=subprocess.run(['git','-C',W,'grep','-hF']+[x for s in miss for x in ('-e','// Leaf: '+s)]+['--','rebuild/src/compiled'],capture_output=True,text=True).stdout
+        have={l.split()[2] for l in out.splitlines() if l.startswith('// Leaf: ')}
+        for s in [s for s in miss if s in have]: del miss[s]
     for s,r in sorted(miss.items()):
         m=re.match(r'\?\?_G(\w+)@@',s); ad=sorted(RT.get(m[1],())) if m else []
         print(k,s,'in',' '.join(r[:6]),'| slot 0 in Fable.exe',' '.join(x+' '+SS.get(x,'not landed')[:90] for x in ad) or '?')

@@ -1,0 +1,10 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	b1e80cd10c317aa5ce0fbeba45be7d59682a4bdd	b1e80cd10c317aa5ce0fbeba45be7d59682a4bdd	same
+relocs	4	4	same
+  reloc	+5	type 6	??_7CVertexBufferWin32@@6B@
+  reloc	+a	type 20	?Uninitialise@CVertexBufferWin32@@QAEXXZ
+  reloc	+11	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+  reloc	+1e	type 20	??3@YAXPAX@Z
+IDENTICAL

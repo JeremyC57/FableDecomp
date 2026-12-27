@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_KrakenRoarLoop@?A0xdb8600f7@@QAE@AAVCThingCreatureBase@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	00925bd0	nohome	pickany	30	30	n	y	??_GCCreatureAction_KrakenRoarLoop@?A0xdb8600f7@@UAEPAXI@Z

@@ -1,0 +1,3 @@
+008ac330.obj ??_7CCreatureAction_SitDown@@6B@ retail 012781fc slots 70 OK notes 0
+  0 OK 008ac330 ??_ECCreatureAction_SitDown@@UAEPAXI@Z ??_G bytes EQ (96)
+GATE2 OK

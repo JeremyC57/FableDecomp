@@ -87,7 +87,7 @@ struct FableDisplayDevice
         void* surface) = 0;
 };
 
-struct CDisplayManagerSetRenderTargetView
+struct CDisplayManager
 {
     fable_u8 unknown000[0x0C];
     CSurface renderColour0C;
@@ -123,12 +123,12 @@ C2DExtentsI CSurface::GetDimensions() const
     return g_dimensions;
 }
 
-void CDisplayManagerSetRenderTargetView::InitVirtualPixels()
+void CDisplayManager::InitVirtualPixels()
 {
     ++g_virtualPixelCalls;
 }
 
-void CDisplayManagerSetRenderTargetView::SetViewport(
+void CDisplayManager::SetViewport(
     const C2DBoxI& viewport)
 {
     ++g_viewportCalls;
@@ -174,7 +174,7 @@ int main()
     void* deviceStorage = vtable;
     FableDisplayDevice* device =
         reinterpret_cast<FableDisplayDevice*>(&deviceStorage);
-    CDisplayManagerSetRenderTargetView display = {};
+    CDisplayManager display = {};
     display.displayDevice58 = device;
     CRenderTarget target = {};
     target.renderColour04.resource04 = &colourResource;

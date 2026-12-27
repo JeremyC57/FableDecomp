@@ -1,15 +1,8 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-// Leaf: ?ScalarDeletingDestructor_00c25150@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c25150 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3DA8 (slot 4); the table's landed class name CCachedBufferList is itself descriptive, so it is not name evidence; class not determinable.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-struct T { void Dtor_00c22ee0(); void* ScalarDeletingDestructor_00c25150(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c25150(unsigned flags) {
-    this->Dtor_00c22ee0();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'s deleting destructor
+// Leaf: ??_G?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C25150, 30 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B3DA8.
+// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c25150@T@@QAEPAXI@Z.
+// Option S thin row: the unit of 0x00C25500 emits this function.
+#include "../src/compiled/00/c2/CVtable012b3ba8_CVtable012b3ba8_00c25500.cpp"

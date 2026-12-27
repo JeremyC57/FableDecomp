@@ -183,6 +183,21 @@ index bdc513eb84..e9ea21ef76 100644
      unsigned short GainSendFaders, PitchSendFaders;
      unsigned int OutputPCMBufferCount, OutputPCMBufferSampleSize;
      unsigned int OutputPCMPreloadBufferCount, DiskByteGranularity;
+diff --git a/rebuild/include/fable_threaded_file.h b/rebuild/include/fable_threaded_file.h
+index 0ea08b2945..f4f29ac692 100644
+--- a/rebuild/include/fable_threaded_file.h
++++ b/rebuild/include/fable_threaded_file.h
+@@ -33,6 +33,10 @@ public:
+ #endif
+ #ifdef FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
+     unsigned long PeekPhysicalSortKey() const { return PhysicalSortKey; }
++#endif
++#ifdef FABLE_RETAIL_CTHREADEDFILE_ISOPEN_GETLENGTH   // opt-in (kit C_SOUNDMGR_1): two inline functions of the class record in FableWin.pdb
++    bool IsOpen() { return OpenFlag; }
++    long GetLength() { return Length; }
+ #endif
+     bool IsOpenForWrite() const { return OpenedForWrite; }
+ private:
 diff --git a/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9c0.cpp b/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9c0.cpp
 index 5dfff97730..b23496ea14 100644
 --- a/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9c0.cpp
@@ -2760,10 +2775,10 @@ index 7e39ff6cb3..2afaccc225 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/ad/CLHFile_GetBlockSize_00add190.cpp b/rebuild/src/compiled/00/ad/CLHFile_GetBlockSize_00add190.cpp
-index 30e7137230..763f9bd406 100644
+index 30e7137230..c9a0c95418 100644
 --- a/rebuild/src/compiled/00/ad/CLHFile_GetBlockSize_00add190.cpp
 +++ b/rebuild/src/compiled/00/ad/CLHFile_GetBlockSize_00add190.cpp
-@@ -1,45 +1,28 @@
+@@ -1,49 +1,24 @@
  // CLHFile::GetBlockSize() (descriptive; CLHFile / LHA::CFile have no PDB symbols) -- vtable 0x0129F094
 +// Leaf: ?GetBlockSize@CLHFile@@UAEIXZ
  // (RTTI .?AVCLHFile@@ : LHA::CFile) slot 2. Maps the open CThreadedFile's device to its block size:
@@ -2771,14 +2786,17 @@ index 30e7137230..763f9bd406 100644
  // (0xADD240) multiplies this by its block index and block count to build the byte offset / length.
  // CThreadedFile members from Ego_r.pdb (DeviceID +0x04, Length +0x10, OpenFlag +0x19; sizeof 0x1C).
 -// Leaf: ?GetBlockSize@CLHFile@@UAEJXZ
+-enum EThreadedFileDeviceID { };
 +// Naming (kit C_SOUNDMGR_1, 2026-12-25): slot of LHA::CFile in Ego_r.pdb and FableWin.pdb, class table 0x0129F094 (engine/CLHFile.h). The self was ?GetBlockSize@CLHFile@@UAEJXZ.
++#define FABLE_RETAIL_CTHREADEDFILE
++#define FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
++#define FABLE_RETAIL_CTHREADEDFILE_ISOPEN_GETLENGTH
++#define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
++#include "fable_threaded_file.h"
 +#include "engine/CLHFile.h"
-+class CWideString;
- enum EThreadedFileDeviceID { };
--
+ 
 -class CThreadedFile {
-+class CThreadedFile {                                       // FableWin.pdb, 0x1C bytes
- public:
+-public:
 -    int _padding_;                                  // +0x00
 -    EThreadedFileDeviceID DeviceID;                 // +0x04
 -    void* FileHandle;                               // +0x08
@@ -2806,30 +2824,30 @@ index 30e7137230..763f9bd406 100644
 -
 -    CThreadedFile* File;                            // +0x04 CCountedPointer<CThreadedFile> (object, then count)
 -    void* FileCount;                                // +0x08
-+    virtual ~CThreadedFile();
-+    EThreadedFileDeviceID DeviceID;                         // +0x04
-+    void*         FileHandle;                               // +0x08
-+    void*         Filename;                                 // +0x0C CWideString
-+    unsigned long Length;                                   // +0x10
-+    unsigned long PhysicalSortKey;                          // +0x14
-+    bool          OpenedForWrite;                           // +0x18
-+    bool          OpenFlag;                                 // +0x19
- };
- 
+-};
+-
 -long CLHFile::GetBlockSize()
 +unsigned int CLHFile::GetBlockSize()
  {
 -    CThreadedFile* file = File;
+-    if (file && file->OpenFlag) {
+-        if (file->DeviceID == 0)
 +    CThreadedFile* file = File.Data;
-     if (file && file->OpenFlag) {
-         if (file->DeviceID == 0)
++    if (file && file->IsOpen()) {
++        if (file->PeekDeviceID() == THREADED_FILE_DEVICE_HARD_DISK)
              return 0x200;
+-        if (file->DeviceID == 1)
++        if (file->PeekDeviceID() == THREADED_FILE_DEVICE_DVD)
+             return 0x800;
+     }
+     return 1;
 diff --git a/rebuild/src/compiled/00/ad/CLHFile_GetSize_00add160.cpp b/rebuild/src/compiled/00/ad/CLHFile_GetSize_00add160.cpp
-index ebfd36027c..3d1e8192f1 100644
+index ebfd36027c..4cb9870fc6 100644
 --- a/rebuild/src/compiled/00/ad/CLHFile_GetSize_00add160.cpp
 +++ b/rebuild/src/compiled/00/ad/CLHFile_GetSize_00add160.cpp
-@@ -1,28 +1,29 @@
- // CLHFile::GetSize(unsigned long* size) -- when the counted file data (+4) exists and is open (+0x19) write its size (+0x10) to the out-pointer and return true
+@@ -1,28 +1,20 @@
+-// CLHFile::GetSize(unsigned long* size) -- when the counted file data (+4) exists and is open (+0x19) write its size (+0x10) to the out-pointer and return true
++// CLHFile::GetLength(unsigned int* length) -- when the counted file data (+4) exists and is open (+0x19) write its size (+0x10) to the out-pointer and return true
 +// Leaf: ?GetLength@CLHFile@@UAE_NPAI@Z
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ADD160, length 48 bytes.
  // Vtable 0x0129F094 slot 0 (labelled vfunc_0). No callees. Shape: the data object in eax, the open byte in cl, `mov al,1` / `xor al,al`, `ret 4`.
@@ -2847,21 +2865,13 @@ index ebfd36027c..3d1e8192f1 100644
 -    virtual long GetMode();                        // slot 2
 -    SFileData_00add160* m_pData;                      // +0x04
 -    void*            m_pCount;                     // +0x08
+-};
 +// Naming (kit C_SOUNDMGR_1, 2026-12-25): slot of LHA::CFile in Ego_r.pdb and FableWin.pdb, class table 0x0129F094 (engine/CLHFile.h). The self was ?GetSize@CLHFile@@UAE_NPAK@Z.
++#define FABLE_RETAIL_CTHREADEDFILE
++#define FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
++#define FABLE_RETAIL_CTHREADEDFILE_ISOPEN_GETLENGTH
++#include "fable_threaded_file.h"
 +#include "engine/CLHFile.h"
-+class CWideString;
-+enum EThreadedFileDeviceID { };
-+class CThreadedFile {                                       // FableWin.pdb, 0x1C bytes
-+public:
-+    virtual ~CThreadedFile();
-+    EThreadedFileDeviceID DeviceID;                         // +0x04
-+    void*         FileHandle;                               // +0x08
-+    void*         Filename;                                 // +0x0C CWideString
-+    unsigned long Length;                                   // +0x10
-+    unsigned long PhysicalSortKey;                          // +0x14
-+    bool          OpenedForWrite;                           // +0x18
-+    bool          OpenFlag;                                 // +0x19
- };
  
 -bool CLHFile::GetSize(unsigned long* size)
 +bool CLHFile::GetLength(unsigned int* length)
@@ -2870,8 +2880,8 @@ index ebfd36027c..3d1e8192f1 100644
 -    if (data && data->m_open) {
 -        *size = data->m_size;
 +    CThreadedFile* file = File.Data;
-+    if (file && file->OpenFlag) {
-+        *length = file->Length;
++    if (file && file->IsOpen()) {
++        *length = file->GetLength();
          return true;
      }
      return false;
@@ -3097,6 +3107,27 @@ index c6c69000ae..fc71cbaa5d 100644
 -    SetMaskBit16(channel, enable, &ChannelMask, 0);
 +    SetMaskBit16(fader, enable, &GainSendFaders, 0);
  }
+diff --git a/rebuild/tests/00/ad/CLHFile_GetBlockSize_00add190_test.cpp b/rebuild/tests/00/ad/CLHFile_GetBlockSize_00add190_test.cpp
+index 929b892ad3..c153534975 100644
+--- a/rebuild/tests/00/ad/CLHFile_GetBlockSize_00add190_test.cpp
++++ b/rebuild/tests/00/ad/CLHFile_GetBlockSize_00add190_test.cpp
+@@ -17,14 +17,14 @@ class CFile {
+ public:
+     virtual bool GetSize(unsigned long* size) = 0;
+     virtual bool Read(void* dest, long block, long count, void* callback, void* context, bool high) = 0;
+-    virtual long GetBlockSize() = 0;
++    virtual unsigned int GetBlockSize() = 0;
+ };
+ }
+ class CLHFile : public LHA::CFile {
+ public:
+     virtual bool GetSize(unsigned long* size);
+     virtual bool Read(void* dest, long block, long count, void* callback, void* context, bool high);
+-    virtual long GetBlockSize();
++    virtual unsigned int GetBlockSize();
+     CThreadedFile* File;
+     void* FileCount;
+ };
 diff --git a/rebuild/tests/00/c0/CSoundSystemConfig_CSoundSystemConfig_00c08800_test.cpp b/rebuild/tests/00/c0/CSoundSystemConfig_CSoundSystemConfig_00c08800_test.cpp
 index ad4b47565e..fe784086f2 100644
 --- a/rebuild/tests/00/c0/CSoundSystemConfig_CSoundSystemConfig_00c08800_test.cpp

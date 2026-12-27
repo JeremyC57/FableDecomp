@@ -1,15 +1,6 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c45070(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c45070(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
+// CAmbientVolumeVisitor::`scalar deleting destructor'(unsigned int) -- calls the destructor 0x00C45070, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_GCAmbientVolumeVisitor@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C45080, 30 bytes, thiscall `ret 4`.
+// Identity: slot 1 of the class table 0x012B7BB4, whose slot 0 0x00C44BC0 is CAmbientVolumeVisitor::Visit. libpk has no PDB or RTTI; the class name is descriptive.
+// Thin row of the constructor 0x00C44D80, whose file emits the class table 0x012B7BB4 and with it this function.
+#include "../src/compiled/00/c4/CVtable012b7bb4_CVtable012b7bb4_00c44d80.cpp"

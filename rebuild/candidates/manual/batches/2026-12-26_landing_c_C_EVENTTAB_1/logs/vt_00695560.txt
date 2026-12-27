@@ -1,0 +1,17 @@
+00695560.obj ??_7CActionEventAddObject@NCreatureAction@@6B@ retail 0125c178 slots 5 OK notes 0
+  0 OK 006956e0 ??_ECActionEventAddObject@NCreatureAction@@UAEPAXI@Z ??_G bytes EQ (48)
+00695560.obj ??_7CActionEventBase@NCreatureAction@@6B@ retail 0125c0c0 slots 5 OK notes 0
+  0 OK 006953c0 ??_ECActionEventBase@NCreatureAction@@UAEPAXI@Z ??_G bytes EQ (30)
+00695560.obj ??_7CActionEventCameraShake@NCreatureAction@@6B@ retail 0125c0fc slots 5 OK notes 0
+  0 OK 006954d0 ??_ECActionEventCameraShake@NCreatureAction@@UAEPAXI@Z ??_G bytes EQ (30)
+00695560.obj ??_7CActionEventExplosion@NCreatureAction@@6B@ retail 0125c154 slots 5 OK notes 0
+  0 OK 00695640 ??_ECActionEventExplosion@NCreatureAction@@UAEPAXI@Z ??_G bytes EQ (40)
+00695560.obj ??_7CActionEventRemoveObject@NCreatureAction@@6B@ retail 0125c1a0 slots 5 OK notes 0
+  0 OK 00695760 ??_ECActionEventRemoveObject@NCreatureAction@@UAEPAXI@Z ??_G bytes EQ (40)
+00695560.obj ??_7CActionEventShot@NCreatureAction@@6B@ retail 0125c13c slots 5 OK notes 0
+  0 OK 006955b0 ??_ECActionEventShot@NCreatureAction@@UAEPAXI@Z ??_G bytes EQ (30)
+00695560.obj ??_7CActionEventSound@NCreatureAction@@6B@ retail 0125c11c slots 5 OK notes 0
+  0 OK 00695540 ??_ECActionEventSound@NCreatureAction@@UAEPAXI@Z ??_G bytes EQ (30)
+00695560.obj ??_7CActionEventTriggerParticle@NCreatureAction@@6B@ retail 0125c0d8 slots 5 OK notes 0
+  0 OK 00695450 ??_ECActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

@@ -1,0 +1,16 @@
+??_7CCodaObjectBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b5868
+00c5d750.obj ??_7CCodaObjectBase@@6B@ retail 012b5868 slots 1 OK notes 0
+  0 OK 00c3c840 ??_ECCodaObjectBase@@UAEPAXI@Z ??_G bytes EQ (31)
+  END next table 012b586c starts here: its address is stored by the instruction at 00c3c8a4
+??_7CSalMutex@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b8fc8
+00c5d750.obj ??_7CSalMutex@@6B@ retail 012b8fc8 slots 1 OK notes 0
+  0 OK 00c5d5b0 ??_ECSalMutex@@UAEPAXI@Z ??_G bytes EQ (41)
+  END next table 012b8fcc starts here: its address is stored by the instruction at 00c5d756
+??_7CSalOutput@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b8dd0
+00c5d750.obj ??_7CSalOutput@@6B@ retail 012b8dd0 slots 10 OK notes 0
+  0 OK 00c572d0 ??_ECSalOutput@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b8df8 starts here: its address is stored by the instruction at 00c572f4
+??_7CSalOutputMM@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b8fcc
+00c5d750.obj ??_7CSalOutputMM@@6B@ retail 012b8fcc slots 10 OK notes 0
+  0 OK 00c5da40 ??_ECSalOutputMM@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

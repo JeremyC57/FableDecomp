@@ -33,21 +33,8 @@ class CWorld;
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    void SetPItem(CThing* item);                // 0x00A01B90
-};
-
-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
-    virtual void v00();
-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(((CThing*)other.GetPItem())); return *this; }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CTCGatherPointBase.h"                      // RemoveAsUser 0x007FFDB0
 
 // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
@@ -110,9 +97,6 @@ public:
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 namespace { extern const long TIME_TO_LEAVE_BETWEEN_SPEAKING; }                // 0x013BB730
-struct CTCPub {                                 // interface 0x7B on the pub building
-    void RemoveCustomer(CThing* customer);      // 0x007FFDB0
-};
 enum EMovementType;                                // MS forward enum (int-sized)
 struct CAIStateGroup_UsesSeat : CAIStateGroupBase {
     CBaseIntelligentPointer PSeat;              // +0x14 CIntelligentPointer<CThing>
@@ -150,9 +134,9 @@ void CAIStateGroup_SitInPub::Update()
     if (IS_THING_ALIVE(PBuilding)) {
         CThing* building = ((CThing*)PBuilding.GetPItem());
         if (building->HasTC(TCI_GATHER_POINT)) {
-            CTCPub* pub;
-            building->GetTC(TCI_GATHER_POINT, &pub);
-            pub->RemoveCustomer(PBrain->PCreature);
+            CTCGatherPointBase* gatherPoint;
+            building->GetTC(TCI_GATHER_POINT, &gatherPoint);
+            gatherPoint->RemoveAsUser(*PBrain->PCreature);
         }
     }
     Terminate();

@@ -1,0 +1,5 @@
+??$_Destroy@PAVCAbilityTrackLevelDef@@@std@@YAXPAVCAbilityTrackLevelDef@@0@Z
+??$__destroy@PAVCAbilityTrackLevelDef@@V1@@std@@YAXPAVCAbilityTrackLevelDef@@00@Z
+??$__destroy_aux@PAVCAbilityTrackLevelDef@@@std@@YAXPAVCAbilityTrackLevelDef@@0ABU__false_type@0@@Z
+??1?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@VCAbilityTrackLevelDef@@@std@@QAEXPAVCAbilityTrackLevelDef@@I@Z

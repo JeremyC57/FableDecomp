@@ -1,32 +1,25 @@
-// CCombatAbilityStrafeDef::CCombatAbilityStrafeDef() -- base CSubDefClassBase(), own vtable, then the CCombatAbilityStrafingData member at +0x28 built with interface type 8
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0044C57D, length 28 bytes.
-// Callees: CSubDefClassBase::CSubDefClassBase @ 0x0044C0C0 (stores vtable 0x01231D54 = CSubDefClassBase;
-// the manifest's "CShoveHaPennyRegionDef" label is propagated), CCombatAbilityStrafingData::
-// CCombatAbilityStrafingData(ECombatAbilityInterfaceType) @ 0x0044C4AB (labelled CTCCameraCollision).
-// Layout (PDB, engine/CCombatAbilityStrafeDef.h agrees): the 0x28-byte CSubDefClassBase, then the
-// 0x1c-byte CCombatAbilityStrafingData `CombatAbility` at +0x28. The header is a flat POD, so a
-// `_Retail` model with the real base/member classes is used; the by-value enum is a plain long (8 =
-// the strafe ability's interface type). Vtable 0x01232674 from rtti-vtables.tsv.
-class CSubDefClassBase { public:
-    virtual void v00();
-    unsigned char _body[0x24];                              // +0x04 .. +0x28
-    CSubDefClassBase();                                     // 0x0044C0C0
-};
+// CCombatAbilityStrafeDef::CCombatAbilityStrafeDef() -- the definition base, then the strafing data for COMBAT_ABILITY_INTERFACE_MOVEMENT_STRAFE
+// Leaf: ??0CCombatAbilityStrafeDef@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0044C57D, 28 bytes.
+// Name: Ego_r.pdb 0x00451ECE, FableWin.pdb 0x0194D5C2. It stores the class table 0x01232674.
+// Class: engine/CCombatAbilityStrafeDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+// Shape: the definition modules are compiled for size. The pragma stands behind engine/CSubDefClassBase.h and before the combat ability classes: in Fable.exe their small inline functions are compiled for size, the ones of the bases are not.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCOMBATABILITY_INTERFACE_CTORS
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#define FABLE_RETAIL_CCOMBATABILITYSTRAFINGDATA
+#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF
+#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_ALLOC
+#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_COPY_DECLS
+#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_DEF_OVERRIDES
+#include "fable_string.h"
+#include "engine/CSubDefClassBase.h"
+#pragma optimize("s", on)
+#include "engine/CCombatAbilityStrafeDef.h"
 
-struct CCombatAbilityStrafingData_Calls {                   // engine/CCombatAbilityStrafingData.h: 0x1c bytes
-    virtual void v00();
-    unsigned char _body[0x18];
-    CCombatAbilityStrafingData_Calls(long interfaceType);   // 0x0044C4AB
-};
-
-struct CCombatAbilityStrafeDef_Retail : CSubDefClassBase {
-    CCombatAbilityStrafingData_Calls CombatAbility;         // +0x28
-    virtual void v00();                                     // own vtable 0x01232674
-    CCombatAbilityStrafeDef_Retail();
-};
-
-CCombatAbilityStrafeDef_Retail::CCombatAbilityStrafeDef_Retail()
-    : CSubDefClassBase()
-    , CombatAbility(8)
+CCombatAbilityStrafeDef::CCombatAbilityStrafeDef()
+    : CombatAbility(COMBAT_ABILITY_INTERFACE_MOVEMENT_STRAFE)
 {
 }

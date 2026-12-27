@@ -1,0 +1,4 @@
+# leaf ??1CCameraPointModeBase@NCameraModes@@MAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0056e2f0	b,c	pickany	49	49	n	y	??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?ReferenceDestructor@CReference@?A0x98d1e1ee@@SAXAAU12@@Z

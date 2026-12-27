@@ -21,38 +21,11 @@
 // Naming wave 35: identity reg 00f0fff3 "ArenaEnemy" in 00f0fb70; Alloc 00f1a810; vtable 012f9c50 slot 1; PDB ?Main@CArenaEnemy@CQ_ArenaScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CArenaEnemy::Main (wave3/labels_alloc.tsv); PDB ?Main@CArenaEnemy@CQ_ArenaScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CArenaEnemy@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic)); same bytes.
 #include "fable_compiler.h"
-long __fastcall Compare(const char* a, const char* b);  // 0x00411570
-class CCharStringData { public:
-    char* m_pData;                                     // +0x00
-    long  m_length;                                    // +0x04
-    bool operator==(const CCharStringData& other) const
-    {
-        if (m_length != other.m_length)
-            return false;
-        return Compare(m_pData, other.m_pData) ? false : true;
-    }
-};
-extern "C" int __cdecl strcmp(const char* a, const char* b);
-#pragma intrinsic(strcmp)
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-    bool operator==(const CCharString& other) const
-    {
-        if (PStringData == other.PStringData)
-            return true;
-        if (!PStringData || !other.PStringData)
-            return false;
-        return *PStringData == *other.PStringData;
-    }
-    bool operator==(const char* text) const
-    {
-        if (PStringData == 0)
-            return strcmp(text, "") == 0;
-        return Compare(PStringData->m_pData, text) ? false : true;
-    }
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_COMPARE_ZERO
+#include "fable_string.h"
 class CRGBColour { public:
     unsigned char B, G, R, A;
     CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }

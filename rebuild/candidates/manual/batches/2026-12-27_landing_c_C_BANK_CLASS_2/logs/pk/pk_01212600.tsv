@@ -1,0 +1,3 @@
+# leaf ?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L569
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ

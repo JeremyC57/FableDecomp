@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/77/CTCDriverBase_DrawPreparePrimitivesForRendering_00771230.cpp
++++ b/rebuild/src/compiled/00/77/CTCDriverBase_DrawPreparePrimitivesForRendering_00771230.cpp
+@@ -1,5 +1,5 @@
+ // CTCDriverBase::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) -- forward to the parent thing's graphic-appearance component, if any
+-// Leaf: DrawPreparePrimitivesForRendering
++// Leaf: ?DrawPreparePrimitivesForRendering@CTCDriverBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00771230, length 18 bytes.
+ // Callees: CTCGraphicAppearance::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&) @ 0x004BE4E0 (manifest
+ // "CTCGraphicAppearance_PrepareForDraw"; tail-jumped with the caller's argument slot).
+@@ -13,13 +13,15 @@
+ // Shape: one null test, then the sibling-call `jmp` (void forwarder with the same argument).
+ class CEnginePrimitivePrepareInfo;
+ 
+-struct CTCGraphicAppearance {
+-    void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 0x004BE4E0
++namespace NGraphicAppearance {
++class CTCGraphicAppearance { public:
++    void Draw(const CEnginePrimitivePrepareInfo& info);   // 0x004BE4E0
+ };
++}
+ 
+ class CThing { public:
+     unsigned char         _pad[0x64];
+-    CTCGraphicAppearance* PTCGraphicAppearance;             // +0x64
++    NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance;             // +0x64
+ };
+ 
+ // NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared CTCBase (its engine header under the landed
+@@ -35,7 +37,7 @@
+ 
+ void CTCDriverBase::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
+ {
+-    CTCGraphicAppearance* appearance = ParentThing->PTCGraphicAppearance;
++    NGraphicAppearance::CTCGraphicAppearance* appearance = ParentThing->PTCGraphicAppearance;
+     if (appearance != 0)
+-        appearance->DrawPreparePrimitivesForRendering(info);
+-}
+\ No newline at end of file
++        appearance->Draw(info);
++}

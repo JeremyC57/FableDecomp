@@ -1,12 +1,12 @@
 // CReplaceSerialise<CFileFormatHeightMapCell,COldFileFormatHeightMapCell6>::ReadFromFile(CAFile& file, CASuspendableProcess* process) -- read one height-map cell record, upgrading an older record version to version 7
-// Leaf: ReadFromFile
+// Leaf: ?ReadFromFile@?$CReplaceSerialise@VCFileFormatHeightMapCell@@VCOldFileFormatHeightMapCell6@@@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008275B0, 215 bytes, `__fastcall`, `ret 8`; FableWin.pdb
 //   ?ReadFromFile@?$CReplaceSerialise@VCFileFormatHeightMapCell@@VCOldFileFormatHeightMapCell6@@@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z;
 //   caller 0x00821FDE. Old-size chain: CReplaceSerialise<COldFileFormatHeightMapCell6,...>::GetMaxSize 0x00826560 (out of line),
 //   ConvertToThisVersion 0x008273D0.
 // Layout: Ego_r.pdb CFileFormatHeightMapCell, 0x15 bytes packed (Height +5 .. NavPreferred +0x14); the copy over *this is the
 //   implicit operator= (five dwords and a byte).
-// Callees: CAFile::ReadVar<int> 0x00516D90, CAFile::ReadVar<unsigned char> 0x00516E10, CAFile virtual slots 7 (+0x1C, the
+// Callees: CAFile::ReadVar<unsigned long> 0x00516D90, CAFile::ReadVar<unsigned char> 0x00516E10, CAFile virtual slots 7 (+0x1C, the
 //   position), 5 (+0x14, seek back) and 3 (+0x0C, Read(void*, long, CASuspendableProcess*)), operator new[] 0x00BFEB22,
 //   operator delete[] 0x00BFEB1C, and the static __fastcall ConvertToThisVersion(void*) named below.
 // Body: read the record length, peek the version byte and seek back; the current version is read straight over this record
@@ -19,17 +19,9 @@ class CASuspendableProcess;
 void* __cdecl operator new[](unsigned int size);         // 0x00BFEB22 (the lane <new> lacks it)
 void __cdecl operator delete[](void* block);              // 0x00BFEB1C
 
-class CAFile {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual void Read(void* buffer, long size, CASuspendableProcess* process);   // slot 3 (+0x0C)
-    virtual void v04();
-    virtual void SetPosition(long position);                                    // slot 5 (+0x14)
-    virtual void v06();
-    virtual long GetPosition();                                                 // slot 7 (+0x1C)
-    void ReadVar(int* value, CASuspendableProcess* process);                    // 0x00516D90 ReadVar<int>
-    void ReadVar(unsigned char* value, CASuspendableProcess* process);          // 0x00516E10 ReadVar<unsigned char>
-};
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CAFILE_READVAR_DECL
+#include "engine/CAFile.h"                              // ReadVar<unsigned long> 0x00516D90, ReadVar<unsigned char> 0x00516E10
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #pragma pack(push, 1)
@@ -50,11 +42,11 @@ public:
 
 template <class T, class TOld> void CReplaceSerialise<T, TOld>::ReadFromFile(CAFile& file, CASuspendableProcess* process)
 {
-    int length;
-    file.ReadVar(&length, process);
+    unsigned long length;
+    file.ReadVar(length, process);
     long position = file.GetPosition();
     unsigned char version;
-    file.ReadVar(&version, process);
+    file.ReadVar(version, process);
     file.SetPosition(position);
     if (version == GetClassVersionNumber())
     {

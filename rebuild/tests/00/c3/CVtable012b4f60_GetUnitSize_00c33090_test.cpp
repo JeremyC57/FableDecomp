@@ -1,4 +1,4 @@
-// Behaviour test for 0x00c33090 CVtable_012b4f60::GetUnitSize: the wrapped file's read unit: forwards to the file object's GetUnitSize (+4, slot 2)
+// Behaviour test for 0x00c33090 CForwardingAudioFile::GetUnitSize: the wrapped file's read unit: forwards to the file object's GetUnitSize (+4, slot 2)
 // Self-contained: a recording file object stands in for the wrapped outside file.
 #include <stdio.h>
 
@@ -13,16 +13,16 @@ public:
     virtual ~CUnprovenFileObject_012b4f60() { }
 };
 
-class CVtable_012b4f60 {
+class CForwardingAudioFile {
 public:
-    explicit CVtable_012b4f60(CUnprovenFileObject_012b4f60* file) : m_pFile(file), m_pOwner(0) { }
-    virtual ~CVtable_012b4f60() { }
+    explicit CForwardingAudioFile(CUnprovenFileObject_012b4f60* file) : m_pFile(file), m_pOwner(0) { }
+    virtual ~CForwardingAudioFile() { }
     virtual unsigned long GetUnitSize();
     CUnprovenFileObject_012b4f60* m_pFile;
     void* m_pOwner;
 };
 
-unsigned long CVtable_012b4f60::GetUnitSize()
+unsigned long CForwardingAudioFile::GetUnitSize()
 {
     return m_pFile->GetUnitSize();
 }
@@ -31,7 +31,7 @@ int main()
 {
     int ok = 1;
     CUnprovenFileObject_012b4f60 file;
-    CVtable_012b4f60 h(&file);
+    CForwardingAudioFile h(&file);
     file.unit = 2048;
     if (h.GetUnitSize() != 2048 || file.last != 2) ok = 0;
     if (!ok) { printf("00c33090_TEST FAIL\n"); return 1; }

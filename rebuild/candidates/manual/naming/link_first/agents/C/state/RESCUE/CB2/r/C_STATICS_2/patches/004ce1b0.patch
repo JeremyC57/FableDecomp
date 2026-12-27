@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/4c/CSubtitledMessage_AddMasterShotCameraTagFromText_004ce1b0.cpp b/rebuild/src/compiled/00/4c/CSubtitledMessage_AddMasterShotCameraTagFromText_004ce1b0.cpp
+index 926b2da..fadb964 100644
+--- a/rebuild/src/compiled/00/4c/CSubtitledMessage_AddMasterShotCameraTagFromText_004ce1b0.cpp
++++ b/rebuild/src/compiled/00/4c/CSubtitledMessage_AddMasterShotCameraTagFromText_004ce1b0.cpp
+@@ -32,7 +32,7 @@ class CCRCSymbolMap {
+ public:
+     bool FindSymbol(const CCharString& name, long& value) const;   // 0x00A38420
+ };
+-extern CCRCSymbolMap g_MiscDefTypesSymbolMap;           // 0x013B8A54
++namespace { extern CCRCSymbolMap AttitudeSymbols; }           // 0x013B8A54
+ 
+ // Enumerators: installed-game misc_def_types.h, landed spelling (0x00712340 / 0x00719A70).
+ enum EConversationProtagonist { CONVERSATION_PROTAGONIST_NONE = 0, CONVERSATION_PROTAGONIST_SPEAKER = 1, CONVERSATION_PROTAGONIST_SPEAKEE = 2 };
+@@ -80,16 +80,16 @@ bool CSubtitledMessage::AddMasterShotCameraTagFromText(float time, const CCharSt
+     CCharString third = parser.ReadAsStringUntilString(")");
+     if (!parser.SkipPastNextItemIfIs(")"))
+         return false;
+-    if (g_MiscDefTypesSymbolMap.FindSymbol(first, position)) {
++    if (AttitudeSymbols.FindSymbol(first, position)) {
+         tag.CameraPosition = (EConversationCameraPosition)position;
+-        if (!g_MiscDefTypesSymbolMap.FindSymbol(second, focus))
++        if (!AttitudeSymbols.FindSymbol(second, focus))
+             return false;
+         tag.CameraFocusPosition = (EConversationCameraFocus)focus;
+         tag.CameraZoomType = CONVERSATION_CAMERA_NO_ZOOM;
+         tag.CameraView = CONVERSATION_CAMERA_VIEW_MEDIUM;
+         if (third != "") {
+             long view;
+-            if (g_MiscDefTypesSymbolMap.FindSymbol(third, view))
++            if (AttitudeSymbols.FindSymbol(third, view))
+                 tag.CameraView = (EConversationCameraView)view;
+             else
+                 return false;

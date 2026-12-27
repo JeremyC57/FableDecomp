@@ -1,0 +1,6 @@
+005ed240.obj ??_7CScriptModuleBase@NCameraModes@@6B@ retail 01255f74 slots 9 OK notes 0
+  0 OK 005ed150 ??_ECScriptModuleBase@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (55)
+005ed240.obj ??_7CScriptModuleTavernGame@NCameraModes@@6B@ retail 01255fc4 slots 9 OK notes 0
+  0 OK 005ed420 ??_ECScriptModuleTavernGame@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next dword 0069004d is in .text but no manifest function start (A4.1)
+GATE2 OK

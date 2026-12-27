@@ -1,0 +1,4 @@
+address	head_table	emitter	emitter_table
+009236c0	??_7CIntelligentPointerThingObject@@6B@	009236c0	??_7?$CIntelligentPointer@VCThingObject@@@@6B@
+006df7c0	??_7CBaseIntelligentPointer@@6B@	00a01c50	??_7CBaseIntelligentPointer@@6B@
+006df7c0	??_7CCreatureActionBase@@6B@	00693ef0	??_7CCreatureActionBase@@6B@

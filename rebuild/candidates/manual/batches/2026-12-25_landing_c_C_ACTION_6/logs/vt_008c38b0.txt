@@ -1,0 +1,7 @@
+008c38b0.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+008c38b0.obj ??_7CCombatAction_WillForcePushInto@@6B@ retail 012804fc slots 81 OK notes 0
+  0 OK 008c3b50 ??_ECCombatAction_WillForcePushInto@@UAEPAXI@Z ??_G bytes EQ (30)
+008c38b0.obj ??_7CCreatureAction_OnGenerate@@6B@ retail 01268dec slots 81 OK notes 0
+  0 OK 0074ddf0 ??_ECCreatureAction_OnGenerate@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

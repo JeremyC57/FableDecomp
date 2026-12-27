@@ -1,0 +1,63 @@
+--- a/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScript_CQAwakeningTheOracleScript_00cfad30.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScript_CQAwakeningTheOracleScript_00cfad30.cpp
+@@ -17,6 +17,7 @@
+ 
+ class CGameScriptInterfaceBase;
+ class CScriptDataBase;
++class CPersistContext;
+ class CScriptThing;
+ class CCharString {                                         // 4 bytes
+ public:
+@@ -95,35 +96,31 @@
+     _Rep_type _M_t;
+     map() : _M_t(C(), A()) { }
+ };
+-template <class T> class _Vector_base {
++template <class T, class A = allocator<T> > class _Vector_base {
+ public:
+     T*                                       _M_start;          // +0
+     T*                                       _M_finish;         // +4
+     _STLP_alloc_proxy<T*, T, allocator<T> >  _M_end_of_storage; // +8
+     _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0) { }
+ };
+-template <class T> class vector : public _Vector_base<T> {
++template <class T, class A = allocator<T> > class vector : public _Vector_base<T, A> {
+ public:
+-    vector() : _Vector_base<T>(allocator<T>()) { }
++    vector() : _Vector_base<T, A>(allocator<T>()) { }
+ };
+ } // namespace std
+ 
+-class CScriptBase { public:                                        // 0x40 bytes, the quest-script root
+-    virtual ~CScriptBase();
+-    unsigned char _body[0x3c];                              // +0x04..+0x3f
+-    CScriptBase();                                          // 0x00CB8110
+-};
+-template <class TData>
+-struct __declspec(novtable) CLevelScriptBase : CScriptBase {
+-    CGameScriptInterfaceBase* Game;                         // +0x40
+-    TData*                    MasterScriptData;             // +0x44
+-    CLevelScriptBase(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), MasterScriptData((TData*)data) { }
+-};
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CLEVELSCRIPTBASE
++#include "engine/CLevelScriptBase.h"
+ 
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CQ_AwakeningTheOracleScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
++    virtual void RegisterMain();                        // slot 1
++    virtual void Main();                                // slot 2
++    virtual void Init();                                // slot 3
++    virtual void OnPersist(CPersistContext&);           // slot 4
+     bool MissionSucceeded;                                  // +0x48
+     bool PlayedOpeningCS;
+     bool PlayedLostBayCS;
+@@ -152,4 +149,4 @@
+     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+ {
+ }
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,6 @@
+00c152b0	C|
+00c152c0	C|
+00c152d0	C|
+00c152f0	C|
+00c15310	C|
+00c08b80	C|as before; only a small class PKCDeferredBank is added, which the shared header no longer gives to this test

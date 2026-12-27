@@ -1,0 +1,21 @@
+# leaf ??_GCLoadMessageList@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSequence@CLoadMessage@@QBEABKXZ
+EQ	EQ	00c30ab0	a2,b,c	pickany	7	7	n	n	??1?$PKCTRList@UCLoadMessage@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c30bd0	a2,b,c	pickany	7	7	n	n	??1?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAE@XZ
+EQ	EQ	00c30ac0	c	pickany	18	18	n	n	??0?$PKCTRList@UCLoadMessage@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c30bb0	b,c	pickany	30	30	n	n	??_G?$PKCTRList@UCLoadMessage@@@@UAEPAXI@Z
+EQ	EQ	00c30e20	a,b,c	pickany	73	73	y	y	??1CLoadMessageList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L753
+EQ	EQ	01214018	a2	static	10	-	n	y	__ehhandler$??1CLoadMessageList@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c30db0	b,c	pickany	30	30	n	n	??_G?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAEPAXI@Z
+EQ	EQ	00c30dd0	b,c	pickany	79	79	n	n	??0CLoadMessageList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L799
+EQ	EQ	01213ff8	a2	static	10	-	n	n	__ehhandler$??0CLoadMessageList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCLoadMessageList@?A0x2ea36174@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L826
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L852
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCLoadMessageList@?A0x2ea36174@@YAXXZ

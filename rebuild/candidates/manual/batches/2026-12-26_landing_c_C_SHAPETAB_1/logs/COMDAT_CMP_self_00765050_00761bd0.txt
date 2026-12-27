@@ -1,0 +1,9 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	6753dac0bbe33245f0526c94ed0a82340ed2b2fa	6753dac0bbe33245f0526c94ed0a82340ed2b2fa	same
+relocs	3	3	same
+  reloc	+5	type 6	??_7CShape@NShape@@6B@
+  reloc	+12	type 20	_free
+  reloc	+22	type 20	_free
+IDENTICAL

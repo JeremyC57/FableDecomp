@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeConversation_FrameUpdate_008d9350.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeConversation_FrameUpdate_008d9350.cpp
+@@ -37,15 +37,12 @@
+     void SetCurrentGroupName(const CCharString& group); // 0x0073DFF0
+ };
+ 
+-struct CModeBase {                           // CTCCreatureModeManager::CModeBase, retail 0x1c
+-    virtual void v00();
+-    CThing* ParentThing;                     // +4
+-    unsigned char _body[0x14];               // WeaponBasedFilter, FramesBeforeRemovingSelf, Active
+-    void FrameUpdate();                      // 0x0073AC50
+-};
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/CTCCreatureModeManager.h"
+ 
+ namespace NCreatureMode {
+-struct CModeConversation : CModeBase {       // vtable 0x01285990
++struct CModeConversation : CTCCreatureModeManager::CModeBase {       // vtable 0x01285990
+     EConversationAttitude CurrentAttitude;   // +0x1c
+     EConversationAttitude InitialAttitude;   // +0x20
+     CAnimFilterOfGroup Filter;               // +0x24
+@@ -57,7 +54,7 @@
+ void NCreatureMode::CModeConversation::FrameUpdate()
+ {
+     const CTCTalk* talk;
+-    if (ParentThing->PeekTC(TCI_TALK, &talk)) {
++    if (ParentThing.PeekTC(TCI_TALK, &talk)) {
+         EConversationAttitude attitude = talk->GetAttitude();
+         if (attitude != CurrentAttitude) {
+             CurrentAttitude = attitude;
+@@ -65,5 +62,5 @@
+             ResetIdleAnim = true;
+         }
+     }
+-    CModeBase::FrameUpdate();
+-}
+\ No newline at end of file
++    CTCCreatureModeManager::CModeBase::FrameUpdate();
++}

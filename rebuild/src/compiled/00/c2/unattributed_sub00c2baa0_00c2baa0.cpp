@@ -8,12 +8,9 @@
 // Virtual forwarder: the one argument becomes `this` of a __fastcall call @ 0x00C37BF0 with no
 // further arguments; this object is not read. Callee names are kept from the manifest only when the
 // label is unique. One of 11 bodies of this shape.
+#include "libpk/CEmitterVisitors.h"
 struct CTextSlider {
     void OnDeactivate();                         // 0x00C37BF0
-};
-
-struct CEmitterDeactivateVisitor {
-    virtual void Invoke(void* item);
 };
 
 void CEmitterDeactivateVisitor::Invoke(void* item)

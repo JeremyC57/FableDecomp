@@ -1,0 +1,5 @@
+00982550.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00982550.obj ??_7CCreatureAction_SendMessage@@6B@ retail 0129947c slots 70 OK notes 0
+  0 OK 00982550 ??_ECCreatureAction_SendMessage@@UAEPAXI@Z ??_G bytes EQ (73)
+GATE2 OK

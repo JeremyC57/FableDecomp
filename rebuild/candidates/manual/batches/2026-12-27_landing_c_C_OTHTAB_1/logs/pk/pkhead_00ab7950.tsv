@@ -1,0 +1,5 @@
+# leaf ??_GCJoystickDX@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CJoystick@@QAE@XZ
+EQ	EQ	009e4980	b,c	pickany	30	30	n	n	??_GCJoystick@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CJoystickDX@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?MakeOne_00ab7950@@YAPAXXZ

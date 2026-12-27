@@ -1,0 +1,14 @@
+LEAFEQ_SITE 012153b5 section 1 +0x3b: ??1CRoot_00c44f80@@QAE@XZ -> ??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ, retail 0x00c45210; elsewhere ??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 1 of 1
+LEAFEQ_EH funclet: label $L650 in HEAD, $L4172 in new, at section 1 (.text$x) +0xb
+LEAFEQ_EH map line used: ??1CAmbientEmitter@@QAE@XZ -> ??1CAmbientEmitter@@QAE@XZ
+LEAFEQ_EH map line used: ??1CContainerA_00c44f80@@QAE@XZ -> ??1CAmbientEventList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainerB_00c44f80@@QAE@XZ -> ??1CAmbientSoundList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CLast_00c44f80@@QAE@XZ -> ??1CPKArray@@QAE@XZ
+LEAFEQ_EH map line used: ??1CRoot_00c44f80@@QAE@XZ -> ??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerA_00c44f80@@6B@ -> ??_7CAmbientEventList@@6B@
+LEAFEQ_EH map line used: ??_7CContainerB_00c44f80@@6B@ -> ??_7CAmbientSoundList@@6B@
+LEAFEQ_EH map line used: ??_7CRoot_00c44f80@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CAmbientEmitter@@QAE@XZ -> __ehhandler$??1CAmbientEmitter@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 5 in HEAD, 12 in new
+LEAFEQ PASS (--eh: leaf 168 bytes, 2 tied and 0 named sections, 149 bytes, 29 relocations, 9 map lines used)

@@ -10,6 +10,11 @@ class CLocalDetailPrimitiveRepeatedMesh : public CLocalDetailPrimitiveBase {
 public:
     CLocalDetailPrimitiveRepeatedMesh(const CLocalDetailObjectCollectionType*, CLocalDetailCacheMap*);
     virtual ~CLocalDetailPrimitiveRepeatedMesh();
+#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEREPEATEDMESH_DELETE
+    // Opt-in: both names stand in FableWin.pdb; expanded in 0x00BFBC50.
+    static void __fastcall operator delete(void* block, CMovableResource* owner);
+    static void __fastcall operator delete(void* block) { operator delete(block, (CMovableResource*)0); }
+#endif
     virtual void AddObjectsToPrimitiveRenderer();
     virtual LOCAL_DETAIL_PRIMITIVE_TYPE GetType() const;
     virtual bool Load(CDataInputStream& stream);
@@ -27,7 +32,7 @@ private:
     float* LandscapeNormalArray;
     CEnginePrimitiveHandle PrimitiveHandle;
 };
-FABLE_STATIC_ASSERT(sizeof(CLocalDetailPrimitiveRepeatedMesh) == 0x60);
-FABLE_STATIC_ASSERT(sizeof(NEnginePrimitiveManagerRepeatedStaticMeshes::CSubsectionElement) == 0x50);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CLocalDetailPrimitiveRepeatedMesh) == 0x60);
+FABLE_STATIC_ASSERT_AT(31, sizeof(NEnginePrimitiveManagerRepeatedStaticMeshes::CSubsectionElement) == 0x50);
 #endif
 #endif

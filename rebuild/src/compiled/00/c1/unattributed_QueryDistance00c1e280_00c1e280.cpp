@@ -1,31 +1,21 @@
-// CPathFinding_00c1e280::QueryDistance() -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the sum of three out-of-line queries on the object at +4: its member at +8 (@ 0x00C2D920), then two of its own (@ 0x00C1E9F0, @ 0x00C1E9C0); accumulated in esi
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Vendor naming wave V1 (one address, one name): 0x00C1E9F0 ?GetAlignedDuration@CSequenceClient00c1e9f0@@QAEJXZ (was ?Second@CTarget_00c1e280@@QAEJXZ); 0x00C1E9C0 ?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ (was ?First@CTarget_00c1e280@@QAEJXZ)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1E280, oracle length 119 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; push edi ; mov edi,ecx ; push offset g_lock ; lea ecx,[esp+0Ch] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[edi+4] ; add ecx,8 ; mov dword ptr [esp+18h],0 ; call CSub::Count ; mov ecx,[edi+4] ; mov esi,eax ; call CTarget::First ; mov ecx,[edi+4] ; add esi,eax ; call CTarget::Second ; lea ecx,[esp+8] ; add esi,eax ; mov dword ptr [esp+18h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+10h] ; pop edi ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret
-// Left-to-right evaluation of the three-term sum, the object pointer reloaded for each call.
-// The manifest label is propagated; the class is named by address.
+// CDriver::CalculateNumBytesToHold16BitData() -- under the library lock: the size of the sample as 16-bit PCM, with the bytes before and behind it that a read of whole disc blocks brings along
+// Leaf: ?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1E280, 119 bytes.
+// Identity: slot 0 of the class table 0x012B33F0. The class implements LHA::CDriver: its table has the five slots of the interface (class records of FableWin.pdb and Ego_r.pdb),
+//   in the same order, and the custom driver interface hands the object out as LHA::CDriver*. The name of the function is the interface's; the class name is descriptive.
+// Naming (kit C_DRIVERTAB_1, 2026-12-26): the self was ?QueryDistance@CPathFinding_00c1e280@@QAEJXZ.
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+#define FABLE_RETAIL_SAMPLE_PLAYBACK_PASS33
+#define FABLE_RETAIL_STREAM_SAMPLE_BLOCKS_PASS33
 #include "libpk/PKCProtectionInstance.h"
+#include "libpk/CCustomDriver.h"
 extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
-
-struct CSub_00c1e280 { long Count(); };    // 0x00C2D920
-
-struct CSequenceClient00c1e9f0 {
-    unsigned char _pad[8];
-    CSub_00c1e280 m_sub;                   // +8
-    long GetSequencePhase();                          // 0x00C1E9F0
-    long GetAlignedDuration();                         // 0x00C1E9C0
-};
-
-struct CPathFinding_00c1e280 {
-    unsigned char _pad[4];
-    CSequenceClient00c1e9f0* m_pTarget;           // +4
-    long QueryDistance();
-};
-
-long CPathFinding_00c1e280::QueryDistance()
+int CDriver::CalculateNumBytesToHold16BitData()
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    return m_pTarget->m_sub.Count() + m_pTarget->GetSequencePhase() + m_pTarget->GetAlignedDuration();
+    return m_pSample->m_format.GetPCMBufferSize() + m_pSample->GetStreamBlockPadding() + m_pSample->GetStreamBlockPrefix();
 }

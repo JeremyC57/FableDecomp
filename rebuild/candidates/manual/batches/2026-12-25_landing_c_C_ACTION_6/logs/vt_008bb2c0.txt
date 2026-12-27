@@ -1,0 +1,3 @@
+008bb2c0.obj ??_7CCreatureAction_BuildWillForceSpell@@6B@ retail 0127b674 slots 81 OK notes 0
+  0 OK 008bdd20 ??_ECCreatureAction_BuildWillForceSpell@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

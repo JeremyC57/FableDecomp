@@ -1,0 +1,29 @@
+diff --git a/rebuild/src/compiled/00/4e/CBoastingPodiumDef_Copy_004e0a4e.cpp b/rebuild/src/compiled/00/4e/CBoastingPodiumDef_Copy_004e0a4e.cpp
+index 00b932c..e552bef 100644
+--- a/rebuild/src/compiled/00/4e/CBoastingPodiumDef_Copy_004e0a4e.cpp
++++ b/rebuild/src/compiled/00/4e/CBoastingPodiumDef_Copy_004e0a4e.cpp
+@@ -1,15 +1,11 @@
+-class CDefClassBase { public:
+-    int pad[10];
+-    unsigned int field28; // 0x28
+-    CDefClassBase& operator=(const CDefClassBase& other); // __fastcall base copy (external)
+-};
+-
+-class CBoastingPodiumDef : public CDefClassBase { public:
+-    void Copy(const CDefClassBase* src);
+-};
++// public: virtual void __thiscall CBoastingPodiumDef::Copy(CDefClassBase const *)
++// Leaf: ?Copy@CBoastingPodiumDef@@UAEXPBVCDefClassBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E0A4E.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CBoastingPodiumDef.h"
+ 
+ void CBoastingPodiumDef::Copy(const CDefClassBase* src)
+ {
+-    CDefClassBase::operator=(*(const CDefClassBase*)(src));
+-    this->field28 = src->field28;
+-}
+\ No newline at end of file
++    *this = *(const CBoastingPodiumDef*)src;
++}

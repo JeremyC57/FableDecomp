@@ -58,7 +58,7 @@ bool __fastcall CTCInventoryItem::CacheDef(long defIndex)
         if (thingDef->GetSubDef(&itemDef)) {
             MostRecentDefIndexCached = defIndex;
             MostRecentThingDef = thingDef;
-            s_CachedItemDef = itemDef;
+            MostRecentInventoryItemDef = itemDef;
             return true;
         }
     }

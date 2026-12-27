@@ -1,0 +1,191 @@
+addr       parity           behav  name
+00c2ad20   MATCH            PASS   MorphToArray
+00c2ada0   MATCH            PASS   GetFirst
+00c2add0   MATCH            PASS   Reserve
+00c2ae40   MATCH            PASS   MorphToTree
+00c2aec0   MATCH            PASS   GetLast
+00c2aef0   MATCH            PASS   GetCount
+00c2b300   MATCH            PASS   IsEqual
+00c2b360   MATCH            PASS   IsKeyLess
+00c2b460   MATCH            PASS   IsEqual
+00c2b4c0   MATCH            PASS   IsKeyLess
+00c2b5c0   MATCH            PASS   IsEqual
+00c2b620   MATCH            PASS   IsKeyLess
+00c2b780   MATCH            PASS   IsLess
+00c2c1c0   MATCH            PASS   TransferAllFrom
+00c2c380   MATCH            PASS   FindByKey
+00c2c3e0   MATCH            PASS   IsKeyEqual
+00c2ff50   MATCH            PASS   FindByKey
+00c2ffb0   MATCH            PASS   IsKeyEqual
+00c30d10   MATCH            PASS   FindByKey
+00c30d70   MATCH            PASS   IsKeyEqual
+00c369f0   MATCH            PASS   FindByKey
+00c36a50   MATCH            PASS   IsKeyEqual
+00c37530   MATCH            PASS   IsEqual
+00c381c0   MATCH            PASS   IsEqual
+00c38220   MATCH            PASS   IsKeyLess
+00c3af20   MATCH            PASS   FindByKey
+00c3af90   RELOCATION_MATCH PASS   IsKeyEqual
+00c454d0   MATCH            PASS   IsLess
+00c47b80   MATCH            PASS   IsLess
+01215420   RELOCATION_MATCH PASS   Unwind@01215420
+01215730   RELOCATION_MATCH PASS   Unwind@01215730
+
+WINS: 31
+  00c2ad20 MATCH PKCTRList<CSoundResource>::?MorphToArray@?$PKCTRList@UCSoundResource@@@@UAEXXZ
+  00c2ada0 MATCH PKCTRList<CSoundResource>::?GetFirst@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@XZ
+  00c2add0 MATCH PKCTRList<CSoundResource>::?Reserve@?$PKCTRList@UCSoundResource@@@@UAEXJ@Z
+  00c2ae40 MATCH PKCTRList<CResourceWorld>::?MorphToTree@?$PKCTRList@UCResourceWorld@@@@UAEXXZ
+  00c2aec0 MATCH PKCTRList<CResourceWorld>::?GetLast@?$PKCTRList@UCResourceWorld@@@@UAEPAUCResourceWorld@@XZ
+  00c2aef0 MATCH PKCTRList<CResourceWorld>::?GetCount@?$PKCTRList@UCResourceWorld@@@@UAEJXZ
+  00c2b300 MATCH PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::?IsEqual@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c2b360 MATCH PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::?IsKeyLess@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c2b460 MATCH PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>::?IsEqual@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+  00c2b4c0 MATCH PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>::?IsKeyLess@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+  00c2b5c0 MATCH PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>::?IsEqual@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+  00c2b620 MATCH PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>::?IsKeyLess@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+  00c2b780 MATCH PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::?IsLess@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+  00c2c1c0 MATCH PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>::?TransferAllFrom@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEXPAV?$PKCTRList@VCSoundEmitter@@@@@Z
+  00c2c380 MATCH PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>::?FindByKey@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAEPAVCSoundEmitter@@ABQAUCEmitterSource@@@Z
+  00c2c3e0 MATCH PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>::?IsKeyEqual@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c2ff50 MATCH PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>::?FindByKey@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAEPAUSSampleHeader@@ABK@Z
+  00c2ffb0 MATCH PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>::?IsKeyEqual@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c30d10 MATCH PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>::?FindByKey@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAEPAUCLoadMessage@@ABK@Z
+  00c30d70 MATCH PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>::?IsKeyEqual@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+  00c369f0 MATCH PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>::?FindByKey@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAEPAVCAmbientEmitter@@ABQAUCAmbientDef@@@Z
+  00c36a50 MATCH PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>::?IsKeyEqual@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c37530 MATCH PKCTRUnkeyedList<CResourceWorld>::?IsEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+  00c381c0 MATCH PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>::?IsEqual@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+  00c38220 MATCH PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>::?IsKeyLess@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+  00c3af20 MATCH PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>::?FindByKey@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAUSDriverIndexNode@@ABK@Z
+  00c3af90 RELOCATION_MATCH PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>::?IsKeyEqual@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+  00c454d0 MATCH PKCTRUnkeyedList<CSoundResource>::?IsLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+  00c47b80 MATCH PKCTRUnkeyedList<CAmbientChannel>::?IsLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+  01215420 RELOCATION_MATCH _global::Unwind@01215420
+  01215730 RELOCATION_MATCH _global::Unwind@01215730
+addr       parity           behav  name
+00c2ad30   MATCH            PASS   MorphToTree
+00c2adb0   MATCH            PASS   GetLast
+00c2ade0   MATCH            PASS   GetCount
+00c2ae90   MATCH            PASS   Add
+00c2aed0   MATCH            PASS   GetItemByIndex
+00c2b270   MATCH            PASS   TransferAllFrom
+00c2b320   MATCH            PASS   IsLess
+00c2b3d0   MATCH            PASS   TransferAllFrom
+00c2b480   MATCH            PASS   IsLess
+00c2b530   MATCH            PASS   TransferAllFrom
+00c2b5e0   MATCH            PASS   IsLess
+00c2b730   MATCH            PASS   FindByKey
+00c2b7b0   MATCH            PASS   IsKeyEqual
+00c2c230   MATCH            PASS   FindByKey
+00c2c3a0   MATCH            PASS   IsEqual
+00c2c400   MATCH            PASS   IsKeyLess
+00c2ff70   MATCH            PASS   IsEqual
+00c2ffd0   MATCH            PASS   IsKeyLess
+00c30d30   MATCH            PASS   IsEqual
+00c30d90   MATCH            PASS   IsKeyLess
+00c36a10   MATCH            PASS   IsEqual
+00c36a70   MATCH            PASS   IsKeyLess
+00c37550   MATCH            PASS   IsLess
+00c381e0   MATCH            PASS   IsLess
+00c3ab20   MATCH            PASS   GetKey
+00c3af40   RELOCATION_MATCH PASS   IsEqual
+00c3afb0   RELOCATION_MATCH PASS   IsKeyLess
+00c47af0   MATCH            PASS   TransferAllFrom
+01214600   RELOCATION_MATCH PASS   Unwind@01214600
+01215440   RELOCATION_MATCH PASS   Unwind@01215440
+
+WINS: 30
+  00c2ad30 MATCH PKCTRList<CSoundResource>::?MorphToTree@?$PKCTRList@UCSoundResource@@@@UAEXXZ
+  00c2adb0 MATCH PKCTRList<CSoundResource>::?GetLast@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@XZ
+  00c2ade0 MATCH PKCTRList<CSoundResource>::?GetCount@?$PKCTRList@UCSoundResource@@@@UAEJXZ
+  00c2ae90 MATCH PKCTRList<CResourceWorld>::?Add@?$PKCTRList@UCResourceWorld@@@@UAEXPAUCResourceWorld@@@Z
+  00c2aed0 MATCH PKCTRList<CResourceWorld>::?GetItemByIndex@?$PKCTRList@UCResourceWorld@@@@UAEPAUCResourceWorld@@J@Z
+  00c2b270 MATCH PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::?TransferAllFrom@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+  00c2b320 MATCH PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::?IsLess@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c2b3d0 MATCH PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>::?TransferAllFrom@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCResourceWorld@@@@@Z
+  00c2b480 MATCH PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>::?IsLess@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+  00c2b530 MATCH PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>::?TransferAllFrom@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEXPAV?$PKCTRList@UCResourceWorld@@@@@Z
+  00c2b5e0 MATCH PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>::?IsLess@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+  00c2b730 MATCH PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::?FindByKey@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEPAUCGridCursor@@ABM@Z
+  00c2b7b0 MATCH PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::?IsKeyEqual@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+  00c2c230 MATCH PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>::?FindByKey@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEPAVCSoundEmitter@@ABVCEmitterKey@@@Z
+  00c2c3a0 MATCH PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>::?IsEqual@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c2c400 MATCH PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>::?IsKeyLess@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c2ff70 MATCH PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>::?IsEqual@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c2ffd0 MATCH PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>::?IsKeyLess@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c30d30 MATCH PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>::?IsEqual@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+  00c30d90 MATCH PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>::?IsKeyLess@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+  00c36a10 MATCH PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>::?IsEqual@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c36a70 MATCH PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>::?IsKeyLess@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c37550 MATCH PKCTRUnkeyedList<CResourceWorld>::?IsLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+  00c381e0 MATCH PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>::?IsLess@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+  00c3ab20 MATCH SDriverIndexNode::?GetKey@SDriverIndexNode@@QBEABKXZ
+  00c3af40 RELOCATION_MATCH PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>::?IsEqual@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+  00c3afb0 RELOCATION_MATCH PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>::?IsKeyLess@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+  00c47af0 MATCH PKCTRUnkeyedList<CAmbientChannel>::?TransferAllFrom@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z
+  01214600 RELOCATION_MATCH _global::Unwind@01214600
+  01215440 RELOCATION_MATCH _global::Unwind@01215440
+addr       parity           behav  name
+00c2ad80   MATCH            PASS   Add
+00c2adc0   MATCH            PASS   GetItemByIndex
+00c2ae30   MATCH            PASS   MorphToArray
+00c2aeb0   MATCH            PASS   GetFirst
+00c2aee0   MATCH            PASS   Reserve
+00c2b2e0   MATCH            PASS   FindByKey
+00c2b340   MATCH            PASS   IsKeyEqual
+00c2b440   MATCH            PASS   FindByKey
+00c2b4a0   MATCH            PASS   IsKeyEqual
+00c2b5a0   MATCH            PASS   FindByKey
+00c2b600   MATCH            PASS   IsKeyEqual
+00c2b750   MATCH            PASS   IsEqual
+00c2b7e0   MATCH            PASS   IsKeyLess
+00c2c310   MATCH            PASS   TransferAllFrom
+00c2c3c0   MATCH            PASS   IsLess
+00c2fee0   MATCH            PASS   TransferAllFrom
+00c2ff90   MATCH            PASS   IsLess
+00c30ca0   MATCH            PASS   TransferAllFrom
+00c30d50   MATCH            PASS   IsLess
+00c36980   MATCH            PASS   TransferAllFrom
+00c36a30   MATCH            PASS   IsLess
+00c374c0   MATCH            PASS   TransferAllFrom
+00c381a0   MATCH            PASS   FindByKey
+00c38200   MATCH            PASS   IsKeyEqual
+00c3aeb0   MATCH            PASS   TransferAllFrom
+00c3af70   RELOCATION_MATCH PASS   IsLess
+00c454b0   MATCH            PASS   IsEqual
+00c47b60   MATCH            PASS   IsEqual
+01214620   RELOCATION_MATCH PASS   Unwind@01214620
+01215710   RELOCATION_MATCH PASS   Unwind@01215710
+
+WINS: 30
+  00c2ad80 MATCH PKCTRList<CSoundResource>::?Add@?$PKCTRList@UCSoundResource@@@@UAEXPAUCSoundResource@@@Z
+  00c2adc0 MATCH PKCTRList<CSoundResource>::?GetItemByIndex@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@J@Z
+  00c2ae30 MATCH PKCTRList<CResourceWorld>::?MorphToArray@?$PKCTRList@UCResourceWorld@@@@UAEXXZ
+  00c2aeb0 MATCH PKCTRList<CResourceWorld>::?GetFirst@?$PKCTRList@UCResourceWorld@@@@UAEPAUCResourceWorld@@XZ
+  00c2aee0 MATCH PKCTRList<CResourceWorld>::?Reserve@?$PKCTRList@UCResourceWorld@@@@UAEXJ@Z
+  00c2b2e0 MATCH PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::?FindByKey@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEPAUCSoundResource@@ABK@Z
+  00c2b340 MATCH PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::?IsKeyEqual@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c2b440 MATCH PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>::?FindByKey@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAEPAUCResourceWorld@@ABK@Z
+  00c2b4a0 MATCH PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>::?IsKeyEqual@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+  00c2b5a0 MATCH PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>::?FindByKey@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEPAUCResourceWorld@@ABQAX@Z
+  00c2b600 MATCH PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>::?IsKeyEqual@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+  00c2b750 MATCH PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::?IsEqual@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+  00c2b7e0 MATCH PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::?IsKeyLess@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+  00c2c310 MATCH PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>::?TransferAllFrom@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAEXPAV?$PKCTRList@VCSoundEmitter@@@@@Z
+  00c2c3c0 MATCH PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>::?IsLess@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c2fee0 MATCH PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>::?TransferAllFrom@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@USSampleHeader@@@@@Z
+  00c2ff90 MATCH PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>::?IsLess@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+  00c30ca0 MATCH PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>::?TransferAllFrom@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCLoadMessage@@@@@Z
+  00c30d50 MATCH PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>::?IsLess@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+  00c36980 MATCH PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>::?TransferAllFrom@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAEXPAV?$PKCTRList@VCAmbientEmitter@@@@@Z
+  00c36a30 MATCH PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>::?IsLess@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+  00c374c0 MATCH PKCTRUnkeyedList<CResourceWorld>::?TransferAllFrom@?$PKCTRUnkeyedList@UCResourceWorld@@@@UAEXPAV?$PKCTRList@UCResourceWorld@@@@@Z
+  00c381a0 MATCH PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>::?FindByKey@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEPAVCAmbientSource@@ABQAX@Z
+  00c38200 MATCH PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>::?IsKeyEqual@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+  00c3aeb0 MATCH PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>::?TransferAllFrom@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEXPAV?$PKCTRList@USDriverIndexNode@@@@@Z
+  00c3af70 RELOCATION_MATCH PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>::?IsLess@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+  00c454b0 MATCH PKCTRUnkeyedList<CSoundResource>::?IsEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+  00c47b60 MATCH PKCTRUnkeyedList<CAmbientChannel>::?IsEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+  01214620 RELOCATION_MATCH _global::Unwind@01214620
+  01215710 RELOCATION_MATCH _global::Unwind@01215710

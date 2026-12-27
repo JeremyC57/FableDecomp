@@ -1,0 +1,2227 @@
+diff --git a/rebuild/include/engine/CAFile.h b/rebuild/include/engine/CAFile.h
+--- a/rebuild/include/engine/CAFile.h
++++ b/rebuild/include/engine/CAFile.h
+@@ -25,6 +25,12 @@
+ #else
+ class CAFile : public CBaseClassNonCopyable {
+ #endif
++#ifdef FABLE_RETAIL_CAFILE_DEBUGREADONLYDRIVES
++    // Opt-in (kit E4_STATICS_2, rows 0x01223D40 0x0122A4F0): Ego_r.pdb and FableWin.pdb `dynamic initializer for 'CAFile::DebugReadOnlyDrives'', the
++    // private static set<char> that ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z copies to.
++private:
++    static std::set<char> DebugReadOnlyDrives;                             // 0x013BCA04
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CAFILE_ERRORCALLBACK
+     // Retail opt-in (Codex pass17): original static callback chain, donor02dd7c60..a0.
+diff --git a/rebuild/include/engine/CCRCSymbolMap.h b/rebuild/include/engine/CCRCSymbolMap.h
+--- a/rebuild/include/engine/CCRCSymbolMap.h
++++ b/rebuild/include/engine/CCRCSymbolMap.h
+@@ -13,6 +13,11 @@
+ class CCharString;
+ class CCRCSymbolMap : public CBaseClassNonCopyable {
+ public:
++#ifdef FABLE_RETAIL_CCRCSYMBOLMAP_CTOR
++    // Opt-in (kit E4_STATICS_2, rows 0x0121A630 0x01228DD0): ??0CCRCSymbolMap@@QAE@XZ and ??1CCRCSymbolMap@@UAE@XZ (Ego_r.pdb / FableWin.pdb), out of line.
++    CCRCSymbolMap();                                                       // 0x00A38500
++    virtual ~CCRCSymbolMap();                                              // 0x004D1D50
++#endif
+     void AddSymbolDirty(const CCharString&, long);
+ protected:
+     CVectorMap<unsigned long, long> SLONGMap;
+diff --git a/rebuild/src/compiled/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp b/rebuild/src/compiled/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp
+--- a/rebuild/src/compiled/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp
++++ b/rebuild/src/compiled/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp
+@@ -1,31 +1,9 @@
+-// CTreeOwner_00999e50::FreeTree(SNode*) -- recursive free of a child-linked (+0xc) / sibling-linked (+0x8) node list
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00999E50, oracle length 51 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov esi,[esp+0Ch] ; test esi,esi ; mov ebx,ecx ; je E ; push edi ; L: mov eax,[esi+0xc] ; push eax ; mov ecx,ebx ; call FreeTree ; mov edi,[esi+0x8] ; push esi ; call free ; add esp,4 ; test edi,edi ; mov esi,edi ; jne L ; pop edi ; E: pop esi ; pop ebx ; ret 4
+-// Walks a sibling list: recurses into each node's child list at +0xc, remembers the sibling at
+-// +0x8, frees the node (free @ 0x00BFEA14) and continues with the sibling. `this` is only
+-// needed for the recursive call. The manifest label (`LTextTreeWalkThrough::BuildTreeArray`) is
+-// propagated; the owner is named descriptively. One of 23 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
++// std::set<char>: _M_erase(_Rb_tree_node<char>* x) -- frees a subtree without rebalancing
++// Leaf: ?_M_erase@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEXPAU?$_Rb_tree_node@D@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00999E50, 51 bytes.
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ 
+-struct SNode {
+-    unsigned char _pad[0x8];
+-    SNode* m_next;                       // +0x8
+-    SNode* m_child;                       // +0xc
+-};
+-
+-struct CTreeOwner_00999e50 {
+-    void FreeTree_CTreeOwner_00999e50(SNode* node);
+-};
+-
+-void CTreeOwner_00999e50::FreeTree_CTreeOwner_00999e50(SNode* node)
+-{
+-    while (node) {
+-        FreeTree_CTreeOwner_00999e50(node->m_child);
+-        SNode* next = node->m_next;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::_M_erase(std::_Rb_tree_node<char>* x);
+diff --git a/rebuild/src/compiled/00/99/CTCCarryable_OnKill_00999f50.cpp b/rebuild/src/compiled/00/99/CTCCarryable_OnKill_00999f50.cpp
+--- a/rebuild/src/compiled/00/99/CTCCarryable_OnKill_00999f50.cpp
++++ b/rebuild/src/compiled/00/99/CTCCarryable_OnKill_00999f50.cpp
+@@ -1,41 +1,9 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: ?clear_00999f50@@YIXPAVCTCCarryable@@@Z
+-// Name: clear_00999f50 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (clear) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree::clear; later evidence replaces it.
+-//   The body is an instance of _Rb_tree<T>::clear (masked bytes equal to its named rows); T not determinable.
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::set<char>: clear() -- frees all nodes and resets the header
++// Leaf: ?clear@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00999F50, 51 bytes.
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
+-};
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00999e50(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall clear_00999f50(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00999e50(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::clear();
+diff --git a/rebuild/src/compiled/00/99/std__Rb_tree_base_node0x14_00999f90__Rb_tree_base_00999f90.cpp b/rebuild/src/compiled/00/99/std__Rb_tree_base_node0x14_00999f90__Rb_tree_base_00999f90.cpp
+--- a/rebuild/src/compiled/00/99/std__Rb_tree_base_node0x14_00999f90__Rb_tree_base_00999f90.cpp
++++ b/rebuild/src/compiled/00/99/std__Rb_tree_base_node0x14_00999f90__Rb_tree_base_00999f90.cpp
+@@ -1,17 +1,9 @@
+-// std::_Rb_tree_base<node0x14_00999f90>::_Rb_tree_base -- STLport _Rb_tree_base(const allocator&)
+-// Leaf: ??0_Rb_tree_base_node0x14_00999f90@std@@
+-// Renamed (fistp2, 2026-10-24) from CRetailBlock0x14::CRetailBlock0x14 @ 00/99/CRetailBlock0x14_CRetailBlock0x14_00999f90.cpp: STLport _Rb_tree_base(const allocator&): nulls the head and malloc's one 0x14-byte head node (the same node size as the _Rb_tree constructors of that family); called from the two-argument _Rb_tree(comp, alloc) constructors that the map() default constructors use; value type not recoverable, so the name carries the node size and the address
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00999F90, 27 bytes.
+-extern "C" void* __cdecl malloc(unsigned int size);
+-struct CRetailAllocator { };                      // empty by-value allocator argument (ret 4)
+-namespace std {
+-struct _Rb_tree_base_node0x14_00999f90 {
+-    unsigned char* head;
+-    _Rb_tree_base_node0x14_00999f90(CRetailAllocator allocator);
+-};
+-}
+-std::_Rb_tree_base_node0x14_00999f90::_Rb_tree_base_node0x14_00999f90(CRetailAllocator allocator)
+-    : head(0)
+-{
+-    head = (unsigned char*)malloc(0x14);
+-}
++// std::set<char>: _Rb_tree_base(const allocator<char>&) -- allocates the header node
++// Leaf: ??0?$_Rb_tree_base@DV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00999F90, 27 bytes.
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++
++template class std::_Rb_tree_base<char, std::allocator<char> >;
+diff --git a/rebuild/src/compiled/00/99/stdRbtreeCUnprovenKey00999e50CUnprovenValue00999e50CUnprovenKeyOfValue00999e50st_Rbtree_00999fe0.cpp b/rebuild/src/compiled/00/99/stdRbtreeCUnprovenKey00999e50CUnprovenValue00999e50CUnprovenKeyOfValue00999e50st_Rbtree_00999fe0.cpp
+--- a/rebuild/src/compiled/00/99/stdRbtreeCUnprovenKey00999e50CUnprovenValue00999e50CUnprovenKeyOfValue00999e50st_Rbtree_00999fe0.cpp
++++ b/rebuild/src/compiled/00/99/stdRbtreeCUnprovenKey00999e50CUnprovenValue00999e50CUnprovenKeyOfValue00999e50st_Rbtree_00999fe0.cpp
+@@ -1,345 +1,9 @@
+-// std::_Rb_tree<CUnprovenKey_00999e50, CUnprovenValue_00999e50, CUnprovenKeyOfValue_00999e50, std::less<CUnprovenKey_00999e50>, std::allocator<CUnprovenValue_00999e50>>::_Rb_tree(std::less<CUnprovenKey_00999e50> const &, std::allocator<CUnprovenValue_00999e50> const &) -- STLport 4.6 tree constructor _Rb_tree(const _Compare&, const allocator_type&): allocate the header node, colour it red, root 0, leftmost/rightmost = header
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00999FE0, 56 bytes.
+-// Types: unproven -- no retail evidence names this instantiation's key/value, so they are the per-instantiation
+-//   placeholders CUnprovenKey/Value/KeyOfValue_00999e50 (key signed (jl/jge) or unobserved, node 0x14); every row of the instantiation shares them.
+-// Model: STLport 4.6 stl/_tree.h + stl/_tree.c text in namespace std (speed TU); explicit instantiation emits the member as
+-//   its own COMDAT, as retail kept every used inline member (no /OPT:REF). Replaces the invented stand-in (was std::_Rb_tree<T_node0x14_00999fe0>::_Rb_tree).
+-// Leaf: ??0?$_Rb_tree@UCUnprovenKey_00999e50@@UCUnprovenValue_00999e50@@UCUnprovenKeyOfValue_00999e50@@U?$less@UCUnprovenKey_00999e50@@@std@@V?$allocator@UCUnprovenValue_00999e50@@@5@@std@@QAE@ABU?$less@UCUnprovenKey_00999e50@@@1@ABV?$allocator@UCUnprovenValue_00999e50@@@1@@Z
+-extern "C" void* __cdecl malloc(unsigned int __size);   // 0x00BFEA0E
+-extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+-inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }
+-inline void __cdecl operator delete(void*, void*) { }
+-struct CUnprovenKey_00999e50 { long _M_unproven; };
+-inline bool operator<(const CUnprovenKey_00999e50& __x, const CUnprovenKey_00999e50& __y) { return __x._M_unproven < __y._M_unproven; }
+-struct CUnprovenValue_00999e50 { CUnprovenKey_00999e50 _M_key; };
+-struct CUnprovenKeyOfValue_00999e50 { const CUnprovenKey_00999e50& operator()(const CUnprovenValue_00999e50& __v) const { return __v._M_key; } };
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    typedef _Tp value_type;
+-    allocator() { }
+-    allocator(const allocator<_Tp>&) { }
+-    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair() : first(_T1()), second(_T2()) { }
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-};
+-template <class _Arg1, class _Arg2, class _Result> struct binary_function {
+-    typedef _Arg1 first_argument_type;
+-    typedef _Arg2 second_argument_type;
+-    typedef _Result result_type;
+-};
+-template <class _Tp> struct less : public binary_function<_Tp, _Tp, bool> {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last) { for (; __first != __last; ++__first) _Destroy(&*__first); }
+-struct input_iterator_tag { };
+-struct forward_iterator_tag : public input_iterator_tag { };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { };
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;
+-    _Base_ptr   _M_parent;
+-    _Base_ptr   _M_left;
+-    _Base_ptr   _M_right;
+-    static _Base_ptr __cdecl _S_minimum(_Base_ptr __x) { while (__x->_M_left != 0) __x = __x->_M_left; return __x; }
+-    static _Base_ptr __cdecl _S_maximum(_Base_ptr __x) { while (__x->_M_right != 0) __x = __x->_M_right; return __x; }
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;
+-};
+-template <class _Dummy> class _Rb_global {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    static void __cdecl _Rebalance(_Rb_tree_node_base* __x, _Rb_tree_node_base*& __root);                 // 0x0042971D
+-    static _Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* __z, _Rb_tree_node_base*& __root,
+-                                                            _Rb_tree_node_base*& __leftmost,
+-                                                            _Rb_tree_node_base*& __rightmost);              // 0x0042A34E
+-    static _Rb_tree_node_base* __cdecl _M_increment(_Rb_tree_node_base* __x);
+-    static _Rb_tree_node_base* __cdecl _M_decrement(_Rb_tree_node_base* __x);
+-};
+-typedef _Rb_global<bool> _Rb_global_inst;
+-template <class _Dummy>
+-_Rb_tree_node_base* __cdecl _Rb_global<_Dummy>::_M_increment(_Rb_tree_node_base* _M_node)
+-{
+-    if (_M_node->_M_right != 0) {
+-        _M_node = _M_node->_M_right;
+-        while (_M_node->_M_left != 0)
+-            _M_node = _M_node->_M_left;
+-    }
+-    else {
+-        _Base_ptr __y = _M_node->_M_parent;
+-        while (_M_node == __y->_M_right) {
+-            _M_node = __y;
+-            __y = __y->_M_parent;
+-        }
+-        if (_M_node->_M_right != __y)
+-            _M_node = __y;
+-    }
+-    return _M_node;
+-}
+-template <class _Dummy>
+-_Rb_tree_node_base* __cdecl _Rb_global<_Dummy>::_M_decrement(_Rb_tree_node_base* _M_node)
+-{
+-    if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)
+-        _M_node = _M_node->_M_right;
+-    else if (_M_node->_M_left != 0) {
+-        _Base_ptr __y = _M_node->_M_left;
+-        while (__y->_M_right != 0)
+-            __y = __y->_M_right;
+-        _M_node = __y;
+-    }
+-    else {
+-        _Base_ptr __y = _M_node->_M_parent;
+-        while (_M_node == __y->_M_left) {
+-            _M_node = __y;
+-            __y = __y->_M_parent;
+-        }
+-        _M_node = __y;
+-    }
+-    return _M_node;
+-}
+-template <class _Iterator> struct iterator_traits {
+-    typedef typename _Iterator::iterator_category iterator_category;
+-    typedef typename _Iterator::value_type value_type;
+-    typedef typename _Iterator::difference_type difference_type;
+-};
+-template <class _InputIterator>
+-inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+-__distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+-{
+-    typename iterator_traits<_InputIterator>::difference_type __n = 0;
+-    _InputIterator __it(__first);
+-    while (__it != __last) {
+-        ++__it; ++__n;
+-    }
+-    return __n;
+-}
+-template <class _InputIterator>
+-inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+-distance(const _InputIterator& __first, const _InputIterator& __last)
+-{
+-    return __distance(__first, __last, typename iterator_traits<_InputIterator>::iterator_category());
+-}
+-struct _Rb_tree_base_iterator {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Base_ptr _M_node;
+-};
+-inline bool operator==(const _Rb_tree_base_iterator& __x, const _Rb_tree_base_iterator& __y) { return __x._M_node == __y._M_node; }
+-inline bool operator!=(const _Rb_tree_base_iterator& __x, const _Rb_tree_base_iterator& __y) { return __x._M_node != __y._M_node; }
+-template <class _Tp> struct _Nonconst_traits {
+-    typedef _Tp value_type;
+-    typedef _Tp& reference;
+-    typedef _Tp* pointer;
+-};
+-template <class _Tp> struct _Const_traits {
+-    typedef _Tp value_type;
+-    typedef const _Tp& reference;
+-    typedef const _Tp* pointer;
+-};
+-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    typedef bidirectional_iterator_tag iterator_category;
+-    typedef int difference_type;
+-    typedef _Value value_type;
+-    typedef typename _Traits::reference reference;
+-    typedef typename _Traits::pointer pointer;
+-    typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    _Rb_tree_iterator() { _M_node = 0; }
+-    _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+-    _Rb_tree_iterator(const _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> >& __it) { _M_node = __it._M_node; }
+-    reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
+-    pointer operator->() const { return &(operator*()); }
+-    _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
+-    _Self operator++(int) { _Self __tmp = *this; _M_node = _Rb_global_inst::_M_increment(_M_node); return __tmp; }
+-    _Self& operator--() { _M_node = _Rb_global_inst::_M_decrement(_M_node); return *this; }
+-    _Self operator--(int) { _Self __tmp = *this; _M_node = _Rb_global_inst::_M_decrement(_M_node); return __tmp; }
+-};
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    typedef _Alloc allocator_type;
+-    _Rb_tree_base(const allocator_type& __a) : _M_header(allocator<_Node>(), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+-protected:
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-    typedef _Rb_tree_base<_Value, _Alloc> _Base;
+-protected:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef bool _Color_type;
+-public:
+-    typedef _Key key_type;
+-    typedef _Value value_type;
+-    typedef value_type& reference;
+-    typedef const value_type& const_reference;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef unsigned int size_type;
+-    typedef int difference_type;
+-    typedef typename _Base::allocator_type allocator_type;
+-    enum { _S_rb_tree_red = false, _S_rb_tree_black = true };
+-protected:
+-    _Link_type _M_create_node(const value_type& __x)
+-    {
+-        _Link_type __tmp = this->_M_header.allocate(1);
+-        _Construct(&__tmp->_M_value_field, __x);
+-        return __tmp;
+-    }
+-    _Link_type _M_clone_node(_Link_type __x)
+-    {
+-        _Link_type __tmp = _M_create_node(__x->_M_value_field);
+-        __tmp->_M_color = __x->_M_color;
+-        __tmp->_M_left = 0;
+-        __tmp->_M_right = 0;
+-        return __tmp;
+-    }
+-protected:
+-    size_type _M_node_count;
+-    _Compare _M_key_compare;
+-    _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-    static _Link_type& __cdecl _S_left(_Link_type __x) { return (_Link_type&)(__x->_M_left); }
+-    static _Link_type& __cdecl _S_right(_Link_type __x) { return (_Link_type&)(__x->_M_right); }
+-    static _Link_type& __cdecl _S_parent(_Link_type __x) { return (_Link_type&)(__x->_M_parent); }
+-    static reference __cdecl _S_value(_Link_type __x) { return __x->_M_value_field; }
+-    static const _Key& __cdecl _S_key(_Link_type __x) { return _KeyOfValue()(_S_value(__x)); }
+-    static _Color_type& __cdecl _S_color(_Link_type __x) { return (_Color_type&)(__x->_M_color); }
+-    static _Link_type& __cdecl _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
+-    static _Link_type& __cdecl _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
+-    static _Link_type& __cdecl _S_parent(_Base_ptr __x) { return (_Link_type&)(__x->_M_parent); }
+-    static reference __cdecl _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
+-    static const _Key& __cdecl _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(_Link_type(__x))); }
+-    static _Color_type& __cdecl _S_color(_Base_ptr __x) { return (_Color_type&)(_Link_type(__x)->_M_color); }
+-    static _Link_type __cdecl _S_minimum(_Link_type __x) { return (_Link_type)_Rb_tree_node_base::_S_minimum(__x); }
+-    static _Link_type __cdecl _S_maximum(_Link_type __x) { return (_Link_type)_Rb_tree_node_base::_S_maximum(__x); }
+-public:
+-    typedef _Rb_tree_iterator<value_type, _Nonconst_traits<value_type> > iterator;
+-    typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+-private:
+-    iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+-    _Link_type _M_copy(_Link_type __x, _Link_type __p);
+-    void _M_erase(_Link_type __x);
+-public:
+-    _Rb_tree() : _Rb_tree_base<_Value, _Alloc>(allocator_type()), _M_node_count(0), _M_key_compare(_Compare()) { _M_empty_initialize(); }
+-    _Rb_tree(const _Compare& __comp) : _Rb_tree_base<_Value, _Alloc>(allocator_type()), _M_node_count(0), _M_key_compare(__comp) { _M_empty_initialize(); }
+-    _Rb_tree(const _Compare& __comp, const allocator_type& __a) : _Rb_tree_base<_Value, _Alloc>(__a), _M_node_count(0), _M_key_compare(__comp) { _M_empty_initialize(); }
+-    ~_Rb_tree() { clear(); }
+-    _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>& operator=(const _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>& __x);
+-private:
+-    void _M_empty_initialize()
+-    {
+-        _S_color(this->_M_header._M_data) = _S_rb_tree_red;
+-        _M_root() = 0;
+-        _M_leftmost() = this->_M_header._M_data;
+-        _M_rightmost() = this->_M_header._M_data;
+-    }
+-public:
+-    iterator begin() { return iterator(_M_leftmost()); }
+-    const_iterator begin() const { return const_iterator(_M_leftmost()); }
+-    iterator end() { return iterator(this->_M_header._M_data); }
+-    const_iterator end() const { return const_iterator(this->_M_header._M_data); }
+-    bool empty() const { return _M_node_count == 0; }
+-    size_type size() const { return _M_node_count; }
+-    pair<iterator, bool> insert_unique(const value_type& __x);
+-    iterator insert_equal(const value_type& __x);
+-    iterator insert_unique(iterator __position, const value_type& __x);
+-    iterator insert_equal(iterator __position, const value_type& __x);
+-    void erase(iterator __position)
+-    {
+-        _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+-                                                                           this->_M_header._M_data->_M_parent,
+-                                                                           this->_M_header._M_data->_M_left,
+-                                                                           this->_M_header._M_data->_M_right);
+-        _Destroy(&__y->_M_value_field);
+-        this->_M_header.deallocate(__y, 1);
+-        --_M_node_count;
+-    }
+-    size_type erase(const key_type& __x);
+-    void erase(iterator __first, iterator __last)
+-    {
+-        if (__first == begin() && __last == end())
+-            clear();
+-        else
+-            while (__first != __last) erase(__first++);
+-    }
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-    iterator find(const key_type& __x) { return iterator(_M_find(__x)); }
+-    const_iterator find(const key_type& __x) const { return const_iterator(_M_find(__x)); }
+-private:
+-    _Rb_tree_node<_Value>* _M_find(const key_type& __k) const
+-    {
+-        _Link_type __y = this->_M_header._M_data;
+-        _Link_type __x = _M_root();
+-        while (__x != 0)
+-            if (!_M_key_compare(_S_key(__x), __k))
+-                __y = __x, __x = _S_left(__x);
+-            else
+-                __x = _S_right(__x);
+-        if (__y == this->_M_header._M_data || _M_key_compare(__k, _S_key(__y)))
+-            __y = this->_M_header._M_data;
+-        return __y;
+-    }
+-    _Link_type _M_lower_bound(const key_type& __k) const
+-    {
+-        _Link_type __y = this->_M_header._M_data;
+-        _Link_type __x = _M_root();
+-        while (__x != 0)
+-            if (!_M_key_compare(_S_key(__x), __k))
+-                __y = __x, __x = _S_left(__x);
+-            else
+-                __x = _S_right(__x);
+-        return __y;
+-    }
+-    _Link_type _M_upper_bound(const key_type& __k) const
+-    {
+-        _Link_type __y = this->_M_header._M_data;
+-        _Link_type __x = _M_root();
+-        while (__x != 0)
+-            if (_M_key_compare(__k, _S_key(__x)))
+-                __y = __x, __x = _S_left(__x);
+-            else
+-                __x = _S_right(__x);
+-        return __y;
+-    }
+-public:
+-    size_type count(const key_type& __x) const;
+-    iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
+-    const_iterator lower_bound(const key_type& __x) const { return const_iterator(_M_lower_bound(__x)); }
+-    iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
+-    const_iterator upper_bound(const key_type& __x) const { return const_iterator(_M_upper_bound(__x)); }
+-    pair<iterator, iterator> equal_range(const key_type& __x) { return pair<iterator, iterator>(lower_bound(__x), upper_bound(__x)); }
+-};
+-template _Rb_tree<CUnprovenKey_00999e50, CUnprovenValue_00999e50, CUnprovenKeyOfValue_00999e50, less<CUnprovenKey_00999e50 >, allocator<CUnprovenValue_00999e50 > >::_Rb_tree(const less<CUnprovenKey_00999e50 >&, const allocator<CUnprovenValue_00999e50 >&);
+-}
++// std::set<char>: _Rb_tree(const less<char>&, const allocator<char>&) -- an empty tree
++// Leaf: ??0?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE@ABU?$less@D@1@ABV?$allocator@D@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00999FE0, 56 bytes.
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++
++template std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::_Rb_tree(const std::less<char>&, const std::allocator<char>&);
+diff --git a/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a020.cpp b/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a020.cpp
+--- a/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a020.cpp
++++ b/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a020.cpp
+@@ -1,33 +1,10 @@
+-// CRetailTree_erase00999e50::~CRetailTree_erase00999e50() -- std::map/set destructor: erase all nodes through 0x00999E50, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A020, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x00999E50 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::set<char>: ~_Rb_tree() -- frees all nodes, then the header node
++// Leaf: ??1?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A020, 66 bytes.
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Evidence: order: the functions of ~set 0x0099A0F0 and this one have the same bytes; this one stands next to the constructor of _Rb_tree 0x00999FE0, the other next to the one of set 0x0099A0B0.
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ 
+-struct CRetailTree_erase00999e50 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x00999E50
+-    ~CRetailTree_erase00999e50();
+-};
+-
+-CRetailTree_erase00999e50::~CRetailTree_erase00999e50()
+-{
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++template std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::~_Rb_tree();
+diff --git a/rebuild/src/compiled/00/99/CUnprovenContainer00999e50_CUnprovenContainer00999e50_0099a0b0.cpp b/rebuild/src/compiled/00/99/CUnprovenContainer00999e50_CUnprovenContainer00999e50_0099a0b0.cpp
+--- a/rebuild/src/compiled/00/99/CUnprovenContainer00999e50_CUnprovenContainer00999e50_0099a0b0.cpp
++++ b/rebuild/src/compiled/00/99/CUnprovenContainer00999e50_CUnprovenContainer00999e50_0099a0b0.cpp
+@@ -1,352 +1,12 @@
+-// CUnprovenContainer_00999e50::CUnprovenContainer_00999e50() -- STLport 4.6 container default constructor: the member _Rb_tree built with _Compare() and allocator_type() (header node allocated, red, self-linked)
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A0B0, 54 bytes.
+-// Types: unproven -- no retail evidence names this instantiation's key/value, so they are the per-instantiation
+-//   placeholders CUnprovenKey/Value/KeyOfValue_00999e50 (key signed (jl/jge) or unobserved, node 0x14); every row of the instantiation shares them.
+-// Model: STLport 4.6 stl/_tree.h + stl/_tree.c text in namespace std (speed TU); explicit instantiation emits the member as
+-//   its own COMDAT, as retail kept every used inline member (no /OPT:REF). Replaces the invented stand-in (was std::_Rb_tree<T_node0x14_0099a0b0>::_Rb_tree).
+-// Leaf: ??0CUnprovenContainer_00999e50@@QAE@XZ
+-extern "C" void* __cdecl malloc(unsigned int __size);   // 0x00BFEA0E
+-extern "C" void __cdecl free(void* __p);                 // 0x00BFEA14
+-inline void* __cdecl operator new(unsigned int, void* __p) { return __p; }
+-inline void __cdecl operator delete(void*, void*) { }
+-struct CUnprovenKey_00999e50 { long _M_unproven; };
+-inline bool operator<(const CUnprovenKey_00999e50& __x, const CUnprovenKey_00999e50& __y) { return __x._M_unproven < __y._M_unproven; }
+-struct CUnprovenValue_00999e50 { CUnprovenKey_00999e50 _M_key; };
+-struct CUnprovenKeyOfValue_00999e50 { const CUnprovenKey_00999e50& operator()(const CUnprovenValue_00999e50& __v) const { return __v._M_key; } };
+-namespace std {
+-template <class _Tp> class allocator {
+-public:
+-    typedef _Tp value_type;
+-    allocator() { }
+-    allocator(const allocator<_Tp>&) { }
+-    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _T1, class _T2> struct pair {
+-    typedef _T1 first_type;
+-    typedef _T2 second_type;
+-    _T1 first;
+-    _T2 second;
+-    pair() : first(_T1()), second(_T2()) { }
+-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) { }
+-};
+-template <class _Arg1, class _Arg2, class _Result> struct binary_function {
+-    typedef _Arg1 first_argument_type;
+-    typedef _Arg2 second_argument_type;
+-    typedef _Result result_type;
+-};
+-template <class _Tp> struct less : public binary_function<_Tp, _Tp, bool> {
+-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
+-};
+-template <class _Tp> struct _Identity {
+-    const _Tp& operator()(const _Tp& __x) const { return __x; }
+-};
+-template <class _Pair> struct _Select1st {
+-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
+-};
+-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+-template <class _ForwardIterator> inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last) { for (; __first != __last; ++__first) _Destroy(&*__first); }
+-struct input_iterator_tag { };
+-struct forward_iterator_tag : public input_iterator_tag { };
+-struct bidirectional_iterator_tag : public forward_iterator_tag { };
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;
+-    _Base_ptr   _M_parent;
+-    _Base_ptr   _M_left;
+-    _Base_ptr   _M_right;
+-    static _Base_ptr __cdecl _S_minimum(_Base_ptr __x) { while (__x->_M_left != 0) __x = __x->_M_left; return __x; }
+-    static _Base_ptr __cdecl _S_maximum(_Base_ptr __x) { while (__x->_M_right != 0) __x = __x->_M_right; return __x; }
+-};
+-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    _Value _M_value_field;
+-};
+-template <class _Dummy> class _Rb_global {
+-public:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    static void __cdecl _Rebalance(_Rb_tree_node_base* __x, _Rb_tree_node_base*& __root);                 // 0x0042971D
+-    static _Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* __z, _Rb_tree_node_base*& __root,
+-                                                            _Rb_tree_node_base*& __leftmost,
+-                                                            _Rb_tree_node_base*& __rightmost);              // 0x0042A34E
+-    static _Rb_tree_node_base* __cdecl _M_increment(_Rb_tree_node_base* __x);
+-    static _Rb_tree_node_base* __cdecl _M_decrement(_Rb_tree_node_base* __x);
+-};
+-typedef _Rb_global<bool> _Rb_global_inst;
+-template <class _Dummy>
+-_Rb_tree_node_base* __cdecl _Rb_global<_Dummy>::_M_increment(_Rb_tree_node_base* _M_node)
+-{
+-    if (_M_node->_M_right != 0) {
+-        _M_node = _M_node->_M_right;
+-        while (_M_node->_M_left != 0)
+-            _M_node = _M_node->_M_left;
+-    }
+-    else {
+-        _Base_ptr __y = _M_node->_M_parent;
+-        while (_M_node == __y->_M_right) {
+-            _M_node = __y;
+-            __y = __y->_M_parent;
+-        }
+-        if (_M_node->_M_right != __y)
+-            _M_node = __y;
+-    }
+-    return _M_node;
++// std::set<char>: set() -- an empty set
++// Leaf: ??0?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A0B0, 54 bytes.
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
++
++namespace {   // Fidelity: scaffolding, not retail (makes the compiler write the inline constructor out of line; never called)
++std::set<char>* ConstructSet(void* p) { return new (p) std::set<char>; }
++std::set<char>* (*ReferenceConstructSet())(void*) { return &ConstructSet; }
+ }
+-template <class _Dummy>
+-_Rb_tree_node_base* __cdecl _Rb_global<_Dummy>::_M_decrement(_Rb_tree_node_base* _M_node)
+-{
+-    if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)
+-        _M_node = _M_node->_M_right;
+-    else if (_M_node->_M_left != 0) {
+-        _Base_ptr __y = _M_node->_M_left;
+-        while (__y->_M_right != 0)
+-            __y = __y->_M_right;
+-        _M_node = __y;
+-    }
+-    else {
+-        _Base_ptr __y = _M_node->_M_parent;
+-        while (_M_node == __y->_M_left) {
+-            _M_node = __y;
+-            __y = __y->_M_parent;
+-        }
+-        _M_node = __y;
+-    }
+-    return _M_node;
+-}
+-template <class _Iterator> struct iterator_traits {
+-    typedef typename _Iterator::iterator_category iterator_category;
+-    typedef typename _Iterator::value_type value_type;
+-    typedef typename _Iterator::difference_type difference_type;
+-};
+-template <class _InputIterator>
+-inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+-__distance(const _InputIterator& __first, const _InputIterator& __last, const input_iterator_tag&)
+-{
+-    typename iterator_traits<_InputIterator>::difference_type __n = 0;
+-    _InputIterator __it(__first);
+-    while (__it != __last) {
+-        ++__it; ++__n;
+-    }
+-    return __n;
+-}
+-template <class _InputIterator>
+-inline typename iterator_traits<_InputIterator>::difference_type __cdecl
+-distance(const _InputIterator& __first, const _InputIterator& __last)
+-{
+-    return __distance(__first, __last, typename iterator_traits<_InputIterator>::iterator_category());
+-}
+-struct _Rb_tree_base_iterator {
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Base_ptr _M_node;
+-};
+-inline bool operator==(const _Rb_tree_base_iterator& __x, const _Rb_tree_base_iterator& __y) { return __x._M_node == __y._M_node; }
+-inline bool operator!=(const _Rb_tree_base_iterator& __x, const _Rb_tree_base_iterator& __y) { return __x._M_node != __y._M_node; }
+-template <class _Tp> struct _Nonconst_traits {
+-    typedef _Tp value_type;
+-    typedef _Tp& reference;
+-    typedef _Tp* pointer;
+-};
+-template <class _Tp> struct _Const_traits {
+-    typedef _Tp value_type;
+-    typedef const _Tp& reference;
+-    typedef const _Tp* pointer;
+-};
+-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+-    typedef bidirectional_iterator_tag iterator_category;
+-    typedef int difference_type;
+-    typedef _Value value_type;
+-    typedef typename _Traits::reference reference;
+-    typedef typename _Traits::pointer pointer;
+-    typedef _Rb_tree_iterator<_Value, _Traits> _Self;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    _Rb_tree_iterator() { _M_node = 0; }
+-    _Rb_tree_iterator(_Link_type __x) { _M_node = __x; }
+-    _Rb_tree_iterator(const _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> >& __it) { _M_node = __it._M_node; }
+-    reference operator*() const { return _Link_type(_M_node)->_M_value_field; }
+-    pointer operator->() const { return &(operator*()); }
+-    _Self& operator++() { _M_node = _Rb_global_inst::_M_increment(_M_node); return *this; }
+-    _Self operator++(int) { _Self __tmp = *this; _M_node = _Rb_global_inst::_M_increment(_M_node); return __tmp; }
+-    _Self& operator--() { _M_node = _Rb_global_inst::_M_decrement(_M_node); return *this; }
+-    _Self operator--(int) { _Self __tmp = *this; _M_node = _Rb_global_inst::_M_decrement(_M_node); return __tmp; }
+-};
+-template <class _Tp, class _Alloc> struct _Rb_tree_base {
+-    typedef _Rb_tree_node<_Tp> _Node;
+-    typedef _Alloc allocator_type;
+-    _Rb_tree_base(const allocator_type& __a) : _M_header(allocator<_Node>(), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+-    ~_Rb_tree_base() { _M_header.deallocate(_M_header._M_data, 1); }
+-protected:
+-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
+-};
+-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
+-    typedef _Rb_tree_base<_Value, _Alloc> _Base;
+-protected:
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    typedef _Rb_tree_node<_Value> _Node;
+-    typedef bool _Color_type;
+-public:
+-    typedef _Key key_type;
+-    typedef _Value value_type;
+-    typedef value_type& reference;
+-    typedef const value_type& const_reference;
+-    typedef _Rb_tree_node<_Value>* _Link_type;
+-    typedef unsigned int size_type;
+-    typedef int difference_type;
+-    typedef typename _Base::allocator_type allocator_type;
+-    enum { _S_rb_tree_red = false, _S_rb_tree_black = true };
+-protected:
+-    _Link_type _M_create_node(const value_type& __x)
+-    {
+-        _Link_type __tmp = this->_M_header.allocate(1);
+-        _Construct(&__tmp->_M_value_field, __x);
+-        return __tmp;
+-    }
+-    _Link_type _M_clone_node(_Link_type __x)
+-    {
+-        _Link_type __tmp = _M_create_node(__x->_M_value_field);
+-        __tmp->_M_color = __x->_M_color;
+-        __tmp->_M_left = 0;
+-        __tmp->_M_right = 0;
+-        return __tmp;
+-    }
+-protected:
+-    size_type _M_node_count;
+-    _Compare _M_key_compare;
+-    _Link_type& _M_root() const { return (_Link_type&)this->_M_header._M_data->_M_parent; }
+-    _Link_type& _M_leftmost() const { return (_Link_type&)this->_M_header._M_data->_M_left; }
+-    _Link_type& _M_rightmost() const { return (_Link_type&)this->_M_header._M_data->_M_right; }
+-    static _Link_type& __cdecl _S_left(_Link_type __x) { return (_Link_type&)(__x->_M_left); }
+-    static _Link_type& __cdecl _S_right(_Link_type __x) { return (_Link_type&)(__x->_M_right); }
+-    static _Link_type& __cdecl _S_parent(_Link_type __x) { return (_Link_type&)(__x->_M_parent); }
+-    static reference __cdecl _S_value(_Link_type __x) { return __x->_M_value_field; }
+-    static const _Key& __cdecl _S_key(_Link_type __x) { return _KeyOfValue()(_S_value(__x)); }
+-    static _Color_type& __cdecl _S_color(_Link_type __x) { return (_Color_type&)(__x->_M_color); }
+-    static _Link_type& __cdecl _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
+-    static _Link_type& __cdecl _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
+-    static _Link_type& __cdecl _S_parent(_Base_ptr __x) { return (_Link_type&)(__x->_M_parent); }
+-    static reference __cdecl _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
+-    static const _Key& __cdecl _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(_Link_type(__x))); }
+-    static _Color_type& __cdecl _S_color(_Base_ptr __x) { return (_Color_type&)(_Link_type(__x)->_M_color); }
+-    static _Link_type __cdecl _S_minimum(_Link_type __x) { return (_Link_type)_Rb_tree_node_base::_S_minimum(__x); }
+-    static _Link_type __cdecl _S_maximum(_Link_type __x) { return (_Link_type)_Rb_tree_node_base::_S_maximum(__x); }
+-public:
+-    typedef _Rb_tree_iterator<value_type, _Nonconst_traits<value_type> > iterator;
+-    typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+-private:
+-    iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
+-    _Link_type _M_copy(_Link_type __x, _Link_type __p);
+-    void _M_erase(_Link_type __x);
+-public:
+-    _Rb_tree() : _Rb_tree_base<_Value, _Alloc>(allocator_type()), _M_node_count(0), _M_key_compare(_Compare()) { _M_empty_initialize(); }
+-    _Rb_tree(const _Compare& __comp) : _Rb_tree_base<_Value, _Alloc>(allocator_type()), _M_node_count(0), _M_key_compare(__comp) { _M_empty_initialize(); }
+-    _Rb_tree(const _Compare& __comp, const allocator_type& __a) : _Rb_tree_base<_Value, _Alloc>(__a), _M_node_count(0), _M_key_compare(__comp) { _M_empty_initialize(); }
+-    ~_Rb_tree() { clear(); }
+-    _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>& operator=(const _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>& __x);
+-private:
+-    void _M_empty_initialize()
+-    {
+-        _S_color(this->_M_header._M_data) = _S_rb_tree_red;
+-        _M_root() = 0;
+-        _M_leftmost() = this->_M_header._M_data;
+-        _M_rightmost() = this->_M_header._M_data;
+-    }
+-public:
+-    iterator begin() { return iterator(_M_leftmost()); }
+-    const_iterator begin() const { return const_iterator(_M_leftmost()); }
+-    iterator end() { return iterator(this->_M_header._M_data); }
+-    const_iterator end() const { return const_iterator(this->_M_header._M_data); }
+-    bool empty() const { return _M_node_count == 0; }
+-    size_type size() const { return _M_node_count; }
+-    pair<iterator, bool> insert_unique(const value_type& __x);
+-    iterator insert_equal(const value_type& __x);
+-    iterator insert_unique(iterator __position, const value_type& __x);
+-    iterator insert_equal(iterator __position, const value_type& __x);
+-    void erase(iterator __position)
+-    {
+-        _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
+-                                                                           this->_M_header._M_data->_M_parent,
+-                                                                           this->_M_header._M_data->_M_left,
+-                                                                           this->_M_header._M_data->_M_right);
+-        _Destroy(&__y->_M_value_field);
+-        this->_M_header.deallocate(__y, 1);
+-        --_M_node_count;
+-    }
+-    size_type erase(const key_type& __x);
+-    void erase(iterator __first, iterator __last)
+-    {
+-        if (__first == begin() && __last == end())
+-            clear();
+-        else
+-            while (__first != __last) erase(__first++);
+-    }
+-    void clear()
+-    {
+-        if (_M_node_count != 0) {
+-            _M_erase(_M_root());
+-            _M_leftmost() = this->_M_header._M_data;
+-            _M_root() = 0;
+-            _M_rightmost() = this->_M_header._M_data;
+-            _M_node_count = 0;
+-        }
+-    }
+-    iterator find(const key_type& __x) { return iterator(_M_find(__x)); }
+-    const_iterator find(const key_type& __x) const { return const_iterator(_M_find(__x)); }
+-private:
+-    _Rb_tree_node<_Value>* _M_find(const key_type& __k) const
+-    {
+-        _Link_type __y = this->_M_header._M_data;
+-        _Link_type __x = _M_root();
+-        while (__x != 0)
+-            if (!_M_key_compare(_S_key(__x), __k))
+-                __y = __x, __x = _S_left(__x);
+-            else
+-                __x = _S_right(__x);
+-        if (__y == this->_M_header._M_data || _M_key_compare(__k, _S_key(__y)))
+-            __y = this->_M_header._M_data;
+-        return __y;
+-    }
+-    _Link_type _M_lower_bound(const key_type& __k) const
+-    {
+-        _Link_type __y = this->_M_header._M_data;
+-        _Link_type __x = _M_root();
+-        while (__x != 0)
+-            if (!_M_key_compare(_S_key(__x), __k))
+-                __y = __x, __x = _S_left(__x);
+-            else
+-                __x = _S_right(__x);
+-        return __y;
+-    }
+-    _Link_type _M_upper_bound(const key_type& __k) const
+-    {
+-        _Link_type __y = this->_M_header._M_data;
+-        _Link_type __x = _M_root();
+-        while (__x != 0)
+-            if (_M_key_compare(__k, _S_key(__x)))
+-                __y = __x, __x = _S_left(__x);
+-            else
+-                __x = _S_right(__x);
+-        return __y;
+-    }
+-public:
+-    size_type count(const key_type& __x) const;
+-    iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
+-    const_iterator lower_bound(const key_type& __x) const { return const_iterator(_M_lower_bound(__x)); }
+-    iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
+-    const_iterator upper_bound(const key_type& __x) const { return const_iterator(_M_upper_bound(__x)); }
+-    pair<iterator, iterator> equal_range(const key_type& __x) { return pair<iterator, iterator>(lower_bound(__x), upper_bound(__x)); }
+-};
+-}
+-class CUnprovenContainer_00999e50 {
+-public:
+-    typedef std::_Rb_tree<CUnprovenKey_00999e50, CUnprovenValue_00999e50, CUnprovenKeyOfValue_00999e50, std::less<CUnprovenKey_00999e50 >, std::allocator<CUnprovenValue_00999e50 > > _Rep_type;
+-    _Rep_type _M_t;
+-    CUnprovenContainer_00999e50();
+-    ~CUnprovenContainer_00999e50();
+-};
+-CUnprovenContainer_00999e50::CUnprovenContainer_00999e50() : _M_t(std::less<CUnprovenKey_00999e50 >(), std::allocator<CUnprovenValue_00999e50 >()) { }
+diff --git a/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a0f0.cpp b/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a0f0.cpp
+--- a/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a0f0.cpp
++++ b/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a0f0.cpp
+@@ -1,33 +1,13 @@
+-// CRetailTree_erase00999e50::~CRetailTree_erase00999e50() -- std::map/set destructor: erase all nodes through 0x00999E50, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A0F0, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x00999E50 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::set<char>: ~set() -- frees all nodes, then the header node
++// Leaf: ??1?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A0F0, 66 bytes.
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Evidence: see 0x0099A020 for the order of the two equal functions.
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ 
+-struct CRetailTree_erase00999e50 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x00999E50
+-    ~CRetailTree_erase00999e50();
+-};
+-
+-CRetailTree_erase00999e50::~CRetailTree_erase00999e50()
+-{
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++namespace {   // Fidelity: scaffolding, not retail (makes the compiler write the inline destructor out of line; never called)
++void DestroySet(std::set<char>* s) { s->~set(); }
++void (*ReferenceDestroySet())(std::set<char>*) { return &DestroySet; }
++}
+diff --git a/rebuild/src/compiled/00/99/stdRbtree_Mcopy_0099a140.cpp b/rebuild/src/compiled/00/99/stdRbtree_Mcopy_0099a140.cpp
+--- a/rebuild/src/compiled/00/99/stdRbtree_Mcopy_0099a140.cpp
++++ b/rebuild/src/compiled/00/99/stdRbtree_Mcopy_0099a140.cpp
+@@ -1,111 +1,11 @@
+-// std::_Rb_tree::_M_copy(_Rb_tree_node<CUnprovenValue_00999e50>* x, _Rb_tree_node<CUnprovenValue_00999e50>* p) -- (_Rb_tree<CUnprovenKey_00999e50, CUnprovenValue_00999e50, CUnprovenKeyOfValue_00999e50, less<CUnprovenKey_00999e50>, allocator<CUnprovenValue_00999e50> >) STLport structural tree copy: clone x under parent p, recurse down every right subtree and iterate down the left spine
+-// Leaf: ?_M_copy@?$_Rb_tree@UCUnprovenKey_00999e50@@
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A140, 169 bytes, `ret 8` (thiscall: x, p; returns the cloned top).
+-// Identity (probable): the instantiation of the landed 0x00999E50 (_M_erase) / 0x00999FE0 (_Rb_tree ctor) / 0x0099A0B0
+-//   (container ctor) family: its callers are itself (0x0099A186, 0x0099A1CE) and the tree operator= at 0x0099A1F0, which
+-//   first erases through 0x00999E50 and then copies through this body. The key/value stay the family's placeholders, but
+-//   the node value is ONE byte here (`mov cl,[edi+10h] ; mov [eax],cl`), not the family header's `long` (see NOTES).
+-// Callee: malloc @ 0x00BFEA0E (node allocate(1) = malloc(0x14)).
+-// Shape: the landed set<long> _M_copy 0x005114F0 (same 169 bytes) verbatim over a 1-byte value.
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-inline void* operator new(unsigned int, void* p) { return p; }
+-struct CUnprovenKey_00999e50 { char _M_unproven; };                     // one byte: the node value copy is a byte move
+-inline bool operator<(const CUnprovenKey_00999e50& __x, const CUnprovenKey_00999e50& __y) { return __x._M_unproven < __y._M_unproven; }
+-struct CUnprovenValue_00999e50 { CUnprovenKey_00999e50 _M_key; };
+-struct CUnprovenKeyOfValue_00999e50 { const CUnprovenKey_00999e50& operator()(const CUnprovenValue_00999e50& __v) const { return __v._M_key; } };
++// std::set<char>: _M_copy(_Rb_tree_node<char>* x, _Rb_tree_node<char>* p) -- copies a subtree
++// Leaf: ?_M_copy@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEPAU?$_Rb_tree_node@D@2@PAU32@0@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A140, 169 bytes.
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Evidence: called by operator= 0x0099A1F0.
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MCOPY_BODY
++#include "stlport/fable_map.h"
+ 
+-namespace std {
+-
+-template <class T1, class T2>
+-inline void _Construct(T1* p, const T2& value)
+-{
+-    new (p) T1(value);
+-}
+-
+-template <class T> class allocator {
+-public:
+-    allocator() { }
+-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
+-};
+-
+-template <class V, class A> struct _STLP_alloc_proxy : public A {
+-    V _M_data;
+-    _STLP_alloc_proxy(const A& a, V p) : A(a), _M_data(p) { }
+-};
+-
+-struct _Rb_tree_node_base {
+-    typedef bool _Color_type;
+-    typedef _Rb_tree_node_base* _Base_ptr;
+-    _Color_type _M_color;                           // +0x00
+-    _Base_ptr   _M_parent;                          // +0x04
+-    _Base_ptr   _M_left;                            // +0x08
+-    _Base_ptr   _M_right;                           // +0x0C
+-};
+-
+-template <class Value> struct _Rb_tree_node : public _Rb_tree_node_base {
+-    Value _M_value_field;                           // +0x10
+-};
+-
+-template <class T> struct _Identity { const T& operator()(const T& x) const { return x; } };
+-template <class T> struct less { bool operator()(const T& a, const T& b) const { return a < b; } };
+-
+-template <class Key, class Value, class KeyOfValue, class Compare, class Alloc>
+-class _Rb_tree {
+-public:
+-    typedef _Rb_tree_node<Value> _Node;
+-    typedef _Node* _Link_type;
+-
+-    _STLP_alloc_proxy<_Node*, allocator<_Node> > _M_header;     // +0x00
+-    unsigned int _M_node_count;                                 // +0x04
+-    Compare _M_key_compare;                                     // +0x08
+-
+-    static _Link_type& _S_left(_Rb_tree_node_base* x) { return (_Link_type&)(x->_M_left); }
+-    static _Link_type& _S_right(_Rb_tree_node_base* x) { return (_Link_type&)(x->_M_right); }
+-
+-protected:
+-    _Link_type _M_create_node(const Value& x)
+-    {
+-        _Link_type tmp = _M_header.allocate(1);
+-        _Construct(&tmp->_M_value_field, x);
+-        return tmp;
+-    }
+-protected:
+-    _Link_type _M_clone_node(_Link_type x)
+-    {
+-        _Link_type tmp = _M_create_node(x->_M_value_field);
+-        tmp->_M_color = x->_M_color;
+-        tmp->_M_left = 0;
+-        tmp->_M_right = 0;
+-        return tmp;
+-    }
+-private:
+-    _Link_type _M_copy(_Link_type x, _Link_type p);
+-};
+-
+-template <class Key, class Value, class KeyOfValue, class Compare, class Alloc>
+-typename _Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::_Link_type
+-_Rb_tree<Key, Value, KeyOfValue, Compare, Alloc>::_M_copy(_Link_type x, _Link_type p)
+-{
+-    _Link_type top = _M_clone_node(x);
+-    top->_M_parent = p;
+-    if (x->_M_right)
+-        top->_M_right = _M_copy(_S_right(x), top);
+-    p = top;
+-    x = _S_left(x);
+-    while (x != 0) {
+-        _Link_type y = _M_clone_node(x);
+-        p->_M_left = y;
+-        y->_M_parent = p;
+-        if (x->_M_right)
+-            y->_M_right = _M_copy(_S_right(x), y);
+-        p = y;
+-        x = _S_left(x);
+-    }
+-    return top;
+-}
+-
+-typedef _Rb_tree<CUnprovenKey_00999e50, CUnprovenValue_00999e50, CUnprovenKeyOfValue_00999e50, less<CUnprovenKey_00999e50>,
+-                 allocator<CUnprovenValue_00999e50> > _Tree_00999e50;
+-template _Tree_00999e50::_Link_type _Tree_00999e50::_M_copy(_Tree_00999e50::_Link_type x, _Tree_00999e50::_Link_type p);
+-
+-}
+\ No newline at end of file
++template std::_Rb_tree_node<char>* std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::_M_copy(std::_Rb_tree_node<char>* x, std::_Rb_tree_node<char>* p);
+diff --git a/rebuild/src/compiled/00/99/stdRbtree_operator_0099a1f0.cpp b/rebuild/src/compiled/00/99/stdRbtree_operator_0099a1f0.cpp
+--- a/rebuild/src/compiled/00/99/stdRbtree_operator_0099a1f0.cpp
++++ b/rebuild/src/compiled/00/99/stdRbtree_operator_0099a1f0.cpp
+@@ -1,39 +1,11 @@
+-// std::_Rb_tree::operator=(const Container& other) -- replace the destination tree with a deep copy.
+-// Leaf: ??4?$_Rb_tree@UCUnprovenKey_00999e50@@UCUnprovenValue_00999e50@@UCUnprovenKeyOfValue_00999e50@@U?$less@UCUnprovenKey_00999e50@@@std@@V?$allocator@UCUnprovenValue_00999e50@@@5@@std@@QAEAAV01@ABV01@@Z
+-// Identity: descriptive; unreferenced assignment of same instantiation as current descriptive constructor0x99A0B0; _M_erase0x999E50,_M_copy0x99A140; key/value unknown, preserve shared address-suffixed instantiation names.
+-struct CUnprovenKey_00999e50 { long _M_unproven; };
+-struct CUnprovenValue_00999e50 { CUnprovenKey_00999e50 _M_key; };
+-struct CUnprovenKeyOfValue_00999e50 { const CUnprovenKey_00999e50& operator()(const CUnprovenValue_00999e50& v) const { return v._M_key; } };
+-namespace std {
+-template<class T> class allocator {};
+-template<class T> struct less { bool operator()(const T& a,const T& b) const { return a<b; } };
+-template<class T> struct _Identity { const T& operator()(const T& v) const { return v; } };
+-template<class A,class B> struct pair { typedef A first_type; A first; B second; pair() : first(A()),second(B()) {} };
+-template<class P> struct _Select1st { const typename P::first_type& operator()(const P& p) const { return p.first; } };
+-struct _Rb_tree_node_base { bool _M_color; _Rb_tree_node_base* _M_parent; _Rb_tree_node_base* _M_left; _Rb_tree_node_base* _M_right; };
+-template<class V> struct _Rb_tree_node : _Rb_tree_node_base { V _M_value_field; };
+-template<class K,class V,class Extract,class Compare,class Alloc> class _Rb_tree {
+-public:
+- typedef _Rb_tree_node<V> _Node; typedef _Node* _Link_type;
+- _Link_type _M_header; unsigned int _M_node_count; Compare _M_key_compare;
+- _Link_type& _M_root() const { return (_Link_type&)_M_header->_M_parent; }
+- _Link_type& _M_leftmost() const { return (_Link_type&)_M_header->_M_left; }
+- _Link_type& _M_rightmost() const { return (_Link_type&)_M_header->_M_right; }
+- static _Link_type _S_minimum(_Link_type x) { while(x->_M_left) x=(_Link_type)x->_M_left; return x; }
+- static _Link_type _S_maximum(_Link_type x) { while(x->_M_right) x=(_Link_type)x->_M_right; return x; }
+- void clear() { if(_M_node_count!=0) { _M_erase(_M_root()); _M_leftmost()=_M_header; _M_root()=0; _M_rightmost()=_M_header; _M_node_count=0; } }
+-  _Rb_tree& operator=(const _Rb_tree& x) {
+-  if(this!=&x) { clear(); _M_node_count=0; _M_key_compare=x._M_key_compare;
+-   if(x._M_root()==0) { _M_root()=0; _M_leftmost()=_M_header; _M_rightmost()=_M_header; }
+-   else { _M_root()=_M_copy(x._M_root(),_M_header); _M_leftmost()=_S_minimum(_M_root()); _M_rightmost()=_S_maximum(_M_root()); _M_node_count=x._M_node_count; }
+-  } return *this;
+- }
+-private: _Link_type _M_copy(_Link_type,_Link_type); void _M_erase(_Link_type);
+-};
+-template<class K,class V,class Compare=less<K>,class Alloc=allocator<pair<const K,V> > > class map {
+-public: typedef _Rb_tree<K,pair<const K,V>,_Select1st<pair<const K,V> >,Compare,Alloc> Tree; Tree _M_t;
+- map& operator=(const map& other) { _M_t=other._M_t; return *this; }
+-};
+-}
++// std::set<char>: operator=(const _Rb_tree& other) -- replaces the content by a copy
++// Leaf: ??4?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A1F0, 178 bytes.
++// Name: STLport 4.6; the set is CAFile::DebugReadOnlyDrives 0x013BCA04 (Ego_r.pdb and FableWin.pdb name the variable; FableWin.pdb ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z gives the type).
++// Evidence: called at 0x00999968, where 0x013BCA04 is the target.
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
++#include "stlport/fable_map.h"
+ 
+-template class std::_Rb_tree<CUnprovenKey_00999e50,CUnprovenValue_00999e50,CUnprovenKeyOfValue_00999e50,std::less<CUnprovenKey_00999e50>,std::allocator<CUnprovenValue_00999e50> >;
+\ No newline at end of file
++template std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >& std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::operator=(const std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >& other);
+diff --git a/rebuild/src/compiled/00/9d/unattributed_FreeTreeCTreeOwner009d8460_009d8460.cpp b/rebuild/src/compiled/00/9d/unattributed_FreeTreeCTreeOwner009d8460_009d8460.cpp
+--- a/rebuild/src/compiled/00/9d/unattributed_FreeTreeCTreeOwner009d8460_009d8460.cpp
++++ b/rebuild/src/compiled/00/9d/unattributed_FreeTreeCTreeOwner009d8460_009d8460.cpp
+@@ -1,41 +1,20 @@
+-// CTreeOwner_009d8460::FreeTree(SNode*) -- recursive free of a child-linked (+0xc) / sibling-linked (+0x8) node list, CCharString member at +0x1c destroyed first
+-// Naming (naming wave 22, ccs): the string type is the PDB CCharString (was CMember_0099eae0); name-only.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D8460, oracle length 59 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov esi,[esp+0Ch] ; test esi,esi ; mov ebx,ecx ; je E ; push edi ; L: mov eax,[esi+0xc] ; push eax ; mov ecx,ebx ; call FreeTree ; mov edi,[esi+0x8] ; lea ecx,[esi+0x1c] ; call CCharString::~CCharString ; push esi ; call free ; add esp,4 ; test edi,edi ; mov esi,edi ; jne L ; pop edi ; E: pop esi ; pop ebx ; ret 4
+-// Walks a sibling list: recurses into each node's child list at +0xc, remembers the sibling at
+-// +0x8, destroys the node's CCharString member at +0x1c (destructor @ 0x0099EAE0), frees the
+-// node (free @ 0x00BFEA14) and continues with the sibling. The manifest label
+-// (`LTextTreeWalkThrough::BuildTreeArray`) is propagated; the owner is named descriptively.
+-// One of 12 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
++// std::map<long, NProfileTimer::CProfilingInfo>: _M_erase(_Rb_tree_node<value_type>* x) -- destroys and frees a subtree without rebalancing
++// Leaf: ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D8460, 59 bytes.
++// Name: STLport 4.6; the map is NProfileTimer::ProfilingInfo 0x013CA86C (Ego_r.pdb and FableWin.pdb name the variable; map<long, NProfileTimer::CProfilingInfo>; the class layout is in both: bool, CCharString, double, 16 bytes).
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ 
+-class CCharString { public:
+-    void* m_data;
+-    ~CCharString();                             // 0x0099EAE0
++namespace NProfileTimer {
++class CProfilingInfo {                     // Ego_r.pdb: 16 bytes
++public:
++    bool        Profiling;                 // +0x00
++    CCharString CurrentProfileName;        // +0x04
++    double      ProfileStartTime;          // +0x08
+ };
+-
+-struct SNode {
+-    unsigned char _pad[0x8];
+-    SNode* m_next;                       // +0x8
+-    SNode* m_child;                       // +0xc
+-    unsigned char _gap2[0xc];
+-    CCharString m_name;        // +0x1c
+-};
+-
+-struct CTreeOwner_009d8460 {
+-    void FreeTree_CTreeOwner_009d8460(SNode* node);
+-};
+-
+-void CTreeOwner_009d8460::FreeTree_CTreeOwner_009d8460(SNode* node)
+-{
+-    while (node) {
+-        FreeTree_CTreeOwner_009d8460(node->m_child);
+-        SNode* next = node->m_next;
+-        node->m_name.~CCharString();
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++}
++typedef std::map<long, NProfileTimer::CProfilingInfo> TProfilingMap;
++template void std::_Rb_tree<long, TProfilingMap::value_type, std::_Select1st<TProfilingMap::value_type>, std::less<long>, std::allocator<TProfilingMap::value_type> >::_M_erase(std::_Rb_tree_node<TProfilingMap::value_type>* x);
+diff --git a/rebuild/src/compiled/00/9d/CTCCarryable_OnKill_009d84a0.cpp b/rebuild/src/compiled/00/9d/CTCCarryable_OnKill_009d84a0.cpp
+--- a/rebuild/src/compiled/00/9d/CTCCarryable_OnKill_009d84a0.cpp
++++ b/rebuild/src/compiled/00/9d/CTCCarryable_OnKill_009d84a0.cpp
+@@ -1,41 +1,20 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: ?clear_009d84a0@@YIXPAVCTCCarryable@@@Z
+-// Name: clear_009d84a0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (clear) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree::clear; later evidence replaces it.
+-//   The body is an instance of _Rb_tree<T>::clear (masked bytes equal to its named rows); T not determinable.
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
++// std::map<long, NProfileTimer::CProfilingInfo>: clear() -- frees all nodes and resets the header
++// Leaf: ?clear@?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D84A0, 51 bytes.
++// Name: STLport 4.6; the map is NProfileTimer::ProfilingInfo 0x013CA86C (Ego_r.pdb and FableWin.pdb name the variable; map<long, NProfileTimer::CProfilingInfo>; the class layout is in both: bool, CCharString, double, 16 bytes).
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ 
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
++namespace NProfileTimer {
++class CProfilingInfo {                     // Ego_r.pdb: 16 bytes
++public:
++    bool        Profiling;                 // +0x00
++    CCharString CurrentProfileName;        // +0x04
++    double      ProfileStartTime;          // +0x08
+ };
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_009d8460(unsigned int a);   /* masked __fastcall callee */
+-};
+-
+-void __fastcall clear_009d84a0(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_009d8460(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++}
++typedef std::map<long, NProfileTimer::CProfilingInfo> TProfilingMap;
++template void std::_Rb_tree<long, TProfilingMap::value_type, std::_Select1st<TProfilingMap::value_type>, std::less<long>, std::allocator<TProfilingMap::value_type> >::clear();
+diff --git a/rebuild/src/compiled/00/9d/CRetailTreeerase009d8460_CRetailTreeerase009d8460_009d84e0.cpp b/rebuild/src/compiled/00/9d/CRetailTreeerase009d8460_CRetailTreeerase009d8460_009d84e0.cpp
+--- a/rebuild/src/compiled/00/9d/CRetailTreeerase009d8460_CRetailTreeerase009d8460_009d84e0.cpp
++++ b/rebuild/src/compiled/00/9d/CRetailTreeerase009d8460_CRetailTreeerase009d8460_009d84e0.cpp
+@@ -1,33 +1,20 @@
+-// CRetailTree_erase009d8460::~CRetailTree_erase009d8460() -- std::map/set destructor: erase all nodes through 0x009D8460, reset the head, free it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D84E0, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x009D8460 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
+-extern "C" void __cdecl free(void* block);
++// std::map<long, NProfileTimer::CProfilingInfo>: ~_Rb_tree() -- frees all nodes, then the header node
++// Leaf: ??1?$_Rb_tree@JU?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@U?$_Select1st@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCProfilingInfo@NProfileTimer@@@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D84E0, 66 bytes.
++// Name: STLport 4.6; the map is NProfileTimer::ProfilingInfo 0x013CA86C (Ego_r.pdb and FableWin.pdb name the variable; map<long, NProfileTimer::CProfilingInfo>; the class layout is in both: bool, CCharString, double, 16 bytes).
++// Model: the shared stlport/fable_map.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ 
+-struct CRetailTree_erase009d8460 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x009D8460
+-    ~CRetailTree_erase009d8460();
++namespace NProfileTimer {
++class CProfilingInfo {                     // Ego_r.pdb: 16 bytes
++public:
++    bool        Profiling;                 // +0x00
++    CCharString CurrentProfileName;        // +0x04
++    double      ProfileStartTime;          // +0x08
+ };
+-
+-CRetailTree_erase009d8460::~CRetailTree_erase009d8460()
+-{
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++}
++typedef std::map<long, NProfileTimer::CProfilingInfo> TProfilingMap;
++template std::_Rb_tree<long, TProfilingMap::value_type, std::_Select1st<TProfilingMap::value_type>, std::less<long>, std::allocator<TProfilingMap::value_type> >::~_Rb_tree();
+diff --git a/rebuild/src/compiled/01/22/staticinit_glist013bb664_01221840.cpp b/rebuild/src/compiled/01/22/staticinit_glist013bb664_01221840.cpp
+--- a/rebuild/src/compiled/01/22/staticinit_glist013bb664_01221840.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_glist013bb664_01221840.cpp
+@@ -1,20 +1,16 @@
+-// dynamic initializer for CRetailList_node0xc g_list_013bb664 @ 0x013BB664 -- allocates and self-links the sentinel node, registers the destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x01221840, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0xc ; call malloc ; mov [eax],eax ; mov [eax+4],eax ; push offset thunk ; mov [0x13bb664],eax ; call _atexit ; add esp,8 ; ret
+-// Compiler-generated `??__E` initializer of one static-storage retail std::list (sentinel node of
+-// 0xc bytes, malloc @ 0x00BFEA0E) whose inline default constructor allocates the node and links it
+-// to itself, then registers the destructor thunk @ 0x0122A230 with _atexit @ 0x004012BC. The
+-// object's identifier is not recoverable; it is named by its address. One of 9 bodies.
+-extern "C" void* __cdecl malloc(unsigned int size);
++// `dynamic initializer for 'LHNetworkLib::LSocketServer::ListOfSocketContainers'' (0x013BB664) -- builds the empty STLport list; registers the exit destructor 0x0122A230 with atexit
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01221840, 31 bytes.
++// Name: Ego_r.pdb LServerSocket.obj and FableWin.pdb have `dynamic initializer for 'LHNetworkLib::LSocketServer::ListOfSocketContainers''; second source: the landed 0x0090AA40 ~LSocketServer removes the server from this list.
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
+ 
+-struct CRetailList_node0xc {
+-    struct node { node* next; node* prev; unsigned char value[0xc - 8]; };
+-    node* head;
+-    CRetailList_node0xc() { node* sentinel = (node*)malloc(sizeof(node)); sentinel->next = sentinel; sentinel->prev = sentinel; head = sentinel; }
+-    ~CRetailList_node0xc();
++namespace LHNetworkLib {
++class LSocketServer {
++public:
++    static std::list<LSocketServer*> ListOfSocketContainers;    // 0x013BB664
+ };
+-
+-CRetailList_node0xc g_list_013bb664;
+\ No newline at end of file
++std::list<LSocketServer*> LSocketServer::ListOfSocketContainers;
++}
+diff --git a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a230_0122a230.cpp b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a230_0122a230.cpp
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a230_0122a230.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a230_0122a230.cpp
+@@ -1,10 +1,6 @@
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_0122a230@@YIXXZ
+-{
+-    void Invoke_0090b750();
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013bb664;
+-void __fastcall GlobalMethodTailThunk_0122a230()
+-{
+-    g_AutoTinyThunkObject_013bb664.Invoke_0090b750();
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'LHNetworkLib::LSocketServer::ListOfSocketContainers'' (0x013BB664) -- destroys the static at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122A230, 10 bytes.
++// Name: Ego_r.pdb LServerSocket.obj and FableWin.pdb have `dynamic atexit destructor for 'LHNetworkLib::LSocketServer::ListOfSocketContainers''; second source: the landed 0x0090AA40 ~LSocketServer removes the server from this list.
++// Shape: the variable is defined in the row of its initializer 0x01221840; the compiler writes both functions from that definition.
++#include "../src/compiled/01/22/staticinit_glist013bb664_01221840.cpp"
+diff --git a/rebuild/src/compiled/00/90/CGuiControlTreePane_SortTreeRecursively_0090b750.cpp b/rebuild/src/compiled/00/90/CGuiControlTreePane_SortTreeRecursively_0090b750.cpp
+--- a/rebuild/src/compiled/00/90/CGuiControlTreePane_SortTreeRecursively_0090b750.cpp
++++ b/rebuild/src/compiled/00/90/CGuiControlTreePane_SortTreeRecursively_0090b750.cpp
+@@ -1,53 +1,12 @@
++// std::_List_base<LHNetworkLib::LSocketServer*>::~_List_base() -- frees all nodes, then the sentinel node
++// Leaf: ??1?$_List_base@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0090B750, 62 bytes.
++// Name: STLport 4.6; the exit destructor 0x0122A230 jumps here for the static std::list<LHNetworkLib::LSocketServer*> LHNetworkLib::LSocketServer::ListOfSocketContainers 0x013BB664.
++// Model: the shared stlport/fable_containers.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_compiler.h"
+ #include "rebuild_abi.h"
+-// Leaf: ?dtor_0090b750@@YIXPAUTreeList@@@Z
+-// Name: dtor_0090b750 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_List_base::~_List_base; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z was a shared catalog label, also
+-//   defined at 0x00436900, 0x0044B970, 0x0048CA00, 0x0048CA60, 0x004C3550, 0x004CC220 and 34 more. Callers resolve through the alias table: they keep their spelling (?Invoke_0090b750@AutoTinyThunkTarget@@QAEXXZ), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
+-//   Neighbour (not a witness, B batch 3 / Q2): 0090b7d0 agree_pdb list<struct LHNetworkLib::DatagrammPacket *, class std::allocator<s.
++#include "stlport/fable_containers.h"
+ 
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void FABLE_FASTCALL dtor_0090b750(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++namespace LHNetworkLib { class LSocketServer; }
++template std::_List_base<LHNetworkLib::LSocketServer*, std::allocator<LHNetworkLib::LSocketServer*> >::~_List_base();
+diff --git a/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp b/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp
+--- a/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_glist013d2834_01224320.cpp
+@@ -1,30 +1,9 @@
+-// dynamic initializer for CNavigatorExternalInterface::AgentLists @ 0x013D2834 -- allocates and self-links the sentinel node, registers the destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224320, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0xc ; call malloc ; mov [eax],eax ; mov [eax+4],eax ; push offset thunk ; mov [0x13d2834],eax ; call _atexit ; add esp,8 ; ret
+-// Compiler-generated `??__E` initializer of the static member CNavigatorExternalInterface::AgentLists, an STLport
+-// list<vector<const CSteeringAgent*>*> (sentinel node of 0xc bytes, malloc @ 0x00BFEA0E) whose inline default constructor
+-// allocates the node and links it to itself, then registers the destructor thunk @ 0x0122AAA0 with _atexit @ 0x004012BC.
+-// Name: Ego_r.pdb 0x0101AED0 `dynamic initializer for 'CNavigatorExternalInterface::AgentLists'` (and the atexit destructor
+-// 0x0101E7F0); the list's users 0x006CE670 / 0x00A47D80 push and erase CTCCreatureNavigation::Agents pointers.
++// `dynamic initializer for 'CNavigatorExternalInterface::AgentLists'' (0x013D2834) -- builds the empty STLport list; registers the exit destructor 0x0122AAA0 with atexit
+ // Leaf: _$E1
+-extern "C" void* __cdecl malloc(unsigned int size);
+-class CSteeringAgent;
+-namespace std { template <class T> class allocator; template <class T, class A> class vector; }
+-typedef std::vector<const CSteeringAgent*, std::allocator<const CSteeringAgent*> > CSteeringAgentVector;
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01224320, 31 bytes.
++// Name: Ego_r.pdb lib_navigator_base.obj and FableWin.pdb have `dynamic initializer for 'CNavigatorExternalInterface::AgentLists''; second source: the landed 0x00A47D80 RemoveAgentListFromLists erases from it.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CNAVIGATOREXTERNALINTERFACE_AGENTLISTS
++#include "engine/CNavigatorExternalInterface.h"
+ 
+-struct CAgentLists_Retail {                        // STLport list<vector<const CSteeringAgent*>*>: the sentinel node pointer
+-    struct node { node* next; node* prev; CSteeringAgentVector* value; };
+-    node* head;
+-    CAgentLists_Retail() { node* sentinel = (node*)malloc(sizeof(node)); sentinel->next = sentinel; sentinel->prev = sentinel; head = sentinel; }
+-    ~CAgentLists_Retail();
+-};
+-
+-class CNavigatorExternalInterface {
+-public:
+-    static CAgentLists_Retail AgentLists;          // 0x013D2834
+-};
+-
+-CAgentLists_Retail CNavigatorExternalInterface::AgentLists;
++std::list<std::vector<const CSteeringAgent*>*> CNavigatorExternalInterface::AgentLists;    // 0x013D2834
+diff --git a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp
+@@ -1,10 +1,6 @@
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_0122aaa0@@YIXXZ
+-{
+-    void Invoke_00a47ef0();
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013d2834;
+-void __fastcall GlobalMethodTailThunk_0122aaa0()
+-{
+-    g_AutoTinyThunkObject_013d2834.Invoke_00a47ef0();
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'CNavigatorExternalInterface::AgentLists'' (0x013D2834) -- destroys the static at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122AAA0, 10 bytes.
++// Name: Ego_r.pdb lib_navigator_base.obj and FableWin.pdb have `dynamic atexit destructor for 'CNavigatorExternalInterface::AgentLists''; second source: the landed 0x00A47D80 RemoveAgentListFromLists erases from it.
++// Shape: the variable is defined in the row of its initializer 0x01224320; the compiler writes both functions from that definition.
++#include "../src/compiled/01/22/staticinit_glist013d2834_01224320.cpp"
+diff --git a/rebuild/src/compiled/00/a4/CGuiControlTreePane_SortTreeRecursively_00a47ef0.cpp b/rebuild/src/compiled/00/a4/CGuiControlTreePane_SortTreeRecursively_00a47ef0.cpp
+--- a/rebuild/src/compiled/00/a4/CGuiControlTreePane_SortTreeRecursively_00a47ef0.cpp
++++ b/rebuild/src/compiled/00/a4/CGuiControlTreePane_SortTreeRecursively_00a47ef0.cpp
+@@ -1,52 +1,12 @@
++// std::_List_base<std::vector<const CSteeringAgent*>*>::~_List_base() -- frees all nodes, then the sentinel node
++// Leaf: ??1?$_List_base@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A47EF0, 62 bytes.
++// Name: STLport 4.6; the exit destructor 0x0122AAA0 jumps here for the static std::list<std::vector<const CSteeringAgent*>*> CNavigatorExternalInterface::AgentLists 0x013D2834.
++// Model: the shared stlport/fable_containers.h; the explicit instantiation makes the compiler write this one member.
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_compiler.h"
+ #include "rebuild_abi.h"
+-// Leaf: ?dtor_00a47ef0@@YIXPAUTreeList@@@Z
+-// Name: dtor_00a47ef0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_List_base::~_List_base; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z was a shared catalog label, also
+-//   defined at 0x00436900, 0x0044B970, 0x0048CA00, 0x0048CA60, 0x004C3550, 0x004CC220 and 34 more. Callers resolve through the alias table: they keep their spelling (?Invoke_00a47ef0@AutoTinyThunkTarget@@QAEXXZ), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
++#include "stlport/fable_containers.h"
+ 
+-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
+-// __fastcall (modeled as __fastcall this-only), void return.
+-//
+-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
+-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
+-// deleting every node until it loops back to the head, resets the head to
+-// the empty (self-referential) state, then frees the head node itself.
+-// Callee 0x7c8114 is operator delete.
+-
+-class TreeNode
+-{ public:
+-    TreeNode* next;   // +0x0
+-    TreeNode* prev;   // +0x4
+-};
+-
+-struct TreeList
+-{
+-    TreeNode* head;   // +0x0
+-};
+-
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void FABLE_FASTCALL dtor_00a47ef0(TreeList* thisptr)
+-{
+-    TreeNode* head = thisptr->head;   // mov eax,[edi]
+-    TreeNode* cur = head->next;       // mov esi,[eax]
+-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
+-    {
+-        TreeNode* n = cur;            // mov eax,esi
+-        cur = cur->next;              // mov esi,[esi]
+-        free(n);    // push eax / call
+-    }
+-
+-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
+-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
+-
+-    TreeNode* h = thisptr->head;      // mov edi,[edi]
+-    if (h != 0)                       // test edi,edi / je
+-    {
+-        free(h);    // push edi / call
+-    }
+-}
+\ No newline at end of file
++class CSteeringAgent;
++template std::_List_base<std::vector<const CSteeringAgent*>*, std::allocator<std::vector<const CSteeringAgent*>*> >::~_List_base();
+diff --git a/rebuild/src/compiled/01/21/staticinit_gtree013baf00_0121f430.cpp b/rebuild/src/compiled/01/21/staticinit_gtree013baf00_0121f430.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_gtree013baf00_0121f430.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gtree013baf00_0121f430.cpp
+@@ -1,30 +1,9 @@
+-// dynamic initializer for CRetailTree_node0x18 g_tree_013baf00 @ 0x013BAF00 -- builds the red-black head node inline, registers the destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F430, oracle length 60 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x18 ; call malloc ; mov [0x13baf00],eax ; xor ecx,ecx ; mov [0x13baf04],ecx ; mov byte ptr [eax],cl ; (re-read head) mov [eax+4],ecx ; mov [eax+8],eax ; mov [eax+0Ch],eax ; push offset thunk ; call _atexit ; add esp,8 ; ret
+-// Compiler-generated `??__E` initializer of one static-storage retail std::map/set: the inline
+-// default constructor allocates the 0x18-byte head node (malloc @ 0x00BFEA0E), zeroes the size,
+-// clears the node's colour byte and parent and points left/right at the node itself (head is
+-// re-read through the global between the stores), then the destructor thunk @ 0x01229E80 is
+-// registered with _atexit @ 0x004012BC. Named by its address. One of 15 bodies.
+-extern "C" void* __cdecl malloc(unsigned int size);
++// `dynamic initializer for 'CTCAvoidRegionExit::DistMap'' (0x013BAF00) -- builds the empty STLport map (header node from malloc); registers the exit destructor 0x01229E80 with atexit
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F430, 60 bytes.
++// Name: Ego_r.pdb tc_avoid_region_exit.obj and FableWin.pdb have `dynamic initializer for 'CTCAvoidRegionExit::DistMap''; second source: the landed 0x007E9250 and 0x007E9460 of the class use it (kit E4_STATICS_1).
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_AVOID_REGION_FRAME_PASS29
++#include "engine/CTCAvoidRegionExit.h"
+ 
+-struct CRetailTree_node0x18 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x18 - 16]; };
+-    node* head;
+-    unsigned long size;
+-    CRetailTree_node0x18()
+-    {
+-        head = (node*)malloc(sizeof(node));
+-        size = 0;
+-        head->colour = 0;
+-        head->parent = 0;
+-        head->left = head;
+-        head->right = head;
+-    }
+-    ~CRetailTree_node0x18();
+-};
+-
+-CRetailTree_node0x18 g_tree_013baf00;
+\ No newline at end of file
++std::map<CThing*, float> CTCAvoidRegionExit::DistMap;   // 0x013BAF00
+diff --git a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker001229e80_01229e80.cpp b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker001229e80_01229e80.cpp
+--- a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker001229e80_01229e80.cpp
++++ b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker001229e80_01229e80.cpp
+@@ -1,46 +1,6 @@
+-// static CRetailTree @ 0x013BAF00 atexit destructor -- clear (recursive Erase @ 0x007E8FE0 from the root, header relinked to itself, size zeroed) then free the header node (free @ 0x00BFEA14)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x01229E80, oracle length 84 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[size] ; test eax,eax ; je F ; mov eax,[header] ; mov ecx,[eax+4] ; push ecx ; mov ecx,offset tree ; call Erase ; mov eax,[header] ; mov [eax+8],eax ; mov edx,[header] ; mov dword ptr [edx+4],0 ; mov eax,[header] ; mov [eax+0Ch],eax ; mov dword ptr [size],0 ; F: mov eax,[header] ; test eax,eax ; je R ; push eax ; call free ; pop ecx ; R: ret
+-// Compiler-generated dynamic atexit destructor (`??__F`) of a static STLport-style tree object at
+-// 0x013BAF00 (header pointer, then the node count): the inlined destructor clears the tree when it
+-// holds nodes -- the recursive node release @ 0x007E8FE0 from the root, the header's left,
+-// parent and right links reset (each through a fresh load of the header pointer, since the
+-// stores may alias the static) and the count zeroed -- then returns the header node to the
+-// allocator, which frees it when non-null (free @ 0x00BFEA14). The manifest label is a
+-// descriptive name for the static; the element type is irrelevant here. One of 15
+-// bodies of this shape.
+-extern "C" void __cdecl free(void* block);
+-
+-struct SNode {
+-    long m_color;                          // +0
+-    SNode* m_parent;                       // +4
+-    SNode* m_left;                         // +8
+-    SNode* m_right;                        // +0xC
+-};
+-
+-struct CRetailTree {
+-    SNode* m_header;                       // +0
+-    long m_size;                           // +4
+-    void Erase_007e8fe0(SNode* root);               // 0x007E8FE0 recursive node release
+-    void Clear()
+-    {
+-        if (m_size != 0) {
+-            Erase_007e8fe0(m_header->m_parent);
+-            m_header->m_left = m_header;
+-            m_header->m_parent = 0;
+-            m_header->m_right = m_header;
+-            m_size = 0;
+-        }
+-    }
+-    ~CRetailTree()
+-    {
+-        Clear();
+-        if (m_header)
+-            free(m_header);
+-    }
+-};
+-
+-static CRetailTree g_Cleanup_LTextTreeWalker_0_01229e80;             // 0x013BAF00
+\ No newline at end of file
++// `dynamic atexit destructor for 'CTCAvoidRegionExit::DistMap'' (0x013BAF00) -- destroys the static at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01229E80, 84 bytes.
++// Name: Ego_r.pdb tc_avoid_region_exit.obj and FableWin.pdb have `dynamic atexit destructor for 'CTCAvoidRegionExit::DistMap''; second source: the landed 0x007E9250 and 0x007E9460 of the class use it (kit E4_STATICS_1).
++// Shape: the variable is defined in the row of its initializer 0x0121F430; the compiler writes both functions from that definition.
++#include "../src/compiled/01/21/staticinit_gtree013baf00_0121f430.cpp"
+diff --git a/rebuild/src/compiled/01/22/staticinit_gtree013bca04_01223d40.cpp b/rebuild/src/compiled/01/22/staticinit_gtree013bca04_01223d40.cpp
+--- a/rebuild/src/compiled/01/22/staticinit_gtree013bca04_01223d40.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_gtree013bca04_01223d40.cpp
+@@ -1,30 +1,10 @@
+-// dynamic initializer for CRetailTree_node0x14 g_tree_013bca04 @ 0x013BCA04 -- builds the red-black head node inline, registers the destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x01223D40, oracle length 60 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x14 ; call malloc ; mov [0x13bca04],eax ; xor ecx,ecx ; mov [0x13bca08],ecx ; mov byte ptr [eax],cl ; (re-read head) mov [eax+4],ecx ; mov [eax+8],eax ; mov [eax+0Ch],eax ; push offset thunk ; call _atexit ; add esp,8 ; ret
+-// Compiler-generated `??__E` initializer of one static-storage retail std::map/set: the inline
+-// default constructor allocates the 0x14-byte head node (malloc @ 0x00BFEA0E), zeroes the size,
+-// clears the node's colour byte and parent and points left/right at the node itself (head is
+-// re-read through the global between the stores), then the destructor thunk @ 0x0122A4F0 is
+-// registered with _atexit @ 0x004012BC. Named by its address. One of 15 bodies.
+-extern "C" void* __cdecl malloc(unsigned int size);
++// `dynamic initializer for 'CAFile::DebugReadOnlyDrives'' (0x013BCA04) -- builds the empty STLport set (header node from malloc); registers the exit destructor 0x0122A4F0 with atexit
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01223D40, 60 bytes.
++// Name: Ego_r.pdb lib_file_abstract.obj and FableWin.pdb have `dynamic initializer for 'CAFile::DebugReadOnlyDrives''; second source: the function at 0x00999950 copies a set to it, as CAFile::SetDebugUseReadOnlyDrives(const std::set<char>*) of FableWin.pdb (kit E4_STATICS_1).
++#define FABLE_RETAIL_CAFILE
++#define FABLE_RETAIL_CAFILE_DEBUGREADONLYDRIVES
++#include "stlport/fable_map.h"
++#include "engine/CAFile.h"
+ 
+-struct CRetailTree_node0x14 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x14 - 16]; };
+-    node* head;
+-    unsigned long size;
+-    CRetailTree_node0x14()
+-    {
+-        head = (node*)malloc(sizeof(node));
+-        size = 0;
+-        head->colour = 0;
+-        head->parent = 0;
+-        head->left = head;
+-        head->right = head;
+-    }
+-    ~CRetailTree_node0x14();
+-};
+-
+-CRetailTree_node0x14 g_tree_013bca04;
+\ No newline at end of file
++std::set<char> CAFile::DebugReadOnlyDrives;   // 0x013BCA04
+diff --git a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker50122a4f0_0122a4f0.cpp b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker50122a4f0_0122a4f0.cpp
+--- a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker50122a4f0_0122a4f0.cpp
++++ b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker50122a4f0_0122a4f0.cpp
+@@ -1,46 +1,6 @@
+-// static CRetailTree @ 0x013BCA04 atexit destructor -- clear (recursive Erase @ 0x00999E50 from the root, header relinked to itself, size zeroed) then free the header node (free @ 0x00BFEA14)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122A4F0, oracle length 84 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[size] ; test eax,eax ; je F ; mov eax,[header] ; mov ecx,[eax+4] ; push ecx ; mov ecx,offset tree ; call Erase ; mov eax,[header] ; mov [eax+8],eax ; mov edx,[header] ; mov dword ptr [edx+4],0 ; mov eax,[header] ; mov [eax+0Ch],eax ; mov dword ptr [size],0 ; F: mov eax,[header] ; test eax,eax ; je R ; push eax ; call free ; pop ecx ; R: ret
+-// Compiler-generated dynamic atexit destructor (`??__F`) of a static STLport-style tree object at
+-// 0x013BCA04 (header pointer, then the node count): the inlined destructor clears the tree when it
+-// holds nodes -- the recursive node release @ 0x00999E50 from the root, the header's left,
+-// parent and right links reset (each through a fresh load of the header pointer, since the
+-// stores may alias the static) and the count zeroed -- then returns the header node to the
+-// allocator, which frees it when non-null (free @ 0x00BFEA14). The manifest label is a
+-// descriptive name for the static; the element type is irrelevant here. One of 15
+-// bodies of this shape.
+-extern "C" void __cdecl free(void* block);
+-
+-struct SNode {
+-    long m_color;                          // +0
+-    SNode* m_parent;                       // +4
+-    SNode* m_left;                         // +8
+-    SNode* m_right;                        // +0xC
+-};
+-
+-struct CRetailTree {
+-    SNode* m_header;                       // +0
+-    long m_size;                           // +4
+-    void Erase_00999e50(SNode* root);               // 0x00999E50 recursive node release
+-    void Clear()
+-    {
+-        if (m_size != 0) {
+-            Erase_00999e50(m_header->m_parent);
+-            m_header->m_left = m_header;
+-            m_header->m_parent = 0;
+-            m_header->m_right = m_header;
+-            m_size = 0;
+-        }
+-    }
+-    ~CRetailTree()
+-    {
+-        Clear();
+-        if (m_header)
+-            free(m_header);
+-    }
+-};
+-
+-static CRetailTree g_Cleanup_LTextTreeWalker_5_0122a4f0;             // 0x013BCA04
+\ No newline at end of file
++// `dynamic atexit destructor for 'CAFile::DebugReadOnlyDrives'' (0x013BCA04) -- destroys the static at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122A4F0, 84 bytes.
++// Name: Ego_r.pdb lib_file_abstract.obj and FableWin.pdb have `dynamic atexit destructor for 'CAFile::DebugReadOnlyDrives''; second source: the function at 0x00999950 copies a set to it, as CAFile::SetDebugUseReadOnlyDrives(const std::set<char>*) of FableWin.pdb (kit E4_STATICS_1).
++// Shape: the variable is defined in the row of its initializer 0x01223D40; the compiler writes both functions from that definition.
++#include "../src/compiled/01/22/staticinit_gtree013bca04_01223d40.cpp"
+diff --git a/rebuild/src/compiled/01/22/staticinit_gtree013ca86c_012240c0.cpp b/rebuild/src/compiled/01/22/staticinit_gtree013ca86c_012240c0.cpp
+--- a/rebuild/src/compiled/01/22/staticinit_gtree013ca86c_012240c0.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_gtree013ca86c_012240c0.cpp
+@@ -1,30 +1,18 @@
+-// dynamic initializer for CRetailTree_node0x28 g_tree_013ca86c @ 0x013CA86C -- builds the red-black head node inline, registers the destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x012240C0, oracle length 60 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x28 ; call malloc ; mov [0x13ca86c],eax ; xor ecx,ecx ; mov [0x13ca870],ecx ; mov byte ptr [eax],cl ; (re-read head) mov [eax+4],ecx ; mov [eax+8],eax ; mov [eax+0Ch],eax ; push offset thunk ; call _atexit ; add esp,8 ; ret
+-// Compiler-generated `??__E` initializer of one static-storage retail std::map/set: the inline
+-// default constructor allocates the 0x28-byte head node (malloc @ 0x00BFEA0E), zeroes the size,
+-// clears the node's colour byte and parent and points left/right at the node itself (head is
+-// re-read through the global between the stores), then the destructor thunk @ 0x0122A7C0 is
+-// registered with _atexit @ 0x004012BC. Named by its address. One of 15 bodies.
+-extern "C" void* __cdecl malloc(unsigned int size);
++// `dynamic initializer for 'NProfileTimer::ProfilingInfo'' (0x013CA86C) -- builds the empty STLport map (header node from malloc); registers the exit destructor 0x0122A7C0 with atexit
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x012240C0, 60 bytes.
++// Name: Ego_r.pdb lib_profile_timer.obj and FableWin.pdb have `dynamic initializer for 'NProfileTimer::ProfilingInfo''; second source: its neighbour 0x013CA878 is the log file of the same object, and the 0x28 bytes of a node fit CProfilingInfo (kit E4_STATICS_1).
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_STLP_MAP
++#include "stlport/fable_map.h"
+ 
+-struct CRetailTree_node0x28 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned char value[0x28 - 16]; };
+-    node* head;
+-    unsigned long size;
+-    CRetailTree_node0x28()
+-    {
+-        head = (node*)malloc(sizeof(node));
+-        size = 0;
+-        head->colour = 0;
+-        head->parent = 0;
+-        head->left = head;
+-        head->right = head;
+-    }
+-    ~CRetailTree_node0x28();
++namespace NProfileTimer {
++class CProfilingInfo {                     // Ego_r.pdb: 16 bytes
++public:
++    bool        Profiling;                 // +0x00
++    CCharString CurrentProfileName;        // +0x04
++    double      ProfileStartTime;          // +0x08
+ };
+-
+-CRetailTree_node0x28 g_tree_013ca86c;
+\ No newline at end of file
++std::map<long, CProfilingInfo> ProfilingInfo;   // 0x013CA86C
++}
+diff --git a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker60122a7c0_0122a7c0.cpp b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker60122a7c0_0122a7c0.cpp
+--- a/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker60122a7c0_0122a7c0.cpp
++++ b/rebuild/src/compiled/01/22/unattributed_CleanupLTextTreeWalker60122a7c0_0122a7c0.cpp
+@@ -1,46 +1,6 @@
+-// static CRetailTree @ 0x013CA86C atexit destructor -- clear (recursive Erase @ 0x009D8460 from the root, header relinked to itself, size zeroed) then free the header node (free @ 0x00BFEA14)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122A7C0, oracle length 84 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[size] ; test eax,eax ; je F ; mov eax,[header] ; mov ecx,[eax+4] ; push ecx ; mov ecx,offset tree ; call Erase ; mov eax,[header] ; mov [eax+8],eax ; mov edx,[header] ; mov dword ptr [edx+4],0 ; mov eax,[header] ; mov [eax+0Ch],eax ; mov dword ptr [size],0 ; F: mov eax,[header] ; test eax,eax ; je R ; push eax ; call free ; pop ecx ; R: ret
+-// Compiler-generated dynamic atexit destructor (`??__F`) of a static STLport-style tree object at
+-// 0x013CA86C (header pointer, then the node count): the inlined destructor clears the tree when it
+-// holds nodes -- the recursive node release @ 0x009D8460 from the root, the header's left,
+-// parent and right links reset (each through a fresh load of the header pointer, since the
+-// stores may alias the static) and the count zeroed -- then returns the header node to the
+-// allocator, which frees it when non-null (free @ 0x00BFEA14). The manifest label is a
+-// descriptive name for the static; the element type is irrelevant here. One of 15
+-// bodies of this shape.
+-extern "C" void __cdecl free(void* block);
+-
+-struct SNode {
+-    long m_color;                          // +0
+-    SNode* m_parent;                       // +4
+-    SNode* m_left;                         // +8
+-    SNode* m_right;                        // +0xC
+-};
+-
+-struct CRetailTree {
+-    SNode* m_header;                       // +0
+-    long m_size;                           // +4
+-    void Erase_009d8460(SNode* root);               // 0x009D8460 recursive node release
+-    void Clear()
+-    {
+-        if (m_size != 0) {
+-            Erase_009d8460(m_header->m_parent);
+-            m_header->m_left = m_header;
+-            m_header->m_parent = 0;
+-            m_header->m_right = m_header;
+-            m_size = 0;
+-        }
+-    }
+-    ~CRetailTree()
+-    {
+-        Clear();
+-        if (m_header)
+-            free(m_header);
+-    }
+-};
+-
+-static CRetailTree g_Cleanup_LTextTreeWalker_6_0122a7c0;             // 0x013CA86C
+\ No newline at end of file
++// `dynamic atexit destructor for 'NProfileTimer::ProfilingInfo'' (0x013CA86C) -- destroys the static at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122A7C0, 84 bytes.
++// Name: Ego_r.pdb lib_profile_timer.obj and FableWin.pdb have `dynamic atexit destructor for 'NProfileTimer::ProfilingInfo''; second source: its neighbour 0x013CA878 is the log file of the same object, and the 0x28 bytes of a node fit CProfilingInfo (kit E4_STATICS_1).
++// Shape: the variable is defined in the row of its initializer 0x012240C0; the compiler writes both functions from that definition.
++#include "../src/compiled/01/22/staticinit_gtree013ca86c_012240c0.cpp"
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp
+@@ -1,18 +1,8 @@
+-// dynamic initializer for CStatic_009e5200 g_CStatic_009e5200_013badb4 @ 0x013BADB4 -- default-constructs it out of line, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121EF30, oracle length 22 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov ecx, 0x13badb4 ; call 0x9e5200 ; push 0x1229b20 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_009e5200
+-// living at 0x013BADB4: it default-constructs it out of line and registers the
+-// destructor thunk @ 0x01229B20 (`mov ecx,offset object ; jmp CStatic_009e5200::~CStatic_009e5200`, already landed)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 36 bodies of this shape.
+-struct CStatic_009e5200 {
+-    CStatic_009e5200();                 // 0x009E5200
+-    ~CStatic_009e5200();                // 0x006FD040, reached through the atexit thunk
+-};
++// `dynamic initializer for 'DoorTypeSymbolMap'' (0x013BADB4) -- constructs the symbol map; registers the exit destructor 0x01229B20 with atexit
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121EF30, 22 bytes.
++// Name: Ego_r.pdb tc_hero_centre_door_marker.obj and FableWin.pdb have `dynamic initializer for 'DoorTypeSymbolMap''; second source: the landed 0x0077F510 GetDoorTypeSymbolMap loads it from thing_def.h (kit E4_STATICS_1).
++#define FABLE_RETAIL_CSYMBOLMAP
++#include "engine/CSymbolMap.h"
+ 
+-CStatic_009e5200 g_CStatic_009e5200_013badb4;
+\ No newline at end of file
++CSymbolMap DoorTypeSymbolMap;   // 0x013BADB4
+diff --git a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229b20_01229b20.cpp b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229b20_01229b20.cpp
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229b20_01229b20.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01229b20_01229b20.cpp
+@@ -1,10 +1,6 @@
+-#include "engine/CSymbolMap.h"
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_01229b20@@YIXXZ
+-{
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013badb4;
+-void __fastcall GlobalMethodTailThunk_01229b20()
+-{
+-    ((CSymbolMap*)&g_AutoTinyThunkObject_013badb4)->CSymbolMap::~CSymbolMap();
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'DoorTypeSymbolMap'' (0x013BADB4) -- destroys the static at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01229B20, 10 bytes.
++// Name: Ego_r.pdb tc_hero_centre_door_marker.obj and FableWin.pdb have `dynamic atexit destructor for 'DoorTypeSymbolMap''; second source: the landed 0x0077F510 GetDoorTypeSymbolMap loads it from thing_def.h (kit E4_STATICS_1).
++// Shape: the variable is defined in the row of its initializer 0x0121EF30; the compiler writes both functions from that definition.
++#include "../src/compiled/01/21/staticinit_gCStatic009e5200013badb4_0121ef30.cpp"
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic00a38500013b8a54_0121a630.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic00a38500013b8a54_0121a630.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic00a38500013b8a54_0121a630.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic00a38500013b8a54_0121a630.cpp
+@@ -1,18 +1,11 @@
+-// dynamic initializer for CStatic_00a38500 g_CStatic_00a38500_013b8a54 @ 0x013B8A54 -- default-constructs it out of line, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A630, oracle length 22 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov ecx, 0x13b8a54 ; call 0xa38500 ; push 0x1228dd0 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_00a38500
+-// living at 0x013B8A54: it default-constructs it out of line and registers the
+-// destructor thunk @ 0x01228DD0 (`mov ecx,offset object ; jmp CStatic_00a38500::~CStatic_00a38500`, already landed)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 36 bodies of this shape.
+-struct CStatic_00a38500 {
+-    CStatic_00a38500();                 // 0x00A38500
+-    ~CStatic_00a38500();                // 0x004D1D50, reached through the atexit thunk
+-};
++// `dynamic initializer for 'AttitudeSymbols'' (0x013B8A54) -- constructs the symbol map; registers the exit destructor 0x01228DD0 with atexit
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A630, 22 bytes.
++// Name: Ego_r.pdb creature_attitude.obj and FableWin.pdb have `dynamic initializer for 'AttitudeSymbols''; second source: the landed 0x004CDC40 and 0x004CDB10 look attitudes up in it (kit E4_STATICS_1).
++#define FABLE_RETAIL_CRCSYMBOLMAP_ADDSYMBOL_PASS32
++#define FABLE_RETAIL_CCRCSYMBOLMAP_CTOR
++#include "engine/CCRCSymbolMap.h"
+ 
+-CStatic_00a38500 g_CStatic_00a38500_013b8a54;
+\ No newline at end of file
++namespace {
++CCRCSymbolMap AttitudeSymbols;   // 0x013B8A54
++}
+diff --git a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk01228dd0_01228dd0.cpp
+@@ -1,10 +1,6 @@
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_01228dd0@@YIXXZ
+-{
+-    void Invoke_004d1d50();
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013b8a54;
+-void __fastcall GlobalMethodTailThunk_01228dd0()
+-{
+-    g_AutoTinyThunkObject_013b8a54.Invoke_004d1d50();
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'AttitudeSymbols'' (0x013B8A54) -- destroys the static at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x01228DD0, 10 bytes.
++// Name: Ego_r.pdb creature_attitude.obj and FableWin.pdb have `dynamic atexit destructor for 'AttitudeSymbols''; second source: the landed 0x004CDC40 and 0x004CDB10 look attitudes up in it (kit E4_STATICS_1).
++// Shape: the variable is defined in the row of its initializer 0x0121A630; the compiler writes both functions from that definition.
++#include "../src/compiled/01/21/staticinit_gCStatic00a38500013b8a54_0121a630.cpp"
+diff --git a/rebuild/src/compiled/00/4c/CSubtitledMessage_Initialise_004cdb10.cpp b/rebuild/src/compiled/00/4c/CSubtitledMessage_Initialise_004cdb10.cpp
+--- a/rebuild/src/compiled/00/4c/CSubtitledMessage_Initialise_004cdb10.cpp
++++ b/rebuild/src/compiled/00/4c/CSubtitledMessage_Initialise_004cdb10.cpp
+@@ -36,7 +36,7 @@
+ public:
+     bool LoadFromFile(const CWideString& filename, const CCharString& prefix);   // 0x00A39010
+ };
+-extern CCRCSymbolMap g_MiscDefTypesSymbolMap;           // 0x013B8A54
++namespace { extern CCRCSymbolMap AttitudeSymbols; }     // 0x013B8A54
+ 
+ class CSubtitledMessage {
+ public:
+@@ -45,5 +45,5 @@
+ 
+ void __fastcall CSubtitledMessage::Initialise()
+ {
+-    g_MiscDefTypesSymbolMap.LoadFromFile(NResourceDirectoryNames::GetDefDir() + L"misc_def_types.h", "");
++    AttitudeSymbols.LoadFromFile(NResourceDirectoryNames::GetDefDir() + L"misc_def_types.h", "");
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/77/global_GetDoorTypeSymbolMap_0077f510.cpp b/rebuild/src/compiled/00/77/global_GetDoorTypeSymbolMap_0077f510.cpp
+--- a/rebuild/src/compiled/00/77/global_GetDoorTypeSymbolMap_0077f510.cpp
++++ b/rebuild/src/compiled/00/77/global_GetDoorTypeSymbolMap_0077f510.cpp
+@@ -27,14 +27,14 @@
+ public:
+     bool LoadFromFile(const CWideString& filename);     // 0x009E5C90
+ };
+-extern CSymbolMap g_DoorTypeSymbolMap;                  // 0x013BADB4
++extern CSymbolMap DoorTypeSymbolMap;                    // 0x013BADB4
+ 
+ CSymbolMap* __fastcall GetDoorTypeSymbolMap()
+ {
+     static bool s_loaded = false;                       // 0x013BADB0
+     if (!s_loaded) {
+-        g_DoorTypeSymbolMap.LoadFromFile(NResourceDirectoryNames::GetDefDir() + L"thing_def.h");
++        DoorTypeSymbolMap.LoadFromFile(NResourceDirectoryNames::GetDefDir() + L"thing_def.h");
+         s_loaded = true;
+     }
+-    return &g_DoorTypeSymbolMap;
++    return &DoorTypeSymbolMap;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7e/CTCAvoidRegionExit_UpdateBestDist_007e9250.cpp b/rebuild/src/compiled/00/7e/CTCAvoidRegionExit_UpdateBestDist_007e9250.cpp
+--- a/rebuild/src/compiled/00/7e/CTCAvoidRegionExit_UpdateBestDist_007e9250.cpp
++++ b/rebuild/src/compiled/00/7e/CTCAvoidRegionExit_UpdateBestDist_007e9250.cpp
+@@ -14,63 +14,18 @@
+ // Naming (kit P2_AIS_1, 2026-12-18): 0x013BAE28 binds ?GlobalTargetingDistanceOffset@CTCAIScratchpad@@2MA (was the descriptive CTCAvoidRegionExit::BestDist): the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FA80..0x0088FC30 read and write it); engine/CTCAIScratchpad.h declares the static member under FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_AVOID_REGION_FRAME_PASS29
++#include "fable_compiler.h"
++#include "engine/C2DVector.h"
++#include "engine/CTCAvoidRegionExit.h"
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCAIScratchpad.h"
+-class CThing;
+-
+-struct SRbNodeBase {
+-    char         _M_color;
+-    SRbNodeBase* _M_parent;                                     // +0x04
+-    SRbNodeBase* _M_left;                                       // +0x08
+-    SRbNodeBase* _M_right;                                      // +0x0c
+-};
+-struct SDistNode : SRbNodeBase {
+-    CThing* first;                                              // +0x10
+-    float   second;                                             // +0x14
+-};
+-
+-struct CDistMapIterator {
+-    SRbNodeBase* _M_node;
+-    CDistMapIterator(SRbNodeBase* n) : _M_node(n) { }
+-    SDistNode* operator->() const { return (SDistNode*)_M_node; }
+-    bool operator!=(const CDistMapIterator& other) const { return _M_node != other._M_node; }
+-    static SRbNodeBase* _M_increment(SRbNodeBase* node)       // STLport _Rb_global<bool>::_M_increment
+-    {
+-        if (node->_M_right != 0) {
+-            node = node->_M_right;
+-            while (node->_M_left != 0)
+-                node = node->_M_left;
+-        } else {
+-            SRbNodeBase* y = node->_M_parent;
+-            while (node == y->_M_right) {
+-                node = y;
+-                y = y->_M_parent;
+-            }
+-            if (node->_M_right != y)
+-                node = y;
+-        }
+-        return node;
+-    }
+-    CDistMapIterator& operator++() { _M_node = _M_increment(_M_node); return *this; }
+-};
+-
+-struct CDistMap {                                               // STLport map<CThing*, float>
+-    SRbNodeBase*  _M_header;
+-    unsigned long _M_node_count;
+-    CDistMapIterator begin() { return CDistMapIterator(_M_header->_M_left); }
+-    CDistMapIterator end() { return CDistMapIterator(_M_header); }
+-};
+-
+-class CTCAvoidRegionExit {
+-public:
+-    static CDistMap DistMap;                                    // 0x013BAF00
+-    void UpdateBestDist();
+-};
+ 
+ void CTCAvoidRegionExit::UpdateBestDist()
+ {
+     CTCAIScratchpad::GlobalTargetingDistanceOffset = 0.0f;
+-    for (CDistMapIterator it = DistMap.begin(); it != DistMap.end(); ++it) {
++    for (std::map<CThing*, float>::iterator it = DistMap.begin(); it != DistMap.end(); ++it) {
+         if (it->second > CTCAIScratchpad::GlobalTargetingDistanceOffset)
+             CTCAIScratchpad::GlobalTargetingDistanceOffset = it->second;
+     }
+diff --git a/rebuild/src/compiled/00/4c/CSubtitledMessage_AddMasterShotCameraTagFromText_004ce1b0.cpp b/rebuild/src/compiled/00/4c/CSubtitledMessage_AddMasterShotCameraTagFromText_004ce1b0.cpp
+--- a/rebuild/src/compiled/00/4c/CSubtitledMessage_AddMasterShotCameraTagFromText_004ce1b0.cpp
++++ b/rebuild/src/compiled/00/4c/CSubtitledMessage_AddMasterShotCameraTagFromText_004ce1b0.cpp
+@@ -32,7 +32,7 @@
+ public:
+     bool FindSymbol(const CCharString& name, long& value) const;   // 0x00A38420
+ };
+-extern CCRCSymbolMap g_MiscDefTypesSymbolMap;           // 0x013B8A54
++namespace { extern CCRCSymbolMap AttitudeSymbols; }           // 0x013B8A54
+ 
+ // Enumerators: installed-game misc_def_types.h, landed spelling (0x00712340 / 0x00719A70).
+ enum EConversationProtagonist { CONVERSATION_PROTAGONIST_NONE = 0, CONVERSATION_PROTAGONIST_SPEAKER = 1, CONVERSATION_PROTAGONIST_SPEAKEE = 2 };
+@@ -80,16 +80,16 @@
+     CCharString third = parser.ReadAsStringUntilString(")");
+     if (!parser.SkipPastNextItemIfIs(")"))
+         return false;
+-    if (g_MiscDefTypesSymbolMap.FindSymbol(first, position)) {
++    if (AttitudeSymbols.FindSymbol(first, position)) {
+         tag.CameraPosition = (EConversationCameraPosition)position;
+-        if (!g_MiscDefTypesSymbolMap.FindSymbol(second, focus))
++        if (!AttitudeSymbols.FindSymbol(second, focus))
+             return false;
+         tag.CameraFocusPosition = (EConversationCameraFocus)focus;
+         tag.CameraZoomType = CONVERSATION_CAMERA_NO_ZOOM;
+         tag.CameraView = CONVERSATION_CAMERA_VIEW_MEDIUM;
+         if (third != "") {
+             long view;
+-            if (g_MiscDefTypesSymbolMap.FindSymbol(third, view))
++            if (AttitudeSymbols.FindSymbol(third, view))
+                 tag.CameraView = (EConversationCameraView)view;
+             else
+                 return false;
+diff --git a/rebuild/src/compiled/00/4c/CSubtitledMessage_CSubtitledMessage_004ce550.cpp b/rebuild/src/compiled/00/4c/CSubtitledMessage_CSubtitledMessage_004ce550.cpp
+--- a/rebuild/src/compiled/00/4c/CSubtitledMessage_CSubtitledMessage_004ce550.cpp
++++ b/rebuild/src/compiled/00/4c/CSubtitledMessage_CSubtitledMessage_004ce550.cpp
+@@ -43,7 +43,7 @@
+ #include "engine/CSubtitledMessage.h"
+ #include "engine/CCRCSymbolMap.h"
+ 
+-extern CCRCSymbolMap g_MiscDefTypesSymbolMap;
++namespace { extern CCRCSymbolMap AttitudeSymbols; }
+ 
+ CSubtitledMessage::CSubtitledMessage(const NGameText::CTextEntry& entry)
+     : PSpeechBank(0), SpeechIndex(0), Speech3D(true), Text(entry.GetText()), Narrator(entry.GetNarrator())
+@@ -76,7 +76,7 @@
+             }
+         } else {
+             long attitude = 0;
+-            if (g_MiscDefTypesSymbolMap.FindSymbol(tags[i].Name, attitude))
++            if (AttitudeSymbols.FindSymbol(tags[i].Name, attitude))
+                 AttitudeTags.Insert(time, (EConversationAttitude)attitude);
+         }
+     }
+diff --git a/rebuild/src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp b/rebuild/src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp
+--- a/rebuild/src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp
++++ b/rebuild/src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp
+@@ -1,6 +1,7 @@
+-// StaticInitialization::Initialize_CUnprovenGlobal_013CA8A8() -- construct the original static object and register its destructor.
++// `dynamic initializer for 'GVertexShaderConstantLayoutEmpty'' (0x013CA8A8) -- construct the empty shader constant layout of the 2D render manager and register its exit destructor 0x0122A820.
+ // Leaf: _$E1
+ // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
++// Name: Ego_r.pdb lib_render_manager_2d.obj and FableWin.pdb have `dynamic initializer for 'GVertexShaderConstantLayoutEmpty''; the landed CRenderManager2D::Render2DDrawList (0x009DA9F0) reads the same static.
+ // Identity: proven original CVertexShaderConstantLayoutEmpty from own vtable/base chain and constructor, global013CA8A8 ->original destructor callback. Compiler-generated initializer performs base construction, genuine derived vtable store and atexit registration. Original global spelling unproven, descriptive name retained.
+ // Layout: true original polymorphic hierarchy and typed named fields, PCsize332. No opaque base/vptr. Original base constructors/destructors external; derived implicit destructor is genuine. CInkeyBuffer CCharEvent4 donor wchar_t Char/boolPressed has no provable class key/qualified scope; explicit CUnprovenCharEvent projection preserves only verified fields/size without claiming original V/U identity. For shader layout, typed range12 and genuine STLport CArray/vector12 reconcile donor336->retail332; CCharString non-POD by-value PeekName ABI retained. Available shader header aliased. No handwritten initializer/callback wrapper.
+ #include <stddef.h>
+@@ -11,7 +12,7 @@
+ #include "engine/CArray.h"
+ class CCharStringData;class CCharString{public:CCharStringData* PStringData;CCharString();CCharString(const CCharString&);CCharString(const char*,long=-1);~CCharString();};class CShaderConstantRange:public CBaseClass{public:long Offset;unsigned long Count;};class CVertexShaderConstant;
+ class CVertexShaderConstantLayout:public CBaseClass{public:CShaderConstantRange Reserved,User,Compression,Ambient,FogColour,CameraPos;unsigned long LightSize;CShaderConstantRange LightArray,LightGlobals,LightAttenuations,CombinedProjectionMatrix,FogTransform,WorldMatrix,SphereMapMatrix;CShaderConstantRange TextureTransform[4];CShaderConstantRange BoneMatrices,ShadowTextureTransform,ShadowFadeTransform,ShadowFadeFactors,ShadowedSpotlightFalloffTransform,ShadowedSpotlightAttenuation,ShadowedSpotlightColour,ScreenSpaceTransformScale,ScreenSpaceTransformOffset;CArray<CVertexShaderConstant> ReservedPresets;CVertexShaderConstantLayout();virtual ~CVertexShaderConstantLayout();virtual CCharString PeekName()const;};class CVertexShaderConstantLayoutEmpty:public CVertexShaderConstantLayout{public:CVertexShaderConstantLayoutEmpty(){}virtual CCharString PeekName()const;};
+-CVertexShaderConstantLayoutEmpty CUnprovenGlobal_013CA8A8;
++static CVertexShaderConstantLayoutEmpty GVertexShaderConstantLayoutEmpty;   // 0x013CA8A8
+ #ifdef _MSC_VER
+ typedef char OwnerSize[sizeof(CVertexShaderConstantLayoutEmpty)==332?1:-1];
+ #endif
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a820_0122a820.cpp b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a820_0122a820.cpp
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a820_0122a820.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a820_0122a820.cpp
+@@ -1,10 +1,6 @@
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_0122a820@@YIXXZ
+-{
+-    void Invoke_0098d710();
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013ca8a8;
+-void __fastcall GlobalMethodTailThunk_0122a820()
+-{
+-    g_AutoTinyThunkObject_013ca8a8.Invoke_0098d710();
+-}
+\ No newline at end of file
++// `dynamic atexit destructor for 'GVertexShaderConstantLayoutEmpty'' (0x013CA8A8) -- destroys the static at exit
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0122A820, 10 bytes: `mov ecx, 0x013CA8A8 ; jmp 0x0098D710`.
++// Name: Ego_r.pdb lib_render_manager_2d.obj and FableWin.pdb have `dynamic atexit destructor for 'GVertexShaderConstantLayoutEmpty''; the initializer 0x01224140 registers this function.
++// Shape: the variable is defined in the row of its initializer; the compiler writes both functions from that definition.
++#include "../src/compiled/01/22/StaticInitialization_InitializeCUnprovenGlobal013CA8A8_01224140.cpp"

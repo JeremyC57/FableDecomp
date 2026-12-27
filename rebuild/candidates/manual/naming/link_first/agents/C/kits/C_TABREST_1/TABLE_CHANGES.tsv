@@ -1,0 +1,16 @@
+action	symbol	target	witness	note
+delete	??1CHeroAbilityStatWeight@@QAE@XZ	004517a4	00458b9d	respell_batch C_TABREST_1: every binder of this spelling is respelt (00458b9d)
+delete	??_7T@@6B@	01301cd4	00f36c90	respell_batch C_TABREST_1: every binder of this spelling is respelt (00f36c90)
+delete	?CCreatureDef_dtor@@YIXPAVCCreatureDef@@@Z	006768f0	006768d0	respell_batch C_TABREST_1: every binder of this spelling is respelt (006768d0)
+delete	?g_pHeapList_0143e964@@3PAUCDynamicObjectHeapBase@@A	0143e964	00f36c60	respell_batch C_TABREST_1: every binder of this spelling is respelt (00f36c60,00f36cc0)
+add	?GetSizeofClass@CCreatureDef@@UAEKXZ	006768c0	006768c0	respell_batch C_TABREST_1: the PDB spelling, bound by 006768c0
+add	??_GCCreatureDef@@UAEPAXI@Z	006768d0	006768d0	respell_batch C_TABREST_1: the PDB spelling, bound by 006768d0
+add	??1CCreatureDef@@UAE@XZ	006768f0	006768d0	respell_batch C_TABREST_1: the PDB spelling, bound by 006768d0
+add	??_GCSoundBankLH@@UAEPAXI@Z	00a0bdf0	00a0bdf0	respell_batch C_TABREST_1: the PDB spelling, bound by 00a0bdf0
+add	??1CScriptDefinitionManager@@UAE@XZ	00cd3ec0	00cd3ec0	respell_batch C_TABREST_1: the PDB spelling, bound by 00cd3ec0
+add	??_GCScriptDefinitionManager@@UAEPAXI@Z	00cd4330	00cd4330	respell_batch C_TABREST_1: the PDB spelling, bound by 00cd4330
+add	?HeapList@CDynamicObjectHeapBase@@1PAV1@A	0143e964	00f36c60	respell_batch C_TABREST_1: the PDB spelling, bound by 00f36c60
+add	?RefCountedReleaseAllHeaps@CDynamicObjectHeapBase@@SIXXZ	00f36cc0	00f36cc0	respell_batch C_TABREST_1: the PDB spelling, bound by 00f36cc0
+add	??_GCDynamicObjectHeapBase@@UAEPAXI@Z	00f36cf0	00f36cf0	respell_batch C_TABREST_1: the PDB spelling, bound by 00f36cf0
+delete	??1CHeroAbilityStatPackage@@QAE@XZ	00451763	00458b9d	C_TABREST_1: 0x00451763 is the tree destructor of map<EHeroTrainableStatType, long>; 0x00458B9D binds it by that name now
+add	??1CHeroAbilityStatPackage@@QAE@XZ	004536a4	00458b9d	C_TABREST_1: 0x004536A4 is `jmp 0x00451763`, five bytes, directly behind 0x00453698, which only calls the constructor of that map (0x0045324F): the two are the constructor and the destructor of a class with the map as its one member (place and code; both compiler-generated in the PDBs); the copies in 0x00458B9D, 0x00458C4A and 0x00458C66 are that jump

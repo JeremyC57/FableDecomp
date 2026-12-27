@@ -1,0 +1,44 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupBanditKingCharge_IsRunnable_009612f0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupBanditKingCharge_IsRunnable_009612f0.cpp
+index 04621d7..36b5778 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupBanditKingCharge_IsRunnable_009612f0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupBanditKingCharge_IsRunnable_009612f0.cpp
+@@ -25,15 +25,10 @@ class CPlayer
+ //   GetMainPlayerNumber 0x00449700).
+ #include "engine/CPlayerManager.h"
+ 
+-class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer    // CIntelligentPointer<CThingCreatureBase>, vtable 0x01231C4C
+-{
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) { SetPItem((CBaseObject*)item); }
+-};
+ 
+ class CAIBrain
+ { public:
+@@ -56,7 +51,7 @@ struct CAIStateGroup_BanditKingCharge
+     virtual void v00();
+     CAIBrain* PBrain;                               // +0x04
+     unsigned char _pad08[0x0c];                     // +0x08
+-    CBaseIntelligentPointer PTargetThing;           // +0x14
++    CIntelligentPointer<CThingPlayerCreature> PTargetThing;           // +0x14
+     CPlayerManager* GetPPlayerManager();            // 0x008FCF90
+     protected:
+     virtual bool IsRunnable();
+@@ -65,11 +60,11 @@ struct CAIStateGroup_BanditKingCharge
+ 
+ bool CAIStateGroup_BanditKingCharge::IsRunnable()
+ {
+-    CThing* hero = GetPPlayerManager()->GetMainPlayer().GetPControlledCreature();
++    CThingPlayerCreature* hero = GetPPlayerManager()->GetMainPlayer().GetPControlledCreature();
+     if (hero && !hero->IsDead()
+         && GetDistanceSquaredXY(hero->GetPos(), PBrain->GetCreature()->GetPos()) > 49.0f)
+     {
+-        PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointerThing(hero).GetPItem())));
++        PTargetThing = CIntelligentPointer<CThingPlayerCreature>(hero);
+         return true;
+     }
+     return false;

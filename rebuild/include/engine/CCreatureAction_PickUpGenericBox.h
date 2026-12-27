@@ -9,13 +9,35 @@
 #include "engine/CIntelligentPointer.h"
 class CThing;
 class CThingCreatureBase;
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_PICKUPGENERICBOX
+class CCreatureActionBase;
+#endif
 class CCreatureAction_PickUpGenericBox : public CCreatureActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_PICKUPGENERICBOX
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
-    CCreatureAction_PickUpGenericBox(CThingCreatureBase& creature, CThing& thing);   // 0x00843700
     virtual void PerformAction();
-    virtual CCreatureActionBase* Clone() const;
-protected:
     virtual void FrameUpdate();
+    virtual unsigned long GetAnimExtraFlags() const;
+    virtual bool IsToHaveEmptyHands() const;
+    virtual CCreatureActionBase *Clone() const;
+#endif
+public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_PICKUPGENERICBOX_COPY_CTOR
+    // Opt-in (account C, 2026-12-25), off by default: the copy constructor, out of line in Fable.exe (compiler-generated in Ego_r.pdb and FableWin.pdb); Clone calls it.
+    CCreatureAction_PickUpGenericBox(const CCreatureAction_PickUpGenericBox& other);                      // 0x0084C670
+#endif
+    CCreatureAction_PickUpGenericBox(CThingCreatureBase& creature, CThing& thing);   // 0x00843700
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_PICKUPGENERICBOX
+    virtual void PerformAction();
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_PICKUPGENERICBOX
+    virtual CCreatureActionBase* Clone() const;
+#endif
+protected:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_PICKUPGENERICBOX
+    virtual void FrameUpdate();
+#endif
 private:
     CIntelligentPointer<CThing> PThingToPickUp;                          // +0xa8
 #ifdef FABLE_RETAIL_CCREATUREACTION_PICKUPGENERICBOX_RTTI_DECLS
@@ -24,9 +46,13 @@ private:
     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
     // 0x0084B390: ?GetAnimExtraFlags@CCreatureAction_PickUpGenericBox@@UBEKXZ (FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_PICKUPGENERICBOX
     virtual unsigned long GetAnimExtraFlags() const;
+#endif
     // 0x0084B3A0: ?IsToHaveEmptyHands@CCreatureAction_PickUpGenericBox@@UBE_NXZ (FableWin.pdb)
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_PICKUPGENERICBOX
     virtual bool IsToHaveEmptyHands() const;
+#endif
 private:
 #endif
 };
@@ -42,7 +68,21 @@ FABLE_STATIC_ASSERT_AT(22, sizeof(CCreatureAction_PickUpGenericBox) == 0xb0);
 #include "rebuild_abi.h"
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_PICKUPGENERICBOX
+class CCreatureActionBase;
+#endif
 class CCreatureAction_PickUpGenericBox {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_PICKUPGENERICBOX
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_PickUpGenericBox(CThingCreatureBase &, CThing &);
+public:
+    virtual void PerformAction();
+    virtual void FrameUpdate();
+    virtual unsigned long GetAnimExtraFlags() const;
+    virtual bool IsToHaveEmptyHands() const;
+    virtual CCreatureActionBase *Clone() const;
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _pad_0x04[0x4];                            // +0x04

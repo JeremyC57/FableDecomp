@@ -8,6 +8,11 @@ for l in open(R+'cc.log'):
         q=l.split(); 
         if q[2] in SW: W.setdefault(q[1],set()).add(SW[q[2]])
         else: print('no switch',q[1],q[2],l.rstrip()[-60:])
+if os.environ.get('ALL'):   # the copies that differ as at HEAD too (cc/new.out)
+    SW.update({'0048550c':'CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY','00485033':'CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY'})
+    for l in open(R+'cc/new.out'):
+        q=l.rstrip('\n').split('\t')
+        if 'DIFF' in l and len(q)>2 and q[1] in SW: W.setdefault(q[0],set()).add(SW[q[1]])
 os.makedirs(R+'nosw',exist_ok=True); n=0
 for a,s in sorted(W.items()):
     f=R+'e/%s.cpp'%a; t=open(f,encoding='latin-1').read(); open(R+'nosw/%s.cpp'%a,'w',encoding='latin-1').write(t)

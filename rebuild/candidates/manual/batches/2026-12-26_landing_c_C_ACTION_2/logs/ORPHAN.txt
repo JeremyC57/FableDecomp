@@ -1,0 +1,10 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13854 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 15 landed candidate objects
+orphan check: preprocessor cache 11 hits, 5 preprocessed, 11 hits repeated in full, 0 differ
+orphan check: symbol cache 15 hits (1 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_BanditKingStuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@J11@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BanditKingUnstuck@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BanditKingUnstuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BanditKingUnstuck_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BanditKingUnstuck@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_BanditKingUnstuck@@QAEPAUCBase_0062f3b0@@XZ: 0 landed objects define or reference it, 0 not cleared

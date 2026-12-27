@@ -1,0 +1,92 @@
+addr       parity           behav  name
+006920f0   RELOCATION_MATCH PASS   CActionEventBase
+00692170   RELOCATION_MATCH PASS   CActionEventCameraShake
+006921d0   RELOCATION_MATCH PASS   GetHook
+00692230   RELOCATION_MATCH PASS   CActionEventExplosion
+006922a0   RELOCATION_MATCH PASS   GetHook
+006932b0   RELOCATION_MATCH PASS   RegisterActionEventTypes
+00695400   RELOCATION_MATCH PASS   CActionEventTriggerParticle
+006954d0   WARN STANDIN_LEAF ??_GCActionEventCameraShake@NCreatureAction@@UAEPAXI@Z (catalog NCreatureAction::CActionEventCameraShake::`scalar_deleting_destructor'; names another function)
+006954d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00695560   RELOCATION_MATCH PASS   Alloc
+006955f0   RELOCATION_MATCH PASS   CActionEventExplosion
+00695690   RELOCATION_MATCH PASS   CActionEventAddObject
+00695760   WARN STANDIN_LEAF ??_GCActionEventRemoveObject@NCreatureAction@@UAEPAXI@Z (catalog NCreatureAction::CActionEventRemoveObject::`scalar_deleting_destructor'; names another function)
+00695760   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00870de0   RELOCATION_MATCH PASS   SetDataFromString
+
+WINS: 13
+  006920f0 RELOCATION_MATCH NCreatureAction::CActionEventBase::??0CActionEventBase@NCreatureAction@@IAE@XZ
+  00692170 RELOCATION_MATCH NCreatureAction::CActionEventCameraShake::??0CActionEventCameraShake@NCreatureAction@@QAE@XZ
+  006921d0 RELOCATION_MATCH NCreatureAction::CActionEventSound::?GetHook@CActionEventSound@NCreatureAction@@UBE?AVCCharString@@XZ
+  00692230 RELOCATION_MATCH NCreatureAction::CActionEventExplosion::??0CActionEventExplosion@NCreatureAction@@QAE@XZ
+  006922a0 RELOCATION_MATCH NCreatureAction::CActionEventAddObject::?GetHook@CActionEventAddObject@NCreatureAction@@UBE?AVCCharString@@XZ
+  006932b0 RELOCATION_MATCH CCreatureActionBase::?RegisterActionEventTypes@CCreatureActionBase@@SIXXZ
+  00695400 RELOCATION_MATCH NCreatureAction::CActionEventTriggerParticle::??0CActionEventTriggerParticle@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  006954d0 RELOCATION_MATCH NCreatureAction::CActionEventCameraShake::??_GCActionEventCameraShake@NCreatureAction@@UAEPAXI@Z
+  00695560 RELOCATION_MATCH NCreatureAction::CActionEventShot::?Alloc@CActionEventShot@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  006955f0 RELOCATION_MATCH NCreatureAction::CActionEventExplosion::??0CActionEventExplosion@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  00695690 RELOCATION_MATCH NCreatureAction::CActionEventAddObject::??0CActionEventAddObject@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  00695760 RELOCATION_MATCH NCreatureAction::CActionEventRemoveObject::??_GCActionEventRemoveObject@NCreatureAction@@UAEPAXI@Z
+  00870de0 RELOCATION_MATCH NCreatureAction::CActionEventRemoveObject::?SetDataFromString@CActionEventRemoveObject@NCreatureAction@@MAE_NABVCCharString@@@Z
+addr       parity           behav  name
+00692120   RELOCATION_MATCH PASS   CActionEventTriggerParticle
+00692190   RELOCATION_MATCH PASS   GetHook
+006921f0   RELOCATION_MATCH PASS   CActionEventShot
+00692250   RELOCATION_MATCH PASS   GetHook
+006922c0   RELOCATION_MATCH PASS   CActionEventRemoveObject
+006953c0   WARN STANDIN_LEAF ??_GCActionEventBase@NCreatureAction@@UAEPAXI@Z (catalog NCreatureAction::CActionEventBase::`scalar_deleting_destructor'; names another function)
+006953c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00695450   WARN STANDIN_LEAF ??_GCActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z (catalog NCreatureAction::CActionEventTriggerParticle::`scalar_deleting_destructor'; names another function)
+00695450   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006954f0   RELOCATION_MATCH PASS   Alloc
+006955b0   WARN STANDIN_LEAF ??_GCActionEventShot@NCreatureAction@@UAEPAXI@Z (catalog NCreatureAction::CActionEventShot::`scalar_deleting_destructor'; names another function)
+006955b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00695640   WARN STANDIN_LEAF ??_GCActionEventExplosion@NCreatureAction@@UAEPAXI@Z (catalog NCreatureAction::CActionEventExplosion::`scalar_deleting_destructor'; names another function)
+00695640   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006956e0   WARN STANDIN_LEAF ??_GCActionEventAddObject@NCreatureAction@@UAEPAXI@Z (catalog NCreatureAction::CActionEventAddObject::`scalar_deleting_destructor'; names another function)
+006956e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00870c50   RELOCATION_MATCH PASS   Dispatch
+
+WINS: 12
+  00692120 RELOCATION_MATCH NCreatureAction::CActionEventTriggerParticle::??0CActionEventTriggerParticle@NCreatureAction@@QAE@XZ
+  00692190 RELOCATION_MATCH NCreatureAction::CActionEventCameraShake::?GetHook@CActionEventCameraShake@NCreatureAction@@UBE?AVCCharString@@XZ
+  006921f0 RELOCATION_MATCH NCreatureAction::CActionEventShot::??0CActionEventShot@NCreatureAction@@QAE@XZ
+  00692250 RELOCATION_MATCH NCreatureAction::CActionEventExplosion::?GetHook@CActionEventExplosion@NCreatureAction@@UBE?AVCCharString@@XZ
+  006922c0 RELOCATION_MATCH NCreatureAction::CActionEventRemoveObject::??0CActionEventRemoveObject@NCreatureAction@@QAE@XZ
+  006953c0 RELOCATION_MATCH NCreatureAction::CActionEventBase::??_GCActionEventBase@NCreatureAction@@UAEPAXI@Z
+  00695450 RELOCATION_MATCH NCreatureAction::CActionEventTriggerParticle::??_GCActionEventTriggerParticle@NCreatureAction@@UAEPAXI@Z
+  006954f0 RELOCATION_MATCH NCreatureAction::CActionEventSound::?Alloc@CActionEventSound@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  006955b0 RELOCATION_MATCH NCreatureAction::CActionEventShot::??_GCActionEventShot@NCreatureAction@@UAEPAXI@Z
+  00695640 RELOCATION_MATCH NCreatureAction::CActionEventExplosion::??_GCActionEventExplosion@NCreatureAction@@UAEPAXI@Z
+  006956e0 RELOCATION_MATCH NCreatureAction::CActionEventAddObject::??_GCActionEventAddObject@NCreatureAction@@UAEPAXI@Z
+  00870c50 RELOCATION_MATCH NCreatureAction::CActionEventSound::?Dispatch@CActionEventSound@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+addr       parity           behav  name
+00692150   RELOCATION_MATCH PASS   GetHook
+006921b0   RELOCATION_MATCH PASS   CActionEventSound
+00692210   RELOCATION_MATCH PASS   GetHook
+00692270   RELOCATION_MATCH PASS   CActionEventAddObject
+006922e0   WARN STANDIN_LEAF ?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ (catalog _global::GetName_CARRYTHINGREMOVE; names another function)
+006922e0   RELOCATION_MATCH PASS   GetName_CARRYTHINGREMOVE
+006953e0   RELOCATION_MATCH PASS   Alloc
+00695480   RELOCATION_MATCH PASS   Alloc
+00695540   WARN STANDIN_LEAF ??_GCActionEventSound@NCreatureAction@@UAEPAXI@Z (catalog NCreatureAction::CActionEventSound::`scalar_deleting_destructor'; names another function)
+00695540   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006955d0   RELOCATION_MATCH PASS   Alloc
+00695670   RELOCATION_MATCH PASS   Alloc
+00695710   RELOCATION_MATCH PASS   Alloc
+00870d70   RELOCATION_MATCH PASS   SetDataFromString
+
+WINS: 12
+  00692150 RELOCATION_MATCH NCreatureAction::CActionEventTriggerParticle::?GetHook@CActionEventTriggerParticle@NCreatureAction@@UBE?AVCCharString@@XZ
+  006921b0 RELOCATION_MATCH NCreatureAction::CActionEventSound::??0CActionEventSound@NCreatureAction@@QAE@XZ
+  00692210 RELOCATION_MATCH NCreatureAction::CActionEventShot::?GetHook@CActionEventShot@NCreatureAction@@UBE?AVCCharString@@XZ
+  00692270 RELOCATION_MATCH NCreatureAction::CActionEventAddObject::??0CActionEventAddObject@NCreatureAction@@QAE@XZ
+  006922e0 RELOCATION_MATCH _global::?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ
+  006953e0 RELOCATION_MATCH NCreatureAction::CActionEventTriggerParticle::?Alloc@CActionEventTriggerParticle@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  00695480 RELOCATION_MATCH NCreatureAction::CActionEventCameraShake::?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  00695540 RELOCATION_MATCH NCreatureAction::CActionEventSound::??_GCActionEventSound@NCreatureAction@@UAEPAXI@Z
+  006955d0 RELOCATION_MATCH NCreatureAction::CActionEventExplosion::?Alloc@CActionEventExplosion@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  00695670 RELOCATION_MATCH NCreatureAction::CActionEventAddObject::?Alloc@CActionEventAddObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  00695710 RELOCATION_MATCH NCreatureAction::CActionEventRemoveObject::?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  00870d70 RELOCATION_MATCH NCreatureAction::CActionEventAddObject::?SetDataFromString@CActionEventAddObject@NCreatureAction@@MAE_NABVCCharString@@@Z

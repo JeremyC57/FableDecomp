@@ -26,7 +26,7 @@ class CSubtitleRenderer { public:
                  unsigned long colour, float time, bool b1, bool b2);   // 0x00493049
 };
 struct CMainGameComponentFontView { unsigned char _prefix[0x1614c]; CFontBank* Font; };   // +0x1614C
-extern CPlayerGui* g_pPlayerGui;                        // 0x013B8790
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
 struct CGameScriptInterface_Methods : CGameScriptInterface {
 
 };
@@ -37,6 +37,6 @@ void CGameScriptInterface::DisplayGameInfo(const CCharString& text) const
     CCharString c("");
     CCharString b("");
     CCharString a("");
-    reinterpret_cast<CSubtitleRenderer*>(g_pPlayerGui->SubtitleRenderer)->SetText(
+    reinterpret_cast<CSubtitleRenderer*>(CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SubtitleRenderer)->SetText(
         *reinterpret_cast<CMainGameComponentFontView*>(Component)->Font, text, a, b, c, d, 0x2a, 0.0f, true, true);
 }

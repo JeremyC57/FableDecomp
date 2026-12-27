@@ -5,9 +5,8 @@ L='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/'; W=L+'../../wt_cb2_g/'
 SS={l.split('\t')[0]:l.split('\t')[1] for l in open(W+'rebuild/oracles/self_symbols.tsv',errors='replace') if l.count('\t')>1}
 for k in sys.argv[1:]:
     R=L+'r/'+k+'/'; G=L+'r/G1_%s/'%k; os.makedirs(G+'cmp',exist_ok=True); rows=open(R+'in.txt').read().split(); ren={}
-    for l in open(R+'HAND0.tsv') if os.path.exists(R+'HAND0.tsv') else []:
-        q=l.rstrip('\n').split('\t')
-        if len(q)>2 and q[1]!=q[2]: ren[q[0]]=q[2]
+    import sys; sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import hand0
+    ren.update({_a:_n for _a,(_o,_n) in hand0.own(R).items() if _o!=_n})
     for a in rows:
         c=R+'e/%s.cpp'%a
         m=re.search(r'(?m)^// Leaf: *(\?\S+)',open(c,encoding='latin-1').read()) if os.path.exists(c) else None

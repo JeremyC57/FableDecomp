@@ -1,0 +1,4 @@
+??1CShaderBase@@UAE@XZ
+?GetGPUScratchBufferTextureManager@CEngineResourceManager@@QAEAAVCGPUScratchBufferTextureManager@@XZ
+?RemoveReference@CPixelShaderData@@QAEJXZ
+?RemoveReference@CVertexShaderData@@QAEJXZ

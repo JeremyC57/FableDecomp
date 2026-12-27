@@ -1,0 +1,13 @@
+??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0@Z
+??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0J_NABVCCharString@@@Z
+??0CCreatureAction_CastWillGhostSwordSpell@@QAE@AAVCThingCreatureBase@@J@Z
+??0CCreatureAction_Charge@@QAE@AAVCThingCreatureBase@@0@Z
+??0CCreatureAction_ChargeStrike@@QAE@AAVCThingCreatureBase@@0@Z
+??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@@Z
+??0CCreatureAction_GetUpFromSitting@@QAE@AAVCThingCreatureBase@@ABVCCharString@@J_N@Z
+??0CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@QAE@AAVCThingCreatureBase@@0@Z
+??0CCreatureAction_TeleportOut@@QAE@AAVCThingCreatureBase@@AAVC3DVector@@_N@Z
+??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z
+??_GCCreatureAction_ScorpionCharge@@UAEPAXI@Z
+??_GCCreatureAction_TeleportOut@@UAEPAXI@Z
+?GetUpFromSitting@NCreatureMode@@YI_NAAVCThingCreatureBase@@JABVCCharString@@PAVCAIBrain@@@Z

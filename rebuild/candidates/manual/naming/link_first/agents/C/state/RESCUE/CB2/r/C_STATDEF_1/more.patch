@@ -1,0 +1,58 @@
+diff --git a/rebuild/include/engine/CAFile.h b/rebuild/include/engine/CAFile.h
+index cba52d4..ab77a39 100644
+--- a/rebuild/include/engine/CAFile.h
++++ b/rebuild/include/engine/CAFile.h
+@@ -25,6 +25,12 @@ class __declspec(novtable) CAFile : public CBaseClassNonCopyable {
+ #else
+ class CAFile : public CBaseClassNonCopyable {
+ #endif
++#ifdef FABLE_RETAIL_CAFILE_DEBUGREADONLYDRIVES
++    // Opt-in (kit E4_STATICS_2, rows 0x01223D40 0x0122A4F0): Ego_r.pdb and FableWin.pdb `dynamic initializer for 'CAFile::DebugReadOnlyDrives'', the
++    // private static set<char> that ?SetDebugUseReadOnlyDrives@CAFile@@SIXPBV?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@@Z copies to.
++private:
++    static std::set<char> DebugReadOnlyDrives;                             // 0x013BCA04
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CAFILE_INLINE_CTOR
+     CAFile() { }        // 0x00415C10; opt-in: both PDBs of the game flag it as written, not compiler-generated
+diff --git a/rebuild/include/engine/CCRCSymbolMap.h b/rebuild/include/engine/CCRCSymbolMap.h
+index 69c5591..9d5e816 100644
+--- a/rebuild/include/engine/CCRCSymbolMap.h
++++ b/rebuild/include/engine/CCRCSymbolMap.h
+@@ -13,6 +13,11 @@ public:
+ class CCharString;
+ class CCRCSymbolMap : public CBaseClassNonCopyable {
+ public:
++#ifdef FABLE_RETAIL_CCRCSYMBOLMAP_CTOR
++    // Opt-in (kit E4_STATICS_2, rows 0x0121A630 0x01228DD0): ??0CCRCSymbolMap@@QAE@XZ and ??1CCRCSymbolMap@@UAE@XZ (Ego_r.pdb / FableWin.pdb), out of line.
++    CCRCSymbolMap();                                                       // 0x00A38500
++    virtual ~CCRCSymbolMap();                                              // 0x004D1D50
++#endif
+     void AddSymbolDirty(const CCharString&, long);
+ protected:
+     CVectorMap<unsigned long, long> SLONGMap;
+diff --git a/rebuild/include/engine/CPlayerGui.h b/rebuild/include/engine/CPlayerGui.h
+index f07cef4..9a196ff 100644
+--- a/rebuild/include/engine/CPlayerGui.h
++++ b/rebuild/include/engine/CPlayerGui.h
+@@ -240,8 +240,9 @@ private: unsigned char _pad_0x04[0x14];                              // +0x04 Wo
+     friend class NPlayerGui::CDrawRenown;
+     friend class NPlayerGui::CDrawMorality;
+ #endif
++private:
++    static CDefPointer<const CPlayerGuiDef> PGuiDef;                     // 0x013B878C (?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A in Ego_r.pdb / FableWin.pdb)
+ public:
+-    static CDefPointer<const CPlayerGuiDef> PGuiDef;                     // 0x013B878C
+     ~CPlayerGui();                                                       // 0x0043A570 (virtual through the singleton base)
+ private:
+ #else
+@@ -390,7 +391,9 @@ public: void AddHitByMelee(CThing&,CThing&,const C3DVector&);
+     // (public static __fastcall), out of line in retail at 0x00438570 (no this set up at its callers). Declaration only.
+     static const class CPlayerGuiDef& __fastcall PeekGuiDef();
+ #if defined(FABLE_RETAIL_PLAYER_GUI_DEF_CACHE) && !defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
++private:
+     static CDefPointer<const CPlayerGuiDef> PGuiDef;
++public:
+ #endif          // 0x00438570
+ #endif
+ #ifdef FABLE_RETAIL_CPLAYERGUI_UPDATEMONEY

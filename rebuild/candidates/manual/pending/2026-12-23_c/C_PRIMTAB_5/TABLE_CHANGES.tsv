@@ -1,0 +1,20 @@
+action	symbol	target	witness	note
+delete	?CPSCAttractor_dtor@@YIXPAUCPSCAttractor@@@Z	00b18780	00b18760	respell_batch C_PRIMTAB_5: every binder of this spelling is respelt (00b18760)
+delete	?CPSCLight_dtor@@YIXPAUCPSCLight@@@Z	00b1aeb0	00b1ae90	respell_batch C_PRIMTAB_5: every binder of this spelling is respelt (00b1ae90)
+delete	?CPSCSplineBase_dtor@@YIXPAUCPSCSplineBase@@@Z	00b0a060	00b230c0	respell_batch C_PRIMTAB_5: every binder of this spelling is respelt (00b230c0)
+delete	?CPSCSpline_dtor@@YIXPAUCPSCSpline@@@Z	00b0a060	00b1b490	respell_batch C_PRIMTAB_5: every binder of this spelling is respelt (00b1b490)
+delete	?GetPointAtPos@CPSCSplineBase@NParticleEngine@@QAEXAAUCParticleUpdateParameters@@PAVC3DVector@@MM@Z	00b21940	00b1b030	respell_batch C_PRIMTAB_5: every binder of this spelling is respelt (00b1b030)
+delete	?OffsetSplinePositions@CSplineRandomOffsetData@NParticleEngine@@QAEXXZ	00b206b0	00b215a0	respell_batch C_PRIMTAB_5: every binder of this spelling is respelt (00b215a0)
+delete	?Update@CSplinePosParamData@NParticleEngine@@QAEXPAUCParticleUpdateParameters@2@PAUCCardinalSpline@2@@Z	00b20ba0	00b215a0	respell_batch C_PRIMTAB_5: every binder of this spelling is respelt (00b215a0)
+delete	_ForwardTarget_00b202c0	00b202c0	00b1af40	respell_batch C_PRIMTAB_5: every binder of this spelling is respelt (00b1af40)
+add	??_GCPSCAttractor@NParticleEngine@@UAEPAXI@Z	00b18760	00b18760	respell_batch C_PRIMTAB_5: the PDB spelling, bound by 00b18760
+add	??1CPSCAttractor@NParticleEngine@@UAE@XZ	00b18780	00b18760	respell_batch C_PRIMTAB_5: the PDB spelling, bound by 00b18760
+add	?GetGUIName@CPSCLight@NParticleEngine@@UBE?AVCCharString@@XZ	00b1ae40	00b1ae40	respell_batch C_PRIMTAB_5: the PDB spelling, bound by 00b1ae40
+add	??_GCPSCLight@NParticleEngine@@UAEPAXI@Z	00b1ae90	00b1ae90	respell_batch C_PRIMTAB_5: the PDB spelling, bound by 00b1ae90
+add	??1CPSCLight@NParticleEngine@@UAE@XZ	00b1aeb0	00b1ae90	respell_batch C_PRIMTAB_5: the PDB spelling, bound by 00b1ae90
+add	?GetComponentCost@CPSCSpline@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z	00b1af40	00b1af40	respell_batch C_PRIMTAB_5: the PDB spelling, bound by 00b1af40
+add	?GetUpdateParam@CPSCSpline@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z	00b1b030	00b1b030	respell_batch C_PRIMTAB_5: the PDB spelling, bound by 00b1b030
+add	?GetGUIName@CPSCSpline@NParticleEngine@@UBE?AVCCharString@@XZ	00b1b470	00b1b470	respell_batch C_PRIMTAB_5: the PDB spelling, bound by 00b1b470
+add	??_GCPSCSpline@NParticleEngine@@UAEPAXI@Z	00b1b490	00b1b490	respell_batch C_PRIMTAB_5: the PDB spelling, bound by 00b1b490
+add	?OffsetSplinePositions@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXXZ	00b206b0	00b215a0	respell_batch C_PRIMTAB_5: the PDB spelling, bound by 00b215a0
+add	??_GCPSCSplineBase@NParticleEngine@@UAEPAXI@Z	00b230c0	00b230c0	respell_batch C_PRIMTAB_5: the PDB spelling, bound by 00b230c0

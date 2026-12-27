@@ -116,13 +116,13 @@ private: public:                            // interface 0x4B
     void SetAlwaysUpdate(bool on);                      // 0x006E0590
     void AttachToThing(CThing& thing, long attachType, const CCharString& helperName, long helperIndex, float offset);   // 0x006E0BE0
 };
-struct CEnvironmentSpellEffects {
-    void* RadialBlurFadeTo(float strength, long mode, float a, float b, float c, float d, float e, float f);   // 0x006B8730
-    void RadialBlurSetCenterWorldPos(void* key, const C3DVector& pos);   // 0x006B8310
-};
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_SCRIPTFORWARDS   // RadialBlurSetCenterWorldPos 0x006B8310
+#define FABLE_RETAIL_BATTLECHARGE_RADIAL_FLOAT_PASS27                     // RadialBlurFadeTo 0x006B8730
+#include "engine/CEnvironmentSpellEffectInterpolator.h"
 class CEnvironment { public:
     unsigned char _pad00[0x1964];
-    CEnvironmentSpellEffects* SpellEffects;             // +0x1964
+    CEnvironmentSpellEffectInterpolator* SpellEffects;             // +0x1964
 };
 class CWorld { public:
     unsigned char _pad00[0x18];
@@ -185,8 +185,8 @@ void CTCAssassinRush::CreateTrailingEffect()
             }
         }
     }
-    CEnvironmentSpellEffects* spellEffects = GetWorld().PEnvironment->SpellEffects;
-    RadialBlurFadeKey = spellEffects->RadialBlurFadeTo(PDef->BlurStrength, 2, PDef->Blur[0], PDef->Blur[1], PDef->Blur[2],
+    CEnvironmentSpellEffectInterpolator* spellEffects = GetWorld().PEnvironment->SpellEffects;
+    RadialBlurFadeKey = spellEffects->RadialBlurFadeTo(PDef->BlurStrength, (NScreenEffect::ScreenEffectPriority)2, PDef->Blur[0], PDef->Blur[1], PDef->Blur[2],
                                                       PDef->Blur[3], PDef->Blur[4], PDef->Blur[5]);
     C3DVector pos = parent->GetPos();
     spellEffects->RadialBlurSetCenterWorldPos(RadialBlurFadeKey, C3DVector(pos.X, pos.Y, pos.Z + PDef->BlurHeight));

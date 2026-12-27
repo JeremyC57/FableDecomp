@@ -14,29 +14,22 @@
 // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): the object binders below now use the PDB object names (Ego_r.pdb + FableWin.pdb
 //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
 //   0x013BAAFC DRESSING_SIGN_POST_DEF_NAME (anonymous namespace, const; initializer 0x0121E0E0), was g_DressingSignPostDefName.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CCHARSTRING
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
 
 class CThing;
 class CBaseObject;
-class CCharString { public: void* PStringData; };
 
-struct CBaseIntelligentPointer
-{
-    virtual void v00();
-    CBaseObject* m_pItem;                           // +0x04
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    CBaseObject* GetPItem() const;                  // 0x00A01B50
-    void SetPItem(CBaseObject* item);               // 0x00A01B90
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
 
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer   // vtable 0x01238C6C for <CThing>
-{ public:
-    virtual void v00();
-    CIntelligentPointer() {}
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-};
 
 namespace { extern const CCharString DRESSING_SIGN_POST_DEF_NAME; }   // 0x013BAAFC
 

@@ -1,0 +1,5 @@
+00852710.obj ??_7CScriptModuleBase@NCameraModes@@6B@ retail 01255f74 slots 9 OK notes 0
+  0 OK 005ed150 ??_ECScriptModuleBase@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (55)
+00852710.obj ??_7CScriptModuleSpline@NCameraModes@@6B@ retail 01275a6c slots 9 OK notes 0
+  0 OK 008545d0 ??_ECScriptModuleSpline@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

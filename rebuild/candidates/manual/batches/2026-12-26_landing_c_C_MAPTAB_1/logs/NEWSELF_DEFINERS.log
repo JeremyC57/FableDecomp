@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 32700 landed candidate objects
+orphan check: preprocessor cache 34744 hits, 3 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32700 hits (2047 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CScriptedMapBrush@@QAE@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CScriptedMapBrush@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMap@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CScriptedMapBrush@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_ECMap@@W3AEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMap@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCScriptedMapBrush@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CMap@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DrawGetSeaLevel@CMap@@UBEMM@Z: 0 landed objects define or reference it, 0 not cleared

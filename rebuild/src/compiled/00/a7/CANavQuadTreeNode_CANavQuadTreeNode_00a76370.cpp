@@ -9,29 +9,88 @@
 // arguments, then LeafNode = true and Blocked = false, all in init-list order. `ret 0Ch`.
 // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
-class C2DVector { public:
-    float X, Y;
-    C2DVector(const C2DVector& v) : X(v.X), Y(v.Y) {}   // memberwise: one register per dword
-};
+// Leaf: ??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CNAVREGION
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CSMALLVECTOR_RESIZE
+#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE_GENERATOR_CTOR
+#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CANAVQUADTREENODE
+#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
+#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
+#define FABLE_RETAIL_CNAVQUADTREENODE
+#define FABLE_RETAIL_CNAVQUADTREENODE_GETLEAF_PASS26
+#define FABLE_RETAIL_CNAVQUADTREENODE_RTTI_DECLS
+#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE
+#define FABLE_RETAIL_NAV_BUILD_LEAF_VTABLE_PASS30
+#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE_REGION
+#define FABLE_RETAIL_NAV_LEAF_DTOR_PASS33
+#include "engine/CAFile.h"
+#include "engine/CNavRegion.h"
+#include "engine/CNavQuadTreeNode.h"
+#include "engine/CNavBlockedQuadTreeNode.h"
+#include "engine/CNavNavigableLeafNode.h"
 
-struct CBaseClassNonCopyable {
-    protected:
-    virtual ~CBaseClassNonCopyable();
-    public:
-    protected: CBaseClassNonCopyable(); public:                    // 0x0099A2F0
-};
-
-class CANavQuadTreeNode : public CBaseClassNonCopyable { public:
-    C2DVector Position;                         // +0x04
-    unsigned char QuadTreeLevel;                // +0x0c
-    unsigned char NavLayer;                     // +0x0d
-    bool LeafNode;                              // +0x0e
-    bool Blocked;                               // +0x0f
-    virtual void v01();                         // own vtable 0x0129CBBC
-    CANavQuadTreeNode(const C2DVector& position, unsigned char level, unsigned char layer);
-};
-
-CANavQuadTreeNode::CANavQuadTreeNode(const C2DVector& position, unsigned char level, unsigned char layer)
-    : CBaseClassNonCopyable(), Position(position), QuadTreeLevel(level), NavLayer(layer), LeafNode(true), Blocked(false)
+CANavQuadTreeNode::CANavQuadTreeNode(const C2DVector& pos, unsigned char quad_tree_level, unsigned char nav_layer)
+    : Position(pos), QuadTreeLevel(quad_tree_level), NavLayer(nav_layer), LeafNode(true), Blocked(false)
 {
+}
+
+CNavQuadTreeNode::CNavQuadTreeNode(const C2DVector& pos, unsigned char quad_tree_level, unsigned char nav_layer, CAFile& file)
+    : CANavQuadTreeNode(pos, quad_tree_level, nav_layer), TLNode(0), TRNode(0), BLNode(0), BRNode(0)
+{
+    CANavQuadTreeNode* child0;
+    CANavQuadTreeNode* child1;
+    CANavQuadTreeNode* child2;
+    CANavQuadTreeNode* child3;
+    LeafNode = false;
+    file.Read(&child0, 4, false); TLNode = child0;
+    file.Read(&child1, 4, false); TRNode = child1;
+    file.Read(&child2, 4, false); BLNode = child2;
+    file.Read(&child3, 4, false); BRNode = child3;
+}
+
+inline void advance(std::list<CNavRegion>::const_iterator& it, long n)   // STLport's __advance for a bidirectional iterator
+{
+    if (n > 0)
+        while (n--)
+            ++it;
+    else
+        while (n++)
+            --it;
+}
+
+CNavBlockedQuadTreeNode::CNavBlockedQuadTreeNode(unsigned char quad_tree_level, unsigned char nav_layer)
+    : CANavQuadTreeNode(C2DVector(-1.0f, -1.0f), quad_tree_level, nav_layer)
+{
+    Blocked = true;
+}
+
+CNavNavigableLeafNode::CNavNavigableLeafNode(const C2DVector& position, unsigned char level, unsigned char layer, CAFile& file, const std::list<CNavRegion>& regions, bool readPreferability)
+    : CANavQuadTreeNode(position, level, layer), PRegion(0)
+{
+    long regionIndex;
+    file.Read(&regionIndex, 4, 0);
+    if (regionIndex > 0) {
+        std::list<CNavRegion>::const_iterator it = regions.begin();
+        advance(it, regionIndex - 1);
+        PRegion = const_cast<CNavRegion*>(&*it);
+    }
+    if (readPreferability)
+        file.Read(&PreferabilityCost, 1, 0);
+    else
+        PreferabilityCost = 0x40;
+    unsigned long numNeighbours;
+    file.Read(&numNeighbours, 4, 0);
+    Neighbours.resize(numNeighbours, 0);
+    for (unsigned long i = 0; i < numNeighbours; ++i) {
+        long index;
+        file.Read(&index, 4, 0);
+        Neighbours.Start[i] = (const CANavQuadTreeNode*)index;
+    }
 }

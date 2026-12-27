@@ -1,0 +1,10 @@
+# leaf ??1CSoundAtmosChannel@@UAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CMixerConfiguration@LHA@@UAE@XZ
+EQ	EQ	00c147b0	b,c	pickany	31	31	n	y	??_GCMixerConfiguration@LHA@@UAEPAXI@Z
+EQ	EQ	00c383a0	a,b,c	pickany	7	7	y	y	??1CChannel@LHA@@UAE@XZ
+EQ	EQ	00c383b0	b,c	pickany	31	31	n	y	??_GCChannel@LHA@@UAEPAXI@Z
+EQ	EQ	00c147d0	b,c	pickany	7	7	n	n	??1CFlagOverride@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1272
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1273
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSoundAtmosChannel@@UAE@XZ
+EQ	EQ	00c38680	b,c	pickany	30	30	n	y	??_GCSoundAtmosChannel@@UAEPAXI@Z

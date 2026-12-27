@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_LeaveGame_008f20f0.cpp
++++ b/rebuild/src/compiled/00/8f/CTCTavernGameCardBase_LeaveGame_008f20f0.cpp
+@@ -4,7 +4,7 @@
+ // slot 30 (the LeaveGame slot; CardSorting 0x007D4DE0 and CardPairs 0x007D5F60, landed, call this body first).
+ // Callees: CTCTavernGame::LeaveGame() 0x005EC650 (non-virtual base call); CBaseIntelligentPointer::GetPItem 0x00A01B50,
+ //          ::SetPItem 0x00A01B90; CThing::Kill(bool) 0x004C9B80; memmove 0x00BFEAE6 (STLport __copy_trivial of the
+-//          card list's clear()); CTCTavernGame::KillThing(CThing*) 0x005E9A60; operator delete 0x00BFE9BC;
++//          card list's clear()); CTCTavernGame::DestroyGamePiece(CThingObject*) 0x005E9A60; operator delete 0x00BFE9BC;
+ //          CTCBase::GetWorld 0x00686A70 (manifest "CViewBase::GetDisplayEngine" is propagated); the world's +0x34 object's
+ //          slot 9 (camera-manager out getter); CGameCameraManager::ReleaseScriptedControl 0x00698950, ::ResetCamera 0x0069A990.
+ // Layout (retail, as the landed constructor 0x008F1CD0): Cards +0x128, Pack +0x134, ParticleEffects +0x148 (8-byte
+@@ -120,7 +120,7 @@
+ class CTCTavernGame : public CTCBase { public:
+     unsigned char _body04[0xf0 - 0x04];         // CTCBase + CTCTavernGame members (retail 0xF0)
+     virtual void LeaveGame();                   // 0x005EC650 (slot 30, virtual in both PDBs; called qualified)
+-    void KillThing(CThing* thing);              // 0x005E9A60
++    void DestroyGamePiece(class CThingObject* piece);   // 0x005E9A60
+ };
+ struct CTCTavernGameCardBase : CTCTavernGame {  // vtable 0x01288294
+     unsigned char _pad_0xf0[0x38];
+@@ -147,7 +147,7 @@
+     while (Pack.size() > 0) {
+         CCard* card = Pack.back();
+         Pack.pop_back();
+-        KillThing(card->Thing);
++        DestroyGamePiece((CThingObject*)card->Thing);
+         delete card;
+     }
+     SelectedCard = 0;
+@@ -156,4 +156,4 @@
+     GetWorld().GetCameraSource()->GetCameraManager(&camera);
+     camera->ReleaseScriptedControl();
+     camera->ResetCamera();
+-}
+\ No newline at end of file
++}

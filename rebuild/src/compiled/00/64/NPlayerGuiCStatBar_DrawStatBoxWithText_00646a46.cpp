@@ -8,9 +8,9 @@
 // Callees: the static CStatBar::DrawStatBox 0x00645853 (__fastcall, info/handles passed through in ecx/edx; the landed
 // 0x00645CE9 declaration), PeekGuiDef 0x00438570, GFACoordToVCoord(const C2DVector&, C2DVector&) 0x009E21D0 (__fastcall),
 // CDisplayManager::GetRenderTargetDimensions 0x009BEDC0 (display 0x013B8390), GFAXToVX(float) 0x009E1DA0,
-// CFontBank::GetVStringWidth 0x0043E4D0, CFontBank::Preload (virtual slot 4, +0x10; result dropped), CGameUI::Draw2DText
+// CFontBank::GetVStringWidth 0x0043E4D0, CFontBank::Preload (virtual slot 4, +0x10; result dropped), CPlayerGui::Draw2DText
 // 0x00438010 (game UI 0x013B8790; the landed DrawChangeText 0x00645F2E declaration).
-// Layout: CGameUI Font +0x138 (the landed DrawStatBox model); CPlayerGuiDef MoneyTextOffset at +0x4AC (Ego_r.pdb +0x4DC,
+// Layout: CPlayerGui PFont +0x138 (PeekFontBank, engine/CPlayerGui.h); CPlayerGuiDef MoneyTextOffset at +0x4AC (Ego_r.pdb +0x4DC,
 // twelve PDB vectors 4 bytes wider before it); CRGBColour is the B, G, R, A byte record (constructor r, g, b, a).
 // Shape: the font is read before PeekGuiDef; the actual-screen text position is a NAMED local built with the (x, y)
 // constructor as `offset + pos` per coordinate (Y first, right to left; a temporary would share the later dimensions
@@ -32,6 +32,10 @@
 #define FABLE_RETAIL_CPLAYERGUI
 #define FABLE_RETAIL_CPLAYERGUI_GUIMODE
 #define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
+#define FABLE_RETAIL_CPLAYERGUI_PEEKFONTBANK
 #define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
 #define FABLE_RETAIL_CFONTBANK
 #define FABLE_RETAIL_CFONTBANK_VSTRINGWIDTH
@@ -54,18 +58,12 @@ extern CDisplayManager* GPDisplayManager;                              // 0x013B
 void FABLE_FASTCALL GFACoordToVCoord(const C2DVector& in, C2DVector& out);  // 0x009E21D0
 float FABLE_FASTCALL GFAXToVX(float x);                                     // 0x009E1DA0
 
-struct CGameUI {
-    unsigned char _pad[0x138];
-    CFontBank*    Font;                                                 // +0x138
-};
-extern CGameUI* g_pGameUI;                                              // 0x013B8790
-
 void FABLE_FASTCALL NPlayerGui::CStatBar::DrawStatBoxWithText(const CEnginePrimitivePrepareInfo& info,
     std::vector<CEnginePrimitiveHandle>& handles, const C2DVector& pos, long graphic, const CWideString& text, long value,
     unsigned char alpha, bool rightAlign)
 {
     DrawStatBox(info, handles, pos, graphic, text, value, alpha, rightAlign, false, true);
-    CFontBank* font = g_pGameUI->Font;
+    const CFontBank* font = &CPlayerGui::Get().PeekFontBank();
     const CPlayerGuiDef& def = CPlayerGui::PeekGuiDef();
     C2DVector screenPos(def.MoneyTextOffset.X + pos.X, def.MoneyTextOffset.Y + pos.Y);
     C2DVector textPos;
@@ -74,5 +72,5 @@ void FABLE_FASTCALL NPlayerGui::CStatBar::DrawStatBoxWithText(const CEnginePrimi
         textPos.X = GFAXToVX((float)GPDisplayManager->GetRenderTargetDimensions().X) - textPos.X
                   - font->GetVStringWidth(text);
     font->Preload(text, false);
-    ((CPlayerGui*)g_pGameUI)->Draw2DText(textPos, text, *(CFontBank const*)font, CRGBColour(255, 255, 255, 255), 1.0f, ENGINE_2D_LAYER_0, false);
+    CPlayerGui::Get().Draw2DText(textPos, text, *font, CRGBColour(255, 255, 255, 255), 1.0f, ENGINE_2D_LAYER_0, false);
 }

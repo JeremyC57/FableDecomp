@@ -3,7 +3,7 @@
 // Callees: the quest-manager test @ 0x004AFC60 on the global @ 0x013B89FC (labelled COptimisedPrimitive::DetectFoldOver, propagated), CCharString::operator!=(const char*) @ 0x0099E960 ("" @ 0x0122D70E),
 // CWorld virtual slot 13 (PeekWorldMap, +0x34), CWorldMap::GetRegionNumberFromName @ 0x004FC210, CWorld virtual slot 12 (GetWorldMap, +0x30), the region record getter @ 0x004FB490.
 // Shape: the first test returns the callee's own false `al`.
-// Leaf: IsCreatureGenerationEnabledForRegion
+// Leaf: ?IsCreatureGenerationEnabledForRegion@CGameScriptInterface@@UBE_NABVCCharString@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 #include "fable_compiler.h"
 #include <string.h>
@@ -144,18 +144,11 @@ struct CRegionDef_Retail {                          // a counted def object (cou
     unsigned char _pad08[0x6c];
     CDefString    m_wanderingPopulationScriptDef;   // +0x74
 };
-template<class T> class CCountedPointer { public:
-    T* Data;
-    CCountedPointer(const CCountedPointer& other) : Data(other.Data) { if (Data) ++Data->m_refCount; }
-    ~CCountedPointer() { if (Data && --Data->m_refCount == 0) Data->DeleteThis(); }
-    T* operator->() const { return Data; }
-    bool IsNull() const { return Data == 0; }
-};
 class CRegion { public:                             // 0x58-byte world-map region record
     unsigned char _pad00[0x18];
     CCharString   m_name;                           // +0x18
     unsigned char _pad1c[8];
-    CCountedPointer<CRegionDef_Retail> m_pDef;      // +0x24
+    CRegionDef_Retail* m_pDef;                      // +0x24 (one word: a counted def pointer)
     unsigned char _pad28[0x2d];
     bool          m_creatureGenerationEnabled;      // +0x55
 };
@@ -185,9 +178,6 @@ class CWorld { public:
     unsigned char                _pad64[0x70];
     bool                         m_creatureGeneratorsEnabled;   // +0xd4 (global switch)
 };
-struct CQuestManager_Retail {
-};
-extern CQuestManager_Retail* g_pQuestManager;       // 0x013B89FC
 class CWorld;
 struct CDefinitionManager_Retail;
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
@@ -199,9 +189,10 @@ struct CDefinitionManager_Retail;
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x004AFC60 ?IsCreatureGenerationEnabled@CQuestManager@@QBE_NXZ (was ?IsCreatureGenerationAllowed@CQuestManager_Retail@@QAE_NXZ)
 class CQuestManager { public: bool IsCreatureGenerationEnabled() const; };
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (Ego_r.pdb, FableWin.pdb)
 bool CGameScriptInterface::IsCreatureGenerationEnabledForRegion(const CCharString& regionName) const
 {
-    if (!reinterpret_cast<const CQuestManager*>(g_pQuestManager)->IsCreatureGenerationEnabled())
+    if (!CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().IsCreatureGenerationEnabled())
         return false;
     if (regionName != "") {
         long region = World->PeekWorldMap().GetRegionNumberFromName(regionName);

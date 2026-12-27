@@ -1,0 +1,17 @@
+# leaf ?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+EQ	EQ	00550800	b,c	pickany	7	7	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C3DAnimationStateBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1C3DAnimationStateBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1C3DAnimationState@@UAE@XZ
+EQ	EQ	00550820	b,c	pickany	31	31	n	n	??_GC3DAnimationStateBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1C3DAnimationStateAlpha@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CLipSyncPhoneme@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CLipSyncPhoneme@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCLipSyncPhoneme@@@@QBEABVCLipSyncPhoneme@@I@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C3DAnimationState@@QAE@JM@Z
+EQ	EQ	005508b0	b,c	pickany	31	31	n	n	??_GC3DAnimationState@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0C3DAnimationStateAlpha@@QAE@JMM@Z
+EQ	EQ	0070fe30	b,c	pickany	31	31	n	y	??_GC3DAnimationStateAlpha@@UAEPAXI@Z

@@ -1,0 +1,61 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentRequest_009683a0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentRequest_009683a0.cpp
+index 1fa45e1..909c209 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentRequest_009683a0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_GetPaymentRequest_009683a0.cpp
+@@ -16,18 +16,32 @@
+ // store is scheduled ahead of the IsOriginatedByThing constructor call, as in retail). Engine header is padding only
+ // (PDB names PPayee +0x2c, JugSlot +0x5c, PaymentRequestMessage +0x64), so a local model is used.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CTHINGBUILDING
++#define FABLE_RETAIL_CTHINGOBJECT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #define FABLE_RETAIL_CTHING
+ #include "engine/CThing.h"
+ 
+ class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CThingBuilding.h"
++#include "engine/CThingObject.h"
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++class CThing;
++class CThingAICreature;
++class CThingBuilding;
++class CThingObject;
+ 
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+@@ -98,7 +112,7 @@ struct CAIStateGroup_TavernKeeper : CAIStateGroupBase {
+     CBaseIntelligentPointer PJug;               // +0x14 CIntelligentPointer<CThingObject>
+     CBaseIntelligentPointer PBar;               // +0x1c CIntelligentPointer<CThingObject>
+     CBaseIntelligentPointer PPub;               // +0x24 CIntelligentPointer<CThingBuilding>
+-    CIntelligentPointerCreature PPayee;         // +0x2c CIntelligentPointer<CThingAICreature>
++    CIntelligentPointer<CThingAICreature> PPayee;         // +0x2c CIntelligentPointer<CThingAICreature>
+     long JugActionPointIndex;                   // +0x34
+     float JugPos_X, JugPos_Y, JugPos_Z;         // +0x38
+     unsigned char JugRHSet[0x18];               // +0x44 CRightHandedSet
+@@ -121,7 +135,7 @@ bool CAIStateGroup_TavernKeeper::GetPaymentRequest()
+     CThing* creature = PBrain->PCreature;
+     if (WaitForMessage(2, CMessageEventFilter_IsOfType(0x30) && CMessageEventFilter_IsOriginatedByThing(creature),
+                        &PaymentRequestMessage) == 2) {
+-        PPayee = PaymentRequestMessage->GetPOriginatorCreature();
++        PPayee = (CThingAICreature*)PaymentRequestMessage->GetPOriginatorCreature();
+         JugSlot = PaymentRequestMessage->ExtraData;
+         return true;
+     }

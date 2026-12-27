@@ -48,7 +48,8 @@ public:
                           const CRGBColour& colour, unsigned long flags);                 // 0x009DBFF0
 };
 
-extern CRenderManager2D* g_pRenderManager2D;                                          // 0x013B8384
+class CRenderManager;                                                                  // derives from CRenderManager2D (Ego_r.pdb)
+extern CRenderManager* GPRenderManager;                                               // 0x013B8384
 
 float __fastcall GFAXToVX(float x);                                                   // 0x009E1DA0
 float __fastcall GFAYToVY(float y);                                                   // 0x009E1DD0
@@ -71,15 +72,15 @@ void __fastcall CTCInventoryBase::Draw2DText(const C2DVector& position, const CW
         C3DVector shadowPosition;
         shadowPosition = C3DVector(GFRoundVXToNearestPixel(pixelWidth + position.X),
                                    GFRoundVYToNearestPixel(pixelHeight + position.Y), 0.0f);
-        g_pRenderManager2D->Draw3DScaledText(shadowPosition, scale, text, font, CRGBColour(0, 0, 0, colour.A), 0);
+        ((CRenderManager2D*)GPRenderManager)->Draw3DScaledText(shadowPosition, scale, text, font, CRGBColour(0, 0, 0, colour.A), 0);
         shadowPosition = C3DVector(GFRoundVXToNearestPixel(pixelWidth + position.X),
                                    GFRoundVYToNearestPixel(position.Y - pixelHeight), 0.0f);
-        g_pRenderManager2D->Draw3DScaledText(shadowPosition, scale, text, font, CRGBColour(0, 0, 0, colour.A), 0);
+        ((CRenderManager2D*)GPRenderManager)->Draw3DScaledText(shadowPosition, scale, text, font, CRGBColour(0, 0, 0, colour.A), 0);
         shadowPosition = C3DVector(GFRoundVXToNearestPixel(position.X - pixelWidth),
                                    GFRoundVYToNearestPixel(pixelHeight + position.Y), 0.0f);
-        g_pRenderManager2D->Draw3DScaledText(shadowPosition, scale, text, font, CRGBColour(0, 0, 0, colour.A), 0);
+        ((CRenderManager2D*)GPRenderManager)->Draw3DScaledText(shadowPosition, scale, text, font, CRGBColour(0, 0, 0, colour.A), 0);
     }
     C3DVector drawPosition(GFRoundVXToNearestPixel(position.X), GFRoundVYToNearestPixel(position.Y), 0.0f);
-    g_pRenderManager2D->Draw3DScaledText(drawPosition, scale, text, font, colour, 0);
+    ((CRenderManager2D*)GPRenderManager)->Draw3DScaledText(drawPosition, scale, text, font, colour, 0);
 }
 }

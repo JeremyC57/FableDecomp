@@ -1,0 +1,4 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@QAEPAVCUIRegionInfo@CTCInventoryMap@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@QAEAAVCUIRegionInfo@CTCInventoryMap@@I@Z

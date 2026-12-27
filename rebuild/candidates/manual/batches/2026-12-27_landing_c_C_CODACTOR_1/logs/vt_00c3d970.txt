@@ -1,0 +1,4 @@
+00c3d970.obj ??_7CCoda3DSource@@6B@ retail 012b5ab0 slots 9 OK notes 0
+  BOUND 012b5ab0 from the landed bindings; stored by the instruction at 00c3d978, 00c3dc82
+  0 OK 00c3d910 ??_ECCoda3DSource@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,13 +1,17 @@
 // CEnginePrimitiveManagerRepeatedStaticMeshes::UpdateBoneMatrixForWindSheer(CEngineInternalPrimitiveRepeatedStaticMesh*, C4DVector*, unsigned char*, long) -- for each object, write the delayed wind-sheer offset (X, Y of the history slot named by the object's delay byte, scaled by the primitive's WindScaleFactor) into the Z/W of its bone-matrix row
+// Leaf: ?UpdateBoneMatrixForWindSheer@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PAVC4DVector@@PBEJ@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B990B0, length 288 bytes (`ret 10h`, `this` unused).
-// Callees: none. Globals: the engine system @ 0x01436E48 holds the wind-sheer history (12-byte C3DVector records) at +0x31c.
+// Callees: none. Globals: the engine environment @ 0x01436E48 holds the InterpolatedWindSkewHistory (12-byte C3DVector records) at +0x31c.
 // Layout: engine/CEngineInternalPrimitiveRepeatedStaticMesh.h (WindScaleFactor +0xa0); the manager is engine/
 // CEnginePrimitiveManagerRepeatedStaticMeshes.h (declared there under FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_RENDERSUB; Ego_r.pdb ?UpdateBoneMatrixForWindSheer@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PAVC4DVector@@PBEJ@Z). The row array is
 // engine/C4DVector.h C4DVector (16-byte stride, Z +8, W +0xc).
 // Shape: a plain counted `for` loop; VC7.1 unrolls it by four (index in edx, row pointer in eax) and finishes the
 // remainder in a rolled tail. `fld [wind] ; fmul [scale]` = `wind.X * scale` (the member operand is not hoisted).
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEENVIRONMENT
+#define FABLE_RETAIL_CENGINEENVIRONMENT_WIND
+#define FABLE_RETAIL_CENGINEENVIRONMENT_INTERPOLATEDWINDSKEW
 #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_RENDERSUB
 #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_RENDERSUB_NESTEDCLIP
 #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGEROCCLUSIONBASE_PREPARETEST
@@ -155,17 +159,14 @@
 #include "engine/C3DPrimitive2.h"
 #include "engine/CEngineInternalPrimitiveRepeatedStaticMesh.h"
 
-struct SEngineSystem_01436e48 {
-    unsigned char _pad[0x31c];
-    C3DVector     WindSheerHistory[1];             // +0x31c (indexed by the per-object wind delay byte)
-};
-extern SEngineSystem_01436e48* g_pEngineSystem_01436e48;   // 0x01436E48
+#include "engine/CEngineEnvironment.h"
+namespace NEngineInternal { extern CEngineEnvironment* GPEngineEnvironment; }   // 0x01436E48 (Ego_r.pdb, FableWin.pdb)
 
 void CEnginePrimitiveManagerRepeatedStaticMeshes::UpdateBoneMatrixForWindSheer(
     CEngineInternalPrimitiveRepeatedStaticMesh& primitive, C4DVector* matrices, const unsigned char* wind_delays, long count)
 {
     float u0 = 0.0f;
-    C3DVector* history = g_pEngineSystem_01436e48->WindSheerHistory;
+    const C3DVector* history = NEngineInternal::GPEngineEnvironment->PeekInterpolatedWindSkewHistory();   // indexed by the per-object wind delay byte
     for (long i = 0; i < count; ++i) {
         const C3DVector& wind = history[wind_delays[i]];
         matrices[i].Z = wind.X * primitive.WindScaleFactor;

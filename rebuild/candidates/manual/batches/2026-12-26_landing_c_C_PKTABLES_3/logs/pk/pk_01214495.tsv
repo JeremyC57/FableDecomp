@@ -1,0 +1,13 @@
+# leaf ??1CResourceWorld@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDefinition@CAmbientEmitter@@QBEABQAUCAmbientDef@@XZ
+EQ	EQ	00c36790	b,c	pickany	7	7	n	n	??1?$PKCTRList@VCAmbientEmitter@@@@UAE@XZ
+EQ	EQ	00c368b0	a,b,c	pickany	7	7	y	y	??1?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAE@XZ
+EQ	EQ	00c36b00	a2,b,c	pickany	73	73	n	y	??1CAllocationRegistry@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3919
+EQ	EQ	012144f8	a2	static	10	-	n	y	__ehhandler$??1CAllocationRegistry@@UAE@XZ
+EQ	EQ	00c36b50	b,c	pickany	30	30	n	y	??_GCAllocationRegistry@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L3951
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3956
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CResourceWorld@@QAE@XZ

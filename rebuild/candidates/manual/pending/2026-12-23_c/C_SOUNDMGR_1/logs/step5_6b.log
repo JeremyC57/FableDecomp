@@ -1,0 +1,21 @@
+step4 regrade 53 / 53
+CALLTARGETS C_SOUNDMGR_1: 142 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_SOUNDMGR_1: 50 rows read, 6 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_SOUNDMGR_1 50 objects
+step5 C_SOUNDMGR_1 50 rows done
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 48 new selves (orphan cache census)
+strong-definition pre-check: 50 row objects, 47 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 48 new selves (0 homes define no copy, 0 anonymous-namespace), 2298 candidate objects read (0 landed compiled, 0 not compilable), 9 define the self: 9 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00aab980 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CASoundEmitter@@QAE@XZ
+SELECTION_CHANGE 00aab9a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCASoundEmitter@@UAEPAXI@Z
+SELECTION_CHANGE 00aacf40 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CASoundReceiver@@QAE@XZ
+SELECTION_CHANGE 00aacf70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCASoundReceiver@@UAEPAXI@Z
+SELECTION_CHANGE 00aad0d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSoundReceiverLH@@UAEPAXI@Z
+SELECTION_CHANGE summary: 50 rows measured, 45 unchanged, 5 changed, 0 not measured
+ 
+step6 C_SOUNDMGR_1: 21 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0

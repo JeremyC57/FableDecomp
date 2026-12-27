@@ -1,0 +1,43 @@
+orphan check: 37 symbols to census (--symbols)
+orphan check: 43231 landed candidate objects
+orphan check: 700 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _$E2
+orphan check: preprocessor cache 45977 hits, 914 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 43133 hits (3660 of them thin rows read from their unit), 98 compiled ($S/orphan_cache)
+  ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@PAVCComponent@NUISystem@@PAV12@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCInventoryTrade@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCInventoryBase@NInventory@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCInventoryTrade@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCInventoryWeapons@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CTCInventoryTrade@@SIPAVCTCBase@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CacheDef@CTCInventoryItem@@CI_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearCachedDefs@CTCInventoryItem@@SIXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?CloseInventory@CTCInventoryBase@NInventory@@UAEXXZ: 13 landed objects define or reference it, 13 not cleared
+  ?GetDescription@CTCInventoryItem@@SI?AVCWideString@@J@Z: 18 landed objects define or reference it, 18 not cleared
+  ?GetInventoryCategory@CTCInventoryItem@@SIJJ@Z: 16 landed objects define or reference it, 16 not cleared
+  ?GetInventoryShoppingValidity@CTCInventoryBase@NInventory@@UAE_NXZ: 24 landed objects define or reference it, 24 not cleared
+  ?GetInventoryType@CTCInventoryItem@@SI?AW4ETCInterfaceType@@J@Z: 24 landed objects define or reference it, 24 not cleared
+  ?GetItemToSelectUponRemoval@CTCInventoryItem@@SIJJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetMaxNumberOfItems@CTCInventoryItem@@SIJJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetPDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetTutorialCategory@CTCInventoryItem@@SI?AW4ETutorialCategory@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetUIInventoryCategory@CTCInventoryItem@@SI?AW4EUIInventoryCategory@@J@Z: 14 landed objects define or reference it, 14 not cleared
+  ?GetUseButtonActionType@CTCInventoryItem@@SI?AW4EInventoryActionType@@J@Z: 6 landed objects define or reference it, 6 not cleared
+  ?IsBuyable@CTCInventoryItem@@SI_NJ@Z: 5 landed objects define or reference it, 5 not cleared
+  ?IsConfiscatable@CTCInventoryItem@@SI_NJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsSellable@CTCInventoryItem@@SI_NJ@Z: 3 landed objects define or reference it, 3 not cleared
+  ?IsStockItem@CTCInventoryItem@@SI_NJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnKill@CCategory@NInventory@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnKill@CTCInventoryBase@NInventory@@UAEXXZ: 12 landed objects define or reference it, 12 not cleared
+  _$E2: 804 landed objects define or reference it, 804 not cleared

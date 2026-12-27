@@ -9,7 +9,7 @@
 // virtual slot 29 (+0x74) GetEnemy, the brain's player-manager accessor @ 0x008FCF90 (PBrain->+0x20; manifest label
 // CPixelShader::CountReferences propagated), CPlayerManager::GetMainPlayer @ 0x00449970, CPlayer::GetPControlledCreature
 // @ 0x00487DC0 (+0x2c pointer), CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor, the brain world accessor
-// @ 0x008FCFC0, CCombatManager::RegisterCombatant(CThingCreatureBase*, CThingCreatureBase*, bool) @ 0x006EDC50,
+// @ 0x008FCFC0, CCombatManager::RegisterCombatant(CThingCreatureBase&, CThingCreatureBase&, bool) @ 0x006EDC50,
 // CAIStateGroup_HoverHornetQueen::SetupArena @ 0x0095B3E0.
 // Shape: the type-8 lookup result used unconditionally (miss path reads the never-written slot); the fallback
 // chain only when GetEnemy returns null; `PTargetThing = CIntelligentPointer<CThingCreatureBase>(enemy)` through

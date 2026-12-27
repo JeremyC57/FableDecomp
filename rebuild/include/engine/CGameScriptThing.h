@@ -157,6 +157,13 @@ public:
     // Declaration only (an override: no vtable change). The includer includes stlport/fable_containers.h first.
     virtual bool MsgGetThingsKilled(std::vector<unsigned long>& groups) const;   // 55 0x008D3DD0
 #endif
+#ifdef FABLE_RETAIL_CGAMESCRIPTTHING_INITFROMTHING
+    // Opt-in (account C, 2026-12-26, row 0x008D0250, the constructor from a thing): ?InitFromThing@CGameScriptThing@@AAEXABVCThing@@@Z (Ego_r.pdb,
+    // FableWin.pdb; private, not virtual). Declaration only: no layout change.
+private:
+    void InitFromThing(const CThing& thing);                             // 0x008CFFE0
+public:
+#endif
     CIntelligentPointer<CThing> PThing;                                  // +0x0c
     long                        ScriptCounter;                           // +0x14
     unsigned __int64            ThingUID;                                // +0x18

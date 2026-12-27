@@ -2,8 +2,8 @@
 #include <stdio.h>
 static int bad = 0;
 #define OK(x) do { if (!(x)) bad = 1; } while (0)
-static int purged = 0; struct H { void PurgeUnreferencedOwners() { ++purged; } };
-struct V { virtual void Visit(void* item) { static_cast<H*>(item)->PurgeUnreferencedOwners(); } };
+static int purged = 0; struct H { void DeleteUnreferencedSamples() { ++purged; } };
+struct V { virtual void Visit(void* item) { static_cast<H*>(item)->DeleteUnreferencedSamples(); } };
 int main(void)
 {
     H h; V v; v.Visit(&h); OK(purged == 1);

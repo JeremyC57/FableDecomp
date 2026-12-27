@@ -1,0 +1,51 @@
+[step 0] 08:40:11 +1s
+[step 0b] 08:40:24 +14s
+[step 0e] 08:40:26 +16s
+header snapshot: 76 staged sources / tests (0 new); HDR_AS_HEAD 60 rows
+[step 1] 08:40:28 +18s
+include_gate: 76 changed path(s), 24 includer line(s) (0 not carried, 0 flags_differ); 24 src/compiled include(s) checked in 184 file(s)
+placeholder_gate: 88 staged files, 0 new placeholder identifiers
+[step 1e] 08:40:38 +28s
+header policy: 76 staged sources / tests, 0 gained warnings, 1 notes (HDR_GATE.txt)
+[step 1b] 08:40:39 +29s
+oracle edits 1
+rows: 0; owners: 86
+[step 2] 08:40:39 +29s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 08:40:42 +32s
+strict headers: 86 rows, 60 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 86 owners, 0 the regrade refuses
+[step 3] 08:40:44 +34s
+table lines 43 to apply; 0 adds already in the table
+{'rewitness': 1, 'delete': 8, 'add': 34} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 32 replaced (in-place rows) 43
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 742, now 742; widened or new 0
+respelt selves 47; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3b] 08:40:45 +35s
+# residual binders: 0
+[step 8] 08:40:54 +44s
+moves 18 expected 18
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 08:41:11 +61s
+KIT_C_SHADERTAB_1_PRECHECK_PASS (steps 1 to 4 only; the result of the whole pre-check is the last line)
+== steps 3d, 5, 4c, 4d, 6b, 6 and 7b
+steps 1 to 4: KIT_C_SHADERTAB_1_PRECHECK_PASS
+3d:   ?SetEffectQuality@CEngineWaterRenderer@@QAE_NPBUCEffectQualitySettings_00b6d6a0@@@Z: 0 landed objects define or reference it, 0 not cleared
+step 5 ahead: rows 86, stops 0
+4c: CALLTARGETS C_SHADERTAB_1: 1441 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+4d: ROWDATA C_SHADERTAB_1: 86 rows read, 134 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+new-self definers (N4_TOOLS3): 142 landed objects outside the kit define 15 of the 48 new selves (orphan cache census)
+strong-definition pre-check: 86 row objects, 197 self hits compiled, 0 clashes, 4 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 4 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 51 new selves (0 homes define no copy, 0 anonymous-namespace), 4815 candidate objects read (513 landed compiled, 0 not compilable), 742 define the self: 742 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies
+cp: cannot stat '$S/codex_review/kits/C_SHADERTAB_1/logs/vt_*.expected': No such file or directory
+6: 86 rows pass, 0 stop
+7b:  OK
+PRE6 OK C_SHADERTAB_1 08:50:06

@@ -1,0 +1,32 @@
+SELECTION_CHANGE 00c098d0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRList@VCStreamSoundBank@@@@UAE@XZ
+SELECTION_CHANGE 00c098f0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCAutoDelete@VCStreamSoundBank@@@@QAE@XZ
+SELECTION_CHANGE 00c09db0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAE@XZ
+SELECTION_CHANGE 00c09e40 NODUPLICATES -> ANY NOT STATED (template) ?MorphToArray@?$PKCTRList@VCStreamSoundBank@@@@UAEXXZ
+SELECTION_CHANGE 00c09e50 NODUPLICATES -> ANY NOT STATED (template) ?MorphToTree@?$PKCTRList@VCStreamSoundBank@@@@UAEXXZ
+SELECTION_CHANGE 00c09e60 NODUPLICATES -> ANY NOT STATED (template) ?Find@?$PKCTRList@VCStreamSoundBank@@@@UAEPAVCStreamSoundBank@@PBV2@@Z
+SELECTION_CHANGE 00c09ea0 NODUPLICATES -> ANY NOT STATED (template) ?Add@?$PKCTRList@VCStreamSoundBank@@@@UAEXPAVCStreamSoundBank@@@Z
+SELECTION_CHANGE 00c09f10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRList@VCStreamSoundBank@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c0a160 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSoundSystemList@@UAE@XZ
+SELECTION_CHANGE 00c0a1b0 NODUPLICATES -> ANY NOT STATED (template) ?TransferAllFrom@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEXPAV?$PKCTRList@VCStreamSoundBank@@@@@Z
+SELECTION_CHANGE 00c0a220 NODUPLICATES -> ANY NOT STATED (template) ?IsEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0a240 NODUPLICATES -> ANY NOT STATED (template) ?IsLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0a250 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0a300 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+SELECTION_CHANGE 00c0a470 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSoundSystemList@@UAEPAXI@Z
+SELECTION_CHANGE 00c0a530 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c0a660 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c0f000 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CFindDriverByIndex@@UAE@XZ
+SELECTION_CHANGE 00c0f4b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCFindDriverByIndex@@UAEPAXI@Z
+SELECTION_CHANGE 00c0ffa0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCStreamSoundBank@@UAEPAXI@Z
+SELECTION_CHANGE 00c1dd30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCStreamedSample@@UAEPAXI@Z
+SELECTION_CHANGE 00c1e230 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCBufferedSample@@UAEPAXI@Z
+SELECTION_CHANGE 00c1ec40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSample@@UAEPAXI@Z
+SELECTION_CHANGE 01210ce0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CSoundSystemList@@UAE@XZ
+SELECTION_CHANGE 01210d00 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01210d20 NODUPLICATES -> ANY NOT STATED (template) ?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+SELECTION_CHANGE 01210da0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01211de8 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 01211df3 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 01211dfe not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 01211e82 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE summary: 277 rows measured, 250 unchanged, 27 changed, 4 not measured

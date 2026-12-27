@@ -1,5 +1,6 @@
-// PKCTRList<CEventScript>::GetItemByIndex(long index) -- the item at an index: asks its container implementation (+4) for the index-th item (container slot 9)
-// Leaf: ?GetItemByIndex@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@J@Z
+// PKCTRList<CSoundAtmos>::GetItemByIndex(long index) -- the item at an index: asks its container implementation (+4) for the index-th item (container slot 9)
+// Leaf: ?GetItemByIndex@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@J@Z
+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the item class was CEventScript; the list holds the atmospheres of the system, objects of the table 0x012B46FC (libpk/CSoundAtmos.h).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C15350, 8 bytes, thiscall (`ret 4` in the callee), a tail call: `mov ecx, [ecx+4] ; mov eax, [ecx] ; jmp [eax+0x24]`;
 //   a new function start exposed by splitting the gap-scan row 0x00C15330.
 // Identity (descriptive; libpk has no PDB or RTTI): slot 13 of the abstract list vtable 0x012B2888 (cell 0x012B28BC: slots 0..3 _purecall,
@@ -10,11 +11,11 @@
 //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
 #include "libpk/PKCTRList.h"
 
-class CEventScript;           // descriptive item type from the concrete list and its owner
+class CSoundAtmos;           // descriptive item type from the concrete list and its owner
 
 template <class T> T* PKCTRList<T>::GetItemByIndex(long index)
 {
     return static_cast<T*>(m_pImpl->GetItemByIndex(index));
 }
 
-template CEventScript* PKCTRList<CEventScript>::GetItemByIndex(long);
+template CSoundAtmos* PKCTRList<CSoundAtmos>::GetItemByIndex(long);

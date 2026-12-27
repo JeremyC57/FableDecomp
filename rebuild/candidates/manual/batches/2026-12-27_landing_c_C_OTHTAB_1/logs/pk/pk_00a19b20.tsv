@@ -1,0 +1,4 @@
+# leaf ??_GCNavigatorFlyer@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0CNavigatorFlyer@@IAE@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z
+EQ	EQ	00a18f70	b,c	strong	70	70	n	n	?Create@CNavigatorFlyer@@SIPAV1@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z

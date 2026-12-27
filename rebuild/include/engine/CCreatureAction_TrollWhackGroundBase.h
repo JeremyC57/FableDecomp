@@ -16,6 +16,12 @@
 // ?GetEffectName@CCreatureAction_TrollWhackGroundBase@@MBE_NAAVCCharString@@@Z); WhackGround is Ego_r.pdb / FableWin.pdb
 // ?WhackGround@CCreatureAction_TrollWhackGroundBase@@AAEXXZ. Needs engine/CCombatActionBase.h (retail) first.
 class CCreatureAction_TrollWhackGroundBase : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_TROLLWHACKGROUNDBASE_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_TrollWhackGroundBase(CThingCreatureBase& creature);   // 0x00907F50
+    CCreatureAction_TrollWhackGroundBase(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x00907FB0
+#endif
 public:
 #ifdef FABLE_RETAIL_CCREATUREACTION_TROLLWHACKGROUNDBASE_PERFORMACTION_BODY
     // Opt-in (agent BEH49, 2026-12-07, run uTG, row 0x008C63A0): the body of PerformAction in class (no layout change, same slot 3). Ego_r.pdb 0x008FEBF0 +

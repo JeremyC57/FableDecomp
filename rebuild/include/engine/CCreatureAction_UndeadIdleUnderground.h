@@ -8,6 +8,12 @@
 class CThingCreatureBase;
 class CCreatureAction_UndeadIdleUnderground : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_UNDEADIDLEUNDERGROUND
+    // Opt-in (account C, 2026-12-25), off by default: virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
+    virtual void FinishAction();
+    virtual CCreatureActionBase* Clone() const;
+    virtual void Initialise();
+#endif
     CCreatureAction_UndeadIdleUnderground(CThingCreatureBase&);   // 0x0074DD20
 #ifdef FABLE_RETAIL_CCREATUREACTION_UNDEADIDLEUNDERGROUND_RTTI_DECLS
     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
@@ -25,4 +31,8 @@ public:
     virtual long GetAnimationTransitionInTime() const;
 #endif
 };
+#ifdef FABLE_RETAIL_CCREATUREACTION_UNDEADIDLEUNDERGROUND_INLINE_CTOR
+// Opt-in (account C, 2026-12-25), off by default: the constructor's body, for 0x008EC700, where Fable.exe has it expanded in place.
+inline CCreatureAction_UndeadIdleUnderground::CCreatureAction_UndeadIdleUnderground(CThingCreatureBase& creature) : CCombatActionBase(creature, 50, CSoundPair()) { }
+#endif
 #endif // FABLE_ENGINE_CCREATUREACTION_UNDEADIDLEUNDERGROUND_H

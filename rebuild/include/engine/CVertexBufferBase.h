@@ -13,11 +13,16 @@ struct IDirect3DVertexBuffer9;
 enum EVertexType;                                                        // MS forward enum
 class CVertexBufferBase : public CBaseClassNonCopyable {
 protected:
+#ifdef FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
+    // Opt-in (account C, 2026-12-26), off by default: all four members, as the home 0x009E27E0 has them. CVertexBufferWin32's constructor sets two of them again.
+    CVertexBufferBase() : PVertexBuffer(0), Length(0), Type((EVertexType)0), Stride(0) { }   // 0x009E27E0
+#else
     CVertexBufferBase()                                                  // ??0CVertexBufferBase@@IAE@XZ (inline, 0x00BC14E0)
 #ifdef FABLE_RETAIL_VERTEX_BUFFER_POOL_BUILD_OWNER_PASS32
         : PVertexBuffer(0), Length(0), Type((EVertexType)0), Stride(0) {}
 #else
         : Length(0), Type((EVertexType)0) { }
+#endif
 #endif
 private:
     virtual unsigned char* DoLock(unsigned long offset, unsigned long size, unsigned long flags) = 0;   // slot 1

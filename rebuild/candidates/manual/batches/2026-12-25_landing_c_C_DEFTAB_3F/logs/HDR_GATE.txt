@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/4e/CActivateQuestDef_Copy_004e0e79_test.cpp: gains SHARED_HEADER_AVAILABLE CActivateQuestDef (engine/CActivateQuestDef.h)
+NOTE	rebuild/tests/00/4e/CActivateQuestDef_Copy_004e0e79_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/4e/CActivateQuestDef_Copy_004e0e79_test.cpp: gains SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)

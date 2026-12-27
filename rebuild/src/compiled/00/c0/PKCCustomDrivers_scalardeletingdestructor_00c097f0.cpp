@@ -5,7 +5,7 @@
 // Name: PKCCustomDrivers is a best guess (no PDB / RTTI / SDK / string name; libpk PKC<Name> style; rebuild/oracles/descriptive_names.tsv);
 //   the LHA::CCustomDrivers interface and the override signatures are PDB-backed. Was the placeholder CVtable012b2ab0 (pass 34 r02).
 // Text: the Codex pass 33 respell unit (read as data), class respelt from the placeholder.
-// Flags: /O2 /Oy /W3 /EHsc
+// Flags: /O2 /Oy /W3
 #include "libpk/PKCCustomDrivers.h"
 
 // Fidelity: scaffolding, not retail. Request the compiler-generated deleting

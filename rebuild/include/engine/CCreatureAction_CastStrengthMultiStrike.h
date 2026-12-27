@@ -40,6 +40,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_CastStrengthMultiStrike : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTSTRENGTHMULTISTRIKE_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_CastStrengthMultiStrike(CThingCreatureBase& owner, CThing& target, long numberOfStrikes);   // 0x008E6A70
+#endif
 public:
     virtual void FinishAction();                                          // slot 4 0x008E6AE0 ?FinishAction@CCreatureAction_CastStrengthMultiStrike@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008E6F10 ?Clone@CCreatureAction_CastStrengthMultiStrike@@UBEPAVCCreatureActionBase@@XZ
@@ -49,8 +54,8 @@ public:
     long          NumberOfStrikes;                           // +0x114
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastStrengthMultiStrike) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastStrengthMultiStrike, NumberOfStrikes) == 0x114);
+FABLE_STATIC_ASSERT_AT(52, sizeof(CCreatureAction_CastStrengthMultiStrike) == 0x118);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CCreatureAction_CastStrengthMultiStrike, NumberOfStrikes) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_CastStrengthMultiStrike {

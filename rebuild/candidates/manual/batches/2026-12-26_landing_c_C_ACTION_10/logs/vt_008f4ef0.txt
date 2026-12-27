@@ -1,0 +1,3 @@
+008f4ef0.obj ??_7CCreatureAction_DragonRetreat@@6B@ retail 0128868c slots 81 OK notes 0
+  0 OK 008f56c0 ??_ECCreatureAction_DragonRetreat@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

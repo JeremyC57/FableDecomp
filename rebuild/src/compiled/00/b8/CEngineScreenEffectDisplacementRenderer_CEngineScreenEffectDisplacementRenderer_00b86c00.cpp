@@ -24,6 +24,7 @@
 //   CRenderStateCaptureBlock.h, CSurface.h; the local CSurface / CRenderTarget / CEngineInit / CTVertexColTex1 / CRenderStateCaptureBlock /
 //   class models are gone. InitialiseTextures now binds the private ?InitialiseTextures@CEngineScreenEffectDisplacementRenderer@@AAE_NXZ
 //   (q10423; was QAE).
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
 #define FABLE_RETAIL_CENGINECOMPONENT_PROTECTED
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #define FABLE_RETAIL_VT_CENGINESCREENEFFECTDISPLACEMENTRENDERER   // the class's own virtual functions (vftable 0x012A3A94)

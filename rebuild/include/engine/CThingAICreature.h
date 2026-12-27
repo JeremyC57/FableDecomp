@@ -35,6 +35,13 @@ class CMessageEvent;                                                     // chun
 #ifdef FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
 class CEngineGraphic;
 #endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_TYPED_MEMBERS
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CEnginePrimitiveHandle.h"
+class CThingBuilding; class CBrainOutput; class CAIBrain; class CVillageTask;
+#endif
 class CThingAICreature : public CThingCreatureBase {
 #ifdef FABLE_RETAIL_FOOD_HALL_GATHER
 public:
@@ -177,6 +184,11 @@ public:
     // inline in retail (0x00869120 `test byte ptr [esi+1C8h],40h` = bit 6 ImmuneToAttack below, after the CClass type test `cmp byte ptr
     // [esi+10h],1`). Body only, no layout change.
     bool IsImmuneToAttack() const { return ImmuneToAttack; }
+#endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_ISAISUSPENDED
+    // Opt-in (account C, 2026-12-25, row 0x0096FCD0 CAIStateGroup_SummonerLightningAttack::Update): FableWin.pdb / Ego_d.pdb ?IsAISuspended@CThingAICreature@@QBE_NXZ,
+    // inline in retail (bit 1 of +0x1C8 = AISuspended below). Body only, no layout change.
+    bool IsAISuspended() const { return AISuspended; }
 #endif
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_ONCREATE
     // Add-only opt-in (row 0x00833A70): Ego_r.pdb / FableWin.pdb ?OnCreate@CThingAICreature@@MAE_NXZ, the CThingCreatureBase override. Declaration only.
@@ -378,7 +390,31 @@ private:
 #endif
 #else
 private:
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_TYPED_MEMBERS
+    // Opt-in (account C, 2026-12-26, rows 0x00831F80 / 0x008320C0): the members of both PDBs with their types, at the retail offsets the
+    // constructor and the destructor read. Same size as the opaque bytes. Not with FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING.
+    class CRelationshipsInit;
+    CCountedPointer<CRelationshipsInit> RelationshipsInit;               // +0x160
+    CIntelligentPointer<CThingBuilding> HomeBuilding;                    // +0x168
+    CIntelligentPointer<CThingBuilding> WorkBuilding;                    // +0x170
+    CIntelligentPointer<CThingAICreature> FatherCreature;                // +0x178
+    CIntelligentPointer<CThingAICreature> MotherCreature;                // +0x180
+    CIntelligentPointer<CThingAICreature> SpouseCreature;                // +0x188
+    CCharString OverridingBrainName;                                     // +0x190
+    std::list<CEnginePrimitiveHandle> DebugRenderHandles;                // +0x194
+    unsigned long MoodSprite;                                            // +0x198
+    unsigned long MoodSpriteCounter;                                     // +0x19C
+    CCountedPointer<CBrainOutput> PCurrentBrainOutput;                   // +0x1A0
+    CCountedPointer<CAIBrain> PBrain;                                    // +0x1A8
+    float WFTimeLastDamaged;                                             // +0x1B0
+    CVillageTask* VillageTaskPerforming;                                 // +0x1B4
+    float MaxWalkingSpeed;                                               // +0x1B8
+    float MaxJoggingSpeed;                                               // +0x1BC
+    float MaxRunningSpeed;                                               // +0x1C0
+    float MaxFlyingSpeed;                                                // +0x1C4
+#else
     unsigned char _pad_0x160[0x68];                                      // +0x160 RelationshipsInit .. MaxFlyingSpeed (Ego_r.pdb members, opaque)
+#endif
 #endif
     bool PerformingVillageTaskFlag:1, AISuspended:1, HasInformation:1, WanderWithInformation:1,
         WaveWithInformation:1, ContinueAIWithInformation:1, ImmuneToAttack:1, EnableCreatureAutoPlacing:1;   // +0x1C8 (Ego_r 0x1F8)
@@ -473,6 +509,58 @@ public:
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_GETCURRENTSTATEGROUPTYPE_DECL
 public:
     EAIStateGroupType GetCurrentStateGroupType() const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_OVERRIDES
+    // Opt-in (account C, 2026-12-26, rows 0x00831F80 / 0x008320C0): the whole class table 0x0127293C (93 slots), with
+    // FABLE_RETAIL_CTHING_ORIGINAL_VTABLE (slots 90, 91, 92) and FABLE_RETAIL_CTHINGAICREATURE_ONCOLLISION (slot 41). Slots from Fable.exe,
+    // spellings and access from both PDBs. Declarations only, no layout change. Not with _VSLOTS / _VSLOTS2.
+public:
+    virtual ~CThingAICreature();                                         // 0x008320C0 (written in both PDBs, public)
+    virtual void Save(CCharString&);                                                                 // slot 2, 0x008304A0
+    virtual bool SerialiseGameState(class CPersistContext&);                                         // slot 3, 0x00830FE0
+    virtual bool ConstructFromLevelScript(const char*);                                              // slot 4, 0x008315C0
+    virtual void InitialActivate();                                                                  // slot 9, 0x00832260
+    virtual void OnDie();                                                                            // slot 11, 0x00832E60
+    virtual void OnKill();                                                                           // slot 12, 0x00830D80
+    virtual bool WorldUpdate();                                                                      // slot 19, 0x00834760
+    virtual void WorldUpdateBulletTime();                                                            // slot 20, 0x0082FD90
+    virtual bool IsEntitySerialisable() const;                                                       // slot 22, 0x00835900
+    virtual bool DrawGetEditDrawInfo(float, class CEditEngineDrawInfo*) const;                       // slot 25, 0x00830150
+    virtual bool DrawIsDisplayingInformation() const;                                                // slot 33, 0x0082FE90
+    virtual bool DrawGetThingDisplayInformation(class CThingDrawInformation*) const;                 // slot 34, 0x00830CB0
+    virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);              // slot 36, 0x00833C00
+    virtual void OnNonKillingLevelUnload();                                                          // slot 42, 0x0082FE00
+    virtual void OnLevelUnload();                                                                    // slot 43, 0x00833BA0
+    virtual void SetPositionUsingBrain();                                                            // slot 45, 0x00830350
+    virtual bool IsAffectedByDamage() const;                                                         // slot 47, 0x00835910
+    virtual unsigned long GetProperties() const;                                                     // slot 48, 0x00830140
+    virtual void OnHit(class CHitParameters&);                                                       // slot 65, 0x008329B0
+    virtual bool IsControlled() const;                                                               // slot 76, 0x00835950
+    virtual bool IsPlayerCharacter() const;                                                          // slot 77, 0x00835940
+    virtual float GetMaxPushingSpeed(const C3DVector&) const;                                        // slot 78, 0x00830310
+    virtual float GetMaxWalkingSpeed(const C3DVector&) const;                                        // slot 79, 0x00830000
+    virtual float GetMaxJoggingSpeed(const C3DVector&) const;                                        // slot 80, 0x0082FF70
+    virtual float GetMaxRunningSpeed(const C3DVector&) const;                                        // slot 81, 0x0082FED0
+    virtual float GetMaxSprintingSpeed(const C3DVector&) const;                                      // slot 82, 0x0082FF60
+    virtual float GetMaxFlyingSpeed(const C3DVector&) const;                                         // slot 83, 0x00830090
+    virtual float GetMaxHoverSpeedSlow(const C3DVector&) const;                                      // slot 84, 0x008300A0
+    virtual float GetMaxHoverSpeedMedium(const C3DVector&) const;                                    // slot 85, 0x008300B0
+    virtual float GetMaxHoverSpeedFast(const C3DVector&) const;                                      // slot 86, 0x008300C0
+    virtual float GetMaxAcceleration() const;                                                        // slot 87, 0x00830300
+    virtual bool IsToUnsheatheItemsAfterCutscenes() const;                                           // slot 88, 0x00835930
+protected:
+    virtual bool OnCreate();                                                                         // slot 8, 0x00833A70
+    virtual void OnSetInLimbo(bool);                                                                 // slot 14, 0x008337B0
+    virtual bool AnimExists(const CCharString&, bool) const;                                         // slot 73, 0x00830F20
+    virtual bool IsNewAttackerGreaterThreat(const CThingCreatureBase&, const CThingCreatureBase&) const; // slot 74, 0x00830110
+public:
+#endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_CONSTRUCT
+    // Opt-in (account C, 2026-12-26, row 0x00830360): both PDBs ?ConstructFromParams@CThingAICreature@@IAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z,
+    // protected. Declaration only.
+protected:
+    bool ConstructFromParams(long defIndex, const C3DVector& position, long creationType, const CThingAICreatureInit& init);   // 0x00830360
+public:
 #endif
 };
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_WIFE_QUERIES

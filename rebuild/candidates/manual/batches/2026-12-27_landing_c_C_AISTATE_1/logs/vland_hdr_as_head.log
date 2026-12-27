@@ -1,0 +1,150 @@
+addr       parity           behav  name
+008fd30b   RELOCATION_MATCH PASS   CAIStateGroup_MinionWorkInInn
+008fd62c   RELOCATION_MATCH PASS   CAIStateGroup_MinionGuardHeardYellForHelp
+008fda5d   RELOCATION_MATCH PASS   CAIStateGroup_MoveGoodsBase
+008fdb27   RELOCATION_MATCH PASS   CAIStateGroup_Clean
+008fdd72   RELOCATION_MATCH PASS   CAIStateGroup_HandyMan
+008fe06f   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToNoise
+008fe79e   RELOCATION_MATCH PASS   CAIStateGroup_SetupWares
+008fe8cb   RELOCATION_MATCH PASS   CAIStateGroup_OnHeroPush
+008feb6b   RELOCATION_MATCH PASS   CAIStateGroup_GoToBed
+008ff2bb   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitAtInn
+008ffcc2   RELOCATION_MATCH PASS   CAIStateGroup_WorkAtSchool
+00900008   RELOCATION_MATCH PASS   CAIStateGroup_LightHomeCandle
+0090035d   RELOCATION_MATCH PASS   CAIStateGroup_TrollBase
+00900760   RELOCATION_MATCH PASS   CAIStateGroup_MazeRangedCombat
+0090085d   RELOCATION_MATCH PASS   CAIStateGroup_MazeTutorialBattleRespondToLightning
+00900c19   WARN STANDIN_LEAF ??_GCAIStateGroup_HoverWander@@UAEPAXI@Z (catalog CAIStateGroup_HoverWander::`scalar_deleting_destructor'; names another function)
+00900c19   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00900c76   RELOCATION_MATCH PASS   CAIStateGroup_HoverAttackUnlessTargetIsFleeing
+00900d06   WARN STANDIN_LEAF ??_GCAIStateGroup_HoverKeepInArea@@UAEPAXI@Z (catalog CAIStateGroup_HoverKeepInArea::`scalar_deleting_destructor'; names another function)
+00900d06   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00900d63   RELOCATION_MATCH PASS   CAIStateGroup_HoverHornetQueenTakeDamage
+009021c8   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitOutside
+00902f71   RELOCATION_MATCH PASS   ~CAIStateGroup_CreatureUseCoverBase
+0090315b   RELOCATION_MATCH PASS   CAIStateGroup_CreatureTakeCover
+
+WINS: 22
+  008fd30b RELOCATION_MATCH CAIStateGroup_MinionWorkInInn::??0CAIStateGroup_MinionWorkInInn@@QAE@XZ
+  008fd62c RELOCATION_MATCH CAIStateGroup_MinionGuardHeardYellForHelp::??0CAIStateGroup_MinionGuardHeardYellForHelp@@QAE@XZ
+  008fda5d RELOCATION_MATCH CAIStateGroup_MoveGoodsBase::??0CAIStateGroup_MoveGoodsBase@@QAE@XZ
+  008fdb27 RELOCATION_MATCH CAIStateGroup_Clean::??0CAIStateGroup_Clean@@QAE@XZ
+  008fdd72 RELOCATION_MATCH CAIStateGroup_HandyMan::??0CAIStateGroup_HandyMan@@QAE@XZ
+  008fe06f RELOCATION_MATCH CAIStateGroup_MinionReactToNoise::??0CAIStateGroup_MinionReactToNoise@@QAE@XZ
+  008fe79e RELOCATION_MATCH CAIStateGroup_SetupWares::??0CAIStateGroup_SetupWares@@QAE@XZ
+  008fe8cb RELOCATION_MATCH CAIStateGroup_OnHeroPush::??0CAIStateGroup_OnHeroPush@@QAE@XZ
+  008feb6b RELOCATION_MATCH CAIStateGroup_GoToBed::??0CAIStateGroup_GoToBed@@QAE@XZ
+  008ff2bb RELOCATION_MATCH CAIStateGroup_MinionSitAtInn::??0CAIStateGroup_MinionSitAtInn@@QAE@XZ
+  008ffcc2 RELOCATION_MATCH CAIStateGroup_WorkAtSchool::??0CAIStateGroup_WorkAtSchool@@QAE@XZ
+  00900008 RELOCATION_MATCH CAIStateGroup_LightHomeCandle::??0CAIStateGroup_LightHomeCandle@@QAE@XZ
+  0090035d RELOCATION_MATCH CAIStateGroup_TrollBase::??0CAIStateGroup_TrollBase@@QAE@XZ
+  00900760 RELOCATION_MATCH CAIStateGroup_MazeRangedCombat::??0CAIStateGroup_MazeRangedCombat@@QAE@XZ
+  0090085d RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleRespondToLightning::??0CAIStateGroup_MazeTutorialBattleRespondToLightning@@QAE@XZ
+  00900c19 RELOCATION_MATCH CAIStateGroup_HoverWander::??_GCAIStateGroup_HoverWander@@UAEPAXI@Z
+  00900c76 RELOCATION_MATCH CAIStateGroup_HoverAttackUnlessTargetIsFleeing::??0CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@QAE@XZ
+  00900d06 RELOCATION_MATCH CAIStateGroup_HoverKeepInArea::??_GCAIStateGroup_HoverKeepInArea@@UAEPAXI@Z
+  00900d63 RELOCATION_MATCH CAIStateGroup_HoverHornetQueenTakeDamage::??0CAIStateGroup_HoverHornetQueenTakeDamage@@QAE@XZ
+  009021c8 RELOCATION_MATCH CAIStateGroup_MinionSitOutside::??0CAIStateGroup_MinionSitOutside@@QAE@XZ
+  00902f71 RELOCATION_MATCH CAIStateGroup_CreatureUseCoverBase::??1CAIStateGroup_CreatureUseCoverBase@@MAE@XZ
+  0090315b RELOCATION_MATCH CAIStateGroup_CreatureTakeCover::??0CAIStateGroup_CreatureTakeCover@@QAE@XZ
+addr       parity           behav  name
+008fd3c7   RELOCATION_MATCH PASS   CAIStateGroup_MinionGossip
+008fd664   RELOCATION_MATCH PASS   CAIStateGroup_MinionGuardReactToBodyFoundMessage
+008fdaed   RELOCATION_MATCH PASS   CAIStateGroup_ThrowLogsOnFire
+008fdb55   RELOCATION_MATCH PASS   CAIStateGroup_CleanHouse
+008fddaa   RELOCATION_MATCH PASS   ~CAIStateGroup_TrollBase
+008fe202   RELOCATION_MATCH PASS   CAIStateGroup_MinionLeaveRegion
+008fe7c3   RELOCATION_MATCH PASS   CAIStateGroup_BanditPlayDice
+008fe8f0   RELOCATION_MATCH PASS   CAIStateGroup_AvoidRegionExit
+008febb3   RELOCATION_MATCH PASS   CAIStateGroup_MinionSleep
+008ff35a   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitAtHome
+008ffd1e   WARN STANDIN_LEAF ??_GCAIStateGroup_MoveGoodsBase@@UAEPAXI@Z (catalog CAIStateGroup_MoveGoodsBase::`scalar_deleting_destructor'; names another function)
+008ffd1e   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090004b   RELOCATION_MATCH PASS   CAIStateGroup_LightWorkCandle
+009003a0   RELOCATION_MATCH PASS   CAIStateGroup_EarthTroll
+00900792   RELOCATION_MATCH PASS   CAIStateGroup_MazeDefensiveMeleeCombat
+00900bef   RELOCATION_MATCH PASS   CAIStateGroup_HoverMovementBase
+00900c3b   RELOCATION_MATCH PASS   CAIStateGroup_HoverAttack
+00900c8f   WARN STANDIN_LEAF ??_GCAIStateGroup_HoverAttackUnlessTargetIsFleeing@@UAEPAXI@Z (catalog CAIStateGroup_HoverAttackUnlessTargetIsFleeing::`scalar_deleting_destructor'; names another function)
+00900c8f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00900d28   RELOCATION_MATCH PASS   CAIStateGroup_HoverAttackArea
+00900d7c   WARN STANDIN_LEAF ??_GCAIStateGroup_HoverHornetQueenTakeDamage@@UAEPAXI@Z (catalog CAIStateGroup_HoverHornetQueenTakeDamage::`scalar_deleting_destructor'; names another function)
+00900d7c   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009025ee   RELOCATION_MATCH PASS   CAIStateGroup_RockTroll
+00902fb9   RELOCATION_MATCH PASS   CAIStateGroup_CreatureUseCoverBase
+009031de   RELOCATION_MATCH PASS   CAIStateGroup_CreatureFindCover
+
+WINS: 22
+  008fd3c7 RELOCATION_MATCH CAIStateGroup_MinionGossip::??0CAIStateGroup_MinionGossip@@QAE@XZ
+  008fd664 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToBodyFoundMessage::??0CAIStateGroup_MinionGuardReactToBodyFoundMessage@@QAE@XZ
+  008fdaed RELOCATION_MATCH CAIStateGroup_ThrowLogsOnFire::??0CAIStateGroup_ThrowLogsOnFire@@QAE@XZ
+  008fdb55 RELOCATION_MATCH CAIStateGroup_CleanHouse::??0CAIStateGroup_CleanHouse@@QAE@XZ
+  008fddaa RELOCATION_MATCH CAIStateGroup_TrollBase::??1CAIStateGroup_TrollBase@@UAE@XZ
+  008fe202 RELOCATION_MATCH CAIStateGroup_MinionLeaveRegion::??0CAIStateGroup_MinionLeaveRegion@@QAE@XZ
+  008fe7c3 RELOCATION_MATCH CAIStateGroup_BanditPlayDice::??0CAIStateGroup_BanditPlayDice@@QAE@XZ
+  008fe8f0 RELOCATION_MATCH CAIStateGroup_AvoidRegionExit::??0CAIStateGroup_AvoidRegionExit@@QAE@XZ
+  008febb3 RELOCATION_MATCH CAIStateGroup_MinionSleep::??0CAIStateGroup_MinionSleep@@QAE@XZ
+  008ff35a RELOCATION_MATCH CAIStateGroup_MinionSitAtHome::??0CAIStateGroup_MinionSitAtHome@@QAE@XZ
+  008ffd1e RELOCATION_MATCH CAIStateGroup_MoveGoodsBase::??_GCAIStateGroup_MoveGoodsBase@@UAEPAXI@Z
+  0090004b RELOCATION_MATCH CAIStateGroup_LightWorkCandle::??0CAIStateGroup_LightWorkCandle@@QAE@XZ
+  009003a0 RELOCATION_MATCH CAIStateGroup_EarthTroll::??0CAIStateGroup_EarthTroll@@QAE@XZ
+  00900792 RELOCATION_MATCH CAIStateGroup_MazeDefensiveMeleeCombat::??0CAIStateGroup_MazeDefensiveMeleeCombat@@QAE@XZ
+  00900bef RELOCATION_MATCH CAIStateGroup_HoverMovementBase::??0CAIStateGroup_HoverMovementBase@@QAE@XZ
+  00900c3b RELOCATION_MATCH CAIStateGroup_HoverAttack::??0CAIStateGroup_HoverAttack@@QAE@XZ
+  00900c8f RELOCATION_MATCH CAIStateGroup_HoverAttackUnlessTargetIsFleeing::??_GCAIStateGroup_HoverAttackUnlessTargetIsFleeing@@UAEPAXI@Z
+  00900d28 RELOCATION_MATCH CAIStateGroup_HoverAttackArea::??0CAIStateGroup_HoverAttackArea@@QAE@XZ
+  00900d7c RELOCATION_MATCH CAIStateGroup_HoverHornetQueenTakeDamage::??_GCAIStateGroup_HoverHornetQueenTakeDamage@@UAEPAXI@Z
+  009025ee RELOCATION_MATCH CAIStateGroup_RockTroll::??0CAIStateGroup_RockTroll@@QAE@XZ
+  00902fb9 RELOCATION_MATCH CAIStateGroup_CreatureUseCoverBase::??0CAIStateGroup_CreatureUseCoverBase@@QAE@XZ
+  009031de RELOCATION_MATCH CAIStateGroup_CreatureFindCover::??0CAIStateGroup_CreatureFindCover@@QAE@XZ
+addr       parity           behav  name
+008fd3f8   RELOCATION_MATCH PASS   CAIStateGroup_BanditGossip
+008fd8b2   RELOCATION_MATCH PASS   CAIStateGroup_BirdStartled
+008fdb12   RELOCATION_MATCH PASS   CAIStateGroup_IdleAtHome
+008fdc43   RELOCATION_MATCH PASS   ~CAIStateGroup_LightHomeCandle
+008fde9e   RELOCATION_MATCH PASS   CAIStateGroup_NymphAttack
+008fe3cd   RELOCATION_MATCH PASS   CAIStateGroup_BeetleToggleHover
+008fe7f0   RELOCATION_MATCH PASS   CAIStateGroup_BanditPlot
+008feb3d   RELOCATION_MATCH PASS   CAIStateGroup_MinionWander
+008fef1d   RELOCATION_MATCH PASS   CAIStateGroup_MinionKidGroupTag
+008ff720   RELOCATION_MATCH PASS   CAIStateGroup_EnemyCreatureBase
+008ffed8   WARN STANDIN_LEAF ??_GCAIStateGroup_Clean@@UAEPAXI@Z (catalog CAIStateGroup_Clean::`scalar_deleting_destructor'; names another function)
+008ffed8   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090032f   RELOCATION_MATCH PASS   CAIStateGroup_GameMaster
+00900720   RELOCATION_MATCH PASS   CAIStateGroup_MazeBase
+009007f9   RELOCATION_MATCH PASS   CAIStateGroup_MazeTutorialBattle
+00900c01   RELOCATION_MATCH PASS   CAIStateGroup_HoverWander
+00900c54   WARN STANDIN_LEAF ??_GCAIStateGroup_HoverAttack@@UAEPAXI@Z (catalog CAIStateGroup_HoverAttack::`scalar_deleting_destructor'; names another function)
+00900c54   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00900cf1   RELOCATION_MATCH PASS   CAIStateGroup_HoverKeepInArea
+00900d41   WARN STANDIN_LEAF ??_GCAIStateGroup_HoverAttackArea@@UAEPAXI@Z (catalog CAIStateGroup_HoverAttackArea::`scalar_deleting_destructor'; names another function)
+00900d41   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00902122   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitOnSeat
+009026b5   RELOCATION_MATCH PASS   CAIStateGroup_MazeTeleport
+0090313f   RELOCATION_MATCH PASS   CAIStateGroup_CreatureAdvanceInCover
+00902f9d   WARN STANDIN_LEAF ??_GCAIStateGroup_CreatureUseCoverBase@@MAEPAXI@Z (catalog CAIStateGroup_CreatureUseCoverBase::`scalar_deleting_destructor'; names another function)
+00902f9d   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 22
+  008fd3f8 RELOCATION_MATCH CAIStateGroup_BanditGossip::??0CAIStateGroup_BanditGossip@@QAE@XZ
+  008fd8b2 RELOCATION_MATCH CAIStateGroup_BirdStartled::??0CAIStateGroup_BirdStartled@@QAE@XZ
+  008fdb12 RELOCATION_MATCH CAIStateGroup_IdleAtHome::??0CAIStateGroup_IdleAtHome@@QAE@XZ
+  008fdc43 RELOCATION_MATCH CAIStateGroup_LightHomeCandle::??1CAIStateGroup_LightHomeCandle@@UAE@XZ
+  008fde9e RELOCATION_MATCH CAIStateGroup_NymphAttack::??0CAIStateGroup_NymphAttack@@QAE@XZ
+  008fe3cd RELOCATION_MATCH CAIStateGroup_BeetleToggleHover::??0CAIStateGroup_BeetleToggleHover@@QAE@XZ
+  008fe7f0 RELOCATION_MATCH CAIStateGroup_BanditPlot::??0CAIStateGroup_BanditPlot@@QAE@XZ
+  008feb3d RELOCATION_MATCH CAIStateGroup_MinionWander::??0CAIStateGroup_MinionWander@@QAE@XZ
+  008fef1d RELOCATION_MATCH CAIStateGroup_MinionKidGroupTag::??0CAIStateGroup_MinionKidGroupTag@@QAE@XZ
+  008ff720 RELOCATION_MATCH CAIStateGroup_EnemyCreatureBase::??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ
+  008ffed8 RELOCATION_MATCH CAIStateGroup_Clean::??_GCAIStateGroup_Clean@@UAEPAXI@Z
+  0090032f RELOCATION_MATCH CAIStateGroup_GameMaster::??0CAIStateGroup_GameMaster@@QAE@XZ
+  00900720 RELOCATION_MATCH CAIStateGroup_MazeBase::??0CAIStateGroup_MazeBase@@QAE@XZ
+  009007f9 RELOCATION_MATCH CAIStateGroup_MazeTutorialBattle::??0CAIStateGroup_MazeTutorialBattle@@QAE@XZ
+  00900c01 RELOCATION_MATCH CAIStateGroup_HoverWander::??0CAIStateGroup_HoverWander@@QAE@XZ
+  00900c54 RELOCATION_MATCH CAIStateGroup_HoverAttack::??_GCAIStateGroup_HoverAttack@@UAEPAXI@Z
+  00900cf1 RELOCATION_MATCH CAIStateGroup_HoverKeepInArea::??0CAIStateGroup_HoverKeepInArea@@QAE@XZ
+  00900d41 RELOCATION_MATCH CAIStateGroup_HoverAttackArea::??_GCAIStateGroup_HoverAttackArea@@UAEPAXI@Z
+  00902122 RELOCATION_MATCH CAIStateGroup_MinionSitOnSeat::??0CAIStateGroup_MinionSitOnSeat@@QAE@XZ
+  009026b5 RELOCATION_MATCH CAIStateGroup_MazeTeleport::??0CAIStateGroup_MazeTeleport@@QAE@XZ
+  0090313f RELOCATION_MATCH CAIStateGroup_CreatureAdvanceInCover::??0CAIStateGroup_CreatureAdvanceInCover@@QAE@XZ
+  00902f9d RELOCATION_MATCH CAIStateGroup_CreatureUseCoverBase::??_GCAIStateGroup_CreatureUseCoverBase@@MAEPAXI@Z

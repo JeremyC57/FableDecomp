@@ -1,0 +1,8 @@
+# leaf ??0CAIStateGroup_MinionReactToCriminal@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingPlayerCreature@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+EQ	EQ	0044a5a0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingPlayerCreature@@@@QAE@XZ
+EQ	EQ	00730360	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@XZ
+EQ	EQ	0044aa60	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z
+EQ	EQ	0050f3a0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z
+NEQ	NEQ	008fecd0	b,c	pickany	30	28	n	y	??_GCAIStateGroup_MinionReactToCriminal@@UAEPAXI@Z

@@ -1,0 +1,7 @@
+  NEW_OK ??_7CPooledResourceList@@6B@ 012b3ec8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CVtable_012b3ec8@@6B@ -> ??_7CPooledResourceList@@6B@ 012b3ec8 in 00c25230
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@6B@: ??_7?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@6B@ retail 012b3bf8 slots 18 BAD notes 0 | BINDING_BY_KIT 012b3bf8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b3bf8 from the landed bindings; stored by the instruction at 00c24c69 | BAD the address 012b3bf8 is no lan
+  STOP NEW_WRONG ??_7?$PKCTRList@VCPooledResource@@@@6B@: ??_7?$PKCTRList@VCPooledResource@@@@6B@ retail 012b3938 slots 16 BAD notes 0 | BINDING_BY_KIT 012b3938: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b3938 from the landed bindings; stored by the instruction at 00c23536 | BAD the address 012b3938 is no landed class table: on
+  STOP GONE ??_7CVtable_012b3ec8_Base@@6B@: ??_7?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@6B@ is BAD in 00c25230
+VTBETTER 012130b0 tables compared: HEAD 0 of 2, now 4 of 4; cured or new 2, gone 2, stopping 3

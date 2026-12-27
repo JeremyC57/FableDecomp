@@ -1,0 +1,44 @@
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_SetAttackedByCreature_006624f0.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_SetAttackedByCreature_006624f0.cpp
+index 3f51189..be9d945 100644
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_SetAttackedByCreature_006624f0.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_SetAttackedByCreature_006624f0.cpp
+@@ -5,25 +5,16 @@
+ //          ~CBaseIntelligentPointer @ 0x00A01C10. Vtable 0x0123E7D8: CIntelligentPointer<CThingCreatureBase> (the
+ //          inlined derived constructor's store).
+ // Layout: PLastAttackedByCreature at retail +0xf4, WFLastAttackedByCreature at +0xfc (PDB +0x110/+0x118).
+-// Shape: the landed SetPTarget family (0x007A7150): an 8-byte stack CIntelligentPointer built by the inline
++// Shape: the landed SetPTarget family (0x007A7150): an 8-byte stack CIntelligentPointer<CThingCreatureBase> built by the inline
+ //   default constructor, pointed at the argument, read back into the member pointer and destroyed. The frame
+ //   store comes first (no GetWorld call here: the static getter is called directly).
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ class CBaseObject;
+ class CThingCreatureBase;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;
+-    CBaseIntelligentPointer();                      // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
+-    CBaseObject* GetPItem() const;                        // 0x00A01B50
+-    void SetPItem(CBaseObject* item);               // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CWorld { public:
+     static long __fastcall GetFrame();                    // 0x0049D870
+@@ -39,7 +30,7 @@ class CThingCreatureBase { public:
+ void CThingCreatureBase::SetAttackedByCreature(CThingCreatureBase* attacker)
+ {
+     WFLastAttackedByCreature = CWorld::GetFrame();
+-    CIntelligentPointer pointer;
++    CIntelligentPointer<CThingCreatureBase> pointer;
+     pointer.SetPItem((CBaseObject*)attacker);
+     PLastAttackedByCreature.SetPItem(pointer.GetPItem());
+ }
+\ No newline at end of file

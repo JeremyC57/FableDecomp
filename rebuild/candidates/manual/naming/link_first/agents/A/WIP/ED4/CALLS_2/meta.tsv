@@ -1,0 +1,15 @@
+00ae85b0	NParticleEngine::CParticleEmitterDatabase	GetEmitterTemplateHandleFromName	PDB name
+00ae85f0	NParticleEngine::CParticleEmitterDatabase	CreateSymbolMap	PDB name
+00ae8810	NParticleEngine::CParticleEmitterDatabase	Save	PDB name
+00ae8980	NParticleEngine::CParticleEmitterDatabase	OpenBank	PDB name
+00ae89e0	NParticleEngine::CParticleEmitterDatabase	GetEmitterTemplate	PDB name
+00ae8bf0	NParticleEngine::CParticleEmitterDatabase	CParticleEmitterDatabase	PDB name
+00b31d10	CEngineInternalPrimitiveBase	SetCurrentInterpolateInfo	PDB name
+01229270	CTCBase	`dynamic atexit destructor for 'RegisteredTCs''	PDB name
+0122a4d0	CThreadedFile	`dynamic atexit destructor for 'Manager''	PDB name
+01223d20	CThreadedFile	`dynamic initializer for 'Manager''	PDB name
+0122a6a0	NBankFileManager	`dynamic atexit destructor for 'GBankFileManager''	PDB name
+0122a780	-	`dynamic atexit destructor for 'GDefStringTable''	PDB name
+0122ae00	-	`dynamic atexit destructor for 'g_EmptyCString''	SEE README
+0122ae10	-	`dynamic atexit destructor for 'CODA_Buffers''	SEE README
+0122ae20	-	`dynamic atexit destructor for 'CODA''	SEE README

@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+00456ffe	??0COpinionSourceDef@@QAE@XZ	??0COpinionSourceDef@@QAE@XZ
+00471f60	??0COpinionDeedReactionDef@@QAE@ABV0@@Z	??0COpinionDeedReactionDef@@QAE@ABV0@@Z	??0CAttitudeVector@@QAE@ABV0@@Z	??0?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@ABV01@@Z
+0047200d	?COpinionDeedReactionDef_scalar_deleting_dtor@@YIPAXPAUCEngineSubPrimitiveText@@HI@Z	??_GCOpinionDeedReactionDef@@UAEPAXI@Z	?COpinionDeedReactionDef_Member_dtor@@YIXPAUCOpinionDeedReactionDef_Member@@@Z	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00472033	_ForwardCall_00472033	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	_ForwardTarget_00472038	??1?$_Vector_base@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
+00479574	??0COpinionDeedReactionDef@@QAE@XZ	??0COpinionDeedReactionDef@@QAE@XZ
+006c5d70	??1CTCHeroOpinionDeedLog@@UAE@XZ	??1CTCHeroOpinionDeedLog@@UAE@XZ
+006c9c30	??_GCTCHeroOpinionDeedLog@@UAEPAXI@Z	??_GCTCHeroOpinionDeedLog@@UAEPAXI@Z

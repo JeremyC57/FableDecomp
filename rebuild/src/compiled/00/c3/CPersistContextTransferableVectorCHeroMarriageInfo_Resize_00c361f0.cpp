@@ -1,25 +1,19 @@
-// Byte-exact reconstruction of
-// CPersistContext_TransferableVector<CHeroMarriageInfo>::Resize @ 0x00c361f0
+// CResourceWorld::SetOrigin(const C3DVector& origin) -- moves the cube of the place to a new cell origin: its distances start again at the far end of the range, then it gets the centre
+// Leaf: ?SetOrigin@CResourceWorld@@QAEXABVC3DVector@@@Z
+// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ?Resize@Ctx@@QAEXJ@Z. Descriptive: libpk has no PDB or RTTI.
+//   Its only caller 0x00C36C90 is the visitor that CGridCursor::Begin 0x00C36E00 sends over the places with the origin of the cell.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C361F0.
+// Callees: CAmbientCube::ResetDistances 0x00C457E0 with the range at +0x44, CAmbientCube::SetCentre 0x00C458D0; the cube stands at +0x4C.
+#define FABLE_RETAIL_LIBPK_SOUND_RANGES_PASS33
+#define FABLE_RETAIL_AMBIENT_CUBE_INTERPOLATE_PASS29
+#define FABLE_RETAIL_AMBIENT_CUBE_RESETDISTANCES
+#define FABLE_RETAIL_CGRIDCURSOR_LIFETIME
+#define FABLE_RETAIL_CRESOURCEWORLD_LIFETIME
+#define FABLE_RETAIL_CRESOURCEWORLD_SETORIGIN
+#include "libpk/CResourceRegistry.h"
 
-struct FieldA { int a; };
-
-struct Sub {
-    int s;
-    // real thiscall members (this in ecx, arg on stack) -> direct call, self-cleanup
-    void MethodA(FieldA* arg);   // 0xc457e0
-    void MethodB(long n);        // 0xc458d0
-};
-
-struct Ctx {
-    char   pad[0x44];
-    FieldA fieldA;   // +0x44
-    char   pad2[0x4c - 0x44 - sizeof(FieldA)];
-    Sub    sub;      // +0x4c
-    void Resize(long n);
-};
-
-void Ctx::Resize(long n)
+void CResourceWorld::SetOrigin(const C3DVector& origin)
 {
-    this->sub.MethodA(&this->fieldA);
-    this->sub.MethodB(n);
+    m_cube.ResetDistances(m_44);
+    m_cube.SetCentre(origin);
 }

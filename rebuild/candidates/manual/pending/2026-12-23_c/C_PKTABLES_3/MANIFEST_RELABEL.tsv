@@ -1,0 +1,109 @@
+address	module	name	manifest_name_now	manifest_module_now
+00c15090	CInstanceRegistry	`scalar_deleting_destructor'	ScalarDeletingDtor_00c15090	_global
+00c150b0	CResourceRegistry	`scalar_deleting_destructor'	ScalarDeletingDtor_00c150b0	_global
+00c2a8c0	CResourceRegistry	CResourceRegistry	CTCDiceGame_InitializeTree	_global
+00c2a9b0	CResourceRegistry	~CResourceRegistry	CVtable_012b1ab0	CVtable_012b1ab0
+00c2acd0	PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>	~PKCTRKeyedList	SetMemberConst_00c2acd0	_global
+00c2ace0	PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>	~PKCTRKeyedList	SetMemberConst_00c2ace0	_global
+00c2acf0	PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>	~PKCTRMultiKeyedList	SetMemberConst_00c2acf0	_global
+00c2b170	PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>	~PKCTRKeyedList	SetMemberConst_00c2b170	_global
+00c2b220	CResourceSoundList	~CResourceSoundList	~CVtable_012b4268	CVtable_012b4268
+00c2b380	CResourceKeyIndex	~CResourceKeyIndex	~CVtable_012b42b0	CVtable_012b42b0
+00c2b4e0	CResourceOwnerIndex	~CResourceOwnerIndex	~CVtable_012b42f8	CVtable_012b42f8
+00c2b640	CResourceSoundList	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b4268
+00c2b660	CResourceKeyIndex	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b42b0
+00c2b680	CResourceOwnerIndex	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b42f8
+00c2b810	PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b4340
+00c2b850	PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b4388
+00c2b890	PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b43d0
+00c2b8d0	PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b4418
+00c2b8f0	CGridCursorList	CGridCursorList	CVtable_012b4460	CVtable_012b4460
+00c2b940	CGridCursorList	~CGridCursorList	~CVtable_012b4460	CVtable_012b4460
+00c2b990	CResourceSoundList	CResourceSoundList	CVtable_012b4268	CVtable_012b4268
+00c2b9e0	CResourceKeyIndex	CResourceKeyIndex	CVtable_012b42b0	CVtable_012b42b0
+00c2ba30	CResourceOwnerIndex	CResourceOwnerIndex	CVtable_012b42f8	CVtable_012b42f8
+00c2ba80	CGridCursorList	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b4460
+00c2bd90	CInstanceRegistry	CInstanceRegistry	CVtable_012b4510	CVtable_012b4510
+00c2be10	CInstanceRegistry	~CInstanceRegistry	Clear	CLineCountedMemoryDataOutputStream
+00c2bfa0	PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>	~PKCTRKeyedList	SetMemberConst_00c2bfa0	_global
+00c2c0c0	PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>	~PKCTRMultiKeyedList	SetMemberConst_00c2c0c0	_global
+00c2c170	CEmitterKeyIndex	~CEmitterKeyIndex	~CVtable_012b4510	CVtable_012b4510
+00c2c2d0	CEmitterKeyIndex	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b4510
+00c2c420	PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b4558
+00c2c460	PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b45a0
+00c2c480	CEmitterSourceIndex	CEmitterSourceIndex	CVtable_012b45e8	CVtable_012b45e8
+00c2c4d0	CEmitterSourceIndex	~CEmitterSourceIndex	~CVtable_012b45e8	CVtable_012b45e8
+00c2c520	CEmitterKeyIndex	CEmitterKeyIndex	CVtable_012b4510	CVtable_012b4510
+00c2c570	CEmitterSourceIndex	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b45e8
+00c2f970	PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>	~PKCTRKeyedList	SetMemberConst_00c2f970	_global
+00c2fff0	PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b4a70
+00c302b0	CSampleHeaderList	~CSampleHeaderList	~CVtable_012b4b48	CVtable_012b4b48
+00c303a0	CSampleHeaderList	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b4b48
+00c30400	CSampleHeaderList	CSampleHeaderList	CVtable_012b4b48	CVtable_012b4b48
+00c304f0	CRecordList<SSampleHeader>	CRecordList	CTypedContainer_00c304f0	_unattributed
+00c30550	CRecordList<SSampleHeader>	~CRecordList	~CTypedContainer_00c30550	_unattributed
+00c308f0	CLoadLog	CLoadLog	CThingGraphicByPassFlagState	CThingGraphicByPassFlagState
+00c30940	CLoadLog	~CLoadLog	Destructor_IterateDelete_Cleanup	_global
+00c30bd0	PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>	~PKCTRMultiKeyedList	SetMemberConst_00c30bd0	_global
+00c30db0	PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b4c78
+00c30dd0	CLoadMessageList	CLoadMessageList	CVtable_012b4cc0	CVtable_012b4cc0
+00c30e20	CLoadMessageList	~CLoadMessageList	~CVtable_012b4cc0	CVtable_012b4cc0
+00c30e70	CLoadMessageList	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b4cc0
+00c364a0	CResourceWorld	CResourceWorld	PropertyContainerObject_Construct	_global
+00c36590	CResourceWorld	~CResourceWorld	Fastcall_ResourceMapClear	_global
+00c368b0	PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>	~PKCTRKeyedList	SetMemberConst_00c368b0	_global
+00c36a90	PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b5138
+00c36ab0	CAllocationRegistry	CAllocationRegistry	CVtable_012b5180	CVtable_012b5180
+00c36b00	CAllocationRegistry	~CAllocationRegistry	~CVtable_012b5180	CVtable_012b5180
+00c36b50	CAllocationRegistry	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b5180
+00c37130	CGridCursor	~CGridCursor	Fastcall_ResourceMapDestructor	_global
+00c372c0	CGridCursor	CGridCursor	CResourceMap_00c372c0	CResourceMap_00c372c0
+00c37460	PKCTRUnkeyedList<CResourceWorld>	~PKCTRUnkeyedList	SetMemberConst_00c37460	_global
+00c37470	CResourceWorldList	~CResourceWorldList	~CVtable_012b51f0	CVtable_012b51f0
+00c376c0	CResourceWorldList	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b51f0
+00c37700	PKCTRUnkeyedList<CResourceWorld>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b5238
+00c37720	CResourceWorldList	CResourceWorldList	CVtable_012b51f0	CVtable_012b51f0
+00c37980	CSoundEmitter	GetPositionFlag	sub_00c37980	_global
+00c37990	CSoundEmitter	CreateEntry	CreateEntry	CEntryHost_00c37990
+00c379f0	CCreateEntryVisitor	Visit	sub_00c379f0	_global
+00c37a00	CSoundEmitter	EventStop	sub_00c37a00	_gapscan
+00c37a10	CSoundEmitter	SetUserGain	SetDword_00c37a10	_unattributed
+00c37a20	CSoundEmitter	SetUserPitch	sub_00c37a20	_global
+00c37a30	CSoundEmitter	EventRelease	sub_00c37a30	_gapscan
+00c37a40	CSoundEmitter	Set3DPosition	SetPosition	CSoundEmitter_00c37ad0
+00c37a70	CSoundEmitter	SetPositionParameters	sub_00c37a70	_global
+00c37a80	CSoundEmitter	ApplyPan	sub_00c37a80	_global
+00c37a90	CSoundEmitter	GetPosition	Evaluate	NUnprovenLibraryResponse::CDefaultPositionResponse
+00c37ab0	CSoundEmitter	QueryPlaying	sub_00c37ab0	_global
+00c37ac0	CSoundEmitter	GetPlaybackKind	sub_00c37ac0	_global
+00c37bd0	CCreateEntryVisitor	CCreateEntryVisitor	CVtable_012b528c	CVtable_012b528c
+00c37c40	CSoundEmitter	CreateEntriesForSource	CreateEntriesForSource	CSoundEmitter_00c37c40
+00c37c90	CSoundEmitter	CSoundEmitter	Constructor	CreatureOpinion_State::CreatureOpinion_State
+00c37da0	CSoundEmitter	~CSoundEmitter	CTCActivationTrigger_DestroyPredicates	_global
+00c37f10	CCreateEntryVisitor	~CCreateEntryVisitor	SetMemberConst_00c37f10	_global
+00c37f20	CCreateEntryVisitor	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b528c
+00c38060	PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>	~PKCTRKeyedList	SetMemberConst_00c38060	_global
+00c38240	PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b52e0
+00c38260	CAmbientSourceList	CAmbientSourceList	CVtable_012b5328	CVtable_012b5328
+00c382b0	CAmbientSourceList	~CAmbientSourceList	~CVtable_012b5328	CVtable_012b5328
+00c38300	CAmbientSourceList	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b5328
+00c38320	CSoundEmitter	GetIndexSlot	sub_00c38320	_global
+00c38330	CEmitterKey	CEmitterKey	CDateAndTime	CDateAndTime
+00c38350	CEmitterKey	~CEmitterKey	Nop_ret0_00c38350	_global
+00c3abf0	CDriverIndexMap	CDriverIndexMap	CSubPrimitiveList_00c3abf0	_unattributed
+00c3ac40	CDriverIndexMap	~CDriverIndexMap	~CTypedContainer_00c3ac40	CTypedContainer_00c3ac40
+00c3ade0	PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>	~PKCTRKeyedList	SetMemberConst_00c3ade0	_global
+00c3afd0	PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b5530
+00c3aff0	CDriverIndexList	CDriverIndexList	CVtable_012b5578	CVtable_012b5578
+00c3b040	CDriverIndexList	~CDriverIndexList	~CVtable_012b5578	CVtable_012b5578
+00c3b090	CDriverIndexList	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b5578
+00c452c0	PKCTRUnkeyedList<CSoundResource>	~PKCTRUnkeyedList	SetMemberConst_00c452c0	_global
+00c45640	PKCTRUnkeyedList<CSoundResource>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b7c58
+00c45700	CAmbientSoundList	CAmbientSoundList	CVtable_012b7ce8	CVtable_012b7ce8
+00c45750	CAmbientSoundList	~CAmbientSoundList	~CVtable_012b7ce8	CVtable_012b7ce8
+00c457c0	CAmbientSoundList	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b7ce8
+00c478d0	PKCTRUnkeyedList<CAmbientChannel>	~PKCTRUnkeyedList	SetMemberConst_00c478d0	_global
+00c47cf0	PKCTRUnkeyedList<CAmbientChannel>	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b7f40
+00c47db0	CAmbientChannelList	CAmbientChannelList	CVtable_012b7fd0	CVtable_012b7fd0
+00c47e00	CAmbientChannelList	~CAmbientChannelList	~CVtable_012b7fd0	CVtable_012b7fd0
+00c47e70	CAmbientChannelList	`scalar_deleting_destructor'	`scalar deleting destructor'	CVtable_012b7fd0

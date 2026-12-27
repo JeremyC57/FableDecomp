@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/46/CPersistTraitsCBrainBehaviour_TransferBinaryIn_004671ca.cpp
++++ b/rebuild/src/compiled/00/46/CPersistTraitsCBrainBehaviour_TransferBinaryIn_004671ca.cpp
+@@ -64,13 +64,13 @@
+ };
+ template <> struct CPersistTraits<CBrainBehaviour> {
+     CBrainBehaviour DefaultVal;
+-    void TransferBinaryIn(CMemoryDataInputStream* stream, CBrainBehaviour* value);
++    void TransferBinaryIn(CMemoryDataInputStream& stream, CBrainBehaviour& value);
+ };
+ 
+-void CPersistTraits<CBrainBehaviour>::TransferBinaryIn(CMemoryDataInputStream* stream, CBrainBehaviour* value)
++void CPersistTraits<CBrainBehaviour>::TransferBinaryIn(CMemoryDataInputStream& stream, CBrainBehaviour& value)
+ {
+-    value->Name.TransferBinaryIn(*(CDataInputStream*)stream);
++    value.Name.TransferBinaryIn(*(CDataInputStream*)&stream);
+     CPersistTraits<long> longTraits;
+-    longTraits.TransferBinaryIn(stream, &value->Priority);
+-    longTraits.TransferBinaryIn(stream, &value->ScriptAIPriority);
++    longTraits.TransferBinaryIn(&stream, &value.Priority);
++    longTraits.TransferBinaryIn(&stream, &value.ScriptAIPriority);
+ }
+\ No newline at end of file

@@ -1,0 +1,52 @@
+--- a/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp
++++ b/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0.cpp
+@@ -1,5 +1,5 @@
+-// Leaf: ?LowerBound@?$CVectorMap@VCCharString@@UCScriptBindingPtr@@V?$CCompareString@UCScriptBindingPtr@@@@@@QAEPAU?$pair@VCCharString@@UCScriptBindingPtr@@@std@@ABVCCharString@@@Z
+-// CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >::LowerBound(const CCharString& key) -- binary search of the sorted 12-byte entries for the first entry whose key does not sort before the key
++// Leaf: ?LowerBound@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QBEPBU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@ABVCCharString@@@Z
++// CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, ...>::LowerBound(const CCharString& key) -- binary search of the sorted 12-byte entries for the first entry whose key does not sort before the key
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CBA1F0, 91 bytes, `__fastcall`, `ret 4`, the entry pointer (STLport iterator) in eax.
+ // Instance: a second CCharString -> CCountedPointer<CEntityScriptBindingBase> map with CCharString::FastCompare (callers CScriptManager::FindScriptBinding 0x00CB7D60, 0x00CBAE30); byte-identical to 0x00CBA190 apart from the call displacement. The manifest's value types are propagated across byte-identical bodies (the
+ //   entry stride here is 12 bytes), so the payload after the CCharString key is modelled opaque (8 bytes).
+@@ -19,9 +19,8 @@
+     CBasicString<char>* PData;
+     bool FastCompare(const CCharString& other) const;   // 0x009E6530
+ };
+-struct CScriptBindingPtr {
+-    unsigned char _payload[8];                      // opaque value
+-};
++class CEntityScriptBindingBase;
++#include "engine/CCountedPointer.h"
+ namespace std {
+ template <class A, class B> struct pair {
+     A first;
+@@ -37,18 +36,18 @@
+     value_type* First;                                   // +0x00
+     value_type* Last;                                    // +0x04
+     value_type* EndOfStorage;                            // +0x08
+-    value_type* LowerBound(const K& key);
++    const value_type* LowerBound(const K& key) const;
+ };
+ template <class K, class V, class C>
+-typename CVectorMap<K, V, C>::value_type* CVectorMap<K, V, C>::LowerBound(const K& key)
++const typename CVectorMap<K, V, C>::value_type* CVectorMap<K, V, C>::LowerBound(const K& key) const
+ {
+     int count = Last - First;
+-    value_type* first = First;
++    const value_type* first = First;
+     C comp;
+     while (count > 0)
+     {
+         int half = count / 2;
+-        value_type* middle = first + half;
++        const value_type* middle = first + half;
+         if (comp(*middle, key))
+         {
+             first = middle + 1;
+@@ -59,4 +58,4 @@
+     }
+     return first;
+ }
+-template class CVectorMap<CCharString, CScriptBindingPtr, CCompareString<CScriptBindingPtr> >;
+\ No newline at end of file
++template class CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase> > >;

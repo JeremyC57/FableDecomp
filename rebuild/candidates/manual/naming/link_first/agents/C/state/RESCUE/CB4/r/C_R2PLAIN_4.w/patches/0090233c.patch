@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_CAIStateGroupMeleeCombatNearby_0090233c.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMeleeCombatNearby_CAIStateGroupMeleeCombatNearby_0090233c.cpp
+@@ -13,6 +13,7 @@
+ class CAIStateGroup_MeleeCombatNearbyBase : public CAIStateGroupBase {                   // RTTI CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase
+ public:
+     CAIStateGroup_MeleeCombatNearbyBase();                     // 0x008FF94E ??0CAIStateGroup_MeleeCombatNearbyBase@@QAE@XZ (Ego_r.pdb / FableWin.pdb)
++    virtual ~CAIStateGroup_MeleeCombatNearbyBase();   // 0x008FD8D7
+ };
+ 
+ class CAIStateGroup_MeleeCombatNearby : public CAIStateGroup_MeleeCombatNearbyBase {      // vtable 0x0128D05C

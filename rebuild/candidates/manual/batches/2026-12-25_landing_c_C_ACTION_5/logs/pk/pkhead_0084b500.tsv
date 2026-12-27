@@ -1,0 +1,13 @@
+# leaf ??_GCCreatureAction_ActivateQuest@@UAEPAXI@Z  source_a=yes  
+NEQ	NEQ	0062ebc0	b,c	pickany	42	345	n	n	??0CCreatureActionBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	0062ed20	b,c	pickany	30	30	n	n	??_GCCreatureActionBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CBaseIntelligentPointer@@QAE@ABV0@@Z
+NEQ	NEQ	00a01c50	c	pickany	30	72	n	n	??_GCBaseIntelligentPointer@@UAEPAXI@Z
+NEQ_AMBIG	NEQ	004a9730	b,c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG	NEQ	006a2ba0	c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG	NEQ	0080dec0	c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG	NEQ	0080e1a0	c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ	NEQ	0084c900	b,c	pickany	112	97	n	n	??0CCreatureAction_ActivateQuest@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	33	-	n	n	?EmitActivateQuestDeletingDestructor@@YAPAVCCreatureActionBase@@ABVCCreatureAction_ActivateQuest@@@Z

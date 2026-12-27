@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0121a360	ED4	self	self	hand_port	_$E1	0121a360	
+00444f20	ED4	self	self	hand_port	??_GCPlayerGui@@UAEPAXI@Z	00444f20	
+0043ff30	ED4	binder	binder	hand_port	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	00438770,004387f0,00438990,00438a20,00438aa0,0043a080,0043a380	
+013b878c	ED4	binder	binder	hand_port	?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	01228b70,00438570,00438770,004387f0,00438990,00438a20,00438aa0,0043a080,0043a380,0043a570,00439070,0043b570	

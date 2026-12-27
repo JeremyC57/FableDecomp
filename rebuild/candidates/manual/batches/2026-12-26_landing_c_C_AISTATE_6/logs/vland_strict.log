@@ -1,0 +1,26 @@
+addr       parity           behav  name
+008ff7f2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff8b2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090101e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  008ff7f2 RELOCATION_MATCH CAIStateGroup_ButterflyWander::??_GCAIStateGroup_ButterflyWander@@UAEPAXI@Z
+  008ff8b2 RELOCATION_MATCH CAIStateGroup_BirdFlyToFood::??_GCAIStateGroup_BirdFlyToFood@@UAEPAXI@Z
+  0090101e RELOCATION_MATCH CAIStateGroup_CreatureGoUnderground::??_GCAIStateGroup_CreatureGoUnderground@@UAEPAXI@Z
+addr       parity           behav  name
+008ff832   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008fff58   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090105e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  008ff832 RELOCATION_MATCH CAIStateGroup_FireflyWander::??_GCAIStateGroup_FireflyWander@@UAEPAXI@Z
+  008fff58 RELOCATION_MATCH CAIStateGroup_CleanWork::??_GCAIStateGroup_CleanWork@@UAEPAXI@Z
+  0090105e RELOCATION_MATCH CAIStateGroup_CreatureIdleUnderground::??_GCAIStateGroup_CreatureIdleUnderground@@UAEPAXI@Z
+addr       parity           behav  name
+008ff872   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009005d0   WARN STANDIN_LEAF ??_GCAIStateGroup_NymphFloatAround@@UAEPAXI@Z (catalog CAIStateGroup_NymphFloatAround::`scalar_deleting_destructor'; names another function)
+009005d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  008ff872 RELOCATION_MATCH CAIStateGroup_SmallBirdWander::??_GCAIStateGroup_SmallBirdWander@@UAEPAXI@Z
+  009005d0 RELOCATION_MATCH CAIStateGroup_NymphFloatAround::??_GCAIStateGroup_NymphFloatAround@@UAEPAXI@Z

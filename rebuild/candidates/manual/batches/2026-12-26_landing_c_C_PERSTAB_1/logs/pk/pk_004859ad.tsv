@@ -1,0 +1,6 @@
+# leaf ??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@ABV1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+EQ	EQ	0047cf3f	a,b,c	pickany	34	34	y	y	?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXAAVCMemoryDataInputStream@@AAVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0?$CPersistTraits@VC3DVector@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPersistContext_TransferableComponentGenericType@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0?$CPersistContext_TransferableComponent@VC3DVector@@@@QAE@AAVC3DVector@@@Z

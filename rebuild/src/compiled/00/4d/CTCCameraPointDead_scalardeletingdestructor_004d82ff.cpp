@@ -1,20 +1,5 @@
-// Leaf: ?CTCCameraPointDead_scalar_deleting_destructor@@YIPAXPAUCTCCameraPointDead@@HI@Z
-#pragma optimize("s", on)
-class CTCBase {
-public:
-    virtual ~CTCBase();   // 0x00686830
-};
-struct CTCCameraPointDead
-{
-    void* vftable;
-};
-extern void* const g_CTCCameraPointDead_vftable;
-void operator delete(void*);
-void* __fastcall CTCCameraPointDead_scalar_deleting_destructor(CTCCameraPointDead* dead, int, unsigned int flags)
-{
-    dead->vftable = (void*)&g_CTCCameraPointDead_vftable;
-    ((CTCBase*)(dead))->CTCBase::~CTCBase();
-    if (flags & 1)
-        operator delete(dead);
-    return dead;
-}
+// CTCCameraPointDead::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCCameraPointDead@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D82FF, slot 0 of the class table 0x0123B23C of CTCCameraPointDead.
+// TU: VC7.1 writes the function beside the class table. The file of 0x004D3B9F stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/4d/CTCCameraPointDead_CTCCameraPointDead_004d3b9f.cpp"

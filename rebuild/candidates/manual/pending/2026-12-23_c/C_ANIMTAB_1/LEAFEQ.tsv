@@ -1,0 +1,51 @@
+address	head_leaf	new_leaf	map_old	map_new
+0041cce4	??_GCAnimFilterBase@@UAEPAXI@Z	??_GCAnimFilterBase@@UAEPAXI@Z
+0041e6d3	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+00429a2f	?Clone@CAnimFilterNoGroup@@UBEPAVCAnimFilterBase@@XZ	?Clone@CAnimFilterNoGroup@@UBEPAVCAnimFilterBase@@XZ
+005dbda0	?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset_Methods@@QAEXAAVCMemoryDataInputStream@@@Z	?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset@@UAEXAAVCMemoryDataInputStream@@@Z
+005dec70	??0CAnimationEntry@@QAE@ABV0@J@Z	??0CAnimationEntry@@QAE@ABV0@J@Z
+005ded00	??0CAnimationEntry@@QAE@JJJJ@Z	??0CAnimationEntry@@QAE@JJJJ@Z
+005df610	?Alloc_CAnimComponentTransitionInTime@@YAPAVCAnimComponentTransitionInTime@@XZ	?Alloc@CAnimComponentTransitionInTime@@UBEPAVCAnimComponentBase@@XZ
+005df650	?Alloc_CAnimComponentDelayTime@@YAPAVCAnimComponentDelayTime@@XZ	?Alloc@CAnimComponentDelayTime@@UBEPAVCAnimComponentBase@@XZ
+005df690	?Alloc@CAnimComponentCombatHandedness@@UBEPAVCAnimComponentBase@@XZ	?Alloc@CAnimComponentCombatHandedness@@UBEPAVCAnimComponentBase@@XZ
+005df6b0	??0CAnimComponentCombatComboChain@@QAE@XZ	??0CAnimComponentCombatComboChain@@QAE@XZ
+005df6d0	?Alloc_CAnimComponentCombatComboChain@@YAPAVCAnimComponentCombatComboChain@@XZ	?Alloc@CAnimComponentCombatComboChain@@UBEPAVCAnimComponentBase@@XZ
+005df710	?Alloc_CAnimComponentCombatRecoil@@YAPAVCAnimComponentCombatRecoil@@XZ	?Alloc@CAnimComponentCombatRecoil@@UBEPAVCAnimComponentBase@@XZ
+005df750	?Alloc@CAnimComponentCombatMisc@@UBEPAVCAnimComponentBase@@XZ	?Alloc@CAnimComponentCombatMisc@@UBEPAVCAnimComponentBase@@XZ
+005df7f0	?Alloc@CAnimComponentFollowingOnAnim@@UBEPAVCAnimComponentBase@@XZ	?Alloc@CAnimComponentFollowingOnAnim@@UBEPAVCAnimComponentBase@@XZ
+005df840	?Alloc_CAnimComponentSetCreatureMode@@YAPAVCAnimComponentSetCreatureMode@@XZ	?Alloc@CAnimComponentSetCreatureMode@@UBEPAVCAnimComponentBase@@XZ
+005df890	?Alloc@CAnimComponentFollowingOnAnimFilter@@UBEPAVCAnimComponentBase@@XZ	?Alloc@CAnimComponentFollowingOnAnimFilter@@UBEPAVCAnimComponentBase@@XZ
+005df900	??0CAnimComponentStrikeResponseAnim@@QAE@XZ	??0CAnimComponentStrikeResponseAnim@@QAE@XZ
+005df930	?Alloc@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ	?Alloc@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ
+005dfe90	?Alloc@CAnimComponentFlags@@UBEPAVCAnimComponentBase@@XZ	?Alloc@CAnimComponentFlags@@UBEPAVCAnimComponentBase@@XZ
+005e0030	??_GCAnimComponentStrikeResponseAnim@@UAEPAXI@Z	??_GCAnimComponentStrikeResponseAnim@@UAEPAXI@Z
+005e3040	??1?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@QAE@XZ	??1?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAE@XZ
+005e35f0	??_GCIVCountedPointeeBase_Derived_005e35f0@@UAEPAXI@Z	??_GCAnimComponentMap@@UAEPAXI@Z	??1CListMember_005e3040@@QAE@XZ	??1?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAE@XZ
+00739df0	??1CAnimFilterOf3Groups@@UAE@XZ	??1CAnimFilterOf3Groups@@UAE@XZ
+0073e0d0	??0CAnimFilterOf3Groups@@QAE@ABVCCharString@@00@Z	??0CAnimFilterOf3Groups@@QAE@ABVCCharString@@00@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+0073e190	??_GCNamedAnimFilter_0073e190@@QAEPAXI@Z	??_GCAnimFilterOf3Groups@@UAEPAXI@Z
+0073e1d0	?Accepts@CAnimFilterOf3Groups@@UAEJPBVCAnimationEntry@@@Z	??RCAnimFilterOf3Groups@@UBE_NABVCAnimationEntry@@@Z
+0073e8f0	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+0073ea70	?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ	?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ
+00740540	??1CModeJackOfBladesScream@NCreatureMode@@UAE@XZ	??1CModeJackOfBladesScream@NCreatureMode@@UAE@XZ
+00742930	??1CModeThunderLightningStorm@NCreatureMode@@UAE@XZ	??1CModeThunderLightningStorm@NCreatureMode@@UAE@XZ
+00743120	??1CModeBriarRoseConcentrate@NCreatureMode@@UAE@XZ	??1CModeBriarRoseConcentrate@NCreatureMode@@UAE@XZ
+00752640	?InitialiseHeadAnims@CTCLook@@AAEXXZ	?InitialiseHeadAnims@CTCLook@@AAEXXZ
+00830dd0	?InitialiseMovementSpeeds@CThingAICreature@@QAEXXZ	?InitialiseMovementSpeeds@CThingAICreature@@QAEXXZ
+008350d0	?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ	?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ
+008619c0	?AddCombinationIdles@?A0xced3870e@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z	?AddCombinationIdles@?A0xced3870e@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z	?AddCombinationIdles@?A0x38b2fdb5@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z	?AddCombinationIdles@?A0x38b2fdb5@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z
+008ac3c0	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z
+008c36d0	??1CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAE@XZ	??1CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAE@XZ
+008cc280	??1CModeStandNamed_008cc280@@UAE@XZ	??1CModeStandNamed_008cc280@@UAE@XZ
+008e7040	?IsAbilityValid@CMeleeCombatAbilityDef@@QBE_NABVCThing@@@Z	?IsAbilityValid@CMeleeCombatAbilityDef@@QBE_NABVCThing@@@Z
+0090f830	?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ	?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ	??_7CAnimFilterSit@@6B@	??_7CAnimFilterAnyGroup@@6B@
+0090f830	?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ	?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ	?GetRandomAnimFromNameWithFilter@CThing@@QAEPAVCAnimationEntry@@ABVCCharString@@ABVCAnimFilterBase@@@Z	?GetRandomAnimFromNameWithFilter@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@ABVCAnimFilterBase@@@Z
+0090f830	?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ	?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ	??0CModeSitBase@@QAE@PAVCThing@@@Z	??0CModeSitBase@NCreatureMode@@QAE@AAVCThing@@@Z
+0090f830	?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ	?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ	??_7CModeSitListen@@6B@	??_7CModeSitFloor@NCreatureMode@@6B@
+0090f830	?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ	?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+0090f830	?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ	?SitDown@CAIStateGroup_MinionListenToStory@@IAE_NXZ	??0CCreatureAction_SitDown@@QAE@PAVCThing@@PAVCAnimationEntry@@V?$CCountedPointer@UCModeSitBase@@@@@Z	??0CCreatureAction_SitDown@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@V?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@@Z
+009551a0	?Update@CAIStateGroup_MazeRangedCombat@@UAEXXZ	?Update@CAIStateGroup_MazeRangedCombat@@UAEXXZ
+009566c0	??0CCreatureAction_ThrowShotObject@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	??0CCreatureAction_ThrowShotObject@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+009568e0	??_GCCreatureAction_ThrowShotObject@@UAEPAXI@Z	??_GCCreatureAction_ThrowShotObject@@UAEPAXI@Z
+00956960	?Clone@CCreatureAction_ThrowShotObject@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_ThrowShotObject@@UBEPAVCCreatureActionBase@@XZ
+00970610	?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ	?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ

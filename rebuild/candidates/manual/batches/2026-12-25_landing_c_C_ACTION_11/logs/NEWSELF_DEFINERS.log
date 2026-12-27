@@ -1,0 +1,19 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 98 landed candidate objects
+orphan check: preprocessor cache 55 hits, 69 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 98 hits (26 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z: 9 landed objects define or reference it, 9 not cleared
+  ??0CCreatureAction_SitDown@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@V?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@@Z: 10 landed objects define or reference it, 10 not cleared
+  ??0CCreatureAction_SummonerDead@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_TentacleRise@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_TentacleStrikeGetHit@@QAE@XZ: 18 landed objects define or reference it, 18 not cleared
+  ??0CCreatureAction_TentacleStrikeInto@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_TentacleStrikeLoop@@QAE@AAVCThingCreatureBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_TentacleStrikeOutOf@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCreatureAction_SitDown@@UAE@XZ: 11 landed objects define or reference it, 11 not cleared
+  ??_GCCreatureAction_SitDown@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Clone@CCreatureAction_SitDown@@UBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared

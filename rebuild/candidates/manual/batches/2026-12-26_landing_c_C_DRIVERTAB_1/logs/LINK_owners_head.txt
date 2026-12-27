@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+01212600.obj : error LNK2005: "public: long __thiscall CPathFinding_00c1e280::QueryDistance(void)" (?QueryDistance@CPathFinding_00c1e280@@QAEJXZ) already defined in 00c1e280.obj
+01212612.obj : error LNK2005: "public: virtual long __thiscall CVtable_012b33f0::Read(void *,long *,long *)" (?Read@CVtable_012b33f0@@UAEJPAXPAJ1@Z) already defined in 00c1e300.obj
+01212624.obj : error LNK2005: "public: float __thiscall CReactionFrequency_00c1e500::GetValue(void)" (?GetValue@CReactionFrequency_00c1e500@@QAEMXZ) already defined in 00c1e500.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_DRIVERTAB_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

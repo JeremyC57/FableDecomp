@@ -1,0 +1,40 @@
+LEAFEQ_SITE 01212d96 section 1 +0x12e: ??1CVSConstantBase@@UAE@XZ -> ??1?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAE@XZ, retail 0x00c227e0; elsewhere ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 01212d96 section 1 +0x136: ??1CVSConstantBase@@UAE@XZ -> ??1?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAE@XZ, retail 0x00c227d0; elsewhere ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 01212d96 section 1 +0x13e: ??1CVSConstantBase@@UAE@XZ -> ??1?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ, retail 0x00c22ee0; elsewhere ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 01212d96 section 1 +0x146: ??1CVSConstantBase@@UAE@XZ -> ??1?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ, retail 0x00c22ed0; elsewhere ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 01212d96 section 1 +0x14e: ??1CVSConstantBase@@UAE@XZ -> ??1?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAE@XZ, retail 0x00c22ec0; elsewhere ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 01212d96 section 1 +0x156: ??1CVSConstantBase@@UAE@XZ -> ??1?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ, retail 0x00c22eb0; elsewhere ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 01212d96 section 1 +0x15e: ??1CVSConstantBase@@UAE@XZ -> ??1?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ, retail 0x00c22eb0; elsewhere ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 01212d96 section 1 +0x166: ??1CVSConstantBase@@UAE@XZ -> ??1?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ, retail 0x00c22eb0; elsewhere ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 01212d96 section 1 +0x16e: ??1CVSConstantBase@@UAE@XZ -> ??1?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAE@XZ, retail 0x00c24470; elsewhere ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 01212d96 section 1 +0x176: ??1CVSConstantBase@@UAE@XZ -> ??1?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAE@XZ, retail 0x00c243c0; elsewhere ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 01212d96 section 1 +0x17e: ??1CVSConstantBase@@UAE@XZ -> ??1?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAE@XZ, retail 0x00c24310; elsewhere ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 11 of 11
+LEAFEQ_EH funclet: label $L1409 in HEAD, $L3768 in new, at section 1 (.text$x) +0xea
+LEAFEQ_EH map line used: ??1?$PKCFrallocStatic@VCSoundEvent@@@@QAE@XZ -> ??1?$PKCFrallocStatic@UCSoundEvent@@@@QAE@XZ
+LEAFEQ_EH map line used: ??1CSoundEventSet@@QAE@XZ -> ??1CSoundEventSet@@QAE@XZ
+LEAFEQ_EH map line used: ??1CVSConstantAmbient@@UAE@XZ -> ??1CSoundControlList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVSConstantBase@@UAE@XZ -> ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVSConstantBump@@UAE@XZ -> ??1CLoadingBufferList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVSConstantColour@@UAE@XZ -> ??1CBusyBufferList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVSConstantDirectional@@UAE@XZ -> ??1CEventSampleList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVSConstantFog@@UAE@XZ -> ??1CIdleBufferList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVSConstantMain@@UAE@XZ -> ??1CPooledResourceList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVSConstantPointA@@UAE@XZ -> ??1CEventPriorityList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVSConstantPointB@@UAE@XZ -> ??1CListeningEventList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVSConstantShadow@@UAE@XZ -> ??1CCachedBufferList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CVSConstantSpot@@UAE@XZ -> ??1CPlaybackPriorityList@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CVSConstantAmbient@@6B@ -> ??_7CSoundControlList@@6B@
+LEAFEQ_EH map line used: ??_7CVSConstantBase@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ??_7CVSConstantBump@@6B@ -> ??_7CLoadingBufferList@@6B@
+LEAFEQ_EH map line used: ??_7CVSConstantColour@@6B@ -> ??_7CBusyBufferList@@6B@
+LEAFEQ_EH map line used: ??_7CVSConstantDirectional@@6B@ -> ??_7CEventSampleList@@6B@
+LEAFEQ_EH map line used: ??_7CVSConstantFog@@6B@ -> ??_7CIdleBufferList@@6B@
+LEAFEQ_EH map line used: ??_7CVSConstantMain@@6B@ -> ??_7CPooledResourceList@@6B@
+LEAFEQ_EH map line used: ??_7CVSConstantPointA@@6B@ -> ??_7CEventPriorityList@@6B@
+LEAFEQ_EH map line used: ??_7CVSConstantPointB@@6B@ -> ??_7CListeningEventList@@6B@
+LEAFEQ_EH map line used: ??_7CVSConstantShadow@@6B@ -> ??_7CCachedBufferList@@6B@
+LEAFEQ_EH map line used: ??_7CVSConstantSpot@@6B@ -> ??_7CPlaybackPriorityList@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CSoundEventSet@@QAE@XZ -> __ehhandler$??1CSoundEventSet@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 32 in HEAD, 47 in new
+LEAFEQ PASS (--eh: leaf 594 bytes, 2 tied and 0 named sections, 696 bytes, 122 relocations, 25 map lines used)

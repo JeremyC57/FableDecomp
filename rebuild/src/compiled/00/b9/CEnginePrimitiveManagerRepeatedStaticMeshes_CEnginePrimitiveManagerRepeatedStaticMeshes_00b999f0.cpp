@@ -21,20 +21,16 @@
 // Shader models as the landed 0x00BABB50 / 0x00BAD040 / 0x00BABE60 (RTTI: CVertexShader 0x0129B3D0 / CPixelShader 0x0129A054 :
 // CShaderBase 0x0129A030, 8 bytes each). The shader data objects are intrusively counted (ReferenceCount +0x10 / +0x08) with a
 // virtual deleting dtor.
-struct CVertexShaderData {
-    virtual ~CVertexShaderData();                  // slot 0
-    void*         VertexDeclaration;               // +0x04
-    void*         VertexShader;                    // +0x08
-    const void*   FormatDecl;                      // +0x0c
-    long          ReferenceCount;                  // +0x10
-    long RemoveReference() { return --ReferenceCount; }
-};
-struct CPixelShaderData {
-    virtual ~CPixelShaderData();                   // slot 0
-    void*         PixelShader;                     // +0x04
-    long          ReferenceCount;                  // +0x08
-    long RemoveReference() { return --ReferenceCount; }
-};
+// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+#define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+#include "engine/CVertexShader.h"
+#define FABLE_RETAIL_CPIXELSHADER
+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+#include "engine/CPixelShader.h"
 class C3DVector;
 class CCharString;
 class CEngineInternalPrimitiveBase;
@@ -47,36 +43,6 @@ enum ERenderPassType;
 enum ERendered;
 enum ESubPrimitiveType;
 namespace NEngineShadowRenderer { class CShadowSceneContext; }
-class CShaderBase { public:                        // vtable 0x0129A030
-    // vtable 0x0129A030
-    virtual ~CShaderBase() { }
-protected:
-    virtual CCharString GetDebugName() const;                                                  // slot 1  0x00987CF0
-private:
-    virtual unsigned long CountReferences() = 0;                                               // slot 2
-};
-class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
-    CVertexShader();                               // 0x00A62FB0
-public:
-    // 0x00A62FB0
-    virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
-private:
-    virtual unsigned long CountReferences();                                                   // slot 2  0x009BE210
-public:
-    
-    CVertexShaderData* Data;                       // +0x04
-};
-class CPixelShader : public CShaderBase { public:  // vtable 0x0129A054
-    CPixelShader();                                // 0x00A5EC00
-public:
-    // 0x00A5EC00
-    virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
-private:
-    virtual unsigned long CountReferences();                                                   // slot 2  0x00987EE0
-public:
-    
-    CPixelShaderData* Data;                        // +0x04
-};
 class CMemoryAllocator {
 public:
     static void __fastcall DeallocateAligned(void* p);  // 0x009F2B20

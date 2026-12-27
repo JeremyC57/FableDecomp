@@ -1,0 +1,11 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13719 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 49 landed candidate objects
+orphan check: 6 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 60 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 49 hits (11 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0C3DAnimationUtil@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CIcicleData@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CVtable_012b5a84@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7C3DAnimationUtil@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CVtable_012b5a84@@6B@: 0 landed objects define or reference it, 0 not cleared

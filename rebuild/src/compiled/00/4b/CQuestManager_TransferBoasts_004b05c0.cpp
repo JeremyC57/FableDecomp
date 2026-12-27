@@ -11,10 +11,12 @@
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CPERSISTCONTEXT
 #define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_INT_BINARYIN   // the copy of Transfer<int> stores nothing into the traits object, as its home 0x004B8D70
 #include "fable_string.h"
 #include "engine/CQuestManager.h"
 #include "engine/CPersistContext.h"
 #define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION   // the copy of CPersistTraits<int>::TransferBinaryIn is its home 0x004B85D0
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #include "engine/CDataOutputStream.h"

@@ -1,0 +1,20 @@
+# leaf ??0PKCDefaultFileManager@@QAE@PAX@Z  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+EQ	EQ	00c19f60	b,c	pickany	7	7	n	n	??1PKCFileManager@@UAE@XZ
+EQ	EQ	00c19f70	b,c	pickany	31	31	n	n	??_GPKCFileManager@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L630
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1?$PKCMailbox@USFileRequest@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0PKCFileManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CMapNodeAllocator@@QAE@XZ
+EQ	EQ	00c1b6d0	c	pickany	79	79	n	n	??0CRequestQueue@@QAE@J@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L648
+EQ	EQ	01212428	a2	static	10	-	n	n	__ehhandler$??0CRequestQueue@@QAE@J@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L659
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L660
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L672
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L661
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L662
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L663
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0PKCDefaultFileManager@@QAE@PAX@Z
+EQ	EQ	00c1b6b0	b,c	pickany	30	30	n	y	??_GPKCDefaultFileManager@@UAEPAXI@Z

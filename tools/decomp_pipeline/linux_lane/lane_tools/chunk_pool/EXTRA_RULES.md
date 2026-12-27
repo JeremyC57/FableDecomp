@@ -456,6 +456,9 @@ CCreatureActionBase::RegisteredActionEvents (nf164).
   code is a split as usual.
 - Leaf lines, queue lines, NAME_FIXES and READMEs write the PDB spelling with the PDB's hash (as 0x009A3640's Leaf does);
   RENAMES may write `?A0x<tu>`. A hash found in no PDB came from a rebuild object: correct it to the PDB's.
+  (2026-12-25, A) Where Fable.exe's own RTTI has the hash of the namespace, that one is retail's and goes before the PDBs' (GOTCHAS,
+  landing nf252): Kraken actions `?A0x29922355`, Summoner actions `?A0xe09fd86b`, Screamer `?A0x6cb5dcbb`, hero dummy `?A0x13af75c9`,
+  CShaderStats `?A0x2365ad56`. It holds for Leaf, table, catalog and label lines alike. No RTTI hash: the PDBs' one.
 - Until gate.py / tablecheck strip the hash (queued), judge GREW / CREATED lines at such addresses by the normalised count.
 
 ## 2026-11-20 advisor decision (owner delegated): "relocations aside" means relocation values, not relocation targets
@@ -779,6 +782,9 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   any exact-name gate step compare `?A0x` leaves with the 8 hex digits normalised (objeq_rename's `N()`), while still requiring the
   `?A0x` token on both sides. Committed text carrying such a leaf (LEAFEQ names, EXPECTED_MOVES, reloc_bindings, stand-in table
   lines) holds the normalised form, never a tree-specific hash; a kit with such leaves is gated from two different root paths.
+  (2026-12-25, A) In reloc_bindings and stand-in table lines "normalised" means the eight digits of retail (Fable.exe's RTTI, else the
+  PDBs), not a name without digits: naming_status.py merges full hashes at one address and counts `?A0x@` beside one as a second
+  spelling. LEAFEQ and EXPECTED_MOVES keep the form without the digits.
 - **A home's COMDAT selection fix and DIFFERENT caller copies** (advisor ruling, S2_SELFIX-5): a kit that changes a home's COMDAT
   selection (NODUPLICATES -> pick-any) may not land while any landed pick-any caller copy of that symbol is comdat_cmp DIFFERENT from the
   home. Changing the selection turns that copy's loud LNK2005 into a silent link-order pick. Such a kit takes only homes whose every
@@ -1123,6 +1129,7 @@ runs hport first; what it ports and proves goes in the kit, and the producer han
   released to P3 (queue/P3 handoff line). CODEX's group:CClickable_Retail stays with CODEX.
 - 0x00C3D970 CCoda3DSource constructor: option A. It becomes an Option S thin row of 0x00C3DFD0 in CODEX's lane; P3 hands the
   proven body, descriptive line and evidence to the CODEX handoff. No new gate rule for ??_G alias copies.
+  Since kit C_CODACTOR_1 (2026-12-27) the row is a thin row of CCodaContext::Create3DSource 0x00C3DB80, not of 0x00C3DFD0.
 - Tool limits (respell_batch two-callee-pair leafeq cap, kit/lmap.py leaf-name $L key): lift the cap to any number of callee pairs
   that gate 7d proves, and key $L maps by the full mangled symbol. Delivered as a tested tools patch the coordinator commits.
 
@@ -1200,6 +1207,13 @@ the gate, the landed copies are compared with the home, and a function that does
 owner answered: "if the nine did it that way in retail then we do it that way for our code". The nine: 0x00C1FF20, 0x00C1FF90, 0x00C20000, 0x00C1F550, 0x00C1F5A0, 0x00C1F5F0,
 0x00C200D0, 0x00C20150, 0x00C201D0. The condition is met, read from Fable.exe: each stores only the base class's table 0x012B3420 and never its own; the written-out form keeps its own
 store and gives 73 bytes instead of 67, and 95 instead of 83. The conditions of the four hold for them too. This is a decision by name: another destructor needs the same proof and a question to the owner.
+
+**Six sound mixer functions by name (owner, 2026-12-25, asked and answered in account A's session).** Asked "Do you confirm that the six sound mixer functions 0x00C3EFA0, 0x00C3F030, 0x00C3F660,
+0x00C3F680, 0x00C3F7B0 and 0x00C3F7F0 may be left to the compiler to write?", the owner answered: "Confirm all six". They are the default constructors (0x00C3EFA0, 0x00C3F660, 0x00C3F7B0) and the
+destructors (0x00C3F030, 0x00C3F680, 0x00C3F7F0) of CSalMixerLimiter, CSalMixerLimiterMMX and CSalMixerLimiterSSE2. For the destructors the exe is the proof: none stores its own class table, two are a
+bare jump (5 bytes; the written-out form has 11), the base class's has 92 bytes (written out 98; both compiled by account A). For the constructors the bytes are the same in both forms; the proof is the type
+records of the GameCODA debug library (`CODAApiDbg.lib`), as for the five reverb rows: attribute 0x103 with the compiler's bit, where CSalMixer's written ones have 0x3 (read by account C, account A has no
+copy of the library). The row and the kit cite the record; conditions 2 and 3 of the reverb rows stay. The answer covers these six addresses only.
 
 **~pair without a PDB record, 0x00A3F470 (open, no permission; 2026-12-24).** The four conditions above do not cover it: the class has no record in any PDB. The owner's words of 2026-12-24 in account B's session, "No decision
 needed", were an answer to what B had told them about the need of a decision, not a permission (the owner said so the same night). So the row keeps its present name, and no kit gives it, or another ~pair without a PDB record,
@@ -1950,6 +1964,7 @@ The pre-check (`LAND_PRE=1`) skips gate steps 3d to 7b. On 2026-12-22 five kits 
   A record is only for tables whose slots were read and agree; a slot that disagrees is fixed, never recorded.
   This is about tables without RTTI. With RTTI one more record is allowed (GEN_GDEL_2 0x00B3ACD0; account B, 0x006CD890): the slot has the home's name and only the unit's own
   pick-any copy of a base class's `??_G` differs from the home, that copy is IDENTICAL to the one in HEAD's object, it is the only BAD slot line, and a T3 line names it.
+  A third case since 2026-12-26, one listed slot at a time: `rebuild/oracles/slot_copy.tsv`, section "a differing copy in a slot of a class table" at the end of this file.
 
 ## 2026-12-22 coordinator: EH funclet rows in LEAFEQ.tsv are compared with leafeq --eh (written by account B)
 An EH funclet row has no code of its own; its bytes stand in the `.text$x` tied to its parent, which the plain leafeq never read. Since this date step 7d compares such a row with
@@ -2015,9 +2030,16 @@ Asked (in account B's session, for the four used copies of B_LEFTOVER_1 in lande
 `docs/journal/FINDINGS_LOG.md`, "Owner decision REVERSED": no `/Zc:wchar_t`, no `__wchar_t`. A landed name takes the `G` form of the PDB name (`PB_W` in the PDB is `PBG` here, `_W` is `G`); the PDB's `_W` spelling stays in labels only. Neither a coordinator nor an editor can change this.
 Prepared edits that must be read this way: RS3 H_NAMES 0x00404F60 and 0x00405020 (keep `PBG`), RS6 HR 0x00401490 (`?GFStringsAreEqual@@YI_NPBG0@Z`). Two landed rows still have `_W`: 0x00A10390 and 0x00A10310.
 
+## 2026-12-26: a slot of a class table has the name of the function's own row
+Found by account C (0x00B215A0, slot 28 of 0x012A0B14). `vtgate2.py` (gate step 6) took a slot name as right when any landed row binds it to the address; the function itself could have another name, and a link would not find it.
+Now the name must be the one of the function's own landed row (self_symbols.tsv with the kit's lines, else the full `// Leaf:`), or the slot is BAD: put the function's row into the kit, or give the table's row a line in VT_ACCEPT.tsv that names the later kit.
+A deleting destructor that the object brings itself is found by a link, so another name of its row is only printed (`HOME_NAME`; 645 of 2,625 tables with type information have such a row at HEAD). A kit about class tables should cure those rows too.
+
 ## 2026-12-23: every change of a row's COMDAT selection is reported
 Finding of NE4: ten rows of NE3_ITEM_LISTS_1 went from NODUPLICATES to ANY and the gate said nothing, because `home_change.py` measured only the rows that HOME_CHANGE.tsv names. Step 7d now measures every row and prints `SELECTION_CHANGE`
 lines (`land_*/SELECTION.txt`); it reports, it does not stop. Such a change is harmless as long as every other copy is equal, which the new-self check of step 6b has to show.
+- **From pick-any to strong (2026-12-26, proposed by account C):** each such row needs a line in the kit file `TO_STRONG.tsv` (address, reason), else step 7d stops. The reason says why the function was not inline in retail, for example its place among the file's written functions in the PDBs;
+  a function that the type records flag as compiler-generated stays pick-any. 0x00457F73 had landed as strong by mistake (C_DEFTAB_3F).
 - Template functions, members of a class template and deleting destructors (`??_G`, `??_E`) are pick-any by the compiler's own rule: name them in the README, no line in HOME_CHANGE.tsv.
 - Every other row (an inline function of a shared header) is listed in the README with the places where Fable.exe has it inline, and goes into HOME_CHANGE.tsv after the coordinator has put it on the MAY list, as before.
 - To get a row on the MAY list, name the places and run `coordinator/kit/inline_places.py HOME:PLACE,PLACE`. "The place does not call the home" and "the object at the place holds a copy that nothing calls" are no proof: a place that never uses the function looks the same (three rows were accepted by mistake that way on 2026-12-23,
@@ -2026,6 +2048,12 @@ lines (`land_*/SELECTION.txt`); it reports, it does not stop. Such a change is h
 - A destructor or copy constructor that falls under the four conditions of the 2026-12-19 rule (compiler-generated in the PDB type record) needs no inline place. The static `_$E` functions of a source file are named in the README only.
 - A copy assignment that the PDB type record flags as compiler-generated is pick-any in retail, so its home may turn pick-any without an inline place. The body stays written out behind an opt-in: the owner's rule on implicit forms names destructors and copy constructors only.
 - The same holds for a default constructor (coordinator, 2026-12-23, 0x00B80660): flagged as compiler-generated in the PDB type record, it is pick-any in retail and may go on the MAY list; its body stays written out, for the same reason as a copy assignment's.
+  **Exception, older and by the owner (R1, 2026-12-06; found again by account C 2026-12-26):** asked about the default constructors of the tier-1 `Alloc` factories (definition classes, state groups, modes, scripts, things), the owner answered:
+  "For the constructors you asked about, do them the way retail does if possible". So for a class with an `Alloc` factory: where Ego_r.pdb and FableWin.pdb both mark the default constructor compiler-generated, the class declares none, the `Alloc` row relies on the implicit one,
+  and the constructor's own row is a thin row of it; where they mark it written, it is declared, with the PDB's access; a row whose bytes need the declaration keeps it and says why. Full text: `git show d017618a07:rebuild/candidates/manual/pending/2026-12-06_alloc_factories/README.md`, section "R1 ruled"; docs/HANDOFF.md.
+  **Classes without an `Alloc` factory (owner, 2026-12-26, in A's session: "Allow both if retail supports them"):** the same now holds for every class, when retail supports it: Ego_r.pdb AND FableWin.pdb mark the default constructor compiler-generated (the attribute bit 0x100),
+  the row's bytes and call targets stay those of Fable.exe with the constructor left out, and nothing in Fable.exe speaks against it (for example a store of a plain member that no compiler-generated constructor makes). A class that only one PDB has, or a record that differs between the two, keeps the written form; ask with the address.
+  The switch that leaves the declaration out stands in the shared header. The home still needs its line on the MAY list. Landed rows with a written empty body are not opened for this alone; a kit that touches one of them converts it. (0x00B7A880 and 0x00B7ADD0 landed in this form a few minutes before the answer; it covers them.)
 - A caller that matches only when the compiler sees the callee's body, although nothing expands it, shows that both stood in one source file of retail. The first choice is therefore one unit: home and callers in one source, in retail's order, the callers' rows thin (OPTION_S.tsv). The home then stays strong and the callers lose their second definitions.
   Only where the unit is shown not to work (the README names the row that loses its match, with the byte counts) does the coordinator decide on a pick-any home, row by row; every other copy has to be identical.
 - The PDBs' object files are evidence too, better than an inline place (account B, 2026-12-23): `ghidra_out/egor_obj_functions.tsv`, `fablewin_obj_functions.tsv`, `egod_carved_functions.tsv` name the object that supplied each function. A function written once in a source file comes from the same object in every build.
@@ -2036,4 +2064,32 @@ lines (`land_*/SELECTION.txt`); it reports, it does not stop. Such a change is h
   a function that stands behind its first user in FableWin, and among the template instances at the end of the object in Ego_r and in Fable.exe, was inline. Both signs together with a FOUND place are enough for the MAY list; one of them is not. A function that stands with the file's ordinary members stays strong.
 - Link order (2026-12-23): `rebuild/oracles/link_order.txt` is the order of the objects in our link, one row address per line (retail's address order, changed only for retail's start-up order, `link_order_startup.txt`, and where a home has to stand before a copy); the catalog's order means nothing. link.exe keeps the first pick-any copy it meets, so a harmless differing copy may stay only when its home stands earlier in that file.
   `rebuild/oracles/link_order_first.tsv` lists these pairs (home, object with the copy, function). A kit that brings a new pair whose home stands later adds its line there and does not edit link_order.txt; the coordinator orders the file again, and a ring (each wants to be first) refuses the pair. Whoever lands a new row (a function without an object so far) puts it at its address.
-  `coordinator/order_link.py HOME:COPY ...` tells whether pairs stand right (exit 1 = wrong, missing row or ring); the coordinator adds `--write`. A thin row has no line: its object is that of the row it includes, so that row counts. Pairs that no order can satisfy stand in `link_order_rings.tsv`; no new one is added, the copy is cured.
+  `coordinator/order_link.py HOME:COPY ...` tells whether pairs stand right (exit 1 = wrong, missing row or ring); the coordinator adds `--write`. A thin row has no line: its object is that of the row it includes, so that row counts. When a kit turns a landed row into a thin one, its old line stays behind for a while; the tools do not count it, and the coordinator takes such lines out with `order_link.py --thin --write` (2026-12-27: 1,937 lines). Pairs that no order can satisfy stand in `link_order_rings.tsv`; no new one is added, the copy is cured.
+
+## 2026-12-26 section alignment 16 -> 1 at a multiple of 16 (owner)
+- **Owner, 2026-12-26 (in A's session): "accept spacing rule as long as it doesnt cause the code to be different from retail".** The question was whether the landing test
+  may accept the 15 listed functions when all three conditions hold.
+- leafeq.py R1d (gate step 7d) accepts the change only when size, bytes, relocations and every other section flag are equal, the row's step-4 grade equals HEAD's, and:
+  A. no filler byte stands before the function in Fable.exe; B. ten function starts that are no multiple of 16 lie on each side of it before any filler byte;
+  C. HEAD's `rebuild/oracles/size_stretch.tsv` lists the row with its symbol, with alignment 1 in FableWin.pdb or Ego_r.pdb and no other value in either.
+- The coordinator adds a row to that file with `kit/size_stretch.py table` (needs both PDBs); a kit cannot add its own rows, and a name in neither PDB is not listed.
+  A row beyond the 15 needs the same proof and is named in the log. Evidence: `link_first/agents/C/state/align_check_2026-12-26/REPORT.md` (2,501 right, 0 wrong).
+- 1 -> 16 stays refused (alignment debt, ruling A of 2026-12-20).
+
+## 2026-12-26 the GameCODA library's records decide the form of a function (owner)
+- **Owner, 2026-12-26 (in A's session): "Allow all with proof".** The question was whether the records of the GameCODA library may decide the form of the constructors 0x00C3D970 and 0x00C3CEA0, either for just these two or for all with the same proof;
+  "all with the same proof" was put to the owner as functions where the library's records are this clear and our code still matches Fable.exe exactly. In C's session the owner answered the question about the two (reported by C, 21:34 UTC): "They may follow the form if retail did it that way".
+- It holds for a function of GameCODA only (a class of `CODAApi.lib` / `CODAApiDbg.lib` 2.10), and only when all of these hold, each cited in the README:
+  1. **The record.** Compiler-generated: the type record in `CODAApiDbg.lib` has the attribute bit 0x100 (0x103, 0x107); the class then declares no such function, a default constructor included. Or written in the class body: the record has no such bit,
+     both libraries hold the function as a pick-any COMDAT (selection 2), and in the debug library the functions of the same .cpp file stand in the plain code section. A function with selection 1, or in the plain section, was written in a .cpp file: strong.
+  2. **The bytes.** The function in `CODAApi.lib` equals Fable.exe over its whole length, relocation fields masked, and each relocation names the function or table that stands at the address in Fable.exe.
+  3. **Fable.exe agrees.** It has the function expanded in a function of another class or file, or a table or call holds its address, and nothing in it speaks against the form. "Retail did it that way" is the condition; the library is another version, so say what differs (slots, offsets).
+  4. The row's own bytes still equal Fable.exe, and the coordinator has read the proof and put the address on the MAY list (home_change.py) by hand. An address beyond the two is named in the coordination log.
+- It decides form and selection only: no names, no library grade, and nothing for libpk, whose code is in neither library. The five reverb rows and the six mixer functions stand on their own answers.
+
+## 2026-12-26 a differing copy in a slot of a class table (owner)
+- **Owner, 2026-12-26 (in A's session): "Allow both if retail supports them".** The question was whether the landing tests may accept one data stream copy: `??_GCMemoryDataInputStream@@UAEPAXI@Z` with 36 bytes in slot 0 of the class table 0x0123675C, in the objects of the file of 0x00993B50, while its home 0x00485420 has 30.
+- **Retail supports it.** Three constructors of the class (0x00994930, 0x00995EE0, 0x00995F50) store the table and stand in lib_data_stream.obj in both PDBs, so that object held the table and the deleting destructor. In the address range of that object (0x00993AF0 to 0x00997410) Fable.exe expands ~CDataStream 14 times and calls it 0 times;
+  outside it there are 91 calls and no expansion. Ego_r.pdb's build: 12 expansions and 0 calls inside, 141 calls and no expansion outside. (Two more stores of its table 0x0129A69C are the constructor 0x00993AF0 and the destructor itself.) The sisters 0x00996EA0 and 0x00996ED0 are the 36-byte form. The linker kept the 30-byte copy of an earlier object, as ours does. That the dropped copy existed is concluded from this; no PDB lists dropped copies.
+- **What the gate does.** `harmless_copy.py`, condition b): the object may read GATE2 BAD when the one wrong line in all its tables is a slot that holds this very copy, and HEAD's `rebuild/oracles/slot_copy.tsv` lists table, slot, home, symbol, source file and the hash of the copy. Conditions a), c), d) and e) stay (proof, order, hash, cures tried). Step 6 wants the VT_ACCEPT record of the row as before.
+- The coordinator writes that file by hand; a kit cannot (it is read from HEAD, and the gate stops a kit that changes it). Its one line, for this copy, was written on 2026-12-27 after the coordinator had compiled the kit's own file; if that file's text changes the copy, the hash no longer fits and the line has to be checked again. Another line needs the same kind of count in Fable.exe and the owner's word for that address. The copy stays OPEN work, and the kit says so.

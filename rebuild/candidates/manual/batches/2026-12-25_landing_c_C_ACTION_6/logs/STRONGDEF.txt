@@ -1,0 +1,69 @@
+SAME	0x0074DDF0 new self (pickany) v 0x0074A190 (pickany): ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0074DDF0 new self (pickany) v 0x0074AF50 (pickany): ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0074DDF0 new self (pickany) v 0x0074B2B0 (pickany): ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0074DDF0 new self (pickany) v 0x0074DBB0 (pickany): ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0074DDF0 new self (pickany) v 0x0074DF50 (pickany): ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0074DDF0 new self (pickany) v 0x007FE040 (pickany): ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0074DDF0 new self (pickany) v 0x008C38B0 (pickany): ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0074DDF0 new self (pickany) v 0x008C3B50 (pickany): ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0074DDF0 new self (pickany) v 0x00974110 (pickany): ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00855DB0 new self (pickany) v 0x00855DF0 (pickany): ??_GCCreatureAction_BlockCounter@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008BE0D0 new self (pickany) v 0x008BCD60 (pickany): ??_GCCreatureAction_CastWillFireballSpell@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008BE0D0 new self (pickany) v 0x008BE9C0 (pickany): ??_GCCreatureAction_CastWillFireballSpell@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008C3B50 new self (pickany) v 0x008C3C80 (pickany): ??_GCCombatAction_WillForcePushInto@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008CED70 new self (pickany) v 0x008CF090 (pickany): ??_GCCreatureAction_BuildUpBattleCharge@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008E4D00 new self (pickany) v 0x008E5030 (pickany): ??_GCCreatureAction_ForcePushOutOf@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x008E8D00 new self (pickany) v 0x008E8C50 (pickany): ??_GCCreatureAction_BriarRoseInvulnerableTeleport@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00953750 new self (pickany) v 0x0094FBB0 (pickany): ??0CCreatureAction_DragonFireBlastForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00953750 new self (pickany) v 0x0094FDF0 (pickany): ??0CCreatureAction_DragonFireBlastForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00953750 new self (pickany) v 0x00951FB0 (pickany): ??0CCreatureAction_DragonFireBlastForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00957340 new self (pickany) v 0x00957210 (pickany): ??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00957370 new self (pickany) v 0x009572A0 (pickany): ??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00982210 new self (pickany) v 0x009810B0 (pickany): ??0CCreatureAction_SendMessage@@QAE@AAVCThingCreatureBase@@ABV?$CDefPointer@$$CBVCMessageEventDef@@@@PAV1@ABVC [comdat_cmp IDENTICAL]
+SAME	0x00982550 new self (pickany) v 0x009810B0 (pickany): ??_GCCreatureAction_SendMessage@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00982550 new self (pickany) v 0x00982210 (pickany): ??_GCCreatureAction_SendMessage@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x009810B0 selection 1 -> 2 (pickany) v 0x00982210 (pickany): ??0CCreatureAction_SendMessage@@QAE@AAVCThingCreatureBase@@ABV?$CDefPointer@$$CBVCMessageEventDef@@@@PAV1@ABVC [comdat_cmp IDENTICAL]
+HEAD	00903710 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00903710 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	009037e0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	009037e0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	009039d0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	009039d0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00903ac0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00903ac0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00903ca0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00903ca0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00903d60 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00903d60 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	009040f0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	009040f0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904310 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904310 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904380 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904380 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904430 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904430 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904540 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904540 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	009046a0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	009046a0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904780 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904780 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904860 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904860 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904940 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904940 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	009049f0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	009049f0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904af0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904af0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904bd0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904bd0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904e20 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904e20 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904ee0 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904ee0 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00904f60 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00904f60 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z
+HEAD	00905320 (pickany) v 0x00903660 (strong): ??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
+HEAD	00905320 (pickany) v 0x00903610 (strong): ??0CActionWait@NTCScriptedControl@@QAE@J@Z

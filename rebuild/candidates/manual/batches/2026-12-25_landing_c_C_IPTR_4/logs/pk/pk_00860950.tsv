@@ -1,0 +1,11 @@
+# leaf ?RemoveThingFromTask@CVillageTaskPatrol@@UAEXABVCThing@@AA_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	00861800	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	005ed300	b	pickany	26	26	n	n	??4?$CIntelligentPointer@$$CBVCThing@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@$$CBVCThingTrackNode@@@@AAEXPBVCThingTrackNode@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z
+NEQ	NEQ	0065e0f8	b,c	pickany	32	31	n	n	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z
+EQ	EQ	0065e117	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z
+EQ	EQ	0056c860	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z
+EQ	EQ	0048a4f0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z

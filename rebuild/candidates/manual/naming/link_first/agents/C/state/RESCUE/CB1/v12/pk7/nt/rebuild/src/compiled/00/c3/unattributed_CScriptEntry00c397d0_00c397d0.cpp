@@ -1,0 +1,10 @@
+// CInstanceStartMailbox::CInstanceStartMailbox(CMessageQueue*, long) -- the queue, its lock and a semaphore that starts at 0.
+// Leaf: ??0CInstanceStartMailbox@@QAE@PAUCMessageQueue@@J@Z
+// Naming (kit C_PKTABLES_7, 2026-12-25): the self was ??0CInstanceStartMailbox@@QAE@PAUCMessageQueue@@J@Z.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C397D0, oracle length 84 bytes.
+#define FABLE_RETAIL_CINSTANCEMAILBOX_CTOR
+#include "libpk/CInstanceMailboxes.h"
+CInstanceStartMailbox::CInstanceStartMailbox(CMessageQueue* queue, long maximum)
+    : m_pQueue(queue), m_semaphore(0, maximum)
+{
+}

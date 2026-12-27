@@ -1,0 +1,5 @@
+# leaf ??0CTCSmashableBase@@IAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCSmashableDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	004d6a18	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCSmashableDef@@@@QAEXXZ
+EQ	EQ	004d99d7	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCSmashableDef@@@@QAE@XZ
+EQ	EQ	007eef60	b,c	pickany	30	30	n	y	??_GCTCSmashableBase@@UAEPAXI@Z

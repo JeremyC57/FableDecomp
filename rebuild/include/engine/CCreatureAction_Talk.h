@@ -13,6 +13,11 @@ class CThing;
 class CThingCreatureBase;
 #include "engine/CIntelligentPointer.h"
 class CCreatureAction_Talk : public CCreatureActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_TALK_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_Talk(const CCreatureAction_Talk& other);   // 0x0062F330
+#endif
 public:
     CCreatureAction_Talk(CThingCreatureBase& creature, CThing& talk_to_thing);   // 0x0062E020 ??0CCreatureAction_Talk@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (Ego_r + FableWin)
     virtual void PerformAction();                                               // 0x00846660 slot 3 ?PerformAction@CCreatureAction_Talk@@UAEXXZ (Ego_r + FableWin)

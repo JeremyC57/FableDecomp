@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0@Z
 // CCreatureAction_CastWillForceSpell::CCreatureAction_CastWillForceSpell(CThingCreatureBase*, CThing*) -- will-spell combat action on a target (action code 150, silent sound pair): not immediate, not one-anim, level -1, animation "WILL_CAST_FORCE_SPELL_INTO"
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BB0B0, length 119 bytes, `ret 8`. Vtable 0x0127B50C.
 // Callees: CCombatActionBase::CCombatActionBase(owner, target, actionCode, const CSoundPair&) @ 0x00857F30,
@@ -9,38 +10,31 @@
 //   the vtable store.
 // Layout: engine/CCreatureAction_CastWillForceSpell.h is the PDB build (members at +0x12c): the retail CCombatActionBase
 //   is 0x114 bytes, so ImmediateCast/OneAnimCast/LevelToCast sit at +0x114/+0x115/+0x118 and the header is not used.
-class CThingCreatureBase;
-class CThing;
-
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-
-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor
-    long FirstSound;
-    long LastSound;
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-
-class CCombatActionBase { public:                  // retail sizeof 0x114
-    virtual void v00();
-    unsigned char _body[0x114 - 4];
-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
-public:
-    void SetCombatAnimation(const CCharString&);   // 0x008574D0
-};
-
-class CCreatureAction_CastWillForceSpell : public CCombatActionBase { public:   // vtable 0x0127B50C
-    bool ImmediateCast;                     // +0x114 (PDB +0x12c)
-    bool OneAnimCast;                       // +0x115
-    long LevelToCast;                       // +0x118
-    virtual void v00();
-    CCreatureAction_CastWillForceSpell(CThingCreatureBase* owner, CThing* target);
-};
-
-CCreatureAction_CastWillForceSpell::CCreatureAction_CastWillForceSpell(CThingCreatureBase* owner, CThing* target)
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTION_CASTWILLFORCESPELL_CLASS
+#define FABLE_RETAIL_VT_CCREATUREACTION_CASTWILLFORCESPELL
+#define FABLE_RETAIL_CCREATUREACTION_CASTWILLFORCESPELL_CONSTRUCTORS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_CastWillForceSpell.h"
+CCreatureAction_CastWillForceSpell::CCreatureAction_CastWillForceSpell(CThingCreatureBase& owner, CThingCreatureBase& target)
     : CCombatActionBase(owner, target, 150, CSoundPair())
     , ImmediateCast(false)
     , OneAnimCast(false)

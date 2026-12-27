@@ -1,5 +1,5 @@
 // CCreatureAction_SheatheItemToInventory::CCreatureAction_SheatheItemToInventory(const CCreatureAction_SheatheItemToInventory& other) -- copy constructor: CCreatureActionBase copy, own vtable, add-ref copy of PFollowUpAction
-// Leaf: ??0CCreatureAction_SheatheItemToInventory
+// Leaf: ??0CCreatureAction_SheatheItemToInventory@@QAE@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A0C50, length 57 bytes.
 // Callees: CCreatureActionBase::CCreatureActionBase(const CCreatureActionBase&) @ 0x0062EBC0.
 // Vtable: 0x0125C83C (CCreatureAction_SheatheItemToInventory, rtti-vtables.tsv). Called from the
@@ -12,35 +12,35 @@
 // engine/CCreatureActionBase.h is that 0xb4-byte PDB layout, so the base is a local opaque 0xa8-byte model
 // (polymorphic, with its out-of-line copy constructor).
 // The manifest label "CScriptGameResourceObjectScriptedThingBase" is propagated (the vtable names the class).
-class CCPPointerInfo { public:
-    long m_count;                                     // +0x00 shared reference count
-};
-
-class CCreatureActionBase;
-
-struct CCountedPointer_CCreatureActionBase {
-    CCreatureActionBase* Data;
-    CCPPointerInfo*      Info;
-    CCountedPointer_CCreatureActionBase(const CCountedPointer_CCreatureActionBase& other) : Data(other.Data), Info(other.Info)
-    {
-        if (Info)
-            ++Info->m_count;
-    }
-};
-
-class CCreatureActionBase { public:
-    virtual void v00();
-    unsigned char _body[0xa8 - 4];                    // retail sizeof(CCreatureActionBase) = 0xa8
-    CCreatureActionBase(const CCreatureActionBase& other);     // 0x0062EBC0
-};
-
-class CCreatureAction_SheatheItemToInventory : public CCreatureActionBase { public:
-    CCountedPointer_CCreatureActionBase PFollowUpAction;      // +0xa8
-    virtual void v00();
-    CCreatureAction_SheatheItemToInventory(const CCreatureAction_SheatheItemToInventory& other);
-};
-
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_COPYCTOR_DECL
+#define FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_IMPLICIT_DTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThing.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_SheatheItemToInventory.h"
 CCreatureAction_SheatheItemToInventory::CCreatureAction_SheatheItemToInventory(const CCreatureAction_SheatheItemToInventory& other)
-    : CCreatureActionBase(other), PFollowUpAction(other.PFollowUpAction)
+    : CCreatureActionBase(other)
+    , PFollowUpAction(other.PFollowUpAction)
 {
+}
+
+namespace {
+void ReferenceDestructor(CCreatureAction_SheatheItemToInventory& action) { action.CCreatureAction_SheatheItemToInventory::~CCreatureAction_SheatheItemToInventory(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 }

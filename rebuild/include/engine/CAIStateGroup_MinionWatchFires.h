@@ -30,6 +30,10 @@ FABLE_STATIC_ASSERT_AT(19, sizeof(CAIStateGroup_MinionWatchFires)==0x1c);
 #include "engine/CAIStateGroupBase.h"
 class CThingAICreature;
 class CWorld;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONWATCHFIRES_IMPLICIT_CTOR
+class CThingBuilding;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -47,13 +51,19 @@ public:
     virtual void Update();                                                // slot 12 0x009363D0 ?Update@CAIStateGroup_MinionWatchFires@@UAEXXZ
     virtual void InitStateGroup(const CWorld&, CThingAICreature&);        // slot 13 0x009365E0 ?InitStateGroup@CAIStateGroup_MinionWatchFires@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONWATCHFIRES_IMPLICIT_CTOR
+    CIntelligentPointer<CThingBuilding> PBuildingOnFire;
+#else
     unsigned char PBuildingOnFire[0x8];                      // +0x14 CIntelligentPointer<CThingBuilding>
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONWATCHFIRES_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x009020CA CAIStateGroup_MinionWatchFires::Alloc, which tail-jumps to it): the out-of-line default
     // constructor 0x008FF04D ??0CAIStateGroup_MinionWatchFires@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONWATCHFIRES_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FF04D), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_MinionWatchFires();                                     // 0x008FF04D
+#endif
 #endif
 };
 #pragma pack(pop)

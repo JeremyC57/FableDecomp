@@ -2,7 +2,7 @@
 // Leaf: ??$GetPFirstThing@VCThingFilter_HasDefGlobalIndex@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@PAPAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00910740, 99 bytes, thiscall, `ret 8`.
 // Identity (proven): the filter callee 0x006A70B0 is bound ??RCThingFilter_HasDefGlobalIndex@@QBE_NABVCThing@@@Z; Ego_r.pdb ??$GetPFirstThing@VCThingFilter_HasDefGlobalIndex@@VCThing@@@CThingSearchTools@@...; caller CAIStateGroup_MinionListenToStory::IsRunnable 0x00910100.
-// Callees: CThingSearchTools::PeekAllThings() 0x0049C770, CThingFilter_HasDefGlobalIndex::operator()(const CThing&) const 0x006A70B0.
+// Callees: CThingSearchTools::PeekClassList() 0x0049C770, CThingFilter_HasDefGlobalIndex::operator()(const CThing&) const 0x006A70B0.
 // Shape (family M136, representative 0x0056D050): the landed CThingSearchTools GetPFirstThing loop (0x00512ED0 model) -- the
 //   CThing type mask read through a local (`xor al,al ; jne`), IsIncludedInThingScans inline, the filter out of line; end()
 //   re-read every pass.
@@ -56,9 +56,12 @@ namespace std {
 template <class _Tp> class allocator { };
 template <class _Tp, class _Alloc = allocator<_Tp> > class vector { public: _Tp* _M_start; _Tp* _M_finish; _Tp* _M_end_of_storage; };
 }
+namespace std { template <class _Tp, class _Alloc> class list; }
+class CClass;
 class CThingSearchTools {                                   // Ego_r.pdb members (retail 0x18 bytes)
+protected:
+    const std::list<CClass*, std::allocator<CClass*> >& PeekClassList() const;   // 0x0049C770
 public:
-    CThingList* PeekAllThings() const;                      // 0x0049C770
     template <class TFilter, class TThing> bool GetPFirstThing(const TFilter& filter, TThing** out) const;
     CWorldMap* WorldMap;
     CThingMapManager* PThingMapManager;
@@ -68,7 +71,7 @@ public:
 template <class TFilter, class TThing>
 bool CThingSearchTools::GetPFirstThing(const TFilter& filter, TThing** out) const
 {
-    CThingList* things = PeekAllThings();
+    CThingList* things = (CThingList*)&PeekClassList();
     for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
     {
         CThing* thing = *it;

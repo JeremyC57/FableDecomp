@@ -1,19 +1,18 @@
-// Leaf: ?TransferAllFrom@CAmbientTriggerList@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z
-// Retail 0x00C479A0. Slot 16 at 012b7f88 reserves the combined count, drains the source through slots 11 and 8 and adds each item through slot 9. 00c47340 creates this list at source +8. 00c47050 constructs and schedules CAmbientTrigger records here.
-#include "libpk/PKCTRList.h"
-class CAmbientTrigger;
+// PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C479A0, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B7F88 (CAmbientTriggerList) and 0x012B7EF8, the keyed list below it. Classes: libpk/CAmbientTriggerLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?TransferAllFrom@CAmbientTriggerList@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z.
+#include "libpk/CAmbientTriggerLists.h"
 
-class CAmbientTriggerList : public PKCTRList<CAmbientTrigger> {
-public:
-    virtual int IsLess(const void* first, const void* second) const;
-    virtual void TransferAllFrom(PKCTRList<CAmbientTrigger>* source);
-};
-
-void CAmbientTriggerList::TransferAllFrom(PKCTRList<CAmbientTrigger>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CAmbientTrigger* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::TransferAllFrom(PKCTRList<CAmbientTrigger>* source);

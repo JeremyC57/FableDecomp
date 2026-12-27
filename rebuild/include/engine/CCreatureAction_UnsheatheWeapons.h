@@ -30,6 +30,20 @@ FABLE_STATIC_ASSERT(sizeof(CCreatureAction_UnsheatheWeapons) == 0x118);
 class CThingCreatureBase;
 class CCreatureAction_UnsheatheWeapons : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_UNSHEATHEWEAPONS
+    // Opt-in (account C, 2026-12-25), off by default: virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
+    virtual void PerformAction();
+    virtual void FinishAction();
+    virtual CCreatureActionBase* Clone() const;
+    virtual void Initialise();
+#endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_UNSHEATHEWEAPONS_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_UnsheatheWeapons();   // 0x008B8560
+    CCreatureAction_UnsheatheWeapons(CThingCreatureBase& creature, EUnsheatheWeaponType weapon_type);   // 0x008B85D0
+#endif
+public:
     CCreatureAction_UnsheatheWeapons(CThingCreatureBase& creature);     // 0x008B8590
 protected:
     EUnsheatheWeaponType WeaponType;                                     // +0x114
@@ -57,8 +71,8 @@ public:
     unsigned char WeaponType[0x4];                           // +0x114 EUnsheatheWeaponType
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_UnsheatheWeapons) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_UnsheatheWeapons, WeaponType) == 0x114);
+FABLE_STATIC_ASSERT_AT(60, sizeof(CCreatureAction_UnsheatheWeapons) == 0x118);
+FABLE_STATIC_ASSERT_AT(61, offsetof(CCreatureAction_UnsheatheWeapons, WeaponType) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_UnsheatheWeapons {

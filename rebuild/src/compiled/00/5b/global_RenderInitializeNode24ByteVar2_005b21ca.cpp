@@ -1,5 +1,5 @@
-#pragma optimize("s",on)
-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
-void __stdcall ListNode_AllocateNode_005b21ca(unsigned long variant);
-struct ListNodeOwner_005b21ca { ListNodeEntry* node; unsigned long count; ListNodeOwner_005b21ca* Render_InitializeNode_24Byte_Var2(unsigned long unused,unsigned long variant); };
-ListNodeOwner_005b21ca* ListNodeOwner_005b21ca::Render_InitializeNode_24Byte_Var2(unsigned long,unsigned long variant){ListNode_AllocateNode_005b21ca(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+// std::_Rb_tree of map<NUISystem::CComponent*, NUISystem::CComponent*>: constructor from compare and allocator -- the base makes the header node, _M_empty_initialize links it to itself
+// Leaf: ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B21CA, built for size, `ret 8`. Its one caller is the map constructor 0x005B2747.
+// Name: the compiler's for the STLport member; both PDBs are builds with another standard library and do not have it.
+#include "../src/compiled/00/5b/std_map_T_005b2747_map_005b2747.cpp"

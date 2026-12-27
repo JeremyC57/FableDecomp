@@ -42,6 +42,43 @@ class CEnginePrimitivePrepareInfo;
 #endif
 class CTCInventoryQuests : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
 public:
+#ifdef FABLE_RETAIL_VT_CTCINVENTORYQUESTS
+    // Opt-in of the row that stores the class table 0x012585B4: every virtual function as FableWin.pdb lists it for the class, and the constructor.
+    // Needs FABLE_RETAIL_CTCINVENTORYQUESTS_MEMBERS and _QUESTLIST.
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCInventoryQuests();
+    virtual void OnKill();
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual void OnItemSelected(long, bool &);
+    virtual void OpenInventory();
+    virtual void CloseInventory();
+    virtual void OpenInventoryPC();
+    virtual void CloseInventoryPC();
+    virtual void OnChangeCategory();
+    virtual bool IsComponentSerialisable() const;
+    virtual CWideString GetScreenName() const;
+    virtual EPlayerMode GetPlayerMode() const;
+    virtual NHeroInformationScreens::EScreenType GetScreenType() const;
+    virtual bool IsInventoryScreen() const;
+    virtual float GetInitialCategoryRepeatDelay() const;
+    virtual float GetContinuedCategoryRepeatDelay() const;
+    virtual bool GetInventoryGuildValidity();
+    virtual bool GetIsEnabled() const;
+    virtual void IncrementQuestCardItemSelection();
+    virtual void DecrementQuestCardItemSelection();
+    virtual void ProcessButtonAReleased();
+    virtual void ProcessButtonBReleased();
+    virtual void ProcessButtonYReleased();
+    virtual void ProcessButtonWhiteReleased();
+    virtual void ProcessInventoryInputUp();
+    virtual void ProcessInventoryInputDown();
+    virtual void ProcessInventoryInputLeft();
+    virtual void ProcessInventoryInputRight();
+    virtual bool ProcessQuestActivateAction();
+    virtual CWideString GetCategoryNameFromAssociation(CThing *) const;
+    CTCInventoryQuests(CThing& thing);                       // 0x0061A420
+#endif
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_INVENTORY_QUESTS; }
 #if defined(FABLE_RETAIL_CTCINVENTORYQUESTS_RESETCATEGORYLIST) && defined(FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22)
     // hand3c opt-in (row 0x00621A20 InitialiseQuestCardList): Ego_r.pdb / FableWin.pdb ?ResetCategoryList@CTCInventoryQuests@@QAEXXZ (Ego_r

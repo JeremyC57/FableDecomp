@@ -1,0 +1,12 @@
+address	leaf
+00c1e280	?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ
+00c1e300	?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z
+00c1e4d0	?GetNumChannels@CDriver@@UAEHXZ
+00c1e500	?GetApproxDurationInSecs@CDriver@@UAEMXZ
+00c1e570	?GetSampleRate@CDriver@@UAEHXZ
+00c26090	?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z
+00c2d920	?GetPCMBufferSize@CAudioFormat@@QAEKXZ
+00c31230	?OnRecord@CWaveDataReader@@UAEXPAVCLoadLog@@PBX@Z
+01212600	?CalculateNumBytesToHold16BitData@CDriver@@UAEHXZ
+01212612	?SyncLoad16BitData@CDriver@@UAEHPAXAAI1@Z
+01212624	?GetApproxDurationInSecs@CDriver@@UAEMXZ

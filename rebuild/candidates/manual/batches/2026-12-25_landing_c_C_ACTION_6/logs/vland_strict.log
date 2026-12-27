@@ -1,0 +1,144 @@
+addr       parity           behav  name
+00415fc1   RELOCATION_MATCH PASS   ConvertSecondsToWF
+007132c0   RELOCATION_MATCH PASS   DisplayText
+00717c50   RELOCATION_MATCH PASS   CActionTalkToThing
+00718710   RELOCATION_MATCH PASS   CCreatureAction_ReloadMissileWeapon
+00719540   RELOCATION_MATCH PASS   operator=
+0071a160   RELOCATION_MATCH PASS   operator=
+008a9100   RELOCATION_MATCH PASS   CreateCreature
+008b93b0   RELOCATION_MATCH PASS   FinishAction
+008ec210   RELOCATION_MATCH PASS   FinishAction
+009037e0   RELOCATION_MATCH PASS   IsFollowingThing
+00903ca0   RELOCATION_MATCH PASS   SummonerLightningOrbAttackTarget
+00904310   RELOCATION_MATCH PASS   ClearCommands
+00904540   RELOCATION_MATCH PASS   WaitForEntityToFinishPerformingTasks
+00904860   RELOCATION_MATCH PASS   AskHeroQuestion
+00904af0   RELOCATION_MATCH PASS   PlayCombatAnimation
+00904ee0   RELOCATION_MATCH PASS   IsPerformingScriptTask
+0090e5d0   RELOCATION_MATCH PASS   Update
+0092e300   RELOCATION_MATCH PASS   CCreatureAction_GetInBed
+0092e810   RELOCATION_MATCH PASS   CCreatureAction_GetInBed
+0093fcd0   RELOCATION_MATCH PASS   Update
+009619c0   RELOCATION_MATCH PASS   CCreatureAction_BanditKingLunge
+0074ddf0   WARN STANDIN_LEAF ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z (catalog CCreatureAction_OnGenerate::`scalar_deleting_destructor'; names another function)
+0074ddf0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 22
+  00415fc1 RELOCATION_MATCH CMainGameComponent::?ConvertSecondsToWF@CMainGameComponent@@SIJM@Z
+  007132c0 RELOCATION_MATCH NTCScriptedControl::CActionTalkToThing::?DisplayText@CActionTalkToThing@NTCScriptedControl@@MAEXXZ
+  00717c50 RELOCATION_MATCH NTCScriptedControl::CActionTalkToThing::??0CActionTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@KPBDW4ETextGroupSelectionMethod@@_N33@Z
+  00718710 RELOCATION_MATCH CCreatureAction_ReloadMissileWeapon::??0CCreatureAction_ReloadMissileWeapon@@QAE@AAVCThingCreatureBase@@@Z
+  00719540 RELOCATION_MATCH std::vector<std::pair<float, CSubtitledMessage::CCameraTag>, std::allocator<std::pair<float, CSubtitledMessage::CCameraTag>>>::??4?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  0071a160 RELOCATION_MATCH std::vector<CSubtitledMessage, std::allocator<CSubtitledMessage>>::??4?$vector@VCSubtitledMessage@@V?$allocator@VCSubtitledMessage@@@std@@@std@@QAEAAV01@ABV01@@Z
+  008a9100 RELOCATION_MATCH CGameScriptInterface::?CreateCreature@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0_N@Z
+  008b93b0 RELOCATION_MATCH CCreatureAction_ForcePushOutOf::?FinishAction@CCreatureAction_ForcePushOutOf@@UAEXXZ
+  008ec210 RELOCATION_MATCH CCreatureAction_UndeadIdleUnderground::?FinishAction@CCreatureAction_UndeadIdleUnderground@@UAEXXZ
+  009037e0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?IsFollowingThing@CScriptGameResourceObjectScriptedThing@@UBE_NXZ
+  00903ca0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
+  00904310 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?ClearCommands@CScriptGameResourceObjectScriptedThing@@UAEXXZ
+  00904540 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptGameResourceObjectScriptedThingBase@@@Z
+  00904860 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?AskHeroQuestion@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z
+  00904af0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?PlayCombatAnimation@CScriptGameResourceObjectScriptedThing@@UAEXABVCCharString@@_N11111@Z
+  00904ee0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThing@@UBE_NXZ
+  0090e5d0 RELOCATION_MATCH CAIStateGroup_BanditGossip::?Update@CAIStateGroup_BanditGossip@@MAEXXZ
+  0092e300 RELOCATION_MATCH CCreatureAction_GetInBed::??0CCreatureAction_GetInBed@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCAnimationEntry@@ABVCCharString@@JJ@Z
+  0092e810 RELOCATION_MATCH CCreatureAction_GetInBed::??0CCreatureAction_GetInBed@@QAE@ABV0@@Z
+  0093fcd0 RELOCATION_MATCH CAIStateGroup_VillageTaskSecuritySweep::?Update@CAIStateGroup_VillageTaskSecuritySweep@@UAEXXZ
+  009619c0 RELOCATION_MATCH CCreatureAction_BanditKingLunge::??0CCreatureAction_BanditKingLunge@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  0074ddf0 RELOCATION_MATCH CCreatureAction_OnGenerate::??_GCCreatureAction_OnGenerate@@UAEPAXI@Z
+addr       parity           behav  name
+006d5ae0   RELOCATION_MATCH PASS   GetCurrentStateGroupType
+00715110   RELOCATION_MATCH PASS   OnAdd
+00717d40   RELOCATION_MATCH PASS   CActionTalkToThing
+00718790   WARN STANDIN_LEAF ??_GCCreatureAction_ReloadMissileWeapon@@UAEPAXI@Z (catalog CCreatureAction_ReloadMissileWeapon::`scalar_deleting_destructor'; names another function)
+00718790   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00719b30   RELOCATION_MATCH PASS   operator=
+0071a430   RELOCATION_MATCH PASS   ~CActionTalkBase
+008b8590   RELOCATION_MATCH PASS   CCreatureAction_UnsheatheWeapons
+008c1f70   RELOCATION_MATCH PASS   Initialise
+008fd3dc   MATCH            PASS   IsTimingCritical
+009039d0   RELOCATION_MATCH PASS   CScriptGameResourceObjectScriptedThing
+00903d60   RELOCATION_MATCH PASS   FireProjectileWeaponAtTarget
+00904380   RELOCATION_MATCH PASS   WaitWhilePerformingTasks
+009046a0   RELOCATION_MATCH PASS   Speak
+00904940   RELOCATION_MATCH PASS   PerformExpression
+00904bd0   RELOCATION_MATCH PASS   PlayLoopingAnimation
+00904f60   RELOCATION_MATCH PASS   UnsheatheWeapons
+0092c520   RELOCATION_MATCH PASS   IsInSleepTime
+0092e3e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0093ef30   RELOCATION_MATCH PASS   InitCreaturePosition
+00957170   RELOCATION_MATCH PASS   CCreatureAction_BriarRoseShotFarInto
+00961a50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c38b0   RELOCATION_MATCH PASS   CCombatAction_WillForcePushInto
+
+WINS: 22
+  006d5ae0 RELOCATION_MATCH CThingAICreature::?GetCurrentStateGroupType@CThingAICreature@@QBE?AW4EAIStateGroupType@@XZ
+  00715110 RELOCATION_MATCH NTCScriptedControl::CActionFireProjectileWeapon::?OnAdd@CActionFireProjectileWeapon@NTCScriptedControl@@UAEXXZ
+  00717d40 RELOCATION_MATCH NTCScriptedControl::CActionTalkToThing::??0CActionTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@PBD1ABVCCharString@@22_N3@Z
+  00718790 RELOCATION_MATCH CCreatureAction_ReloadMissileWeapon::??_GCCreatureAction_ReloadMissileWeapon@@UAEPAXI@Z
+  00719b30 RELOCATION_MATCH std::vector<std::pair<float, CCharString>, std::allocator<std::pair<float, CCharString>>>::??4?$vector@U?$pair@MVCCharString@@@std@@V?$allocator@U?$pair@MVCCharString@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  0071a430 RELOCATION_MATCH NTCScriptedControl::CActionTalkBase::??1CActionTalkBase@NTCScriptedControl@@UAE@XZ
+  008b8590 RELOCATION_MATCH CCreatureAction_UnsheatheWeapons::??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z
+  008c1f70 RELOCATION_MATCH CCreatureAction_BriarRoseInvulnerableTeleport::?Initialise@CCreatureAction_BriarRoseInvulnerableTeleport@@UAEXXZ
+  008fd3dc MATCH CAIStateGroup_MinionGossip::?IsTimingCritical@CAIStateGroup_MinionGossip@@UBE_NXZ
+  009039d0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@AAVCThing@@JW4EScriptAIPriority@@@Z
+  00903d60 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
+  00904380 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThing@@UAEXXZ
+  009046a0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?Speak@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z
+  00904940 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?PerformExpression@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@ABVCCharString@@@Z
+  00904bd0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThing@@UAEXABVCCharString@@J_N111111@Z
+  00904f60 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?UnsheatheWeapons@CScriptGameResourceObjectScriptedThing@@UAEXXZ
+  0092c520 RELOCATION_MATCH CAIStateGroup_MinionSleep::?IsInSleepTime@CAIStateGroup_MinionSleep@@QBE_NXZ
+  0092e3e0 RELOCATION_MATCH CCreatureAction_GetInBed::??_GCCreatureAction_GetInBed@@UAEPAXI@Z
+  0093ef30 RELOCATION_MATCH CAIStateGroup_VillageTaskPatrol::?InitCreaturePosition@CAIStateGroup_VillageTaskPatrol@@UAE_NXZ
+  00957170 RELOCATION_MATCH CCreatureAction_BriarRoseShotFarInto::??0CCreatureAction_BriarRoseShotFarInto@@QAE@AAVCThingCreatureBase@@0@Z
+  00961a50 RELOCATION_MATCH CCreatureAction_BanditKingLunge::??_GCCreatureAction_BanditKingLunge@@UAEPAXI@Z
+  008c38b0 RELOCATION_MATCH CCombatAction_WillForcePushInto::??0CCombatAction_WillForcePushInto@@QAE@AAVCThingCreatureBase@@@Z
+addr       parity           behav  name
+00711fe0   MATCH            PASS   OnAdd
+00717aa0   RELOCATION_MATCH PASS   CActionTalkToThing
+00718650   RELOCATION_MATCH PASS   CCreatureAction_AimMissileWeapon
+00719470   RELOCATION_MATCH PASS   operator=
+00719e80   RELOCATION_MATCH PASS   operator=
+0085b8a0   MATCH            PASS   IsPreventingNormalMovement
+008b8820   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e5030   RELOCATION_MATCH PASS   Clone
+00903710   RELOCATION_MATCH PASS   CScriptGameResourceObjectScriptedThing
+00903ac0   RELOCATION_MATCH PASS   ~CScriptGameResourceObjectScriptedThing
+009040f0   RELOCATION_MATCH PASS   IsFollowActionRunning
+00904430   RELOCATION_MATCH PASS   Wait
+00904780   RELOCATION_MATCH PASS   Speak
+009049f0   RELOCATION_MATCH PASS   PlayAnimation
+00904e20   RELOCATION_MATCH PASS   DropGenericBox
+00905320   MATCH            PASS   IsNull
+0092da20   RELOCATION_MATCH PASS   Update
+0092e7e0   RELOCATION_MATCH PASS   Clone
+0093f3c0   RELOCATION_MATCH PASS   Update
+00957320   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00974110   RELOCATION_MATCH PASS   Summon
+008c3b50   WARN STANDIN_LEAF ??_GCCombatAction_WillForcePushInto@@UAEPAXI@Z (catalog CCombatAction_WillForcePushInto::`scalar_deleting_destructor'; names another function)
+008c3b50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 22
+  00711fe0 MATCH CTCScriptedControl::CActionBase::?OnAdd@CActionBase@CTCScriptedControl@@UAEXXZ
+  00717aa0 RELOCATION_MATCH NTCScriptedControl::CActionTalkToThing::??0CActionTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@PBD1W4ETextGroupSelectionMethod@@_N33@Z
+  00718650 RELOCATION_MATCH CCreatureAction_AimMissileWeapon::??0CCreatureAction_AimMissileWeapon@@QAE@AAVCThingCreatureBase@@@Z
+  00719470 RELOCATION_MATCH std::vector<std::pair<float, EConversationAttitude>, std::allocator<std::pair<float, EConversationAttitude>>>::??4?$vector@U?$pair@MW4EConversationAttitude@@@std@@V?$allocator@U?$pair@MW4EConversationAttitude@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  00719e80 RELOCATION_MATCH CSubtitledMessage::??4CSubtitledMessage@@QAEAAV0@ABV0@@Z
+  0085b8a0 MATCH CCreatureActionHeroJump::?IsPreventingNormalMovement@CCreatureActionHeroJump@@UBE_NXZ
+  008b8820 RELOCATION_MATCH CCreatureAction_UnsheatheWeapons::??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z
+  008e5030 RELOCATION_MATCH CCreatureAction_ForcePushOutOf::?Clone@CCreatureAction_ForcePushOutOf@@UBEPAVCCreatureActionBase@@XZ
+  00903710 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z
+  00903ac0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::??1CScriptGameResourceObjectScriptedThing@@UAE@XZ
+  009040f0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?IsFollowActionRunning@CScriptGameResourceObjectScriptedThing@@UBE_NABVCScriptThing@@@Z
+  00904430 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?Wait@CScriptGameResourceObjectScriptedThing@@UAEXM@Z
+  00904780 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?Speak@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z
+  009049f0 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?PlayAnimation@CScriptGameResourceObjectScriptedThing@@UAEXABVCCharString@@_N111111@Z
+  00904e20 RELOCATION_MATCH CScriptGameResourceObjectScriptedThing::?DropGenericBox@CScriptGameResourceObjectScriptedThing@@UAEXXZ
+  00905320 MATCH CScriptGameResourceObjectScriptedThing::?IsNull@CScriptGameResourceObjectScriptedThing@@UBE_NXZ
+  0092da20 RELOCATION_MATCH CAIStateGroup_MinionSleep::?Update@CAIStateGroup_MinionSleep@@UAEXXZ
+  0092e7e0 RELOCATION_MATCH CCreatureAction_GetInBed::?Clone@CCreatureAction_GetInBed@@UBEPAVCCreatureActionBase@@XZ
+  0093f3c0 RELOCATION_MATCH CAIStateGroup_VillageTaskPatrol::?Update@CAIStateGroup_VillageTaskPatrol@@UAEXXZ
+  00957320 RELOCATION_MATCH CCreatureAction_BriarRoseShotFarInto::??_GCCreatureAction_BriarRoseShotFarInto@@UAEPAXI@Z
+  00974110 RELOCATION_MATCH CAIStateGroup_JackOfBladesBase::?Summon@CAIStateGroup_JackOfBladesBase@@IAEXJ_N@Z
+  008c3b50 RELOCATION_MATCH CCombatAction_WillForcePushInto::??_GCCombatAction_WillForcePushInto@@UAEPAXI@Z

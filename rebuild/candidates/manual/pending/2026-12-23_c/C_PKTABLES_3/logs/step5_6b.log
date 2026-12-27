@@ -1,0 +1,304 @@
+step4 regrade 210 / 210
+CALLTARGETS C_PKTABLES_3: 421 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 74 funclet rows left out
+ROWDATA C_PKTABLES_3: 185 rows read, 1 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_PKTABLES_3 185 objects
+step5 C_PKTABLES_3 185 rows done
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 109 new selves (orphan cache census)
+strong-definition pre-check: 185 row objects, 408 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 183 new selves (0 homes define no copy, 0 anonymous-namespace), 32854 candidate objects read (14 landed compiled, 0 not compilable), 635 define the self: 635 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00c15090 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCInstanceRegistry@@QAEPAXI@Z
+SELECTION_CHANGE 00c150b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCResourceRegistry@@QAEPAXI@Z
+SELECTION_CHANGE 00c2acd0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c2ace0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c2acf0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAE@XZ
+SELECTION_CHANGE 00c2b170 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAE@XZ
+SELECTION_CHANGE 00c2b220 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CResourceSoundList@@UAE@XZ
+SELECTION_CHANGE 00c2b380 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CResourceKeyIndex@@UAE@XZ
+SELECTION_CHANGE 00c2b4e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CResourceOwnerIndex@@UAE@XZ
+SELECTION_CHANGE 00c2b640 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCResourceSoundList@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b660 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCResourceKeyIndex@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b680 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCResourceOwnerIndex@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b810 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b850 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b890 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b8d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b8f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CGridCursorList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c2b940 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CGridCursorList@@UAE@XZ
+SELECTION_CHANGE 00c2b990 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CResourceSoundList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c2b9e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CResourceKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c2ba30 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CResourceOwnerIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c2ba80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCGridCursorList@@UAEPAXI@Z
+SELECTION_CHANGE 00c2bfa0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAE@XZ
+SELECTION_CHANGE 00c2c0c0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAE@XZ
+SELECTION_CHANGE 00c2c170 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEmitterKeyIndex@@UAE@XZ
+SELECTION_CHANGE 00c2c2d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterKeyIndex@@UAEPAXI@Z
+SELECTION_CHANGE 00c2c420 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c2c460 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c2c480 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEmitterSourceIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c2c4d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEmitterSourceIndex@@UAE@XZ
+SELECTION_CHANGE 00c2c520 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEmitterKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c2c570 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterSourceIndex@@UAEPAXI@Z
+SELECTION_CHANGE 00c2f970 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c2fff0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c302b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSampleHeaderList@@UAE@XZ
+SELECTION_CHANGE 00c303a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSampleHeaderList@@UAEPAXI@Z
+SELECTION_CHANGE 00c30400 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSampleHeaderList@@QAE@J@Z
+SELECTION_CHANGE 00c304f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0?$CRecordList@USSampleHeader@@@@QAE@XZ
+SELECTION_CHANGE 00c30550 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1?$CRecordList@USSampleHeader@@@@QAE@XZ
+SELECTION_CHANGE 00c30bd0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c30db0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c30dd0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CLoadMessageList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c30e20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CLoadMessageList@@UAE@XZ
+SELECTION_CHANGE 00c30e70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCLoadMessageList@@UAEPAXI@Z
+SELECTION_CHANGE 00c368b0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAE@XZ
+SELECTION_CHANGE 00c36a90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c36ab0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAllocationRegistry@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c36b00 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAllocationRegistry@@UAE@XZ
+SELECTION_CHANGE 00c36b50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAllocationRegistry@@UAEPAXI@Z
+SELECTION_CHANGE 00c37460 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRUnkeyedList@UCResourceWorld@@@@UAE@XZ
+SELECTION_CHANGE 00c37470 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CResourceWorldList@@UAE@XZ
+SELECTION_CHANGE 00c376c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCResourceWorldList@@UAEPAXI@Z
+SELECTION_CHANGE 00c37700 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRUnkeyedList@UCResourceWorld@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c37720 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CResourceWorldList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c37f20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreateEntryVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c38060 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAE@XZ
+SELECTION_CHANGE 00c38240 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c38260 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAmbientSourceList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c382b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAmbientSourceList@@UAE@XZ
+SELECTION_CHANGE 00c38300 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientSourceList@@UAEPAXI@Z
+SELECTION_CHANGE 00c3ade0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c3afd0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c3aff0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CDriverIndexList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c3b040 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CDriverIndexList@@UAE@XZ
+SELECTION_CHANGE 00c3b090 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDriverIndexList@@UAEPAXI@Z
+SELECTION_CHANGE 00c452c0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ
+SELECTION_CHANGE 00c45640 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRUnkeyedList@UCSoundResource@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c45700 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAmbientSoundList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c45750 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAmbientSoundList@@UAE@XZ
+SELECTION_CHANGE 00c457c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientSoundList@@UAEPAXI@Z
+SELECTION_CHANGE 00c478d0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ
+SELECTION_CHANGE 00c47cf0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c47db0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAmbientChannelList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c47e00 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAmbientChannelList@@UAE@XZ
+SELECTION_CHANGE 00c47e70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientChannelList@@UAEPAXI@Z
+SELECTION_CHANGE 012136d0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CResourceSoundList@@UAE@XZ
+SELECTION_CHANGE 012136f0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CResourceKeyIndex@@UAE@XZ
+SELECTION_CHANGE 01213710 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CResourceOwnerIndex@@UAE@XZ
+SELECTION_CHANGE 01213730 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CGridCursorList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213750 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CGridCursorList@@UAE@XZ
+SELECTION_CHANGE 01213770 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CResourceSoundList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213790 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CResourceKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012137b0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CResourceOwnerIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213890 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CEmitterKeyIndex@@UAE@XZ
+SELECTION_CHANGE 012138b0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CEmitterSourceIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012138d0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CEmitterSourceIndex@@UAE@XZ
+SELECTION_CHANGE 012138f0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CEmitterKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213dd0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CSampleHeaderList@@UAE@XZ
+SELECTION_CHANGE 01213e30 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CSampleHeaderList@@QAE@J@Z
+SELECTION_CHANGE 01213e90 NODUPLICATES -> ANY NOT STATED (template) ??0?$CRecordList@USSampleHeader@@@@QAE@XZ
+SELECTION_CHANGE 01213e98 NODUPLICATES -> ANY NOT STATED (template) ??0?$CRecordList@USSampleHeader@@@@QAE@XZ
+SELECTION_CHANGE 01213eb0 NODUPLICATES -> ANY NOT STATED (template) ??1?$CRecordList@USSampleHeader@@@@QAE@XZ
+SELECTION_CHANGE 01213eb8 NODUPLICATES -> ANY NOT STATED (template) ??1?$CRecordList@USSampleHeader@@@@QAE@XZ
+SELECTION_CHANGE 01213ff0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CLoadMessageList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01214010 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CLoadMessageList@@UAE@XZ
+SELECTION_CHANGE 012144d0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CAllocationRegistry@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012144f0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CAllocationRegistry@@UAE@XZ
+SELECTION_CHANGE 012145e0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CResourceWorldList@@UAE@XZ
+SELECTION_CHANGE 01214640 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CResourceWorldList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01214710 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CAmbientSourceList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01214730 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CAmbientSourceList@@UAE@XZ
+SELECTION_CHANGE 01214d30 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CDriverIndexList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01214d50 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CDriverIndexList@@UAE@XZ
+SELECTION_CHANGE 012154a0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CAmbientSoundList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012154c0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CAmbientSoundList@@UAE@XZ
+SELECTION_CHANGE 01215790 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CAmbientChannelList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012157b0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CAmbientChannelList@@UAE@XZ
+SELECTION_CHANGE summary: 185 rows measured, 78 unchanged, 107 changed, 0 not measured
+ 
+00c2a8c0 as recorded in VT_ACCEPT.tsv
+00c2acd0 as recorded in VT_ACCEPT.tsv
+00c2ace0 as recorded in VT_ACCEPT.tsv
+00c2acf0 as recorded in VT_ACCEPT.tsv
+00c2b170 as recorded in VT_ACCEPT.tsv
+00c2b220 as recorded in VT_ACCEPT.tsv
+00c2b380 as recorded in VT_ACCEPT.tsv
+00c2b4e0 as recorded in VT_ACCEPT.tsv
+00c2b640 as recorded in VT_ACCEPT.tsv
+00c2b660 as recorded in VT_ACCEPT.tsv
+00c2b680 as recorded in VT_ACCEPT.tsv
+00c2b810 as recorded in VT_ACCEPT.tsv
+00c2b850 as recorded in VT_ACCEPT.tsv
+00c2b890 as recorded in VT_ACCEPT.tsv
+00c2b8d0 as recorded in VT_ACCEPT.tsv
+00c2b8f0 as recorded in VT_ACCEPT.tsv
+00c2b940 as recorded in VT_ACCEPT.tsv
+00c2b990 as recorded in VT_ACCEPT.tsv
+00c2b9e0 as recorded in VT_ACCEPT.tsv
+00c2ba30 as recorded in VT_ACCEPT.tsv
+00c2ba80 as recorded in VT_ACCEPT.tsv
+00c2bd90 as recorded in VT_ACCEPT.tsv
+00c2bfa0 as recorded in VT_ACCEPT.tsv
+00c2c0c0 as recorded in VT_ACCEPT.tsv
+00c2c170 as recorded in VT_ACCEPT.tsv
+00c2c2d0 as recorded in VT_ACCEPT.tsv
+00c2c420 as recorded in VT_ACCEPT.tsv
+00c2c460 as recorded in VT_ACCEPT.tsv
+00c2c480 as recorded in VT_ACCEPT.tsv
+00c2c4d0 as recorded in VT_ACCEPT.tsv
+00c2c520 as recorded in VT_ACCEPT.tsv
+00c2c570 as recorded in VT_ACCEPT.tsv
+00c2f970 as recorded in VT_ACCEPT.tsv
+00c2fff0 as recorded in VT_ACCEPT.tsv
+00c302b0 as recorded in VT_ACCEPT.tsv
+00c303a0 as recorded in VT_ACCEPT.tsv
+00c30400 as recorded in VT_ACCEPT.tsv
+00c304f0 as recorded in VT_ACCEPT.tsv
+00c308f0 as recorded in VT_ACCEPT.tsv
+00c30bd0 as recorded in VT_ACCEPT.tsv
+00c30db0 as recorded in VT_ACCEPT.tsv
+00c30dd0 as recorded in VT_ACCEPT.tsv
+00c30e20 as recorded in VT_ACCEPT.tsv
+00c30e70 as recorded in VT_ACCEPT.tsv
+00c364a0 as recorded in VT_ACCEPT.tsv
+00c368b0 as recorded in VT_ACCEPT.tsv
+00c36a90 as recorded in VT_ACCEPT.tsv
+00c36ab0 as recorded in VT_ACCEPT.tsv
+00c36b00 as recorded in VT_ACCEPT.tsv
+00c36b50 as recorded in VT_ACCEPT.tsv
+00c372c0 as recorded in VT_ACCEPT.tsv
+00c37460 as recorded in VT_ACCEPT.tsv
+00c37470 as recorded in VT_ACCEPT.tsv
+00c376c0 as recorded in VT_ACCEPT.tsv
+00c37700 as recorded in VT_ACCEPT.tsv
+00c37720 as recorded in VT_ACCEPT.tsv
+00c37c90 as recorded in VT_ACCEPT.tsv
+00c38060 as recorded in VT_ACCEPT.tsv
+00c38240 as recorded in VT_ACCEPT.tsv
+00c38260 as recorded in VT_ACCEPT.tsv
+00c382b0 as recorded in VT_ACCEPT.tsv
+00c38300 as recorded in VT_ACCEPT.tsv
+00c3abf0 as recorded in VT_ACCEPT.tsv
+00c3ade0 as recorded in VT_ACCEPT.tsv
+00c3afd0 as recorded in VT_ACCEPT.tsv
+00c3aff0 as recorded in VT_ACCEPT.tsv
+00c3b040 as recorded in VT_ACCEPT.tsv
+00c3b090 as recorded in VT_ACCEPT.tsv
+00c452c0 as recorded in VT_ACCEPT.tsv
+00c45640 as recorded in VT_ACCEPT.tsv
+00c45700 as recorded in VT_ACCEPT.tsv
+00c45750 as recorded in VT_ACCEPT.tsv
+00c457c0 as recorded in VT_ACCEPT.tsv
+00c478d0 as recorded in VT_ACCEPT.tsv
+00c47cf0 as recorded in VT_ACCEPT.tsv
+00c47db0 as recorded in VT_ACCEPT.tsv
+00c47e00 as recorded in VT_ACCEPT.tsv
+00c47e70 as recorded in VT_ACCEPT.tsv
+012135cf as recorded in VT_ACCEPT.tsv
+012135d7 as recorded in VT_ACCEPT.tsv
+012135e2 as recorded in VT_ACCEPT.tsv
+012135ea as recorded in VT_ACCEPT.tsv
+012135f5 as recorded in VT_ACCEPT.tsv
+012135fd as recorded in VT_ACCEPT.tsv
+01213608 as recorded in VT_ACCEPT.tsv
+012136d0 as recorded in VT_ACCEPT.tsv
+012136f0 as recorded in VT_ACCEPT.tsv
+01213710 as recorded in VT_ACCEPT.tsv
+01213730 as recorded in VT_ACCEPT.tsv
+01213750 as recorded in VT_ACCEPT.tsv
+01213770 as recorded in VT_ACCEPT.tsv
+01213790 as recorded in VT_ACCEPT.tsv
+012137b0 as recorded in VT_ACCEPT.tsv
+01213823 as recorded in VT_ACCEPT.tsv
+0121382b as recorded in VT_ACCEPT.tsv
+01213836 as recorded in VT_ACCEPT.tsv
+01213890 as recorded in VT_ACCEPT.tsv
+012138b0 as recorded in VT_ACCEPT.tsv
+012138d0 as recorded in VT_ACCEPT.tsv
+012138f0 as recorded in VT_ACCEPT.tsv
+01213dd0 as recorded in VT_ACCEPT.tsv
+01213e30 as recorded in VT_ACCEPT.tsv
+01213e90 as recorded in VT_ACCEPT.tsv
+01213e98 as recorded in VT_ACCEPT.tsv
+01213fa2 as recorded in VT_ACCEPT.tsv
+01213ff0 as recorded in VT_ACCEPT.tsv
+01214010 as recorded in VT_ACCEPT.tsv
+0121446d as recorded in VT_ACCEPT.tsv
+01214475 as recorded in VT_ACCEPT.tsv
+012144d0 as recorded in VT_ACCEPT.tsv
+012144f0 as recorded in VT_ACCEPT.tsv
+012145b6 as recorded in VT_ACCEPT.tsv
+012145be as recorded in VT_ACCEPT.tsv
+012145e0 as recorded in VT_ACCEPT.tsv
+01214640 as recorded in VT_ACCEPT.tsv
+01214699 as recorded in VT_ACCEPT.tsv
+012146a4 as recorded in VT_ACCEPT.tsv
+012146ac as recorded in VT_ACCEPT.tsv
+01214710 as recorded in VT_ACCEPT.tsv
+01214730 as recorded in VT_ACCEPT.tsv
+01214d30 as recorded in VT_ACCEPT.tsv
+01214d50 as recorded in VT_ACCEPT.tsv
+01214d70 as recorded in VT_ACCEPT.tsv
+012154a0 as recorded in VT_ACCEPT.tsv
+012154c0 as recorded in VT_ACCEPT.tsv
+01215790 as recorded in VT_ACCEPT.tsv
+012157b0 as recorded in VT_ACCEPT.tsv
+step6 C_PKTABLES_3: 164 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0
+00c2a8c0	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+00c2a8c0	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c2acd0	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+00c2ace0	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c2acf0	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c2b220	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+00c2b380	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c2b4e0	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c2b640	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+00c2b660	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c2b680	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c2b850	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+00c2b890	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c2b8d0	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c2b990	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+00c2b9e0	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c2ba30	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c372c0	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c37460	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c37470	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c376c0	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c37700	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c37720	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+00c452c0	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+00c45640	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+00c45700	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+00c45750	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+00c457c0	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+012135cf	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+012135cf	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+012135d7	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+012135d7	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+012135e2	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+012135e2	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+012135ea	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+012135ea	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+012135f5	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+012135f5	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+012135fd	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+012135fd	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+01213608	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+01213608	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+012136d0	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+012136f0	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+01213710	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+01213770	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+01213790	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+012137b0	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+012145b6	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+012145be	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+012145e0	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+01214640	NONAME	00c2af00	CALL ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ	Fable.exe calls 00c2acb0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
+012154a0	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
+012154c0	NONAME	00c2adf0	CALL ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ	Fable.exe calls 00c2aca0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z

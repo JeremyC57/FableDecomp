@@ -1,0 +1,87 @@
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_CTCInventoryTrade_0059eb0c.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_CTCInventoryTrade_0059eb0c.cpp
+@@ -1,14 +1,13 @@
+-// CTCInventoryTrade::CTCInventoryTrade(CThing* thing) -- constructor: inventory base and hero-information-screen base, own vtables, empty trade containers, cleared counters, no warning and no trophy use pending, an empty special-item string and no open trade menu
+-// Leaf: ??0CTCInventoryTrade
++// CTCInventoryTrade::CTCInventoryTrade(CThing& thing) -- constructor: inventory base and hero-information-screen base, own vtables, empty trade containers, cleared counters, no warning and no trophy use pending, an empty special-item string and no open trade menu
++// Leaf: ??0CTCInventoryTrade@@QAE@AAVCThing@@@Z
+ // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
+ //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
+ //   0x005BFF07 ??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z (was ??0CTCInventoryBase@NInventory@@QAE@PAVCThing@@@Z)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0059EB0C, 316 bytes (`ret 4`); the manifest row says "CTCVillage::CTCVillage"
+ // (wrong: the two vtable stores are CTCInventoryTrade's primary 0x01253034 and its NHeroInformationScreens::CBase side
+ // 0x0125301C at +0x130, as in the landed dtor 0x0059EC48 that follows it).
+-// Callees: NInventory::CTCInventoryBase::CTCInventoryBase(CThing*) 0x005BFF07; NHeroInformationScreens::CBase::CBase()
+-//          0x0066E734; list<long>::list(const allocator&) 0x0042AB58; the STLport map default ctors (manifest
+-//          "CDisplayManager::CopyBackBufferToTexture" is propagated across the byte twins): CComponent-to-(long, long)
++// Callees: NInventory::CTCInventoryBase::CTCInventoryBase(CThing&) 0x005BFF07; NHeroInformationScreens::CBase::CBase()
++//          0x0066E734; list<long>::list(const allocator&) 0x0042AB58; the STLport map default ctors: CComponent-to-(long, long)
+ //          0x005B2706, CComponent-to-CList 0x005B2724, map<long, long> 0x004DF86C, CComponent-to-(CWideString, long)
+ //          0x005B2E6C, CComponent-to-CComponent 0x005B2747; CWideString() 0x0099AED0.
+ // Layout: the landed dtor's retail model (CTCInventoryBase 0x130 bytes, containers 12 bytes, list 4).
+@@ -18,19 +17,11 @@
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ class CThing;
+-namespace std {                                    // STLport 4.6 list<long>: its base constructor / destructor are out of line
+-template <class _Tp> class allocator { public: allocator() { } };   // empty; a user constructor (the temporary is not zero-filled)
+-template <class _Tp, class _Alloc> class _List_base {
+-public:
+-    void* _M_node;
+-    _List_base(const _Alloc&);                     // 0x0042AB58 for long
+-    ~_List_base();                                 // 0x0042AB73 for long
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
+-public:
+-    explicit list(const _Alloc& a = _Alloc()) : _List_base<_Tp, _Alloc>(a) { }
+-};
+-}
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
++#include "stlport/fable_map.h"
+ namespace NUISystem { class CComponent; }
+ 
+ struct SAllocator {                             // empty std::allocator stand-in
+@@ -42,12 +33,18 @@
+     void* _M_end_of_storage;
+     CPrimitiveHandleVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+ };
+-struct CComponentPairMap { void* _M_header; unsigned long _M_node_count; long _M_key_compare; CComponentPairMap(); };       // 0x005B2706
+-struct CComponentListMap { void* _M_header; unsigned long _M_node_count; long _M_key_compare; CComponentListMap(); };       // 0x005B2724
+-struct CLongLongMap { void* _M_header; unsigned long _M_node_count; long _M_key_compare; CLongLongMap(); };                 // 0x004DF86C
+-struct CComponentStringMap { void* _M_header; unsigned long _M_node_count; long _M_key_compare; CComponentStringMap(); };   // 0x005B2E6C
+-struct CComponentMap { void* _M_header; unsigned long _M_node_count; long _M_key_compare; CComponentMap(); };               // 0x005B2747
+-class CWideString { public: void* m_pData; CWideString(); };                                                                      // 0x0099AED0
++namespace NUISystem { class CList; }
++class CWideString { public: void* m_pData; CWideString(); };       // 0x0099AED0
++typedef std::map<NUISystem::CComponent*, std::pair<long, long> > CComponentPairMap;
++template <> std::map<NUISystem::CComponent*, std::pair<long, long> >::map();   // 0x005B2706
++typedef std::map<NUISystem::CComponent*, NUISystem::CList* > CComponentListMap;
++template <> std::map<NUISystem::CComponent*, NUISystem::CList* >::map();   // 0x005B2724
++typedef std::map<long, long > CLongLongMap;
++template <> std::map<long, long >::map();   // 0x004DF86C
++typedef std::map<NUISystem::CComponent*, std::pair<CWideString, long> > CComponentStringMap;
++template <> std::map<NUISystem::CComponent*, std::pair<CWideString, long> >::map();   // 0x005B2E6C
++typedef std::map<NUISystem::CComponent*, NUISystem::CComponent* > CComponentMap;
++template <> std::map<NUISystem::CComponent*, NUISystem::CComponent* >::map();   // 0x005B2747
+ 
+ namespace NInventory {
+ class CTCInventoryBase {                        // retail sizeof 0x130
+@@ -105,12 +102,12 @@
+     NUISystem::CComponent* PTop_Level_List;     // +0x220
+     NUISystem::CComponent* PCurrentOpenTradeMenu;   // +0x224
+     float AccumFadeTime;                        // +0x228
+-    CTCInventoryTrade(CThing* thing);
++    CTCInventoryTrade(CThing& thing);
+     virtual void v00();
+ };
+ 
+-CTCInventoryTrade::CTCInventoryTrade(CThing* thing)
+-    : NInventory::CTCInventoryBase(*thing),
++CTCInventoryTrade::CTCInventoryTrade(CThing& thing)
++    : NInventory::CTCInventoryBase(thing),
+       WarningNeeded(false), TrophyUseNeeded(-1),
+       TotNumClothesToSell(0), TotNumWeaponsToSell(0), TotNumItemsToSell(0),
+       TotNumClothesToBuy(0), TotNumWeaponsToBuy(0), TotNumItemsToBuy(0),

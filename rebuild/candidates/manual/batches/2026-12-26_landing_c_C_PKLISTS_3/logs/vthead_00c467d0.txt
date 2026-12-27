@@ -1,0 +1,7 @@
+??_7CCellVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CNodeAllocator@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c467d0.obj ??_7CRegionCollector@@6B@ retail 012b7d64 slots 1 BAD notes 0
+  BOUND 012b7d64 from the landed bindings; stored by the instruction at 00c4682b, 00c469aa
+  0 BAD 00c466f0 ?Visit@CRegionCollector@@UAEXABUC2DVectorI@@@Z want ?Visit@CRegionCollector@@UAEXAAUC2DVectorI@@@Z
+  END next table 012b7d68 starts here, stored by the instruction at 00c469d6
+GATE2 BAD

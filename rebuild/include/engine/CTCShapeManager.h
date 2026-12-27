@@ -35,6 +35,10 @@ public:
     virtual ETCInterfaceType GetInterfaceType() const;
     virtual CCharString GetClassTypeName() const;
     bool IsPosInAnyShape(const C3DVector&) const;
+#ifdef FABLE_RETAIL_CTCSHAPEMANAGER_ISACTIVATED
+    // Opt-in (row 0x0075D8F0): FableWin.pdb ?IsActivated@CTCShapeManager@@QBE_NXZ, inline in retail (the row reads the byte at +0x1c in place).
+    bool IsActivated() const { return Activated; }
+#endif
 #ifdef FABLE_RETAIL_CTCSHAPEMANAGER_ONSERIALISE
     // Retail opt-in (wf9, row 0x00762BA0): the class's override of CTCBase slot 1, Ego_r.pdb 0x00773C30
     // ?OnSerialise@CTCShapeManager@@UAEXAAVCPersistContext@@_N@Z (public virtual; retail vtable 0x0126A2A4 slot 1 = 0x00762BA0).

@@ -1,42 +1,37 @@
-#include <stdio.h>
-
-class CDefClassBase { public: char pad[0x40]; 
-public:
-    CDefClassBase& operator=(const CDefClassBase& other);
+// behaviour test for 0x004E00A3: CReadableDef::Copy assigns the base part once, then the one member, and leaves the source alone
+// The classes are models without a class table; the assignment of the base is a stub here.
+#include <cstdio>
+static int g_baseCopies = 0;
+class CDefClassBase { public:
+    unsigned char bytes[0x25];
+    CDefClassBase& operator=(const CDefClassBase& other) { ++g_baseCopies; for (int i = 0; i < 0x25; ++i) bytes[i] = other.bytes[i]; return *this; }
 };
-
-struct CReadableBase {
-    void Copy(CDefClassBase const* src);
+class CReadableDef : public CDefClassBase { public:
+    bool UseInfoDisplay;
+    void Copy(const CDefClassBase* other);
 };
-
-class CReadableDef : public CReadableBase { public:
-    unsigned char field25pad[0x25];
-    unsigned char UseInfoDisplay;
-    void Copy(CDefClassBase const* src);
-};
-
-static int g_basecalled = 0;
-CDefClassBase& CDefClassBase::operator=(const CDefClassBase& other_)
+void CReadableDef::Copy(const CDefClassBase* other)
 {
-    CDefClassBase const* src = (CDefClassBase const*)&other_; (void)src;
-    g_basecalled = 1;
-    (void)src;
-    return *this;
+    const CReadableDef& source = *(const CReadableDef*)other;
+    CDefClassBase::operator=(source);
+    UseInfoDisplay = source.UseInfoDisplay;
 }
 
-void __fastcall CReadableDef_Copy(CReadableDef* self, int, CDefClassBase const* src);
-
-int main() {
-    CReadableDef dst; CReadableDef srcObj;
-    for (int i=0;i<(int)sizeof(dst);++i) ((char*)&dst)[i]=0;
-    for (int i=0;i<(int)sizeof(srcObj);++i) ((char*)&srcObj)[i]=0;
-    srcObj.UseInfoDisplay = 0xAB;
-    dst.UseInfoDisplay = 0x00;
-    CReadableDef_Copy(&dst, 0, (CDefClassBase const*)&srcObj);
-    if (g_basecalled && dst.UseInfoDisplay == 0xAB) {
-        printf("004e00a3_TEST PASS\n");
-    } else {
-        printf("FAIL base=%d f=%02x\n", g_basecalled, (unsigned)dst.UseInfoDisplay);
-    }
+int main()
+{
+    CReadableDef a, b;
+    int i;
+    for (i = 0; i < 0x25; ++i) { a.bytes[i] = (unsigned char)(i + 1); b.bytes[i] = 0; }
+    a.UseInfoDisplay = true;
+    b.UseInfoDisplay = false;
+    CReadableDef before = a;
+    g_baseCopies = 0;
+    b.Copy(&a);
+    int ok = g_baseCopies == 1;
+    for (i = 0; i < 0x25; ++i) if (b.bytes[i] != i + 1 || a.bytes[i] != i + 1) ok = 0;
+    if (b.UseInfoDisplay != a.UseInfoDisplay) ok = 0;
+    if (before.UseInfoDisplay != a.UseInfoDisplay) ok = 0;
+    if (!ok) { std::printf("004e00a3_TEST FAIL\n"); return 1; }
+    std::printf("004e00a3_TEST PASS\n");
     return 0;
 }

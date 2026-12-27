@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/81/CMap_InitGameMap_0081ee00.cpp
++++ b/rebuild/src/compiled/00/81/CMap_InitGameMap_0081ee00.cpp
+@@ -9,7 +9,8 @@
+ class CGameMap { public:                                  // 0x24 bytes
+     virtual ~CGameMap();                           // slot 0
+     unsigned char _body[0x20];
+-    CGameMap(CWorld* world, CMap* map, CGameMapInit* init);   // 0x006B7760
++private: friend class CMap;
++    CGameMap(CWorld& world, CMap& map, const CGameMapInit& init);   // 0x006B7760
+ };
+ class CMap { public:
+     unsigned char _pad[0x20];
+@@ -26,7 +27,7 @@
+ void CMap::InitGameMap()
+ {
+     CGameMapInit init = m_gameMapInit;
+-    CGameMap* map = new CGameMap(m_pWorld, this, &init);
++    CGameMap* map = new CGameMap(*m_pWorld, *this, init);
+     CGameMap* old = m_pGameMap;
+     m_pGameMap = map;
+     if (old)

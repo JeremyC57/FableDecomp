@@ -1,18 +1,11 @@
-// dynamic initializer for CStatic_01229560 g_CStatic_01229560_01229560 @ 0x01229560 -- has nothing to run for the constructor, then registers its destructor with atexit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121E440, oracle length 12 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x1229560 ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01229560
-// living at 0x01229560: it has nothing to run for the constructor and registers the
-// destructor thunk @ 0x01229560 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-// real identifier is not recoverable. One of 43 bodies of this shape.
-struct CStatic_01229560 {
-    // trivial default constructor: nothing observable runs before the atexit registration
-    ~CStatic_01229560();                // 0x00000000, reached through the atexit thunk
-};
+// `dynamic initializer for 'NAnimationEvents::PGameEventManager'' (0x013BABB4) -- the zero stores of its constructor are not needed for static storage; registers the exit destructor 0x01229560 with atexit
+// Leaf: _$E1
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121E440, 12 bytes.
+// Name: Ego_r.pdb animation_event_manager.obj and FableWin.pdb have `dynamic initializer for 'PGameEventManager''; second source: the landed 0x006F90B0 GetGameEventManager reads it (kit E4_STATICS_1).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#include "fable_string.h"
+#define FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE
+#include "engine/NAnimationEvents_CManager.h"
 
-CStatic_01229560 g_CStatic_01229560_01229560;
+CCountedPointer<NAnimationEvents::CManager> NAnimationEvents::PGameEventManager;   // 0x013BABB4

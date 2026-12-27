@@ -1,0 +1,14 @@
+symbol	address	reason
+?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	01215160	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3EE10.
+?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	00c3ee10	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3EE10.
+?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	0121516b	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3EE10.
+??0CSalMixerLimiter@@QAE@XZ	01215180	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3EFA0.
+??0CSalMixerLimiter@@QAE@XZ	00c3efa0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3EFA0.
+??0CSalMixerLimiter@@QAE@XZ	012151a0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3EFA0.
+??1CSalOutputOpenAL@@UAE@XZ	012162d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C577B0.
+??1CSalOutputOpenAL@@UAE@XZ	00c577b0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C577B0.
+??1CSalOutputMM@@UAE@XZ	01216310	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C5D790.
+??1CSalOutputMM@@UAE@XZ	00c5d790	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C5D790.
+??1CSalOutputMM@@UAE@XZ	01216318	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C5D790.
+??1CSalOutputNull@@UAE@XZ	012163b0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C5EEF0.
+??1CSalOutputNull@@UAE@XZ	00c5eef0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C5EEF0.

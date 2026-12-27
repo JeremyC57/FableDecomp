@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrimeFromSleep_CAIStateGroupMinionReactToCrimeFromSleep_00900b81.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupMinionReactToCrimeFromSleep_CAIStateGroupMinionReactToCrimeFromSleep_00900b81.cpp
+@@ -13,6 +13,7 @@
+ class CAIStateGroup_MinionReactToCrime : public CAIStateGroupBase {                   // RTTI CAIStateGroup_MinionReactToCrime : CAIStateGroupBase
+ public:
+     CAIStateGroup_MinionReactToCrime();                     // 0x00900B41 ??0CAIStateGroup_MinionReactToCrime@@QAE@XZ (Ego_r.pdb / FableWin.pdb)
++    virtual ~CAIStateGroup_MinionReactToCrime();   // 0x008FE094
+ };
+ 
+ class CAIStateGroup_MinionReactToCrimeFromSleep : public CAIStateGroup_MinionReactToCrime {      // vtable 0x0128C594

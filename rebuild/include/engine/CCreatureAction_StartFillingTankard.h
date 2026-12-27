@@ -17,11 +17,16 @@
 // Opt-in form (NF323 Q1 ruling; NF327, 2026-11-24): the generated flat header below is the default branch; a Clone TU defines FABLE_RETAIL_CCREATUREACTION_STARTFILLINGTANKARD_VIRTUAL_MODEL. Needs FABLE_RETAIL_CCREATUREACTIONBASE (the retail base).
 #include "engine/CCreatureActionBase.h"
 class CCreatureAction_StartFillingTankard : public CCreatureActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_STARTFILLINGTANKARD_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_StartFillingTankard(CThingCreatureBase& creature);   // 0x00842A80
+#endif
 public:
     virtual void PerformAction();
     virtual CCreatureActionBase * Clone() const;
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_StartFillingTankard) == 0xa8);
+FABLE_STATIC_ASSERT_AT(24, sizeof(CCreatureAction_StartFillingTankard) == 0xa8);
 #else
 
 #pragma pack(push, 1)

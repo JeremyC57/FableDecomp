@@ -1,0 +1,16 @@
+sections [('.text', '0x401000', '0xe2c000'), ('.rdata', '0x122d000', '0x147000'), ('.data', '0x1374000', '0x44000'), ('.idata', '0x143f000', '0x4000'), ('_PDATA', '0x1443000', '0x22000'), ('.rsrc', '0x1465000', '0x7000')]
+00C44BC0 tables stored: none
+00C44D80 tables stored: ["012B7BB4 slots ['00C44BC0', '00C45080', '00C44C40']"]
+00C44DC0 tables stored: none
+00C45070 tables stored: ["012B4150 slots ['00BFEA08', '00C2AB70', '00BFEA08']"]
+00C45080 tables stored: none
+words __purecall followed by no code address: 89 ; held by code: 9
+  0122ED84 held at ['00418F12'] previous word 0132D118
+  0125A4E8 held at ['005AB95F'] previous word 00BFEA08
+  0125C25C held at ['006972A4'] previous word 0133E7B8
+  0127232C held at ['00810DB2', '00810DC4', '00811922', '00811932', '0083A7BB', '0083AD92'] previous word 01346B34
+  01275908 held at ['0084FCC3'] previous word 01347E9C
+  0129B980 held at ['009D8BC4'] previous word 01355FA0
+  0129D280 held at ['00A3E324'] previous word 013577D4
+  012A1AF8 held at ['00B3AFD4', '00B3CB44'] previous word 0135B34C
+  01301C9C held at ['00F366AC', '00F366E8'] previous word 0135EBAC

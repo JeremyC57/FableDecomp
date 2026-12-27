@@ -1,0 +1,123 @@
+diff --git a/rebuild/include/engine/CParticle.h b/rebuild/include/engine/CParticle.h
+index 1808dbd..0bb6ba2 100644
+--- a/rebuild/include/engine/CParticle.h
++++ b/rebuild/include/engine/CParticle.h
+@@ -26,6 +26,11 @@ class CParticle:public CBaseClassNonCopyable {
+ public:
+  virtual void Delete();
+  virtual ~CParticle();
++#ifdef FABLE_RETAIL_CPARTICLE_CTOR   // opt-in (account C, 2026-12-27, row 0x00AF7A90): declarations only; the names stand in Ego_r.pdb and FableWin.pdb, which mark the constructor as written
++ CParticle();                                      // 0x00AF7A90
++ static void* FABLE_FASTCALL operator new(unsigned int);   // 0x00AF86C0, from the particle pool
++ static void FABLE_FASTCALL operator delete(void*);        // 0x00AF8650, back to the pool; called by the deleting destructor 0x00AF7B40
++#endif
+ #ifdef FABLE_RETAIL_CPARTICLE_UPDATE_ADD
+  // Original both-PDB members and donor02F42CD0..02F42E86.
+  void SetClosestAttractorDistance(float distance){ClosestAttractorDistance=distance;}
+diff --git a/rebuild/include/engine/CResourceList.h b/rebuild/include/engine/CResourceList.h
+index 669c5bd..f45d7f5 100644
+--- a/rebuild/include/engine/CResourceList.h
++++ b/rebuild/include/engine/CResourceList.h
+@@ -43,6 +43,9 @@ public:
+ #ifdef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+     unsigned long GetCurrentFrame() const {return CurrentFrame;}
+ #endif
++#ifdef FABLE_RETAIL_CRESOURCELIST_SETRESOURCEUNLOADDELAY   // opt-in (account C, 2026-12-27, row 0x00AF1670): FableWin.pdb and Ego_d.pdb, inline in Fable.exe (0x00AF16B0)
++    void SetResourceUnloadDelay(unsigned long delay) { UnloadDelay = delay; }
++#endif
+ private:
+ #ifdef FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
+     friend class CResource;
+diff --git a/rebuild/include/engine/CRightHandedSet.h b/rebuild/include/engine/CRightHandedSet.h
+index 353d81c..04677bd 100644
+--- a/rebuild/include/engine/CRightHandedSet.h
++++ b/rebuild/include/engine/CRightHandedSet.h
+@@ -48,6 +48,9 @@ class CRightHandedSet { protected: C3DVector Up,Forward; public: const C3DVector
+ #endif
+     // Chunk 739 (row 0x00B0CAD0): FableWin.pdb ?SetForward@CRightHandedSet@@QAEXABVC3DVector@@@Z / ?SetUp@...@QAEXABVC3DVector@@@Z
+     // (inline) and ?MakePerpendicular@CRightHandedSet@@QAEXXZ (out of line at 0x00A22E10, landed users 0x00B9DFC0 / 0x00BD2BC0).
++#ifdef FABLE_RETAIL_CRIGHTHANDEDSET_SETIDENTITY   // opt-in (account C, 2026-12-27, rows 0x00AF07A0 and 0x00AF0380): declaration only; FableWin.pdb, particle_emitter.obj
++    void SetIdentity();                                                  // 0x00AF07A0
++#endif
+ #ifdef FABLE_RETAIL_CRIGHTHANDEDSET_SET
+     CRightHandedSet(){}
+     void Set(const C3DVector& up,const C3DVector& forward){Up=up;Forward=forward;}
+diff --git a/b/rebuild/include/engine/NParticleEngine_CParticleDataBank.h b/rebuild/include/engine/NParticleEngine_CParticleDataBank.h
+new file mode 100644
+index 0000000..51fb9c9
+--- /dev/null
++++ b/rebuild/include/engine/NParticleEngine_CParticleDataBank.h
+@@ -0,0 +1,40 @@
++#ifndef FABLE_ENGINE_NPARTICLEENGINE_CPARTICLEDATABANK_H
++#define FABLE_ENGINE_NPARTICLEENGINE_CPARTICLEDATABANK_H
++// NParticleEngine::CParticleDataBank (Ego_r.pdb / FableWin.pdb, particle_data_bank.obj): the bank of particle emitters. Bases from Fable.exe:
++// CBankFileAsync at +0 (table 0x0129F38C, 21 slots) and CResourceBank at +0x164 (table 0x0129F380, one slot). Members and their order from
++// Ego_r.pdb; offsets as in Fable.exe (0x00AF1600 / 0x00AF1670: +0x1e0, +0x1ec, +0x210). Names, signatures and access from both PDBs.
++#include "rebuild_abi.h"
++#ifndef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#endif
++#ifndef FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCELIST
++#endif
++#include "engine/CBankFileAsync.h"
++#include "engine/CResourceBank.h"
++#include "engine/CArray.h"
++#include "engine/CSymbolMap.h"
++#include "engine/NParticleEngine_CParticleEmitterInfo.h"
++class CBankFileDataTypeCount;
++class CDataOutputStream;
++namespace NParticleEngine {
++class CParticleDataBank : public CBankFileAsync, public CResourceBank {
++public:
++    CParticleDataBank();                                                 // 0x00AF1670
++    virtual ~CParticleDataBank();                                        // 0x00AF1600, slot 0 0x00AF21E0
++    CParticleEmitterInfo* GetParticleEmitterInfo(unsigned long index);   // 0x00AF1280
++    virtual void Close();                                                // slot 5 0x00AF15B0
++protected:
++    virtual unsigned long GetDataFormatVersion();                        // slot 8 0x00AF11E0
++    virtual bool IsDiskFile(unsigned long, unsigned long);               // slot 17 0x00AF11F0
++    virtual void NotifyBankSize(unsigned long size, const CArray<CBankFileDataTypeCount>&);   // slot 10 0x00AF16E0
++    // Slot 20: six parameters, the base's function in slot 16 has another list, so this one stands in a slot of its own.
++    virtual void PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long, unsigned long, CDataOutputStream&, CDataOutputStream&);   // 0x00AF1200
++private:
++    CArray<CParticleEmitterInfo> ParticleEmitters;                       // +0x1e0
++    CSymbolMap                   GraphicSymbols;                         // +0x1ec
++    CSymbolMap                   MeshSymbols;                            // +0x210
++};
++FABLE_STATIC_ASSERT(sizeof(CParticleDataBank) == 0x234);
++}
++#endif
+diff --git a/rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h b/rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h
+index 0fb1a3f..1b5f29b 100644
+--- a/rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h
++++ b/rebuild/include/engine/NParticleEngine_CParticleEmitterInfo.h
+@@ -19,6 +19,10 @@ public:
+     class CEmitterData : public CResource {
+     public:
+         CEmitterData(CParticleEmitterInfo& owner);                       // 0x00AF19A0
++#ifdef FABLE_RETAIL_CPARTICLEEMITTERINFO_GETEMITTERTEMPLATE   // opt-in (account C, 2026-12-27, row 0x00AF1480): declarations only, names from both PDBs
++        void BeginLoading();                                             // 0x00AF1360
++        void BuildEmitterTemplate();                                     // 0x00AF12A0
++#endif
+         // The destructor is the compiler's own (??_G 0x00AF1BD0, slot 0).
+         virtual bool UnloadResource();                                   // slot 2 0x00AF1440
+         CCountedPointer<CBankFileAsyncData> FileData;                    // +0x1c
+@@ -26,11 +30,15 @@ public:
+         CParticleEmitterInfo*               Owner;                       // +0x2c
+     };
+     CParticleEmitterInfo() : Bank(0), Index(0) { }
++#ifdef FABLE_RETAIL_CPARTICLEEMITTERINFO_GETEMITTERTEMPLATE
++    bool GetEmitterTemplate(CCountedPointer<CParticleEmitter>& emitter_template, bool force_load);   // 0x00AF1480
++    void BeginLoading();                                                 // 0x00AF1550
++#endif
+     CIVCountedPointer<CEmitterData> Data;                                // +0x00
+     CParticleDataBank*              Bank;                                // +0x04
+     unsigned long                   Index;                               // +0x08
+ };
+-FABLE_STATIC_ASSERT(sizeof(CParticleEmitterInfo) == 0xc);
+-FABLE_STATIC_ASSERT(sizeof(CParticleEmitterInfo::CEmitterData) == 0x30);
++FABLE_STATIC_ASSERT_AT(33, sizeof(CParticleEmitterInfo) == 0xc);
++FABLE_STATIC_ASSERT_AT(34, sizeof(CParticleEmitterInfo::CEmitterData) == 0x30);
+ }
+ #endif

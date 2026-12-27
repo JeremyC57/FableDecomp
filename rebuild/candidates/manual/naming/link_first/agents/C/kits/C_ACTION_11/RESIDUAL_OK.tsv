@@ -1,0 +1,3 @@
+symbol	reason
+??1CPhysicsMeshInfo@@QAE@XZ	respell_batch: the text census greps `CPhysicsMeshInfo::~CPhysicsMeshInfo`, which also matches 22 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00693EF0
+??0CCreatureAction_SitDown@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@UCCountedPointer_CModeSitBase@@@Z	respell_batch: the text census greps `CCreatureAction_SitDown::CCreatureAction_SitDown`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008AB9D0

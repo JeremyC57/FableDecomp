@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_StartBlocking : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_STARTBLOCKING_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_StartBlocking(CThingCreatureBase& creature);   // 0x00855BE0
+#endif
 public:
     virtual void FinishAction();                                          // slot 4 0x008558D0 ?FinishAction@CCreatureAction_StartBlocking@@UAEXXZ
     virtual long GetAnimationTransitionInTime() const;                    // slot 8 0x00855D60 ?GetAnimationTransitionInTime@CCreatureAction_StartBlocking@@UBEJXZ
@@ -30,7 +35,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_StartBlocking) == 0x114);
+FABLE_STATIC_ASSERT_AT(33, sizeof(CCreatureAction_StartBlocking) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_StartBlocking {

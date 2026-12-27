@@ -1,0 +1,25 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00497850	CB2	self	self	hand_port	?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z	00497850	
+00497860	CB2	self	self	hand_port	?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z	00497860	
+00497870	CB2	self	self	hand_port	??_GCAProgressDisplay@@UAEPAXI@Z	00497870	
+00499ce0	CB2	self	self	hand_port	??0CProgressDisplay@@QAE@XZ	00499ce0	
+00499fb0	CB2	self	self	hand_port	??1CProgressDisplay@@UAE@XZ	00499fb0	
+0049b460	CB2	self	self	hand_port	?IsActive@CProgressDisplay@@UBE_NXZ	0049b460	
+0049cdd0	CB2	self	self	hand_port	??_GCNavigatorManagerExternalInterface@@UAEPAXI@Z	0049cdd0	
+004df365	CB2	self	self	hand_port	?OnInitialActivate@CTCObstacle@@UAEXXZ	004df365	
+004df3d4	CB2	self	self	hand_port	?GetTerrainHeightAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	004df3d4	
+004df46e	CB2	self	self	hand_port	?PeekNavigatorMaxSpeed@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	004df46e	
+004df47f	CB2	self	self	hand_port	?GetPNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	004df47f	
+004df507	CB2	self	self	hand_port	??_GCObstacleNavigatorExternalInterface@@UAEPAXI@Z	004df507	
+004df532	CB2	self	self	hand_port	??_GCNavigatorExternalInterface@@UAEPAXI@Z	004df532	
+006cdd50	CB2	self	self	hand_port	??1CGroundNavigatorExternalInterface@@UAE@XZ	006cdd50	
+006ce670	CB2	self	self	hand_port	??0CGroundNavigatorExternalInterface@@QAE@ABV0@@Z	006ce670	
+00a19c00	CB2	self	self	hand_port	??_GCANavQuadTreeNode@@UAEPAXI@Z	00a19c00	
+00a75c20	CB2	self	self	hand_port	??1CNavQuadTreeNode@@UAE@XZ	00a75c20	
+00a76370	CB2	self	self	hand_port	??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z	00a76370	
+00a76580	CB2	self	self	hand_port	??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEAAVCAFile@@@Z	00a76580	
+00a768c0	CB2	self	self	hand_port	??0CNavBlockedQuadTreeNode@@QAE@EE@Z	00a768c0	
+00a76a80	CB2	self	self	hand_port	??1CNavNavigableLeafNode@@UAE@XZ	00a76a80	
+00a772d0	CB2	self	self	hand_port	??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@_N@Z	00a772d0	
+00a7d900	CB2	self	self	hand_port	??_GCNavQuadTreeNode@@UAEPAXI@Z	00a7d900	
+00a80340	CB2	self	self	hand_port	??_GCNavNavigableLeafNode@@UAEPAXI@Z	00a80340	

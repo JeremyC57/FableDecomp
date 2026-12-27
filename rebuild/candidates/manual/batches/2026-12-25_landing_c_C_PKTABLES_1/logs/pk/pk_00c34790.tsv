@@ -1,0 +1,6 @@
+# leaf ??_GCPKRiffReader@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0StreamReader@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1StreamReader@@UAE@XZ
+EQ	EQ	00c34710	b,c	pickany	36	36	n	n	??_GStreamReader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CPKRiffReader@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	32	-	n	n	?MakeOne@?A0x660cc047@@YAPAVCPKRiffReader@@XZ

@@ -1,0 +1,69 @@
+action	symbol	target	witness	note
+delete	??0CMapLongComboMultiplierData@@QAE@XZ	004eb953	004eb9e8	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004eb9e8)
+delete	??0CMapLongDefString@@QAE@XZ	004df84e	004eb9e8	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004eb9e8)
+delete	??0CMapStatIncreasePerHitType@@QAE@XZ	004eb971	004eb9e8	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004eb9e8)
+delete	??0CMember_004df7ff@@QAE@XZ	004df7ff	004e0900	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004e0900)
+delete	??0CMember_005dd2e0@@QAE@XZ	005dd2e0	004ea1f0	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004ea1f0)
+delete	??0CPrerequisiteMap@@QAE@XZ	004df7d3	004e00bc	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004e00bc)
+delete	??1CAnimationSet@@QAE@XZ	00461f3b	0047367a	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (0046cdfc,0047367a)
+delete	??1CDefPointeeBase_Derived_004e27e0@@UAE@XZ	004e27e0	004e27e0	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004e27e0)
+delete	??4CBase_00471865@@QAEAAU0@ABU0@@Z	00471865	00471832	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (00471832)
+delete	?AutoTinyScalarDestructor_0045ce22@@YIXPAX@Z	0045ce22	0045ce06	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (0045ce06)
+delete	?CAppearanceModifierDef_dtor@CAppearanceModifierDef@@QAEXXZ	0045641a	004563fe	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004563fe)
+delete	?CExperienceDef_Destruct@@YIXPAX@Z	004e27e0	004e27c4	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004e27c4)
+delete	?CMember_dtor_00461f3b@@YIXPAUCMember@@@Z	00461f3b	004eba84	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004eba84)
+delete	?CMember_dtor_004dd159@@YIXPAUCMember@@@Z	004dd159	004e281f	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004e281f)
+delete	?CThingBuildingDef_Destruct@@YIXPAX@Z	00454b4c	00459321	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (00459321)
+delete	?Copy@SubMember@@QAEXPBU1@@Z	00471832	004ebbf2	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004ebbf2)
+delete	?CopyBase@CAnimatingObjectDef@@QAEXPBVCDefClassBase@@@Z	00431f10	004ebbf2	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004ebbf2)
+delete	?Dtor@CActionUseDef@@QAEXXZ	009fc550	0044f7c3	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (0044f7c3)
+delete	?Dtor@CSmashableDef@@QAEXXZ	009fc550	0044f78b	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (0044f78b)
+delete	?Dtor@CTavernGameDef@@QAEXXZ	004e108c	004e2d54	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004e2d54)
+delete	?HHQ_vtbl@@3HA	01230ba0	0045ce22	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (0045ce22)
+delete	?ListNode_AllocateNode_004dd0ee@@YGXK@Z	004db771	004dd0ee	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004dd0ee)
+delete	?ListNode_AllocateNode_004dd12f@@YGXK@Z	004db7be	004dd12f	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004dd12f)
+delete	?ListNode_AllocateNode_004dd233@@YGXK@Z	004db8d7	004dd233	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004dd233)
+delete	?ListNode_AllocateNode_004dd25d@@YGXK@Z	004db8fb	004dd25d	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004dd25d)
+delete	?TransferBinaryIn@CDefString@@QAEXPAVCMemoryDataInputStream@@@Z	0044fc00	006773f0	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (006773f0)
+delete	?_Rb_tree_004dd0ee@map_T_004df7d3@std@@QAEXPAD0@Z	004dd0ee	004df7d3	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004df7d3)
+delete	?_Rb_tree_004dd12f@map_T_004df7ff@std@@QAEXPAD0@Z	004dd12f	004df7ff	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004df7ff)
+delete	?_Rb_tree_004dd233@map_T_004eb953@std@@QAEXPAD0@Z	004dd233	004eb953	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004eb953)
+delete	?_Rb_tree_004dd25d@map_T_004eb971@std@@QAEXPAD0@Z	004dd25d	004eb971	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (004eb971)
+rewitness	?g_vtbl@@3HB	01230ba0	004e5eec	respell_batch C_DEFTAB_3G: the witness is respelt; 1 binders remain
+delete	@MemberB28_dtor@4	0045645d	0045ce22	respell_batch C_DEFTAB_3G: every binder of this spelling is respelt (0045ce22)
+add	??_GCSmashableDef@@UAEPAXI@Z	0044f78b	0044f78b	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 0044f78b
+add	??_GCActionUseDef@@UAEPAXI@Z	0044f7c3	0044f7c3	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 0044f7c3
+add	?Copy@CSmashableDef@@UAEXPBVCDefClassBase@@@Z	00453842	00453842	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 00453842
+add	?GetSizeofClass@CAppearanceModifierDef@@UAEKXZ	004546d5	004546d5	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004546d5
+add	?Transfer@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAEXAAVCPersistContext@@@Z	00455fa0	00455fa0	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 00455fa0
+add	?AreDefaultValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAE_NXZ	00455fa8	00455fa8	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 00455fa8
+add	?SetDefaulValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAEX_N@Z	00455fb4	00455fb4	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 00455fb4
+add	??_GCAppearanceModifierDef@@UAEPAXI@Z	004563fe	004563fe	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004563fe
+add	??1CAppearanceModifierDef@@UAE@XZ	0045641a	004563fe	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004563fe
+add	??_GCThingBuildingDef@@UAEPAXI@Z	00459321	00459321	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 00459321
+add	??_GCEntitySoundDef@@UAEPAXI@Z	0045ce06	0045ce06	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 0045ce06
+add	??1CEntitySoundDef@@UAE@XZ	0045ce22	0045ce06	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 0045ce06
+add	??4CAnimationVector@@QAEAAU0@ABU0@@Z	00471865	00471832	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 00471832
+add	??0?$_Rb_tree_base@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z	004db771	004db771	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004db771
+add	??0?$_Rb_tree_base@U?$pair@$$CBW4EClothingSuitPart@@J@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@@Z	004db7be	004db7be	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004db7be
+add	??0?$_Rb_tree_base@U?$pair@$$CBJVCComboMultiplierData@@@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@1@@Z	004db8d7	004db8d7	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004db8d7
+add	??0?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@1@@Z	004db8fb	004db8fb	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004db8fb
+add	??0?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@ABU?$less@W4EQuestCardPrerequisite@@@1@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z	004dd0ee	004dd0ee	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004dd0ee
+add	??0?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@ABU?$less@W4EClothingSuitPart@@@1@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@@Z	004dd12f	004dd12f	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004dd12f
+add	??0?$_Rb_tree@JU?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Select1st@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@1@@Z	004dd233	004dd233	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004dd233
+add	??0?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@@std@@QAE@ABU?$less@W4EDamageAttribute@@@1@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@1@@Z	004dd25d	004dd25d	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004dd25d
+add	??0?$map@W4EQuestCardPrerequisite@@JU?$less@W4EQuestCardPrerequisite@@@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@XZ	004df7d3	004df7d3	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004df7d3
+add	?GetSizeofClass@CExperienceDef@@UAEKXZ	004e088a	004e088a	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004e088a
+add	?GetSizeofClass@CHeroSuitDef@@UAEKXZ	004e091a	004e091a	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004e091a
+add	??_GCQuestCardDef@@UAEPAXI@Z	004e2349	004e2349	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004e2349
+add	??_GCExperienceDef@@UAEPAXI@Z	004e27c4	004e27c4	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004e27c4
+add	??1CExperienceDef@@UAE@XZ	004e27e0	004e27c4	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004e27c4
+add	??_GCHeroSuitDef@@UAEPAXI@Z	004e281f	004e281f	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004e281f
+add	??_GCTavernGameDef@@UAEPAXI@Z	004e2d54	004e2d54	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004e2d54
+add	??_GCWeaponDef@@UAEPAXI@Z	004e3d2e	004e3d2e	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004e3d2e
+add	??0?$map@JVCComboMultiplierData@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@3@@std@@QAE@XZ	004eb953	004eb953	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004eb953
+add	??0?$map@W4EDamageAttribute@@VCHeroStatIncreaseData@@U?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@4@@std@@QAE@XZ	004eb971	004eb971	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004eb971
+add	??_GCAnimatingObjectDef@@UAEPAXI@Z	004eba84	004eba84	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004eba84
+add	??_GCHeroExperienceDef@@UAEPAXI@Z	004ebb00	004ebb00	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004ebb00
+add	?Copy@CAnimatingObjectDef@@UAEXPBVCDefClassBase@@@Z	004ebbf2	004ebbf2	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 004ebbf2
+add	?Transfer@CActionUseDef@@UAEXAAVCPersistContext@@@Z	006773f0	006773f0	respell_batch C_DEFTAB_3G: the PDB spelling, bound by 006773f0

@@ -1,0 +1,8 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 2116 landed candidate objects
+orphan check: preprocessor cache 2211 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2116 hits (95 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CreateRetailBank@CBankFileManager@@AAEXABVCWideString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DumpToFile@CMemoryFile@@QAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Save@CChecksumCacheFile@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?WriteRecoveryFile@CBankFile@@AAEXKKK@Z: 1 landed objects define or reference it, 1 not cleared

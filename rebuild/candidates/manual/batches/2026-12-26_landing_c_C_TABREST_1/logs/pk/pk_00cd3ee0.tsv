@@ -1,0 +1,5 @@
+# leaf ?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z  source_a=yes  
+EQ	EQ	00cd3ec0	b,c	strong	22	22	n	n	??1CScriptDefinitionManager@@UAE@XZ
+EQ	EQ	00cd4330	b,c	pickany	43	43	n	n	??_GCScriptDefinitionManager@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	15	-	n	n	?ScriptDefinitionFileName@@YA?AVCWideString@@XZ
+EQ	EQ	00cd3f00	b,c	strong	55	55	n	n	??0CScriptDefinitionManager@@QAE@XZ

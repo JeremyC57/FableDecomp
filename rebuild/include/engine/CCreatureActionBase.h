@@ -67,6 +67,13 @@ public:
     // ??0CCreatureActionBase@@QAE@ABV0@@Z (public), out of line in retail at 0x0062EBC0 (landed row). Declaration only.
     CCreatureActionBase(const CCreatureActionBase& other);              // 0x0062EBC0
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTIONBASE_PRIORITYCTOR
+    // Opt-in (row 0x00857E40), off by default: Ego_r.pdb 0x0051B460 / FableWin.pdb 0x01DB5CB0 ??0CCreatureActionBase@@IAE@JJ@Z (protected), out of line in
+    // retail at 0x00693DC0. Declaration only, no layout change.
+protected:
+    CCreatureActionBase(long interruptionGroup, long interruptionPriority);   // 0x00693DC0
+public:
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
     // Opt-in (agent BEH4, 2026-12-06, run ctorref: row 0x008546C0 CCreatureAction_SpiritAttack's by-reference constructor): Ego_r.pdb 0x0051B2E0 +
     // FableWin.pdb 0x01DB5A50 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z (public; retail 0x00693C70, out of line,
@@ -338,6 +345,11 @@ public:
     void ReinitialiseActionID();                                         // 0x00692450
 private:
     static long StaticCurrentActionID;                                   // 0x013BA8B4
+#endif
+#ifdef FABLE_RETAIL_CCREATUREACTIONBASE_GETPCREATURE
+public:
+ // Opt-in (row 0x00871250): Ego_r.pdb and FableWin.pdb ?GetPCreature@CCreatureActionBase@@QAEPBVCThingCreatureBase@@XZ, inline in Fable.exe.
+ const CThingCreatureBase* GetPCreature() { return PCreature.Get(); }
 #endif
 protected:
  CIntelligentPointer<CThingCreatureBase> PCreature;

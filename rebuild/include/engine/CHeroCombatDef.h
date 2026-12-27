@@ -59,10 +59,12 @@ public:
  virtual void Transfer(CPersistContext & p0);
  CHeroCombatDef(const CHeroCombatDef & p0);
  CHeroCombatDef();
+#ifndef FABLE_RETAIL_CHEROCOMBATDEF_IMPLICIT_DTOR   // opt-in: both PDBs mark the destructor compiler-generated (0x00458B9D stores no class table)
  virtual ~CHeroCombatDef();
+#endif
  CHeroCombatDef & operator=(const CHeroCombatDef & p0);
 };
-FABLE_STATIC_ASSERT(sizeof(CHeroCombatDef)==328);
+FABLE_STATIC_ASSERT_AT(65, sizeof(CHeroCombatDef)==328);
 #else
 #include "engine/CParentDefClassBase.h"
 // Raw TPI0x14e2c CParentDefClassBase; original MeleeStrikeNumFramesPauseOnHeroStrike

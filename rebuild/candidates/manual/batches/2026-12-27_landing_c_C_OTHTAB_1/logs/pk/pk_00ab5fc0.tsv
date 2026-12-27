@@ -1,0 +1,4 @@
+# leaf ??1CKeyboardDX@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetDInput@CInputManagerDX@@QAEPAUIDirectInput8W@@XZ
+EQ	EQ	00ab64e0	b,c	strong	1293	1293	n	n	??0CKeyboardDX@@QAE@AAVCInputManagerDX@@_N@Z
+EQ	EQ	00ab6a50	b,c	pickany	62	62	n	y	??_GCKeyboardDX@@UAEPAXI@Z

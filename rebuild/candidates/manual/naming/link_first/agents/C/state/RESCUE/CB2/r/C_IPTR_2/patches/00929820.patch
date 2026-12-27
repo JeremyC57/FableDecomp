@@ -1,0 +1,147 @@
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardGreetPlayer_Update_00929820.cpp b/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardGreetPlayer_Update_00929820.cpp
+index 01454c5..a034d7c 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardGreetPlayer_Update_00929820.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardGreetPlayer_Update_00929820.cpp
+@@ -20,47 +20,28 @@
+ // local; the creature and tag-table locals are loaded ahead of the calls and the opinion manager comes through an inline
+ // accessor (the `mov ecx,eax` after the argument pushes).
+ // Name fix (agentNF23): SetPItem takes the PDB CBaseObject* (Ego_r.pdb / FableWin.pdb ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z, 0x00A01B90); the argument is cast to CBaseObject* as CIntelligentPointer<T>::SetPointer does.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "fable_compiler.h"
++#include "engine/ETCInterfaceType.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CDEFPOINTER
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+ class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CThing { public:
+-    unsigned char _pad0[0x20];
+-    unsigned long m_presentBits[9];             // +0x20
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad54[0x3d];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    bool HasTC(long interfaceType) const
+-    {
+-        unsigned long word = m_presentBits[interfaceType >> 5];
+-        return ((word >> (interfaceType & 31)) & 1) != 0;
+-    }
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        const bool& present = HasTC(interfaceType);
+-        if (present) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+-        }
+-        return present != 0;
+-    }
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
+-    {
+-        const bool& present = HasTC(interfaceType);
+-        if (present) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            const CInterfaceMap* map = &m_interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound(type);
+-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+-        }
+-        return present != 0;
+-    }
+-};
+-class CThingCreatureBase : public CThing { public: };
+-class CThingPlayerCreature : public CThingCreatureBase { public: };
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingPlayerCreature.h"
+ class CTCVillage { public:
+     unsigned char _pad[0xac];
+     long NextGreetFrame;                        // +0xAC
+@@ -106,25 +87,14 @@ public:
+     static long __fastcall GetFrame();   // 0x0049D870
+ };
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    void SetPItem(CBaseObject* item);          // 0x00A01B90
+-};
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThingCreatureBase* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
++#include "engine/CIntelligentPointer.h"
++class CThing;
++class CThingCreatureBase;
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+     CThingCreatureBase* PCreature;              // +0x18
+ };
++#include "engine/fable_ai_action_enums.h"
+ class CAIStateGroupBase { public:
+     virtual ~CAIStateGroupBase();
+     CAIBrain* PBrain;                           // +0x04
+@@ -133,8 +103,9 @@ protected:
+     const CWorld& PeekWorld() const;    // 0x008FCFA0
+ public:
+     void Terminate();                           // 0x008FCF40
+-    long AIAction_SpeakAISpeechToTarget(long repeat, CIntelligentPointerCreature speaker,
+-        CIntelligentPointerConstThing target, unsigned long speech, bool interrupt, long priority);   // 0x009812C0
++protected:
++    EAIActionReturn AIAction_SpeakAISpeechToTarget(EAIActionRepeat repeat, CIntelligentPointer<CThingCreatureBase> speaker,
++        CIntelligentPointer<const CThing> target, unsigned long speech, bool interrupt, long priority);   // 0x009812C0
+ };
+ struct CAIStateGroup_MinionGuardGreetPlayer : CAIStateGroupBase {
+     virtual void Update();
+@@ -143,15 +114,15 @@ struct CAIStateGroup_MinionGuardGreetPlayer : CAIStateGroupBase {
+ void CAIStateGroup_MinionGuardGreetPlayer::Update()
+ {
+     CThingPlayerCreature* player = CMainGameComponent::Get()->PeekWorld().PeekMyPlayer()->GetPControlledCreature();
+-    if (player && !(player->m_flags91 & 1)) {
++    if (player && !(player->IsDead())) {
+         CTCVillageMember* member;
+-        GetCreature()->GetInterface(&member, 0x23);
++        GetCreature()->GetTC(TCI_VILLAGE_MEMBER, &member);
+         float next = (float)(CWorld::GetFrame() + 120);
+         CTCVillage* village = member->GetPVillage();
+         village->NextGreetFrame = (long)next;
+         unsigned long speech;
+         const CTCHeroStats* stats;
+-        if (((const CThing*)player)->GetInterface(&stats, 4) && stats->Field114 == 0) {
++        if (((const CThing*)player)->PeekTC(TCI_HERO_STATS, &stats) && stats->Field114 == 0) {
+             CCharString text;
+             CThingCreatureBase* creature = GetCreature();
+             float opinion = PeekWorld().GetPOpinions()->GetOpinionValue(creature, 0);
+@@ -164,12 +135,12 @@ void CAIStateGroup_MinionGuardGreetPlayer::Update()
+             speech = bank.FindIndexBySymbolCRC(text.GetCRC());
+         } else {
+             CTCCreatureOpinionOfHero* opinionTC;
+-            GetCreature()->GetInterface(&opinionTC, 0x4f);
++            GetCreature()->GetTC(TCI_CREATURE_OPINION_OF_HERO, &opinionTC);
+             speech = opinionTC->GetGreetDialogueGroupIndex((EOpinionAttitudeType)0x12);   // 18 = the enum count value; the source enumerator is not proven
+         }
+         float when;
+-        if (speech && AIAction_SpeakAISpeechToTarget(1, CIntelligentPointerCreature(GetCreature()),
+-                CIntelligentPointerConstThing(player), speech, false, 0x93) == 2)
++        if (speech && AIAction_SpeakAISpeechToTarget(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<CThingCreatureBase>(GetCreature()),
++                CIntelligentPointer<const CThing>(player), speech, false, 0x93) == AI_ACTION_FINISHED)
+             when = (float)(CWorld::GetFrame() + 1200);
+         else
+             when = (float)(CWorld::GetFrame() + 120);

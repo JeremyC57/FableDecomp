@@ -1,27 +1,36 @@
+// behaviour test for 0x00452B04: CHairCardDef::Transfer hands its one member to the context, each once, in the order of the class and as its own type
+// The class is a model without a class table; the context records what it gets.
+// The pass text is the PassPattern of the catalog entry.
 #include <cstdio>
-// Behaviour test for 0x00452B04: the reconstructed body (pragmas stripped) driven through recording stubs;
-// checks the transfer order, the helper chosen per member (kind) and the member address.
-static const void* g_p[32]; static int g_k[32]; static int g_n = 0;
-static void Rec(int k, const void* p) { if (g_n < 32) { g_k[g_n] = k; g_p[g_n] = p; } ++g_n; }
-#include "engine/CHairCardDef.h"  // retyped onto the PDB layout; byte parity re-verified
 class CPersistContext { public:
-    template <class T> void Transfer(T& value);       // one-argument transfer helpers (namepass TR2)
+    int calls;
+    const void* args[8];
+    int kinds[8];
+    void Note(const void* value, int kind) { if (calls < 8) { args[calls] = value; kinds[calls] = kind; } ++calls; }
+    void Transfer(long& value) { Note(&value, 1); }
 };
-template <> void CPersistContext::Transfer<long>(long& value);
-
-void __fastcall CHairCardDef_Transfer(CHairCardDef* self, int /*edx*/, CPersistContext& context)
+class CHairCardDef { public:
+    unsigned char base[0x28];
+    long HairObject;
+    void Transfer(CPersistContext& context);
+};
+void CHairCardDef::Transfer(CPersistContext& context)
 {
-    context.Transfer(self->HairObject);
+    context.Transfer(HairObject);
 }
-template <> void CPersistContext::Transfer<long>(long& v) { Rec(3, &v); }
-static CHairCardDef d;
+static long Offset(const void* object, const void* member) { return (long)((const char*)member - (const char*)object); }
+
 int main()
 {
-    CPersistContext c;
-    CHairCardDef_Transfer(&d, 0, c);
-    bool ok = g_n == 1;
-    ok = ok && g_k[0] == 3 && g_p[0] == (const void*)&d.HairObject;
-    if (ok) { std::printf("CHairCardDef_00452b04_TEST PASS\n"); return 0; }
-    std::printf("FAIL %d\n", g_n);
-    return 1;
+    CHairCardDef d;
+    CPersistContext context; context.calls = 0;
+    if (Offset(&d, &d.HairObject) != 0x28) { std::printf("00452b04_TEST FAIL layout\n"); return 1; }
+    d.Transfer(context);
+    static const long offsets[] = { 0x28 };
+    static const int kinds[] = { 1 };
+    if (context.calls != 1) { std::printf("00452b04_TEST FAIL calls=%d\n", context.calls); return 1; }
+    for (int i = 0; i < 1; ++i)
+        if (Offset(&d, context.args[i]) != offsets[i] || context.kinds[i] != kinds[i]) { std::printf("00452b04_TEST FAIL member %d\n", i); return 1; }
+    std::printf("CHairCardDef_00452b04_TEST PASS\n");
+    return 0;
 }

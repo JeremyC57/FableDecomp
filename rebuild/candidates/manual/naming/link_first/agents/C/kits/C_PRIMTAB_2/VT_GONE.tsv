@@ -1,0 +1,7 @@
+address	head_table	emitter	emitter_table
+00b86510	??_7CFirstBase@@6B@	0099a2f0	??_7CBaseClassNonCopyable@@6B@
+00b86510	??_7CSecondBase@@6B@	00b59710	??_7CEngineComponent@@6B@
+00b86510	??_7CMulti_00b866a0@@6BCFirstBase@@@	00b84390	??_7CEngineSubPrimitiveRenderer@@6BCBaseClassNonCopyable@@@
+00b86510	??_7CMulti_00b866a0@@6BCSecondBase@@@	00b84390	??_7CEngineSubPrimitiveRenderer@@6BCEngineComponent@@@
+00b866a0	??_7CEngineSubPrimitiveRenderer@@6B@	00b84390	??_7CEngineSubPrimitiveRenderer@@6BCBaseClassNonCopyable@@@
+00b8c7a0	??_7CEngineBillboardGenerator@@6B@	00b8b630	??_7CEngineBillboardGenerator@@6BCEnginePrimitiveRenderUtil@@@

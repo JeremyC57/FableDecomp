@@ -1,0 +1,25 @@
+moves 22 expected 22
+
+MOVE	0099af10	split_unknown	->	agree_descriptive	1	?GetAsCharArray@CWideString@@QBEPBGXZ
+MOVE	00a3e420	split_unknown	->	agree_unverified	1	?AllocateSampleID@CSoundManagerLH@@QAEJXZ
+MOVE	00a3e4b0	standin	->	agree_descriptive	1	?PlayMusic@CSoundManagerLH@@UAEXABVCWideString@@KKMMJ@Z
+MOVE	00a3e800	standin	->	agree_descriptive	1	?ExtractMetaData@CSoundManagerLH@@UAE_NABVCWideString@@PAVCBinaryFileDataWriter@@@Z
+MOVE	00a3f960	agree_unverified	->	agree_descriptive	1	?Malloc@CBBBSoundAllocator@@UAEPAXI@Z
+MOVE	00a3f970	generated_linkonly	->	agree_descriptive	1	?Free@CBBBSoundAllocator@@UAEXPAX@Z
+MOVE	00a3f990	agree_unverified	->	agree_descriptive	1	?Malloc@CBBBSoundPhysicalAllocator@@UAEPAXI@Z
+MOVE	00a3f9a0	generated_linkonly	->	agree_descriptive	1	?Free@CBBBSoundPhysicalAllocator@@UAEXPAX@Z
+MOVE	00a3f9c0	agree_std	->	agree_descriptive	1	??_GCBBBSoundAllocator@@UAEPAXI@Z
+MOVE	00a3f9e0	agree_std	->	agree_descriptive	1	??_GCBBBSoundPhysicalAllocator@@UAEPAXI@Z
+MOVE	00aab9a0	agree_unverified	->	agree_std	1	??_GCASoundEmitter@@UAEPAXI@Z
+MOVE	00aac580	split_unknown	->	agree_descriptive	1	??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@ABVC3DVector@@@Z
+MOVE	00aacc60	split_unknown	->	agree_std	1	?clear@?$_List_base@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@V?$allocator@V?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@@std@@@std@@QAEXXZ
+MOVE	00aacf70	agree_unverified	->	agree_std	1	??_GCASoundReceiver@@UAEPAXI@Z
+MOVE	00aacf90	agree_unverified	->	agree_descriptive	1	?MovePos@CSoundReceiverLH@@UAEXABVC3DVector@@@Z
+MOVE	00aacfa0	agree_unverified	->	agree_descriptive	1	?GetPos@CSoundReceiverLH@@UAEABVC3DVector@@XZ
+MOVE	00aad020	split_unknown	->	agree_descriptive	1	??0CSoundReceiverLH@@QAE@PAVCSoundManagerLH@@@Z
+MOVE	00aad060	agree_unverified	->	agree_descriptive	1	?SetPos@CSoundReceiverLH@@UAEXABVC3DVector@@@Z
+MOVE	00aad090	agree_unverified	->	agree_descriptive	1	?SetOrientation@CSoundReceiverLH@@UAEXABVC3DVector@@0@Z
+MOVE	00aad0d0	agree_unverified	->	agree_std	1	??_GCSoundReceiverLH@@UAEPAXI@Z
+MOVE	0129d264	split_fixable	->	agree_pdb	1	
+MOVE	0129f06c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

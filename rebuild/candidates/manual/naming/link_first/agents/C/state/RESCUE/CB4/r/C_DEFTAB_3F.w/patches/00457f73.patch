@@ -1,6 +1,6 @@
 --- a/rebuild/src/compiled/00/45/CSpecialAbilitiesThunderLightningStormDef_CSpecialAbilitiesThunderLightningStormDef_00457f73.cpp
 +++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesThunderLightningStormDef_CSpecialAbilitiesThunderLightningStormDef_00457f73.cpp
-@@ -1,46 +1,16 @@
+@@ -1,46 +1,22 @@
  // CSpecialAbilitiesThunderLightningStormDef::CSpecialAbilitiesThunderLightningStormDef() -- the CParentDefClassBase base, this def's vtable, and its CDefString members unset (TablePos -1)
  // Leaf: ??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ
 -// Retail: Fable.exe (TLC, VC7.1) @ 0x00457F73, 26 bytes, thiscall, plain `ret`, returns this.
@@ -46,15 +46,20 @@
 -inline CSpecialAbilitiesThunderLightningStormDef::CSpecialAbilitiesThunderLightningStormDef()
 -{
 -}
++#define FABLE_RETAIL_CSPECIALABILITIESTHUNDERLIGHTNINGSTORMDEF_IMPLICIT_DTOR
 +#include "fable_string.h"
 +#include "engine/CSpecialAbilitiesThunderLightningStormDef.h"
 +#pragma optimize("s", on)
  
--namespace {
+ namespace {
 -// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
 -#pragma inline_depth(0)
 -void ReferenceConstructor(CSpecialAbilitiesThunderLightningStormDef* object) { object->CSpecialAbilitiesThunderLightningStormDef::CSpecialAbilitiesThunderLightningStormDef(); }
 -#pragma inline_depth()
++// Scaffolding, not retail. Never called: makes the compiler expand the destructor of the class in the deleting destructor 0x00458017, as Fable.exe does.
++void KillOne(CSpecialAbilitiesThunderLightningStormDef* p) { p->CSpecialAbilitiesThunderLightningStormDef::~CSpecialAbilitiesThunderLightningStormDef(); }
++}
++
 +CSpecialAbilitiesThunderLightningStormDef::CSpecialAbilitiesThunderLightningStormDef()
 +{
  }

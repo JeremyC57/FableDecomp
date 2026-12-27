@@ -22,9 +22,8 @@ for b in re.findall(r"\[pscustomobject\]@\{(.*?)\n    \}",ps,re.S):
     kv=dict(re.findall(r"(\w+) = '([^']*)'",b)); ent[kv.get('Address','').lower()]=kv
 for K in sys.argv[1:]:
     R=(K if '/' in K else L+K).rstrip('/')+'/'; rows=open(R+'in.txt').read().split(); N={}; T={}; P={}
-    for l in open(R+'HAND0.tsv') if os.path.exists(R+'HAND0.tsv') else []:
-        q=l.rstrip('\n').split('\t')
-        if len(q)>2: N[q[0]]=q[2]
+    sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tools'); import hand0
+    N.update({_a:_n for _a,(_o,_n) in hand0.own(R).items()})
     for a in rows:
         t=open(R+'e/%s.cpp'%a,encoding='latin-1').read(); m=re.search(r'^// Leaf:\s*(\S+)',t,re.M); T[a]=t
         c=[l for l in t.splitlines() if l.strip() and not l.strip().startswith('//')]; p=re.match(r'\s*#\s*include\s*"\.\./src/compiled/\S*?([0-9a-f]{8})\.cpp"',c[0]) if len(c)==1 else None
@@ -33,7 +32,7 @@ for K in sys.argv[1:]:
     if os.path.exists(R+'try.out'):   # texts without a Leaf line: the name of the proven function
         E=dict(re.findall(r'(?m)^([0-9a-f]{8}) EQUAL (\S+)',open(R+'try.out',errors='replace').read()))
         for a in N: N[a]=N[a] if '@' in N[a] else E.get(a,'')
-    X=R+'selfdef'; shutil.rmtree(X,ignore_errors=True); os.makedirs(X); Q={a:n for a,n in N.items() if '@' in n and '?A0x' not in n}; bad=[a for a,n in N.items() if '@' not in n]
+    X=R+'selfdef'; shutil.rmtree(X,ignore_errors=True); os.makedirs(X); Q={a:n for a,n in N.items() if '@' in n and '?A0x' not in n}; bad=[a for a,n in N.items() if '@' not in n and not ((n or '').startswith('_$E') or '// Leaf: _$E' in open(R+'e/%s.cpp'%a,errors='replace').read())]   # _$E: a static's atexit destructor, a name of its own file
     open(X+'/sym.txt','w').write('\n'.join(sorted(set(Q.values())))+'\n')
     r=subprocess.run(['nice','-n','15','python3',LTr+'/coordinator/kit/orphan_check.py','--symbols',X+'/sym.txt',X,X,'-','-']+sorted(rows),capture_output=True,text=True,env=dict(os.environ,ORPHAN_JOBS='1'))
     D={}

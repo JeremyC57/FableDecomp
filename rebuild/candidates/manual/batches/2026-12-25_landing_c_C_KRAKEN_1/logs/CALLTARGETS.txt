@@ -1,0 +1,8 @@
+stand-in 00925330 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 00925440 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 009254c0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 00925560 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 009255e0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 00925700 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 00925780 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+CALLTARGETS C_KRAKEN_1: 392 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

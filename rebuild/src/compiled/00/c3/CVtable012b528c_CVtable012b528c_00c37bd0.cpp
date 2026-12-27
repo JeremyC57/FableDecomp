@@ -1,19 +1,9 @@
-// CVtable_012b528c::CVtable_012b528c(void*) -- root polymorphic class: vtable, first argument kept at +0x4
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C37BD0, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CVtable_012b528c::`vftable' ; mov [eax+0x4],ecx ; ret 4
-// One-argument constructor of a root polymorphic class (no base constructor call): installs the
-// vtable (0x0X12B528C, rtti-vtables.tsv), stores the first argument at +0x4.
-// Argument types are not recoverable; `void*` models them. One of 19 bodies.
-struct CVtable_012b528c {
-    virtual void v00();
-    void* m_first;                         // +0x4
-    CVtable_012b528c(void* first);
-};
-
-CVtable_012b528c::CVtable_012b528c(void* first)
-    : m_first(first)
-{
-}
+// CCreateEntryVisitor::CCreateEntryVisitor(CSoundEmitter* emitter) -- constructs the stack visitor CSoundEmitter::CreateEntriesForSource walks the source's items with
+// Leaf: ??0CCreateEntryVisitor@@QAE@PAVCSoundEmitter@@@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37BD0, 18 bytes, thiscall `ret 4`: stores vtable 0x012B528C and the emitter at +4.
+// Identity (descriptive, style): libpk has no PDB or RTTI and the GameCODA SDK does not name the class. Slot 0 (0x00C379F0)
+//   forwards each item to the emitter's CreateEntry 0x00C37990; named like CAllocateVisitor 0x00C36270, the same pattern.
+// TU: Option S thin row. The only caller, 0x00C37C40, keeps `this` in edx across the call, so both bodies are one unit.
+// Naming (kit C_PKTABLES_3): the self was ??0CVtable_012b528c@@QAE@PAX@Z.
+#include "../src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp"

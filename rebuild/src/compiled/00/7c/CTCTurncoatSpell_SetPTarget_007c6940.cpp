@@ -1,5 +1,5 @@
 // CTCTurncoatSpell::SetPTarget(CThingCreatureBase* target) -- stores the spell target; when the target is alive and turncoat-able, sets its turncoat duration from the spell def's TurncoatTime entry for the caster's turncoat ability level
-// Leaf: SetPTarget
+// Leaf: ?SetPTarget@CTCTurncoatSpell@@QAEXPAVCThingCreatureBase@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007C6940, 243 bytes (`ret 4`).
 // Callees: CBaseIntelligentPointer() 0x00A01B10 (then the CIntelligentPointer vtable 0x0123E7D8); CBaseIntelligentPointer::
@@ -17,6 +17,15 @@
 //        temporary, SetPItem on the member, the temporary destroyed); IS_THING_ALIVE re-fetches the item; the target's
 //        component is fetched with the bare one-ternary GetTC after its presence test (no zero preload), the caster's
 //        through the const GetTC; the def is a named local read just before the level call (kept in esi across it).
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CDEFPOINTER
 class CThing;
 class CTCBase;
 
@@ -29,24 +38,10 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 class CThingCreatureBase;
 
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();                         // +0x00 vptr
-    void*   PData;                              // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x0123E7D8
-    virtual void v00();
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)((CThing*)item)); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = ((CThing*)other.GetPItem());
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingCreatureBase.h"
 
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {

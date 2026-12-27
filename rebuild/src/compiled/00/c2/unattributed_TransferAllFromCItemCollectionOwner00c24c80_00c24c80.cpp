@@ -1,18 +1,18 @@
-// Leaf: ?TransferAllFrom@CPooledResourceList@@UAEXPAV?$PKCTRList@VCPooledResource@@@@@Z
-// Retail 0x00C24C80. Slot 16 at 012b3bf8 and 012b3ec8 reserves the combined count and moves each item using list slots 11, 8 and 9. CSoundEventSet.h types the first list as PKCTRList<CPooledResource>. Activate 00c26560 inserts into it, with GetIndexSlot 00c26740 supplying the key.
-#include "libpk/PKCTRList.h"
-class CPooledResource;
+// PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEXPAV?$PKCTRList@VCPooledResource@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C24C80, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B3EC8 (CPooledResourceList) and 0x012B3BF8, the keyed list below it. Classes: libpk/CSoundEventLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?TransferAllFrom@CPooledResourceList@@UAEXPAV?$PKCTRList@VCPooledResource@@@@@Z.
+#include "libpk/CSoundEventLists.h"
 
-class CPooledResourceList : public PKCTRList<CPooledResource> {
-public:
-    virtual void TransferAllFrom(PKCTRList<CPooledResource>* source);
-};
-
-void CPooledResourceList::TransferAllFrom(PKCTRList<CPooledResource>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CPooledResource* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::TransferAllFrom(PKCTRList<CPooledResource>* source);

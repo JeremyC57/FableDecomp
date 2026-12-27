@@ -1,0 +1,6 @@
+symbol	reason
+??0CTCInventoryTrade@@QAE@PAVCThing@@@Z	respell_batch: the text census greps `CTCInventoryTrade::CTCInventoryTrade`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0059EB0C
+?OnKill@CCategory@@QAEXXZ	respell_batch: the text census greps `CCategory::OnKill`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005BC754
+??0CTCInventoryTrade@@QAE@PAVCThing@@@Z	respell_batch: the text census greps `CTCInventoryTrade::CTCInventoryTrade`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0059EB0C
+?OnKill@CCategory@@QAEXXZ	respell_batch: the text census greps `CCategory::OnKill`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005BC754
+?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ	respell_batch: the text census greps `CTCInventoryBase::GetInventoryShoppingValidity`, which also matches 1 other landed rows and 14 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005BE119

@@ -1,0 +1,9 @@
+selection	2	2	same
+size	82	82	same
+value	0	0	same
+bytes	aa4c76ea81c52fd58089f9431799dd3dca8ab1c3	aa4c76ea81c52fd58089f9431799dd3dca8ab1c3	same
+relocs	3	3	same
+  reloc	+1f	type 20	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+  reloc	+34	type 6	??_7CCreatureAction_GetUpFromSitting@@6B@
+  reloc	+45	type 20	?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z
+IDENTICAL

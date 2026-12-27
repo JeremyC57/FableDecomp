@@ -13,6 +13,13 @@
 class CThing; class CThingCreatureBase;
 class CCreatureAction_ScorpionChargeInto : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONCHARGEINTO
+    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
+    virtual CCreatureActionBase* Clone() const;
+    virtual bool IsToFaceMovementDirection() const;
+    virtual bool IsToRetainSafeDistance() const;
+    virtual void FinishAction();
+#endif
     CCreatureAction_ScorpionChargeInto(CThingCreatureBase& creature, CThing& target, float charge_distance);   // 0x008C4E20
 #ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONCHARGEINTO_INITIALISE
     // Nested opt-in (row 0x008C44B0): Ego_r.pdb + FableWin.pdb ?Initialise@CCreatureAction_ScorpionChargeInto@@UAEXXZ. It overrides the slot

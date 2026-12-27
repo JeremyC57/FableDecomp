@@ -1,0 +1,15 @@
+# leaf ?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C3DBoundingSphere@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DBoundingBox@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??0CEngineInternalPrimitiveOcclusionBase@@QAE@JK@Z
+EQ	EQ	00b9c6f0	b,c	pickany	30	30	n	n	??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??0CEngineInternalPrimitiveRepeatedZSprite@@QAE@XZ
+EQ	EQ	00bac6e0	b,c	pickany	30	30	n	y	??_GCEngineInternalPrimitiveRepeatedZSprite@@UAEPAXI@Z

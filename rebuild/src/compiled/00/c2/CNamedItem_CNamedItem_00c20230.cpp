@@ -15,35 +15,16 @@
 // funclet destroys it on `this` with no offset); the hashed-item base, whose own destructor is out of line too, so
 // state 1's funclet destroys the whole base through it rather than the member; and the class itself (vtable,
 // state 1, the name constructed from the first argument). `this` is kept in the frame for the unwind funclets.
-class CString {
-public:
-    char* m_pchData;                       // +0
-    CString(const CString& stringSrc);     // 0x00C0DAB0
-    ~CString();                            // 0x00C0BA40
-};
+#define FABLE_RETAIL_CNAMEDITEM_CTOR
+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
+#define FABLE_RETAIL_CITEM_ITEM_CTORS          // the constructors of the nine item classes: declared, defined in their rows
+#include "libpk/CItem.h"
 
-namespace N_00c35170 { struct CMember8 {  // 8 bytes, default-constructed out of line (the landed 0x00C35170 is labelled
-    unsigned char _body[0x8];              // CBaseIntelligentPointer::CBaseIntelligentPointer, a name a game-side
-    CMember8();                            // 0x00C35170 constructor (0x00A01B10) also emits, so the landed
-    ~CMember8();                           // relocation name is kept)
-}; } using N_00c35170::CMember8;
-
-struct __declspec(novtable) CItem {        // polymorphic root at +0 (no vtable store of its own) with an out-of-line
-    virtual void v00();                    // destructor: EH state 0 while the first member is built; its funclet
-    ~CItem();                              // destroys it on `this` (+0), which is why the root owns the vptr
-};
-
-struct CHashedItem : CItem {               // 0x10 bytes, vtable 0x012B3474
-    unsigned long m_hash;                  // +4
-    CMember8 m_pointer;                    // +8
-    CHashedItem(unsigned long hash) : m_hash(hash), m_pointer() { }
-    ~CHashedItem();                        // out of line: the unwind funclet for state 1 destroys the whole base through it
-};
-
-struct CNamedItem : CHashedItem {          // 0x14 bytes, vtable 0x012B3600
-    CString m_name;                        // +0x10
-    CNamedItem(const CString& name, unsigned long hash);
-};
+// The hashed item's constructor (0x00C1F640) stands here too: VC7.1 expands it in the named item's, as Fable.exe has it.
+CHashedItem::CHashedItem(unsigned long hash)
+    : m_hash(hash)
+{
+}
 
 CNamedItem::CNamedItem(const CString& name, unsigned long hash)
     : CHashedItem(hash), m_name(name)

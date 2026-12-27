@@ -1,0 +1,215 @@
+addr       parity           behav  name
+00c1f550   WARN RELOC_NAME: ??1CSingleRowTable@@UAE@XZ -> 00c349c0 labelled 'CVtable_012b4fbc::~CVtable_012b4fbc'
+00c1f550   RELOCATION_MATCH PASS   ~CHashedRowItem
+00c1f720   WARN RELOC_NAME: ??0CSingleItemTable@@QAE@XZ -> 00c35170 labelled 'CBaseIntelligentPointer::CBaseIntelligentPointer'
+00c1f720   RELOCATION_MATCH PASS   CKeyedItem
+00c1f960   WARN RELOC_NAME: ??0CRowTable@@QAE@XZ -> 00c34dd0 labelled 'CMember_00c34dd0::CMember_00c34dd0'
+00c1f960   RELOCATION_MATCH PASS   CKeyedTableItem
+00c1fbe0   WARN RELOC_NAME: ??0CRowTable@@QAE@XZ -> 00c34dd0 labelled 'CMember_00c34dd0::CMember_00c34dd0'
+00c1fbe0   RELOCATION_MATCH PASS   CHashedTableItem
+00c1fe00   WARN RELOC_NAME: ??0CRowTable@@QAE@XZ -> 00c34dd0 labelled 'CMember_00c34dd0::CMember_00c34dd0'
+00c1fe00   RELOCATION_MATCH PASS   CNamedTableItem
+00c1ff70   WARN STANDIN_LEAF ??_GCKeyedListItem@@UAEPAXI@Z (catalog CKeyedListItem::`scalar_deleting_destructor'; names another function)
+00c1ff70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c20000   RELOCATION_MATCH PASS   ~CKeyedTableItem
+00c20090   WARN STANDIN_LEAF ??_GCHashedTableItem@@UAEPAXI@Z (catalog CHashedTableItem::`scalar_deleting_destructor'; names another function)
+00c20090   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c201b0   WARN STANDIN_LEAF ??_GCNamedTableItem@@UAEPAXI@Z (catalog CNamedTableItem::`scalar_deleting_destructor'; names another function)
+00c201b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2baa0   RELOCATION_MATCH PASS   sub_00c2baa0
+00c2bef0   WARN STANDIN_LEAF ??_GCEmitterDeactivateVisitor@@UAEPAXI@Z (catalog CEmitterDeactivateVisitor::`scalar_deleting_destructor'; names another function)
+00c2bef0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c36240   RELOCATION_MATCH PASS   sub_00c36240
+00c36c80   WARN RELOC_NAME: ?Restart@CAmbientZone@@QAEXXZ -> 00c36480 labelled 'NTCScriptedControl::CActionSummonerLightningAttackTarget::OnActivate'
+00c36c80   RELOCATION_MATCH PASS   Visit
+00c36d60   RELOCATION_MATCH PASS   CGridBeginVisitor
+00c36e50   RELOCATION_MATCH PASS   OnActivate_00c36e50
+00c373a0   WARN STANDIN_LEAF ??_GCGridBeginVisitor@@UAEPAXI@Z (catalog CGridBeginVisitor::`scalar_deleting_destructor'; names another function)
+00c373a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c457e0   RELOCATION_MATCH PASS   ResetDistances
+012126a0   RELOCATION_MATCH PASS   Unwind@012126a0
+01212700   RELOCATION_MATCH PASS   Unwind@01212700
+01212760   RELOCATION_MATCH PASS   Unwind@01212760
+012127c0   RELOCATION_MATCH PASS   Unwind@012127c0
+01212800   RELOCATION_MATCH PASS   Unwind@01212800
+01212828   RELOCATION_MATCH PASS   Unwind@01212828
+01212880   RELOCATION_MATCH PASS   Unwind@01212880
+012128c0   RELOCATION_MATCH PASS   Unwind@012128c0
+012128e8   RELOCATION_MATCH PASS   Unwind@012128e8
+012137ed   RELOCATION_MATCH PASS   Unwind@012137ed
+01214534   RELOCATION_MATCH PASS   Unwind@01214534
+00c20150   RELOCATION_MATCH PASS   ~CNamedListItem
+00c37370   WARN STANDIN_LEAF ??_GCGridRestartVisitor@@UAEPAXI@Z (catalog CGridRestartVisitor::`scalar_deleting_destructor'; names another function)
+00c37370   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 30
+  00c1f550 RELOCATION_MATCH CHashedRowItem::??1CHashedRowItem@@UAE@XZ
+  00c1f720 RELOCATION_MATCH CKeyedItem::??0CKeyedItem@@QAE@J@Z
+  00c1f960 RELOCATION_MATCH CKeyedTableItem::??0CKeyedTableItem@@QAE@J@Z
+  00c1fbe0 RELOCATION_MATCH CHashedTableItem::??0CHashedTableItem@@QAE@K@Z
+  00c1fe00 RELOCATION_MATCH CNamedTableItem::??0CNamedTableItem@@QAE@ABVCString@@K@Z
+  00c1ff70 RELOCATION_MATCH CKeyedListItem::??_GCKeyedListItem@@UAEPAXI@Z
+  00c20000 RELOCATION_MATCH CKeyedTableItem::??1CKeyedTableItem@@UAE@XZ
+  00c20090 RELOCATION_MATCH CHashedTableItem::??_GCHashedTableItem@@UAEPAXI@Z
+  00c201b0 RELOCATION_MATCH CNamedTableItem::??_GCNamedTableItem@@UAEPAXI@Z
+  00c2baa0 RELOCATION_MATCH _unattributed::?Invoke@CEmitterDeactivateVisitor@@UAEXPAX@Z
+  00c2bef0 RELOCATION_MATCH CEmitterDeactivateVisitor::??_GCEmitterDeactivateVisitor@@UAEPAXI@Z
+  00c36240 RELOCATION_MATCH _unattributed::?Visit@CEmitterClearCellsVisitor@@UAEXPAVCAmbientEmitter@@@Z
+  00c36c80 RELOCATION_MATCH CGridRestartVisitor::?Visit@CGridRestartVisitor@@UAEXPAUCResourceWorld@@@Z
+  00c36d60 RELOCATION_MATCH CGridBeginVisitor::??0CGridBeginVisitor@@QAE@PAUCVector3@@@Z
+  00c36e50 RELOCATION_MATCH _unattributed::?End@CGridCursor@@QAEXXZ
+  00c373a0 RELOCATION_MATCH CGridBeginVisitor::??_GCGridBeginVisitor@@UAEPAXI@Z
+  00c457e0 RELOCATION_MATCH CAmbientCube::?ResetDistances@CAmbientCube@@QAEXABUCFloatPair@@@Z
+  012126a0 RELOCATION_MATCH _global::Unwind@012126a0
+  01212700 RELOCATION_MATCH _global::Unwind@01212700
+  01212760 RELOCATION_MATCH _global::Unwind@01212760
+  012127c0 RELOCATION_MATCH _global::Unwind@012127c0
+  01212800 RELOCATION_MATCH _global::Unwind@01212800
+  01212828 RELOCATION_MATCH _global::Unwind@01212828
+  01212880 RELOCATION_MATCH _global::Unwind@01212880
+  012128c0 RELOCATION_MATCH _global::??1CNamedListItem@@UAE@XZ
+  012128e8 RELOCATION_MATCH _global::??1CNamedTableItem@@UAE@XZ
+  012137ed RELOCATION_MATCH _global::Unwind@012137ed
+  01214534 RELOCATION_MATCH _global::Unwind@01214534
+  00c20150 RELOCATION_MATCH CNamedListItem::??1CNamedListItem@@UAE@XZ
+  00c37370 RELOCATION_MATCH CGridRestartVisitor::??_GCGridRestartVisitor@@UAEPAXI@Z
+addr       parity           behav  name
+00c1f5a0   RELOCATION_MATCH PASS   ~CHashedListItem
+00c1f7e0   WARN RELOC_NAME: ??0CSingleRowTable@@QAE@XZ -> 00c34aa0 labelled 'CMember_00c34aa0::CMember_00c34aa0'
+00c1f7e0   RELOCATION_MATCH PASS   CKeyedRowItem
+00c1fa20   WARN RELOC_NAME: ??0CSingleRowTable@@QAE@XZ -> 00c34aa0 labelled 'CMember_00c34aa0::CMember_00c34aa0'
+00c1fa20   RELOCATION_MATCH PASS   CHashedRowItem
+00c1fcc0   WARN RELOC_NAME: ??0CSingleRowTable@@QAE@XZ -> 00c34aa0 labelled 'CMember_00c34aa0::CMember_00c34aa0'
+00c1fcc0   RELOCATION_MATCH PASS   CNamedRowItem
+00c1ff00   WARN STANDIN_LEAF ??_GCKeyedRowItem@@UAEPAXI@Z (catalog CKeyedRowItem::`scalar_deleting_destructor'; names another function)
+00c1ff00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c1ff90   RELOCATION_MATCH PASS   ~CKeyedListItem
+00c20050   WARN STANDIN_LEAF ??_GCHashedRowItem@@UAEPAXI@Z (catalog CHashedRowItem::`scalar_deleting_destructor'; names another function)
+00c20050   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c200b0   WARN STANDIN_LEAF ??_GCNamedRowItem@@UAEPAXI@Z (catalog CNamedRowItem::`scalar_deleting_destructor'; names another function)
+00c200b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c202a0   MATCH            PASS   GetKeyType
+00c2bca0   RELOCATION_MATCH PASS   Update
+00c2bf10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c36390   RELOCATION_MATCH PASS   OnActivate_00c36390
+00c36c90   RELOCATION_MATCH PASS   Visit
+00c36db0   RELOCATION_MATCH PASS   OnActivate_00c36db0
+00c37360   RELOCATION_MATCH PASS   ~CGridRestartVisitor
+00c373d0   RELOCATION_MATCH PASS   ~CGridEndVisitor
+00c61c50   MATCH            PASS   RemoveAll
+012126c0   RELOCATION_MATCH PASS   Unwind@012126c0
+01212720   RELOCATION_MATCH PASS   Unwind@01212720
+01212780   RELOCATION_MATCH PASS   Unwind@01212780
+012127e0   RELOCATION_MATCH PASS   Unwind@012127e0
+01212808   RELOCATION_MATCH PASS   Unwind@01212808
+01212840   RELOCATION_MATCH PASS   Unwind@01212840
+012128a0   RELOCATION_MATCH PASS   Unwind@012128a0
+012128c8   RELOCATION_MATCH PASS   Unwind@012128c8
+012129d0   RELOCATION_MATCH PASS   Unwind@012129d0
+01214449   RELOCATION_MATCH PASS   Unwind@01214449
+01214546   RELOCATION_MATCH PASS   Unwind@01214546
+00c201d0   RELOCATION_MATCH PASS   ~CNamedTableItem
+00c373e0   WARN STANDIN_LEAF ??_GCGridEndVisitor@@UAEPAXI@Z (catalog CGridEndVisitor::`scalar_deleting_destructor'; names another function)
+00c373e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 30
+  00c1f5a0 RELOCATION_MATCH CHashedListItem::??1CHashedListItem@@UAE@XZ
+  00c1f7e0 RELOCATION_MATCH CKeyedRowItem::??0CKeyedRowItem@@QAE@J@Z
+  00c1fa20 RELOCATION_MATCH CHashedRowItem::??0CHashedRowItem@@QAE@K@Z
+  00c1fcc0 RELOCATION_MATCH CNamedRowItem::??0CNamedRowItem@@QAE@ABVCString@@K@Z
+  00c1ff00 RELOCATION_MATCH CKeyedRowItem::??_GCKeyedRowItem@@UAEPAXI@Z
+  00c1ff90 RELOCATION_MATCH CKeyedListItem::??1CKeyedListItem@@UAE@XZ
+  00c20050 RELOCATION_MATCH CHashedRowItem::??_GCHashedRowItem@@UAEPAXI@Z
+  00c200b0 RELOCATION_MATCH CNamedRowItem::??_GCNamedRowItem@@UAEPAXI@Z
+  00c202a0 MATCH CNamedItem::?GetKeyType@CNamedItem@@UAEKXZ
+  00c2bca0 RELOCATION_MATCH CInstanceRegistry::?Update@CInstanceRegistry@@QAEXXZ
+  00c2bf10 RELOCATION_MATCH CEmitterVisitor::??_GCEmitterVisitor@@UAEPAXI@Z
+  00c36390 RELOCATION_MATCH _unattributed::?ClearEmitterCells@CAmbientZone@@QAEXXZ
+  00c36c90 RELOCATION_MATCH CGridBeginVisitor::?Visit@CGridBeginVisitor@@UAEXPAUCResourceWorld@@@Z
+  00c36db0 RELOCATION_MATCH _unattributed::?Restart@CGridCursor@@QAEXXZ
+  00c37360 RELOCATION_MATCH CGridRestartVisitor::??1CGridRestartVisitor@@UAE@XZ
+  00c373d0 RELOCATION_MATCH CGridEndVisitor::??1CGridEndVisitor@@UAE@XZ
+  00c61c50 MATCH CPKArray::?RemoveAll@CPKArray@@QAEXXZ
+  012126c0 RELOCATION_MATCH _global::Unwind@012126c0
+  01212720 RELOCATION_MATCH _global::Unwind@01212720
+  01212780 RELOCATION_MATCH _global::Unwind@01212780
+  012127e0 RELOCATION_MATCH _global::Unwind@012127e0
+  01212808 RELOCATION_MATCH _global::Unwind@01212808
+  01212840 RELOCATION_MATCH _global::Unwind@01212840
+  012128a0 RELOCATION_MATCH _global::??1CNamedRowItem@@UAE@XZ
+  012128c8 RELOCATION_MATCH _global::??1CNamedListItem@@UAE@XZ
+  012129d0 RELOCATION_MATCH _global::Unwind@012129d0
+  01214449 RELOCATION_MATCH _global::Unwind@01214449
+  01214546 RELOCATION_MATCH _global::Unwind@01214546
+  00c201d0 RELOCATION_MATCH CNamedTableItem::??1CNamedTableItem@@UAE@XZ
+  00c373e0 RELOCATION_MATCH CGridEndVisitor::??_GCGridEndVisitor@@UAEPAXI@Z
+addr       parity           behav  name
+00c1f5f0   RELOCATION_MATCH PASS   ~CHashedTableItem
+00c1f8a0   WARN RELOC_NAME: ??0CEntryList@@QAE@XZ -> 00c34b30 labelled 'CMember_00c34b30::CMember_00c34b30'
+00c1f8a0   RELOCATION_MATCH PASS   CKeyedListItem
+00c1fb00   WARN RELOC_NAME: ??0CEntryList@@QAE@XZ -> 00c34b30 labelled 'CMember_00c34b30::CMember_00c34b30'
+00c1fb00   RELOCATION_MATCH PASS   CHashedListItem
+00c1fd60   WARN RELOC_NAME: ??0CEntryList@@QAE@XZ -> 00c34b30 labelled 'CMember_00c34b30::CMember_00c34b30'
+00c1fd60   RELOCATION_MATCH PASS   CNamedListItem
+00c1ff20   WARN RELOC_NAME: ??1CSingleRowTable@@UAE@XZ -> 00c349c0 labelled 'CVtable_012b4fbc::~CVtable_012b4fbc'
+00c1ff20   RELOCATION_MATCH PASS   ~CKeyedRowItem
+00c1ffe0   WARN STANDIN_LEAF ??_GCKeyedTableItem@@UAEPAXI@Z (catalog CKeyedTableItem::`scalar_deleting_destructor'; names another function)
+00c1ffe0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c20070   WARN STANDIN_LEAF ??_GCHashedListItem@@UAEPAXI@Z (catalog CHashedListItem::`scalar_deleting_destructor'; names another function)
+00c20070   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c20130   WARN STANDIN_LEAF ??_GCNamedListItem@@UAEPAXI@Z (catalog CNamedListItem::`scalar_deleting_destructor'; names another function)
+00c20130   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c202b0   MATCH            PASS   GetName
+00c2bee0   RELOCATION_MATCH PASS   ~CEmitterDeactivateVisitor
+00c361f0   RELOCATION_MATCH PASS   SetOrigin
+00c36730   RELOCATION_MATCH PASS   ~CEmitterClearCellsVisitor
+00c36ca0   RELOCATION_MATCH PASS   Visit
+00c36e00   RELOCATION_MATCH PASS   Begin
+00c37390   RELOCATION_MATCH PASS   ~CGridBeginVisitor
+00c44b40   RELOCATION_MATCH PASS   ClearCells
+01212680   RELOCATION_MATCH PASS   Unwind@01212680
+012126e0   RELOCATION_MATCH PASS   Unwind@012126e0
+01212740   RELOCATION_MATCH PASS   Unwind@01212740
+012127a0   RELOCATION_MATCH PASS   Unwind@012127a0
+012127e8   RELOCATION_MATCH PASS   Unwind@012127e8
+01212820   RELOCATION_MATCH PASS   Unwind@01212820
+01212860   RELOCATION_MATCH PASS   Unwind@01212860
+012128a8   RELOCATION_MATCH PASS   Unwind@012128a8
+012128e0   RELOCATION_MATCH PASS   Unwind@012128e0
+012129d8   RELOCATION_MATCH PASS   Unwind@012129d8
+01214522   RELOCATION_MATCH PASS   Unwind@01214522
+00c200d0   WARN RELOC_NAME: ??1CSingleRowTable@@UAE@XZ -> 00c349c0 labelled 'CVtable_012b4fbc::~CVtable_012b4fbc'
+00c200d0   RELOCATION_MATCH PASS   ~CNamedRowItem
+00c36740   WARN STANDIN_LEAF ??_GCEmitterClearCellsVisitor@@UAEPAXI@Z (catalog CEmitterClearCellsVisitor::`scalar_deleting_destructor'; names another function)
+00c36740   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 29
+  00c1f5f0 RELOCATION_MATCH CHashedTableItem::??1CHashedTableItem@@UAE@XZ
+  00c1f8a0 RELOCATION_MATCH CKeyedListItem::??0CKeyedListItem@@QAE@J@Z
+  00c1fb00 RELOCATION_MATCH CHashedListItem::??0CHashedListItem@@QAE@K@Z
+  00c1fd60 RELOCATION_MATCH CNamedListItem::??0CNamedListItem@@QAE@ABVCString@@K@Z
+  00c1ff20 RELOCATION_MATCH CKeyedRowItem::??1CKeyedRowItem@@UAE@XZ
+  00c1ffe0 RELOCATION_MATCH CKeyedTableItem::??_GCKeyedTableItem@@UAEPAXI@Z
+  00c20070 RELOCATION_MATCH CHashedListItem::??_GCHashedListItem@@UAEPAXI@Z
+  00c20130 RELOCATION_MATCH CNamedListItem::??_GCNamedListItem@@UAEPAXI@Z
+  00c202b0 MATCH CNamedItem::?GetName@CNamedItem@@UAEABVCString@@XZ
+  00c2bee0 RELOCATION_MATCH CEmitterDeactivateVisitor::??1CEmitterDeactivateVisitor@@UAE@XZ
+  00c361f0 RELOCATION_MATCH CResourceWorld::?SetOrigin@CResourceWorld@@QAEXABVC3DVector@@@Z
+  00c36730 RELOCATION_MATCH CEmitterClearCellsVisitor::??1CEmitterClearCellsVisitor@@UAE@XZ
+  00c36ca0 RELOCATION_MATCH CGridEndVisitor::?Visit@CGridEndVisitor@@UAEXPAUCResourceWorld@@@Z
+  00c36e00 RELOCATION_MATCH CGridCursor::?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
+  00c37390 RELOCATION_MATCH CGridBeginVisitor::??1CGridBeginVisitor@@UAE@XZ
+  00c44b40 RELOCATION_MATCH CAmbientEmitter::?ClearCells@CAmbientEmitter@@QAEXXZ
+  01212680 RELOCATION_MATCH _global::Unwind@01212680
+  012126e0 RELOCATION_MATCH _global::Unwind@012126e0
+  01212740 RELOCATION_MATCH _global::Unwind@01212740
+  012127a0 RELOCATION_MATCH _global::Unwind@012127a0
+  012127e8 RELOCATION_MATCH _global::Unwind@012127e8
+  01212820 RELOCATION_MATCH _global::Unwind@01212820
+  01212860 RELOCATION_MATCH _global::Unwind@01212860
+  012128a8 RELOCATION_MATCH _global::??1CNamedRowItem@@UAE@XZ
+  012128e0 RELOCATION_MATCH _global::??1CNamedTableItem@@UAE@XZ
+  012129d8 RELOCATION_MATCH _global::Unwind@012129d8
+  01214522 RELOCATION_MATCH _global::Unwind@01214522
+  00c200d0 RELOCATION_MATCH CNamedRowItem::??1CNamedRowItem@@UAE@XZ
+  00c36740 RELOCATION_MATCH CEmitterClearCellsVisitor::??_GCEmitterClearCellsVisitor@@UAEPAXI@Z

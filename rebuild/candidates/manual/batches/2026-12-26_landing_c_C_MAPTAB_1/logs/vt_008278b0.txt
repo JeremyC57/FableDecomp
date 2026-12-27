@@ -1,0 +1,11 @@
+008278b0.obj ??_7CIDrawMap@@6B@ retail 01272494 slots 10 OK notes 0
+  0 OK 0081e250 ??_ECIDrawMap@@UAEPAXI@Z ??_G bytes EQ (31)
+008278b0.obj ??_7CMap@@6BCBaseClassNonCopyable@@@ retail 01272524 slots 1 OK notes 0
+  BOUND 01272524 from the landed bindings; stored by the instruction at 00820cdc, 00820e32, 008224fc
+  BASE CBaseClassNonCopyable@@ at offset 4 by the type descriptor
+  0 OK 00827880 ??_ECMap@@W3AEPAXI@Z ??_G by name
+008278b0.obj ??_7CMap@@6BCIDrawMap@@@ retail 0127252c slots 14 OK notes 0
+  BOUND 0127252c from the landed bindings; stored by the instruction at 00820cd6, 00820e2c, 008224f6
+  BASE CIDrawMap@@ at offset 0 by the type descriptor
+  0 OK 008278b0 ??_ECMap@@UAEPAXI@Z ??_G by name
+GATE2 OK

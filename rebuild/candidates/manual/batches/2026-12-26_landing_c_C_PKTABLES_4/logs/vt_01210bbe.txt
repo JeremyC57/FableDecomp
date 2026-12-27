@@ -1,0 +1,11 @@
+01210bbe.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 1 BAD notes 0
+  BOUND 012b1e24 from the landed bindings; stored by the instruction at 00c093a1, 00c094c9
+  0 BAD 00c09270 ??_ECSoundSystem@@UAEPAXI@Z want ?Process@CSoundSystem@@UAEXXZ
+  RETAIL_LONGER next dword 00c09110 is a manifest function start
+??_7CSoundSystemBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7CSteeringContainerBase@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+01210bbe.obj ??_7CSteeringTree@@6B@ retail 012b1c98 slots 1 BAD notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  0 BAD 00c0a220 ??_ECSteeringTree@@UAEPAXI@Z want ?PKCTRList_IsEqual_00c0a220@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c0a240 is a manifest function start
+GATE2 BAD

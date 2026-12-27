@@ -1,0 +1,50 @@
+action	symbol	target	witness	note
+delete	??_7CIntelligentPointerCrate@@6B@	0128b0b0	00944470	respell_batch C_IPTR_4: every binder of this spelling is respelt (00944470)
+delete	??_7CIntelligentPointerGameObject@@6B@	0127b4d8	009183a0	respell_batch C_IPTR_4: every binder of this spelling is respelt (009183a0)
+delete	??_7CIntelligentPointerGossip@@6B@	0123e7e0	0090ca60	respell_batch C_IPTR_4: every binder of this spelling is respelt (0090ca60)
+delete	??_7CIntelligentPointerHero@@6B@	01231c4c	00933310	respell_batch C_IPTR_4: every binder of this spelling is respelt (00933310)
+delete	??_7CIntelligentPointerPlayer@@6B@	01231c4c	00931010	respell_batch C_IPTR_4: every binder of this spelling is respelt (00931010)
+delete	??_7CIntelligentPointerPlayerCreature@@6B@	01231c4c	00929b10	respell_batch C_IPTR_4: every binder of this spelling is respelt (00929b10)
+delete	??_7CIntelligentPointerTask@@6B@	0125a8a4	00940240	respell_batch C_IPTR_4: every binder of this spelling is respelt (00940240)
+delete	??_7CIntelligentPointerThing@@6B@	0123e7e0	00944470	respell_batch C_IPTR_4: every binder of this spelling is respelt (00944470)
+delete	??_7CIntelligentPointerThingObject@@6B@	0125a858	0093ae80	respell_batch C_IPTR_4: every binder of this spelling is respelt (009236c0,0093ae80)
+delete	??_7CIntelligentPointer_CThingConst@@6B@	01237f1c	00852750	respell_batch C_IPTR_4: every binder of this spelling is respelt (00852750)
+delete	?CleanUpEffects@CTCBattleCharge@@QAEXXZ	007a74a0	007a7bf0	respell_batch C_IPTR_4: every binder of this spelling is respelt (007a74a0,007a7bf0)
+delete	?PrepareToShowItems@CTCHeroReceiveItems@@QAEXABVC3DVector@@@Z	007ca670	007ca9e0	respell_batch C_IPTR_4: every binder of this spelling is respelt (007ca670,007ca9e0,007cab30)
+delete	?RemoveThingFromTask@CTCVillage@@QAEXUCIntelligentPointerTask@@PAVCThing@@@Z	00659efc	00940240	respell_batch C_IPTR_4: every binder of this spelling is respelt (00940240)
+delete	?WalkTo@CAIStateGroup_ServeFood@@QAE_NVC3DVector@@VCRightHandedSet@@@Z	00922fc0	009236c0	respell_batch C_IPTR_4: every binder of this spelling is respelt (009236c0)
+delete	?push_back@CAICreaturePointerList@@QAEXABUCIntelligentPointerAICreature@@@Z	006604eb	006d50c0	respell_batch C_IPTR_4: every binder of this spelling is respelt (006d50c0)
+delete	?push_back@CThingPointerList@@QAEXABUCIntelligentPointer@@@Z	004ba4e0	006d50c0	respell_batch C_IPTR_4: every binder of this spelling is respelt (006d50c0)
+add	?LoadPlayerCharacterFromGameState@CPlayer_Methods@@QAE_NABUCPlayerSave@@@Z	00487c20	00487c20	respell_batch C_IPTR_4: the PDB spelling, bound by 00487c20
+add	?SetControlledCreature@CPlayer_Methods@@QAEXPAVCThingPlayerCreature@@@Z	00487cf0	00487cf0	respell_batch C_IPTR_4: the PDB spelling, bound by 00487cf0
+add	?Init@CInputProcessDebugControls@@UAEXXZ	00691fe0	00691fe0	respell_batch C_IPTR_4: the PDB spelling, bound by 00691fe0
+add	??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@00V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z	006a32b0	006a32b0	respell_batch C_IPTR_4: the PDB spelling, bound by 006a32b0
+add	?ResetThingReactions@CThingPlayerCreature@@IAEXXZ	006ac140	006ac140	respell_batch C_IPTR_4: the PDB spelling, bound by 006ac140
+add	?TransferOut@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	006c7c30	006c7c30	respell_batch C_IPTR_4: the PDB spelling, bound by 006c7c30
+add	?TransferIn@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z	006c9b30	006c9b30	respell_batch C_IPTR_4: the PDB spelling, bound by 006c9b30
+add	??0CActiveDialogueInfo@NSpeechGainManager@@QAE@ABV01@@Z	006e4900	006e4900	respell_batch C_IPTR_4: the PDB spelling, bound by 006e4900
+add	??$swap@VCProng@CDefendingCombatantInfo@@@std@@YIXAAVCProng@CDefendingCombatantInfo@@0@Z	006f15e0	006f15e0	respell_batch C_IPTR_4: the PDB spelling, bound by 006f15e0
+add	??0CGenerationPos@CTCSmokeGenerator@@QAE@ABV01@@Z	007229d0	007229d0	respell_batch C_IPTR_4: the PDB spelling, bound by 007229d0
+add	??0?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAE@ABU01@@Z	00748570	00748570	respell_batch C_IPTR_4: the PDB spelling, bound by 00748570
+add	?OnInitialActivate@CTCShopKeeper@@UAEXXZ	00799790	00799790	respell_batch C_IPTR_4: the PDB spelling, bound by 00799790
+add	?StartHandEffects@CTCWillLightning@@AAEXXZ	007a00e0	007a00e0	respell_batch C_IPTR_4: the PDB spelling, bound by 007a00e0
+add	?CleanUpEffects@CTCBattleCharge@@AAEXXZ	007a74a0	007a74a0	respell_batch C_IPTR_4: the PDB spelling, bound by 007a74a0
+add	?PrepareToShowItems@CTCHeroReceiveItems@@AAEXABVC3DVector@@@Z	007ca670	007ca670	respell_batch C_IPTR_4: the PDB spelling, bound by 007ca670
+add	?GiveItems@CTCHeroReceiveItems@@QAEXABUCGiveItemVector@@AAVCThing@@_N@Z	007ca9e0	007ca9e0	respell_batch C_IPTR_4: the PDB spelling, bound by 007ca9e0
+add	??0CGroupMemberData@@QAE@ABV0@@Z	008126b0	008126b0	respell_batch C_IPTR_4: the PDB spelling, bound by 008126b0
+add	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABV01@@Z	0082c370	0082c370	respell_batch C_IPTR_4: the PDB spelling, bound by 0082c370
+add	?RemoveThingFromTask@CVillageTaskPatrol@@UAEXABVCThing@@AA_N@Z	00860950	00860950	respell_batch C_IPTR_4: the PDB spelling, bound by 00860950
+add	?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ	0090ca60	0090ca60	respell_batch C_IPTR_4: the PDB spelling, bound by 0090ca60
+add	?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ	0091eb60	0091eb60	respell_batch C_IPTR_4: the PDB spelling, bound by 0091eb60
+add	?WalkTo@CAIStateGroup_ServeFood@@IAE_NVC3DVector@@VCRightHandedSet@@@Z	00922fc0	00922fc0	respell_batch C_IPTR_4: the PDB spelling, bound by 00922fc0
+add	?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ	00933310	00933310	respell_batch C_IPTR_4: the PDB spelling, bound by 00933310
+add	?Update@CAIStateGroup_MinionReactToEnemy@@UAEXXZ	00937da0	00937da0	respell_batch C_IPTR_4: the PDB spelling, bound by 00937da0
+add	?IsRunnable@CAIStateGroup_BanditSitRoundCampfire@@UAE_NXZ	0093ae80	0093ae80	respell_batch C_IPTR_4: the PDB spelling, bound by 0093ae80
+add	?Cleanup@CAIStateGroup_VillageTaskPickCrops@@UAEXXZ	00940240	00940240	respell_batch C_IPTR_4: the PDB spelling, bound by 00940240
+add	?InitCreaturePosition@CAIStateGroup_GoToPub@@MAE_NXZ	00948060	00948060	respell_batch C_IPTR_4: the PDB spelling, bound by 00948060
+add	?OnReplace@CAIStateGroup_GoToPub@@MAEXXZ	009498b0	009498b0	respell_batch C_IPTR_4: the PDB spelling, bound by 009498b0
+add	?Update@CAIStateGroup_HoverWanderAroundThing@@UAEXXZ	00959a60	00959a60	respell_batch C_IPTR_4: the PDB spelling, bound by 00959a60
+add	?IsRunnable@CAIStateGroup_HoverAttackArea@@UAE_NXZ	0095a2c0	0095a2c0	respell_batch C_IPTR_4: the PDB spelling, bound by 0095a2c0
+add	?IsRunnable@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@MAE_NXZ	0095e260	0095e260	respell_batch C_IPTR_4: the PDB spelling, bound by 0095e260
+add	?Update@CAIStateGroup_BoastingCrowdMember@@MAEXXZ	0095e900	0095e900	respell_batch C_IPTR_4: the PDB spelling, bound by 0095e900
+add	?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z	00966930	00966930	respell_batch C_IPTR_4: the PDB spelling, bound by 00966930

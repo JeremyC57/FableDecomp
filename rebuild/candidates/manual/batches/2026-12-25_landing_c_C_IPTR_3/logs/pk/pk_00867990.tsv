@@ -1,0 +1,4 @@
+# leaf ??0CCombatAction_GenericStrikeResponse@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0066a4f0	a2,b,c	pickany	22	22	n	y	??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ
+EQ	EQ	00868330	b,c	pickany	30	30	n	y	??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z

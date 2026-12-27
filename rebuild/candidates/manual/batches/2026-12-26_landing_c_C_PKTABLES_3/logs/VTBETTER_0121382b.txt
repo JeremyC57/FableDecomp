@@ -1,0 +1,10 @@
+  NEW_OK ??_7CEmitterKeyIndex@@6B@ 012b4510
+  NEW_OK ??_7CEmitterSourceIndex@@6B@ 012b45e8
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  GONE_OK ??_7CContainerA_00c2bd90@@6B@ -> ??_7CEmitterSourceIndex@@6B@ 012b45e8 in 00c2bd90
+  GONE_OK ??_7CContainerB_00c2bd90@@6B@ -> ??_7CEmitterKeyIndex@@6B@ 012b4510 in 00c2bd90
+  GONE_OK ??_7CRoot_00c2bd90@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c2bd90 (HEAD neither compared nor bound that name: the pairing is the kit's word, read it)
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@6B@: ??_7?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@6B@ retail 012b45a0 slots 18 BAD notes 0 | BINDING_BY_KIT 012b45a0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b45a0 from the landed bindings; stored by the instruction at 00c2c449 | BAD the
+  STOP NEW_WRONG ??_7?$PKCTRList@VCSoundEmitter@@@@6B@: ??_7?$PKCTRList@VCSoundEmitter@@@@6B@ retail 012b44c8 slots 16 BAD notes 0 | BINDING_BY_KIT 012b44c8: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b44c8 from the landed bindings; stored by the instruction at 00c2bfb6 | BAD the address 012b44c8 is no landed class table: only
+  STOP NEW_WRONG ??_7?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@6B@: ??_7?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@6B@ retail 012b4558 slots 18 BAD notes 0 | BINDING_BY_KIT 012b4558: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b4558 from the landed bindings; stored by the instruction at 00c2c2f9 |
+VTBETTER 0121382b tables compared: HEAD 0 of 3, now 6 of 6; cured or new 3, gone 3, stopping 3

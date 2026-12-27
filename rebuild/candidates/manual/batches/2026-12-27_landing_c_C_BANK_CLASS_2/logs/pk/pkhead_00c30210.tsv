@@ -1,0 +1,4 @@
+# leaf ?IsEqual@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??BCString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetName@CEventRecord@@QBEABVCString@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??8@YA_NABVCString@@0@Z

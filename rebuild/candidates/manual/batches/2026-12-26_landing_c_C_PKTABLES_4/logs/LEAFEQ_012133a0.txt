@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L431 in HEAD, $L732 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z -> ?Push@CStreamRequestWorker@@QAEXPAUPKCStreamRequest@@@Z
+LEAFEQ_EH map line used: __ehhandler$?PostMessage@CMailboxQueue_00c27130@@QAEXPAUCMailboxMessage_00c27130@@@Z -> __ehhandler$?Push@CStreamRequestWorker@@QAEXPAUPKCStreamRequest@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 115 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 2 map lines used)

@@ -1,0 +1,10 @@
+??$GetTC@UCTCWeaponHolder_77@@@CThing@@QAEPAUCTCWeaponHolder_77@@J@Z
+??0?$CCountedPointer@VCHitParameters@@@@QAE@XZ
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0CEventBase@NEntityEvents@@QAE@XZ
+??1?$CCountedPointer@VCHitParameters@@@@QAE@XZ
+??C?$CCountedPointer@VCHitParameters@@@@QBEPAVCHitParameters@@XZ
+?HasTC@CThing@@QBEKJ@Z
+?ReleaseData@?$CCountedPointer@VCHitParameters@@@@QAEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

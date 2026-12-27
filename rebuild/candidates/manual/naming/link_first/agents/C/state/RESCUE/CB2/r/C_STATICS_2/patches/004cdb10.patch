@@ -1,0 +1,21 @@
+diff --git a/rebuild/src/compiled/00/4c/CSubtitledMessage_Initialise_004cdb10.cpp b/rebuild/src/compiled/00/4c/CSubtitledMessage_Initialise_004cdb10.cpp
+index 907b09b..eb44471 100644
+--- a/rebuild/src/compiled/00/4c/CSubtitledMessage_Initialise_004cdb10.cpp
++++ b/rebuild/src/compiled/00/4c/CSubtitledMessage_Initialise_004cdb10.cpp
+@@ -36,7 +36,7 @@ class CCRCSymbolMap {
+ public:
+     bool LoadFromFile(const CWideString& filename, const CCharString& prefix);   // 0x00A39010
+ };
+-extern CCRCSymbolMap g_MiscDefTypesSymbolMap;           // 0x013B8A54
++namespace { extern CCRCSymbolMap AttitudeSymbols; }     // 0x013B8A54
+ 
+ class CSubtitledMessage {
+ public:
+@@ -45,5 +45,5 @@ public:
+ 
+ void __fastcall CSubtitledMessage::Initialise()
+ {
+-    g_MiscDefTypesSymbolMap.LoadFromFile(NResourceDirectoryNames::GetDefDir() + L"misc_def_types.h", "");
++    AttitudeSymbols.LoadFromFile(NResourceDirectoryNames::GetDefDir() + L"misc_def_types.h", "");
+ }
+\ No newline at end of file

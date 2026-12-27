@@ -1,0 +1,33 @@
+orphan check: 28 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13854 live self addresses added)
+orphan check: 28 symbols lose their last address
+orphan check: 176 landed candidate objects
+orphan check: preprocessor cache 178 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 176 hits (2 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A: 0 landed objects define or reference it, 0 not cleared
+  ?PackedBitMasks@@3PAKA: 0 landed objects define or reference it, 0 not cleared
+  ?PublishAlignment@CMemoryAllocatorBaseMethods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ShowOnScreenMessage@CGameUI_Retail@@QAEXABVCWideString@@JJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_AllocatorAlignment@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_AllocatorAlignmentShift@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CurrentAlignment@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CurrentAlignmentShift@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_LastAllocatorChunkCounter_013d28d8@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_LastAllocatorChunkCounter_013d28d8@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_LastAllocatorUsage_013d28d4@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_LastAllocatorUsage_013d28d4@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_RegistryKeyLocation@@3VCWideString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_cutscene@@3PAUInner@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_envHost_b23b90@@3PAUCEnvHost@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_gameObj@@3PAUGameObj@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_hud@@3PAUCHud@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pEngineGlobals_01436e48@@3PAUSEngineGlobals_01436e48@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pEngineSystem_01436e48@@3PAUSEngineSystem_01436e48@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pGameUI@@3PAUCGameUI@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pGameUI@@3PAUCPlayerGui@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pGlobalGui@@3PAUGlobalGui@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pPlayerGui@@3PAUCPlayerGuiCalls_Retail@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pQuestManager@@3PAUCQuestManager_Retail@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pSubtitleOwner@@3PAUCSubtitleOwner@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pSurfaceComposition_01436eac@@3PAVCEngineSurfaceCompositionManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_singleton_13b8790@@3PAUCSingletonTarget@@A: 0 landed objects define or reference it, 0 not cleared

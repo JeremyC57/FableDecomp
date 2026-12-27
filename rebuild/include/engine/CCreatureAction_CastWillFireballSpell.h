@@ -20,6 +20,12 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_CastWillFireballSpell : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTWILLFIREBALLSPELL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_CastWillFireballSpell(CThingCreatureBase& creature);   // 0x008BCD10
+    CCreatureAction_CastWillFireballSpell(CThingCreatureBase& creature, long level_to_cast, bool immediate_cast, const CCharString& animation);   // 0x008BCD60
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008BDAD0 ?PerformAction@CCreatureAction_CastWillFireballSpell@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008BE9C0 ?Clone@CCreatureAction_CastWillFireballSpell@@UBEPAVCCreatureActionBase@@XZ
@@ -31,11 +37,11 @@ public:
     long          LevelToCast;                               // +0x118
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastWillFireballSpell) == 0x11c);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastWillFireballSpell, ImmediateCast) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastWillFireballSpell, OneAnimCast) == 0x115);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastWillFireballSpell, _pad_0x116) == 0x116);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastWillFireballSpell, LevelToCast) == 0x118);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CCreatureAction_CastWillFireballSpell) == 0x11c);
+FABLE_STATIC_ASSERT_AT(35, offsetof(CCreatureAction_CastWillFireballSpell, ImmediateCast) == 0x114);
+FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureAction_CastWillFireballSpell, OneAnimCast) == 0x115);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CCreatureAction_CastWillFireballSpell, _pad_0x116) == 0x116);
+FABLE_STATIC_ASSERT_AT(38, offsetof(CCreatureAction_CastWillFireballSpell, LevelToCast) == 0x118);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_CastWillFireballSpell {

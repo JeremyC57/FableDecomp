@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_ReleaseStrengthBerserk@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008e68e0	b,c	strong	90	90	n	n	??0CCreatureAction_ReleaseStrengthBerserk@@QAE@AAVCThingCreatureBase@@@Z

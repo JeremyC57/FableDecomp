@@ -24,13 +24,14 @@ class CCharStringData { public:
     long             NoRefs;
 };
 #pragma pack(pop)
-extern char g_emptyLiteral_0129aaf4[];          // 0x0129AAF4: ""
 class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 public:
     CCharStringData* PStringData;
     CCharString(const char* text, long length = -1);   // 0x0099EBF0
     ~CCharString();                             // 0x0099EAE0
-    char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->Data.PData; }
+    const char* GetString() const { return PStringData == 0 ? &NullChar : PStringData->Data.PData; }
     bool operator==(const char* text) const
     {
         if (PStringData == 0) {
@@ -110,7 +111,7 @@ void CPersistContext::TransferObjectLoadText(const char* name, CPersistContext_T
         if (parser.ReadAsSymbol() == ";") {
             long end = parser.CursorPos.StringPos;
             if (PStringToClean) {
-                char* text = PStringToClean->GetString();
+                char* text = const_cast<char*>(PStringToClean->GetString());
                 for (long i = start; i < end; ++i)
                     if (text[i] != '\n')
                         text[i] = ' ';

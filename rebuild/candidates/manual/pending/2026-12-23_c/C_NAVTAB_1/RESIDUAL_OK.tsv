@@ -1,0 +1,3 @@
+symbol	reason
+?IsActive@CProgressDisplay@@QBE_NXZ	respell_batch: the text census greps `CProgressDisplay::IsActive`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0049B460
+??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@AAUCRegionList@@_N@Z	respell_batch: the text census greps `CNavNavigableLeafNode::CNavNavigableLeafNode`, which also matches 1 other landed rows and 5 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A772D0

@@ -44,6 +44,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_JackFloatUp : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_JACKFLOATUP_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_JackFloatUp(CThingCreatureBase& creature, float float_height);   // 0x00977290
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008C0FB0 ?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x008C1180 ?FinishAction@CCreatureAction_JackFloatUp@@UAEXXZ
@@ -60,12 +65,12 @@ public:
     float         StartHeight;                               // +0x120
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_JackFloatUp) == 0x124);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_JackFloatUp, FloatHeight) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_JackFloatUp, FloatSpeed) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_JackFloatUp, Moving) == 0x11c);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_JackFloatUp, _pad_0x11d) == 0x11d);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_JackFloatUp, StartHeight) == 0x120);
+FABLE_STATIC_ASSERT_AT(63, sizeof(CCreatureAction_JackFloatUp) == 0x124);
+FABLE_STATIC_ASSERT_AT(64, offsetof(CCreatureAction_JackFloatUp, FloatHeight) == 0x114);
+FABLE_STATIC_ASSERT_AT(65, offsetof(CCreatureAction_JackFloatUp, FloatSpeed) == 0x118);
+FABLE_STATIC_ASSERT_AT(66, offsetof(CCreatureAction_JackFloatUp, Moving) == 0x11c);
+FABLE_STATIC_ASSERT_AT(67, offsetof(CCreatureAction_JackFloatUp, _pad_0x11d) == 0x11d);
+FABLE_STATIC_ASSERT_AT(68, offsetof(CCreatureAction_JackFloatUp, StartHeight) == 0x120);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_JackFloatUp {

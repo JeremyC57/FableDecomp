@@ -1,0 +1,20 @@
+addr       parity           behav  name
+0098c390   WARN STANDIN_LEAF ??_GCShaderConstantRange@@UAEPAXI@Z (catalog CShaderConstantRange::`scalar_deleting_destructor'; names another function)
+0098c390   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00b7a8b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  0098c390 RELOCATION_MATCH CShaderConstantRange::??_GCShaderConstantRange@@UAEPAXI@Z
+  00b7a8b0 RELOCATION_MATCH CTriangleStripifierBase::??_GCTriangleStripifierBase@@UAEPAXI@Z
+addr       parity           behav  name
+00b3eb90   RELOCATION_MATCH PASS   ~CEngineVSConstantLayoutRepeatedMesh
+00b7ae00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00b3eb90 RELOCATION_MATCH CShaderLayoutOwner_00b3eb90::??1CEngineVSConstantLayoutRepeatedMesh@@UAE@XZ
+  00b7ae00 RELOCATION_MATCH CTriangleStripifier2::??_GCTriangleStripifier2@@UAEPAXI@Z
+addr       parity           behav  name
+00bc5e10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00bc5e10 RELOCATION_MATCH CEnginePrimitiveChangerManager::??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z

@@ -1,0 +1,3 @@
+# leaf ?SetElement@CCombatAbilityDef_00c0ab60@@QAEXKM@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L356
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetElement@CCombatAbilityDef_00c0ab60@@QAEXKM@Z

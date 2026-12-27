@@ -1,0 +1,34 @@
+## vthead
+0066cb00 OK
+007a9fe0 OK
+00932990 OK
+vthead E4_CALLS_1: 5 objects, 0 refused
+## retired
+OBJECT 00902233 D ??0CIntelligentPointer@@QAE@PAVCThing@@@Z
+OBJECT 00961fb0 U ??0CIntelligentPointer@@QAE@PAVCThing@@@Z
+OBJECT 00857e40 D ??0CIntelligentPointer@@QAE@PAVCThing@@@Z
+OBJECT 006d1e30 U ?CanSeeOrSmellPerceivedThing@CTCPerceiveThing@@QBE_NXZ
+OBJECT 0065fbe1 U ?IS_THING_ALIVE@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+objects outside the kit with a retired symbol: 28
+## orphans
+  ?_Construct@N006b6670@@YIXPAUCEnvironmentThemePriorityStackEntry@1@ABU21@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_front@CRetailLongList@@QAEXABJ@Z: 0 landed objects define or reference it, 0 not cleared
+orphan_check rc 0
+1 /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/lanes/ED4/orphan_E4_CALLS_1.IuJDM1/ORPHANS.tsv
+?? ghidra_out/labels_kits_E4_CALLS_1_2026-12-26.tsv
+## END
+?? ghidra_out/labels_kits_E4_CALLS_1_2026-12-26.tsv
+## homes
+SELECTION_CHANGE 0047c250 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@VCQuestDesc@CHeroLogBook@@V12@@std@@YIXPAVCQuestDesc@CHeroLogBook@@ABV12@@Z
+SELECTION_CHANGE 004da6c8 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CHitLocation@NHitLocations@@QAE@XZ
+SELECTION_CHANGE 004dd7ea NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHitLocation@NHitLocations@@QAEPAXI@Z
+SELECTION_CHANGE 004e6cc6 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??4CAreaOfEffectAttackDef@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE 0066106d NODUPLICATES -> ANY NOT STATED (template) ??$ClearOutInvalidTasks@VCVillageTaskTorch@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@@Z
+SELECTION_CHANGE 0066107f NODUPLICATES -> ANY NOT STATED (template) ??$ClearOutInvalidTasks@VCVillageTaskHorn@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z
+SELECTION_CHANGE 00661091 NODUPLICATES -> ANY NOT STATED (template) ??$ClearOutInvalidTasks@VCVillageTaskPatrol@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@@Z
+SELECTION_CHANGE 006610a3 NODUPLICATES -> ANY NOT STATED (template) ??$ClearOutInvalidTasks@VCVillageTaskPickCrops@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@@Z
+SELECTION_CHANGE 006610b5 NODUPLICATES -> ANY NOT STATED (template) ??$ClearOutInvalidTasks@VCVillageTaskSecuritySweep@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@@Z
+SELECTION_CHANGE 006b6670 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V12@@std@@YIXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@ABV12@@Z
+SELECTION_CHANGE summary: 68 rows measured, 57 unchanged, 11 changed, 0 not measured
+
+## POST2 02:39

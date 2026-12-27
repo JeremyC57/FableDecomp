@@ -10,11 +10,15 @@
 #ifndef FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
 #define FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
 #endif
+#ifdef FABLE_RETAIL_CMEMALLOCATOR_CTORS            // for the constructors of the two classes and CreateInstance: CCritSec's and CSampleList's constructors
+#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_CTORS
+extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreW(void* attributes, long initial, long maximum, const unsigned short* name);   // IAT 0x0143FE54
+#endif
 #include "rebuild_abi.h"
 #include "engine/CBaseOutputPin.h"                 // CUnknown, CCritSec, IMediaSample, _AllocatorProperties
 class CMediaSample;
 struct IMemAllocatorNotifyCallbackTemp;
-struct IMemAllocator : IUnknown {                  // strmif.h
+struct FABLE_AM_NOVTABLE IMemAllocator : IUnknown {                  // strmif.h
     virtual long __stdcall SetProperties(_AllocatorProperties* pRequest, _AllocatorProperties* pActual) = 0;          // 3
     virtual long __stdcall GetProperties(_AllocatorProperties* pProps) = 0;                                          // 4
     virtual long __stdcall Commit() = 0;                                                                             // 5
@@ -23,14 +27,23 @@ struct IMemAllocator : IUnknown {                  // strmif.h
                                      unsigned long dwFlags) = 0;                                                     // 7
     virtual long __stdcall ReleaseBuffer(IMediaSample* pBuffer) = 0;                                                 // 8
 };
-struct IMemAllocatorCallbackTemp : IMemAllocator { // strmif.h
+struct FABLE_AM_NOVTABLE IMemAllocatorCallbackTemp : IMemAllocator { // strmif.h
     virtual long __stdcall SetNotify(IMemAllocatorNotifyCallbackTemp* pNotify) = 0;                                  // 9
     virtual long __stdcall GetFreeCount(long* plBuffersFree) = 0;                                                    // 10
 };
 class FABLE_AM_NOVTABLE CBaseAllocator : public CUnknown, public IMemAllocatorCallbackTemp, public CCritSec {
 protected:
+#ifdef FABLE_RETAIL_CMEMALLOCATOR_ALLOC            // for CMemAllocator::Alloc, which expands CSampleList::Add; include engine/CMediaSample.h first
+    static CMediaSample*& NextSample(CMediaSample* sample) { return sample->m_pNext; }
+#endif
     class CSampleList {
     public:
+#ifdef FABLE_RETAIL_CMEMALLOCATOR_ALLOC
+        void Add(CMediaSample* sample) { CBaseAllocator::NextSample(sample) = m_List; m_List = sample; m_nOnList++; }
+#endif
+#ifdef FABLE_RETAIL_CMEMALLOCATOR_CTORS
+        CSampleList() : m_List(0), m_nOnList(0) { }
+#endif
         CMediaSample* m_List;
         int           m_nOnList;
     };
@@ -73,6 +86,9 @@ protected:
     long Alloc();                                  // 0x00CAC640
 public:
     CMemAllocator(unsigned short*, IUnknown*, long*);
+#ifdef FABLE_RETAIL_CMEMALLOCATOR_CTORS
+    static CUnknown* __stdcall CreateInstance(IUnknown* pUnk, long* phr);                                            // 0x00CAC9D0
+#endif
     ~CMemAllocator();                              // 0x00CAA410
     long __stdcall SetProperties(_AllocatorProperties* pRequest, _AllocatorProperties* pActual);                     // 0x00CAA290
 };

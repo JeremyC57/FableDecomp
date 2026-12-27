@@ -1,0 +1,13 @@
+??$_Destroy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@YAXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@0@Z
+??$__destroy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V1@@std@@YAXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@00@Z
+??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@U?$pair@VC3DVector@@M@std@@@std@@U12@V?$allocator@U?$_List_node@U?$pair@VC3DVector@@M@std@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V1@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@U?$pair@VC3DVector@@M@std@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@QAE@XZ
+??1?$list@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@QAE@XZ
+??1?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAE@XZ
+?Release@?$CDefPointer@$$CBVCCameraModeDef@@@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@U?$pair@VC3DVector@@M@std@@@std@@@std@@QAEXPAU?$_List_node@U?$pair@VC3DVector@@M@std@@@2@I@Z
+?deallocate@?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@QAEXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@I@Z

@@ -1,0 +1,5 @@
+# leaf ??_GCTCGraphicAppearanceSprite@NGraphicAppearance@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@W4EEmit@?A0x7425cb23@@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	64	-	n	n	?MakeSprite@?A0x7425cb23@@YAPAVCTCBase@@AAVCThing@@@Z

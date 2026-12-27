@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00916a50   MATCH            PASS   operator()
+
+WINS: 1
+  00916a50 MATCH CAIStateGroupBase::CAIFilterBase::??RCAIFilterBase@CAIStateGroupBase@@UBE_NXZ

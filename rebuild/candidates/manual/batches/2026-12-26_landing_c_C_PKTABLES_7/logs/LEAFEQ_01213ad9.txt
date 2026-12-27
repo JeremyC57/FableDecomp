@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L355 in HEAD, $L1166 in new, at section 1 (.text$x) +0x19
+LEAFEQ_EH map line used: ??0C3DMeshVolume_00c2d2f0@@QAE@PAXPBUC3DVector_00c2d2f0@@0000@Z -> ??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUSBufferedReaderSegment@@KKKM@Z
+LEAFEQ_EH map line used: ??0CMeshPart_00c2d2f0@@QAE@XZ -> ??0CInstance@@QAE@XZ
+LEAFEQ_EH map line used: ??0SPKVoiceSettings@@QAE@XZ -> ??0SThemeRequest@@QAE@XZ
+LEAFEQ_EH map line used: ??1CMeshPart_00c2d2f0@@QAE@XZ -> ??1CInstance@@QAE@XZ
+LEAFEQ_EH map line used: ??1SPKVoiceSettings@@QAE@XZ -> ??1SThemeRequest@@QAE@XZ
+LEAFEQ_EH map line used: ?Bind@CMeshPart_00c2d2f0@@QAEXPAX@Z -> ?SetScale@CInstance@@QAEXM@Z
+LEAFEQ_EH map line used: __ehhandler$??0C3DMeshVolume_00c2d2f0@@QAE@PAXPBUC3DVector_00c2d2f0@@0000@Z -> __ehhandler$??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUSBufferedReaderSegment@@KKKM@Z
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 192 bytes, 2 tied and 0 named sections, 93 bytes, 17 relocations, 7 map lines used)

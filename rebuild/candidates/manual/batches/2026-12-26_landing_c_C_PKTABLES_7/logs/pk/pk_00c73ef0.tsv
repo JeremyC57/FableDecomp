@@ -1,0 +1,5 @@
+# leaf ??0CTestToneAudioStream@@QAE@M@Z  source_a=yes  
+EQ	EQ	00c73e60	b,c	pickany	7	7	n	n	??1IAudioStream@@UAE@XZ
+EQ	EQ	00c73e70	b,c	pickany	31	31	n	n	??_GIAudioStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0IAudioStream@@QAE@XZ
+EQ	EQ	00c73f80	b,c	pickany	30	30	n	y	??_GCTestToneAudioStream@@UAEPAXI@Z

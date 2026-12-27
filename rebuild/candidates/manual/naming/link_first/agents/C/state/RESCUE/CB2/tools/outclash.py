@@ -8,6 +8,15 @@ E=dict(os.environ,FABLE_ROOT=G,W=G,ORPHAN_JOBS='2',PYTHONDONTWRITEBYTECODE='1')
 ren=dict(l.rstrip('\n').split('=',1) for l in open(R+'/ren.txt') if '=' in l); rows=open(R+'/all.txt').read().split()
 base=subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout[:10]; C=f'{L}/sdcache/{K}_{base}'; os.makedirs(C,exist_ok=True); od=R+'/oc'; os.makedirs(od,exist_ok=True)
 NA=lambda s: re.sub(r'\?A0x[0-9a-f]{8}','?A0x',s)
+# 2026-12-26: gate step 6b also reads a row without a line in self_symbols.tsv as a new self, whatever its name (009c2fd0, 009e2890, 00bfbc50 of C_SHADERTAB_1): name from the trial's EQUAL line
+HS={l.split('\t')[0] for l in open('rebuild/oracles/self_symbols.tsv')}; EQN={}
+for f in ('tall','try.out'):
+    if os.path.exists(R+'/'+f):
+        for l in open(R+'/'+f,errors='replace'):
+            m=re.match(r'([0-9a-f]{8}) EQUAL (\S+)$',l.rstrip())
+            if m: EQN.setdefault(m[1],m[2])
+nov=[a for a in rows if a not in ren and a not in HS]; ren.update({a:EQN[a] for a in nov if a in EQN})
+if [a for a in nov if a not in EQN]: print('NOTE no name for',*[a for a in nov if a not in EQN])
 open(od+'/sym.txt','w').write(''.join(s+'\n' for s in sorted(set(ren.values()))))
 r=subprocess.run([sys.executable,KD+'/orphan_check.py','--symbols',od+'/sym.txt',R,od,'-','-']+sorted(rows),capture_output=True,text=True,env=E); open(od+'/log.txt','w').write(r.stdout+r.stderr)
 if r.returncode: print('census failed',od+'/log.txt'); sys.exit(1)
@@ -19,14 +28,18 @@ ps=open('rebuild/build_candidates.ps1',encoding='utf-8-sig').read(); ent={}
 for b in re.findall(r"\[pscustomobject\]@\{(.*?)\n    \}",ps,re.S):
     kv=dict(re.findall(r"(\w+) = '([^']*)'",b))
     if 'Address' in kv: ent[kv['Address'].lower()]=kv
+KR=set(open(R+'/in.txt').read().split()) if os.path.exists(R+'/in.txt') else set()
 def comp(x):
     o=f'{C}/{x}.obj'; kv=ent.get(x)
+    if kv and x not in KR:   # 2026-12-26: a landed thin row on a source of the kit (respell_batch --model builds it again): its object is the new one of the parent
+        m=re.search(r'(?m)^#include "[./]*src/compiled/\S*_([0-9a-f]{8})\.cpp"',open('rebuild/src/compiled/'+kv['Source'],errors='replace').read())
+        if m and m[1] in KR and os.path.exists(f'{R}/cmp/{m[1]}.new.obj'): print(f'THROUGH {x} -> {m[1]}'); return f'{R}/cmp/{m[1]}.new.obj'
     if kv and not os.path.exists(o):
         fl=[f for f in kv.get('CompilerFlags','').split() if f not in ('/O2','/Oy','/W3')]
         subprocess.run(['nice','-n','10','python3','-I',LTr+'/c32x/fx/cc.py','rebuild/src/compiled/'+kv['Source'],o]+fl,capture_output=True,env=E)
     return o if os.path.exists(o) else None
 def coff(p):
-    d=open(p,'rb').read(); _,nsec,_,symp,nsym,opt,_=struct.unpack_from('<HHIIIHH',d,0); strt=symp+nsym*18; nm={}; own={}; sel={}; i=0
+    d=open(p,'rb').read(); _,nsec,_,symp,nsym,opt,_=struct.unpack_from('<HHIIIHH',d,0); strt=symp+nsym*18; nm={}; own={}; sel={}; weak=[]; i=0
     ch=[struct.unpack_from('<8sIIIIIIHHI',d,20+opt+k*40) for k in range(nsec)]
     while i<nsym:
         o=symp+i*18; r=d[o:o+8]; v,sec,typ,cls,na=struct.unpack_from('<IhHBB',d,o+8)
@@ -35,13 +48,15 @@ def coff(p):
         nm[i]=n
         if cls==3 and na and sec>0 and v==0 and n.startswith('.'): sel[sec]=d[o+18+14]
         if cls==2 and sec>0: own[n]=sec
+        if cls==105 and na: weak.append((n,struct.unpack_from('<I',d,o+18)[0]))
         i+=1+na
     kind={n:('pickany' if ch[s-1][9]&0x1000 and sel.get(s,2)!=1 else 'strong') for n,s in own.items()}
-    def used(w):
+    def used(w):   # 2026-12-27: class tables (.rdata) and weak aliases (??_E -> ??_G) count as use too; only debug sections do not (0x00AF7B60 was read as unused)
+        W={w}|{x for x,i in weak if nm.get(i)==w}
         for k in range(nsec):
-            if k+1==own.get(w) or not ch[k][9]&0x20: continue
+            if k+1==own.get(w) or ch[k][0].startswith(b'.debug'): continue
             for j in range(ch[k][7]):
-                if nm.get(struct.unpack_from('<IIH',d,ch[k][5]+10*j)[1])==w: return next((n for n,s in own.items() if s==k+1),'?')
+                if nm.get(struct.unpack_from('<IIH',d,ch[k][5]+10*j)[1]) in W: return next((n for n,s in own.items() if s==k+1),'?')
         return None
     return kind,used
 todo={}
@@ -58,6 +73,7 @@ for a,xs in sorted(todo.items()):
     for x in xs:
         o=comp(x)
         if not o: print('NOOBJ',x); continue
+        if os.path.samefile(o,h): print(f'SAMEUNIT {x} is a thin row of {a}, read by no gate step against its own parent (strongdef_check.py, line 14)'); continue   # 2026-12-26, 00bc5e10
         k,used=coff(o); seen+=1
         if n not in k: continue
         if hk=='strong' or k[n]=='strong': bad+=1; print(f'CLASH {a} {hk} v {x} {k[n]} {n[:110]}'); continue

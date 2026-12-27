@@ -1,0 +1,3 @@
+00459732.obj ??_7CSimBuildingDef@@6B@ retail 012350c4 slots 25 OK notes 0
+  0 OK 00459732 ??_ECSimBuildingDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

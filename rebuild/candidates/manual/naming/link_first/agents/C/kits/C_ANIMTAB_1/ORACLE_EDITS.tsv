@@ -1,0 +1,4 @@
+address	field	old	new
+005e3040	name	std::vector<std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase>>, std::allocator<std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase>>>>::~vector	CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase>, CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > >::~CVectorMap
+005e35f0	name	_unattributed::ScalarDeletingDestructor_CIVCountedPointeeBase_Derived_005e35f0	CAnimComponentMap::`scalar deleting destructor'
+0073e190	name	CNamedAnimFilter_0073e190::`scalar deleting destructor'	CAnimFilterOf3Groups::`scalar deleting destructor'

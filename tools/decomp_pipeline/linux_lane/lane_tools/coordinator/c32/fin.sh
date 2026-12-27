@@ -17,7 +17,10 @@ if [ -n "${MULTI:-}" ]; then [ "$m" = "$MULTI" ] || stop multi; else [ -n "$hm" 
 # another agent's git call can hold .git/index.lock for a moment: wait for it (up to 2 min) before each git step that takes the lock
 waitlock() { for i in $(seq 1 60); do [ -e .git/index.lock ] || return 0; sleep 2; done; return 1; }
 waitlock || stop "index.lock held for 2 min"
-git add -A rebuild docs tools README.md && waitlock && git commit -q -F - <<EOM || stop commit
+# a call that takes the lock between waitlock and the commit made one landing stop after all its gates (2026-12-26): try three times; a commit that fails
+# for another reason fails three times and stops as before
+lockretry() { for i in 1 2 3; do waitlock && "$@" && return 0; sleep 3; done; return 1; }
+MSGF=$(mktemp "$S/.fin_msg.XXXXXX"); cat > "$MSGF" <<EOM
 $1
 
 $2
@@ -25,6 +28,8 @@ $2
 Co-Authored-By: ${CLAUDE_COAUTHOR:-Claude Code <noreply@anthropic.com>}
 Claude-Session: ${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL to the session link}
 EOM
+lockretry git add -A rebuild docs tools README.md && lockretry git commit -q -F "$MSGF" || { rm -f "$MSGF"; stop commit; }
+rm -f "$MSGF"
 # FullDecomp-B is merged only when every path the merge would change is inside account B's allowlist (owner hand-off 2026-12-20,
 # agents/B/README.md; same rule as link_first/coordinator/merge_b.sh). A trial merge (--no-commit) is checked against HEAD, so A commits
 # that B already merged never read as B's; on a path outside the allowlist the merge is aborted and the refusal logged, never forced.

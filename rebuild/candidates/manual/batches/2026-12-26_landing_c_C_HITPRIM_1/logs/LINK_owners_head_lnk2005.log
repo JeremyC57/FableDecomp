@@ -1,0 +1,1 @@
+00816410.obj : error LNK2005: "public: void __thiscall NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(class CThing const &,class C3DVector &,class C3DVector &)const " (?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z) already defined in 008158d0.obj

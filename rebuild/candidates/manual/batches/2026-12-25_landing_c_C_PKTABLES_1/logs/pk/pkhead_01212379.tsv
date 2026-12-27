@@ -1,0 +1,3 @@
+# leaf ?CreateFromFile@CSBAgentsFactory_00c1abb0@@QAEPAUCSBAgents@@PAX@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L311
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateFromFile@CSBAgentsFactory_00c1abb0@@QAEPAUCSBAgents@@PAX@Z

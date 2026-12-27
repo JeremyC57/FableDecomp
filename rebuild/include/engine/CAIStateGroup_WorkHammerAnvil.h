@@ -17,6 +17,9 @@
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CIntelligentPointer.h"
 #include "engine/C3DVector.h"
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_ACTIONPOINTRHSET
+#include "engine/CRightHandedSet.h"
+#endif
 class CThingObject;
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString;
@@ -33,7 +36,12 @@ private:
     bool TookActionPoint;                                    // +0x14
     CIntelligentPointer<CThingObject> PAnvil;           // +0x15
     C3DVector ActionPointPos;                                // +0x1d
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_ACTIONPOINTRHSET   // opt-in (account C, 2026-12-26): the member in its PDB type; same offset and size
+    CRightHandedSet ActionPointRHSet;                        // +0x29
+    unsigned char _pad_0x41[3];                              // +0x41
+#else
     unsigned char ActionPointRHSet[0x1b];                    // +0x29 CRightHandedSet
+#endif
     long ActionPointIndex;                                   // +0x44
     long NextFrameHammer;                                    // +0x48
 #ifdef FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_ALLOC_DECLS
@@ -44,7 +52,17 @@ private:
     // layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FFDCE), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_WorkHammerAnvil();                                      // 0x008FFDCE
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKHAMMERANVIL_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+protected:
+    virtual void OnActivate();                                                   // slot 2  0x00944D10
+    virtual void OnReplace();                                                    // slot 10 0x00944DB0
+    virtual bool IsRunnable();                                                   // slot 11 0x00944E80
+    virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature); // slot 13 0x00944CD0
+public:
+#endif
     protected: virtual void Update();
 #endif
 };

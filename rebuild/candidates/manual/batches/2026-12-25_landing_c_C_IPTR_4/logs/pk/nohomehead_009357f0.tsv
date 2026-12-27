@@ -1,0 +1,7 @@
+??$GetInterface@VCTCPerceiveThing@@@CThing@@QAE_NPAPAVCTCPerceiveThing@@J@Z
+??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABUCBaseIntelligentPointer@@@Z
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetCreature@CAIStateGroupBase@@QBEPAVCThing@@XZ
+?IS_THING_ALIVE@@YA_NABUCBaseIntelligentPointer@@@Z
+?IsDead@CThing@@QBE_NXZ

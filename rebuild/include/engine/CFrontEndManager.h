@@ -76,6 +76,14 @@ protected:
  CWideString GenerateAboutMessage() const;                                                               // 0x00594FDB
  void LoadProfile(const CWideString&);                                                                   // 0x0059899A
 #endif
+#ifdef FABLE_RETAIL_CFRONTENDMANAGER_ACTION
+ // Opt-in (kit C_UITABLES_4, row 0x0059A238 Action): Ego_r.pdb / FableWin.pdb ?GotoSpecificPreviousScreen@CFrontEndManager@NUISystem@@QAEXPAVCComponent@2@@Z
+ // and ?SetScoreboardOptionsFromProfile@CFrontEndManager@NUISystem@@IAEXXZ (protected), out of line in retail. Declarations only.
+public:
+ void GotoSpecificPreviousScreen(CComponent*);                                                           // 0x0059686D
+protected:
+ void SetScoreboardOptionsFromProfile();                                                                 // 0x005963DB
+#endif
 #ifdef FABLE_RETAIL_CFRONTENDMANAGER_DOPRESSSTART
  // Opt-in (row 0x00599D5C): Ego_r.pdb / FableWin.pdb ?GotoNewProfileScreen@CFrontEndManager@NUISystem@@IAEXXZ,
  // ?GotoProfileMenu@CFrontEndManager@NUISystem@@IAEXXZ and ?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ (protected). Declarations only.

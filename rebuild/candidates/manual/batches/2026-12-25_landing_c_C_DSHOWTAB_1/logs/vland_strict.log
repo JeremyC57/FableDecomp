@@ -1,0 +1,169 @@
+addr       parity           behav  name
+00a3b510   RELOCATION_MATCH PASS   CTextureRenderer
+00a3bdc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ca53c0   MATCH            PASS   QueryInterface
+00ca6080   RELOCATION_MATCH PASS   NonDelegatingQueryInterface
+00ca6190   WARN STANDIN_LEAF ?Release@CBaseInputPin@@W3AGKXZ (catalog CBaseInputPin::Release`adjustor{4}'; names another function)
+00ca6190   RELOCATION_MATCH PASS   Release`adjustor{4}'
+00ca71e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ca73d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ca7a20   RELOCATION_MATCH PASS   ~CEnumPins
+00ca8ec0   MATCH            PASS   GetAllocatorRequirements
+00caa290   RELOCATION_MATCH PASS   SetProperties
+00caa730   WARN STANDIN_LEAF ?AddRef@CDynamicOutputPin@@W3AGKXZ (catalog CDynamicOutputPin::AddRef`adjustor{4}'; names another function)
+00caa730   RELOCATION_MATCH PASS   AddRef`adjustor{4}'
+00caaac0   RELOCATION_MATCH PASS   ~CBaseFilter
+00caaf90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cab750   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cabe00   WARN RELOC_NAME: ??0CBaseList@@QAE@PAG@Z -> 00cb12e0 labelled 'SRecord_00cb12e0::SRecord_00cb12e0'
+00cabe00   RELOCATION_MATCH PASS   CEnumPins
+00caf580   RELOCATION_MATCH PASS   ~CCmdQueue
+012169c8   RELOCATION_MATCH PASS   Unwind@012169c8
+012169f8   RELOCATION_MATCH PASS   Unwind@012169f8
+01216a19   RELOCATION_MATCH PASS   Unwind@01216a19
+01216ad0   RELOCATION_MATCH PASS   Unwind@01216ad0
+01216dc0   RELOCATION_MATCH PASS   Unwind@01216dc0
+01216ea0   RELOCATION_MATCH PASS   Unwind@01216ea0
+01217020   RELOCATION_MATCH PASS   Unwind@01217020
+012170c8   RELOCATION_MATCH PASS   Unwind@012170c8
+01217260   RELOCATION_MATCH PASS   Unwind@01217260
+01217281   RELOCATION_MATCH PASS   Unwind@01217281
+
+WINS: 26
+  00a3b510 RELOCATION_MATCH CTextureRenderer::??0CTextureRenderer@@QAE@PAUIUnknown@@PAJPAVCTexture@@@Z
+  00a3bdc0 RELOCATION_MATCH CTextureRenderer::??_GCTextureRenderer@@UAEPAXI@Z
+  00ca53c0 MATCH CBaseInputPin::?QueryInterface@CBaseInputPin@@UAGJABU_GUID@@PAPAX@Z
+  00ca6080 RELOCATION_MATCH CBaseVideoRenderer::?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z
+  00ca6190 RELOCATION_MATCH CBaseInputPin::?Release@CBaseInputPin@@W3AGKXZ
+  00ca71e0 RELOCATION_MATCH CRendererInputPin::??_GCRendererInputPin@@UAEPAXI@Z
+  00ca73d0 RELOCATION_MATCH CBaseVideoRenderer::??_GCBaseVideoRenderer@@UAEPAXI@Z
+  00ca7a20 RELOCATION_MATCH CEnumPins::??1CEnumPins@@UAE@XZ
+  00ca8ec0 MATCH CBaseInputPin::?GetAllocatorRequirements@CBaseInputPin@@UAGJPAU_AllocatorProperties@@@Z
+  00caa290 RELOCATION_MATCH CMemAllocator::?SetProperties@CMemAllocator@@UAGJPAU_AllocatorProperties@@0@Z
+  00caa730 RELOCATION_MATCH CDynamicOutputPin::?AddRef@CDynamicOutputPin@@W3AGKXZ
+  00caaac0 RELOCATION_MATCH CBaseFilter::??1CBaseFilter@@UAE@XZ
+  00caaf90 RELOCATION_MATCH CEnumPins::??_GCEnumPins@@UAEPAXI@Z
+  00cab750 RELOCATION_MATCH CDynamicOutputPin::??_GCDynamicOutputPin@@UAEPAXI@Z
+  00cabe00 RELOCATION_MATCH CEnumPins::??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z
+  00caf580 RELOCATION_MATCH CCmdQueue::??1CCmdQueue@@UAE@XZ
+  012169c8 RELOCATION_MATCH _global::Unwind@012169c8
+  012169f8 RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216a19 RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216ad0 RELOCATION_MATCH _global::?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
+  01216dc0 RELOCATION_MATCH _global::??1CMemAllocator@@UAE@XZ
+  01216ea0 RELOCATION_MATCH _global::?Pause@CBaseFilter@@UAGJXZ
+  01217020 RELOCATION_MATCH _global::??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z
+  012170c8 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  01217260 RELOCATION_MATCH _global::??1CCmdQueue@@UAE@XZ
+  01217281 RELOCATION_MATCH _global::??1CCmdQueue@@UAE@XZ
+addr       parity           behav  name
+00a3b970   RELOCATION_MATCH PASS   ~CTextureRenderer
+00ca48c0   RELOCATION_MATCH PASS   ~CAutoLock
+00ca53f0   MATCH            PASS   AddRef
+00ca6170   WARN STANDIN_LEAF ?QueryInterface@CBaseInputPin@@W3AGJABU_GUID@@PAPAX@Z (catalog CBaseInputPin::QueryInterface`adjustor{4}'; names another function)
+00ca6170   RELOCATION_MATCH PASS   QueryInterface`adjustor{4}'
+00ca6620   RELOCATION_MATCH PASS   GetState
+00ca7310   RELOCATION_MATCH PASS   ~CBaseVideoRenderer
+00ca7620   MATCH            PASS   GetClassID
+00ca8420   RELOCATION_MATCH PASS   QueryPinInfo
+00ca9690   RELOCATION_MATCH PASS   ~CDynamicOutputPin
+00caa410   RELOCATION_MATCH PASS   ~CMemAllocator
+00caa740   WARN STANDIN_LEAF ?Release@CDynamicOutputPin@@W3AGKXZ (catalog CDynamicOutputPin::Release`adjustor{4}'; names another function)
+00caa740   RELOCATION_MATCH PASS   Release`adjustor{4}'
+00caab30   RELOCATION_MATCH PASS   Stop
+00cab120   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cab770   RELOCATION_MATCH PASS   CDynamicOutputPin
+00cac260   RELOCATION_MATCH PASS   CBaseInputPin
+00cb1f20   RELOCATION_MATCH PASS   DeleteMediaType
+012169d3   RELOCATION_MATCH PASS   Unwind@012169d3
+01216a03   RELOCATION_MATCH PASS   Unwind@01216a03
+01216a24   RELOCATION_MATCH PASS   Unwind@01216a24
+01216ad8   RELOCATION_MATCH PASS   Unwind@01216ad8
+01216e60   RELOCATION_MATCH PASS   Unwind@01216e60
+01216fa0   RELOCATION_MATCH PASS   Unwind@01216fa0
+012170a0   RELOCATION_MATCH PASS   Unwind@012170a0
+01217100   RELOCATION_MATCH PASS   Unwind@01217100
+0121726b   RELOCATION_MATCH PASS   Unwind@0121726b
+
+WINS: 25
+  00a3b970 RELOCATION_MATCH CTextureRenderer::??1CTextureRenderer@@UAE@XZ
+  00ca48c0 RELOCATION_MATCH CAutoLock::??1CAutoLock@@QAE@XZ
+  00ca53f0 MATCH CBaseInputPin::?AddRef@CBaseInputPin@@UAGKXZ
+  00ca6170 RELOCATION_MATCH CBaseInputPin::?QueryInterface@CBaseInputPin@@W3AGJABU_GUID@@PAPAX@Z
+  00ca6620 RELOCATION_MATCH CBaseRenderer::?GetState@CBaseRenderer@@UAGJKPAW4_FilterState@@@Z
+  00ca7310 RELOCATION_MATCH CBaseVideoRenderer::??1CBaseVideoRenderer@@UAE@XZ
+  00ca7620 MATCH CBaseFilter::?GetClassID@CBaseFilter@@UAGJPAU_GUID@@@Z
+  00ca8420 RELOCATION_MATCH CBasePin::?QueryPinInfo@CBasePin@@UAGJPAU_PinInfo@@@Z
+  00ca9690 RELOCATION_MATCH CDynamicOutputPin::??1CDynamicOutputPin@@UAE@XZ
+  00caa410 RELOCATION_MATCH CMemAllocator::??1CMemAllocator@@UAE@XZ
+  00caa740 RELOCATION_MATCH CDynamicOutputPin::?Release@CDynamicOutputPin@@W3AGKXZ
+  00caab30 RELOCATION_MATCH CBaseFilter::?Stop@CBaseFilter@@UAGJXZ
+  00cab120 RELOCATION_MATCH CEnumMediaTypes::??_GCEnumMediaTypes@@UAEPAXI@Z
+  00cab770 RELOCATION_MATCH CDynamicOutputPin::??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  00cac260 RELOCATION_MATCH CBaseInputPin::??0CBaseInputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  00cb1f20 RELOCATION_MATCH global::?DeleteMediaType@@YGXPAU_AMMediaType@@@Z
+  012169d3 RELOCATION_MATCH _global::Unwind@012169d3
+  01216a03 RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216a24 RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216ad8 RELOCATION_MATCH _global::?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
+  01216e60 RELOCATION_MATCH _global::??1CBaseFilter@@UAE@XZ
+  01216fa0 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  012170a0 RELOCATION_MATCH _global::Unwind@012170a0
+  01217100 RELOCATION_MATCH _global::Unwind@01217100
+  0121726b RELOCATION_MATCH _global::??1CCmdQueue@@UAE@XZ
+addr       parity           behav  name
+00a3bd00   MATCH            PASS   QueryInterface
+00ca4f40   RELOCATION_MATCH PASS   CRendererInputPin
+00ca5510   MATCH            PASS   Release
+00ca6180   WARN STANDIN_LEAF ?AddRef@CBaseInputPin@@W3AGKXZ (catalog CBaseInputPin::AddRef`adjustor{4}'; names another function)
+00ca6180   RELOCATION_MATCH PASS   AddRef`adjustor{4}'
+00ca6a30   RELOCATION_MATCH PASS   GetPin
+00ca7340   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ca77f0   RELOCATION_MATCH PASS   QueryFilterInfo
+00ca8e70   MATCH            PASS   Notify
+00ca9ec0   RELOCATION_MATCH PASS   GetProperties
+00caa720   WARN STANDIN_LEAF ?QueryInterface@CDynamicOutputPin@@W3AGJABU_GUID@@PAPAX@Z (catalog CDynamicOutputPin::QueryInterface`adjustor{4}'; names another function)
+00caa720   RELOCATION_MATCH PASS   QueryInterface`adjustor{4}'
+00caa770   WARN STANDIN_LEAF ?Release@CDynamicOutputPin@@WJE@AGKXZ (catalog CDynamicOutputPin::Release`adjustor{148}'; names another function)
+00caa770   RELOCATION_MATCH PASS   Release`adjustor{148}'
+00caabe0   RELOCATION_MATCH PASS   Pause
+00cab6d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cabc60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cac300   RELOCATION_MATCH PASS   CDynamicOutputPin
+012169c0   RELOCATION_MATCH PASS   Unwind@012169c0
+012169f0   RELOCATION_MATCH PASS   Unwind@012169f0
+01216a0e   RELOCATION_MATCH PASS   Unwind@01216a0e
+01216a32   RELOCATION_MATCH PASS   Unwind@01216a32
+01216c00   RELOCATION_MATCH PASS   Unwind@01216c00
+01216e80   RELOCATION_MATCH PASS   Unwind@01216e80
+01216fa8   RELOCATION_MATCH PASS   Unwind@01216fa8
+012170c0   RELOCATION_MATCH PASS   Unwind@012170c0
+01217140   RELOCATION_MATCH PASS   Unwind@01217140
+01217276   RELOCATION_MATCH PASS   Unwind@01217276
+
+WINS: 25
+  00a3bd00 MATCH CBaseVideoRenderer::?QueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z
+  00ca4f40 RELOCATION_MATCH CRendererInputPin::??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z
+  00ca5510 MATCH CBaseInputPin::?Release@CBaseInputPin@@UAGKXZ
+  00ca6180 RELOCATION_MATCH CBaseInputPin::?AddRef@CBaseInputPin@@W3AGKXZ
+  00ca6a30 RELOCATION_MATCH CBaseRenderer::?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z
+  00ca7340 RELOCATION_MATCH CBaseRenderer::??_GCBaseRenderer@@UAEPAXI@Z
+  00ca77f0 RELOCATION_MATCH CBaseFilter::?QueryFilterInfo@CBaseFilter@@UAGJPAU_FilterInfo@@@Z
+  00ca8e70 MATCH CBaseInputPin::?Notify@CBaseInputPin@@UAGJPAUIBaseFilter@@UtagQuality@@@Z
+  00ca9ec0 RELOCATION_MATCH CBaseAllocator::?GetProperties@CBaseAllocator@@UAGJPAU_AllocatorProperties@@@Z
+  00caa720 RELOCATION_MATCH CDynamicOutputPin::?QueryInterface@CDynamicOutputPin@@W3AGJABU_GUID@@PAPAX@Z
+  00caa770 RELOCATION_MATCH CDynamicOutputPin::?Release@CDynamicOutputPin@@WJE@AGKXZ
+  00caabe0 RELOCATION_MATCH CBaseFilter::?Pause@CBaseFilter@@UAGJXZ
+  00cab6d0 RELOCATION_MATCH CMediaSample::??_GCMediaSample@@UAEPAXI@Z
+  00cabc60 RELOCATION_MATCH CMemAllocator::??_GCMemAllocator@@UAEPAXI@Z
+  00cac300 RELOCATION_MATCH CDynamicOutputPin::??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  012169c0 RELOCATION_MATCH _global::Unwind@012169c0
+  012169f0 RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216a0e RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216a32 RELOCATION_MATCH _global::??1CBaseRenderer@@UAE@XZ
+  01216c00 RELOCATION_MATCH _global::??1CEnumPins@@UAE@XZ
+  01216e80 RELOCATION_MATCH _global::?Stop@CBaseFilter@@UAGJXZ
+  01216fa8 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  012170c0 RELOCATION_MATCH _global::??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
+  01217140 RELOCATION_MATCH _global::Unwind@01217140
+  01217276 RELOCATION_MATCH _global::??1CCmdQueue@@UAE@XZ

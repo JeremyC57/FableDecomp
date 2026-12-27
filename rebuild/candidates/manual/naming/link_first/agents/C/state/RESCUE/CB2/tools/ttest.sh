@@ -1,0 +1,4 @@
+# ttest.sh KIT ROW.. : compile, link and run the changed tests r/KIT/tests/*_ROW_test.cpp on the kit's own texts (e/, inc/), before a build; prints the compiler's messages or the test's line
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/e.sh; K=$1; shift; R=$L/r/$K; T=$R/tt; mkdir -p $T; cd $S/wt_cb2_g; CC=$S/wt_cb2_g/tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py
+for a in "$@"; do f=$(ls $R/tests/*_${a}_test.cpp); python3 -c "import re,sys,os; f,R,o=sys.argv[1:]; t=open(f).read(); t=re.sub(r'\"\.\./src/compiled/\S*_([0-9a-f]{8})\.cpp\"',lambda m:'\"Z:'+R+'/e/'+m[1]+'.cpp\"' if os.path.exists(R+'/e/'+m[1]+'.cpp') else m[0],t); open(o,'w').write(t)" $f $R $T/$a.cpp
+ FABLE_ROOT=$S/wt_cb2_g timeout -k 2 100 nice -n 15 python3 -I $CC $T/$a.cpp $T/$a.obj -IZ:$R/inc -I$S/wt_cb2_g/rebuild/include /Od /EHsc 2>&1 | grep -v "^$a.cpp$\|^rc=0" | tail -12 | cut -c1-260; [ -f $T/$a.obj ] && echo "$a compiled $(stat -c %y $T/$a.obj | cut -c12-19)"; done

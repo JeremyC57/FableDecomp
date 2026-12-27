@@ -56,8 +56,8 @@ struct CRegionExit_Retail {
 class CPlayerGui { public:
     void UpdateMiniMapMarkers(bool flag);          // 0x004378C0
 };
-extern CPlayerGui* g_pPlayerGui;                   // 0x013B8790
 #include "engine/CCountedPointer.h"
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
@@ -88,7 +88,7 @@ void CGameScriptInterface::SetRegionExitAsActive(const CScriptThing& thing, bool
         CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
         if (t->HasTC(100)) {
             ((CRegionExit_Retail*)t->m_pRegionLink)->m_active = active;
-            g_pPlayerGui->UpdateMiniMapMarkers(false);
+            CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().UpdateMiniMapMarkers(false);
         }
     }
 }

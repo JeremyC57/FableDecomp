@@ -1,0 +1,12 @@
+stand-in 0040d350 -> 004082d0 ?GetProfilePathname@CUserProfileManager@@QAE?AVCWideString@@ABV2@_N@Z | home self ?GetProfileDir@CUserProfileManager@@QAE?AVCWideString@@ABV2@_N@Z
+stand-in 00446be0 -> 00448860 ?DestroyRange@@YIXPAV?$CCountedPointer@VCInputTypeBase@@@@0ABUSNonscal | home self ??$__destroy_aux@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIX
+stand-in 00446be0 -> 00448860 ?DestroyRange@@YIXPAV?$CCountedPointer@VCInputTypeBase@@@@0ABUSNonscal | home self ??$__destroy_aux@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIX
+stand-in 00446be0 -> 00448860 ?DestroyRange@@YIXPAV?$CCountedPointer@VCInputTypeBase@@@@0ABUSNonscal | home self ??$__destroy_aux@PAV?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@YIX
+stand-in 00446be0 -> 004488b0 ?DestroyRange@@YIXPAUSControlEntry@@0ABUSNonscalarPtrIteratorTag@@@Z | home self ??$__destroy_aux@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInp
+stand-in 00885f50 -> 009f3220 ?GetSurfaceExtents@@YI?AVC2DExtentsI@@ABVC2DCoordI@@ABVCPixelFormat@@@ | home self ?CopyC2DVector@@YI?AVC2DVector@@ABV1@J@Z
+stand-in 00885f50 -> 009f3520 ?CopyToMemory@CSurface@@QAEXPAXJ@Z | home self ?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z
+stand-in 009d4ce0 -> 0043020a ?Erase@CStringMap@@QAEXPAUSRbTreeNode@@@Z | home self ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?
+stand-in 009ec890 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 00a39010 -> 009b8520 ??$sort@PAU?$pair@KJ@std@@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pai | home self ?Sort_SElement8_009b8520@@YIXPAUSElement8@@0USCompare@@@Z
+stand-in 00a5b260 -> 0050f550 ?Reset@CCountedPointer_CAFile@@QAEXPAVCAFile@@@Z | home self ?Reset@?$CCountedPointer@VCAFile@@@@QAEXPAVCAFile@@@Z
+CALLTARGETS C_DISKFILE_2: 607 references, 0 BAD, 0 BAD VALUE, 11 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -17,6 +17,8 @@
 //   (0) temporary (`item = other.GetPItem(); SetPItem(item);`, the temporary's out-of-line base destructor after);
 //   the start position is the implicit C3DVector copy; both trails go through an inline IS_THING_ALIVE then
 //   `GetPItem()->Kill(true)`.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 class CMainGameComponent {
 protected:
     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
@@ -25,32 +27,17 @@ public:
 };
 #include "engine/C3DVector.h"
 class CBaseObject;
-class CThing {
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject {
 public:
-    unsigned char _pad00[0x91];
+    unsigned char _pad00[0x91 - 0x08];
     unsigned char m_stateFlags;                 // +0x91 (bit 0: dead)
     const C3DVector& GetPos() const;       // 0x004C73D0
     void Kill(bool immediately);                // 0x004C9B80
 };
 #pragma pack(push, 1)
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject* item);           // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = ((CThing*)other.GetPItem());
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-};
+#include "engine/CIntelligentPointer.h"
 #pragma pack(pop)
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {

@@ -16,6 +16,11 @@
 class CThingCreatureBase;
 // Original Ego_r full base/fields; native STLport vector12 replaces donor16.
 class CAIStateGroup_JackOfBladesBase:public CAIStateGroupBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESBASE_CTOR_INLINE
+public:
+    // Opt-in (account C, 2026-12-26; row 0x00902FE8), off by default: compiler-generated in Ego_r.pdb and FableWin.pdb; the class has no Alloc factory, so the body is written.
+    CAIStateGroup_JackOfBladesBase() { }
+#endif
 #ifdef FABLE_RETAIL_JACK_SETUPARENA_PASS23
 public:
  virtual void Initialise(CAIBrain&,CThingAICreature&,long,EScriptAIPriority,const CCharString&);

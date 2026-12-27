@@ -1,0 +1,42 @@
+import glob
+S='/tmp/claude-0/s/912842151751/scratchpad/'
+t=open(glob.glob(S+'wt_coord/rebuild/src/compiled/00/af/*_00af0380.cpp')[0]).read(); h=[]
+for l in t.split('\n'):
+    if not l.startswith('//'): break
+    h.append(l)
+b=t[t.index('CParticleEmitter::CParticleEmitter()\n'):].replace('Motion.','').replace('Orientation.SetDefault()','Orientation.SetIdentity()')
+open(S+'lanes/CB2/r/C_PSCTAB_1/e/00af0380.cpp','w').write('\n'.join(h)+'''
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_BASE
+#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR
+#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_IMPLICIT_DTOR
+#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_IMPLICIT_DTOR
+#define FABLE_RETAIL_C3DBOUNDINGSPHERE
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_CMATRIX3X4_SETIDENTITY
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CRIGHTHANDEDSET_SETIDENTITY
+#define FABLE_RETAIL_CRIGHTHANDEDSET_SET
+#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_DEFAULT_CTOR_INLINE
+#define FABLE_RETAIL_C3DORIENTATIONINTERPOLATOR_DEFAULT_CTOR_INLINE
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CPARTICLEEMITTER
+#define FABLE_RETAIL_CPARTICLEEMITTER_STARTFRAME_PASS23
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CParticleEmitter.h"
+
+namespace NParticleEngine {
+
+'''+b)

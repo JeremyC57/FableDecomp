@@ -1,0 +1,7 @@
+  NEW_OK ??_7?$PKCTRList@USDriverIndexNode@@@@6B@ 012b54e8
+  NEW_OK ??_7CDriverIndexList@@6B@ 012b5578
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  BY_USE ??_7T@@6B@ means 012b1ab0 in this row: Fable.exe holds it where the function uses the table (HEAD binds 13 addresses)
+  GONE_OK ??_7T@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c3ade0
+  STOP NEW_WRONG ??_7?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@6B@: ??_7?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@6B@ retail 012b5530 slots 18 BAD notes 0 | BINDING_BY_KIT 012b5530: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b5530 from the landed bindings; stored by the instruction at 00c3ae99 | BAD the address 012b5530 i
+VTBETTER 00c3ade0 tables compared: HEAD 0 of 1, now 4 of 4; cured or new 3, gone 1, stopping 1

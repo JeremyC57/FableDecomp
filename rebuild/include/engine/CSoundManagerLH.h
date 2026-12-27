@@ -1,13 +1,13 @@
 #ifndef FABLE_ENGINE_CSOUNDMANAGERLH_H
 #define FABLE_ENGINE_CSOUNDMANAGERLH_H
-// CSoundManagerLH (agentC40, rows 0x00A3E520 / 0x00A3E830): the libpk-backed sound manager (vtable 0x0129D2C4, RTTI CSoundManagerLH :
-// CASoundManager, base 0x40 bytes in retail). Its first own member is the libpk sound system at +0x40 (assigned by the constructor
-// 0x00A3EF00 from the factory 0x00C096E0; read by every forwarder: `mov eax,[ecx+40h]`). The member name is descriptive (the sound
-// module is in no PDB as a class). Overrides: the CASoundManager slot names (engine/CASoundManager.h). Declarations only; the later
-// members (+0x44 the 2-D emitter, +0x48 ..) are not modelled yet.
+// CSoundManagerLH (agentC40): the libpk-backed sound manager (vtable 0x0129D2C4, RTTI CSoundManagerLH : CASoundManager, base 0x40 bytes in retail); in no PDB, so the member names are descriptive
+// and the slot names are those of engine/CASoundManager.h. +0x40 is the libpk sound system every forwarder reads. The whole class, 54 slots, is the opt-in FABLE_RETAIL_CSOUNDMANAGERLH_CLASS.
 #ifndef FABLE_RETAIL_CASOUNDMANAGER_SIZE40
 #define FABLE_RETAIL_CASOUNDMANAGER_SIZE40
 #endif
+#ifdef FABLE_RETAIL_CSOUNDMANAGERLH_CLASS
+#include "engine/CSoundManagerLHClass.h"
+#else
 #include <stddef.h>
 #include "rebuild_abi.h"
 #include "engine/CASoundManager.h"
@@ -171,6 +171,7 @@ FABLE_STATIC_ASSERT_AT(98, offsetof(CSoundManagerLH, AtmosChannels) == 0x54);
 FABLE_STATIC_ASSERT_AT(99, offsetof(CSoundManagerLH, Atmoses) == 0x64);
 #ifdef FABLE_RETAIL_CSOUNDMANAGERLH_HEADPOSITION
 FABLE_STATIC_ASSERT_AT(101, offsetof(CSoundManagerLH, HeadPosition) == 0x74);
+#endif
 #endif
 #endif
 #endif

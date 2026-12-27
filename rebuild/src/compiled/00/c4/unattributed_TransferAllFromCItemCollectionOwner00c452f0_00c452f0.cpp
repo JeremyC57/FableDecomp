@@ -1,19 +1,18 @@
-// Leaf: ?TransferAllFrom@CAmbientEventList@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z
-// Retail 0x00C452F0. Slot 16 at 012b7ca0 reserves the combined count, drains the source through slots 11 and 8 and adds each item through slot 9. 00c44eb0 builds this list at emitter +0x20 via 00c45660. 00c44ce0 models pending CAmbientEvent records here.
-#include "libpk/PKCTRList.h"
-class CAmbientEvent;
+// PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C452F0, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B7CA0 (CAmbientEventList) and 0x012B7C10, the keyed list below it. Classes: libpk/CAmbientEventList.h, libpk/PKCTRKeyedList.h.
+// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?TransferAllFrom@CAmbientEventList@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z.
+#include "libpk/CAmbientEventList.h"
 
-class CAmbientEventList : public PKCTRList<CAmbientEvent> {
-public:
-    virtual int IsLess(const void* first, const void* second) const;
-    virtual void TransferAllFrom(PKCTRList<CAmbientEvent>* source);
-};
-
-void CAmbientEventList::TransferAllFrom(PKCTRList<CAmbientEvent>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CAmbientEvent* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::TransferAllFrom(PKCTRList<CAmbientEvent>* source);

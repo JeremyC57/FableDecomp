@@ -8,6 +8,7 @@ c "strongdef exit code" "$(grep -o '^strongdef exit [0-9]*' $L/$N.step56.log)" "
 c "step56 ran 6b, 6, used" "$(grep -c '^strong-definition pre-check\|^new-self check\|^step6 .*exit 0\|^usedcopies exit [01]$' $L/$N.step56.log)" 4
 c "step 6: rows stopped" "$(grep -c '^STOP6' $L/$N.step56.log)" 0
 c "tables without VT_GONE line" "$(python3 $L/t/vtleft.py $K/VT_GONE.tsv $K/rows.txt "$X/own_head/{a}.obj" "$X/lv/{b}/{c}/{a}/{a}.obj" | tee $X/VTLEFT.txt | tail -n1)" "vtleft 0"   # BUILDER_BRIEF_2 point 12
+grep 'agreed:' $X/VTLEFT.txt | sed 's/^/   AGREED CASE: /'
 c "CLASH in STRONGDEF" "$(grep -c '^CLASH' $X/STRONGDEF.txt)" 0
 c "OUTSIDE copies listed" "$(grep -c . $X/OUTSIDE_COPIES.txt)" 0
 c "BAD call targets" "$(sed -n 's/^CALLTARGETS.*references, \([0-9]*\) BAD, \([0-9]*\) BAD VALUE.*names without.*/\1+\2/p' $X/CALLTARGETS.txt)" 0+0
@@ -16,8 +17,11 @@ c "used copies that differ" "$(awk -F'\t' '$5 ~ /^USED/' $L/$N.usedcopies.log | 
 [ $OK = /dev/null ] || echo "   left out, named in the README as open work: $(tr '\n' ' ' < $OK) ($(awk -F'\t' '$5 ~ /^USED/' $L/$N.usedcopies.log | grep -c -F -f $OK) copies)"
 c "NOOBJ in used copies" "$(grep -c NOOBJ $L/$N.usedcopies.log)" 0
 c "SELECTION not measured" "$(sed -n 's/.*changed, \([0-9]*\) not measured.*/\1/p' $L/$N.step56.log | tail -n1)" 0
-c "LEFT.tsv lines" "$(tail -n+2 $K/LEFT.tsv | grep -c .)" 0
+LO=$L/k/$N/LEFT_OK.txt; [ -f $LO ] || LO=/dev/null     # LEFT_OK.txt: rows whose LEFT.tsv line the README names as open work and main knows, one address a line
+c "LEFT.tsv lines" "$(tail -n+2 $K/LEFT.tsv | grep . | grep -v -F -f <(grep . $LO || echo NONE) | wc -l)" 0
+[ $LO = /dev/null ] || echo "   LEFT lines named in the README: $(tr '\n' ' ' < $LO)"
 c "scratch paths" "$(grep -rl '/tmp/claude' $K | wc -l)" 0
-c "stage against FILES" "$(diff <(cd $K/stage; find . -type f | cut -c3- | sort) <(tail -n+2 $K/FILES.tsv | cut -f1 | sort) | grep -c '^[<>]')" 0
+c "stage against FILES" "$(diff <(cd $K/stage; find . -type f | cut -c3- | sort) <(tail -n+2 $K/FILES.tsv | awk -F'\t' '$5!="delete"' | cut -f1 | sort) | grep -c '^[<>]')" 0
+c "deleted files left over" "$(tail -n+2 $K/FILES.tsv | awk -F'\t' '$5=="delete"{print $1}' | while read f; do [ -e $K/stage/$f ] && echo "$f"; h=$(sed -E 's#.*/##; s#\.#\\.#g' <<< "$f"); grep -rlE "^[ 	]*#[ 	]*include[^\n]*$h" $K/stage; done | wc -l)" 0   # a file that the kit deletes stands in the stage or is still included by a staged file
 echo "HEAD debt lines: $(grep -c 'HEAD debt' $L/$N.step56.log); unused copies that differ: $(awk -F'\t' '$5=="unused" && $6 ~ /DIFF/' $L/$N.usedcopies.log | wc -l); NONAME: $(grep -c NONAME $L/$N.usedcopies.log)"
 [ $bad = 0 ] && { echo "$N READY"; exit 0; } || { echo "$N NOT READY"; exit 1; }

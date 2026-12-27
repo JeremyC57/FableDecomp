@@ -1,0 +1,12 @@
+??0CParticleEmitterDatabase@NParticleEngine@@QAE@XZ
+?CreateSymbolMap@CParticleEmitterDatabase@NParticleEngine@@IAEXXZ
+?GetEmitterTemplate@CParticleEmitterDatabase@NParticleEngine@@QAEPAVCParticleEmitter@2@J_N@Z
+?GetEmitterTemplateHandleFromName@CParticleEmitterDatabase@NParticleEngine@@QBEJABVCCharString@@@Z
+?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ
+?IsValidTextureFormat@CDisplayManager@@QAE_NABVCPixelFormat@@@Z
+?OpenBank@CParticleEmitterDatabase@NParticleEngine@@QAEXABVCCharString@@@Z
+?Save@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+?SetCurrentInterpolateInfo@CEngineInternalPrimitiveBase@@SIXABVCEngineInterpolationInfo@@@Z
+?SetRenderTarget@CDisplayManager@@QAE_NAAVCRenderTarget@@@Z
+?SetRenderTargetAsBackScreen@CDisplayManager@@QAE_NXZ
+_$E2

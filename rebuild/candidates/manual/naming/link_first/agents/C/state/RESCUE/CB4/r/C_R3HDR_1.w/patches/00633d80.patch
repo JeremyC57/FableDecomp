@@ -1,0 +1,38 @@
+--- a/rebuild/src/compiled/00/63/CPlayer_InitModeControlCreature_00633d80.cpp
++++ b/rebuild/src/compiled/00/63/CPlayer_InitModeControlCreature_00633d80.cpp
+@@ -7,7 +7,7 @@
+ // CPlayer::PlayerModeInfo InitFunc; UninitModeControlCreature 0x00633420 is landed).
+ // Callees: CAInputProcess::AddToInterface(CGamePlayerInterface*) (virtual slot 1, eighteen processes),
+ // CBaseIntelligentPointer::GetPItem 0x00A01B50, operator new 0x00BFEA1A (0x9C bytes),
+-// NDisplayView::CView3DThirdPerson::CView3DThirdPerson 0x0069E940, CDisplayViewManager::SetView(CViewBase*) 0x00640050
++// NDisplayView::CView3DThirdPerson::CView3DThirdPerson 0x0069E940, CDisplayViewManager::SetView(NDisplayView::CViewBase*) 0x00640050
+ // (CMainGameComponent::Get() 0x013B86A0 -> display engine +0x28 -> view manager +0xE0), CPlayer::PeekPControlledCreature
+ // 0x00487DD0, CPlayer::GetPControlledCreature 0x00487DC0, the physics component's slot 67 (+0x10C, SetFacingAngleYZ(float)).
+ // Layout: engine/CPlayer.h (the scoped_ptr<CInputProcess*> members, PlayerInterface +0x0C, PlayerCharacter +0x34) through
+@@ -75,16 +75,15 @@
+     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+ };
+ 
+-struct CViewBase { };
+ namespace NDisplayView {
++class CViewBase { };
+ struct CView3DThirdPerson : CViewBase {                 // 0x9c bytes, vtable 0x0125C7F8
+     unsigned char _body[0x9c];
+     CView3DThirdPerson();                               // 0x0069E940
+ };
+ }
+-class CDisplayViewManager { public:
+-    void SetView(CViewBase* view);                      // 0x00640050
+-};
++#define FABLE_RETAIL_CDISPLAYVIEWMANAGER_SETVIEW
++#include "engine/CDisplayViewManager.h"
+ class CDisplayEngine { public:
+     unsigned char        _pad00[0xe0];
+     CDisplayViewManager* ViewManager;                   // +0xe0
+@@ -134,4 +133,4 @@
+         if (IsThingAlive(PeekPControlledCreature()))
+             GetPControlledCreature()->GetPhysicsTC()->SetFacingAngleYZ(0.0f);
+     }
+-}
+\ No newline at end of file
++}

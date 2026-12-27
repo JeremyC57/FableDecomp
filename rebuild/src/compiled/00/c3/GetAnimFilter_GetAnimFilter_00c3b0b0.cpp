@@ -1,10 +1,6 @@
 // Leaf: ?GetKey@SSampleIndexNode@@QBEABKXZ
-// B_SH_UNIT_00657BA0 (2026-12-22): the file now holds the getter and the four CSampleIndexMap comparators 0x00C3B4D0 0x00C3B500 0x00C3B520 0x00C3B540 on libpk/CBankProcessor.h; those four are thin rows of it.
-#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
-#define FABLE_RETAIL_CSAMPLEINDEXMAP_ADD
-#define FABLE_RETAIL_SSAMPLEINDEXNODE_GETKEY
-#define FABLE_RETAIL_CSTRING_BUILDERS
-#include "libpk/CBankProcessor.h"
+// B_SH_UNIT_00657BA0 (2026-12-22): the file now holds the getter and the four CSampleIndexList comparators 0x00C3B4D0 0x00C3B500 0x00C3B520 0x00C3B540 on libpk/CBankProcessor.h; those four are thin rows of it.
+#include "libpk/CIndexNodeLists.h"
 
 #pragma auto_inline(off)
 const unsigned long& SSampleIndexNode::GetKey() const
@@ -13,22 +9,34 @@ const unsigned long& SSampleIndexNode::GetKey() const
 }
 #pragma auto_inline(on)
 
-int CSampleIndexMap::IsEqual(const void* a, const void* b) const
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRKeyedList<T, V, Getter>::IsEqual(const void* a, const void* b) const
 {
-    return static_cast<const SSampleIndexNode*>(a)->GetKey() == static_cast<const SSampleIndexNode*>(b)->GetKey();
+    return (static_cast<const T*>(a)->*Getter)() == (static_cast<const T*>(b)->*Getter)();
 }
 
-int CSampleIndexMap::IsLess(const void* a, const void* b) const
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
 {
-    return static_cast<const SSampleIndexNode*>(a)->GetKey() < static_cast<const SSampleIndexNode*>(b)->GetKey();
+    return (static_cast<const T*>(a)->*Getter)() < (static_cast<const T*>(b)->*Getter)();
 }
 
-int CSampleIndexMap::IsKeyEqual(const void* key, const void* item) const
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRKeyedList<T, V, Getter>::IsKeyEqual(const void* key, const void* item) const
 {
-    return *static_cast<const unsigned long*>(key) == static_cast<const SSampleIndexNode*>(item)->GetKey();
+    return *static_cast<const V*>(key) == (static_cast<const T*>(item)->*Getter)();
 }
 
-int CSampleIndexMap::IsKeyLess(const void* key, const void* item) const
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRKeyedList<T, V, Getter>::IsKeyLess(const void* key, const void* item) const
 {
-    return *static_cast<const unsigned long*>(key) < static_cast<const SSampleIndexNode*>(item)->GetKey();
+    return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*Getter)();
 }
+
+template int PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::IsEqual(const void* a, const void* b) const;
+
+template int PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::IsLess(const void* a, const void* b) const;
+
+template int PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::IsKeyEqual(const void* key, const void* item) const;
+
+template int PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::IsKeyLess(const void* key, const void* item) const;

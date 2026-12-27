@@ -1,0 +1,5 @@
+# leaf ??0CCreatureAction_CastWillReclaimUndeadFollower@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingGameObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0?$CIntelligentPointer@VCThingGameObject@@@@QAE@ABV0@@Z
+EQ	EQ	008bd570	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThingGameObject@@@@UAEPAXI@Z
+EQ	EQ	008bdfe0	b,c	pickany	43	43	n	y	??_GCCreatureAction_CastWillReclaimUndeadFollower@@UAEPAXI@Z

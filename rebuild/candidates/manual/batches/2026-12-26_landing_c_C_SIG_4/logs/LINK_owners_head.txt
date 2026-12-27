@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+00962920.obj : error LNK2005: "public: __thiscall CCreatureAction_IceTrollIcicleAttack::CCreatureAction_IceTrollIcicleAttack(class CThingCreatureBase *,class CThing *)" (??0CCreatureAction_IceTrollIcicleAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z) already defined in 009621f0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_SIG_4\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

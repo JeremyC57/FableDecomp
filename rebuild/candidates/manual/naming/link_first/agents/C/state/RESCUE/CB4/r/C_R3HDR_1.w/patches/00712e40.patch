@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_GetNextCameraTagIndex_00712e40.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_GetNextCameraTagIndex_00712e40.cpp
+@@ -2,8 +2,8 @@
+ // Leaf: ?GetNextCameraTagIndex@CActionTalkBase@NTCScriptedControl@@IAEJJ@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00712E40, 464 bytes incl. three jump tables, `ret 4`. Ego_r.pdb
+ //   ?GetNextCameraTagIndex@CActionTalkBase@NTCScriptedControl@@IAEJJ@Z (protected).
+-// Callees: rand 0x00BFEB16 (CRT import thunk). Globals: the camera-tags-enabled flag 0x01380C30, the conversation camera
+-//   side 0x013BAD00 (both descriptive: no PDB data names), the static DefaultCameraTags vector 0x013BAD18 (landed
++// Callees: rand 0x00BFEB16 (CRT import thunk). Globals: GlobalUseCameraTags 0x01380C30 (Ego_d.pdb), the conversation camera
++//   side 0x013BAD00 (descriptive: no PDB data name), the static DefaultCameraTags vector 0x013BAD18 (landed
+ //   InitialiseDefaultCameraTags 0x007167E0 / _M_insert_overflow 0x007196D0 spelling).
+ // Layout (retail, local model): FarEnoughAwayForFacingCamera +0x6d, ParentIsDemonDoor +0x8d (Ego_r.pdb +0x71 / +0x91: the
+ //   retail CArray<CSubtitledMessage> is 12 bytes, 4 less than the PDB's). CCameraTag is 24 bytes, CameraPosition +4 (so
+@@ -47,7 +47,6 @@
+ };
+ }
+ 
+-extern bool g_UseConversationCameraTags;               // 0x01380C30 (descriptive)
+ extern long g_ConversationCameraSide;                  // 0x013BAD00 (descriptive)
+ 
+ namespace NTCScriptedControl {
+@@ -58,13 +57,15 @@
+     unsigned char _pad6e[0x8d - 0x6e];
+     bool ParentIsDemonDoor;                             // +0x8d (PDB +0x91)
+     static std::vector<CSubtitledMessage::CCameraTag> DefaultCameraTags;   // 0x013BAD18
++private:
++    static bool GlobalUseCameraTags;                    // 0x01380C30
+ protected:
+     long GetNextCameraTagIndex(long current_index);
+ };
+ 
+ long CActionTalkBase::GetNextCameraTagIndex(long current_index)
+ {
+-    if (!g_UseConversationCameraTags)
++    if (!GlobalUseCameraTags)
+         return current_index;
+     if (ParentIsDemonDoor)
+         return 0;
+@@ -120,4 +121,4 @@
+     }
+     return result;
+ }
+-}
+\ No newline at end of file
++}

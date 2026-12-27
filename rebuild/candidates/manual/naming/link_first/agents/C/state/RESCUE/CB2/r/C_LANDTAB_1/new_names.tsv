@@ -1,0 +1,3 @@
+00b6ca10	?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ
+00b6c980	?GetSizeOfVertex@CLandscapePatchTesselator@@EAEJXZ
+00b6ccf0	?SetBridgeVertexBufferSize@CLandscapePatchTesselator@@EAEXJ@Z

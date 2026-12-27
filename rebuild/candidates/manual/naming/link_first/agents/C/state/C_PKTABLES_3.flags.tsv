@@ -1,0 +1,42 @@
+00c2acd0	00c2b990	??1?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ	c2acd0 ['call c2b853', 'jmp 12135e5', 'jmp 121364e', 'jmp 12136d3', 'jmp 1213773']
+00c2ace0	00c2b9e0	??1?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAE@XZ	c2ace0 ['call c2b893', 'jmp 12135f8', 'jmp 1213646', 'jmp 12136f3', 'jmp 1213793']
+00c2acf0	00c2ba30	??1?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAE@XZ	c2acf0 ['call c2b8d3', 'jmp 121360b', 'jmp 121363e', 'jmp 1213713', 'jmp 12137b3']
+00c2b170	00c2b8f0	??1?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAE@XZ	c2b170 ['call c2b813', 'jmp 12135d2', 'jmp 1213656', 'jmp 1213733', 'jmp 1213753']
+00c2b640	00c2b990	??_GCResourceSoundList@@UAEPAXI@Z	calls 0xc2b220 at 0x00c2b643
+00c2b660	00c2b9e0	??_GCResourceKeyIndex@@UAEPAXI@Z	calls 0xc2b380 at 0x00c2b663
+00c2b680	00c2ba30	??_GCResourceOwnerIndex@@UAEPAXI@Z	calls 0xc2b4e0 at 0x00c2b683
+00c2b810	00c2b8f0	??_G?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEPAXI@Z	calls 0xc2b170 at 0x00c2b813
+00c2b850	00c2b990	??_G?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z	calls 0xc2acd0 at 0x00c2b853
+00c2b890	00c2b9e0	??_G?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAEPAXI@Z	calls 0xc2ace0 at 0x00c2b893
+00c2b8d0	00c2ba30	??_G?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEPAXI@Z	calls 0xc2acf0 at 0x00c2b8d3
+00c2ba80	00c2b8f0	??_GCGridCursorList@@UAEPAXI@Z	calls 0xc2b940 at 0x00c2ba83
+00c2bfa0	00c2c520	??1?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAE@XZ	c2bfa0 ['call c2c463', 'jmp 1213839', 'jmp 1213856', 'jmp 1213893', 'jmp 12138f3']
+00c2c0c0	00c2c480	??1?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAE@XZ	c2c0c0 ['call c2c423', 'jmp 1213826', 'jmp 121385e', 'jmp 12138b3', 'jmp 12138d3']
+00c2c2d0	00c2c520	??_GCEmitterKeyIndex@@UAEPAXI@Z	calls 0xc2c170 at 0x00c2c2d3
+00c2c420	00c2c480	??_G?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAEPAXI@Z	calls 0xc2c0c0 at 0x00c2c423
+00c2c460	00c2c520	??_G?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEPAXI@Z	calls 0xc2bfa0 at 0x00c2c463
+00c2c570	00c2c480	??_GCEmitterSourceIndex@@UAEPAXI@Z	calls 0xc2c4d0 at 0x00c2c573
+00c2f970	00c30400	??1?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ	c2f970 ['call c2fff3', 'jmp 1213dd3', 'jmp 1213e33', 'jmp 1213e93', 'jmp 1213ebb']
+00c2fff0	00c30400	??_G?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z	calls 0xc2f970 at 0x00c2fff3
+00c303a0	00c30400	??_GCSampleHeaderList@@UAEPAXI@Z	calls 0xc302b0 at 0x00c303a3
+00c30bd0	00c30dd0	??1?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAE@XZ	c30bd0 ['call c30db3', 'jmp 1213fa5', 'jmp 1213fbf', 'jmp 1213ff3', 'jmp 1214013']
+00c30db0	00c30dd0	??_G?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAEPAXI@Z	calls 0xc30bd0 at 0x00c30db3
+00c30e70	00c30dd0	??_GCLoadMessageList@@UAEPAXI@Z	calls 0xc30e20 at 0x00c30e73
+00c368b0	00c36ab0	??1?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAE@XZ	c368b0 ['call c36a93', 'jmp 1214470', 'jmp 1214498', 'jmp 12144d3', 'jmp 12144f3']
+00c36a90	00c36ab0	??_G?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAEPAXI@Z	calls 0xc368b0 at 0x00c36a93
+00c36b50	00c36ab0	??_GCAllocationRegistry@@UAEPAXI@Z	calls 0xc36b00 at 0x00c36b53
+00c37460	00c37720	??1?$PKCTRUnkeyedList@UCResourceWorld@@@@UAE@XZ	c37460 ['call c37703', 'jmp 12145a7', 'jmp 12145b9', 'jmp 12145e3', 'jmp 1214643']
+00c376c0	00c37720	??_GCResourceWorldList@@UAEPAXI@Z	calls 0xc37470 at 0x00c376c3
+00c37700	00c37720	??_G?$PKCTRUnkeyedList@UCResourceWorld@@@@UAEPAXI@Z	calls 0xc37460 at 0x00c37703
+00c379f0	00c37c40	?Visit@CCreateEntryVisitor@@UAEXPAX@Z	c379f0 ['word 12b528c']
+00c37bd0	00c37c40	??0CCreateEntryVisitor@@QAE@PAVCSoundEmitter@@@Z	c37bd0 ['call c37c5f']
+00c37f10	00c37c40	??1CCreateEntryVisitor@@UAE@XZ	c37f10 ['call c37f23', 'jmp 121468a']
+00c37f20	00c37c40	??_GCCreateEntryVisitor@@UAEPAXI@Z	calls 0xc37f10 at 0x00c37f23
+00c38060	00c38260	??1?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAE@XZ	c38060 ['call c38243', 'jmp 12146a7', 'jmp 12146da', 'jmp 1214713', 'jmp 1214733']
+00c38240	00c38260	??_G?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEPAXI@Z	calls 0xc38060 at 0x00c38243
+00c38300	00c38260	??_GCAmbientSourceList@@UAEPAXI@Z	calls 0xc382b0 at 0x00c38303
+00c3ade0	00c3aff0	??1?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ	c3ade0 ['call c3afd3', 'jmp 1214d33', 'jmp 1214d53', 'jmp 1214d73', 'jmp 1214d8d']
+00c3afd0	00c3aff0	??_G?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z	calls 0xc3ade0 at 0x00c3afd3
+00c3b090	00c3aff0	??_GCDriverIndexList@@UAEPAXI@Z	calls 0xc3b040 at 0x00c3b093
+00c457c0	00c45700	??_GCAmbientSoundList@@UAEPAXI@Z	calls 0xc45750 at 0x00c457c3
+00c47e70	00c47db0	??_GCAmbientChannelList@@UAEPAXI@Z	calls 0xc47e00 at 0x00c47e73

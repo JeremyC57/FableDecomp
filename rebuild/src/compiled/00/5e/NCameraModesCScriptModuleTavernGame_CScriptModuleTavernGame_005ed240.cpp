@@ -6,27 +6,13 @@
 // Label: the manifest's "CDrawAutoPickups" is propagated (family J100: five byte-identical two-argument forwarding constructors;
 //   retail has no identical-code folding).
 // Callees: NCameraModes::CScriptModuleGoToLookInDirection::CScriptModuleGoToLookInDirection(const C3DVector&, const C3DVector&) 0x005ED190.
-// Layout: RTTI NCameraModes::CScriptModuleTavernGame <- CScriptModuleGoToLookInDirection <- CScriptModuleBase; the base stores GoTo (+0x4C) and LookDirection (+0x58). Local polymorphic partial views (the engine headers of this chain, where they exist, are Ego_r layouts
-//   with the vptr as a data word); the class adds no members.
-#include "engine/C3DVector.h"
-namespace NCameraModes {
-class CScriptModuleBase {                                 // partial view: polymorphic root (RTTI NCameraModes::CScriptModuleBase)
-public:
-    virtual ~CScriptModuleBase();
-};
-class CScriptModuleGoToLookInDirection : public CScriptModuleBase {   // partial view (Ego_r.pdb GoTo +0x4C, LookDirection +0x58)
-public:
-    CScriptModuleGoToLookInDirection(const C3DVector& goTo, const C3DVector& lookDirection);   // 0x005ED190
-    virtual ~CScriptModuleGoToLookInDirection();
-};
-class CScriptModuleTavernGame : public CScriptModuleGoToLookInDirection {
-public:
-    CScriptModuleTavernGame(const C3DVector& goTo, const C3DVector& lookDirection);
-    virtual ~CScriptModuleTavernGame();
-};
+// Layout: RTTI NCameraModes::CScriptModuleTavernGame <- CScriptModuleGoToLookInDirection <- CScriptModuleBase; the base stores GoTo (+0x4C) and LookDirection (+0x58). Classes: engine/NCameraModes_CScriptModuleTavernGame.h and the headers of its bases
+//   (behind FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS); the class adds no members.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
+#include "engine/NCameraModes_CScriptModuleTavernGame.h"
 
-CScriptModuleTavernGame::CScriptModuleTavernGame(const C3DVector& goTo, const C3DVector& lookDirection)
-    : CScriptModuleGoToLookInDirection(goTo, lookDirection)
+NCameraModes::CScriptModuleTavernGame::CScriptModuleTavernGame(const C3DVector& go_to, const C3DVector& look_direction)
+    : CScriptModuleGoToLookInDirection(go_to, look_direction)
 {
 }
-}   // namespace NCameraModes

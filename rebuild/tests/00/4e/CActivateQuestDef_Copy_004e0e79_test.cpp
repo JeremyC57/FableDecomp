@@ -1,39 +1,41 @@
+// behaviour test for 0x004E0E79: CActivateQuestDef::Copy assigns the base part once, then each of the 2 members, and leaves the source alone
+// The classes are models without a class table; the assignment of the base is a stub here.
+// The pass text is the PassPattern of the catalog entry.
 #include <cstdio>
-
-struct Base {
-    int calls;
-    Base(){calls=0;}
+class CDefString { public: long TablePos; };
+static int g_baseCopies = 0;
+class CDefClassBase { public:
+    unsigned char bytes[0x28];
+    CDefClassBase& operator=(const CDefClassBase& other) { ++g_baseCopies; for (int i = 0; i < 0x28; ++i) bytes[i] = other.bytes[i]; return *this; }
 };
-
-struct Def {
-    char pad[0x28];
-    int  field28;
-    char LoadResources;
+class CActivateQuestDef : public CDefClassBase { public:
+    CDefString ScriptName;
+    bool LoadResources;
+    void Copy(const CDefClassBase* other);
 };
-
-static int g_basecopy_calls = 0;
-
-void BaseCopy(Def* self, Def const* src) {
-    g_basecopy_calls++;
-    (void)self; (void)src;
+void CActivateQuestDef::Copy(const CDefClassBase* other)
+{
+    const CActivateQuestDef& source = *(const CActivateQuestDef*)other;
+    CDefClassBase::operator=(source);
+    ScriptName = source.ScriptName;
+    LoadResources = source.LoadResources;
 }
 
-void CActivateQuestDef_Copy(Def* self, Def const* src) {
-    BaseCopy(self, src);
-    self->field28 = src->field28;
-    self->LoadResources = src->LoadResources;
-}
-
-int main() {
-    Def a; Def b;
-    b.field28 = 0x12345678;
-    b.LoadResources = (char)0xAB;
-    a.field28 = 0; a.LoadResources = 0;
-    CActivateQuestDef_Copy(&a, &b);
-    if (a.field28 == 0x12345678 && a.LoadResources == (char)0xAB && g_basecopy_calls == 1) {
-        printf("COPY_OK\n");
-    } else {
-        printf("COPY_FAIL\n");
-    }
+int main()
+{
+    CActivateQuestDef a, b;
+    int i;
+    for (i = 0; i < 0x28; ++i) { a.bytes[i] = (unsigned char)(i + 1); b.bytes[i] = 0; }
+    a.ScriptName.TablePos = 77; a.LoadResources = true;
+    b.ScriptName.TablePos = 0; b.LoadResources = false;
+    CActivateQuestDef before = a;
+    g_baseCopies = 0;
+    b.Copy(&a);
+    int ok = g_baseCopies == 1;
+    for (i = 0; i < 0x28; ++i) if (b.bytes[i] != i + 1 || a.bytes[i] != i + 1) ok = 0;
+    if (b.ScriptName.TablePos != a.ScriptName.TablePos || b.LoadResources != a.LoadResources) ok = 0;
+    if (before.ScriptName.TablePos != a.ScriptName.TablePos || before.LoadResources != a.LoadResources) ok = 0;
+    if (!ok) { std::printf("004e0e79_TEST FAIL\n"); return 1; }
+    std::printf("COPY_OK\n");
     return 0;
 }

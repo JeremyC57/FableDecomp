@@ -1,10 +1,5 @@
-#pragma optimize("s",on)
-// vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
-// cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
-class CTCInventoryExperience { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void operator delete(void*);
-void* CTCInventoryExperience::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) operator delete(this);
-    return this;
-}
+// CTCInventoryExperience::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCInventoryExperience@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A28B, slot 0 of the class table 0x0124F11C of CTCInventoryExperience.
+// TU: VC7.1 writes the function beside the class table. The file of 0x0057832D stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/57/CTCInventoryExperience_CTCInventoryExperience_0057832d.cpp"

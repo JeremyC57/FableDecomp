@@ -1,0 +1,7 @@
+# leaf ??_GCThingDeadCreature@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAE@XZ
+EQ	EQ	00836540	c	pickany	53	53	n	n	??1?$CCountedPointer@VCAnimFilterBase@@@@QAE@XZ
+EQ	EQ	00668850	b,c	pickany	30	30	n	n	??_GCThingBodyReorienter@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??$checked_delete@VCThingBodyReorienter@@@boost@@YAXPAVCThingBodyReorienter@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$scoped_ptr@VCThingBodyReorienter@@@boost@@QAE@XZ
+EQ	EQ	00835b10	a,b,c	strong	120	120	y	y	??1CThingDeadCreature@@UAE@XZ

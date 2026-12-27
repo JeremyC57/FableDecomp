@@ -13,20 +13,13 @@
 // CDateAndTime local (`rep movsd` x7), then into the result.
 // Layout: PDB CDiskFileWin32 (0x1c: Opened +0x14, Pathname +0x18), CFileInformation (Creation +0, LastAccess +0x1c,
 // LastWrite +0x38, ReadOnly +0x54), CDateAndTime (7 dwords).
-class CBaseClassNonCopyable {
-protected:
-    CBaseClassNonCopyable();                                       // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();                                      // 0x0099A300
-};
-class CWideString { public:
-    void* PStringData;
-    CWideString();                                 // 0x0099AED0
-    ~CWideString();                                // 0x0099B510
-};
-class CCharString { public:
-    void* m_pData;
-    CWideString ToWideString() const;              // 0x0099E480
-};
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 class CDateAndTime { public:
     long Year;
     unsigned long Month, Day, Hour, Minute, Second, Millisecond;
@@ -36,21 +29,6 @@ class CFileInformation { public:
     CDateAndTime LastAccessTime;                   // +0x1c
     CDateAndTime LastWriteTime;                    // +0x38
     bool ReadOnly;                                 // +0x54
-};
-enum FileAccessType { FILE_ACCESS_READ = 1 };
-
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:                    // vtable 0x0122D06C
-    long        AccessType;                        // +0x04
-    long        Position;                          // +0x08
-    long        Length;                            // +0x0c
-    void*       WinFileHandle;                     // +0x10
-    bool        Opened;                            // +0x14
-    CWideString Pathname;                          // +0x18
-    CDiskFileWin32() { Opened = false; }
-    virtual ~CDiskFileWin32() { Close(); }
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099A6A0
-    virtual CFileInformation GetFileInformation(); // 0x0099A5A0
-    virtual void Close();                          // 0x0099A920
 };
 
 class CBankFile {

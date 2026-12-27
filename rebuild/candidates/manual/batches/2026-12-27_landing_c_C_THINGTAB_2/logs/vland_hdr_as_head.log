@@ -1,0 +1,49 @@
+addr       parity           behav  name
+0052ab20   RELOCATION_MATCH PASS   CThingPlayerCreature
+006635d0   RELOCATION_MATCH PASS   vfunc_69
+006661b0   RELOCATION_MATCH PASS   ~CThingCreatureBase
+006aa230   RELOCATION_MATCH PASS   ~CThingPlayerCreature
+008320c0   RELOCATION_MATCH PASS   ~CThingAICreature
+00835b10   RELOCATION_MATCH PASS   ~CThingDeadCreature
+
+WINS: 6
+  0052ab20 RELOCATION_MATCH CThingPlayerCreature::??0CThingPlayerCreature@@QAE@XZ
+  006635d0 RELOCATION_MATCH CThingPlayerCreature::?ForceAnim@CThingCreatureBase@@UAEXABVCCharString@@_N@Z
+  006661b0 RELOCATION_MATCH CThingCreatureBase::??1CThingCreatureBase@@UAE@XZ
+  006aa230 RELOCATION_MATCH CThingPlayerCreature::??1CThingPlayerCreature@@UAE@XZ
+  008320c0 RELOCATION_MATCH CThingAICreature::??1CThingAICreature@@UAE@XZ
+  00835b10 RELOCATION_MATCH CThingDeadCreature::??1CThingDeadCreature@@UAE@XZ
+addr       parity           behav  name
+0052abf0   WARN STANDIN_LEAF ??_GCThingPlayerCreature@@UAEPAXI@Z (catalog CThingPlayerCreature::`scalar_deleting_destructor'; names another function)
+0052abf0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00663e90   RELOCATION_MATCH PASS   vfunc_68
+0066a6f0   WARN STANDIN_LEAF ??_GCThingCreatureBase@@UAEPAXI@Z (catalog CThingCreatureBase::`scalar_deleting_destructor'; names another function)
+0066a6f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00830360   RELOCATION_MATCH PASS   ConstructFromParams
+008337b0   RELOCATION_MATCH PASS   vfunc_14
+00835c20   RELOCATION_MATCH PASS   CThingDeadCreature
+
+WINS: 6
+  0052abf0 RELOCATION_MATCH CThingPlayerCreature::??_GCThingPlayerCreature@@UAEPAXI@Z
+  00663e90 RELOCATION_MATCH CThingPlayerCreature::?ForceAnim@CThingCreatureBase@@UAEXJ_N@Z
+  0066a6f0 RELOCATION_MATCH CThingCreatureBase::??_GCThingCreatureBase@@UAEPAXI@Z
+  00830360 RELOCATION_MATCH CThingAICreature::?ConstructFromParams@CThingAICreature@@IAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z
+  008337b0 RELOCATION_MATCH CThingAICreature::?OnSetInLimbo@CThingAICreature@@MAEX_N@Z
+  00835c20 RELOCATION_MATCH CThingDeadCreature::??0CThingDeadCreature@@QAE@XZ
+addr       parity           behav  name
+00661fc0   MATCH            PASS   IsIndestructible
+00666090   RELOCATION_MATCH PASS   CThingCreatureBase
+006a9d10   RELOCATION_MATCH PASS   vfunc_34
+00831f80   RELOCATION_MATCH PASS   CThingAICreature
+008359c0   WARN STANDIN_LEAF ??_GCThingAICreature@@UAEPAXI@Z (catalog CThingAICreature::`scalar_deleting_destructor'; names another function)
+008359c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00836680   WARN STANDIN_LEAF ??_GCThingDeadCreature@@UAEPAXI@Z (catalog CThingDeadCreature::`scalar_deleting_destructor'; names another function)
+00836680   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 6
+  00661fc0 MATCH CThingCreatureBase::?IsIndestructible@CThingCreatureBase@@UBE_NXZ
+  00666090 RELOCATION_MATCH CThingCreatureBase::??0CThingCreatureBase@@QAE@K@Z
+  006a9d10 RELOCATION_MATCH CThingPlayerCreature::?DrawGetThingDisplayInformation@CThingPlayerCreature@@UBE_NPAVCThingDrawInformation@@@Z
+  00831f80 RELOCATION_MATCH CThingAICreature::??0CThingAICreature@@QAE@XZ
+  008359c0 RELOCATION_MATCH CThingAICreature::??_GCThingAICreature@@UAEPAXI@Z
+  00836680 RELOCATION_MATCH CThingDeadCreature::??_GCThingDeadCreature@@UAEPAXI@Z

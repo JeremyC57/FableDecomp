@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/a0/std_list_T_00a0a840_dtor_00a0a840.cpp
++++ b/rebuild/src/compiled/00/a0/std_list_T_00a0a840_dtor_00a0a840.cpp
+@@ -1,19 +1,13 @@
+-// std::list<T_00a0a840>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x00A0A720) then free the sentinel node
+-// Leaf: ??1list_T_00a0a840@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/a0/CActiveFile_OnReadFinished_00a0a840.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x00A0A720) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0A840, 25 bytes.
++// std::_List_base<CMeshBankManager::CMeshDataBankInfo>::~_List_base() -- STLport 4.6 _list.h: clear the nodes (out-of-line clear @ 0x00A0A720), then free the sentinel node
++// Leaf: ??1?$_List_base@VCMeshDataBankInfo@CMeshBankManager@@V?$allocator@VCMeshDataBankInfo@CMeshBankManager@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0A840, 25 bytes; unreferenced in retail (no call, no data).
++// Identity: it calls 0x00A0A720, _List_base<CMeshBankManager::CMeshDataBankInfo>::clear. The twin 0x00A0A880 has the same body: the lower one is
++//   ~_List_base, the higher one ~list, as in 0x00442330 / 0x00443290 (descriptive_names.tsv line).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE                  // 0x00A0A720
++#define FABLE_RETAIL_CMESHBANKMANAGER_CTOR_DTOR
++#include "engine/CMeshBankManager.h"
++#include "engine/CMeshDataBank.h"
+ 
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00a0a840 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x00A0A720 (_List_base::clear, out of line)
+-    ~list_T_00a0a840();
+-};
+-}
+-std::list_T_00a0a840::~list_T_00a0a840()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
+-}
++template std::_List_base<CMeshBankManager::CMeshDataBankInfo, std::allocator<CMeshBankManager::CMeshDataBankInfo> >::~_List_base();

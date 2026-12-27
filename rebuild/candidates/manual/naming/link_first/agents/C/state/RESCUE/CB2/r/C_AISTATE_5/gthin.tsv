@@ -1,0 +1,17 @@
+00901da9	00901dc5	??_GCAIStateGroup_ApprenticeHero@@UAEPAXI@Z		
+00901de9	00901dc5	??_GCAIStateGroup_SkillPractice@@UAEPAXI@Z		
+00900b93	009028e3	??_GCAIStateGroup_MinionReactToCrimeFromSleep@@UAEPAXI@Z		
+0090119c	00902acc	??_GCAIStateGroup_DeedReactionRoot@@UAEPAXI@Z		
+009011ca	00902acc	??_GCAIStateGroup_DeedReactionRootFromSleep@@UAEPAXI@Z		
+0090169a	00902bce	??_GCAIStateGroup_CarryCrateAndFollow@@UAEPAXI@Z		
+00901892	00902c29	??_GCAIStateGroup_WhisperRetreat@@UAEPAXI@Z		
+00903312	009032fc	??_GCAIStateGroup_Guildmaster@@UAEPAXI@Z		
+0090348f	00903479	??_GCAIStateGroup_WhisperPotionCombat@@UAEPAXI@Z		
+00902f2d	00902f17	??_GCAIStateGroup_SummonerCharge@@UAEPAXI@Z		
+00902ed3	00902ebd	??_GCAIStateGroup_SummonerLightningAttack@@UAEPAXI@Z		
+00901734	00902be4	??_GCAIStateGroup_TavernServer@@UAEPAXI@Z		
+009017d6	00902bfd	??_GCAIStateGroup_TavernKeeper@@UAEPAXI@Z		
+008feead	00901fd1	??_GCAIStateGroup_MinionMotherProtectFamily@@UAEPAXI@Z		
+008ff5fa	00902302	??_GCAIStateGroup_NonVillageGuardPatrol@@UAEPAXI@Z		
+008ffc12	0090243a	??_GCAIStateGroup_KidPlayHopscotch@@UAEPAXI@Z		
+0090014d	0090256c	??_GCAIStateGroup_StayNearFoodHall@@UAEPAXI@Z		

@@ -2,7 +2,7 @@
 // Leaf: ?FrameUpdate@CCreatureAction_UndeadRiseUp@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008EC3F0, length 118 bytes.
-// Callees: CCreatureActionBase::GetProgressRatio @ 0x006925E0 (float (elapsed) / (duration); the manifest's
+// Callees: CCreatureActionBase::GetPercentageComplete @ 0x006925E0 (float (elapsed) / (duration); the manifest's
 // "CInputTypeMouseMovementEvent::operator==" / landed "GetMovementRatio" labels are propagated), CBaseIntelligentPointer::GetPItem
 // @ 0x00A01B50 (PCreature at +8), CVectorMap::LowerBound @ 0x0040F020 (the inlined GetInterface lookup for type 9 =
 // bit 9 of the bitset dword at +0x20, `test ch,2`), CCreatureAction_RiseUp::RemoveUndergroundMode @ 0x008B7640 (landed),
@@ -13,6 +13,9 @@
 // headers flatten the bases).
 class CTCBase;
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_DRAGON_SWOOP_PASS29
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
@@ -25,6 +28,7 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+#include "engine/CCreatureActionBase.h"         // GetPercentageComplete 0x006925E0
 
 
 class CCombatActionBase { public:                  // retail sizeof 0x114
@@ -32,7 +36,6 @@ class CCombatActionBase { public:                  // retail sizeof 0x114
     unsigned char _pad04[4];                // +0x04
     CIntelligentPointer<CThing> PCreature;      // +0x08 CIntelligentPointer<CThingCreatureBase>
     unsigned char _pad10[0x114 - 0x10];     // +0x10
-    float GetProgressRatio();               // 0x006925E0 (CCreatureActionBase)
 public:
     virtual void FrameUpdate();   // 0x00859D80
 };
@@ -53,7 +56,7 @@ class CCreatureAction_UndeadRiseUp : public CCreatureAction_RiseUp { public:
 void CCreatureAction_UndeadRiseUp::FrameUpdate()
 {
     if (m_rising) {
-        if (GetProgressRatio() > 0.5f) {
+        if (reinterpret_cast<const CCreatureActionBase*>(this)->GetPercentageComplete() > 0.5f) {
             CTCType9* component;
             if (PCreature.Get()->GetTC(TCI_TARGETED, &component))
                 component->m_flag = 1;

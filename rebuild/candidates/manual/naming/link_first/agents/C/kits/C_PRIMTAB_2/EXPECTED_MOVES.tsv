@@ -1,0 +1,12 @@
+address	from	to
+00b80900	agree_unverified	agree_pdb
+00b86510	standin	agree_pdb
+00b8b600	rtti_identified	agree_pdb
+00bacf70	split_fixable	agree_pdb
+00bb6710	rtti_identified	agree_pdb
+00bb6730	split_fixable	agree_pdb
+00bc99e0	rtti_identified	agree_pdb
+00bc9a00	split_fixable	agree_pdb
+00bce070	split_fixable	agree_pdb
+00b866a0	split_fixable	agree_pdb
+01436e68	split_unknown	split_fixable

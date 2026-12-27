@@ -31,6 +31,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_JackDeathInto : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_JACKDEATHINTO_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_JackDeathInto(CThingCreatureBase& creature);   // 0x009771F0
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00977630 ?Clone@CCreatureAction_JackDeathInto@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008C0EA0 ?Initialise@CCreatureAction_JackDeathInto@@UAEXXZ
@@ -38,7 +43,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_JackDeathInto) == 0x114);
+FABLE_STATIC_ASSERT_AT(41, sizeof(CCreatureAction_JackDeathInto) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_JackDeathInto {

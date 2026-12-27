@@ -1,0 +1,18 @@
+moves 15 expected 15
+
+MOVE	00b0a060	split_fixable	->	agree_pdb	1	??1CPSCSplineBase@NParticleEngine@@UAE@XZ
+MOVE	00b18760	agree_unverified	->	agree_pdb	1	??_GCPSCAttractor@NParticleEngine@@UAEPAXI@Z
+MOVE	00b18780	split_fixable	->	agree_pdb	1	??1CPSCAttractor@NParticleEngine@@UAE@XZ
+MOVE	00b1ae40	standin	->	agree_pdb	1	?GetGUIName@CPSCLight@NParticleEngine@@UBE?AVCCharString@@XZ
+MOVE	00b1ae90	agree_unverified	->	agree_pdb	1	??_GCPSCLight@NParticleEngine@@UAEPAXI@Z
+MOVE	00b1aeb0	split_fixable	->	agree_pdb	1	??1CPSCLight@NParticleEngine@@UAE@XZ
+MOVE	00b1af40	agree_unverified	->	agree_pdb	1	?GetComponentCost@CPSCSpline@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+MOVE	00b1b030	agree_unverified	->	agree_pdb	1	?GetUpdateParam@CPSCSpline@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z
+MOVE	00b1b470	agree_unverified	->	agree_pdb	1	?GetGUIName@CPSCSpline@NParticleEngine@@UBE?AVCCharString@@XZ
+MOVE	00b1b490	agree_unverified	->	agree_pdb	1	??_GCPSCSpline@NParticleEngine@@UAEPAXI@Z
+MOVE	00b202c0	split_fixable	->	agree_pdb	1	?GetComponentCost@CPSCSplineBase@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+MOVE	00b20ba0	split_fixable	->	agree_pdb	1	?Update@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXABV?$CParticleUpdateParameters@KK@3@AAVCCardinalSpline@@@Z
+MOVE	00b215a0	split_fixable	->	agree_pdb	1	?Initialise@CPSCSplineBase@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
+MOVE	00b21940	split_fixable	->	agree_pdb	1	?GetPointAtPos@CPSCSplineBase@NParticleEngine@@QAEXABV?$CParticleUpdateParameters@KK@2@AAVC3DVector@@MM@Z
+MOVE	00b230c0	agree_unverified	->	agree_pdb	1	??_GCPSCSplineBase@NParticleEngine@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

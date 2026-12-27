@@ -1,0 +1,232 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_Gaze.h b/rebuild/include/engine/CAIStateGroup_Gaze.h
+index 29b954e..1075914 100644
+--- a/rebuild/include/engine/CAIStateGroup_Gaze.h
++++ b/rebuild/include/engine/CAIStateGroup_Gaze.h
+@@ -32,7 +32,7 @@ protected:
+     virtual bool InsideAtNight();                                            // slot 15 0x00918ED0
+ #endif
+ public:
+-#ifdef FABLE_RETAIL_CAISTATEGROUP_GAZE_CTOR_DECL   // opt-in (account C, 2026-12-27, row 0x00918190): declaration only; written and public in both PDBs
++#ifdef FABLE_RETAIL_CAISTATEGROUP_GAZE_CTOR_DECL   // opt-in (account C, 2026-12-27, rows 0x00918190, 0x00918230, 0x009182B0, 0x009182D0, 0x00927C00): declaration only; written and public in both PDBs
+     CAIStateGroup_Gaze();                                                    // 0x00918190
+ #endif
+     CIntelligentPointer<CThingGameObject> GazeMarker;                        // +0x14
+diff --git a/rebuild/include/engine/CAIStateGroup_GazeAtWork.h b/rebuild/include/engine/CAIStateGroup_GazeAtWork.h
+index 05ea205..36e0a47 100644
+--- a/rebuild/include/engine/CAIStateGroup_GazeAtWork.h
++++ b/rebuild/include/engine/CAIStateGroup_GazeAtWork.h
+@@ -13,6 +13,9 @@ protected:
+     // 0x00919020; protected virtual). Declaration only; no layout or slot change (the base already declares the slot).
+     virtual CThingBuilding* GetOwner();                                   // slot 14 0x00919020
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_GAZEATWORK_INITCREATUREPOSITION   // opt-in (account C, 2026-12-27, row 0x009182D0): declaration only, an override of slot 3
++    virtual bool InitCreaturePosition();                                  // slot 3 0x00918B50
++#endif
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_GAZEATWORK_ALLOC_DECLS
+     // Opt-in (agent BEH, 2026-12-06, row 0x008FDC07 CAIStateGroup_GazeAtWork::Alloc, which tail-jumps to it): the out-of-line default
+     // constructor 0x009182D0 ??0CAIStateGroup_GazeAtWork@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+diff --git a/rebuild/include/engine/CAIStateGroup_IceTrollIcicleAttack.h b/rebuild/include/engine/CAIStateGroup_IceTrollIcicleAttack.h
+index c3eb0a0..e92b4bb 100644
+--- a/rebuild/include/engine/CAIStateGroup_IceTrollIcicleAttack.h
++++ b/rebuild/include/engine/CAIStateGroup_IceTrollIcicleAttack.h
+@@ -42,8 +42,10 @@ public:
+     // default constructor 0x00901310 ??0CAIStateGroup_IceTrollIcicleAttack@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes
+     // from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEATTACK_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00901310), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_IceTrollIcicleAttack();                                 // 0x00901310
+ #endif
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(35, sizeof(CAIStateGroup_IceTrollIcicleAttack) == 0x1c);
+diff --git a/rebuild/include/engine/CAIStateGroup_OpinionReactionRoot.h b/rebuild/include/engine/CAIStateGroup_OpinionReactionRoot.h
+index c3d2adc..a3dc8db 100644
+--- a/rebuild/include/engine/CAIStateGroup_OpinionReactionRoot.h
++++ b/rebuild/include/engine/CAIStateGroup_OpinionReactionRoot.h
+@@ -159,6 +159,15 @@ public:
+     // override Ego_r.pdb 0x009833D0 / FableWin.pdb 0x02C276B0 ?IsStillValid@CAIStateGroup_OpinionReactionRoot@@UBE_NXZ (public; retail
+     // vtable 0x0128C984 slot 5 = 0x0095EE40: IS_THING_ALIVE(ThingReactingTo +0x6B)). Declaration only (an override: no vtable change).
+     virtual bool IsStillValid() const;                                  // 5 0x0095EE40
++#endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_VIRTUALS   // opt-in (account C, 2026-12-27, row 0x0090110E): declarations only, the other overrides of class table 0x0128C984
++    virtual void OnActivate();                                          // 2 0x0095F580
++    virtual const CCharString* GetDebugText() const;                    // 6 0x0095EDE0
++    virtual void OnReplace();                                           // 10 0x0095F660
++#ifndef FABLE_RETAIL_OPINIONREACTIONROOT_ISRUNNABLE_PASS27
++    virtual bool IsRunnable();                                          // 11 0x0095EF80
++#endif
++    virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature);   // 13 0x0095ED60
+ #endif
+     CTCTalk*      PTCTalk;                                   // +0x14
+ #ifdef FABLE_RETAIL_OPINIONREACTIONROOT_ISRUNNABLE_PASS27
+diff --git a/rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h b/rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h
+index 2b5c3ff..0ddf0e4 100644
+--- a/rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h
++++ b/rebuild/include/engine/CAIStateGroup_RecoverStealableItem.h
+@@ -19,6 +19,10 @@ class CThing;
+ class CAIStateGroup_RecoverStealableItem : public CAIStateGroupBase {
+ public:
+     virtual void OnReplace();                                            // slot 10 0x00965640
++#ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_VIRTUALS   // opt-in (account C, 2026-12-27, row 0x009015B9): declarations only, the other overrides of class table 0x0128CC9C
++    virtual bool IsStillValid() const;                                   // slot 5 0x00965520
++    virtual bool IsRunnable();                                           // slot 11 0x00965320
++#endif
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_UPDATE
+     // Nested opt-in (chunk Q25, row 0x009658B0): Ego_r.pdb / FableWin.pdb ?Update@CAIStateGroup_RecoverStealableItem@@UAEXXZ.
+     virtual void Update();                                               // 0x009658B0
+@@ -37,7 +41,11 @@ protected:
+     long ActionPointIndex;                                               // +0x30
+     bool ReachedDestination;                                             // +0x34
+     long PickUpActionID;                                                 // +0x38
++#ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_VIRTUALS   // IsStillValid writes the member and is const in both PDBs
++    mutable bool NeedsCleanup;                                                   // +0x3c
++#else
+     bool NeedsCleanup;                                                   // +0x3c
++#endif
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_RECOVERSTEALABLEITEM_RTTI_DECLS
+     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
+     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual
+diff --git a/rebuild/include/engine/CAIStateGroup_ServeFood.h b/rebuild/include/engine/CAIStateGroup_ServeFood.h
+index 2fe0a48..48ee880 100644
+--- a/rebuild/include/engine/CAIStateGroup_ServeFood.h
++++ b/rebuild/include/engine/CAIStateGroup_ServeFood.h
+@@ -43,16 +43,16 @@ public:
+     unsigned char Mode[0x4];                                 // +0x48 ServingMode
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_ServeFood) == 0x4c);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, CarriedFoodItems) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, Table) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, Seat) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, ServePos_X) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, ServePos_Y) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, ServePos_Z) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, ServeRHSet) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, ServeActionPoint) == 0x44);
+-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ServeFood, Mode) == 0x48);
++FABLE_STATIC_ASSERT_AT(46, sizeof(CAIStateGroup_ServeFood) == 0x4c);
++FABLE_STATIC_ASSERT_AT(47, offsetof(CAIStateGroup_ServeFood, CarriedFoodItems) == 0x14);
++FABLE_STATIC_ASSERT_AT(48, offsetof(CAIStateGroup_ServeFood, Table) == 0x18);
++FABLE_STATIC_ASSERT_AT(49, offsetof(CAIStateGroup_ServeFood, Seat) == 0x1c);
++FABLE_STATIC_ASSERT_AT(50, offsetof(CAIStateGroup_ServeFood, ServePos_X) == 0x20);
++FABLE_STATIC_ASSERT_AT(51, offsetof(CAIStateGroup_ServeFood, ServePos_Y) == 0x24);
++FABLE_STATIC_ASSERT_AT(52, offsetof(CAIStateGroup_ServeFood, ServePos_Z) == 0x28);
++FABLE_STATIC_ASSERT_AT(53, offsetof(CAIStateGroup_ServeFood, ServeRHSet) == 0x2c);
++FABLE_STATIC_ASSERT_AT(54, offsetof(CAIStateGroup_ServeFood, ServeActionPoint) == 0x44);
++FABLE_STATIC_ASSERT_AT(55, offsetof(CAIStateGroup_ServeFood, Mode) == 0x48);
+ #else
+ #pragma pack(push, 1)
+ struct CAIStateGroup_ServeFood {
+diff --git a/b/rebuild/include/engine/CAIStateGroup_ShopkeeperWatchPlayer.h b/rebuild/include/engine/CAIStateGroup_ShopkeeperWatchPlayer.h
+new file mode 100644
+index 0000000..45a6405
+--- /dev/null
++++ b/rebuild/include/engine/CAIStateGroup_ShopkeeperWatchPlayer.h
+@@ -0,0 +1,15 @@
++#ifndef FABLE_ENGINE_CAISTATEGROUP_SHOPKEEPERWATCHPLAYER_H
++#define FABLE_ENGINE_CAISTATEGROUP_SHOPKEEPERWATCHPLAYER_H
++// CAIStateGroup_ShopkeeperWatchPlayer (account C, 2026-12-27): RTTI .?AVCAIStateGroup_ShopkeeperWatchPlayer@@ over CAIStateGroup_GazeAtWork,
++//   class table 0x01291784. It overrides one slot of its base and has no member of its own (Ego_r.pdb and FableWin.pdb).
++#include "rebuild_abi.h"
++#include "engine/CAIStateGroup_GazeAtWork.h"
++class CAIStateGroup_ShopkeeperWatchPlayer : public CAIStateGroup_GazeAtWork {
++public:
++    CAIStateGroup_ShopkeeperWatchPlayer();                                // 0x00927C00
++    virtual bool IsRunnable();                                            // slot 11 0x00927C80
++    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();               // 0x008FE762
++    // the destructor is implicit (compiler-made in the PDBs) and has no body of its own in Fable.exe: the deleting destructor 0x00927DA0 calls ~CAIStateGroup_GazeAtWork 0x00927BE0
++};
++FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_ShopkeeperWatchPlayer) == 0x30);
++#endif
+diff --git a/rebuild/include/engine/CAIStateGroup_StealStealableItem.h b/rebuild/include/engine/CAIStateGroup_StealStealableItem.h
+index f69f799..4dec81a 100644
+--- a/rebuild/include/engine/CAIStateGroup_StealStealableItem.h
++++ b/rebuild/include/engine/CAIStateGroup_StealStealableItem.h
+@@ -20,6 +20,9 @@ class CThing;
+ class CAIStateGroup_StealStealableItem : public CAIStateGroupBase {
+ public:
+     virtual void OnReplace();                                            // 0x009644F0
++#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_VIRTUALS   // opt-in (account C, 2026-12-27, row 0x0090151A): declarations only, the other overrides of class table 0x0128CC60
++    virtual bool IsStillValid() const;                                   // slot 5 0x009643D0
++#endif
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_ISRUNNABLE
+     // NF141 opt-in (q4994 / q5140, row 0x00964DA0): Ego_r.pdb 0x00989760 + FableWin.pdb 0x02C38320
+     // ?IsRunnable@CAIStateGroup_StealStealableItem@@UAE_NXZ (public virtual override, slot 11). No layout change.
+@@ -46,7 +49,11 @@ protected:
+     bool GotActionPoint;                                                 // +0x30
+     bool ReachedDestination;                                             // +0x31
+     long PickUpActionID;                                                 // +0x34
++#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_VIRTUALS   // IsStillValid writes the member and is const in both PDBs
++    mutable bool NeedsCleanup;                                                   // +0x38
++#else
+     bool NeedsCleanup;                                                   // +0x38
++#endif
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_RTTI_DECLS
+     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
+     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual
+diff --git a/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h b/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h
+index 87ff124..d0f40ba 100644
+--- a/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h
++++ b/rebuild/include/engine/CAIStateGroup_VersusScorpionKing.h
+@@ -50,8 +50,10 @@ private:
+     // default constructor 0x0090143E ??0CAIStateGroup_VersusScorpionKing@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+     // ?Alloc@CAIStateGroup_VersusScorpionKing@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_VERSUSSCORPIONKING_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00902BA2): both PDBs mark the constructor compiler-generated, so the class declares none
+     // R1: compiler-generated in Ego_r + FableWin
+     CAIStateGroup_VersusScorpionKing();                                   // 0x0090143E
++#endif
+     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+ #endif
+ };
+diff --git a/rebuild/include/engine/CAIStateGroup_VillageTaskPickCrops.h b/rebuild/include/engine/CAIStateGroup_VillageTaskPickCrops.h
+index 90877cf..c742be2 100644
+--- a/rebuild/include/engine/CAIStateGroup_VillageTaskPickCrops.h
++++ b/rebuild/include/engine/CAIStateGroup_VillageTaskPickCrops.h
+@@ -29,6 +29,10 @@ FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_VillageTaskPickCrops)==0x1c);
+ #include "engine/CAIStateGroupBase.h"
+ class CThingAICreature;
+ class CWorld;
++#ifdef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_IMPLICIT_CTOR
++class CVillageTaskPickCrops;
++#include "engine/CIntelligentPointer.h"
++#endif
+ #pragma pack(push, 1)
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ class CCharString; class CAIStateGroupBase;
+@@ -44,14 +48,20 @@ public:
+     virtual void Update();                                                // slot 12 0x00940310 ?Update@CAIStateGroup_VillageTaskPickCrops@@UAEXXZ
+     virtual void InitStateGroup(const CWorld&, CThingAICreature&);        // slot 13 0x00940110 ?InitStateGroup@CAIStateGroup_VillageTaskPickCrops@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+ public:
++#ifdef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_IMPLICIT_CTOR
++    CIntelligentPointer<CVillageTaskPickCrops> PTask;
++#else
+     unsigned char PTask[0x8];                                // +0x14 CIntelligentPointer<CVillageTaskPickCrops>
++#endif
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_ALLOC_DECLS
+     // Opt-in (agent BEH, 2026-12-06, row 0x009023F8 CAIStateGroup_VillageTaskPickCrops::Alloc, which tail-jumps to it): the out-of-line
+     // default constructor 0x008FFAD0 ??0CAIStateGroup_VillageTaskPickCrops@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes
+     // from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+ public:
++#ifndef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FFAD0), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
+     CAIStateGroup_VillageTaskPickCrops();                                 // 0x008FFAD0
+ #endif
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(50, sizeof(CAIStateGroup_VillageTaskPickCrops) == 0x1c);
+diff --git a/rebuild/include/engine/NEntityEvents_CEventHitBy.h b/rebuild/include/engine/NEntityEvents_CEventHitBy.h
+index 920ecbe..2f5fbe6 100644
+--- a/rebuild/include/engine/NEntityEvents_CEventHitBy.h
++++ b/rebuild/include/engine/NEntityEvents_CEventHitBy.h
+@@ -21,6 +21,9 @@ class CEventHitBy:public CEventHitBase {public:CEventHitBy(const CHitParameters&
+ class CEventHitBySpecialAbility:public CEventHitBase {public:CEventHitBySpecialAbility(const CHitParameters&,EHeroAbility);
+  static EEventType FABLE_FASTCALL StatGetType(){return (EEventType)27;}
+  virtual EEventType GetType()const;
++#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBYSPECIALABILITY_ISABILITYAGGRESSIVE   // opt-in (account C, 2026-12-27, rows 0x009643D0, 0x00965520): Ego_r.pdb / FableWin.pdb ?IsAbilityAggressive@CEventHitBySpecialAbility@NEntityEvents@@QBE_NXZ, inline in Fable.exe
++ bool IsAbilityAggressive()const{return Aggressive;}
++#endif
+ #ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_ISFLOURISH
+  virtual bool IsFlourish()const;   // slot 5, 0x00812310 (FableWin.pdb; row 0x00811830 stores the class table 0x012723F0)
+ #endif

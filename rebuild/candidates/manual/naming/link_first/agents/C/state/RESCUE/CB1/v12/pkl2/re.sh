@@ -1,0 +1,1 @@
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; P=/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/pkl2; rm -f $P/obj/*.obj; bash $P/comp.sh $(cat $P/all.lst); bash $P/compold.sh $(cat $P/all.lst); cd $W; echo OWN; python3 $P/own.py $(cat $P/all.lst); bash $P/hand.sh $P/all.lst > $P/handrun.out 2>&1; echo REEND

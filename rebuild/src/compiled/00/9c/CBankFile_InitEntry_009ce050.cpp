@@ -15,17 +15,19 @@
 extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
 inline void* __cdecl operator new(unsigned int, void* where) { return where; }
-extern const char g_emptyText_0129aaf4[];                  // 0x0129AAF4 ("", CCharString's empty text)
 class CCharStringData { public:
     const char*   PData;                                   // +0
     unsigned long StringLength;                            // +4
 };
-class CCharString { public:
+class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
+public:
     CCharStringData* PStringData;
     CCharString(const CCharString& other);                 // 0x0099EC30
     ~CCharString();                                        // 0x0099EAE0
     CCharString GetAsLowerCase() const;                    // 0x0099ED10
-    const char* GetData() const { return PStringData == 0 ? g_emptyText_0129aaf4 : PStringData->PData; }
+    const char* GetData() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
     unsigned long GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
     bool IsEmpty() const { return PStringData == 0 || PStringData->StringLength == 0; }
 };

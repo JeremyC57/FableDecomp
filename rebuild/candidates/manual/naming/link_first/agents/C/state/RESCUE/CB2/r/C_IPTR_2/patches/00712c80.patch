@@ -1,0 +1,47 @@
+diff --git a/rebuild/src/compiled/00/71/CTCScriptedControl_ClearLocked_00712c80.cpp b/rebuild/src/compiled/00/71/CTCScriptedControl_ClearLocked_00712c80.cpp
+index 2c4f56d..1328ccc 100644
+--- a/rebuild/src/compiled/00/71/CTCScriptedControl_ClearLocked_00712c80.cpp
++++ b/rebuild/src/compiled/00/71/CTCScriptedControl_ClearLocked_00712c80.cpp
+@@ -1,27 +1,17 @@
+-// CTCScriptedControl::ClearLocked() -- unlocks the scripted control: a temporary CIntelligentPointer set to null is copied into the controller pointer at +0xc and the locked flag (+0x18) is cleared
++// CTCScriptedControl::ClearLocked() -- unlocks the scripted control: a temporary CIntelligentPointer<CScriptGameResourceObjectScriptedThing> set to null is copied into the controller pointer at +0xc and the locked flag (+0x18) is cleared
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00712C80, length 70 bytes.
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90,
+-// ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is this module's CIntelligentPointer copy 0x0126552C.
++// ~CBaseIntelligentPointer @ 0x00A01C10; the temporary's vtable is this module's CIntelligentPointer<CScriptGameResourceObjectScriptedThing> copy 0x0126552C.
+ // Caller: ~CScriptGameResourceObjectScriptedThing @ 0x00903AC0. CTCScriptedControl::IsActive (0x004C70F0) reads the same
+-// byte at +0x18, which confirms the class. Shape: the landed "temporary CIntelligentPointer" family (0x0084B1C0);
++// byte at +0x18, which confirms the class. Shape: the landed "temporary CIntelligentPointer<CScriptGameResourceObjectScriptedThing>" family (0x0084B1C0);
+ // SetPItem(0) pushes the literal; the flag store sits after the temporary's destructor only when the temporary lives in an
+ // inner scope (at function scope VC7.1 schedules the store before the destructor call); a plain `ret` (no arguments).
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-public:
+-    CBaseObject* GetPItem() const;   // 0x00A01B50
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CScriptGameResourceObjectScriptedThing;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CTCScriptedControl { public:
+     unsigned char _pad[0xc];
+@@ -36,7 +26,7 @@ class CTCScriptedControl { public:
+ void CTCScriptedControl::ClearLocked()
+ {
+     {
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CScriptGameResourceObjectScriptedThing> pointer;
+         pointer.SetPItem(0);
+         m_pController.SetPItem(pointer.GetPItem());
+     }

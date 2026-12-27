@@ -1,0 +1,10 @@
+# leaf ??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+EQ	EQ	0048a4f0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+EQ	EQ	005ed120	a2,b,c	pickany	34	34	n	y	??1CScriptModuleBase@NCameraModes@@UAE@XZ
+EQ	EQ	005ed150	b,c	pickany	55	55	n	y	??_GCScriptModuleBase@NCameraModes@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	35	-	n	n	?ReferenceConstructor@?A0x6367ce1a@@YAPAXABVC3DVector@@0@Z
+EQ	EQ	00718810	b,c	pickany	40	40	n	y	??_GCScriptModuleGoToLookAt@NCameraModes@@UAEPAXI@Z

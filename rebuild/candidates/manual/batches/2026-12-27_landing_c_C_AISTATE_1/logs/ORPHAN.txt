@@ -1,0 +1,33 @@
+orphan check: 27 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13685 live self addresses added)
+orphan check: 27 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: @FableDestVal_008fdc43@4 @FableDestVal_008fddaa@4
+orphan check: preprocessor cache 0 hits, 0 preprocessed, 0 hits repeated in full, 0 differ
+orphan check: symbol cache 0 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CAIStateGroup_Clean_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_CreatureUseCoverBase_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_CreatureUseCoverBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_EarthTroll_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_EarthTroll_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_EnemyCreatureBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_LightHomeCandle_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_LightHomeCandle_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_LightWorkCandle_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_LightWorkCandle_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MazeBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionSitAtInn_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionSitOnSeat_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionSitOutside_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MoveGoodsBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_RockTroll_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_RockTroll_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_TrollBase_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_TrollBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_CAIStateGroup_HoverAttackArea_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CAIStateGroup_HoverAttackUnlessTargetIsFleeing_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CAIStateGroup_HoverAttack_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CAIStateGroup_HoverHornetQueenTakeDamage_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CAIStateGroup_HoverKeepInArea_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CAIStateGroup_HoverWander_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  @FableDestVal_008fdc43@4: 0 landed objects define or reference it, 0 not cleared
+  @FableDestVal_008fddaa@4: 0 landed objects define or reference it, 0 not cleared

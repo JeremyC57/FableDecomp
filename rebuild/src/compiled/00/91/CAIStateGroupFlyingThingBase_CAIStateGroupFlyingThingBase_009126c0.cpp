@@ -8,45 +8,34 @@
 // member at +0x0c -- the same three steps as the out-of-line copy @ 0x008FD255). Own vtable 0x0128F9BC =
 // CAIStateGroup_FlyingThingBase (rtti-vtables.tsv).
 //
-// Shape: after the inlined base constructor the derived vtable is stored and four float members are
-// initialised: m_14 = 0, m_18 = 2.0f, m_1c = 10.0f, m_20 = 10.0f. The retail scheduler hoists the shared
-// 10.0f constant (one `mov eax` for +0x1c/+0x20) above the vtable store; the source is a plain initialiser
-// list in declaration order. No engine header exists for this class; the layout is modelled locally on
-// CAIStateGroupBase (0x14 bytes).
-// NF469 (r467a, ruling r469a): retail's ~CAIStateGroupBase is the implicit one, kept once at 0x008FD288 (Ego_r / FableWin flag it
-//   compiler-generated). This local model's implicit copy was not retail's (a lone jmp ~CBaseClass: the model gives Name (+0x0C) no destructor), so the destructor is declared here and the
-//   object references 0x008FD288's ??1CAIStateGroupBase@@UAE@XZ like the 640 landed local models; the row's own bytes are unchanged.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+// Shape: after the inlined base constructor the derived vtable is stored and the four float members are initialised in declaration order:
+// MinHeightToKeepAboveGround = 0, MinHeightToKeepAboveGroundInFlight = 2.0f, MaxHeightAboveGround = 10.0f, FlightRange = 10.0f. The retail
+// scheduler hoists the shared 10.0f constant (one `mov eax` for +0x1c/+0x20) above the vtable store.
+// Classes: engine/CAIStateGroupBase.h and engine/CAIStateGroup_FlyingThingBase.h (Ego_r.pdb members). The base's constructor and destructor are
+//   the compiler's own (both PDBs declare none), so the class tables 0x0128F9BC and 0x01288C60 come out with all 14 slots.
+// Unit (account C, 2026-12-27): this object also writes the base's class table 0x01288C60, whose slot 0 needs a copy of ??_GCAIStateGroupBase@@UAEPAXI@Z (home 0x008FD29B).
+//   Fable.exe built that function for size and this constructor for speed, so the class definitions stand under the size option and the constructor does not.
+#pragma optimize("s", on)   // the base class: Fable.exe has its deleting destructor 0x008FD29B once, 28 bytes, built for size (`pop ecx` after the delete call, not `add esp,4`)
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS          // the whole class table
+#define FABLE_RETAIL_CAISTATEGROUPBASE_IMPLICIT_CTOR
+#define FABLE_RETAIL_CAISTATEGROUP_FLYINGTHINGBASE_CTOR
+#include "engine/CAIStateGroup_FlyingThingBase.h"
 
-class CCharString { public:
-    CCharString();                              // 0x0099E4B0
-};
+namespace {
+// Fidelity: scaffolding, not retail; unused: the same class as in the unit of 0x008FD255, so that the compiler writes the base's deleting destructor with a call of 0x008FD288, as Fable.exe has it
+class __declspec(novtable) CAIStateGroupBaseScaffold : public CAIStateGroupBase { public: CAIStateGroupBaseScaffold(); };
+#pragma inline_depth(0)
+CAIStateGroupBaseScaffold::CAIStateGroupBaseScaffold() { }
+#pragma inline_depth()
+}
 
-class CAIStateGroupBase : public CBaseClass { public:virtual ~CAIStateGroupBase();
-    void* PBrain;                               // +0x04
-    long ScriptAIPriority;                      // +0x08
-    CCharString Name;                           // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-    CAIStateGroupBase() : CBaseClass(), Name() { }   // inlined here (out-of-line copy @ 0x008FD255)
-};
-
-struct CAIStateGroup_FlyingThingBase : CAIStateGroupBase {
-    float m_heightAboveGround;                  // +0x14 = 0
-    float m_speed;                              // +0x18 = 2.0f
-    float m_minHeight;                          // +0x1c = 10.0f
-    float m_maxHeight;                          // +0x20 = 10.0f
-    virtual void v00();
-    CAIStateGroup_FlyingThingBase();
-};
+#pragma optimize("", on)    // back to the catalog's options: the constructor below is speed code in Fable.exe (zeros written with a full `mov`, the vtable store scheduled between `lea ecx` and the call)
 
 CAIStateGroup_FlyingThingBase::CAIStateGroup_FlyingThingBase()
-    : CAIStateGroupBase()
-    , m_heightAboveGround(0.0f)
-    , m_speed(2.0f)
-    , m_minHeight(10.0f)
-    , m_maxHeight(10.0f)
+    : MinHeightToKeepAboveGround(0.0f)
+    , MinHeightToKeepAboveGroundInFlight(2.0f)
+    , MaxHeightAboveGround(10.0f)
+    , FlightRange(10.0f)
 {
 }

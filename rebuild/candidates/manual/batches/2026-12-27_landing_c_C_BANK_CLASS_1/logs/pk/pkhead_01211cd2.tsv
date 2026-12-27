@@ -1,0 +1,3 @@
+# leaf ?RemoveDriver@PKCCustomDrivers@@UAEHPAVCDriver@LHA@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1243
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?RemoveDriver@PKCCustomDrivers@@UAEHPAVCDriver@LHA@@@Z

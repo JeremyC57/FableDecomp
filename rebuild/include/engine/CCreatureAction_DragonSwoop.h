@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_DragonSwoop : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONSWOOP_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_DragonSwoop(CThingCreatureBase& owner, const CCharString& animation, const C3DVector& point0, const C3DVector& point1, const C3DVector& point2);   // 0x008F4F40
+#endif
 public:
     virtual long GetAnimDelayTime() const;                                // slot 6 0x008F5650 ?GetAnimDelayTime@CCreatureAction_DragonSwoop@@UBEJXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008F57C0 ?Clone@CCreatureAction_DragonSwoop@@UBEPAVCCreatureActionBase@@XZ

@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_IceTrollIcicleAssaultInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	00962a10	c	pickany	30	30	n	y	??_GCCreatureAction_IceTrollIcicleAssaultInto@@UAEPAXI@Z

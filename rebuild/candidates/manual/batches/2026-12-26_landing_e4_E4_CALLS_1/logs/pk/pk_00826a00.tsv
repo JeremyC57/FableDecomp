@@ -1,0 +1,4 @@
+# leaf ?ReadFromFile@?$CReplaceSerialise@VCFileFormatBrush@@VCOldFileFormatBrush@@@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetClassVersionNumber@?$CReplaceSerialise@VCFileFormatBrush@@VCOldFileFormatBrush@@@@SIGXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetMaxSize@?$CBaseSerialise@VCOldFileFormatBrush@@$00@@SIJJJ@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetMaxSize@?$CReplaceSerialise@VCFileFormatBrush@@VCOldFileFormatBrush@@@@SIJJJ@Z

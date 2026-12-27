@@ -1,3 +1,4 @@
+// Leaf: ??1CModeStandNamed_008cc280@@UAE@XZ
 // CModeStandNamed_008cc280::~CModeStandNamed_008cc280() -- three pointer members, a named anim filter, then the stand base
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CC280, length 53 bytes.
 // Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10 on +0x84, +0x7c,
@@ -16,20 +17,13 @@ struct CBaseIntelligentPointer {         // 8 bytes: vptr + the pointee link
 struct CIntelligentPointer : CBaseIntelligentPointer {
 };
 
-class CCharString { public:
-    char* m_pData;
-    ~CCharString();                         // 0x0099EAE0
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "fable_string.h"
+#include "engine/CAnimFilterOfGroup.h"
 
-class CAnimFilterBase { public:                    // vtable 0x0122FFCC
-    virtual void v00();
-    ~CAnimFilterBase() { }
-};
 
-class CAnimFilterOfGroup : public CAnimFilterBase { public:   // 12 bytes
-    CCharString m_group;                    // +4
-    long        m_groupIndex;               // +8
-};
 
 struct CModeStandBase {
     virtual void v00();

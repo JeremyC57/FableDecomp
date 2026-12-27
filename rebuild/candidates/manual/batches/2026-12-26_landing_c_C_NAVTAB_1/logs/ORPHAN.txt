@@ -1,0 +1,11 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13778 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 3627 landed candidate objects
+orphan check: preprocessor cache 3933 hits, 58 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3627 hits (364 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@AAUCRegionList@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAProgressDisplay_InitialiseTextures@@YGXHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAProgressDisplay_SetToDisplayText@@YGXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CObstacleNavigatorExternalInterface_GetPNavigatorObstacles@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsActive@CProgressDisplay@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_registeredObstacles@@3UCObstaclesList@@A: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,1000 @@
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c227b0.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c227b0.cpp
+index 0193c2d991..4ecb4cb5fd 100644
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c227b0.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c227b0.cpp
+@@ -1,9 +1,14 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRList<CCodaPlayback>::~PKCTRList() -- nothing to release: the store of the root table 0x012B1AB0 (CTypedListBase) is all that is left
++// Leaf: ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C227B0, 7 bytes. One caller, the deleting destructor 0x00C23950 in slot 4 of the class table 0x012B39F8.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F380 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ??1T@@QAE@XZ.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CCodaPlayback;
++
++template <class T> PKCTRList<T>::~PKCTRList()
++{
++}
++template PKCTRList<CCodaPlayback>::~PKCTRList();
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c227c0.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c227c0.cpp
+index 0193c2d991..c1c1b77bf0 100644
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c227c0.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c227c0.cpp
+@@ -1,9 +1,14 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRList<CStreamBuffer>::~PKCTRList() -- nothing to release: the store of the root table 0x012B1AB0 (CTypedListBase) is all that is left
++// Leaf: ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C227C0, 7 bytes. One caller, the deleting destructor 0x00C23990 in slot 4 of the class table 0x012B3A38.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F380 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ??1T@@QAE@XZ.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CStreamBuffer;
++
++template <class T> PKCTRList<T>::~PKCTRList()
++{
++}
++template PKCTRList<CStreamBuffer>::~PKCTRList();
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c22e80.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c22e80.cpp
+index 0193c2d991..cc0c5d74f7 100644
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c22e80.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c22e80.cpp
+@@ -1,9 +1,14 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRList<CPooledResource>::~PKCTRList() -- nothing to release: the store of the root table 0x012B1AB0 (CTypedListBase) is all that is left
++// Leaf: ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C22E80, 7 bytes. One caller, the deleting destructor 0x00C23620 in slot 4 of the class table 0x012B3938.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F380 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ??1T@@QAE@XZ.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++class CPooledResource;
++
++template <class T> PKCTRList<T>::~PKCTRList()
++{
++}
++template PKCTRList<CPooledResource>::~PKCTRList();
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c22e90.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c22e90.cpp
+index 0193c2d991..cc3f62ac17 100644
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c22e90.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c22e90.cpp
+@@ -1,9 +1,14 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRList<CSoundControl>::~PKCTRList() -- nothing to release: the store of the root table 0x012B1AB0 (CTypedListBase) is all that is left
++// Leaf: ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C22E90, 7 bytes. One caller, the deleting destructor 0x00C23730 in slot 4 of the class table 0x012B3978.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F380 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ??1T@@QAE@XZ.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++class CSoundControl;
++
++template <class T> PKCTRList<T>::~PKCTRList()
++{
++}
++template PKCTRList<CSoundControl>::~PKCTRList();
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c22ea0.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c22ea0.cpp
+index 0193c2d991..5f9f58b438 100644
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c22ea0.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c22ea0.cpp
+@@ -1,9 +1,14 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRList<CSoundEvent>::~PKCTRList() -- nothing to release: the store of the root table 0x012B1AB0 (CTypedListBase) is all that is left
++// Leaf: ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C22EA0, 7 bytes. One caller, the deleting destructor 0x00C23840 in slot 4 of the class table 0x012B39B8.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F380 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ??1T@@QAE@XZ.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CSoundEvent;
++
++template <class T> PKCTRList<T>::~PKCTRList()
++{
++}
++template PKCTRList<CSoundEvent>::~PKCTRList();
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c2aca0.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c2aca0.cpp
+index 0193c2d991..30d40ef358 100644
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c2aca0.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c2aca0.cpp
+@@ -1,9 +1,14 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRList<CSoundResource>::~PKCTRList() -- nothing to release: the store of the root table 0x012B1AB0 (CTypedListBase) is all that is left
++// Leaf: ??1?$PKCTRList@UCSoundResource@@@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2ACA0, 7 bytes. One caller, the deleting destructor 0x00C2ADF0 in slot 4 of the class table 0x012B4190.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F380 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ??1T@@QAE@XZ.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CSoundResource;
++
++template <class T> PKCTRList<T>::~PKCTRList()
++{
++}
++template PKCTRList<CSoundResource>::~PKCTRList();
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c2acb0.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c2acb0.cpp
+index 0193c2d991..f8146f8729 100644
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c2acb0.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c2acb0.cpp
+@@ -1,9 +1,14 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRList<CResourceWorld>::~PKCTRList() -- nothing to release: the store of the root table 0x012B1AB0 (CTypedListBase) is all that is left
++// Leaf: ??1?$PKCTRList@UCResourceWorld@@@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2ACB0, 7 bytes. One caller, the deleting destructor 0x00C2AF00 in slot 4 of the class table 0x012B41D0.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F380 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ??1T@@QAE@XZ.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CResourceWorld;
++
++template <class T> PKCTRList<T>::~PKCTRList()
++{
++}
++template PKCTRList<CResourceWorld>::~PKCTRList();
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23620.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23620.cpp
+index afbe8ed454..b9880f13b1 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23620.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23620.cpp
+@@ -1,15 +1,12 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c23620@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c23620 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3938 (slot 4); the table's landed class name PKCTRList<CPooledResource> is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c22e80(); void* ScalarDeletingDestructor_00c23620(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c23620(unsigned flags) {
+-    this->Dtor_00c22e80();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRList<CPooledResource>::`scalar deleting destructor'(unsigned int) -- runs ~PKCTRList<CPooledResource> 0x00C22E80, then frees the object when flag bit 0 is set
++// Leaf: ??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C23620, 30 bytes: slot 4 of the class table 0x012B3938, whose other functions are landed as members of PKCTRList<CPooledResource>.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F590 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ?ScalarDeletingDestructor_00c23620@T@@QAEPAXI@Z.
++// TU: VC7.1 writes it beside the class table, which the instance below emits; the destructor is out of line, as Fable.exe calls it.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++class CPooledResource;
++
++template class PKCTRList<CPooledResource>;
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23730.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23730.cpp
+index ccf832af57..b0bc22f282 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23730.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23730.cpp
+@@ -1,15 +1,12 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c23730@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c23730 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3978 (slot 4); the table's landed class name PKCTRList<CSoundControl> is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c22e90(); void* ScalarDeletingDestructor_00c23730(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c23730(unsigned flags) {
+-    this->Dtor_00c22e90();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRList<CSoundControl>::`scalar deleting destructor'(unsigned int) -- runs ~PKCTRList<CSoundControl> 0x00C22E90, then frees the object when flag bit 0 is set
++// Leaf: ??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C23730, 30 bytes: slot 4 of the class table 0x012B3978, whose other functions are landed as members of PKCTRList<CSoundControl>.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F590 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ?ScalarDeletingDestructor_00c23730@T@@QAEPAXI@Z.
++// TU: VC7.1 writes it beside the class table, which the instance below emits; the destructor is out of line, as Fable.exe calls it.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++class CSoundControl;
++
++template class PKCTRList<CSoundControl>;
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23840.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23840.cpp
+index 429af73b41..502097693f 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23840.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23840.cpp
+@@ -1,15 +1,12 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c23840@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c23840 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B39B8 (slot 4); the table's landed class name PKCTRList<CSoundEvent> is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c22ea0(); void* ScalarDeletingDestructor_00c23840(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c23840(unsigned flags) {
+-    this->Dtor_00c22ea0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRList<CSoundEvent>::`scalar deleting destructor'(unsigned int) -- runs ~PKCTRList<CSoundEvent> 0x00C22EA0, then frees the object when flag bit 0 is set
++// Leaf: ??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C23840, 30 bytes: slot 4 of the class table 0x012B39B8, whose other functions are landed as members of PKCTRList<CSoundEvent>.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F590 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ?ScalarDeletingDestructor_00c23840@T@@QAEPAXI@Z.
++// TU: VC7.1 writes it beside the class table, which the instance below emits; the destructor is out of line, as Fable.exe calls it.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CSoundEvent;
++
++template class PKCTRList<CSoundEvent>;
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23950.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23950.cpp
+index 9d7b4f7863..878408b156 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23950.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23950.cpp
+@@ -1,15 +1,12 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c23950@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c23950 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B39F8 (slot 4); the table's landed class name PKCTRList<CSoundEventEntry> is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c227b0(); void* ScalarDeletingDestructor_00c23950(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c23950(unsigned flags) {
+-    this->Dtor_00c227b0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRList<CCodaPlayback>::`scalar deleting destructor'(unsigned int) -- runs ~PKCTRList<CCodaPlayback> 0x00C227B0, then frees the object when flag bit 0 is set
++// Leaf: ??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C23950, 30 bytes: slot 4 of the class table 0x012B39F8, whose other functions are landed as members of PKCTRList<CCodaPlayback>.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F590 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ?ScalarDeletingDestructor_00c23950@T@@QAEPAXI@Z.
++// TU: VC7.1 writes it beside the class table, which the instance below emits; the destructor is out of line, as Fable.exe calls it.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CCodaPlayback;
++
++template class PKCTRList<CCodaPlayback>;
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990.cpp
+index 22f202fef0..5c213b5989 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990.cpp
+@@ -1,15 +1,12 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
++// PKCTRList<CStreamBuffer>::`scalar deleting destructor'(unsigned int) -- runs ~PKCTRList<CStreamBuffer> 0x00C227C0, then frees the object when flag bit 0 is set
++// Leaf: ??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C23990, 30 bytes: slot 4 of the class table 0x012B3A38, whose other functions are landed as members of PKCTRList<CStreamBuffer>.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F590 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// TU: VC7.1 writes it beside the class table, which the instance below emits; the destructor is out of line, as Fable.exe calls it.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c227c0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
++struct CStreamBuffer;
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c227c0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++template class PKCTRList<CStreamBuffer>;
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2adf0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2adf0.cpp
+index a385e9c5e5..45f39426c5 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2adf0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2adf0.cpp
+@@ -1,15 +1,12 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c2adf0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c2adf0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B4190 (slot 4); the table's landed class name PKCTRList<CSoundResource> is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c2aca0(); void* ScalarDeletingDestructor_00c2adf0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c2adf0(unsigned flags) {
+-    this->Dtor_00c2aca0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRList<CSoundResource>::`scalar deleting destructor'(unsigned int) -- runs ~PKCTRList<CSoundResource> 0x00C2ACA0, then frees the object when flag bit 0 is set
++// Leaf: ??_G?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2ADF0, 30 bytes: slot 4 of the class table 0x012B4190, whose other functions are landed as members of PKCTRList<CSoundResource>.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F590 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ?ScalarDeletingDestructor_00c2adf0@T@@QAEPAXI@Z.
++// TU: VC7.1 writes it beside the class table, which the instance below emits; the destructor is out of line, as Fable.exe calls it.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CSoundResource;
++
++template class PKCTRList<CSoundResource>;
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2af00.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2af00.cpp
+index ed3efa1a63..315af34279 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2af00.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2af00.cpp
+@@ -1,15 +1,12 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c2af00@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c2af00 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B41D0 (slot 4); no landed row names that table's class; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c2acb0(); void* ScalarDeletingDestructor_00c2af00(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c2af00(unsigned flags) {
+-    this->Dtor_00c2acb0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRList<CResourceWorld>::`scalar deleting destructor'(unsigned int) -- runs ~PKCTRList<CResourceWorld> 0x00C2ACB0, then frees the object when flag bit 0 is set
++// Leaf: ??_G?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2AF00, 30 bytes: slot 4 of the class table 0x012B41D0, whose other functions are landed as members of PKCTRList<CResourceWorld>.
++// Identity: descriptive, libpk has no PDB or RTTI; the class template is that of the landed list rows (libpk/PKCTRList.h, 0x00C2F590 has the same form).
++// Naming (kit C_LISTDEL_1): the self was ?ScalarDeletingDestructor_00c2af00@T@@QAEPAXI@Z.
++// TU: VC7.1 writes it beside the class table, which the instance below emits; the destructor is out of line, as Fable.exe calls it.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CResourceWorld;
++
++template class PKCTRList<CResourceWorld>;
+diff --git a/rebuild/tests/00/c2/CBase_CBase_00c227b0_test.cpp b/rebuild/tests/00/c2/CBase_CBase_00c227b0_test.cpp
+index dceb93504e..2e61d7532a 100644
+--- a/rebuild/tests/00/c2/CBase_CBase_00c227b0_test.cpp
++++ b/rebuild/tests/00/c2/CBase_CBase_00c227b0_test.cpp
+@@ -1,2 +1,15 @@
++// Runs the row 0x00C227B0 on storage filled with a pattern: the first word becomes the root class table, the second stays.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c227b0\n"); return 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CCodaPlayback;
++int main()
++{
++    unsigned long words[2] = { 0xDEADBEEF, 0xCAFEBABE };
++    PKCTRList<CCodaPlayback>* list = reinterpret_cast<PKCTRList<CCodaPlayback>*>(words);
++    list->PKCTRList<CCodaPlayback>::~PKCTRList();
++    bool ok = words[0] != 0xDEADBEEF && words[0] != 0 && words[1] == 0xCAFEBABE;
++    printf(ok ? "PASS_00c227b0\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/CBase_CBase_00c227c0_test.cpp b/rebuild/tests/00/c2/CBase_CBase_00c227c0_test.cpp
+index e104dcbeaf..9a5db2dd58 100644
+--- a/rebuild/tests/00/c2/CBase_CBase_00c227c0_test.cpp
++++ b/rebuild/tests/00/c2/CBase_CBase_00c227c0_test.cpp
+@@ -1,2 +1,15 @@
++// Runs the row 0x00C227C0 on storage filled with a pattern: the first word becomes the root class table, the second stays.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c227c0\n"); return 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CStreamBuffer;
++int main()
++{
++    unsigned long words[2] = { 0xDEADBEEF, 0xCAFEBABE };
++    PKCTRList<CStreamBuffer>* list = reinterpret_cast<PKCTRList<CStreamBuffer>*>(words);
++    list->PKCTRList<CStreamBuffer>::~PKCTRList();
++    bool ok = words[0] != 0xDEADBEEF && words[0] != 0 && words[1] == 0xCAFEBABE;
++    printf(ok ? "PASS_00c227c0\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/CBase_CBase_00c22e80_test.cpp b/rebuild/tests/00/c2/CBase_CBase_00c22e80_test.cpp
+index 73c90ef2e6..97de4d6d96 100644
+--- a/rebuild/tests/00/c2/CBase_CBase_00c22e80_test.cpp
++++ b/rebuild/tests/00/c2/CBase_CBase_00c22e80_test.cpp
+@@ -1,2 +1,15 @@
++// Runs the row 0x00C22E80 on storage filled with a pattern: the first word becomes the root class table, the second stays.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c22e80\n"); return 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++class CPooledResource;
++int main()
++{
++    unsigned long words[2] = { 0xDEADBEEF, 0xCAFEBABE };
++    PKCTRList<CPooledResource>* list = reinterpret_cast<PKCTRList<CPooledResource>*>(words);
++    list->PKCTRList<CPooledResource>::~PKCTRList();
++    bool ok = words[0] != 0xDEADBEEF && words[0] != 0 && words[1] == 0xCAFEBABE;
++    printf(ok ? "PASS_00c22e80\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/CBase_CBase_00c22e90_test.cpp b/rebuild/tests/00/c2/CBase_CBase_00c22e90_test.cpp
+index 30fe96fefd..fe57cf7a53 100644
+--- a/rebuild/tests/00/c2/CBase_CBase_00c22e90_test.cpp
++++ b/rebuild/tests/00/c2/CBase_CBase_00c22e90_test.cpp
+@@ -1,2 +1,15 @@
++// Runs the row 0x00C22E90 on storage filled with a pattern: the first word becomes the root class table, the second stays.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c22e90\n"); return 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++class CSoundControl;
++int main()
++{
++    unsigned long words[2] = { 0xDEADBEEF, 0xCAFEBABE };
++    PKCTRList<CSoundControl>* list = reinterpret_cast<PKCTRList<CSoundControl>*>(words);
++    list->PKCTRList<CSoundControl>::~PKCTRList();
++    bool ok = words[0] != 0xDEADBEEF && words[0] != 0 && words[1] == 0xCAFEBABE;
++    printf(ok ? "PASS_00c22e90\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/CBase_CBase_00c22ea0_test.cpp b/rebuild/tests/00/c2/CBase_CBase_00c22ea0_test.cpp
+index c505565888..4201cac6f9 100644
+--- a/rebuild/tests/00/c2/CBase_CBase_00c22ea0_test.cpp
++++ b/rebuild/tests/00/c2/CBase_CBase_00c22ea0_test.cpp
+@@ -1,2 +1,15 @@
++// Runs the row 0x00C22EA0 on storage filled with a pattern: the first word becomes the root class table, the second stays.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c22ea0\n"); return 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CSoundEvent;
++int main()
++{
++    unsigned long words[2] = { 0xDEADBEEF, 0xCAFEBABE };
++    PKCTRList<CSoundEvent>* list = reinterpret_cast<PKCTRList<CSoundEvent>*>(words);
++    list->PKCTRList<CSoundEvent>::~PKCTRList();
++    bool ok = words[0] != 0xDEADBEEF && words[0] != 0 && words[1] == 0xCAFEBABE;
++    printf(ok ? "PASS_00c22ea0\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/CBase_CBase_00c2aca0_test.cpp b/rebuild/tests/00/c2/CBase_CBase_00c2aca0_test.cpp
+index 074c3df916..3890a2a8b1 100644
+--- a/rebuild/tests/00/c2/CBase_CBase_00c2aca0_test.cpp
++++ b/rebuild/tests/00/c2/CBase_CBase_00c2aca0_test.cpp
+@@ -1,2 +1,15 @@
++// Runs the row 0x00C2ACA0 on storage filled with a pattern: the first word becomes the root class table, the second stays.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c2aca0\n"); return 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CSoundResource;
++int main()
++{
++    unsigned long words[2] = { 0xDEADBEEF, 0xCAFEBABE };
++    PKCTRList<CSoundResource>* list = reinterpret_cast<PKCTRList<CSoundResource>*>(words);
++    list->PKCTRList<CSoundResource>::~PKCTRList();
++    bool ok = words[0] != 0xDEADBEEF && words[0] != 0 && words[1] == 0xCAFEBABE;
++    printf(ok ? "PASS_00c2aca0\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/CBase_CBase_00c2acb0_test.cpp b/rebuild/tests/00/c2/CBase_CBase_00c2acb0_test.cpp
+index cbd835c76f..0e7299bea8 100644
+--- a/rebuild/tests/00/c2/CBase_CBase_00c2acb0_test.cpp
++++ b/rebuild/tests/00/c2/CBase_CBase_00c2acb0_test.cpp
+@@ -1,2 +1,15 @@
++// Runs the row 0x00C2ACB0 on storage filled with a pattern: the first word becomes the root class table, the second stays.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c2acb0\n"); return 0; }
+\ No newline at end of file
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CResourceWorld;
++int main()
++{
++    unsigned long words[2] = { 0xDEADBEEF, 0xCAFEBABE };
++    PKCTRList<CResourceWorld>* list = reinterpret_cast<PKCTRList<CResourceWorld>*>(words);
++    list->PKCTRList<CResourceWorld>::~PKCTRList();
++    bool ok = words[0] != 0xDEADBEEF && words[0] != 0 && words[1] == 0xCAFEBABE;
++    printf(ok ? "PASS_00c2acb0\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23620_test.cpp b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23620_test.cpp
+index 5e5c5fba8a..380c13f414 100644
+--- a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23620_test.cpp
++++ b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23620_test.cpp
+@@ -1,2 +1,45 @@
++// Deletes a list through its class table, so that the row 0x00C23620 runs from slot 4: the destructor runs once, then the memory is freed; with flag bit 0 clear it is not freed.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c23620\n"); return 0; }
+\ No newline at end of file
++#include <new>
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++class CPooledResource;
++static int g_destroyed = 0;
++static void* g_freed = 0;
++void __cdecl operator delete(void* block) { g_freed = block; }
++
++// The other functions of the class table; none of them runs here.
++template <class T> PKCTRList<T>::~PKCTRList() { ++g_destroyed; }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T*) { }
++template <class T> void PKCTRList<T>::Add(T*) { }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++
++// Without a class table of its own (novtable) a list keeps the table that PKCTRList<T>'s constructor stores, the one in the row's object.
++struct __declspec(novtable) CTestList : PKCTRList<CPooledResource> {
++    CTestList() : PKCTRList<CPooledResource>(0) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++
++int main()
++{
++    PKCTRList<CPooledResource>* list = ::new CTestList;
++    list->~PKCTRList();                          // slot 4 with the flag clear
++    bool ok = g_destroyed == 1 && g_freed == 0;
++    ::new (list) CTestList;
++    delete list;                                 // slot 4 with the flag set
++    ok = ok && g_destroyed == 2 && g_freed == list;
++    printf(ok ? "PASS_00c23620\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23730_test.cpp b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23730_test.cpp
+index d3b5733348..890afa3dba 100644
+--- a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23730_test.cpp
++++ b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23730_test.cpp
+@@ -1,2 +1,45 @@
++// Deletes a list through its class table, so that the row 0x00C23730 runs from slot 4: the destructor runs once, then the memory is freed; with flag bit 0 clear it is not freed.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c23730\n"); return 0; }
+\ No newline at end of file
++#include <new>
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++class CSoundControl;
++static int g_destroyed = 0;
++static void* g_freed = 0;
++void __cdecl operator delete(void* block) { g_freed = block; }
++
++// The other functions of the class table; none of them runs here.
++template <class T> PKCTRList<T>::~PKCTRList() { ++g_destroyed; }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T*) { }
++template <class T> void PKCTRList<T>::Add(T*) { }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++
++// Without a class table of its own (novtable) a list keeps the table that PKCTRList<T>'s constructor stores, the one in the row's object.
++struct __declspec(novtable) CTestList : PKCTRList<CSoundControl> {
++    CTestList() : PKCTRList<CSoundControl>(0) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++
++int main()
++{
++    PKCTRList<CSoundControl>* list = ::new CTestList;
++    list->~PKCTRList();                          // slot 4 with the flag clear
++    bool ok = g_destroyed == 1 && g_freed == 0;
++    ::new (list) CTestList;
++    delete list;                                 // slot 4 with the flag set
++    ok = ok && g_destroyed == 2 && g_freed == list;
++    printf(ok ? "PASS_00c23730\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23840_test.cpp b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23840_test.cpp
+index 4873bafdf5..e89bdb13d2 100644
+--- a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23840_test.cpp
++++ b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23840_test.cpp
+@@ -1,2 +1,45 @@
++// Deletes a list through its class table, so that the row 0x00C23840 runs from slot 4: the destructor runs once, then the memory is freed; with flag bit 0 clear it is not freed.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c23840\n"); return 0; }
+\ No newline at end of file
++#include <new>
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CSoundEvent;
++static int g_destroyed = 0;
++static void* g_freed = 0;
++void __cdecl operator delete(void* block) { g_freed = block; }
++
++// The other functions of the class table; none of them runs here.
++template <class T> PKCTRList<T>::~PKCTRList() { ++g_destroyed; }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T*) { }
++template <class T> void PKCTRList<T>::Add(T*) { }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++
++// Without a class table of its own (novtable) a list keeps the table that PKCTRList<T>'s constructor stores, the one in the row's object.
++struct __declspec(novtable) CTestList : PKCTRList<CSoundEvent> {
++    CTestList() : PKCTRList<CSoundEvent>(0) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++
++int main()
++{
++    PKCTRList<CSoundEvent>* list = ::new CTestList;
++    list->~PKCTRList();                          // slot 4 with the flag clear
++    bool ok = g_destroyed == 1 && g_freed == 0;
++    ::new (list) CTestList;
++    delete list;                                 // slot 4 with the flag set
++    ok = ok && g_destroyed == 2 && g_freed == list;
++    printf(ok ? "PASS_00c23840\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23950_test.cpp b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23950_test.cpp
+index 20fc89b23c..94beaf92fc 100644
+--- a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23950_test.cpp
++++ b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23950_test.cpp
+@@ -1,2 +1,45 @@
++// Deletes a list through its class table, so that the row 0x00C23950 runs from slot 4: the destructor runs once, then the memory is freed; with flag bit 0 clear it is not freed.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c23950\n"); return 0; }
+\ No newline at end of file
++#include <new>
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CCodaPlayback;
++static int g_destroyed = 0;
++static void* g_freed = 0;
++void __cdecl operator delete(void* block) { g_freed = block; }
++
++// The other functions of the class table; none of them runs here.
++template <class T> PKCTRList<T>::~PKCTRList() { ++g_destroyed; }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T*) { }
++template <class T> void PKCTRList<T>::Add(T*) { }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++
++// Without a class table of its own (novtable) a list keeps the table that PKCTRList<T>'s constructor stores, the one in the row's object.
++struct __declspec(novtable) CTestList : PKCTRList<CCodaPlayback> {
++    CTestList() : PKCTRList<CCodaPlayback>(0) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++
++int main()
++{
++    PKCTRList<CCodaPlayback>* list = ::new CTestList;
++    list->~PKCTRList();                          // slot 4 with the flag clear
++    bool ok = g_destroyed == 1 && g_freed == 0;
++    ::new (list) CTestList;
++    delete list;                                 // slot 4 with the flag set
++    ok = ok && g_destroyed == 2 && g_freed == list;
++    printf(ok ? "PASS_00c23950\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990_test.cpp b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990_test.cpp
+index fd267e73d6..b69761d389 100644
+--- a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990_test.cpp
++++ b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990_test.cpp
+@@ -1,55 +1,45 @@
+-#include <cstdio>
+-
+-class CLandscapeBackgroundPatch { public:
+-    void* vftable;
+-    int destroyed;
++// Deletes a list through its class table, so that the row 0x00C23990 runs from slot 4: the destructor runs once, then the memory is freed; with flag bit 0 clear it is not freed.
++#include <stdio.h>
++#include <new>
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CStreamBuffer;
++static int g_destroyed = 0;
++static void* g_freed = 0;
++void __cdecl operator delete(void* block) { g_freed = block; }
++
++// The other functions of the class table; none of them runs here.
++template <class T> PKCTRList<T>::~PKCTRList() { ++g_destroyed; }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T*) { }
++template <class T> void PKCTRList<T>::Add(T*) { }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++
++// Without a class table of its own (novtable) a list keeps the table that PKCTRList<T>'s constructor stores, the one in the row's object.
++struct __declspec(novtable) CTestList : PKCTRList<CStreamBuffer> {
++    CTestList() : PKCTRList<CStreamBuffer>(0) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
+ };
+ 
+-static int g_freed = 0;
+-static CLandscapeBackgroundPatch* g_last_dtor = 0;
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c227c0(CLandscapeBackgroundPatch* self)
+-{
+-    g_last_dtor = self;
+-    self->destroyed = 1;
+-}
+-
+-void operator delete(void* p)
+-{
+-    g_freed = 1;
+-    (void)p;
+-}
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c227c0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+-
+ int main()
+ {
+-    CLandscapeBackgroundPatch a;
+-    a.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r = CLandscapeBackgroundPatch_vector_deleting_destructor(&a, 0, 0);
+-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
+-        std::printf("FAIL no-free path\n");
+-        return 1;
+-    }
+-
+-    CLandscapeBackgroundPatch b;
+-    b.destroyed = 0;
+-    g_freed = 0;
+-    g_last_dtor = 0;
+-    void* r2 = CLandscapeBackgroundPatch_vector_deleting_destructor(&b, 0, 1);
+-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
+-        std::printf("FAIL free path\n");
+-        return 1;
+-    }
+-
+-    std::printf("CLandscapeBackgroundPatch_00c23990_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    PKCTRList<CStreamBuffer>* list = ::new CTestList;
++    list->~PKCTRList();                          // slot 4 with the flag clear
++    bool ok = g_destroyed == 1 && g_freed == 0;
++    ::new (list) CTestList;
++    delete list;                                 // slot 4 with the flag set
++    ok = ok && g_destroyed == 2 && g_freed == list;
++    printf(ok ? "CLandscapeBackgroundPatch_00c23990_TEST PASS\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2adf0_test.cpp b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2adf0_test.cpp
+index 7c3152bbac..2fde002900 100644
+--- a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2adf0_test.cpp
++++ b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2adf0_test.cpp
+@@ -1,2 +1,45 @@
++// Deletes a list through its class table, so that the row 0x00C2ADF0 runs from slot 4: the destructor runs once, then the memory is freed; with flag bit 0 clear it is not freed.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c2adf0\n"); return 0; }
+\ No newline at end of file
++#include <new>
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CSoundResource;
++static int g_destroyed = 0;
++static void* g_freed = 0;
++void __cdecl operator delete(void* block) { g_freed = block; }
++
++// The other functions of the class table; none of them runs here.
++template <class T> PKCTRList<T>::~PKCTRList() { ++g_destroyed; }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T*) { }
++template <class T> void PKCTRList<T>::Add(T*) { }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++
++// Without a class table of its own (novtable) a list keeps the table that PKCTRList<T>'s constructor stores, the one in the row's object.
++struct __declspec(novtable) CTestList : PKCTRList<CSoundResource> {
++    CTestList() : PKCTRList<CSoundResource>(0) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++
++int main()
++{
++    PKCTRList<CSoundResource>* list = ::new CTestList;
++    list->~PKCTRList();                          // slot 4 with the flag clear
++    bool ok = g_destroyed == 1 && g_freed == 0;
++    ::new (list) CTestList;
++    delete list;                                 // slot 4 with the flag set
++    ok = ok && g_destroyed == 2 && g_freed == list;
++    printf(ok ? "PASS_00c2adf0\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2af00_test.cpp b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2af00_test.cpp
+index 4b7b65ec3a..5f5f3f7a1b 100644
+--- a/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2af00_test.cpp
++++ b/rebuild/tests/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2af00_test.cpp
+@@ -1,2 +1,45 @@
++// Deletes a list through its class table, so that the row 0x00C2AF00 runs from slot 4: the destructor runs once, then the memory is freed; with flag bit 0 clear it is not freed.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00c2af00\n"); return 0; }
+\ No newline at end of file
++#include <new>
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct CResourceWorld;
++static int g_destroyed = 0;
++static void* g_freed = 0;
++void __cdecl operator delete(void* block) { g_freed = block; }
++
++// The other functions of the class table; none of them runs here.
++template <class T> PKCTRList<T>::~PKCTRList() { ++g_destroyed; }
++template <class T> void PKCTRList<T>::MorphToArray() { }
++template <class T> void PKCTRList<T>::MorphToTree() { }
++template <class T> T* PKCTRList<T>::Find(const T*) { return 0; }
++template <class T> void PKCTRList<T>::Remove(T*) { }
++template <class T> void PKCTRList<T>::Add(T*) { }
++template <class T> void PKCTRList<T>::ForEach(void*) { }
++template <class T> T* PKCTRList<T>::GetFirst() { return 0; }
++template <class T> T* PKCTRList<T>::GetLast() { return 0; }
++template <class T> T* PKCTRList<T>::GetItemByIndex(long) { return 0; }
++template <class T> void PKCTRList<T>::Reserve(long) { }
++template <class T> long PKCTRList<T>::GetCount() { return 0; }
++
++// Without a class table of its own (novtable) a list keeps the table that PKCTRList<T>'s constructor stores, the one in the row's object.
++struct __declspec(novtable) CTestList : PKCTRList<CResourceWorld> {
++    CTestList() : PKCTRList<CResourceWorld>(0) { }
++    virtual int IsEqual(const void*, const void*) const { return 0; }
++    virtual int IsLess(const void*, const void*) const { return 0; }
++    virtual int IsKeyEqual(const void*, const void*) const { return 0; }
++    virtual int IsKeyLess(const void*, const void*) const { return 0; }
++};
++
++int main()
++{
++    PKCTRList<CResourceWorld>* list = ::new CTestList;
++    list->~PKCTRList();                          // slot 4 with the flag clear
++    bool ok = g_destroyed == 1 && g_freed == 0;
++    ::new (list) CTestList;
++    delete list;                                 // slot 4 with the flag set
++    ok = ok && g_destroyed == 2 && g_freed == list;
++    printf(ok ? "PASS_00c2af00\n" : "FAIL\n");
++    return ok ? 0 : 1;
++}

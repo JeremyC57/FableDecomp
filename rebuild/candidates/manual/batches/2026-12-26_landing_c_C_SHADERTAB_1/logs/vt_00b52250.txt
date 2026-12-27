@@ -1,0 +1,13 @@
+00b52250.obj ??_7CEngineWeatherRenderer@@6B@ retail 012a2434 slots 13 OK notes 0
+  0 OK 00b56690 ??_ECEngineWeatherRenderer@@UAEPAXI@Z ??_G bytes EQ (30)
+00b52250.obj ??_7CPixelShader@@6B@ retail 0129a054 slots 3 OK notes 0
+  0 OK 0098c3d0 ??_ECPixelShader@@UAEPAXI@Z ??_G bytes EQ (55)
+00b52250.obj ??_7CShaderBase@@6B@ retail 0129a030 slots 3 OK notes 0
+  0 OK 00987d10 ??_ECShaderBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00b52250.obj ??_7CVertexBufferBase@@6B@ retail 0129ba08 slots 5 OK notes 0
+  0 OK 009e2b20 ??_ECVertexBufferBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00b52250.obj ??_7CVertexBufferWin32@@6B@ retail 0129ba20 slots 5 OK notes 0
+  0 OK 009e2890 ??_ECVertexBufferWin32@@UAEPAXI@Z ??_G bytes EQ (43)
+00b52250.obj ??_7CVertexShader@@6B@ retail 0129b3d0 slots 3 OK notes 0
+  0 OK 009c1ae0 ??_ECVertexShader@@UAEPAXI@Z ??_G bytes EQ (55)
+GATE2 OK

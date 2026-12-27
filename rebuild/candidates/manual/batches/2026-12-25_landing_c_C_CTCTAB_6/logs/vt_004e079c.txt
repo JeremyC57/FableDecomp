@@ -1,0 +1,3 @@
+004e079c.obj ??_7CTCDHeroSuit@@6B@ retail 01242004 slots 30 OK notes 0
+  0 OK 004e2747 ??_ECTCDHeroSuit@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

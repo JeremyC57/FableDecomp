@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C249A0 (PKCTRItemAdapter<CSoundEventEntry>, the adapter of PKCTRList<CSoundEventEntry>::ForEach): the visitor gets the item, not the entry
+// Behaviour test for 0x00C249A0 (PKCTRItemAdapter<CCodaPlayback>, the adapter of PKCTRList<CCodaPlayback>::ForEach): the visitor gets the item, not the entry
 #include <cstdio>
 #include <cstdlib>
 #include <new>

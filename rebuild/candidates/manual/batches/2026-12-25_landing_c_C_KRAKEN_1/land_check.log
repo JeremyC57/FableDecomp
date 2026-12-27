@@ -1,0 +1,325 @@
+[step 0] 18:15:30 +1s
+[step 0b] 18:15:50 +21s
+[step 0e] 18:16:05 +36s
+header snapshot: 78 staged sources / tests (0 new); HDR_AS_HEAD 60 rows
+[step 1] 18:16:06 +37s
+include_gate: 78 changed path(s), 77 includer line(s) (0 not carried, 0 flags_differ); 77 src/compiled include(s) checked in 158 file(s)
+placeholder_gate: 80 staged files, 0 new placeholder identifiers
+[step 1e] 18:16:12 +43s
+header policy: 78 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 18:16:12 +43s
+oracle edits 0
+rows: 0; owners: 78
+[step 2] 18:16:12 +43s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 18:16:15 +46s
+strict headers: 78 rows, 60 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 78 owners, 0 the regrade refuses
+[step 3] 18:16:17 +48s
+table lines 91 to apply; 2 adds already in the table
+{'delete': 24, 'add': 67} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 1 replaced (in-place rows) 53
+descriptive lines added/replaced 2 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 737, now 737; widened or new 0
+respelt selves 54; descriptive lines left on an old spelling 0
+no-home bookings added 13 (already present 0 )
+names with several addresses: 25 (HEAD 25)
+[step 3d] 18:16:18 +49s
+orphan check: 73 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13886 live self addresses added)
+orphan check: 73 symbols lose their last address
+orphan check: 1768 landed candidate objects
+orphan check: preprocessor cache 1841 hits, 79 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1728 hits (152 of them thin rows read from their unit), 40 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ??0CCreatureAction_KrakenHighAttackInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenHighAttackInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenHighAttackOutOf@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenHighAttackOutOf@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenLowAttackInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenLowAttackLoop@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenLowAttackLoop@@QAE@PAVCThingCreatureBase@@PAVCThing@@J_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenLowAttackOutOf@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenLowAttackOutOf@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenLowChargeLoop@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenLowChargeLoop@@QAE@PAVCThingCreatureBase@@PAVCThing@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenLowPoseInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenLowPoseInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenReturnToWater@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenRiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenRiseUp@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenRoarInto@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenRoarInto@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_KrakenRoarOutOf@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_KrakenHighAttackInto@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_KrakenHighAttackOutOf@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_KrakenLowAttackInto@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_KrakenLowAttackLoop@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_KrakenLowAttackOutOf@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_KrakenLowChargeLoop@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_KrakenLowPoseInto@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_KrakenReturnToWater@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_KrakenRiseUp@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_KrakenRoarInto@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_KrakenRoarLoop@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_KrakenRoarOutOf@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KrakenHighAttackInto_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenHighAttackInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KrakenHighAttackLoop_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenHighAttackLoop@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KrakenHighAttackOutOf_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenHighAttackOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KrakenLowAttackInto_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenLowAttackInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KrakenLowAttackLoop_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenLowAttackLoop@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KrakenLowAttackOutOf_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenLowAttackOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KrakenLowChargeLoop_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenLowChargeLoop@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KrakenLowPoseInto_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenLowPoseInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KrakenReturnToWater_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenReturnToWater@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KrakenRiseUp_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenRiseUp@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KrakenRoarInto_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenRoarInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KrakenRoarLoop_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenRoarLoop@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_KrakenRoarOutOf_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_KrakenRoarOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_KrakenHighAttackInto@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_KrakenHighAttackOutOf@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_KrakenLowAttackInto@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_KrakenLowAttackOutOf@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_KrakenLowChargeLoop@@QAEPAUCBase_0062f3b0@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_KrakenLowPoseInto@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_KrakenReturnToWater@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_KrakenRiseUp@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_KrakenRoarInto@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_KrakenRoarLoop@@QAEPAUCBase_0062f3b0@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_KrakenRoarOutOf@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinishAction@CCreatureAction_KrakenHighAttackInto@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinishAction@CCreatureAction_KrakenLowAttackInto@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinishAction@CCreatureAction_KrakenLowChargeLoop@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinishAction@CCreatureAction_KrakenLowPoseInto@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinishAction@CCreatureAction_KrakenReturnToWater@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinishAction@CCreatureAction_KrakenRiseUp@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinishAction@CCreatureAction_KrakenRoarInto@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CCreatureAction_KrakenHighAttackLoop@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CCreatureAction_KrakenLowAttackLoop@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CCreatureAction_KrakenLowChargeLoop@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CCreatureAction_KrakenHighAttackLoop@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CCreatureAction_KrakenHighAttackOutOf@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CCreatureAction_KrakenLowAttackLoop@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CCreatureAction_KrakenLowAttackOutOf@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CCreatureAction_KrakenReturnToWater@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CCreatureAction_KrakenRiseUp@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnAnimationLoaded@CCreatureAction_KrakenLowAttackInto@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PerformAction@CCreatureAction_KrakenLowAttackInto@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 18:16:47 +78s
+# residual binders: 0
+[step 4] 18:17:15 +106s
+regrade 96 / 96 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 18:18:49 +200s
+CALLTARGETS C_KRAKEN_1: 392 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 18:18:50 +201s
+ROWDATA C_KRAKEN_1: 78 rows read, 23 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 18:18:50 +201s
+header includers to check 10 via 2 headers
+header equivalence: 10 includers, 1 differ (kit rows only: yes)
+[step 4w] 18:18:53 +204s
+datum witnesses: none
+[step 4p] 18:18:53 +204s
+einit proc anchors: none; einit thunks: none
+[step 5] 18:18:53 +204s
+00923cd0 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00923cf0 no-home pick-any copies gained 66: booked and graded EQ 13, listed (unbooked, unreached) 53, stopping 0 (static / strong copies with no address, not graded: 63)
+00923da0 no-home pick-any copies gained 73: booked and graded EQ 13, listed (unbooked, unreached) 60, stopping 0 (static / strong copies with no address, not graded: 63)
+00923e10 no-home pick-any copies gained 73: booked and graded EQ 13, listed (unbooked, unreached) 60, stopping 0 (static / strong copies with no address, not graded: 63)
+00923ec0 no-home pick-any copies gained 66: booked and graded EQ 13, listed (unbooked, unreached) 53, stopping 0 (static / strong copies with no address, not graded: 63)
+00923f60 no-home pick-any copies gained 66: booked and graded EQ 13, listed (unbooked, unreached) 53, stopping 0 (static / strong copies with no address, not graded: 63)
+00923fd0 no-home pick-any copies gained 66: booked and graded EQ 13, listed (unbooked, unreached) 53, stopping 0 (static / strong copies with no address, not graded: 63)
+00924040 no-home pick-any copies gained 66: booked and graded EQ 13, listed (unbooked, unreached) 53, stopping 0 (static / strong copies with no address, not graded: 63)
+009240c0 no-home pick-any copies gained 73: booked and graded EQ 13, listed (unbooked, unreached) 60, stopping 0 (static / strong copies with no address, not graded: 63)
+00924120 no-home pick-any copies gained 66: booked and graded EQ 13, listed (unbooked, unreached) 53, stopping 0 (static / strong copies with no address, not graded: 63)
+00924180 no-home pick-any copies gained 73: booked and graded EQ 13, listed (unbooked, unreached) 60, stopping 0 (static / strong copies with no address, not graded: 63)
+00924200 no-home pick-any copies gained 73: booked and graded EQ 13, listed (unbooked, unreached) 60, stopping 0 (static / strong copies with no address, not graded: 63)
+00924260 no-home pick-any copies gained 66: booked and graded EQ 13, listed (unbooked, unreached) 53, stopping 0 (static / strong copies with no address, not graded: 63)
+009242d0 no-home pick-any copies gained 66: booked and graded EQ 13, listed (unbooked, unreached) 53, stopping 0 (static / strong copies with no address, not graded: 63)
+00924350 no-home pick-any copies gained 73: booked and graded EQ 13, listed (unbooked, unreached) 60, stopping 0 (static / strong copies with no address, not graded: 63)
+009243b0 no-home pick-any copies gained 66: booked and graded EQ 13, listed (unbooked, unreached) 53, stopping 0 (static / strong copies with no address, not graded: 63)
+00924520 no-home debt copy changed: ??$GetTC@VCTCKraken@@@CThing@@QAE_NPAPAVCTCKraken@@@Z
+00924520 no-home pick-any copies gained 70: booked and graded EQ 13, listed (unbooked, unreached) 57, stopping 0 (static / strong copies with no address, not graded: 61)
+00924670 no-home pick-any copies gained 73: booked and graded EQ 13, listed (unbooked, unreached) 60, stopping 0 (static / strong copies with no address, not graded: 61)
+00924720 no-home pick-any copies gained 73: booked and graded EQ 13, listed (unbooked, unreached) 60, stopping 0 (static / strong copies with no address, not graded: 60)
+00924880 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 61)
+00924930 no-home pick-any copies gained 50: booked and graded EQ 13, listed (unbooked, unreached) 37, stopping 0 (static / strong copies with no address, not graded: 61)
+00924a90 no-home pick-any copies gained 73: booked and graded EQ 13, listed (unbooked, unreached) 60, stopping 0 (static / strong copies with no address, not graded: 61)
+00924b40 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 62)
+00924b90 no-home pick-any copies gained 55: booked and graded EQ 13, listed (unbooked, unreached) 42, stopping 0 (static / strong copies with no address, not graded: 61)
+00924c70 no-home pick-any copies gained 63: booked and graded EQ 13, listed (unbooked, unreached) 50, stopping 0 (static / strong copies with no address, not graded: 60)
+00925330 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 63)
+00925390 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+009253a0 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+009253c0 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 63)
+00925420 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925440 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 63)
+009254a0 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+009254c0 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 63)
+00925540 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925560 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 63)
+009255c0 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+009255e0 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 63)
+00925660 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925680 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 63)
+009256e0 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925700 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 63)
+00925760 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925780 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 63)
+00925800 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925820 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 63)
+00925880 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+009258a0 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 63)
+00925900 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925920 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 63)
+00925990 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+009259b0 no-home pick-any copies gained 74: booked and graded EQ 13, listed (unbooked, unreached) 61, stopping 0 (static / strong copies with no address, not graded: 63)
+00925a10 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925a70 no-home pick-any copies gained 74: booked and graded EQ 12, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 64)
+00925a90 no-home pick-any copies gained 74: booked and graded EQ 12, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 64)
+00925ab0 no-home pick-any copies gained 74: booked and graded EQ 12, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 64)
+00925ad0 no-home pick-any copies gained 74: booked and graded EQ 12, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 64)
+00925af0 no-home pick-any copies gained 74: booked and graded EQ 12, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 64)
+00925b10 no-home pick-any copies gained 74: booked and graded EQ 12, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 64)
+00925b30 no-home pick-any copies gained 74: booked and graded EQ 12, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 64)
+00925b50 no-home pick-any copies gained 74: booked and graded EQ 12, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 64)
+00925b70 no-home pick-any copies gained 74: booked and graded EQ 12, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 64)
+00925b90 no-home pick-any copies gained 74: booked and graded EQ 12, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 64)
+00925bb0 no-home pick-any copies gained 74: booked and graded EQ 12, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 64)
+00925bd0 no-home pick-any copies gained 74: booked and graded EQ 12, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 64)
+00925bf0 no-home pick-any copies gained 74: booked and graded EQ 12, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 64)
+00925c80 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925cb0 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925ce0 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925d10 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925d60 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925d90 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925de0 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925e10 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925e40 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925e90 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925ec0 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925ef0 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+00925f30 no-home pick-any copies gained 75: booked and graded EQ 13, listed (unbooked, unreached) 62, stopping 0 (static / strong copies with no address, not graded: 63)
+pk_all EQ 332 NOADDR 10758 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 4660 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 5661 lines in 2686 (copies of one unit grouped)
+[step 6] 18:21:12 +343s
+vtgate2: 78 objects with a vftable, 78 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 18:23:50 +501s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 54 new selves (orphan cache census)
+strong-definition pre-check: 78 row objects, 312 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 54 new selves (0 homes define no copy, 53 anonymous-namespace), 1 candidate objects read (1 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 18:24:10 +521s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 18:24:10 +521s
+[step 7d] 18:24:11 +522s
+SELECTION_CHANGE 00925a70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenRiseUp@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925a90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenReturnToWater@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925ab0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenLowPoseInto@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925ad0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925af0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925b10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925b30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925b50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenHighAttackInto@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925b70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925b90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenHighAttackOutOf@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925bb0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenRoarInto@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925bd0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenRoarLoop@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE 00925bf0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_KrakenRoarOutOf@?A0x29922355@@UAEPAXI@Z
+SELECTION_CHANGE summary: 78 rows measured, 65 unchanged, 13 changed, 0 not measured
+leaf equality 00923cd0: LEAFEQ PASS (28 bytes, 1 relocations, map 1 lines)
+leaf equality 00923cf0: LEAFEQ PASS (166 bytes, 8 relocations, map 3 lines)
+leaf equality 00923da0: LEAFEQ PASS (100 bytes, 4 relocations, map 1 lines)
+leaf equality 00923e10: LEAFEQ PASS (175 bytes, 7 relocations, map 1 lines)
+leaf equality 00923ec0: LEAFEQ PASS (160 bytes, 6 relocations, map 3 lines)
+leaf equality 00923f60: LEAFEQ PASS (101 bytes, 6 relocations, map 3 lines)
+leaf equality 00923fd0: LEAFEQ PASS (105 bytes, 4 relocations, map 3 lines)
+leaf equality 00924040: LEAFEQ PASS (117 bytes, 4 relocations, map 3 lines)
+leaf equality 009240c0: LEAFEQ PASS (95 bytes, 4 relocations, map 1 lines)
+leaf equality 00924120: LEAFEQ PASS (91 bytes, 4 relocations, map 3 lines)
+leaf equality 00924180: LEAFEQ PASS (126 bytes, 4 relocations, map 1 lines)
+leaf equality 00924200: LEAFEQ PASS (95 bytes, 4 relocations, map 1 lines)
+leaf equality 00924260: LEAFEQ PASS (100 bytes, 4 relocations, map 3 lines)
+leaf equality 009242d0: LEAFEQ PASS (117 bytes, 4 relocations, map 3 lines)
+leaf equality 00924350: LEAFEQ PASS (95 bytes, 4 relocations, map 1 lines)
+leaf equality 009243b0: LEAFEQ PASS (101 bytes, 6 relocations, map 3 lines)
+leaf equality 00924520: LEAFEQ PASS (334 bytes, 17 relocations, map 1 lines)
+leaf equality 00924670: LEAFEQ PASS (175 bytes, 14 relocations, map 3 lines)
+leaf equality 00924720: LEAFEQ PASS (347 bytes, 21 relocations, map 4 lines)
+leaf equality 00924880: LEAFEQ PASS (172 bytes, 14 relocations, map 3 lines)
+leaf equality 00924930: LEAFEQ PASS (344 bytes, 17 relocations, map 3 lines)
+leaf equality 00924a90: LEAFEQ PASS (175 bytes, 14 relocations, map 2 lines)
+leaf equality 00924b40: LEAFEQ PASS (72 bytes, 6 relocations, map 1 lines)
+leaf equality 00924b90: LEAFEQ PASS (219 bytes, 13 relocations, map 3 lines)
+leaf equality 00924c70: LEAFEQ PASS (1152 bytes, 59 relocations, map 13 lines)
+leaf equality 00925330: LEAFEQ PASS (91 bytes, 6 relocations, map 3 lines)
+leaf equality 00925390: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 009253a0: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 009253c0: LEAFEQ PASS (90 bytes, 6 relocations, map 2 lines)
+leaf equality 00925420: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 00925440: LEAFEQ PASS (95 bytes, 6 relocations, map 3 lines)
+leaf equality 009254a0: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 009254c0: LEAFEQ PASS (119 bytes, 6 relocations, map 3 lines)
+leaf equality 00925540: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 00925560: LEAFEQ PASS (95 bytes, 6 relocations, map 3 lines)
+leaf equality 009255c0: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 009255e0: LEAFEQ PASS (115 bytes, 6 relocations, map 3 lines)
+leaf equality 00925660: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 00925680: LEAFEQ PASS (90 bytes, 6 relocations, map 2 lines)
+leaf equality 009256e0: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 00925700: LEAFEQ PASS (95 bytes, 6 relocations, map 3 lines)
+leaf equality 00925760: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 00925780: LEAFEQ PASS (115 bytes, 6 relocations, map 1 lines)
+leaf equality 00925800: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 00925820: LEAFEQ PASS (90 bytes, 6 relocations, map 2 lines)
+leaf equality 00925880: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 009258a0: LEAFEQ PASS (90 bytes, 6 relocations, map 2 lines)
+leaf equality 00925900: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 00925920: LEAFEQ PASS (100 bytes, 6 relocations, map 1 lines)
+leaf equality 00925990: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 009259b0: LEAFEQ PASS (90 bytes, 6 relocations, map 2 lines)
+leaf equality 00925a10: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 00925a70: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00925a90: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00925ab0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00925ad0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00925af0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00925b10: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00925b30: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00925b50: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00925b70: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00925b90: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00925bb0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00925bd0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00925bf0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00925c80: LEAFEQ PASS (47 bytes, 3 relocations, map 2 lines)
+leaf equality 00925cb0: LEAFEQ PASS (47 bytes, 3 relocations, map 2 lines)
+leaf equality 00925ce0: LEAFEQ PASS (47 bytes, 3 relocations, map 2 lines)
+leaf equality 00925d10: LEAFEQ PASS (71 bytes, 3 relocations, map 3 lines)
+leaf equality 00925d60: LEAFEQ PASS (47 bytes, 3 relocations, map 2 lines)
+leaf equality 00925d90: LEAFEQ PASS (71 bytes, 3 relocations, map 1 lines)
+leaf equality 00925de0: LEAFEQ PASS (47 bytes, 3 relocations, map 2 lines)
+leaf equality 00925e10: LEAFEQ PASS (47 bytes, 3 relocations, map 2 lines)
+leaf equality 00925e40: LEAFEQ PASS (71 bytes, 3 relocations, map 1 lines)
+leaf equality 00925e90: LEAFEQ PASS (47 bytes, 3 relocations, map 2 lines)
+leaf equality 00925ec0: LEAFEQ PASS (47 bytes, 3 relocations, map 2 lines)
+leaf equality 00925ef0: LEAFEQ PASS (59 bytes, 3 relocations, map 3 lines)
+leaf equality 00925f30: LEAFEQ PASS (47 bytes, 3 relocations, map 2 lines)
+[step 7b] 18:25:04 +575s
+owner link: 78 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 18:25:05 +576s
+moves 65 expected 65
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 18:25:21 +592s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 18:25:21 +592s
+[step end] 18:25:21 +592s
+steps (s): 0=20 0b=15 0e=1 1=6 1e=0 1b=0 2=3 2b=2 3=1 3d=29 3b=28 4=94 4c=1 4d=0 4b=3 4w=0 4p=0 5=139 6=158 6b=20 7=0 7c=1 7d=53 7b=1 8=16 9=0 10=0 total=592
+KIT_C_KRAKEN_1_GATES_PASS

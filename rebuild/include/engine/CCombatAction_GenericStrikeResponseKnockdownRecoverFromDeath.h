@@ -9,6 +9,21 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_CCOMBATACTION_KNOCKDOWNRECOVERFROMDEATH_CLASS
+// Opt-in: the class with its base and its virtual functions; class table 0x01271A64 (81 slots). Names and signatures: Ego_r.pdb and
+// FableWin.pdb. The bodies stand in the class: both PDBs have them in tc_resurrection_item.obj, while FinishAction stands in
+// combat_action_generic_response.obj. The copy constructor and the destructor are the compiler's in both PDBs and are not declared.
+#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecover.h"
+class CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath : public CCombatAction_GenericStrikeResponseKnockdownRecover {
+public:
+    CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath(CThingCreatureBase& creature, bool flip) : CCombatAction_GenericStrikeResponseKnockdownRecover(creature, flip) { }
+    virtual void FinishAction();                               // slot 4 0x00866FB0
+    virtual bool IsPreventingQuickAccessItemUsage() const { return true; }   // slot 39 0x007F0630
+    virtual CCreatureActionBase* Clone() const { return new CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath(*this); }   // slot 11 0x007F06D0
+};
+FABLE_STATIC_ASSERT_AT(31, sizeof(CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath) == 0x118);
+#else
+
 #pragma pack(push, 1)
 class CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath {
 public:
@@ -28,7 +43,8 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath) == 0x118);
+FABLE_STATIC_ASSERT_AT(32, offsetof(CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath, __vftable) == 0x0);
+#endif
 
 #endif // FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVERFROMDEATH_H

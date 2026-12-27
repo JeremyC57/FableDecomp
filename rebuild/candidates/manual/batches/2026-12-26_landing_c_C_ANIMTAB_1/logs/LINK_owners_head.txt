@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+005df6d0.obj : error LNK2005: "public: __thiscall CAnimComponentCombatComboChain::CAnimComponentCombatComboChain(void)" (??0CAnimComponentCombatComboChain@@QAE@XZ) already defined in 005df6b0.obj
+005df930.obj : error LNK2005: "public: __thiscall CAnimComponentStrikeResponseAnim::CAnimComponentStrikeResponseAnim(void)" (??0CAnimComponentStrikeResponseAnim@@QAE@XZ) already defined in 005df900.obj
+005e0030.obj : error LNK2005: "public: __thiscall CAnimComponentStrikeResponseAnim::CAnimComponentStrikeResponseAnim(void)" (??0CAnimComponentStrikeResponseAnim@@QAE@XZ) already defined in 005df900.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ANIMTAB_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,0 +1,10 @@
+stand-in 0062b070 -> 00434d60 ?IsRenderingNormalScene@CDisplayEngine@@QBE_NXZ | home self ?IsScreenFadeInactive@CDisplayEngine_Methods@@QBE_NXZ
+stand-in 00904030 -> 00905180 ??0CActionFollowCreature@NTCScriptedControl@@QAE@AAVCThing@@M_N@Z | home self ??0CActionFollowCreature@@QAE@PAVCThing@@J_N@Z
+stand-in 00ae8810 -> 00998570 ?GetRelativePathName@@YI?AVCCharString@@ABV1@0@Z | home self ?GetRelativeFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z
+stand-in 00ae89e0 -> 00af1280 ?GetEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAUCParticleEmit | home self ?GetEmitterInfo@CParticleDataBank@@QAEPAUCCategory@@J@Z
+stand-in 00ae89e0 -> 00ae9520 ?LowerBound@CEmitterVectorMap@@QAEPAUSEmitterEntry@@PBJ@Z | home self ?LowerBound@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NPartic
+stand-in 00b9e950 -> 00b9de90 ?InitialiseSimulation@CEngineInternalPrimitiveStaticMesh@@QAEXPBVC3DMe | home self ?InitialiseSimulation@CEngineInternalPrimitiveStaticMesh_Methods@@QAEX
+stand-in 00bd2d90 -> 00b83750 ?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QBEPBVC3DVector | home self ?GetBoneScalings@CEngineInternalPrimitiveAnimatedMesh@@QAEPAVC3DVector
+stand-in 00bd5c90 -> 00989bf0 ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ | home self ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsVi
+stand-in 00bd71b0 -> 00b2fac0 ?GetOccludedFrames@CEnginePrimitiveOcclusionManager@@QAEJAAVCEnginePri | home self ?fn_00b2fac0@@YIHPAXHPAUOF@@@Z
+CALLTARGETS E4_CALLS_2: 989 references, 0 BAD, 0 BAD VALUE, 9 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 11 funclet rows left out

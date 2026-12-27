@@ -48,6 +48,10 @@ public:
 private:
 #endif
 public:
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEGROUP_CTOR
+    // Opt-in: ??0CEngineInternalPrimitiveGroup@@QAE@XZ (Ego_r.pdb and FableWin.pdb), expanded in 0x00BC64F0. No layout change.
+    CEngineInternalPrimitiveGroup() : CEngineInternalPrimitiveOcclusionBase(1, 0), PrimitiveFlags(0) { SetPostRenderEnable(true); }
+#endif
     virtual void ClearChildPrimitive(unsigned long);
     bool HasChildPrimitive(unsigned long index)const {return index<Primitives.size() && !Primitives[index].IsNull();}
 private:

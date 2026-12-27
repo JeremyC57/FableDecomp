@@ -1,0 +1,2 @@
+address	field	old	new
+0066a670	name	_global::Dtor_CCombatActionBaseBase_0066a670	CCombatAction_GenericResponseToExplosion::~CCombatAction_GenericResponseToExplosion

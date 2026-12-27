@@ -9,6 +9,7 @@
 //   sibling 0x00A148D0 CAsyncLoadingMemoryPool does.
 #define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL
 #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
+#define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL_IMPLICIT_DTOR
 #include "engine/CMovableResourceMemoryPool.h"
 
 CMovableResourceMemoryPool::CMovableResourceMemoryPool()

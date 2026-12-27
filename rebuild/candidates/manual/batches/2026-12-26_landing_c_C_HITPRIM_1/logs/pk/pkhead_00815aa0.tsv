@@ -1,0 +1,12 @@
+# leaf ?GetBoundingSphere@CPhysicalPrimitiveCylinder@NHitLocations@@UBEXABVCThing@@AAVC3DVector@@AAM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDefPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointer@@QBEPAVCThingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?GetCylinderHeight@CPhysicalPrimitiveCylinder@NHitLocations@@QBEMABVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?GetCylinderRadius@CPhysicalPrimitiveCylinder@NHitLocations@@QBEMABVCThing@@@Z

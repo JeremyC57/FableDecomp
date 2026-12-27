@@ -1,0 +1,8 @@
+# leaf ??_GCResourceList@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00550800	b,c	pickany	7	7	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b,c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFailedAllocationHandler@@UAE@XZ
+EQ	EQ	009d5140	b,c	pickany	31	31	n	y	??_GCFailedAllocationHandler@@UAEPAXI@Z
+EQ	EQ	009fc550	b,c	pickany	30	30	n	n	??1CResource@@UAE@XZ
+NEQ	NEQ	004664ff	c	pickany	50	28	n	y	??_GCResource@@UAEPAXI@Z
+EQ	EQ	009fc5c0	b,c	strong	47	47	n	n	??1CResourceList@@UAE@XZ

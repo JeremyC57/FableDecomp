@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/86/CCreatureActionGetOutOfBed_CCreatureActionGetOutOfBed_00860060.cpp
++++ b/rebuild/src/compiled/00/86/CCreatureActionGetOutOfBed_CCreatureActionGetOutOfBed_00860060.cpp
+@@ -39,7 +39,7 @@
+ class CCreatureActionBase { public:                // retail sizeof 0xa8
+     virtual void v00();
+     unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation,
++    CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                 // 0x00693B30
+ };
+ 
+@@ -50,7 +50,7 @@
+ };
+ 
+ CCreatureAction_GetOutOfBed::CCreatureAction_GetOutOfBed(CThingCreatureBase& owner, CThing& bed, const CCharString& animation)
+-    : CCreatureActionBase(&owner, -1.0f, 0.5f, GetRandomLoadedAnim(&owner, animation), CSoundPair(), 100, 50)
++    : CCreatureActionBase(owner, -1.0f, 0.5f, *GetRandomLoadedAnim(&owner, animation), CSoundPair(), 100, 50)
+     , PBed(&bed)
+ {
+ }
+\ No newline at end of file

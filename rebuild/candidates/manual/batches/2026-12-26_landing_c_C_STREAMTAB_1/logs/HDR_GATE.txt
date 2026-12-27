@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/99/CDataOutputStream_WriteZlibCompressed_009967e0_test.cpp: new local class CTestStream (no shared header)

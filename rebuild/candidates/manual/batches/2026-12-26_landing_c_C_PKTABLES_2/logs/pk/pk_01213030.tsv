@@ -1,0 +1,21 @@
+# leaf ??1CPlaybackPriorityList@@UAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPriority@CCodaPlayback@@QBEABKXZ
+EQ	EQ	00c227b0	a2	pickany	7	7	n	n	??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c22ed0	a,a2,b,c	pickany	7	7	y	y	??1?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@UCCodaPlayback@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c23950	t	pickany	30	30	n	n	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2918
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CPlaybackPriorityList@@UAE@XZ
+EQ	EQ	00c24c20	b,c	pickany	30	30	n	y	??_GCPlaybackPriorityList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c25110	b,c	pickany	30	30	n	n	??_G?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z
+EQ	EQ	00c254b0	b,c	pickany	79	79	n	n	??0CPlaybackPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2964
+EQ	EQ	012131b8	a2	static	10	-	n	n	__ehhandler$??0CPlaybackPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCPlaybackPriorityList@?A0xd456bce9@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2991
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3017
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCPlaybackPriorityList@?A0xd456bce9@@YAXXZ

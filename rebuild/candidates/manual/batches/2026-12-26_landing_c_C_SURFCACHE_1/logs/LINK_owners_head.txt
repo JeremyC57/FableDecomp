@@ -1,0 +1,8 @@
+rc=145 LNK2005/LNK1169 lines=7
+009ffb80.obj : error LNK2005: "public: __thiscall CManagedTextureOwner::CManagedTextureOwner(void)" (??0CManagedTextureOwner@@QAE@XZ) already defined in 009ffb50.obj
+00a00600.obj : error LNK2005: "public: __thiscall CManagedTexture::CManagedTexture(void)" (??0CManagedTexture@@QAE@XZ) already defined in 009fe380.obj
+00a00620.obj : error LNK2005: "public: __thiscall CManagedTexture::CManagedTexture(void)" (??0CManagedTexture@@QAE@XZ) already defined in 009fe380.obj
+00b2c400.obj : error LNK2005: "public: __thiscall CCompositeSurfaceCache::CCompositeSurfaceCache(class CEngineSurfaceCompositionManager &)" (??0CCompositeSurfaceCache@@QAE@AAVCEngineSurfaceCompositionManager@@@Z) already defined in 009ffb80.obj
+00b2d9f0.obj : error LNK2005: "public: __thiscall CManagedTextureOwner::CManagedTextureOwner(void)" (??0CManagedTextureOwner@@QAE@XZ) already defined in 009ffb50.obj
+00b2d9f0.obj : error LNK2005: "public: void __thiscall CEngineSurfaceCompositionManager::UpdateDiskCache(class CArray<class CEngineTextureMorph> const &,bool,float,class std::set<long,struct std::less<long>,class std::allocator<long> > const *)" (?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z) already defined in 009ffb80.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_SURFCACHE_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

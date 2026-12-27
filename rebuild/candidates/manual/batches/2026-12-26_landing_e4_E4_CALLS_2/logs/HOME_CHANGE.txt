@@ -1,0 +1,2 @@
+HOME_CHANGE 00419680 NODUPLICATES -> ANY, as measured (both PDBs have the function in main_game_component.obj, the own functions of the class in bullet_time_manager.obj; expanded at 0x005DC260, 0x0073A6B1 and 0x007EA302 (home_change.py MAY list))
+HOME_CHANGE 00b31d10 NODUPLICATES -> ANY, as measured (FableWin.pdb has the function in Engine_Primitive_Renderer.obj; expanded at 0x00B3270C (home_change.py MAY list))

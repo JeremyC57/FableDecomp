@@ -1,0 +1,6 @@
+# leaf ??0CSpecialAbilitiesLightningSpellDef@@QAE@XZ  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@M@@QAE@PAM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@J@@QAE@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@J@@QAE@XZ

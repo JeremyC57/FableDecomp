@@ -1,0 +1,13 @@
+??$PeekTCDriver@VCTCDParticleEmitter@@@CThing@@QBE_NPAPAVCTCDParticleEmitter@@@Z
+??0CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@QAE@AAVCThingCreatureBase@@_N@Z
+??1CCombatAction_GenericStrikeResponseKnockdownRecover@@UAE@XZ
+?GetMaxHealth@CThingPhysical@@QBEMXZ
+?IsDead@CThing@@QBE_NXZ
+?SetHealth@CThingCreatureBase@@QAEXM@Z
+?StatGetInterfaceType@CTCDParticleEmitter@@SI?AW4ETCInterfaceType@@XZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z

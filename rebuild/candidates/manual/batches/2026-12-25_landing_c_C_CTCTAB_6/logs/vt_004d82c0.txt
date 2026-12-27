@@ -1,0 +1,5 @@
+004d82c0.obj ??_7CTCCameraPointGeneralCase@@6B@ retail 0123b194 slots 36 OK notes 0
+  0 OK 004d82c0 ??_ECTCCameraPointGeneralCase@@UAEPAXI@Z ??_G bytes EQ (34)
+004d82c0.obj ??_7CTCCameraPointShapeActivationBase@@6B@ retail 0123aedc slots 36 OK notes 0
+  0 OK 004d3a3e ??_ECTCCameraPointShapeActivationBase@@MAEPAXI@Z ??_G bytes EQ (34)
+GATE2 OK

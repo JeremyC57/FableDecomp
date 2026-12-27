@@ -1,0 +1,13 @@
+# leaf ?ClearParticleSims@CEngineClothSimulationMeshBase@@QAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCParticleSimulationRenderData@@@@QBEPAVCParticleSimulationRenderData@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCParticleSimulation@@@@QBEPAVCParticleSimulation@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSimulation@@@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCParticleSimulation@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCParticleSimulation@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Construct@V?$CCountedPointer@VCParticleSimulation@@@@V1@@std@@YAXPAV?$CCountedPointer@VCParticleSimulation@@@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEAAV?$CCountedPointer@VCParticleSimulation@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCParticleSimulation@@@@@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXABV?$CCountedPointer@VCParticleSimulation@@@@@Z

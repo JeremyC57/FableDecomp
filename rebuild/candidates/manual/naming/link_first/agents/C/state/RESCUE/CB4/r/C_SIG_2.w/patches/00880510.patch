@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/88/CTCPhysicsBase_HasSphereSphereCollidedAt_00880510.cpp
++++ b/rebuild/src/compiled/00/88/CTCPhysicsBase_HasSphereSphereCollidedAt_00880510.cpp
+@@ -1,4 +1,6 @@
+-// CTCPhysicsBase::HasSphereSphereCollidedAt(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const -- the sphere test at 'to' (0x008803E0); on contact move the contact point back along the from->to direction by both radii and drop it by this radius
++// Leaf: ?HasSphereSphereCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
++// Naming: the form with two positions is HasSphereSphereCollidedFromTo in Ego_r and FableWin (protected); HasSphereSphereCollidedAt is 0x008803E0.
++// CTCPhysicsBase::HasSphereSphereCollidedFromTo(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const -- the sphere test at 'to' (0x008803E0); on contact move the contact point back along the from->to direction by both radii and drop it by this radius
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local Normalise replaced by the header Normalise (same computation).
+ // Naming wave 18: g_InvSqrtMantissaTable is GFastOneOverSqrtTable (?GFastOneOverSqrtTable@@3PAKA); ChatGPT pass 10 audit, raw Ego_r public.
+ // `operator*=(const float&)` (chunk 278 lever) makes VC7.1 pop the Newton-step reciprocal to the frame and multiply
+@@ -33,11 +35,12 @@
+     long      OldPositionLastFrameSet;         // +0x24
+     C3DVector Velocity;                        // +0x28
+     float     Radius;                          // +0x34
++protected:
+     bool HasSphereSphereCollidedAt(const CTCPhysicsBase& other, const C3DVector& pos, CPhysicsCollideResponse& response) const;   // 0x008803E0
+-    bool HasSphereSphereCollidedAt(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const;
++    bool HasSphereSphereCollidedFromTo(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const;
+ };
+ 
+-bool CTCPhysicsBase::HasSphereSphereCollidedAt(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const
++bool CTCPhysicsBase::HasSphereSphereCollidedFromTo(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const
+ {
+     if (HasSphereSphereCollidedAt(other, to, response)) {
+         C3DVector dir = to - from;

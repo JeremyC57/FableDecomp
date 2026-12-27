@@ -1,0 +1,7 @@
+# leaf ??1CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+NEQ	NEQ	0041cce4	b,c	pickany	31	29	n	y	??_GCAnimFilterBase@@UAEPAXI@Z
+EQ	EQ	00739db0	b,c	pickany	19	19	n	n	??1CAnimFilterOfGroup@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	47	-	n	n	?DestroyOne@@YAXPAVCModeBriarRoseTeleportInvulnerable@NCreatureMode@@@Z

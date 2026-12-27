@@ -36,7 +36,16 @@ private:
     // constructor 0x008FF53A ??0CAIStateGroup_SeekScriptTarget@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
     // ?Alloc@CAIStateGroup_SeekScriptTarget@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_SEEKSCRIPTTARGET_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FF53A), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_SeekScriptTarget();                                     // 0x008FF53A
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SEEKSCRIPTTARGET_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+public:
+    virtual void Cleanup();                                                      // slot 9  0x0093C230
+    virtual bool IsRunnable();                                                   // slot 11 0x0093BEF0
+    virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature); // slot 13 0x0093BEA0
+public:
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
 #endif
 };

@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/8b/CCombatSequenceBase_Stop_008b0640.cpp b/rebuild/src/compiled/00/8b/CCombatSequenceBase_Stop_008b0640.cpp
+index 93bb7d1..e94ed25 100644
+--- a/rebuild/src/compiled/00/8b/CCombatSequenceBase_Stop_008b0640.cpp
++++ b/rebuild/src/compiled/00/8b/CCombatSequenceBase_Stop_008b0640.cpp
+@@ -1,7 +1,14 @@
+-#include "rebuild_abi.h"
+-struct C {
+- virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18();
+- char Running; char pad[0xc-5]; int CurrentActionIndex;
+- void Stop();
+-};
+-void C::Stop(){ this->Running=0; this->CurrentActionIndex=0; this->s18(); }
+\ No newline at end of file
++// CCombatSequenceBase::Stop() -- the sequence no longer runs and starts again at its first action; the class hears OnStop (slot 18)
++// Leaf: ?Stop@CCombatSequenceBase@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008B0640.
++// Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
++#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_STOP
++#include "engine/CCombatSequenceBase.h"
++
++void CCombatSequenceBase::Stop()
++{
++    Running = false;
++    CurrentActionIndex = 0;
++    OnStop();
++}

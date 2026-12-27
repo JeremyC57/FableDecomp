@@ -1,0 +1,4 @@
+# leaf ??1CEngineInternalPrimitiveWeaponTrail@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CFloatArray@@QAE@XZ
+EQ	EQ	00550800	b,c	pickany	7	7	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z

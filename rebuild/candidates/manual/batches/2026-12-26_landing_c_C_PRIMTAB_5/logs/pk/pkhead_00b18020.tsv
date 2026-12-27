@@ -1,0 +1,4 @@
+# leaf ??0CPSCAttractor@NParticleEngine@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0C3DVectorArray@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CPSCBase@NParticleEngine@@UAE@XZ
+EQ	EQ	00b18760	b,c	pickany	30	30	n	y	??_GCPSCAttractor@NParticleEngine@@UAEPAXI@Z

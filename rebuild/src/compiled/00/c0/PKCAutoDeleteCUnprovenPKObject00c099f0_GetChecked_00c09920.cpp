@@ -1,38 +1,14 @@
-// PKCAutoDelete<CUnprovenPKObject_00c099f0>::GetChecked() -- libpk auto-delete pointer: diagnose an empty holder, then return its stored pointer
-// Retail 0x00C09920, 186 bytes. Caller 0x00C08F0D invokes this on a stack wrapper;
-// it consumes this return as a checked auto-delete pointer. The propagated CWorldManager::OnShutdown catalog
-// label is not supported by the PKCAutoDelete.h assertion string or call shape. /EHsc emits stream cleanup.
-// Leaf: ?GetChecked@?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAEPAVCUnprovenPKObject_00c099f0@@XZ
-// Naming wave 25 (c692 queue): the assert text names libpk\PKCAutoDelete.h line 32 and the only caller 0x00C08D40 (CSystem::LoadBank)
-//   calls it on the PKCAutoDelete holder that Release 0x00C099F0 (landed PKCAutoDelete<CUnprovenPKObject_00c099f0>::Release) clears, so it
-//   is a member of that same template instantiation (libpk has no PDB: the template argument stays Release's placeholder). Was a
-//   non-template CAutoDeletePointer::GetChecked returning void*; name-only (the body is unchanged).
+// PKCAutoDelete<CStreamSoundBank>::GetChecked(): the owned pointer; reports an empty owner first.
+// Leaf: ?GetChecked@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ
 // Flags: /EHsc
-class CString { public:
-    char* m_pBuffer;
-    CString(char* buffer) : m_pBuffer(buffer) { }
-    CString& __fastcall operator<<(const char* text); // 0x00C0DEC0
-    CString& __fastcall operator<<(long value); // 0x00C0DF00
-    ~CString(); // 0x00C0BA40
-};
-struct CDebugBreak { CDebugBreak(); }; // 0x00C16750
-extern char* _afxPchNil; // 0x0139C900
-extern void (__fastcall* g_pfnErrorReport)(const char*); // 0x0143BB2C
-template <class T> class PKCAutoDelete {
-public:
-    T* m_pObject;                                        // +0x00
-    T* GetChecked()
-    {
-        if (m_pObject == 0) {
-            {
-                CString s(_afxPchNil);
-                s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 32 << ") : " << "Should have checked first..." << "\n";
-                if (g_pfnErrorReport) g_pfnErrorReport(s.m_pBuffer);
-            }
-            CDebugBreak();
-        }
-        return m_pObject;
-    }
-};
-class CUnprovenPKObject_00c099f0;
-template class PKCAutoDelete<CUnprovenPKObject_00c099f0>;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C09920, 186 bytes.
+// Identity: the assertion's text names libpk's PKCAutoDelete.h, line 32; the only caller, CSoundSystem::LoadBank 0x00C08D40, gives it a new bank. Descriptive.
+// Naming (kit C_BANK_CLASS_1, 2026-12-23): the self was ?GetChecked@?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAEPAVCUnprovenPKObject_00c099f0@@XZ.
+#define FABLE_RETAIL_BANK_CLASS
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#include "libpk/CStreamSoundBank.h"
+#include "libpk/PKCAutoDelete.h"
+
+template CStreamSoundBank* PKCAutoDelete<CStreamSoundBank>::GetChecked();

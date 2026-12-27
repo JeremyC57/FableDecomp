@@ -1,5 +1,5 @@
 // std::__unguarded_insertion_sort_aux(pair<long,CIntelligentPointer<CThing>>* first, pair<long,CIntelligentPointer<CThing>>* last, pair<long,CIntelligentPointer<CThing>>*, CKeyPairCompareLess<long,CIntelligentPointer<CThing>> comp) -- STLport final unguarded insertion pass over the long-keyed thing map: insert each entry into the sorted run before it
-// Leaf: ??$__unguarded_insertion_sort_aux@
+// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@00V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006A32B0, 79 bytes (+ int3), /Gr `__fastcall` (first in ecx -> esi, last in edx
 //   -> ebx; the value-type tag pointer and the comparator word on the stack, `ret 8`).
 // Identity: STLport 4.6 `__unguarded_insertion_sort_aux` of the CVectorMap<long, CIntelligentPointer<CThing> > sort:
@@ -15,23 +15,11 @@
 class CThing;
 class CBaseObject;
 
-class CBaseIntelligentPointer {                         // 8 bytes: vptr, item
-public:
-    virtual void v00();
-    CBaseObject* PItem;                                 // +0x04
-    CBaseIntelligentPointer();                          // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
-    CBaseObject* GetPItem() const;                      // 0x00A01B50
-    void SetPItem(CBaseObject* item);                   // 0x00A01B90
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
 
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C for CThing
-public:
-    virtual void v00();
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-};
 
 namespace std {
 template <class _T1, class _T2> struct pair {

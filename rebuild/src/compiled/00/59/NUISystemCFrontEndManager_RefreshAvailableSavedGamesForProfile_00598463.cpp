@@ -37,6 +37,8 @@
 #define FABLE_RETAIL_CTEXT
 #define FABLE_RETAIL_CDELETION
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CAFILE
 #define FABLE_RETAIL_CDISKFILEWIN32
@@ -46,6 +48,10 @@
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_SAVENAMES
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_CSUBTITLERENDERER_WIDESTRING_EQ_DECL_PASS28   // the text comparison is called at its home 0x0040F0A0
+#include "rebuild_abi.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 #include "fable_string.h"
@@ -128,3 +134,4 @@ long CFrontEndManager::RefreshAvailableSavedGamesForProfile()
     return 0;
 }
 }
+#pragma optimize("y", on)   // the TU's template members (map::operator[] 0x0059B5D7) are compiled with the frame pointer omitted

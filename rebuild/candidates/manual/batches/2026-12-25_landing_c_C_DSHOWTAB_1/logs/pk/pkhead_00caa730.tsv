@@ -1,0 +1,10 @@
+# leaf ?AddRef@CDynamicOutputPin@@W3AGKXZ  source_a=yes  
+EQ	EQ	00ca4870	b,c	pickany	8	8	n	n	??1CCritSec@@QAE@XZ
+EQ	EQ	00ca85e0	b,c	pickany	5	5	n	n	??1CBaseOutputPin@@UAE@XZ
+EQ	EQ	00ca9690	a2,b	strong	88	88	n	n	??1CDynamicOutputPin@@UAE@XZ
+EQ	EQ	00caa720	c	pickany	10	10	n	n	?QueryInterface@CDynamicOutputPin@@W3AGJABU_GUID@@PAPAX@Z
+EQ	EQ	00caa740	c	pickany	10	10	n	n	?Release@CDynamicOutputPin@@W3AGKXZ
+EQ	EQ	00caa750	t	pickany	13	13	n	n	?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z
+EQ	EQ	00caa760	t	pickany	13	13	n	n	?AddRef@CDynamicOutputPin@@WJE@AGKXZ
+EQ	EQ	00caa770	c	pickany	13	13	n	n	?Release@CDynamicOutputPin@@WJE@AGKXZ
+EQ	EQ	00cab750	b,c	pickany	30	30	n	n	??_GCDynamicOutputPin@@UAEPAXI@Z

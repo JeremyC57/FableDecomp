@@ -1,0 +1,7 @@
+00903424.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00903424.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00903424.obj ??_7CAIStateGroup_ScorpionKing@@6B@ retail 0128d5b0 slots 14 OK notes 0
+  0 OK 0090343a ??_ECAIStateGroup_ScorpionKing@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

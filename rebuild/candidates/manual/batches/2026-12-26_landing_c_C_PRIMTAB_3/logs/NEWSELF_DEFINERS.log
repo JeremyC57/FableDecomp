@@ -1,0 +1,37 @@
+orphan check: 33 symbols to census (--symbols)
+orphan check: 11239 landed candidate objects
+orphan check: preprocessor cache 11946 hits, 2 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 11238 hits (709 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0C3DAnimationBlendState@@QAE@XZ: 13 landed objects define or reference it, 13 not cleared
+  ??0C3DAnimationInterpolator@@QAE@XZ: 7 landed objects define or reference it, 7 not cleared
+  ??0C3DOrientationInterpolator@@QAE@XZ: 5 landed objects define or reference it, 5 not cleared
+  ??0C3DPositionInterpolator@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??0CEngineInternalPrimitive2DAnimatedMesh@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineInternalPrimitive2DMorphedAnimatedMesh@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineInternalPrimitiveAnimatedMeshFromFile@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CEngineInternalPrimitiveMorphedAnimatedMesh@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CEngineInternalPrimitiveAnimatedMesh@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitive2DAnimatedMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitive2DStaticMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveAnimatedMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveAnimatedMeshFromFile@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveGroup@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveMorphedStaticMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveRepeatedStaticMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveRepeatedZSprite@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveStaticMesh@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineInternalPrimitiveStaticMeshFromFile@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z: 4 landed objects define or reference it, 4 not cleared
+  ?AddPrimitive@CEngineScene@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddRepeatedZSprite@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CollectStats@CEngineInternalPrimitiveRepeatedStaticMesh@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBoundingBoxTransform@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NAAVCMatrix3x4@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsInsideFrustum@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NABVCEngineCamera@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z: 0 landed objects define or reference it, 0 not cleared

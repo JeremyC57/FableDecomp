@@ -1,0 +1,8 @@
+# leaf ??0CCreatureAction_DowseFire@@QAE@PAVCThingAICreature@@PAVCThingBuilding@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerAICreature@@QAE@PAVCThingAICreature@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerAICreature@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerBuilding@@QAE@PAVCThingBuilding@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerBuilding@@UAE@XZ
+NEQ	NEQ	004d6931	t	pickany	30	28	n	y	??_GCIntelligentPointerAICreature@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointerBuilding@@UAEPAXI@Z

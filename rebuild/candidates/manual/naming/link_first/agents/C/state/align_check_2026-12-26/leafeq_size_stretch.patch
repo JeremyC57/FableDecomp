@@ -1,0 +1,31 @@
+--- trial/c0/kit/leafeq.py	2026-12-26 05:02:03.757623163 +0000
++++ trial/c/kit/leafeq.py	2026-12-26 05:02:03.770866628 +0000
+@@ -34,13 +34,14 @@
+ from objeq_rename import coff, N
+ if '--eh' in sys.argv[1:]:
+     import leafeq_eh; sys.exit(leafeq_eh.main(sys.argv[1:]))
+-retail = None
++retail = None; size_stretch = None
+ daddr = None
+ nsym = None; vtab = ''; tsite = None
+-while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend', '--number-symbol', '--class-table', '--text-site'):
++while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend', '--number-symbol', '--class-table', '--text-site', '--size-stretch'):
+     if sys.argv[1] == '--retail-addr': retail = int(sys.argv[2], 16); del sys.argv[1:3]
+     elif sys.argv[1] == '--number-symbol': nsym = sys.argv[2:6]; del sys.argv[1:6]
+     elif sys.argv[1] == '--text-site': tsite = sys.argv[2:9]; del sys.argv[1:9]
++    elif sys.argv[1] == '--size-stretch': size_stretch = sys.argv[2:5]; del sys.argv[1:5]
+     elif sys.argv[1] == '--class-table': vtab = sys.argv[2]; del sys.argv[1:3]
+     else: daddr = (sys.argv[2], sys.argv[3]); del sys.argv[1:4]
+ h, n, hl, nl = sys.argv[1:5]
+@@ -112,6 +113,11 @@
+     if retail is None: bad.append(f'section alignment differs only ({why}); no --retail-addr given')
+     elif not relok: bad.append(f'section alignment differs ({why}) and the relocations differ too')
+     elif retail % na == 0 and retail % ha != 0: accept = f'LEAFEQ_R1C ALIGN_ACCEPT {why}: retail 0x{retail:08X} mod {na} = 0, mod {ha} = {retail % ha}'
++    elif (ha, na) == (16, 1) and size_stretch:
++        import align_where; w = align_where.Where(size_stretch[0], [int(l.split('\t', 1)[0], 16) for l in open(size_stretch[1], errors='replace') if l[:2] in ('00', '01')], size_stretch[2])
++        (s1, n1), (s2, n2) = w.size_stretch(retail), w.twin(nl)
++        if n1 is None and n2 is None: accept = f'LEAFEQ_R1D SIZE_STRETCH_ACCEPT {why}: retail 0x{retail:08X} is a multiple of 16 by chance: {s1}; section alignment of the function in {s2}'
++        else: bad.append(f'section alignment differs only ({why}), retail 0x{retail:08X} mod 16 = 0: {n1 or s1}; {n2 or s2}')
+     else: bad.append(f'section alignment differs only ({why}) but is not an improvement: retail 0x{retail:08X} mod {na} = {retail % na}, mod {ha} = {retail % ha}')
+ elif (hs['size'], hs['ch'], hs['raw']) != (ns['size'], ns['ch'], ns['raw']): bad.append('section size / characteristics / bytes differ')
+ if not relok: bad.append('relocations differ: %s' % [(a, b) for a, b in zip(hr2, nr) if a != b][:4])

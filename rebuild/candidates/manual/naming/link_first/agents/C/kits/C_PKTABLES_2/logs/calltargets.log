@@ -1,0 +1,15 @@
+stand-in 00c11520 -> 00c21e20 ?FindInChildThenSelf@CSoundEventSet@@QAEPAUCSoundEvent@@J@Z | home self ?FindInChildThenSelf@CLookupOwner_00c21e20@@QAEPAUCObject@@J@Z
+stand-in 00c120a0 -> 00c20840 ?IsActive@CSoundEvent@@QAEJXZ | home self ?IsActive@CSoundEvent@@QBEJXZ
+stand-in 00c17940 -> 00c31970 ??0PKSerialiseCParser@@QAE@PAUIDataStream@@@Z | home self ??0CUnprovenRecord_00c31970@@QAE@PAX@Z
+stand-in 00c17940 -> 00c17740 ?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ | home self ?GetChecked@CAutoDeletePointer@@QAEPAXXZ
+stand-in 00c17940 -> 00c2ee80 ?Transfer@CBankData@@QAE_NAAUPKSerialiseCParser@@@Z | home self ?Transfer@CPKSerialisedShaderGroup_00c2ee80@@QAEHAAUPKSerialiseCParser
+stand-in 00c17940 -> 00c17850 ?Release@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ | home self ?Release@?$PKCAutoDelete@VCUnprovenPKObject_00c17850@@@@QAEPAVCUnprove
+stand-in 00c20cb0 -> 00c34440 ?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z | home self ?GetGain@CVoiceParams@@QBEMPBUCVoiceContext@@@Z
+stand-in 00c21a50 -> 00c34440 ?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z | home self ?GetGain@CVoiceParams@@QBEMPBUCVoiceContext@@@Z
+stand-in 00c21a50 -> 00c34440 ?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z | home self ?GetGain@CVoiceParams@@QBEMPBUCVoiceContext@@@Z
+stand-in 00c23ba0 -> 00bfeed8 ??_M@YGXPAXIHP6EX0@Z@Z | home self ___ehvec_dtor@16
+stand-in 00c2e0c0 -> 00c3abf0 ??0CDriverIndexMap@@QAE@XZ | home self ??0CSubPrimitiveList_00c3abf0@@QAE@XZ
+stand-in 00c2e140 -> 00c3ac40 ??1CDriverIndexMap@@QAE@XZ | home self ??1CTypedContainer_00c3ac40@@QAE@XZ
+stand-in 00c30640 -> 00c3b960 ??1SDriverRecord@@QAE@XZ | home self ??1CUnprovenTransferRecord_00C3B970@@QAE@XZ
+stand-in 00c30730 -> 00c3b6b0 ??1CEventRecord@@QAE@XZ | home self ??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ
+CALLTARGETS C_PKTABLES_2: 621 references, 0 BAD, 0 BAD VALUE, 14 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 114 funclet rows left out

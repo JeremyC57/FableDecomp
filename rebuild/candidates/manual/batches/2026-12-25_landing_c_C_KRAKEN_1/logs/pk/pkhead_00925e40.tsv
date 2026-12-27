@@ -1,0 +1,4 @@
+# leaf ?Clone@CCreatureAction_KrakenHighAttackLoop@?A0x81e6c4ca@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NEQ	NEQ	0062e900	b,c	pickany	5	123	n	n	??1CCombatActionBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CCreatureAction_KrakenHighAttackLoop@?A0x81e6c4ca@@QAE@ABV01@@Z
+NOHOME_NEQ	NOHOME_NEQ	00925b70	nohome	pickany	30	30	n	y	??_GCCreatureAction_KrakenHighAttackLoop@?A0x81e6c4ca@@UAEPAXI@Z

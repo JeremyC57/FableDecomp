@@ -23,6 +23,6 @@
 bool __fastcall CTCInventoryItem::IsConfiscatable(long defIndex)
 {
     if (CacheDef(defIndex))
-        return s_CachedItemDef->IsConfiscatable;
+        return MostRecentInventoryItemDef->IsConfiscatable;
     return false;
 }

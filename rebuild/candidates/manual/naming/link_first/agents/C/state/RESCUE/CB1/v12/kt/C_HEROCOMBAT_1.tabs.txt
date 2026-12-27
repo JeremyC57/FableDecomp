@@ -1,0 +1,302 @@
+## 0044c45e obj_old
+0044c45e.h.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 1 BAD notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+  RETAIL_LONGER next dword 0044fadc is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+GATE2 BAD
+## 0044c45e obj
+0044c45e.n.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+GATE2 OK
+## 00450ebb obj_old
+GATE2 OK
+## 00450ebb obj
+GATE2 OK
+## 00450f08 obj_old
+GATE2 OK
+## 00450f08 obj
+GATE2 OK
+## 00451739 obj_old
+GATE2 OK
+## 00451739 obj
+GATE2 OK
+## 0045177a obj_old
+GATE2 OK
+## 0045177a obj
+GATE2 OK
+## 0045324f obj_old
+GATE2 OK
+## 0045324f obj
+GATE2 OK
+## 0045326d obj_old
+GATE2 OK
+## 0045326d obj
+GATE2 OK
+## 0045368c obj_old
+GATE2 OK
+## 0045368c obj
+0045368c.n.obj ??_7CHeroCombatDef@@6B@ retail 01234cf4 slots 25 OK notes 0
+  0 OK 00458b81 ??_ECHeroCombatDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 00453698 obj_old
+GATE2 OK
+## 00453698 obj
+00453698.n.obj ??_7CHeroCombatDef@@6B@ retail 01234cf4 slots 25 OK notes 0
+  0 OK 00458b81 ??_ECHeroCombatDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 00453e2d obj_old
+00453e2d.h.obj ??_7CCombatAbilityBlockDefBase@@6B@ retail 01232e04 slots 1 BAD notes 0
+  0 BAD 004549ce ?v00@CCombatAbilityBlockDefBase@@UAEXXZ want ?ScalarDeletingDestructor@CCombatAbilityBlockDefBase@@QAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 18, 1 emitted (our table is short)
+GATE2 BAD
+## 00453e2d obj
+00453e2d.n.obj ??_7CCombatAbilityBlockDefBase@@6B@ retail 01232e04 slots 25 OK notes 0
+  0 OK 004549ce ??_ECCombatAbilityBlockDefBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00453e2d.n.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+00453e2d.n.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 00453e51 obj_old
+GATE2 OK
+## 00453e51 obj
+00453e51.n.obj ??_7CCombatAbilityBlockDefBase@@6B@ retail 01232e04 slots 25 OK notes 0
+  0 OK 004549ce ??_ECCombatAbilityBlockDefBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00453e51.n.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+00453e51.n.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 00453e6a obj_old
+00453e6a.h.obj ??_7CCombatAbilityBlockUnarmedAttackDef@@6B@ retail 01232e6c slots 1 BAD notes 0
+  0 OK 00454a00 ??_ECCombatAbilityBlockUnarmedAttackDef@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?ScalarDeletingDestructor@CCombatAbilityBlockUnarmedAttackDef@@QAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD
+## 00453e6a obj
+00453e6a.n.obj ??_7CCombatAbilityBlockUnarmedAttackDef@@6B@ retail 01232e6c slots 25 OK notes 0
+  0 OK 00454a00 ??_ECCombatAbilityBlockUnarmedAttackDef@@UAEPAXI@Z ??_G bytes EQ (28)
+00453e6a.n.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+00453e6a.n.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 00453e80 obj_old
+GATE2 OK
+## 00453e80 obj
+GATE2 OK
+## 00453e84 obj_old
+00453e84.h.obj ??_7CCombatAbilityBlockLightWeaponAttackDef@@6B@ retail 01232ed4 slots 1 BAD notes 0
+  0 OK 00454a32 ??_ECCombatAbilityBlockLightWeaponAttackDef@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?ScalarDeletingDestructor@CCombatAbilityBlockLightWeaponAttackDef@@QAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD
+## 00453e84 obj
+00453e84.n.obj ??_7CCombatAbilityBlockLightWeaponAttackDef@@6B@ retail 01232ed4 slots 25 OK notes 0
+  0 OK 00454a32 ??_ECCombatAbilityBlockLightWeaponAttackDef@@UAEPAXI@Z ??_G bytes EQ (28)
+00453e84.n.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+00453e84.n.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 00453e9a obj_old
+GATE2 OK
+## 00453e9a obj
+GATE2 OK
+## 00453e9e obj_old
+00453e9e.h.obj ??_7CCombatAbilityBlockHeavyWeaponAttackDef@@6B@ retail 01232f3c slots 1 BAD notes 0
+  0 OK 00454a64 ??_ECCombatAbilityBlockHeavyWeaponAttackDef@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?ScalarDeletingDestructor@CCombatAbilityBlockHeavyWeaponAttackDef@@QAEPAXI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD
+## 00453e9e obj
+00453e9e.n.obj ??_7CCombatAbilityBlockHeavyWeaponAttackDef@@6B@ retail 01232f3c slots 25 OK notes 0
+  0 OK 00454a64 ??_ECCombatAbilityBlockHeavyWeaponAttackDef@@UAEPAXI@Z ??_G bytes EQ (28)
+00453e9e.n.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+00453e9e.n.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 00453eb4 obj_old
+GATE2 OK
+## 00453eb4 obj
+GATE2 OK
+## 00453eb8 obj_old
+00453eb8.h.obj ??_7CCombatAbilityBlockProjectileWeaponAttackDef@@6B@ retail 01232fa4 slots 1 BAD notes 0
+  0 OK 00454a96 ??_ECCombatAbilityBlockProjectileWeaponAttackDef@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CCombatAbilityBlockProjectileWeaponAttackDef_scalar_deleting_destructor@@YIPAXPAVCCombatAbilityBlockProjectileWeaponAttackDef@@HI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD
+## 00453eb8 obj
+00453eb8.n.obj ??_7CCombatAbilityBlockProjectileWeaponAttackDef@@6B@ retail 01232fa4 slots 25 OK notes 0
+  0 OK 00454a96 ??_ECCombatAbilityBlockProjectileWeaponAttackDef@@UAEPAXI@Z ??_G bytes EQ (28)
+00453eb8.n.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+00453eb8.n.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 00453ece obj_old
+GATE2 OK
+## 00453ece obj
+GATE2 OK
+## 004549ce obj_old
+GATE2 OK
+## 004549ce obj
+004549ce.n.obj ??_7CCombatAbilityBlockDefBase@@6B@ retail 01232e04 slots 25 OK notes 0
+  0 OK 004549ce ??_ECCombatAbilityBlockDefBase@@UAEPAXI@Z ??_G bytes EQ (28)
+004549ce.n.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+004549ce.n.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 00454a00 obj_old
+GATE2 OK
+## 00454a00 obj
+00454a00.n.obj ??_7CCombatAbilityBlockUnarmedAttackDef@@6B@ retail 01232e6c slots 25 OK notes 0
+  0 OK 00454a00 ??_ECCombatAbilityBlockUnarmedAttackDef@@UAEPAXI@Z ??_G bytes EQ (28)
+00454a00.n.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+00454a00.n.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 00454a32 obj_old
+GATE2 OK
+## 00454a32 obj
+00454a32.n.obj ??_7CCombatAbilityBlockLightWeaponAttackDef@@6B@ retail 01232ed4 slots 25 OK notes 0
+  0 OK 00454a32 ??_ECCombatAbilityBlockLightWeaponAttackDef@@UAEPAXI@Z ??_G bytes EQ (28)
+00454a32.n.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+00454a32.n.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 00454a64 obj_old
+GATE2 OK
+## 00454a64 obj
+00454a64.n.obj ??_7CCombatAbilityBlockHeavyWeaponAttackDef@@6B@ retail 01232f3c slots 25 OK notes 0
+  0 OK 00454a64 ??_ECCombatAbilityBlockHeavyWeaponAttackDef@@UAEPAXI@Z ??_G bytes EQ (28)
+00454a64.n.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+00454a64.n.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 00454a96 obj_old
+GATE2 OK
+## 00454a96 obj
+00454a96.n.obj ??_7CCombatAbilityBlockProjectileWeaponAttackDef@@6B@ retail 01232fa4 slots 25 OK notes 0
+  0 OK 00454a96 ??_ECCombatAbilityBlockProjectileWeaponAttackDef@@UAEPAXI@Z ??_G bytes EQ (28)
+00454a96.n.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+00454a96.n.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 00458aa7 obj_old
+00458aa7.h.obj ??_7CHeroCombatDef@@6B@ retail 01234cf4 slots 21 BAD notes 0
+  0 OK 00458b81 ??_ECHeroCombatDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  1 BAD 0042d930 ?Delete@CParentDefClassBase@@UBEXXZ want ?Delete@CIVCountedPointeeBase@@UBEXXZ
+  2 BAD 009ace90 ?UnloadResource@CParentDefClassBase@@UAE_NXZ want ?UnloadResource@CDefClassBase@@UAE_NXZ
+  3 BAD 009fbef0 ?GetUnloadableMemory@CParentDefClassBase@@UBEKXZ want ?GetUnloadableMemory@CResource@@UBEKXZ
+  4 BAD 0042d950 ?IsResourceLoaded@CParentDefClassBase@@UBE_NXZ want ?IsResourceLoaded@CResource@@UBE_NXZ
+  5 BAD 0042d960 ?OnResourceLoaded@CParentDefClassBase@@UAEXXZ want ?OnResourceLoaded@CResource@@UAEXXZ
+  6 BAD 0042d970 ?CanAbortResourceLoad@CParentDefClassBase@@UBE_NJ@Z want ?CanAbortResourceLoad@CResource@@UBE_NJ@Z
+  7 BAD 0042d980 ?OnResourceLoadAborted@CParentDefClassBase@@UAEXXZ want ?OnResourceLoadAborted@CResource@@UAEXXZ
+  8 BAD 009fbf00 ?GetDebugMemoryInUse@CParentDefClassBase@@UBEKXZ want ?GetDebugMemoryInUse@CResource@@UBEKXZ
+  9 BAD 009fbf10 ?ResetDebugMemoryInUse@CParentDefClassBase@@UAEXXZ want ?ResetDebugMemoryInUse@CResource@@UAEXXZ
+  17 BAD 0042da80 ?PostTransfer@CParentDefClassBase@@UAEXXZ want ?PostTransfer@CDefClassBase@@UAEXXZ
+  RETAIL_LONGER next dword 009b0200 is a manifest function start
+GATE2 BAD
+## 00458aa7 obj
+00458aa7.n.obj ??_7CHeroCombatDef@@6B@ retail 01234cf4 slots 25 OK notes 0
+  0 OK 00458b81 ??_ECHeroCombatDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 00458c19 obj_old
+00458c19.h.obj ??_7CMeleeCombatAbilityDef@@6B@ retail 01234d5c slots 26 BAD notes 0
+  0 OK 00458c4a ??_ECMeleeCombatAbilityDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  18 BAD 00463bff __purecall want ?Transfer@CMeleeCombatAbilityDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0046244c __purecall want ?CMeleeCombatAbilityDef_Copy@@YIXPAVCMeleeCombatAbilityDef@@PAX@Z
+  20 BAD 00458c46 __purecall want ?GetSizeofClass@CMeleeCombatAbilityDef@@UAEKXZ
+  25 BAD retail slot 01330e60 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00458d23 is a manifest function start
+GATE2 BAD
+## 00458c19 obj
+00458c19.n.obj ??_7CMeleeCombatAbilityDef@@6B@ retail 01234d5c slots 25 OK notes 0
+  0 OK 00458c4a ??_ECMeleeCombatAbilityDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 00458c87 obj_old
+00458c87.h.obj ??_7CMeleeCombatKnockdownEffects@@6B@ retail 01234dc4 slots 26 BAD notes 1
+  0 BAD 00458d23 ??_ECMeleeCombatKnockdownEffects@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  18 BAD 00458c9d __purecall want ?Transfer@CMeleeCombatKnockdownEffects@@UAEXAAVCPersistContext@@@Z
+  19 BAD 004625f8 __purecall want ?Copy@CMeleeCombatKnockdownEffects@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00458c99 __purecall want ?GetSizeofClass@CMeleeCombatKnockdownEffects@@UAEKXZ
+  25 BAD retail slot 01330eb8 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 004590e6 is a manifest function start
+GATE2 BAD
+## 00458c87 obj
+00458c87.n.obj ??_7CMeleeCombatKnockdownEffects@@6B@ retail 01234dc4 slots 25 OK notes 0
+  0 OK 00458d23 ??_ECMeleeCombatKnockdownEffects@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 00458c99 obj_old
+GATE2 OK
+## 00458c99 obj
+GATE2 OK
+## 00458c9d obj_old
+GATE2 OK
+## 00458c9d obj
+GATE2 OK
+## 00458d23 obj_old
+GATE2 OK
+## 00458d23 obj
+00458d23.n.obj ??_7CMeleeCombatKnockdownEffects@@6B@ retail 01234dc4 slots 25 OK notes 0
+  0 OK 00458d23 ??_ECMeleeCombatKnockdownEffects@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 00459af3 obj_old
+00459af3.h.obj ??_7CPlayerInventoryDef@@6B@ retail 01235274 slots 1 BAD notes 0
+  0 BAD 00459b57 ?v000@CPlayerInventoryDef@@UAEXXZ want ?CPlayerInventoryDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD
+## 00459af3 obj
+00459af3.n.obj ??_7CPlayerInventoryDef@@6B@ retail 01235274 slots 25 OK notes 0
+  0 OK 00459b57 ??_ECPlayerInventoryDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 00459b53 obj_old
+GATE2 OK
+## 00459b53 obj
+GATE2 OK
+## 00459b57 obj_old
+GATE2 OK
+## 00459b57 obj
+00459b57.n.obj ??_7CPlayerInventoryDef@@6B@ retail 01235274 slots 25 OK notes 0
+  0 OK 00459b57 ??_ECPlayerInventoryDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 00459b73 obj_old
+GATE2 OK
+## 00459b73 obj
+GATE2 OK
+## 00461b98 obj_old
+GATE2 OK
+## 00461b98 obj
+GATE2 OK
+## 00461bb7 obj_old
+GATE2 OK
+## 00461bb7 obj
+GATE2 OK
+## 00461d0d obj_old
+GATE2 OK
+## 00461d0d obj
+GATE2 OK
+## 00461d2c obj_old
+GATE2 OK
+## 00461d2c obj
+GATE2 OK
+## 00461f7c obj_old
+GATE2 OK
+## 00461f7c obj
+GATE2 OK
+## 0046244c obj_old
+GATE2 OK
+## 0046244c obj
+GATE2 OK
+## 00462451 obj_old
+GATE2 OK
+## 00462451 obj

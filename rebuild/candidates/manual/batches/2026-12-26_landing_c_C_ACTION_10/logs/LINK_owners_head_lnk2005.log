@@ -1,0 +1,1 @@
+0096c010.obj : error LNK2005: "public: __thiscall CCreatureAction_WhisperJumpIntoSky::CCreatureAction_WhisperJumpIntoSky(class CThingCreatureBase *,class CThing *)" (??0CCreatureAction_WhisperJumpIntoSky@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z) already defined in 0096af60.obj

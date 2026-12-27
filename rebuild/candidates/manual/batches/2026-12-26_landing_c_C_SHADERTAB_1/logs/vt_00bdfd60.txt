@@ -1,0 +1,9 @@
+00bdfd60.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00bdfd60.obj ??_7CLocalDetailPrimitiveBase@@6B@ retail 012a7db0 slots 10 OK notes 0
+  0 OK 00bdf720 ??_ECLocalDetailPrimitiveBase@@UAEPAXI@Z ??_G bytes EQ (31)
+00bdfd60.obj ??_7CLocalDetailPrimitiveMesh@@6B@ retail 012a7e04 slots 10 OK notes 0
+  0 OK 00bdfd60 ??_ECLocalDetailPrimitiveMesh@@UAEPAXI@Z ??_G bytes EQ (30)
+00bdfd60.obj ??_7CMovableResource@@6B@ retail 0129b860 slots 4 OK notes 0
+  0 OK 009d5110 ??_ECMovableResource@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00614620   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut
+006193b0   RELOCATION_MATCH PASS   Resize
+006197d0   WARN RELOC_NAME: ??$GFSerialiseVectorBinaryIn@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@@Z -> 00619560 labelled '_global::GFSerialiseVectorBinaryIn<CTCInventoryMap::CUIRegionInfo>'
+006197d0   WARN STANDIN_LEAF ??$TransferVector@VCUIRegionInfo@CTCInventoryMap@@@CPersistContext@@QAEXPBDAAV?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@@Z (catalog CPersistContext::Transfer<CUIRegionInfo>; names another function)
+006197d0   RELOCATION_MATCH PASS   Transfer<CUIRegionInfo>
+
+WINS: 3
+  00614620 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCUIMiniMapMarker@CTCInventoryMap@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@@Z
+  006193b0 RELOCATION_MATCH CPersistContext_TransferableVector<SPersistRecord1C>::?Resize@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXJ@Z
+  006197d0 RELOCATION_MATCH CPersistContext::??$TransferVector@VCUIRegionInfo@CTCInventoryMap@@@CPersistContext@@QAEXPBDAAV?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@@Z
+addr       parity           behav  name
+00614700   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<CUIRegionInfo>
+006194a0   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn
+
+WINS: 2
+  00614700 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@@Z
+  006194a0 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCUIMiniMapMarker@CTCInventoryMap@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@@Z
+addr       parity           behav  name
+00614af0   RELOCATION_MATCH PASS   TransferBinaryIn
+00619710   WARN STANDIN_LEAF ??$TransferVector@VCUIMiniMapMarker@CTCInventoryMap@@@CPersistContext@@QAEXPBDAAV?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@@Z (catalog CPersistContext::Transfer<CUIMiniMapMarker>; names another function)
+00619710   RELOCATION_MATCH PASS   Transfer<CUIMiniMapMarker>
+
+WINS: 2
+  00614af0 RELOCATION_MATCH CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>::?TransferBinaryIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCMemoryDataInputStream@@AAVCUIMiniMapMarker@CTCInventoryMap@@@Z
+  00619710 RELOCATION_MATCH CPersistContext::??$TransferVector@VCUIMiniMapMarker@CTCInventoryMap@@@CPersistContext@@QAEXPBDAAV?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@@Z

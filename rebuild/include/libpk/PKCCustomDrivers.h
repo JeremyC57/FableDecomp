@@ -2,7 +2,7 @@
 #define FABLE_LIBPK_PKCCUSTOMDRIVERS_H
 #include "rebuild_abi.h"
 #include "engine/LHA_CCustomDrivers.h"
-class CScriptHost;
+class CStreamSoundBank;
 
 // libpk's implementation of the LHA custom-driver interface (vftable 0x012B2AB0: Add16BitDriver 0x00C16310, RemoveDriver 0x00C164B0).
 // The interface LHA::CCustomDrivers and its two override signatures are PDB-backed (Ego_r @STRUCT CCustomDrivers; FableWin LHA type records).
@@ -17,7 +17,7 @@ struct PKCCustomDrivers : public LHA::CCustomDrivers {
     PKCCustomDrivers(void* source);                                                                          // 0x00C165A0
     ~PKCCustomDrivers();                                                                                     // 0x00C16580
     void* m_pSource;
-    CScriptHost* m_pHelper;
+    CStreamSoundBank* m_pHelper;
 };
-FABLE_STATIC_ASSERT(sizeof(PKCCustomDrivers)==12);
+FABLE_STATIC_ASSERT_AT(22, sizeof(PKCCustomDrivers)==12);
 #endif

@@ -1,0 +1,4 @@
+00402510.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+00501d30.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+00501d30.obj ??_7CStringParser@@6B@ retail 0122d874 slots 1 OK notes 0
+0088b0c0.obj ??_7CStringParser@@6B@ retail 0122d874 slots 1 OK notes 0

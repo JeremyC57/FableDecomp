@@ -1,0 +1,18 @@
+LEAFEQ_SITE 0121364b section 1 +0x25: ??1CRoot_00c2a9b0@@QAE@XZ -> ??1?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAE@XZ, retail 0x00c2acf0; elsewhere ??1?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 0121364b section 1 +0x2d: ??1CRoot_00c2a9b0@@QAE@XZ -> ??1?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAE@XZ, retail 0x00c2ace0; elsewhere ??1?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE 0121364b section 1 +0x3d: ??1CRoot_00c2a9b0@@QAE@XZ -> ??1?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAE@XZ, retail 0x00c2b170; elsewhere ??1?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ, at HEAD without address
+LEAFEQ_SITE lines used: 3 of 3
+LEAFEQ_EH funclet: label $L648 in HEAD, $L2911 in new, at section 1 (.text$x) +0x31
+LEAFEQ_EH map line used: ??1CContainerA_00c2a9b0@@QAE@XZ -> ??1CGridCursorList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainerB_00c2a9b0@@QAE@XZ -> ??1CResourceSoundList@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainerC_00c2a9b0@@QAE@XZ -> ??1CResourceKeyIndex@@UAE@XZ
+LEAFEQ_EH map line used: ??1CRoot_00c2a9b0@@QAE@XZ -> ??1?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ -> ??1CResourceRegistry@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerA_00c2a9b0@@6B@ -> ??_7CGridCursorList@@6B@
+LEAFEQ_EH map line used: ??_7CContainerB_00c2a9b0@@6B@ -> ??_7CResourceSoundList@@6B@
+LEAFEQ_EH map line used: ??_7CContainerC_00c2a9b0@@6B@ -> ??_7CResourceKeyIndex@@6B@
+LEAFEQ_EH map line used: ??_7CContainerD_00c2a9b0@@6B@ -> ??_7CResourceOwnerIndex@@6B@
+LEAFEQ_EH map line used: ??_7CRoot_00c2a9b0@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ -> __ehhandler$??1CResourceRegistry@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 9 in HEAD, 21 in new
+LEAFEQ PASS (--eh: leaf 191 bytes, 2 tied and 0 named sections, 159 bytes, 33 relocations, 11 map lines used)

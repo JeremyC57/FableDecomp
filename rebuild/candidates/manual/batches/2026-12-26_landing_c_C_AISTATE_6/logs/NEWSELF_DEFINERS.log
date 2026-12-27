@@ -1,0 +1,40 @@
+orphan check: 36 symbols to census (--symbols)
+orphan check: 3404 landed candidate objects
+orphan check: preprocessor cache 84 hits, 3729 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3396 hits (409 of them thin rows read from their unit), 8 compiled ($S/orphan_cache)
+  ??0CAIStateGroup_BirdFlyToFood@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_ButterflyWander@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_CleanWork@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_CreatureGoUnderground@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_CreatureIdleUnderground@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_FireflyWander@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_NymphFloatAround@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CAIStateGroup_SmallBirdWander@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAIStateGroup_NymphFloatAround@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAIStateGroup_NymphFloatAround@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CAIStateGroup_ButterflyWander@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_CleanWork@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_CreatureIdleUnderground@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_FireflyWander@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_NymphFloatAround@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Alloc@CAIStateGroup_SmallBirdWander@@SIPAVCAIStateGroupBase@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_BirdFlyToFood@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_ButterflyWander@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_CleanWork@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_CreatureGoUnderground@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_CreatureIdleUnderground@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_FireflyWander@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_NymphFloatAround@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetName@CAIStateGroup_SmallBirdWander@@SI?AVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?Initialise@CAIStateGroup_ButterflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsRunnable@CAIStateGroup_BirdFlyToFood@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsRunnable@CAIStateGroup_NymphFloatAround@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActivate@CAIStateGroup_CreatureIdleUnderground@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActivate@CAIStateGroup_CreatureSeekEnemyUnderground@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?OnReplace@CAIStateGroup_CreatureIdleUnderground@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnReplace@CAIStateGroup_CreatureSeekEnemyUnderground@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?OnReplace@CAIStateGroup_NymphFloatAround@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CAIStateGroup_BirdFlyToFood@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CAIStateGroup_CreatureGoUnderground@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CAIStateGroup_NymphFloatAround@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CAIStateGroup_SmallBirdWander@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

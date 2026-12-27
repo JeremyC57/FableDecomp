@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/5c/std_findif_005c11fa.cpp
++++ b/rebuild/src/compiled/00/5c/std_findif_005c11fa.cpp
+@@ -1,5 +1,5 @@
+ // std::__find_if(NInventory::CItem* first, NInventory::CItem* last, std::binder2nd<std::const_mem_fun1_ref_t<bool, NInventory::CItem, long> > pred, const random_access_iterator_tag&) -- STLport random-access find_if over a category's items: the first item for which item.*f(value) is true, else last
+-// Leaf: ??$__find_if@
++// Leaf: ??$__find_if@PAVCItem@NInventory@@V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@std@@@std@@YIPAVCItem@NInventory@@PAV12@0V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@0@ABUrandom_access_iterator_tag@0@@Z
+ // Retail: Fable.exe @ 0x005C11FA, 167 bytes, `ret 0Ch`: __fastcall (/Gr template TU) -- first in ecx, last in edx (spilled to
+ // the frame word [ebp-4]), the 8-byte predicate {member pointer, bound long} BY VALUE and the unused tag on the stack. Only
+ // caller: the NON-const find_if forwarder @ 0x005C13E3 (landed; Ego_r.pdb `find_if<CItem*, binder2nd<const_mem_fun1_ref_t<
+@@ -10,6 +10,7 @@
+ // (the bound value and the member pointer are re-read from the by-value predicate's own argument slots).
+ // Shape: size TU (`push 14h ; pop ebx` stride, `idiv`); the ebp frame is the /O1 choice for the slot-relative calls.
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_NINVENTORY_CITEM_QUESTFLAG
+ #include "engine/CItem.h"
+ namespace std {
+ struct input_iterator_tag {};
+@@ -68,4 +69,4 @@
+     typename Op::result_type operator()(const typename Op::first_argument_type& x) const { return op(x, value); }
+ };
+ }
+-template CItem* __fastcall std::__find_if(CItem*, CItem*, std::binder2nd<std::const_mem_fun1_ref_t<bool, CItem, long> >, const std::random_access_iterator_tag&);
+\ No newline at end of file
++template NInventory::CItem* __fastcall std::__find_if(NInventory::CItem*, NInventory::CItem*, std::binder2nd<std::const_mem_fun1_ref_t<bool, NInventory::CItem, long> >, const std::random_access_iterator_tag&);

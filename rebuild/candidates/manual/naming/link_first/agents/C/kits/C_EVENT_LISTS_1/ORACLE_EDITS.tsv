@@ -1,0 +1,90 @@
+address	field	old	new
+00c147b0	name	CVtable_012b2828::ScalarDeletingDestructor	LHA::CMixerConfiguration::`scalar_deleting_destructor'
+00c14d70	name	_unattributed::sub_00c14d70	CAtmosUpdateVisitor::Visit
+00c14d80	name	_unattributed::OnActivate_00c14d80	PKCDeferredBank::UpdateAtmospheres
+00c15100	name	_global::SetMemberConst_00c15100	CAtmosUpdateVisitor::~CAtmosUpdateVisitor
+00c15110	name	CVtable_012b283c::`scalar deleting destructor'	CAtmosUpdateVisitor::`scalar_deleting_destructor'
+00c15150	name	_global::SetMemberConst_00c15150	PKCTRList<CSoundAtmosChannel>::~PKCTRList
+00c15160	name	PKCTRList<CEventScript>::~PKCTRList	PKCTRList<CSoundAtmos>::~PKCTRList
+00c15170	name	_global::SetMemberConst_00c15170	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::~PKCTRMultiKeyedList
+00c151a0	name	sub_00c151a0	PKCTRList<CSoundAtmosChannel>::MorphToArray
+00c151b0	name	sub_00c151b0	PKCTRList<CSoundAtmosChannel>::MorphToTree
+00c151c0	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CSoundAtmosChannel>::Find
+00c151e0	name	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	PKCTRList<CSoundAtmosChannel>::Remove
+00c15200	name	CVtable_012b2848::vfunc_9	PKCTRList<CSoundAtmosChannel>::Add
+00c15220	name	PKCTRList<CEvent>::GetFirst	PKCTRList<CSoundAtmosChannel>::GetFirst
+00c15230	name	PKCTRList<CEvent>::GetLast	PKCTRList<CSoundAtmosChannel>::GetLast
+00c15240	name	PKCTRList<CEvent>::GetItemByIndex	PKCTRList<CSoundAtmosChannel>::GetItemByIndex
+00c15250	name	PKCTRList<CEvent>::Reserve	PKCTRList<CSoundAtmosChannel>::Reserve
+00c15260	name	PKCTRList<CEvent>::GetCount	PKCTRList<CSoundAtmosChannel>::GetCount
+00c15270	name	CVtable_012b2848::`scalar deleting destructor'	PKCTRList<CSoundAtmosChannel>::`scalar_deleting_destructor'
+00c15290	name	PKCTRList<CEventScript>::PKCTRList	PKCTRList<CSoundAtmos>::PKCTRList
+00c152b0	name	PKCTRList<CEventScript>::MorphToArray	PKCTRList<CSoundAtmos>::MorphToArray
+00c152c0	name	PKCTRList<CEventScript>::MorphToTree	PKCTRList<CSoundAtmos>::MorphToTree
+00c152d0	name	PKCTRList<CEventScript>::Find	PKCTRList<CSoundAtmos>::Find
+00c152f0	name	PKCTRList<CEventScript>::Remove	PKCTRList<CSoundAtmos>::Remove
+00c15310	name	PKCTRList<CEventScript>::Add	PKCTRList<CSoundAtmos>::Add
+00c15330	name	PKCTRList<CEventScript>::GetFirst	PKCTRList<CSoundAtmos>::GetFirst
+00c15340	name	PKCTRList<CEventScript>::GetLast	PKCTRList<CSoundAtmos>::GetLast
+00c15350	name	PKCTRList<CEventScript>::GetItemByIndex	PKCTRList<CSoundAtmos>::GetItemByIndex
+00c15360	name	PKCTRList<CEventScript>::Reserve	PKCTRList<CSoundAtmos>::Reserve
+00c15370	name	PKCTRList<CEventScript>::GetCount	PKCTRList<CSoundAtmos>::GetCount
+00c15380	name	PKCTRList<CEventScript>::`scalar deleting destructor'	PKCTRList<CSoundAtmos>::`scalar_deleting_destructor'
+00c153f0	name	PKCTRItemAdapter<CEvent>::~PKCTRItemAdapter	PKCTRItemAdapter<CSoundAtmosChannel>::~PKCTRItemAdapter
+00c15400	name	PKCTRItemAdapter<CEvent>::Visit	PKCTRItemAdapter<CSoundAtmosChannel>::Visit
+00c15420	name	PKCTRItemAdapter<CEvent>::`scalar deleting destructor'	PKCTRItemAdapter<CSoundAtmosChannel>::`scalar_deleting_destructor'
+00c15440	name	_global::SetMemberConst_00c15440	PKCTRUnkeyedList<CSoundAtmos>::~PKCTRUnkeyedList
+00c154a0	name	PKCTRItemAdapter<CEventScript>::~PKCTRItemAdapter	PKCTRItemAdapter<CSoundAtmos>::~PKCTRItemAdapter
+00c154b0	name	PKCTRItemAdapter<CEventScript>::Visit	PKCTRItemAdapter<CSoundAtmos>::Visit
+00c154d0	name	PKCTRItemAdapter<CEventScript>::`scalar deleting destructor'	PKCTRItemAdapter<CSoundAtmos>::`scalar_deleting_destructor'
+00c154f0	name	CVtable_012b28d8::~CVtable_012b28d8	CSoundAtmosBankChannelList::~CSoundAtmosBankChannelList
+00c15540	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c15540	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::TransferAllFrom
+00c155b0	name	CVtable_012b28d8::vfunc_17	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::FindByKey
+00c155d0	name	sub_00c155d0	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::IsEqual
+00c155f0	name	CVtable_012b28d8::Less	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::IsLess
+00c15620	name	CVtable_012b28d8::EqualToKey	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::IsKeyEqual
+00c15640	name	CVtable_012b28d8::LessThanKey	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::IsKeyLess
+00c15660	name	CVtable_012b28d8::`scalar deleting destructor'	CSoundAtmosBankChannelList::`scalar_deleting_destructor'
+00c156a0	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c156a0	PKCTRUnkeyedList<CSoundAtmos>::TransferAllFrom
+00c15710	name	sub_00c15710	PKCTRUnkeyedList<CSoundAtmos>::IsEqual
+00c15730	name	sub_00c15730	PKCTRUnkeyedList<CSoundAtmos>::IsLess
+00c15740	name	_global::NScript_CreatePredicateChain_00c15740	PKCTRUnkeyedList<CSoundAtmos>::IsKeyEqual
+00c157f0	name	_global::NScript_BuildFilterPredicate_00c157f0	PKCTRUnkeyedList<CSoundAtmos>::IsKeyLess
+00c158a0	name	CVtable_012b2920::`scalar deleting destructor'	PKCTRUnkeyedList<CSoundAtmos>::`scalar_deleting_destructor'
+00c158e0	name	CVtable_012b2968::`scalar deleting destructor'	PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::`scalar_deleting_destructor'
+00c15900	name	CVtable_012b29b0::CVtable_012b29b0	CSoundAtmosList::CSoundAtmosList
+00c15950	name	CVtable_012b29b0::~CVtable_012b29b0	CSoundAtmosList::~CSoundAtmosList
+00c159a0	name	CVtable_012b28d8::CVtable_012b28d8	CSoundAtmosBankChannelList::CSoundAtmosBankChannelList
+00c159f0	name	CVtable_012b29b0::`scalar deleting destructor'	CSoundAtmosList::`scalar_deleting_destructor'
+00c2a490	name	_global::CTCPropertyContainer_InitializeObject	CResourceRegistry::AddEntry
+00c2bb10	name	_global::CTCMapwho_CreateInstance	CInstanceRegistry::CreateInstance
+00c2c590	name	_unattributed::GetLeafDataFromWindow_00c2c590	CFlagOverride::SetGainFaderSend
+00c2c600	name	_unattributed::GetLeafDataFromWindow_00c2c600	CFlagOverride::SetPitchFaderSend
+00c2c6e0	name	CVtable_012b4630::`scalar deleting destructor'	CFlagOverride::`scalar_deleting_destructor'
+00c2c700	name	CScriptRoot::~CScriptRoot	LHA::CAtmos::~CAtmos
+00c2c710	name	CVtable_012b463c::ScalarDeletingDestructor	LHA::CAtmos::`scalar_deleting_destructor'
+00c2c730	name	sub_00c2c730	CSoundAtmos::GetMixerConfiguration
+00c2c740	name	_unattributed::sub_00c2c740	CAtmosChannelUpdateVisitor::Visit
+00c2c750	name	_unattributed::Register_00c2c750	CSoundAtmos::DeleteMe
+00c2c7e0	name	_global::CreateParryBlockEvent	CSoundAtmos::NewChannel
+00c2c8f0	name	_global::Combat_HandleBlockParryEvent	CSoundAtmos::DeleteChannel
+00c2c970	name	_unattributed::Query_00c2c970	CSoundAtmos::GetChannelCount
+00c2c9d0	name	_unattributed::Query_00c2c9d0	CSoundAtmos::GetChannel
+00c2ca40	name	_global::CreateParryBlockEventWithParams	CSoundAtmos::AddToMapSystem
+00c2cad0	name	CTCGraphicAppearanceAnimatedMesh::GetMeshesUsed	CSoundAtmos::Play
+00c2cb80	name	_unattributed::OnActivate_00c2cb80	CSoundAtmos::UpdateChannels
+00c2cbd0	name	CEventScript::CEventScript	CSoundAtmos::CSoundAtmos
+00c2cc60	name	CEventScript::~CEventScript	CSoundAtmos::~CSoundAtmos
+00c2cd40	name	_global::SetMemberConst_00c2cd40	CAtmosChannelUpdateVisitor::~CAtmosChannelUpdateVisitor
+00c2cd50	name	CVtable_012b4664::`scalar deleting destructor'	CAtmosChannelUpdateVisitor::`scalar_deleting_destructor'
+00c2cd90	name	PKCTRList<CEvent>::~PKCTRList	PKCTRUnkeyedList<CSoundAtmosChannel>::~PKCTRUnkeyedList
+00c2cdc0	name	_unattributed::TransferAllFrom_CItemCollectionOwner_00c2cdc0	PKCTRUnkeyedList<CSoundAtmosChannel>::TransferAllFrom
+00c2ce30	name	sub_00c2ce30	PKCTRUnkeyedList<CSoundAtmosChannel>::IsEqual
+00c2ce50	name	sub_00c2ce50	PKCTRUnkeyedList<CSoundAtmosChannel>::IsLess
+00c2ce60	name	_global::PKCTRList_KeyErrorHandler_00c2ce60	PKCTRUnkeyedList<CSoundAtmosChannel>::IsKeyEqual
+00c2cf10	name	_global::PKCTRList_KeyErrorHandler_00c2cf10	PKCTRUnkeyedList<CSoundAtmosChannel>::IsKeyLess
+00c2cfc0	name	CVtable_012b4670::`scalar deleting destructor'	PKCTRUnkeyedList<CSoundAtmosChannel>::`scalar_deleting_destructor'
+00c2cfe0	name	CVtable_012b46b8::CVtable_012b46b8	CSoundAtmosChannelList::CSoundAtmosChannelList
+00c2d030	name	CEventContainer::~CEventContainer	CSoundAtmosChannelList::~CSoundAtmosChannelList
+00c2d080	name	CEventContainer::`scalar deleting destructor'	CSoundAtmosChannelList::`scalar_deleting_destructor'
+00c2d0a0	name	CEventScript::`scalar deleting destructor'	CSoundAtmos::`scalar_deleting_destructor'

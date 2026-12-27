@@ -1,0 +1,42 @@
+orphan check: 37 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13704 live self addresses added)
+orphan check: 37 symbols lose their last address
+orphan check: 35697 landed candidate objects
+orphan check: preprocessor cache 23653 hits, 14404 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35630 hits (2360 of them thin rows read from their unit), 67 compiled ($S/orphan_cache)
+  ??0CComponentListMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CComponentMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CComponentPairMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CComponentStringMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CLongLongMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCInventoryTrade@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CClothingItemMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailHandleVector@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate_24Byte_Variant2@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate_24Byte_Variant@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate_28Byte@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Allocate_28Byte_Variant@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInventoryBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInventoryTrade_Alloc@@YIPAVCTCInventoryTrade@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInventoryTrade_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInventoryWeapons_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CloseInventory@CTCInventoryBase_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_005b20f5@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_005b2136@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_005b2177@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_005b21ca@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnKill@CCategory@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Render_InitializeNode_24Byte_Var2@ListNodeOwner_005b21ca@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Render_InitializeNode_24Byte_Var@ListNodeOwner_005b2136@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Render_InitializeNode_28Byte@ListNodeOwner_005b20f5@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Render_InitializeNode_28Byte_Var@ListNodeOwner_005b2177@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_005b20f5@map_T_005b2706@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_005b2136@map_T_005b2724@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_005b2177@map_T_005b2e6c@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_005b21ca@map_T_005b2747@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_005b2706@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_005b2724@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_005b2747@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_005b2e6c@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCThingBaseDef@@@@A: 0 landed objects define or reference it, 0 not cleared

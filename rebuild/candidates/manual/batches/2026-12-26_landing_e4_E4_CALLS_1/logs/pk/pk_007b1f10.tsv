@@ -1,0 +1,8 @@
+# leaf ?Transfer@CFishingDef@@UAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@J@@SAXPAVCDataOutputStream@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@M@@SAXPAVCDataOutputStream@@ABM@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Transfer@CPersistContext@@QAEXPBDAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+NEQ	NEQ	004107e0	b	pickany	65	32	n	n	??$Transfer@M@CPersistContext@@QAEXPBDAAM@Z
+NEQ	NEQ	004110b0	b,c	pickany	65	32	n	n	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z

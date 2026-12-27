@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/7e/CTCCarriedActionUseBase_vfunc32_007ece60.cpp
++++ b/rebuild/src/compiled/00/7e/CTCCarriedActionUseBase_vfunc32_007ece60.cpp
+@@ -1,6 +1,7 @@
+-// CTCCarriedActionUseBase::vfunc_32(CThingCreatureBase* user) -- default "use" of a carried item: make the user sheathe it back into the inventory (kind 100)
++// CTCCarriedActionUseBase::OnActionUseInHand(CThing& user) -- default "use" of a carried item: make the user sheathe it back into the inventory (kind 100)
+ //
+ // Retail 0x007ECE60, 123 bytes (`ret 4`). Callees: CCreatureAction_SheatheItemToInventory::
++// Leaf: ?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z
+ // CCreatureAction_SheatheItemToInventory(CThingCreatureBase&, CCreatureActionBase*, long) @ 0x0069FFD0,
+ // CThingCreatureBase::SetCurrentAction(CCreatureActionBase*) @ 0x006644F0 (bool result dropped), the
+ // count block's destroy function (`call [eax+4]`), operator delete @ 0x00BFE9BC,
+@@ -47,12 +48,14 @@
+     CCreatureAction_SheatheItemToInventory(CThingCreatureBase& owner, CCreatureActionBase* next, long kind);   // 0x0069FFD0 (Ego_r + FableWin: reference; respelt, agent DEF8 runs/sheathe1)
+ };
+ 
++class CThing;
+ class CTCCarriedActionUseBase { public:
+     virtual void v00();
+-    void vfunc_32(CThingCreatureBase* user);
++    public: virtual void OnActionUseInHand(CThing &);
+ };
+ 
+-void CTCCarriedActionUseBase::vfunc_32(CThingCreatureBase* user)
++void CTCCarriedActionUseBase::OnActionUseInHand(CThing & user_)
+ {
++    CThingCreatureBase* user = (CThingCreatureBase*)&user_;
+     user->SetCurrentAction(CCreatureAction_SheatheItemToInventory(*user, 0, 100));
+-}
+\ No newline at end of file
++}

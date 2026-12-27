@@ -1,0 +1,12 @@
+LEAFEQ_EH funclet: label $L453 in HEAD, $L4005 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??0CNode_00c364a0@@QAE@J@Z -> ??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z
+LEAFEQ_EH map line used: ??0CPair_00c364a0@@QAE@MM@Z -> ??0CFloatPair@@QAE@MM@Z
+LEAFEQ_EH map line used: ??0CPart_00c364a0@@QAE@PAX@Z -> ??0CAmbientCube@@QAE@M@Z
+LEAFEQ_EH map line used: ??0CResourceMapOwner_00c364a0@@QAE@PAUCOwner_00c364a0@@JJJMJJ@Z -> ??0CResourceWorld@@QAE@PAUCGridCursor@@PAXKMMJJ@Z
+LEAFEQ_EH map line used: ??1CContainerRoot_00c364a0@@QAE@XZ -> ??1?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainer_00c364a0@@QAE@XZ -> ??1CAllocationRegistry@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CContainer_00c364a0@@6B@ -> ??_7CAllocationRegistry@@6B@
+LEAFEQ_EH map line used: ?Init@CResourceMapOwner_00c364a0@@QAEXXZ -> ?AllocateForAll@CResourceWorld@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$??0CResourceMapOwner_00c364a0@@QAE@PAUCOwner_00c364a0@@JJJMJJ@Z -> __ehhandler$??0CResourceWorld@@QAE@PAUCGridCursor@@PAXKMMJJ@Z
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 15 in new
+LEAFEQ PASS (--eh: leaf 236 bytes, 2 tied and 0 named sections, 73 bytes, 16 relocations, 9 map lines used)

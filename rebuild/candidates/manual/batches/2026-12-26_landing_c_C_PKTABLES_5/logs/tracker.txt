@@ -1,0 +1,93 @@
+moves 90 expected 90
+
+MOVE	00c1f550	split_unknown	->	agree_descriptive	1	??1CHashedRowItem@@UAE@XZ
+MOVE	00c1f5a0	split_unknown	->	agree_descriptive	1	??1CHashedListItem@@UAE@XZ
+MOVE	00c1f5f0	split_unknown	->	agree_descriptive	1	??1CHashedTableItem@@UAE@XZ
+MOVE	00c1ff00	generated_linkonly	->	agree_descriptive	1	??_GCKeyedRowItem@@UAEPAXI@Z
+MOVE	00c1ff20	split_unknown	->	agree_descriptive	1	??1CKeyedRowItem@@UAE@XZ
+MOVE	00c1ff70	generated_linkonly	->	agree_descriptive	1	??_GCKeyedListItem@@UAEPAXI@Z
+MOVE	00c1ff90	split_unknown	->	agree_descriptive	1	??1CKeyedListItem@@UAE@XZ
+MOVE	00c1ffe0	generated_linkonly	->	agree_descriptive	1	??_GCKeyedTableItem@@UAEPAXI@Z
+MOVE	00c20000	split_unknown	->	agree_descriptive	1	??1CKeyedTableItem@@UAE@XZ
+MOVE	00c20050	generated_linkonly	->	agree_descriptive	1	??_GCHashedRowItem@@UAEPAXI@Z
+MOVE	00c20070	generated_linkonly	->	agree_descriptive	1	??_GCHashedListItem@@UAEPAXI@Z
+MOVE	00c20090	generated_linkonly	->	agree_descriptive	1	??_GCHashedTableItem@@UAEPAXI@Z
+MOVE	00c200b0	generated_linkonly	->	agree_descriptive	1	??_GCNamedRowItem@@UAEPAXI@Z
+MOVE	00c200d0	split_unknown	->	agree_descriptive	1	??1CNamedRowItem@@UAE@XZ
+MOVE	00c20130	generated_linkonly	->	agree_descriptive	1	??_GCNamedListItem@@UAEPAXI@Z
+MOVE	00c20150	split_unknown	->	agree_descriptive	1	??1CNamedListItem@@UAE@XZ
+MOVE	00c201b0	generated_linkonly	->	agree_descriptive	1	??_GCNamedTableItem@@UAEPAXI@Z
+MOVE	00c201d0	split_unknown	->	agree_descriptive	1	??1CNamedTableItem@@UAE@XZ
+MOVE	00c202a0	generated_linkonly	->	agree_descriptive	1	?GetKeyType@CNamedItem@@UAEKXZ
+MOVE	00c202b0	generated_linkonly	->	agree_descriptive	1	?GetName@CNamedItem@@UAEABVCString@@XZ
+MOVE	00c202d0	standin	->	agree_descriptive	1	??_GCNamedItem@@UAEPAXI@Z
+MOVE	00c202f0	split_unknown	->	agree_descriptive	1	??1CNamedItem@@UAE@XZ
+MOVE	00c2bee0	split_unknown	->	agree_descriptive	1	??1CEmitterDeactivateVisitor@@UAE@XZ
+MOVE	00c2bef0	generated_linkonly	->	agree_descriptive	1	??_GCEmitterDeactivateVisitor@@UAEPAXI@Z
+MOVE	00c34aa0	split_unknown	->	agree_descriptive	1	??0CSingleRowTable@@QAE@XZ
+MOVE	00c34b30	split_unknown	->	agree_descriptive	1	??0CEntryList@@QAE@XZ
+MOVE	00c34b80	split_unknown	->	agree_unverified	1	??1CEntryList@@UAE@XZ
+MOVE	00c34dd0	split_unknown	->	agree_descriptive	1	??0CRowTable@@QAE@XZ
+MOVE	00c34e60	split_unknown	->	agree_unverified	1	??1CRowTable@@UAE@XZ
+MOVE	00c35170	split_unknown	->	agree_descriptive	1	??0CSingleItemTable@@QAE@XZ
+MOVE	00c361f0	split_unknown	->	agree_descriptive	1	?SetOrigin@CResourceWorld@@QAEXABVC3DVector@@@Z
+MOVE	00c36730	split_unknown	->	agree_descriptive	1	??1CEmitterClearCellsVisitor@@UAE@XZ
+MOVE	00c36740	standin	->	agree_descriptive	1	??_GCEmitterClearCellsVisitor@@UAEPAXI@Z
+MOVE	00c36d60	standin	->	agree_descriptive	1	??0CGridBeginVisitor@@QAE@PAUCVector3@@@Z
+MOVE	00c37360	split_unknown	->	agree_descriptive	1	??1CGridRestartVisitor@@UAE@XZ
+MOVE	00c37370	standin	->	agree_descriptive	1	??_GCGridRestartVisitor@@UAEPAXI@Z
+MOVE	00c37390	split_unknown	->	agree_descriptive	1	??1CGridBeginVisitor@@UAE@XZ
+MOVE	00c373a0	generated_linkonly	->	agree_descriptive	1	??_GCGridBeginVisitor@@UAEPAXI@Z
+MOVE	00c373d0	split_unknown	->	agree_descriptive	1	??1CGridEndVisitor@@UAE@XZ
+MOVE	00c373e0	standin	->	agree_descriptive	1	??_GCGridEndVisitor@@UAEPAXI@Z
+MOVE	00c44b40	standin	->	agree_descriptive	1	?ClearCells@CAmbientEmitter@@QAEXXZ
+MOVE	00c457e0	split_unknown	->	agree_descriptive	1	?ResetDistances@CAmbientCube@@QAEXABUCFloatPair@@@Z
+MOVE	00c458d0	split_unknown	->	agree_unverified	1	?SetCentre@CAmbientCube@@QAEXABVC3DVector@@@Z
+MOVE	00c61c50	agree_unverified	->	agree_descriptive	1	?RemoveAll@CPKArray@@QAEXXZ
+MOVE	01212680	standin	->	agree_std	1	??1CHashedRowItem@@UAE@XZ
+MOVE	012126a0	standin	->	agree_std	1	??1CHashedListItem@@UAE@XZ
+MOVE	012126c0	standin	->	agree_std	1	??1CHashedTableItem@@UAE@XZ
+MOVE	01212700	standin	->	agree_unverified	1	??0CKeyedItem@@QAE@J@Z
+MOVE	01212720	standin	->	agree_unverified	1	??0CKeyedRowItem@@QAE@J@Z
+MOVE	01212740	standin	->	agree_unverified	1	??0CKeyedListItem@@QAE@J@Z
+MOVE	01212760	standin	->	agree_unverified	1	??0CKeyedTableItem@@QAE@J@Z
+MOVE	01212780	standin	->	agree_unverified	1	??0CHashedRowItem@@QAE@K@Z
+MOVE	012127a0	standin	->	agree_unverified	1	??0CHashedListItem@@QAE@K@Z
+MOVE	012127c0	standin	->	agree_unverified	1	??0CHashedTableItem@@QAE@K@Z
+MOVE	012127e0	standin	->	agree_unverified	1	??0CNamedRowItem@@QAE@ABVCString@@K@Z
+MOVE	012127e8	standin	->	agree_unverified	1	??0CNamedRowItem@@QAE@ABVCString@@K@Z
+MOVE	01212800	standin	->	agree_unverified	1	??0CNamedListItem@@QAE@ABVCString@@K@Z
+MOVE	01212808	standin	->	agree_unverified	1	??0CNamedListItem@@QAE@ABVCString@@K@Z
+MOVE	01212820	standin	->	agree_unverified	1	??0CNamedTableItem@@QAE@ABVCString@@K@Z
+MOVE	01212828	standin	->	agree_unverified	1	??0CNamedTableItem@@QAE@ABVCString@@K@Z
+MOVE	01212840	standin	->	agree_std	1	??1CKeyedRowItem@@UAE@XZ
+MOVE	01212860	standin	->	agree_std	1	??1CKeyedListItem@@UAE@XZ
+MOVE	01212880	standin	->	agree_std	1	??1CKeyedTableItem@@UAE@XZ
+MOVE	012128a0	standin	->	agree_std	1	??1CNamedRowItem@@UAE@XZ
+MOVE	012128a8	standin	->	agree_std	1	??1CNamedRowItem@@UAE@XZ
+MOVE	012128c0	standin	->	agree_std	1	??1CNamedListItem@@UAE@XZ
+MOVE	012128c8	standin	->	agree_std	1	??1CNamedListItem@@UAE@XZ
+MOVE	012128e0	standin	->	agree_std	1	??1CNamedTableItem@@UAE@XZ
+MOVE	012128e8	standin	->	agree_std	1	??1CNamedTableItem@@UAE@XZ
+MOVE	012129f0	agree_unverified	->	agree_std	1	??1CNamedItem@@UAE@XZ
+MOVE	012137ed	standin	->	agree_unverified	1	?Update@CInstanceRegistry@@QAEXXZ
+MOVE	01214342	agree_unverified	->	agree_std	1	??0CSingleRowTable@@QAE@XZ
+MOVE	012b3420	split_unknown	->	agree_descriptive	1	
+MOVE	012b3498	split_unknown	->	agree_descriptive	1	
+MOVE	012b34bc	standin	->	agree_descriptive	1	
+MOVE	012b34e0	standin	->	agree_descriptive	1	
+MOVE	012b3504	standin	->	agree_descriptive	1	
+MOVE	012b3528	split_unknown	->	agree_descriptive	1	
+MOVE	012b354c	split_unknown	->	agree_descriptive	1	
+MOVE	012b3570	split_unknown	->	agree_descriptive	1	
+MOVE	012b3594	standin	->	agree_descriptive	1	
+MOVE	012b35b8	standin	->	agree_descriptive	1	
+MOVE	012b35dc	standin	->	agree_descriptive	1	
+MOVE	012b44a8	split_unknown	->	agree_descriptive	1	
+MOVE	012b44b0	standin	->	agree_descriptive	1	
+MOVE	012b50c4	split_unknown	->	agree_descriptive	1	
+MOVE	012b50dc	standin	->	agree_descriptive	1	
+MOVE	012b51c8	standin	->	agree_descriptive	1	
+MOVE	012b51d0	standin	->	agree_descriptive	1	
+MOVE	012b51d8	standin	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

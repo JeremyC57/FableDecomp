@@ -1,0 +1,42 @@
+SAME	0x0059B641 new self (pickany) v 0x005954AD (pickany): ??_GCFrontEndManager@NUISystem@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00401690 selection 1 -> 2 (pickany) v 0x009AEF60 (pickany): ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ [comdat_cmp IDENTICAL]
+SAME	0x00401690 selection 1 -> 2 (pickany) v 0x009AF480 (pickany): ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x00408990 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x0040CEC0 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x00412130 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x0042EA8F (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x0042F50B (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x004330D2 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x00443E20 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x00495620 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x00496070 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x00497720 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x00598A1C (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x00606F80 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x0062CE60 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x009AEF60 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x009AF480 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x00CD3F50 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x00E7FD50 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00599D5C selection 1 -> 2 (pickany) v 0x00E81B40 (pickany): ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0059A238 selection 1 -> 2 (pickany) v 0x005955AB (pickany): ??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$C [comdat_cmp IDENTICAL]
+SAME	0x0059A238 selection 1 -> 2 (pickany) v 0x00596763 (pickany): ??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$C [comdat_cmp IDENTICAL]
+SAME	0x0059A238 selection 1 -> 2 (pickany) v 0x00596CCE (pickany): ??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$C [comdat_cmp IDENTICAL]
+SAME	0x0059A238 selection 1 -> 2 (pickany) v 0x00597006 (pickany): ??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$C [comdat_cmp IDENTICAL]
+SAME	0x0059A238 selection 1 -> 2 (pickany) v 0x00597BF2 (pickany): ??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$C [comdat_cmp IDENTICAL]
+SAME	0x0059A238 selection 1 -> 2 (pickany) v 0x00598463 (pickany): ??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$C [comdat_cmp IDENTICAL]
+SAME	0x0059A238 selection 1 -> 2 (pickany) v 0x00598A1C (pickany): ??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$C [comdat_cmp IDENTICAL]
+SAME	0x0059A238 selection 1 -> 2 (pickany) v 0x00599D5C (pickany): ??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$C [comdat_cmp IDENTICAL]
+SAME	0x0059A238 selection 1 -> 2 (pickany) v 0x00599E3F (pickany): ??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$C [comdat_cmp IDENTICAL]
+SAME	0x0059A238 selection 1 -> 2 (pickany) v 0x0059B5D7 (pickany): ??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$C [comdat_cmp IDENTICAL]
+HEAD	005ad571 (pickany) v 0x0042B1A6 (strong): ??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+HEAD	005ad571 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	005b76d1 (pickany) v 0x0057FF92 (strong): ??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+HEAD	005b76d1 (pickany) v 0x005935C4 (strong): ??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z
+HEAD	005b76d1 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	005b8743 (pickany) v 0x0057FF92 (strong): ??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+HEAD	005b8743 (pickany) v 0x005935C4 (strong): ??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z
+HEAD	005b8743 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	005ce0e6 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	005d1f0c (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	005cd6b7 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z

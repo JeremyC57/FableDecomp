@@ -1,13 +1,14 @@
-// std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundBankLH*> >::~vector() -- destroy the two strings of every
+// std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH*> >::~vector() -- destroy the two strings of every
 //   12-byte element, then free the storage
-// Leaf: ??1?$vector@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@V?$allocator@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundBankLH@@@std@@@2@@std@@QAE@XZ
+// Leaf: ??1?$vector@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@V?$allocator@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@@2@@std@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A40BD0, 57 bytes, thiscall.
 // Identity (proven, chunk c670): called by ~CSoundManagerLH 0x00A3EE33 on NamePairMap.Data (+0x54, CVectorMap<pair<CCharString,
-//   CCharString>, CSoundBankLH*>; landed FindByNamePair 0x00A3EE50) and jumped to from 0x00A41300 / 0x00A417B0; body = STLport
+//   CCharString>, CSoundAtmosChannelLH*>; landed FindByNamePair 0x00A3EE50) and jumped to from 0x00A41300 / 0x00A417B0; body = STLport
 //   ~vector (two ~CCharString per 12-byte element, then free).
 // Callees: CCharString::~CCharString 0x0099EAE0 (second, then first of each key pair), free 0x00BFEA14.
 // Shape: the real STLport 4.6 text, copied from the landed ~CSoundManagerLH 0x00A3EDE0 row (whose TU emits this COMDAT) with
 //   STLport's null-tested allocator<T>::deallocate, explicitly instantiated for the proven element type.
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): the element type was CSoundBankLH*; the vector 0x00A3EDE0 destroys is that of AtmosChannels (+0x54), whose values are CSoundAtmosChannelLH* (landed Insert 0x00A41A70).
 // Naming wave 16: landed as the descriptive CRetailVector_SPairCMember_0099eae012::~CRetailVector_SPairCMember_0099eae012;
 //   re-authored on the proven STLport instantiation (name-only: the bytes are unchanged).
 extern "C" void __cdecl free(void* block);      // 0x00BFEA14
@@ -90,5 +91,5 @@ template <class _Tp, class _Alloc = allocator<_Tp> >
 class list : protected _List_base<_Tp, _Alloc> { public:
 };
 }
-class CSoundBankLH;
-template class std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundBankLH*> >;
+class CSoundAtmosChannelLH;
+template class std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH*> >;

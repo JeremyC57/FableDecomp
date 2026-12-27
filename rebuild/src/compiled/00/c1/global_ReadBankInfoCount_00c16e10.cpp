@@ -15,7 +15,7 @@
 // NF173 (q5110): ported off the local CString / CSegmentFile_00c16e10 stand-ins onto the shared libpk headers: libpk/CSegmentFile.h
 //   (FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23 declares OpenSegment 0x00C2D9C0 / Read 0x00C2DA00) and engine/CString.h (through it).
 //   Descriptive libpk names (owner 2026-11-12: library code gets light naming); the callers 0x00C16F00 / 0x00C30F60 declare this
-//   function from libpk/CScriptHost.h as ReadBankInfoCount(CSegmentFile*).
+//   function from libpk/CStreamSoundBank.h as ReadBankInfoCount(CSegmentFile*).
 #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 #include "libpk/CBankProcessor.h"
 #include "libpk/CSegmentFile.h"

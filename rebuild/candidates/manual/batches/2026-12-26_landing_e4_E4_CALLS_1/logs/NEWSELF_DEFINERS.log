@@ -1,0 +1,24 @@
+orphan check: 20 symbols to census (--symbols)
+orphan check: 36180 landed candidate objects
+orphan check: preprocessor cache 37978 hits, 121 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36150 hits (1919 of them thin rows read from their unit), 30 compiled ($S/orphan_cache)
+  ??$ClearOutInvalidTasks@VCVillageTaskHorn@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$ClearOutInvalidTasks@VCVillageTaskPatrol@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$ClearOutInvalidTasks@VCVillageTaskPickCrops@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$ClearOutInvalidTasks@VCVillageTaskSecuritySweep@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$ClearOutInvalidTasks@VCVillageTaskTorch@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$ReadVar@K@CAFile@@QAEXAAKPAVCASuspendableProcess@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$_Construct@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V12@@std@@YIXPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@ABV12@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$_Construct@VCQuestDesc@CHeroLogBook@@V12@@std@@YIXPAVCQuestDesc@CHeroLogBook@@ABV12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CHitLocation@NHitLocations@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??4CAreaOfEffectAttackDef@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??4CCameraManagerSetDef@@QAEAAV0@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCHitLocation@NHitLocations@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearOutInvalidTasks@CTCVillage@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Draw@CDrawMorality@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?InitialiseRegionMinimapSize@CRegionMinimap@@QAEXABVCWorldMap@@ABVCRegion@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseTexture@CRegionMinimap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsCombatRingOuterRing@CCombatWheel@CDefendingCombatantInfo@@QBE_NABVCCombatTypeDef@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetExperienceSpentOnStat@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetRegionMapExtents@CRegionMinimap@@QAEXABVCMap@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateExternalExperienceSpendStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@J@Z: 1 landed objects define or reference it, 1 not cleared

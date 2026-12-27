@@ -7,23 +7,22 @@
 #define FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE
 #define FABLE_RETAIL_CFADER_CTOR_DTOR
 #define FABLE_RETAIL_CAUDIORESOURCES_DTOR
+#define FABLE_RETAIL_PKCTRUNKEYEDLIST
+#include "libpk/PKCTRKeyedList.h"
 #include "libpk/PKCTRRedblackTree.h"
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CSoundEventManager.h"
 #include "libpk/CAudioParamBlock.h"
 #include "libpk/PKCCustomDrivers.h"
+#include "libpk/CItemList.h"
 
-class CUnprovenListItem_012b1c00;
-typedef PKCTRList<CUnprovenListItem_012b1c00> CSoundList;
-struct CVtable_012b1c98 : CSoundList {
-    CVtable_012b1c98() : CSoundList(&Tree), Tree(0) {}
-    virtual ~CVtable_012b1c98() {}
-    virtual int IsEqual(const void*, const void*) const;
-    virtual int IsLess(const void*, const void*) const;
-    virtual int IsKeyEqual(const void*, const void*) const;
-    virtual int IsKeyLess(const void*, const void*) const;
-    virtual void TransferAllFrom(CSoundList*);
-    PKCTRRedblackTree Tree;
+// The sound system's banks (table 0x012B1C98, 0x30 bytes): a list without a key in a tree of its own. Descriptive names (no PDB or RTTI for libpk).
+class CStreamSoundBank;
+class CSoundSystemList : public PKCTRUnkeyedList<CStreamSoundBank> {
+public:
+    CSoundSystemList(PKCTRAllocator* allocator) : PKCTRUnkeyedList<CStreamSoundBank>(&m_tree), m_tree(allocator) { }      // 0x00C0A660
+    virtual ~CSoundSystemList() { }                                  // 0x00C0A160
+    PKCTRRedblackTree m_tree;                                        // +0x08
 };
 
 namespace LHA { class CMixer; class CEventTriggers; }
@@ -32,6 +31,9 @@ struct CSoundSystem;
 #ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
 struct CInstanceManager;
 #endif
+#ifdef FABLE_RETAIL_CSOUNDPLAYER_CLASS   // opt-in (kit C_PKTABLES_7): the whole class with the table 0x012B2A74
+#include "libpk/CSoundPlayer.h"
+#else
 class CSoundPlayer {
 public:
     CSoundPlayer(CSoundSystem*, const LHA::CInitialiseMusicOptions&, long);
@@ -45,6 +47,8 @@ public:
     unsigned char State[0x14];
 #endif
 };
+#endif
+#ifndef FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS    // opt-in (kit C_EVENT_LISTS_1): the row takes the class of the atmosphere system from libpk/CSoundAtmos.h
 struct PKCDeferredBank {
     struct MapOwner { unsigned char State[0xd0]; LHA::CGameMap* GameMap; };
     PKCDeferredBank(CSoundSystem*, const LHA::CInitialiseAtmosOptions&, int);
@@ -52,6 +56,10 @@ struct PKCDeferredBank {
     MapOwner* Owner;
     unsigned char State[0x98];
 };
+#endif
+#ifdef FABLE_RETAIL_PKCBINARYDATAWRITERSTREAM   // opt-in (kit C_PKTABLES_7, row 0x00C09110): the write stream of ExtractMetaData with its class tables 0x012B1B40 and 0x012B1AA0
+#include "libpk/PKCBinaryDataWriterStream.h"
+#else
 struct CRequest_00c09110 {
     virtual void Invoke() = 0;
     virtual ~CRequest_00c09110() {}
@@ -61,23 +69,16 @@ struct CVtable_012b1b40 : CRequest_00c09110 {
     virtual void Invoke();
     LHA::CBinaryDataWriter* Writer;
 };
+#endif
 
-class CLockPair_00c10100 {
-public:
-    CLockPair_00c10100();
-    ~CLockPair_00c10100();
-    void Lock();
-    void Unlock();
-    unsigned char m_body[0x20];
-};
 struct CProcessor_00c09110 {
     virtual void* Open(const unsigned short*);
     virtual ~CProcessor_00c09110();
 };
 struct CSoundSystemSetup {
-    float  A0;              // +0x00
-    float  A4;              // +0x04
-    float  A8;              // +0x08
+    long   A0;              // +0x00
+    long   A4;              // +0x04
+    long   A8;              // +0x08
     int    LimitB;          // +0x0c
     int    LimitA;          // +0x10
     int    AgentCount;      // +0x14
@@ -99,10 +100,7 @@ struct CSBDefaultAgents : CProcessor_00c09110 {
     CSBDefaultAgents(int n);
     unsigned char Data[0x84];
 };
-struct CVtable_012b2f98 {
-    CVtable_012b2f98(void*);
-    unsigned char Data[8];
-};
+#include "libpk/PKCEventTriggers.h"
 
 struct CSoundSystem : LHA::CSystem {
     virtual void Process();
@@ -123,8 +121,9 @@ struct CSoundSystem : LHA::CSystem {
     CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*);
     void FrameUpdate();
     void WaitForSprite();
-    void ProcessAll();
-    void ReleaseDevice();
+    void DeleteBank(CStreamSoundBank* bank);                         // 0x00C08940 (descriptive, libpk has no PDB)
+    void DeleteAllBanks();                                           // 0x00C08A00 (descriptive, libpk has no PDB)
+    void DeleteAtmosSystem();                                        // 0x00C088D0 (descriptive, libpk has no PDB)
     void Update();
 #ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
     void TimerUpdate();                                              // 0x00C092D0 (descriptive, libpk has no PDB)
@@ -132,14 +131,14 @@ struct CSoundSystem : LHA::CSystem {
 #ifdef FABLE_RETAIL_CSOUNDSYSTEM_PURGE_OWNERS
     void PurgeUnreferencedOwners();                                  // 0x00C091A0 (NE3, 2026-12-22; descriptive, declaration only)
 #endif
-    CVtable_012b1c98 Tree;
+    CSoundSystemList m_banks;                                        // +0x04
     CAudioParamBlock* Params;
     CSoundEventManager* EventManager;
-    CLockPair_00c10100 Locks;
+    CItemDispatcher m_items;                                         // +0x3C the event triggers of all banks
     CProcessor_00c09110* Loader;
     CSoundPlayer* Player;
     LHA::CAtmosSystem* Atmos;
-    CVtable_012b2f98* Triggers;
+    PKCEventTriggers* Triggers;
     PKCCustomDrivers* CustomDrivers;
 #ifdef FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
     float UpdateRate;                                                // +0x70 updates per second
@@ -153,6 +152,6 @@ struct CSoundSystem : LHA::CSystem {
 };
 FABLE_STATIC_ASSERT_AT(132, sizeof(CSoundSystem)==0x84);
 FABLE_STATIC_ASSERT_AT(133, offsetof(CSoundSystem,CustomDrivers)==0x6c);
-FABLE_STATIC_ASSERT_AT(134, offsetof(CSoundSystem,Locks)==0x3c);
+FABLE_STATIC_ASSERT_AT(134, offsetof(CSoundSystem,m_items)==0x3c);
 FABLE_STATIC_ASSERT_AT(135, sizeof(CSoundEventManager)==0x890);
 #endif

@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00401fe0   RELOCATION_MATCH PASS   DoEULAThings
+00892050   RELOCATION_MATCH PASS   SetHUDEnabled
+00b990b0   RELOCATION_MATCH PASS   UpdateBoneMatrixForWindSheer
+
+WINS: 3
+  00401fe0 RELOCATION_MATCH EULA::?DoEULAThings@EULA@@YIHXZ
+  00892050 RELOCATION_MATCH CGameScriptInterface::?SetHUDEnabled@CGameScriptInterface@@UBEX_N@Z
+  00b990b0 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedStaticMeshes::?UpdateBoneMatrixForWindSheer@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PAVC4DVector@@PBEJ@Z
+addr       parity           behav  name
+00645ce9   RELOCATION_MATCH PASS   DrawStatBox
+00a643b0   RELOCATION_MATCH PASS   SetCurrentAlignment
+
+WINS: 2
+  00645ce9 RELOCATION_MATCH NPlayerGui::CStatBar::?DrawStatBox@CStatBar@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@JJJABVCWideString@@E_N4@Z
+  00a643b0 RELOCATION_MATCH CMemoryAllocatorBase::?SetCurrentAlignment@CMemoryAllocatorBase@@QAEXXZ
+addr       parity           behav  name
+00646a46   RELOCATION_MATCH PASS   DrawStatBoxWithText
+00b23b90   RELOCATION_MATCH PASS   SetEnvironmentalEffectsAlwaysUpdate
+
+WINS: 2
+  00646a46 RELOCATION_MATCH NPlayerGui::CStatBar::?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N@Z
+  00b23b90 RELOCATION_MATCH CEngine::?SetEnvironmentalEffectsAlwaysUpdate@CEngine@@UAEX_N@Z

@@ -1,0 +1,11 @@
+# leaf ??1CProgressDisplay@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAProgressDisplay@@UAE@XZ
+EQ	EQ	00497870	b,c	pickany	31	31	n	y	??_GCAProgressDisplay@@UAEPAXI@Z
+EQ	EQ	0041bb00	c	pickany	30	30	n	n	??_GCTexture@@QAEPAXI@Z
+EQ	EQ	004133a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@VCTexture@@@@YAXPAVCTexture@@0@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@VCCharString@@@@YAXPAVCCharString@@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$CVector@VCTexture@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$CVector@VCCharString@@@@QAE@XZ
+EQ	EQ	0049b7d0	c	pickany	30	30	n	y	??_GCProgressDisplay@@UAEPAXI@Z

@@ -1,0 +1,17 @@
+symbol	address	reason
+_$E1	01221840	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	0122a230	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E1	01224320	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	0122aaa0	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E1	0121f430	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	01229e80	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E1	01223d40	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	0122a4f0	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E1	012240c0	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	0122a7c0	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E1	0121ef30	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	01229b20	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E1	0121a630	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	01228dd0	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E1	01224140	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it
+_$E2	0122a820	compiler-numbered static of its own object (dynamic initializer or atexit destructor); the number counts the functions of one file and is not visible outside it

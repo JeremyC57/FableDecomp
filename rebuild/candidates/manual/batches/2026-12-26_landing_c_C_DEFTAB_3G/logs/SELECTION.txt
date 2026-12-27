@@ -1,0 +1,37 @@
+SELECTION_CHANGE 0044f78b NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSmashableDef@@UAEPAXI@Z
+SELECTION_CHANGE 0044f7c3 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCActionUseDef@@UAEPAXI@Z
+SELECTION_CHANGE 00455fa0 NODUPLICATES -> ANY NOT STATED (template) ?Transfer@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAEXAAVCPersistContext@@@Z
+SELECTION_CHANGE 00455fa8 NODUPLICATES -> ANY NOT STATED (template) ?AreDefaultValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAE_NXZ
+SELECTION_CHANGE 00455fb4 NODUPLICATES -> ANY NOT STATED (template) ?SetDefaulValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAEX_N@Z
+SELECTION_CHANGE 004563fe NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAppearanceModifierDef@@UAEPAXI@Z
+SELECTION_CHANGE 0045641a NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAppearanceModifierDef@@UAE@XZ
+SELECTION_CHANGE 0045645d NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSoundMap@@QAE@XZ
+SELECTION_CHANGE 00457f73 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ
+SELECTION_CHANGE 00459321 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingBuildingDef@@UAEPAXI@Z
+SELECTION_CHANGE 0045ce06 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEntitySoundDef@@UAEPAXI@Z
+SELECTION_CHANGE 0045ce22 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEntitySoundDef@@UAE@XZ
+SELECTION_CHANGE 0046fece NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAppearanceModifierGraphics@@QAE@XZ
+SELECTION_CHANGE 004db771 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z
+SELECTION_CHANGE 004db7be NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4EClothingSuitPart@@J@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@@Z
+SELECTION_CHANGE 004db8d7 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBJVCComboMultiplierData@@@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@1@@Z
+SELECTION_CHANGE 004db8fb NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@1@@Z
+SELECTION_CHANGE 004dd0ee NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@W4EQuestCardPrerequisite@@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@U?$_Select1st@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@U?$less@W4EQuestCardPrerequisite@@@3@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@ABU?$less@W4EQuestCardPrerequisite@@@1@ABV?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@1@@Z
+SELECTION_CHANGE 004dd12f NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@ABU?$less@W4EClothingSuitPart@@@1@ABV?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@1@@Z
+SELECTION_CHANGE 004dd233 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@JU?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Select1st@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@1@@Z
+SELECTION_CHANGE 004dd25d NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@@std@@QAE@ABU?$less@W4EDamageAttribute@@@1@ABV?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@1@@Z
+SELECTION_CHANGE 004df7d3 NODUPLICATES -> ANY NOT STATED (template) ??0?$map@W4EQuestCardPrerequisite@@JU?$less@W4EQuestCardPrerequisite@@@std@@V?$allocator@U?$pair@$$CBW4EQuestCardPrerequisite@@J@std@@@3@@std@@QAE@XZ
+SELECTION_CHANGE 004df7ff NODUPLICATES -> ANY NOT STATED (template) ??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ
+SELECTION_CHANGE 004e2349 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCQuestCardDef@@UAEPAXI@Z
+SELECTION_CHANGE 004e2365 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CQuestCardDef@@UAE@XZ
+SELECTION_CHANGE 004e27c4 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCExperienceDef@@UAEPAXI@Z
+SELECTION_CHANGE 004e27e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CExperienceDef@@UAE@XZ
+SELECTION_CHANGE 004e281f NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHeroSuitDef@@UAEPAXI@Z
+SELECTION_CHANGE 004e2d54 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTavernGameDef@@UAEPAXI@Z
+SELECTION_CHANGE 004e3d2e NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCWeaponDef@@UAEPAXI@Z
+SELECTION_CHANGE 004e3d4a NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CWeaponDef@@UAE@XZ
+SELECTION_CHANGE 004e9627 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CObjectAugmentationParticleSet@@QAE@XZ
+SELECTION_CHANGE 004eb953 NODUPLICATES -> ANY NOT STATED (template) ??0?$map@JVCComboMultiplierData@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@3@@std@@QAE@XZ
+SELECTION_CHANGE 004eb971 NODUPLICATES -> ANY NOT STATED (template) ??0?$map@W4EDamageAttribute@@VCHeroStatIncreaseData@@U?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@4@@std@@QAE@XZ
+SELECTION_CHANGE 004eba84 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAnimatingObjectDef@@UAEPAXI@Z
+SELECTION_CHANGE 004ebb00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHeroExperienceDef@@UAEPAXI@Z
+SELECTION_CHANGE summary: 68 rows measured, 32 unchanged, 36 changed, 0 not measured

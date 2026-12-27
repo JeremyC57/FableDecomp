@@ -1,0 +1,3 @@
+004d812a.obj ??_7CTCDCameraPoint@@6B@ retail 0123ec3c slots 30 OK notes 0
+  0 OK 004d8177 ??_ECTCDCameraPoint@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

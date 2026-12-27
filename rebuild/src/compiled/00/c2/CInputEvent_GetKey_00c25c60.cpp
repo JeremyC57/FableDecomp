@@ -1,15 +1,51 @@
-// Member getter at this+0x0. __fastcall this=ecx. pack(1) keeps the field at
-// Leaf: ?GetIntMember_00c25c60@T@@QAEHXZ
-// Name: GetIntMember_00c25c60 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// the retail byte offset (natural alignment would shift an odd one).
-#pragma pack(push,1)
-struct T {
-    int field;
-    int GetIntMember_00c25c60();
-};
-#pragma pack(pop)
-int T::GetIntMember_00c25c60() { return this->field; }
+// CSampleRef::GetSample() const -- the sample the reference holds (its first word)
+// Leaf: ?GetSample@CSampleRef@@QBEPAUCSample@@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C25C60 (mov eax,[ecx] ; ret).
+// Naming (kit C_PKLISTS_1, 2026-12-25): the self was ?GetIntMember_00c25c60@T@@QAEHXZ. Descriptive: libpk has no PDB or RTTI. The comparators of two
+//   references, 0x00C25CE0 and 0x00C25D50, call it on the reference and read the word at +4 of the result, the host of the sample.
+// Unit (Option S): the file holds the three functions of the class that stand together in Fable.exe, in address order: GetSample 0x00C25C60, operator== 0x00C25CE0
+//   and operator< 0x00C25D50. The two operators call GetSample out of line and keep edx across the calls, so the compiler knew its body: one file.
+#define FABLE_RETAIL_CSAMPLEREF_GETSAMPLE
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#include "libpk/CSampleRef.h"
+#include "libpk/CCustomDriver.h"                     // CSample, its host at +4
+
+#pragma auto_inline(off)                             // Fable.exe calls GetSample from both operators
+CSample* CSampleRef::GetSample() const
+{
+    return Sample;
+}
+
+// Key1 is the bank, Key2 the index of the sample in it, Key3 the kind.
+bool __fastcall operator==(const CSampleRef& a, const CSampleRef& b)
+{
+    if (a.Key3 != b.Key3)
+        return false;
+    if (a.Key2 != b.Key2)
+        return false;
+    if ((unsigned long)a.Key2 < 0x8000 && a.GetSample()->m_pHost != b.GetSample()->m_pHost)
+        return false;
+    if (a.Key2 == 0) {
+        if (a.Key1 && b.Key1)
+            return a.Key1 == b.Key1;
+        return a.Sample == b.Sample;
+    }
+    return true;
+}
+
+// 0x00C25D50
+bool __fastcall operator<(const CSampleRef& a, const CSampleRef& b)
+{
+    if (a.Key3 != b.Key3)
+        return (unsigned long)a.Key3 < (unsigned long)b.Key3;
+    if (a.Key2 != b.Key2)
+        return (unsigned long)a.Key2 < (unsigned long)b.Key2;
+    if ((unsigned long)a.Key2 < 0x8000 && a.GetSample()->m_pHost != b.GetSample()->m_pHost)
+        return a.GetSample()->m_pHost < b.GetSample()->m_pHost;
+    if (a.Key2 == 0) {
+        if (a.Key1 && b.Key1)
+            return (unsigned long)a.Key1 < (unsigned long)b.Key1;
+        return a.Sample < b.Sample;
+    }
+    return false;
+}

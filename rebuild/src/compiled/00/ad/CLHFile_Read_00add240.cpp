@@ -1,5 +1,5 @@
 // CLHFile::Read(unsigned long block, unsigned long blockCount, unsigned long reserved, void* buffer, void* userData, LHA::CFileReadCallback* callback) -- queue an asynchronous block read of the open threaded file, completing through a one-shot CLHFileCompletionCallback
-// Leaf: ?Read@CLHFile@@UAE_NKKKPAX0PAVCFileReadCallback@LHA@@@Z
+// Leaf: ?BlockRead@CLHFile@@UAE_NIIIPAX0PAVCCallback@CFile@LHA@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00ADD240, 0xED bytes (+ int3 padding), thiscall, `ret 18h`, returns true when
 // the read was queued.
@@ -18,6 +18,7 @@
 // desc.QueueWhenFinished = false; desc.Priority = m_bIsWMA ? 4-word : 3-word (if/else); m_pFile->AddObject(desc);
 // return true; } return false;` -- VC7.1 duplicates the queue-and-return tail into both priority arms.
 // Model (2026-12-22, kit B_DELDTOR_3): CThreadedFileCallback is the shared engine/CThreadedFileCallback.h with a compiler-generated destructor, so this copy of its deleting destructor equals 0x009BDC30.
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): slot of LHA::CFile in Ego_r.pdb and FableWin.pdb, class table 0x0129F094 (engine/CLHFile.h). The self was ?Read@CLHFile@@UAE_NKKKPAX0PAVCFileReadCallback@LHA@@@Z.
 #define FABLE_RETAIL_CTHREADEDFILECALLBACK_COMPGEN_DTOR   // compiler-generated in Ego_r.pdb, FableWin.pdb and Ego_d.pdb
 #include "engine/CThreadedFileCallback.h"              // class table 0x0129B388; CBaseClassNonCopyable() 0x0099A2F0, ~CBaseClassNonCopyable 0x0099A300
 
@@ -46,30 +47,13 @@ public:
     unsigned long AddObject(const CThreadedFileObjectDesc& desc);   // 0x0098F350
 };
 
-#include "engine/CCountedPointer.h"
-
-namespace LHA {
-class CFileReadCallback {                                   // the LHA client's completion interface (name descriptive)
-public:
-    virtual void OnReadComplete(bool success, void* userData) = 0;
-};
-
-class CFile {                                               // vtable 0x0129F06C
-public:
-    virtual bool GetSize(unsigned long* size) = 0;          // slot 0
-    virtual bool Read(unsigned long block, unsigned long blockCount, unsigned long reserved, void* buffer,
-                      void* userData, CFileReadCallback* callback) = 0;   // slot 1
-    virtual long GetBlockSize() = 0;                        // slot 2
-    virtual void Close() = 0;                               // slot 3
-    virtual ~CFile() { }                                    // slot 4
-};
-}
+#include "engine/CLHFile.h"
 
 class CLHFileCompletionCallback : public CThreadedFileCallback {   // vtable 0x0129F084, 0xC bytes
 public:
-    LHA::CFileReadCallback* m_pClientCallback;              // +0x4
+    LHA::CFile::CCallback* m_pClientCallback;              // +0x4
     void*                   m_pUserData;                    // +0x8
-    CLHFileCompletionCallback(LHA::CFileReadCallback* callback, void* userData)
+    CLHFileCompletionCallback(LHA::CFile::CCallback* callback, void* userData)
         : m_pClientCallback(callback), m_pUserData(userData) { }
     virtual void OnFileReadCompletion(bool success);        // 0x00ADD130
 };
@@ -77,22 +61,9 @@ public:
 extern EThreadedFilePriority g_LHFileStreamedReadPriority;  // 0x0139945C (4)
 extern EThreadedFilePriority g_LHFileReadPriority;          // 0x01399460 (3)
 
-class CLHFile : public LHA::CFile {                         // vtable 0x0129F094
-public:
-    CCountedPointer<CThreadedFile> m_pFile;                 // +0x04
-    unsigned long                  m_unknown0C;             // +0x0C
-    bool                           m_bIsWMA;                // +0x10
-    virtual bool GetSize(unsigned long* size);
-    virtual bool Read(unsigned long block, unsigned long blockCount, unsigned long reserved, void* buffer,
-                      void* userData, LHA::CFileReadCallback* callback);
-    virtual long GetBlockSize();
-    virtual void Close();
-};
-
-bool CLHFile::Read(unsigned long block, unsigned long blockCount, unsigned long, void* buffer, void* userData,
-                   LHA::CFileReadCallback* callback)
+bool CLHFile::BlockRead(unsigned int block, unsigned int blockCount, unsigned int, void* buffer, void* userData, CCallback* callback)
 {
-    CThreadedFile* file = m_pFile.Data;
+    CThreadedFile* file = File.Data;
     if (file && file->OpenFlag) {
         CThreadedFileObjectDesc desc;
         desc.PCallback = new CLHFileCompletionCallback(callback, userData);
@@ -100,11 +71,11 @@ bool CLHFile::Read(unsigned long block, unsigned long blockCount, unsigned long,
         desc.PDst = buffer;
         desc.Size = GetBlockSize() * blockCount;
         desc.QueueWhenFinished = false;
-        if (m_bIsWMA)
+        if (IsWMA)
             desc.Priority = g_LHFileStreamedReadPriority;
         else
             desc.Priority = g_LHFileReadPriority;
-        m_pFile->AddObject(desc);
+        File->AddObject(desc);
         return true;
     }
     return false;

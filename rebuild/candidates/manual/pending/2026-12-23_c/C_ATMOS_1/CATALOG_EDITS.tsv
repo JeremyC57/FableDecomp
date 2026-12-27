@@ -1,0 +1,21 @@
+address	field	old	new
+00c088d0	Module	_unattributed	CSoundSystem
+00c147f0	Module	_gapscan	PKCDeferredBank
+00c14800	Module	_gapscan	PKCDeferredBank
+00c14810	Module	_gapscan	PKCDeferredBank
+00c148c0	Module	_unattributed	PKCDeferredBank
+00c14ad0	Module	CEntryOwner_00c14ad0	PKCDeferredBank
+00c14c30	Module	_gapscan	PKCDeferredBank
+00c14c40	Module	CCombatActionBase	PKCDeferredBank
+00c15a10	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c15a10	Module	CVtable_012b29f8	PKCDeferredBank
+00c2aa70	Module	_global	CResourceWorld
+00c2aa90	Module	_global	CGridCursor
+00c2bea0	Module	_global	CSoundEmitter
+00c38400	Module	_gapscan	CSoundAtmosChannel
+00c38410	Module	_unattributed	CSoundAtmosChannel
+00c38470	Module	_unattributed	CSoundAtmosChannel
+00c38570	Module	CConstraintRepeat_00c38470	CSoundAtmosChannel
+00c38600	Module	CGuiControlTree	CSoundAtmosChannel
+00c38680	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c38680	Module	CVtable_012b53b0	CSoundAtmosChannel

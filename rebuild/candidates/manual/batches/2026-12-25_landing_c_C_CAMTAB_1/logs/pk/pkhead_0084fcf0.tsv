@@ -1,0 +1,5 @@
+# leaf ??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CSubComponentBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CSubComponentBase@NCameraModes@@UAE@XZ
+EQ	EQ	0084fc20	b,c	pickany	31	31	n	y	??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z
+EQ	EQ	008500b0	b,c	pickany	31	31	n	y	??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z

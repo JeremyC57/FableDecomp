@@ -1,0 +1,5 @@
+008be820.obj ??_7?$CIntelligentPointer@VCThingGameObject@@@@6B@ retail 0127b4d8 slots 1 OK notes 0
+  0 OK 008bd570 ??_E?$CIntelligentPointer@VCThingGameObject@@@@UAEPAXI@Z ??_G bytes EQ (30)
+008be820.obj ??_7CCreatureAction_CastWillReclaimUndeadFollower@@6B@ retail 0127d5bc slots 81 OK notes 0
+  0 OK 008bdfe0 ??_ECCreatureAction_CastWillReclaimUndeadFollower@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

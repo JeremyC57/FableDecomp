@@ -21,6 +21,11 @@ class CThing;
 class CThingObject;
 #endif
 class CCreatureAction_HeroLoadRangedWeapon : public CCreatureActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_HEROLOADRANGEDWEAPON_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_HeroLoadRangedWeapon(CThingCreatureBase& creature, class CThing& ranged_weapon);   // 0x0078AE30
+#endif
 public:
 #ifdef FABLE_TEST_CREATURE_ACTION_LIFETIME
     CCreatureAction_HeroLoadRangedWeapon();

@@ -1,0 +1,11 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 26 landed candidate objects
+orphan check: preprocessor cache 28 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 26 hits (2 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_BanditKingStuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@JPAV2@2@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinishAction@CCreatureAction_BanditKingLunge@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared

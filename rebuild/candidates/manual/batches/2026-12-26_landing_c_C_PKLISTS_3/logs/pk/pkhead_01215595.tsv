@@ -1,0 +1,12 @@
+# leaf ??1CVarState_00c37050@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c46ae0	a	pickany	7	7	y	y	??1CPKList@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCPKList@@UAEPAXI@Z
+NEQ	NEQ	00c469c0	a2,b,c	pickany	73	7	n	y	??1?$PKCTRList@USRegionNode@@@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L462
+NOADDR	NOADDR	-	-	static	10	-	n	y	__ehhandler$??1?$PKCTRList@USRegionNode@@@@UAE@XZ
+EQ	EQ	00c46ac0	b,c	pickany	30	30	n	y	??_G?$PKCTRList@USRegionNode@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetFirst@?$PKCTRList@USRegionNode@@@@QAEPAUSRegionNode@@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?PopFirst@?$PKCTRList@USRegionNode@@@@QAEPAUSRegionNode@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L492
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L505
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CVarState_00c37050@@QAE@XZ

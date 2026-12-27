@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_CCombatActionKickThingOnGround_0087fd20.cpp
++++ b/rebuild/src/compiled/00/87/CCombatActionKickThingOnGround_CCombatActionKickThingOnGround_0087fd20.cpp
+@@ -62,7 +62,7 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase& owner, CThing& thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
+     unsigned char _body[0x120 - 4];
+ };
+ 
+@@ -74,7 +74,7 @@
+ };
+ 
+ CCombatAction_KickThingOnGround::CCombatAction_KickThingOnGround(CThingCreatureBase& creature, CThing& target)
+-    : CCombatActionBase(&creature, &target, 150, CSoundPair())
++    : CCombatActionBase(creature, target, 150, CSoundPair())
+ {
+     KickVector = (target.m_pPhysics->m_current - target.m_pPhysics->m_previous)
+                + (creature.m_pPhysics->m_current - creature.m_pPhysics->m_previous);

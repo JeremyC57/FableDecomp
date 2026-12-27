@@ -1,0 +1,16 @@
+SELECTION_CHANGE 01228a50 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 01228eec NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 01228f4d NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 01228f57 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 01228f61 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 01229250 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 01229560 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 012295a0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122a680 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122aa00 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122ac30 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122add0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122ade0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122adf0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE 0122ae30 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) _$E2
+SELECTION_CHANGE summary: 50 rows measured, 35 unchanged, 15 changed, 0 not measured

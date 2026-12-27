@@ -1,0 +1,3 @@
+0052ab20.obj ??_7CThingPlayerCreature@@6B@ retail 012457fc slots 93 OK notes 0
+  0 OK 0052abf0 ??_ECThingPlayerCreature@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/4e/CTCInventoryClothing_CTCInventoryClothing_004e7cc3.cpp
++++ b/rebuild/src/compiled/00/4e/CTCInventoryClothing_CTCInventoryClothing_004e7cc3.cpp
+@@ -11,7 +11,7 @@
+ // 0x0124356C, the secondary listener side 0x01243558 at +0x130; rtti-vtables.tsv).
+ // Callees: CTCInventoryBase::CTCInventoryBase(CThing*) @ 0x005BFF07, the secondary base ctor @ 0x0066E734 (manifest "CBase::CBase"),
+ // the out-of-line STLport map ctors @ 0x004DF7FF (CurrentClothingSelected), 0x004E76DF (MorphPrimitiveHandles) and 0x004DF81D
+-// (ClothingItemMap) (all three labelled "CopyBackBufferToTexture", propagated).
++// (ClothingItemMap).
+ // Layout: PDB CTCInventoryClothing (0x198) with retail 12-byte STLport containers (0x170): listener base +0x130,
+ // ClothingMenuEntries +0x134, CurrentClothingSelected +0x140, MorphPrimitiveHandles +0x14C, PMannequin +0x158, UseMannequin
+ // +0x15C, LoadedFromSaveGame +0x15D, ClothingItemMap +0x160, ClothingList +0x16C.
+@@ -47,10 +47,9 @@
+     CStorageProxy<CMenuEntry> _M_end_of_storage;
+     CMenuEntryVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+ };
+-struct CSuitPartMap {                           // map<EClothingSuitPart, long>
+-    void* _M_header; long _M_node_count; long _M_compare;
+-    CSuitPartMap();                             // 0x004DF7FF
+-};
++#include "engine/EClothingSuitPart.h"
++typedef std::map<EClothingSuitPart, long > CSuitPartMap;
++template <> std::map<EClothingSuitPart, long >::map();   // 0x004DF7FF
+ typedef std::map<long, CEnginePrimitiveHandle> CMorphHandleMap;                       // Ego_r.pdb MorphPrimitiveHandles
+ template <> std::map<long, CEnginePrimitiveHandle>::map();                           // 0x004E76DF
+ namespace NUISystem { class CComponent; }

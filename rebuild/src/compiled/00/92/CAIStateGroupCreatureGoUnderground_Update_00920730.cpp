@@ -48,11 +48,7 @@
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCombatActionBase.h"
 #include "engine/CCreatureAction_UndeadReturnToEarth.h"
-
-class CAIStateGroup_CreatureGoUnderground : public CAIStateGroupBase {   // RTTI : CAIStateGroupBase
-protected:
-    virtual void Update();                  // ?Update@CAIStateGroup_CreatureGoUnderground@@MAEXXZ (Ego_r.pdb 0x009435D0 + FableWin.pdb 0x02C23CD0: protected)
-};
+#include "engine/CAIStateGroup_CreatureGoUnderground.h"
 
 void CAIStateGroup_CreatureGoUnderground::Update()
 {

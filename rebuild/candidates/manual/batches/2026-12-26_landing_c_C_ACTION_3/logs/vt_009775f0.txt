@@ -1,0 +1,3 @@
+009775f0.obj ??_7CCreatureAction_JackScream@@6B@ retail 01297cb4 slots 81 OK notes 0
+  0 OK 00977440 ??_ECCreatureAction_JackScream@@UAEPAXI@Z ??_G bytes EQ (96)
+GATE2 OK

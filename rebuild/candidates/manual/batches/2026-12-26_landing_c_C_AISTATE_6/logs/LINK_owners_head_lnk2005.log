@@ -1,0 +1,22 @@
+008ff7f2.obj : error LNK2005: "public: __thiscall CAIStateGroup_ButterflyWander::CAIStateGroup_ButterflyWander(void)" (??0CAIStateGroup_ButterflyWander@@QAE@XZ) already defined in 008ff7e0.obj
+008ff80e.obj : error LNK2005: "public: __thiscall CAIStateGroup_FireflyWander::CAIStateGroup_FireflyWander(void)" (??0CAIStateGroup_FireflyWander@@QAE@XZ) already defined in 008fd804.obj
+008ff832.obj : error LNK2005: "public: __thiscall CAIStateGroup_FireflyWander::CAIStateGroup_FireflyWander(void)" (??0CAIStateGroup_FireflyWander@@QAE@XZ) already defined in 008fd804.obj
+008ff832.obj : error LNK2005: "public: static class CAIStateGroupBase * __fastcall CAIStateGroup_FireflyWander::Alloc(void)" (?Alloc@CAIStateGroup_FireflyWander@@SIPAVCAIStateGroupBase@@XZ) already defined in 008ff80e.obj
+008ff84e.obj : error LNK2005: "public: __thiscall CAIStateGroup_SmallBirdWander::CAIStateGroup_SmallBirdWander(void)" (??0CAIStateGroup_SmallBirdWander@@QAE@XZ) already defined in 008fd829.obj
+008ff872.obj : error LNK2005: "public: __thiscall CAIStateGroup_SmallBirdWander::CAIStateGroup_SmallBirdWander(void)" (??0CAIStateGroup_SmallBirdWander@@QAE@XZ) already defined in 008fd829.obj
+008ff872.obj : error LNK2005: "public: static class CAIStateGroupBase * __fastcall CAIStateGroup_SmallBirdWander::Alloc(void)" (?Alloc@CAIStateGroup_SmallBirdWander@@SIPAVCAIStateGroupBase@@XZ) already defined in 008ff84e.obj
+008ff88e.obj : error LNK2005: "public: __thiscall CAIStateGroup_BirdFlyToFood::CAIStateGroup_BirdFlyToFood(void)" (??0CAIStateGroup_BirdFlyToFood@@QAE@XZ) already defined in 008fd84e.obj
+008ff8b2.obj : error LNK2005: "public: __thiscall CAIStateGroup_BirdFlyToFood::CAIStateGroup_BirdFlyToFood(void)" (??0CAIStateGroup_BirdFlyToFood@@QAE@XZ) already defined in 008fd84e.obj
+008ff8b2.obj : error LNK2005: "public: static class CAIStateGroupBase * __fastcall CAIStateGroup_BirdFlyToFood::Alloc(void)" (?Alloc@CAIStateGroup_BirdFlyToFood@@SIPAVCAIStateGroupBase@@XZ) already defined in 008ff88e.obj
+008fff34.obj : error LNK2005: "public: __thiscall CAIStateGroup_CleanWork::CAIStateGroup_CleanWork(void)" (??0CAIStateGroup_CleanWork@@QAE@XZ) already defined in 008fdb7d.obj
+008fff58.obj : error LNK2005: "public: __thiscall CAIStateGroup_CleanWork::CAIStateGroup_CleanWork(void)" (??0CAIStateGroup_CleanWork@@QAE@XZ) already defined in 008fdb7d.obj
+008fff58.obj : error LNK2005: "public: static class CAIStateGroupBase * __fastcall CAIStateGroup_CleanWork::Alloc(void)" (?Alloc@CAIStateGroup_CleanWork@@SIPAVCAIStateGroupBase@@XZ) already defined in 008fff34.obj
+00900ffa.obj : error LNK2005: "public: __thiscall CAIStateGroup_CreatureGoUnderground::CAIStateGroup_CreatureGoUnderground(void)" (??0CAIStateGroup_CreatureGoUnderground@@QAE@XZ) already defined in 008fe30c.obj
+0090101e.obj : error LNK2005: "public: __thiscall CAIStateGroup_CreatureGoUnderground::CAIStateGroup_CreatureGoUnderground(void)" (??0CAIStateGroup_CreatureGoUnderground@@QAE@XZ) already defined in 008fe30c.obj
+0090101e.obj : error LNK2005: "public: static class CAIStateGroupBase * __fastcall CAIStateGroup_CreatureGoUnderground::Alloc(void)" (?Alloc@CAIStateGroup_CreatureGoUnderground@@SIPAVCAIStateGroupBase@@XZ) already defined in 00900ffa.obj
+0090103a.obj : error LNK2005: "public: __thiscall CAIStateGroup_CreatureIdleUnderground::CAIStateGroup_CreatureIdleUnderground(void)" (??0CAIStateGroup_CreatureIdleUnderground@@QAE@XZ) already defined in 008fe331.obj
+0090105e.obj : error LNK2005: "public: __thiscall CAIStateGroup_CreatureIdleUnderground::CAIStateGroup_CreatureIdleUnderground(void)" (??0CAIStateGroup_CreatureIdleUnderground@@QAE@XZ) already defined in 008fe331.obj
+0090105e.obj : error LNK2005: "public: static class CAIStateGroupBase * __fastcall CAIStateGroup_CreatureIdleUnderground::Alloc(void)" (?Alloc@CAIStateGroup_CreatureIdleUnderground@@SIPAVCAIStateGroupBase@@XZ) already defined in 0090103a.obj
+00902318.obj : error LNK2005: "public: __thiscall CAIStateGroup_ButterflyWander::CAIStateGroup_ButterflyWander(void)" (??0CAIStateGroup_ButterflyWander@@QAE@XZ) already defined in 008ff7e0.obj
+00902318.obj : error LNK2005: "public: static class CAIStateGroupBase * __fastcall CAIStateGroup_ButterflyWander::Alloc(void)" (?Alloc@CAIStateGroup_ButterflyWander@@SIPAVCAIStateGroupBase@@XZ) already defined in 008ff7f2.obj
+00920dc0.obj : error LNK2005: "public: virtual void __thiscall CAIStateGroup_CreatureIdleUnderground::OnReplace(void)" (?OnReplace@CAIStateGroup_CreatureIdleUnderground@@UAEXXZ) already defined in 00920960.obj

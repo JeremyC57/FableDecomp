@@ -1,0 +1,7 @@
+??1CUIDefPointer@@QAE@XZ
+??CCUIDefPointer@@QBEPAUCUIDef@@XZ
+?DecRef@CIVRefCount@@QAEXXZ
+?GetRefCount@CIVRefCount@@QBEJXZ
+?Release@CUIDef@@QAEXXZ
+?erase@CHoveredList@NUISystem@@QAEXPAUNode@12@@Z
+?find@CHoveredList@NUISystem@@QBEPAUNode@12@PAVCComponent@2@@Z

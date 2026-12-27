@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_CastWillForceSpell@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008bb0b0	b,c	strong	119	119	n	n	??0CCreatureAction_CastWillForceSpell@@QAE@AAVCThingCreatureBase@@0@Z

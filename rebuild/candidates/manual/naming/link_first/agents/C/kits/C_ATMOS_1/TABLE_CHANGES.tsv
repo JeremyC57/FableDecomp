@@ -1,0 +1,80 @@
+action	symbol	target	witness	note
+delete	??0CDiceController@@QAE@PAVPKCDeferredBank@@@Z	00c2bd90	00c14e40	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14e40)
+delete	??0CDiceGameState@@QAE@PAVPKCDeferredBank@@J@Z	00c2a8c0	00c14e40	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14e40)
+delete	??0CDiceRuleSet@@QAE@J@Z	00c194f0	00c14e40	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14e40)
+delete	??0CDiceSeedPair@@QAE@JJ@Z	00c2d0c0	00c14e40	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14e40)
+delete	??1CDiceController@@QAE@XZ	00c2be10	00c14f90	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14f90)
+delete	??1CDiceGameState@@QAE@XZ	00c2a9b0	00c14f90	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14f90)
+delete	??1CResourceEntry@@QAE@XZ	00c36590	00c2a5c0	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c2a5c0)
+delete	??1CResourceMap@@QAE@XZ	00c37130	00c2a5c0	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c2a5c0)
+delete	??_7CConstraintBase_00c38470@@6B@	012b53a0	00c38470	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c38470)
+delete	??_7CConstraintRepeat_00c38470@@6B@	012b53b0	00c38470	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c38470,00c38570)
+delete	??_7CConstraintSlot_00c38470@@6B@	012b2828	00c38470	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c38470)
+delete	??_7CDiceQuadBase@@6B@	012b2828	00c14f90	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14f90)
+delete	??_7CDiceRuleHolderA@@6B@	012b29b0	00c14e40	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14e40,00c14f90)
+delete	??_7CDiceRuleHolderB@@6B@	012b28d8	00c14e40	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14e40,00c14f90)
+delete	??_7CDiceRuleHolderBase@@6B@	012b1ab0	00c14f90	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14f90)
+delete	??_7CTCBaseShell@@6B@	012b27e0	00c14f90	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14f90)
+delete	?Add@CTarget_00c149e0@@QAEXPAX@Z	00c2a6d0	00c149e0	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c149e0)
+delete	?CLandscapeBackgroundPatch_dtor_00c36590@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c36590	00c2aa70	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c2aa70)
+delete	?CLandscapeBackgroundPatch_dtor_00c37130@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c37130	00c2aa90	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c2aa90)
+delete	?CLandscapeBackgroundPatch_dtor_00c38470@@YIXPAVCLandscapeBackgroundPatch@@@Z	00c38470	00c38680	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c38680)
+delete	?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ	00c38410	00c38410	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c38410)
+delete	?Dtor_00c14f90@T@@QAEXXZ	00c14f90	00c15a10	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c15a10)
+delete	?Dtor_00c37da0@T@@QAEXXZ	00c37da0	00c2bea0	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c2bea0)
+delete	?ForwardToMember_00c14c30@T@@QAEXXZ	00c14c30	00c14c30	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14c30)
+delete	?GetMemberAddress_00c147f0@T@@QAEPAUSub@@XZ	00c147f0	00c147f0	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c147f0)
+delete	?GetMemberAddress_00c14800@T@@QAEPAUSub@@XZ	00c14800	00c14800	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14800)
+delete	?GetMemberAddress_00c14810@T@@QAEPAUSub@@XZ	00c14810	00c14810	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14810)
+delete	?GetMixerConfiguration@CConstraintRepeat_00c38470@@UAEPAXXZ	00c38400	00c38400	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c38400)
+delete	?Handle@COptionalHandler_00c08940@@QAEXPAUCEvent_00c08940@@@Z	00c14ad0	00c08940	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c08940)
+delete	?HandleBlockParryEvent@CCombat_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	00c2c8f0	00c38410	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c38410)
+delete	?Has@CTarget_00c14970@@QAE_NPAX@Z	00c2a320	00c14970	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14970)
+delete	?Remove@CEntryList_00c14ad0@@QAEXPAUCEntry_00c14ad0@@@Z	00c2c8f0	00c14ad0	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14ad0)
+delete	?Run_00c088d0@Sub@@QAEXXZ	00c088d0	00c14c30	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14c30)
+delete	?ScalarDeletingDestructor_00c2bea0@T@@QAEPAXI@Z	00c2bea0	00c2bea0	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c2bea0)
+delete	?SetGain@CConstraintRepeat_00c38470@@UAEXMM@Z	00c38600	00c38600	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c38600)
+delete	?Transfer@CTarget_00c148c0@@QAEXPAX0@Z	00c2a300	00c148c0	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c148c0)
+delete	?g_AtmosProfileSection_0143bb14@@3PAEA	0143bb14	00c14820	respell_batch C_ATMOS_1: every binder of this spelling is respelt (00c14820,00c14930)
+rewitness	?g_settingsLock@@3VPKCCriticalSection@@A	0143bb14	00c10a90	respell_batch C_ATMOS_1: the witness is respelt; 3 binders remain
+add	?DeleteAtmosSystem@CSoundSystem@@QAEXXZ	00c088d0	00c088d0	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c088d0
+add	?DeleteBankChannels@PKCDeferredBank@@QAEXPAVCBank@LHA@@@Z	00c14ad0	00c08940	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c08940
+add	?GetGeneralMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ	00c147f0	00c147f0	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c147f0
+add	?GetAmbientMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ	00c14800	00c14800	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14800
+add	?GetSFXMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ	00c14810	00c14810	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14810
+add	?SetMapBlendTime@PKCDeferredBank@@UAEXM@Z	00c14820	00c14820	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14820
+add	?SetSFXDampingDistance@PKCDeferredBank@@UAEXM@Z	00c14860	00c14860	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14860
+add	?SetSFXDampingWeight@PKCDeferredBank@@UAEXM@Z	00c14890	00c14890	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14890
+add	?SetMapHandleGain@PKCDeferredBank@@UAEXIM@Z	00c148c0	00c148c0	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c148c0
+add	?SetEntryValue@CResourceRegistry@@QAEXKM@Z	00c2a300	00c148c0	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c148c0
+add	?SetMapSFXRangeOverrides@PKCDeferredBank@@UAEX_N@Z	00c14930	00c14930	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14930
+add	?HasEntry@CResourceRegistry@@QAE_NK@Z	00c2a320	00c14970	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14970
+add	?IsMapHandleActive@PKCDeferredBank@@UAE_NI@Z	00c14970	00c14970	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14970
+add	?ReleaseByKey@CResourceRegistry@@QAEXK@Z	00c2a6d0	00c149e0	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c149e0
+add	?RemoveMapHandle@PKCDeferredBank@@UAEXI@Z	00c149e0	00c149e0	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c149e0
+add	?UpdateMaps@PKCDeferredBank@@UAEXXZ	00c14b20	00c14b20	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14b20
+add	?MuteMaps@PKCDeferredBank@@UAEX_N@Z	00c14b50	00c14b50	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14b50
+add	?FreezeMaps@PKCDeferredBank@@UAEX_N@Z	00c14bc0	00c14bc0	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14bc0
+add	?DeleteMe@PKCDeferredBank@@UAEXXZ	00c14c30	00c14c30	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14c30
+add	?NewAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@XZ	00c14c40	00c14c40	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14c40
+add	?GetAtmosCount@PKCDeferredBank@@UAEIXZ	00c14ca0	00c14ca0	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14ca0
+add	?GetAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@I@Z	00c14d00	00c14d00	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14d00
+add	??0CAtmosLimits@@QAE@JJ@Z	00c2d0c0	00c14e40	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14e40
+add	??1PKCDeferredBank@@UAE@XZ	00c14f90	00c14f90	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c14f90
+add	??_GPKCDeferredBank@@UAEPAXI@Z	00c15a10	00c15a10	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c15a10
+add	?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceWorld@@@Z	00c2a5c0	00c2a5c0	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c2a5c0
+add	??_GCResourceWorld@@QAEPAXI@Z	00c2aa70	00c2aa70	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c2aa70
+add	??_GCGridCursor@@QAEPAXI@Z	00c2aa90	00c2aa90	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c2aa90
+add	??_GCSoundEmitter@@QAEPAXI@Z	00c2bea0	00c2bea0	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c2bea0
+add	?GetMixerConfiguration@CSoundAtmosChannel@@UAEPAVCMixerConfiguration@LHA@@XZ	00c38400	00c38400	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c38400
+add	?DeleteMe@CSoundAtmosChannel@@UAEXXZ	00c38410	00c38410	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c38410
+add	??1CSoundAtmosChannel@@UAE@XZ	00c38470	00c38470	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c38470
+add	??_7CSoundAtmosChannel@@6B@	012b53b0	00c38470	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c38470
+add	?SetGain@CSoundAtmosChannel@@UAEXMM@Z	00c38600	00c38600	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c38600
+add	??_GCSoundAtmosChannel@@UAEPAXI@Z	00c38680	00c38680	respell_batch C_ATMOS_1: the PDB spelling, bound by 00c38680
+delete	??0CCombatActionBase@N_00c2cbd0@@QAE@ABU01@@Z	00c2cbd0	00c14c40	by hand: every binder of this spelling is respelt (00c14c40)
+delete	?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceEntry@@@Z	00c2a5c0	00c2a640	by hand: every binder of this spelling is respelt (00c2a5c0)
+delete	?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceEntry@@@Z	00c2a5c0	00c2a640	by hand: every binder of this spelling is respelt (00c2a640)
+delete	?ReleaseEntry@CResourceRegistry@@QAEXPAX@Z	00c2a5c0	00c2a6d0	by hand: every binder of this spelling is respelt (00c2a6d0)
+delete	?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceEntry@@@Z	00c2a5c0	00c2a640	by hand: every binder of this spelling is respelt (00c2a5c0)
+delete	?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceEntry@@@Z	00c2a5c0	00c2a640	by hand: every binder of this spelling is respelt (00c2a640)

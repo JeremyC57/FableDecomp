@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_DragonStrafeOutOf : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONSTRAFEOUTOF_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_DragonStrafeOutOf(CThingCreatureBase& creature);   // 0x008E4AD0
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008E5160 ?Clone@CCreatureAction_DragonStrafeOutOf@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008F4570 ?Initialise@CCreatureAction_DragonStrafeOutOf@@UAEXXZ
@@ -27,7 +32,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_DragonStrafeOutOf) == 0x114);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_DragonStrafeOutOf) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_DragonStrafeOutOf {

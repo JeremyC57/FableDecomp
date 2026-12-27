@@ -1,0 +1,8 @@
+selection	2	2	same
+size	57	57	same
+value	0	0	same
+bytes	f608b0003ef98135f6685512cf34a8257c2eb86e	f608b0003ef98135f6685512cf34a8257c2eb86e	same
+relocs	2	2	same
+  reloc	+4	type 20	??0CScriptModuleBase@NCameraModes@@QAE@XZ
+  reloc	+15	type 6	??_7CScriptModuleDollyThing@NCameraModes@@6B@
+IDENTICAL

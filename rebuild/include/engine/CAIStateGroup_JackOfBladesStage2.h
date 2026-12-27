@@ -20,7 +20,17 @@ protected:
     // ?Alloc@CAIStateGroup_JackOfBladesStage2@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESSTAGE2_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00903095), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_JackOfBladesStage2();                                   // 0x00903095
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESSTAGE2_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+public:
+    virtual void Cleanup();                                                      // slot 9  0x00972590
+protected:
+    virtual bool IsRunnable();                                                   // slot 11 0x009723D0
+    virtual void SetupArena();                                                   // slot 14 0x00972F30
+public:
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
 #endif
 };

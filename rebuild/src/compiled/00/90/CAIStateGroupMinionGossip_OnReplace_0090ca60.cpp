@@ -13,88 +13,43 @@
 // bound filter passed by const reference); both components used unconditionally (miss arms read the key slot);
 // the gossip target cleared through a CIntelligentPointer temporary of null.
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 class CTCBase;
 class CWorld;
 
 // A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
 // {type, component} vector map at +0x44 searched with CVectorMap::LowerBound (this TU's copy) -- the inlined
 // GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad9[0xc];
-    void* m_pSub60;                             // +0x60 (typed per use below)
-    unsigned char _pad2[0x91 - 0x64];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    unsigned char m_flags92;                    // +0x92
-    unsigned long HasTC(long interfaceType) const
-    {
-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
-    }
-    bool TestTC(long interfaceType) const       // std::bitset::test: `shr ; and cl,1` (kept as a byte when reused)
-    {
-        return ((m_presentBits[interfaceType >> 5] >> (interfaceType & 31)) & 1) != 0;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-    // entry-returning lookup (the caller tests HasTC first and uses the entry's component directly)
-    FABLE_FORCEINLINE CInterfaceMap::value_type* FindEntry(long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound(type);
-        CInterfaceMap::value_type* sel;
-        if (it == map->end()) sel = map->end();
-        else if (it->first <= interfaceType) sel = it;
-        else sel = map->end();
-        return sel;
-    }
-    // the out-parameter form whose result is ignored (no bool to keep: the component lands in its use register)
-    template<class T> FABLE_FORCEINLINE void GetInterfaceV(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-        }
-    }
-};
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
 
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
+#include "engine/CThingAICreature.h"
 
-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
-    virtual void v00();
-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
+class CThingAICreature;
 
 // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
-        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
+        if (!(((CThing*)p.GetPItem())->IsDead()))
             return true;
     }
     return false;
@@ -183,14 +138,9 @@ class CWorld { public:
 public:
     static long __fastcall GetFrame();   // 0x0049D870
 };
-struct CIntelligentPointerGossip : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase> (vtable 0x0123E7E0)
-    virtual void v00();
-    CIntelligentPointerGossip(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointerGossip& operator=(const CIntelligentPointerGossip& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
 class CTCGossip { public:                              // interface 0xC1
     unsigned char _pad[0x0c];
-    CIntelligentPointerGossip PGossipTarget;    // +0x0c
+    CIntelligentPointer<CThingAICreature> PGossipTarget;    // +0x0c
 };
 class CTCCreatureModeManager { public:         // interface 0x31 (Ego_r.pdb class name)
     void RemoveMode(unsigned long mode);        // 0x0073ABA0
@@ -215,10 +165,10 @@ void CAIStateGroup_MinionGossip::OnReplace()
     if (message)
         GetWorld().GetPMessageManager()->RemoveMessage(message);
     CTCGossip* gossip;
-    PBrain->PCreature->GetInterfaceV(&gossip, 0xc1);
-    gossip->PGossipTarget = CIntelligentPointerGossip(0);
+    PBrain->PCreature->GetTC(TCI_GOSSIP, &gossip);
+    gossip->PGossipTarget = CIntelligentPointer<CThingAICreature>(0);
     CTCCreatureModeManager* modes;
-    PBrain->PCreature->GetInterfaceV(&modes, 0x31);
+    PBrain->PCreature->GetTC(TCI_ENTITY_MODE_MANAGER, &modes);
     modes->RemoveMode(0x1b);
     FrameOfLastGossip = CWorld::GetFrame();
 }

@@ -2,47 +2,15 @@
 #include <stddef.h>
 // Behaviour spies for the callees GFGetBuildNumber2 (0x00401F30) binds: the two string classes' ctors and
 // destructors, CAFile::PathExists, the CDiskFileWin32 ctor/Close and the base destructor.
-class CAFile;
-class CWideString
-{
-public:
-    CWideString(const wchar_t* text);
-    ~CWideString();
-    void* PStringData;
-};
-class CCharString
-{
-public:
-    CCharString();                                   // test-only: GVersionString's placeholder construction
-    CCharString(CAFile& file, long length);
-    ~CCharString();
-    const CCharString& operator=(const CCharString& other);
-    void* PStringData;
-};
-class CBaseClassNonCopyable
-{
-protected:
-    virtual ~CBaseClassNonCopyable();
-};
-class CAFile : public CBaseClassNonCopyable
-{
-public:
-    virtual void Close() = 0;
-    static bool __fastcall PathExists(const CWideString& path);
-};
-enum FileAccessType { };
-class CDiskFileWin32 : public CAFile
-{
-public:
-    CDiskFileWin32(const CWideString& path, FileAccessType accessType, unsigned long shareMode);
-    virtual void Close();
-    long        AccessType;
-    long        Position;
-    long        Length;
-    void*       WinFileHandle;
-    bool        Opened;
-    CWideString Pathname;
-};
+// The classes come from the shared headers, with the row's switches (kit C_DISKFILE_2), so that both files write one class table.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29   // CCharString(CAFile&, long)
+#include "fable_string.h"
+#define FABLE_RETAIL_WAD_ADD_FILE_PASS24            // CFileInformation(), complete for the two empty bodies below
+#include "engine/CFileInformation.h"
+#include "engine/CDiskFileWin32.h"
 void __cdecl GFGetBuildNumber2();
 enum BuildEvent
 {
@@ -104,7 +72,7 @@ CCharString::~CCharString()
     Record(EVENT_DESTROY, this, 0, 0, 0);
 }
 
-CDiskFileWin32::CDiskFileWin32(const CWideString& path, FileAccessType accessType, unsigned long shareMode) : Pathname(0)
+CDiskFileWin32::CDiskFileWin32(const CWideString& path, FileAccessType accessType, unsigned long shareMode) : Pathname((const wchar_t*)0)
 {
     gDiskVtable = *reinterpret_cast<void* const*>(this);
     Record(EVENT_DISK_CONSTRUCT, this, &path, (int)accessType, (int)shareMode);
@@ -128,6 +96,34 @@ const CCharString& CCharString::operator=(const CCharString& other)
 void CDiskFileWin32::Close()
 {
     Record(EVENT_DISK_CLOSE, this, *reinterpret_cast<void* const*>(this), 0, 0);   // the vtable the destructor stored
+}
+
+// The other virtual functions fill the class table only; the row does not call them.
+void CDiskFileWin32::Open(const CWideString&, FileAccessType, unsigned long) {}
+void CDiskFileWin32::Read(void*, long, CASuspendableProcess*) {}
+void CDiskFileWin32::Write(const void*, long, CASuspendableProcess*) {}
+void CDiskFileWin32::SetPosition(long) {}
+void CDiskFileWin32::MovePosition(long) {}
+long CDiskFileWin32::GetPosition() const { return 0; }
+void CDiskFileWin32::SetLength(long) {}
+bool CDiskFileWin32::IsOpen() const { return false; }
+CWideString CDiskFileWin32::GetPathname() const { return CWideString((const wchar_t*)0); }
+CFileInformation CDiskFileWin32::GetFileInformation() { return CFileInformation(); }
+CFileInformation CAFile::GetFileInformation() { return CFileInformation(); }
+CAFile* CDiskFileWin32::Clone() const { return 0; }
+long CAFile::GetAlignment() const { return 1; }
+bool CAFile::IsIOFinished() const { return true; }
+
+CBaseClass::CBaseClass()
+{
+}
+
+CBaseClass::~CBaseClass()
+{
+}
+
+CBaseClassNonCopyable::CBaseClassNonCopyable()
+{
 }
 
 CBaseClassNonCopyable::~CBaseClassNonCopyable()

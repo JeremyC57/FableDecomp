@@ -9,22 +9,10 @@
 #include "engine/CThing.h"
 class CThingPlayerCreature : public CThing { };
 class CBaseObject;
-class CBaseIntelligentPointer { public:               // 8 bytes: vptr + the pointee link
-    virtual void v00();
-    CBaseObject* m_pItem;                           // +0x04
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    void SetPItem(CBaseObject* item);               // 0x00A01B90 (Ego_r.pdb: PAVCBaseObject)
-    CBaseObject* GetPItem() const;                  // 0x00A01B50 (Ego_r.pdb: QBEPAVCBaseObject)
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<const CThing>, vtable 0x01237F1C (RTTI .?AV?$CIntelligentPointer@$$CBVCThing@@@@)
-    virtual void v00();
-    CIntelligentPointer() : CBaseIntelligentPointer() { }
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+class CThing;
 class CPlayer { public:
     const CThingPlayerCreature* PeekPControlledCreature() const;                     // 0x00487DD0
 };

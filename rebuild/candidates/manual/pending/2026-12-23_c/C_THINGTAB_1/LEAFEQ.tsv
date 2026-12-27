@@ -1,0 +1,17 @@
+address	head_leaf	new_leaf	map_old	map_new
+005299a0	?ScalarDeletingDestructor@CThingBuilding@@QAEPAXI@Z	??_GCThingBuilding@@UAEPAXI@Z	?DeleteHelper@CThingBuilding@@QAEXXZ	??3CThing@@KIXPAX@Z
+00529ab0	?CThingHolySite_scalar_deleting_destructor@@YIPAXPAVCThingHolySite@@HI@Z	??_GCThingHolySite@@UAEPAXI@Z	?dtor_scalar_529ad0@@YIXPAVCThingHolySite@@@Z	??1CThingHolySite@@UAE@XZ
+00529ab0	?CThingHolySite_scalar_deleting_destructor@@YIPAXPAVCThingHolySite@@HI@Z	??_GCThingHolySite@@UAEPAXI@Z	?op_delete_4c73b0@@YIXPAVCThingHolySite@@@Z	??3CThing@@KIXPAX@Z
+00529ad0	??1CThingHolySite@@UAE@XZ	??1CThingHolySite@@UAE@XZ
+00529c20	?ModifyHealth@CThingMarker@@QAEXHH@Z	?ModifyHealth@CThingMarker@@UAEXM_N@Z
+00529c30	?ScalarDeletingDestructor@CThingMarker@@QAEPAXI@Z	??_GCThingMarker@@UAEPAXI@Z	?Destroy@CThingMarker@@QAEXXZ	??1CThingGameObject@@UAE@XZ
+00529c30	?ScalarDeletingDestructor@CThingMarker@@QAEPAXI@Z	??_GCThingMarker@@UAEPAXI@Z	?FreeSelf@CThingMarker@@QAEXXZ	??3CThing@@KIXPAX@Z
+00529ca0	?CThingPhysicalSwitch_scalar_deleting_destructor@@YIPAXPAVCThingPhysicalSwitch@@HI@Z	??_GCThingPhysicalSwitch@@UAEPAXI@Z	?CThingPhysicalSwitch_del@@YIXPAX@Z	??3CThing@@KIXPAX@Z
+0052ac10	?Alloc@CThingBuilding@@SIPAVCClass@@XZ	?Alloc@CThingBuilding@@SIPAVCClass@@XZ
+0052ac90	?Alloc@CThingHolySite@@SIPAVCClass@@XZ	?Alloc@CThingHolySite@@SIPAVCClass@@XZ
+0052ad00	?Alloc@CThingMarker@@SIPAVCClass@@XZ	?Alloc@CThingMarker@@SIPAVCClass@@XZ
+0052ad50	?Alloc@CThingPhysicalSwitch@@SIPAVCClass@@XZ	?Alloc@CThingPhysicalSwitch@@SIPAVCClass@@XZ
+0082d1d0	?GetHighlightInfo_slot34@CThingBuilding@@QAE_NPAUSThingHighlightInfo@@@Z	?DrawGetThingDisplayInformation@CThingBuilding@@UBE_NPAVCThingDrawInformation@@@Z	?GetPlayer_00449910@CPlayerManager@@QAEPAVCPlayer@@J@Z	?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z
+00838a00	??1CThingGameObject@@UAE@XZ	??1CThingGameObject@@UAE@XZ
+0083d460	?Create@CThingMarker@@SIPAV1@JABVC3DVector@@ABVCCharString@@@Z	?Create@CThingMarker@@SIPAV1@JABVC3DVector@@ABVCCharString@@@Z
+0083d6d0	??1CThingPhysicalSwitch@@UAE@XZ	??1CThingPhysicalSwitch@@UAE@XZ

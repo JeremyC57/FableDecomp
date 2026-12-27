@@ -1,0 +1,8 @@
+??0?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAE@XZ
+??0C2DVector@@QAE@MM@Z
+??1?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAE@XZ
+??1CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ
+??A?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEAAVCUIMiniMapMarker@CTCInventoryMap@@I@Z
+?TransferBinaryOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCDataOutputStream@@ABVCUIMiniMapMarker@CTCInventoryMap@@@Z
+?begin@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEPAVCUIMiniMapMarker@CTCInventoryMap@@XZ
+?size@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QBEIXZ

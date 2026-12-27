@@ -14,18 +14,29 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 #include "engine/CVertexShaderConstantLayout.h"
+#ifdef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES
+// Opt-in (rows 0x00BDAFF0, 0x00BDB080, 0x00BDB260, 0x00BDB400): the direct base that the type descriptor in Fable.exe names; its constructor is the one that is called.
+#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTBASIC
+#define FABLE_RETAIL_CENGINEVSCONSTANTLAYOUTBASIC
+#endif
+#include "engine/CEngineVSConstantLayoutBasic.h"
+class CEngineVSConstantLayoutRepeatedMesh : public CEngineVSConstantLayoutBasic {
+#else
 class CEngineVSConstantLayoutRepeatedMesh : public CVertexShaderConstantLayout {
+#endif
 public:
     CEngineVSConstantLayoutRepeatedMesh();
+#ifndef FABLE_RETAIL_CENGINEVSCONSTANTLAYOUT_BASES   // implicit in retail: 0x00B3EB90 stores no class table
     virtual ~CEngineVSConstantLayoutRepeatedMesh();
+#endif
     virtual CCharString PeekName() const;
     CShaderConstantRange LightingResults;                                // +0x14c
     CShaderConstantRange MainLightLightingResults;                       // +0x158
     CShaderConstantRange ObjectMatricies;                                // +0x164
     CShaderConstantRange ObjectOffsets;                                  // +0x170
 };
-FABLE_STATIC_ASSERT(sizeof(CEngineVSConstantLayoutRepeatedMesh) == 0x17c);
-FABLE_STATIC_ASSERT(offsetof(CEngineVSConstantLayoutRepeatedMesh, ObjectMatricies) == 0x164);
+FABLE_STATIC_ASSERT_AT(27, sizeof(CEngineVSConstantLayoutRepeatedMesh) == 0x17c);
+FABLE_STATIC_ASSERT_AT(28, offsetof(CEngineVSConstantLayoutRepeatedMesh, ObjectMatricies) == 0x164);
 #else // flattened Ego_r layout (the landed default, unchanged)
 #include <stddef.h>
 #include "rebuild_abi.h"

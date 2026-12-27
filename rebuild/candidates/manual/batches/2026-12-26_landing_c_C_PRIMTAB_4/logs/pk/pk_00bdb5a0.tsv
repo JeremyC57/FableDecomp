@@ -1,0 +1,16 @@
+# leaf ??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00bdaf80	b,c	pickany	34	34	n	n	??0CShaderConstantRange@@QAE@JK@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CShaderConstantRange@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetLightSize@CVertexShaderConstantLayout@@QAEXK@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??4CBaseClass@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineVSConstantLayoutBasic@@UAE@XZ
+EQ	EQ	0098c390	b,c	pickany	30	30	n	n	??_GCShaderConstantRange@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??4CShaderConstantRange@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?SetUser@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?SetLightArray@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?SetLightAttenuations@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?SetLightGlobals@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?SetShadowedSpotlightFalloffTransform@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?SetShadowedSpotlightAttenuation@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?SetShadowedSpotlightColour@CVertexShaderConstantLayout@@QAEXABVCShaderConstantRange@@@Z
+EQ	EQ	00bdb400	b,c	strong	370	370	n	n	??0CEngineVSConstantLayoutLights@@QAE@XZ

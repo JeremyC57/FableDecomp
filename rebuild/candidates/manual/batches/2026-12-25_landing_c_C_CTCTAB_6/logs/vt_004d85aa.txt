@@ -1,0 +1,3 @@
+004d85aa.obj ??_7CTCDNavigationSeed@@6B@ retail 0123b944 slots 30 OK notes 0
+  0 OK 004d85aa ??_ECTCDNavigationSeed@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

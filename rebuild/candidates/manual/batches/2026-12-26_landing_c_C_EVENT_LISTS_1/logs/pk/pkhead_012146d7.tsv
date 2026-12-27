@@ -1,0 +1,14 @@
+# leaf ??1CSoundEmitter@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?GetSoundControls@@YAAAVCSoundControlList@@PBVPKCDeferredBank@@@Z
+EQ	EQ	00c37f40	b,c	pickany	7	7	n	n	??1?$PKCTRList@VCAmbientSource@@@@UAE@XZ
+EQ	EQ	00c38060	a,b,c	pickany	7	7	y	y	??1?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAE@XZ
+EQ	EQ	00c382b0	a2,b,c	pickany	73	73	n	y	??1CAmbientSourceList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L4945
+EQ	EQ	01214738	a2	static	10	-	n	y	__ehhandler$??1CAmbientSourceList@@UAE@XZ
+EQ	EQ	00c38300	b,c	pickany	30	30	n	y	??_GCAmbientSourceList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L4977
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L4978
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L4983
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSoundEmitter@@QAE@XZ

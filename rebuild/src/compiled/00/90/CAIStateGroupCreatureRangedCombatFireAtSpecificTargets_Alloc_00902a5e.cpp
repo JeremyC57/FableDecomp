@@ -7,6 +7,14 @@
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CAISTATEGROUP_CREATURERANGEDCOMBATFIREATSPECIFICTARGETS
+#define FABLE_RETAIL_CAISTATEGROUP_CREATURERANGEDCOMBATFIREATSPECIFICTARGETS_IMPLICIT_CTOR   // R1
+// The deleting destructor of CIntelligentPointer<const CThing> is speed-mode code in Fable.exe (0x0048A4F0), this file is size-mode code.
+#include "engine/CIntelligentPointer.h"
+class CThing;
+#define FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED
+#define FABLE_SPEED_DELETING_DTOR_ITEM const CThing
+#include "engine/CIntelligentPointer_SpeedDeletingDtor.h"
+#define FABLE_RETAIL_CAISTATEGROUP_CREATURERANGEDCOMBATFIREATSPECIFICTARGETS_RTTI_DECLS
 #include "engine/CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets::Alloc()

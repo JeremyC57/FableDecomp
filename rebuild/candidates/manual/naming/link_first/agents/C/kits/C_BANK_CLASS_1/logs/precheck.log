@@ -1,0 +1,39 @@
+[step 0] 00:50:36 +2s
+[step 0b] 00:50:53 +19s
+[step 0e] 00:50:56 +22s
+header snapshot: 283 staged sources / tests (0 new); HDR_AS_HEAD 26 rows
+[step 1] 00:50:59 +25s
+include_gate: 283 changed path(s), 167 includer line(s) (0 not carried, 0 flags_differ); 182 src/compiled include(s) checked in 578 file(s)
+placeholder_gate: 299 staged files, 0 new placeholder identifiers
+[step 1e] 00:51:18 +44s
+header policy: 283 staged sources / tests, 0 gained warnings, 66 notes (HDR_GATE.txt)
+[step 1b] 00:51:19 +45s
+catalog edits 112
+oracle edits 93
+rows: 0; owners: 281
+[step 2] 00:51:21 +47s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 93 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 00:51:32 +58s
+strict headers: 281 rows, 26 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 281 owners, 0 the regrade refuses
+[step 3] 00:51:34 +60s
+table lines 225 to apply; 0 adds already in the table
+{'delete': 107, 'rewitness': 2, 'add': 116} misses 0
+multi-target before 22 after 21 new []
+self_symbols lines added 38 replaced (in-place rows) 158
+descriptive lines added/replaced 106 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 768, now 777; widened or new 0
+respelt selves 168; descriptive lines left on an old spelling 0
+names with several addresses: 21 (HEAD 22)
+[step 3b] 00:51:35 +61s
+# residual binders: 0
+[step 8] 00:53:26 +172s
+moves 158 expected 158
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 00:53:39 +185s
+KIT_C_BANK_CLASS_1_PRECHECK_PASS

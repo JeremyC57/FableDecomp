@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEmbeddedEventTime_006f9130.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEmbeddedEventTime_006f9130.cpp
+@@ -1,6 +1,7 @@
+ // NAnimationEvents::CManager::GetEmbeddedEventTime(ulong,const CCharString&)const -- normalized embedded event time, zero for tiny duration.
+ // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+ // Retail006F9130 length169. A242C0 animation lookup; A269C0 owning stats; A4EAE0 event-time; scalar deleteBFE9BC.
++// Leaf: ?GetEmbeddedEventTime@CManager@NAnimationEvents@@ABEMKABVCCharString@@@Z
+ #define CManager CManagerDonor
+ #include "engine/CManager.h"
+ #undef CManager
+@@ -35,7 +36,8 @@
+ extern const float DELTA_NOTIONAL_ZERO;                 //0129BA3C exactfloat0.0001
+ namespace NAnimationEvents {class CManager { public:
+  unsigned long NativeManagerPrefix;CMeshDataBank* MeshDataBank;
+- float GetEmbeddedEventTime(unsigned long,const CCharString&)const;
++private:
++ float GetEmbeddedEventTime(unsigned long,const CCharString&)const; // private in Ego_r.pdb 0x0071E7B0 and FableWin.pdb
+ };}
+ float NAnimationEvents::CManager::GetEmbeddedEventTime(unsigned long animation,const CCharString& event)const{
+  CCountedPointer<const C3DAnimationStats> stats=MeshDataBank->PeekAnimation(animation)->GetAnimationStats();
+@@ -44,4 +46,4 @@
+   return stats.Data->GetEventTime(event)/duration;
+  }
+  return 0.0f;
+-}
+\ No newline at end of file
++}

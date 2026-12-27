@@ -1,0 +1,80 @@
+addr       parity           behav  name
+004304e0   RELOCATION_MATCH PASS   CUIMiscThingsDef
+00432c40   RELOCATION_MATCH PASS   Alloc
+0045569c   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00457efd   RELOCATION_MATCH PASS   CSpecialAbilitiesDrunkennessDef
+00459407   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045974e   RELOCATION_MATCH PASS   CEngineThemeGroupDef
+0045c2ca   RELOCATION_MATCH PASS   Alloc
+004e38b2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e3b50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00434220   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00455cd1   RELOCATION_MATCH PASS   CMaterialDef
+004e3e2a   RELOCATION_MATCH PASS   CTrapDef
+
+WINS: 12
+  004304e0 RELOCATION_MATCH NUISystem::CUIMiscThingsDef::??0CUIMiscThingsDef@NUISystem@@QAE@XZ
+  00432c40 RELOCATION_MATCH NUISystem::CUIMiscThingsDef::?Alloc@CUIMiscThingsDef@NUISystem@@SIPAVCDefClassBase@@XZ
+  0045569c RELOCATION_MATCH CInventoryCategoryDef::??_GCInventoryCategoryDef@@UAEPAXI@Z
+  00457efd RELOCATION_MATCH CSpecialAbilitiesDrunkennessDef::??0CSpecialAbilitiesDrunkennessDef@@QAE@XZ
+  00459407 RELOCATION_MATCH CCreatureAbilityDef::??_GCCreatureAbilityDef@@UAEPAXI@Z
+  0045974e RELOCATION_MATCH CEngineThemeGroupDef::??0CEngineThemeGroupDef@@QAE@XZ
+  0045c2ca RELOCATION_MATCH CMaterialDef::?Alloc@CMaterialDef@@SIPAVCDefClassBase@@XZ
+  004e38b2 RELOCATION_MATCH CMazeBattleDef::??_GCMazeBattleDef@@UAEPAXI@Z
+  004e3b50 RELOCATION_MATCH CScorpionKingBattleDef::??_GCScorpionKingBattleDef@@UAEPAXI@Z
+  00434220 RELOCATION_MATCH CEngineVideoOptionsDef::??_GCEngineVideoOptionsDef@@UAEPAXI@Z
+  00455cd1 RELOCATION_MATCH CMaterialDef::??0CMaterialDef@@QAE@XZ
+  004e3e2a RELOCATION_MATCH CTrapDef::??0CTrapDef@@QAE@XZ
+addr       parity           behav  name
+004317b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004546f5   RELOCATION_MATCH PASS   Alloc
+0045686d   RELOCATION_MATCH PASS   CHeroPostcardGeneratorDef
+00457f57   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004595e3   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00459767   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e1195   RELOCATION_MATCH PASS   CTavernGameCardBaseDef
+004e39b2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e3dc3   RELOCATION_MATCH PASS   Alloc
+004538cb   RELOCATION_MATCH PASS   CTargetingDef
+004e284b   RELOCATION_MATCH PASS   CFlammableDef
+004e5eec   WARN RELOC_NAME: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ -> 004302cd labelled 'std::list<T_004302cd>::~list'
+004e5eec   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 12
+  004317b0 RELOCATION_MATCH NUISystem::CUIMiscThingsDef::??_GCUIMiscThingsDef@NUISystem@@UAEPAXI@Z
+  004546f5 RELOCATION_MATCH CTargetingDef::?Alloc@CTargetingDef@@SIPAVCDefClassBase@@XZ
+  0045686d RELOCATION_MATCH CHeroPostcardGeneratorDef::??0CHeroPostcardGeneratorDef@@QAE@XZ
+  00457f57 RELOCATION_MATCH CSpecialAbilitiesDrunkennessDef::??_GCSpecialAbilitiesDrunkennessDef@@UAEPAXI@Z
+  004595e3 RELOCATION_MATCH CPlayerDef::??_GCPlayerDef@@UAEPAXI@Z
+  00459767 RELOCATION_MATCH CEngineThemeGroupDef::??_GCEngineThemeGroupDef@@UAEPAXI@Z
+  004e1195 RELOCATION_MATCH CTavernGameCardBaseDef::??0CTavernGameCardBaseDef@@QAE@XZ
+  004e39b2 RELOCATION_MATCH CWaspQueenBattleDef::??_GCWaspQueenBattleDef@@UAEPAXI@Z
+  004e3dc3 RELOCATION_MATCH CFlammableDef::?Alloc@CFlammableDef@@SIPAVCDefClassBase@@XZ
+  004538cb RELOCATION_MATCH CTargetingDef::??0CTargetingDef@@QAE@XZ
+  004e284b RELOCATION_MATCH CFlammableDef::??0CFlammableDef@@QAE@XZ
+  004e5eec RELOCATION_MATCH CTrapDef::??_GCTrapDef@@UAEPAXI@Z
+addr       parity           behav  name
+004317d0   RELOCATION_MATCH PASS   ~CUIMiscThingsDef
+00455572   RELOCATION_MATCH PASS   CInventoryCategoryDef
+00456eed   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045933d   RELOCATION_MATCH PASS   CCreatureAbilityDef
+004596d2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00459a53   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e382c   RELOCATION_MATCH PASS   CMazeBattleDef
+004e3aae   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e5cf2   RELOCATION_MATCH PASS   Alloc
+0045470e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e2869   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 11
+  004317d0 RELOCATION_MATCH NUISystem::CUIMiscThingsDef::??1CUIMiscThingsDef@NUISystem@@UAE@XZ
+  00455572 RELOCATION_MATCH CInventoryCategoryDef::??0CInventoryCategoryDef@@QAE@XZ
+  00456eed RELOCATION_MATCH CCombatDialogueDef::??_GCCombatDialogueDef@@UAEPAXI@Z
+  0045933d RELOCATION_MATCH CCreatureAbilityDef::??0CCreatureAbilityDef@@QAE@XZ
+  004596d2 RELOCATION_MATCH CPlayerMovementDef::??_GCPlayerMovementDef@@UAEPAXI@Z
+  00459a53 RELOCATION_MATCH CEngineThemeDef::??_GCEngineThemeDef@@UAEPAXI@Z
+  004e382c RELOCATION_MATCH CMazeBattleDef::??0CMazeBattleDef@@QAE@XZ
+  004e3aae RELOCATION_MATCH CJackOfBladesBattleDef::??_GCJackOfBladesBattleDef@@UAEPAXI@Z
+  004e5cf2 RELOCATION_MATCH CTrapDef::?Alloc@CTrapDef@@SIPAVCDefClassBase@@XZ
+  0045470e RELOCATION_MATCH CTargetingDef::??_GCTargetingDef@@UAEPAXI@Z
+  004e2869 RELOCATION_MATCH CFlammableDef::??_GCFlammableDef@@UAEPAXI@Z

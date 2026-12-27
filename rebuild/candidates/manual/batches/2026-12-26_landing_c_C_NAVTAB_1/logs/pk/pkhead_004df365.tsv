@@ -1,0 +1,17 @@
+# leaf ?OnInitialActivate@CTCObstacle@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CNavigatorExternalInterface@@QAE@XZ
+NEQ	NEQ	004df532	b,c	pickany	28	29	n	n	??_GCNavigatorExternalInterface@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PBVCSteeringAgent@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PBVCSteeringAgent@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPBVCSteeringAgent@@PBV1@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@PBVCSteeringAgent@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPBVCSteeringAgent@@@std@@YAXPAPBVCSteeringAgent@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPBVCSteeringAgent@@PBV1@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@ABV?$allocator@PBVCSteeringAgent@@@1@PAPBVCSteeringAgent@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPBVCSteeringAgent@@PBV1@@std@@YAXPAPBVCSteeringAgent@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@ABV?$allocator@PBVCSteeringAgent@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPBVCSteeringAgent@@@std@@YAXPAPBVCSteeringAgent@@0@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@ABV?$allocator@PBVCSteeringAgent@@@1@@Z
+EQ	EQ	004df54f	b,c	pickany	5	5	n	n	??1?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CObstacleNavigatorExternalInterface@@QAE@AAVCThing@@@Z
+NEQ	NEQ	004df507	b,c	pickany	28	43	n	y	??_GCObstacleNavigatorExternalInterface@@UAEPAXI@Z

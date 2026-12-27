@@ -1,0 +1,8 @@
+00c23840.obj ??_7?$PKCTRList@UCSoundEvent@@@@6B@ retail 012b39b8 slots 16 OK notes 0
+  BOUND 012b39b8 from the landed bindings; stored by the instruction at 00c23756
+  4 OK 00c23840 ??_E?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z ??_G by name
+  END next table 012b39f8 starts here, stored by the instruction at 00c23866
+00c23840.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

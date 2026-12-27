@@ -1,0 +1,11 @@
+??$GetTC@VCTCKrakenTentacle@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCKrakenTentacle@@@Z
+??D?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QBEABVCKrakenTentacleDef@@XZ
+?Get@?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QBEPBVCKrakenTentacleDef@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetTentacleDef@CTCKrakenTentacle@@QBEABVCKrakenTentacleDef@@XZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z

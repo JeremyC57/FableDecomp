@@ -25,6 +25,9 @@ public:
 #endif
 #ifdef FABLE_RETAIL_PKCBUFFEREDREADER_WAIT_PASS23
  unsigned char _unknown00[4];unsigned char* m_slotOwners;unsigned char _unknown08[0x0c];unsigned long m_slotCount;unsigned char _unknown18[0x30];
+#elif defined(FABLE_RETAIL_LIBPK_WORD_MEMBERS)
+ // Opt-in: 0x00C16F00 has a local reader and no security cookie under /GS. That shows only that no byte array stands here; the unnamed members are unknown.
+ unsigned long _unknown00;unsigned char* m_slotOwners;unsigned long _unknown08[3];unsigned long m_slotCount;unsigned long _unknown18[12];
 #else
  unsigned char _unknown00[0x48];
 #endif

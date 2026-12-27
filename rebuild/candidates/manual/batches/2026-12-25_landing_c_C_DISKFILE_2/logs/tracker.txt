@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0099a6a0	split_fixable	->	agree_pdb	1	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+MOVE	0099aa90	split_fixable	->	agree_pdb	1	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

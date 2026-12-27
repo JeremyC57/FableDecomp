@@ -1,0 +1,7 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@XZ
+??0CCylinder@NBBBMaths@@QAE@ABVC3DVector@@0M@Z
+?GetCylinderRadius@CPhysicalPrimitiveCylinder@NHitLocations@@QBEMABVCThing@@@Z
+?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+?GetRadius@CTCPhysicsBase@@QBEMXZ
+?GetTypeFlags@CThing@@QBEKXZ

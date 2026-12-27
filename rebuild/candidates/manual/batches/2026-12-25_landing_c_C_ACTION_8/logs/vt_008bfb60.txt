@@ -1,0 +1,3 @@
+008bfb60.obj ??_7CCreatureAction_GenericLeaderCommand@@6B@ retail 0127f75c slots 81 OK notes 0
+  0 OK 008c0020 ??_ECCreatureAction_GenericLeaderCommand@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

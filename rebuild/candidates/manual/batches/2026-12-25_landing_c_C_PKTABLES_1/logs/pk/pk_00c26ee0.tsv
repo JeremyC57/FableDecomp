@@ -1,0 +1,9 @@
+# leaf ??_GPKCStreamWorkerThread@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0PKCStreamWorkerThread@@QAE@PAUPKCStreamRequestHandler@@PAVPKCSemaphore@@PAVPKCCriticalSection@@PAV?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAE@XZ
+EQ	EQ	00c27070	b,c	strong	187	187	n	n	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L516
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L517
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L518
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L519
+EQ	EQ	01213389	a2	static	10	-	n	n	__ehhandler$??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z

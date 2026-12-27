@@ -6,10 +6,12 @@ import cmpcopies as C
 sys.path[:0]=[G+'/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit',G+'/tools/decomp_pipeline']; import hdr_gate as H
 P_,_=C.CP.pairs(G,os.environ['CENSUS_CACHE'],addrs=set(rows),ent=C.ent); lead=lambda k: k[2] if isinstance(k[2],str) else (k[2][1] if isinstance(k[2],tuple) else k[2])
 env=dict(os.environ,FABLE_ROOT=G,W=G,FABLE_REPO=G); cat=H.catalog()
+_ce=f'{S}/lanes/CB2/extra/{K}/CATALOG_EDITS.tsv'; FE={q[0]:q[3].split() for q in (l.rstrip('\n').split('\t') for l in open(_ce)) if len(q)>3 and q[1]=='CompilerFlags'} if os.path.exists(_ce) else {}   # the kit's own changes of a row's flags
+flags=lambda a: FE[a] if a in FE else C.fl(a)
 for a in rows:
     src='rebuild/src/compiled/'+C.ent[a]['Source']; e=f'{R}/e/{a}.cpp'; ob=f'{R}/e/{a}.obj'; h=C.cc(a,'head')
     if os.path.exists(ob): os.remove(ob)
-    r=subprocess.run(['python3','-I',C.CC,e,ob]+C.fl(a)+os.environ.get('XF','').split(),capture_output=True,text=True,cwd=G,env=env,timeout=200)
+    r=subprocess.run(['python3','-I',C.CC,e,ob]+flags(a)+os.environ.get('XF','').split(),capture_output=True,text=True,cwd=G,env=env,timeout=200)
     if not os.path.exists(ob): print(a,'COMPILE',(' | '.join(x[-190:] for x in (r.stdout+r.stderr).split('\n') if 'error' in x)[:900]) or (r.stdout+r.stderr)[-900:]); continue
     X,Q=C.sect(h),C.sect(ob); old=P_.get(a+'#self'); o=[v for k,v in X.items() if k[1].startswith('.text') and lead(k)==C.N(old)][0]
     m=lambda v:(v[0],v[3],[q[0] for q in v[4]]); s,y=C.DC.read(ob); raw={C.N(q['name']):q['name'] for q in y if isinstance(q,dict)}

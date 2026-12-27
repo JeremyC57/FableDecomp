@@ -1,0 +1,18 @@
+# leaf ?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33100	b,c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CSalCpuInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?HasMMX@CSalCpuInfo@@SA_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?HasSSE2@CSalCpuInfo@@SA_NXZ
+EQ	EQ	00c3f660	b,c	pickany	18	18	n	n	??0CSalMixerLimiterMMX@@QAE@XZ
+EQ	EQ	00c3f680	a2,b,c	pickany	5	5	n	y	??1CSalMixerLimiterMMX@@UAE@XZ
+EQ	EQ	00c3f690	b,c	pickany	30	30	n	y	??_GCSalMixerLimiterMMX@@UAEPAXI@Z
+EQ	EQ	00c3f7b0	b,c	pickany	18	18	n	n	??0CSalMixerLimiterSSE2@@QAE@XZ
+EQ	EQ	00c3f7d0	b,c	pickany	30	30	n	y	??_GCSalMixerLimiterSSE2@@UAEPAXI@Z
+EQ	EQ	00c3f7f0	a2,b,c	pickany	5	5	n	y	??1CSalMixerLimiterSSE2@@UAE@XZ
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L2100
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L2101
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L2102
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L2103
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L2104
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z

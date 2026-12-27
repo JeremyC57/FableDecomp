@@ -1,0 +1,3 @@
+# leaf ?CalculateMemoryAllocatedByClient@CSimpleMemoryPool_Methods@@QAEKXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?RootArea@CSimpleMemoryPool_Methods@@QAEAAUCArea@@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?CalculateMemoryAllocatedByPool@CSimpleMemoryPool_Methods@@QAEKXZ

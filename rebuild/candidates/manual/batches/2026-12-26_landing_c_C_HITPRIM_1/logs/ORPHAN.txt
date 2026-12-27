@@ -1,0 +1,24 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13750 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 22003 landed candidate objects
+orphan check: preprocessor cache 23217 hits, 100 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 21995 hits (1314 of them thin rows read from their unit), 8 compiled ($S/orphan_cache)
+  ??_7CPhysicalPrimitiveBase@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_GCPhysicalPrimitiveBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBoundingSphere@CPhysicalPrimitiveSphere@@QBEXPAVCThing@@AAVC3DVector@@AAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithFiniteLine@CCylinder@@QBE_NABVC3DVector@@0PAV2@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithTriangle@CCylinder@@QBE_NPBXPAVC3DVector@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@PBXPAVC3DVector@@2J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NPAVCThing@@ABU?$vector@VC3DVector@@@@AAVC3DVector@@2M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveSphere@NHitLocations@@UBE_NABVCThing@@ABU?$vector@VC3DVector@@@@AAVC3DVector@@2M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirstIntersectionWithTriangle@CSphere@@QBE_NABU?$vector@VC3DVector@@@@AAVC3DVector@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTypeAsString@CPhysicalPrimitiveCylinder_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTypeAsString@CPhysicalPrimitiveMesh_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsPosInside@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CPhysicalPrimitiveMesh@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@CPhysicalPrimitiveSphere@@QAEXPAVCMemoryDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@CPhysicalPrimitiveCylinder@@UAEXPAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@CPhysicalPrimitiveMesh@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@CPhysicalPrimitiveSphere@@QAEXPAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,18 @@
+# leaf ??0CResourceList@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFailedAllocationHandler@@UAE@XZ
+EQ	EQ	009d5140	b,c	pickany	31	31	n	y	??_GCFailedAllocationHandler@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+EQ	EQ	00550800	b,c	pickany	7	7	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b,c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CIVCountedPointeeBase@@QAE@ABV0@@Z
+EQ	EQ	009fbec0	b,c	strong	33	33	n	n	??0CResource@@QAE@XZ
+EQ	EQ	009fc550	a2,b,c	strong	30	30	n	y	??1CResource@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CFailedAllocationHandler@@QAE@XZ
+EQ	EQ	009fc5c0	b,c	strong	47	47	n	n	??1CResourceList@@UAE@XZ
+EQ	EQ	009fc690	a2,b,c	strong	103	103	n	n	??1CResourceBank@@UAE@XZ
+EQ	EQ	0046649a	b,c	pickany	57	57	n	n	??0CResource@@QAE@ABV0@@Z
+EQ	EQ	004664ff	c	pickany	28	28	n	y	??_GCResource@@UAEPAXI@Z
+EQ	EQ	009fc700	b,c	pickany	67	67	n	y	??_GCResourceList@@UAEPAXI@Z
+EQ	EQ	009fc5f0	b,c	strong	156	156	n	n	??0CResourceBank@@QAE@XZ
+EQ	EQ	009fc750	b,c	pickany	30	30	n	n	??_GCResourceBank@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?CopyResource@?A0x9aabd643@@YAPAXABVCResource@@@Z

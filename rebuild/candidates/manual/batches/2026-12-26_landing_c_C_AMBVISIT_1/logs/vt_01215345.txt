@@ -1,0 +1,5 @@
+01215345.obj ??_7CVtable_012b4150@@6B@ retail 012b4150 slots 2 OK notes 0
+  BOUND 012b4150 from the landed bindings; stored by the instruction at 00c2aad2, 00c2ab00, 00c2ab40
+  1 OK 00c2ab70 ??_ECVtable_012b4150@@UAEPAXI@Z ??_G by name
+  END next table 012b4158 starts here, stored by the instruction at 00c2aae2
+GATE2 OK

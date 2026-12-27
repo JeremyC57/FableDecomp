@@ -1,0 +1,17 @@
+stand-in 0098abf0 -> 0098d9f0 ??1CIndexedArray_CCharString@@QAE@XZ | home self ??1CNamedShaderTable@@QAE@XZ
+stand-in 009d9a30 -> 00a5d4f0 ?SetVertexFormat@CShaderResource@@QAEXW4EVertexType@@@Z | home self ?AddExclusiveObserver@CObservable@@QAEXPAX@Z
+stand-in 00b2f5d0 -> 00b2f6e0 ??_ECEngineSurfaceCompositionManager@@UAEPAXI@Z | home self ??_GCEngineSurfaceCompositionManager@@UAEPAXI@Z
+stand-in 00b33ae0 -> 00b8fad0 ?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo@@QAEXPAVCEnginePrim | home self ?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo_Methods@@QAEXPAVCEn
+stand-in 00b33ae0 -> 00b8fad0 ?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo@@QAEXPAVCEnginePrim | home self ?RegisterPrimitiveManager@CEnginePrimitiveTypeInfo_Methods@@QAEXPAVCEn
+stand-in 00b38cc0 -> 00b38d10 ??_ECEnginePrimitiveRenderer@@UAEPAXI@Z | home self ??_GCEnginePrimitiveRenderer@@UAEPAXI@Z
+stand-in 00b5fab0 -> 00989bf0 ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ | home self ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsVi
+stand-in 00b5fab0 -> 00989bf0 ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ | home self ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsVi
+stand-in 00b5fab0 -> 00989bf0 ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ | home self ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsVi
+stand-in 00b5fab0 -> 00989bf0 ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ | home self ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsVi
+stand-in 00b5fab0 -> 00989bf0 ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ | home self ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsVi
+stand-in 00b5fab0 -> 00b2fc50 ?RefreshD3DTransforms@CEngineCamera@@QAEXXZ | home self ?RefreshD3DTransforms@CEngineCamera_Methods@@QAEXXZ
+stand-in 00b870a0 -> 00a05840 ?RestoreCaptureBlockAtGlobal@@YIXPAUCRenderStateManagerCaptureView@@@Z | home self ?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ
+stand-in 00b8c790 -> 00b8c7a0 ??_ECEngineBillboardGenerator@@UAEPAXI@Z | home self ??_GCEngineBillboardGenerator@@UAEPAXI@Z
+stand-in 00bca770 -> 00a5d5f0 ?GetVertexShader@CShaderResource@@QBEPAVCVertexShader@@PAV2@ABVCCharSt | home self ?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@
+stand-in 00bcc5f0 -> 00a5d5f0 ?GetVertexShader@CShaderResource@@QBEPAVCVertexShader@@PAV2@ABVCCharSt | home self ?GetVertexShader@CShaderResource@@QBE?AVCVertexShader@@ABVCCharString@
+CALLTARGETS C_SHADERBASE_1: 4485 references, 0 BAD, 0 BAD VALUE, 16 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

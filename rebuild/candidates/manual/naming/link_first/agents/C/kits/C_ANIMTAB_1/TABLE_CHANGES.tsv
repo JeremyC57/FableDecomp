@@ -1,0 +1,37 @@
+action	symbol	target	witness	note
+delete	??0CCreatureAction_SitDown@@QAE@PAVCThing@@PAVCAnimationEntry@@V?$CCountedPointer@UCModeSitBase@@@@@Z	008ab9d0	0090f830	respell_batch C_ANIMTAB_1: every binder of this spelling is respelt (0090f830)
+delete	??0CModeSitBase@@QAE@PAVCThing@@@Z	008d7ca0	0090f830	respell_batch C_ANIMTAB_1: every binder of this spelling is respelt (0090f830)
+delete	??1CListMember_005e3040@@QAE@XZ	005e3040	005e35f0	respell_batch C_ANIMTAB_1: every binder of this spelling is respelt (005e35f0)
+delete	??_7CAnimFilterSit@@6B@	0127261c	0090f830	respell_batch C_ANIMTAB_1: every binder of this spelling is respelt (0090f830)
+delete	??_7CModeSitListen@@6B@	01267bbc	0090f830	respell_batch C_ANIMTAB_1: every binder of this spelling is respelt (0090f830)
+delete	?Cons_val@InnerAlloc@@QAEXPAUPair@@PBU2@@Z	0044fc00	005dbe30	respell_batch C_ANIMTAB_1: every binder of this spelling is respelt (005dbe30)
+delete	?GetRandomAnimFromNameWithFilter@CThing@@QAEPAVCAnimationEntry@@ABVCCharString@@ABVCAnimFilterBase@@@Z	00662ef0	0090f830	respell_batch C_ANIMTAB_1: every binder of this spelling is respelt (0090f830)
+add	??_GCAnimFilterBase@@UAEPAXI@Z	0041cce4	0041cce4	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 0041cce4
+add	?Clone@CAnimComponentFlags@@UBEPAVCAnimComponentBase@@XZ	005db1d0	005db1d0	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005db1d0
+add	?Clone@CAnimComponentTransitionInTime@@UBEPAVCAnimComponentBase@@XZ	005db200	005db200	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005db200
+add	?Clone@CAnimComponentDelayTime@@UBEPAVCAnimComponentBase@@XZ	005db230	005db230	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005db230
+add	?Clone@CAnimComponentCombatHandedness@@UBEPAVCAnimComponentBase@@XZ	005db260	005db260	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005db260
+add	?Clone@CAnimComponentCombatComboChain@@UBEPAVCAnimComponentBase@@XZ	005db2c0	005db2c0	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005db2c0
+add	?Clone@CAnimComponentCombatRecoil@@UBEPAVCAnimComponentBase@@XZ	005db320	005db320	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005db320
+add	?Clone@CAnimComponentCombatMisc@@UBEPAVCAnimComponentBase@@XZ	005db350	005db350	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005db350
+add	?Clone@CAnimComponentFollowingOnAnim@@UBEPAVCAnimComponentBase@@XZ	005db400	005db400	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005db400
+add	?Clone@CAnimComponentSetCreatureMode@@UBEPAVCAnimComponentBase@@XZ	005db430	005db430	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005db430
+add	?Clone@CAnimComponentFollowingOnAnimFilter@@UBEPAVCAnimComponentBase@@XZ	005db460	005db460	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005db460
+add	?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset@@UAEXAAVCMemoryDataInputStream@@@Z	005dbda0	005dbda0	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005dbda0
+add	?TransferBinaryIn@CAnimComponentFollowingOnAnim@@UAEXAAVCMemoryDataInputStream@@@Z	005dbe30	005dbe30	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005dbe30
+add	?Alloc@CAnimComponentTransitionInTime@@UBEPAVCAnimComponentBase@@XZ	005df610	005df610	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005df610
+add	?Alloc@CAnimComponentDelayTime@@UBEPAVCAnimComponentBase@@XZ	005df650	005df650	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005df650
+add	??0CAnimComponentCombatComboChain@@QAE@XZ	005df6b0	005df6b0	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005df6b0
+add	?Alloc@CAnimComponentCombatComboChain@@UBEPAVCAnimComponentBase@@XZ	005df6d0	005df6d0	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005df6d0
+add	?Alloc@CAnimComponentCombatRecoil@@UBEPAVCAnimComponentBase@@XZ	005df710	005df710	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005df710
+add	?Alloc@CAnimComponentSetCreatureMode@@UBEPAVCAnimComponentBase@@XZ	005df840	005df840	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005df840
+add	??0CAnimComponentStrikeResponseAnim@@QAE@XZ	005df900	005df900	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005df900
+add	??_GCAnimComponentStrikeResponseAnim@@UAEPAXI@Z	005e0030	005e0030	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005e0030
+add	??1?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAE@XZ	005e3040	005e3040	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005e3040
+add	??_GCAnimComponentMap@@UAEPAXI@Z	005e35f0	005e35f0	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 005e35f0
+add	??_GCAnimFilterOf3Groups@@UAEPAXI@Z	0073e190	0073e190	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 0073e190
+add	??RCAnimFilterOf3Groups@@UBE_NABVCAnimationEntry@@@Z	0073e1d0	0073e1d0	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 0073e1d0
+add	??1CModeThunderLightningStorm@NCreatureMode@@UAE@XZ	00742930	00742930	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 00742930
+add	??1CModeStandNamed_008cc280@@UAE@XZ	008cc280	008cc280	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 008cc280
+add	?Update@CAIStateGroup_MazeRangedCombat@@UAEXXZ	009551a0	009551a0	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 009551a0
+add	??_GCCreatureAction_ThrowShotObject@@UAEPAXI@Z	009568e0	009568e0	respell_batch C_ANIMTAB_1: the PDB spelling, bound by 009568e0

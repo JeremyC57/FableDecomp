@@ -1,0 +1,4 @@
+# leaf ??0CEngineClothSimulation2DAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z  source_a=yes  
+EQ	EQ	00b81ed0	b,c	pickany	37	37	n	n	??0CEngineClothSimulationAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z
+NEQ	NEQ	00b84190	b,c	pickany	30	75	n	n	??_GCEngineClothSimulationAnimatedMesh@@UAEPAXI@Z
+EQ	EQ	00b841e0	b,c	pickany	30	30	n	y	??_GCEngineClothSimulation2DAnimatedMesh@@UAEPAXI@Z

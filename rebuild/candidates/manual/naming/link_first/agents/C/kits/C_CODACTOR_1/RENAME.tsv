@@ -1,0 +1,6 @@
+old	new	address	note
+??0CVtable_012b5a84@@QAE@XZ	??0CCodaEnvironment@@QAE@XZ	00c3cea0	the self (respell_batch)
+??_7CVtable_012b5a84@@6B@	??_7CCodaEnvironment@@6B@	00c3cea0	the call / reference to 0x012B5A84 (respell_batch)
+??0C3DAnimationUtil@@QAE@XZ	??0CCoda3DSource@@QAE@XZ	00c3d970	the self (respell_batch)
+??0CIcicleData@@QAE@XZ	??0CCodaSource@@QAE@XZ	00c3d970	the call / reference to 0x00C42D60 (respell_batch)
+??_7C3DAnimationUtil@@6B@	??_7CCoda3DSource@@6B@	00c3d970	the call / reference to 0x012B5AB0 (respell_batch)

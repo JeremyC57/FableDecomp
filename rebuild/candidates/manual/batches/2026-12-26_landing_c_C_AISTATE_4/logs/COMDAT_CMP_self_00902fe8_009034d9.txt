@@ -1,0 +1,13 @@
+selection	2	2	same
+size	87	87	same
+value	0	0	same
+bytes	666b873b9a0f6768219ce851ce74a9f18fb2b9e8	666b873b9a0f6768219ce851ce74a9f18fb2b9e8	same
+relocs	7	7	same
+  reloc	+6	type 20	??0CAIStateGroupBase@@QAE@XZ
+  reloc	+11	type 6	??_7CAIStateGroup_JackOfBladesBase@@6B@
+  reloc	+16	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+1b	type 6	??_7?$CIntelligentPointer@VCThing@@@@6B@
+  reloc	+27	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+33	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+3b	type 6	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+IDENTICAL

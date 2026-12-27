@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/78/CTCFlammable_InitFirePoints_007808b0.cpp
++++ b/rebuild/src/compiled/00/78/CTCFlammable_InitFirePoints_007808b0.cpp
+@@ -50,6 +50,11 @@
+ typedef pair<const CCharString,long> EffectStringMapValue;
+ typedef _Rb_tree<CCharString,EffectStringMapValue,_Select1st<EffectStringMapValue>,
+                  less<CCharString>,allocator<EffectStringMapValue> > EffectStringMapTree;
++// The two constructors of the tree, homes 0x00430022 and 0x0043019F (scaffolding like the bodies below).
++template<> inline _Rb_tree_base<EffectStringMapValue,allocator<EffectStringMapValue> >::_Rb_tree_base(const allocator<EffectStringMapValue>& a)
++    : _M_header(allocator<_Rb_tree_node<EffectStringMapValue> >(),(_Rb_tree_node<EffectStringMapValue>*)0) { _M_header._M_data=_M_header.allocate(1); }
++template<> inline EffectStringMapTree::_Rb_tree(const less<CCharString>& c,const allocator<EffectStringMapValue>& a)
++    : _Rb_tree_base<EffectStringMapValue,allocator<EffectStringMapValue> >(a),_M_node_count(0),_M_key_compare(c) { _M_empty_initialize(); }
+ template<> inline void EffectStringMapTree::clear() {
+       if(_M_node_count!=0) {
+         _M_erase(static_cast<_Link_type>(this->_M_header._M_data->_M_parent));

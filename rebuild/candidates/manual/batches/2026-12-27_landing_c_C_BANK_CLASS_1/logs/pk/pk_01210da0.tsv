@@ -1,0 +1,20 @@
+# leaf ??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+EQ	EQ	00c098d0	a2,b,c	pickany	7	7	n	n	??1?$PKCTRList@VCStreamSoundBank@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c09db0	a,a2,b,c	pickany	7	7	y	y	??1?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@VCStreamSoundBank@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c09f10	b,c	pickany	30	30	n	n	??_G?$PKCTRList@VCStreamSoundBank@@@@UAEPAXI@Z
+EQ	EQ	00c0a160	a2,b,c	pickany	73	73	n	y	??1CSoundSystemList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3211
+EQ	EQ	01210ce8	a2	static	10	-	n	y	__ehhandler$??1CSoundSystemList@@UAE@XZ
+EQ	EQ	00c0a470	b,c	pickany	30	30	n	y	??_GCSoundSystemList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRUnkeyedList@VCStreamSoundBank@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c0a530	b,c	pickany	30	30	n	n	??_G?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3257
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCSoundSystemList@?A0x725d1e80@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3284
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3310
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCSoundSystemList@?A0x725d1e80@@YAXXZ

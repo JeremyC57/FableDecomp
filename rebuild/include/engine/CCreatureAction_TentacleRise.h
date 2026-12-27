@@ -20,6 +20,15 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_TentacleRise : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_TENTACLERISE_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+#ifdef FABLE_RETAIL_CCREATUREACTION_TENTACLERISE_INLINE_CTOR
+    CCreatureAction_TentacleRise(CThingCreatureBase& creature) : CCombatActionBase(creature, 250, CSoundPair()) { }
+#else
+    CCreatureAction_TentacleRise(CThingCreatureBase& creature);   // 0x00925250
+#endif
+#endif
 public:
     virtual void FinishAction();                                          // slot 4 0x008CF610 ?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00925C10 ?Clone@CCreatureAction_TentacleRise@@UBEPAVCCreatureActionBase@@XZ
@@ -29,7 +38,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_TentacleRise) == 0x114);
+FABLE_STATIC_ASSERT_AT(32, sizeof(CCreatureAction_TentacleRise) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_TentacleRise {

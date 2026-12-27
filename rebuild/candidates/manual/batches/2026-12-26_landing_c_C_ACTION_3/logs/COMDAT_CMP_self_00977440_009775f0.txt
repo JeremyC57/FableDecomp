@@ -1,0 +1,9 @@
+selection	2	2	same
+size	96	96	same
+value	0	0	same
+bytes	27cb84ba6da965fe01f78d76203884c45c300a26	27cb84ba6da965fe01f78d76203884c45c300a26	same
+relocs	3	3	same
+  reloc	+28	type 20	??3@YAXPAX@Z
+  reloc	+46	type 20	??1CCombatActionBase@@UAE@XZ
+  reloc	+53	type 20	??3@YAXPAX@Z
+IDENTICAL

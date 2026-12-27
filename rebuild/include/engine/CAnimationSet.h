@@ -23,10 +23,22 @@ class CMemoryDataInputStream;
 #endif
 class CAnimationSet {
 public:
+#ifdef FABLE_RETAIL_CANIMATIONSET_CTOR_DECL
+    // Opt-in (row 0x0046A130): the default constructor. Declaration only.
+    CAnimationSet();                                         // 0x005DD2E0
+#endif
+#ifdef FABLE_RETAIL_CANIMATIONSET_ASSIGN_DECL
+    // Opt-in (row 0x004EBBF2): Ego_r.pdb / FableWin.pdb ??4CAnimationSet@@QAEAAV0@ABV0@@Z, called out of line. Declaration only.
+    CAnimationSet& operator=(const CAnimationSet&);          // 0x00471832
+#endif
 #ifdef FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN
     // Opt-in (row 0x005DD440): Ego_r.pdb / FableWin.pdb ?TransferBinaryIn@CAnimationSet@@QAEXAAVCMemoryDataInputStream@@@Z. With it
     // DefaultGroup has its Ego_r.pdb type CDefString (same 4 bytes at +0x1C). Declaration only.
     void TransferBinaryIn(CMemoryDataInputStream&);          // 0x005DD440
+#endif
+#ifdef FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYOUT
+    // Opt-in (row 0x0047367A): Ego_r.pdb / FableWin.pdb ?TransferBinaryOut@CAnimationSet@@QBEXAAVCDataOutputStream@@@Z. Declaration only.
+    void TransferBinaryOut(class CDataOutputStream&) const;  // 0x005DC070
 #endif
 #ifdef FABLE_RETAIL_CANIMATIONSET_ANIMEXISTS
     bool AnimExists(const CCharString&,const CAnimFilterBase&)const;

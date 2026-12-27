@@ -1,38 +1,37 @@
+// behaviour test for 0x004E0A4E: CBoastingPodiumDef::Copy assigns the base part once, then the one member, and leaves the source alone
+// The classes are models without a class table; the assignment of the base is a stub here.
 #include <cstdio>
-
+static int g_baseCopies = 0;
 class CDefClassBase { public:
-    int pad[10];
-    unsigned int field28; // 0x28
-    void Copy(const CDefClassBase* src);
+    unsigned char bytes[0x28];
+    CDefClassBase& operator=(const CDefClassBase& other) { ++g_baseCopies; for (int i = 0; i < 0x28; ++i) bytes[i] = other.bytes[i]; return *this; }
 };
-
 class CBoastingPodiumDef : public CDefClassBase { public:
-    void Copy(const CDefClassBase* src);
+    float HeroOnPodiumRadius;
+    void Copy(const CDefClassBase* other);
 };
-
-static int g_baseCalled = 0;
-void CDefClassBase::Copy(const CDefClassBase* src)
+void CBoastingPodiumDef::Copy(const CDefClassBase* other)
 {
-    g_baseCalled = 1;
-    (void)src;
-}
-
-void CBoastingPodiumDef::Copy(const CDefClassBase* src)
-{
-    CDefClassBase::Copy(src);
-    this->field28 = src->field28;
+    const CBoastingPodiumDef& source = *(const CBoastingPodiumDef*)other;
+    CDefClassBase::operator=(source);
+    HeroOnPodiumRadius = source.HeroOnPodiumRadius;
 }
 
 int main()
 {
-    CBoastingPodiumDef dst;
-    CDefClassBase src;
-    dst.field28 = 0;
-    src.field28 = 0xDEADBEEF;
-    dst.Copy(&src);
-    if (g_baseCalled == 1 && dst.field28 == 0xDEADBEEF)
-        printf("004e0a4e_TEST PASS\n");
-    else
-        printf("FAIL base=%d f28=%08x\n", g_baseCalled, dst.field28);
+    CBoastingPodiumDef a, b;
+    int i;
+    for (i = 0; i < 0x28; ++i) { a.bytes[i] = (unsigned char)(i + 1); b.bytes[i] = 0; }
+    a.HeroOnPodiumRadius = 1.5f;
+    b.HeroOnPodiumRadius = 0.0f;
+    CBoastingPodiumDef before = a;
+    g_baseCopies = 0;
+    b.Copy(&a);
+    int ok = g_baseCopies == 1;
+    for (i = 0; i < 0x28; ++i) if (b.bytes[i] != i + 1 || a.bytes[i] != i + 1) ok = 0;
+    if (b.HeroOnPodiumRadius != a.HeroOnPodiumRadius) ok = 0;
+    if (before.HeroOnPodiumRadius != a.HeroOnPodiumRadius) ok = 0;
+    if (!ok) { std::printf("004e0a4e_TEST FAIL\n"); return 1; }
+    std::printf("004e0a4e_TEST PASS\n");
     return 0;
 }

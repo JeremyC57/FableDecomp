@@ -1,0 +1,19 @@
+SELECTION_CHANGE 00c16730 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDefaultAllocator@@UAEPAXI@Z
+SELECTION_CHANGE 00c19f20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTextEventTriggerVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c19f40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNumericEventTriggerVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c1b6b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GPKCDefaultFileManager@@UAEPAXI@Z
+SELECTION_CHANGE 00c1b970 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCForwardingFileManager@@UAEPAXI@Z
+SELECTION_CHANGE 00c26a80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GPKCWorkerThread@@UAEPAXI@Z
+SELECTION_CHANGE 00c26ee0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GPKCStreamWorkerThread@@UAEPAXI@Z
+SELECTION_CHANGE 00c2bf40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterCreateEntryVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c2bf70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterDestroyEntryVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c33020 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDefaultAudioFile@@UAEPAXI@Z
+SELECTION_CHANGE 00c330c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCForwardingAudioFile@@UAEPAXI@Z
+SELECTION_CHANGE 00c33170 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalBufferBase@@UAEPAXI@Z
+SELECTION_CHANGE 00c34790 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPKRiffReader@@UAEPAXI@Z
+SELECTION_CHANGE 00c366e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientEmitterUpdateVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c36770 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterAddCellVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c37ed0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientSourceUpdateVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c3c600 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCodaRefCounter@@UAEPAXI@Z
+SELECTION_CHANGE 00c3c810 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalBuffer@@UAEPAXI@Z
+SELECTION_CHANGE summary: 146 rows measured, 128 unchanged, 18 changed, 0 not measured

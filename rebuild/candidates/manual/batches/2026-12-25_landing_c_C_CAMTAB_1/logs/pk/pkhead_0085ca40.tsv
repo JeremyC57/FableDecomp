@@ -1,0 +1,6 @@
+# leaf ??_GCPhysicsLeaf_0085ca40@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CSubComponentBase@NCameraModes@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSubComponentBase@NCameraModes@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$scoped_ptr@VCPhysicsForceModelBase@NCameraModes@@@boost@@QAE@PAVCPhysicsForceModelBase@NCameraModes@@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CPhysicsLeaf_0085ca40@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	31	-	n	n	?MakeOne_0085ca40@@YAPAXXZ

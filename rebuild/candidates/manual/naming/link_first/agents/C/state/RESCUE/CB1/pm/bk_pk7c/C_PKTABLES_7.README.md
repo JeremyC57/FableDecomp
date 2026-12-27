@@ -1,0 +1,204 @@
+# C_PKTABLES_7: the mixer, the sound player and the stream instance of the audio library write whole class tables
+
+Account C link-first kit, 129 rows. 78 are edited. The other 51 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+
+## Why
+
+Classes of the audio library (libpk) that build and play streams stood on small local classes at HEAD, most of them with names made up from an address, so their class tables had one slot, or no slot of the right name.
+
+- **`CAudioParamBlock`** is libpk's implementation of `LHA::CMixer`. Its table 0x012B1E84 has nine slots.
+- **`CSoundPlayer`** is libpk's implementation of `LHA::CMusicSystem`. Its table 0x012B2A74 has 13 slots, and so has the table of the interface, 0x012B2A40, which its destructor puts back.
+- **`PKCBinaryDataWriterStream`** (0x012B1B40), the write stream over `LHA::CBinaryDataWriter`, has two slots, like its interface 0x012B1AA0.
+- **`PKCOneShotQueue`**, the queue of one message, has a table of four slots for each of the five messages of a stream instance (0x012B5484, 0x012B5494, 0x012B54A4, 0x012B54B4, 0x012B54C4).
+- **`CCoda3DSource`** (0x012B5AB0) has nine slots and **`CTestToneAudioStream`** (0x012BF014) has six.
+
+## The class tables
+
+Each table was read from Fable.exe, slot by slot; it ends before the first word that is no address of code, or before the next table that code stores. "At HEAD" is the number of slots that the landed rows write.
+
+| Class | Table | Slots in Fable.exe | At HEAD | Now | Rows of the kit that write or store it |
+|---|---|---|---|---|---|
+| `CRequest_00c09110` | 0x012B1AA0 | 2 | not on the list | 2 | 0x00C08D20 0x00C09110 0x00C09860 0x00C09AD0 0x00C09AE0 |
+| `PKCBinaryDataWriterStream` | 0x012B1B40 | 2 | 1 | 2 | 0x00C08D20 0x00C09AE0 |
+| `CAudioParamBlock` | 0x012B1E84 | 9 | 1 | 9 | 0x00C0A9A0 0x00C0B200 |
+| `LHA::CMusicSystem` | 0x012B2A40 | 13 | 1 | 13 | 0x00C16050 0x00C16130 0x00C162C0 |
+| `CSoundPlayer` | 0x012B2A74 | 13 | 1 | 13 | 0x00C16050 0x00C16130 0x00C162C0 |
+| `PKCOneShotQueue<CInstanceFinalMessage>` | 0x012B5484 | 4 | 1 | 4 | 0x00C39D30 |
+| `PKCOneShotQueue<CInstanceFormatMessage>` | 0x012B5494 | 4 | 1 | 4 | 0x00C39F10 |
+| `PKCOneShotQueue<CInstanceFrameMessage>` | 0x012B54A4 | 4 | 1 | 4 | 0x00C3A110 |
+| `PKCOneShotQueue<SInstanceStartMessage>` | 0x012B54B4 | 4 | 1 | 4 | 0x00C3A310 |
+| `PKCOneShotQueue<CInstanceStopMessage>` | 0x012B54C4 | 4 | 1 | 4 | 0x00C3A520 |
+| `CCoda3DSource` | 0x012B5AB0 | 9 | 4 | 9 | 0x00C3DB80 |
+| `CTestToneAudioStream` | 0x012BF014 | 6 | 1 | 6 | 0x00C73EF0 0x00C73F80 |
+
+The deleting destructor's slot holds a `??_E` name in our objects and the deleting destructor in Fable.exe: VC7.1 writes the table that way and the linker takes the `??_G` function for it.
+
+Slots:
+
+- `CRequest_00c09110` 0x012B1AA0: 0 0x00BFEA08, 1 0x00C09860
+- `PKCBinaryDataWriterStream` 0x012B1B40: 0 0x00C088B0, 1 0x00C09AE0
+- `CAudioParamBlock` 0x012B1E84: 0 0x00C0B380, 1 0x00C0AF90, 2 0x00C0B060, 3 0x00C0AA10, 4 0x00C0AA40, 5 0x00C0AB60, 6 0x00C0AAD0, 7 0x00C0AC00, 8 0x00C0AC30
+- `LHA::CMusicSystem` 0x012B2A40: 0 0x00C15A50, 1 0x00BFEA08, 2 0x00BFEA08, 3 0x00BFEA08, 4 0x00BFEA08, 5 0x00BFEA08, 6 0x00BFEA08, 7 0x00BFEA08, 8 0x00BFEA08, 9 0x00BFEA08, 10 0x00BFEA08, 11 0x00BFEA08, 12 0x00BFEA08
+- `CSoundPlayer` 0x012B2A74: 0 0x00C162C0, 1 0x00C161A0, 2 0x00C15CD0, 3 0x00C15E30, 4 0x00C15EA0, 5 0x00C15F10, 6 0x00C15D50, 7 0x00C15F30, 8 0x00C15F60, 9 0x00C15F90, 10 0x00C15FC0, 11 0x00C15FF0, 12 0x00C16020
+- `PKCOneShotQueue<CInstanceFinalMessage>` 0x012B5484: 0 0x00C39D50, 1 0x00C39E20, 2 0x00C39EF0, 3 0x00C39F00
+- `PKCOneShotQueue<CInstanceFormatMessage>` 0x012B5494: 0 0x00C39F30, 1 0x00C3A010, 2 0x00C3A0F0, 3 0x00C3A100
+- `PKCOneShotQueue<CInstanceFrameMessage>` 0x012B54A4: 0 0x00C3A130, 1 0x00C3A210, 2 0x00C3A2F0, 3 0x00C3A300
+- `PKCOneShotQueue<SInstanceStartMessage>` 0x012B54B4: 0 0x00C3A330, 1 0x00C3A420, 2 0x00C3A500, 3 0x00C3A510
+- `PKCOneShotQueue<CInstanceStopMessage>` 0x012B54C4: 0 0x00C3A540, 1 0x00C3A610, 2 0x00C3A6E0, 3 0x00C3A6F0
+- `CCoda3DSource` 0x012B5AB0: 0 0x00C3D910, 1 0x00C3D990, 2 0x00C3CFB0, 3 0x00C41060, 4 0x00C44170, 5 0x00C412D0, 6 0x00C41880, 7 0x00C418A0, 8 0x00C418C0
+- `CTestToneAudioStream` 0x012BF014: 0 0x00C73F80, 1 0x00C73EB0, 2 0x00C73EC0, 3 0x00C73F10, 4 0x00C73ED0, 5 0x00C73EE0
+
+**Rows outside the kit that hold one of these tables and are still wrong:**
+
+None.
+
+No landed row outside the kit holds one of these tables with a wrong slot.
+
+## What changes in the code
+
+- **The mixer.** The eight functions of 0x012B1E84 that had other names take name, order and prototype from the class record of `LHA::CMixer` in both PDBs; the ninth, `SetPitchSendFader`, was at HEAD a function of a game class.
+- **The sound player.** Constructor 0x00C16050, destructor 0x00C16130, `Play` 0x00C161A0 and `Stop` 0x00C15CD0 stand on the class of the new header libpk/CSoundPlayer.h. The names of the slots are those of `LHA::CMusicSystem`. The helpers `GetGain`, `UpdateGain` and `UpdatePitch` had names of game classes at HEAD. The deleting destructor 0x00C162C0 is a thin row of the destructor's file.
+- **The two streams of the player.** The player owns a `CInstanceManager` (the name stands in libpk's trace text), and that holds two `CInstance`. Constructor and destructor of both classes (0x00C2D2F0, 0x00C2D3B0, 0x00C39130, 0x00C38B20) use the new headers libpk/CInstanceManager.h and libpk/CInstance.h.
+- **The five channels of a stream instance.** Each channel is a queue of one message with a mailbox. The constructors of the queues, their four virtual functions and the constructors of the mailboxes and channels stand on two shared templates and classes, so that the five tables have all four slots.
+- **The frame that a stream instance holds** is a `CCodaFrame` of the landed header libpk/CCodaFrameStreamer.h; the destructor of the instance no longer casts itself to a local class.
+- **`CCoda3DSource`.** Its slots 1 and 5 take the names that the sister class `CCoda2DSource` has: `Is3D` 0x00C3D990 and `GetEffectiveGain` 0x00C412D0.
+- **The test tone.** The stream that plays a tone of 440 Hz takes the six slots of the interface `IAudioStream`.
+
+## Names
+
+The names of the slots of `LHA::CMixer` and `LHA::CMusicSystem` are those of the class records in FableWin.pdb and Ego_r.pdb. libpk itself has no PDB record and no RTTI, so the names of its own classes are descriptive; rebuild/oracles/descriptive_names.tsv has a line for each function. No address has two names, and no name stands on two addresses.
+
+`CCoda3DSource::Is3D` is a name of the GameCODA library (CODAApi.lib, symbol only). `CCoda3DSource::GetEffectiveGain` rests on the sister function of `CCoda2DSource`, 0x00C445B0, in the same slot of its table.
+
+Renamed functions of the kit:
+
+- 0x00C088B0 `PKCBinaryDataWriterStream::Write` (at HEAD `?Invoke@CVtable_012b1b40@@UAEXXZ`)
+- 0x00C08D20 `PKCBinaryDataWriterStream::PKCBinaryDataWriterStream` (at HEAD `??0CVtable_012b1b40@@QAE@PAX@Z`)
+- 0x00C09AD0 `PKCBinaryDataWriterStream::~PKCBinaryDataWriterStream` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C09AE0 `PKCBinaryDataWriterStream's scalar::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c09ae0@T@@QAEPAXI@Z`)
+- 0x00C0AA10 `CAudioParamBlock::GetGainSendFaderCount` (at HEAD `?GetElementCount@CAudioObject_00c0aa10@@QAEJXZ`)
+- 0x00C0AA40 `CAudioParamBlock::SetGainSendFaderName` (at HEAD `?SetName@CNameTable_00c0aa40@@QAEXKPBD@Z`)
+- 0x00C0AAD0 `CAudioParamBlock::GetPitchSendFader` (at HEAD `?GetElement@CCombatAbilityDef_00c0aad0@@QAEMK@Z`)
+- 0x00C0AB60 `CAudioParamBlock::SetPitchSendFader` (at HEAD `?SetElement@CCombatAbilityDef_00c0ab60@@QAEXKM@Z`)
+- 0x00C0AC00 `CAudioParamBlock::GetPitchSendFaderCount` (at HEAD `?GetSecondTableCount@CAudioObject_00c0ac00@@QAEJXZ`)
+- 0x00C0AC30 `CAudioParamBlock::SetPitchSendFaderName` (at HEAD `?SetName@CNameTable_00c0ac30@@QAEXKPBD@Z`)
+- 0x00C0AF90 `CAudioParamBlock::GetGainSendFader` (at HEAD `?GetGainTarget@CAudioParamBlock@@UAEMK@Z`)
+- 0x00C0B060 `CAudioParamBlock::GetInstantaneousGainSendFader` (at HEAD `?GetGainValue@CAudioParamBlock@@UAEMK@Z`)
+- 0x00C0B380 `CAudioParamBlock::SetGainSendFader` (at HEAD `?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z`)
+- 0x00C15A70 `CSoundPlayer::GetGain` (at HEAD `?ApplyScaledOwnerValue@CUnattributed_00c15a70@@QAEXXZ`)
+- 0x00C15B90 `CSoundPlayer::UpdateGain` (at HEAD `?Update@CTCGraphicAppearanceSprite_00c15b90@@QAEXXZ`)
+- 0x00C15C00 `CSoundPlayer::UpdatePitch` (at HEAD `?Update@CTCGraphicAppearanceSprite_00c15c00@@QAEXXZ`)
+- 0x00C16050 `CSoundPlayer::CSoundPlayer` (at HEAD `??0C3DMeshObject_00c16050@@QAE@PAUCMeshOwner_00c16050@@PBUCMeshDesc_00c16050@@PAX@Z`)
+- 0x00C16130 `CSoundPlayer::~CSoundPlayer` (at HEAD `??1CAInputProcess_00c16130@@QAE@XZ`)
+- 0x00C161A0 `CSoundPlayer::Play` (at HEAD `?LoadVolumeData@CMesh_00c161a0@@QAEXPBUCBuffer_00c161a0@@PBUCVolumeSource_00c161a0@@@Z`)
+- 0x00C16280 `CInstanceManager's scalar::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C162C0 `CSoundPlayer's scalar::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c162c0@T@@QAEPAXI@Z`)
+- 0x00C167C0 `PKCWideString::~PKCWideString` (at HEAD `?ReleaseAndFreeBuffer_00c167c0@@YIXPAUCActiveFile@@@Z`)
+- 0x00C2D1A0 `SThemeRequest::SThemeRequest` (at HEAD `??0SPKVoiceSettings@@QAE@XZ`)
+- 0x00C2D1E0 `CInstanceManager::SetScale` (at HEAD `?SetBanksUpdateStatus@CFontBankStateBlock@@QAEXJ@Z`)
+- 0x00C2D2F0 `CInstanceManager::CInstanceManager` (at HEAD `??0C3DMeshVolume_00c2d2f0@@QAE@PAXPBUC3DVector_00c2d2f0@@0000@Z`)
+- 0x00C2D3B0 `CInstanceManager::~CInstanceManager` (at HEAD `??1CArtResourceSet_00c2d3b0@@QAE@XZ`)
+- 0x00C38A40 `CInstance::Query` (at HEAD `?ReceiveStatus@CStreamPlayer_00c38a40@@QAE_NPA_NPAUCStreamRange_00c38a40@@@Z`)
+- 0x00C38AC0 `CInstance::Current` (at HEAD `?ReceiveMessage@CMessageReceiver_00c38ac0@@QAEJXZ`)
+- 0x00C38AF0 `CInstance::Stop` (at HEAD `?CComponent_GetCurrentState@@YIPAUCUIState@@PAUCComponent@@@Z`)
+- 0x00C38B10 `CInstance::Final` (at HEAD `?Final@CActivationReceptor_00c38b20@@QAEXXZ`)
+- 0x00C38B20 `CInstance::~CInstance` (at HEAD `??1CActivationReceptor_00c38b20@@QAE@XZ`)
+- 0x00C39130 `CInstance::CInstance` (at HEAD `??0CActivationReceptor_00c38b20@@QAE@XZ`)
+- 0x00C39290 `CInstanceFinalMailbox::CInstanceFinalMailbox` (at HEAD `??0CScriptEntry_00c39290@@QAE@PAX0@Z`)
+- 0x00C39450 `CInstanceFormatMailbox::CInstanceFormatMailbox` (at HEAD `??0CScriptEntry_00c39450@@QAE@PAX0@Z`)
+- 0x00C39610 `CInstanceFrameMailbox::CInstanceFrameMailbox` (at HEAD `??0CScriptEntry_00c39610@@QAE@PAX0@Z`)
+- 0x00C397D0 `CInstanceStartMailbox::CInstanceStartMailbox` (at HEAD `??0CScriptEntry_00c397d0@@QAE@PAX0@Z`)
+- 0x00C39990 `CInstanceStopMailbox::CInstanceStopMailbox` (at HEAD `??0CScriptEntry_00c39990@@QAE@PAX0@Z`)
+- 0x00C39D30 `PKCOneShotQueue<CInstanceFinalMessage>::PKCOneShotQueue` (at HEAD `??0CUnprovenBase_00c39d30@@QAE@XZ`)
+- 0x00C39EF0 `PKCOneShotQueue<CInstanceFinalMessage>::HasValue` (at HEAD `?IsMemberNotNull_00c39ef0@T@@QAE_NXZ`)
+- 0x00C39F00 `PKCOneShotQueue<CInstanceFinalMessage>::Count` (at HEAD `?GetIntMember_00c39f00@T@@QAEHXZ`)
+- 0x00C39F10 `PKCOneShotQueue<CInstanceFormatMessage>::PKCOneShotQueue` (at HEAD `??0CSlotTable_00c39f10@@QAE@XZ`)
+- 0x00C3A0F0 `PKCOneShotQueue<CInstanceFormatMessage>::HasValue` (at HEAD `?IsMemberNotNull_00c3a0f0@T@@QAE_NXZ`)
+- 0x00C3A100 `PKCOneShotQueue<CInstanceFormatMessage>::Count` (at HEAD `?GetIntMember_00c3a100@T@@QAEHXZ`)
+- 0x00C3A110 `PKCOneShotQueue<CInstanceFrameMessage>::PKCOneShotQueue` (at HEAD `??0CSlotTable_00c3a110@@QAE@XZ`)
+- 0x00C3A2F0 `PKCOneShotQueue<CInstanceFrameMessage>::HasValue` (at HEAD `?IsMemberNotNull_00c3a2f0@T@@QAE_NXZ`)
+- 0x00C3A300 `PKCOneShotQueue<CInstanceFrameMessage>::Count` (at HEAD `?GetIntMember_00c3a300@T@@QAEHXZ`)
+- 0x00C3A310 `PKCOneShotQueue<SInstanceStartMessage>::PKCOneShotQueue` (at HEAD `??0CSlotTable_00c3a310@@QAE@XZ`)
+- 0x00C3A330 `PKCOneShotQueue<SInstanceStartMessage>::Take` (at HEAD `?Pop@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEPAUSInstanceStartMessage@@PAU2@@Z`)
+- 0x00C3A420 `PKCOneShotQueue<SInstanceStartMessage>::Put` (at HEAD `?Push@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEXPBUSInstanceStartMessage@@@Z`)
+- 0x00C3A500 `PKCOneShotQueue<SInstanceStartMessage>::HasValue` (at HEAD `?IsMemberNotNull_00c3a500@T@@QAE_NXZ`)
+- 0x00C3A510 `PKCOneShotQueue<SInstanceStartMessage>::Count` (at HEAD `?GetIntMember_00c3a510@T@@QAEHXZ`)
+- 0x00C3A520 `PKCOneShotQueue<CInstanceStopMessage>::PKCOneShotQueue` (at HEAD `??0CUnprovenBase_00c3a520@@QAE@XZ`)
+- 0x00C3A6E0 `PKCOneShotQueue<CInstanceStopMessage>::HasValue` (at HEAD `?IsMemberNotNull_00c3a6e0@T@@QAE_NXZ`)
+- 0x00C3A6F0 `PKCOneShotQueue<CInstanceStopMessage>::Count` (at HEAD `?GetIntMember_00c3a6f0@T@@QAEHXZ`)
+- 0x00C3A7A0 `CInterpolatedFloat::~CInterpolatedFloat` (at HEAD `?M@C00c3a7a0@@QAEXXZ`)
+- 0x00C3D990 `CCoda3DSource::Is3D` (at HEAD `?ReturnTrue_00c3d990@T@@QAE_NXZ`)
+- 0x00C412D0 `CCoda3DSource::GetEffectiveGain` (at HEAD `?GetEffectiveGain@CLibpkObject1D8@@UAEMXZ`)
+- 0x00C48290 `CASyncDecoder::~CASyncDecoder` (at HEAD `??1CAInputProcess_00c48290@@QAE@XZ`)
+- 0x00C73EB0 `CTestToneAudioStream::GetLength` (at HEAD `?GetLength@CVtable_012bf014@@UAEJXZ`)
+- 0x00C73EC0 `CTestToneAudioStream::Seek` (at HEAD `?Seek@CVtable_012bf014@@UAEJK_N@Z`)
+- 0x00C73ED0 `CTestToneAudioStream::GetRate` (at HEAD `?GetIntMember_00c73ed0@T@@QAEHXZ`)
+- 0x00C73EE0 `CTestToneAudioStream::GetState` (at HEAD `?GetIntMember_00c73ee0@T@@QAEHXZ`)
+- 0x00C73EF0 `CTestToneAudioStream::CTestToneAudioStream` (at HEAD `??0CVtable_012bf014@@QAE@J@Z`)
+- 0x00C73F10 `CTestToneAudioStream::Read` (at HEAD `?Read@CVtable_012bf014@@UAEJPAUSAudioBuffer@@K@Z`)
+- 0x00C73F80 `CTestToneAudioStream::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c73f80@T@@QAEPAXI@Z`)
+
+## Headers
+
+New: libpk/CInstance.h (the instance, its five channels, `CASyncDecoder` and `CInterpolatedFloat`), libpk/CInstanceManager.h (with `SThemeRequest`), libpk/CSoundPlayer.h, libpk/PKCBinaryDataWriterStream.h (moved out of libpk/CSoundSystemOwner.h, with the interface), libpk/PKCOneShotQueue.h and libpk/PKCWideString.h.
+
+Changed, by switches that are off by default: libpk/CAudioParamBlock.h gets FABLE_RETAIL_AUDIOPARAMBLOCK_TABLE, libpk/CSoundSystemOwner.h FABLE_RETAIL_CSOUNDPLAYER_CLASS, libpk/CInstanceMailboxes.h FABLE_RETAIL_CINSTANCEMAILBOX_CTOR, libpk/IAudioStream.h FABLE_RETAIL_LIBPK_TESTTONE_MEMBERS, libpk/PKCAutoDeleteArray.h FABLE_RETAIL_PKCAUTODELETEARRAY_CTOR_DECL, engine/CCoda3DSource.h FABLE_RETAIL_CCODA3DSOURCE_EFFECTIVEGAIN and engine/CString.h FABLE_RETAIL_CSTRING_DEFAULT_CTOR_DECL.
+
+Changed without a switch: libpk/CSoundSystemOwner.h includes the write stream from its own header, and the class of the stream gets its name. Every row that includes it is in the check of the includers.
+
+The kit uses headers of C_PKLISTS_1, C_PKTABLES_2, C_PKLISTS_2, C_PKTABLES_3, C_BANKREC_1, C_PKTABLES_5, C_PKLISTS_3, C_SOUNDMGR_1 and C_PKTABLES_4, which land before it.
+
+The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
+
+## Compiler flags
+
+4 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C08D20, 0x00C09AD0, 0x00C09AE0, 0x00C162C0.
+
+Four rows get the flags /O2 /Oy /W3 /EHsc of the file they stand in. 0x00C08D20, 0x00C09AD0 and 0x00C09AE0 stand in the file of `CSoundSystem::ExtractMetaData` 0x00C09110, which builds the write stream on its stack and destroys it in its unwind code. 0x00C162C0 stands in the file of the destructor 0x00C16130. None of the four has an EH frame of its own.
+
+The own function of each of these rows is byte-equal to Fable.exe with the flag, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
+
+## Callers
+
+OPEN_CALLERS.tsv names the landed callers outside the kit that bind another name for a function of this kit, and the functions that a row of this kit calls by a stand-in name. All of these names stood there at HEAD.
+
+## Thin rows
+
+These rows include the file that emits their function, and have no code of their own:
+
+- 0x00C09AE0 of 0x00C08D20
+- 0x00C09860, 0x00C09AD0 of 0x00C09110
+- 0x00C162C0 of 0x00C16130
+- 0x00C3A700, 0x00C3A720, 0x00C3A740, 0x00C3A760, 0x00C3A780 of 0x00C39130
+- 0x00C73F80 of 0x00C73EF0
+
+## Proof
+
+- **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
+- **Tables.** @@TABLES@@
+- **Copies that the rows use.** @@COPIES@@
+- **Copies outside the kit (step 6b).** @@OUTSIDE@@
+- **Selection change (step 7d).** @@SELG@@
+- **Step 7b (owner link).** @@STEP7B@@
+- **Tests.** @@TESTS@@
+- **Rows that include the headers or a changed source (--headers).** @@INCL@@
+- **Local models.** @@LOCALS@@
+
+**Names closed.** @@MOVES@@
+
+**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+
+**Signature check** (pdb_sig_check.py): @@SIGS@@
+
+**LEFT.tsv.** @@LEFTX@@
+
+**Open work.** - The interface of the write stream (0x012B1AA0) keeps its name with an address here, `CRequest_00c09110`; it gets its one name, `PKSerialiseCWriter`, in the kit C_BANK_CLASS_1, together with 0x00C172F0, 0x00C17820 and 0x00C31990.
+- 0x00C48430 and 0x00C48560, two functions of `CASyncDecoder` that the destructor of the instance calls, keep the names they have at HEAD.
+- 0x00C09830, the deleting destructor of the mixer (nothing in Fable.exe refers to it), still calls 0x00C0A9A0 by a stand-in name, as at HEAD.
+
+**Not checked.** The game was not run.
+
+## Landing
+
+- Queue subject: land: the mixer, the sound player and the stream instance of the audio library write whole class tables, 129 rows
+- Body: 129 rows, 78 of them edited. The mixer, the sound player, the stream instance with its five message queues, the 3D source, the write stream and the test tone of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The slots of the mixer and of the sound player have the names of LHA::CMixer and LHA::CMusicSystem from both PDBs; the other names are descriptive, since the library has no PDB. 4 rows get the /EHsc flag of the file they stand in.

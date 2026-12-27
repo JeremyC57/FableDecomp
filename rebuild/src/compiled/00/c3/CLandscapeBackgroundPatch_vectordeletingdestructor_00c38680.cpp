@@ -1,15 +1,8 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c38470(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c38470(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
+// CSoundAtmosChannel::`scalar deleting destructor'(unsigned int) -- runs the destructor 0x00C38470 and frees the object when bit 0 of the flags is set
+// Leaf: ??_GCSoundAtmosChannel@@UAEPAXI@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38680, 30 bytes.
+// Identity: slot 3 of LHA::CChannel (type records of FableWin.pdb and Ego_r.pdb), here table 0x012B53B0; the class name CSoundAtmosChannel is descriptive.
+// Naming (kit C_ATMOS_1, 2026-12-26): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
+// Option S thin row (no home change): the unit of 0x00C38570 emits this function.
+#include "../src/compiled/00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570.cpp"

@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_TeleportOut@@QAE@AAVCThingCreatureBase@@AAVC3DVector@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008be130	b,c	pickany	30	30	n	y	??_GCCreatureAction_TeleportOut@@UAEPAXI@Z

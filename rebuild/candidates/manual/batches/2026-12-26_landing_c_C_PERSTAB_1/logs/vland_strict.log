@@ -1,0 +1,31 @@
+addr       parity           behav  name
+004b05c0   RELOCATION_MATCH PASS   TransferBoasts
+00795300   WARN RELOC_NAME: ??$?0VCThingCreatureBase@@@?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@AAV0@@Z -> 0078e5b0 labelled 'CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer'
+00795300   RELOCATION_MATCH PASS   FrameUpdate
+00cdcf60   RELOCATION_MATCH PASS   TransferOut
+
+WINS: 3
+  004b05c0 RELOCATION_MATCH CQuestManager::?TransferBoasts@CQuestManager@@QAEXAAVCPersistContext@@@Z
+  00795300 RELOCATION_MATCH CTCUnholyPower::?FrameUpdate@CTCUnholyPower@@UAEXXZ
+  00cdcf60 RELOCATION_MATCH _unattributed::?TransferOut@?$CPersistContext_TransferableComponent@W4EPlaceInHeroSouls@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+addr       parity           behav  name
+004b85d0   RELOCATION_MATCH PASS   TransferBinaryIn
+00b0d360   RELOCATION_MATCH PASS   DatabaseSerialise
+007934f0   WARN RELOC_NAME: ??0PerCreatureInfo@CTCDivineWrath@@QAE@ABU01@@Z -> 0078e4a0 labelled 'SIcicleRecord_0078e4a0::SIcicleRecord_0078e4a0'
+007934f0   RELOCATION_MATCH PASS   operator[]
+
+WINS: 3
+  004b85d0 RELOCATION_MATCH _unattributed::?TransferBinaryIn@?$CPersistTraits@H@@QAEXAAVCMemoryDataInputStream@@AAH@Z
+  00b0d360 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?DatabaseSerialise@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  007934f0 RELOCATION_MATCH DivineWrathCreatureMap::??A?$map@PAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@U?$less@PAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@5@@std@@QAEAAUPerCreatureInfo@CTCDivineWrath@@ABQAVCThingCreatureBase@@@Z
+addr       parity           behav  name
+0078fd60   WARN RELOC_NAME: ?erase@?$map@PAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@U?$less@PAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@5@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@2@@2@@Z -> 00792640 labelled '_global::CCreatureGroupCrowd_RemoveAt'
+0078fd60   WARN RELOC_NAME: ??$?0VCThingCreatureBase@@@?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@AAV0@@Z -> 0078e5b0 labelled 'CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer'
+0078fd60   RELOCATION_MATCH PASS   FrameUpdate
+00b1a870   RELOCATION_MATCH PASS   DatabaseSerialise
+00798330   RELOCATION_MATCH PASS   operator[]
+
+WINS: 3
+  0078fd60 RELOCATION_MATCH CTCDivineWrath::?FrameUpdate@CTCDivineWrath@@UAEXXZ
+  00b1a870 RELOCATION_MATCH NParticleEngine::CPSCLight::?DatabaseSerialise@CPSCLight@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  00798330 RELOCATION_MATCH UnholyPowerCreatureMap::??A?$map@PAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@U?$less@PAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@5@@std@@QAEAAUPerCreatureInfo@CTCUnholyPower@@ABQAVCThingCreatureBase@@@Z

@@ -1,0 +1,40 @@
+diff --git a/rebuild/tests/00/65/NPlayerGuiCDrawAbilityButtons_CDrawAbilityButtons_00651a7e_test.cpp b/rebuild/tests/00/65/NPlayerGuiCDrawAbilityButtons_CDrawAbilityButtons_00651a7e_test.cpp
+index ef790df..5814492 100644
+--- a/rebuild/tests/00/65/NPlayerGuiCDrawAbilityButtons_CDrawAbilityButtons_00651a7e_test.cpp
++++ b/rebuild/tests/00/65/NPlayerGuiCDrawAbilityButtons_CDrawAbilityButtons_00651a7e_test.cpp
+@@ -1,4 +1,7 @@
+ #include <cstdio>
++#include <vector>
++struct CDrawBase;
++typedef std::vector<CDrawBase*> CDrawList;   // the real second parameter: std::vector<CDrawBase*>&
+ // Behaviour test for 00651a7e.
+ 
+ class CPlayerGui { public: int id; };
+@@ -8,7 +11,7 @@ struct CRetailEmitterVector { void* m_pFirst; void* m_pLast; void* m_pEnd; unsig
+ class CFadeInFadeOutBase { public: int built; CFadeInFadeOutBase() : built(1) { } };
+ struct CDrawBase {
+     CPlayerGui* PlayerGui; void* DrawList; CRetailHandleVector PrimitiveHandles;
+-    CDrawBase(CPlayerGui* gui, void* list) : PlayerGui(gui), DrawList(list) { }
++    CDrawBase(CPlayerGui& gui, CDrawList& list) : PlayerGui(&gui), DrawList(&list) { }
+     virtual ~CDrawBase() { }
+ };
+ 
+@@ -22,15 +25,15 @@ static CPlayerGuiDef* PeekGuiDef() { return &g_def; }
+ class CEnginePrimitiveHandle { public: void* Data; CEnginePrimitiveHandle() : Data(0) { } };
+ struct CDrawAbilityButtons : CDrawBase {
+     long Columns; CEnginePrimitiveHandle BackgroundPrimitiveHandle, InteractBorderPrimitiveHandle; void* Special; CRetailEmitterVector Effects;
+-    CDrawAbilityButtons(CPlayerGui* gui, void* drawList)
++    CDrawAbilityButtons(CPlayerGui& gui, CDrawList& drawList)
+         : CDrawBase(gui, drawList), Columns(3), BackgroundPrimitiveHandle(), InteractBorderPrimitiveHandle(), Special(0), Effects()
+     { Effects.Resize((long)(PeekGuiDef()->last - PeekGuiDef()->first)); }
+ };
+ int main()
+ {
+     g_def.first = g_effects; g_def.last = g_effects + 4;
+-    CPlayerGui gui;
+-    CDrawAbilityButtons b(&gui, 0);
++    CPlayerGui gui; CDrawList list;
++    CDrawAbilityButtons b(gui, list);
+     int ok = b.Columns == 3 && b.BackgroundPrimitiveHandle.Data == 0 && b.InteractBorderPrimitiveHandle.Data == 0 && b.Effects.reserved == 4;
+     if (!ok) { std::printf("00651a7e_TEST FAIL\n"); return 1; }
+     std::printf("00651a7e_TEST PASS\n");

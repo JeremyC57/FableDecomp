@@ -1,0 +1,14 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13814 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 23 landed candidate objects
+orphan check: preprocessor cache 28 hits, 2 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 23 hits (7 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CBaseNative@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CResourceNative@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddResource@CResourceBank_Retail@@QAEXPAVCResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddResource_009fc380@CResourceBank@@QAEXPAVCResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CCompositeSurfaceCache@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CCompositeSurfaceCache@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetResourceSize@CResourceNative@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_FrameDataVtable@@3PAPAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_ManagedTextureVtable@@3PAPAXA: 0 landed objects define or reference it, 0 not cleared

@@ -37,6 +37,9 @@ FABLE_STATIC_ASSERT(sizeof(CCombatAction_KickThingOnGround) == 0x130);
 class CSoundPair;
 class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_CCOMBATACTION_KICKTHINGONGROUND_VECTOR_MEMBERS
+#include "engine/C3DVector.h"
+#endif
 class C3DVector;
 class CCreatureActionBase;
 #pragma pack(push, 1)
@@ -47,6 +50,10 @@ public:
     // ??0CCombatAction_KickThingOnGround@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (the retail model above declares it too). Declaration only.
     CCombatAction_KickThingOnGround(CThingCreatureBase& creature, CThing& thing);   // 0x0087FD20
 #endif
+#ifdef FABLE_RETAIL_CCOMBATACTION_KICKTHINGONGROUND_COPY_CTOR
+    // Opt-in (account C, 2026-12-26), off by default: the copy constructor (Ego_r.pdb, FableWin.pdb), out of line in Fable.exe. Declaration only.
+    CCombatAction_KickThingOnGround(const CCombatAction_KickThingOnGround& other);   // 0x00880120
+#endif
     virtual void PerformAction();                                         // slot 3 0x0087F3A0 ?PerformAction@CCombatAction_KickThingOnGround@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x0087EBD0 ?FinishAction@CCombatAction_KickThingOnGround@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008800F0 ?Clone@CCombatAction_KickThingOnGround@@UBEPAVCCreatureActionBase@@XZ
@@ -55,22 +62,29 @@ public:
     virtual bool IsToPerformActionOnStrike() const;                       // slot 76 0x00880020 ?IsToPerformActionOnStrike@CCombatAction_KickThingOnGround@@UBE_NXZ
     virtual bool IsToHitProneThings() const;                              // slot 77 0x00880030 ?IsToHitProneThings@CCombatAction_KickThingOnGround@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CCOMBATACTION_KICKTHINGONGROUND_VECTOR_MEMBERS
+    C3DVector     MoveToPos;                                 // +0x114, opt-in (account C, 2026-12-26), off by default: the members in their own type (Ego_r.pdb)
+    C3DVector     Movement;                                  // +0x120
+#else
     float         MoveToPos_X;                               // +0x114 C3DVector::X
     float         MoveToPos_Y;                               // +0x118 C3DVector::Y
     float         MoveToPos_Z;                               // +0x11c C3DVector::Z
     float         Movement_X;                                // +0x120 C3DVector::X
     float         Movement_Y;                                // +0x124 C3DVector::Y
     float         Movement_Z;                                // +0x128 C3DVector::Z
+#endif
     float         MaxRunningSpeed;                           // +0x12c
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(62, sizeof(CCombatAction_KickThingOnGround) == 0x130);
+#ifndef FABLE_RETAIL_CCOMBATACTION_KICKTHINGONGROUND_VECTOR_MEMBERS
 FABLE_STATIC_ASSERT_AT(63, offsetof(CCombatAction_KickThingOnGround, MoveToPos_X) == 0x114);
 FABLE_STATIC_ASSERT_AT(64, offsetof(CCombatAction_KickThingOnGround, MoveToPos_Y) == 0x118);
 FABLE_STATIC_ASSERT_AT(65, offsetof(CCombatAction_KickThingOnGround, MoveToPos_Z) == 0x11c);
 FABLE_STATIC_ASSERT_AT(66, offsetof(CCombatAction_KickThingOnGround, Movement_X) == 0x120);
 FABLE_STATIC_ASSERT_AT(67, offsetof(CCombatAction_KickThingOnGround, Movement_Y) == 0x124);
 FABLE_STATIC_ASSERT_AT(68, offsetof(CCombatAction_KickThingOnGround, Movement_Z) == 0x128);
+#endif
 FABLE_STATIC_ASSERT_AT(69, offsetof(CCombatAction_KickThingOnGround, MaxRunningSpeed) == 0x12c);
 #else
 #pragma pack(push, 1)

@@ -1,0 +1,9 @@
+# leaf ??1CResourceMap_00c37130@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c37460	a	pickany	7	7	y	y	??1CRoot_00c37130@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainer_00c37130@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L561
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainer_00c37130@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCVar_00c37050@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L585
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L591
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CResourceMap_00c37130@@QAE@XZ

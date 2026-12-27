@@ -1,0 +1,463 @@
+step4 regrade 326 / 326
+CALLTARGETS C_PKTABLES_2: 621 references, 0 BAD, 0 BAD VALUE, 14 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 114 funclet rows left out
+ROWDATA C_PKTABLES_2: 239 rows read, 37 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_PKTABLES_2 239 objects
+step5 C_PKTABLES_2 210 rows done
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 92 new selves (orphan cache census)
+strong-definition pre-check: 210 row objects, 284 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 134 new selves (0 homes define no copy, 0 anonymous-namespace), 27367 candidate objects read (14 landed compiled, 0 not compilable), 3522 define the self: 3522 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00c227d0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c227e0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c227f0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAE@XZ
+SELECTION_CHANGE 00c22eb0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c22ec0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAE@XZ
+SELECTION_CHANGE 00c22ed0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c22ee0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAE@XZ
+SELECTION_CHANGE 00c24310 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAE@XZ
+SELECTION_CHANGE 00c243c0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAE@XZ
+SELECTION_CHANGE 00c24470 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAE@XZ
+SELECTION_CHANGE 00c2fbc0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c2fe10 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAE@XZ
+SELECTION_CHANGE 00c234d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCIdleBufferList@@UAEPAXI@Z
+SELECTION_CHANGE 00c234f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCBusyBufferList@@UAEPAXI@Z
+SELECTION_CHANGE 00c23510 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCLoadingBufferList@@UAEPAXI@Z
+SELECTION_CHANGE 00c24be0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEventPriorityList@@UAEPAXI@Z
+SELECTION_CHANGE 00c24c00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCListeningEventList@@UAEPAXI@Z
+SELECTION_CHANGE 00c24c20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPlaybackPriorityList@@UAEPAXI@Z
+SELECTION_CHANGE 00c24c40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCachedBufferList@@UAEPAXI@Z
+SELECTION_CHANGE 00c24da0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEPAXI@Z
+SELECTION_CHANGE 00c24f00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEPAXI@Z
+SELECTION_CHANGE 00c25050 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c25090 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c250d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c25110 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c25150 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c25190 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c251d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c25210 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c25640 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPooledResourceList@@UAEPAXI@Z
+SELECTION_CHANGE 00c25660 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSoundControlList@@UAEPAXI@Z
+SELECTION_CHANGE 00c25680 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEventSampleList@@UAEPAXI@Z
+SELECTION_CHANGE 00c22ef0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CIdleBufferList@@UAE@XZ
+SELECTION_CHANGE 00c25550 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CIdleBufferList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c23120 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CBusyBufferList@@UAE@XZ
+SELECTION_CHANGE 00c255a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CBusyBufferList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c23280 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CLoadingBufferList@@UAE@XZ
+SELECTION_CHANGE 00c255f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CLoadingBufferList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c24520 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEventPriorityList@@UAE@XZ
+SELECTION_CHANGE 00c25410 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEventPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c24680 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CListeningEventList@@UAE@XZ
+SELECTION_CHANGE 00c25460 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CListeningEventList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c247e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CPlaybackPriorityList@@UAE@XZ
+SELECTION_CHANGE 00c254b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CPlaybackPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c249e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CCachedBufferList@@UAE@XZ
+SELECTION_CHANGE 00c25500 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCachedBufferList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c25230 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CPooledResourceList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c25280 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CPooledResourceList@@UAE@XZ
+SELECTION_CHANGE 00c252d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSoundControlList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c25320 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSoundControlList@@UAE@XZ
+SELECTION_CHANGE 00c25370 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEventSampleList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c253c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEventSampleList@@UAE@XZ
+SELECTION_CHANGE 00c3b370 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c32040 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMemoryStream@@UAEPAXI@Z
+SELECTION_CHANGE 00c30140 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c30290 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c303c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDriverRecordList@@UAEPAXI@Z
+SELECTION_CHANGE 00c303e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEventRecordList@@UAEPAXI@Z
+SELECTION_CHANGE 00c3b560 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c3b620 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSampleIndexList@@UAEPAXI@Z
+SELECTION_CHANGE 00c30300 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CDriverRecordList@@UAE@XZ
+SELECTION_CHANGE 00c30450 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CDriverRecordList@@QAE@J@Z
+SELECTION_CHANGE 00c30350 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEventRecordList@@UAE@XZ
+SELECTION_CHANGE 00c304a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEventRecordList@@QAE@J@Z
+SELECTION_CHANGE 00c3b580 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSampleIndexList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c3b5d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSampleIndexList@@UAE@XZ
+SELECTION_CHANGE 00c305e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0?$CRecordList@USDriverRecord@@@@QAE@XZ
+SELECTION_CHANGE 00c30640 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1?$CRecordList@USDriverRecord@@@@QAE@XZ
+SELECTION_CHANGE 00c306d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0?$CRecordList@UCEventRecord@@@@QAE@XZ
+SELECTION_CHANGE 00c30730 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1?$CRecordList@UCEventRecord@@@@QAE@XZ
+SELECTION_CHANGE 01212e40 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CIdleBufferList@@UAE@XZ
+SELECTION_CHANGE 01212e60 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CBusyBufferList@@UAE@XZ
+SELECTION_CHANGE 01212e80 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CLoadingBufferList@@UAE@XZ
+SELECTION_CHANGE 01212ff0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CEventPriorityList@@UAE@XZ
+SELECTION_CHANGE 01213010 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CListeningEventList@@UAE@XZ
+SELECTION_CHANGE 01213030 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CPlaybackPriorityList@@UAE@XZ
+SELECTION_CHANGE 01213070 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CCachedBufferList@@UAE@XZ
+SELECTION_CHANGE 012130b0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CPooledResourceList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012130d0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CPooledResourceList@@UAE@XZ
+SELECTION_CHANGE 012130f0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CSoundControlList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213110 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CSoundControlList@@UAE@XZ
+SELECTION_CHANGE 01213130 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CEventSampleList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213150 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CEventSampleList@@UAE@XZ
+SELECTION_CHANGE 01213170 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CEventPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213190 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CListeningEventList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012131b0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CPlaybackPriorityList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012131d0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CCachedBufferList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012131f0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CIdleBufferList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213210 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CBusyBufferList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213230 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CLoadingBufferList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213df0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CDriverRecordList@@UAE@XZ
+SELECTION_CHANGE 01213e10 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CEventRecordList@@UAE@XZ
+SELECTION_CHANGE 01213e50 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CDriverRecordList@@QAE@J@Z
+SELECTION_CHANGE 01213e70 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CEventRecordList@@QAE@J@Z
+SELECTION_CHANGE 01213ed0 NODUPLICATES -> ANY NOT STATED (template) ??0?$CRecordList@USDriverRecord@@@@QAE@XZ
+SELECTION_CHANGE 01213ed8 NODUPLICATES -> ANY NOT STATED (template) ??0?$CRecordList@USDriverRecord@@@@QAE@XZ
+SELECTION_CHANGE 01213ef0 NODUPLICATES -> ANY NOT STATED (template) ??1?$CRecordList@USDriverRecord@@@@QAE@XZ
+SELECTION_CHANGE 01213ef8 NODUPLICATES -> ANY NOT STATED (template) ??1?$CRecordList@USDriverRecord@@@@QAE@XZ
+SELECTION_CHANGE 01213f10 NODUPLICATES -> ANY NOT STATED (template) ??0?$CRecordList@UCEventRecord@@@@QAE@XZ
+SELECTION_CHANGE 01213f18 NODUPLICATES -> ANY NOT STATED (template) ??0?$CRecordList@UCEventRecord@@@@QAE@XZ
+SELECTION_CHANGE 01213f30 NODUPLICATES -> ANY NOT STATED (template) ??1?$CRecordList@UCEventRecord@@@@QAE@XZ
+SELECTION_CHANGE 01213f38 NODUPLICATES -> ANY NOT STATED (template) ??1?$CRecordList@UCEventRecord@@@@QAE@XZ
+SELECTION_CHANGE 01214dc0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CSampleIndexList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01214de0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CSampleIndexList@@UAE@XZ
+SELECTION_CHANGE summary: 210 rows measured, 106 unchanged, 104 changed, 0 not measured
+ 
+00c222d0 as recorded in VT_ACCEPT.tsv
+00c227d0 as recorded in VT_ACCEPT.tsv
+00c227e0 as recorded in VT_ACCEPT.tsv
+00c227f0 as recorded in VT_ACCEPT.tsv
+00c22eb0 as recorded in VT_ACCEPT.tsv
+00c22ec0 as recorded in VT_ACCEPT.tsv
+00c22ed0 as recorded in VT_ACCEPT.tsv
+00c22ee0 as recorded in VT_ACCEPT.tsv
+00c22ef0 as recorded in VT_ACCEPT.tsv
+00c23120 as recorded in VT_ACCEPT.tsv
+00c23280 as recorded in VT_ACCEPT.tsv
+00c234d0 as recorded in VT_ACCEPT.tsv
+00c234f0 as recorded in VT_ACCEPT.tsv
+00c23510 as recorded in VT_ACCEPT.tsv
+00c24310 as recorded in VT_ACCEPT.tsv
+00c243c0 as recorded in VT_ACCEPT.tsv
+00c24470 as recorded in VT_ACCEPT.tsv
+00c24520 as recorded in VT_ACCEPT.tsv
+00c24680 as recorded in VT_ACCEPT.tsv
+00c247e0 as recorded in VT_ACCEPT.tsv
+00c249e0 as recorded in VT_ACCEPT.tsv
+00c24be0 as recorded in VT_ACCEPT.tsv
+00c24c00 as recorded in VT_ACCEPT.tsv
+00c24c20 as recorded in VT_ACCEPT.tsv
+00c24c40 as recorded in VT_ACCEPT.tsv
+00c24da0 as recorded in VT_ACCEPT.tsv
+00c24f00 as recorded in VT_ACCEPT.tsv
+00c25050 as recorded in VT_ACCEPT.tsv
+00c25090 as recorded in VT_ACCEPT.tsv
+00c250d0 as recorded in VT_ACCEPT.tsv
+00c25110 as recorded in VT_ACCEPT.tsv
+00c25150 as recorded in VT_ACCEPT.tsv
+00c25190 as recorded in VT_ACCEPT.tsv
+00c251d0 as recorded in VT_ACCEPT.tsv
+00c25210 as recorded in VT_ACCEPT.tsv
+00c25230 as recorded in VT_ACCEPT.tsv
+00c25280 as recorded in VT_ACCEPT.tsv
+00c252d0 as recorded in VT_ACCEPT.tsv
+00c25320 as recorded in VT_ACCEPT.tsv
+00c25370 as recorded in VT_ACCEPT.tsv
+00c253c0 as recorded in VT_ACCEPT.tsv
+00c25410 as recorded in VT_ACCEPT.tsv
+00c25460 as recorded in VT_ACCEPT.tsv
+00c254b0 as recorded in VT_ACCEPT.tsv
+00c25500 as recorded in VT_ACCEPT.tsv
+00c25550 as recorded in VT_ACCEPT.tsv
+00c255a0 as recorded in VT_ACCEPT.tsv
+00c255f0 as recorded in VT_ACCEPT.tsv
+00c25640 as recorded in VT_ACCEPT.tsv
+00c25660 as recorded in VT_ACCEPT.tsv
+00c25680 as recorded in VT_ACCEPT.tsv
+00c2fbc0 as recorded in VT_ACCEPT.tsv
+00c2fe10 as recorded in VT_ACCEPT.tsv
+00c30140 as recorded in VT_ACCEPT.tsv
+00c30290 as recorded in VT_ACCEPT.tsv
+00c30300 as recorded in VT_ACCEPT.tsv
+00c30350 as recorded in VT_ACCEPT.tsv
+00c303c0 as recorded in VT_ACCEPT.tsv
+00c303e0 as recorded in VT_ACCEPT.tsv
+00c30450 as recorded in VT_ACCEPT.tsv
+00c304a0 as recorded in VT_ACCEPT.tsv
+00c305e0 as recorded in VT_ACCEPT.tsv
+00c306d0 as recorded in VT_ACCEPT.tsv
+00c3b180 as recorded in VT_ACCEPT.tsv
+00c3b370 as recorded in VT_ACCEPT.tsv
+00c3b560 as recorded in VT_ACCEPT.tsv
+00c3b580 as recorded in VT_ACCEPT.tsv
+00c3b5d0 as recorded in VT_ACCEPT.tsv
+00c3b620 as recorded in VT_ACCEPT.tsv
+01212b4a as recorded in VT_ACCEPT.tsv
+01212b52 as recorded in VT_ACCEPT.tsv
+01212b5a as recorded in VT_ACCEPT.tsv
+01212b65 as recorded in VT_ACCEPT.tsv
+01212b70 as recorded in VT_ACCEPT.tsv
+01212b7b as recorded in VT_ACCEPT.tsv
+01212b86 as recorded in VT_ACCEPT.tsv
+01212b94 as recorded in VT_ACCEPT.tsv
+01212ba2 as recorded in VT_ACCEPT.tsv
+01212bb0 as recorded in VT_ACCEPT.tsv
+01212bbe as recorded in VT_ACCEPT.tsv
+01212bcc as recorded in VT_ACCEPT.tsv
+01212bda as recorded in VT_ACCEPT.tsv
+01212be8 as recorded in VT_ACCEPT.tsv
+01212bf6 as recorded in VT_ACCEPT.tsv
+01212c04 as recorded in VT_ACCEPT.tsv
+01212c12 as recorded in VT_ACCEPT.tsv
+01212c20 as recorded in VT_ACCEPT.tsv
+01212c2e as recorded in VT_ACCEPT.tsv
+01212c36 as recorded in VT_ACCEPT.tsv
+01212c44 as recorded in VT_ACCEPT.tsv
+01212c4c as recorded in VT_ACCEPT.tsv
+01212c5a as recorded in VT_ACCEPT.tsv
+01212c62 as recorded in VT_ACCEPT.tsv
+01212c70 as recorded in VT_ACCEPT.tsv
+01212c78 as recorded in VT_ACCEPT.tsv
+01212c86 as recorded in VT_ACCEPT.tsv
+01212c94 as recorded in VT_ACCEPT.tsv
+01212e40 as recorded in VT_ACCEPT.tsv
+01212e60 as recorded in VT_ACCEPT.tsv
+01212e80 as recorded in VT_ACCEPT.tsv
+01212ff0 as recorded in VT_ACCEPT.tsv
+01213010 as recorded in VT_ACCEPT.tsv
+01213030 as recorded in VT_ACCEPT.tsv
+01213070 as recorded in VT_ACCEPT.tsv
+012130b0 as recorded in VT_ACCEPT.tsv
+012130d0 as recorded in VT_ACCEPT.tsv
+012130f0 as recorded in VT_ACCEPT.tsv
+01213110 as recorded in VT_ACCEPT.tsv
+01213130 as recorded in VT_ACCEPT.tsv
+01213150 as recorded in VT_ACCEPT.tsv
+01213170 as recorded in VT_ACCEPT.tsv
+01213190 as recorded in VT_ACCEPT.tsv
+012131b0 as recorded in VT_ACCEPT.tsv
+012131d0 as recorded in VT_ACCEPT.tsv
+012131f0 as recorded in VT_ACCEPT.tsv
+01213210 as recorded in VT_ACCEPT.tsv
+01213230 as recorded in VT_ACCEPT.tsv
+01213df0 as recorded in VT_ACCEPT.tsv
+01213e10 as recorded in VT_ACCEPT.tsv
+01213e50 as recorded in VT_ACCEPT.tsv
+01213e70 as recorded in VT_ACCEPT.tsv
+01213ed0 as recorded in VT_ACCEPT.tsv
+01213ed8 as recorded in VT_ACCEPT.tsv
+01213f10 as recorded in VT_ACCEPT.tsv
+01213f18 as recorded in VT_ACCEPT.tsv
+01214dc0 as recorded in VT_ACCEPT.tsv
+01214de0 as recorded in VT_ACCEPT.tsv
+01214e00 as recorded in VT_ACCEPT.tsv
+step6 C_PKTABLES_2: 214 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0
+00c222d0	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+00c222d0	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+00c222d0	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c222d0	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+00c222d0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c227d0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c227e0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c227f0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c22eb0	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c22ec0	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c22ed0	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+00c22ee0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c22ef0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c23120	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c23280	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c234d0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c234f0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c23510	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c24310	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+00c243c0	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+00c24470	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c24520	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c24680	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c247e0	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+00c249e0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c24be0	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c24c00	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c24c20	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+00c24c40	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c24da0	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+00c24f00	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+00c25050	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c25090	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c250d0	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c25110	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+00c25150	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c25190	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c251d0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c25210	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c25230	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+00c25280	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+00c252d0	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+00c25320	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+00c25370	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c253c0	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c25410	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c25460	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+00c254b0	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+00c25500	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c25550	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c255a0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c255f0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+00c25640	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+00c25660	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+00c25680	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212b4a	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212b4a	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212b4a	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212b4a	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212b4a	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212b52	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212b52	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212b52	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212b52	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212b52	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212b5a	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212b5a	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212b5a	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212b5a	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212b5a	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212b65	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212b65	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212b65	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212b65	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212b65	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212b70	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212b70	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212b70	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212b70	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212b70	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212b7b	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212b7b	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212b7b	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212b7b	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212b7b	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212b86	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212b86	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212b86	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212b86	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212b86	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212b94	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212b94	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212b94	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212b94	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212b94	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212ba2	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212ba2	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212ba2	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212ba2	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212ba2	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212bb0	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212bb0	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212bb0	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212bb0	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212bb0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212bbe	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212bbe	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212bbe	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212bbe	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212bbe	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212bcc	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212bcc	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212bcc	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212bcc	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212bcc	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212bda	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212bda	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212bda	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212bda	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212bda	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212be8	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212be8	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212be8	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212be8	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212be8	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212bf6	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212bf6	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212bf6	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212bf6	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212bf6	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212c04	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212c04	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212c04	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212c04	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212c04	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212c12	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212c12	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212c12	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212c12	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212c12	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212c20	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212c20	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212c20	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212c20	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212c20	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212c2e	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212c2e	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212c2e	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212c2e	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212c2e	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212c36	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212c36	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212c36	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212c36	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212c36	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212c44	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212c44	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212c44	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212c44	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212c44	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212c4c	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212c4c	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212c4c	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212c4c	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212c4c	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212c5a	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212c5a	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212c5a	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212c5a	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212c5a	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212c62	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212c62	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212c62	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212c62	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212c62	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212c70	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212c70	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212c70	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212c70	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212c70	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212c78	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212c78	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212c78	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212c78	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212c78	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212c86	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212c86	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212c86	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212c86	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212c86	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212c94	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+01212c94	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01212c94	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01212c94	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01212c94	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212e40	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212e60	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212e80	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01212ff0	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01213010	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01213030	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+01213070	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+012130b0	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+012130d0	NONAME	00c23620	CALL ??1?$PKCTRList@VCPooledResource@@@@UAE@XZ	Fable.exe calls 00c22e80 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCPooledResource@@@@UAEPAXI@Z
+012130f0	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01213110	NONAME	00c23730	CALL ??1?$PKCTRList@VCSoundControl@@@@UAE@XZ	Fable.exe calls 00c22e90 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@VCSoundControl@@@@UAEPAXI@Z
+01213130	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01213150	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01213170	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+01213190	NONAME	00c23840	CALL ??1?$PKCTRList@UCSoundEvent@@@@UAE@XZ	Fable.exe calls 00c22ea0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z
+012131b0	NONAME	00c23950	CALL ??1?$PKCTRList@UCCodaPlayback@@@@UAE@XZ	Fable.exe calls 00c227b0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCCodaPlayback@@@@UAEPAXI@Z
+012131d0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+012131f0	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01213210	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z
+01213230	NONAME	00c23990	CALL ??1?$PKCTRList@UCStreamBuffer@@@@UAE@XZ	Fable.exe calls 00c227c0 ??1T@@QAE@XZ	defined here	??_G?$PKCTRList@UCStreamBuffer@@@@UAEPAXI@Z

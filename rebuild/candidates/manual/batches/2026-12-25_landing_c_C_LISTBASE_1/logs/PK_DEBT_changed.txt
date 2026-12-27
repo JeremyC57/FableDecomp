@@ -1,0 +1,6 @@
+00509a20 no-home debt copy changed: ??$_Destroy@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@@Z
+00509a20 no-home debt copy changed: ??1?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE@XZ
+00509a20 no-home debt copy changed: ??1?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ
+00509a20 no-home debt copy changed: ??1CSwitchableBlockage@CNavigationAreaUpdate@@QAE@XZ
+00509a20 no-home debt copy changed: ??_GCSwitchableBlockage@CNavigationAreaUpdate@@QAEPAXI@Z
+00998250 no-home debt copy changed: ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ

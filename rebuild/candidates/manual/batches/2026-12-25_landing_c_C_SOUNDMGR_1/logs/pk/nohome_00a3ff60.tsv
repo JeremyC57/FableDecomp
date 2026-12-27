@@ -1,0 +1,3 @@
+??$_Destroy@PAVCASoundEmitter@@@std@@YAXPAPAVCASoundEmitter@@@Z
+?clear@?$_List_base@PAVCASoundEmitter@@V?$allocator@PAVCASoundEmitter@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@PAVCASoundEmitter@@@std@@@std@@QAEXPAU?$_List_node@PAVCASoundEmitter@@@2@I@Z

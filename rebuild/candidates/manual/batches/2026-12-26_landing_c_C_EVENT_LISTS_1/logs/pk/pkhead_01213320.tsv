@@ -1,0 +1,4 @@
+# leaf ?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z  source_a=yes  EH funclet slice
+EQ	EQ	00c135e0	b,c	pickany	30	30	n	n	??_GCStreamBuffer@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1232
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z

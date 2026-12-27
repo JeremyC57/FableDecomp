@@ -1,0 +1,16 @@
+LEAFEQ_EH funclet: label $L747 in HEAD, $L1423 in new, at section 1 (.text$x) +0x13
+LEAFEQ_EH map line used: ?Advance@CRampedParam_00c3a8f0@@QAEXPAUSItem_00c38b20@@J@Z -> ?ApplyGainToFrame@CInterpolatedFloat@@QAEXAAVCCodaFrame@@K@Z
+LEAFEQ_EH map line used: ?Attach@CRegistry_00c38b20@@QAEXJPAX@Z -> ?RequestRead@CASyncDecoder@@QAEXPAVCCodaFrame@@PAUCDecoderReadReplyMailbox@@@Z
+LEAFEQ_EH map line used: ?Current@CInstance@@QAEPAUSItem_00c38b20@@XZ -> ?Current@CInstance@@QAEPAVCCodaFrame@@XZ
+LEAFEQ_EH map line used: ?Detach@CRegistry_00c38b20@@QAEXPAX@Z -> ?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z
+LEAFEQ_EH map line used: ?HasMessage@CMailboxPort_00c393f0@@QAEJXZ -> ?GetCount@CInstanceFinalMailbox@@QAEJXZ
+LEAFEQ_EH map line used: ?HasMessage@CMailboxPort_00c395b0@@QAEJXZ -> ?GetCount@CInstanceFormatMailbox@@QAEJXZ
+LEAFEQ_EH map line used: ?HasMessage@CMailboxPort_00c39770@@QAEJXZ -> ?GetCount@CInstanceFrameMailbox@@QAEJXZ
+LEAFEQ_EH map line used: ?HasMessage@CMailboxPort_00c39930@@QAEJXZ -> ?GetCount@CInstanceStartMailbox@@QAEJXZ
+LEAFEQ_EH map line used: ?HasMessage@CMailboxPort_00c39af0@@QAEJXZ -> ?GetCount@CInstanceStopMailbox@@QAEJXZ
+LEAFEQ_EH map line used: ?IsSettledAtZero@CRampedParam_00c3a8f0@@QAE_NXZ -> ?IsSettledAtZero@CInterpolatedFloat@@QAE_NXZ
+LEAFEQ_EH map line used: ?Update@CInstance@@QAEXKKK@Z -> ?Update@CInstance@@QAEXKKK@Z
+LEAFEQ_EH map line used: ?g_pfnLogSink_0143bb2c@@3P6IXPBD@ZA -> ?g_pfnAssertHook@@3P6IXPBD@ZA
+LEAFEQ_EH map line used: __ehhandler$?Update@CInstance@@QAEXKKK@Z -> __ehhandler$?Update@CInstance@@QAEXKKK@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 972 bytes, 2 tied and 0 named sections, 89 bytes, 72 relocations, 13 map lines used)

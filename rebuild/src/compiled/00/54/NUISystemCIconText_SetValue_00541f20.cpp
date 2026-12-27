@@ -32,8 +32,9 @@ namespace NGameText {
 class CDataBank { public: const CWideString GetTextBySymbol(const CCharString& symbol) const; };
 }
 using NGameText::CDataBank;   // 0x009C95E0
-struct Game { unsigned char Pad[0x14]; CDataBank* TextBank; CDataBank* GetTextDataBank() const { return TextBank; } };
-extern Game* Game_013b86a0;                          // 0x013B86A0
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+#include "engine/CMainGameComponent.h"
 // NF230 (2026-11-22, q12621): 0x013B871C is ?m_pNewFrontendGameComponent@CNewFrontendGameComponent@@0PAV1@A (private static; Ego_d.pdb LF_STMEMBER
 //   private; the header's spelling) read through the header's inline CNewFrontendGameComponent::Get() (FableWin.pdb ?Get@CNewFrontendGameComponent@@SIPAV1@XZ),
 //   the bank (m_pTextBank +0x60) through GetTextBank() (FableWin.pdb ?GetTextBank@CNewFrontendGameComponent@@QBEABVCDataBank@NGameText@@XZ),
@@ -81,8 +82,8 @@ class CIconText { public:
 };
 void CIconText::SetValue(const CWideString& value)
 {
- if (Game_013b86a0) {
-  CWideString text = Game_013b86a0->GetTextDataBank()->GetTextBySymbol(((CWideString*)&value)->ToCharString());
+ if (CMainGameComponent::Get()) {
+  CWideString text = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol(((CWideString*)&value)->ToCharString());
   if (text != CWideString::NullString)
    Text = text;
   else

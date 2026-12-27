@@ -31,11 +31,6 @@
 // CWorldMap::GetMapNavigationAreaUpdateInfo(long,const C2DBoxI&,const CCharString&,CNavigationAreaUpdate&) const -- collect map navigation geometry and topology weights.
 // Leaf: ?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z
 // Flags: /Gr
-// Coordinator edit (pass 33 rows kit g42, 2026-12-14): FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29 (stlport/fable_containers.h, inline
-//   budget: "both 004046b0 destructor spellings expand clear/free in full") added below, so this object's pick-any copy of
-//   ~list<CStringParserCommentBoundaries> is retail 0x004046B0's 62-byte body, not the 5-byte `jmp ~_List_base` forwarder (pass 33 RECONCILE:
-//   pk_all NEQ). The row's own bytes are unchanged (measured). Codex text otherwise unchanged.
-#define FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29
 #define FABLE_RETAIL_CWORLDMAP_NAVIGATION_AREA_UPDATE_PASS31
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHINGPHYSICAL

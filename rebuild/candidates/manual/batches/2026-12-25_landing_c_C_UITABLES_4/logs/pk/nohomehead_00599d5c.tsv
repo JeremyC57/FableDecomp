@@ -1,0 +1,7 @@
+??0?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+??A?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEAAVCWideString@@I@Z
+?Get@CNewFrontendGameComponent@@SIPAV1@XZ
+?GetLastActiveJoystickDeviceNumber@CNewFrontendGameComponent@@QBEJXZ
+?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPAVCWideString@@XZ
+?empty@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBE_NXZ
+?size@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEIXZ

@@ -34,6 +34,7 @@ public:
     EActionRegisteredType             HitResponseAction;      
     EActionRegisteredType             BlockResponseAction;    
     bool                              Enabled;                
+    ~CHitLocation();                          // 0x004DA6C8 (compiler-generated in retail); declared so that this object holds no copy of it
 };
 }
 namespace std {

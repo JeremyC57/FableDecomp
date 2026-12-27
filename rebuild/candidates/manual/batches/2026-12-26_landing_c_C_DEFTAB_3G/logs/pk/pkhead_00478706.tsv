@@ -1,0 +1,3 @@
+# leaf ??_GCAbilityTrackDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??1?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAE@XZ
+NEQ	NEQ	00478722	a,b	strong	39	33	y	y	??1CAbilityTrackDef@@UAE@XZ

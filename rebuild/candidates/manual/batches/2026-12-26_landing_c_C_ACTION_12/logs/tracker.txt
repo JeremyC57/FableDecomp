@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	0066a670	split_fixable	->	agree_pdb	1	??1CCombatAction_GenericResponseToExplosion@@UAE@XZ
+MOVE	0066a730	rtti_identified	->	agree_pdb	1	??_GCCombatAction_GenericResponseToExplosion@@UAEPAXI@Z
+MOVE	007f05f0	rtti_identified	->	agree_pdb	1	??_GCCombatAction_GenericStrikeResponseKnockdownRecover@@UAEPAXI@Z
+MOVE	007f0630	rtti_identified	->	agree_pdb	1	?IsPreventingQuickAccessItemUsage@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBE_NXZ
+MOVE	007f06b0	rtti_identified	->	agree_pdb	1	??_GCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z
+MOVE	007f06d0	rtti_identified	->	agree_pdb	1	?Clone@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBEPAVCCreatureActionBase@@XZ
+MOVE	008ae280	rtti_identified	->	agree_pdb	1	??_GCCombatAction_RecoverFromStunned@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -51,11 +51,7 @@
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCombatActionBase.h"
 #include "engine/CCreatureAction_GoUnderground.h"
-
-class CAIStateGroup_CreatureIdleUnderground : public CAIStateGroupBase {   // RTTI : CAIStateGroupBase (no shared header)
-public:
-    virtual void OnActivate();
-};
+#include "engine/CAIStateGroup_CreatureIdleUnderground.h"
 
 void CAIStateGroup_CreatureIdleUnderground::OnActivate()
 {

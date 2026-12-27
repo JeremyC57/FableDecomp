@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+0084b600.obj : error LNK2005: "public: __thiscall CCreatureAction_PerformExpression::CCreatureAction_PerformExpression(class CThingCreatureBase &,class CThing *,class CDefPointer<class CExpressionDef const> const &,long,long,long,long)" (??0CCreatureAction_PerformExpression@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z) already defined in 008430b0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ACTION_3\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

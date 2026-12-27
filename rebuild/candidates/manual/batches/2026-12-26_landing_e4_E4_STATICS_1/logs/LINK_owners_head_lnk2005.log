@@ -1,0 +1,1 @@
+0122a1c0.obj : error LNK2005: "class CCharString g_CCharString_013bafcc" (?g_CCharString_013bafcc@@3VCCharString@@A) already defined in 0121f740.obj

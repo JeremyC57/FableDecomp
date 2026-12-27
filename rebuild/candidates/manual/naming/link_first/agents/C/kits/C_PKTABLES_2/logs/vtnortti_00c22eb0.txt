@@ -1,0 +1,16 @@
+??_7?$PKCTRList@UCSoundEvent@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b39b8
+00c22eb0.obj ??_7?$PKCTRList@UCSoundEvent@@@@6B@ retail 012b39b8 slots 16 OK notes 0
+  4 OK 00c23840 ??_E?$PKCTRList@UCSoundEvent@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b39f8 starts here: its address is stored by the instruction at 00c23866
+??_7?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b3cd0
+00c22eb0.obj ??_7?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@6B@ retail 012b3cd0 slots 18 OK notes 0
+  4 OK 00c25090 ??_E?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b3d18 starts here: its address is stored by the instruction at 00c250b9
+??_7CEventPriorityList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b3ac8
+00c22eb0.obj ??_7CEventPriorityList@@6B@ retail 012b3ac8 slots 18 OK notes 0
+  4 OK 00c24be0 ??_ECEventPriorityList@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b3b10 starts here: its address is stored by the instruction at 00c22637
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+00c22eb0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

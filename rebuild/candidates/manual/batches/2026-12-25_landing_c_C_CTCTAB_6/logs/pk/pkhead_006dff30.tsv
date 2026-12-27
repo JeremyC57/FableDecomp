@@ -1,0 +1,16 @@
+# leaf ??0CTCDParticleEmitter@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointerEmitter@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerEmitter@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointerThing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@UCParticleCreationParameters@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCParticleCreationParameters@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointerEmitter@@UAEPAXI@Z
+EQ_AMBIG	EQ	0044aa60	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	0048a4f0	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	004a9710	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	004d6931	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	0050f3a0	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008fea95	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008feab1	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008feacd	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z

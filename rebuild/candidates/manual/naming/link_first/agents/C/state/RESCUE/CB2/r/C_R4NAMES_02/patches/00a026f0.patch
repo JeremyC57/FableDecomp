@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_Lock_00a026f0.cpp b/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_Lock_00a026f0.cpp
+index 615d2bb..de47310 100644
+--- a/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_Lock_00a026f0.cpp
++++ b/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_Lock_00a026f0.cpp
+@@ -1,4 +1,7 @@
+-// Leaf: ?CHandleBasedMemoryPool_Lock@@YIXPAVCHandleBasedMemoryPool@@HJ@Z
++// CHandleBasedMemoryPool::Lock(long) -- locks the area of a handle and counts the locks
++// Leaf: ?Lock@CHandleBasedMemoryPool@@QAEXJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A026F0.
++// Name: as in the PDB name sets.
+ struct PoolEntry {
+     char pad[0xf];
+     unsigned char locked;   // +0xf
+@@ -9,13 +12,15 @@ class CHandleBasedMemoryPool { public:
+     unsigned long lockCount;    // +0x18
+     char pad1[0x438 - 0x18 - 4];
+     PoolEntry** entries;        // +0x438
++
++    void Lock(long handle);
+ };
+ 
+-void __fastcall CHandleBasedMemoryPool_Lock(CHandleBasedMemoryPool* self, int edxDummy, long handle)
++void CHandleBasedMemoryPool::Lock(long handle)
+ {
+-    PoolEntry* e = self->entries[handle];
++    PoolEntry* e = entries[handle];
+     if (e->locked == 0) {
+         e->locked = 1;
+-        self->lockCount++;
++        lockCount++;
+     }
+-}
+\ No newline at end of file
++}

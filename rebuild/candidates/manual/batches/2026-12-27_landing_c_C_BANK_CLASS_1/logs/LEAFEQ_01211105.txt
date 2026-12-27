@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L2427 in HEAD, $L5185 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z -> ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+LEAFEQ_EH map line used: ??1CBuffer_00c0edf0@@QAE@XZ -> ??1?$CPtrArray@PAUCSample@@@@QAE@XZ
+LEAFEQ_EH map line used: ??1CDefBase_00c0edf0@@QAE@XZ -> ??1CBank@LHA@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CCombatAbilityStrafeDef_00c0edf0@@6B@ -> ??_7CStreamSoundBank@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z -> __ehhandler$??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 53 in HEAD, 69 in new
+LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 232 bytes, 39 relocations, 5 map lines used)

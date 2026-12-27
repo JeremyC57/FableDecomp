@@ -1,10 +1,7 @@
-// Leaf: ?ScalarDeletingDestructor@CActionEventBase@@QAEPAXI@Z
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-#include "engine/CBaseClass.h"
-struct CActionEventBase : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CActionEventBase::ScalarDeletingDestructor(unsigned flags) {
-    CBaseClass::~CBaseClass();             // 0x0099A2E0
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// NCreatureAction::CActionEventBase::`scalar deleting destructor'(unsigned int flags) -- the implicit destructor of the members and of CBaseClass (0x0099A2E0), then operator delete for flag bit 0
+// Leaf: ??_GCActionEventBase@NCreatureAction@@UAEPAXI@Z
+// Flags: /O2 /Oy /W3 /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006953C0, 30 bytes; slot 0 of the class table 0x0125C0C0.
+// Name: the destructor is the compiler's in both PDBs; the deleting destructor is written with the class table.
+// Body: in the class, engine/NCreatureActionEvents.h; the row is thin on RegisterActionEventTypes 0x006932B0, whose object writes it.
+#include "../src/compiled/00/69/CCreatureActionBase_RegisterActionEventTypes_006932b0.cpp"

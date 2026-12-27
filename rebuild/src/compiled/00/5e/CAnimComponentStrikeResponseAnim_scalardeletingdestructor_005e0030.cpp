@@ -10,23 +10,14 @@
 // Shape: CAnimComponentStrikeResponseAnim has no user-declared destructor (no own vtable store); CIVCountedPointeeBase's `virtual ~CIVCountedPointeeBase() { }` is inline
 //   and stores its vtable; the vtable (and so this ??_G) is emitted by the construction helper below. Local classes, Review at landing.
 void __cdecl operator delete(void* block);         // 0x00BFE9BC
-class CCharString {                                        // 4 bytes: shared string block
-public:
-    void* PStringData;
-    CCharString();
-    ~CCharString();                                         // 0x0099EAE0
-};
-class CIVCountedPointeeBase {                               // vtable 0x012354D0
-public:
-    virtual ~CIVCountedPointeeBase() { }
-    long RefCount;                                          // +0x04
-};
-class CAnimComponentBase : public CIVCountedPointeeBase {
-};
-class CAnimComponentStrikeResponseAnim : public CAnimComponentBase {
-public:
-    CCharString ResponseAnimName;                           // +0x08
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_ANIMCOMPONENT
+#include "fable_string.h"
+#include "engine/CDefString.h"
+#include "engine/CAnimComponentStrikeResponseAnim.h"
 
 // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
 // unit that constructs the object; this helper is that construction, nothing more.

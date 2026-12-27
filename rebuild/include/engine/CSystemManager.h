@@ -75,7 +75,11 @@ private:
  CCountedPointer<CProfileManager> ProfileManager;
  unsigned char SystemColours[100]; // CGuiColoursInfo SystemColours at0x100.
  CWideString TempPath;
+#ifdef FABLE_RETAIL_CSYSTEMMANAGER_APPLICATIONNAME   // opt-in (rows 0x009A5800, 0x009A7440): the member with its type
+ CCharString ApplicationName;                                           // +0x168
+#else
  unsigned char ApplicationName[4]; // CCharString ApplicationName at0x168.
+#endif
  bool ForceMusicPlay;float ForceMusicPlayOffset;
  bool (__fastcall* ErrorFunc)(ESystemCode);
  bool (__fastcall* IMEMessageFunc)(HWND,unsigned int,unsigned int,long,long&);
@@ -123,6 +127,10 @@ CDisplayManager* GetDisplayManager(){return PDisplayManager.Get();}
 // build (0x006286F0 reads PInputManager +0x58 in place, as GetDisplayManager reads PDisplayManager +0x60).
  ESystemReturn Update();
  CInputManager* GetInputManager(){return PInputManager.Get();}
+#ifdef FABLE_RETAIL_CSYSTEMMANAGER_GETMESHBANKMANAGER
+ // Opt-in (row 0x004A6AB0): ?GetMeshBankManager@CSystemManager@@QAEPAVCMeshBankManager@@XZ in Ego_r.pdb and FableWin.pdb, inline in Fable.exe.
+ CMeshBankManager* GetMeshBankManager(){return PMeshBankManager.Get();}
+#endif
 #ifdef FABLE_RETAIL_CSYSTEMMANAGER_FORCEMUSICPLAY
 // Opt-in (chunk 2051, row 0x0042EC7C CNewFrontendGameComponent::Run): Ego_r.pdb ?GetForceMusicPlay@CSystemManager@@QBE_NAAM@Z / ?ResetForceMusicPlay@CSystemManager@@QAEXXZ, inline in
 // retail (Run 0x0042F04A reads ForceMusicPlay +0x16C and ForceMusicPlayOffset +0x170 in place, then stores 0.0f and false). Bodies FITTED.

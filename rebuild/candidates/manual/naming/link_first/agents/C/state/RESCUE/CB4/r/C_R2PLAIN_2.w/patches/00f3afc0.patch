@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/f3/CRangeCompressor_Compress_00f3afc0.cpp
++++ b/rebuild/src/compiled/00/f3/CRangeCompressor_Compress_00f3afc0.cpp
+@@ -9,13 +9,14 @@
+ // inline accessor that yields the array object itself when empty. The bound is written out at both uses (a
+ // `size` local moves the values into other registers).
+ // Leaf: ?Compress@CRangeCompressor@@QAEJPBXJJAAV?$CArray@E@@@Z
++#include "stlport/fable_containers.h"
++template <> void std::vector<unsigned char, std::allocator<unsigned char> >::resize(unsigned int, unsigned char const &);   // 0x00486189
+ template<class T> class CArray { public:
+     T* m_first;                                                 // +0
+     T* m_last;                                                  // +4
+     T* m_end;                                                   // +8
+     unsigned long GetSize() const { return (unsigned long)(m_last - m_first); }
+     T* GetData() { return GetSize() ? m_first : (T*)this; }
+-    void resize(unsigned long size, const T& value);           // 0x00486189 (CArray<unsigned char>)
+ };
+ 
+ struct CRangeCompressor {
+@@ -28,8 +29,8 @@
+     __int64 bound = (__int64)width * height + 1;
+     if (bound < 0 || bound > 0x7fffffff)
+         return 0;
+-    out.resize(width * height + 1, 0);
++    reinterpret_cast<std::vector<unsigned char, std::allocator<unsigned char> >&>(out).resize(width * height + 1, 0);
+     long produced = Compress(source, width, height, out.GetData(), width * height + 1);
+-    out.resize(produced, 0);
++    reinterpret_cast<std::vector<unsigned char, std::allocator<unsigned char> >&>(out).resize(produced, 0);
+     return produced;
+-}
+\ No newline at end of file
++}

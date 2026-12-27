@@ -1,0 +1,5 @@
+# leaf ??1CActionParamCountedPointer_00c5eef0@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CActionParamBase_00c5eef0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?DoRelease@CActionParamCountedPointer_00c5eef0@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L327
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CActionParamCountedPointer_00c5eef0@@QAE@XZ

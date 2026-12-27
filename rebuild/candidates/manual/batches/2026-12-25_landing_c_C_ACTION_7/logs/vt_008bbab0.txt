@@ -1,0 +1,3 @@
+008bbab0.obj ??_7CCreatureAction_FinishWillTurncoatSpell@@6B@ retail 0127c604 slots 81 OK notes 0
+  0 OK 008bde80 ??_ECCreatureAction_FinishWillTurncoatSpell@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

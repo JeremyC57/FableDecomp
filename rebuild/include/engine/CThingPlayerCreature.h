@@ -175,6 +175,40 @@ public:
         FABLE_STATIC_ASSERT_AT(132, offsetof(CThingPlayerCreature, PHeroCombatDef) == 0x1e8);
         FABLE_STATIC_ASSERT_AT(133, offsetof(CThingPlayerCreature, MovementBandType) == 0x200);
     }
+#ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_OVERRIDES
+    // Opt-in (account C, 2026-12-26, rows 0x0052AB20 / 0x006AA230): the whole class table 0x012457FC (93 slots), with _ONDIE, _PREONKILL,
+    // _ONHIT_PASS26, _ONCOLLISION, _WORLDUPDATE and _WORLDUPDATEBULLETTIME. Slots from Fable.exe, spellings and access from both PDBs.
+    // Declarations only, no layout change. Not with _VSLOTS / _VSLOTS2 (those two together put FeelsGravity in front of GetCurrentGraphic).
+public:
+    virtual ~CThingPlayerCreature();                                     // 0x006AA230 (written in both PDBs, public)
+    virtual bool SerialiseGameState(class CPersistContext&);                                         // slot 3, 0x006A98F0
+    virtual bool ConstructFromLevelScript(const char*);                                              // slot 4, 0x006A9960
+    virtual void CopyGameState(const CThing&);                                                       // slot 7, 0x006A94B0
+    virtual bool DrawGetEditDrawInfo(float, class CEditEngineDrawInfo*) const;                       // slot 25, 0x006A98C0
+    virtual void DrawUpdate(const class CInterpolationInfo*);                                        // slot 26, 0x006A9550
+    virtual bool DrawIsDisplayingInformation() const;                                                // slot 33, 0x006A9560
+    virtual bool DrawGetThingDisplayInformation(class CThingDrawInformation*) const;                 // slot 34, 0x006A9D10
+    virtual bool IsAffectedByDamage() const;                                                         // slot 47, 0x0052ABA0
+    virtual bool IsControlled() const;                                                               // slot 76, 0x0052ABB0
+    virtual bool IsPlayerCharacter() const;                                                          // slot 77, 0x0052ABE0
+    virtual float GetMaxPushingSpeed(const C3DVector&) const;                                        // slot 78, 0x006A9C20
+    virtual float GetMaxWalkingSpeed(const C3DVector&) const;                                        // slot 79, 0x006A98A0
+    virtual float GetMaxJoggingSpeed(const C3DVector&) const;                                        // slot 80, 0x0052ABC0
+    virtual float GetMaxRunningSpeed(const C3DVector&) const;                                        // slot 81, 0x006A9890
+    virtual float GetMaxSprintingSpeed(const C3DVector&) const;                                      // slot 82, 0x006A9880
+    virtual float GetMaxFlyingSpeed(const C3DVector&) const;                                         // slot 83, 0x006A98B0
+    virtual float GetMaxHoverSpeedSlow(const C3DVector&) const;                                      // slot 84, 0x006A9C30
+    virtual float GetMaxHoverSpeedMedium(const C3DVector&) const;                                    // slot 85, 0x006A9C40
+    virtual float GetMaxHoverSpeedFast(const C3DVector&) const;                                      // slot 86, 0x006A9C50
+    virtual float GetMaxAcceleration() const;                                                        // slot 87, 0x006A9C10
+    virtual bool IsToUnsheatheItemsAfterCutscenes() const;                                           // slot 88, 0x0052ABD0
+protected:
+    virtual bool OnCreate();                                                                         // slot 8, 0x006A9EF0
+    virtual const class CEngineGraphic* GetCurrentGraphic() const;                                   // slot 90, 0x006A99C0
+public:
+    virtual bool FeelsGravity() const;                                                               // slot 91, 0x006A9570
+    virtual EControlledMovementType GetControlledMovementType() const;                               // slot 92, 0x006A9870
+#endif
 #ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_VSLOTS
     // agentFAM03 (2026-11-11): retail virtuals the declarations above lack, declaration only (no layout change; the
     // vtable already exists). Slots from the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots;

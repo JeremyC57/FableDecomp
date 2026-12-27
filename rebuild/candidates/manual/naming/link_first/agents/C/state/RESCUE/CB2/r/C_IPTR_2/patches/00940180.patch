@@ -1,0 +1,70 @@
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskPickCrops_IsRunnable_00940180.cpp b/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskPickCrops_IsRunnable_00940180.cpp
+index b7338b6..bc4bc5c 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskPickCrops_IsRunnable_00940180.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskPickCrops_IsRunnable_00940180.cpp
+@@ -13,6 +13,10 @@
+ // creature argument is pushed before the village call (object expression evaluated after the argument).
+ // No engine-header member names beyond the padding; local model.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CVILLAGETASKPICKCROPS
+ #include "fable_compiler.h"
+ class CTCBase;
+ struct CTCVillager;
+@@ -23,8 +27,10 @@ enum ETCInterfaceType { };                                   // CTCBase interfac
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ 
+-class CThing { public:
+-    unsigned char _pad0[0x20];
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CBaseObject.h"
++class CThing : public CBaseObject { public:
++    unsigned char _pad0[0x20 - 0x08];
+     unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+     CInterfaceMap m_interfaces;                 // +0x44
+     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+@@ -43,14 +49,13 @@ class CThing { public:
+ };
+ 
+ class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++#define FABLE_SIZE_DELETING_DTOR_ITEM CVillageTaskPickCrops
++#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
++#define FABLE_SIZE_DELETING_DTOR_ITEM CVillageTaskBase
++#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
++#include "engine/CVillageTaskPickCrops.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x0128B0A0
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+ 
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+@@ -88,7 +93,7 @@ struct CAIStateGroup_WorkBase : CAIStateGroupBase {
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+ //   0x00940120 ?IsTimeForWork@CAIStateGroup_VillageTaskPickCrops@@IBE_NXZ (was ?IsInSchoolHours@CAIStateGroup_WorkBase@@QAE_NXZ)
+ struct CAIStateGroup_VillageTaskPickCrops : CAIStateGroup_WorkBase {
+-    CIntelligentPointerThing PTaskThing;        // +0x14 CIntelligentPointer<CThing>
++    CIntelligentPointer<CVillageTaskPickCrops> PTaskThing;        // +0x14 (vtable 0x0128B0A0)
+     virtual bool IsRunnable();
+  protected: bool IsTimeForWork() const; public:  };
+ 
+@@ -98,9 +103,9 @@ bool CAIStateGroup_VillageTaskPickCrops::IsRunnable()
+         CTCVillager* villager = GetVillagerTC(PBrain->PCreature);
+         CThing* field = ((CTCVillageMember*)villager)->GetPVillage()->GetCropField(PBrain->PCreature);
+         if (field != 0) {
+-            PTaskThing = field;
++            PTaskThing = (CVillageTaskPickCrops*)field;
+             return true;
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}

@@ -1,9 +1,10 @@
-// Leaf: ?DoNothing_00c37a80@T@@QAEXHH@Z
-// Name: DoNothing_00c37a80 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Empty member hook. __fastcall this=ecx.
-struct T { void DoNothing_00c37a80(int a0, int a1); };
-void T::DoNothing_00c37a80(int a0, int a1) {}
+// CSoundEmitter::ApplyPan(CSoundEventManager* manager, float pan) -- does nothing
+// Leaf: ?ApplyPan@CSoundEmitter@@UAEXPAUCSoundEventManager@@M@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37A80, 3 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 7 of the table 0x012B5370. Class: libpk/CSoundEmitter.h.
+// Naming (kit C_PKTABLES_3, 2026-12-25): the self was ?DoNothing_00c37a80@T@@QAEXHH@Z.
+#include "libpk/CSoundEmitter.h"
+
+void CSoundEmitter::ApplyPan(CSoundEventManager* manager, float pan)
+{
+}

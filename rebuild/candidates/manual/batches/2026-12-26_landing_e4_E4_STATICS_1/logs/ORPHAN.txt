@@ -1,0 +1,48 @@
+orphan check: 42 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13849 live self addresses added)
+orphan check: 42 symbols lose their last address
+orphan check: 608 landed candidate objects
+orphan check: 4 names no text rule can read, candidates from the symbol cache only: _g_BinaryTree_RefcountedNode_Deleter_012290c0 _g_CSoundPair_Tree_Deleter_012292e0 _g_List_RecursiveDestroy_Deleter2_01229d00 _g_List_RecursiveDestroy_Deleter3_01229d60
+orphan check: preprocessor cache 657 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 608 hits (49 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Erase@CRetailTree@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_005e1f30@CRetailTree@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_00696970@CRetailTree@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GAlreadyHovered@CHoverable@NUISystem@@2V?$CRetailList@PAVCHoverable@NUISystem@@@2@A: 0 landed objects define or reference it, 0 not cleared
+  ?GForcedStaticMapUpdateList@@3V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A: 0 landed objects define or reference it, 0 not cleared
+  ?GHoveredComponents@CHoverable@NUISystem@@2V?$list@PAVCComponent@NUISystem@@@std@@A: 0 landed objects define or reference it, 0 not cleared
+  ?GlobalMethodTailThunk_0122adf0@@YIXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HoveredComponents_013b8ad4@NUISystem@@3UCHoveredList@1@A: 0 landed objects define or reference it, 0 not cleared
+  ?InsertOverflow@?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXPAV?$CCountedPointer@VCParticleSimulation@@@@ABV2@ABU__false_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke@AutoTinyThunkTarget@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke_009a5800@AutoTinyThunkTarget@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release_013babb4@@YAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release_013babbc@@YAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release_013cb4fc@@YAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Release_013d2e2c@@YAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?StaticParticleSims@CEngineClothSimulationMeshBase@@2V?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013b8b4c@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013b8b70@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013b8b74@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013b8b78@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013ba898@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013ca618@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_0143bafc@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_0143bb14@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_CCharString_013bafcc@@3VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_DefaultCameraModeDef@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_PendingReleaseParticleSims@@3U?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_PrimitivePrototypes@@3UCPrototypeVector@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_list_013b8ad4@@3UCRetailList_node0xc@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pointer_013babb4@@3UCCountedPointerStatic@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pointer_013babbc@@3UCCountedPointerStatic@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pointer_013cb4fc@@3UCCountedPointerStatic@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_pointer_013d2e2c@@3UCCountedPointerStatic@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_tree_013b8c1c@@3UCRetailTree_node0x18@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_tree_013ba8c8@@3UCRetailTree_node0x1c@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_tree_013bae50@@3UCRetailTree_node0x20@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_tree_013bae5c@@3UCRetailTree_node0x20@@A: 0 landed objects define or reference it, 0 not cleared
+  _g_BinaryTree_RefcountedNode_Deleter_012290c0: 0 landed objects define or reference it, 0 not cleared
+  _g_CSoundPair_Tree_Deleter_012292e0: 0 landed objects define or reference it, 0 not cleared
+  _g_List_RecursiveDestroy_Deleter2_01229d00: 0 landed objects define or reference it, 0 not cleared
+  _g_List_RecursiveDestroy_Deleter3_01229d60: 0 landed objects define or reference it, 0 not cleared

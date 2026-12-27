@@ -1,0 +1,7 @@
+# leaf ??_GCRenderManagerCore@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPixelFormat@@QAE@XZ
+EQ	EQ	00a0a8f0	b,c	pickany	18	18	n	n	??0CSystemFont@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CSystemFont@@UAE@XZ
+EQ	EQ	00a0a920	c	pickany	30	30	n	n	??_GCSystemFont@@UAEPAXI@Z
+EQ	EQ	00a0b060	b,c	strong	50	50	n	n	??1CRenderManagerCore@@UAE@XZ
+EQ	EQ	00a0afe0	b,c	strong	116	116	n	n	??0CRenderManagerCore@@QAE@AAVCDisplayManager@@K@Z

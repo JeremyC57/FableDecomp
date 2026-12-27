@@ -1,0 +1,10 @@
+SELECTION_CHANGE 00456779 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCameraModeDef@@UAEPAXI@Z
+SELECTION_CHANGE 00459732 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSimBuildingDef@@UAEPAXI@Z
+SELECTION_CHANGE 004d4c3e NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSummonableCreatureDef@@QAE@XZ
+SELECTION_CHANGE 004d537c NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CFireballSpellLevelDef@@QAE@XZ
+SELECTION_CHANGE 004d8874 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSummonableCreatureDef@@UAEPAXI@Z
+SELECTION_CHANGE 004e391d NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThunderBattleDef@@UAEPAXI@Z
+SELECTION_CHANGE 004e3970 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCWhisperBattleDef@@UAEPAXI@Z
+SELECTION_CHANGE 004e3c52 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCBalverineBattleDef@@UAEPAXI@Z
+SELECTION_CHANGE 004e3fb4 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAreaOfEffectAttackDef@@UAEPAXI@Z
+SELECTION_CHANGE summary: 95 rows measured, 86 unchanged, 9 changed, 0 not measured

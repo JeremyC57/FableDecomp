@@ -39,6 +39,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_BalverineLungeAttack : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINELUNGEATTACK_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_BalverineLungeAttack();   // 0x008CCC50
+#endif
 public:
     virtual void FinishAction();                                          // slot 4 0x008CC8A0 ?FinishAction@CCreatureAction_BalverineLungeAttack@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CD370 ?Clone@CCreatureAction_BalverineLungeAttack@@UBEPAVCCreatureActionBase@@XZ

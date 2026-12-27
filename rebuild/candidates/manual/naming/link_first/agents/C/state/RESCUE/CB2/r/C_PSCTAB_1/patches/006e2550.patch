@@ -1,0 +1,26 @@
+diff --git a/rebuild/src/compiled/00/6e/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_scalardeletingdestructor_006e2550.cpp b/rebuild/src/compiled/00/6e/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_scalardeletingdestructor_006e2550.cpp
+index 5031745..649e74a 100644
+--- a/rebuild/src/compiled/00/6e/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_scalardeletingdestructor_006e2550.cpp
++++ b/rebuild/src/compiled/00/6e/NParticleEngineCParticleUpdateParametersunsignedlongunsignedlong_scalardeletingdestructor_006e2550.cpp
+@@ -1,14 +1,6 @@
+-struct CParticleUpdateParameters {
+-    void* vftable;
+-};
+-
+-void __fastcall CParticleUpdateParameters_dtor(CParticleUpdateParameters* parameters);
+-void operator delete(void*);
+-
+-void* __fastcall CParticleUpdateParameters_scalar_deleting_destructor(CParticleUpdateParameters* parameters, int edx_unused, unsigned int flags)
+-{
+-    CParticleUpdateParameters_dtor(parameters);
+-    if (flags & 1)
+-        operator delete(parameters);
+-    return parameters;
+-}
+\ No newline at end of file
++// NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::`scalar deleting destructor'(unsigned int flags) -- the destructor 0x006E2500. Then the object is freed when bit 0 of flags is set.
++// Leaf: ??_G?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006E2550, 30 bytes. Slot 0 of class table 0x0125FFDC.
++// Class (account C, 2026-12-27): the object of the constructor 0x00AF0380 writes this function together with the class table, so this row
++//   includes that file and has no code of its own.
++#include "../src/compiled/00/af/NParticleEngineCParticleEmitter_CParticleEmitter_00af0380.cpp"

@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L359 in HEAD, $L3407 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Create@CEventFactory_00c2ca40@@QAEPAXPAUCCombat_00c2ca40@@PAX11111@Z -> ?AddEntry@CResourceRegistry@@QAEHPAVCSoundAtmos@@IMMMMM@Z
+LEAFEQ_EH map line used: ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z -> ?AddToMapSystem@CSoundAtmos@@UAEHIMMMMM@Z
+LEAFEQ_EH map line used: __ehhandler$?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z -> __ehhandler$?AddToMapSystem@CSoundAtmos@@UAEHIMMMMM@Z
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 0 in new
+LEAFEQ PASS (--eh: leaf 130 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 3 map lines used)

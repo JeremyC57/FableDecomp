@@ -1,0 +1,5 @@
+008734c0.obj ??_7CSACCombat@NCameraModes@@6B@ retail 012775b4 slots 32 OK notes 0
+  0 OK 008734c0 ??_ECSACCombat@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (36)
+008734c0.obj ??_7CStringAndCageBase@NCameraModes@@6B@ retail 0125c37c slots 32 OK notes 0
+  0 OK 0069de00 ??_ECStringAndCageBase@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

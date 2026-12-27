@@ -1,0 +1,6 @@
+# leaf _$E1  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	004d69bc	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCInventoryItemDef@@@@QAEXXZ
+EQ	EQ	004d998f	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ
+EQ	EQ	01229060	a	static	40	40	y	y	_$E2

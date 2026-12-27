@@ -1,0 +1,113 @@
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfo_GetEmitterTemplate_00af1480.cpp b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfo_GetEmitterTemplate_00af1480.cpp
+index f1b95d4..ee3cc8d 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfo_GetEmitterTemplate_00af1480.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfo_GetEmitterTemplate_00af1480.cpp
+@@ -1,70 +1,45 @@
+ // NParticleEngine::CParticleEmitterInfo::GetEmitterTemplate(CCountedPointer<CParticleEmitter>&, bool) -- create and start loading the emitter data on first use; hand out its emitter template (building it first if needed) once the data has finished loading, or after forcing the load to complete when asked to; false when the template is not available yet
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF1480, length 204 bytes (manifest label correct).
++// Leaf: ?GetEmitterTemplate@CParticleEmitterInfo@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@_N@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF1480, length 204 bytes.
+ // Callees: operator new @ 0x00BFEA1A (0x30 bytes), CResource::CResource @ 0x009FBEC0 (the inlined CEmitterData
+ //          constructor stores vtable 0x0129F354 = NParticleEngine::CParticleEmitterInfo::CEmitterData),
+ //          CEmitterData::BeginLoading @ 0x00AF1360, BuildEmitterTemplate @ 0x00AF12A0 (x2),
+ //          CBankFileAsyncData::IsFinished @ 0x009D54E0, WaitUntilFinished @ 0x009D5B60,
+-//          CCountedPointer<CParticleEmitter>::operator= @ 0x00AE96E0 (x2; labelled
+-//          "CCountedPointer<CDiskFileWin32>::operator=", a byte-twin), the data's virtual slot 1 (Destroy).
++//          CCountedPointer<CParticleEmitter>::operator= @ 0x00AE96E0 (x2), the data's virtual slot 1 (Destroy).
+ // Layout: the info's first word is an intrusive pointer to its CEmitterData (a CResource: reference count at +4,
+ // slot 1 destroys); CEmitterData = CResource (0x1c) + FileData (counted pointer, +0x1c) + EmitterTemplate
+ // (counted pointer, +0x24) + Owner (+0x2c), as the landed BeginLoading 0x00AF1360.
+ // Shape: assigning a raw pointer to the intrusive pointer releases the old object (Destroy at the last
+ // reference, then null) and stores the new one without an extra reference; BeginLoading runs on the new
+ // object directly. A template that already exists skips the "has the file finished" test.
+-void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
+-
+-class CResource { public:
+-    virtual void v00();
+-    virtual void Destroy();                        // slot 1
+-    long           RefCount;                       // +0x04
+-    unsigned char  _body[0x14];                    // +0x08 ResourceList, Prev/NextResource, ResourceSize, LastUsedFrame
+-    CResource();                                   // 0x009FBEC0
+-    void Release() { if (--RefCount == 0) Destroy(); }
+-};
+-
+-class CBankFileAsyncData { public:
+-    bool WaitUntilFinished();                      // 0x009D5B60
+-public:
+-    bool IsFinished() const;   // 0x009D54E0
+-};
+-
+-#include "engine/CCountedPointer.h"
+-
+-template<class T> class CIVCountedPointer { public:       // intrusive: the object carries its own count
+-    T* Object;
+-    void ReleaseRef() { if (Object) { Object->Release(); Object = 0; } }
+-    CIVCountedPointer& operator=(T* p) { ReleaseRef(); Object = p; return *this; }
+-    T* operator->() const { return Object; }
+-};
++// Class (account C, 2026-12-27): engine/NParticleEngine_CParticleEmitterInfo.h; the constructor of CEmitterData is written here, before its
++//   user, and the compiler expands it in place as in Fable.exe (0x00AF14A0..); no call in Fable.exe reaches 0x00AF19A0. The object writes the class table 0x0129F354 (10 slots), 0x00AF19A0 and 0x00AF1BD0.
++// BeginLoading() below is 0x00AF1550, the next function in Fable.exe; it has the same constructor in place.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WAITUNTILFINISHED
++#define FABLE_RETAIL_CPARTICLEEMITTERINFO_GETEMITTERTEMPLATE
++#include "engine/CBankFileAsyncData.h"
++#include "engine/NParticleEngine_CParticleEmitterInfo.h"
+ 
+ namespace NParticleEngine {
+-class CParticleEmitter;
+ 
+-class CParticleEmitterInfo {
+-public:
+-    class CEmitterData : public CResource { public:              // vtable 0x0129F354
+-        CCountedPointer<CBankFileAsyncData> FileData;          // +0x1c
+-        CCountedPointer<CParticleEmitter>   EmitterTemplate;   // +0x24
+-        CParticleEmitterInfo*               Owner;             // +0x2c
+-        CEmitterData(CParticleEmitterInfo* owner) : CResource() { Owner = owner; }
+-        virtual void Destroy();
+-        void BeginLoading();                       // 0x00AF1360
+-        void BuildEmitterTemplate();               // 0x00AF12A0
+-    };
+-    CIVCountedPointer<CEmitterData> Data;          // +0x00
+-    bool GetEmitterTemplate(CCountedPointer<CParticleEmitter>& out, bool forceLoad);
+-};
++CParticleEmitterInfo::CEmitterData::CEmitterData(CParticleEmitterInfo& owner)
++{
++    Owner = &owner;
++}
+ 
+ bool CParticleEmitterInfo::GetEmitterTemplate(CCountedPointer<CParticleEmitter>& out, bool forceLoad)
+ {
+-    if (Data.Object == 0) {
+-        CEmitterData* data = new CEmitterData(this);
+-        Data = data;
++    if (Data.IsNull()) {
++        CEmitterData* data = new CEmitterData(*this);
++        Data.Reset(data);
+         data->BeginLoading();
+     }
+-    if (Data.Object) {
++    if (!Data.IsNull()) {
+         if (Data->EmitterTemplate.Data != 0 || (Data->FileData.Data != 0 && Data->FileData->IsFinished())) {
+             if (Data->EmitterTemplate.Data == 0)
+                 Data->BuildEmitterTemplate();
+@@ -80,4 +55,12 @@ bool CParticleEmitterInfo::GetEmitterTemplate(CCountedPointer<CParticleEmitter>&
+     }
+     return false;
+ }
+-}
+\ No newline at end of file
++
++void CParticleEmitterInfo::BeginLoading()
++{
++    if (Data.IsNull()) {
++        Data.Reset(new CEmitterData(*this));
++        Data->BeginLoading();
++    }
++}
++}

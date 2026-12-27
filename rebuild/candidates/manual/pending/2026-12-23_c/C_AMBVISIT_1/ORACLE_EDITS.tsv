@@ -1,0 +1,3 @@
+address	field	old	new
+00c45070	name	_global::SetMemberConst_00c45070	CAmbientVolumeVisitor::~CAmbientVolumeVisitor
+00c45080	name	CVtable_012b7bb4::`scalar deleting destructor'	CAmbientVolumeVisitor::`scalar_deleting_destructor'

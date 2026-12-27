@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_FinishHealLifeSpell@@QAE@AAVCThingCreatureBase@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008bdf20	c	pickany	30	30	n	y	??_GCCreatureAction_FinishHealLifeSpell@@UAEPAXI@Z

@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008b8820	b,c	pickany	30	30	n	y	??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z

@@ -1,0 +1,13 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 4393 landed candidate objects
+orphan check: preprocessor cache 4770 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 4393 hits (377 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCombatAction_GenericStrikeResponse@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCombatAction_GenericStrikeResponseBase@@QAE@ABV0@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCombatAction_GenericStrikeResponseBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AIAction_RunAwayFrom@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CIntelligentPointer@$$CBVCThing@@@@ABVCCreatureActionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatAction_GenericStrikeResponse@@EBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetTarget@CCombatActionBase@@QAEXAAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?UnattachObject@CTCWallMount@@QAEPAVCThing@@PAJ@Z: 1 landed objects define or reference it, 1 not cleared

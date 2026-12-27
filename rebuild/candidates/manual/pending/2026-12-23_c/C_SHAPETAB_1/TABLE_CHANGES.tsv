@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	??0?$CRetailVector@UC3DVector@NShape@@@@QAE@ABU0@@Z	006f0810	00762440	respell_batch C_SHAPETAB_1: every binder of this spelling is respelt (00762440)
+delete	?Dtor@CBasicShape@@QAEXXZ	00762480	00765b10	respell_batch C_SHAPETAB_1: every binder of this spelling is respelt (00765b10)
+add	??1CSubdivisionTriangle@NShape@@UAE@XZ	00761bd0	00761bd0	respell_batch C_SHAPETAB_1: the PDB spelling, bound by 00761bd0
+add	??1CBasicShape@NShape@@UAE@XZ	00762480	00762480	respell_batch C_SHAPETAB_1: the PDB spelling, bound by 00762480
+add	?InitialiseFrom@CTCShapeManager@@QAEXAAV1@@Z	00762ab0	00762ab0	respell_batch C_SHAPETAB_1: the PDB spelling, bound by 00762ab0
+add	??_GCShape@NShape@@UAEPAXI@Z	00764fc0	00764fc0	respell_batch C_SHAPETAB_1: the PDB spelling, bound by 00764fc0
+add	??1CClosedShapeBase@NShape@@UAE@XZ	00765050	00765050	respell_batch C_SHAPETAB_1: the PDB spelling, bound by 00765050
+add	??_GCClosedShapeBase@NShape@@UAEPAXI@Z	00765080	00765080	respell_batch C_SHAPETAB_1: the PDB spelling, bound by 00765080
+add	??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z	00765370	00765370	respell_batch C_SHAPETAB_1: the PDB spelling, bound by 00765370
+add	??_GCBasicShape@NShape@@UAEPAXI@Z	00765b10	00765b10	respell_batch C_SHAPETAB_1: the PDB spelling, bound by 00765b10

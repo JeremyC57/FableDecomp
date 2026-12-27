@@ -11,6 +11,14 @@
 class CThingCreatureBase; class CThing;
 class CCreatureAction_DragonRearUpFull : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONREARUPFULL
+    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
+public:
+    virtual CCreatureActionBase* Clone() const;
+    virtual bool IsMovementUsingPhysics() const;
+    virtual void Initialise();
+    virtual void PerformAction();
+#endif
     CCreatureAction_DragonRearUpFull(CThingCreatureBase& creature, CThing& target);   // 0x00953120
 #ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONREARUPFULL_PERFORMACTION
     // NF74 opt-in (row 0x008F3630): Ego_r.pdb / FableWin.pdb ?PerformAction@CCreatureAction_DragonRearUpFull@@UAEXXZ (0x008F3630).

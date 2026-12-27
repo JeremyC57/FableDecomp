@@ -1,0 +1,1001 @@
+00c21620.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21620.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c227e0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227d0.obj
+00c227f0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227d0.obj
+00c22eb0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227d0.obj
+00c22ec0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227d0.obj
+00c22ed0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227d0.obj
+00c22ee0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227d0.obj
+00c234f0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c234d0.obj
+00c24310.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227d0.obj
+00c243c0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227d0.obj
+00c24470.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227d0.obj
+00c24be0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c234d0.obj
+00c24c00.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c234d0.obj
+00c24c20.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c234d0.obj
+00c24c40.obj : error LNK2005: "public: void * __thiscall T::VecDel(unsigned int)" (?VecDel@T@@QAEPAXI@Z) already defined in 00c23510.obj
+00c25640.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c234d0.obj
+00c25660.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c234d0.obj
+00c25680.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c234d0.obj
+00c2fbc0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227d0.obj
+00c2fe10.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227d0.obj
+00c30290.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c234d0.obj
+00c303c0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c234d0.obj
+00c303e0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c234d0.obj
+00c31e80.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227d0.obj
+00c3b370.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c227d0.obj
+00c3b560.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c234d0.obj
+00c20720.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20720.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20750.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207a0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207c0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c207f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20810.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20be0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20cb0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20df0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ee0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ef0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f20.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f40.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20f60.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fd0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20fe0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c20ff0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21000.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21010.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c212f0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21310.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21330.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21360.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c216d0.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21700.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21750.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a20.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: void __thiscall CSoundEvent::CheckState(long)" (?CheckState@CSoundEvent@@QAEXJ@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: struct CEventPlayer * __thiscall CSoundEvent::GetActivePlayer(void)" (?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingVirtual(void)" (?IsPlayingVirtual@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaitingOrPlayingPhysical(void)" (?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: __thiscall CSoundEvent::~CSoundEvent(void)" (??1CSoundEvent@@QAE@XZ) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopListening(struct CSoundEventManager *)" (?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: void __thiscall CSoundEvent::GetPlaybackPosition(struct CSoundEventManager *,struct SSamplePlaybackPosition *)" (?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackPosition@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: long __thiscall CSoundEvent::HasPositiveGain(struct CSoundEventManager *)" (?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: void __thiscall CSoundEvent::StopPlayback(struct CSoundEventManager *)" (?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: long __thiscall CSoundEvent::GetMode(void)" (?GetMode@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsWaiting(void)" (?IsWaiting@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsPlayingPhysical(void)" (?IsPlayingPhysical@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: long __thiscall CSoundEvent::IsVirtualPlayback(void)" (?IsVirtualPlayback@CSoundEvent@@QAEJXZ) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: void __thiscall CSoundEvent::CountInto(struct CSoundEventStats *)" (?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventStop(struct CSoundEventManager *)" (?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::QueryPlaying(struct CSoundEventManager *)" (?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserGain(struct CSoundEventManager *,float)" (?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetUserPitch(struct CSoundEventManager *,float)" (?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::EventRelease(struct CSoundEventManager *)" (?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::Set3DPosition(struct CSoundEventManager *,struct CSoundPosition const &)" (?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::SetPositionParameters(struct CSoundEventManager *,float,float)" (?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: virtual bool __thiscall CSoundEvent::GetPositionFlag(struct CSoundEventManager *)" (?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: virtual void __thiscall CSoundEvent::ApplyPan(struct CSoundEventManager *,float)" (?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: void __thiscall CSoundEvent::UpdateTrackedParameters(struct CSoundEventManager *)" (?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: void __thiscall CSoundEvent::Stop(struct CSoundEventManager *)" (?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: void __thiscall CSoundEvent::YieldPhysicalPlayer(struct CSoundEventManager *)" (?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: void __thiscall CSoundEvent::Restart(struct CSoundEventManager *)" (?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: void __thiscall CSoundEvent::AssignPhysicalPlayer(struct CSoundEventManager *,struct CPhysicalPlayer *)" (?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: void __thiscall CSoundEvent::ResumeAfterData(struct CSoundEventManager *)" (?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z) already defined in 00c213c0.obj
+00c21a50.obj : error LNK2005: "public: void __thiscall CSoundEvent::Update(struct CSoundEventManager *,unsigned long)" (?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z) already defined in 00c213c0.obj
+0121154e.obj : error LNK2005: "public: virtual void __thiscall CSoundEventManager::SetEventPosition(long,class C3DVector const &)" (?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z) already defined in 00c11520.obj
+012115de.obj : error LNK2005: "public: void __thiscall CSoundEventManager::ResumeWaitingEvents(struct CSample *)" (?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z) already defined in 00c11950.obj
+0121168f.obj : error LNK2005: "public: void __thiscall CSoundEventManager::StopEventsWithField18(void *)" (?StopEventsWithField18@CSoundEventManager@@QAEXPAX@Z) already defined in 00c120a0.obj
+01212b4a.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b52.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b5a.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b65.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b70.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b7b.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b86.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212b94.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212ba2.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212bb0.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212bbe.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212bcc.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212bda.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212be8.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212bf6.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c04.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c12.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c20.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c2e.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c36.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c44.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c4c.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c5a.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c62.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c70.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c78.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c86.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212c94.obj : error LNK2005: "public: __thiscall CSoundEventSet::CSoundEventSet(long,long,long)" (??0CSoundEventSet@@QAE@JJJ@Z) already defined in 00c222d0.obj
+01212cac.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212cb4.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212cbf.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212cca.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212cd5.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212ce0.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212cee.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212cfc.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d0a.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d18.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d26.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d34.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d42.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d50.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d5e.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d6c.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d7a.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d88.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212d96.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212da4.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212db2.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212dc0.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212dce.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212dd6.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212dde.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212de6.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212dee.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212df6.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212dfe.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212e06.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212e0e.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212e16.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212e1e.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212e26.obj : error LNK2005: "public: __thiscall CSoundEventSet::~CSoundEventSet(void)" (??1CSoundEventSet@@QAE@XZ) already defined in 00c22520.obj
+01212e40.obj : error LNK2005: "public: __thiscall CVtable_012b3860::~CVtable_012b3860(void)" (??1CVtable_012b3860@@QAE@XZ) already defined in 00c22ef0.obj
+01212e60.obj : error LNK2005: "public: __thiscall CVtable_012b38a8::~CVtable_012b38a8(void)" (??1CVtable_012b38a8@@QAE@XZ) already defined in 00c23120.obj
+01212e80.obj : error LNK2005: "public: __thiscall CVtable_012b38f0::~CVtable_012b38f0(void)" (??1CVtable_012b38f0@@QAE@XZ) already defined in 00c23280.obj
+01212ff0.obj : error LNK2005: "public: __thiscall CVtable_012b3ac8::~CVtable_012b3ac8(void)" (??1CVtable_012b3ac8@@QAE@XZ) already defined in 00c24520.obj
+01213010.obj : error LNK2005: "public: __thiscall CVtable_012b3b10::~CVtable_012b3b10(void)" (??1CVtable_012b3b10@@QAE@XZ) already defined in 00c24680.obj
+01213030.obj : error LNK2005: "public: __thiscall CVtable_012b3b58::~CVtable_012b3b58(void)" (??1CVtable_012b3b58@@QAE@XZ) already defined in 00c247e0.obj
+01213070.obj : error LNK2005: "public: __thiscall CVtable_012b3ba8::~CVtable_012b3ba8(void)" (??1CVtable_012b3ba8@@QAE@XZ) already defined in 00c249e0.obj
+012130b0.obj : error LNK2005: "public: __thiscall CVtable_012b3ec8::CVtable_012b3ec8(void *)" (??0CVtable_012b3ec8@@QAE@PAX@Z) already defined in 00c25230.obj
+012130d0.obj : error LNK2005: "public: __thiscall CVtable_012b3ec8::~CVtable_012b3ec8(void)" (??1CVtable_012b3ec8@@QAE@XZ) already defined in 00c25280.obj
+012130f0.obj : error LNK2005: "public: __thiscall CVtable_012b3f10::CVtable_012b3f10(void *)" (??0CVtable_012b3f10@@QAE@PAX@Z) already defined in 00c252d0.obj
+01213110.obj : error LNK2005: "public: __thiscall CVtable_012b3f10::~CVtable_012b3f10(void)" (??1CVtable_012b3f10@@QAE@XZ) already defined in 00c25320.obj
+01213130.obj : error LNK2005: "public: __thiscall CVtable_012b3f58::CVtable_012b3f58(void *)" (??0CVtable_012b3f58@@QAE@PAX@Z) already defined in 00c25370.obj
+01213150.obj : error LNK2005: "public: __thiscall CVtable_012b3f58::~CVtable_012b3f58(void)" (??1CVtable_012b3f58@@QAE@XZ) already defined in 00c253c0.obj
+01213170.obj : error LNK2005: "public: __thiscall CVtable_012b3ac8::CVtable_012b3ac8(void *)" (??0CVtable_012b3ac8@@QAE@PAX@Z) already defined in 00c25410.obj
+01213190.obj : error LNK2005: "public: __thiscall CVtable_012b3b10::CVtable_012b3b10(void *)" (??0CVtable_012b3b10@@QAE@PAX@Z) already defined in 00c25460.obj
+012131b0.obj : error LNK2005: "public: __thiscall CVtable_012b3b58::CVtable_012b3b58(void *)" (??0CVtable_012b3b58@@QAE@PAX@Z) already defined in 00c254b0.obj
+012131d0.obj : error LNK2005: "public: __thiscall CVtable_012b3ba8::CVtable_012b3ba8(void *)" (??0CVtable_012b3ba8@@QAE@PAX@Z) already defined in 00c25500.obj
+012131f0.obj : error LNK2005: "public: __thiscall CVtable_012b3860::CVtable_012b3860(void *)" (??0CVtable_012b3860@@QAE@PAX@Z) already defined in 00c25550.obj
+01213210.obj : error LNK2005: "public: __thiscall CVtable_012b38a8::CVtable_012b38a8(void *)" (??0CVtable_012b38a8@@QAE@PAX@Z) already defined in 00c255a0.obj
+01213230.obj : error LNK2005: "public: __thiscall CVtable_012b38f0::CVtable_012b38f0(void *)" (??0CVtable_012b38f0@@QAE@PAX@Z) already defined in 00c255f0.obj
+01213bf0.obj : error LNK2005: "public: __thiscall CBankProcessor::CBankProcessor(class CBankData *,class CScriptHost *,class CLoadLog *)" (??0CBankProcessor@@QAE@PAVCBankData@@PAVCScriptHost@@PAVCLoadLog@@@Z) already defined in 00c2e0c0.obj
+01213c05.obj : error LNK2005: "public: __thiscall CBankProcessor::~CBankProcessor(void)" (??1CBankProcessor@@QAE@XZ) already defined in 00c2e140.obj
+01213df0.obj : error LNK2005: "public: __thiscall CVtable_012b4b90::~CVtable_012b4b90(void)" (??1CVtable_012b4b90@@QAE@XZ) already defined in 00c30300.obj
+01213e10.obj : error LNK2005: "public: __thiscall CVtable_012b4bd8::~CVtable_012b4bd8(void)" (??1CVtable_012b4bd8@@QAE@XZ) already defined in 00c30350.obj
+01213e50.obj : error LNK2005: "public: __thiscall CVtable_012b4b90::CVtable_012b4b90(void *)" (??0CVtable_012b4b90@@QAE@PAX@Z) already defined in 00c30450.obj
+01213e70.obj : error LNK2005: "public: __thiscall CVtable_012b4bd8::CVtable_012b4bd8(void *)" (??0CVtable_012b4bd8@@QAE@PAX@Z) already defined in 00c304a0.obj
+01213ed0.obj : error LNK2005: "public: __thiscall CTypedContainer_00c305e0::CTypedContainer_00c305e0(void)" (??0CTypedContainer_00c305e0@@QAE@XZ) already defined in 00c305e0.obj
+01213ed8.obj : error LNK2005: "public: __thiscall CTypedContainer_00c305e0::CTypedContainer_00c305e0(void)" (??0CTypedContainer_00c305e0@@QAE@XZ) already defined in 00c305e0.obj
+01213ef0.obj : error LNK2005: "public: __thiscall CTypedContainer_00c30640::~CTypedContainer_00c30640(void)" (??1CTypedContainer_00c30640@@QAE@XZ) already defined in 00c30640.obj
+01213ef8.obj : error LNK2005: "public: __thiscall CTypedContainer_00c30640::~CTypedContainer_00c30640(void)" (??1CTypedContainer_00c30640@@QAE@XZ) already defined in 00c30640.obj
+01213f10.obj : error LNK2005: "public: __thiscall CTypedContainer_00c306d0::CTypedContainer_00c306d0(void)" (??0CTypedContainer_00c306d0@@QAE@XZ) already defined in 00c306d0.obj
+01213f18.obj : error LNK2005: "public: __thiscall CTypedContainer_00c306d0::CTypedContainer_00c306d0(void)" (??0CTypedContainer_00c306d0@@QAE@XZ) already defined in 00c306d0.obj
+01213f30.obj : error LNK2005: "public: __thiscall CTypedContainer_00c30730::~CTypedContainer_00c30730(void)" (??1CTypedContainer_00c30730@@QAE@XZ) already defined in 00c30730.obj
+01213f38.obj : error LNK2005: "public: __thiscall CTypedContainer_00c30730::~CTypedContainer_00c30730(void)" (??1CTypedContainer_00c30730@@QAE@XZ) already defined in 00c30730.obj
+01214190.obj : error LNK2005: "public: virtual __thiscall CMemoryStream::~CMemoryStream(void)" (??1CMemoryStream@@UAE@XZ) already defined in 00c31f00.obj
+012141a2.obj : error LNK2005: "public: __thiscall CMemoryStream::CMemoryStream(struct IRemoteSource *)" (??0CMemoryStream@@QAE@PAUIRemoteSource@@@Z) already defined in 00c31f60.obj
+01214dc0.obj : error LNK2005: "public: __thiscall CVtable_012b5650::CVtable_012b5650(void *)" (??0CVtable_012b5650@@QAE@PAX@Z) already defined in 00c3b580.obj
+01214de0.obj : error LNK2005: "public: __thiscall CVtable_012b5650::~CVtable_012b5650(void)" (??1CVtable_012b5650@@QAE@XZ) already defined in 00c3b5d0.obj
+01214e00.obj : error LNK2005: "public: __thiscall CSubPrimitiveList_00c3b180::CSubPrimitiveList_00c3b180(void)" (??0CSubPrimitiveList_00c3b180@@QAE@XZ) already defined in 00c3b180.obj
+01214e12.obj : error LNK2005: "public: __thiscall CTypedContainer_00c3b1d0::~CTypedContainer_00c3b1d0(void)" (??1CTypedContainer_00c3b1d0@@QAE@XZ) already defined in 00c3b1d0.obj
+01214e1a.obj : error LNK2005: "public: __thiscall CTypedContainer_00c3b1d0::~CTypedContainer_00c3b1d0(void)" (??1CTypedContainer_00c3b1d0@@QAE@XZ) already defined in 00c3b1d0.obj

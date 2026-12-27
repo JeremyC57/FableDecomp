@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L309 in HEAD, $L1814 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CAliveHelper_00c36cf0@@QAE@PAX0@Z -> ??0CRegionMap@@QAE@MM@Z
+LEAFEQ_EH map line used: ??1CAliveHelper_00c36cf0@@QAE@XZ -> ??1CRegionMap@@QAE@XZ
+LEAFEQ_EH map line used: ?Check@CAliveHelper_00c36cf0@@QAEJXZ -> ?GetCount@CRegionMap@@QBEJXZ
+LEAFEQ_EH map line used: ?CheckThingAlive@CScriptContext_00c36cf0@@QAEJPAX@Z -> ?CountCells@CGridCursor@@QAEJM@Z
+LEAFEQ_EH map line used: __ehhandler$?CheckThingAlive@CScriptContext_00c36cf0@@QAEJPAX@Z -> __ehhandler$?CountCells@CGridCursor@@QAEJM@Z
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 0 in new
+LEAFEQ PASS (--eh: leaf 99 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 5 map lines used)

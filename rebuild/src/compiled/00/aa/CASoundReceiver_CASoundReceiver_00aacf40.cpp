@@ -9,14 +9,6 @@
 // constructor @ 0x0099A2D0 runs, then the compiler stores this class's vtable (0x0129E754
 // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
 // bodies of this shape.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-struct CASoundReceiver : CBaseClass {
-    virtual void v00();                    // this class has its own vtable
-    CASoundReceiver();
-};
-
-CASoundReceiver::CASoundReceiver()
-    : CBaseClass()
-{
-}
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): the compiler's own constructor, written in the file of 0x00AAD020, whose constructor expands it (Option S). Nothing in
+// Fable.exe calls it.
+#include "../src/compiled/00/aa/CSoundReceiverLH_CSoundReceiverLH_00aad020.cpp"

@@ -39,6 +39,36 @@ namespace NUISystem { class CComponent; class CList; class CZoomingComponent; }
 // Layout: original TPI2aa6d and native constructor allocation258. The selected
 // serialiser independently addresses every used member at the offsets below.
 class CTCInventoryMap : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
+#ifdef FABLE_RETAIL_VT_CTCINVENTORYMAP
+public:
+    // Opt-in of the row that stores the class table 0x01257A9C: every virtual function as FableWin.pdb lists it for the class, and the constructor.
+    // Needs FABLE_RETAIL_CTCINVENTORYMAP_LOGBOOK and _MAPMEMBERS.
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCInventoryMap();
+    virtual void OnKill();
+    virtual void Copy(const CTCBase &);
+    virtual void OnCreate();
+    virtual void OnInitialActivate();
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual void OnItemSelected(long, bool &);
+    virtual void OpenInventory();
+    virtual void CloseInventory();
+    virtual void OnChangeCategory();
+    virtual void ProcessInventoryInputUp();
+    virtual void ProcessInventoryInputDown();
+    virtual void ProcessButtonAReleased();
+    virtual void ProcessButtonBReleased();
+    virtual CWideString GetScreenName() const;
+    virtual EPlayerMode GetPlayerMode() const;
+    virtual NHeroInformationScreens::EScreenType GetScreenType() const;
+    virtual bool IsInventoryScreen() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual NUISystem::CComponent *ConstructScreen(NUISystem::CComponent *);
+    CTCInventoryMap(CThing& thing);                          // 0x00606D20
+private:
+#endif
 #ifdef FABLE_RETAIL_TEST_ACCESS_00605CE0
     friend struct Fixture00605ce0;
 #endif
@@ -139,8 +169,15 @@ private:
  std::vector<CUIRegionInfo> UIRegionsInfo;
  long QuestToBeDropped;
  bool FirstTimeCheckingCurrentRegion;
+#ifdef FABLE_RETAIL_VT_CTCINVENTORYMAP
+ std::vector<CEnginePrimitiveHandle> MapScreenPrimitiveHandles;
+ std::vector<CEnginePrimitiveHandle> MapScreenQuestPrimitiveHandles;
+ std::vector<CEnginePrimitiveHandle> MapScreenTeleportPrimitiveHandles;
+ std::vector<CEnginePrimitiveHandle> MapScreenHousePrimitiveHandles;
+#else
  unsigned char MapScreenPrimitiveHandles[12],MapScreenQuestPrimitiveHandles[12];
  unsigned char MapScreenTeleportPrimitiveHandles[12],MapScreenHousePrimitiveHandles[12];
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYMAP_FINDTELEPORTSFORACTIVEREGION
  // Retail opt-in (row 0x005FD1D0): Ego_r.pdb type of ActiveRegionTeleportPositions (vector<C2DCoordI>, +0x1E8, 12 bytes) and
  // ?FindTeleportsForActiveRegion@CTCInventoryMap@@AAEXXZ (private, both PDBs). Same size and offsets.
@@ -149,11 +186,21 @@ private:
  unsigned char ActiveRegionHousePositions[12];
  void FindTeleportsForActiveRegion();                                 // 0x005FD1D0
 #else
+#ifdef FABLE_RETAIL_VT_CTCINVENTORYMAP
+ std::vector<C2DCoordI> ActiveRegionQuestPositions;
+ std::vector<C2DCoordI> ActiveRegionTeleportPositions;
+ std::vector<C2DCoordI> ActiveRegionHousePositions;
+#else
  unsigned char ActiveRegionQuestPositions[12],ActiveRegionTeleportPositions[12],ActiveRegionHousePositions[12];
+#endif
 #endif
  CCountedPointer<std::vector<unsigned __int64> > SerialisedTeleporterUIDs;
 #ifdef FABLE_RETAIL_CTCINVENTORYMAP_MAPMEMBERS
+#ifdef FABLE_RETAIL_VT_CTCINVENTORYMAP
+ std::vector<long> TeleportRegions;
+#else
  unsigned char TeleportRegions[12];
+#endif
  NUISystem::CList* MapList;
  std::map<long,CRegion> MapRegions;
 #else

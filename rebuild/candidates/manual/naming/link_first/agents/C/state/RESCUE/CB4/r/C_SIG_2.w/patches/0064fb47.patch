@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfo_AddTick_0064fb47.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfo_AddTick_0064fb47.cpp
+@@ -41,6 +41,7 @@
+ #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+ #include "engine/NPlayerGui_CDrawQuestInfo.h"
+ #define FABLE_RETAIL_CUSERPROFILEMANAGER_HUDTOOLTIP
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_GETASSIGNEDINPUT_REF
+ #define FABLE_RETAIL_CGAMEPLAYERINTERFACE_GETACTIONNAME
+ #define FABLE_RETAIL_C2DVECTOR
+ #define FABLE_RETAIL_CACTIONINPUTCONTROL_DEFAULT_CTOR
+@@ -51,8 +52,8 @@
+ long NPlayerGui::CDrawQuestInfo::AddTick(EGameAction action, bool ticked, float scale)
+ {
+     CActionInputControl input;
+-    if (CUserProfileManager::Get().GetAssignedInputForAction(action, true, &input)
+-        || CUserProfileManager::Get().GetAssignedInputForAction(action, false, &input)) {
++    if (CUserProfileManager::Get().GetAssignedInputForAction(action, true, input)
++        || CUserProfileManager::Get().GetAssignedInputForAction(action, false, input)) {
+         CWideString text;
+         if (CGamePlayerInterface::GetActionName(input, text, true)) {
+             CCountedPointer<CQuestInfoElementTick> tick(new CQuestInfoElementTick(text, ticked, scale));

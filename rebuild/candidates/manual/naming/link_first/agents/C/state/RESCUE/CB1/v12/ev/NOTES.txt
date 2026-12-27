@@ -1,0 +1,1 @@
+26 Dec: 00c26de0 + 01213320 joined (main): opt-in FABLE_RETAIL_LIBPK_REQUEST_HANDLERS in libpk/CStreamBuffer.h; class from libpk/PKCRequestHandlers.h (C_PKTABLES_4). Parts written with t/addpart.py. README: the old text stays for the other includers (308 rows include the header, 292 through CSoundEventLists.h), none of them uses the class. 135 rows now.

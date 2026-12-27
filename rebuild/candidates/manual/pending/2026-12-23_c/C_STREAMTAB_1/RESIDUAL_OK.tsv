@@ -1,0 +1,5 @@
+symbol	reason
+?CompressStream@CCompressorZlib@@QAEJPAEJ@Z	respell_batch: the text census greps `CCompressorZlib::CompressStream`, which also matches 2 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A3A7F0
+?FinishCompressStream@CCompressorZlib@@QAEJPAEJPA_N@Z	respell_batch: the text census greps `CCompressorZlib::FinishCompressStream`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A3A8C0
+?GetWorkspaceSize@CCompressorZlib@@SAJXZ	respell_batch: the text census greps `CCompressorZlib::GetWorkspaceSize`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A3A7D0
+??1CNamedDataStream@@UAE@XZ	respell_batch: the text census greps `CNamedDataStream::~CNamedDataStream`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00996D80

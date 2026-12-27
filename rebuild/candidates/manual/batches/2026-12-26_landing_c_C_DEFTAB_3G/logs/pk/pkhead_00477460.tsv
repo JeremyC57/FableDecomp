@@ -1,0 +1,4 @@
+# leaf ??_GCEngineLocalDetailLayerDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??1CObjectDefVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CFloatVector@@QAE@XZ
+NEQ	NEQ	0047747c	a,b	strong	53	47	y	y	??1CEngineLocalDetailLayerDef@@UAE@XZ

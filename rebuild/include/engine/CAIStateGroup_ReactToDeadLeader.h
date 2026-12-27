@@ -14,6 +14,10 @@
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF322 NOTES).
 #include "engine/CAIStateGroupBase.h"
 enum EAIStateGroupType;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_REACTTODEADLEADER_IMPLICIT_CTOR
+class CThingCreatureBase;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -29,14 +33,20 @@ protected:
     virtual bool IsRunnable();                                            // slot 11 0x0095E350 ?IsRunnable@CAIStateGroup_ReactToDeadLeader@@MAE_NXZ
     virtual void Update();                                                // slot 12 0x0095E470 ?Update@CAIStateGroup_ReactToDeadLeader@@MAEXXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_REACTTODEADLEADER_IMPLICIT_CTOR
+    CIntelligentPointer<CThingCreatureBase> PEnemy;
+#else
     unsigned char PEnemy[0x8];                               // +0x14 CIntelligentPointer<CThingCreatureBase>
+#endif
     long          FramesRunning;                             // +0x1c
 #ifdef FABLE_RETAIL_CAISTATEGROUP_REACTTODEADLEADER_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x00902A74 CAIStateGroup_ReactToDeadLeader::Alloc, which tail-jumps to it): the out-of-line
     // default constructor 0x00900FAC ??0CAIStateGroup_ReactToDeadLeader@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_REACTTODEADLEADER_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00900FAC), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_ReactToDeadLeader();                                    // 0x00900FAC
+#endif
 #endif
 };
 #pragma pack(pop)

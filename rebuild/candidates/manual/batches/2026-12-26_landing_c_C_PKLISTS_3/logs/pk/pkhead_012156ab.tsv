@@ -1,0 +1,13 @@
+# leaf ??1CPredicateOwner_00c473f0@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRoot_00c473f0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainerA_00c473f0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L560
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainerA_00c473f0@@QAE@XZ
+EQ	EQ	00c47e00	a	pickany	73	73	y	y	??1CContainerB_00c473f0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L577
+EQ	EQ	012157b8	a2	static	10	-	n	y	__ehhandler$??1CContainerB_00c473f0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L590
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L591
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L593
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L604
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CPredicateOwner_00c473f0@@QAE@XZ

@@ -1,0 +1,3 @@
+SAME	0x006F84A0 new self (pickany) v 0x008678B0 (pickany): ??_GCCombatAction_GenericStrikeResponseBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x006F84A0 new self (pickany) v 0x00867950 (pickany): ??_GCCombatAction_GenericStrikeResponseBase@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00868330 new self (pickany) v 0x00868500 (pickany): ??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z [comdat_cmp IDENTICAL]

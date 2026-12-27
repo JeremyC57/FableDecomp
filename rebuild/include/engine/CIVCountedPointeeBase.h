@@ -35,6 +35,14 @@ public:
         if(IVRefCount==0) { Delete(); return 0; }
         else { return IVRefCount; }
     }
+#elif defined(FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_IN_STATIC)
+    // Opt-in (account C, 2026-12-27, rows 0x01229030 / 0x01229060): the release as the exit destructor of a static CDefPointer expands it
+    // (count loaded, `this` copied to ecx, its address formed, the decremented count tested and stored, then slot 1), one return for both
+    // ways. Forced inline because those files end built for size: the unreferenced ~CDefPointer copy then equals its home (0x004D998F).
+#ifdef _MSC_VER
+    __forceinline
+#endif
+    long Release() const { long count = (long)--IVRefCount; if (count == 0) Delete(); return count; }
 #elif defined(FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT)
     // Nested opt-in (chunk 2048, row 0x00B64FA0 RenderClouds): the release that deletes the pointee itself, the new count held in a
     // named local. FableWin.pdb ?Release@CIVCountedPointeeBase@@QBEJXZ (0x018727C0) is 24 debug instructions / 58 bytes; plain VC7.1

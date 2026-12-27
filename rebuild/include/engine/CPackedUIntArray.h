@@ -36,6 +36,11 @@ private:
             memcpy(&dest, src, n);
     }
     static unsigned long BitMasks[];                                 // 0x013979E8
+#ifdef FABLE_RETAIL_CPACKEDUINTARRAY_PACKARRAY
+    // Retail opt-in (row 0x00A62C90, needs the block above): Ego_r.pdb and FableWin.pdb ?PackArray@CPackedUIntArray@@AAEXPBXKJK@Z
+    // (private). Declaration only.
+    void PackArray(const void* src_array, unsigned long src_bits, long src_stride, unsigned long count);   // 0x00A62C90
+#endif
 #endif
 private:
     unsigned long* PackedInts;                                      // +0x00

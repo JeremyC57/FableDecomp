@@ -1,0 +1,4 @@
+# leaf ??0CShaderConstantRange@@QAE@JJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CShaderConstantRangeBase@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CShaderConstantRangeBase@@UAE@XZ
+EQ	EQ	0098c390	b,c	pickany	30	30	n	y	??_GCShaderConstantRange@@UAEPAXI@Z

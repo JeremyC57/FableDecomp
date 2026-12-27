@@ -1,3 +1,9 @@
+#define FABLE_RETAIL_VT_CTCDNAVIGATIONSEED
+#define FABLE_RETAIL_VT_CTCDRIVERBASE
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCDriverBase.h"
+#include "engine/CTCDNavigationSeed.h"
+class CCharString; enum ETCInterfaceType;
 #pragma optimize("s",on)
 // CTCDNavigationSeed::CTCDNavigationSeed(CThing&) -- base CTCDriverBase(argument) then this class's vtable
 // Leaf: ??0CTCDNavigationSeed@@QAE@AAVCThing@@@Z
@@ -12,15 +18,7 @@
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
 class CThing;
 
-class CTCDriverBase { public:
-    virtual void v00();
-    CTCDriverBase(CThing& argument);            // 0x00771200
-};
 
-class CTCDNavigationSeed : public CTCDriverBase { public:
-    virtual void v00();
-    CTCDNavigationSeed(CThing& argument);
-};
 
 CTCDNavigationSeed::CTCDNavigationSeed(CThing& argument)
     : CTCDriverBase(argument)

@@ -15,6 +15,10 @@ public:
  void SetMaxSortDistance(float distance);                              // 0x00B84290
 #endif
  CEngineSubPrimitiveRenderer();
+#ifdef FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_DTOR_DECL
+ // Opt-in (row 0x00B84470): Ego_r.pdb / FableWin.pdb ??1CEngineSubPrimitiveRenderer@@UAE@XZ, out of line at 0x00B84390. Declaration only.
+ virtual ~CEngineSubPrimitiveRenderer();                               // 0x00B84390
+#endif
 #ifdef FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_RENDERTYPE_PASS23
  // Both original publics, native00b849f0.
  void RenderType(ESubPrimitiveType,bool);

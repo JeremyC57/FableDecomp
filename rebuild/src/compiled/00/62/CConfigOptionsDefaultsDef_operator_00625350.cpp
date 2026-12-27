@@ -29,10 +29,8 @@ struct SRecord16 {
     long m_values[4];
 };
 
-struct CAssignedMember {
-    void* m_words[3];
-    CAssignedMember& operator=(const CAssignedMember& other);   // 0x0045BC09
-};
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#include "stlport/fable_containers.h"
 
 namespace NUISystem {
 class CUIStateDef : public CParentDefClassBase { public:
@@ -45,7 +43,7 @@ class CUIStateDef : public CParentDefClassBase { public:
     long m_54;                              // +0x54
     SRecord16 m_58;                         // +0x58
     long m_68;                              // +0x68
-    CAssignedMember m_6c;                   // +0x6c
+    std::vector<unsigned long> m_6c;        // +0x6c ChildrenNotAffected; operator= 0x0045BC09
     bool m_78;                              // +0x78
     CUIStateDef& operator=(const CUIStateDef& other)   // class-inline: VC7.1 emits it as a pick-any COMDAT (selection Any)
     {

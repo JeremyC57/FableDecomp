@@ -1,0 +1,5 @@
+00cdca70.obj ??_7?$CPersistContext_TransferableComponent@W4EGameflowPosition@@@@6B@ retail 012c2ec4 slots 2 OK notes 0
+  BOUND 012c2ec4 from the landed bindings; stored by the instruction at 00cdcae4, 00cdcb1c
+  END next table 012c2ecc starts here, stored by the instruction at 00cdcc94
+00cdca70.obj ??_7CPersistContext_TransferableComponentGenericType@@6B@ retail 0122d644 slots 2 OK notes 0
+GATE2 OK

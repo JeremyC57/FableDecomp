@@ -21,6 +21,17 @@
 class CRightHandedSet;
 class CTCCameraPointScriptedSpline : public CTCCameraPointDefinitionBase {
 public:
+#ifdef FABLE_RETAIL_VT_CTCCAMERAPOINTSCRIPTEDSPLINE
+    // Opt-in of the row that stores the class table 0x0126A0BC: every virtual function as FableWin.pdb lists it for the class, and the constructor.
+    // Needs FABLE_RETAIL_VT_CTCCAMERAPOINT and FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_VALIDANIMLIST.
+    virtual CCharString GetClassTypeName() const;
+    virtual ECameraPointType GetCameraPointType() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void OnSerialseLeaf(CPersistContext&);
+    virtual bool IsLeafCriteriaMet();
+    virtual void OnInitialActivate();
+    CTCCameraPointScriptedSpline(CThing& thing);             // 0x0075DD10
+#endif
 #ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_GETPOINTTYPE
     // FableWin.pdb ?StatGetCameraPointType@CTCCameraPointScriptedSpline@@SI?AW4ECameraPointType@@XZ; no retail copy (the leaf's slot 28 0x0075FBF0 returns 7).
     static ECameraPointType FABLE_FASTCALL StatGetCameraPointType() { return CAMERA_POINT_TYPE_SCRIPTED_SPLINE; }

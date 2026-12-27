@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C172F0 Process_00c172f0 (libpk bank-file load): no file -> false; otherwise the bank data is read
+// Behaviour test for 0x00C172F0 ExtractBankMetaData: no file -> false; otherwise the bank data is read
 // into a stack log (errors clear its status), the wide name is converted for the log, and the log status is returned;
 // the file wrapper releases the file on every exit.
 #include <cstdio>

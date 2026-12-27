@@ -1,0 +1,13 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13791 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 5598 landed candidate objects
+orphan check: preprocessor cache 5628 hits, 438 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 5598 hits (468 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_ECShaderBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCShaderBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLandscapePatchTesselator_GetSizeOfVertex@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEngineLandscapeRenderer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PeekSceneFilterFlags@CEngineLandscapeRenderer@@QBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEngineLandscapeRenderer@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetBridgeVertexBufferSize@CLandscapePatchTesselator_Methods@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSize@CBridgeVertexBufferMethods@@QAEXJPAUCBridgeVertexBufferResult@@@Z: 0 landed objects define or reference it, 0 not cleared

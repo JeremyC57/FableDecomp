@@ -2,12 +2,16 @@
 #define FABLE_LIBPK_CGRIDCURSOROWNERS_H
 #include "libpk/CGridCursor.h"
 
+#ifdef FABLE_RETAIL_CREGIONMAP_NODES           // opt-in (kit C_PKLISTS_3, row 0x00C36CF0): the class with its members
+#include "libpk/CRegionMap.h"
+#else
 class CRegionMap {
 public:
     unsigned long Record[15];
     CRegionMap(float radius, float cellSize);
     ~CRegionMap();
 };
+#endif
 
 struct CGridCellKey {
     union {

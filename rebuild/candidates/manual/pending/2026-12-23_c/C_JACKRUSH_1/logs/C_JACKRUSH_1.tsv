@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+008c2530	CB2	self	self	hand_port	??0CCombatAction_StrikeResponseJackOfBladesIntoRush@@QAE@XZ	008c2530	
+008c3a70	CB2	self	self	hand_port	?IsToEvadeAllHits@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a70	
+008c3a80	CB2	self	self	hand_port	?IsToUseRotationInAnimation@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a80	
+008c3a90	CB2	self	self	hand_port	?IsToCauseRecoil@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a90	
+008c3b10	CB2	self	self	hand_port	??_GCCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEPAXI@Z	008c3b10	
+008c3c10	CB2	self	self	hand_port	?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@EBEPAVCCreatureActionBase@@XZ	008c3c10	

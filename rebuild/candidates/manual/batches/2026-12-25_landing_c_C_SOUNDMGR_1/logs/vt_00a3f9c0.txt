@@ -1,0 +1,5 @@
+00a3f9c0.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
+  0 OK 00a3e290 ??_ECAllocator@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00a3f9c0.obj ??_7CBBBSoundAllocator@@6B@ retail 0129d294 slots 3 OK notes 0
+  0 OK 00a3f9c0 ??_ECBBBSoundAllocator@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

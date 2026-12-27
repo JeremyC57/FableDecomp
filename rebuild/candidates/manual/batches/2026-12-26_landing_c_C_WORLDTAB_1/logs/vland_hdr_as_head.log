@@ -1,0 +1,24 @@
+addr       parity           behav  name
+0049c920   WARN STANDIN_LEAF ??_GCIDrawWorld@@UAEPAXI@Z (catalog CIDrawWorld::ScalarDeletingDestructor; names another function)
+0049c920   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+004a6ab0   RELOCATION_MATCH PASS   ~CWorld
+
+WINS: 2
+  0049c920 RELOCATION_MATCH CIDrawWorld::??_GCIDrawWorld@@UAEPAXI@Z
+  004a6ab0 RELOCATION_MATCH CWorld::??1CWorld@@UAE@XZ
+addr       parity           behav  name
+0049e220   RELOCATION_MATCH PASS   LoadWorldFromFile
+004ae8a0   WARN RELOC_NAME: ??_ECWorld@@UAEPAXI@Z -> 004ae8d0 labelled 'CWorld::`scalar_deleting_destructor''
+004ae8a0   RELOCATION_MATCH PASS   `vector deleting destructor'
+
+WINS: 2
+  0049e220 RELOCATION_MATCH CWorld::?LoadWorldFromFile@CWorld@@UAEXAAVCAFile@@J@Z
+  004ae8a0 RELOCATION_MATCH CWorld::??_ECWorld@@W3AEPAXI@Z
+addr       parity           behav  name
+004a67d0   RELOCATION_MATCH PASS   CWorld
+004ae8d0   WARN STANDIN_LEAF ??_GCWorld@@UAEPAXI@Z (catalog CWorld::`scalar_deleting_destructor'; names another function)
+004ae8d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  004a67d0 RELOCATION_MATCH CWorld::??0CWorld@@QAE@ABVCWorldInit@@@Z
+  004ae8d0 RELOCATION_MATCH CWorld::??_GCWorld@@UAEPAXI@Z

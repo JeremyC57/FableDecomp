@@ -31,6 +31,12 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_BalverineBreakOffFromCombat : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINEBREAKOFFFROMCOMBAT_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_BalverineBreakOffFromCombat();   // 0x008CCCB0
+    CCreatureAction_BalverineBreakOffFromCombat(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x008CCCD0
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CD3A0 ?Clone@CCreatureAction_BalverineBreakOffFromCombat@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008CC720 ?Initialise@CCreatureAction_BalverineBreakOffFromCombat@@UAEXXZ
@@ -38,7 +44,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BalverineBreakOffFromCombat) == 0x114);
+FABLE_STATIC_ASSERT_AT(41, sizeof(CCreatureAction_BalverineBreakOffFromCombat) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BalverineBreakOffFromCombat {

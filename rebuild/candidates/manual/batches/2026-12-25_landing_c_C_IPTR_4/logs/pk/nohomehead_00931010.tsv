@@ -1,0 +1,10 @@
+??$GetTC@VCTCShopKeeper@@@CThing@@QAEPAVCTCShopKeeper@@J@Z
+??0CIntelligentPointerPlayer@@QAE@PAVCThing@@@Z
+??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+??1CIntelligentPointerPlayer@@UAE@XZ
+??4CIntelligentPointerPlayer@@QAEAAU0@ABU0@@Z
+??_GCIntelligentPointerPlayer@@UAEPAXI@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?HasTC@CThing@@QBEKJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

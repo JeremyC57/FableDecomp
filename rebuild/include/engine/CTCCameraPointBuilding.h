@@ -8,6 +8,14 @@
 class CThingBuilding;
 class CTCCameraPointBuilding : public CTCCameraPointDefinitionBase {
 public:
+#ifdef FABLE_RETAIL_VT_CTCCAMERAPOINTBUILDING
+    // Opt-in of the row that stores the class table 0x0123ECBC: every virtual function as FableWin.pdb lists it for the class, and the constructor.
+    // Needs FABLE_RETAIL_VT_CTCCAMERAPOINT (the whole list of the base).
+    CTCCameraPointBuilding(CThing& thing);                               // 0x004D8193
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnSerialseLeaf(CPersistContext&);
+    virtual bool Validate(CCharString&) const;                           // slot 17 0x0075D9A0
+#endif
     virtual ECameraPointType GetCameraPointType() const;                 // slot 28
     virtual bool IsLeafCriteriaMet();                                    // slot 29 0x0075DAA0
 private:
@@ -16,5 +24,5 @@ private:
     bool ExitPoint;                                                      // +0x41
     bool StartPoint;                                                     // +0x42
 };
-FABLE_STATIC_ASSERT(sizeof(CTCCameraPointBuilding) == 0x44);
+FABLE_STATIC_ASSERT_AT(19, sizeof(CTCCameraPointBuilding) == 0x44);
 #endif

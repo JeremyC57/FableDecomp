@@ -1,0 +1,4 @@
+008adfe0,008bdd00,008be130	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+008bb130,008bb200	??8CCharString@@QBE_NPBD@Z	listed: unbooked, unreached
+008bcea0,008be130	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	listed: unbooked, unreached
+008be130,008c5c90	??0C3DVector@@QAE@XZ	listed: unbooked, unreached

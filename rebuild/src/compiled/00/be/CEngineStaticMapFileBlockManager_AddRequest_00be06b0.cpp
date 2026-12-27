@@ -6,7 +6,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE06B0, length 322 bytes, `ret 0Ch`.
 // Callees: STLport _Rb_tree<long, pair<const long,CFileBlock> >::find 0x00BE08E0 and insert_unique(const V&) 0x00BE0BF0 (both out
 // of line), CBankFileAsyncEntry::BeginReadDataAutoAlloc 0x009D6100, CBankFileAsyncData::ChangeLoadingPriority 0x009D5630,
-// operator delete 0x00BFE9BC; g_HighLoadingPriority 0x0139A728.
+// operator delete 0x00BFE9BC; (EThreadedFilePriority)StaticMapLoadingPriority 0x0139A728.
 // Layout: engine/CEngineStaticMapFileBlockManager.h (AsyncBankEntry +0, Blocks +8; CFileBlock RefCount / LowPriority / LoadingData).
 // Shape: `data` is default-constructed and then assigned the returned pointer (CCountedPointer::operator= -> ShareData: Data and
 // Info are taken only when the returned Info is not null, then the temporary dies); the CFileBlock is an aggregate initialised
@@ -31,18 +31,18 @@ class CBankFileAsyncEntry {                        // no shared header: the one 
 public:
     CCountedPointer<CBankFileAsyncData> BeginReadDataAutoAlloc(unsigned long offset, unsigned long size, EThreadedFilePriority priority);   // 0x009D6100
 };
-extern EThreadedFilePriority g_HighLoadingPriority;                       // 0x0139A728
+extern long StaticMapLoadingPriority;                 // 0x0139A728
 void CEngineStaticMapFileBlockManager::AddRequest(long block, long size, bool lowPriority)
 {
     std::map<long,CFileBlock>::iterator it = Blocks.find(block);
     if (it == Blocks.end()) {
         CCountedPointer<CBankFileAsyncData> data;
-        data = AsyncBankEntry->BeginReadDataAutoAlloc(block, size, lowPriority ? THREADED_FILE_PRIORITY_BELOW_NORMAL : g_HighLoadingPriority);
+        data = AsyncBankEntry->BeginReadDataAutoAlloc(block, size, lowPriority ? THREADED_FILE_PRIORITY_BELOW_NORMAL : (EThreadedFilePriority)StaticMapLoadingPriority);
         CFileBlock fileBlock = { 1, lowPriority, data };
         Blocks.insert(std::pair<const long,CFileBlock>(block, fileBlock));
     } else {
         if (!lowPriority && it->second.LowPriority)
-            it->second.LoadingData->ChangeLoadingPriority(g_HighLoadingPriority);
+            it->second.LoadingData->ChangeLoadingPriority((EThreadedFilePriority)StaticMapLoadingPriority);
         ++it->second.RefCount;
     }
 }

@@ -1,0 +1,3 @@
+#!/bin/bash
+# one.sh ROW...: compile and compare
+for a in "$@"; do ERR=${ERR:-4} timeout 60 bash $L/v12/rv/comp.sh $a; (cd $W; PYTHONPATH=$L/t python3 $L/v12/rv/own.py $a | cut -c1-260); done

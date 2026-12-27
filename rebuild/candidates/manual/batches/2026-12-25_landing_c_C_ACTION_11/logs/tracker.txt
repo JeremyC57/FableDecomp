@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	008abaa0	split_fixable	->	agree_pdb	1	??1CCreatureAction_SitDown@@UAE@XZ
+MOVE	008ac330	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_SitDown@@UAEPAXI@Z
+MOVE	008cc4c0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z
+MOVE	008cc4e0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z
+MOVE	008cfae0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/86/CTCPhysicsNavigator_EnableNavigator_00863260.cpp
++++ b/rebuild/src/compiled/00/86/CTCPhysicsNavigator_EnableNavigator_00863260.cpp
+@@ -1,11 +1,12 @@
+-struct CTCPhysicsNavigator {
+-// Leaf: EnableNavigator
+-    char pad0[8];
+-    bool enabled;
+-    void EnableNavigator(bool enable);
+-};
++// CThingBodyReorienter::SetStillCheckingForReorientationAngle(bool) -- stores StillCheckingForNewBodyReorientationAngle (+0x08)
++// Leaf: ?SetStillCheckingForReorientationAngle@CThingBodyReorienter@@QAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00863260. Its callers 0x006622D0 and 0x00836260 pass the thing's BodyReorienter.
++// Name: Ego_r.pdb 0x00832050 and FableWin.pdb 0x028341E0; in both it stands directly after IsUpdateNeeded, as here after 0x00863250.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGBODYREORIENTER_STILLCHECKING
++#include "engine/CThingBodyReorienter.h"
+ 
+-void CTCPhysicsNavigator::EnableNavigator(bool enable)
++void CThingBodyReorienter::SetStillCheckingForReorientationAngle(bool checking)
+ {
+-    this->enabled = enable;
+-}
+\ No newline at end of file
++    StillCheckingForNewBodyReorientationAngle = checking;
++}

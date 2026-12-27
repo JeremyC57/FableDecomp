@@ -1,0 +1,11 @@
+"""second statics kit, more pairs"""
+import os,sys; sys.path.insert(0,os.environ['L']+'/tools'); from edlib import *; import s2
+MAP=s2.MAP
+T=[('0121f430','01229e80','CTCAvoidRegionExit::DistMap','013BAF00','tc_avoid_region_exit.obj',MAP,60,84,'the landed 0x007E9250 and 0x007E9460 of the class use it','#define FABLE_RETAIL_CTCBASE\n#define FABLE_RETAIL_AVOID_REGION_FRAME_PASS29\n#include "engine/CTCAvoidRegionExit.h"\n\nstd::map<CThing*, float> CTCAvoidRegionExit::DistMap;   // 0x013BAF00\n'),
+('01223d40','0122a4f0','CAFile::DebugReadOnlyDrives','013BCA04','lib_file_abstract.obj',MAP.replace('map','set'),60,84,'the function at 0x00999950 copies a set to it, as CAFile::SetDebugUseReadOnlyDrives(const std::set<char>*) of FableWin.pdb','#define FABLE_RETAIL_CAFILE\n#define FABLE_RETAIL_CAFILE_DEBUGREADONLYDRIVES\n#include "stlport/fable_map.h"\n#include "engine/CAFile.h"\n\nstd::set<char> CAFile::DebugReadOnlyDrives;   // 0x013BCA04\n'),
+('012240c0','0122a7c0','NProfileTimer::ProfilingInfo','013CA86C','lib_profile_timer.obj',MAP,60,84,'its neighbour 0x013CA878 is the log file of the same object, and the 0x28 bytes of a node fit CProfilingInfo','#define FABLE_RETAIL_CCHARSTRING\n#include "fable_string.h"\n#define FABLE_RETAIL_STLP_MAP\n#include "stlport/fable_map.h"\n\nnamespace NProfileTimer {\nclass CProfilingInfo {                     // Ego_r.pdb: 16 bytes\npublic:\n    bool        Profiling;                 // +0x00\n    CCharString CurrentProfileName;        // +0x04\n    double      ProfileStartTime;          // +0x08\n};\nstd::map<long, CProfilingInfo> ProfilingInfo;   // 0x013CA86C\n}\n'),
+('0121ef30','01229b20','DoorTypeSymbolMap','013BADB4','tc_hero_centre_door_marker.obj','constructs the symbol map',22,10,'the landed 0x0077F510 GetDoorTypeSymbolMap loads it from thing_def.h','#define FABLE_RETAIL_CSYMBOLMAP\n#include "engine/CSymbolMap.h"\n\nCSymbolMap DoorTypeSymbolMap;   // 0x013BADB4\n'),
+('0121a630','01228dd0','AttitudeSymbols','013B8A54','creature_attitude.obj','constructs the symbol map',22,10,'the landed 0x004CDC40 and 0x004CDB10 look attitudes up in it','#define FABLE_RETAIL_CRCSYMBOLMAP_ADDSYMBOL_PASS32\n#define FABLE_RETAIL_CCRCSYMBOLMAP_CTOR\n#include "engine/CCRCSymbolMap.h"\n\nnamespace {\nCCRCSymbolMap AttitudeSymbols;   // 0x013B8A54\n}\n'),
+]
+if __name__=='__main__':
+    for x in T: s2.pair(*x)

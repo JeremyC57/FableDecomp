@@ -14,6 +14,11 @@
 // assignments through frame temporaries with the inline converting constructor (vtables 0x01238C6C and
 // 0x0127B4D8), the inline operator= and the base destructor.
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
 class CTCBase;
 class CThing;
 class CWorld;
@@ -30,13 +35,11 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
+#include "engine/CThingGameObject.h"
 
-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01244344
-    virtual void v00();
-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
+class CThingGameObject;
 
 // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
@@ -131,11 +134,6 @@ struct CAIStateGroupBaseW : CAIStateGroupBase {
 };
 
 
-struct CIntelligentPointerGameObject : CBaseIntelligentPointer {    // CIntelligentPointer<CThingGameObject>, vtable 0x0127B4D8
-    virtual void v00();
-    CIntelligentPointerGameObject(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointerGameObject& operator=(const CIntelligentPointerGameObject& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
 
 struct CTCMarker {                              // interface 0x2f
     unsigned char _pad[0xc];
@@ -143,7 +141,7 @@ struct CTCMarker {                              // interface 0x2f
 };
 
 struct CAIStateGroup_Gaze : CAIStateGroupBase {
-    CIntelligentPointerGameObject GazeMarker;   // +0x14
+    CIntelligentPointer<CThingGameObject> GazeMarker;   // +0x14
     float ChanceOfRunning;                      // +0x1c
     float MinJourneyForRunning;                 // +0x20
     float MaxDistanceForCreaturesToLookAt;      // +0x24
@@ -159,5 +157,5 @@ void CAIStateGroup_Gaze::OnReplace()
         ((CThing*)GazeMarker.GetPItem())->GetTC(TCI_EXCLUSIVE_USE, &marker);
         marker->PUser = CIntelligentPointer<CThing>(0);
     }
-    GazeMarker = CIntelligentPointerGameObject(0);
+    GazeMarker = CIntelligentPointer<CThingGameObject>(0);
 }

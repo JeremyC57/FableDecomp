@@ -1,0 +1,6 @@
+??0CShaderBase@@IAE@XZ
+??0CVertexShader@@QAE@ABV0@@Z
+??1CShaderBase@@MAE@XZ
+??A?$CArray@PAVCShaderBase@@@@QAEAAPAVCShaderBase@@I@Z
+?AddReference@CVertexShaderData@@AAEXXZ
+?GetVSConstantLayout@CShaderBankEntry@@QBE?AVCCharString@@XZ

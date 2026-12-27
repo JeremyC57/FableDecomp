@@ -47,7 +47,7 @@ class CThingCreatureBase : public CThing { public: };
 class CTCCreatureNavigation { public:
     void SetNavigatorToType(unsigned long);         // 0x006CBA80
 };
-extern long g_NavigatorTypeHover;               // 0x0129CB44
+extern const unsigned long NAVIGATOR_TYPE_FLYER;   // 0x0129CB44
 extern const unsigned long NAVIGATOR_TYPE_A_STAR;   // 0x0129CBA4 (NF95 q11442: FableWin public ?NAVIGATOR_TYPE_A_STAR@@3KB, value 3; was g_NavigatorTypeDefault)
 class CWorld {
 public:
@@ -132,7 +132,7 @@ void CAIStateGroup_HoverHornetQueen::GoToSpawnPoint()
         CInterfaceMap::value_type* it = map->LowerBound(type);
         nav = (CTCCreatureNavigation*)((it == map->end() || 7 < it->first) ? map->end() : it)->second;
     }
-    nav->SetNavigatorToType(g_NavigatorTypeHover);
+    nav->SetNavigatorToType(NAVIGATOR_TYPE_FLYER);
     CThing* found = 0;
     long index;
     if (FirstSpawn) {

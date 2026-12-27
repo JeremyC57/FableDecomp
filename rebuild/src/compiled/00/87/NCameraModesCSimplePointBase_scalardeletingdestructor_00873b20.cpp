@@ -1,14 +1,4 @@
-struct CSimplePointBase {
-    void* vftable;
-};
-
-void __fastcall CSimplePointBase_dtor(CSimplePointBase* point);
-void operator delete(void*);
-
-void* __fastcall CSimplePointBase_scalar_deleting_destructor(CSimplePointBase* point, int edx_unused, unsigned int flags)
-{
-    CSimplePointBase_dtor(point);
-    if (flags & 1)
-        operator delete(point);
-    return point;
-}
+// (no comment at HEAD)
+// Leaf: ??_GCSimplePointBase@NCameraModes@@UAEPAXI@Z
+// TU: thin row of 0x00873A10, whose object makes this function. No code of its own.
+#include "../src/compiled/00/87/NCameraModesCSimplePointBase_CSimplePointBase_00873a10.cpp"

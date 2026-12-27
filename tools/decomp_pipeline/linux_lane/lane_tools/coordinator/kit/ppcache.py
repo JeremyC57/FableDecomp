@@ -6,11 +6,13 @@ A record holds every file the preprocessor read (cpp -MD) with its sha1, the row
   2. every file read then has the same content now;
   3. no file whose base name is one the row includes was added to rebuild/include (or, other than a .cpp, to rebuild/src/compiled) since: such a file could win the include search.
 Anything else, or an unreadable record, runs the preprocessor. Each run also repeats PPCACHE_VERIFY (default 25) of its used records in full, and a difference stops the run.
+A record is not kept when a file it read was written since the run began (2026-12-26): its text and the hashes may then belong to two states of the tree.
 Records: $PP_CACHE (default $S/pp_cache), one JSON file per row, newest KEEP records."""
-import os, sys, json, hashlib, random, threading, tempfile
+import os, sys, json, hashlib, random, threading, tempfile, time
 KEEP = 4
 class Cache:
     def __init__(self, tree='.', d=None):
+        self.t0 = time.time() - 0.05   # a file time is up to one clock tick old
         self.tree = os.path.abspath(tree); self.d = d or os.environ.get('PP_CACHE') or os.path.join(os.environ.get('S', ''), 'pp_cache'); os.makedirs(os.path.join(self.d, 'names'), exist_ok=True)
         self.sha = {}; self.names = {}; self.lock = threading.Lock(); self.hits = self.misses = 0; self.used = []
         l = []
@@ -47,7 +49,11 @@ class Cache:
                 if all(self.filesha(p) == s for p, s in r['deps']): return r
             except (KeyError, TypeError, ValueError): continue
         return None
+    def written(self, p):   # since the run began; ctime, so a copy that keeps the old mtime counts too
+        try: return os.stat(os.path.join(self.tree, p)).st_ctime >= self.t0
+        except OSError: return True
     def save(self, a, rec):
+        if any(self.written(p) for p, _ in rec['deps']): return
         with self.lock:
             l = [r for r in self.load(a) if (r.get('ident'), r.get('deps')) != (rec['ident'], rec['deps'])]
             self._write(os.path.join(self.d, a + '.json'), json.dumps([rec] + l[:KEEP - 1]))

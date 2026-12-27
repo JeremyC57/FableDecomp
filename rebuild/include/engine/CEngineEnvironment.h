@@ -35,10 +35,24 @@ public:
 #endif
     virtual unsigned long PeekSceneFilterFlags() const;
 #ifdef FABLE_RETAIL_CENGINEENVIRONMENT_WIND
+#ifdef FABLE_RETAIL_CENGINEENVIRONMENT_ALWAYSUPDATE_SET
+    // Retail opt-in (row 0x00B23B90 CEngine::SetEnvironmentalEffectsAlwaysUpdate): FableWin.pdb
+    // ?SetEnvironmentalEffectsAlwaysUpdate@CEngineEnvironment@@QAEX_N@Z, inline in retail (the byte store at +0x650).
+    void SetEnvironmentalEffectsAlwaysUpdate(bool on) { EnvironmentalEffectsAlwaysUpdate = on; }
+#endif
+#ifdef FABLE_RETAIL_CENGINEENVIRONMENT_INTERPOLATEDWINDSKEW
+    // Retail opt-in (row 0x00B990B0 UpdateBoneMatrixForWindSheer): FableWin.pdb
+    // ?PeekInterpolatedWindSkewHistory@CEngineEnvironment@@QBEPBVC3DVector@@XZ, inline in retail (the address +0x31c).
+    const C3DVector* PeekInterpolatedWindSkewHistory() const { return InterpolatedWindSkewHistory; }
+#endif
     // The clamp is spelled as WorldFrameUpdate 0x00B52B30 spells its own (below the minimum: the minimum; above the maximum: the maximum).
 #ifdef FABLE_RETAIL_CENGINEENVIRONMENT_NEXT_WIND_PASS26
     // FableWin 02D3A480 reads +650, and 02D3A4A0 clamps the scaled +644 wind speed.
     const bool PeekEnvironmentalEffectsAlwaysUpdate() { return EnvironmentalEffectsAlwaysUpdate; }
+#ifdef FABLE_RETAIL_CENGINEENVIRONMENT_NEXT_WIND_FORCEINLINE
+    // Retail opt-in (row 0x00B52B30): the same body, expanded there in retail (0x00B52D39..0x00B52DC1); plain `inline` leaves the call.
+    FABLE_FORCEINLINE
+#endif
     C3DVector GetClampedScaledNextWindVector(float scale, float min_speed, float max_speed) const {
         float speed=NextWindSpeed*scale;
         return NextWindVector*(speed < min_speed ? min_speed : (speed > max_speed ? max_speed : speed));

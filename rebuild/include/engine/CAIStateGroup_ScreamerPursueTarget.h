@@ -17,7 +17,9 @@ private:
     // layout change.
 public:
     // R1: compiler-generated in Ego_r + FableWin
+#ifndef FABLE_RETAIL_CAISTATEGROUP_SCREAMERPURSUETARGET_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x00901A89), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_ScreamerPursueTarget();                                 // 0x00901A89
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
 #endif
 };

@@ -1,3 +1,4 @@
+// Leaf: ?OpenBank@CParticleEmitterDatabase@NParticleEngine@@QAEXABVCCharString@@@Z
 // CParticleEmitterDatabase::OpenBank(const CCharString&) -- creates a new particle data bank as EmitterBank, opens the bank file and builds the database's symbol map from it
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AE8980, 72 bytes (`ret 4`).
 // Callees: operator new @ 0x00BFEA1A (0x234 bytes), CParticleDataBank::CParticleDataBank @ 0x00AF1670,
@@ -34,15 +35,17 @@ template <class T> class CCountedPointer { public:
     T* operator->() const { return Object; }
 };
 
-struct CParticleEmitterDatabase {
+namespace NParticleEngine {
+class CParticleEmitterDatabase { public:
     CSymbolMap                                          SymbolMap;      // +0x00
     bool                                                UsingSymbolMap; // +0x24
     unsigned char                                       Emitters[0x10]; // +0x28 CVectorMap
     CCountedPointer<NParticleEngine::CParticleDataBank> EmitterBank;    // +0x38
     void OpenBank(const CCharString& fileName);
 };
+}
 
-void CParticleEmitterDatabase::OpenBank(const CCharString& fileName)
+void NParticleEngine::CParticleEmitterDatabase::OpenBank(const CCharString& fileName)
 {
     EmitterBank.Reset(new NParticleEngine::CParticleDataBank);
     EmitterBank->Open(fileName, 0x48);

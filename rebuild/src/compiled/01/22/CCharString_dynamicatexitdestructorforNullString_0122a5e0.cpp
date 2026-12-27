@@ -11,17 +11,16 @@
 // Shape: VC7.1 emits a static's atexit destructor ($E2) only in the TU that defines the static, so this row defines
 //   CCharString::NullString as its initializer row 0x01223EC0 does (the static initializer / atexit pair: EXTRA_RULES
 //   2026-11-20, one known LNK2005 on NullString between the two objects, queued for the TU-emitter rule). The live-string
-//   count 0x013BD800 is only declared here (0x01223EC0 defines it), under that row's landed spelling; Ego_d.pdb PUB32
-//   ?NoStrings@CCharString@@1JA (fable_string.h's protected NoStrings) is queued for it.
+//   count 0x013BD800 is only declared here (0x01223EC0 defines it): Ego_d.pdb PUB32
+//   ?NoStrings@CCharString@@1JA (protected in fable_string.h).
 // Inferred: the inline default constructor and destructor bodies (0x0099E4B0 / 0x0099EAE0 are their out-of-line copies,
 //   and this object's pick-any copies equal them).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_NULLSTRING
 #include "fable_string.h"
 
-extern long g_CCharStringInstanceCount;                  // 0x013BD800 (defined by 0x01223EC0)
 
-inline CCharString::CCharString() : PStringData(0) { ++g_CCharStringInstanceCount; }
-inline CCharString::~CCharString() { UnassignString(); --g_CCharStringInstanceCount; }
+inline CCharString::CCharString() : PStringData(0) { ++NoStrings; }
+inline CCharString::~CCharString() { UnassignString(); --NoStrings; }
 
 CCharString CCharString::NullString;                     // 0x013BD804

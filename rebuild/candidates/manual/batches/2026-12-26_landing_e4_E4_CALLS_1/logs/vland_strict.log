@@ -1,0 +1,38 @@
+addr       parity           behav  name
+0045d57d   RELOCATION_MATCH PASS   operator=
+004e6cc6   RELOCATION_MATCH PASS   operator=
+00625350   WARN STANDIN_LEAF ??4CUIStateDef@NUISystem@@QAEAAV01@ABV01@@Z (catalog CConfigOptionsDefaultsDef::operator=; names another function)
+00625350   RELOCATION_MATCH PASS   operator=
+0066107f   RELOCATION_MATCH PASS   ClearOutInvalidTasks<CVillageTaskHorn>
+006610b5   RELOCATION_MATCH PASS   ClearOutInvalidTasks<CVillageTaskSecuritySweep>
+
+WINS: 5
+  0045d57d RELOCATION_MATCH CCameraManagerSetDef::??4CCameraManagerSetDef@@QAEAAV0@ABV0@@Z
+  004e6cc6 RELOCATION_MATCH CAreaOfEffectAttackDef::??4CAreaOfEffectAttackDef@@QAEAAV0@ABV0@@Z
+  00625350 RELOCATION_MATCH CConfigOptionsDefaultsDef::??4CUIStateDef@NUISystem@@QAEAAV01@ABV01@@Z
+  0066107f RELOCATION_MATCH CTCVillage::??$ClearOutInvalidTasks@VCVillageTaskHorn@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z
+  006610b5 RELOCATION_MATCH CTCVillage::??$ClearOutInvalidTasks@VCVillageTaskSecuritySweep@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@@Z
+addr       parity           behav  name
+0047c250   RELOCATION_MATCH PASS   CQuestDesc>
+00572672   RELOCATION_MATCH PASS   UpdateExternalExperienceSpendStat
+0065be32   RELOCATION_MATCH PASS   ClearOutInvalidTasks
+00661091   RELOCATION_MATCH PASS   ClearOutInvalidTasks<CVillageTaskPatrol>
+006e84a0   MATCH            PASS   IsCombatRingOuterRing
+
+WINS: 5
+  0047c250 RELOCATION_MATCH std::??$_Construct@VCQuestDesc@CHeroLogBook@@V12@@std@@YIXPAVCQuestDesc@CHeroLogBook@@ABV12@@Z
+  00572672 RELOCATION_MATCH CTCInventoryExperience::?UpdateExternalExperienceSpendStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@J@Z
+  0065be32 RELOCATION_MATCH CTCVillage::?ClearOutInvalidTasks@CTCVillage@@AAEXXZ
+  00661091 RELOCATION_MATCH CTCVillage::??$ClearOutInvalidTasks@VCVillageTaskPatrol@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@@Z
+  006e84a0 MATCH CDefendingCombatantInfo::CCombatWheel::?IsCombatRingOuterRing@CCombatWheel@CDefendingCombatantInfo@@QBE_NABVCCombatTypeDef@@J@Z
+addr       parity           behav  name
+004db3db   RELOCATION_MATCH PASS   CTCDiceGame
+005c14c4   RELOCATION_MATCH PASS   CPerItemData
+0066106d   RELOCATION_MATCH PASS   ClearOutInvalidTasks<CVillageTaskTorch>
+006610a3   RELOCATION_MATCH PASS   ClearOutInvalidTasks<CVillageTaskPickCrops>
+
+WINS: 4
+  004db3db RELOCATION_MATCH CTCDiceGame::??0CTCDiceGame@@QAE@AAVCThing@@@Z
+  005c14c4 RELOCATION_MATCH CPerItemData::??0CPerItemData@@QAE@ABU0@@Z
+  0066106d RELOCATION_MATCH CTCVillage::??$ClearOutInvalidTasks@VCVillageTaskTorch@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@@Z
+  006610a3 RELOCATION_MATCH CTCVillage::??$ClearOutInvalidTasks@VCVillageTaskPickCrops@@@CTCVillage@@ABEXAAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@@Z

@@ -40,7 +40,7 @@
 #      compiler-local label map is regenerated here from the two objects (kit/lmap.py), so a header landed after the kit was built
 #      cannot leave stale label numbers (n10)
 #   7d LEAFEQ.tsv (the graded COMDAT's equality under the map; (tools02) plus the regenerated `$L` map); 7b owner link (full logs)
-#   8. tracker after v baseline == EXPECTED_MOVES.tsv (status moves), no address gains a spelling unless EXPECTED_MOVES lists it; 8b T3_ADD
+#   8. tracker after v baseline == EXPECTED_MOVES.tsv (status moves), no address gains a spelling unless EXPECTED_MOVES lists it (from = to: a first spelling without a status move); 8b T3_ADD
 #   9. booking: c32book.py book, plus BOOK_EXTRA.txt
 #  10. (tools02) size guard: any file of OUT that land_followon copies into the batch (*.log, *.txt, pk/*.tsv) over 400 KB stops the run
 # Kit file formats are the n12 fork's (its header comment, kept below). Env: S (scratch lane root), BATCH (default <day>_landing_adv_<kit>).
@@ -73,7 +73,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
 DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
 # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
 if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py text_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py size_stretch.py leafeq_eh.py leafeq_site.py number_symbol.py text_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py nohome_group.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
 [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
 # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
 T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
@@ -291,7 +291,7 @@ step 3d
 #     the end of step 5, with step 5's own reasons, so one run reports every reason (no step after 5 runs)
 git show HEAD:rebuild/oracles/reloc_bindings.tsv > $L/reloc_bindings_head.tsv || stop "reloc_bindings at HEAD"
 python3 $LC/kit/orphan_check.py $NR $L $L/self_symbols_head.tsv $L/reloc_bindings_head.tsv $(cat $L/rows.txt 2>/dev/null) $owners > $L/ORPHAN.txt 2>&1; orc=$?; cat $L/ORPHAN.txt
-ostop=""; [ $orc = 0 ] || { grep -P '\t(ORPHAN|COMPILE_FAIL|booked, shape DIFFERENT)$' $L/ORPHANS.tsv | head -40; ostop="orphaned spellings: $(grep -cP '\t(ORPHAN|COMPILE_FAIL|booked, shape DIFFERENT)$' $L/ORPHANS.tsv) landed objects outside the kit still define or reference a symbol whose address the kit removes ($L/ORPHANS.tsv); "; echo "step 3d: ${ostop}the stop is taken after step 5"; }
+ostop=""; [ $orc = 0 ] || { grep -P '\t(ORPHAN|COMPILE_FAIL|booked, shape DIFFERENT)$' $L/ORPHANS.tsv | head -40; ostop="orphaned spellings: $(grep -cP '\t(ORPHAN|COMPILE_FAIL|booked, shape DIFFERENT)$' $L/ORPHANS.tsv) landed objects outside the kit still define or reference a symbol whose address the kit removes ($L/ORPHANS.tsv); "; [ -s $L/ORPHANS.tsv ] || ostop="orphan check stopped without a verdict: $(tail -1 $L/ORPHAN.txt); "; echo "step 3d: ${ostop}the stop is taken after step 5"; }
 rm -rf $L/orphan
 fi   # LAND_PRE (3d)
 step 3b
@@ -323,6 +323,10 @@ print('# residual binders:', bad); sys.exit(1 if bad else 0)
 PY
 tail -1 $L/CENSUS.tsv; fi
 if [ "${LAND_PRE:-0}" != 1 ]; then   # 4 to 7b: the compile and link gates
+# (2026-12-26) the rows step 7d may give section alignment 1 at a multiple of 16 are the coordinator's list; a kit that changes it would open the next kit's way
+git diff --quiet HEAD -- rebuild/oracles/size_stretch.tsv && [ -f rebuild/oracles/size_stretch.tsv ] || stop "the kit changes rebuild/oracles/size_stretch.tsv, the coordinator's list"
+# (2026-12-26) the same for the slots of class tables that may hold a differing copy (harmless_copy.py, condition b)
+git diff --quiet HEAD -- rebuild/oracles/slot_copy.tsv && [ -f rebuild/oracles/slot_copy.tsv ] || stop "the kit changes rebuild/oracles/slot_copy.tsv, the coordinator's list"
 step 4
 # 4. regrade
 hp=$(cat $NR/HDR_AS_HEAD.txt 2>/dev/null); st=$(grep -v -x -F -f <(grep . $NR/HDR_AS_HEAD.txt 2>/dev/null || echo NONE) $L/rows.txt | tr '\n' ' ')
@@ -500,6 +504,8 @@ pkd=$(cat $L/PK_DEBT_used.txt 2>/dev/null | grep -c .); echo "pk_all EQ $eq NOAD
 echo "harmless copies accepted: $(cat $L/HARMLESS_used.txt 2>/dev/null | grep -c .) (HARMLESS_used.txt); refused: $(cat $L/HARMLESS_refused.txt 2>/dev/null | grep -c .) (HARMLESS_refused.txt)"
 echo "no-home pick-any copies gained: $nhstop stopping, $nhlist listed (unbooked, unreached; NOHOME_gained.txt)"; [ $nhstop -eq 0 ] || grep -P '\tSTOP ' $L/NOHOME_gained.txt
 [ $neq -eq 0 ] && [ $nhstop -eq 0 ] && [ -z "$ostop" ] || stop "${ostop}pk NEQ $neq; no-home pick-any copies gained that stop: $nhstop"
+# (account C, 2026-12-25) the rows of one unit list the same copies: the `listed` lines grouped by copy, none dropped (a unit of 78 rows passed the size guard's 400 KB)
+python3 $KT/nohome_group.py $L/NOHOME_gained.txt || stop "nohome_group"
 step 6
 # 6. vtgate2
 export VTG_HEAD_BINDINGS=$L/reloc_bindings_head.tsv   # tables without a type descriptor are found by a binding whose address HEAD has already
@@ -522,6 +528,7 @@ vtemit() { local e o pa src fl; mkdir -p $L/vtem; for e in "$@"; do [ -f $L/vtem
   if [ "$v" != "GATE2 OK" ]; then grep -qP "^$a\t" $NR/VT_ACCEPT.tsv 2>/dev/null || stop "vtgate2 $a: $v"
     diff <(grep -vE '^\s*[0-9]+ OK ' $L/vt_$a.txt | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') <(grep -vE '^\s*[0-9]+ OK ' $NR/logs/vt_$a.expected | sed -E 's/^[0-9a-f]*\.obj //; s/A0x[0-9a-f]{8}/A0x/g') > /dev/null || stop "vtgate2 $a differs from the recorded verdict"; fi; done
 echo "vtgate2: $(grep -c . $L/VT.txt) objects with a vftable, $(grep -c 'GATE2 OK' $L/VT.txt) OK, $(grep -vc 'GATE2 OK' $L/VT.txt) as recorded in VT_ACCEPT.tsv"
+echo "vtgate2: $(cat $L/vt_*.txt 2>/dev/null | grep -oE ' OK [0-9a-f]{8} .*HOME_NAME ' | cut -c5-12 | sort -u | grep -c .) deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)"
 # onetu ADDR... : the objects of these rows, one per translation unit. An Option S thin row (OPTION_S.tsv: thin parent) compiles its parent's whole
 # unit, so of a parent and its thin rows only one object enters a link (the parent's own when it is in the list, else the first thin row's;
 # GOTCHAS 2026-11-24 Option S line: two objects of one unit show duplicate strong definitions that are not real)
@@ -608,7 +615,8 @@ step 7d
 #     (P4B_TOOLS_AL, ruling R1c) leafeq.py gets the row address as --retail-addr: a difference in the section alignment bits alone is
 #     accepted only when bytes, relocations and every other characteristic bit are equal, the retail address is a multiple of the new
 #     alignment and not of HEAD's, and the row's step-4 grade equals HEAD's (reloc_audit.tsv); each accept prints a verdict line
-#     (LEAFEQ_R1C.txt). Anything else stays a stop.
+#     (LEAFEQ_R1C.txt). (R1d, 2026-12-26) 16 -> 1 at a multiple of 16 is accepted for the rows of HEAD's rebuild/oracles/size_stretch.tsv, measured by
+#     size_stretch.py, with the same grade condition. Anything else stays a stop.
 # (A and B, 2026-12-22) HOME_CHANGE.tsv (address, from, to, rule): every line has to fit the COMDAT selections measured in the row's HEAD and new object, and
 # step 6b's strong-definition check has to be clean for the row. The file only states a change; for now the five reverb rows and nothing else
 # (2026-12-23) first every row of the kit is measured and each selection change printed, stated or not (NE3_ITEM_LISTS_1 had ten that nothing reported)
@@ -660,11 +668,11 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; ln -sfn 
       [ -n "$ng" ] && [ "$ng" = "$hg" ] || stop "leafeq $a: a data-addend accept needs the step-4 grade unchanged (HEAD ${hg:-none}, now ${ng:-none})"
       echo "leaf equality $a: $(grep '^LEAFEQ_DATA_ADDEND' $L/LEAFEQ_$a.txt | tr '\n' ' '); step-4 grade $ng = HEAD $hg (R-B2-1)" | tee -a $L/LEAFEQ_DATA_ADDEND.txt; fi
     # (P4B_TOOLS_AL, ruling R1c) an alignment-only accept also needs the row's step-4 grade unchanged against HEAD's (reloc_audit.tsv at HEAD)
-    if grep -q '^LEAFEQ_R1C ALIGN_ACCEPT' $L/LEAFEQ_$a.txt; then
+    if grep -qE '^LEAFEQ_(R1C ALIGN_ACCEPT|R1D SIZE_STRETCH_ACCEPT)' $L/LEAFEQ_$a.txt; then
       ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
       hg=$(headgrade "$a" "$src")
       [ -n "$ng" ] && [ "$ng" = "$hg" ] || stop "leafeq $a: R1c alignment accept needs the step-4 grade unchanged (HEAD ${hg:-none}, now ${ng:-none})"
-      echo "leaf equality $a: $(grep '^LEAFEQ_R1C' $L/LEAFEQ_$a.txt); step-4 grade $ng = HEAD $hg (R1c, measured)" | tee -a $L/LEAFEQ_R1C.txt; fi
+      echo "leaf equality $a: $(grep -E '^LEAFEQ_R1[CD] ' $L/LEAFEQ_$a.txt); step-4 grade $ng = HEAD $hg (R1c / R1d, measured)" | tee -a $L/LEAFEQ_R1C.txt; fi
     echo "leaf equality $a: $(tail -1 $L/LEAFEQ_$a.txt)"; done < $L/own_leq/plan.tsv; rm -rf $L/own_leq; fi
 if [ -f $NR/LEAFEQ_SITE.tsv ]; then python3 $KT/leafeq_site.py $NR $L > $L/LEAFEQ_SITE.txt 2>&1 || { cat $L/LEAFEQ_SITE.txt; stop "LEAFEQ_SITE.tsv"; }; cat $L/LEAFEQ_SITE.txt; fi   # every line used, the README names both functions
 if [ -f $NR/TEXT_SITE.tsv ]; then python3 $KT/text_site.py used $NR $L > $L/TEXT_SITE.txt 2>&1 || { cat $L/TEXT_SITE.txt; stop "TEXT_SITE.tsv"; }; cat $L/TEXT_SITE.txt; fi   # every line used
@@ -692,7 +700,11 @@ b, a = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
 st = lambda r: (r or {}).get('status', '-')
 mv = {x: (st(b.get(x)), st(a.get(x))) for x in set(b) | set(a) if st(b.get(x)) != st(a.get(x))}
 exp = {r['address'].lower(): (r['from'], r['to']) for r in csv.DictReader(open(sys.argv[3]), delimiter='\t')}
-bad = [f'UNEXPECTED {x} {v}' for x, v in mv.items() if exp.get(x) != v] + [f'MISSING {x} {v}' for x, v in exp.items() if x not in mv]
+bad = [f'UNEXPECTED {x} {v}' for x, v in mv.items() if exp.get(x) != v] + [f'MISSING {x} {v}' for x, v in exp.items() if x not in mv and v[0] != v[1]]
+# (2026-12-27) a line with two equal statuses states a landed row's first spelling (0 -> 1; an unwind row that gains its // Leaf: line). It must be true, and no other gain passes under it.
+n = lambda r: (r or {}).get('n_spellings') or 0
+bad += [f'NOT A FIRST SPELLING {x} {v}: status {st(b.get(x))} -> {st(a.get(x))}, spellings {n(b.get(x))} -> {n(a.get(x))}' for x, v in exp.items() if v[0] == v[1] and
+        ((st(b.get(x)), st(a.get(x))) != v or (n(b.get(x)), n(a.get(x))) != (0, 1))]
 print(f'moves {len(mv)} expected {len(exp)}'); print(*bad, sep='\n')
 for x, v in sorted(mv.items()): print('MOVE', x, v[0], '->', v[1], (a.get(x) or {}).get('n_spellings'), (a.get(x) or {}).get('self_leaf'), sep='\t')
 g = [x for x in a if x in b and (a[x].get('n_spellings') or 0) > (b[x].get('n_spellings') or 0) and x not in exp]

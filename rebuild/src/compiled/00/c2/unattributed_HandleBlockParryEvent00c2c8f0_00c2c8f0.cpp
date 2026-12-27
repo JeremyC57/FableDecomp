@@ -1,37 +1,20 @@
-// CCombat_00c2c8f0::HandleBlockParryEvent(CEvent*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the event goes to the two agents at +8 (@ 0x00C2A840) and +0xc (@ 0x00C2BD40) of the owner at +4, then it is deleted through its virtual destructor (slot 3, `push 1`)
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2C8F0, oracle length 127 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; push edi ; mov edi,ecx ; push offset g_lock ; lea ecx,[esp+0Ch] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[edi+4] ; mov esi,[event] ; mov ecx,[eax+8] ; push esi ; mov dword ptr [esp+1Ch],0 ; call CAgentA::Handle ; mov ecx,[edi+4] ; mov ecx,[ecx+0Ch] ; push esi ; call CAgentB::Handle ; test esi,esi ; je skip ; mov edx,[esi] ; push 1 ; mov ecx,esi ; call [edx+0Ch] ; skip: lea ecx,[esp+8] ; mov dword ptr [esp+18h],-1 ; call ~PKCProtectionInstance ; ...
-// `delete event` on a class with a virtual destructor is the null-checked deleting-destructor
-// call. The manifest label is propagated; the class is named by address.
+// CSoundAtmos::DeleteChannel(LHA::CChannel*) -- under the library's lock, takes the channel out of both parts of the system and deletes it
+// Leaf: ?DeleteChannel@CSoundAtmos@@QAEXPAVCChannel@LHA@@@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2C8F0, 127 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Not virtual. Callers: CSoundAtmosChannel::DeleteMe 0x00C38410, the destructor 0x00C2CC60 and PKCDeferredBank::DeleteBankChannels 0x00C14AD0; the channel is deleted through slot 3, ~CChannel in the LHA::CChannel type record.
+// Naming (kit C_EVENT_LISTS_1, 2026-12-26): the self was ?HandleBlockParryEvent@CCombat_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z.
+#include "libpk/CSoundAtmos.h"
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+struct CEvent_00c2c8f0;                           // the channel, as the two rows below call it
+struct CAgentA_00c2c8f0 { void Handle(CEvent_00c2c8f0* channel); };          // 0x00C2A840, a member of the map system
+struct CAgentB_00c2c8f0 { void Handle(CEvent_00c2c8f0* channel); };          // 0x00C2BD40, a member of the instance registry
 
-
-struct CEvent_00c2c8f0 {
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual ~CEvent_00c2c8f0();            // slot 3
-};
-
-struct CAgentA_00c2c8f0 { void Handle(CEvent_00c2c8f0* event); };   // 0x00C2A840
-struct CAgentB_00c2c8f0 { void Handle(CEvent_00c2c8f0* event); };   // 0x00C2BD40
-
-struct COwner_00c2c8f0 {
-    unsigned char _pad[8];
-    CAgentA_00c2c8f0* m_pFirst;            // +8
-    CAgentB_00c2c8f0* m_pSecond;           // +0xc
-};
-
-struct CCombat_00c2c8f0 {
-    unsigned char _pad[4];
-    COwner_00c2c8f0* m_pOwner;             // +4
-    void HandleBlockParryEvent(CEvent_00c2c8f0* event);
-};
-
-void CCombat_00c2c8f0::HandleBlockParryEvent(CEvent_00c2c8f0* event)
+void CSoundAtmos::DeleteChannel(LHA::CChannel* channel)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    m_pOwner->m_pFirst->Handle(event);
-    m_pOwner->m_pSecond->Handle(event);
-    delete event;
+    reinterpret_cast<CAgentA_00c2c8f0*>(m_pSystem->m_pResources)->Handle(reinterpret_cast<CEvent_00c2c8f0*>(channel));
+    reinterpret_cast<CAgentB_00c2c8f0*>(m_pSystem->m_pInstances)->Handle(reinterpret_cast<CEvent_00c2c8f0*>(channel));
+    delete channel;
 }

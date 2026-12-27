@@ -22,3 +22,20 @@
 main, 09:34 UTC 25 Dec: the second machine builds C_SCRIPTSLOTS_1 (31 script tables, 84 rows). 46 of them stand in your drafts: C_NONAME_1 (40), C_NONAME_2 (5), C_SPAWNEDHDR_4 (1). They leave your kits. Before you build one of the three, take its rows.txt minus the rows.txt of C_SCRIPTSLOTS_1.
 
 main, 10:17 UTC 25 Dec: C_SCRIPTSLOTS_1 (second machine) has 87 rows now; three of them stand in C_TABFILL_1 too, if that kit has not landed.
+
+Wrong-table rows of your groups with no draft and no landing yet (main, 2026-12-25): rebuild/candidates/manual/naming/link_first/agents/C/state/TABLES_NO_DRAFT.tsv, builder CB4 or CB3. Put each in a table kit before any name kit; check at HEAD first.
+
+007cc2b0 007f8890 0080ca20 have left C_LEFTOVER_2: CB2 cures them in C_IPTR_3 (main, 2026-12-25). Take them out of your draft; names you had for them: CB2 reads your draft.
+
+- 2026-12-25 17:26: main removed the second tree wt_cb3_t (clean, at a5a606fdc8) for disk space. Before a gate from the second root path: git -C /tmp/claude-0/s/912842151751/scratchpad/wt_coord worktree add --detach /tmp/claude-0/s/912842151751/scratchpad/wt_cb3_t origin/FullDecomp-C
+- 2026-12-25 22:38: main removed the tree wt_cb3 too (clean, detached at 2e488a0071, which is on FullDecomp-C) for disk space. Before any build: git -C /tmp/claude-0/s/912842151751/scratchpad/wt_coord worktree add --detach /tmp/claude-0/s/912842151751/scratchpad/wt_cb3 origin/FullDecomp-C
+main, 2026-12-26 00:42 UTC: 00a3bf10 (C_NONAME_3) goes to CB2's table kit C_OTHTAB_2; take it out of C_NONAME_3 when you cut it again.
+main, 2026-12-26 00:46 UTC: 00b239c0 and 00b990b0 (nv/nn/union.rows) are in A's kit E4_VARS_1; cut again after it has landed.
+main, 2026-12-26 00:59 UTC: 00bc14e0 (C_NONAME_4) gets one #define line in CB2's table kit C_SHADERTAB_1, which lands first; cut again then.
+main, 2026-12-26 01:24 UTC: E4_VARS_1 has landed (974c7c2a27); 00b239c0 and 00b990b0 are free again.
+main, 2026-12-26 01:40 UTC: rows of A's kit E4_CALLS_1 (see the claims file) leave your lists: 18 of nv/nn/union.rows. Cut again after it has landed; check with $S/research/e4chk.sh E4_CALLS_1.
+2026-12-26T02:35Z E4_VARS_2 (A/ED4) changes these rows, take them out of your drafts and plans: 004b7980 00995f50 00998250 006e28a0 006e28d0 006e7820 and 004c0560 00665860 006e2dc0 0070d940 00830150 0083b3e0 0095b020 0098ec40 0098ec70 0098ec90 0098f350 00991450 009ce050 00a36140 00a36350 00b6dc40 00be06b0 00cd5170. The rows that stay with C (00404720 009eb2c0 004a6e30 004be170 004be2c0) use the PDB variable names of A's log entry of 26 Dec 02:28.
+2026-12-26T02:47Z 0070fe30 goes to A (E4_VARS_2) as well.
+- ED4 (A) took 26 Dec: rows of /tmp/claude-0/s/912842151751/scratchpad/research/ed4q.txt incl. engine/CEngineInternalPrimitiveBase.h switch; leave them out of name kits
+E4_CALLS_2 (in A's gate 26 Dec 05:08) has 00904030 0094b740 009bf160 009bf220 00ae8810 00bafa00 00bd5c90 00bd71b0 00bf18b0 00f1a990 0122ae00 of CB3's drafts (nv/nn/union.rows): compare these with the head before any name kit is built.
+C_TABFN_4 loses 005db1d0 005db200 005db260 005db2c0 005db320 005db350 005db400 005db430 005db460 005dbda0 005dbe30 005df610 005df650 005df6d0 005df710 005df840 (C_ANIMTAB_1 of CB2 has them)

@@ -1,0 +1,20 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: operator ??RCAIFilterBase@CAIStateGroupBase@@UBE_NXZ: 1583 class-token rows, 108 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 1673 landed candidate objects
+orphan check: preprocessor cache 3095 hits, 254 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1673 hits (135 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_AlertAllNearbyToThing@@QAE@AAVCThingAICreature@@JABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_DowseFire@@QAE@AAVCThingAICreature@@AAVCThingBuilding@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_FireMissileTest@@QAE@AAVCThingCreatureBase@@ABVCThing@@JABVCAnimationEntry@@MJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_FireMissileTest@@QAE@AAVCThingCreatureBase@@JABVCAnimationEntry@@MJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_PickUpGoods@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z: 14 landed objects define or reference it, 14 not cleared
+  ??0CCreatureAction_PlayIntoLoopOutOfAnimation@@AAE@AAVCThingCreatureBase@@ABVCCharString@@1JM_NJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_PlayIntoLoopOutOfAnimation@@AAE@AAVCThingCreatureBase@@ABVCCharString@@_NJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@11J_NJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@11M_NJJ@Z: 5 landed objects define or reference it, 5 not cleared
+  ??0CCreatureAction_ShopkeeperGetOut@@QAE@AAVCThingCreatureBase@@PAVCTCShop@@ABVC3DVector@@ABVCRightHandedSet@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ??RCAIFilterBase@CAIStateGroupBase@@UBE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?AIAction_MinionIdle@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ: 6 landed objects define or reference it, 6 not cleared
+  ?FetchGoods@CAIStateGroup_MoveGoodsBase@@IAE_NV?$CIntelligentPointer@VCThing@@@@MV?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@ABVCAIFilterBase@CAIStateGroupBase@@PBVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?FinishAction@CCreatureAction_PlayIntoLoopOutOfAnimation@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared

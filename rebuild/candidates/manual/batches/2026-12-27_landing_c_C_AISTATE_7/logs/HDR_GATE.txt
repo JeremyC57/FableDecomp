@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/96/CAIStateGroupMinionBehaviourSad_FoundDeadSpouse_0096f180.cpp: new local class CThingFilter_IsRelatedTo (no shared header)

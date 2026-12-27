@@ -1,0 +1,3 @@
+address	field	old	new
+0121ae20	name	_static_init::g_CStatic_01229030_01229030	CTCInventoryItem::`dynamic initializer for 'MostRecentThingDef''
+0121ae30	name	_static_init::g_CStatic_01229060_01229060	CTCInventoryItem::`dynamic initializer for 'MostRecentInventoryItemDef''

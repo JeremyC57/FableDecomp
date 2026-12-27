@@ -6,7 +6,13 @@
 namespace boost {
 #ifdef FABLE_RETAIL_SCOPED_PTR_RESET
 // Boost 1.30 boost/checked_delete.hpp (FableWin.pdb ??$checked_delete@...@boost@@YAXPAV...@Z; inline in retail).
+#ifdef FABLE_RETAIL_SCOPED_PTR_CHECKED_DELETE_FASTCALL_BODY
+// Opt-in (row 0x004A6AB0 CWorld::~CWorld): the same function in a /Gr file (FableWin.pdb ??$checked_delete@...@boost@@YIXPAV...@Z; 0x004AE810,
+// 0x004AE080, 0x004ADD30).
+template<class T> inline void __fastcall checked_delete(T* x) { typedef char type_must_be_complete[sizeof(T)]; delete x; }
+#else
 template<class T> inline void checked_delete(T* x) { typedef char type_must_be_complete[sizeof(T)]; delete x; }
+#endif
 #endif
 #if defined(FABLE_RETAIL_SCOPED_PTR_CHECKED_DELETE_FASTCALL) && !defined(FABLE_RETAIL_SCOPED_PTR_RESET)
 // Opt-in (agentNF54, row 0x004A6AB0 CWorld::~CWorld): that TU calls boost::checked_delete<CScriptConversationManager> out of line as

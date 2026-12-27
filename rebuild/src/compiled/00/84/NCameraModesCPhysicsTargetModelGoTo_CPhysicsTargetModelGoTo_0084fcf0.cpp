@@ -5,15 +5,8 @@
 // Identity: it stores vftable 0x01275918 (RTTI .?AVCPhysicsTargetModelGoTo@NCameraModes@@, base CSubComponentBase) over Owner +4 /
 //   CameraManager +8 (Ego_r CSubComponentBase layout); FableWin.pdb ??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
 //   (one PDB; the two reference arguments and `ret 8` agree).
-// Shape: CSubComponentBase(CBase&, const CGameCameraManager&) is inline (its two stores sit in this body; header opt-in
-//   FABLE_RETAIL_NCAMERAMODES_SUBCOMPONENT_INLINE, which also makes both destructors inline and empty, as the ??_G copies 0x0084FC20 /
-//   0x008500B0 show). This translation unit stores the vptr, so VC7.1 emits the class's vftable and its ??_G 0x008500B0 here, an Option S
-//   thin row of this file. Hand vftable check (4 + 4 slots, 0x01275918 / 0x012758F4): slots 0 / 1 / 0 / 2 are _purecall as in retail; GetType
-//   0x0084FD10 and CSubComponentBase::Reset 0x0084FBF0 are landed under placeholder spellings (NAME_FIXES.tsv); the ??_G slots are this unit's.
-#define FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CYLINDER
-#define FABLE_RETAIL_NCAMERAMODES_SUBCOMPONENT_INLINE
-#include "engine/NCameraModes_CPhysicsLeaf.h"
-NCameraModes::CPhysicsTargetModelGoTo::CPhysicsTargetModelGoTo(NCameraModes::CBase& owner, const CGameCameraManager& camera_manager)
-    : CSubComponentBase(owner, camera_manager)
-{
-}
+// Shape: both constructors are inline in the class (header opt-ins FABLE_RETAIL_NCAMERAMODES_SUBCOMPONENT_INLINE and
+//   FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR): FableWin.pdb has this one in cm_move_on_cylinder.obj, and the leaf constructors of two
+//   source files expand it (0x00850580 in cm_camera_point_base.obj, 0x0085C950 in cm_move_on_cylinder.obj).
+// TU: thin row of 0x00850580, whose leaf constructor makes the compiler write this copy. No code of its own.
+#include "../src/compiled/00/85/NCameraModesCPhysicsLeafNCameraModesCPhysicsTargetModelGoToNCameraModesCPhysicsF_CPhysicsLeaf_00850580.cpp"

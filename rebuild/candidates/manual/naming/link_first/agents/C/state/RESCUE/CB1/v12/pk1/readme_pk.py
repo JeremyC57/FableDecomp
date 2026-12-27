@@ -1,8 +1,8 @@
 """readme_pk.py: README of C_PKTABLES_1 from its lists; placeholders @@X@@ are filled after the checks"""
 import os,re,glob,subprocess
 L=os.environ['L']; D=L+'/v12/pk1/'; K='C_PKTABLES_1'; H=sorted(glob.glob(L+'/v12/kt/head_*'))[0]
-A=open(L+'/v12/C_PKTABLES_1.lst').read().split(); HD=[l.rstrip('\n').split('\t') for l in open(L+f'/k/{K}/HAND.tsv')][1:]; own={q[0]:(q[1],q[2]) for q in HD if q[0]==q[3]}
-KIT=set(q[0] for q in HD); joined=sorted(KIT-set(A)); X=lambda a:'0x'+a.upper(); src={a:open(D+'src/%s.cpp'%a).read() for a in A}
+A=[a for a in open(L+'/v12/C_PKTABLES_1.lst').read().split() if a!='00c37970']; HD=[l.rstrip('\n').split('\t') for l in open(L+f'/k/{K}/HAND.tsv')][1:]; own={q[0]:(q[1],q[2]) for q in HD if q[0]==q[3]}
+KIT=set(l.split('\t')[0] for l in open(os.environ['KITS']+'/%s/OWNERS.tsv'%K).read().split('\n')[1:] if l.strip()); joined=sorted(KIT-set(A)); X=lambda a:'0x'+a.upper(); src={a:open(D+'src/%s.cpp'%a).read() for a in A}
 thin=[a for a in A if re.search(r'#include "\.\./src/compiled/',src[a]) or re.search(r'#include "\.\./[^"]*_[0-9a-f]{8}\.cpp"',src[a])]
 par={a:re.search(r'_([0-9a-f]{8})\.cpp"',src[a])[1] for a in thin}
 def cls(n):

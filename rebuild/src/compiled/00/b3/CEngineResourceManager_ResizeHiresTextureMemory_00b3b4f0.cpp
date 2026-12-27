@@ -48,7 +48,7 @@ class CEngineSurfaceCompositionManager {
 public:
     void ChangeSceneForTextureBank();                    // 0x00B2AD80
 };
-extern CEngineSurfaceCompositionManager* g_pSurfaceComposition_01436eac;   // 0x01436EAC
+namespace NEngineInternal { extern CEngineSurfaceCompositionManager* GPSurfaceCompositionManager; }   // 0x01436EAC (Ego_r.pdb, FableWin.pdb)
 
 class CEngineResourceManager {
 public:
@@ -61,7 +61,7 @@ public:
 bool CEngineResourceManager::ResizeHiresTextureMemory(long sizeKB)
 {
     m_pGraphicBank->ChangeScene();
-    g_pSurfaceComposition_01436eac->ChangeSceneForTextureBank();
+    NEngineInternal::GPSurfaceCompositionManager->ChangeSceneForTextureBank();
     CPixelFormat format;
     format.Initialise(D3DFMT_DXT1);
     long textureSize = CTextureManager::CalculateTextureSize(0x200, 0x200, true, format);

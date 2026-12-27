@@ -31,6 +31,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_ScorpionRecover : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONRECOVER_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_ScorpionRecover(CThingCreatureBase& creature);   // 0x008E4770
+#endif
 public:
     virtual void FinishAction();                                          // slot 4 0x008C4B00 ?FinishAction@CCreatureAction_ScorpionRecover@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008E5000 ?Clone@CCreatureAction_ScorpionRecover@@UBEPAVCCreatureActionBase@@XZ
@@ -38,7 +43,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionRecover) == 0x114);
+FABLE_STATIC_ASSERT_AT(41, sizeof(CCreatureAction_ScorpionRecover) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_ScorpionRecover {

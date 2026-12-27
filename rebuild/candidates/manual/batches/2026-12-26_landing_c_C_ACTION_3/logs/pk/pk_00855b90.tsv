@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_BlockRespond@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_BlockBase@@UAE@XZ
+EQ	EQ	00855d90	b,c	pickany	30	30	n	y	??_GCCreatureAction_BlockRespond@@UAEPAXI@Z

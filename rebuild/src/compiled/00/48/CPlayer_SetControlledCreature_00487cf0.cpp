@@ -1,3 +1,4 @@
+// Leaf: ?SetControlledCreature@CPlayer_Methods@@QAEXPAVCThingPlayerCreature@@@Z
 // CPlayer::SetControlledCreature(CThingPlayerCreature* creature) -- make the creature both the player character and the controlled creature, switch the display to a fresh third-person view, re-arm the initial player mode and reset the game camera
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -19,6 +20,15 @@
 //   struct (the header's pad holds that byte) before the world's current game camera (CWorld +0x34, PCurrentGameCamera
 //   in the PDB) is read; the camera hands back its manager through an out pointer. Other members (World +0x1C, ControlledCreature +0x2C,
 //   PlayerCharacter +0x34) from engine/CPlayer.h.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
 #include "engine/CPlayer.h"
 
 void* operator new(unsigned int size);                      // 0x00BFEA1A
@@ -26,21 +36,10 @@ void* operator new(unsigned int size);                      // 0x00BFEA1A
 class CBaseObject;
 class CThingPlayerCreature;
 
-class CBaseIntelligentPointer {
-public:
-    virtual void v00();
-    CBaseObject* PItem;
-    CBaseIntelligentPointer();                              // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
-    CBaseObject* GetPItem() const;                          // 0x00A01B50
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01231C4C for CThingPlayerCreature
-public:
-    virtual void v00();
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingPlayerCreature.h"
 
 class CView3D;
 class CView3DThirdPerson {                                  // 0x9C bytes

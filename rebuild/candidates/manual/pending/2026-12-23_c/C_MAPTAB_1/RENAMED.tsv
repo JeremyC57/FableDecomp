@@ -1,0 +1,6 @@
+old_symbol	target
+?Clear@CMap@@QAEXXZ	0081e7e0
+?Destroy@CMap@NManager00820e20@@QAEXXZ	00820e20
+?CScriptedMapBrush_scalar_deleting_destructor@@YIPAXPAVCScriptedMapBrush@@HI@Z	008270c0
+?CMap_DrawGetSeaLevel@@YIMPAVCMap@@HH@Z	00827870
+?ScalarDeletingDestructor@CMap@@QAEPAXI@Z	008278b0

@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/8f/global_Destval_008fe880.cpp b/rebuild/src/compiled/00/8f/global_Destval_008fe880.cpp
+index e903d01..5047195 100644
+--- a/rebuild/src/compiled/00/8f/global_Destval_008fe880.cpp
++++ b/rebuild/src/compiled/00/8f/global_Destval_008fe880.cpp
+@@ -1,25 +1,6 @@
+-#include "rebuild_abi.h"
+-#define FABLE_RETAIL_CCHARSTRING
+-#include "fable_string.h"
+-// Leaf: @FableDestVal_008fe880@4
+-
+-// _Dest_val<std::allocator<...>,...> @ 0x008fe880
+-// Destructor forwarder: destroys the embedded member at +0x24, then
+-// tail-jumps to the base/next destructor with this in ecx. Shape:
+-//   push esi; mov esi,ecx; lea ecx,[esi+0x24]; call member_dtor;
+-//   mov ecx,esi; pop esi; jmp base_dtor.
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-struct FableDestHost_008fe880 {
+-    char pad[0x24];
+-    CCharString m_24;   // +0x24
+-};
+-
+-
+-extern "C" void FABLE_FASTCALL FableDestVal_008fe880(FableDestHost_008fe880* self)
+-{
+-    self->m_24.~CCharString();
+-    ((CAIStateGroupBase*)(self))->CAIStateGroupBase::~CAIStateGroupBase();
+-}
++// CAIStateGroup_ApprenticeHero::~CAIStateGroup_ApprenticeHero() -- compiler-generated: the class's own members from the last to the first, then the base class
++// Leaf: ??1CAIStateGroup_ApprenticeHero@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FE880, 19 bytes, thiscall, `ret`; both PDBs mark it compiler-generated. Name: Ego_r.pdb, FableWin.pdb.
++// Callees: ??1CCharString@@QAE@XZ 0x0099EAE0, CAIStateGroupBase::~CAIStateGroupBase 0x008FD288. Caller: the deleting destructor 0x00901DA9.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_SkillPractice::Alloc 0x00901DC5, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupSkillPractice_Alloc_00901dc5.cpp"

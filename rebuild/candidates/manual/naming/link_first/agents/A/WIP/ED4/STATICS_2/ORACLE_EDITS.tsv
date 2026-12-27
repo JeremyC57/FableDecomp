@@ -1,0 +1,31 @@
+address	field	old	new
+01221840	name	_static_init::g_list_013bb664	LHNetworkLib::LSocketServer::`dynamic initializer for 'ListOfSocketContainers''
+0122a230	name	_global::Static_SortTreeRecursively_on_013bb664_0122a230	LHNetworkLib::LSocketServer::`dynamic atexit destructor for 'ListOfSocketContainers''
+01224320	name	_static_init::g_list_013d2834	CNavigatorExternalInterface::`dynamic initializer for 'AgentLists''
+0122aaa0	name	_global::Static_SortTreeRecursively_on_013d2834_0122aaa0	CNavigatorExternalInterface::`dynamic atexit destructor for 'AgentLists''
+0121f430	name	_static_init::g_tree_013baf00	CTCAvoidRegionExit::`dynamic initializer for 'DistMap''
+01229e80	name	_unattributed::Cleanup_LTextTreeWalker_0_01229e80	CTCAvoidRegionExit::`dynamic atexit destructor for 'DistMap''
+01223d40	name	_static_init::g_tree_013bca04	CAFile::`dynamic initializer for 'DebugReadOnlyDrives''
+0122a4f0	name	_unattributed::Cleanup_LTextTreeWalker_5_0122a4f0	CAFile::`dynamic atexit destructor for 'DebugReadOnlyDrives''
+012240c0	name	_static_init::g_tree_013ca86c	NProfileTimer::`dynamic initializer for 'ProfilingInfo''
+0122a7c0	name	_unattributed::Cleanup_LTextTreeWalker_6_0122a7c0	NProfileTimer::`dynamic atexit destructor for 'ProfilingInfo''
+0121ef30	name	_static_init::g_CStatic_009e5200_013badb4	`dynamic initializer for 'DoorTypeSymbolMap''
+0121a630	name	_static_init::g_CStatic_00a38500_013b8a54	`dynamic initializer for 'AttitudeSymbols''
+00999e50	name	_unattributed::FreeTree_CTreeOwner_00999e50	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::_M_erase
+00999f50	name	_global::RbTree_Clear_00999f50	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::clear
+00999fe0	name	std::_Rb_tree<CUnprovenKey_00999e50,CUnprovenValue_00999e50,CUnprovenKeyOfValue_00999e50,std::less<CUnprovenKey_00999e50>,std::allocator<CUnprovenValue_00999e50> >::_Rb_tree	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::_Rb_tree
+0099a020	name	CRetailTree_erase00999e50::~CRetailTree_erase00999e50	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::~_Rb_tree
+0099a0b0	name	CUnprovenContainer_00999e50::CUnprovenContainer_00999e50	std::set<char, std::less<char>, std::allocator<char>>::set
+0099a0f0	name	CRetailTree_erase00999e50::~CRetailTree_erase00999e50	std::set<char, std::less<char>, std::allocator<char>>::~set
+0099a140	name	std::_Rb_tree::_M_copy	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::_M_copy
+0099a1f0	name	std::_Rb_tree<CUnprovenKey_00999e50, CUnprovenValue_00999e50, CUnprovenKeyOfValue_00999e50, std::less<CUnprovenKey_00999e50>, std::allocator<CUnprovenValue_00999e50>>::operator=	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::operator=
+009d8460	name	_unattributed::FreeTree_CTreeOwner_009d8460	std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo>>, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>::_M_erase
+009d84a0	name	_global::RbTree_Clear_009d84a0	std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo>>, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>::clear
+009d84e0	name	CRetailTree_erase009d8460::~CRetailTree_erase009d8460	std::_Rb_tree<long, std::pair<long const, NProfileTimer::CProfilingInfo>, std::_Select1st<std::pair<long const, NProfileTimer::CProfilingInfo>>, std::less<long>, std::allocator<std::pair<long const, NProfileTimer::CProfilingInfo>>>::~_Rb_tree
+0090b750	name	_global::StdList_Clear_0090b750	std::_List_base<LHNetworkLib::LSocketServer*, std::allocator<LHNetworkLib::LSocketServer*>>::~_List_base
+00a47ef0	name	_global::StdList_Clear_00a47ef0	std::_List_base<std::vector<CSteeringAgent const*, std::allocator<CSteeringAgent const*>>*, std::allocator<std::vector<CSteeringAgent const*, std::allocator<CSteeringAgent const*>>*>>::~_List_base
+01229b20	name	_global::AtexitDtor_CStringKeyedTable_006fd040_at_013badb4_01229b20	`dynamic atexit destructor for 'DoorTypeSymbolMap''
+01228dd0	name	_global::AtexitDtor_CPatchTesselationEdgeStrip_at_013b8a54_01228dd0	`dynamic atexit destructor for 'AttitudeSymbols''
+01224140	name	_gapscan::sub_01224140	`dynamic initializer for 'GVertexShaderConstantLayoutEmpty''
+0122a820	name	_global::AtexitDtor_CVertexShaderConstantLayout_at_013ca8a8_0122a820	`dynamic atexit destructor for 'GVertexShaderConstantLayoutEmpty''
+00999f90	name	std::_Rb_tree_base<node0x14_00999f90>::_Rb_tree_base	std::_Rb_tree_base<char, std::allocator<char>>::_Rb_tree_base

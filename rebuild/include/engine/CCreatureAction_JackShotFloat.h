@@ -30,13 +30,18 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_JackShotFloat : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_JACKSHOTFLOAT_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_JackShotFloat(CThingCreatureBase& owner, CThingCreatureBase& thing, const CCharString& animationName);   // 0x00976F30
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00977530 ?Clone@CCreatureAction_JackShotFloat@@UBEPAVCCreatureActionBase@@XZ
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x00976FA0 ?IsToFaceTarget@CCreatureAction_JackShotFloat@@UBE_NXZ
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_JackShotFloat) == 0x114);
+FABLE_STATIC_ASSERT_AT(39, sizeof(CCreatureAction_JackShotFloat) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_JackShotFloat {

@@ -1,5 +1,5 @@
 // CTCCarriedActionUseGoldBag::OnActionUse(CThing& user) [Ego_r.pdb; was vfunc_28(CThingAICreature*)] -- a creature with gold uses a carried gold bag on a targeted creature (type 2): give it the default gift (50) or the receiver's own asking amount; then report the use to the bag's interface-0x1A component
-// Leaf: OnActionUse
+// Leaf: ?OnActionUse@CTCCarriedActionUseGoldBag@@UAEXAAVCThing@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail 0x007ED560, 368 bytes, `ret 4` (vtable slot 10, +0x28; catalogued as vfunc_28).
 // Callees: the base use hook 0x007EAB90, CVectorMap::LowerBound const 0x004365B0 (interfaces 8, 4, 0x80) and 0x0040F020
@@ -63,19 +63,14 @@ class CThing { public:
         return (T*)((it == map->end() || wanted < it->first) ? map->end() : it)->second;
     }
 };
-class CCreatureActionBase { public:                                // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _pad04[0xa8 - 0x04];
-    ~CCreatureActionBase();                                 // 0x00693EF0
-};
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 class CThingCreatureBase;
-class CCreatureAction_GiveMoneyToThing : public CCreatureActionBase { public:
-    unsigned char _body[0xb4 - 0xa8];
-    CCreatureAction_GiveMoneyToThing(CThingCreatureBase* giver, CThing* receiver, long amount);   // 0x007ED450
-    ~CCreatureAction_GiveMoneyToThing();                    // 0x007ED420
-};
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_GiveMoneyToThing.h"   // ctor 0x007ED450, sizeof 0xb4
 class CThingAICreature : public CThing { public:
     bool SetCurrentAction(CCreatureActionBase* action);     // 0x006644F0 (CThingCreatureBase)
 };
@@ -128,8 +123,8 @@ void CTCCarriedActionUseGoldBag::OnActionUse(CThing& thing)
             if (receiver->HasTC(0x80))
                 amount = receiver->GetTCConst<CTCGoldReceiver>(0x80)->GetGoldGiftAmount();
             if (amount > 0)
-                user->SetCurrentAction(&CCreatureAction_GiveMoneyToThing((CThingCreatureBase*)user,
-                                                                         targeting->GetTargetedThing(), amount));
+                user->SetCurrentAction(&CCreatureAction_GiveMoneyToThing(*(CThingCreatureBase*)user,
+                                                                         *targeting->GetTargetedThing(), amount));
         }
     }
     if (ParentThing->HasTC(0x1a))

@@ -1,0 +1,340 @@
+addr       parity           behav  name
+00c08b80   WARN STANDIN_LEAF ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z (catalog _global::CTCDiceGame_HandleInitialize; names another function)
+00c08b80   RELOCATION_MATCH PASS   CTCDiceGame_HandleInitialize
+00c14d70   RELOCATION_MATCH PASS   Visit
+00c15110   WARN STANDIN_LEAF ??_GCAtmosUpdateVisitor@@UAEPAXI@Z (catalog CAtmosUpdateVisitor::`scalar_deleting_destructor'; names another function)
+00c15110   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c15160   RELOCATION_MATCH PASS   ~PKCTRList
+00c151b0   MATCH            PASS   MorphToTree
+00c15220   MATCH            PASS   GetFirst
+00c15250   MATCH            PASS   Reserve
+00c15290   RELOCATION_MATCH PASS   PKCTRList
+00c152d0   MATCH            PASS   Find
+00c15330   MATCH            PASS   GetFirst
+00c15360   MATCH            PASS   Reserve
+00c153a0   RELOCATION_MATCH PASS   Call_00c153a0
+00c15420   WARN STANDIN_LEAF ??_G?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEPAXI@Z (catalog PKCTRItemAdapter<CSoundAtmosChannel>::`scalar_deleting_destructor'; names another function)
+00c15420   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c154a0   RELOCATION_MATCH PASS   ~PKCTRItemAdapter
+00c154f0   RELOCATION_MATCH PASS   ~CSoundAtmosBankChannelList
+00c155d0   MATCH            PASS   IsEqual
+00c15640   MATCH            PASS   IsKeyLess
+00c15710   MATCH            PASS   IsEqual
+00c15900   RELOCATION_MATCH PASS   CSoundAtmosList
+00c26de0   WARN RELOC_NAME: ?ResumeWaitingEvents@CSoundEventManager@@QAEXPAUCSample@@@Z -> 00c11950 labelled '_global::CEditControlCentre_UpdateAllThemeElements'
+00c26de0   WARN STANDIN_LEAF ?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z (catalog _global::UIControl_EquipItem; names another function)
+00c26de0   RELOCATION_MATCH PASS   UIControl_EquipItem
+00c2bb10   RELOCATION_MATCH PASS   CreateInstance
+00c2c6b0   RELOCATION_MATCH PASS   CFlagOverride
+00c2c730   MATCH            PASS   GetMixerConfiguration
+00c2c7e0   WARN RELOC_NAME: ??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z -> 00c38570 labelled 'CConstraintRepeat_00c38470::CConstraintRepeat_00c38470'
+00c2c7e0   WARN RELOC_NAME: ?Register@CDispatcherA_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z -> 00c2a7f0 labelled 'CUnprovenCollectionOwner_00C2A7F0::ApplyFilter'
+00c2c7e0   RELOCATION_MATCH PASS   NewChannel
+00c2c9d0   RELOCATION_MATCH PASS   GetChannel
+00c2cb80   RELOCATION_MATCH PASS   UpdateChannels
+00c2cd50   WARN STANDIN_LEAF ??_GCAtmosChannelUpdateVisitor@@UAEPAXI@Z (catalog CAtmosChannelUpdateVisitor::`scalar_deleting_destructor'; names another function)
+00c2cd50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2ce30   MATCH            PASS   IsEqual
+00c2cfe0   RELOCATION_MATCH PASS   CSoundAtmosChannelList
+00c2d0a0   WARN STANDIN_LEAF ??_GCSoundAtmos@@UAEPAXI@Z (catalog CSoundAtmos::`scalar_deleting_destructor'; names another function)
+00c2d0a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c37c90   RELOCATION_MATCH PASS   CSoundEmitter
+00c38350   MATCH            PASS   ~CEmitterKey
+01210a5a   RELOCATION_MATCH PASS   Unwind@01210a5a
+01211ad0   RELOCATION_MATCH PASS   Unwind@01211ad0
+01211b30   RELOCATION_MATCH PASS   Unwind@01211b30
+01211b90   RELOCATION_MATCH PASS   Unwind@01211b90
+01213555   RELOCATION_MATCH PASS   Unwind@01213555
+012137d8   RELOCATION_MATCH PASS   Unwind@012137d8
+01213940   RELOCATION_MATCH PASS   Unwind@01213940
+0121396f   RELOCATION_MATCH PASS   Unwind@0121396f
+012139a5   RELOCATION_MATCH PASS   Unwind@012139a5
+012139db   RELOCATION_MATCH PASS   Unwind@012139db
+012139f6   RELOCATION_MATCH PASS   Unwind@012139f6
+01213a1e   RELOCATION_MATCH PASS   Unwind@01213a1e
+01213a60   RELOCATION_MATCH PASS   Unwind@01213a60
+01214660   RELOCATION_MATCH PASS   Unwind@01214660
+012146ac   RELOCATION_MATCH PASS   Unwind@012146ac
+012146d7   RELOCATION_MATCH PASS   Unwind@012146d7
+01215683   RELOCATION_MATCH PASS   Unwind@01215683
+012156ab   RELOCATION_MATCH PASS   Unwind@012156ab
+00c158e0   WARN STANDIN_LEAF ??_G?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAXI@Z (catalog PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::`scalar_deleting_destructor'; names another function)
+00c158e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 51
+  00c08b80 RELOCATION_MATCH _unattributed::?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+  00c14d70 RELOCATION_MATCH CAtmosUpdateVisitor::?Visit@CAtmosUpdateVisitor@@UAEXPAVCSoundAtmos@@@Z
+  00c15110 RELOCATION_MATCH CAtmosUpdateVisitor::??_GCAtmosUpdateVisitor@@UAEPAXI@Z
+  00c15160 RELOCATION_MATCH PKCTRList<CSoundAtmos>::??1?$PKCTRList@VCSoundAtmos@@@@UAE@XZ
+  00c151b0 MATCH PKCTRList<CSoundAtmosChannel>::?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ
+  00c15220 MATCH PKCTRList<CSoundAtmosChannel>::?GetFirst@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@XZ
+  00c15250 MATCH PKCTRList<CSoundAtmosChannel>::?Reserve@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXJ@Z
+  00c15290 RELOCATION_MATCH PKCTRList<CSoundAtmos>::??0?$PKCTRList@VCSoundAtmos@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+  00c152d0 MATCH PKCTRList<CSoundAtmos>::?Find@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@PBV2@@Z
+  00c15330 MATCH PKCTRList<CSoundAtmos>::?GetFirst@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@XZ
+  00c15360 MATCH PKCTRList<CSoundAtmos>::?Reserve@?$PKCTRList@VCSoundAtmos@@@@UAEXJ@Z
+  00c153a0 RELOCATION_MATCH _unattributed::?ForEach@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAX@Z
+  00c15420 RELOCATION_MATCH PKCTRItemAdapter<CSoundAtmosChannel>::??_G?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEPAXI@Z
+  00c154a0 RELOCATION_MATCH PKCTRItemAdapter<CSoundAtmos>::??1?$PKCTRItemAdapter@VCSoundAtmos@@@@UAE@XZ
+  00c154f0 RELOCATION_MATCH CSoundAtmosBankChannelList::??1CSoundAtmosBankChannelList@@UAE@XZ
+  00c155d0 MATCH PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::?IsEqual@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+  00c15640 MATCH PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::?IsKeyLess@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+  00c15710 MATCH PKCTRUnkeyedList<CSoundAtmos>::?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+  00c15900 RELOCATION_MATCH CSoundAtmosList::??0CSoundAtmosList@@QAE@PAUPKCTRAllocator@@@Z
+  00c26de0 RELOCATION_MATCH _unattributed::?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z
+  00c2bb10 RELOCATION_MATCH CInstanceRegistry::?CreateInstance@CInstanceRegistry@@QAEJPAVCSoundAtmos@@JJMPBVCVector@LHA@@_N2@Z
+  00c2c6b0 RELOCATION_MATCH CFlagOverride::??0CFlagOverride@@QAE@XZ
+  00c2c730 MATCH CSoundAtmos::?GetMixerConfiguration@CSoundAtmos@@UAEPAVCMixerConfiguration@LHA@@XZ
+  00c2c7e0 RELOCATION_MATCH CSoundAtmos::?NewChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@AAVCBank@3@IM@Z
+  00c2c9d0 RELOCATION_MATCH CSoundAtmos::?GetChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@I@Z
+  00c2cb80 RELOCATION_MATCH CSoundAtmos::?UpdateChannels@CSoundAtmos@@QAEXXZ
+  00c2cd50 RELOCATION_MATCH CAtmosChannelUpdateVisitor::??_GCAtmosChannelUpdateVisitor@@UAEPAXI@Z
+  00c2ce30 MATCH PKCTRUnkeyedList<CSoundAtmosChannel>::?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+  00c2cfe0 RELOCATION_MATCH CSoundAtmosChannelList::??0CSoundAtmosChannelList@@QAE@PAUPKCTRAllocator@@@Z
+  00c2d0a0 RELOCATION_MATCH CSoundAtmos::??_GCSoundAtmos@@UAEPAXI@Z
+  00c37c90 RELOCATION_MATCH CSoundEmitter::??0CSoundEmitter@@QAE@PAVCInstanceRegistry@@PAUCEmitterSource@@JJMPBUCSoundPosition@@_N3@Z
+  00c38350 MATCH CEmitterKey::??1CEmitterKey@@QAE@XZ
+  01210a5a RELOCATION_MATCH _global::?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+  01211ad0 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAX@Z
+  01211b30 RELOCATION_MATCH _global::Unwind@01211b30
+  01211b90 RELOCATION_MATCH _global::Unwind@01211b90
+  01213555 RELOCATION_MATCH _global::Unwind@01213555
+  012137d8 RELOCATION_MATCH _global::Unwind@012137d8
+  01213940 RELOCATION_MATCH _global::Unwind@01213940
+  0121396f RELOCATION_MATCH _global::Unwind@0121396f
+  012139a5 RELOCATION_MATCH _global::Unwind@012139a5
+  012139db RELOCATION_MATCH _global::??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+  012139f6 RELOCATION_MATCH _global::??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+  01213a1e RELOCATION_MATCH _global::Unwind@01213a1e
+  01213a60 RELOCATION_MATCH _global::Unwind@01213a60
+  01214660 RELOCATION_MATCH _global::Unwind@01214660
+  012146ac RELOCATION_MATCH _global::Unwind@012146ac
+  012146d7 RELOCATION_MATCH _global::Unwind@012146d7
+  01215683 RELOCATION_MATCH _global::Unwind@01215683
+  012156ab RELOCATION_MATCH _global::Unwind@012156ab
+  00c158e0 RELOCATION_MATCH PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::??_G?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAXI@Z
+addr       parity           behav  name
+00c147b0   WARN STANDIN_LEAF ??_GCMixerConfiguration@LHA@@UAEPAXI@Z (catalog LHA::CMixerConfiguration::`scalar_deleting_destructor'; names another function)
+00c147b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c14d80   RELOCATION_MATCH PASS   UpdateAtmospheres
+00c15130   WARN STANDIN_LEAF ??_GCAtmosVisitor@@UAEPAXI@Z (catalog CVtable_012b2834::ScalarDeletingDestructor; names another function)
+00c15130   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00c15170   RELOCATION_MATCH PASS   ~PKCTRMultiKeyedList
+00c151e0   MATCH            PASS   Remove
+00c15230   MATCH            PASS   GetLast
+00c15260   MATCH            PASS   GetCount
+00c152b0   MATCH            PASS   MorphToArray
+00c152f0   MATCH            PASS   Remove
+00c15340   MATCH            PASS   GetLast
+00c15370   MATCH            PASS   GetCount
+00c153f0   RELOCATION_MATCH PASS   ~PKCTRItemAdapter
+00c15440   RELOCATION_MATCH PASS   ~PKCTRUnkeyedList
+00c154b0   MATCH            PASS   Visit
+00c15540   MATCH            PASS   TransferAllFrom
+00c155f0   MATCH            PASS   IsLess
+00c15660   WARN STANDIN_LEAF ??_GCSoundAtmosBankChannelList@@UAEPAXI@Z (catalog CSoundAtmosBankChannelList::`scalar_deleting_destructor'; names another function)
+00c15660   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c15730   MATCH            PASS   IsLess
+00c15950   RELOCATION_MATCH PASS   ~CSoundAtmosList
+00c2a490   RELOCATION_MATCH PASS   AddEntry
+00c2c590   RELOCATION_MATCH PASS   SetGainFaderSend
+00c2c700   RELOCATION_MATCH PASS   ~CAtmos
+00c2c740   WARN RELOC_NAME: ?Update@CSoundAtmosChannel@@QAEXXZ -> 00c38550 labelled 'CAIStateGroupBase::PeekThingSearchTools'
+00c2c740   RELOCATION_MATCH PASS   Visit
+00c2c8f0   WARN RELOC_NAME: ?Handle@CAgentA_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z -> 00c2a840 labelled 'CUnprovenCollectionOwner_00C2A840::ApplyFilter'
+00c2c8f0   RELOCATION_MATCH PASS   DeleteChannel
+00c2ca40   RELOCATION_MATCH PASS   AddToMapSystem
+00c2cbd0   RELOCATION_MATCH PASS   CSoundAtmos
+00c2cd90   RELOCATION_MATCH PASS   ~PKCTRUnkeyedList
+00c2ce50   MATCH            PASS   IsLess
+00c2d030   RELOCATION_MATCH PASS   ~CSoundAtmosChannelList
+00c37990   RELOCATION_MATCH PASS   CreateEntry
+00c37da0   RELOCATION_MATCH PASS   ~CSoundEmitter
+00c47340   RELOCATION_MATCH PASS   CAmbientSource
+01210a62   RELOCATION_MATCH PASS   Unwind@01210a62
+01211af0   RELOCATION_MATCH PASS   Unwind@01211af0
+01211b50   RELOCATION_MATCH PASS   Unwind@01211b50
+01211bb0   RELOCATION_MATCH PASS   Unwind@01211bb0
+01213560   RELOCATION_MATCH PASS   Unwind@01213560
+01213910   RELOCATION_MATCH PASS   Unwind@01213910
+01213952   RELOCATION_MATCH PASS   Unwind@01213952
+01213981   RELOCATION_MATCH PASS   Unwind@01213981
+012139b7   RELOCATION_MATCH PASS   Unwind@012139b7
+012139e3   RELOCATION_MATCH PASS   Unwind@012139e3
+01213a0b   RELOCATION_MATCH PASS   Unwind@01213a0b
+01213a29   RELOCATION_MATCH PASS   Unwind@01213a29
+01213a80   RELOCATION_MATCH PASS   Unwind@01213a80
+01214699   RELOCATION_MATCH PASS   Unwind@01214699
+012146c1   RELOCATION_MATCH PASS   Unwind@012146c1
+01215670   RELOCATION_MATCH PASS   Unwind@01215670
+0121568b   RELOCATION_MATCH PASS   Unwind@0121568b
+012156b6   RELOCATION_MATCH PASS   Unwind@012156b6
+00c159f0   WARN STANDIN_LEAF ??_GCSoundAtmosList@@UAEPAXI@Z (catalog CSoundAtmosList::`scalar_deleting_destructor'; names another function)
+00c159f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 51
+  00c147b0 RELOCATION_MATCH LHA::CMixerConfiguration::??_GCMixerConfiguration@LHA@@UAEPAXI@Z
+  00c14d80 RELOCATION_MATCH PKCDeferredBank::?UpdateAtmospheres@PKCDeferredBank@@QAEXXZ
+  00c15130 RELOCATION_MATCH CVtable_012b2834::??_GCAtmosVisitor@@UAEPAXI@Z
+  00c15170 RELOCATION_MATCH PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::??1?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAE@XZ
+  00c151e0 MATCH PKCTRList<CSoundAtmosChannel>::?Remove@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z
+  00c15230 MATCH PKCTRList<CSoundAtmosChannel>::?GetLast@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@XZ
+  00c15260 MATCH PKCTRList<CSoundAtmosChannel>::?GetCount@?$PKCTRList@VCSoundAtmosChannel@@@@UAEJXZ
+  00c152b0 MATCH PKCTRList<CSoundAtmos>::?MorphToArray@?$PKCTRList@VCSoundAtmos@@@@UAEXXZ
+  00c152f0 MATCH PKCTRList<CSoundAtmos>::?Remove@?$PKCTRList@VCSoundAtmos@@@@UAEXPAVCSoundAtmos@@@Z
+  00c15340 MATCH PKCTRList<CSoundAtmos>::?GetLast@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@XZ
+  00c15370 MATCH PKCTRList<CSoundAtmos>::?GetCount@?$PKCTRList@VCSoundAtmos@@@@UAEJXZ
+  00c153f0 RELOCATION_MATCH PKCTRItemAdapter<CSoundAtmosChannel>::??1?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAE@XZ
+  00c15440 RELOCATION_MATCH PKCTRUnkeyedList<CSoundAtmos>::??1?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAE@XZ
+  00c154b0 MATCH PKCTRItemAdapter<CSoundAtmos>::?Visit@?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEXPAX@Z
+  00c15540 MATCH PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::?TransferAllFrom@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@@@Z
+  00c155f0 MATCH PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::?IsLess@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+  00c15660 RELOCATION_MATCH CSoundAtmosBankChannelList::??_GCSoundAtmosBankChannelList@@UAEPAXI@Z
+  00c15730 MATCH PKCTRUnkeyedList<CSoundAtmos>::?IsLess@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UBEHPBX0@Z
+  00c15950 RELOCATION_MATCH CSoundAtmosList::??1CSoundAtmosList@@UAE@XZ
+  00c2a490 RELOCATION_MATCH CResourceRegistry::?AddEntry@CResourceRegistry@@QAEHPAVCSoundAtmos@@IMMMMM@Z
+  00c2c590 RELOCATION_MATCH CFlagOverride::?SetGainFaderSend@CFlagOverride@@UAEXI_N@Z
+  00c2c700 RELOCATION_MATCH LHA::CAtmos::??1CAtmos@LHA@@UAE@XZ
+  00c2c740 RELOCATION_MATCH CAtmosChannelUpdateVisitor::?Visit@CAtmosChannelUpdateVisitor@@UAEXPAX@Z
+  00c2c8f0 RELOCATION_MATCH CSoundAtmos::?DeleteChannel@CSoundAtmos@@QAEXPAVCChannel@LHA@@@Z
+  00c2ca40 RELOCATION_MATCH CSoundAtmos::?AddToMapSystem@CSoundAtmos@@UAEHIMMMMM@Z
+  00c2cbd0 RELOCATION_MATCH CSoundAtmos::??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+  00c2cd90 RELOCATION_MATCH PKCTRUnkeyedList<CSoundAtmosChannel>::??1?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAE@XZ
+  00c2ce50 MATCH PKCTRUnkeyedList<CSoundAtmosChannel>::?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z
+  00c2d030 RELOCATION_MATCH CSoundAtmosChannelList::??1CSoundAtmosChannelList@@UAE@XZ
+  00c37990 RELOCATION_MATCH CSoundEmitter::?CreateEntry@CSoundEmitter@@QAEXPAX@Z
+  00c37da0 RELOCATION_MATCH CSoundEmitter::??1CSoundEmitter@@QAE@XZ
+  00c47340 RELOCATION_MATCH CAmbientSource::??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z
+  01210a62 RELOCATION_MATCH _global::?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+  01211af0 RELOCATION_MATCH _global::?ForEach@?$PKCTRList@VCSoundAtmos@@@@UAEXPAX@Z
+  01211b50 RELOCATION_MATCH _global::Unwind@01211b50
+  01211bb0 RELOCATION_MATCH _global::Unwind@01211bb0
+  01213560 RELOCATION_MATCH _global::Unwind@01213560
+  01213910 RELOCATION_MATCH _global::Unwind@01213910
+  01213952 RELOCATION_MATCH _global::?NewChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@AAVCBank@3@IM@Z
+  01213981 RELOCATION_MATCH _global::Unwind@01213981
+  012139b7 RELOCATION_MATCH _global::Unwind@012139b7
+  012139e3 RELOCATION_MATCH _global::??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+  01213a0b RELOCATION_MATCH _global::Unwind@01213a0b
+  01213a29 RELOCATION_MATCH _global::Unwind@01213a29
+  01213a80 RELOCATION_MATCH _global::Unwind@01213a80
+  01214699 RELOCATION_MATCH _global::Unwind@01214699
+  012146c1 RELOCATION_MATCH _global::Unwind@012146c1
+  01215670 RELOCATION_MATCH _global::Unwind@01215670
+  0121568b RELOCATION_MATCH _global::Unwind@0121568b
+  012156b6 RELOCATION_MATCH _global::Unwind@012156b6
+  00c159f0 RELOCATION_MATCH CSoundAtmosList::??_GCSoundAtmosList@@UAEPAXI@Z
+addr       parity           behav  name
+00c147d0   RELOCATION_MATCH PASS   ~CFlagOverride
+00c15100   RELOCATION_MATCH PASS   ~CAtmosUpdateVisitor
+00c15150   RELOCATION_MATCH PASS   ~PKCTRList
+00c151a0   MATCH            PASS   MorphToArray
+00c15200   MATCH            PASS   Add
+00c15240   MATCH            PASS   GetItemByIndex
+00c15270   WARN STANDIN_LEAF ??_G?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAXI@Z (catalog PKCTRList<CSoundAtmosChannel>::`scalar_deleting_destructor'; names another function)
+00c15270   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c152c0   MATCH            PASS   MorphToTree
+00c15310   MATCH            PASS   Add
+00c15350   MATCH            PASS   GetItemByIndex
+00c15380   WARN STANDIN_LEAF ??_G?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z (catalog PKCTRList<CSoundAtmos>::`scalar_deleting_destructor'; names another function)
+00c15380   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c15400   MATCH            PASS   Visit
+00c15450   RELOCATION_MATCH PASS   Call_00c15450
+00c154d0   WARN STANDIN_LEAF ??_G?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEPAXI@Z (catalog PKCTRItemAdapter<CSoundAtmos>::`scalar_deleting_destructor'; names another function)
+00c154d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c155b0   MATCH            PASS   FindByKey
+00c15620   MATCH            PASS   IsKeyEqual
+00c156a0   MATCH            PASS   TransferAllFrom
+00c158a0   WARN STANDIN_LEAF ??_G?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAEPAXI@Z (catalog PKCTRUnkeyedList<CSoundAtmos>::`scalar_deleting_destructor'; names another function)
+00c158a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c159a0   RELOCATION_MATCH PASS   CSoundAtmosBankChannelList
+00c2baf0   RELOCATION_MATCH PASS   DestroyInstance
+00c2c600   RELOCATION_MATCH PASS   SetPitchFaderSend
+00c2c710   WARN STANDIN_LEAF ??_GCAtmos@LHA@@UAEPAXI@Z (catalog LHA::CAtmos::`scalar_deleting_destructor'; names another function)
+00c2c710   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2c750   WARN RELOC_NAME: ?DeleteAtmos@PKCDeferredBank@@QAEXPAVCAtmos@LHA@@@Z -> 00c14a50 labelled 'PKCDeferredBank::DeleteData'
+00c2c750   RELOCATION_MATCH PASS   DeleteMe
+00c2c970   RELOCATION_MATCH PASS   GetChannelCount
+00c2cad0   RELOCATION_MATCH PASS   Play
+00c2cd40   RELOCATION_MATCH PASS   ~CAtmosChannelUpdateVisitor
+00c2cdc0   MATCH            PASS   TransferAllFrom
+00c2cfc0   WARN STANDIN_LEAF ??_G?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEPAXI@Z (catalog PKCTRUnkeyedList<CSoundAtmosChannel>::`scalar_deleting_destructor'; names another function)
+00c2cfc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c2d080   WARN STANDIN_LEAF ??_GCSoundAtmosChannelList@@UAEPAXI@Z (catalog CSoundAtmosChannelList::`scalar_deleting_destructor'; names another function)
+00c2d080   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c37b90   RELOCATION_MATCH PASS   DestroyEntry
+00c38330   MATCH            PASS   CEmitterKey
+00c473f0   RELOCATION_MATCH PASS   ~CAmbientSource
+012119d3   RELOCATION_MATCH PASS   Unwind@012119d3
+01211b10   RELOCATION_MATCH PASS   Unwind@01211b10
+01211b70   RELOCATION_MATCH PASS   Unwind@01211b70
+01213320   RELOCATION_MATCH PASS   Unwind@01213320
+012137d0   RELOCATION_MATCH PASS   Unwind@012137d0
+01213922   RELOCATION_MATCH PASS   Unwind@01213922
+0121395a   RELOCATION_MATCH PASS   Unwind@0121395a
+01213993   RELOCATION_MATCH PASS   Unwind@01213993
+012139c9   RELOCATION_MATCH PASS   Unwind@012139c9
+012139eb   RELOCATION_MATCH PASS   Unwind@012139eb
+01213a13   RELOCATION_MATCH PASS   Unwind@01213a13
+01213a40   RELOCATION_MATCH PASS   Unwind@01213a40
+01213aa0   RELOCATION_MATCH PASS   Unwind@01213aa0
+012146a4   RELOCATION_MATCH PASS   Unwind@012146a4
+012146cc   RELOCATION_MATCH PASS   Unwind@012146cc
+01215678   RELOCATION_MATCH PASS   Unwind@01215678
+012156a0   RELOCATION_MATCH PASS   Unwind@012156a0
+012156be   RELOCATION_MATCH PASS   Unwind@012156be
+00c2c6e0   WARN STANDIN_LEAF ??_GCFlagOverride@@UAEPAXI@Z (catalog CFlagOverride::`scalar_deleting_destructor'; names another function)
+00c2c6e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 51
+  00c147d0 RELOCATION_MATCH CFlagOverride::??1CFlagOverride@@UAE@XZ
+  00c15100 RELOCATION_MATCH CAtmosUpdateVisitor::??1CAtmosUpdateVisitor@@UAE@XZ
+  00c15150 RELOCATION_MATCH PKCTRList<CSoundAtmosChannel>::??1?$PKCTRList@VCSoundAtmosChannel@@@@UAE@XZ
+  00c151a0 MATCH PKCTRList<CSoundAtmosChannel>::?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ
+  00c15200 MATCH PKCTRList<CSoundAtmosChannel>::?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z
+  00c15240 MATCH PKCTRList<CSoundAtmosChannel>::?GetItemByIndex@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@J@Z
+  00c15270 RELOCATION_MATCH PKCTRList<CSoundAtmosChannel>::??_G?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAXI@Z
+  00c152c0 MATCH PKCTRList<CSoundAtmos>::?MorphToTree@?$PKCTRList@VCSoundAtmos@@@@UAEXXZ
+  00c15310 MATCH PKCTRList<CSoundAtmos>::?Add@?$PKCTRList@VCSoundAtmos@@@@UAEXPAVCSoundAtmos@@@Z
+  00c15350 MATCH PKCTRList<CSoundAtmos>::?GetItemByIndex@?$PKCTRList@VCSoundAtmos@@@@UAEPAVCSoundAtmos@@J@Z
+  00c15380 RELOCATION_MATCH PKCTRList<CSoundAtmos>::??_G?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z
+  00c15400 MATCH PKCTRItemAdapter<CSoundAtmosChannel>::?Visit@?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEXPAX@Z
+  00c15450 RELOCATION_MATCH _unattributed::?ForEach@?$PKCTRList@VCSoundAtmos@@@@UAEXPAX@Z
+  00c154d0 RELOCATION_MATCH PKCTRItemAdapter<CSoundAtmos>::??_G?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEPAXI@Z
+  00c155b0 MATCH PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::?FindByKey@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UAEPAVCSoundAtmosChannel@@ABQAVCBank@LHA@@@Z
+  00c15620 MATCH PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>::?IsKeyEqual@?$PKCTRMultiKeyedList@VCSoundAtmosChannel@@PAVCBank@LHA@@$1?GetBank@1@QBEABQAV23@XZ@@UBEHPBX0@Z
+  00c156a0 MATCH PKCTRUnkeyedList<CSoundAtmos>::?TransferAllFrom@?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAEXPAV?$PKCTRList@VCSoundAtmos@@@@@Z
+  00c158a0 RELOCATION_MATCH PKCTRUnkeyedList<CSoundAtmos>::??_G?$PKCTRUnkeyedList@VCSoundAtmos@@@@UAEPAXI@Z
+  00c159a0 RELOCATION_MATCH CSoundAtmosBankChannelList::??0CSoundAtmosBankChannelList@@QAE@PAUPKCTRAllocator@@@Z
+  00c2baf0 RELOCATION_MATCH CInstanceRegistry::?DestroyInstance@CInstanceRegistry@@QAEXPAVCSoundEmitter@@@Z
+  00c2c600 RELOCATION_MATCH CFlagOverride::?SetPitchFaderSend@CFlagOverride@@UAEXI_N@Z
+  00c2c710 RELOCATION_MATCH LHA::CAtmos::??_GCAtmos@LHA@@UAEPAXI@Z
+  00c2c750 RELOCATION_MATCH CSoundAtmos::?DeleteMe@CSoundAtmos@@UAEXXZ
+  00c2c970 RELOCATION_MATCH CSoundAtmos::?GetChannelCount@CSoundAtmos@@UAEIXZ
+  00c2cad0 RELOCATION_MATCH CSoundAtmos::?Play@CSoundAtmos@@UAEHIMABVCVector@LHA@@_N1@Z
+  00c2cd40 RELOCATION_MATCH CAtmosChannelUpdateVisitor::??1CAtmosChannelUpdateVisitor@@UAE@XZ
+  00c2cdc0 MATCH PKCTRUnkeyedList<CSoundAtmosChannel>::?TransferAllFrom@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEXPAV?$PKCTRList@VCSoundAtmosChannel@@@@@Z
+  00c2cfc0 RELOCATION_MATCH PKCTRUnkeyedList<CSoundAtmosChannel>::??_G?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UAEPAXI@Z
+  00c2d080 RELOCATION_MATCH CSoundAtmosChannelList::??_GCSoundAtmosChannelList@@UAEPAXI@Z
+  00c37b90 RELOCATION_MATCH CSoundEmitter::?DestroyEntry@CSoundEmitter@@QAEXPAX@Z
+  00c38330 MATCH CEmitterKey::??0CEmitterKey@@QAE@PAUCEmitterSource@@J@Z
+  00c473f0 RELOCATION_MATCH CAmbientSource::??1CAmbientSource@@QAE@XZ
+  012119d3 RELOCATION_MATCH _global::Unwind@012119d3
+  01211b10 RELOCATION_MATCH _global::Unwind@01211b10
+  01211b70 RELOCATION_MATCH _global::Unwind@01211b70
+  01213320 RELOCATION_MATCH _global::?Process@CStreamCompletionHandler@@UAEXPAUCStreamBuffer@@@Z
+  012137d0 RELOCATION_MATCH _global::Unwind@012137d0
+  01213922 RELOCATION_MATCH _global::Unwind@01213922
+  0121395a RELOCATION_MATCH _global::?NewChannel@CSoundAtmos@@UAEPAVCChannel@LHA@@AAVCBank@3@IM@Z
+  01213993 RELOCATION_MATCH _global::Unwind@01213993
+  012139c9 RELOCATION_MATCH _global::Unwind@012139c9
+  012139eb RELOCATION_MATCH _global::??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+  01213a13 RELOCATION_MATCH _global::Unwind@01213a13
+  01213a40 RELOCATION_MATCH _global::Unwind@01213a40
+  01213aa0 RELOCATION_MATCH _global::Unwind@01213aa0
+  012146a4 RELOCATION_MATCH _global::Unwind@012146a4
+  012146cc RELOCATION_MATCH _global::Unwind@012146cc
+  01215678 RELOCATION_MATCH _global::Unwind@01215678
+  012156a0 RELOCATION_MATCH _global::Unwind@012156a0
+  012156be RELOCATION_MATCH _global::Unwind@012156be
+  00c2c6e0 RELOCATION_MATCH CFlagOverride::??_GCFlagOverride@@UAEPAXI@Z

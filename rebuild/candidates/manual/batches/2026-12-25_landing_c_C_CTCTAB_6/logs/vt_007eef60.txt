@@ -1,0 +1,3 @@
+007eef60.obj ??_7CTCSmashableBase@@6B@ retail 0127185c slots 29 OK notes 0
+  0 OK 007eef60 ??_ECTCSmashableBase@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

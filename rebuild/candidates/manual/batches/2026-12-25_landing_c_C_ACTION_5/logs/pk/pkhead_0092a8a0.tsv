@@ -1,0 +1,8 @@
+# leaf ?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerConstThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?Random@CAIStateGroupBase@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_AimMissileWeapon@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayCombatAnimation@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointerConstThing@@UAEPAXI@Z

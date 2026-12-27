@@ -1,0 +1,11 @@
+# leaf ?Visit@CCreateEntryVisitor@@UAEXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b465c@@UAE@XZ
+EQ	EQ	00c2cd70	b,c	pickany	31	31	n	n	??_GCVtable_012b465c@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSource@CSoundEmitter@@QBEABQAUCEmitterSource@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CVtable_012b465c@@QAE@XZ
+EQ	EQ	00c37f10	a2,b,c	strong	7	7	n	n	??1CCreateEntryVisitor@@UAE@XZ
+EQ	EQ	00c37bd0	a2,b,c	strong	18	18	n	n	??0CCreateEntryVisitor@@QAE@PAVCSoundEmitter@@@Z
+EQ	EQ	00c37f20	b,c	pickany	30	30	n	n	??_GCCreateEntryVisitor@@UAEPAXI@Z
+EQ	EQ	00c37c40	b,c	strong	75	75	n	n	?CreateEntriesForSource@CSoundEmitter@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1532
+EQ	EQ	0121468f	a2	static	10	-	n	n	__ehhandler$?CreateEntriesForSource@CSoundEmitter@@QAEXXZ

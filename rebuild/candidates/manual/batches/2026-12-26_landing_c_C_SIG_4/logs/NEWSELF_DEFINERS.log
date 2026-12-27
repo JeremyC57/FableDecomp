@@ -1,0 +1,17 @@
+orphan check: 13 symbols to census (--symbols)
+orphan check: 31332 landed candidate objects
+orphan check: preprocessor cache 32986 hits, 100 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31321 hits (1754 of them thin rows read from their unit), 11 compiled ($S/orphan_cache)
+  ??0CCombatActionBase@@IAE@J@Z: 46 landed objects define or reference it, 46 not cleared
+  ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z: 286 landed objects define or reference it, 286 not cleared
+  ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z: 340 landed objects define or reference it, 340 not cleared
+  ??0CCombatAction_KickThingOnGround@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureActionBase@@IAE@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SummonerFlameSlice@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCombatAction_GenericResponseToDrain@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCombatAction_StabThing@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatAction_GenericResponseToDrain@@UBEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CCombatActionBase@@UAEXXZ: 534 landed objects define or reference it, 534 not cleared

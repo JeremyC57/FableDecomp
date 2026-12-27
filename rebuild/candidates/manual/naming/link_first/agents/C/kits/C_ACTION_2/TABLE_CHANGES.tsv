@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	??0CCreatureAction_BanditKingStuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@J11@Z	008c94d0	008c8c30	respell_batch C_ACTION_2: every binder of this spelling is respelt (008c8c30,008c8f70,008c94d0)
+delete	??0CCreatureAction_BanditKingUnstuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008c95b0	008c8f70	respell_batch C_ACTION_2: every binder of this spelling is respelt (008c8f70,008c95b0)
+add	?FinishAction@CCreatureAction_BanditKingLunge@@UAEXXZ	008c8c30	008c8c30	respell_batch C_ACTION_2: the PDB spelling, bound by 008c8c30
+add	??0CCreatureAction_BanditKingStuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@JPAV2@2@Z	008c94d0	008c8c30	respell_batch C_ACTION_2: the PDB spelling, bound by 008c8c30
+add	?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ	008c8f70	008c8f70	respell_batch C_ACTION_2: the PDB spelling, bound by 008c8f70
+add	??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008c95b0	008c8f70	respell_batch C_ACTION_2: the PDB spelling, bound by 008c8f70
+add	?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ	008c91e0	008c91e0	respell_batch C_ACTION_2: the PDB spelling, bound by 008c91e0
+add	?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck@@UBE_NXZ	008c9610	008c9610	respell_batch C_ACTION_2: the PDB spelling, bound by 008c9610
+add	??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z	008c9620	008c9620	respell_batch C_ACTION_2: the PDB spelling, bound by 008c9620
+add	??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z	008c96d0	008c96d0	respell_batch C_ACTION_2: the PDB spelling, bound by 008c96d0
+add	?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ	008c98e0	008c98e0	respell_batch C_ACTION_2: the PDB spelling, bound by 008c98e0

@@ -1,0 +1,30 @@
+action	symbol	target	witness	note
+delete	??0CCreatureAction_AimMissileWeapon@@QAE@PAVCThingCreatureBase@@@Z	00718710	0092a8a0	respell_batch C_ACTION_5: every binder of this spelling is respelt (0092a8a0,0092b3e0)
+delete	??0CCreatureAction_GiveMoneyToThing@@QAE@PAVCThingCreatureBase@@PAVCThing@@J@Z	007ed450	007ed560	respell_batch C_ACTION_5: every binder of this spelling is respelt (007ed450,007ed560)
+delete	??0CCreatureAction_UnsheatheItemFromInventory@@QAE@PAVCThingCreatureBase@@ABVCCharString@@PAVCThing@@JJPAVCCreatureActionBase@@@Z	0069f0f0	0069f1f0	respell_batch C_ACTION_5: every binder of this spelling is respelt (0069f1f0)
+delete	??1CBase_005cc091@@QAE@XZ	005cc091	006df970	respell_batch C_ACTION_5: every binder of this spelling is respelt (006df970)
+delete	??1CCreatureAction_GiveMoneyToThing@@QAE@XZ	007ed420	007ed560	respell_batch C_ACTION_5: every binder of this spelling is respelt (007ed560)
+rewitness	??_7CIntelligentPointer@@6B@	0125a858	007b85f0	respell_batch C_ACTION_5: the witness is respelt; 5 binders remain
+rewitness	?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJUCIntelligentPointerConstThing@@JM@Z	0097d6f0	009352c0	respell_batch C_ACTION_5: the witness is respelt; 1 binders remain
+delete	?CCreatureAction_UnsheatheItemFromInventoryWithHasteAction_dtor@@YIXPAVCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@@Z	005cc091	006a08d0	respell_batch C_ACTION_5: every binder of this spelling is respelt (006a08d0)
+delete	?Dtor@CCreatureAction_PlayAnimationWithLookTurning@@QAEXXZ	00693ef0	0084ac70	respell_batch C_ACTION_5: every binder of this spelling is respelt (0084ac70)
+add	??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z	006a08d0	006a08d0	respell_batch C_ACTION_5: the PDB spelling, bound by 006a08d0
+add	??1CCreatureAction_SheatheTrophy@@UAE@XZ	006df920	006df920	respell_batch C_ACTION_5: the PDB spelling, bound by 006df920
+add	??_GCCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEPAXI@Z	006df970	006df970	respell_batch C_ACTION_5: the PDB spelling, bound by 006df970
+add	??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z	007186e0	007186e0	respell_batch C_ACTION_5: the PDB spelling, bound by 007186e0
+add	??0CCreatureAction_DropWeapon@@QAE@AAVCThingCreatureBase@@@Z	007ecfd0	007ecfd0	respell_batch C_ACTION_5: the PDB spelling, bound by 007ecfd0
+add	??0CCreatureAction_GiveMoneyToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z	007ed450	007ed450	respell_batch C_ACTION_5: the PDB spelling, bound by 007ed450
+add	?OnActionUse@CTCCarriedActionUseGoldBag@@UAEXAAVCThing@@@Z	007ed560	007ed560	respell_batch C_ACTION_5: the PDB spelling, bound by 007ed560
+add	??1CCreatureAction_GiveMoneyToThing@@UAE@XZ	007ed420	007ed560	respell_batch C_ACTION_5: the PDB spelling, bound by 007ed560
+add	??0CCreatureAction_YellOverHere@@QAE@AAVCThingAICreature@@@Z	008421e0	008421e0	respell_batch C_ACTION_5: the PDB spelling, bound by 008421e0
+add	??0CCreatureAction_AlertToPlayer@@QAE@AAVCThingAICreature@@@Z	00842300	00842300	respell_batch C_ACTION_5: the PDB spelling, bound by 00842300
+add	??0CCreatureAction_StartFillingTankard@@QAE@AAVCThingCreatureBase@@@Z	00842a80	00842a80	respell_batch C_ACTION_5: the PDB spelling, bound by 00842a80
+add	??0CCreatureAction_StopFillingTankard@@QAE@AAVCThingCreatureBase@@@Z	00842af0	00842af0	respell_batch C_ACTION_5: the PDB spelling, bound by 00842af0
+add	??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z	0084ac70	0084ac70	respell_batch C_ACTION_5: the PDB spelling, bound by 0084ac70
+add	??_GCCreatureAction_UseLamp@@UAEPAXI@Z	0084b300	0084b300	respell_batch C_ACTION_5: the PDB spelling, bound by 0084b300
+add	??_GCCreatureAction_UseWallMount@@UAEPAXI@Z	0084b330	0084b330	respell_batch C_ACTION_5: the PDB spelling, bound by 0084b330
+add	??_GCCreatureAction_ActivateQuest@@UAEPAXI@Z	0084b500	0084b500	respell_batch C_ACTION_5: the PDB spelling, bound by 0084b500
+add	??_GCCreatureAction_PerformExpressionExtended@@UAEPAXI@Z	0084b620	0084b620	respell_batch C_ACTION_5: the PDB spelling, bound by 0084b620
+add	??_GCCreatureAction_SpiritAttack@@UAEPAXI@Z	00855100	00855100	respell_batch C_ACTION_5: the PDB spelling, bound by 00855100
+add	??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z	00910c90	00910c90	respell_batch C_ACTION_5: the PDB spelling, bound by 00910c90
+add	??0CCreatureAction_CallSpouseHome@@QAE@AAVCThingCreatureBase@@@Z	00933cc0	00933cc0	respell_batch C_ACTION_5: the PDB spelling, bound by 00933cc0

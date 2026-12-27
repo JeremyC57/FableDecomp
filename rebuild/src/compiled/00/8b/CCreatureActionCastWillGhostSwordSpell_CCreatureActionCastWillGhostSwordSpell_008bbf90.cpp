@@ -6,28 +6,29 @@
 //   const char*, long) 0x0099EBF0, CCombatActionBase::SetCombatAnimation(const CCharString&) 0x008574D0, ~CCharString 0x0099EAE0.
 // Shape (family L091): the family L076 constructor with the one-creature base constructor and the member initialiser stored after
 //   the vtable (retail +0x114, the class's only own member).
-// Header debt: engine/CCreatureAction_CastWillGhostSwordSpell.h / CCombatActionBase.h are flat layouts without bases or methods; modelled locally.
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTION_CASTWILLGHOSTSWORDSPELL_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_CASTWILLGHOSTSWORDSPELL_CONSTRUCTORS
 #include "fable_string.h"
-class CThingCreatureBase;
-class CSoundPair {                                       // Ego_r.pdb, 8 bytes
-public:
-    long FirstSound;                                     // +0x00
-    long LastSound;                                      // +0x04
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-class CCombatActionBase {
-public:
-    virtual ~CCombatActionBase();
-    CCombatActionBase(CThingCreatureBase& creature, long code, const CSoundPair& sounds);   // 0x00858030
-    void SetCombatAnimation(const CCharString& name);   // 0x008574D0
-    unsigned char _pad04[0x110];                         // +0x04 (retail CCombatActionBase is 0x114 bytes)
-};
-class CCreatureAction_CastWillGhostSwordSpell : public CCombatActionBase {
-public:
-    CCreatureAction_CastWillGhostSwordSpell(CThingCreatureBase& creature, long value);
-    virtual ~CCreatureAction_CastWillGhostSwordSpell();
-    long SpellLevel;                                          // +0x114
-};
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_CastWillGhostSwordSpell.h"
 CCreatureAction_CastWillGhostSwordSpell::CCreatureAction_CastWillGhostSwordSpell(CThingCreatureBase& creature, long value)
     : CCombatActionBase(creature, 150, CSoundPair()), SpellLevel(value)
 {

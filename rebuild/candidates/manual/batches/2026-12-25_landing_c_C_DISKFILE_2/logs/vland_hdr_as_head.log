@@ -1,0 +1,126 @@
+addr       parity           behav  name
+00401f30   RELOCATION_MATCH PASS   GFGetBuildNumber2
+004fe030   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004fe030   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004fe030   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+004fe030   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004fe030   RELOCATION_MATCH PASS   CompileLoadableGlobalThingsToSingleFile
+0071c360   RELOCATION_MATCH PASS   InitialiseCustomTattoos
+009cbc50   WARN SHARED_HEADER_AVAILABLE CDateAndTime (engine/CDateAndTime.h)
+009cbc50   WARN SHARED_HEADER_AVAILABLE CFileInformation (engine/CFileInformation.h)
+009cbc50   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009cbc50   RELOCATION_MATCH PASS   GetLastModifiedTime
+009d4ce0   WARN SHARED_HEADER_AVAILABLE CFileDataOutputStream (engine/CFileDataOutputStream.h)
+009d4ce0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+009d4ce0   RELOCATION_MATCH PASS   SaveTable
+009ec890   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+009ec890   RELOCATION_MATCH PASS   RunScript
+00a382e0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00a382e0   WARN SHARED_HEADER_AVAILABLE CMemoryDataOutputStream (engine/CMemoryDataOutputStream.h)
+00a382e0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a382e0   WARN SHARED_HEADER_AVAILABLE CCRCSymbolMap (engine/CCRCSymbolMap.h)
+00a382e0   RELOCATION_MATCH PASS   SaveBinary
+00a60aa0   WARN SHARED_HEADER_AVAILABLE CDateAndTime (engine/CDateAndTime.h)
+00a60aa0   WARN SHARED_HEADER_AVAILABLE CDataStream (engine/CDataStream.h)
+00a60aa0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00a60aa0   WARN SHARED_HEADER_AVAILABLE CChecksumCacheFile (engine/CChecksumCacheFile.h)
+00a60aa0   RELOCATION_MATCH PASS   Save
+00b2c8e0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00b2c8e0   WARN SHARED_HEADER_AVAILABLE CCompositeSurfaceCache (engine/CCompositeSurfaceCache.h)
+00b2c8e0   WARN SHARED_HEADER_AVAILABLE CEngineSurfaceCompositionManager (engine/CEngineSurfaceCompositionManager.h)
+00b2c8e0   RELOCATION_MATCH PASS   CopyIntermediateBank
+
+WINS: 9
+  00401f30 RELOCATION_MATCH _global::?GFGetBuildNumber2@@YAXXZ
+  004fe030 RELOCATION_MATCH CWorldMap::?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z
+  0071c360 RELOCATION_MATCH CTCHeroMorph::?InitialiseCustomTattoos@CTCHeroMorph@@IBEXXZ
+  009cbc50 RELOCATION_MATCH CBankFile::?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+  009d4ce0 RELOCATION_MATCH CDefStringTable::?SaveTable@CDefStringTable@@QAEX_N@Z
+  009ec890 RELOCATION_MATCH CConsole::?RunScript@CConsole@@QAEXABVCWideString@@@Z
+  00a382e0 RELOCATION_MATCH CCRCSymbolMap::?SaveBinary@CCRCSymbolMap@@QAEXABVCWideString@@@Z
+  00a60aa0 RELOCATION_MATCH CChecksumCacheFile::?Save@CChecksumCacheFile@@AAEXXZ
+  00b2c8e0 RELOCATION_MATCH CEngineSurfaceCompositionManager::?CopyIntermediateBank@CEngineSurfaceCompositionManager@@AAEXXZ
+addr       parity           behav  name
+0040d350   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+0040d350   WARN RELOC_NAME: ?GetProfilePathname@CUserProfileManager@@QAE?AVCWideString@@ABV2@_N@Z -> 004082d0 labelled 'CUserProfileManager::GetProfileDir'
+0040d350   RELOCATION_MATCH PASS   Load
+006f9be0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+006f9be0   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+006f9be0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+006f9be0   RELOCATION_MATCH PASS   Save
+00885f50   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+00885f50   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+00885f50   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00885f50   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+00885f50   WARN SHARED_HEADER_AVAILABLE CEnvironmentLookupTexture (engine/CEnvironmentLookupTexture.h)
+00885f50   WARN RELOC_NAME: ?GetSurfaceExtents@@YI?AVC2DExtentsI@@ABVC2DCoordI@@ABVCPixelFormat@@@Z -> 009f3220 labelled 'CanMove'
+00885f50   RELOCATION_MATCH PASS   CEnvironmentLookupTexture
+009cc9f0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009cc9f0   RELOCATION_MATCH PASS   PrepareDataForInclusion
+009e9330   RELOCATION_MATCH PASS   DumpToFile
+009f5c80   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+009f5c80   WARN SHARED_HEADER_AVAILABLE CMouse (engine/CMouse.h)
+009f5c80   WARN SHARED_HEADER_AVAILABLE CKeyboard (engine/CKeyboard.h)
+009f5c80   WARN SHARED_HEADER_AVAILABLE CChecksum (engine/CChecksum.h)
+009f5c80   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+009f5c80   WARN RELOC_NAME: ??$__destroy_aux@PAVCInputEventPackage@@@std@@YIXPAVCInputEventPackage@@0ABU__false_type@0@@Z -> 009f6e00 labelled '_global::Destroy_009f6e00'
+009f5c80   RELOCATION_MATCH PASS   ~CInputManager
+00a39010   WARN SHARED_HEADER_AVAILABLE CCRCSymbolMap (engine/CCRCSymbolMap.h)
+00a39010   RELOCATION_MATCH PASS   LoadFromFile
+00ae8680   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00ae8680   WARN SHARED_HEADER_AVAILABLE CParticleEmitterDatabase (engine/CParticleEmitterDatabase.h)
+00ae8680   RELOCATION_MATCH PASS   GenerateHeaderFile
+
+WINS: 8
+  0040d350 RELOCATION_MATCH CUserProfileManager::?Load@CUserProfileManager@@QAEXXZ
+  006f9be0 RELOCATION_MATCH NAnimationEvents::CManager::?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z
+  00885f50 RELOCATION_MATCH NEnvironmentInternal::CEnvironmentLookupTexture::??0CEnvironmentLookupTexture@NEnvironmentInternal@@QAE@VCWideString@@@Z
+  009cc9f0 RELOCATION_MATCH CBankFile::?PrepareDataForInclusion@CBankFile@@QAEXJABU?$CSourcePointer@VCCharString@@@@JV?$CCountedPointer@UCBankEntryInfo@@@@PAUCDataWriter@@J@Z
+  009e9330 RELOCATION_MATCH CMemoryFile::?DumpToFile@CMemoryFile@@QAEXXZ
+  009f5c80 RELOCATION_MATCH CInputManager::??1CInputManager@@UAE@XZ
+  00a39010 RELOCATION_MATCH CCRCSymbolMap::?LoadFromFile@CCRCSymbolMap@@QAE_NABVCWideString@@ABVCCharString@@@Z
+  00ae8680 RELOCATION_MATCH NParticleEngine::CParticleEmitterDatabase::?GenerateHeaderFile@CParticleEmitterDatabase@NParticleEngine@@QAEXXZ
+addr       parity           behav  name
+00446be0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CSavedInputEvent (engine/CSavedInputEvent.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CControlsDef (engine/CControlsDef.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CInputProcessManager (engine/CInputProcessManager.h)
+00446be0   WARN SHARED_HEADER_AVAILABLE CGamePlayerInterface (engine/CGamePlayerInterface.h)
+00446be0   WARN RELOC_NAME: ?DestroyRange@@YIXPAV?$CCountedPointer@VCInputTypeBase@@@@0ABUSNonscalarPtrIteratorTag@@@Z -> 00448860 labelled 'std::_Destroy_range<std::allocator<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>_>_>'
+00446be0   WARN RELOC_NAME: ?DestroyRange@@YIXPAUSControlEntry@@0ABUSNonscalarPtrIteratorTag@@@Z -> 004488b0 labelled 'std::__destroy_aux<std::pair<EGameAction, CCountedPointer<CInputTypeBase const>> *>'
+00446be0   RELOCATION_MATCH PASS   ~CGamePlayerInterface
+0071b840   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+0071b840   WARN SHARED_HEADER_AVAILABLE CTattooDef (engine/CTattooDef.h)
+0071b840   RELOCATION_MATCH PASS   CopyCustomTattooToUserDir
+009a7720   WARN SHARED_HEADER_AVAILABLE CDataStream (engine/CDataStream.h)
+009a7720   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+009a7720   WARN SHARED_HEADER_AVAILABLE CBankFileManager (engine/CBankFileManager.h)
+009a7720   RELOCATION_MATCH PASS   CreateRetailBank
+009cdf50   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+009cdf50   WARN SHARED_HEADER_AVAILABLE CFileDataOutputStream (engine/CFileDataOutputStream.h)
+009cdf50   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009cdf50   RELOCATION_MATCH PASS   WriteRecoveryFile
+009e94a0   WARN SHARED_HEADER_AVAILABLE CExceptionBase (engine/CExceptionBase.h)
+009e94a0   WARN SHARED_HEADER_AVAILABLE CBBBFileException (engine/CBBBFileException.h)
+009e94a0   RELOCATION_MATCH PASS   Open
+009f5e10   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+009f5e10   RELOCATION_MATCH PASS   StreamInputsFromFile
+00a5b260   WARN SHARED_HEADER_AVAILABLE CExceptionBase (engine/CExceptionBase.h)
+00a5b260   WARN SHARED_HEADER_AVAILABLE CBBBFileException (engine/CBBBFileException.h)
+00a5b260   WARN SHARED_HEADER_AVAILABLE CCachedFile (engine/CCachedFile.h)
+00a5b260   RELOCATION_MATCH PASS   Open
+00aeac90   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aeac90   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aeac90   WARN SHARED_HEADER_AVAILABLE CParticleEmitterManager (engine/CParticleEmitterManager.h)
+00aeac90   RELOCATION_MATCH PASS   DumpInfo
+
+WINS: 8
+  00446be0 RELOCATION_MATCH CGamePlayerInterface::??1CGamePlayerInterface@@UAE@XZ
+  0071b840 RELOCATION_MATCH CTattooDef::?CopyCustomTattooToUserDir@CTattooDef@@QBE_NXZ
+  009a7720 RELOCATION_MATCH CBankFileManager::?CreateRetailBank@CBankFileManager@@AAEXABVCWideString@@@Z
+  009cdf50 RELOCATION_MATCH CBankFile::?WriteRecoveryFile@CBankFile@@AAEXKKK@Z
+  009e94a0 RELOCATION_MATCH CMemoryFile::?Open@CMemoryFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+  009f5e10 RELOCATION_MATCH CInputManager::?StreamInputsFromFile@CInputManager@@QAEXABVCVersion@@ABVCWideString@@@Z
+  00a5b260 RELOCATION_MATCH CCachedFile::?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+  00aeac90 RELOCATION_MATCH NParticleEngine::CParticleEmitterManager::?DumpInfo@CParticleEmitterManager@NParticleEngine@@QAEXABVCWideString@@@Z

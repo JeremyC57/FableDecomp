@@ -1,0 +1,8 @@
+SAME	0x00B2EE00 new self (pickany) v 0x00B2B910 (pickany): ??_GCCompositeSurfaceCache@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x009FFB50 selection 1 -> 2 (pickany) v 0x009FE380 (pickany): ??0CManagedTextureOwner@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00A00600 selection 1 -> 2 (pickany) v 0x009FDE80 (pickany): ??0CManagedTexture@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00A00600 selection 1 -> 2 (pickany) v 0x009FE380 (pickany): ??0CManagedTexture@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00A00600 selection 1 -> 2 (pickany) v 0x00A69F70 (pickany): ??0CManagedTexture@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00A00620 selection 1 -> 2 (pickany) v 0x009FDE80 (pickany): ??0CManagedTexture@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00A00620 selection 1 -> 2 (pickany) v 0x009FE380 (pickany): ??0CManagedTexture@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00A00620 selection 1 -> 2 (pickany) v 0x00A69F70 (pickany): ??0CManagedTexture@@QAE@XZ [comdat_cmp IDENTICAL]

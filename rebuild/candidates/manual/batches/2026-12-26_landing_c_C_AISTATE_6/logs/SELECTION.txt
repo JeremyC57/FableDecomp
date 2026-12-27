@@ -1,0 +1,11 @@
+SELECTION_CHANGE 008fd804 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_FireflyWander@@QAE@XZ
+SELECTION_CHANGE 008fd829 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_SmallBirdWander@@QAE@XZ
+SELECTION_CHANGE 008fd84e NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_BirdFlyToFood@@QAE@XZ
+SELECTION_CHANGE 008fdb7d NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_CleanWork@@QAE@XZ
+SELECTION_CHANGE 008fe30c NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_CreatureGoUnderground@@QAE@XZ
+SELECTION_CHANGE 008fe331 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_CreatureIdleUnderground@@QAE@XZ
+SELECTION_CHANGE 008ff7e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_ButterflyWander@@QAE@XZ
+SELECTION_CHANGE 0090059c NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_NymphFloatAround@@QAE@XZ
+SELECTION_CHANGE 009005d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_NymphFloatAround@@UAEPAXI@Z
+SELECTION_CHANGE 009005ec NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAIStateGroup_NymphFloatAround@@UAE@XZ
+SELECTION_CHANGE summary: 53 rows measured, 43 unchanged, 10 changed, 0 not measured

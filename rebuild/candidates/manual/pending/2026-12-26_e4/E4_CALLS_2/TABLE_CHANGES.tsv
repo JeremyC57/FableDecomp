@@ -1,0 +1,38 @@
+action	symbol	target	witness	note
+rewitness	??1CEmitterPointer@@QAE@XZ	00ae94a0	00ae8a80	respell_batch: 0x00AE8A80 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?AddAction@CTCScriptedControl@@QAEXPAUCActionBase@NTCScriptedControl@@@Z	007137d0	00904030	respell_batch E4_CALLS_2: every binder of this spelling is respelt (00904030)
+rewitness	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@2VCEngineInterpolationInfo@@A	0143b8e0	00bd7110	respell_batch E4_CALLS_2: the witness is respelt; 1 binders remain
+delete	?DiscardAsyncData@@YIXPAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	009d68a0	00bdc450	respell_batch E4_CALLS_2: every binder of this spelling is respelt (00bdc450)
+rewitness	?GetEmitterTemplate@CParticleEmitterInfo@@QAE_NAAUCEmitterPointer@@J@Z	00af1480	00ae8a80	respell_batch E4_CALLS_2: the witness is respelt; 1 binders remain
+delete	?GetEmitterTemplateHandleFromName@CParticleEmitterDatabase@@QAEJABVCCharString@@@Z	00ae85b0	006e0970	respell_batch E4_CALLS_2: every binder of this spelling is respelt (00ae85b0)
+delete	?InitVirtualPixels@CDisplayManagerBackScreenView@@QAEXXZ	009be980	009bf220	respell_batch E4_CALLS_2: every binder of this spelling is respelt (009bf220)
+delete	?InitVirtualPixels@CDisplayManagerSetRenderTargetView@@QAEXXZ	009be980	009bf160	respell_batch E4_CALLS_2: every binder of this spelling is respelt (009bf160)
+delete	?Invoke_00687180@AutoTinyThunkTarget@@QAEXXZ	00687180	01229270	respell_batch E4_CALLS_2: every binder of this spelling is respelt (01229270)
+delete	?Invoke_0098e690@AutoTinyThunkTarget@@QAEXXZ	0098e690	0122a4d0	respell_batch E4_CALLS_2: every binder of this spelling is respelt (0122a4d0)
+delete	?Invoke_009a7b70@AutoTinyThunkTarget@@QAEXXZ	009a7b70	0122a6a0	respell_batch E4_CALLS_2: every binder of this spelling is respelt (0122a6a0)
+delete	?Invoke_009d4e90@AutoTinyThunkTarget@@QAEXXZ	009d4e90	0122a780	respell_batch E4_CALLS_2: every binder of this spelling is respelt (0122a780)
+delete	?IsPathFile@@YI_NABVCWideString@@@Z	00999a30	004a3200	respell_batch E4_CALLS_2: every binder of this spelling is respelt (004a3200)
+delete	?OpenBank@CParticleEmitterDatabase@@QAEXABVCCharString@@@Z	00ae8980	004174f1	respell_batch E4_CALLS_2: every binder of this spelling is respelt (00ae8980)
+delete	?RemoveCustomer@CTCPub@@QAEXPAVCThing@@@Z	007ffdb0	0094b740	respell_batch E4_CALLS_2: every binder of this spelling is respelt (0094b740)
+delete	?SetViewport@CDisplayManagerBackScreenView@@QAEXABVC2DBoxI@@@Z	009bef80	009bf220	respell_batch E4_CALLS_2: every binder of this spelling is respelt (009bf220)
+delete	?SetViewport@CDisplayManagerSetRenderTargetView@@QAEXABVC2DBoxI@@@Z	009bef80	009bf160	respell_batch E4_CALLS_2: every binder of this spelling is respelt (009bf160)
+delete	?g_AutoTinyThunkObject_013ba89c@@3UAutoTinyThunkTarget@@A	013ba89c	01229270	respell_batch E4_CALLS_2: every binder of this spelling is respelt (01229270)
+delete	?g_AutoTinyThunkObject_013ca79c@@3UAutoTinyThunkTarget@@A	013ca79c	0122a6a0	respell_batch E4_CALLS_2: every binder of this spelling is respelt (0122a6a0)
+delete	?g_AutoTinyThunkObject_013ca828@@3UAutoTinyThunkTarget@@A	013ca828	0122a780	respell_batch E4_CALLS_2: every binder of this spelling is respelt (0122a780)
+delete	?g_CThreadedFileManager_013bc870@@3VCThreadedFileManager@@A	013bc870	01223d20	respell_batch E4_CALLS_2: every binder of this spelling is respelt (01223d20)
+delete	?g_DebugDrawStealth@@3_NA	013b8a80	006aa2e0	respell_batch E4_CALLS_2: every binder of this spelling is respelt (006aa2e0)
+rewitness	?g_EngineInterpolationInfo@@3VCEngineInterpolationInfo@@A	0143b8e0	00b812f0	respell_batch E4_CALLS_2: the witness is respelt; 1 binders remain
+delete	?g_block_0143b8e0@@3USBlock112@@A	0143b8e0	00b31d10	respell_batch E4_CALLS_2: every binder of this spelling is respelt (00b31d10)
+delete	?g_pApplication@@3PAUCApplication@@A	013b86a0	0073a690	respell_batch E4_CALLS_2: every binder of this spelling is respelt (005dc230,0073a690)
+delete	?g_pRenderManager2D@@3PAVCRenderManager2D@@A	013b8384	005bcafe	respell_batch E4_CALLS_2: every binder of this spelling is respelt (005bcafe,00637c80)
+rewitness	?g_pRenderStateManager@@3PAVCRenderStateManager@@A	013cb508	00b25c00	respell_batch E4_CALLS_2: the witness is respelt; 5 binders remain
+delete	?g_pRenderStateManager_013cb508@@3PAVCRenderStateManager@@A	013cb508	00b25950	respell_batch E4_CALLS_2: every binder of this spelling is respelt (00b25950)
+delete	?g_texFormatTable@@3PAIA	0129ba40	009be8f0	respell_batch E4_CALLS_2: every binder of this spelling is respelt (009be8f0)
+add	?CreateSymbolMap@CParticleEmitterDatabase@NParticleEngine@@IAEXXZ	00ae85f0	00ae85f0	respell_batch E4_CALLS_2: the PDB spelling, bound by 00ae85f0
+add	?Save@CParticleEmitterDatabase@NParticleEngine@@IAEXAAVCAFile@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	00ae8810	00ae8810	respell_batch E4_CALLS_2: the PDB spelling, bound by 00ae8810
+add	?GetEmitterTemplate@CParticleEmitterInfo@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@_N@Z	00af1480	00ae89e0	respell_batch E4_CALLS_2: the PDB spelling, bound by 00ae89e0
+add	?SetCurrentInterpolateInfo@CEngineInternalPrimitiveBase@@SIXABVCEngineInterpolationInfo@@@Z	00b31d10	00b31d10	respell_batch E4_CALLS_2: the PDB spelling, bound by 00b31d10
+add	??1?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAE@XZ	00687180	01229270	respell_batch E4_CALLS_2: the PDB spelling, bound by 01229270
+add	??1CThreadedFileManager@@QAE@XZ	0098e690	0122a4d0	respell_batch E4_CALLS_2: the PDB spelling, bound by 0122a4d0
+add	??1CBankFileManager@@UAE@XZ	009a7b70	0122a6a0	respell_batch E4_CALLS_2: the PDB spelling, bound by 0122a6a0
+add	??1CDefStringTable@@QAE@XZ	009d4e90	0122a780	respell_batch E4_CALLS_2: the PDB spelling, bound by 0122a780

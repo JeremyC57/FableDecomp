@@ -10,11 +10,37 @@
 #include "rebuild_abi.h"
 #include "engine/CEngineComponent.h"
 class CEngineInit;
+#ifdef FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_MEMBERS
+#include "engine/CArray.h"
+class CLocalDetailObjectCollectionType;
+#endif
 class CEngineLocalDetailGenerator : public CEngineComponent {
 public:
     CEngineLocalDetailGenerator(bool);         // 0x00B59B60 ??0CEngineLocalDetailGenerator@@QAE@_N@Z
+#ifdef FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_MEMBERS
+    // Opt-in (row 0x00B59B60): the destructor, the overrides of slots 1 and 3 (table 0x012A2588) and the members that its constructor sets, with the names of both PDBs. No layout change.
+    virtual ~CEngineLocalDetailGenerator();                                                  // slot 0, 0x00B59BE0
+    virtual void FrameStart(const CEngineComponentParams& params);                          // slot 1, 0x00B59A30
+    virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams& params);            // slot 3, 0x00B599C0
+#endif
     virtual unsigned long PeekSceneFilterFlags() const;
-#ifdef FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_ZSPRITE_PASS26
+#ifdef FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_MEMBERS
+private:
+    struct CRuntimeFadeDistanceModiferTableEntry {
+        float DistanceClampMin;
+        float DistanceFactor;
+    };
+    CArray<CLocalDetailObjectCollectionType*> ObjectCollectionTypes;     // +0x0c
+    unsigned char _pad_0x18[0xc];                                        // +0x18 (retail has 12 bytes for the 0x40 of Ego_r.pdb; not modelled)
+    bool  ZSpriteGenerationEnabled;                                      // +0x24
+    long  StippleAlphaMeshBias;                                          // +0x28
+    long  RepeatedMeshBatchSize;                                         // +0x2c
+    float LocalDetailMaxUpdateTime;                                      // +0x30
+    bool  LocalDetailEnabled;                                            // +0x34
+    bool  DynamicUpdateEnabled;                                          // +0x35
+    long  MinimumFileBlockSize;                                          // +0x38
+    CRuntimeFadeDistanceModiferTableEntry RuntimeFadeDistanceModiferTable[8];   // +0x3c
+#elif defined(FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_ZSPRITE_PASS26)
     // Overlay opt-in (row 0x00BAA870): FableWin.pdb inline ?PeekZSpriteGenerationEnabled@CEngineLocalDetailGenerator@@QBE_NXZ; Ego_r.pdb
     // ZSpriteGenerationEnabled at retail +0x24 (0x00BAA944 reads [g_pLocalDetailGenerator]+24h; the landed 0x00B59B60 ctor stores it there).
     bool PeekZSpriteGenerationEnabled() const { return ZSpriteGenerationEnabled; }

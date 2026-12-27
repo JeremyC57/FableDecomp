@@ -15,23 +15,9 @@
 // Shape: /O2 (16-aligned entry); HasTC then the unchecked pointer-form lookup; CCharString::operator== must be
 // __forceinline (plain inline is called out of line here).
 #include "fable_compiler.h"
-class CCharStringData { public:
-    const char*   Chars;                                 // +0x00
-    unsigned long Length;                                // +0x04
-};
-long __fastcall Compare(const char* a, const char* b);   // 0x00411570
-class CCharString {
-public:
-    CCharStringData* PStringData;
-    FABLE_FORCEINLINE bool operator==(const CCharString& other) const
-    {
-        if (PStringData == other.PStringData)
-            return true;
-        if (PStringData && other.PStringData && PStringData->Length == other.PStringData->Length)
-            return Compare(PStringData->Chars, other.PStringData->Chars) == 0;
-        return false;
-    }
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
+#include "fable_string.h"
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"

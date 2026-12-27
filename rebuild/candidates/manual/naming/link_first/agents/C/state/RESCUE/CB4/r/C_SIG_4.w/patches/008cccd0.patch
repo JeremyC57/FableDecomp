@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBalverineBreakOffFromCombat_CCreatureActionBalverineBreakOffFromCombat_008cccd0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBalverineBreakOffFromCombat_CCreatureActionBalverineBreakOffFromCombat_008cccd0.cpp
+@@ -20,15 +20,15 @@
+ 
+ class CCombatActionBase { public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase& owner, CThing& thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_BalverineBreakOffFromCombat : public CCombatActionBase { public:
+     virtual void v00();
+-    CCreatureAction_BalverineBreakOffFromCombat(CThingCreatureBase* owner, CThing* thing);
++    CCreatureAction_BalverineBreakOffFromCombat(CThingCreatureBase& owner, CThingCreatureBase& thing);
+ };
+ 
+-CCreatureAction_BalverineBreakOffFromCombat::CCreatureAction_BalverineBreakOffFromCombat(CThingCreatureBase* owner, CThing* thing)
+-    : CCombatActionBase(owner, thing, 50, CSoundPair())
++CCreatureAction_BalverineBreakOffFromCombat::CCreatureAction_BalverineBreakOffFromCombat(CThingCreatureBase& owner, CThingCreatureBase& thing)
++    : CCombatActionBase(owner, reinterpret_cast<CThing&>(thing), 50, CSoundPair())
+ {
+ }
+\ No newline at end of file

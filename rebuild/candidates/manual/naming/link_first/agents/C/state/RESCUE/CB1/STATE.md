@@ -1,7 +1,95 @@
+# CB1 STATE, 2026-12-26 03:35 UTC (newest block first)
+- C_PKTABLES_2: GATES_PASS sent (0ecae4c252, sha 319218911c); new vtgate2 same verdicts. Waits for the landing.
+- C_DEFTAB_3G: gate running in wt_cb1 (g3g.sh; logs lanes/CB4/C_DEFTAB_3G.{precheck,land_check}.log, ends ALLDONE).
+- C_DEFTAB_2F: rebuild (self line of 004e2db2 added) in wt_cb4 (queue8.sh, `redo d9b`).
+- C_PKTABLES_3 (187 rows, 46 flags): pretrial running (pm/pretrial_C_PKTABLES_3.out). base.lst = C_PKTABLES_2 until that has landed.
+- C_EVENT_LISTS_1 / C_ATMOS_1: test tables in both READMEs (v12/{ev,am}/tests_table.md by t/testtab.py); tests 95 and 38, 0 not PASS. main reads those first.
+- C_PKTABLES_4: 0x00C094A0 keeps two wrong tables; VT_ACCEPT lines name C_BANK_CLASS_1 (012b1e24) and C_SYSTEM_LIST_1 (012b1c98); main agreed, A asked at hand-over.
+
+# CB1 STATE, 2026-12-26 00:46 UTC (newest block)
+- C_PKTABLES_2: built; vtall.sh (tree wt_cb4_t) runs vtk write + second vthead; then: kit tests again in a tree on the head (28 new tests in the stage), pre-check again, (step6swap.py is retired, step6.sh reads VT_ACCEPT.tsv itself), README (readme_tabs.py + fillauto.py), ready.sh, shaonly.sh, sha + 42 flags to main.
+- C_PKTABLES_3: SECOND build (c995ed6457) running in W since 00:35: 00c37990/00c37b90/01214660 were LEFT (local class CAmbientSource); cured by FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME in libpk/CAmbientSource.h (out of C_PKLISTS_3, both READMEs say so). After CHAIN END: vtall (slot 4 of 012b4190, 012b41d0 -> C_LISTDEL_1).
+- C_DEFTAB_3G: second build done (66 rows proven, 0 left), queue8 goes on; then c4chk.sh, README draft, c4fill.sh, sha. 0x004E088A before C_R4NAMES_08 (main agreed).
+- C_DEFTAB_2F = 96 rows, holds the draft C_DEFTAB_10 (main agreed); pm/c4d.sh runs qk/lm/prep/sdr, then pretest and queue line.
+- C_PKTABLES_7 got 00c11180 00c111c0 + libpk/CSoundEventManager.h (claimed); proof of the two bit names must stay in README, row text, DESCRIPTIVE (written by hand after mkkit). C_PKTABLES_4: 00c196a0 uses a switch of PKCEventTriggers.h.
+- NEW check before each build: `python3 $L/t/hdrgain1.py SRC:INC` (0 gain) and for CB4 kits `python3 $L/t/aligncheck.py KIT` (16 -> 1 = leafeq stop).
+- Not more than two builds at once on the machine, CB2's included.
+
+## 2026-12-26 00:08 UTC
+- PKLISTS_2 landed. PKTABLES_2 built (239 rows), chain.sh running; to add: 28 tests v12/pk2/test/*.cpp into stage+FILES.tsv+patch, 19 table bindings (findtab.py/xtables.py, pm/ft2.txt) + VT_ACCEPT records (slot 4 of 5 PKCTRList tables -> C_LISTDEL_1; main agreed; any other unequal slot = STOP, tell main).
+- PKTABLES_3 base list empty = next build; then C_LISTDEL_1 (14 rows, claims_libpk/C_LISTDEL_1.rows, claims asked), then BANKREC_1 (61), PKTABLES_5 (92), PKLISTS_3, SALTABS_1, PKTABLES_4, _7.
+- CB4 kits: mine DEFTAB_3G (+4 CPERSIST rows = 65), 2F, 10. CB2 has SIG_4 PRIMTAB_2/3/4 SHADERTAB_1 OTHTAB_1/2/3 OPINIONVEC_1.
+### for CB2 (notes on CB4's table kits)
+- PRIMTAB_2 (32): overlap with C_BILLBOARD_1 rows 00b8b5e0 00b8b600 00b8b630 00b8c790 00b8c7a0 00b8c7c0; C_NONAME_4/00bb5040; gone_scan NONE: 00b86510 00b866a0 00b8c7a0.
+- SHADERTAB_1 (55, 11 headers): ??0CVertexBufferBase 009e27e0 must become pick-any (MAY request); pick-any copies in 19 landed rows ($C4/r/C_SHADERTAB_1.6b.txt); gone_scan NONE 00bdaec0; 0x00BDF720 rule in lanes/CB4/NOTE_FROM_MAIN.md.
+- OTHTAB_1 (77 + 009fc550 009fc690 009fc750 00a0b060 after claim): tests 00a44740 00a447d0 need the new text; gone_scan 00a14b40, 00ab6a50 (0129dba8, landed 00a66930 short).
+- OTHTAB_2 (56): outside copy 00a3bf10 ??_GC3DAnimationTransitionState (home 007108e0); gone_scan 008110a0 0084ae00 00982320 0083af30 (01272fa8) 00915290 00b84070; HOME_CHANGE 00a3d460; evidence still to come for 0x00982320.
+- OTHTAB_3 (7): CATALOG_EDITS Module of 0084b690; gone_scan 0084b010; not compared for selection.
+- PRIMTAB_3 (50): two used outside copies of ??_GCEngineInternalPrimitiveStaticMesh in 00b9c6f0 00ba0fc0; nine MAY ctors 004c20d0 004c2110 004c2dd0 004c2e20 00bd92e0 00bd94e0 00bd9710 00bd9830 00bd9940; gone_scan 00b9ab30 (012a3f4c). PRIMTAB_4 overlaps C_IPRIM_3.
+- CB4's chain does not run hdreq/4b, trial6b, access.py, thinflags, kitname, bindfix/residual/ehtest: run lanes/CB1/pm/c4chk.sh KIT before the sha.
+
+## 2026-12-25 23:18 UTC
+- C_SOUNDMGR_1 landed (7a3960a90e). C_PKLISTS_2 GATES_PASS 23:28 (sha 3544ca1198), reported; when landed take it out of the base lists.
+- C_PKTABLES_2 rebuilds in W on 20ec87c716 (A fixed respell_batch site_options). 42 flags to name beside the sha.
+- C_PKTABLES_4/_7: lists sent, all rows and headers claimed, /EHsc agreed (4+4), 0x00C09AD0 asked of A for the MAY list (then HOME_CHANGE.tsv line in k/C_PKTABLES_7).
+- pm/q4.sh: pretrials of pk3 rv pk5 pkl3 sal one after the other with vtgoneunw.py write; q4.out ends Q4END. Then vtgoneunw.py for pk4/pk7 done (0 needed).
+- New tools: t/fillauto.py KIT [KEY=text] (fills README from the logs), t/selfmulti.py (called by build_check.sh), t/ehconf.py (in mkkit.sh), t/vtgoneunw.py, t/moretabs.py.
+
+## 25 Dec 22:18 UTC (newest)
+- C_PKLISTS_1: GATES_PASS on 1de6ee7892 (sha 6d6fdbf8bd), stored by main, queued by A (195506c5e9). When it has landed: C_PKTABLES_2 may be built.
+- C_SOUNDMGR_1: built, READY, sha ad844d12099f97f561867b5f79eab5f397266aa7 sent 22:14, waits for main's yes, then gatew.sh/gatet.sh. README source v12/sm/readme.tpl + readme_sm.py + pm/fillsm.py.
+- C_PKTABLES_4 (52+53 rows, v12/pk4) and C_PKTABLES_7 (78+51, v12/pk7): trials and tests pass; pm/rs47b.sh rebuilds both inputs (VT_GONE from pm/pk4.vg, pm/pk7.vg) and runs both pretrials. Then ONE message to main: rows, headers, /EHsc (4+4), selection (0x00C09AD0 needs the MAY list), claims in claims_libpk/C_PKTABLES_{4,7}.NEED.tsv.
+- C_PKTABLES_3: after any mkkit run `python3 v12/pk3/after_mkkit.py` (two lines of 0x00C2BC10).
+- New tools in t/: srcrebase.py, mkopen.py, dbgtest.py (one test beside a row object, prints), hostmodel.py KIT (which tests are host models).
+
+# STATE of CB1, 25 Dec 21:05 UTC (newest first)
+- C_PKTABLES_1 landed (f5997b84da). C_PKLISTS_1: 5th build + chain in W since 21:01 (4th was clean, but the pre-check said RESIDUAL: a HAND line with target '-' for an unwind row that binds the old name).
+- New rules of my tools: mkkit.sh ends with xhandall.sh (names only in unwind code), bindfix.py KIT write (targets of '-' lines from the census), residual.py KIT ("kit rows that keep an old name" must be 0),
+  ehtest.py KIT FOLDER write (LEAFEQ_SITE.tsv, "0 do not prove"). build_check.sh copies HOME_CHANGE.tsv and LEAFEQ_SITE.tsv beside KIT.tsv. All waiting kits: 0 and 0.
+- Order: C_PKLISTS_1, C_SOUNDMGR_1 (free slot), C_PKTABLES_2 (42 flags), C_PKLISTS_2, C_PKTABLES_3 (44 flags), C_BANKREC_1 (3), C_PKTABLES_5 (11), C_PKLISTS_3 (11, agreed by A 20:48), C_SALTABS_1 (six on the MAY list, full gate allowed), C_PKTABLES_4
+  (v12/pk4/NOTES.txt; rows + selection to main before the build), C_EVENT_LISTS_1, C_ATMOS_1, C_BANK_CLASS_1 (+ 00c17820 00c31990 00c17260 00c172f0), sample tables 012b32a0/012b33c0 (pk4/NOTES.txt), C_SYSTEM_LIST_1 (its rows 00c0a160 00c0a660 hold short tables!), R1_HEADERS_1.
+
+# 25 Dec 19:46: C_PKTABLES_1 sha ab03ff4f48 accepted, full gate runs in wt_cb4_t ($L/gate_C_PKTABLES_1.out, land_check.log); then selreadme, passed.sh C_PKTABLES_1 $S/wt_cb4_t, message with sha + GATED_AT. C_PKLISTS_1 builds in W (bc_/mk_ log, chain pm/chain_PKL.out). Claims held: engine/CSalMixer.h, libpk/CAmbientSoundList.h. C_PKLISTS_3 agreed after C_PKTABLES_5: before its build send rows, headers, /EHsc list, selection list; run take_ed.py on each row; no row that corrects no table.
+# Draft C_BANKREC_1 (v12/rv, generator gen.py): tables 012b4964 6c 74 (three record writers of a bank) with the records and their serialisers.
+
+# STATE CB1, 25 Dec 19:32 UTC
+- C_LISTBASE_1 passed (16ea07bb6f, stage a40a0427…), reported. C_PKTABLES_1: rebuilt after main's word on row-local views (chain $L/pm/chain_PK1.out); next: viewcheck, README Gate line, ready.sh, sha + diff against 3155fcf985 ($L/pm/PK1old/stage), wait, one full gate.
+- `python3 $S/research/viewcheck.py KIT_DIR` before every sha (REVIEW 0). No outer flock round pretrial.sh. repatch.sh takes the folder NAME.
+- A's yes on the 54 list homes: HOME_CHANGE.tsv written for C_PKTABLES_2 and _3; README sections in their readme_items.py. VT_GONE.keep copies in v12/pk2, pk3 (mkkit overwrites).
+- C_PKLISTS_2: new header libpk/CAmbientSoundList.h cut out of its CResourceLists.h (also pk5's copy); objects of pkl2, pk3, pk5 unchanged. TO DO: newhdr.txt + claim + repatch of C_PKLISTS_2 and C_PKTABLES_5.
+- NEW kit C_PKLISTS_3 (v12/pkl3, all.lst): the list classes CAmbientEventList 012b7ca0, CRegionNodeList 012b7df8, CAmbientTriggerList 012b7f88 with CAmbientEmitter 00c44eb0/00c44f80, CAmbientSource 00c47340/00c473f0, CRegionMap 00c467d0/00c46860/00c36cf0/00c465f0/00c466f0, and the item functions 00c47170 00c471c0 00c474b0 00c474d0 00c62140 00c62180 00c62340 00c62500 00c621b0. All EQUAL. Base: PK1 PKL1 PKL2 PK3 PK5. Its /EHsc list: flagrows.tsv (11). PK3's OPEN_CALLERS 01215387 012153c0 0121568b 012156ab become this kit's.
+- C_SALTABS_1: the owner said yes (25 Dec, account C's chat, by main): "If the retail game left those sound functions to the compiler, we can do it that way", for 00c3f660 00c3f680 00c3f7b0 00c3f7f0 00c3efa0 00c3f030 only. All six strong -> pick-any; HOME_CHANGE.tsv and build only after A has them on the MAY list (main tells me). README: quote; two derived destructors are bare jumps; 00c3f030 stores no table; three constructors: same bytes in both forms, proof = type records of CODAApiDbg.lib (0x103, against 0x3 for CSalMixer). 00c3efa0's text must become the implicit constructor (now written) - switch in engine/CSalMixer.h.
+- Order (main): PKTABLES_1, PKLISTS_1, PKTABLES_2, SOUNDMGR_1, PKLISTS_2, PKTABLES_3, PKTABLES_5, SALTABS_1; then PKLISTS_3, PKTABLES_4.
+- pk4 (NOTES.txt): event manager group, stream queues (new CStreamQueues.h), CPooledResource (12 slots, 00c26740 00c26600 00c26620 00c26650 00c26680 00c266a0 00c26670 00c266b0 00c266d0 00c26610 00c26550 00c266e0), 00c21ba0, 00c34320 (??0CQuadHolder) all EQUAL.
+
+# STATE CB1, 25 Dec 18:32 UTC
+- C_DEFTAB_4F passed and handed over. C_PKTABLES_1: accepted 3155fcf985, full gate in wt_cb4_t ($L/gate_C_PKTABLES_1.out; then selreadme.py, passed.sh, one line to main).
+- C_PKLISTS_1 building in W (bc_/mk_C_PKLISTS_1.log, chain $L/pm/chain_PKL.out). README $L/k/C_PKLISTS_1.README.md.
+- C_LISTBASE_1: 11 edited rows + thin 00401620; build again after PKLISTS_1: BASE = bookcommit.sh KIT, then HC=$BASE flagcommit.sh KIT (main allowed one commit with both lines); keep out/.../definer_check/ORPHANS.tsv as logs/orphans.tsv, README @@ORPH@@ = number, all must be EQ.
+- C_SALTABS_1: clash cured (00c57410 noinline), 5 HEADPAIR homes in OPEN; HOME_CHANGE for 00c3f660 00c3f680 00c3f7b0 00c3f7f0 only after A's yes (SELTEXT in readme_items.py).
+- seq3.sh: pretrials PKTABLES_3, _5 (pm/pt_*.out, SEQ3END). PKL2 and PK5 patches are rebased on PK1/PKL2 (hdrrebase.py): base.lst changed.
+- PKTABLES_4 (v12/pk4): new EQUAL: CSoundPlayer group 00c161a0 00c15a70 00c15b90 00c15e30 00c2d1e0 00c2d1a0 00c2d2f0 00c2d3b0 00c16130 00c16280 (new libpk/CInstanceManager.h, PKCWideString.h; opt-ins PKCAutoDeleteArray.h, LHA_CMusicSystem.h), mixer group 00c0b380 00c0af90 00c0b060 00c0aa10 00c0aa40 00c0ab60 00c0aad0 00c0ac00 00c0ac30 00c0af20 00c0a9a0 00c0b200 (CAudioParamBlock.h opt-in _TABLE = LHA::CMixer, 9 slots; CString.h opt-in on pkl's text). To do: 00c15c00 UpdatePitch, 00c13470, 00c21ba0, 00c26550 00c266e0, 00c3db80, 00c45660 00c46860 00c46ce0 00c47340 00c473f0 00c47d10, 00c44eb0 00c44f80.
+
+## 25 Dec 16:32 UTC (newest; read this first)
+Order: C_PKTABLES_1, C_DEFTAB_4F, C_DISKFILE_2 (25), C_LISTBASE_1 (6), C_PKLISTS_1, C_PKTABLES_2, C_SOUNDMGR_1, then PKLISTS_2 / PKTABLES_3, PKTABLES_5+6, PKTABLES_4.
+- C_PKTABLES_1: accepted by main; new sha 06d732cf (three comments); gate running in wt_cb4_t (log gate_C_PKTABLES_1.out, gatet.sh). After GATES_PASS: passed.sh C_PKTABLES_1 $S/wt_cb4_t, message to main.
+- C_DISKFILE_2 (25 rows, without 0x00501D30): built, chain running in W (pm/chain_DF2.out). Then README numbers, ready.sh, new sha.
+- C_DEFTAB_4F (CB4 lane, 90 rows): building (pm/d4re3.out ends D4REEND; CB4/r/C_DEFTAB_4F.after.out). Then hdreq, trial6b, access, kitname, thinflags, README by hand, sha.
+- C_LISTBASE_1 (v12/lsd, list v12/C_LISTBASE_1.lst): ready to build in W behind DF2, `unset BASE DROP`; README placeholders open.
+- C_PKLISTS_1 (v12/pkl): pretrial running (run4.out ends R4END), then VT_GONE/desc checks, build with new-header commit (newhdr.txt).
+- C_PKTABLES_2 (v12/pk2): + 0x00C426C0 (claimed; ?Open@StreamReader@@UAE_NPBXK@Z, slot 1 of 0x012B4F9C).
+- C_PKTABLES_5 = v12/pk5 (25 item rows, all EQUAL), C_PKTABLES_6 = v12/pk6 (32 visitors, compile), C_PKTABLES_4 = v12/pk4 (NOTES.txt).
+- Mark "// Fidelity: scaffolding, not retail" on every file-local helper: `bash v12/fid/mark.sh FOLDER...` must print nothing before each sha.
+- vtown.py cured by main (reads every row in one call when the parents are in the call).
+
 # CB1 state (2026-12-23 14:55 UTC)
 - Byte check of a row's own function: `t/bytes.py ROW:LEAF`. `t/eqkit.sh KIT` (apply k/KIT.patch in headtree, compile, bytes, revert), `t/mkkit.sh KIT` (KIT.tsv / HAND.tsv), `t/restage.sh KIT` + kit_tests with S=$L/sroot (tests before the build), `t/desc.py KIT OUT` (DESCRIPTIVE.tsv).
 - C_ENGNAMES_1: build 3 done but for its orphan check (pid 32283, build3.log). Then kit folder, kit_tests, pre-check, full gate AT ONCE (B waits). README draft k/C_ENGNAMES_1.README.md.
-- Ready to build, in this order: C_SORTFAM_1 (59), C_STRINGS_1 (53), C_ATEXIT_1 (35), C_STRINGS_2 (15), C_STRINGS_3 (15), C_STRINGS_4 (15). Patches, README drafts (without ## Landing), DESCRIPTIVE.tsv, KIT + HAND in k/; copies in keep/CB1. All byte-equal, all behaviour tests pass from the patches.
+- Ready to build, in this order: C_SORTFAM_1 (59), C_STRINGS_1 (53), C_ATEXIT_1 (35), C_STRINGS_2 (15), C_STRINGS_3 (15), C_STRINGS_4 (15). Patches, README drafts (without ## 25 Dec 13:36 UTC
+- C_DSHOWTAB_1 passed its gate, stored by main. C_UITABLES_4: second build in W (switches against the copies of 0x0040F0A0), checks run (ac log). C_DEFTAB_3F: build in wt_cb4_t (queue8.sh).
+- C_DISKFILE_2 ($L/v12/df2): all 26 rows EQUAL, all tables whole (also 0x01231BDC in 00446be0, 0x0122F84C in 00885f50, 0x0129C79C in 009f5c80). HAND/KIT/patch made; waits for C_UITABLES_4 to land (then remake the patch without CDiskFileWin32.h), tests and README still to do. Open used copies as at HEAD: 004fe030 ~CThingList, 00b2c8e0 resize(n,value) (declared only: own function differs at 0xDA).
+
+## Landing), DESCRIPTIVE.tsv, KIT + HAND in k/; copies in keep/CB1. All byte-equal, all behaviour tests pass from the patches.
 - Then: C_BASEDTOR (without 00820e20), PBG/PB_W (row list with callers to main first), C7 CRESOURCE_DTOR, C4 A3, C7 USE_NAMES, C3 G03 (on CB2's C_COMP_1).
 - A's rules for later kits (main 15:21): no new leaf class in a row (new shared header, declared only); anon-namespace classes wait; `virtual ~X();` declared only allowed where retail calls it out of line, with comment; virtual declarations unconditional when all includers proven unchanged, opt-in above ~5000 includers; no _tail_of_base padding. Run name_risk/research/overlap.py C at FullDecomp 3a6547bf2f before each ungated build. Keep a log for every test run reported.
 - 00af5380 is B's now. C_STRINGS_4 = 22 rows (c4.py + c4b.py + c4bt.py), C_STRINGS_1 = 49.
@@ -471,3 +559,276 @@ When C_PKTABLES_1 is in its gate: tell main (it then gives table kits of CB4, ha
 - Order: C_DSHOWTAB_1 (building in W since 09:45), C_UITABLES_4, C_PKTABLES_1 (closed, ~146 rows), C_SOUNDMGR_1 (0129d2c4 CSoundManagerLH 54 slots, 0129d2b4 CLHFileManager; rows 00a3ede0 00a3ef00 00a41a50; 00a3ef00 with CBBBSoundAllocator.h done in v12/pkb/src).
 - C_PKTABLES_4 draft in v12/pk4 (own.py EQUAL: queue rows + CInstance 00c39130 + channels + mailbox ctors 00c39290.. ; writer stream 00c08d20 00c088b0 00c09110 00c09860 00c09ad0 00c09ae0; request handlers 00c26a30 00c26e90; CSoundPlayer 00c16050 00c16130 00c162c0, still to do 00c161a0 (Play, needs PKCWideString.h of R1_HEADERS_1), 00c15a70 GetGain, 00c15b90 UpdateGain, 00c15e30, 00c0af20, 00c2d1e0 CInstanceManager::SetGain; homes 00c2d2f0 00c2d3b0 00c38b20 00c16280 00c2d1a0). Builds after R1_HEADERS_1.
 - comp.sh of a row without src file hangs 170 s.
+
+## 25 Dec 12:35 UTC
+- C_DEFTAB_5: sha 8066a11c accepted, full gate since 12:25 (CB4 lane, r/gate_d5.out). Then C_DSHOWTAB_1 (a2b671ad accepted): `gatew.sh C_DSHOWTAB_1` in W.
+- C_UITABLES_4: 009aef60/009af480 take engine/CDiskFileWin32.h (new switch GETPATHNAME_INLINE), whole table 0122d06c; pm/u4b.out = trial checks; then rebuild in W (header + flag commit).
+- C_PKTABLES_1: 115 rows, strong destructors; 00c31e80/90 moved to pk2x. pk2x = draft for C_PKTABLES_2 (IDataStream/CMemoryStream, 7 rows EQUAL: 00c31e80 e90 eb0 f00 f60 2040 + 00c17940; unwind 01214190 012141a2).
+- C_SOUNDMGR_1: v12/sm/readme.tpl + readme_sm.py; trial checks pm/sm2.out.
+- New check before every sha: research/access.py KIT OBJDIR; t/afterpre.sh KIT runs the rest.
+25 Dec 14:30 UTC: C_UITABLES_4 GATES_PASS, queued by A. C_DEFTAB_3F accepted f69c1290, gate started 14:30 in wt_cb4_t (r/gate_3F.out). C_PKTABLES_1 rebuild in W since 14:08 (23 /EHsc rows). NEW ORDER for the libpk lists: kit C_PKLISTS_1 (v12/pkl, 126 rows: slot homes of the lists get their names) BEFORE C_PKTABLES_2 (v12/pk2, 89 rows, all EQUAL). C_DISKFILE_2 README draft written, waits until U4 has LANDED (main tells).
+
+## 25 Dec 15:25 UTC
+- C_DEFTAB_3F landed. C_DISKFILE_2: third build in W (0x004FE030 takes std::list<CThing*>, one more binding line 0x004AB490); then moves, pre, allchecks (never clean W before ALLCHECKS END), afterpre, 7b, access, README (v12/df2/readme.tpl), sha. Unused ~list copy in 00501d30: README text there; tell main the line.
+- C_PKTABLES_1: run4 all clean (0 clash, slot0 fine, kitname 0). Next in W: hdr+flag commit, build.
+- C_PKLISTS_1: 132 rows now (00c24990 00c249a0 00c249c0 claimed; unit 00c25c60 + two operators thin); run3.out = checks; README generator fixed.
+- C_PKTABLES_2: 96 rows compile, run2.out; bad slots only because C_PKLISTS_1's names are not landed; 17 GONE lines to write (abstract base tables).
+- C_DEFTAB_4F: 004e4648 rewritten (siblings' spelling); pm/d4re2.sh = prep, qk of all rows, tests, queue8.
+selreadme.py (main 25 Dec 18:20): python3 $S/research/selreadme.py KIT_DIR after each gate; every home of step 7d, deleting destructors too, in the Selection paragraph BEFORE the sha
+SAL: 5 HEADPAIR homes 00c4d910 00c57500 00c4d870 00c57690 00c576e0 -> inline pick-any later (MAY list first)
+LISTBASE_1: WAIT for main's answer on /Oa before build; then bookcommit + flagcommit (HC=)
+after pretrial: python3 t/vtgoneunw.py KIT write (VT_GONE lines of the unwind rows from the parent rows)
+
+## Two rules of main, 2026-12-26 02:10 UTC
+1. A log is only ever written by the tool that made it. Never edit a log, a verdict or a stamp by hand or by a script of mine: rerun the step in full, or keep the stopped log and put the partial log beside it, named as partial.
+2. When a check stops, the first question is whether the code is right; a README sentence comes only after that.
+
+## CB1 STATE, 2026-12-26 03:08 UTC
+- C_RESWORLD_1 landed (e6d61fa9f0). C_PKTABLES_2 sha 31921891... accepted, gate in wt_cb1 (gate_C_PKTABLES_2.out). C_DEFTAB_3G sha f4da692e... accepted, gate next (gates_t.sh, wt_cb4_t). Question to main open: DIFFCOPY_OK for ~CAnimationSet (condition b does not hold; copies equal 0x0046A12B).
+- C_DEFTAB_2F: inputs ready (102 rows, T2F merged into C4/in/C_DEFTAB_2F, README items have the R1 table of 69), needs a full `tag` build in wt_cb4 when at most one other build runs.
+- C_CTORBODY_1 (folder v12/cb, 16 rows + 3 unwind): trial and pretrial clean, objects equal; readme_items done; build after C_LISTDEL_1.
+- C_R1CTOR_1 (after the tables): the 14 rows of claims_libpk/C_R1CTOR_1.rows, strong constructors flagged [COMPGEN] in both PDBs, implicit form by R1.
+- New check before each sha: python3 $L/t/slotself1.py KIT OBJDIR [BASEKITS] (CB2's slotself.py on a kit of this lane): OTHER 0 or known slots only.
+- C_PKTABLES_3: slotself finds slot 4 of 012b7c58 = 00c45640 (home cured in C_PKLISTS_3): needs a VT_ACCEPT line, asked.
+
+[main, 26 Dec ~03:50] C_DRIVERTAB_1: 8 rows claimed; build behind C_PKTABLES_3 and C_LISTDEL_1. README: per slot the class-record source line of both PDBs; CDriver name gets a descriptive line. 00c094a0 in C_BANK_CLASS_1: A asked; keep the row easy to take out. C_PKTABLES_2 reviewed by A, queued. C_PKTABLES_3: no file over 400 KB in kit folder.
+
+[main, 26 Dec ~04:05] 3G stored, handed to A. 00c094a0 + sample tables allowed in C_BANK_CLASS_1 (A). C_ATEXIT_2 falls away. Before each build: python3 $L/t/lenall.py KIT (table lengths, A tablen rule).
+
+[main, 26 Dec ~04:12] C_DEFTAB_2F sha 4762a8ecc7 accepted; gate now. README item 5 reworded (16-alignment is no evidence; HEAD 16 kept until the owner answers A; then thin rows of their Alloc). C_R1CTOR_1: add 004d33b0 004d50a0 (after the owner answer) and 004629d2 (implicit form). Tool: S=$S python3 $S/research/stretch.py 0xADDR.. where leafeq stops at 16 to 1: send main such rows, no trick to keep 16 in new kits. 3G queued behind PK2.
+[main ~04:25] C_R1CTOR_1 also takes 004799a0 004e0860 004e0900 004ea1f0 004e27e0 (after the owner answer on 16->1). New kits: NO helper that only keeps 16; stop, send row. Keep kits/C_PKTABLES_2 and C_DEFTAB_3G until landed.
+[main ~04:4x] C_PKTABLES_2 landed a36f9c8873; build C_PKTABLES_3 on that head as soon as load allows; send sha with slotself, lenall, 187 rows, 46 flags. kits/C_PKTABLES_2 may go.
+04:18 C_DEFTAB_2F GATES_PASS reported. C_PKTABLES_3 build started (b3.sh, b3.out) on 96fdf8b642. C_BANK_CLASS_1 bc: mkkit run, asked main re PKSerialiseCWriter rows/2 headers.
+[main ~04:40] C_DEFTAB_3G landed 6f1f6c8247 (kit+build folders removed). 2F stored, keep kit+wt_cb4 until landed. C_PKTABLES_3 no rebuild, gate on head then. C_CTORBODY_1: look at engine/CAFile.h first (ED4 E4_STATICS_2 adds switch). ExtractBankMetaData: descriptive line + README sentence, six writer rows separable until A answers.
+[main ~04:45] A agrees: PKSerialiseCWriter six rows in C_BANK_CLASS_1; README must name them (done in readme_items).
+[main ~04:55] 2F landed a07a325d5d (free). A yes to EHsc 00c0ffa0 00c1e230 00c0f4b0; 00c0e580 stays strong (done: thin on 00c0ece0). Asked: EHsc 00c0e580 00c0e590.
+[main ~05:00] 00c0e590 claimed for C_BANK_CLASS_1; A asked for EHsc 00c0e580/00c0e590. LHA_CBank.h claim stays. Next: sha of PK3.
+[main ~05:15] A yes EHsc 00c0e580 00c0e590; 00c1d8b0 (added, copy of 00c1dd30) asked.
+[main ~05:20] A yes EHsc 00c1d8b0: six flag rows for C_BANK_CLASS_1.
+- 05:05 C_PKTABLES_3: pre-check stop (tracker): 00c473f0 would gain a second name (its caller 00c37b90 renamed the call). Cure: 00c37b90 and 00c2bad0 cut (no table) -> C_PKLISTS_3 with 00c473f0. 185 rows, 46 flags. Rebuild running (b3b.sh). After CHAIN END: vtall with tree wt_cb4_t, then step 6 in full.
+- NEW TOOL t/onegain.py KIT BASEKITS…: addresses that get more names (tracker stop of the pre-check). A home the kit renames itself is a normal move. Open: C_PKTABLES_7 00c162a0 (~SThemeRequest: unwind rows 01211ca9 01213ad9 01213b0a bind the new name, home row not in the kit); C_BANK_CLASS_1 00c09db0 and 00c0a160 (unwind rows 01210b86 01210b9c 01210bb6 01210bbe; homes are C_SYSTEM_LIST_1's / none): bring the home rows into the kit.
+- C_PKLISTS_3 must take 00c37b90 and 00c2bad0 (texts v12/pk3/src, cut from C_PKTABLES_3).
+- asked main 05:2x: claim+MAY 00c162a0 (PK7; draft v12/pk7/src/00c162a0.cpp + CInstanceManager.h ~SThemeRequest(){}; needs test, HOME_CHANGE, README, mkkit); merge C_SYSTEM_LIST_1 into C_BANK_CLASS_1 (a) or only 0a160/09db0 (b).
+- [main ~05:35] 00c162a0 is C's; try the IMPLICIT destructor first (take it if same bytes). "Two source files" = inferred, not proven, in the README. Merge (a) of C_SYSTEM_LIST_1 into C_BANK_CLASS_1: prepare it, keep (b) possible; A asked. Nothing may touch wt_cb1 while a check reads it (new orphan_check.py stops). Owner (background): an extra agent checks the padding questions.
+- [main ~05:50] A yes to both: 00c162a0 on the MAY list (dee9cf5979; implicit form works = say so in the README, done: PK7 = 132+? rows, mkkit rerun, backup pm/bk_pk7c; needs new test run + pretrial). C_SYSTEM_LIST_1 goes INTO C_BANK_CLASS_1: README keeps the two parts apart (rename / list), 98 unwind rows with their changed line, keep two row lists as files (A cuts there if the gate refuses one part).
+- C_BANK_CLASS_1: C_SYSTEM_LIST_1 merged into v12/bc (part_rename.lst 110, part_list.lst 21, all.lst 131; pt list 229; desc.py merges DESCRIPTIVE/spec; backup pm/bk_bcm). Asked main: MAY 00c0a250 00c0a300 + /EHsc 00c0a470 00c0a530 00c09db0 (then HOME_CHANGE lines for the two). Tests of the 21 from ne4/SYSTEM_LIST_1/tests.py (not run yet). README: two parts still to write.
+- C_PKLISTS_3: 00c37b90 00c2bad0 added (55 + 30 = 85), C2DVectorI in 00c466f0/CRegionMap.h, mkkit + VT_GONE + DESCRIPTIVE restored, backup pm/bk_pkl3b. Needs: pretrial after C_PKTABLES_7's (running since 05:19), tests, README regenerated.
+- [main ~05:25] Alignment rule accepted (3 conditions, $S/research/align_check/REPORT.md; A builds it into leafeq.py). LATER small kit, only when main says the rule is in, after C_PKTABLES_3: take the 16-keeping helpers/pragmas out of 004799a0 004e0860 004e0900 004ea1f0 004e27e0 004d33b0 004d50a0, size form (report section 4). New kits: still no such helper.
+- C_PKTABLES_3 build 2: exit 0 05:23; chain running. C_BANK_CLASS_1 README has two parts (kitfiles PART_RENAME.tsv / PART_LIST.tsv; @@KEYMAY@@ open until A's MAY answer). pm/q1.sh queue: ptk pk7 -> pretrial pkl3 -> ptk pkl3.
+- C_PKTABLES_7 pretrial with 00c162a0 clean (132 rows, onegain 0)
+- [main ~05:30] A yes: MAY 00c0a250 00c0a300; /EHsc 00c0a470 00c0a530 00c09db0 (nine flag rows). README says 00c09db0 goes to pick-any (template member). Done in bc/readme_items.py + HOME_CHANGE. Clean-up kit for alignment waits for main.
+- C_PKTABLES_7 test of 00c162a0 fixed + PASS (81 rows PASS), patch rebased again
+- [main ~05:45] Alignment rule is in (wt_coord 0bbe140726, leafeq reads rebuild/oracles/size_stretch.tsv from the tree's HEAD). C_ALIGN_1 = 004799a0 004e0860 004e0900 004ea1f0 004e27e0 004d33b0 004d50a0: build after C_PKTABLES_3's sha, before C_LISTDEL_1 if ready. Drop helpers/NOINLINE switches/pragmas that only kept 16; size/bytes/relocs/other flags/grade equal; slotself 0; 004e27e0 leaf ??1CExperienceDef@@UAE@XZ. Unused header switches: name in README, remove only if ours and nobody else's.
+- 05:43 C_PKTABLES_3: vtall started in wt_cb4_t; chain's 2nd pre-check running in W. C_ALIGN_1 trial: v12/al, 7 rows EQUAL in size form (004d33b0/004d50a0 thin rows of their Alloc), mkkit done; needs pretrial, tests, README, build on head >= 0bbe140726
+- 06:10 C_ALIGN_1 sha a856bea5bb sent to main (11 rows, base 1cca36f19e); waits for yes, then gatew.sh; after gate copy LEAFEQ_R1C.txt into logs/. README source k/C_ALIGN_1.README.md
+- C_SALTABS_1 (main, 26 Dec 06:40): at its build check TABLE_CHANGES.tsv for the two old bindings of 012b8fcc (reloc_bindings.tsv ??_7CCreatureAction_SummonerFlameSlice@@6B@ witness 00c5d790, ??_7CLockedHandler_00c5d750@@6B@ witness 00c5d750): both must go, or be named in the README for A. No other row uses either name with 012b8fcc (grep 26 Dec); right table of the creature class: 0x01264214, witness 006f5b50.
+- 26 Dec 06:35: census cache filled with run_cen.sh for 11 rows of later kits (00415c10 00aab980 00aac530 00aacf40 00aad020 00c0ece0 00c0edf0 00c11520 00c19d90 00c2bf10 00c2e0c0 )
+- 26 Dec 07:10: C_BANK_CLASS_1: load chain one unit (00c17640), five thin rows, 19 flag rows (A yes, log 06:16), headers PKCCriticalSection.h PKCBufferedReader.h claimed; A: the kit is CLOSED, nothing else goes in. trial6b 0 CLASH, ehtest 96/98 (2 need base C_ATMOS_1), tests 131 pass, VT_GONE 128 lines (keep: pm/bc_VT_GONE.keep, copy back after every redo.sh). README: five are static (said).
+- C_ALIGN_1 stored (1405f226d7).
+- C_PKTABLES_3 sha f9fb86da06a2c6470ef5c60b2c3bef6b938920d2 sent to main ~06:55 UTC; gate after main's word in wt_cb4_t (gatet.sh C_PKTABLES_3 $S/wt_cb4_t under C4/G.lock). C_LISTDEL_1 building in W.
+- 07:00: main accepted; gate of C_PKTABLES_3 running in wt_cb4_t (gate_C_PKTABLES_3.out). C_LISTDEL_1's present build is a DRAFT on HEAD without PK3: main wants the baseline with PK3 in it -> build again after PK3 landed and main fetched.
+- order agreed by main: DRIVERTAB, CTORBODY, SALTABS, PKTABLES_4 (base.lst now empty; trial compiles without bases), then LISTDEL BANKREC PK5 PKL3 PK7 EV AM BC on LOCAL commits; A pauses landing. DRIVERTAB: SPcmFormat local class replaced by an opt-in constructor in libpk/CAudioFormat.h (BC adds another one there).
+- 07:26 C_PKTABLES_3 GATES_PASS on 35bcb62469; local base commit b24fb77d8f (BASEREF for LISTDEL, BANKREC, ...; tools take env BASEREF; make the next one with t/basecommit.sh TREE KIT right after a gate, before passed.sh). DRIVERTAB gate running wt_cb4_t; CTORBODY building wt_cb1 (thin rows in model.tsv).
+- 08:08 SALTABS_1: build 87 rows ok; base table ??_7CSalOutput 012b8dd0 bound by k/C_SALTABS_1/after_finish.sh; full3 runs. CTORBODY passed+stored. PK5: item dtor declarations out, ten thin rows with /EHsc (asked of A by main)
+- base tables: k/KIT/BASE_TABLES.tsv + after_finish.sh -> t/bindbase.py (PK4 012b2f68, PK7 012b1e60, BC 012b2aa8 012b33dc)
+- functions without a row (add): 00c572b0 (CSalOutput ctor), 00c19e60, 00c0a990, 00c16610, 00c1e250
+- 26 Dec: shared headers for CRequestWorker (0x00C26C10 0x00C26CD0), CStreamRequestWorker (0x00C27070 0x00C27130) and CASyncDecoder (0x00C47F10 0x00C48640 0x00C39130 0x00C48290): later names kit (main 26 Dec ~08:52)
+- 26 Dec 08:52: C_SALTABS_1 GATES_PASS on bcc0540dd8 (sha 83fc8649...), being stored. C_PKTABLES_3 landed (3b22895d3d), local commit b24fb77d8f dead. C_LISTDEL_1 sha 39920fc4 accepted, gate on dc255fa2aa. C_PKTABLES_4 pretrial, then b3.sh. REVIEW lines cured: 00c36ca0 00c14e40 00c2c740 00c466f0 (CRegionVisitors.h claimed for PKLISTS_3). C_BANK_CLASS_1 needs redo.sh (tests of 09110 / 2c7e0 changed in base kits).
+
+26 Dec 09:55 UTC: C_LISTDEL_1 landed, C_SALTABS_1 stored in A's queue. C_PKTABLES_4 built (145 rows: 36 joined through CSoundEventManager.h without a switch, main agrees; README names them), 18 filler "//" lines cut from the header in stage, patch, pk4/pk7/bc inc; full3 running on 23242656ed. No VT_ACCEPT for 0x00C094A0 (HEAD debt, unchanged), only for 00c19e40. self_symbols of 012121b4 012121bc 012121c4 01212a58 are stale at HEAD: main told A. kt trees are removed at the end of pretrial.sh now (disk). leafunw.py: unwind rows with their own Leaf line. Next: C_BANKREC_1 with b3.sh. C_EVENT_LISTS_1: 47 VT_GONE lines added (base tables).
+26 Dec 10:15: of the 71 rows with class T only 00c45070 (012b4150) and 00f36c90 still have it outside my waiting kits; all other LIBPK/UI tables of CB2/sw/free_now.tsv are in my waiting kits, except 01246020 in 0052d9e0. unwself.py = A's rule on unwind rows' self lines. [OUT OF DATE 26 Dec 19:50 UTC: 00f36c90 cured by C_TABREST_1]
+[OUT OF DATE: 00f36c90 and 00f36cf0 landed as thin rows of 00f36c60 with C_TABREST_1; 00c45070 is ~CAmbientVolumeVisitor, not a visitor base: kit C_AMBVISIT_1, v12/vv] small kit later (with C_R1CTOR_1): 00f36c90 = ??1CDynamicObjectHeapBase@@UAE@XZ (callers bind it already: 00af89a0 00af89f0 00af8a40 00af8a70 ...; table 01301cd4 2 slots, ??_G 00f36cf0); 00c45070 = destructor of the visitor base 012b4150 (CVtable_012b4150 in libpk/CResourceVisitors.h; callers 00c45080, 01215345).
+26 Dec 10:32: C_PKTABLES_4 sha 0a3450100f sent, wait for the yes, then gate in wt_cb4_t. C_BANKREC_1 building in W (b3.sh).
+26 Dec 10:45: C_PKTABLES_4 is revised by main's reading: 00c26cd0 00c27130 (Push) and the constructors 00c26c10 00c27070 with 8 unwind rows on libpk/CStreamQueues.h; 00c196a0 includes libpk/CSoundSystemOwner.h (reads member Locks at +0x3C). 155 rows. Backup of the first state $L/pm/bk_pk4r.
+  FOR C_PKTABLES_7 AND C_BANK_CLASS_1: 00c196a0 (and thin 00c19680, their unwind rows) now include CSoundSystemOwner.h: they may join; in BC the member at +0x3C has another name/type, so 00c196a0 must be edited there.
+26 Dec 10:52: bc: src/00c196a0.cpp made (reads m_items, FindItem opt-in added in bc/inc/libpk/CItem.h, EQUAL); all.lst has it (133). Its HAND lines come with redo.sh (hand.sh first). C_PKTABLES_4 rebuilding with b3.sh (157 rows); C_BANKREC_1's first build stopped by me (one LEFT line for a text hit, finish.py now answers it): build again after PK4.
+26 Dec 11:12: C_PKTABLES_4 full3 running on ca917cd46e in W; then ready, slotself etc., new sha + list of changed files against 0a3450100f to main (/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/pm/keep_pk4b has the first kit's tsv).
+26 Dec 11:27: C_PKTABLES_4 new sha e761e08a7c sent; wait for main's yes, then gate in wt_cb4_t (gatet.sh). C_BANKREC_1 second build runs in W (b3.sh).
+26 Dec 11:36: C_PKTABLES_4 e761e08a7c accepted, full gate runs in wt_cb4_t (do not touch it). TO DO in C_EVENT_LISTS_1 (main): CStreamCompletionHandler leaves libpk/CStreamBuffer.h, 00c26de0 includes libpk/PKCRequestHandlers.h; header needs a claim. A is asked about 00c196a0 and CLoadLog.h in C_BANK_CLASS_1: keep both in the draft. Blank filler lines are out of CSoundSystemOwner.h in pk7/ev/am/bc inc; patches still to be remade (t/hdrpart.py).
+26 Dec 11:37: A: yes to 00c196a0 and libpk/CLoadLog.h in C_BANK_CLASS_1. README there: no file of the kit includes both libpk/CLoadLog.h and libpk/CScriptHost.h (checked over all files). Load chain one text (00c17640) + 5 thin rows. Nothing else into that kit.
+26 Dec 11:51: C_BANKREC_1 sha 6f86bbea43 sent, wait for yes, then gate (after PK4's). Next build C_PKTABLES_5.
+26 Dec 11:55: C_PKTABLES_4 GATES_PASS (f5d19acfa6), reported. Keep run_/s56_/out until main reports storage.
+26 Dec 11:58: C_BANKREC_1 accepted, gate runs in wt_cb4_t. CBankData other includers: main's list after the tables.
+26 Dec 12:10: C_BANKREC_1 gated, stored; PK4 landed. C_PKTABLES_5 build 1 stopped: six unwind rows without // Leaf: line (new tools t/pkleaf.py KIT, t/leafadd.py KIT ROW.. write); build 2 started 12:10.
+26 Dec: names kit later: 0x00CD3EF0 = ?Get@CScriptDefinitionManager@@SIAAV1@XZ (Ego_r script_definition_manager.obj order and size 6; landed as _GetGlobal on g_value_0143e920; 0x0143E920 is PClass); callers cb5ab0 cb5dd9 cbf663 cbfcca cddf1a ec23e3 f2a0f4.
+26 Dec 12:21: PK4+BANKREC_1 landed (base lists cut). C_TABREST_1 (v12/rest) inputs ready, 14 tests pass, pretrial clean, README drafted (after readme_tabs: delete the two lines under 'Rows outside ... still wrong', both rows are right at HEAD); claims all given by main; build it with b3 after PK5.
+26 Dec 12:37: C_PKTABLES_5 build 2 READY, sha be187315cd sent to main, waits for yes -> gate in wt_cb4_t. C_TABREST_1 builds in W (b3). bc: ehtest 0, tests all pass, OPEN_CALLERS made; pk7: pretrial with 3 added rows clean; both need readme_tabs again.
+26 Dec ~13:20: PK5 build 3 (CGridBeginVisitor(CVector3*), main) runs; sent copy of old kit: pm/pk5_old, README pm/readme_pk5_sent.md. C_TABREST_1 build 1 failed (??1CHeroAbilityStatWeight copy); cure: row 00458b9d joins (shared CHeroCombatDef.h, implicit dtor), asked main for row, header, MAY; 006768f0 own file again. Drop 00458b9d from C_MAPCTOR_2.
+- LATER names kit: CVtable_012b465c (libpk/CAllocateVisitor.h, base visitor, table 0x012B465C) is a made-up class name with an address: give it a proper name with all users (list in the header's includers; rows 00c2cd70 00c36690 00c36260 00c36270 00c362f0 00c2cd40 00c37f10 00c379f0, CSoundEmitter.h, CAtmosVisitors.h).
+26 Dec 13:22: C_PKTABLES_5 GATES_PASS d9f560fb on 34833aa6cb, sent to main; local base commit f8f0dc5b3d (gate result) for C_PKLISTS_3 if main orders it. C_TABREST_1 built (15 rows), TABLE_CHANGES hook after_finish.sh moves ??1CHeroAbilityStatPackage to 004536a4, full3 running. t/uctrial.sh KIT LST = usedcopies on trial objects (earlier runs on kt/obj read nothing: NOOBJ).
+26 Dec 13:32: C_TABREST_1 READY sha 926f5735, sent to main, waits for yes. C_PKTABLES_5 stored (run folders removed); C_PKLISTS_3 builds after its landing (no local base commit).
+26 Dec 13:31: C_TABREST_1 GATES_PASS e6e51a0f
+- C_BANK_CLASS_1: CSoundSystemSetup A0/A4/A8 float -> long in CSoundSystemOwner.h: check why (HEAD has float)
+26 Dec 14:20: NEW step t/hdrpre_kit.sh KIT LST (hdreq before the build) + t/hdrtok.py + t/hdrdel.py. PKL3 rebuilt (first build had 147 rows: headers not neutral). pk7 clean (3 headers cured: PKCAutoDeleteArray had lost landed text). ev +13 joined rows, am +23 joined (rename ReleaseDevice); switch FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS. bc: ~330 rows outside change, headers must be cured (pm/tok_C_BANK_CLASS_1.txt).
+26 Dec 14:40 UTC: A agreed to C_BANK_CLASS_1/_2 with four conditions: k/C_BANK_CLASS_{1,2}/CONDITIONS.txt; bc headers now: switch FABLE_RETAIL_BANK_CLASS with typedef (no CBankClassName.h, no _NAME switch); v12/bc/again.sh = patch again from the folder; t/oldsym.py = check of condition 2 (first run found by hand: 00c09b10 00c09b20 must join). C_PKLISTS_3: base table 012b7d68 bound by BASE_TABLES.tsv, vtall second run.
+26 Dec ~14:55: C_PKLISTS_3 READY, sha a98f8146a1, sent to main with the question for A on 35 VT_ACCEPT lines; gate after yes (wt_cb4_t). bc 255 rows (00c09b10 00c09b20 joined), pretrial clean. q4.sh running (pk7 ev am + tests).
+- 26 Dec 15:05: C_PKLISTS_3 GATES_PASS on 7b9a7d159b sha da0d2cb03f (told main; wait for storage/landing, then drop from base.lst). C_PKTABLES_7 = 131 rows: 00c3db80 moved to C_ATMOS_1 (unwind row 01215000 had no EH funclet head line; pk7 writes it); rebuild runs in W since 14:59, vtkwait in wt_cb4. C_ATMOS_1 = 97 rows (00c3db80 edited, 01215000 joined); its README draft must be made anew (joinfix 39 34 23+1). All trial tests of pk7/ev/am/bc pass (q4).
+- 26 Dec 15:15: PK7 built with 130 rows (sha efacfe2f7d, before final.sh); 01215000 left out (Leaf: .text$x stops pk_all): hygiene text hyg/01215000.cpp asked of main, needed before C_ATMOS_1's build. New tool t/destroyschk.py KIT.. (addresses in comments of unwind rows v. call targets).
+- 26 Dec 16:30: C_PKTABLES_7 134 rows (00c38d60 01214aaa 01214ab5 01214abd joined; 0x00C48560 one name). sha 9ee4df581d (five comment/list corrections after main's reading). Full gate runs in wt_cb4_t since 16:25 on a5f4f9f2a7. main: yes given, no further yes needed.
+- New before every build: t/onegain.py KIT BASES (corrected: looks at landed binders outside) and t/basejoin.sh KIT (rows of base kits whose text changes), both in t/pretrial.sh; t/handmiss.py KIT FOLDER (missing HAND lines).
+- Joined rows: C_ATMOS_1 120 rows (+23), C_BANK_CLASS_1 280 (+25, HAND lines of 00c08d20 00c09ad0 00c09ae0), C_EVENT_LISTS_1 148. Agreed by main. READMEs corrected. q5.sh (pretrials ev, am) running.
+- 00c39af0 + 01214a10 (GetCount@CInstanceStopMailbox) claimed for C: names kit after the tables.
+- 26 Dec 16:35: C_BANK_CLASS_2 counted: 364 rows read a changed text (242 of BC1 + 122); switch question + size with A. main: NO further drafting on it until A answers. Order: EV1 build (send sha after build+pre-check), ATMOS_1, BANK_CLASS_1. trial headers in v12/bc2/inc, counts pm/bc2*.tsv
+- 26 Dec: A answered on C_BANK_CLASS_2 (k/C_BANK_CLASS_2/CONDITIONS.txt end): one kit, no cut, no row limit; only the typedef part of the switch goes; every text incl. comments, not file names; three groups in the README with objects equal measured; count CBankProcessor.h/CLoadLog.h/CScriptHost.h before the build.
+- 26 Dec 16:42: C_PKTABLES_7 GATES_PASS (sha 9ee4df581d on a5f4f9f2a7), sent to main. Waits for landing; then base.lst clean-up, EV1: basejoin/onegain again, build.
+- 16:50: EV1 comments fixed (8 kit labels C_PKTABLES_6, 1 false self-was line in 00c147d0); t/selfwas.py KIT... = new check before each sha (0/0/0). q6.sh = bc pretrial running.
+- 17:00: am's 3 pkgain gains explained by measurement: ??_GPKCDeferredBank copies IDENTICAL to 00c15a10's; ExtractMetaData copy in 00c09ad0 IDENTICAL once 00c09ad0 has /EHsc (PK7). C_PKTABLES_7 stored 555b600e58, waits for A's landing; main says on which head to build EV1.
+- 17:15: after EV1/ATMOS_1/BANK_CLASS_1 the only wrong table left in my groups (GROUPS2) is 0x01246020 (0052d9e0); 'still wrong' lists in the 3 READMEs corrected by compile.
+- 17:35: last wrong table 0x01246020: DRAFT v12/obs/src/0052d9e0.cpp (15 lines, shared engine/NUISystem_CComponent.h + FABLE_RETAIL_COBSERVER_DESTRUCTOR + declared std::set<EEvent>::~set) emits BOTH ??0CObserver (59, strong, equal) and ??_GCObserver 0052e2f0 (39, equal), table 8 of 8. 0052e2f0 = thin row of it. ctor is user-written in both PDBs (ui_observer.obj): stays strong, no MAY. Open: used differing ??_G copies in 00532d90 and 005954ad (as at HEAD): asked main (DIFFCOPY_REF). 005954ad itself jumps to 0052e050 at 0059557d = its size form is retail's. Tried today without success: optimize s around header / at end, inline_depth 0..3 at end, ~set specialization declared first in 005954ad. trial script v12/obs/t.py
+- 26 Dec: main OKs kit C_OBSERVER_1 (0052d9e0 0052e2f0): DIFFCOPY_REF+DIFFCOPY_OK for 005954ad 00532d90 with harmless_copy.py proof (fails -> stop, tell main), inretail.py both, README open work, both stay in UNCURED_COPIES; build when free, EV1 first after PK7 landed; gate only after main read it. Before every sha: compile rows named 'still wrong'.
+- 16:55 PK7 LANDED (8755773f1e), base for EV1 = 835e36e5c1. A yes to C_OBSERVER_1 (README: evidence both copies, pairs of link_order_first lines 9394/9395 after the kit)
+- 17:10 EV1 now 159 rows (11 more joined via CSoundAtmos.h: pm/evj.lst), build started
+- 17:05 C_OBSERVER_1 READY TO BUILD (k/C_OBSERVER_1 + README, folder v12/ob1, no header/flag: b1.sh). Proof of both copies done (emu_observer.py; after_finish.sh makes logs/control). NEW FACT: 0x00535890 (73 bytes, no row, no xref) = ??1CObserver as 00532d90's object emits it, byte-equal: retail's ui_component.obj had ~set expanded. Tell main with EV1's sha; row = follow-up.
+- After EV1 is built: hdrpre_kit for C_ATMOS_1 and C_BANK_CLASS_1 again (the 11 rows of pm/evj.lst probably join bc too).
+- 17:12 EV1 build 1 failed: 4 unwind rows had '// Leaf: Unwind@' (only 4 in HEAD): line removed; build 2 started
+- 17:20 EV1 build 3 started (Leaf lines of 4 unwind rows = parent's name; 7 stale comments with old class names cured; new check t/oldcls.py KIT TREE: run for am and bc too)
+- 17:35 EV1 built+PRECHECK_PASS (4 Leaf lines changed after the build in stage: 01211ad0 01211af0 01213952 0121395a); vtall running in wt_cb4_t; OBSERVER_1 building in W
+- 17:58 OBSERVER_1 built, sha 416ebca973d6, ready.sh only stops on OUTSIDE copies 2 (known): sent to main; EV1 vtall running
+- 18:05 OBSERVER_1 accepted by main; gate running (pm/gate_ob1.sh) in wt_cb4_t. EV1 vtall done 31 VT_ACCEPT records, 4 base tables: question to main/A sent
+- 18:10 C_OBSERVER_1 GATES_PASS on 0b21bf7cad; told main. EV1 full3 running, README done
+- 18:2x A granted the 31 VT_ACCEPT for EV1 (4 tables only); OBSERVER_1 queued; four list ctors are claimed for a later missing-rows kit
+- 18:25 EV1 sha 991db53e86c8 sent to main; waits for reading. Next: ATMOS pre-steps; ATMOS now 123 rows (00c19680 00c196a0 01212100 join); pretrial running
+- 18:45 EV1 new sha 9ab7782aeba1 (4 corrections), gate running wt_cb4_t. LATER: comment 'named by address' in 00c2bb10; ATMOS must delete libpk/CEventScript.h + CConstraintRepeat_00c38470.h; BC 00c0e580 note (descpdb.py)
+- BC 00c0e580 note is right (says 'no PDB name set lists the symbol'): false alarm of descpdb.py, script corrected
+- 18:30 ATMOS pretrial clean on 7d0f5bff28 (base EV1), 2 delete lines via after_finish.sh, ready.sh knows delete; waits for EV1 landing. BC pre-steps next
+- 18:35 BC 281 rows (+00c19680 thin); 00c17260 comment + 01210a12 first line cured; pretrial running in W
+- 18:42 EV1 GATES_PASS 9ab7782aeba1 on 7d0f5bff28
+- 19:00 BC pretrial clean: 281 rows, uctrial 0 DIFF, pkgain 0, VT_GONE +3; waits for ATMOS. BC2 draft v12/kb2 (base/new trees, cmp.sh running, 546 rows)
+- 19:15 BC1: tests of 01211de8 df3 dfe e82 run the parents' tests now (PASS both ways)
+- 19:50 BC2 draft: v12/kb2 (hdr.py fix.py mkpatch.py cmp.sh, objnorm.py): 47 edited + 315 joined + 184 unwind = 546 rows; objects equal but 00c17260/01211e13 (??1CLoadLog UAE->QAE). 31 rows unclaimed. DESCRIPTIVE replaces of ~27 notes after BC1. 00c097f0 test rewritten
+- 20:00 EV1 landed 1e17f0d7ca; head a41cdc4d6f; build ATMOS
+- 20:35 BC1: 00c17260 sets BANK_CLASS -> ??1CLoadLog QAE (right: only list table 0x012B4CC0 stored; own row's name); HAND +2, KIT owner; then kb2 has 0 differing symbols. BC2 test 01213c1a on new CLoadLog PASS
+- 20:55 AM built: 122 rows (01215000 not in kit). BC2 list sent (550). waiting allchecks/chain
+- 21:15 BC2: A accepts 550; condition: all 550 objects' comparison again on the gate tree, log in the kit. AM: 01215000 gets a Leaf line (patch part added), REBUILD needed -> 123 rows
+- 21:50 AM rebuilt 123 rows, head 3d7912e755; chain running; then full3, README, final, sha
+- 26 Dec 19:40 UTC (real clock; earlier entries run ahead): successor of CB1 took over. AM chain b3.sh (pid 5214) still running, step56; first pre-check stopped at tracker as usual (01215000 unmeasured->agree_unverified is new, from its Leaf line). README AM: fix 2 stale sentences (line 161).
+- main 19:50: C_R1CTOR_1 and the missing-rows kit WAIT until all tables (CB2's too) are done. After BC1 preparation: draft small table kit 0x00C45070 (table 012b4150) + 0x00F36C90 (01301cd4) + 0x00F36CF0 slot 0 + callers; it goes behind BC2. Then table kits out of CB2's queue, main gives the list. AM README: 01215000 move + cause + measured line stays.
+- 20:05 BC1 README: 00c17260 no longer reaches CScriptHost.h (reach.py + kb2 tree checked); backups bk_bcdir, bk_readmes, bk_bc1_takeover.patch
+- 20:20 AM: used copy ??_GCCoda3DSource (00c3db80, 01215000; as at HEAD) is CURED: array-new helper in 00c3db80 -> ??_E 87 bytes identical to 00c3d910 (pick-any there, README said strong: wrong). patch part changed, REBUILD after the running chain; bk_leaf3 = old patch
+- 20:30 AM rebuild 3 started (cure 00c3db80 + label 00c2aa70 CResourceWorld + 4 kit labels); b3.sh
+- 20:50 C_AMBVISIT_1 (00c45070 00c45080, claimed): draft v12/vv, thin on 00c44d80; to settle: names at 012B4150, 01215345, MAY line for 00c45070 (strong->pick-any), 2 descriptive lines. Behind BC2.
+- 20:58 AMBVISIT_1: v12/vv: header line in CAmbientEvent.h (base without PKCTRItemVisitor) removes a wrong 1-slot table of 00c44d80; vt all OK, own 6x EQUAL. MAY question for 00c45070 + claim 01215345 sent. Next: mkkit when W is free.
+- 21:02 BC1 spec: Module global -> _global for 00c17260 00c172f0 00c17820. New check t/speccls.py KIT... (catalog class v. new own name, before the build)
+- 21:15 AMBVISIT_1: README draft + after_finish.sh (oneslot.py) written; A asked for MAY by main, 01215345 claimed. Waits for A's answer.
+- 21:35 BC2: README from v12/kb2/{readme.tpl,mkreadme.py}; notes.py TREE [write] makes DESCRIPTIVE after BC1 landed (4 LOOK lines need text in notes_own.tsv). objects.txt log: cmp on gate tree
+- 22:00 AMBVISIT_1: A: 00c45070 STAYS STRONG. Draft: 00c44dc0 defines ~, 00c45070 thin on it (/EHsc), 00c45080 thin on 00c44d80 (told main), header opt-in AMBIENT_VOLUME_DTOR_DECL, 4 edited + 3 joined, 7 tests PASS, README done. ATMOS build 3 ok, step 5/6 running
+- 22:10 AMBVISIT_1 measured again with the right links (v12/vv/links.sh after EVERY change of file names): all EQUAL, ~ strong only in 00c44dc0/00c45070, hdrpre outside 0, 7 tests PASS. Ready for mkkit once W is free
+- 22:20 t/inclcheck.py FOLDER... (trial folder must not fall back to HEAD's row files): built into comp.sh of vv am bc ob1; am, bc, ob1 had no fault. main: AMBVISIT_1 may build right after ATMOS sha; gates ATMOS first
+- 22:25 A agrees to AMBVISIT_1 in full; head 7350144b40; build it after ATMOS sha
+- 22:55 t/slotnote.py KIT (slot notes v. Fable.exe): BC1 00c09860 note slot 0 -> 1. t/tabrows.py, t/outtab.sh (rows that hold a table). AMBVISIT_1 inputs made (mkkit), model.tsv 3 joined. ATMOS chain clean (PRECHECK_PASS), README last sentence 'rows outside' being measured
+- 23:10 C_ATMOS_1 sha 02c76f4ebdd748159bce6b063484f38840a1bd2c sent to main; no gate before yes. New: 00c3d970 = ??0CCoda3DSource (table 012b5ab0, 1 slot, C3DAnimationUtil) needs a small kit + claim
+- 23:25 main accepted C_ATMOS_1 sha 02c76f4e: GATE NOW (wt_cb4_t). Later fix list: 00c2a640 comment "converted to the list key type" (both void*). 00c3d970 claimed, MAY open (draft both ways)
+- 23:45 gate ATMOS running (pm/gate_C_ATMOS_1.out). New small kit C_CODACTOR_1: 00c3d970 (thin 00c3db80) 00c3cea0 (thin 00c3dde0); claim+MAY asked; draft both ways in v12/cd; tables of the GameCODA module 012b5400-012b7b88 measured: only these two wrong
+- 23:58 00c3cea0 claimed; C_CODACTOR_1 both forms drafted: v12/cd (pick-any, thin only) and v12/cdb (strong: new opt-in CCODA3DSOURCE_CTOR_DECL, defs in 00c3db80/00c3dde0); build NEITHER before A/owner answer; tests to write
+- C_AMBVISIT_1 chain done, all OK but vtleft 1 (00c44d80 one-slot PKCTRItemVisitor table, no true VT_GONE line): question to A sent through main; no line written. CCodaEnvironment ctor attr 0x3 (written inline), CCoda3DSource 0x103; C_CODACTOR_1: no build before owner's answer
+- C_AMBVISIT_1 sha 84a1dc41c000dc9d8db9ee335944009cd898f782 sent to main, OPEN on vtleft (A asked). Next: prepare C_BANK_CLASS_1 (README @@OLDNAMES@@ @@OPENC@@, base.lst, order after landing)
+- C_AMBVISIT_1 ACCEPTED (A 20:22, main); sha 84a1dc41 unchanged; gate after C_ATMOS_1's gate ended, on head of then. vtleft_agreed.tsv made. C_CODACTOR_1 forms: 00c3d970 = no default ctor declared; 00c3cea0 = ctor in class body (pick-any); README: CODAApiDbg code section fact + other library version; WAIT for owner; without it both stay strong
+- C_CODACTOR_1 draft v12/cd now in A's form: opt-in FABLE_RETAIL_CCODA3DSOURCE_IMPLICIT_CTOR (00c3db80 sets it); bytes equal, both sel 2; tests + README to write
+- C_ATMOS_1 GATES_PASS on 0dfa92fefc (731 s), passed.sh done. C_AMBVISIT_1 gate started 20:31, log pm/gate_C_AMBVISIT_1.out
+- C_CODACTOR_1: tests PASS, README draft k/C_CODACTOR_1.README.md (@@JOINED@@ @@OWNER@@ + usual); after ATMOS landed: 00c3db80 text on new head, mkkit. No build before owner
+- C_AMBVISIT_1 GATES_PASS (102 s), passed.sh done; C_ATMOS_1 stored, handed to A; wait for main's 'landed' then build C_BANK_CLASS_1; pretrial running pm/pt_C_BANK_CLASS_1.out
+- C_ATMOS_1 LANDED aaff55d59e, head c4a23da597: main says BUILD C_BANK_CLASS_1 now (CONDITIONS.txt)
+- 21:03 C_BANK_CLASS_1: base.lst emptied (ATMOS landed), hdrpre outside 0, patch applies on c4a23da597, pretrial clean; BUILD started (pm/b3_C_BANK_CLASS_1.out, bc_C_BANK_CLASS_1.log, pm/chain_C_BANK_CLASS_1.out ends B1END)
+- 21:08 BC1 build on afebedfdb0 (AMBVISIT+ANIMTAB landed, no shared file); oldsym running pm/oldsym_bc1.out; README @@OPENC@@ filled
+- oldsym on BC1 tree: 1181 rows compiled, 0 symbols with CScriptHost. TODO after pre-check: count the word in the 4 oracle tables on the APPLIED tree (W/gate tree), then write @@OLDNAMES@@ (known rest: notes 'was:' in DESCRIPTIVE lines, note of 00c308a0 -> BC2)
+- 21:23 BC1 build 1 FAILED: (a) nocache.py not run before the build (11 rows, HEAD text new since ATMOS landed) -> run_cen.sh, now 0; (b) `// Flags:` line of 01211dc1 01211de8 01211df3 01211dfe 01211e45 without /GS -> corrected in k/C_BANK_CLASS_1.patch only (addpart; texts in pm/bc1_flagtext; again.sh/unw.patch do NOT have it); new tool t/flagline.py KIT TREE (before every build, 0)
+- BEFORE EVERY BUILD: nocache.py + flagline.py + hdrpre_kit.sh + patch check on the newest head
+- 21:35 BC1 build 2 started (same logs)
+- 21:29 disk: removed kt/C_ATMOS_1, out/{C_ATMOS_1,C_AMBVISIT_1}/_work, large tables of run_*/run_pre_* of both, pm/base_C_PKTABLES_5.idx, eht bh/bn of landed kits; small logs kept
+- 21:33 OWNER (26 Dec, through main; the sentence is also in my context as said by the user): "They may follow the form if retail did it that way" for 0x00C3D970 + 0x00C3CEA0 only. C_CODACTOR_1 goes ahead after BC1's build; README must show what Fable.exe itself shows + own order count; gate only when both stand on the MAY list in the head
+- FOR CB2: tool t/flagline.py lies at /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/t/flagline.py (KIT TREE; needs k/KIT.spec.tsv and pm/pt_KIT.lst in the lane folder L)
+- 21:45 00C3D970 + 00C3CEA0 are on the MAY list (head c0685eb085); C_CODACTOR_1 gate allowed after main read the sha; README must answer the 4 points of EXTRA_RULES' new GameCODA section; libpk not covered (00C45070, nine audio dtors stay strong)
+- 21:54 BC1 build 2 OK, stage sha 849f26263557e84ee2d2b6eb1fee585e4cc36640, checks running. C_CODACTOR_1 README done (4 points); inputs by mkkit after W is free
+- 22:20 BC1 build 2: 281 proven but checks stop: (1) DESCRIPTIVE 00c0e580 without was: -> corrected (new tool t/descwas.py KIT HEADFILE, 0); (2) old table lines kept because landed rows OUTSIDE the kit have no cache entry (00c2e140 00c36b50 005414a0) -> new tool t/nocachehits.py KIT NOCACHE.out TREE, 261 rows filled with run_cen.sh; (3) BASE_TABLES.tsv +2: PKCTRList<CStreamSoundBank> 012b1c00, PKCTRUnkeyedList<> 012b1de0; (4) step 6 "no verdict for the emitter 00c0a660" to look at. Build 3 needed
+- 22:34 BC1 build 3 started on f92ea8ae0f (b3.sh, log pm/b3_C_BANK_CLASS_1.out). Fixed since build 2: test 00c31d90 written + in patch (check t/passpat.py KIT TREE), BASE_TABLES +2, DESCRIPTIVE 00c0e580/00c091a0/00c308a0, 261 cache entries. ptkw.sh reads PTSPEC=spec.tsv for changed pass texts. Told main
+- 22:38 A asked (through main): VT_ACCEPT for 012b1c00/012b1de0, 20 rows; NO record before the answer (vtk.sh + vtaccept.py after build 3). README of BC1: main's two points done, @@VTACC@@ open. C_CODACTOR_1: hand lines ok, HOME_CHANGE.tsv written; next mkkit.sh when W is free
+- 22:41 A 22:37 (log, head b7c97d3f28): VT_ACCEPT granted for 012b1c00 (20 rows) and 012b1de0 (19), this reason only, one record per row by vtaccept.py after build 3; then whole pre-check, compare with head, sha to main. NEW RULE R1 in EXTRA_RULES (owner): default ctor compiler-generated in BOTH PDBs -> left undeclared behind the header switch, also without Alloc factory, if bytes equal, MAY line; one PDB or differing records -> written form, ask. Not for BC1
+- 23:53 BC1 build 3 ok (281, precheck PASS). Added after it by tools: VT_ACCEPT 20 (vtk.sh+vtaccept.py), t/witfix.py (witness of 012b1aa0), t/selfpar.py (unwind rows 01211dc1 01211e45 parent name); both in after_finish.sh. Next: precheck + allchecks in full again, README, sha
+- 00:08 BC1: selfpar.py also writes the parent lines of SELF_MULTI_OK; precheck PASS on a1e602174a; step7b.sh stops now at 0 objects / no link log (main's request); t/recheck_all.sh KIT = all checks + chain again, running
+- 00:40 BC1 READY, sha 8101bf6f82ed5c0ccf1ca14a986fadce0257bcab sent to main with reading list + 19 flag rows; gate only after main's yes (gatet.sh KIT wt_cb4_t). Now C_CODACTOR_1 (mkkit.sh)
+- 00:43 C_CODACTOR_1: 4 rows (+00c3db80 +01215000), pretrial clean, build 1 started
+- 00:45 main READ BC1 8101bf6f: 8 points (7 comments, README CItem.h FINDITEM); then objcmp proof, 7b, new sha, full gate WITHOUT waiting; send sha+gate result+changed files list v 8101bf6f. Code change needed = stop and ask
+- 00:50 BC1 9 files corrected (bc1fix.py), objcmp same 14/14, 7b 145 objects 0 gained, new sha 3117f97a9271ec7d8ad78fe4b6e9b9b9060ebcb7; full gate starts (pm/gate_C_BANK_CLASS_1.out)
+- 00:51 C_CODACTOR_1 READY sha 97e2ab0a93a5f2b9eae2fb097e57767907138f8b sent, gate after main's yes. Next: BC1 gate result, C_BANK_CLASS_2 prep
+- 00:52 main ACCEPTED C_CODACTOR_1 97e2ab0a: start gatet.sh C_CODACTOR_1 after BC1's gate + passed.sh. Asked main for CB2's table list. kb2/base2,new2 = BC2 draft on BC1 final
+- 00:53 BC2 draft on BC1 final: patch same, 550 rows same list; after landing: cmp.sh (objs), notes.py, mkreadme. NEXT KIT from main: C_SHOTTAB_1 (17 rows, 14 tables, message kept in STATE below)
+  C_SHOTTAB_1 rows: 004d545a 004d54b2 004d5500 004d5575 004db15e 004dc991 004dca3a 004dca62 004dca91 004dcab9 004dcae9 007bbc65 007bcf67 007bd7ca 007bd80a 007bf2b0 007bf460; tables 0123CDC4 0123CE9C 0123CF9C 0123D0CC 012403F4 01240CCC 01240D84 01240E3C 01240EF4 01240FAC 01241064 0126DF34 0126DFEC 0126E1A4 (44 slots). Saved work: wt_coord .../agents/C/state/HANDOVER_TABLES/B2/closing/D2 (OPEN.md 5-11, drafts/shot_definitions). Start: NThingShot::CTCShotDefinitionBase full virtual list in engine/NThingShot_CTCShotDefinitionBase.h (opt-in). Settle: namespace NThingShot v global (one name per address); 004d54b2/007bcf67 PAX signature from both PDBs; six homes of RENAMES.tsv get PDB names in the kit (take_ed.py, claims; list extra rows + headers to main BEFORE build); 007bf2b0's ~vector<CIntelligentPointer<const CThing>> copy; 007bf460 slot 0 deleting dtors; compare headers with C_OTHTAB_1 and C_AISTATE drafts of CB2.
+  After it: $S/lanes/CB1/OPEN_TABLES_NO_DRAFT.tsv: CTC + definition classes 0040-0085 in groups by shared header (not CAIStateGroup 008f-009, not >=00CD); send main proposal for next TWO groups (rows only). Order: BC1, CODACTOR, BC2, SHOTTAB.
+- 01:12 NEW ORDER (main, FAMILY_KITS.md): normal kits by family with open tables mixed in. Mine: BC1, CODACTOR, BC2 as they are; C_SHOTTAB_1 next WITH the family's name work (six homes, namespace NThingShot, wrong callers); then "hero stats and combat abilities", then "CTC lists and owners"; send rows+headers of each before build for claims. C_R1CTOR_1 and missing rows go into family kits that open same class/header; rest one small kit later. CB2: C_AISTATE_*, inventory screens, opinions, particle components, statics, GUI defs.
+  SHOTTAB draft in v12/sh: hdr.py (headers), gen.py (13 ctors), comp.sh (with #error check: cl hangs on #error), own.py, vt.sh. FABLE_RETAIL_SHOT_DEFINITION_CLASSES = one switch
+- 01:22 C_BANK_CLASS_1 GATES_PASS on 5f3e7a38d9, sha 3117f97a92; C_CODACTOR_1 full gate started
+- 01:25 C_CODACTOR_1 GATES_PASS on abf14eedd6; SHOTTAB draft 53 rows all EQUAL in v12/sh
+- 01:28 C_SHOTTAB_1 list of 53 rows + 13 headers -> claims_libpk/C_SHOTTAB_1.{rows,headers}, sent to main; tests next
+- 01:29 main: BC1+CODACTOR stored, handed to A (keep both kit folders until landed). SHOTTAB: 53 rows+13 hdrs claimed; 004dc9d2 stays undeclared, no gate before A's MAY line; add 004df88a+00771030, and family rows with local models -> shared headers if object same (list left ones with reason; added rows to main before build). BC2: no comment cures until A says yes; BC2 first as soon as BC1 on head
+01:39 main: A ja zu BC2-Kommentaren (liste im README), 004dc9d2 auf MAY-Liste (3ecdc1cd82), CODACTOR gelandet (Ordner darf weg), BC1 in A's Schlange; SHOTTAB: 007be0f9 007bdb66 00770e50 00771030 EQUAL
+01:43 SHOTTAB: 100 Zeilen EQUAL; 47 neue (claims_libpk/C_SHOTTAB_1.added) + CTCNymph.h an main gemeldet; weiter: Tests, Kommentare (v12/sh)
+01:46 main: 47 Zeilen + CTCNymph.h fuer C (ac4d79a0f4); HasTC einmal probieren, sonst DIFFCOPY_OK.txt; 007bf2b0 README-Grund (Kopie unbenutzt); 004df88a nicht in rows.txt, 'one PDB'; offene Arbeit: 004ee23f 007c89f0 007c0e80 00838ec0 + 007bdcfc CTCMultiArrow; Bau darf vor BC2 laufen, wenn keine gemeinsame Datei; CTCNymph.h gegen Stages von C_OTHTAB_1/C_AISTATE_3 pruefen
+01:50 SHOTTAB: Kommentare neu aus Belegen (comm.py/text.py), Rohfassung src_before_comm; weiter: Kopfbaum neu, mkkit
+01:54 SHOTTAB: mkkit fertig (k/C_SHOTTAB_1); laeuft: Vorpruefungen
+01:56 main: BC1 gelandet (a4553ea088); JETZT C_BANK_CLASS_2 zuerst bauen auf 7cae5108d7 (Bedingungen CONDITIONS.txt; gelandeten Text von _1 mit Entwurfsbasis vergleichen; 21 thin rows nicht in link_order nennen; alte Kommentare duerfen, im README); sha an main, vor Gate warten; SHOTTAB danach (Vorpruefungen liefen)
+01:57 SHOTTAB hdrpre: 11 Zeilen ausserhalb anders (hdrpre/eq_C_SHOTTAB_1/E0.tsv: 007bc004 007bcc40 007bcf7f 007bed40 007bed50 008d5790 008d58d0 008d5960 008d5aa0 008d61a0 008d62b0), oldcls 28 Namen/400 Zeilen ansehen; danach weiter
+01:59 BC2: base=7cae5108d7 (gelandeter Text = Entwurfsbasis, nur CODACTOR-Dateien anders); 4 Kommentare (oldcom.py) + 2 Tests (oldtests.py, PASS); Patch 62 Teile; cmp.sh laeuft (pm/cmp_bc2.out)
+02:01 SHOTTAB: hdr.py Nachtrag (ASSERT_AT, MultiArrow PASS23-Block wie HEAD) -> mkkit+ktree+hdrpre nochmal
+02:19 BC2: 550 Objekte gleich (objects.txt), 550 Tests PASS, hdrpre outside 0, claims ok; Bau startet (pm/b3_C_BANK_CLASS_2.out)
+02:22 BC2 baut; SHOTTAB README-Entwurf fertig (k/C_SHOTTAB_1.README.md), nach BC2: mkkit neu (Header geaendert)
+02:44 BC2 baut noch (Bau seit 02:19); sha an main ~03:45 zugesagt; danach headcmp gegen b45aa7c332 (keine Patchdatei geaendert, geprueft), nach main-Ja Gate auf neuestem Kopf + cmp auf Gate-Baum. SHOTTAB: keine Zeile/Header upstream geaendert
+03:07 BC2 Bau STOP: 00c097f0 Flags-Zeile (/EHsc, Katalog ohne) und 01212148 Leaf-Zeile alt (GetMaxDamageInAnimation statt GetRange@PKCEventTriggers): beide nur Kommentar, korrigiert, neu bauen
+03:09 BC2 zweiter Bau gestartet (Kopf 95b88a70f2)
+03:15 Familie 3 (hero stats) angesehen: 11 Tabellen: 01232484/98 CCombatAbilityData/MeleeAttackData (Zeilen 0044c45e 0044c45b 0044fc80 0044c4a0 0044fadc 0044c41e 00737370), 01232E04..FA4 CCombatAbilityBlock*Def (25 Slots, Basis CSubDefClassBase; ctor 00453e2d 6a 84 9e b8; ddtor 004549ce 00454a00 32 64 96; Size 00453e80 9a b4 ce; Copy 00463bdb 00461b98 00461d0d 00461d2c; Transfer 00465c54), 01234CF4 CHeroCombatDef (00458aa7 b81 b7b 00461f77 004665b6), 01234D5C CMeleeCombatAbilityDef (00458c19 4a 46 0046244c 00463bff), 01234DC4 CMeleeCombatKnockdownEffects (00458c87 d23 99 9d 004625f8), 01235274 CPlayerInventoryDef (00459af3 b57 b53 00462e28 00467553); Muster: C_DEFTAB_* (v12/dt)
+03:20 SHOTTAB: k/C_SHOTTAB_1/harm (DIFFCOPY_REF/OK, v12/sh/harm.py) gemacht, b3.sh gibt --harmless weiter; nach dem Bau logs/control in den Kit kopieren (kitfiles/logs loeschen, wenn cp ohne -r)
+03:21 hs: Entwurf C_BLOCKDEF_1 (CB3/in/C_BLOCKDEF_1, 18 Zeilen, 2 Header) nach v12/hs uebernommen; README-Vorlage CB3/readme_bd.md
+- 03:28 mkkit.sh called by mistake without arguments: left empty files /hand_new.tsv, k/newhdr.txt, k/all.lst.patch, k/hand_new.tsv/, k/kitfiles/ (no tool reads them). Removal was declined by the safety check: NOT removed, leave, tell main.
+- 03:36 hero family C_HEROCOMBAT_1: 52 drafts equal in v12/hs (src, test for 00453687/004536a4, inc, all.lst = 50 landed rows); rows/headers/MAY lines sent to main. Next: NEW_ROWS/BOUNDS lines, HAND, DESCRIPTIVE, README, build after C_SHOTTAB_1. Tool t/rec2.py = special members in both PDBs.
+- 03:42 seven MAY lines granted (fa053c3f8f); asked claim + MAY for 00739760. README items: three PDB records = one class three times; 0053bcaf is a call distance not a reference to 00462e2d; CPlayerInventoryDef ctor written in both PDBs; 00458aa7 seven CFloatRange (14 stores), +0x74 not written; fable_containers.h also in C_COPYHOMES_1; eight rows left C_MAPCTOR_2.
+- 03:46 hero kit: HOME_CHANGE.tsv (11), newrow.py/after_finish.sh, README draft written; hdrpre running
+- 03:55 C_BANK_CLASS_2 build exit 0 (512 rows proven), checks run. C_CTCLIST_1 (work folder v12/ct): 31 drafts, all EQUAL, tables right: 004b8920 004db72d 00512870 (list base ctors) 004e4082 004dd487 004dbb6d (map of CTCCreatureGroup) 0057988c; ctors 004dda37 004ddaed 004ded6f 004defa7 004df2d4 004e748a 0065b400 004e3401 (004e079c 004e30e7 0075dd10 unchanged); thin 004e0064 004e0080 004e0122 004e1261 004e141b 004e1437 004e183a 004e1856 004e2763 004e3ee1 004e74dc 004e74f8 0075fc40. Headers: CTCThingOwner CTCParticleAttachmentTracker CTCCarrying. OPEN: 004e7578 (A, ED4) binds ??1?$CVectorMap at 004e34ec, which is ~vector: must call ~vector (ask main); new row 004e1b46 list(const alloc&) thin of 004e3401; claims 004e2763 004e3ee1 0075fc40 00512870; 004db72d 004e34ec; MAY lines for 004e2763 004e3ee1 0075fc40 004e0080? 004e1856? 004e74f8 004e1437.
+- 04:09 C_BANK_CLASS_2 PRECHECK_PASS (kit tests 512, 0 not PASS); chain next. Hero hdrpre: 33582 includers, 19 outside differed (assert line 14 in CCombatAbilityBlockDefBase.h) -> pinned, now same; repeat in full before the build
+- 04:10 sent main: BC2 PRECHECK_PASS, hero includer count, C_CTCLIST_1 rows/headers/MAY/two A rows. Next there: 004e2250 004debd4 (targeting tables) as additions
+- 04:14 main: C_CTCLIST_1 claims done (also 004db72d, 004e7578: only the one call, HEAD's name of 004e34ec is ~vector<pair<..>>); MAY for 004e2763 004e3ee1 0075fc40 asked, NO BUILD before the answer; say which type 004e407d / 004e4d7e has; targeting rows only without another family's header. Order: BC2, SHOTTAB, HERO, CTCLIST. Folders run_/run_pre_ of C_BANK_CLASS_1 and C_CODACTOR_1 may go
+- 04:16 deleted the four run folders of C_BANK_CLASS_1 and C_CODACTOR_1 (landed; main's word)
+- 04:22 BC2: the built kit has 512 rows = 56 edited, 283 joined, 173 unwind; 38 of my 550 are not in it: 29 (00c207xx-00c21a50) only differed by the tree path in __FILE__ (compare artifact), 9 unwinds include a file whose change is comments only. README to be corrected; tell main
+- 04:16 main: C_CTCLIST_1 has all MAY lines (004e2763 004e3ee1 0075fc40), 004db72d and 004e7578 free; nothing open with A
+- 04:22 C_SHOTTAB_1: tree on e916735f30, old names 0, flagline 0, descwas 0, nocache done; ready to build after BC2
+- 04:20 C_CTCLIST_1 grows by 8: 004debd4 004e1023 (CTCTargetingSpirit, header engine/CTCTargetingSpirit.h FABLE_RETAIL_VT_CTCTARGETINGSPIRIT) and 004e2250 004e37a3 00802420 008039a0 004d7a76 (CTCTargetingPlayer, header engine/CTCTargetingPlayer.h: _GETTARGETEDPOS, FABLE_RETAIL_VT_CTCTARGETINGPLAYER) all EQUAL; 008039a0 has unused differing copies of ~CDefPointer/Release (as sister 00802d10). Claims to ask: 004e1023 004e37a3 00802420 004d7a76 + 2 headers
+- 04:22 C_CTCLIST_1: 004e1b46 (new, thin of 004e3401) and 004e7578 (calls ~vector) EQUAL. 004e407d/004e4d7e both 5-byte jmps to 004e34ec without callers: one ~CVectorMap, one ~CArray<pair>; cannot be told which
+- 04:26 the machine restarted (uptime 0 at 04:25); BC2's build was CHECKED and its second pre-check had passed, the chain stopped after that: chain started again
+- 04:32 after the restart: one known row equals (004db72d, 004dbb6d, 004dd487 tests and objects), chain running since 04:29
+- 04:40 BC2: chain ended; step 7b stopped at HEAD's side: 512 own_head objects = 49,438 characters of command line, over the limit of Windows (32,767), rc=1 and empty link.log. With a trial copy of lnk.py that uses a response file (t/lnk_rsp.py): new side same log, gained 0. The gate's own step 7b would stop with 7 "gained": tell main/A (lnk.py is theirs). Objects comparison made again on 0d60d96a12, running (v12/kb2/objs.out, objlog.out OBJEND)
+- 04:38 C_SHOTTAB_1 build started (b3.sh, head 0d60d96a12)
+- 04:55 BC2: nine unwind rows added (pm/nine.py; old inputs k/save_bc2), build again on 0d60d96a12; SHOTTAB build stopped, start after it
+- 04:48 BC2 build started again on 4d7a6a91be (A's lnk.py)
+- 04:55 CTC: all tests written/PASS, desc.py, newrow.py, after_finish.sh ready; mkkit when W is free
+- 05:50 BC2 built (521), tests 0 not PASS, 550 objects again 0 different; tracker stop on 012117a5 012117ad (first spelling), proposal for land_check.sh line 703 sent to main; running the rest of the chain by hand
+- 05:58 SHOTTAB patch was emptied when I stopped its build at 04:36 (drive2w.sh line 5); restored from main's copy, checked against 100 drafts, 14 headers, 12 tests; drive2w.sh now writes to a new file first
+- 06:02 BC2 READY, PRECHECK_PASS on ccb627adc7, sha eb53d2ab147955e969f3ae3e6894bde80d63ff88 sent to main; wait for yes; then 550 comparison on the gate tree + gate
+- 06:04 C_SHOTTAB_1 build started on dd0038f8f9 (b3.sh); patch copy pm/C_SHOTTAB_1.patch.keep
+- 06:10 BC2 accepted by main; README lists corrected (66/283/172); gate started on 539c061581 in wt_cb4_t (pm/gate_C_BANK_CLASS_2.out); SHOTTAB build stopped again, restart after the gate
+- 06:20 CTC: tests of 004e2763 004e74f8 004e3401 rewritten (real code / right names), mkkit again; next README + hdrpre + pretrial
+- 06:44 hero hdrpre full: 33661 rows, 0 outside; CTC hdrpre 296, 0 outside; README of CTC written; CTC pretrial started
+- 07:05 CTC trial: 1 clash -> 004d7a76 must be pick-any (inlined at 008043ab, 008044fb in 00804020); MAY line asked from main; make it thin on 004e2250
+- 06:58 BC2 GATES_PASS on 539c061581; now 550-object comparison on the gate tree
+- 07:05 ORDER: finish BC2, no new build/pre-check/gate, write HANDOVER_SUMMARY.md anew, then stop
+- 07:10 BC2 complete, reported (550: 315/235/0)
+- 07:30 HANDOVER_SUMMARY.md written anew (old one: HANDOVER_OLD_2026-12-26.md); NOTES_LATER.md and UNCURED_COPIES.tsv up to date; W and wt_cb4_t clean, nothing of CB1 runs. PAUSED: next is C_SHOTTAB_1's build (HANDOVER_SUMMARY.md section 3)
+- 07:16 new CB1 (successor) starts; C_SHOTTAB_1 checks of section 3a on f38d318154
+- 07:18 a command of mine with a git fetch in it (not allowed here) was declined and did not run; not repeated
+- 07:19 C_SHOTTAB_1: section 3a repeated on bf37c1933e, all 0; build started (b3.sh)
+- 07:19 C_HEROCOMBAT_1: checks 0, 11 HOME_CHANGE lines all listed; pretrial.sh started
+- 07:24 CTC: used size copy of 0x004A9710 cured in all six objects (v12/ct/cure.py; no differing copy left, own functions equal). HERO trial found: header switch FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA_ASSIGN was missing in the draft header (4 used differing copies of 0x00461BB7); added, 10 rows equal, 0 differing copies. Both patches must be written again (repatch.sh hs / ct) when W is free
+- 07:26 HERO trial: 16 clashes of 0x00459AF3 (inline copy of vector<bool>(n,v,a) 0x00451583): draft now holds it as a written specialization like HEAD, equal to the home row; 1 outside copy left: 0x0045368C in 0x006765A0 (unused, differs)
+- 07:28 HERO: DIFFCOPY_OK.txt (0x0045368C in 0x006765A0) with emulator run, README sections, patch written again; before the build: hdrpre again (25 min) on the newest head
+- 07:29 SHOTTAB build stopped: 0x007BF2B0's unused copy of 0x004DF88A refused as harmless; looking why
+- 07:30 SHOTTAB: the copy in 0x007BF2B0 cured (two list switches of fable_containers.h + size setting at the end of the file), DIFFCOPY files made again with four HasTC lines, patch and README written; build started again
+- 07:32 CTC: 0x008039A0: four CDefPointer copies cured, PeekTC<const CTCCarrying> copy unused and proven harmless (k/C_CTCLIST_1/harm); README section written; patch written again
+- 07:33 HERO: 0x00459AF3 uses FABLE_RETAIL_STLP_VECTOR_FILL_OUTOFLINE + written specialization (strong as at HEAD); both trials started again (pm/two_trials.sh), header comparison of HERO started
+- 07:35 proposal C_HEROEXP_1 (hero experience/ranged attacks): free rows pm/heroexp.free (63), sent to main with the ask for claim lines on 3 HERO headers
+- main's answer (claims 421ffba0ac): 3 HERO headers have C_HEROCOMBAT_1 lines; kit built first keeps overlap rows, but other names in the old drafts (overlap.py) must be settled by the PDBs before the sha and stated in the README (HERO; also SHOTTAB with C_SIG_3); C_HEROEXP_1 approved: 63 rows + 4 headers claimed, opt-in switches only, compare local copies with Ego_r.pdb, rows that do not stay equal leave with reason and address to main; compare names of 006d6660 006d7570 00733e10 0078afc0 00851bd0 with ED1/ED2 patches; open tables of the family first; after CTC. SHOTTAB sha message must say what changed in 007bf2b0. Never git fetch: ask main. One longer trial at a time; one after the other above load 16 or while CB2 builds
+- 07:37 names of HERO/SHOTTAB against the open drafts compared (t/ovnames.py, pm/overlap.now): one real difference, 004dc991 CThing* in C_SIG_3, PDBs say CThing&; README lines added. CTC static checks 0; maylist missing 0
+- 07:40 C_BANK_CLASS_2 landed (181deea25d), its five folders removed (small logs in pm/logs_bank2), v12/ktt being removed; NEW HEAD e97909e4d0; no new trial/build below 2 GB free
+- main: 00804020 and 009ce180 claimed for C_CTCLIST_1 (compare name of 0057988c with ED1/DEL_2/cand.txt; no cure -> rows leave, DIFFCOPY_OK (a)-(e), tell main); with the CTC sha say what cured 004A9710's five copies, take them out of UNCURED_COPIES.tsv, same cure for other entries -> NOTES_LATER.md
+- 07:45 CTC: 00804020 and 009ce180 joined (outside copies of 004d7a76 and 0057988c cured), patch 55 parts, README/UNCURED/NOTES written. HERO: 00459b57 defines FABLE_PLAYER_INVENTORY_UNIT_INLINE_FILL (last clash), patch 59 parts. SHOTTAB: build exit 0, chain goes on. Queue pm/after_trials.sh: header comparison HERO, then CTC; then trials again for both
+- 07:50 SHOTTAB: 11 GetClassTypeName tests did not link in the built kit (kit_tests LINK_FAIL; StatGetClassTypeName is in the row object now): tests rewritten, all 11 PASS by hand, patch 134 parts; needs a third build after the running chain; new tool t/alltests.sh runs every test against the draft objects before a build (HERO running)
+- 07:54 HERO: 3 Copy tests written again (0046244c 004625f8 00462e28), all row tests PASS on the draft objects, patch 62 parts; CTC: all 38 tests PASS on the draft objects (t/alltests.sh)
+08:07 SHOTTAB: pre-check of build 2 passed, no gain, ACCESS 506 wrong 0; third build started (new tests)
+08:08 HERO header comparison outside 0; CTC header comparison: HDREQ C_CTCLIST_1 changed 5 new 0 rows 296 differ in the kit 0 outside 0 ; both trials repeated now
+08:14 C_HEROEXP_1: 55 of 63 rows EQUAL (006d7e70, 00688c90 done; the hangs were #error lines, comp.sh finds them now). C_CTCLIST_1: 009ce180 moved to engine/CBankFile.h and engine/CPackedUIntArray.h (opt-ins, both free in claims), EQUAL 473; patch and trial to be repeated

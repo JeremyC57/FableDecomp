@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/74/CCreatureActionRiseUp_CCreatureActionRiseUp_0074dac0.cpp
++++ b/rebuild/src/compiled/00/74/CCreatureActionRiseUp_CCreatureActionRiseUp_0074dac0.cpp
+@@ -30,7 +30,7 @@
+ public:
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase& owner, CThing& thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+ };
+ class CCreatureAction_RiseUp : public CCombatActionBase { public:   // vtable 0x01268C9C
+@@ -40,7 +40,7 @@
+ };
+ 
+ CCreatureAction_RiseUp::CCreatureAction_RiseUp(CThingCreatureBase& owner, CThing& thing)
+-    : CCombatActionBase(&owner, &thing, 240, GetSoundPair(owner, 0))
++    : CCombatActionBase(owner, thing, 240, GetSoundPair(owner, 0))
+ {
+     {
+         CCharString name("RISE_UP", -1);

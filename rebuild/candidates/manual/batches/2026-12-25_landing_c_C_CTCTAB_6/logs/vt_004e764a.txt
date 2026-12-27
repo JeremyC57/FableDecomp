@@ -1,0 +1,3 @@
+004e764a.obj ??_7CTCCreatureGroupTag@@6B@ retail 012432f4 slots 32 OK notes 0
+  0 OK 004e764a ??_ECTCCreatureGroupTag@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

@@ -1,0 +1,32 @@
+address	field	old	new
+0044f78b	name	CSmashableDef::`scalar_deleting_destructor'	CSmashableDef::`scalar deleting destructor'
+0044f7c3	name	CActionUseDef::`scalar_deleting_destructor'	CActionUseDef::`scalar deleting destructor'
+00455fa0	name	CPersistContext_TransferableSubComponent::vfunc_0	CPersistContext_TransferableSubComponent<CTCNoiseDef>::Transfer
+00455fa8	name	CPersistContext_TransferableSubComponent::vfunc_1	CPersistContext_TransferableSubComponent<CTCNoiseDef>::AreDefaultValsApplied
+00455fb4	name	CPersistContext_TransferableSubComponent::vfunc_2	CPersistContext_TransferableSubComponent<CTCNoiseDef>::SetDefaulValsApplied
+004563fe	name	CAppearanceModifierDef::`scalar_deleting_destructor'	CAppearanceModifierDef::`scalar deleting destructor'
+0045645d	name	_global::StdList_Dtor_0045645d	CSoundMap::~CSoundMap
+00459321	name	CThingBuildingDef::`scalar_deleting_destructor'	CThingBuildingDef::`scalar deleting destructor'
+0045ce22	name	CAIStateGroup_HoverHornetQueen::~CAIStateGroup_HoverHornetQueen	CEntitySoundDef::~CEntitySoundDef
+00471832	name	_unattributed::operator=	CAnimationSet::operator=
+004db771	name	Alloc_24ByteStruct	std::_Rb_tree_base<std::pair<EQuestCardPrerequisite const, long>>::_Rb_tree_base<std::pair<EQuestCardPrerequisite const, long>>
+004db7be	name	Alloc_24ByteStruct_2	std::_Rb_tree_base<std::pair<EClothingSuitPart const, long>>::_Rb_tree_base<std::pair<EClothingSuitPart const, long>>
+004db8d7	name	Alloc_40ByteStruct	std::_Rb_tree_base<std::pair<long const, CComboMultiplierData>>::_Rb_tree_base<std::pair<long const, CComboMultiplierData>>
+004db8fb	name	Alloc_32ByteStruct	std::_Rb_tree_base<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>::_Rb_tree_base<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>
+004dd0ee	name	CopyBackBufferToTexture_InitSurface1	std::_Rb_tree<EQuestCardPrerequisite, std::pair<EQuestCardPrerequisite const, long>, std::_Select1st<std::pair<EQuestCardPrerequisite const, long>>, std::less<EQuestCardPrerequisite>>::_Rb_tree<EQuestCardPrerequisite, std::pair<EQuestCardPrerequisite const, long>, std::_Select1st<std::pair<EQuestCardPrerequisite const, long>>, std::less<EQuestCardPrerequisite>>
+004dd12f	name	CopyBackBufferToTexture_InitSurface2	std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long>>, std::less<EClothingSuitPart>>::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long>>, std::less<EClothingSuitPart>>
+004dd233	name	TextureFormat_Handler_04	std::_Rb_tree<long, std::pair<long const, CComboMultiplierData>, std::_Select1st<std::pair<long const, CComboMultiplierData>>, std::less<long>>::_Rb_tree<long, std::pair<long const, CComboMultiplierData>, std::_Select1st<std::pair<long const, CComboMultiplierData>>, std::less<long>>
+004dd25d	name	TextureFormat_Handler_05	std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, CHeroStatIncreaseData>, std::_Select1st<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>, std::less<EDamageAttribute>>::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, CHeroStatIncreaseData>, std::_Select1st<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>, std::less<EDamageAttribute>>
+004df7d3	name	std::map<T_004df7d3>::map	std::map<EQuestCardPrerequisite, long, std::less<EQuestCardPrerequisite>>::map<EQuestCardPrerequisite, long, std::less<EQuestCardPrerequisite>>
+004df7ff	name	std::map<T_004df7ff>::map	std::map<EClothingSuitPart, long, std::less<EClothingSuitPart>>::map<EClothingSuitPart, long, std::less<EClothingSuitPart>>
+004e2349	name	CQuestCardDef::`scalar_deleting_destructor'	CQuestCardDef::`scalar deleting destructor'
+004e27c4	name	CExperienceDef::`scalar_deleting_destructor'	CExperienceDef::`scalar deleting destructor'
+004e27e0	name	CDefPointeeBase_Derived_004e27e0::~CDefPointeeBase_Derived_004e27e0	CExperienceDef::~CExperienceDef
+004e281f	name	CHeroSuitDef::`scalar_deleting_destructor'	CHeroSuitDef::`scalar deleting destructor'
+004e2d54	name	CTavernGameDef::`scalar_deleting_destructor'	CTavernGameDef::`scalar deleting destructor'
+004e3d2e	name	CWeaponDef::`scalar_deleting_destructor'	CWeaponDef::`scalar deleting destructor'
+004e9627	name	CDateAndTime::CDateAndTime	CObjectAugmentationParticleSet::CObjectAugmentationParticleSet
+004eb953	name	std::map<T_004eb953>::map	std::map<long, CComboMultiplierData, std::less<long>>::map<long, CComboMultiplierData, std::less<long>>
+004eb971	name	std::map<T_004eb971>::map	std::map<EDamageAttribute, CHeroStatIncreaseData, std::less<EDamageAttribute>>::map<EDamageAttribute, CHeroStatIncreaseData, std::less<EDamageAttribute>>
+004eba84	name	CAnimatingObjectDef::`scalar_deleting_destructor'	CAnimatingObjectDef::`scalar deleting destructor'
+004ebb00	name	CHeroExperienceDef::`scalar_deleting_destructor'	CHeroExperienceDef::`scalar deleting destructor'

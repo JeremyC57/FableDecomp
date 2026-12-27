@@ -1,4 +1,4 @@
-# C_CTCTAB_6: every changed line against 95db229fb7: 77 source files, 3232 lines. X is the class the row declares.
+# C_CTCTAB_6: every changed line against 537337f1fd: 77 source files, 3232 lines. X is the class the row declares.
 # lines	files	pattern
 207	61	- };
 111	32	- (empty line)
@@ -340,7 +340,7 @@
 004d3a3e	-         operator delete(activation);
 004d3a3e	-     return activation;
 004d3a3e	+ // CTCCameraPointShapeActivationBase::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
-004d3a3e	+ // Leaf: ??_GCTCCameraPointShapeActivationBase@@UAEPAXI@Z
+004d3a3e	+ // Leaf: ??_GCTCCameraPointShapeActivationBase@@MAEPAXI@Z
 004d3a3e	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D3A3E, slot 0 of the class table 0x0123AEDC of CTCCameraPointShapeActivationBase.
 004d3a3e	+ // TU: VC7.1 writes the function beside the class table. The file of 0x004D3A03 stores the table; that file is included with no code of its own.
 004d3a73	- class CTCCameraPointShapeActivationBase {                                     // retail 0x40 bytes

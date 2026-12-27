@@ -1,0 +1,9 @@
+??0?$_List_iterator@PAVCASoundEmitter@@U?$_Nonconst_traits@PAVCASoundEmitter@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@PAVCASoundEmitter@@U?$_Nonconst_traits@PAVCASoundEmitter@@@std@@@std@@QBEAAPAVCASoundEmitter@@XZ
+??F?$_List_iterator@PAVCASoundEmitter@@U?$_Nonconst_traits@PAVCASoundEmitter@@@std@@@std@@QAEAAU01@XZ
+?_M_create_node@?$list@PAVCASoundEmitter@@V?$allocator@PAVCASoundEmitter@@@std@@@std@@IAEPAU?$_List_node@PAVCASoundEmitter@@@2@ABQAVCASoundEmitter@@@Z
+?allocate@?$allocator@U?$_List_node@PAVCASoundEmitter@@@std@@@std@@QAEPAU?$_List_node@PAVCASoundEmitter@@@2@IPBX@Z
+?back@?$list@PAVCASoundEmitter@@V?$allocator@PAVCASoundEmitter@@@std@@@std@@QAEAAPAVCASoundEmitter@@XZ
+?end@?$list@PAVCASoundEmitter@@V?$allocator@PAVCASoundEmitter@@@std@@@std@@QAE?AU?$_List_iterator@PAVCASoundEmitter@@U?$_Nonconst_traits@PAVCASoundEmitter@@@std@@@2@XZ
+?insert@?$list@PAVCASoundEmitter@@V?$allocator@PAVCASoundEmitter@@@std@@@std@@QAE?AU?$_List_iterator@PAVCASoundEmitter@@U?$_Nonconst_traits@PAVCASoundEmitter@@@std@@@2@U32@ABQAVCASoundEmitter@@@Z
+?push_back@?$list@PAVCASoundEmitter@@V?$allocator@PAVCASoundEmitter@@@std@@@std@@QAEXABQAVCASoundEmitter@@@Z

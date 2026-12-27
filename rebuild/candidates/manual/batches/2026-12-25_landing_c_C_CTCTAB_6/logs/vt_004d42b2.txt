@@ -1,0 +1,3 @@
+004d42b2.obj ??_7CTCDRegionEntrance@@6B@ retail 0123ba74 slots 30 OK notes 0
+  0 OK 004d861c ??_ECTCDRegionEntrance@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

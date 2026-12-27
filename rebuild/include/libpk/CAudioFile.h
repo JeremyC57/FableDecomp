@@ -8,6 +8,10 @@ public:
     virtual bool Read(unsigned long count,long unused,void* a,void* b,void* c,void* d)=0;
     virtual unsigned long GetUnitSize()=0;
     virtual void Close()=0;
+#ifdef FABLE_RETAIL_CAUDIOFILE_INLINE_DTOR
+    virtual ~CAudioFile() { }                        // opt-in: written inline in the destructors of the files
+#else
     virtual ~CAudioFile();
+#endif
 };
 #endif

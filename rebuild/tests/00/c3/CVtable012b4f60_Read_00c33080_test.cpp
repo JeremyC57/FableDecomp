@@ -1,4 +1,4 @@
-// Behaviour test for 0x00c33080 CVtable_012b4f60::Read: queue a read on the wrapped file: forwards all six arguments to the file object's Read (+4, slot 1)
+// Behaviour test for 0x00c33080 CForwardingAudioFile::Read: queue a read on the wrapped file: forwards all six arguments to the file object's Read (+4, slot 1)
 // Self-contained: a recording file object stands in for the wrapped outside file.
 #include <stdio.h>
 
@@ -13,16 +13,16 @@ public:
     virtual ~CUnprovenFileObject_012b4f60() { }
 };
 
-class CVtable_012b4f60 {
+class CForwardingAudioFile {
 public:
-    explicit CVtable_012b4f60(CUnprovenFileObject_012b4f60* file) : m_pFile(file), m_pOwner(0) { }
-    virtual ~CVtable_012b4f60() { }
+    explicit CForwardingAudioFile(CUnprovenFileObject_012b4f60* file) : m_pFile(file), m_pOwner(0) { }
+    virtual ~CForwardingAudioFile() { }
     virtual bool Read(unsigned long count, long unused, void* a, void* b, void* c, void* d);
     CUnprovenFileObject_012b4f60* m_pFile;
     void* m_pOwner;
 };
 
-bool CVtable_012b4f60::Read(unsigned long count, long unused, void* a, void* b, void* c, void* d)
+bool CForwardingAudioFile::Read(unsigned long count, long unused, void* a, void* b, void* c, void* d)
 {
     return m_pFile->Read(count, unused, a, b, c, d);
 }
@@ -31,7 +31,7 @@ int main()
 {
     int ok = 1;
     CUnprovenFileObject_012b4f60 file;
-    CVtable_012b4f60 h(&file);
+    CForwardingAudioFile h(&file);
     int x, y, z, w; file.result = true;
     if (!h.Read(16, 7, &x, &y, &z, &w) || file.last != 1 || file.count != 16 || file.unused != 7 || file.a != &x || file.d != &w) ok = 0;
     file.result = false; if (h.Read(1, 0, 0, 0, 0, 0)) ok = 0;

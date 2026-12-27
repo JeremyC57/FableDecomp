@@ -1,0 +1,6 @@
+// CAIStateGroup_TavernKeeper::~CAIStateGroup_TavernKeeper() -- compiler-generated: the class's own members from the last to the first, then the base class
+// Leaf: ??1CAIStateGroup_TavernKeeper@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009017F2, 43 bytes, thiscall, `ret`; both PDBs mark it compiler-generated. Name: Ego_r.pdb, FableWin.pdb.
+// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10, CAIStateGroupBase::~CAIStateGroupBase 0x008FD288. Caller: the deleting destructor 0x009017D6.
+// Unit (account C, 2026-12-26): the file of CAIStateGroup_TavernKeeper::Alloc 0x00902BFD, whose object writes this function (no code of its own).
+#include "../src/compiled/00/90/CAIStateGroupTavernKeeper_Alloc_00902bfd.cpp"

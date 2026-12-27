@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/95/CCreatureActionQueenHornetShootBabies_CCreatureActionQueenHornetShootBabies_0095cb80.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionQueenHornetShootBabies_CCreatureActionQueenHornetShootBabies_0095cb80.cpp
+@@ -36,7 +36,7 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase& owner, CThing& thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
+     void SetCombatAnimation(const CCharString& name);   // 0x008574D0; NF303: PDB name, was SetName
+ };
+ 
+@@ -46,7 +46,7 @@
+ };
+ 
+ CCreatureAction_QueenHornetShootBabies::CCreatureAction_QueenHornetShootBabies(CThingCreatureBase& owner, CThingCreatureBase& thing)
+-    : CCombatActionBase(&owner, (CThing*)&thing, 150, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(owner, (CThing&)thing, 150, GetSoundPair(owner, "SWORD_SWING"))
+ {
+     {
+         CCharString name("SPAWN", -1);      // scoped named local (a bare temporary would reuse eax, GOTCHAS)

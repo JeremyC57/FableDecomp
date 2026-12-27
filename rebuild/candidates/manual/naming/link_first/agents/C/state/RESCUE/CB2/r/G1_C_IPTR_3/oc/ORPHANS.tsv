@@ -1,0 +1,6 @@
+symbol	row	use	verdict
+??0CCombatAction_GenericStrikeResponse@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@2@Z	00667450	references	ORPHAN
+?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z	0065a852	references	ORPHAN
+?RemoveEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z	0089c080	references	ORPHAN
+?SetTarget@CCombatActionBase@@QAEXAAVCThing@@@Z	00857430	references	ORPHAN
+?UnattachObject@CTCWallMount@@QAEPAVCThing@@PAJ@Z	00848020	references	ORPHAN

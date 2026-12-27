@@ -1,0 +1,97 @@
+moves 94 expected 94
+
+MOVE	00c147f0	generated_linkonly	->	agree_descriptive	1	?GetGeneralMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ
+MOVE	00c14800	generated_linkonly	->	agree_descriptive	1	?GetAmbientMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ
+MOVE	00c14810	generated_linkonly	->	agree_descriptive	1	?GetSFXMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ
+MOVE	00c148c0	standin	->	agree_descriptive	1	?SetMapHandleGain@PKCDeferredBank@@UAEXIM@Z
+MOVE	00c14ad0	split_unknown	->	agree_descriptive	1	?DeleteBankChannels@PKCDeferredBank@@QAEXPAVCBank@LHA@@@Z
+MOVE	00c14b50	agree_unverified	->	agree_descriptive	1	?MuteMaps@PKCDeferredBank@@UAEX_N@Z
+MOVE	00c14bc0	agree_unverified	->	agree_descriptive	1	?FreezeMaps@PKCDeferredBank@@UAEX_N@Z
+MOVE	00c14c30	generated_linkonly	->	agree_descriptive	1	?DeleteMe@PKCDeferredBank@@UAEXXZ
+MOVE	00c14c40	standin	->	agree_descriptive	1	?NewAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@XZ
+MOVE	00c14e40	split_unknown	->	agree_descriptive	1	??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z
+MOVE	00c14f90	split_unknown	->	agree_unverified	1	??1PKCDeferredBank@@UAE@XZ
+MOVE	00c15a10	standin	->	agree_descriptive	1	??_GPKCDeferredBank@@UAEPAXI@Z
+MOVE	00c2a300	split_unknown	->	agree_descriptive	1	?SetEntryValue@CResourceRegistry@@QAEXKM@Z
+MOVE	00c2a320	split_unknown	->	agree_unverified	1	?HasEntry@CResourceRegistry@@QAE_NK@Z
+MOVE	00c2a5c0	split_unknown	->	agree_descriptive	1	?ReleaseEntry@CResourceRegistry@@QAEXPAUCResourceWorld@@@Z
+MOVE	00c2a6d0	split_unknown	->	agree_unverified	1	?ReleaseByKey@CResourceRegistry@@QAEXK@Z
+MOVE	00c2a8c0	split_unknown	->	agree_descriptive	1	??0CResourceRegistry@@QAE@PAVPKCDeferredBank@@PAVCGameMap@LHA@@@Z
+MOVE	00c2a9b0	split_unknown	->	agree_descriptive	1	??1CResourceRegistry@@QAE@XZ
+MOVE	00c2aa70	standin	->	agree_descriptive	1	??_GCResourceWorld@@QAEPAXI@Z
+MOVE	00c2aa90	standin	->	agree_descriptive	1	??_GCGridCursor@@QAEPAXI@Z
+MOVE	00c2bd90	split_unknown	->	agree_descriptive	1	??0CInstanceRegistry@@QAE@PAVPKCDeferredBank@@@Z
+MOVE	00c2be10	split_unknown	->	agree_descriptive	1	??1CInstanceRegistry@@QAE@XZ
+MOVE	00c2bea0	generated_linkonly	->	agree_descriptive	1	??_GCSoundEmitter@@QAEPAXI@Z
+MOVE	00c2c8f0	split_unknown	->	agree_descriptive	1	?DeleteChannel@CSoundAtmos@@QAEXPAVCChannel@LHA@@@Z
+MOVE	00c2cbd0	split_unknown	->	agree_descriptive	1	??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+MOVE	00c36590	split_unknown	->	agree_descriptive	1	??1CResourceWorld@@QAE@XZ
+MOVE	00c37130	split_unknown	->	agree_descriptive	1	??1CGridCursor@@QAE@XZ
+MOVE	00c37da0	split_unknown	->	agree_descriptive	1	??1CSoundEmitter@@QAE@XZ
+MOVE	00c38400	standin	->	agree_descriptive	1	?GetMixerConfiguration@CSoundAtmosChannel@@UAEPAVCMixerConfiguration@LHA@@XZ
+MOVE	00c38410	standin	->	agree_descriptive	1	?DeleteMe@CSoundAtmosChannel@@UAEXXZ
+MOVE	00c38470	split_unknown	->	agree_descriptive	1	??1CSoundAtmosChannel@@UAE@XZ
+MOVE	00c38570	split_unknown	->	agree_descriptive	1	??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z
+MOVE	00c38600	standin	->	agree_descriptive	1	?SetGain@CSoundAtmosChannel@@UAEXMM@Z
+MOVE	00c38680	standin	->	agree_descriptive	1	??_GCSoundAtmosChannel@@UAEPAXI@Z
+MOVE	01210a00	standin	->	agree_unverified	1	?DeleteAtmosSystem@CSoundSystem@@QAEXXZ
+MOVE	01211940	standin	->	agree_std	1	?SetMapHandleGain@PKCDeferredBank@@UAEXIM@Z
+MOVE	01211976	agree_unverified	->	agree_std	1	?MuteMaps@PKCDeferredBank@@UAEX_N@Z
+MOVE	01211988	agree_unverified	->	agree_std	1	?FreezeMaps@PKCDeferredBank@@UAEX_N@Z
+MOVE	0121199a	standin	->	agree_std	1	?NewAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@XZ
+MOVE	012119f7	agree_unverified	->	agree_std	1	??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z
+MOVE	012119ff	agree_unverified	->	agree_std	1	??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z
+MOVE	01211a07	agree_unverified	->	agree_std	1	??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z
+MOVE	01211a12	agree_unverified	->	agree_std	1	??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z
+MOVE	01211a1a	agree_unverified	->	agree_std	1	??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z
+MOVE	01211a25	agree_unverified	->	agree_std	1	??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z
+MOVE	01211a30	agree_unverified	->	agree_std	1	??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z
+MOVE	01211a3e	agree_unverified	->	agree_std	1	??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z
+MOVE	01211a4c	agree_unverified	->	agree_std	1	??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z
+MOVE	01211a57	agree_unverified	->	agree_std	1	??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z
+MOVE	012135cf	agree_unverified	->	agree_std	1	??0CResourceRegistry@@QAE@PAVPKCDeferredBank@@PAVCGameMap@LHA@@@Z
+MOVE	012135d7	agree_unverified	->	agree_std	1	??0CResourceRegistry@@QAE@PAVPKCDeferredBank@@PAVCGameMap@LHA@@@Z
+MOVE	012135e2	agree_unverified	->	agree_std	1	??0CResourceRegistry@@QAE@PAVPKCDeferredBank@@PAVCGameMap@LHA@@@Z
+MOVE	012135ea	agree_unverified	->	agree_std	1	??0CResourceRegistry@@QAE@PAVPKCDeferredBank@@PAVCGameMap@LHA@@@Z
+MOVE	012135f5	agree_unverified	->	agree_std	1	??0CResourceRegistry@@QAE@PAVPKCDeferredBank@@PAVCGameMap@LHA@@@Z
+MOVE	012135fd	agree_unverified	->	agree_std	1	??0CResourceRegistry@@QAE@PAVPKCDeferredBank@@PAVCGameMap@LHA@@@Z
+MOVE	01213608	agree_unverified	->	agree_std	1	??0CResourceRegistry@@QAE@PAVPKCDeferredBank@@PAVCGameMap@LHA@@@Z
+MOVE	0121361a	agree_unverified	->	agree_std	1	??1CResourceRegistry@@QAE@XZ
+MOVE	01213625	agree_unverified	->	agree_std	1	??1CResourceRegistry@@QAE@XZ
+MOVE	01213630	agree_unverified	->	agree_std	1	??1CResourceRegistry@@QAE@XZ
+MOVE	0121363b	agree_unverified	->	agree_std	1	??1CResourceRegistry@@QAE@XZ
+MOVE	01213643	agree_unverified	->	agree_std	1	??1CResourceRegistry@@QAE@XZ
+MOVE	0121364b	agree_unverified	->	agree_std	1	??1CResourceRegistry@@QAE@XZ
+MOVE	01213653	agree_unverified	->	agree_std	1	??1CResourceRegistry@@QAE@XZ
+MOVE	01213823	agree_unverified	->	agree_std	1	??0CInstanceRegistry@@QAE@PAVPKCDeferredBank@@@Z
+MOVE	0121382b	agree_unverified	->	agree_std	1	??0CInstanceRegistry@@QAE@PAVPKCDeferredBank@@@Z
+MOVE	01213836	agree_unverified	->	agree_std	1	??0CInstanceRegistry@@QAE@PAVPKCDeferredBank@@@Z
+MOVE	01213848	agree_unverified	->	agree_std	1	??1CInstanceRegistry@@QAE@XZ
+MOVE	01213853	agree_unverified	->	agree_std	1	??1CInstanceRegistry@@QAE@XZ
+MOVE	0121385b	agree_unverified	->	agree_std	1	??1CInstanceRegistry@@QAE@XZ
+MOVE	0121396f	agree_unverified	->	agree_std	1	?DeleteChannel@CSoundAtmos@@QAEXPAVCChannel@LHA@@@Z
+MOVE	012139db	agree_unverified	->	agree_std	1	??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+MOVE	012139e3	agree_unverified	->	agree_std	1	??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+MOVE	012139eb	agree_unverified	->	agree_std	1	??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+MOVE	012139f6	agree_unverified	->	agree_std	1	??0CSoundAtmos@@QAE@PAVPKCDeferredBank@@@Z
+MOVE	0121448a	agree_unverified	->	agree_std	1	??1CResourceWorld@@QAE@XZ
+MOVE	01214495	agree_unverified	->	agree_std	1	??1CResourceWorld@@QAE@XZ
+MOVE	01214599	agree_unverified	->	agree_std	1	??1CGridCursor@@QAE@XZ
+MOVE	012145a4	agree_unverified	->	agree_std	1	??1CGridCursor@@QAE@XZ
+MOVE	012146c1	agree_unverified	->	agree_std	1	??1CSoundEmitter@@QAE@XZ
+MOVE	012146cc	agree_unverified	->	agree_std	1	??1CSoundEmitter@@QAE@XZ
+MOVE	012146d7	agree_unverified	->	agree_std	1	??1CSoundEmitter@@QAE@XZ
+MOVE	01214750	standin	->	agree_std	1	?DeleteMe@CSoundAtmosChannel@@UAEXXZ
+MOVE	01214762	standin	->	agree_std	1	??1CSoundAtmosChannel@@UAE@XZ
+MOVE	0121476a	standin	->	agree_std	1	??1CSoundAtmosChannel@@UAE@XZ
+MOVE	0121477f	standin	->	agree_std	1	??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z
+MOVE	01214787	standin	->	agree_std	1	??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z
+MOVE	0121479c	standin	->	agree_std	1	?SetGain@CSoundAtmosChannel@@UAEXMM@Z
+MOVE	01215000	unmeasured	->	agree_unverified	1	?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z
+MOVE	012b27e0	split_unknown	->	agree_descriptive	1	
+MOVE	012b2828	split_unknown	->	agree_descriptive	1	
+MOVE	012b28d8	split_unknown	->	agree_descriptive	1	
+MOVE	012b29b0	split_unknown	->	agree_descriptive	1	
+MOVE	012b53a0	split_unknown	->	agree_descriptive	1	
+MOVE	012b53b0	standin	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

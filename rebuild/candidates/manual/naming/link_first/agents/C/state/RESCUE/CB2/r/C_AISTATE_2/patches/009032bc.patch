@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage3_Alloc_009032bc.cpp b/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage3_Alloc_009032bc.cpp
+index 412a996..1d16e4e 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage3_Alloc_009032bc.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage3_Alloc_009032bc.cpp
+@@ -1,5 +1,9 @@
+ // CAIStateGroup_JackOfBladesStage3::Alloc() -- the AI state-group factory: new CAIStateGroup_JackOfBladesStage3 (operator new 0x00BFEA1A, 0x4C bytes) with its compiler-generated default constructor inlined: CAIStateGroup_JackOfBladesBase::CAIStateGroup_JackOfBladesBase 0x00902FE8, then the CAIStateGroup_JackOfBladesStage3 vftable 0x0128D404
+ // Leaf: ?Alloc@CAIStateGroup_JackOfBladesStage3@@SIPAVCAIStateGroupBase@@XZ
++// The deleting destructor of CIntelligentPointer<CThingCreatureBase> is size-mode code in Fable.exe (0x004D6915); the switch must stand before the pragma.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#include "engine/CIntelligentPointer.h"
+ #pragma optimize("s",on)
+ // Retail: Fable.exe @ 0x009032BC, 36 bytes (/Os: push esi ; push 0x4c ; call operator new ; mov esi,eax ; test esi,esi ; pop ecx ; je ; mov ecx,esi ;
+ //   call CAIStateGroup_JackOfBladesBase::CAIStateGroup_JackOfBladesBase ; mov dword ptr [esi],vftable ; mov eax,esi ; pop esi ; ret ; xor eax,eax ; pop esi ; ret).
+@@ -10,7 +14,6 @@
+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESBASE
+ #define FABLE_RETAIL_JACK_SETUPARENA_PASS23

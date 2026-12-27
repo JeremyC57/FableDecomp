@@ -1,0 +1,6 @@
+# leaf ?OnCreate@CTCInventoryItem_Methods@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetThing@CTCInventoryItem_Methods@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@VCDefClassBase@@@@QAE@ABV0@@Z
+NEQ	NEQ	0048550c	b,c	pickany	24	24	n	n	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetDef@CThing@@QBE?AV?$CDefPointer@VCDefClassBase@@@@XZ

@@ -1,0 +1,4 @@
+# leaf ??0CActionEventRemoveObject@NCreatureAction@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CActionEventBase@NCreatureAction@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionEventBase@NCreatureAction@@UAE@XZ
+EQ	EQ	00695760	b,c	pickany	40	40	n	y	??_GCActionEventRemoveObject@NCreatureAction@@UAEPAXI@Z

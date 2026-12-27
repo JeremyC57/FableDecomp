@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??0CIcicleData@@QAE@XZ	00c42d60	00c3d970	respell_batch C_CODACTOR_1: every binder of this spelling is respelt (00c3d970)
+delete	??_7C3DAnimationUtil@@6B@	012b5ab0	00c3d970	respell_batch C_CODACTOR_1: every binder of this spelling is respelt (00c3d970)
+delete	??_7CVtable_012b5a84@@6B@	012b5a84	00c3cea0	respell_batch C_CODACTOR_1: every binder of this spelling is respelt (00c3cea0)

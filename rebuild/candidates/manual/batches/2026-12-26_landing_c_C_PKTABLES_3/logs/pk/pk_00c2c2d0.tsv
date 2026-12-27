@@ -1,0 +1,21 @@
+# leaf ??_GCEmitterKeyIndex@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetEmitterKey@CSoundEmitter@@QBEABVCEmitterKey@@XZ
+EQ	EQ	00c2bf90	a2,b,c	pickany	7	7	n	n	??1?$PKCTRList@VCSoundEmitter@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c2bfa0	a2,b,c	pickany	7	7	n	n	??1?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@VCSoundEmitter@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c2c0a0	b,c	pickany	30	30	n	n	??_G?$PKCTRList@VCSoundEmitter@@@@UAEPAXI@Z
+EQ	EQ	00c2c170	a,b,c	pickany	73	73	y	y	??1CEmitterKeyIndex@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1817
+EQ	EQ	01213898	a2	static	10	-	n	y	__ehhandler$??1CEmitterKeyIndex@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@QAE@PAVPKCContainer_00c17b70@@@Z
+EQ	EQ	00c2c460	b,c	pickany	30	30	n	n	??_G?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEPAXI@Z
+EQ	EQ	00c2c520	b,c	pickany	79	79	n	n	??0CEmitterKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1863
+EQ	EQ	012138f8	a2	static	10	-	n	n	__ehhandler$??0CEmitterKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?EmitCEmitterKeyIndex@?A0x641b963d@@YAXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1890
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1916
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?EmitCEmitterKeyIndex@?A0x641b963d@@YAXXZ

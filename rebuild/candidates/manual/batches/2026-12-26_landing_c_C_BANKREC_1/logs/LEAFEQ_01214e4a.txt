@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L332 in HEAD, $L1768 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??0CEventRecord@@QAE@ABU0@@Z -> ??0CEventRecord@@QAE@ABU0@@Z
+LEAFEQ_EH map line used: ??0CShaderResourceBase_00c3b710@@QAE@ABU0@@Z -> ??0CString@@QAE@ABV0@@Z
+LEAFEQ_EH map line used: ??1CResourceItems_00c3b710@@QAE@XZ -> ??1?$PKCAutoDeleteArray@K@@QAE@XZ
+LEAFEQ_EH map line used: ??1CShaderResourceBase_00c3b710@@QAE@XZ -> ??1CString@@QAE@XZ
+LEAFEQ_EH map line used: ?At@CResourceItems_00c3b710@@QAEPAPAXK@Z -> ??A?$PKCAutoDeleteArray@K@@QAEAAKK@Z
+LEAFEQ_EH map line used: ?Resize@CResourceItems_00c3b710@@QAEXK@Z -> ?Resize@?$PKCAutoDeleteArray@K@@QAEXK@Z
+LEAFEQ_EH map line used: __ehhandler$??0CEventRecord@@QAE@ABU0@@Z -> __ehhandler$??0CEventRecord@@QAE@ABU0@@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 140 bytes, 2 tied and 0 named sections, 73 bytes, 15 relocations, 7 map lines used)

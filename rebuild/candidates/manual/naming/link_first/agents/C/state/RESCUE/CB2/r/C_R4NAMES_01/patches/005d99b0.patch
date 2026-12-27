@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetItemToSelectUponRemoval_005d99b0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetItemToSelectUponRemoval_005d99b0.cpp
+index a9b2583..e3d907d 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_GetItemToSelectUponRemoval_005d99b0.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_GetItemToSelectUponRemoval_005d99b0.cpp
+@@ -11,6 +11,7 @@
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCINVENTORYITEM
+ #define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
++#define FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
+ #define FABLE_RETAIL_CTCINVENTORYITEM_GETITEMTOSELECTUPONREMOVAL
+ #define FABLE_RETAIL_PASS22_INVENTORY_ITEMS_ORIGINAL_ENUM
+ #define FABLE_RETAIL_CLOTHING_DEFS
+@@ -23,6 +24,6 @@
+ long __fastcall CTCInventoryItem::GetItemToSelectUponRemoval(long defIndex)
+ {
+     if (CacheDef(defIndex))
+-        return s_CachedItemDef->ItemToSelectUponRemoval;
++        return MostRecentInventoryItemDef->ItemToSelectUponRemoval;
+     return 0;
+ }

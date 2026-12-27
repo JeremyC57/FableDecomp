@@ -1,5 +1,5 @@
 // CSalSw2DVoice::CSalSw2DVoice() -- constructor of the GameCODA software 2D voice: the CSalSwBaseVoice constructor (0x00C5B1A0, called
-//   directly: the implicit CSalSwVoice constructor is expanded), the vftable 0x012B5D70, the frame buffer m_FrameBuffer at +0x1F0
+//   directly: the empty CSalSwVoice constructor is expanded), the vftable 0x012B5D70, the frame buffer m_FrameBuffer at +0x1F0
 //   (??0CSalSwBuffer 0x00C5D0A0)
 // Leaf: ??0CSalSw2DVoice@@QAE@XZ
 // Flags: /EHsc
@@ -13,7 +13,7 @@
 //   carries ??0CSalSw2DVoice@@QAE@XZ (29 bytes) with the same three relocations in the same order (??0CSalSwBaseVoice,
 //   ??_7CSalSw2DVoice, ??0CSalSwBuffer) but no C++ EH frame (R-NFB26-1). No PDB set names it. Was the propagated stand-in
 //   ??0CAIStateGroupBase@@QAE@XZ (T3 nf334, released by R-NFB25-4; NFB27 run u2a).
-// The translation unit also emits the implicit members of the base CSalSwVoice byte-equal to retail: ??0CSalSwVoice 0x00C3F600 and
+// The translation unit also emits the inline constructor and the implicit destructors of the base CSalSwVoice byte-equal to retail: ??0CSalSwVoice 0x00C3F600 and
 //   ??_GCSalSwVoice 0x00C3F640 (thin rows of this file).
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
@@ -36,6 +36,7 @@
 #define FABLE_RETAIL_CSALSW2D_CREATE
 #define FABLE_RETAIL_CSALSW2D_INITPARAMS
 #define FABLE_RETAIL_CSALSW2D_SLOT_OVERRIDES
+#define FABLE_RETAIL_CSALSWVOICE_INLINE_CTOR
 #include "engine/CSalSw2DVoice.h"
 
 CSalSw2DVoice::CSalSw2DVoice()

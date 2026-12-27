@@ -1,0 +1,102 @@
+addr       parity           behav  name
+005b1c79   WARN STANDIN_LEAF ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@1@@Z (catalog Allocate_28Byte; names another function)
+005b1c79   RELOCATION_MATCH PASS   Allocate_28Byte
+005b1ce5   WARN STANDIN_LEAF ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z (catalog Allocate_24Byte_Variant2; names another function)
+005b1ce5   RELOCATION_MATCH PASS   Allocate_24Byte_Variant2
+005b2177   WARN RELOC_NAME: ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z -> 005b1cc1 labelled 'Allocate_28Byte_Variant'
+005b2177   WARN STANDIN_LEAF ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z (catalog Render_InitializeNode_28Byte_Var; names another function)
+005b2177   RELOCATION_MATCH PASS   Render_InitializeNode_28Byte_Var
+005b2724   WARN RELOC_NAME: ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z -> 005b2136 labelled 'Render_InitializeNode_24Byte_Var'
+005b2724   RELOCATION_MATCH PASS   CComponent *>>
+005bec92   RELOCATION_MATCH PASS   AddItem
+005d94b0   RELOCATION_MATCH PASS   CacheDef
+005d9790   RELOCATION_MATCH PASS   IsConfiscatable
+005d97f0   RELOCATION_MATCH PASS   IsWeapon
+005d98b0   RELOCATION_MATCH PASS   IsStockItem
+005d9970   RELOCATION_MATCH PASS   IsBook
+005d99f0   RELOCATION_MATCH PASS   GetMaxNumberOfItems
+005d9b70   RELOCATION_MATCH PASS   GetTutorialCategory
+0121ae30   WARN RELOC_NAME: _$E2 -> 01229060 labelled '`anonymous_namespace'::`anonymous_namespace'::`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF'''
+0121ae30   RELOCATION_MATCH PASS   `dynamic initializer for 'MostRecentInventoryItemDef''
+
+WINS: 13
+  005b1c79 RELOCATION_MATCH _global::??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@1@@Z
+  005b1ce5 RELOCATION_MATCH _global::??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z
+  005b2177 RELOCATION_MATCH _global::??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z
+  005b2724 RELOCATION_MATCH std::map<T_005b2724>::??0?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAE@XZ
+  005bec92 RELOCATION_MATCH NInventory::CItem::?AddItem@CItem@NInventory@@QAEXJJJ@Z
+  005d94b0 RELOCATION_MATCH CTCInventoryItem::?CacheDef@CTCInventoryItem@@CI_NJ@Z
+  005d9790 RELOCATION_MATCH CTCInventoryItem::?IsConfiscatable@CTCInventoryItem@@SI_NJ@Z
+  005d97f0 RELOCATION_MATCH CTCInventoryItem::?IsWeapon@CTCInventoryItem@@SI_NJ@Z
+  005d98b0 RELOCATION_MATCH CTCInventoryItem::?IsStockItem@CTCInventoryItem@@SI_NJ@Z
+  005d9970 RELOCATION_MATCH CTCInventoryItem::?IsBook@CTCInventoryItem@@SI_NJ@Z
+  005d99f0 RELOCATION_MATCH CTCInventoryItem::?GetMaxNumberOfItems@CTCInventoryItem@@SIJJ@Z
+  005d9b70 RELOCATION_MATCH CTCInventoryItem::?GetTutorialCategory@CTCInventoryItem@@SI?AW4ETutorialCategory@@J@Z
+  0121ae30 RELOCATION_MATCH CTCInventoryItem::_$E1
+addr       parity           behav  name
+005b1c9d   WARN STANDIN_LEAF ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z (catalog Allocate_24Byte_Variant; names another function)
+005b1c9d   RELOCATION_MATCH PASS   Allocate_24Byte_Variant
+005b20f5   WARN RELOC_NAME: ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@1@@Z -> 005b1c79 labelled 'Allocate_28Byte'
+005b20f5   WARN STANDIN_LEAF ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@1@@Z (catalog Render_InitializeNode_28Byte; names another function)
+005b20f5   RELOCATION_MATCH PASS   Render_InitializeNode_28Byte
+005b21ca   WARN RELOC_NAME: ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z -> 005b1ce5 labelled 'Allocate_24Byte_Variant2'
+005b21ca   WARN STANDIN_LEAF ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z (catalog Render_InitializeNode_24Byte_Var2; names another function)
+005b21ca   RELOCATION_MATCH PASS   Render_InitializeNode_24Byte_Var2
+005b2747   WARN RELOC_NAME: ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z -> 005b21ca labelled 'Render_InitializeNode_24Byte_Var2'
+005b2747   RELOCATION_MATCH PASS   CComponent *>>
+005c2d16   WARN STANDIN_LEAF ??_GCTCInventoryBase@NInventory@@UAEPAXI@Z (catalog NInventory::CTCInventoryBase::`scalar_deleting_destructor'; names another function)
+005c2d16   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005d96f0   RELOCATION_MATCH PASS   GetUIInventoryCategory
+005d97b0   RELOCATION_MATCH PASS   GetInventoryCategory
+005d9830   RELOCATION_MATCH PASS   IsExpression
+005d98f0   RELOCATION_MATCH PASS   IsHeroTitle
+005d99b0   RELOCATION_MATCH PASS   GetItemToSelectUponRemoval
+005d9b30   RELOCATION_MATCH PASS   IsSellable
+005d9b90   RELOCATION_MATCH PASS   GetContextSensitiveType
+
+WINS: 12
+  005b1c9d RELOCATION_MATCH _global::??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z
+  005b20f5 RELOCATION_MATCH _global::??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@1@@Z
+  005b21ca RELOCATION_MATCH _global::??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@1@@Z
+  005b2747 RELOCATION_MATCH std::map<T_005b2747>::??0?$map@PAVCComponent@NUISystem@@PAV12@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAE@XZ
+  005c2d16 RELOCATION_MATCH NInventory::CTCInventoryBase::??_GCTCInventoryBase@NInventory@@UAEPAXI@Z
+  005d96f0 RELOCATION_MATCH CTCInventoryItem::?GetUIInventoryCategory@CTCInventoryItem@@SI?AW4EUIInventoryCategory@@J@Z
+  005d97b0 RELOCATION_MATCH CTCInventoryItem::?GetInventoryCategory@CTCInventoryItem@@SIJJ@Z
+  005d9830 RELOCATION_MATCH CTCInventoryItem::?IsExpression@CTCInventoryItem@@SI_NJ@Z
+  005d98f0 RELOCATION_MATCH CTCInventoryItem::?IsHeroTitle@CTCInventoryItem@@SI_NJ@Z
+  005d99b0 RELOCATION_MATCH CTCInventoryItem::?GetItemToSelectUponRemoval@CTCInventoryItem@@SIJJ@Z
+  005d9b30 RELOCATION_MATCH CTCInventoryItem::?IsSellable@CTCInventoryItem@@SI_NJ@Z
+  005d9b90 RELOCATION_MATCH CTCInventoryItem::?GetContextSensitiveType@CTCInventoryItem@@SI?AW4EContextSensitiveType@@J@Z
+addr       parity           behav  name
+005b1cc1   WARN STANDIN_LEAF ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z (catalog Allocate_28Byte_Variant; names another function)
+005b1cc1   RELOCATION_MATCH PASS   Allocate_28Byte_Variant
+005b2136   WARN RELOC_NAME: ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z -> 005b1c9d labelled 'Allocate_24Byte_Variant'
+005b2136   WARN STANDIN_LEAF ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z (catalog Render_InitializeNode_24Byte_Var; names another function)
+005b2136   RELOCATION_MATCH PASS   Render_InitializeNode_24Byte_Var
+005b2706   WARN RELOC_NAME: ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@1@@Z -> 005b20f5 labelled 'Render_InitializeNode_28Byte'
+005b2706   RELOCATION_MATCH PASS   CComponent *>>
+005b2e6c   WARN RELOC_NAME: ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z -> 005b2177 labelled 'Render_InitializeNode_28Byte_Var'
+005b2e6c   RELOCATION_MATCH PASS   CComponent *>>
+005d9320   RELOCATION_MATCH PASS   ClearCachedDefs
+005d9710   RELOCATION_MATCH PASS   GetUseButtonActionType
+005d97d0   RELOCATION_MATCH PASS   GetPDef
+005d9870   RELOCATION_MATCH PASS   IsAugmentation
+005d9930   RELOCATION_MATCH PASS   IsTrophy
+005d99d0   RELOCATION_MATCH PASS   GetInventoryType
+005d9b50   RELOCATION_MATCH PASS   IsBuyable
+0121ae20   WARN RELOC_NAME: _$E2 -> 01229030 labelled '`anonymous_namespace'::`anonymous_namespace'::`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF'''
+0121ae20   RELOCATION_MATCH PASS   `dynamic initializer for 'MostRecentThingDef''
+
+WINS: 12
+  005b1cc1 RELOCATION_MATCH _global::??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z
+  005b2136 RELOCATION_MATCH _global::??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z
+  005b2706 RELOCATION_MATCH std::map<T_005b2706>::??0?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE@XZ
+  005b2e6c RELOCATION_MATCH std::map<T_005b2e6c>::??0?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE@XZ
+  005d9320 RELOCATION_MATCH CTCInventoryItem::?ClearCachedDefs@CTCInventoryItem@@SIXXZ
+  005d9710 RELOCATION_MATCH CTCInventoryItem::?GetUseButtonActionType@CTCInventoryItem@@SI?AW4EInventoryActionType@@J@Z
+  005d97d0 RELOCATION_MATCH CTCInventoryItem::?GetPDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@J@Z
+  005d9870 RELOCATION_MATCH CTCInventoryItem::?IsAugmentation@CTCInventoryItem@@SI_NJ@Z
+  005d9930 RELOCATION_MATCH CTCInventoryItem::?IsTrophy@CTCInventoryItem@@SI_NJ@Z
+  005d99d0 RELOCATION_MATCH CTCInventoryItem::?GetInventoryType@CTCInventoryItem@@SI?AW4ETCInterfaceType@@J@Z
+  005d9b50 RELOCATION_MATCH CTCInventoryItem::?IsBuyable@CTCInventoryItem@@SI_NJ@Z
+  0121ae20 RELOCATION_MATCH CTCInventoryItem::_$E1

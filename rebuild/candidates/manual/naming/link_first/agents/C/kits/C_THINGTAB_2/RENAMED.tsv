@@ -1,0 +1,12 @@
+old_symbol	target
+?vec_deleting_destructor@CThingPlayerCreature@@QAEPAXI@Z	0052abf0
+?IsIndestructible@CThingCreatureBase@@QBE_NXZ	00661fc0
+?vfunc_69@CThingPlayerCreature@@UAEXABVCCharString@@J@Z	006635d0
+?vfunc_68@CThingPlayerCreature@@QAEXJ_N@Z	00663e90
+??0CThingCreatureBase@@QAE@J@Z	00666090
+?vecDeletingDestructor@CThingCreatureBase@@QAEPAXI@Z	0066a6f0
+?vfunc_34@CThingPlayerCreature@@QAE_NPAUCThingHighlightInfo@@@Z	006a9d10
+?EndCutFade@CThingCreature@@QAEXXZ	0082fe00
+?vfunc_14@CThingAICreature@@QAEX_N@Z	008337b0
+?ScalarDeletingDestructor@CThingAICreature@@QAEPAXI@Z	008359c0
+?ScalarDeletingDestructor@CThingDeadCreature@@QAEPAXI@Z	00836680

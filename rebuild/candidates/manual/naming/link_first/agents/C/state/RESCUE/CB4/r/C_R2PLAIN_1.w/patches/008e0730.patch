@@ -1,0 +1,53 @@
+--- a/rebuild/src/compiled/00/8e/NCreatureModeCModeDragonRearUp_FrameUpdate_008e0730.cpp
++++ b/rebuild/src/compiled/00/8e/NCreatureModeCModeDragonRearUp_FrameUpdate_008e0730.cpp
+@@ -1,5 +1,5 @@
+ // NCreatureMode::CModeDragonRearUp::FrameUpdate() -- base update; while the dragon is not busy count the rear-up timer down, and at zero set it performing the "rear up out of" action
+-// Leaf: ?FrameUpdate@CModeDragonRearUp
++// Leaf: ?FrameUpdate@CModeDragonRearUp@NCreatureMode@@UAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008E0730, 75 bytes (+ int3 padding), `ret`; vtable 0x01268420 slot 3.
+ // Callees: CModeBase::FrameUpdate @ 0x0073AC50 (qualified), CThingCreatureBase::IsPerformingAnyAction @ 0x006622A0,
+ //   CCreatureAction_DragonRearUpOutOf::CCreatureAction_DragonRearUpOutOf(CThingCreatureBase*) @ 0x008F5020 (landed; the manifest
+@@ -12,7 +12,9 @@
+ // Naming (NF459, r454b unit with 0x008F5020): the CCreatureAction_DragonRearUpOutOf constructor takes `CThingCreatureBase&` (PDB spelling ??0CCreatureAction_DragonRearUpOutOf@@QAE@AAVCThingCreatureBase@@@Z); the construction passes `*p` for `p`, the same pointer, so the object is unchanged but for the callee name.
+ class CCreatureActionBase;
+ 
+-class CThingCreatureBase { public:
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#include "engine/CThing.h"
++class CThingCreatureBase : public CThing { public:
+     bool IsPerformingAnyAction() const;          // 0x006622A0
+     bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
+ };
+@@ -29,13 +31,10 @@
+     CCreatureAction_DragonRearUpOutOf(CThingCreatureBase& owner);   // 0x008F5020
+ };
+ 
+-struct CModeBase {                         // CTCCreatureModeManager::CModeBase, retail 0x1c
+-    virtual void v00();
+-    CThingCreatureBase* ParentThing;       // +0x04
+-    unsigned char       _body[0x14];
+-    void FrameUpdate();                    // 0x0073AC50
+-};
+-struct CModeStandBase : CModeBase {        // retail sizeof 0x68
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/CTCCreatureModeManager.h"
++struct CModeStandBase : CTCCreatureModeManager::CModeBase {        // retail sizeof 0x68
+     unsigned char _stand[0x4c];
+ };
+ 
+@@ -49,10 +48,10 @@
+ 
+ void NCreatureMode::CModeDragonRearUp::FrameUpdate()
+ {
+-    CModeBase::FrameUpdate();
+-    CThingCreatureBase* creature = ParentThing;
++    CTCCreatureModeManager::CModeBase::FrameUpdate();
++    CThingCreatureBase* creature = static_cast<CThingCreatureBase*>(&ParentThing);
+     if (!creature->IsPerformingAnyAction())
+         --Timer;
+     if (Timer <= 0)
+         creature->SetCurrentAction(CCreatureAction_DragonRearUpOutOf(*creature));
+-}
+\ No newline at end of file
++}

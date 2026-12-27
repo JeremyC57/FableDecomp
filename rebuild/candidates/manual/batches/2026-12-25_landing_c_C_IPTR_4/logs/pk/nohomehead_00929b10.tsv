@@ -1,0 +1,15 @@
+??$GetInterface@VCTCSoundPlayer@@@CThing@@QAE_NPAPAVCTCSoundPlayer@@J@Z
+??$GetInterface@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@J@Z
+??$GetInterfaceInline@VCTCSoundPlayer@@@CThing@@QAE_NPAPAVCTCSoundPlayer@@J@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0CIntelligentPointerPlayerCreature@@QAE@PAVCThing@@@Z
+??1CIntelligentPointerPlayerCreature@@UAE@XZ
+??DC3DVector@@QBE?BV0@M@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??_GCIntelligentPointerPlayerCreature@@UAEPAXI@Z
+?GetCreature@CAIStateGroupBase@@QBEPAVCThing@@XZ
+?GetPCharacter@CPlayer@@QBEABVCBaseIntelligentPointer@@XZ
+?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z
+?LowerBoundInline@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@SAPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@PAU23@0J@Z
+?Random@CWorld@@SAKKPAK@Z

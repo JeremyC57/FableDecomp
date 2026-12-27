@@ -1,0 +1,81 @@
+// CDefinitionManager::DoCompilePathList(const CWideStringVector&, long) -- second definition pass: for every directory spec in the path list, scan the matching files (names lower-cased), sort them, then for each file read it whole into a NUL-terminated buffer, strip // and /* */ comments, record its pathname as the current file name and compile the text
+// Naming (agentNF31, 2026-11-12): CCharString::ToLower (0x0099ED10) respelled GetAsLowerCase: Ego_r.pdb 0x00AFA690 + FableWin.pdb
+//   0x02F61580 ?GetAsLowerCase@CCharString@@QBE?AV1@XZ (fable_string.h declares it at 0x0099ED10).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009AF480, length 605 bytes (`ret 8`).
+// Callees: as CreateSymbolsFromPathList 0x009AEF60 (strings, file scan, _M_insert_overflow 0x00412330, std::sort 0x009B8440,
+//   CDiskFileWin32 0x0099AD80 / Read 0x0099A960 / Close 0x0099A920, ~CBaseClassNonCopyable 0x0099A300, GFRemoveComments 0x00A60410, CRT free 0x00BFEA14),
+//   CompileString 0x009AF1E0.
+// Layout: retail CDefinitionManager (PDB minus 0x10 from the 12-byte vectors ahead): CurrentFilename +0xb4.
+// Shape: as CreateSymbolsFromPathList, except that the (unused) function-name string is built inside the per-path loop after the
+//   scan locals, and there is no symbol-table finalise tail.
+// Leaf: ?DoCompilePathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@ABVCCharString@@@Z
+// Naming wave 27 (family dm, DECISIONS_W26 D5): DoCompilePathList is protected with a const CCharString& def type,
+//   passed on to the protected CompileString(const char*, const CCharString&) 0x009AF1E0 (both PDBs; its own row's spelling).
+//   Was public with a long flag (QAE ..J).
+// Naming wave 26 (family vws): the vector is STLport 4.6 std::vector<CWideString, allocator<CWideString> >; its grow-insert 0x00412330
+//   is the protected ?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z
+//   (size_type unsigned int; c691 queue). Was CWideStringVector::_M_insert_overflow(..., const __false_type&, unsigned int, bool).
+// Kit C_UITABLES_4 (2026-12-25): the strings and std::vector come from fable_string.h and stlport/fable_containers.h; every copy of a vector member in this
+//   object now equals its home (0x00412130, 0x00412330). CDiskFileWin32 comes from engine/CDiskFileWin32.h and its table 0x0122D06C has all 13 slots.
+//   All of them were local classes with their own bodies.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_ISOPEN_INLINE
+#define FABLE_RETAIL_CDISKFILEWIN32_GETPATHNAME_INLINE
+#include "engine/CDiskFileWin32.h"
+void* __cdecl operator new[](unsigned int size);           // 0x00BFEB22
+void __cdecl operator delete[](void* p);                   // 0x00BFEB1C
+struct CFileScanState { long _body[2]; };
+bool __fastcall ScanFirstFile(const CWideString& directory, CFileScanState& state, CWideString& fileName);   // 0x00999C50
+bool __fastcall ScanNextFile(const CWideString& directory, CFileScanState& state, CWideString& fileName);    // 0x00999CB0
+void __fastcall GFRemoveComments(char* text, const char* start, const char* end);   // 0x00A60410
+void __fastcall SortWideStrings(CWideString* first, CWideString* last);   // 0x009B8440 (std::sort<CWideString*>)
+struct CSymbolTable { void Finalise(); };              // 0x009E5C30
+
+class CDefinitionManager {
+public:
+    unsigned char _pad000[0x58];
+    CSymbolTable* Symbols58;                            // +0x58
+    unsigned char _pad05c[4];
+    CSymbolTable* Symbols60;                            // +0x60
+    unsigned char _pad064[0xb4 - 0x64];
+    CCharString   CurrentFileName;                      // +0xb4
+protected:                                              // Ego_r.pdb / FableWin.pdb IAE
+    void CompileString(const char* text, const CCharString& defType);   // 0x009AF1E0
+    void DoCompilePathList(const std::vector<CWideString>& paths, const CCharString& defType);
+};
+
+void CDefinitionManager::DoCompilePathList(const std::vector<CWideString>& paths, const CCharString& defType)
+{
+    for (const CWideString* path = paths.begin(); path != paths.end(); ++path) {
+        CWideString fileName;
+        CCharString functionName("DefinitionManager : DoCompilePathList");
+        CFileScanState scan;
+        std::vector<CWideString> files;
+        if (ScanFirstFile(*path, scan, fileName)) {
+            do {
+                files.push_back(fileName.ToCharString().GetAsLowerCase().ToWideString());
+            } while (ScanNextFile(*path, scan, fileName));
+        }
+        long count = files.size();
+        SortWideStrings(files.begin(), files.end());
+        for (long i = 0; i < count; ++i) {
+            CDiskFileWin32 file(files[i], FILE_ACCESS_READ, 2);
+            char* buffer = new char[file.GetLength() + 1];
+            file.CDiskFileWin32::Read(buffer, file.GetLength(), 0);
+            buffer[file.GetLength()] = 0;
+            GFRemoveComments(buffer, "//", "\n");
+            GFRemoveComments(buffer, "//", "\r");
+            GFRemoveComments(buffer, "/*", "*/");
+            CurrentFileName = file.GetPathname().ToCharString();
+            CompileString(buffer, defType);
+            delete[] buffer;
+        }
+    }
+}

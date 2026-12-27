@@ -1,0 +1,7 @@
+00852510.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00852510.obj ??_7CScriptModuleBase@NCameraModes@@6B@ retail 01255f74 slots 9 OK notes 0
+  0 OK 005ed150 ??_ECScriptModuleBase@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (55)
+00852510.obj ??_7CScriptModuleTransitionBetweenPoints@NCameraModes@@6B@ retail 012759f4 slots 9 OK notes 0
+  0 OK 00854450 ??_ECScriptModuleTransitionBetweenPoints@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

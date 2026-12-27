@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/63/NThingMapCThingMapManager_Init_00638540.cpp
++++ b/rebuild/src/compiled/00/63/NThingMapCThingMapManager_Init_00638540.cpp
+@@ -40,16 +40,16 @@
+     long               Width;                   // +0x30
+     long               Height;                  // +0x34
+     void ClearGameMaps();                       // 0x006380C0
+-    void Init(CWorld* world, long unused);
++    void Init(CWorld& world, long unused);
+ };
+ 
+-void CThingMapManager::Init(CWorld* world, long unused)
++void CThingMapManager::Init(CWorld& world, long unused)
+ {
+     InitLayerInfo();
+-    PWorld = world;
++    PWorld = &world;
+     ClearGameMaps();
+-    Width = world->GetWorldMap()->GetBounds().GetWidth() / 128;
+-    Height = world->GetWorldMap()->GetBounds().GetHeight() / 128;
++    Width = world.GetWorldMap()->GetBounds().GetWidth() / 128;
++    Height = world.GetWorldMap()->GetBounds().GetHeight() / 128;
+     Cells.resize(Width * Height);
+ }
+ }
+\ No newline at end of file

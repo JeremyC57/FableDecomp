@@ -1,0 +1,7 @@
+old_symbol	target
+?TransferOut@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z	006c7c30
+?TransferIn@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@UAEXAAVCPersistContext@@AAVCStringParser@@@Z	006c9b30
+?CleanUpEffects@CTCBattleCharge@@QAEXXZ	007a74a0
+?PrepareToShowItems@CTCHeroReceiveItems@@QAEXABVC3DVector@@@Z	007ca670
+?WalkTo@CAIStateGroup_ServeFood@@QAE_NVC3DVector@@00@Z	00922fc0
+??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@UCIntelligentPointerCrate@@UCIntelligentPointerThing@@PAVCTCVillage@@@Z	00944470

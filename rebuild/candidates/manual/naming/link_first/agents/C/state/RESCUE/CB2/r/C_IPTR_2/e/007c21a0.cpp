@@ -7,7 +7,7 @@
 //          ctor 0x00A01B10 / SetPItem 0x00A01B90 / dtor 0x00A01C10 (CIntelligentPointer<const CThing> vtable 0x01237F1C);
 //          STLport find(first, last, value, random_access_iterator_tag) 0x007379D0 and remove_copy 0x00737AD0 (both __fastcall,
 //          as the landed CTCSolidToThing::FrameUpdate 0x00770E80), vector::erase(first, last) 0x00738D70;
-//          CTCShotDefinitionBase::OnCollisionProper(bool*) 0x007C1000; CTCBase::GetWorld 0x00686A70; CWorld::GetWorldFrame 0x0049D870;
+//          CTCShotDefinitionBase::OnCollisionProper(bool&) 0x007C1000; CTCBase::GetWorld 0x00686A70; CWorld::GetWorldFrame 0x0049D870;
 //          CThing::Kill(bool) 0x004C9B80; CTCPhysicsBase::SetAsMoving(bool) 0x006B0130. Global: frames per second 0x01375550.
 // Layout (Ego_r.pdb CTCShotDefinitionBase; retail is PDB - 4 after the 12-byte retail vector): ParentThing +0x04,
 //          HitThingsList +0x14, PShotDef +0x38, StartFrame +0x4c, SubShotsTriggered +0x50, PassedTarget +0x64. The shot
@@ -25,28 +25,16 @@ class CTCPhysicsBase { public:
 #include "engine/CThing.h"
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
 #include "engine/CIntelligentPointer.h"
 class CThing;
 typedef CIntelligentPointer<const CThing> CPtr;
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-CPtr* __fastcall find(CPtr* first, CPtr* last, const CPtr& value, const random_access_iterator_tag& tag);   // 0x007379D0
-CPtr* __fastcall remove_copy(CPtr* first, CPtr* last, CPtr* result, const CPtr& value);                  // 0x00737AD0
-inline CPtr* remove(CPtr* first, CPtr* last, const CPtr& value)
-{
-    first = find(first, last, value, random_access_iterator_tag());
-    if (first == last)
-        return first;
-    CPtr* next = first;
-    return remove_copy(++next, last, first, value);
-}
-struct CPtrVector {                             // STLport vector<CIntelligentPointer<const CThing> > (12 bytes)
-    CPtr* _M_start;
-    CPtr* _M_finish;
-    CPtr* _M_end_of_storage;
-    CPtr* begin() { return _M_start; }
-    CPtr* end() { return _M_finish; }
-    CPtr* erase(CPtr* first, CPtr* last);       // 0x00738D70
-};
+#include "stlport/fable_containers.h"
+#include "stlport/targeting_algorithms.h"
 class CThingShotDef { public:                          // descriptive
     unsigned char _pad00[0x98];
     long NumSubShots;                           // +0x98
@@ -85,7 +73,7 @@ protected:
 struct CTCShotDefinitionBase : public CTCBase {
     CThing* ParentThing;                        // +0x04 (CTCBase)
     unsigned char _pad08[0x14 - 0x08];
-    CPtrVector HitThingsList;                   // +0x14
+    std::vector<CPtr> HitThingsList;            // +0x14
     unsigned char _pad20[0x38 - 0x20];
     CThingShotDef* PShotDef;                    // +0x38 (CDefPointer<CThingShotDef const>)
     unsigned char _pad3c[0x4c - 0x3c];
@@ -107,7 +95,7 @@ void CTCShotDefinitionBase::Update()
     UpdateMovement();
     UpdateFacingDirection();
     {
-        HitThingsList.erase(remove(HitThingsList.begin(), HitThingsList.end(), CPtr(0)), HitThingsList.end());
+        HitThingsList.erase(std::remove(HitThingsList.begin(), HitThingsList.end(), CPtr(0)), HitThingsList.end());
     }
     {
         bool collided;

@@ -1,0 +1,3 @@
+symbol	reason
+?CTargetingDef_scalar_deleting_destructor@CTargetingDef@@QAEPAXE@Z	respell_batch: the text census greps `CTargetingDef::CTargetingDef_scalar_deleting_destructor`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0045470E
+?CMessageEventDef_scalar_deleting_destructor@CLBP_Vtbl@@QAEPAXI@Z	respell_batch: the text census greps `CLBP_Vtbl::CMessageEventDef_scalar_deleting_destructor`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0045585A

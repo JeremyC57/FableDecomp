@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVillageTaskPickCrops_Alloc_009023f8.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVillageTaskPickCrops_Alloc_009023f8.cpp
+index baa90f5..70cb76e 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupVillageTaskPickCrops_Alloc_009023f8.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupVillageTaskPickCrops_Alloc_009023f8.cpp
+@@ -9,6 +9,7 @@
+ #define FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+ #define FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_IMPLICIT_CTOR   // R1
+ #include "engine/CAIStateGroup_VillageTaskPickCrops.h"
+ 
+ CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_VillageTaskPickCrops::Alloc()

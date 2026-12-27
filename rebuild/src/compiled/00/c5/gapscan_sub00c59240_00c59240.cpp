@@ -1,9 +1,12 @@
-// Leaf: ?DoNothing_00c59240@T@@QAEXXZ
-// Name: DoNothing_00c59240 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (DoNothing) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Empty member hook. __fastcall this=ecx.
-struct T { void DoNothing_00c59240(); };
-void T::DoNothing_00c59240() {}
+// CSalMixer::Reset -- nothing to reset in the plain mixer
+// Leaf: ?Reset@CSalMixer@@UAEXXZ
+// Name: one source, the GameCODA SDK 2.10 (CODAApi.lib, class CSalMixer); the class table 0x012B8F38 holds this function in slot 1.
+// Naming (kit C_SALTABS_1): the self was ?DoNothing_00c59240@T@@QAEXXZ.
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_CSALMIXER_CHANNEL_FRAME
+#include "rebuild_abi.h"
+#include "engine/CSalMixer.h"
+
+void CSalMixer::Reset()
+{
+}

@@ -1,0 +1,10 @@
+# leaf ??0CAIBrain@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCThingManager@@AAVCPlayerManager@@AAVCThingAICreature@@V?$CDefPointer@$$CBVCBrainDef@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCBrainDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCBrainDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCBrainDef@@@@QBEPBVCBrainDef@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@VCBrainUpdateZone@@@@QAE@PAVCBrainUpdateZone@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCAIStateGroupBase@@@@QAE@PAPAVCAIStateGroupBase@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Vector_base@VCBrainUpdateZone@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Vector_base@PAVCAIStateGroupBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CStateGroupMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CBrainUpdateZoneVector@@QAE@XZ

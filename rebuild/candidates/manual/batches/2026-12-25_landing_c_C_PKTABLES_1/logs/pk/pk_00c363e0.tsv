@@ -1,0 +1,9 @@
+# leaf ?PostFinish@CSequenceTrack@@QAEXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAmbientEmitterVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAmbientEmitterVisitor@@UAE@XZ
+EQ	EQ	00c36700	b,c	pickany	31	31	n	y	??_GCAmbientEmitterVisitor@@UAEPAXI@Z
+EQ	EQ	00c362d0	a,b,c	strong	18	18	y	y	??0CEmitterAddCellVisitor@@QAE@PAX@Z
+EQ	EQ	00c36760	a2,b,c	strong	7	7	n	y	??1CEmitterAddCellVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1539
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PostFinish@CSequenceTrack@@QAEXPAX@Z
+EQ	EQ	00c36770	b,c	pickany	30	30	n	y	??_GCEmitterAddCellVisitor@@UAEPAXI@Z

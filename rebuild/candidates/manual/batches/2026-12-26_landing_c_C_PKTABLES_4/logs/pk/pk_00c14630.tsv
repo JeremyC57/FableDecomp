@@ -1,0 +1,13 @@
+# leaf ??1CRequestWorker@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?size@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?begin@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@PAUPKCRequest@@@std@@QAEXPAPAUPKCRequest@@I@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?insert@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEPAPAUPKCRequest@@PAPAU3@ABQAU3@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?_Tidy@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAEXXZ
+EQ	EQ	00c14490	b,c	pickany	42	42	n	n	??1?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L767
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L768
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L769
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L770
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CRequestWorker@@QAE@XZ

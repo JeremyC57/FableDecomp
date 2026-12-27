@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L2104 in HEAD, $L2173 in new, at section 1 (.text$x) +0x2a
+LEAFEQ_EH map line used: ?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z -> ?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+LEAFEQ_EH map line used: ?CreateSwBufferedDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z -> ?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z
+LEAFEQ_EH map line used: __ehhandler$?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z -> __ehhandler$?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 11 in HEAD, 16 in new
+LEAFEQ PASS (--eh: leaf 848 bytes, 2 tied and 0 named sections, 148 bytes, 64 relocations, 3 map lines used)

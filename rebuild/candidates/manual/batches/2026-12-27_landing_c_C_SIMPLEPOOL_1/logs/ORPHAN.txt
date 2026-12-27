@@ -1,0 +1,8 @@
+orphan check: 3 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13703 live self addresses added)
+orphan check: 3 symbols lose their last address
+orphan check: 700 landed candidate objects
+orphan check: preprocessor cache 576 hits, 228 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 700 hits (104 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_7CMemoryBlock@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CalculateMemoryAllocatedByClient@CSimpleMemoryPool_Methods@@QAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CSimpleMemoryPool_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

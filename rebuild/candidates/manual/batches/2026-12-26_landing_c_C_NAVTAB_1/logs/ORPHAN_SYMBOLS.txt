@@ -1,0 +1,6 @@
+??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@AAUCRegionList@@_N@Z	00a772d0
+?CAProgressDisplay_InitialiseTextures@@YGXHH@Z	00497850
+?CAProgressDisplay_SetToDisplayText@@YGXH@Z	00497860
+?CObstacleNavigatorExternalInterface_GetPNavigatorObstacles@@YIHXZ	004df47f
+?IsActive@CProgressDisplay@@QBE_NXZ	0049b460
+?g_registeredObstacles@@3UCObstaclesList@@A	013d2834

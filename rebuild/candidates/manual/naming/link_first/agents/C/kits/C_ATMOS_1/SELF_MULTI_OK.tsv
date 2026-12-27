@@ -1,0 +1,34 @@
+symbol	address	reason
+?DeleteAtmosSystem@CSoundSystem@@QAEXXZ	01210a00	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C088D0.
+?DeleteAtmosSystem@CSoundSystem@@QAEXXZ	00c088d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C088D0.
+?SetMapHandleGain@PKCDeferredBank@@UAEXIM@Z	01211940	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C148C0.
+?SetMapHandleGain@PKCDeferredBank@@UAEXIM@Z	00c148c0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C148C0.
+?MuteMaps@PKCDeferredBank@@UAEX_N@Z	01211976	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14B50.
+?MuteMaps@PKCDeferredBank@@UAEX_N@Z	00c14b50	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14B50.
+?FreezeMaps@PKCDeferredBank@@UAEX_N@Z	01211988	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14BC0.
+?FreezeMaps@PKCDeferredBank@@UAEX_N@Z	00c14bc0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14BC0.
+?NewAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@XZ	0121199a	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14C40.
+?NewAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@XZ	00c14c40	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14C40.
+??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z	012119f7	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14E40.
+??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z	00c14e40	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14E40.
+??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z	012119ff	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14E40.
+??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z	01211a07	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14E40.
+??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z	01211a12	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14E40.
+??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z	01211a1a	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14E40.
+??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z	01211a25	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14E40.
+??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z	01211a30	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14E40.
+??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z	01211a3e	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14E40.
+??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z	01211a4c	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14E40.
+??0PKCDeferredBank@@QAE@PAUCSoundSystem@@ABVCInitialiseAtmosOptions@LHA@@H@Z	01211a57	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C14E40.
+?DeleteMe@CSoundAtmosChannel@@UAEXXZ	01214750	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C38410.
+?DeleteMe@CSoundAtmosChannel@@UAEXXZ	00c38410	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C38410.
+??1CSoundAtmosChannel@@UAE@XZ	01214762	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C38470.
+??1CSoundAtmosChannel@@UAE@XZ	00c38470	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C38470.
+??1CSoundAtmosChannel@@UAE@XZ	0121476a	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C38470.
+??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z	0121477f	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C38570.
+??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z	00c38570	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C38570.
+??0CSoundAtmosChannel@@QAE@PAVCSoundAtmos@@PAUCDriverGroup@@M@Z	01214787	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C38570.
+?SetGain@CSoundAtmosChannel@@UAEXMM@Z	0121479c	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C38600.
+?SetGain@CSoundAtmosChannel@@UAEXMM@Z	00c38600	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C38600.
+?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z	00c3db80	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3DB80; its name does not change, the row had no line in self_symbols.tsv at HEAD.
+?Create3DSource@CCodaContext@@QAEPAVCCoda3DSource@@I@Z	01215000	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C3DB80; its name does not change, the row had no line in self_symbols.tsv at HEAD.

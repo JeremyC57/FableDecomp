@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+add	00c31e80	??1IDataStream@@UAE@XZ	style	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; nothing to release: puts the class table back
+add	00c31e90	??_GIDataStream@@UAEPAXI@Z	style	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; the inline empty destructor puts the class table back, then operator delete when bit 0 is set

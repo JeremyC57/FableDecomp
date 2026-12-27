@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L326 in HEAD, $L1754 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ -> ??1CEventRecord@@QAE@XZ
+LEAFEQ_EH map line used: __ehhandler$??1CUnprovenTransferRecord_00C3B7A0@@QAE@XZ -> __ehhandler$??1CEventRecord@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 91 bytes, 2 tied and 0 named sections, 54 bytes, 11 relocations, 2 map lines used)

@@ -1,94 +1,34 @@
 // CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets::IsRunnable() -- the creature carries a projectile weapon and its interface-8 component holds a specific target: copy it into PTarget
 // Leaf: ?IsRunnable@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@MAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0095E260, length 199 bytes.
-// Callees: CAIStateGroupBase::GetWorld @ 0x008FCFC0, NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon::IsRunnable
+// Callees: CAIStateGroupBase::GetWorld @ 0x008FCFC0, NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon::IsSatisfied
 // (slot 0 of vtable 0x0128FFD4 = 0x00982890, called through the vtable of the temporary), CVectorMap<ETCInterfaceType,
 // CTCBase*>::LowerBound @ 0x004365B0 (type 8), CBaseIntelligentPointer ctor/GetPItem/SetPItem/dtor @ 0x00A01B10/0x00A01B50/
 // 0x00A01B90/0x00A01C10.
 // Shape: the module is a temporary in the condition (landed 0x0091EB60 form); the component's target pointer is a
 // CIntelligentPointer at the odd +0x1d (byte-packed component), read twice; the copy is an inline
 // CIntelligentPointer<T>(item) temporary (vtable 0x01237F1C) assigned through SetPItem(GetPItem()).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 class CThing;
 
 class CBaseObject;
-struct CBaseIntelligentPointer
-{
-    virtual void v00();
-    CThing* m_pItem;                                // +0x04
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                    // 0x00A01B90
-};
+#include "engine/CIntelligentPointer.h"
 
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer   // inline ctor stores the template's vtable after the base ctor
-{ public:
-    virtual void v00();
-    CIntelligentPointer() { }
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)((CThing*)item)); }
-    T* Get() const { return (T*)GetPItem(); }
-};
 
 class CTCBase;
 
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> SEntry;
-    SEntry* first;                                  // +0x00
-    SEntry* last;                                   // +0x04
-    const SEntry* LowerBound(const ETCInterfaceType& type) const;           // 0x004365B0
-};
+#include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CThing
-{ public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];                 // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                     // +0x44
-    unsigned char _pad_0x4c[0x91 - 0x4c];
-    unsigned char m_flags91;                        // +0x91 bit 0: dead
-
-    FABLE_FORCEINLINE bool HasTC(long type) const
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
-            return true;
-        return false;
-    }
-    FABLE_FORCEINLINE const CInterfaceMap::SEntry* FindEntry(long type)    // the entry; `->component` read at the call site
-    {
-        ETCInterfaceType key = (ETCInterfaceType)(type);
-        CInterfaceMap* map = &m_interfaces;
-        const CInterfaceMap::SEntry* it = map->LowerBound(key);
-        CInterfaceMap::SEntry* end = map->last;
-        const CInterfaceMap::SEntry* sel;
-        if (it == end)
-            sel = end;
-        else if (it->first <= type)
-            sel = it;
-        else
-            sel = end;
-        return sel;
-    }
-    template <class T> FABLE_FORCEINLINE bool GetInterface(long type, T** out)
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
-        {
-            ETCInterfaceType key = (ETCInterfaceType)(type);
-            CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::SEntry* it = map->LowerBound(key);
-            if (it == map->last || type < it->first)
-                it = map->last;
-            *out = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
+#include "engine/CThing.h"
 
 class CAIBrain
 { public:
@@ -98,21 +38,7 @@ class CAIBrain
 
 class CWorld;
 
-namespace NCreatureAI
-{
-    struct __declspec(novtable) CIsRunnableModule  // members set by the novtable base ctor, before the derived vtable store
-    {
-        CWorld* World;                              // +0x04
-        CThing* Creature;                           // +0x08
-        CIsRunnableModule(CWorld* world, CThing* creature) : World(world), Creature(creature) { }
-        virtual bool IsRunnable() const = 0;
-    };
-    struct CIsRunnableModuleCarryingProjectileWeapon : CIsRunnableModule   // vtable 0x0128FFD4
-    {
-        CIsRunnableModuleCarryingProjectileWeapon(CWorld* world, CThing* creature) : CIsRunnableModule(world, creature) { }
-        virtual bool IsRunnable() const;            // slot 0: 0x00982890 (called through the known vtable: `call [0x0128FFD4]`)
-    };
-}
+#include "engine/NCreatureAI_CIsRunnableModuleBase.h"
 
 struct CTCAttackTarget                              // interface type 8 component
 {
@@ -151,10 +77,10 @@ struct CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets : CAIStateGroupBa
 
 bool CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets::IsRunnable()
 {
-    if (NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon(&GetWorld(), PBrain->Creature).IsRunnable()
-        && PBrain->Creature->HasTC(8))
+    if (NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon(GetWorld(), *(CThingAICreature*)PBrain->Creature).IsSatisfied()
+        && PBrain->Creature->HasTC(TCI_TARGETING))
     {
-        CTCTargetHolder* holder = (CTCTargetHolder*)PBrain->Creature->FindEntry(8)->second;
+        CTCTargetHolder* holder = (CTCTargetHolder*)&((const CThing*)PBrain->Creature)->GetTC(TCI_TARGETING);
         if (holder->PSpecificTarget.GetPItem())
         {
             PTarget.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointer<const CThing>(((CThing*)holder->PSpecificTarget.GetPItem())).GetPItem())));

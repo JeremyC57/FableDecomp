@@ -1,0 +1,9 @@
+selection	2	2	same
+size	25	25	same
+value	0	0	same
+bytes	1fc2eca8d219dddac38aa3564eb24d63b5225add	1fc2eca8d219dddac38aa3564eb24d63b5225add	same
+relocs	3	3	same
+  reloc	+7	type 20	??1CCharString@@QAE@XZ
+  reloc	+d	type 6	??_7CDataStream@@6B@
+  reloc	+15	type 20	??1CBaseClassNonCopyable@@MAE@XZ
+IDENTICAL

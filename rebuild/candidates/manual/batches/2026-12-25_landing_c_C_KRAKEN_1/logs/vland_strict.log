@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00924930   RELOCATION_MATCH PASS   FinishAction
+009253a0   MATCH            PASS   IsToFaceTargetAtStart
+00925540   MATCH            PASS   IsUsingAnimationMovement
+009256e0   MATCH            PASS   IsUsingAnimationMovement
+00925880   MATCH            PASS   IsUsingAnimationMovement
+00925a10   MATCH            PASS   IsUsingAnimationMovement
+
+WINS: 6
+  00924930 RELOCATION_MATCH `anonymous namespace::?FinishAction@CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UAEXXZ
+  009253a0 MATCH _gapscan::?IsToFaceTargetAtStart@CCreatureAction_KrakenRiseUp@?A0x29922355@@UBE_NXZ
+  00925540 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UBE_NXZ
+  009256e0 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@UBE_NXZ
+  00925880 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenHighAttackOutOf@?A0x29922355@@UBE_NXZ
+  00925a10 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenRoarOutOf@?A0x29922355@@UBE_NXZ
+addr       parity           behav  name
+00924b90   RELOCATION_MATCH PASS   FinishAction
+00925420   MATCH            PASS   IsUsingAnimationMovement
+009255c0   MATCH            PASS   IsUsingAnimationMovement
+00925760   MATCH            PASS   IsUsingAnimationMovement
+00925900   MATCH            PASS   IsUsingAnimationMovement
+00925d10   RELOCATION_MATCH PASS   Clone
+
+WINS: 6
+  00924b90 RELOCATION_MATCH `anonymous namespace::?FinishAction@CCreatureAction_KrakenRoarLoop@?A0x29922355@@UAEXXZ
+  00925420 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenReturnToWater@?A0x29922355@@UBE_NXZ
+  009255c0 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UBE_NXZ
+  00925760 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenHighAttackInto@?A0x29922355@@UBE_NXZ
+  00925900 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenRoarInto@?A0x29922355@@UBE_NXZ
+  00925d10 RELOCATION_MATCH CCreatureAction_KrakenLowChargeLoop::?Clone@CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
+addr       parity           behav  name
+00925390   MATCH            PASS   IsUsingAnimationMovement
+009254a0   MATCH            PASS   IsUsingAnimationMovement
+00925660   MATCH            PASS   IsUsingAnimationMovement
+00925800   MATCH            PASS   IsUsingAnimationMovement
+00925990   MATCH            PASS   IsUsingAnimationMovement
+00925ef0   RELOCATION_MATCH PASS   Clone
+
+WINS: 6
+  00925390 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenRiseUp@?A0x29922355@@UBE_NXZ
+  009254a0 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenLowPoseInto@?A0x29922355@@UBE_NXZ
+  00925660 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UBE_NXZ
+  00925800 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UBE_NXZ
+  00925990 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenRoarLoop@?A0x29922355@@UBE_NXZ
+  00925ef0 RELOCATION_MATCH CCreatureAction_KrakenRoarLoop::?Clone@CCreatureAction_KrakenRoarLoop@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ

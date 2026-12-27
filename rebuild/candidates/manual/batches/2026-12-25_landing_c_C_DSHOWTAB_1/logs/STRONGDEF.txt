@@ -1,0 +1,5 @@
+SAME	0x00CAB120 new self (pickany) v 0x00CABF70 (pickany): ??_GCEnumMediaTypes@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00CAB120 new self (pickany) v 0x00CAC170 (pickany): ??_GCEnumMediaTypes@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00CAB120 new self (pickany) v 0x012170A0 (pickany): ??_GCEnumMediaTypes@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00CAB6D0 new self (pickany) v 0x00CAC640 (pickany): ??_GCMediaSample@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00CAB6D0 new self (pickany) v 0x01217100 (pickany): ??_GCMediaSample@@UAEPAXI@Z [comdat_cmp IDENTICAL]

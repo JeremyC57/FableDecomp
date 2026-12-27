@@ -8,6 +8,7 @@
 //   stand-in class CVertexBufferWin32_Retail (leaf ??0CVertexBufferWin32_Retail@@QAE@XZ, vtable ??_7CVertexBufferWin32_Retail@@6B@); now the
 //   header's inline constructor (FABLE_RETAIL_CVERTEXBUFFERWIN32), emitted here as its pick-any COMDAT (the nf86 pattern), so one definition
 //   serves every includer.
+#define FABLE_RETAIL_CVERTEXBUFFERBASE_CTOR_FULL
 #define FABLE_RETAIL_CVERTEXBUFFERWIN32
 #include "engine/CVertexBufferWin32.h"
 

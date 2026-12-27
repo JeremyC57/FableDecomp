@@ -1,0 +1,8 @@
+??0CCreatureAction_CastWillForceSpell@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bb0b0
+??0CCreatureAction_CastWillForceSpell@@QAE@PAVCThingCreatureBase@@PAVCThing@@J_NABVCCharString@@@Z	008bb130
+??0CCreatureAction_Charge@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008b84a0
+??0CCreatureAction_ChargeStrike@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008b8500
+??0CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008c27b0
+?CCreatureAction_CastWillForceSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastWillForceSpell@@HI@Z	008bdd00
+?CCreatureAction_ScorpionCharge_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionCharge@@HI@Z	008c5c90
+?CCreatureAction_TeleportOut_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TeleportOut@@HI@Z	008be130

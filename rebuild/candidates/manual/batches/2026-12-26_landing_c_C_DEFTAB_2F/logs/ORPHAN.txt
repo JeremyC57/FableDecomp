@@ -1,0 +1,29 @@
+orphan check: 24 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13873 live self addresses added)
+orphan check: 24 symbols lose their last address
+orphan check: 5459 landed candidate objects
+orphan check: preprocessor cache 5720 hits, 178 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 5437 hits (439 of them thin rows read from their unit), 22 compiled ($S/orphan_cache)
+  ??0CBase_0044c0c0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CClockDef_scalar_deleting_destructor@@YIPAXPAVCClockDef@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatDialogueDef_scalar_deleting_destructor@@YIPAXPAVCCombatDialogueDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineThemeDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineThemeGroupDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CInventoryCategoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryCategoryDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CJackOfBladesBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMazeBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMember_dtor@@YIXPAUCMember@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CMessageEventDef_scalar_deleting_destructor@CLBP_Vtbl@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPlayerDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPlayerMovementDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScorpionKingBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesDrunkennessDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesDrunkennessDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesGhostSwordDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesGhostSwordDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTargetingDef_scalar_deleting_destructor@CTargetingDef@@QAEPAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTavernGameCardBaseDef_Alloc@@YAPAVCTavernGameCardBaseDef@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CTrapDef_scalar_deleting_destructor@@YIPAXPAVCTrapDef@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CWaspQueenBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CCreatureAbilityDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CUIMiscThingsDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CCreatureAbilityDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CUIMiscThingsDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_CLandscapeBackgroundPatch_vftable@@3PAXA: 0 landed objects define or reference it, 0 not cleared

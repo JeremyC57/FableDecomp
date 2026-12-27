@@ -1,0 +1,7 @@
+# leaf ??_GCLHFile@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer_00add5f0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFile@LHA@@UAE@XZ
+EQ	EQ	00add0e0	b,c	pickany	31	31	n	y	??_GCFile@LHA@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CFile@LHA@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CLHFile@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne_00add5f0@@YAPAXXZ

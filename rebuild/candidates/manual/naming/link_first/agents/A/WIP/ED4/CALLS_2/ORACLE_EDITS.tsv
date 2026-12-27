@@ -1,0 +1,6 @@
+address	field	old	new
+01229270	name	_global::Static_ResetRings_on_013ba89c_01229270	CTCBase::`dynamic atexit destructor for 'RegisteredTCs''
+0122a4d0	name	_global::Static_CThreadedFileManager_Destructor_on_013bc870_0122a4d0	CThreadedFile::`dynamic atexit destructor for 'Manager''
+01223d20	name	_static_init::g_CThreadedFileManager_013bc870	CThreadedFile::`dynamic initializer for 'Manager''
+0122a780	name	_global::Static_LTextTreeWalkThrough_Destructor_on_013ca828_0122a780	`dynamic atexit destructor for 'GDefStringTable''
+0122ae00	name	_global::Static_Release_on_0143bb3c_0122ae00	`dynamic atexit destructor for 'g_EmptyCString''

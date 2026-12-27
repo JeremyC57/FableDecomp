@@ -1,0 +1,11 @@
+# leaf ??1CProjectileWeapon@NCameraModes@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+EQ	EQ	004dcfbb	b,c	pickany	14	14	n	n	??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+EQ	EQ	00879620	b,c	strong	88	88	n	n	??0CProjectileWeapon@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MM@Z
+EQ	EQ	0087b640	b,c	pickany	30	30	n	n	??_GCProjectileWeapon@NCameraModes@@UAEPAXI@Z

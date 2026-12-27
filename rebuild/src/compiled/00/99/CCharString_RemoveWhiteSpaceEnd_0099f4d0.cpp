@@ -1,6 +1,6 @@
 // CCharString::RemoveWhiteSpaceEnd() -- strip trailing spaces, tabs, carriage returns and line feeds: find the last other character and, when it is not the last, replace the string with the substring up to it (an all-blank string is left untouched)
 // Grade: RELOCATION_MATCH -- GetLength() is written with a result local assigned in an if/else (`if (PStringData == 0) length = 0; else length = PStringData->StringLength; return length;`): VC7.1 then keeps the `xor eax,eax ; jmp` null arm and does not thread `length > 0` into a non-null proof, so the per-iteration GetText null test and the guard's [edx+4] re-read stay; the ternary/early-return forms thread (120v135), `length = 0; if (...)` gives 133, the inverted if/else 135v135 off by registers
-// Leaf: RemoveWhiteSpaceEnd
+// Leaf: ?RemoveWhiteSpaceEnd@CCharString@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0099F4D0, length 135 bytes.
 // Callees: CCharString::GetSubString(unsigned long, unsigned long) const @ 0x0099EC70 (hidden CCharString result in
 // the `push ecx` frame word), CCharString::UnassignString @ 0x0099E9B0 (in the inlined operator= and destructor); the
@@ -19,9 +19,10 @@ class CCharStringData { public:                      // 17 bytes
     long          NoRefs;                     // +0x0d
 };
 #pragma pack(pop)
-extern char g_EmptyCharString[];              // 0x0129AAF4
 
 class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 public:
     CCharStringData* PStringData;             // +0x00
     ~CCharString()                            // 0x0099EAE0, inlined
@@ -44,7 +45,7 @@ public:
     protected: void UnassignString(); public:                    // 0x0099E9B0
     CCharString GetSubString(unsigned long start, unsigned long count) const;   // 0x0099EC70
     unsigned long GetLength() const { unsigned long length; if (PStringData == 0) length = 0; else length = PStringData->StringLength; return length; }
-    const char* GetText() const { return PStringData == 0 ? g_EmptyCharString : PStringData->PData; }
+    const char* GetText() const { return PStringData == 0 ? &NullChar : PStringData->PData; }
     void RemoveWhiteSpaceBegin();
     void RemoveWhiteSpaceEnd();
 protected:

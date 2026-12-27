@@ -8,21 +8,8 @@
 // the single vtable store. The filter has no state to copy.
 // Slots: FableWin.pdb ??RCAnimFilterAnyGroup@@UBE_NABVCAnimationEntry@@@Z / ?Clone@... / ??_GCAnimFilterAnyGroup@@UAEPAXI@Z;
 //   the virtual destructor is declared after Clone so it takes slot 2, as in retail.
-class CAnimationEntry;
-
-class CAnimFilterBase {
-public:
-    virtual bool operator()(const CAnimationEntry& entry) const;   // slot 0 (the predicate)
-    virtual CAnimFilterBase* Clone() const;                         // slot 1
-    virtual ~CAnimFilterBase();                                     // slot 2 (scalar deleting destructor)
-};
-
-class CAnimFilterAnyGroup : public CAnimFilterBase {  // vtable 0x0127261C, sizeof == 4
-public:
-    CAnimFilterAnyGroup() { }
-    virtual bool operator()(const CAnimationEntry& entry) const;
-    virtual CAnimFilterBase* Clone() const;
-};
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "engine/CAnimFilterAnyGroup.h"
 
 CAnimFilterBase* CAnimFilterAnyGroup::Clone() const
 {

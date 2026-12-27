@@ -1,0 +1,14 @@
+C_BANK_CLASS_1 recut (26 Dec, 03:3x UTC) by t/mergekit.py: old patch merged on head + pk2 pk3 rv pk5 pkl3 pk4 pk7 ev am; 9 conflicts, resolved (6 src/hdr; tests 00c2c7e0 01213952 0121395a still have conflict marks).
+- 104 rows with own code (own.lst): 103 of the old kit + 00c094a0. All own functions EQUAL. 00c094a0 and 00c09380 stand on the shared CSoundSystem of libpk/CSoundSystemOwner.h: tables 012b1e24 (15) and
+  012b1c98 (17) whole; the names of the list's slots come with C_SYSTEM_LIST_1. Header changes beyond the old kit: Triggers is PKCEventTriggers* (include), CSoundSystemSetup A0/A4/A8 long.
+- The sample tables 012b32a0, 012b33c0, 012b3404 are whole here (no kit of their own is needed); the homes of all slots are rows of the kit.
+- TO DO: homes with old names in tables of the kit: CDriver 012b33f0 slots 00c1e280 00c1e300 00c1e4d0 00c1e570 00c1e500; 00c31230 (OnRecord). Take them in or name them.
+- unwind rows with a changed line: unw/ (old texts; let unwadd.py make them new). Test-only rows: 00c08b80 00c08c50 00c09110 00c09270 01213c1a.
+- links.sh, tabs.tsv done; obj_old by old.sh; then hand.sh, mkkit.sh, srcrebase/hdrrebase, pretrial.
+26 Dec 04:3x: mkkit done with DESTROYS.tsv and desc.py (rerun by mkkit). Unwind rows that a base kit edits first (01210a12 01210b1c 01210b24 01210bae..01210c13 01213952 0121395a): their patch part is empty now; at the last recut (all base kits landed)
+run mkkit again, and give DESTROYS lines for 01210a12 01210b1c 01210b24 01213952 0121395a if "comment is right already". No newhdr.txt (PKCBinaryDataWriterStream.h comes with C_PKTABLES_7). New flag rows: 00c0ffa0 00c1e230 (/EHsc, thin on 00c0ece0, 00c1e110), 00c0f4b0.
+26 Dec 11:20: 00c196a0 joins (main's reading of C_PKTABLES_4: it includes libpk/CSoundSystemOwner.h and must read m_items): src, all.lst, own.lst, part_rename.lst, handrun.out have it; CItem.h got FindItem under FABLE_RETAIL_CITEMDISPATCHER_FINDITEM in its LISTS form. README: say why (forced by the member's new name); 132 -> 133 own rows. redo.sh not run yet.
+26 Dec 11:40: CStreamSoundBank.h includes the landed libpk/CLoadLog.h, its own CLoadLog/CLoadMessage are gone (14 rows EQUAL; backup pm/bc_CStreamSoundBank.bak.h). hand.sh again for the rows with other names. SLookupEntry and SBankRequest are also in CScriptHost.h, which no file includes after the kit (check).
+  handrun.out has the two ??1CLoadLog lines (00c172f0 00c17640: UAE -> QAE, home 0x00C30940).
+26 Dec 11:37: A: yes to 00c196a0 and libpk/CLoadLog.h in C_BANK_CLASS_1. README there: no file of the kit includes both libpk/CLoadLog.h and libpk/CScriptHost.h (checked over all files). Load chain one text (00c17640) + 5 thin rows. Nothing else into that kit.
+26 Dec 11:39: redo.sh done with CLoadLog + 00c196a0; VT_GONE and model restored. Next: pretrial C_BANK_CLASS_1 (232 rows), then tests.

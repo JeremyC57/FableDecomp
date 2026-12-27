@@ -106,6 +106,11 @@ private:
     unsigned long CalculateLevel(float size) const;                                              // 0x00B91920
     void AddPrimitive(CEngineInternalPrimitiveBase& prim, const C2DVector& world_pos, float size);   // 0x00B93B30
 #endif
+#ifdef FABLE_RETAIL_CENGINESCENEMAP_ADDPRIMITIVE_CALL
+    // Opt-in (row 0x00B94D30 CEngineScene::AddPrimitive, which calls the private member at 0x00B94E04): the declaration alone, and the scene as friend.
+    friend class CEngineScene;
+    void AddPrimitive(CEngineInternalPrimitiveBase& prim, const C2DVector& world_pos, float size);   // 0x00B93B30
+#endif
     C2DBoxF Area;                                                                                // +0x04
     unsigned long MaxLevels;                                                                     // +0x14
     CArray<CCountedPointer<CEngineSceneGrid> > GridLevels;                                       // +0x18

@@ -1,0 +1,4 @@
+# leaf ?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayAnimation@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@ABV0@@Z
+EQ	EQ	0084ac70	b,c	pickany	30	30	n	y	??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z

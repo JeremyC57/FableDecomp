@@ -1,0 +1,23 @@
+??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1c00
+01210bd4.obj ??_7?$PKCTRList@VCStreamSoundBank@@@@6B@ retail 012b1c00 slots 16 OK notes 0
+  4 OK 00c09f10 ??_E?$PKCTRList@VCStreamSoundBank@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b1c40 starts here: its address is stored by the instruction at 00c09f4d
+??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1de0
+01210bd4.obj ??_7?$PKCTRUnkeyedList@VCStreamSoundBank@@@@6B@ retail 012b1de0 slots 17 OK notes 0
+  4 OK 00c0a530 ??_E?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b1e24 starts here: its address is stored by the instruction at 00c093a1
+??_7CSoundSystem@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1e24
+01210bd4.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 15 OK notes 0
+  14 OK 00c0a6b0 ??_ECSoundSystem@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b1e60 starts here: its address is stored by the instruction at 00c0a992
+??_7CSoundSystemList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1c98
+01210bd4.obj ??_7CSoundSystemList@@6B@ retail 012b1c98 slots 17 OK notes 0
+  4 OK 00c0a470 ??_ECSoundSystemList@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CSystem@LHA@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1a64
+01210bd4.obj ??_7CSystem@LHA@@6B@ retail 012b1a64 slots 15 OK notes 0
+  14 OK 00c09780 ??_ECSystem@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+  END next table 012b1aa0 starts here: its address is stored by the instruction at 00c09173
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+01210bd4.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

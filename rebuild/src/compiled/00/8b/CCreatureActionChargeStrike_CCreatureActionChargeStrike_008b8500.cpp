@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureAction_ChargeStrike@@QAE@AAVCThingCreatureBase@@0@Z
 // CCreatureAction_ChargeStrike::CCreatureAction_ChargeStrike(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008B8500, oracle length 58 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -8,27 +9,28 @@
 // the action code 150 (0x96) and a two-dword sound pair built zeroed on the stack by its inline
 // constructor; then this class's vtable (0x0127B06C, rtti-vtables.tsv).
 // One of 14 bodies of this shape.
-
-class CThingCreatureBase;
-class CThing;
-
-class CSoundPair { public:
-    long m_first;
-    long m_second;
-    CSoundPair() : m_first(0), m_second(0) { }
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
-};
-
-class CCreatureAction_ChargeStrike : public CCombatActionBase { public:
-    virtual void v00();
-    CCreatureAction_ChargeStrike(CThingCreatureBase* owner, CThing* thing);
-};
-
-CCreatureAction_ChargeStrike::CCreatureAction_ChargeStrike(CThingCreatureBase* owner, CThing* thing)
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_ChargeStrike.h"
+CCreatureAction_ChargeStrike::CCreatureAction_ChargeStrike(CThingCreatureBase& owner, CThingCreatureBase& thing)
     : CCombatActionBase(owner, thing, 150, CSoundPair())
 {
 }

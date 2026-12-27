@@ -1,0 +1,3 @@
+symbol	reason
+??0CCreatureAction_BanditKingStuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@J11@Z	respell_batch: the text census greps `CCreatureAction_BanditKingStuck::CCreatureAction_BanditKingStuck`, which also matches 1 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008C94D0
+??0CCreatureAction_BanditKingStuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@J11@Z	respell_batch: the text census greps `CCreatureAction_BanditKingStuck::CCreatureAction_BanditKingStuck`, which also matches 1 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008C94D0

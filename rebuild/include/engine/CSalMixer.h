@@ -80,9 +80,10 @@ public:
 protected:
  int* m_mixBufs[6];unsigned int m_headroomBits,m_nOutputChannels;int m_buffer[772];
 };
-class CSalMixerLimiter:public CSalMixer {
-public:
+class CSalMixerLimiter:public CSalMixer { public:
+#ifndef FABLE_RETAIL_CSALMIXERLIMITER_IMPLICIT_CTOR   // 0x00C3EFA0 is left to the compiler in the file that creates the mixers (CSalPlatform::CreateSw 0x00C3F9D0)
  CSalMixerLimiter();
+#endif
 #ifndef FABLE_RETAIL_CSALMIXER_CHANNEL_FRAME
  virtual ~CSalMixerLimiter();
 #endif
@@ -94,8 +95,7 @@ public:
 #endif
 private: CSalLimiter m_limiter[6];
 };
-class CSalMixerLimiterMMX:public CSalMixerLimiter {
-public:
+class CSalMixerLimiterMMX:public CSalMixerLimiter { public:
  virtual void MixFrameClear();
  virtual void MixFrame(const short*,int*,unsigned short);
  virtual void MixFrameFade(const short*,int*,unsigned short,short);

@@ -1,15 +1,6 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
-
-void __fastcall CLandscapeBackgroundPatch_dtor_00c33040(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
-
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c33040(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
+// CDefaultAudioFile::`scalar deleting destructor'(unsigned int) -- compiler-generated, slot 4 of the class table 0x012B4F4C: calls ~CDefaultAudioFile 0x00C33040
+// Leaf: ??_GCDefaultAudioFile@@UAEPAXI@Z
+// Naming (kit C_PKTABLES_1, 2026-12-25): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C33020, 30 bytes.
+// Thin row: the file of the constructor 0x00C32FC0, included below, emits the class table with this function; no code of its own.
+#include "../src/compiled/00/c3/CVtable012b4f4c_CVtable012b4f4c_00c32fc0.cpp"

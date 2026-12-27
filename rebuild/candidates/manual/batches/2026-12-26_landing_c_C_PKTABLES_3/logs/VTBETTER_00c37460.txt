@@ -1,0 +1,7 @@
+  NEW_OK ??_7CResourceWorldList@@6B@ 012b51f0
+  NEW_OK ??_7CTypedListBase@@6B@ 012b1ab0
+  BY_USE ??_7T@@6B@ means 012b1ab0 in this row: Fable.exe holds it where the function uses the table (HEAD binds 13 addresses)
+  GONE_OK ??_7T@@6B@ -> ??_7CTypedListBase@@6B@ 012b1ab0 in 00c37460
+  STOP NEW_WRONG ??_7?$PKCTRList@UCResourceWorld@@@@6B@: ??_7?$PKCTRList@UCResourceWorld@@@@6B@ retail 012b41d0 slots 16 BAD notes 0 | BINDING_BY_KIT 012b41d0: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b41d0 from the landed bindings; stored by the instruction at 00c2ae16 | BAD the address 012b41d0 is no landed class table: onl
+  STOP NEW_WRONG ??_7?$PKCTRUnkeyedList@UCResourceWorld@@@@6B@: ??_7?$PKCTRUnkeyedList@UCResourceWorld@@@@6B@ retail 012b5238 slots 17 BAD notes 0 | BINDING_BY_KIT 012b5238: HEAD binds no such name; HEAD's names of this address: none | BOUND 012b5238 from the landed bindings; stored by the instruction at 00c376e9 | BAD the address 012b5238 is no landed class tab
+VTBETTER 00c37460 tables compared: HEAD 0 of 1, now 4 of 4; cured or new 2, gone 1, stopping 2

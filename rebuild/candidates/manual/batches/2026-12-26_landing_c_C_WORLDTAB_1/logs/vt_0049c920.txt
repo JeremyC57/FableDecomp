@@ -1,0 +1,11 @@
+0049c920.obj ??_7CIDrawWorld@@6B@ retail 01238b78 slots 4 OK notes 0
+  3 OK 0049c920 ??_ECIDrawWorld@@UAEPAXI@Z ??_G bytes EQ (31)
+0049c920.obj ??_7CWorld@@6BCBaseClassNonCopyable@@@ retail 012390f0 slots 14 OK notes 0
+  BOUND 012390f0 from the landed bindings; stored by the instruction at 004a67e4, 004a6ab6
+  BASE CBaseClassNonCopyable@@ at offset 0 by the type descriptor
+  0 OK 004ae8d0 ??_ECWorld@@UAEPAXI@Z ??_G by name
+0049c920.obj ??_7CWorld@@6BCIDrawWorld@@@ retail 012390dc slots 4 OK notes 0
+  BOUND 012390dc from the landed bindings; stored by the instruction at 004a67ea, 004a6abc
+  BASE CIDrawWorld@@ at offset 4 by the type descriptor
+  3 OK 004ae8a0 ??_ECWorld@@W3AEPAXI@Z ??_G by name
+GATE2 OK

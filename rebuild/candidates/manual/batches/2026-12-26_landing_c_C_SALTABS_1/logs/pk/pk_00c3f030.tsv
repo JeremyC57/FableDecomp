@@ -1,0 +1,13 @@
+# leaf ??1CSalMixerLimiter@@UAE@XZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??3@YAXPAX0@Z
+EQ_AMBIG	EQ	00c3efa0	b,c	pickany	95	95	n	n	??0CSalMixerLimiter@@QAE@XZ
+EQ_AMBIG	NEQ	012151a0	c	pickany	95	8	n	n	??0CSalMixerLimiter@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L733
+EQ	EQ	01215188	a2	static	10	-	n	n	__ehhandler$??0CSalMixerLimiter@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	59	-	n	n	?BuildOne@?A0x16ab2547@@YAPAVCSalMixerLimiter@@PAX@Z
+NOADDR	NOADDR	-	-	static	17	-	n	n	$L751
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?BuildOne@?A0x16ab2547@@YAPAVCSalMixerLimiter@@PAX@Z
+EQ	EQ	00c3f090	b,c	pickany	30	30	n	n	??_GCSalMixerLimiter@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L769
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CSalMixerLimiter@@UAE@XZ

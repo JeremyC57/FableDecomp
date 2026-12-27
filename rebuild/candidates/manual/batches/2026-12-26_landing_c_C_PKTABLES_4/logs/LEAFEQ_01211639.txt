@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L1712 in HEAD, $L2014 in new, at section 1 (.text$x) +0xb
+LEAFEQ_EH map line used: ??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z -> ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+LEAFEQ_EH map line used: ??0CSoundEventSet@@QAE@MMM@Z -> ??0CSoundEventSet@@QAE@JJJ@Z
+LEAFEQ_EH map line used: ??0CVtable_012b401c@@QAE@PAX@Z -> ??0CStreamLoadQueue@@QAE@PAUCSoundEventManager@@@Z
+LEAFEQ_EH map line used: ??0CVtable_012b4030@@QAE@PAX@Z -> ??0CStreamCompletionQueue@@QAE@PAUCSoundEventManager@@@Z
+LEAFEQ_EH map line used: __ehhandler$??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z -> __ehhandler$??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 507 bytes, 2 tied and 0 named sections, 155 bytes, 32 relocations, 5 map lines used)

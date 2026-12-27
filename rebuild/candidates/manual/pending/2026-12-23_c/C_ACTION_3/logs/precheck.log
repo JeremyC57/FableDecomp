@@ -1,0 +1,51 @@
+[step 0] 23:17:14 +0s
+[step 0b] 23:17:25 +11s
+[step 0e] 23:17:27 +13s
+header snapshot: 118 staged sources / tests (0 new); HDR_AS_HEAD 117 rows
+[step 1] 23:17:29 +15s
+include_gate: 118 changed path(s), 38 includer line(s) (0 not carried, 0 flags_differ); 38 src/compiled include(s) checked in 273 file(s)
+placeholder_gate: 153 staged files, 0 new placeholder identifiers
+[step 1e] 23:17:40 +26s
+header policy: 118 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 23:17:41 +27s
+oracle edits 0
+rows: 0; owners: 119
+[step 2] 23:17:41 +27s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 23:17:44 +30s
+strict headers: 119 rows, 117 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 119 owners, 0 the regrade refuses
+[step 3] 23:17:46 +32s
+table lines 58 to apply; 0 adds already in the table
+{'rewitness': 5, 'delete': 5, 'add': 48} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 23 replaced (in-place rows) 95
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 737, now 737; widened or new 0
+respelt selves 69; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3b] 23:17:47 +33s
+# residual binders: 0
+[step 8] 23:18:05 +51s
+moves 50 expected 50
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 23:18:19 +65s
+KIT_C_ACTION_3_PRECHECK_PASS (steps 1 to 4 only; the result of the whole pre-check is the last line)
+== steps 3d, 5, 4c, 4d, 6b, 6 and 7b
+steps 1 to 4: KIT_C_ACTION_3_PRECHECK_PASS
+3d:   ?Clone@CCreatureAction_PlayCombatAnimationWithLooking@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+step 5 ahead: rows 119, stops 0
+4c: CALLTARGETS C_ACTION_3: 655 references, 0 BAD, 0 BAD VALUE, 32 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+4d: ROWDATA C_ACTION_3: 119 rows read, 36 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 69 new selves (orphan cache census)
+strong-definition pre-check: 119 row objects, 292 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 69 new selves (0 homes define no copy, 0 anonymous-namespace), 8107 candidate objects read (27 landed compiled, 0 not compilable), 39 define the self: 39 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies li
+cp: cannot stat '$S/codex_review/kits/C_ACTION_3/logs/vt_*.expected': No such file or directory
+6: 119 rows pass, 0 stop
+7b:  OK
+PRE6 OK C_ACTION_3 23:26:53

@@ -9,8 +9,8 @@
 //   (overlay opt-in _ISRUNNABLELEAF) on engine/CAIStateGroup_CreatureUseCoverBase.h, engine/CAIStateGroupBase.h (GetWorld 0x008FCFC0,
 //   PBrain +4), engine/CAIBrain.h (Creature +0x18), engine/CThing.h's PeekTC<T> (const CVectorMap::LowerBound 0x004365B0) and
 //   engine/ThingAlive.h's IS_THING_ALIVE, in place of the local CThing / CVectorMap / CAIStateGroupBase / CTCCarrying / CTCWeapon models.
-// Callees: NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon @0x00982890 (temporary vtable 0x0128FFD4; the module models below
-//   are kept as landed: no shared header declares them); CBaseIntelligentPointer::GetPItem @0x00A01B50; IsInMeleeWithCombatWheelAttackers
+// Callees: NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon @0x00982890 (slot 0 of the temporary's vtable 0x0128FFD4;
+//   engine/NCreatureAI_CIsRunnableModuleBase.h); CBaseIntelligentPointer::GetPItem @0x00A01B50; IsInMeleeWithCombatWheelAttackers
 //   @0x00979910 (anonymous namespace, NF59); CTCCarrying::GetThingInPrimarySlot @0x006A1440; CTCWeapon::IsProjectileWeapon @0x005DAA40.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
@@ -61,21 +61,11 @@ namespace {
 bool __fastcall IsInMeleeWithCombatWheelAttackers(const CThingCreatureBase& creature);   // 0x00979910
 }
 
-namespace NCreatureAI {
-struct __declspec(novtable) CIsRunnableModule {
-    CWorld* World; CThing* Creature;
-    CIsRunnableModule(CWorld* world, CThing* creature) : World(world), Creature(creature) { }
-    virtual bool IsRunnable() const = 0;
-};
-struct CIsRunnableModuleCarryingProjectileWeapon : CIsRunnableModule {
-    CIsRunnableModuleCarryingProjectileWeapon(CWorld* world, CThing* creature) : CIsRunnableModule(world, creature) { }
-    virtual bool IsRunnable() const;
-};
-}
+#include "engine/NCreatureAI_CIsRunnableModuleBase.h"
 
 bool CAIStateGroup_CreatureTakeCover::IsRunnableLeaf()
 {
-    if (NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon(&GetWorld(), (CThing*)PBrain->Creature).IsRunnable()
+    if (NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon(GetWorld(), *PBrain->Creature).IsSatisfied()
         && IS_THING_ALIVE(PTargetThing)
         && !IsInMeleeWithCombatWheelAttackers(*static_cast<const CThingCreatureBase*>(PTargetThing.GetPItem())))
     {

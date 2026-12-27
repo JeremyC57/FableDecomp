@@ -125,6 +125,16 @@ public:
  // 0x005BD1CF (the def's NumberOfSlots). Declaration only.
  long GetNumberOfSlots() const;                                                                // 0x005BD1CF
 #endif
+#ifdef FABLE_RETAIL_CCATEGORY_ONKILL
+ // Opt-in (account C, 2026-12-27; rows 0x005BC754 / 0x005BC9C8): Ego_r.pdb + FableWin.pdb ?OnKill@CCategory@NInventory@@QAEXXZ (public), out of
+ // line at 0x005BC754. Declaration only.
+ void OnKill();                                                                                // 0x005BC754
+#endif
+#ifdef FABLE_RETAIL_CCATEGORY_ONINVENTORYCLOSE
+ // Opt-in (account C, 2026-12-27; row 0x005BD597 CTCInventoryBase::CloseInventory): ?OnInventoryClose@CCategory@NInventory@@QAEXXZ (public) in
+ // Ego_d.pdb, Ego_r.pdb and FableWin.pdb. Inline and empty in retail: the loop of 0x005BD597 has no call and no code for it.
+ void OnInventoryClose() { }
+#endif
 #ifdef FABLE_RETAIL_CCATEGORY_SETQUESTPERSISTENT
  // Opt-in (row 0x005BCA05): Ego_r.pdb (0x0061F5F4) + FableWin.pdb ?SetQuestPersistentFlagForItems@CCategory@NInventory@@QAEX_N@Z, out of line at
  // 0x005BC7A6. Declaration only.

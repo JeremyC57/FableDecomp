@@ -1,4 +1,4 @@
-// EH unwind funclet @ 0x01212D26 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
+// EH unwind funclet @ 0x01212D26 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
 // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
 // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x7a of the parent's
 // block and is produced by the parent's translation unit, included below (no code of its own).

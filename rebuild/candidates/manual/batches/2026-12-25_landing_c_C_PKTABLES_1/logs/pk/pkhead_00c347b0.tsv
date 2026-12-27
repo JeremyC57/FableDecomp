@@ -1,0 +1,7 @@
+# leaf ?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CWADFile_00c347b0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CWADFile_00c347b0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CChunkedFileChunk_00c347b0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CChunkedFileChunk_00c347b0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L360
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z

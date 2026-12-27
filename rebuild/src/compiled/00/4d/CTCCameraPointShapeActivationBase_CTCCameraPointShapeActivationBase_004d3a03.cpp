@@ -1,4 +1,3 @@
-#pragma optimize("s",on)
 // CTCCameraPointShapeActivationBase::CTCCameraPointShapeActivationBase(CThing&) -- base CTCCameraPointDefinitionBase(argument) then this class's vtable
 // Leaf: ??0CTCCameraPointShapeActivationBase@@QAE@AAVCThing@@@Z
 // Respelled 2026-11-16: CTCCameraPointDefinitionBase(CThing&) (0x0075C180, as Ego_r.pdb and FableWin.pdb spell it); this constructor too (FableWin.pdb).
@@ -10,17 +9,11 @@
 // One-argument constructor of a polymorphic class that only forwards the argument to its base
 // constructor @ 0x0075C180; the compiler then stores this class's vtable (0x0123AEDC, named
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
-class CThing;
-
-struct CTCCameraPointDefinitionBase {
-    virtual void v00();
-    CTCCameraPointDefinitionBase(CThing& argument);            // 0x0075C180
-};
-
-struct CTCCameraPointShapeActivationBase : CTCCameraPointDefinitionBase {
-    virtual void v00();
-    CTCCameraPointShapeActivationBase(CThing& argument);
-};
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_VT_CTCCAMERAPOINT
+#include "engine/CTCCameraPointGeneralCase.h"   // the base class with every virtual function
+class CCharString;
 
 CTCCameraPointShapeActivationBase::CTCCameraPointShapeActivationBase(CThing& argument)
     : CTCCameraPointDefinitionBase(argument)

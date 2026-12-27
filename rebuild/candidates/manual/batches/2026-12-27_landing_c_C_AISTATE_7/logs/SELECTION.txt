@@ -1,0 +1,22 @@
+SELECTION_CHANGE 008fda2e NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@UAEPAXI@Z
+SELECTION_CHANGE 008fdac8 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_StayNearSchool@@QAE@XZ
+SELECTION_CHANGE 008fe006 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAIStateGroupBehaviourBase@@UAE@XZ
+SELECTION_CHANGE 008ff0e4 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionReactToUnconsciousPerson@@QAE@XZ
+SELECTION_CHANGE 008ff108 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_MinionReactToUnconsciousPerson@@UAEPAXI@Z
+SELECTION_CHANGE 008ff12e NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionReactToEnemy@@QAE@XZ
+SELECTION_CHANGE 008ff152 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_MinionReactToEnemy@@UAEPAXI@Z
+SELECTION_CHANGE 008ff2fe NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z
+SELECTION_CHANGE 009002a5 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_SellToBuyer@@QAE@XZ
+SELECTION_CHANGE 0090095d NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionBehaviourGreetCreature@@QAE@XZ
+SELECTION_CHANGE 00900981 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_MinionBehaviourGreetCreature@@UAEPAXI@Z
+SELECTION_CHANGE 009009a7 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroupBehaviourBase@@QAE@XZ
+SELECTION_CHANGE 009009ce NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z
+SELECTION_CHANGE 00900a6d NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionReactToBurglary@@QAE@XZ
+SELECTION_CHANGE 00900a91 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_MinionReactToBurglary@@UAEPAXI@Z
+SELECTION_CHANGE 009010c4 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_BoastingCrowdMember@@QAE@XZ
+SELECTION_CHANGE 009010e8 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_BoastingCrowdMember@@UAEPAXI@Z
+SELECTION_CHANGE 0090181d NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_SleepOnFloor@@QAE@XZ
+SELECTION_CHANGE 00901841 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_SleepOnFloor@@UAEPAXI@Z
+SELECTION_CHANGE 00902825 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAIStateGroup_MinionBehaviourSad@@QAE@XZ
+SELECTION_CHANGE 0090284d NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z
+SELECTION_CHANGE summary: 75 rows measured, 54 unchanged, 21 changed, 0 not measured

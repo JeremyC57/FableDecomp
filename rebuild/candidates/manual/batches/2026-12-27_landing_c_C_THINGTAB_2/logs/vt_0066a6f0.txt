@@ -1,0 +1,3 @@
+0066a6f0.obj ??_7CThingCreatureBase@@6B@ retail 0125ac0c slots 90 OK notes 0
+  0 OK 0066a6f0 ??_ECThingCreatureBase@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

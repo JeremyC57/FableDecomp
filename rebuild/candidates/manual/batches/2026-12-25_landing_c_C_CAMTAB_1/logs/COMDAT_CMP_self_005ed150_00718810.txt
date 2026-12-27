@@ -1,0 +1,10 @@
+selection	2	2	same
+size	55	55	same
+value	0	0	same
+bytes	1db9a3934d0b635772d52f171700651a5173323f	1db9a3934d0b635772d52f171700651a5173323f	same
+relocs	4	4	same
+  reloc	+a	type 6	??_7CScriptModuleBase@NCameraModes@@6B@
+  reloc	+15	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+1d	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+2a	type 20	??3@YAXPAX@Z
+IDENTICAL

@@ -1,0 +1,3 @@
+?AddBlockArea@CSimpleMemoryPool@@QAEXPAUCMemoryBlock@@@Z
+?AddFreeArea@CSimpleMemoryPool@@QAEXPAUCArea@@K@Z
+?DeleteBlocks@CSimpleMemoryPool@@QAEXXZ

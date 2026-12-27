@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	0066a760	rtti_identified	->	agree_pdb	1	??_GCCombatAction_GenericResponseToDrain@@UAEPAXI@Z
+MOVE	0066a880	rtti_identified	->	agree_pdb	1	?Clone@CCombatAction_GenericResponseToDrain@@UBEPAVCCreatureActionBase@@XZ
+MOVE	00693dc0	split_unknown	->	agree_pdb	1	??0CCreatureActionBase@@IAE@JJ@Z
+MOVE	008561c0	split_unknown	->	agree_pdb	1	?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ
+MOVE	00857e40	split_fixable	->	agree_pdb	1	??0CCombatActionBase@@IAE@J@Z
+MOVE	00857f30	split_fixable	->	agree_pdb	1	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z
+MOVE	00880080	rtti_identified	->	agree_pdb	1	??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z
+MOVE	008800a0	rtti_identified	->	agree_pdb	1	??_GCCombatAction_StabThing@@UAEPAXI@Z
+MOVE	008cbca0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_SummonerFlameSlice@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+MOVE	00962920	agree_unverified	->	agree_pdb	1	??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

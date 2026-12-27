@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+0076df90.obj : error LNK2005: "long __fastcall Compare(char const *,char const *)" (?Compare@@YIJPBD0@Z) already defined in 004b9250.obj
+00d91320.obj : error LNK2005: "long __fastcall Compare(char const *,char const *)" (?Compare@@YIJPBD0@Z) already defined in 004b9250.obj
+0122a5e0.obj : error LNK2005: "public: static class CCharString CCharString::NullString" (?NullString@CCharString@@2V1@A) already defined in 01223ec0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_e4_E4_CALLS_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

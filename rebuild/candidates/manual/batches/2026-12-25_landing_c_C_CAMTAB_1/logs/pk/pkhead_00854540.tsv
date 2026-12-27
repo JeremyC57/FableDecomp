@@ -1,0 +1,20 @@
+# leaf ??_GCScriptModuleUseLamp@NCameraModes@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CBaseIntelligentPointer@@QAE@ABV0@@Z
+NEQ_AMBIG	NEQ	004a9730	b,c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG	NEQ	006a2ba0	c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG	NEQ	0080dec0	c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NEQ_AMBIG	NEQ	0080e1a0	c	pickany	27	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	0049cf80	b,c	pickany	43	43	n	n	??0CRightHandedSet@@QAE@ABV0@@Z
+NEQ	NEQ	00a01c50	c	pickany	30	72	n	n	??_GCBaseIntelligentPointer@@UAEPAXI@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ	NEQ	00654d58	b,c	pickany	27	37	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
+EQ	EQ	0048a4f0	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	144	-	n	n	??0CScriptModuleBase@NCameraModes@@QAE@ABV01@@Z
+NEQ	NEQ	005ed150	b,c	pickany	30	55	n	n	??_GCScriptModuleBase@NCameraModes@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CScriptModuleSelfTerminateBase@NCameraModes@@QAE@ABV01@@Z
+NEQ	NEQ	00854410	b,c	pickany	30	55	n	n	??_GCScriptModuleSelfTerminateBase@NCameraModes@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	217	-	n	n	??0CScriptModuleUseLamp@NCameraModes@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	strong	33	-	n	n	?EmitCScriptModuleUseLampDeletingDestructor@@YAPAVCScriptModuleBase@NCameraModes@@ABVCScriptModuleUseLamp@2@@Z

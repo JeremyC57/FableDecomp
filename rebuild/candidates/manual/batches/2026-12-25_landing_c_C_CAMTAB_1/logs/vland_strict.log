@@ -1,0 +1,149 @@
+addr       parity           behav  name
+0056cf20   RELOCATION_MATCH PASS   StdList_Clear_0056cf20
+0056e2d0   RELOCATION_MATCH PASS   ~CCameraPointModeBase
+005ed240   RELOCATION_MATCH PASS   CScriptModuleTavernGame
+0069de00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0069e060   MATCH            PASS   GetObservedThingCurrentMeshHeight
+00718810   WARN STANDIN_LEAF ??_GCScriptModuleGoToLookAt@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CScriptModuleGoToLookAt::`scalar_deleting_destructor'; names another function)
+00718810   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0084fc20   WARN STANDIN_LEAF ??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z (catalog CSubComponentBase::ScalarDeletingDestructor; names another function)
+0084fc20   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00850580   RELOCATION_MATCH PASS   CPhysicsLeaf
+00852510   RELOCATION_MATCH PASS   CScriptModuleTransitionBetweenPoints
+00852d90   RELOCATION_MATCH PASS   CScriptModuleTransitionBetweenPoints
+00853830   RELOCATION_MATCH PASS   Update
+008543b0   MATCH            PASS   GetModuleFOV
+00854500   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008545b0   WARN STANDIN_LEAF ??_GCScriptModuleFullTransition@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CScriptModuleFullTransition::`scalar_deleting_destructor'; names another function)
+008545b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0085ca40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00873490   WARN STANDIN_LEAF ??_GCZTargetNew@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CZTargetNew::`scalar_deleting_destructor'; names another function)
+00873490   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00873a10   RELOCATION_MATCH PASS   CSimplePointBase
+00874cc0   RELOCATION_MATCH PASS   StdList_Clear_00874cc0
+0087b660   RELOCATION_MATCH PASS   ~CProjectileWeapon
+008aaef0   RELOCATION_MATCH PASS   CScriptModuleDollyThing
+
+WINS: 20
+  0056cf20 RELOCATION_MATCH _global::??1?$_List_base@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@QAE@XZ
+  0056e2d0 RELOCATION_MATCH NCameraModes::CCameraPointModeBase::??1CCameraPointModeBase@NCameraModes@@MAE@XZ
+  005ed240 RELOCATION_MATCH NCameraModes::CScriptModuleTavernGame::??0CScriptModuleTavernGame@NCameraModes@@QAE@ABVC3DVector@@0@Z
+  0069de00 RELOCATION_MATCH NCameraModes::CStringAndCageBase::??_GCStringAndCageBase@NCameraModes@@UAEPAXI@Z
+  0069e060 MATCH NCameraModes::CScriptedControl::?GetObservedThingCurrentMeshHeight@CScriptedControl@NCameraModes@@UBEMXZ
+  00718810 RELOCATION_MATCH NCameraModes::CScriptModuleGoToLookAt::??_GCScriptModuleGoToLookAt@NCameraModes@@UAEPAXI@Z
+  0084fc20 RELOCATION_MATCH CSubComponentBase::??_GCSubComponentBase@NCameraModes@@UAEPAXI@Z
+  00850580 RELOCATION_MATCH NCameraModes::CPhysicsLeaf<NCameraModes::CPhysicsTargetModelGoTo,NCameraModes::CPhysicsForceModelGotoOutsideSimple,NCameraModes::CPhysicsCoordCartesian>::??0?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
+  00852510 RELOCATION_MATCH NCameraModes::CScriptModuleTransitionBetweenPoints::??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVC3DVector@@000JM@Z
+  00852d90 RELOCATION_MATCH NCameraModes::CScriptModuleTransitionBetweenPoints::??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVCThing@@ABVC3DVector@@1JM@Z
+  00853830 RELOCATION_MATCH NCameraModes::CScriptModuleOpenChest::?Update@CScriptModuleOpenChest@NCameraModes@@UAEXXZ
+  008543b0 MATCH NCameraModes::CScriptModuleSpline::?GetModuleFOV@CScriptModuleSpline@NCameraModes@@UBE_NAAM@Z
+  00854500 RELOCATION_MATCH NCameraModes::CScriptModuleOpenChest::??_GCScriptModuleOpenChest@NCameraModes@@UAEPAXI@Z
+  008545b0 RELOCATION_MATCH NCameraModes::CScriptModuleFullTransition::??_GCScriptModuleFullTransition@NCameraModes@@UAEPAXI@Z
+  0085ca40 RELOCATION_MATCH NCameraModes::CPhysicsLeaf<NCameraModes::CPhysicsTargetModelGoTo, NCameraModes::CPhysicsForceModelRigid, NCameraModes::CPhysicsCoordRigid>::??_G?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@UAEPAXI@Z
+  00873490 RELOCATION_MATCH NCameraModes::CZTargetNew::??_GCZTargetNew@NCameraModes@@UAEPAXI@Z
+  00873a10 RELOCATION_MATCH NCameraModes::CSimplePointBase::??0CSimplePointBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z
+  00874cc0 RELOCATION_MATCH _global::??1?$_List_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+  0087b660 RELOCATION_MATCH NCameraModes::CProjectileWeapon::??1CProjectileWeapon@NCameraModes@@UAE@XZ
+  008aaef0 RELOCATION_MATCH NCameraModes::CScriptModuleDollyThing::??0CScriptModuleDollyThing@NCameraModes@@QAE@PAVCThing@@ABVC3DVector@@AAM@Z
+addr       parity           behav  name
+0056d6e0   WARN RELOC_NAME: ??1?$_List_base@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@QAE@XZ -> 0056cf20 labelled '_global::StdList_Clear_0056cf20'
+0056d6e0   WARN STANDIN_LEAF ??1CPhysicsState@NCameraModes@@QAE@XZ (catalog std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>; names another function)
+0056d6e0   RELOCATION_MATCH PASS   CRegisteredMusicEntry>_>
+0056e3e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005ed420   WARN STANDIN_LEAF ??_GCScriptModuleTavernGame@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CScriptModuleTavernGame::`scalar_deleting_destructor'; names another function)
+005ed420   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0069de30   RELOCATION_MATCH PASS   CStringAndCage
+0069e6b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007ab450   RELOCATION_MATCH PASS   CScriptModuleCameraOnAStick
+0084fcf0   RELOCATION_MATCH PASS   CPhysicsTargetModelGoTo
+00850670   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00852710   RELOCATION_MATCH PASS   CScriptModuleSpline
+00852e10   RELOCATION_MATCH PASS   CScriptModuleFOVZoomStayRelative
+008539c0   RELOCATION_MATCH PASS   OnInitLeaf
+00854450   WARN STANDIN_LEAF ??_GCScriptModuleTransitionBetweenPoints@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CScriptModuleTransitionBetweenPoints::`scalar_deleting_destructor'; names another function)
+00854450   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00854540   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008545d0   WARN STANDIN_LEAF ??_GCScriptModuleSpline@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CScriptModuleSpline::`scalar_deleting_destructor'; names another function)
+008545d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00873200   RELOCATION_MATCH PASS   Alloc
+008734c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00873b20   WARN STANDIN_LEAF ??_GCSimplePointBase@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CSimplePointBase::`scalar_deleting_destructor'; names another function)
+00873b20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00874e70   WARN RELOC_NAME: ??1?$_List_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ -> 00874cc0 labelled '_global::StdList_Clear_00874cc0'
+00874e70   WARN STANDIN_LEAF ??_GCPCMouseLook@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CPCMouseLook::`scalar_deleting_destructor'; names another function)
+00874e70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008aae80   RELOCATION_MATCH PASS   CScriptModuleDolly
+008aaf30   WARN STANDIN_LEAF ??_GCScriptModuleDollyThing@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CScriptModuleDollyThing::`scalar_deleting_destructor'; names another function)
+008aaf30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 20
+  0056d6e0 RELOCATION_MATCH _Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::??1CPhysicsState@NCameraModes@@QAE@XZ
+  0056e3e0 RELOCATION_MATCH NCameraModes::CSnapToPoint::??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z
+  005ed420 RELOCATION_MATCH NCameraModes::CScriptModuleTavernGame::??_GCScriptModuleTavernGame@NCameraModes@@UAEPAXI@Z
+  0069de30 RELOCATION_MATCH NCameraModes::CStringAndCage::??0CStringAndCage@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z
+  0069e6b0 RELOCATION_MATCH NCameraModes::CStringAndCage::??_GCStringAndCage@NCameraModes@@UAEPAXI@Z
+  007ab450 RELOCATION_MATCH NCameraModes::CScriptModuleCameraOnAStick::??0CScriptModuleCameraOnAStick@NCameraModes@@QAE@PAVCThing@@ABVC3DVector@@1@Z
+  0084fcf0 RELOCATION_MATCH NCameraModes::CPhysicsTargetModelGoTo::??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
+  00850670 RELOCATION_MATCH NCameraModes::CPhysicsLeaf<NCameraModes::CPhysicsTargetModelGoTo, NCameraModes::CPhysicsForceModelGotoOutsideSimple, NCameraModes::CPhysicsCoordCartesian>::??_G?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@UAEPAXI@Z
+  00852710 RELOCATION_MATCH NCameraModes::CScriptModuleSpline::??0CScriptModuleSpline@NCameraModes@@QAE@JJ@Z
+  00852e10 RELOCATION_MATCH NCameraModes::CScriptModuleFOVZoomStayRelative::??0CScriptModuleFOVZoomStayRelative@NCameraModes@@QAE@V?$CIntelligentPointer@VCThing@@@@ABVC3DVector@@11MJ_N@Z
+  008539c0 RELOCATION_MATCH NCameraModes::CScriptModuleUseLamp::?OnInitLeaf@CScriptModuleUseLamp@NCameraModes@@MAEXXZ
+  00854450 RELOCATION_MATCH NCameraModes::CScriptModuleTransitionBetweenPoints::??_GCScriptModuleTransitionBetweenPoints@NCameraModes@@UAEPAXI@Z
+  00854540 RELOCATION_MATCH NCameraModes::CScriptModuleUseLamp::??_GCScriptModuleUseLamp@NCameraModes@@UAEPAXI@Z
+  008545d0 RELOCATION_MATCH NCameraModes::CScriptModuleSpline::??_GCScriptModuleSpline@NCameraModes@@UAEPAXI@Z
+  00873200 RELOCATION_MATCH NCameraModes::CZTargetNew::CZTargetNewInit::?Alloc@CZTargetNewInit@CZTargetNew@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+  008734c0 RELOCATION_MATCH NCameraModes::CSACCombat::??_GCSACCombat@NCameraModes@@UAEPAXI@Z
+  00873b20 RELOCATION_MATCH NCameraModes::CSimplePointBase::??_GCSimplePointBase@NCameraModes@@UAEPAXI@Z
+  00874e70 RELOCATION_MATCH NCameraModes::CPCMouseLook::??_GCPCMouseLook@NCameraModes@@UAEPAXI@Z
+  008aae80 RELOCATION_MATCH NCameraModes::CScriptModuleDolly::??0CScriptModuleDolly@NCameraModes@@QAE@ABVC3DVector@@0AAM@Z
+  008aaf30 RELOCATION_MATCH NCameraModes::CScriptModuleDollyThing::??_GCScriptModuleDollyThing@NCameraModes@@UAEPAXI@Z
+addr       parity           behav  name
+0056e1f0   WARN STANDIN_LEAF ??_GCBase@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CBase::`scalar_deleting_destructor'; names another function)
+0056e1f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005ed0e0   MATCH            PASS   IsFinished
+00637830   WARN STANDIN_LEAF ??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CMoveOnCylinder::`scalar_deleting_destructor'; names another function)
+00637830   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0069df50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0069e700   WARN STANDIN_LEAF ??_GCScriptedControl@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CScriptedControl::`scalar_deleting_destructor'; names another function)
+0069e700   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007ab4b0   WARN STANDIN_LEAF ??_GCScriptModuleCameraOnAStick@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CScriptModuleCameraOnAStick::`scalar_deleting_destructor'; names another function)
+007ab4b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008500b0   WARN STANDIN_LEAF ??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CPhysicsTargetModelGoTo::scalardeletingdestructor; names another function)
+008500b0   RELOCATION_MATCH PASS   scalardeletingdestructor
+008524c0   RELOCATION_MATCH PASS   CScriptModuleTransitionBetweenPoints
+00852d10   RELOCATION_MATCH PASS   CScriptModuleGoToLookAt
+00853670   RELOCATION_MATCH PASS   OnInitLeaf
+00853ba0   RELOCATION_MATCH PASS   Update
+008544c0   WARN STANDIN_LEAF ??_GCScriptModuleFOVZoomStayRelative@NCameraModes@@UAEPAXI@Z (catalog CScriptModuleFOVZoomStayRelative_CompositeScalarDeletingDestructor; names another function)
+008544c0   RELOCATION_MATCH PASS   CScriptModuleFOVZoomStayRelative_CompositeScalarDeletingDestructor
+00854580   WARN STANDIN_LEAF ??_GCScriptModuleOpenGate@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CScriptModuleOpenGate::`scalar_deleting_destructor'; names another function)
+00854580   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0085c950   RELOCATION_MATCH PASS   CPhysicsLeaf
+008733d0   RELOCATION_MATCH PASS   CSACCombat
+008738f0   RELOCATION_MATCH PASS   Alloc
+00873b40   WARN STANDIN_LEAF ??_GCFirstPerson@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CFirstPerson::`scalar_deleting_destructor'; names another function)
+00873b40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0087b640   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008aaed0   WARN STANDIN_LEAF ??_GCScriptModuleDolly@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CScriptModuleDolly::`scalar_deleting_destructor'; names another function)
+008aaed0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 19
+  0056e1f0 RELOCATION_MATCH NCameraModes::CBase::??_GCBase@NCameraModes@@UAEPAXI@Z
+  005ed0e0 MATCH NCameraModes::CScriptModuleBase::?IsFinished@CScriptModuleBase@NCameraModes@@UBE_NXZ
+  00637830 RELOCATION_MATCH NCameraModes::CMoveOnCylinder::??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z
+  0069df50 RELOCATION_MATCH NCameraModes::CFixedDolly::??_GCFixedDolly@NCameraModes@@UAEPAXI@Z
+  0069e700 RELOCATION_MATCH NCameraModes::CScriptedControl::??_GCScriptedControl@NCameraModes@@UAEPAXI@Z
+  007ab4b0 RELOCATION_MATCH NCameraModes::CScriptModuleCameraOnAStick::??_GCScriptModuleCameraOnAStick@NCameraModes@@UAEPAXI@Z
+  008500b0 RELOCATION_MATCH NCameraModes::CPhysicsTargetModelGoTo::??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z
+  008524c0 RELOCATION_MATCH NCameraModes::CScriptModuleTransitionBetweenPoints::??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVC3DVector@@00JM@Z
+  00852d10 RELOCATION_MATCH NCameraModes::CScriptModuleGoToLookAt::??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@ABVCThing@@@Z
+  00853670 RELOCATION_MATCH NCameraModes::CScriptModuleOpenChest::?OnInitLeaf@CScriptModuleOpenChest@NCameraModes@@MAEXXZ
+  00853ba0 RELOCATION_MATCH NCameraModes::CScriptModuleUseLamp::?Update@CScriptModuleUseLamp@NCameraModes@@UAEXXZ
+  008544c0 RELOCATION_MATCH NCameraModes::CScriptModuleFOVZoomStayRelative::??_GCScriptModuleFOVZoomStayRelative@NCameraModes@@UAEPAXI@Z
+  00854580 RELOCATION_MATCH NCameraModes::CScriptModuleOpenGate::??_GCScriptModuleOpenGate@NCameraModes@@UAEPAXI@Z
+  0085c950 RELOCATION_MATCH NCameraModes::CPhysicsLeaf<NCameraModes::CPhysicsTargetModelGoTo,NCameraModes::CPhysicsForceModelRigid,NCameraModes::CPhysicsCoordRigid>::??0?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
+  008733d0 RELOCATION_MATCH NCameraModes::CSACCombat::??0CSACCombat@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z
+  008738f0 RELOCATION_MATCH NCameraModes::CFirstPerson::CFirstPersonInit::?Alloc@CFirstPersonInit@CFirstPerson@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+  00873b40 RELOCATION_MATCH NCameraModes::CFirstPerson::??_GCFirstPerson@NCameraModes@@UAEPAXI@Z
+  0087b640 RELOCATION_MATCH NCameraModes::CProjectileWeapon::??_GCProjectileWeapon@NCameraModes@@UAEPAXI@Z
+  008aaed0 RELOCATION_MATCH NCameraModes::CScriptModuleDolly::??_GCScriptModuleDolly@NCameraModes@@UAEPAXI@Z

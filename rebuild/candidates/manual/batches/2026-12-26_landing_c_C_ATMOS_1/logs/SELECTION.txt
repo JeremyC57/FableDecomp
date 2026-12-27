@@ -1,0 +1,6 @@
+SELECTION_CHANGE 00c15a10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GPKCDeferredBank@@UAEPAXI@Z
+SELECTION_CHANGE 00c2aa70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCResourceWorld@@QAEPAXI@Z
+SELECTION_CHANGE 00c2aa90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCGridCursor@@QAEPAXI@Z
+SELECTION_CHANGE 00c2bea0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSoundEmitter@@QAEPAXI@Z
+SELECTION_CHANGE 00c38680 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSoundAtmosChannel@@UAEPAXI@Z
+SELECTION_CHANGE summary: 123 rows measured, 118 unchanged, 5 changed, 0 not measured

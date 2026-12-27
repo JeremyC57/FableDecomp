@@ -1,0 +1,37 @@
+addr       parity           behav  name
+00761bd0   WARN STANDIN_LEAF ??1CSubdivisionTriangle@NShape@@UAE@XZ (catalog NShape::CShape::~CShape; names another function)
+00761bd0   RELOCATION_MATCH PASS   ~CShape
+00762620   RELOCATION_MATCH PASS   StatOnSerialise
+00765050   WARN STANDIN_LEAF ??1CClosedShapeBase@NShape@@UAE@XZ (catalog NShape::CShape::~CShape; names another function)
+00765050   RELOCATION_MATCH PASS   ~CShape
+00765b10   WARN STANDIN_LEAF ??_GCBasicShape@NShape@@UAEPAXI@Z (catalog NShape::CBasicShape::`scalar_deleting_destructor'; names another function)
+00765b10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  00761bd0 RELOCATION_MATCH NShape::CShape::??1CSubdivisionTriangle@NShape@@UAE@XZ
+  00762620 RELOCATION_MATCH NShape::CShape::?StatOnSerialise@CShape@NShape@@SIXAAVCTCShapeManager@@AAVCPersistContext@@JABVC2DCoordI@@AAVC2DBoxF@@@Z
+  00765050 RELOCATION_MATCH NShape::CShape::??1CClosedShapeBase@NShape@@UAE@XZ
+  00765b10 RELOCATION_MATCH NShape::CBasicShape::??_GCBasicShape@NShape@@UAEPAXI@Z
+addr       parity           behav  name
+00761f40   RELOCATION_MATCH PASS   CTrack
+007634e0   WARN RELOC_NAME: ??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z -> 00764bc0 labelled '_global::Move_CountedPointer_00764bc0'
+007634e0   RELOCATION_MATCH PASS   UpdateSubdivisions
+00765080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00762440   RELOCATION_MATCH PASS   CBasicShape
+
+WINS: 4
+  00761f40 RELOCATION_MATCH NShape::CTrack::??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+  007634e0 RELOCATION_MATCH NShape::CBasicShape::?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ
+  00765080 RELOCATION_MATCH NShape::CClosedShapeBase::??_GCClosedShapeBase@NShape@@UAEPAXI@Z
+  00762440 RELOCATION_MATCH CBasicShape::??0CBasicShape@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+addr       parity           behav  name
+00762480   RELOCATION_MATCH PASS   ~CBasicShape
+00764fc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00765370   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00762ab0   RELOCATION_MATCH PASS   InitialiseFrom
+
+WINS: 4
+  00762480 RELOCATION_MATCH NShape::CBasicShape::??1CBasicShape@NShape@@UAE@XZ
+  00764fc0 RELOCATION_MATCH NShape::CShape::??_GCShape@NShape@@UAEPAXI@Z
+  00765370 RELOCATION_MATCH NShape::CSubdivisionTriangle::??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z
+  00762ab0 RELOCATION_MATCH CTCShapeManager::?InitialiseFrom@CTCShapeManager@@QAEXAAV1@@Z

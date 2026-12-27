@@ -1,0 +1,10 @@
+# leaf ??0CTCCreatureGroupBoastingCrowd@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CMemberTreeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CMemberTree@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	??0CTCCreatureGroup@@QAE@PAVCThing@@@Z
+EQ	EQ	004e75bd	b,c	pickany	28	28	n	y	??_GCTCCreatureGroup@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	00784ce0	b,c	pickany	30	30	n	y	??_GCTCCreatureGroupBoastingCrowd@@UAEPAXI@Z

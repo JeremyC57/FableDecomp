@@ -1,0 +1,52 @@
+orphan check: 48 symbols to census (--symbols)
+orphan check: 41276 landed candidate objects
+orphan check: preprocessor cache 43704 hits, 6 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 41276 hits (2434 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CASoundEmitter@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CASoundReceiver@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CInitialiseMusicOptions@LHA@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CLHFile@@QAE@PAVCLHFileManager@@PBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CLHFile@@QAE@PAVCLHFileManager@@PBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@ABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSoundManagerLH@@QAE@ABUCSoundManagerInit@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSoundReceiverLH@@QAE@PAVCSoundManagerLH@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@PAVCASoundEmitter@@V?$allocator@PAVCASoundEmitter@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$vector@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@V?$allocator@U?$pair@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@std@@@2@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CLHFile@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSoundEmitterLH@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSoundManagerLH@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCASoundEmitter@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCASoundReceiver@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCBBBSoundAllocator@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCBBBSoundPhysicalAllocator@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCFile@LHA@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCLHFile@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSoundManagerLH@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSoundReceiverLH@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?BlockRead@CLHFile@@UAE_NIIIPAX0PAVCCallback@CFile@LHA@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Create3DEmitter@CSoundManagerLH@@UAEPAVCASoundEmitter@@ABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateFileObject@CLHFileManager@@UAEPAVCFile@LHA@@PBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateFileObject@CLHFileManager@@UAEPAVCFile@LHA@@PBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteMe@CLHFile@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyPEmitter@CSoundManagerLH@@UAEXPAVCASoundEmitter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ExtractMetaData@CSoundManagerLH@@UAE_NABVCWideString@@PAVCBinaryFileDataWriter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Free@CBBBSoundAllocator@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Free@CBBBSoundPhysicalAllocator@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FreezeAtmosMaps@CSoundManagerLH@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBlockSize@CLHFile@@UAEIXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLength@CLHFile@@UAE_NPAI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMusicOffset@CSoundManagerLH@@UAE_NAAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNoFreeEmitters@CSoundManagerLH@@UBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPos@CSoundReceiverLH@@UAEABVC3DVector@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsOutputConfigurationSetToHeadphones@CSoundManagerLH@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsSoundPlaying@CSoundManagerLH@@UBE_NK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Malloc@CBBBSoundAllocator@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Malloc@CBBBSoundPhysicalAllocator@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MovePos@CSoundReceiverLH@@UAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PlayMusic@CSoundManagerLH@@UAEXABVCWideString@@KKMMJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetGainSendFader@CInitialiseMusicOptions@LHA@@QAEXI_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetHeadroomBits@CSoundManagerLH@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOrientation@CSoundReceiverLH@@UAEXABVC3DVector@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOutputConfigurationToHeadphones@CSoundManagerLH@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPos@CSoundReceiverLH@@UAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StopSound@CSoundManagerLH@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared

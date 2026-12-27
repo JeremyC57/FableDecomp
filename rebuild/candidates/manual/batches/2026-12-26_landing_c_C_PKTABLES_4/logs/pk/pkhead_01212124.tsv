@@ -1,0 +1,3 @@
+# leaf ?GetDamageValue@CDamageQuery_00c19850@@QAEJPAUCHero_00c19850@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L340
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetDamageValue@CDamageQuery_00c19850@@QAEJPAUCHero_00c19850@@@Z

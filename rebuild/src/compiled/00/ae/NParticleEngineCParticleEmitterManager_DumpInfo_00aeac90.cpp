@@ -1,5 +1,5 @@
 // NParticleEngine::CParticleEmitterManager::DumpInfo(const CWideString& fileName) -- write a text dump of every live emitter (name, position, and a Dead/Alive line per particle system) to the named file
-// Leaf: DumpInfo
+// Leaf: ?DumpInfo@CParticleEmitterManager@NParticleEngine@@QAEXABVCWideString@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AEAC90, length 546 bytes (`ret 4`, 8-byte aligned frame).
 // Callees: CCharString() @ 0x0099E4B0, ~CCharString @ 0x0099EAE0, operator+=(const CCharString&) @ 0x0099F0A0,
@@ -12,41 +12,16 @@
 // Layout: the manager's emitter list is an STLport list<CParticleEmitter*> (head node pointer at +0); emitter
 //   ParticleSystems +0x08, Transform translation +0xd4, Name +0x140 (landed 0x00AEBAF0/0x00AEDAF0 models); the
 //   system's Dead flag is bit 2 of its flag byte +0x50.
-// Shape: CDiskFileWin32 is the landed 0x006F9BE0 local model. Each coordinate goes through its own by-value
+// Shape: CDiskFileWin32 comes from engine/CDiskFileWin32.h. Each coordinate goes through its own by-value
 //   `GetPosition()` temporary (C3DVector with a user copy ctor): VC7.1 then loads Y and X up front into separate 8-byte
 //   frame slots ([esp+48h], [esp+50h]) and feeds Z straight to the x87, as retail does. One named C3DVector copy packs
 //   the fields adjacently (frame 0x64), float locals fold into reloads (frame 0x5c).
-class CWideString { public:
-    void* PStringData;
-    ~CWideString();                                    // 0x0099B510
-};
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();                                          // 0x0099A300
-};
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
-class CAFile : public CBaseClassNonCopyable { public:
-};
-class CDiskFileWin32 : public CAFile { public:                       // vtable 0x0122D06C, 0x1c bytes
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
-    virtual void Close();                              // 0x0099A920 (slot 2)
-    long        AccessType;                            // +0x04
-    long        Position;                              // +0x08
-    long        Length;                                // +0x0c
-    void*       WinFileHandle;                         // +0x10
-    bool        Opened;                                // +0x14
-    CWideString Pathname;                              // +0x18
-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
-    ~CDiskFileWin32() { Close(); }
-};
-class CCharString { public:
-    void* PStringData;
-    CCharString();                                     // 0x0099E4B0
-    ~CCharString();                                    // 0x0099EAE0
-    const CCharString& operator+=(const CCharString& other); // 0x0099F0A0
-    const CCharString& operator+=(const char* text);         // 0x0099F100
-    void SaveToFile(CAFile& file) const;               // 0x0099E5F0
-};
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 // 0x009A08B0: Ego_r.pdb + FableWin.pdb ?GFFloatToCharString@@YI?AVCCharString@@NJ@Z (NF94, q11248; was the stand-in static CCharString::FormatDouble)
 CCharString __fastcall GFFloatToCharString(double n, long precision);
 CCharString __fastcall operator+(const CCharString& a, const CCharString& b);   // 0x0099F570
@@ -104,7 +79,7 @@ void CParticleEmitterManager::DumpInfo(const CWideString& fileName)
                 info += "\t\tAlive\r\n";
         }
     }
-    CDiskFileWin32 file(fileName, FILE_ACCESS_WRITE, 2);
+    CDiskFileWin32 file(fileName, FILE_ACCESS_CREATE, 2);
     info.SaveToFile(file);
 }
 }

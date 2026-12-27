@@ -1,0 +1,96 @@
+--- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEventTimeInSeconds_006f9790.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_GetEventTimeInSeconds_006f9790.cpp
+@@ -1,65 +1,40 @@
+-// NAnimationEvents::CManager::GetEventTimeInSeconds(long animation, long event) -- the time of an animation event in seconds: the event's frame (from the embedded events when they are enabled and the animation carries the event, else from the event table) times the animation stats' seconds-per-frame, the counted stats released afterwards
++// NAnimationEvents::CManager::GetEventTimeInSeconds(unsigned long animation, const CCharString& event) const -- the time of an animation event in seconds: the event's part of the duration (from the embedded events when they are enabled and the animation carries the event, else from the manager's own event table) times the animation's duration
++// Leaf: ?GetEventTimeInSeconds@CManager@NAnimationEvents@@QBEMKABVCCharString@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F9790, length 141 bytes.
+-// Callees: the bank's GetAnimation @ 0x00A242C0, C3DAnimationInfo::GetAnimationStats @ 0x00A269C0 (counted pointer by hidden result),
+-//   AnimHasEmbeddedEvent @ 0x006F90D0, the embedded-event frame @ 0x006F9130, the event-table frame @ 0x006F96C0, operator delete @ 0x00BFE9BC.
+-// Layout: as the landed 0x006F91E0 / 0x006F9720 (bank +0x04, embedded-events flag +0x3d); C3DAnimationStats seconds-per-frame float +0x0c.
++// Name: Ego_r.pdb 0x0071EE50 + FableWin.pdb; the callers 0x006946C0, 0x00694890 and 0x00858A20 bind it.
++// Callees: CMeshDataBank::PeekAnimation @ 0x00A242C0, C3DAnimationInfo::GetAnimationStats @ 0x00A269C0 (counted pointer by hidden result),
++//   AnimHasEmbeddedEvent @ 0x006F90D0, GetEmbeddedEventTime @ 0x006F9130, GetExtraEventTime @ 0x006F96C0, operator delete @ 0x00BFE9BC.
+ // Shape: the product is held in a `double` local and returned as `(float)seconds`: VC7.1 then stores it into the dead
+ //   `animation` argument slot (`fst [esp+18h]`) before popping edi/esi; a float local or the product returned directly
+ //   pops first.
+-#include "fable_compiler.h"
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-class C3DAnimationStats { public:
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29
++#define FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_ANIMHASEVENT_PARTS
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/NAnimationEvents_CManager.h"
++#include "engine/CCountedPointer.h"
++class C3DAnimationStats { public:                    // Duration is private in engine/C3DAnimationStats.h, which has no getter for it yet
+     unsigned char _pad[0xc];
+-    float         m_secondsPerFrame;               // +0x0c
+-};
+-struct SCountBlock {
+-    long m_references;
+-    void (__fastcall* m_pfnDestroy)(const C3DAnimationStats*);
+-    const C3DAnimationStats* m_pObject;
+-};
+-struct CCountedPointer_C3DAnimationStats {
+-    const C3DAnimationStats* m_pObject;
+-    SCountBlock*             m_pCount;
+-    FABLE_FORCEINLINE ~CCountedPointer_C3DAnimationStats()
+-    {
+-        if (m_pCount) {
+-            --m_pCount->m_references;
+-            if (m_pCount->m_references == 0) {
+-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+-                delete m_pCount;
+-            }
+-        }
+-        m_pObject = 0;
+-        m_pCount = 0;
+-    }
+-    const C3DAnimationStats* operator->() const { return m_pObject; }
++    float         Duration;                        // +0x0c
+ };
+ class C3DAnimationInfo { public:
+-    CCountedPointer_C3DAnimationStats GetAnimationStats();   // 0x00A269C0
++    CCountedPointer<const C3DAnimationStats> GetAnimationStats() const;   // 0x00A269C0
+ };
+ class CMeshDataBank { public:
+-    C3DAnimationInfo const* PeekAnimation(unsigned long a0) const;   // 0x00A242C0 (Ego_r.pdb ?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z)
+-};
+-struct CAnimationBank {
+-};
+-struct CManager {
+-    void*           __vftable;
+-    CAnimationBank* m_pBank;                       // +0x04
+-    unsigned char   _pad08[0x35];
+-    bool            m_useEmbeddedEvents;           // +0x3d
+-    bool  AnimHasEmbeddedEvent(long animation, long event);     // 0x006F90D0
+-    float GetEmbeddedEventFrame(long animation, long event);    // 0x006F9130
+-    float GetEventFrame(long animation, long event);            // 0x006F96C0
+-    float GetEventTimeInSeconds(long animation, long event);
++    const C3DAnimationInfo* PeekAnimation(unsigned long animation) const;   // 0x00A242C0
+ };
+-float CManager::GetEventTimeInSeconds(long animation, long event)
++float NAnimationEvents::CManager::GetEventTimeInSeconds(unsigned long animation, const CCharString& event) const
+ {
+-    CCountedPointer_C3DAnimationStats stats = ((C3DAnimationInfo*)((CMeshDataBank*)m_pBank)->PeekAnimation(animation))->GetAnimationStats();
+-    float frame;
+-    if (m_useEmbeddedEvents && AnimHasEmbeddedEvent(animation, event))
+-        frame = GetEmbeddedEventFrame(animation, event);
++    CCountedPointer<const C3DAnimationStats> stats = MeshDataBank->PeekAnimation(animation)->GetAnimationStats();
++    float time;
++    if (UseEmbeddedEvents && AnimHasEmbeddedEvent(animation, event))
++        time = GetEmbeddedEventTime(animation, event);
+     else
+-        frame = GetEventFrame(animation, event);
+-    double seconds = frame * stats->m_secondsPerFrame;
++        time = GetExtraEventTime(animation, event);
++    double seconds = time * stats->Duration;
+     return (float)seconds;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,147 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_HoverHornetQueen.h b/rebuild/include/engine/CAIStateGroup_HoverHornetQueen.h
+index 4abd717..1587db9 100644
+--- a/rebuild/include/engine/CAIStateGroup_HoverHornetQueen.h
++++ b/rebuild/include/engine/CAIStateGroup_HoverHornetQueen.h
+@@ -26,6 +26,15 @@ public:
+     // (retail RTTI vftable of CAIStateGroup_HoverHornetQueen; returns TimingCritical +0x60). Declaration only; no layout change, no new slot.
+     virtual bool IsTimingCritical() const;
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_ONREPLACE
++public:
++    // Opt-in (rows 0x0095AB30 and 0x0095AA00, which define them; with _ATTACK_PASS23): Ego_r.pdb + FableWin.pdb
++    // ?OnReplace@CAIStateGroup_HoverHornetQueen@@UAEXXZ (0x0097FC70 / 0x02C10820; the override of slot 10 of the retail vftable 0x0128D484)
++    // and ?ClearUpBabies@CAIStateGroup_HoverHornetQueen@@IAEXXZ (0x0097FAB0 / 0x02C125C0). Declarations only: no layout change, no new slot.
++    virtual void OnReplace();                                            // 0x0095AB30
++protected:
++    void ClearUpBabies();                                                // 0x0095AA00
++#endif
+ protected:
+     bool IsStillRunnable();                                              // 0x0095A420 ?IsStillRunnable@CAIStateGroup_HoverHornetQueen@@IAE_NXZ
+     void Attack();
+diff --git a/rebuild/include/engine/CEngineLocalDetailGenerator.h b/rebuild/include/engine/CEngineLocalDetailGenerator.h
+index e5b5e3f..9b750ef 100644
+--- a/rebuild/include/engine/CEngineLocalDetailGenerator.h
++++ b/rebuild/include/engine/CEngineLocalDetailGenerator.h
+@@ -14,6 +14,11 @@ class CEngineLocalDetailGenerator : public CEngineComponent {
+ public:
+     CEngineLocalDetailGenerator(bool);         // 0x00B59B60 ??0CEngineLocalDetailGenerator@@QAE@_N@Z
+     virtual unsigned long PeekSceneFilterFlags() const;
++#ifdef FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_CREATEMAP
++    // Opt-in (row 0x00B59800, which defines it): Ego_r.pdb / FableWin.pdb ?CreateMap@CEngineLocalDetailGenerator@@QAEXPAVCEngineMap@@@Z (public).
++    // Declaration only: no layout change.
++    void CreateMap(class CEngineMap* map);                               // 0x00B59800
++#endif
+ #ifdef FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_ZSPRITE_PASS26
+     // Overlay opt-in (row 0x00BAA870): FableWin.pdb inline ?PeekZSpriteGenerationEnabled@CEngineLocalDetailGenerator@@QBE_NXZ; Ego_r.pdb
+     // ZSpriteGenerationEnabled at retail +0x24 (0x00BAA944 reads [g_pLocalDetailGenerator]+24h; the landed 0x00B59B60 ctor stores it there).
+diff --git a/rebuild/include/engine/CEngineMap.h b/rebuild/include/engine/CEngineMap.h
+index ddb1726..7684cb8 100644
+--- a/rebuild/include/engine/CEngineMap.h
++++ b/rebuild/include/engine/CEngineMap.h
+@@ -27,6 +27,12 @@ public:
+     };
+     CEngineMap(const CIDrawMap*,long,long,long,long,long,CCharString,bool);
+     ~CEngineMap();
++#ifdef FABLE_RETAIL_CENGINEMAP_LOCALDETAILCACHEMAP_ACCESS
++    // Opt-in (row 0x00B59800, which has both expanded): FableWin.pdb + Ego_r.pdb ?GetLocalDetailCacheMap@CEngineMap@@QBEPAVCLocalDetailCacheMap@@XZ
++    // and ?SetLocalDetailCacheMap@CEngineMap@@QAEXPAVCLocalDetailCacheMap@@@Z (public). No layout change.
++    CLocalDetailCacheMap* GetLocalDetailCacheMap() const { return LocalDetailCacheMap; }
++    void SetLocalDetailCacheMap(CLocalDetailCacheMap* map) { LocalDetailCacheMap = map; }
++#endif
+ #ifdef FABLE_RETAIL_CENGINEMAP_OPENRETAILSTATICMAP_PASS26
+     // Original Ego_d/FableWin method, actual caller donor02d62360; declaration only.
+     void OpenRetailStaticMap(class CStaticMapBankFile&, class CDataInputStream&,
+diff --git a/rebuild/include/engine/CEngineSceneMap.h b/rebuild/include/engine/CEngineSceneMap.h
+index 3bdac6c..70bb776 100644
+--- a/rebuild/include/engine/CEngineSceneMap.h
++++ b/rebuild/include/engine/CEngineSceneMap.h
+@@ -94,7 +94,9 @@ public:
+ class CEngineSceneMap {
+ public:
+ #endif
++#ifndef FABLE_RETAIL_CENGINESCENEMAP_IMPLICIT_DTOR   // opt-in (rows 0x00B94BF0, 0x00B98560): the implicit destructor (Ego_r.pdb, FableWin.pdb: compiler-generated)
+     virtual ~CEngineSceneMap();
++#endif
+     void Update();                                                                               // 0x00B947E0 ?Update@CEngineSceneMap@@QAEXXZ
+     unsigned long GetCurrentLevels() const { return GridLevels.size(); }                        // FableWin ?GetCurrentLevels@CEngineSceneMap@@QBEKXZ (inline)
+ #ifdef FABLE_RETAIL_CENGINESCENEMAP_ADDPRIMITIVE
+diff --git a/rebuild/include/engine/CEngineWaterRenderer.h b/rebuild/include/engine/CEngineWaterRenderer.h
+index 165e802..75925ff 100644
+--- a/rebuild/include/engine/CEngineWaterRenderer.h
++++ b/rebuild/include/engine/CEngineWaterRenderer.h
+@@ -400,6 +400,11 @@ public:
+     virtual CCharString GetConsoleEnableFunctionName();                  // slot 9  0x00B7ED80
+     virtual unsigned long PeekSceneFilterFlags() const;                  // slot 10 0x00B7ED70
+     virtual bool SetEffectQuality(const CEngineVideoOptionsDef& def);    // slot 13 0x00B6D6A0
++#ifdef FABLE_RETAIL_CENGINEWATERRENDERER_SETSEABODYTORENDER_INLINE
++    // Opt-in (row 0x00B23F00 CEngine::SetSeaBodyToRender, which has it expanded): Ego_r.pdb / FableWin.pdb
++    // ?SetSeaBodyToRender@CEngineWaterRenderer@@QAEXVCCharString@@@Z (public). No layout change.
++    void SetSeaBodyToRender(CCharString name) { RequestedSeaBodyID = name; }
++#endif
+     void ReleaseSeaBuffers();                                            // 0x00B6D480 ?ReleaseSeaBuffers@CEngineWaterRenderer@@QAEXXZ
+ #ifdef FABLE_RETAIL_CENGINEWATERRENDERER_ADDTORENDERLIST
+     // Opt-in (wf3, row 0x00BE7BE0 CLandscapeBackgroundPatch::Render): FableWin.pdb
+diff --git a/rebuild/include/engine/CLocalDetailCacheMap.h b/rebuild/include/engine/CLocalDetailCacheMap.h
+index 383cc66..3b4744f 100644
+--- a/rebuild/include/engine/CLocalDetailCacheMap.h
++++ b/rebuild/include/engine/CLocalDetailCacheMap.h
+@@ -45,6 +45,11 @@ class CEngineStaticMapFileBlockManager;
+ #pragma pack(push, 1)
+ class CLocalDetailCacheMap {
+ public:
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CTOR_DECL
++    // Opt-in (row 0x00B59800, which calls it): Ego_r.pdb / FableWin.pdb ??0CLocalDetailCacheMap@@QAE@PAVCEngineMap@@@Z, out of line in retail
++    // at 0x00BDEFC0 (landed with that leaf). Declaration only; no layout change.
++    CLocalDetailCacheMap(CEngineMap* map);                               // 0x00BDEFC0
++#endif
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_DTOR_DECL
+     // NE2 opt-in (row 0x00B59D10): Ego_r.pdb / FableWin.pdb ??1CLocalDetailCacheMap@@QAE@XZ, out of line in retail at 0x00BDED60 (landed with that
+     // leaf). Declaration only; no layout change.
+diff --git a/rebuild/include/engine/NTCScriptedControl_CActionPlayAnimation.h b/rebuild/include/engine/NTCScriptedControl_CActionPlayAnimation.h
+index 9b1a4d8..643ca02 100644
+--- a/rebuild/include/engine/NTCScriptedControl_CActionPlayAnimation.h
++++ b/rebuild/include/engine/NTCScriptedControl_CActionPlayAnimation.h
+@@ -11,7 +11,12 @@ namespace NTCScriptedControl {
+ class CActionPlayAnimation : public CTCScriptedControl::CActionBase {
+ public:
+     CActionPlayAnimation(const CCharString&, bool, bool, long, bool, long, bool, bool, bool, bool, bool);
++#ifndef FABLE_RETAIL_NTCSCRIPTEDCONTROL_CACTIONPLAYANIMATION_IMPLICIT_DTOR
+     virtual ~CActionPlayAnimation();
++#else
++    // Opt-in (row 0x009034F0, the constructor, which emits the class table and with it `scalar deleting destructor' 0x00905070):
++    // Ego_r.pdb and FableWin.pdb mark ~CActionPlayAnimation as compiler generated, so it is not declared. The base keeps the slot; no layout change.
++#endif
+     virtual void Update();                                               //  1 0x00712900
+     virtual void OnActivate();                                           //  2 0x007128F0
+     virtual CCharString GetActionName() const;                           //  4 0x00903570
+@@ -30,5 +35,5 @@ private:
+     bool AllowLooking;                                                   // +0x27
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NTCScriptedControl::CActionPlayAnimation) == 0x28);
++FABLE_STATIC_ASSERT_AT(33, sizeof(NTCScriptedControl::CActionPlayAnimation) == 0x28);
+ #endif
+diff --git a/rebuild/include/engine/NTCScriptedControl_CActionPlayCombatAnimation.h b/rebuild/include/engine/NTCScriptedControl_CActionPlayCombatAnimation.h
+index 46931c5..edd75b7 100644
+--- a/rebuild/include/engine/NTCScriptedControl_CActionPlayCombatAnimation.h
++++ b/rebuild/include/engine/NTCScriptedControl_CActionPlayCombatAnimation.h
+@@ -11,7 +11,12 @@ namespace NTCScriptedControl {
+ class CActionPlayCombatAnimation : public CTCScriptedControl::CActionBase {
+ public:
+     CActionPlayCombatAnimation(const CCharString&, bool, bool, bool, bool, bool);
++#ifndef FABLE_RETAIL_NTCSCRIPTEDCONTROL_CACTIONPLAYCOMBATANIMATION_IMPLICIT_DTOR
+     virtual ~CActionPlayCombatAnimation();
++#else
++    // Opt-in (row 0x00903590, the constructor, which emits the class table and with it `scalar deleting destructor' 0x009050A0):
++    // Ego_r.pdb and FableWin.pdb mark ~CActionPlayCombatAnimation as compiler generated, so it is not declared. The base keeps the slot; no layout change.
++#endif
+     virtual void Update();                                               //  1 0x00712A80
+     virtual void OnActivate();                                           //  2 0x00712A70
+     virtual CCharString GetActionName() const;                           //  4 0x009035F0
+@@ -25,5 +30,5 @@ private:
+     bool AllowLooking;                                                   // +0x17
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NTCScriptedControl::CActionPlayCombatAnimation) == 0x18);
++FABLE_STATIC_ASSERT_AT(28, sizeof(NTCScriptedControl::CActionPlayCombatAnimation) == 0x18);
+ #endif

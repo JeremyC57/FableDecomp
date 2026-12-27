@@ -1,7 +1,8 @@
-// CWaveDataReader::OnRecord(void* context, const SWaveDataRecord* record) -- copies one "LHAudioWaveData" record into the wave map entry for its key (finding it or creating it)
-// Leaf: OnRecord
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C31230, 141 bytes, __fastcall `ret 8`; slot 3 of the vtable at 0x012B4D30,
-//   which sits right after the "LHAudioWaveData" string. Descriptive name (no PDB covers this library): the catalog's
+// CWaveDataReader::OnRecord(CLoadLog* log, const void* data) -- copies one "LHAudioWaveData" record into the wave map entry for its key (finding it or creating it)
+// Leaf: ?OnRecord@CWaveDataReader@@UAEXPAVCLoadLog@@PBX@Z
+// Naming (kit C_DRIVERTAB_1, 2026-12-26): the self was ?OnRecord@CWaveDataReader@@UAEXPAXPBUSWaveDataRecord@@@Z; 0x00C30F60 and the sister 0x00C313C0 have the load log and an untyped record here.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C31230, 141 bytes, __fastcall `ret 8`; slot 0 (the only one) of the class table 0x012B4D3C,
+//   which 0x00C30F60 stores for its "LHAudioWaveData" reader. Descriptive name (no PDB covers this library): the catalog's
 //   `CShaderResource_SetPixelShader` is propagated. The first argument is never read.
 // Callees: the map's slot-17 Find (key by address), CAutoMapOwner::CreateEntry 0x00C312C0 (landed; the 0x20-byte entry
 //   whose constructor 0x00C3B900 stores the key at +0 and the empty string at +4), CString::operator=(const char*)
@@ -55,15 +56,16 @@ struct SWaveDataRecord {
     unsigned long m_field13C;               // +0x13C
 };
 
+class CLoadLog;
 struct CWaveDataReader {
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual void OnRecord(void* context, const SWaveDataRecord* record);   // slot 3
+    virtual void OnRecord(CLoadLog* log, const void* data);   // slot 0
     CWaveEntryMap* m_pMap;                  // +0x04
     unsigned long m_baseOffset;             // +0x08
 };
 
-void CWaveDataReader::OnRecord(void* context, const SWaveDataRecord* record)
+void CWaveDataReader::OnRecord(CLoadLog* log, const void* data)
 {
+    const SWaveDataRecord* record = (const SWaveDataRecord*)data;
     void* key = record->m_key;
     SWaveEntry* entry = m_pMap->Get(&key);
     entry->m_name = record->m_name;

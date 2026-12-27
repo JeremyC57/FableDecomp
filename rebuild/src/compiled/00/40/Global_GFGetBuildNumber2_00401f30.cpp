@@ -23,63 +23,20 @@
 //   pair); the inlined ~CDiskFileWin32 calls Close directly (the destructor knows the dynamic type) and the vtable store is
 //   the compiler's ??_7CDiskFileWin32@@6B@ -- name-only (the bytes are unchanged).
 #include <stddef.h>                                  // wchar_t (unsigned short: no /Zc:wchar_t in VC7.1)
-class CAFile;
 
-class CWideString
-{
-public:
-    CWideString(const wchar_t* text);               // 0x0099B6B0
-    ~CWideString();                                 // 0x0099B510
-    void* PStringData;
-};
-
-class CCharString
-{
-public:
-    CCharString(CAFile& file, long length);         // 0x0099FA50
-    ~CCharString();                                 // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    void* PStringData;
-};
-
-class CBaseClassNonCopyable
-{
-protected:
-    virtual ~CBaseClassNonCopyable();               // 0x0099A300 ??1CBaseClassNonCopyable@@MAE@XZ
-};
-
-class CAFile : public CBaseClassNonCopyable
-{
-public:
-    virtual void Close() = 0;
-    static bool __fastcall PathExists(const CWideString& path);   // 0x00999230 (Ego_r + FableWin ?PathExists@CAFile@@SI_NABVCWideString@@@Z)
-};
-
-enum FileAccessType { };                            // the enumerators are not in the name sets: the retail values are cast
-
-class CDiskFileWin32 : public CAFile                 // vtable 0x0122D06C; PDB layout 0x1c: AccessType +4 .. Pathname +0x18
-{
-public:
-    CDiskFileWin32(const CWideString& path, FileAccessType accessType, unsigned long shareMode);   // 0x0099AD80
-    ~CDiskFileWin32()
-    {
-        Close();
-    }
-    virtual void Close();                           // 0x0099A920 ?Close@CDiskFileWin32@@UAEXXZ
-    long        AccessType;                         // +0x04
-    long        Position;                           // +0x08
-    long        Length;                             // +0x0c
-    void*       WinFileHandle;                      // +0x10
-    bool        Opened;                             // +0x14
-    CWideString Pathname;                           // +0x18
-};
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29   // CCharString(CAFile&, long)
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 
 extern CCharString GVersionString;                  // 0x013B85E0 (Ego_r.pdb dynamic initializer for 'GVersionString')
 
 // Matching: retail builds and destroys the three objects in fixed frame slots in exactly this order
 // (the wide path is rebuilt in the same slot and destroyed straight after the file opens it), so each
 // slot is raw storage brought to life with placement new and ended with an explicit destructor call.
-inline void* operator new(size_t, void* where) { return where; }
 template <class T, size_t N> struct CSlot
 {
     unsigned char Raw[N];

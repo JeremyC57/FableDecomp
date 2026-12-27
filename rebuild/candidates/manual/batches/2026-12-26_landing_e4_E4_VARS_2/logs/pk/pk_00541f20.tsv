@@ -1,0 +1,6 @@
+# leaf ?SetValue@CIconText@NUISystem@@UAEXABVCWideString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CNewFrontendGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTextBank@CNewFrontendGameComponent@@QBEABVCDataBank@NGameText@@XZ

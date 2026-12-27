@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_SetHeadroomBits_00a3e330.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_SetHeadroomBits_00a3e330.cpp
+@@ -1,6 +1,6 @@
+ // CSoundManagerLH::SetHeadroomBits() -- set the output headroom bits
+ // Name (agentSND, 2026-11-10): vtable slot 53 (+0xD4); spelling from the Fable Anniversary 360 PDB publics (CSoundManagerUN / CASoundManager at the same vtable position) with the TLC slot evidence in SLOTS.tsv; was vfunc_53.
+-// Leaf: SetHeadroomBits
++// Leaf: ?SetHeadroomBits@CSoundManagerLH@@UAEXK@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A3E330, 23 bytes, `ret 4`. Vtable 0x0129D2C4 (CSoundManagerLH, rtti-vtables.tsv) slot 53.
+ // Callees: the system's slot 6 (+0x18, GetPlayer), the player's slot 0 as a sibling-call `jmp [edx]` (argument forwarded in place).
+ // Layout: the sound system at +0x40 (as the landed CSoundManagerLH::vfunc_2 0x00A3E3E0); the audio layer is not in Ego_r.pdb, so
+@@ -30,11 +30,11 @@
+     virtual void v000();
+     unsigned char _pad04[0x3c];
+     CSoundSystem* m_pSoundSystem;                      // +0x40
+-    void SetHeadroomBits(long sound);
++    virtual void SetHeadroomBits(unsigned long);
+ };
+ 
+-void CSoundManagerLH::SetHeadroomBits(long sound)
++void CSoundManagerLH::SetHeadroomBits(unsigned long sound)
+ {
+     if (m_pSoundSystem)
+         m_pSoundSystem->GetPlayer()->Play(sound);
+-}
+\ No newline at end of file
++}

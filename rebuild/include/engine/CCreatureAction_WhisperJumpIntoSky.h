@@ -20,6 +20,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_WhisperJumpIntoSky : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_WHISPERJUMPINTOSKY_INLINE_CTOR
+public:
+    // Opt-in (account C, 2026-12-25, row 0x0096AF60), off by default: the same constructor, which Fable.exe expands in place there.
+    FABLE_FORCEINLINE CCreatureAction_WhisperJumpIntoSky(CThingCreatureBase& owner, CThing& thing) : CCombatActionBase(owner, thing, 0x96, CSoundPair()) { SetCombatAnimation("JUMP_INTO_SKY"); }
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0096C180 ?Clone@CCreatureAction_WhisperJumpIntoSky@@UBEPAVCCreatureActionBase@@XZ
     virtual bool IsToEvadeAllHits() const;                                // slot 45 0x0096C080 ?IsToEvadeAllHits@CCreatureAction_WhisperJumpIntoSky@@UBE_NXZ
@@ -27,7 +32,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_WhisperJumpIntoSky) == 0x114);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_WhisperJumpIntoSky) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_WhisperJumpIntoSky {

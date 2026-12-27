@@ -1,0 +1,3 @@
+# leaf ?CreateBufferedSample@CStreamSoundBank@@QAEPAUCSample@@PBUCAudioFormat@@KJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L2702
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateBufferedSample@CStreamSoundBank@@QAEPAUCSample@@PBUCAudioFormat@@KJJ@Z

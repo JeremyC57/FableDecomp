@@ -1,0 +1,6 @@
+??A?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEABVCGenericVar@@I@Z
+?EndsWith@CCharString@@QBE_NABV1@@Z
+?GetString@CGenericVar@@QBE?AVCCharString@@XZ
+?Length@CCharString@@QBEJXZ
+?begin@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEPBVCGenericVar@@XZ
+?c_str@CCharString@@QBEPBDXZ

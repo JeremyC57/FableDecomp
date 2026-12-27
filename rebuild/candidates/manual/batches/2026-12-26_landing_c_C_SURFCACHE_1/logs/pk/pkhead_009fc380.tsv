@@ -1,0 +1,3 @@
+# leaf ?AddResource@CResourceBank_Retail@@QAEXPAVCResource@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetHead@CResourceList_Methods@@QAEPAVCResource@@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?AddResource@CResourceList_Methods@@QAEXPAVCResource@@@Z

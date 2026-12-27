@@ -1,0 +1,78 @@
+addr       parity           behav  name
+0066a690   RELOCATION_MATCH PASS   CCombatAction_GenericResponseToDrain
+00693dc0   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00693dc0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00693dc0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00693dc0   RELOCATION_MATCH PASS   CCreatureActionBase
+00857520   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00857520   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+00857520   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00857520   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00857520   WARN RELOC_NAME: ?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ -> 008561c0 labelled 'CCombatActionBase::ResetStrikeState'
+00857520   RELOCATION_MATCH PASS   Initialise
+00858030   WARN RELOC_NAME: ?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ -> 008561c0 labelled 'CCombatActionBase::ResetStrikeState'
+00858030   RELOCATION_MATCH PASS   CCombatActionBase
+00880080   WARN STANDIN_LEAF ??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z (catalog CCombatAction_KickThingOnGround::`scalar_deleting_destructor'; names another function)
+00880080   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008801c0   RELOCATION_MATCH PASS   CCombatAction_StabThing
+008f4d00   RELOCATION_MATCH PASS   CCreatureAction_DragonFlight
+
+WINS: 7
+  0066a690 RELOCATION_MATCH CCombatAction_GenericResponseToDrain::??0CCombatAction_GenericResponseToDrain@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00693dc0 RELOCATION_MATCH CCreatureActionBase::??0CCreatureActionBase@@IAE@JJ@Z
+  00857520 RELOCATION_MATCH CCombatActionBase::?Initialise@CCombatActionBase@@UAEXXZ
+  00858030 RELOCATION_MATCH CCombatActionBase::??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+  00880080 RELOCATION_MATCH CCombatAction_KickThingOnGround::??_GCCombatAction_KickThingOnGround@@UAEPAXI@Z
+  008801c0 RELOCATION_MATCH CCombatAction_StabThing::??0CCombatAction_StabThing@@QAE@ABV0@@Z
+  008f4d00 RELOCATION_MATCH CCreatureAction_DragonFlight::??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z
+addr       parity           behav  name
+0066a760   WARN STANDIN_LEAF ??_GCCombatAction_GenericResponseToDrain@@UAEPAXI@Z (catalog CCombatAction_GenericResponseToDrain::`scalar_deleting_destructor'; names another function)
+0066a760   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0074dac0   RELOCATION_MATCH PASS   CCreatureAction_RiseUp
+00857e40   WARN RELOC_NAME: ?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ -> 008561c0 labelled 'CCombatActionBase::ResetStrikeState'
+00857e40   RELOCATION_MATCH PASS   CCombatActionBase
+0087fd20   RELOCATION_MATCH PASS   CCombatAction_KickThingOnGround
+008800a0   WARN STANDIN_LEAF ??_GCCombatAction_StabThing@@UAEPAXI@Z (catalog CCombatAction_StabThing::`scalar_deleting_destructor'; names another function)
+008800a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008cbca0   RELOCATION_MATCH PASS   CCreatureAction_SummonerFlameSlice
+009621f0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+009621f0   WARN SHARED_HEADER_AVAILABLE CTCStealth (engine/CTCStealth.h)
+009621f0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+009621f0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+009621f0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+009621f0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+009621f0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_IceTrollIcicleAttack (engine/CCreatureAction_IceTrollIcicleAttack.h)
+009621f0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_RiseUp (engine/CCreatureAction_RiseUp.h)
+009621f0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayCombatAnimation (engine/CCreatureAction_PlayCombatAnimation.h)
+009621f0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009621f0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009621f0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_IceTrollIcicleAttack (engine/CAIStateGroup_IceTrollIcicleAttack.h)
+009621f0   RELOCATION_MATCH PASS   Update
+
+WINS: 7
+  0066a760 RELOCATION_MATCH CCombatAction_GenericResponseToDrain::??_GCCombatAction_GenericResponseToDrain@@UAEPAXI@Z
+  0074dac0 RELOCATION_MATCH CCreatureAction_RiseUp::??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00857e40 RELOCATION_MATCH CCombatActionBase::??0CCombatActionBase@@IAE@J@Z
+  0087fd20 RELOCATION_MATCH CCombatAction_KickThingOnGround::??0CCombatAction_KickThingOnGround@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  008800a0 RELOCATION_MATCH CCombatAction_StabThing::??_GCCombatAction_StabThing@@UAEPAXI@Z
+  008cbca0 RELOCATION_MATCH CCreatureAction_SummonerFlameSlice::??0CCreatureAction_SummonerFlameSlice@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  009621f0 RELOCATION_MATCH CAIStateGroup_IceTrollIcicleAttack::?Update@CAIStateGroup_IceTrollIcicleAttack@@MAEXXZ
+addr       parity           behav  name
+0066a880   RELOCATION_MATCH PASS   Clone
+008561c0   WARN STANDIN_LEAF ?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ (catalog CCombatActionBase::ResetStrikeState; names another function)
+008561c0   MATCH            PASS   ResetStrikeState
+00857f30   WARN RELOC_NAME: ?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ -> 008561c0 labelled 'CCombatActionBase::ResetStrikeState'
+00857f30   RELOCATION_MATCH PASS   CCombatActionBase
+0087fdf0   RELOCATION_MATCH PASS   CCombatAction_StabThing
+00880120   RELOCATION_MATCH PASS   CCombatAction_KickThingOnGround
+008eda90   RELOCATION_MATCH PASS   CCombatAction_FallStunned
+00962920   RELOCATION_MATCH PASS   CCreatureAction_IceTrollIcicleAttack
+
+WINS: 7
+  0066a880 RELOCATION_MATCH CCombatAction_GenericResponseToDrain::?Clone@CCombatAction_GenericResponseToDrain@@UBEPAVCCreatureActionBase@@XZ
+  008561c0 MATCH CCombatActionBase::?ClearCombatActionVariables@CCombatActionBase@@IAEXXZ
+  00857f30 RELOCATION_MATCH CCombatActionBase::??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z
+  0087fdf0 RELOCATION_MATCH CCombatAction_StabThing::??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00880120 RELOCATION_MATCH CCombatAction_KickThingOnGround::??0CCombatAction_KickThingOnGround@@QAE@ABV0@@Z
+  008eda90 RELOCATION_MATCH CCombatAction_FallStunned::??0CCombatAction_FallStunned@@QAE@AAVCThingCreatureBase@@PAV1@ABVCCharString@@@Z
+  00962920 RELOCATION_MATCH CCreatureAction_IceTrollIcicleAttack::??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z

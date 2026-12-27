@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenRiseUp_CCreatureActionKrakenRiseUp_00925330.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenRiseUp_CCreatureActionKrakenRiseUp_00925330.cpp
+@@ -24,17 +24,17 @@
+ class CCombatActionBase { public:
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase& owner, CThing& target, long actionCode, const CSoundPair& sound);   // 0x00857F30
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+ 
+ struct CCreatureAction_KrakenRiseUp : CCombatActionBase {
+     virtual void v00();                         // own vtable 0x01290594
+-    CCreatureAction_KrakenRiseUp(CThingCreatureBase* owner, CThing* target);
++    CCreatureAction_KrakenRiseUp(CThingCreatureBase& owner, CThing& target);
+ };
+ 
+-CCreatureAction_KrakenRiseUp::CCreatureAction_KrakenRiseUp(CThingCreatureBase* owner, CThing* target)
++CCreatureAction_KrakenRiseUp::CCreatureAction_KrakenRiseUp(CThingCreatureBase& owner, CThing& target)
+     : CCombatActionBase(owner, target, 0, CSoundPair())
+ {
+     CCharString name("RISE_FROM_SURFACE", -1);

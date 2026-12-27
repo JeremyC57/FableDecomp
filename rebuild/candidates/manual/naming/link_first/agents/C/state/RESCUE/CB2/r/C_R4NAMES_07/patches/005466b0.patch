@@ -1,0 +1,68 @@
+diff --git a/rebuild/src/compiled/00/54/NUISystemCZoomingComponent_vfunc142_005466b0.cpp b/rebuild/src/compiled/00/54/NUISystemCZoomingComponent_vfunc142_005466b0.cpp
+index a89e5af..7ca889e 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCZoomingComponent_vfunc142_005466b0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCZoomingComponent_vfunc142_005466b0.cpp
+@@ -1,10 +1,16 @@
+-// 005466b0 NUISystem::CZoomingComponent::Pan, 314 bytes.
++// public: virtual void __thiscall NUISystem::CZoomingComponent::Pan(C2DVector)
++// Leaf: ?Pan@CZoomingComponent@NUISystem@@UAEXVC2DVector@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005466B0.
+ // Pan name/signature recovered from Ego_r PDB; vtable142 and actual body agree.
+ // Layout: generated header absent. PDB ZoomCenter +0x190, Panning+0x1a8,
+ // Zooming+0x1a9 are retail +0x160,+0x178,+0x179 (base shrink 0x30).
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ extern "C" double __cdecl sqrt(double);
+ #pragma intrinsic(sqrt)
+-struct Vec { float X,Y; Vec() {} Vec(float x,float y):X(x),Y(y) {} Vec(const Vec& v):X(v.X),Y(v.Y) {} Vec operator*(float f) const { return Vec(X*f,Y*f); } Vec& operator-=(const Vec& v) { X-=v.X; Y-=v.Y; return *this; } };
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DVECTOR_NORMALISE
++#define FABLE_RETAIL_C2DVECTOR_ROTATE
++#include "engine/C2DVector.h"
+ namespace NUISystem {
+ class CZoomingComponent { public:
+  virtual void Slot000() = 0;
+@@ -19,11 +25,11 @@ class CZoomingComponent { public:
+  virtual void Slot009() = 0;
+  virtual void Slot010() = 0;
+  virtual void Slot011() = 0;
+- virtual Vec GetSize() = 0;
++ virtual C2DVector GetSize() = 0;
+  virtual void Slot013() = 0;
+  virtual void Slot014() = 0;
+  virtual void Slot015() = 0;
+- virtual Vec GetPosition() = 0;
++ virtual C2DVector GetPosition() = 0;
+  virtual void Slot017() = 0;
+  virtual void Slot018() = 0;
+  virtual void Slot019() = 0;
+@@ -38,17 +44,17 @@ class CZoomingComponent { public:
+  virtual void Slot028() = 0;
+  virtual void Slot029() = 0;
+  virtual void Slot030() = 0;
+- virtual void SetPosition(const Vec& p,float time,int mode) = 0;
++ virtual void SetPosition(const C2DVector& p,float time,int mode) = 0;
+  unsigned char InheritedState[0x160-4];
+- Vec ZoomCenter,MinZoom,MaxZoom;
++ C2DVector ZoomCenter,MinZoom,MaxZoom;
+  bool Panning,Zooming;
+- void Pan(Vec movement);
++ virtual void Pan(C2DVector);
+ };
+-void CZoomingComponent::Pan(Vec movement) {
++void CZoomingComponent::Pan(C2DVector movement) {
+  if(sqrt(movement.X*movement.X+movement.Y*movement.Y)>0.01) {
+   if(!Zooming) {
+-   Vec position=GetPosition();
+-   Vec size=GetSize();
++   C2DVector position=GetPosition();
++   C2DVector size=GetSize();
+    position-=movement*30.0f;
+    if(position.X>ZoomCenter.X) position.X=ZoomCenter.X;
+    float minX=ZoomCenter.X-size.X*1380.0f;
+@@ -61,4 +67,4 @@ void CZoomingComponent::Pan(Vec movement) {
+   } else Zooming=false;
+  } else Panning=false;
+ }
+-}
+\ No newline at end of file
++}

@@ -11,6 +11,7 @@
 //   ~ 0x0099EAE0. CIntelligentPointer<CThing> vtable 0x01238C6C.
 // Layout (retail CTCTurncoatSpell = Ego_r.pdb less 4 after the timer): PDef +0x40, PTarget +0x44, LoopingSound +0x50,
 //   TurncoatingEffectOnMe +0x74, TurncoatingEffectOnTarget +0x7c.
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #include "fable_compiler.h"
 // NF49 (round 7): the def classes come from the shared headers (were local CEffectTableDef / CEffectTablePointer / CSpellDefPointer models with same-TU stand-in bodies over made-up GetSubDefIndex / GetEffectTableFromGlobalIndex callees): the call at
 // 0x00669580 is the member template ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
@@ -43,25 +44,10 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 #define FABLE_RETAIL_CTCSPECIALABILITIES_FULL
 #include "engine/CTCSpecialAbilities.h"
 
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    void* m_pData;
-    CBaseIntelligentPointer();                          // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
-    CBaseObject* GetPItem() const;                           // 0x00A01B50
-    void SetPItem(CBaseObject* item);                   // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer() { }
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = ((CThing*)other.GetPItem());
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+class CThing;
 FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {

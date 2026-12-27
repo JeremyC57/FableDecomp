@@ -1,0 +1,179 @@
+addr       parity           behav  name
+00923cd0   RELOCATION_MATCH PASS   OnAnimationLoaded
+00923e10   RELOCATION_MATCH PASS   Initialise
+00923fd0   RELOCATION_MATCH PASS   Initialise
+00924120   RELOCATION_MATCH PASS   PerformAction
+00924260   RELOCATION_MATCH PASS   Initialise
+009243b0   RELOCATION_MATCH PASS   Initialise
+00924720   RELOCATION_MATCH PASS   FinishAction
+00924b40   RELOCATION_MATCH PASS   FinishAction
+009253c0   RELOCATION_MATCH PASS   CCreatureAction_KrakenReturnToWater
+00925560   RELOCATION_MATCH PASS   CCreatureAction_KrakenLowAttackInto
+00925700   RELOCATION_MATCH PASS   CCreatureAction_KrakenHighAttackInto
+009258a0   RELOCATION_MATCH PASS   CCreatureAction_KrakenRoarInto
+00925a70   WARN STANDIN_LEAF ??_GCCreatureAction_KrakenRiseUp@?A0x98ddab4b@@UAEPAXI@Z (catalog ?A0x29922355::CCreatureAction_KrakenRiseUp::`scalar_deleting_destructor'; names another function)
+00925a70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00925ad0   WARN STANDIN_LEAF ??_GCCreatureAction_KrakenLowChargeLoop@?A0x6b7124f7@@UAEPAXI@Z (catalog ?A0x29922355::CCreatureAction_KrakenLowChargeLoop::`scalar_deleting_destructor'; names another function)
+00925ad0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00925b30   WARN STANDIN_LEAF ??_GCCreatureAction_KrakenLowAttackOutOf@?A0x65b69fb8@@UAEPAXI@Z (catalog ?A0x29922355::CCreatureAction_KrakenLowAttackOutOf::`scalar_deleting_destructor'; names another function)
+00925b30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00925b90   WARN STANDIN_LEAF ??_GCCreatureAction_KrakenHighAttackOutOf@?A0x35757ada@@UAEPAXI@Z (catalog ?A0x29922355::CCreatureAction_KrakenHighAttackOutOf::`scalar_deleting_destructor'; names another function)
+00925b90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00925bf0   WARN STANDIN_LEAF ??_GCCreatureAction_KrakenRoarOutOf@?A0xa65b4cda@@UAEPAXI@Z (catalog ?A0x29922355::CCreatureAction_KrakenRoarOutOf::`scalar_deleting_destructor'; names another function)
+00925bf0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00925ce0   RELOCATION_MATCH PASS   Clone
+00925de0   RELOCATION_MATCH PASS   Clone
+00925e90   RELOCATION_MATCH PASS   Clone
+00924930   RELOCATION_MATCH PASS   FinishAction
+009253a0   MATCH            PASS   IsToFaceTargetAtStart
+00925540   MATCH            PASS   IsUsingAnimationMovement
+009256e0   MATCH            PASS   IsUsingAnimationMovement
+00925880   MATCH            PASS   IsUsingAnimationMovement
+00925a10   MATCH            PASS   IsUsingAnimationMovement
+
+WINS: 26
+  00923cd0 RELOCATION_MATCH CCreatureAction_KrakenLowAttackInto::?OnAnimationLoaded@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEXXZ
+  00923e10 RELOCATION_MATCH CCreatureAction_KrakenReturnToWater::?Initialise@CCreatureAction_KrakenReturnToWater@?A0x29922355@@UAEXXZ
+  00923fd0 RELOCATION_MATCH CCreatureAction_KrakenLowAttackLoop::?Initialise@CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UAEXXZ
+  00924120 RELOCATION_MATCH CCreatureAction_KrakenLowAttackInto::?PerformAction@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEXXZ
+  00924260 RELOCATION_MATCH CCreatureAction_KrakenHighAttackLoop::?Initialise@CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UAEXXZ
+  009243b0 RELOCATION_MATCH CCreatureAction_KrakenHighAttackOutOf::?Initialise@CCreatureAction_KrakenHighAttackOutOf@?A0x29922355@@UAEXXZ
+  00924720 RELOCATION_MATCH CCreatureAction_KrakenLowChargeLoop::?FinishAction@CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UAEXXZ
+  00924b40 RELOCATION_MATCH CCreatureAction_KrakenRoarInto::?FinishAction@CCreatureAction_KrakenRoarInto@?A0x29922355@@UAEXXZ
+  009253c0 RELOCATION_MATCH CCreatureAction_KrakenReturnToWater::??0CCreatureAction_KrakenReturnToWater@?A0x29922355@@QAE@AAVCThingCreatureBase@@@Z
+  00925560 RELOCATION_MATCH CCreatureAction_KrakenLowAttackInto::??0CCreatureAction_KrakenLowAttackInto@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00925700 RELOCATION_MATCH CCreatureAction_KrakenHighAttackInto::??0CCreatureAction_KrakenHighAttackInto@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  009258a0 RELOCATION_MATCH CCreatureAction_KrakenRoarInto::??0CCreatureAction_KrakenRoarInto@?A0x29922355@@QAE@AAVCThingCreatureBase@@@Z
+  00925a70 RELOCATION_MATCH ?A0x29922355::CCreatureAction_KrakenRiseUp::??_GCCreatureAction_KrakenRiseUp@?A0x29922355@@UAEPAXI@Z
+  00925ad0 RELOCATION_MATCH ?A0x29922355::CCreatureAction_KrakenLowChargeLoop::??_GCCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UAEPAXI@Z
+  00925b30 RELOCATION_MATCH ?A0x29922355::CCreatureAction_KrakenLowAttackOutOf::??_GCCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@UAEPAXI@Z
+  00925b90 RELOCATION_MATCH ?A0x29922355::CCreatureAction_KrakenHighAttackOutOf::??_GCCreatureAction_KrakenHighAttackOutOf@?A0x29922355@@UAEPAXI@Z
+  00925bf0 RELOCATION_MATCH ?A0x29922355::CCreatureAction_KrakenRoarOutOf::??_GCCreatureAction_KrakenRoarOutOf@?A0x29922355@@UAEPAXI@Z
+  00925ce0 RELOCATION_MATCH CCreatureAction_KrakenLowPoseInto::?Clone@CCreatureAction_KrakenLowPoseInto@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
+  00925de0 RELOCATION_MATCH CCreatureAction_KrakenLowAttackOutOf::?Clone@CCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
+  00925e90 RELOCATION_MATCH CCreatureAction_KrakenHighAttackOutOf::?Clone@CCreatureAction_KrakenHighAttackOutOf@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
+  00924930 RELOCATION_MATCH `anonymous namespace::?FinishAction@CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UAEXXZ
+  009253a0 MATCH _gapscan::?IsToFaceTargetAtStart@CCreatureAction_KrakenRiseUp@?A0x29922355@@UBE_NXZ
+  00925540 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UBE_NXZ
+  009256e0 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@UBE_NXZ
+  00925880 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenHighAttackOutOf@?A0x29922355@@UBE_NXZ
+  00925a10 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenRoarOutOf@?A0x29922355@@UBE_NXZ
+addr       parity           behav  name
+00923cf0   RELOCATION_MATCH PASS   Initialise
+00923ec0   RELOCATION_MATCH PASS   FinishAction
+00924040   RELOCATION_MATCH PASS   FrameUpdate
+00924180   RELOCATION_MATCH PASS   FrameUpdate
+009242d0   RELOCATION_MATCH PASS   FrameUpdate
+00924520   RELOCATION_MATCH PASS   FinishAction
+00924880   RELOCATION_MATCH PASS   FinishAction
+00924c70   WARN RELOC_NAME: ?HeadReadyToStrike@CTCKraken@@QAE_NXZ -> 007fb120 labelled 'CTCKraken::IsTargetAlive'
+00924c70   RELOCATION_MATCH PASS   Update
+00925440   RELOCATION_MATCH PASS   CCreatureAction_KrakenLowPoseInto
+009255e0   RELOCATION_MATCH PASS   CCreatureAction_KrakenLowAttackLoop
+00925780   RELOCATION_MATCH PASS   CCreatureAction_KrakenHighAttackLoop
+00925920   RELOCATION_MATCH PASS   CCreatureAction_KrakenRoarLoop
+00925a90   WARN STANDIN_LEAF ??_GCCreatureAction_KrakenReturnToWater@?A0xe86026bd@@UAEPAXI@Z (catalog ?A0x29922355::CCreatureAction_KrakenReturnToWater::`scalar_deleting_destructor'; names another function)
+00925a90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00925af0   WARN STANDIN_LEAF ??_GCCreatureAction_KrakenLowAttackInto@?A0x7b4e10bd@@UAEPAXI@Z (catalog ?A0x29922355::CCreatureAction_KrakenLowAttackInto::`scalar_deleting_destructor'; names another function)
+00925af0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00925b50   WARN STANDIN_LEAF ??_GCCreatureAction_KrakenHighAttackInto@?A0x55f7c366@@UAEPAXI@Z (catalog ?A0x29922355::CCreatureAction_KrakenHighAttackInto::`scalar_deleting_destructor'; names another function)
+00925b50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00925bb0   WARN STANDIN_LEAF ??_GCCreatureAction_KrakenRoarInto@?A0x8625244e@@UAEPAXI@Z (catalog ?A0x29922355::CCreatureAction_KrakenRoarInto::`scalar_deleting_destructor'; names another function)
+00925bb0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00925c80   RELOCATION_MATCH PASS   Clone
+00925d60   RELOCATION_MATCH PASS   Clone
+00925e10   RELOCATION_MATCH PASS   Clone
+00925ec0   RELOCATION_MATCH PASS   Clone
+00924b90   RELOCATION_MATCH PASS   FinishAction
+00925420   MATCH            PASS   IsUsingAnimationMovement
+009255c0   MATCH            PASS   IsUsingAnimationMovement
+00925760   MATCH            PASS   IsUsingAnimationMovement
+00925900   MATCH            PASS   IsUsingAnimationMovement
+00925d10   RELOCATION_MATCH PASS   Clone
+
+WINS: 26
+  00923cf0 RELOCATION_MATCH CCreatureAction_KrakenRiseUp::?Initialise@CCreatureAction_KrakenRiseUp@?A0x29922355@@UAEXXZ
+  00923ec0 RELOCATION_MATCH CCreatureAction_KrakenReturnToWater::?FinishAction@CCreatureAction_KrakenReturnToWater@?A0x29922355@@UAEXXZ
+  00924040 RELOCATION_MATCH CCreatureAction_KrakenLowAttackLoop::?FrameUpdate@CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UAEXXZ
+  00924180 RELOCATION_MATCH CCreatureAction_KrakenLowChargeLoop::?FrameUpdate@CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UAEXXZ
+  009242d0 RELOCATION_MATCH CCreatureAction_KrakenHighAttackLoop::?FrameUpdate@CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UAEXXZ
+  00924520 RELOCATION_MATCH CCreatureAction_KrakenLowAttackLoop::?FinishAction@CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UAEXXZ
+  00924880 RELOCATION_MATCH CCreatureAction_KrakenLowPoseInto::?FinishAction@CCreatureAction_KrakenLowPoseInto@?A0x29922355@@UAEXXZ
+  00924c70 RELOCATION_MATCH CAIStateGroup_KrakenAttack::?Update@CAIStateGroup_KrakenAttack@@MAEXXZ
+  00925440 RELOCATION_MATCH CCreatureAction_KrakenLowPoseInto::??0CCreatureAction_KrakenLowPoseInto@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  009255e0 RELOCATION_MATCH CCreatureAction_KrakenLowAttackLoop::??0CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z
+  00925780 RELOCATION_MATCH CCreatureAction_KrakenHighAttackLoop::??0CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z
+  00925920 RELOCATION_MATCH CCreatureAction_KrakenRoarLoop::??0CCreatureAction_KrakenRoarLoop@?A0x29922355@@QAE@AAVCThingCreatureBase@@J@Z
+  00925a90 RELOCATION_MATCH ?A0x29922355::CCreatureAction_KrakenReturnToWater::??_GCCreatureAction_KrakenReturnToWater@?A0x29922355@@UAEPAXI@Z
+  00925af0 RELOCATION_MATCH ?A0x29922355::CCreatureAction_KrakenLowAttackInto::??_GCCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEPAXI@Z
+  00925b50 RELOCATION_MATCH ?A0x29922355::CCreatureAction_KrakenHighAttackInto::??_GCCreatureAction_KrakenHighAttackInto@?A0x29922355@@UAEPAXI@Z
+  00925bb0 RELOCATION_MATCH ?A0x29922355::CCreatureAction_KrakenRoarInto::??_GCCreatureAction_KrakenRoarInto@?A0x29922355@@UAEPAXI@Z
+  00925c80 RELOCATION_MATCH CCreatureAction_KrakenRiseUp::?Clone@CCreatureAction_KrakenRiseUp@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
+  00925d60 RELOCATION_MATCH CCreatureAction_KrakenLowAttackInto::?Clone@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
+  00925e10 RELOCATION_MATCH CCreatureAction_KrakenHighAttackInto::?Clone@CCreatureAction_KrakenHighAttackInto@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
+  00925ec0 RELOCATION_MATCH CCreatureAction_KrakenRoarInto::?Clone@CCreatureAction_KrakenRoarInto@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
+  00924b90 RELOCATION_MATCH `anonymous namespace::?FinishAction@CCreatureAction_KrakenRoarLoop@?A0x29922355@@UAEXXZ
+  00925420 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenReturnToWater@?A0x29922355@@UBE_NXZ
+  009255c0 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UBE_NXZ
+  00925760 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenHighAttackInto@?A0x29922355@@UBE_NXZ
+  00925900 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenRoarInto@?A0x29922355@@UBE_NXZ
+  00925d10 RELOCATION_MATCH CCreatureAction_KrakenLowChargeLoop::?Clone@CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
+addr       parity           behav  name
+00923da0   RELOCATION_MATCH PASS   FinishAction
+00923f60   RELOCATION_MATCH PASS   Initialise
+009240c0   RELOCATION_MATCH PASS   vfunc_12
+00924200   RELOCATION_MATCH PASS   vfunc_12
+00924350   RELOCATION_MATCH PASS   vfunc_12
+00924670   RELOCATION_MATCH PASS   FinishAction
+00924a90   RELOCATION_MATCH PASS   FinishAction
+00925330   RELOCATION_MATCH PASS   CCreatureAction_KrakenRiseUp
+009254c0   RELOCATION_MATCH PASS   CCreatureAction_KrakenLowChargeLoop
+00925680   RELOCATION_MATCH PASS   CCreatureAction_KrakenLowAttackOutOf
+00925820   RELOCATION_MATCH PASS   CCreatureAction_KrakenHighAttackOutOf
+009259b0   RELOCATION_MATCH PASS   CCreatureAction_KrakenRoarOutOf
+00925ab0   WARN STANDIN_LEAF ??_GCCreatureAction_KrakenLowPoseInto@?A0x5b307829@@UAEPAXI@Z (catalog ?A0x29922355::CCreatureAction_KrakenLowPoseInto::`scalar_deleting_destructor'; names another function)
+00925ab0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00925b10   WARN STANDIN_LEAF ??_GCCreatureAction_KrakenLowAttackLoop@?A0x7589abf2@@UAEPAXI@Z (catalog ?A0x29922355::CCreatureAction_KrakenLowAttackLoop::`scalar_deleting_destructor'; names another function)
+00925b10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00925b70   WARN STANDIN_LEAF ??_GCCreatureAction_KrakenHighAttackLoop@?A0x45c8f72c@@UAEPAXI@Z (catalog ?A0x29922355::CCreatureAction_KrakenHighAttackLoop::`scalar_deleting_destructor'; names another function)
+00925b70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00925bd0   WARN STANDIN_LEAF ??_GCCreatureAction_KrakenRoarLoop@?A0xb6647890@@UAEPAXI@Z (catalog ?A0x29922355::CCreatureAction_KrakenRoarLoop::`scalar_deleting_destructor'; names another function)
+00925bd0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00925cb0   RELOCATION_MATCH PASS   Clone
+00925d90   RELOCATION_MATCH PASS   Clone
+00925e40   RELOCATION_MATCH PASS   Clone
+00925f30   RELOCATION_MATCH PASS   Clone
+00925390   MATCH            PASS   IsUsingAnimationMovement
+009254a0   MATCH            PASS   IsUsingAnimationMovement
+00925660   MATCH            PASS   IsUsingAnimationMovement
+00925800   MATCH            PASS   IsUsingAnimationMovement
+00925990   MATCH            PASS   IsUsingAnimationMovement
+00925ef0   RELOCATION_MATCH PASS   Clone
+
+WINS: 26
+  00923da0 RELOCATION_MATCH CCreatureAction_KrakenRiseUp::?FinishAction@CCreatureAction_KrakenRiseUp@?A0x29922355@@UAEXXZ
+  00923f60 RELOCATION_MATCH CCreatureAction_KrakenLowAttackOutOf::?Initialise@CCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@UAEXXZ
+  009240c0 RELOCATION_MATCH CCreatureAction_KrakenLowAttackInto::?Initialise@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEXXZ
+  00924200 RELOCATION_MATCH CCreatureAction_KrakenLowPoseInto::?Initialise@CCreatureAction_KrakenLowPoseInto@?A0x29922355@@UAEXXZ
+  00924350 RELOCATION_MATCH CCreatureAction_KrakenHighAttackInto::?Initialise@CCreatureAction_KrakenHighAttackInto@?A0x29922355@@UAEXXZ
+  00924670 RELOCATION_MATCH CCreatureAction_KrakenLowAttackInto::?FinishAction@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEXXZ
+  00924a90 RELOCATION_MATCH CCreatureAction_KrakenHighAttackInto::?FinishAction@CCreatureAction_KrakenHighAttackInto@?A0x29922355@@UAEXXZ
+  00925330 RELOCATION_MATCH CCreatureAction_KrakenRiseUp::??0CCreatureAction_KrakenRiseUp@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  009254c0 RELOCATION_MATCH CCreatureAction_KrakenLowChargeLoop::??0CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z
+  00925680 RELOCATION_MATCH CCreatureAction_KrakenLowAttackOutOf::??0CCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@QAE@AAVCThingCreatureBase@@@Z
+  00925820 RELOCATION_MATCH CCreatureAction_KrakenHighAttackOutOf::??0CCreatureAction_KrakenHighAttackOutOf@?A0x29922355@@QAE@AAVCThingCreatureBase@@@Z
+  009259b0 RELOCATION_MATCH CCreatureAction_KrakenRoarOutOf::??0CCreatureAction_KrakenRoarOutOf@?A0x29922355@@QAE@AAVCThingCreatureBase@@@Z
+  00925ab0 RELOCATION_MATCH ?A0x29922355::CCreatureAction_KrakenLowPoseInto::??_GCCreatureAction_KrakenLowPoseInto@?A0x29922355@@UAEPAXI@Z
+  00925b10 RELOCATION_MATCH ?A0x29922355::CCreatureAction_KrakenLowAttackLoop::??_GCCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UAEPAXI@Z
+  00925b70 RELOCATION_MATCH ?A0x29922355::CCreatureAction_KrakenHighAttackLoop::??_GCCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UAEPAXI@Z
+  00925bd0 RELOCATION_MATCH ?A0x29922355::CCreatureAction_KrakenRoarLoop::??_GCCreatureAction_KrakenRoarLoop@?A0x29922355@@UAEPAXI@Z
+  00925cb0 RELOCATION_MATCH CCreatureAction_KrakenReturnToWater::?Clone@CCreatureAction_KrakenReturnToWater@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
+  00925d90 RELOCATION_MATCH CCreatureAction_KrakenLowAttackLoop::?Clone@CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
+  00925e40 RELOCATION_MATCH CCreatureAction_KrakenHighAttackLoop::?Clone@CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
+  00925f30 RELOCATION_MATCH CCreatureAction_KrakenRoarOutOf::?Clone@CCreatureAction_KrakenRoarOutOf@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
+  00925390 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenRiseUp@?A0x29922355@@UBE_NXZ
+  009254a0 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenLowPoseInto@?A0x29922355@@UBE_NXZ
+  00925660 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UBE_NXZ
+  00925800 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UBE_NXZ
+  00925990 MATCH _gapscan::?IsUsingAnimationMovement@CCreatureAction_KrakenRoarLoop@?A0x29922355@@UBE_NXZ
+  00925ef0 RELOCATION_MATCH CCreatureAction_KrakenRoarLoop::?Clone@CCreatureAction_KrakenRoarLoop@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ

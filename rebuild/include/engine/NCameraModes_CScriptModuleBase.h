@@ -18,7 +18,16 @@ namespace NCameraModes {
 class CBase;
 class CScriptModuleBase {
 public:
+#ifdef FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
+    // Opt-in (kit C_CAMTAB_1, 2026-12-25; rows that hold a class table of the script camera modules): the constructor, out of line at
+    // 0x005ED070, and the destructor with its body, as the pick-any home 0x005ED120 has it (Ego_r.pdb, FableWin.pdb: both user-written).
+    CScriptModuleBase();                                          // 0x005ED070
+    virtual ~CScriptModuleBase() { POwner = 0; PCameraManager = 0; }   // slot 0, 0x005ED120
+    void SetCutOutOverride(bool cut_out) { CutOutOverride = cut_out; }   // both FableWin.pdb, inline in retail (0x00715A70)
+    void SetFOVOverride(float fov) { FOVOverride = fov; }
+#else
     virtual ~CScriptModuleBase();                                 // slot 0
+#endif
     virtual void Update() = 0;                                    // slot 1
     virtual bool IsFinished() const;                              // slot 2
     virtual bool IsShortenOnOcclusion() const;                    // slot 3
@@ -66,6 +75,9 @@ struct CScriptModuleBaseLayout {
 // inline in retail: the OnInitLeaf rows read [this+4Ch] once).
 class CScriptModuleSelfTerminateBase : public CScriptModuleBase {
 public:
+#ifdef FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
+    CScriptModuleSelfTerminateBase(long duration);                // 0x00852490
+#endif
     virtual bool IsFinished() const;
 protected:
     long GetDuration() const { return WFDuration; }
@@ -86,7 +98,9 @@ struct CScriptModuleSelfTerminateBaseLayout {
 class CScriptModuleSpline : public CScriptModuleBase {
 public:
     CScriptModuleSpline(long node_to_start_on, long node_to_end_on); // 0x00852710
+#ifndef FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS   // compiler-generated in both PDBs
     virtual ~CScriptModuleSpline();
+#endif
     virtual bool IsFinished() const;
     virtual void Update();
     virtual void OnInitLeaf();
@@ -101,7 +115,7 @@ private:
     long NodeToStartOn;                                           // +0x5C
     long NodeToEndOn;                                             // +0x60
 };
-FABLE_STATIC_ASSERT(sizeof(CScriptModuleSpline) == 0x64);
+FABLE_STATIC_ASSERT_AT(104, sizeof(CScriptModuleSpline) == 0x64);
 #endif
 }
 #endif

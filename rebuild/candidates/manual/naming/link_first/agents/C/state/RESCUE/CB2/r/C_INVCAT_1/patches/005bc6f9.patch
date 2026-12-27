@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/5b/CItem_SetQuestPersistentFlag_005bc6f9.cpp b/rebuild/src/compiled/00/5b/CItem_SetQuestPersistentFlag_005bc6f9.cpp
+index bbc7577..0a77fe3 100644
+--- a/rebuild/src/compiled/00/5b/CItem_SetQuestPersistentFlag_005bc6f9.cpp
++++ b/rebuild/src/compiled/00/5b/CItem_SetQuestPersistentFlag_005bc6f9.cpp
+@@ -1,15 +1,21 @@
+-
+-struct QuestObj { char pad[0x18]; unsigned char flag; }; // flag at +0x18
+-
+-struct CItem {
+-    char pad0[0x8];
+-    QuestObj* pQuest;   // +0x8
+-    void SetQuestPersistentFlag(bool flag);
+-};
+-
++// NInventory::CItem::SetQuestPersistentFlag(bool flag) -- sets the quest flag of the item's own data, if it has any
++// Leaf: ?SetQuestPersistentFlag@CItem@NInventory@@QAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BC6F9. Only caller: CCategory::SetQuestPersistentFlagForItems 0x005BC7A6.
++// Name: Ego_r.pdb and FableWin.pdb.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA
++#define FABLE_RETAIL_NINVENTORY_CITEM_QUESTPERSISTENT
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
+ void CItem::SetQuestPersistentFlag(bool flag)
+ {
+-    QuestObj* p = this->pQuest;
+-    if (p)
+-        p->flag = (unsigned char)flag;
+-}
+\ No newline at end of file
++    if (PPerItemData.Get())
++        PPerItemData.Get()->QuestPersistent = flag;
++}
++}

@@ -8,7 +8,9 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_VILLAGETASK_SECURITYSWEEP_UPDATE_PASS24
 #define FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKSECURITYSWEEP_ALLOC_DECLS
+#define FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKSECURITYSWEEP_IMPLICIT_CTOR   // R1
 #include "engine/CIntelligentPointer.h"      // the class header names CIntelligentPointer without including it
+#define FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKSECURITYSWEEP_OVERRIDES
 #include "engine/CAIStateGroup_VillageTaskSecuritySweep.h"
 
 CAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_VillageTaskSecuritySweep::Alloc()

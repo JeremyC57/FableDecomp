@@ -1,0 +1,9 @@
+# leaf ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveMesh@NHitLocations@@UBE_NABVCThing@@ABVC3DVector@@1AAV4@2M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??GC3DVector@@QBE?BV0@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?SquaredLength@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CSphere@NBBBMaths@@QAE@ABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMeshIntersectionData@@QAE@XZ

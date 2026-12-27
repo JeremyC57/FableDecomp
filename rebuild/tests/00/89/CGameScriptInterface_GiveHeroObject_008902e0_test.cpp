@@ -24,8 +24,15 @@ protected:
 static long defID, expectedSlot;
 static bool expectedQuiet;
 static unsigned looked, players, grants, frames;
-class CSuspendableProcessMicrothread {};
-CSuspendableProcessMicrothread* g_pScriptRunner;
+class CASuspendableProcess {
+public:
+    static void SetActive(CASuspendableProcess* process) { PActiveProcess=process; }
+    static bool HasActive() { return PActiveProcess!=0; }
+protected:
+    static CASuspendableProcess* PActiveProcess;
+};
+CASuspendableProcess* CASuspendableProcess::PActiveProcess;
+class CSuspendableProcessMicrothread : public CASuspendableProcess {};
 class CDefinitionManager {
 public:
     long GetDefGlobalIndexFromName(const CCharString& name) const {
@@ -95,14 +102,14 @@ int main() {
         defID=i%5==0?-1:i%5==1?0:static_cast<long>(i+1);
         hero.state=(i&1)?255:254;
         manager.player.hero=(i&2)?&hero:0;
-        g_pScriptRunner=(i&4)?&task:0;
+        CASuspendableProcess::SetActive((i&4)?&task:0);
         expectedQuiet=!!(i&8);
         expectedSlot=(i&16)?-1:static_cast<long>(i);
         script.GiveHeroObject(name,expectedSlot,expectedQuiet);
         bool granted=defID>0 && manager.player.hero && !(hero.state&1);
         assert(looked==1 && players==unsigned(defID>0));
         assert(grants==unsigned(granted));
-        assert(frames==(granted && g_pScriptRunner && !expectedQuiet?2u:0u));
+        assert(frames==(granted && CASuspendableProcess::HasActive() && !expectedQuiet?2u:0u));
         assert(!strcmp(name.GetAsCharArray(),"Item") && CCharString::live()==1);
     }
     assert(CCharString::live()==0);

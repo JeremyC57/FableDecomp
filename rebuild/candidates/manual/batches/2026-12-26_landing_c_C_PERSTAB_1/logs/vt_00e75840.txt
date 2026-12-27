@@ -1,0 +1,6 @@
+00e75840.obj ??_7?$CPersistContext_TransferableComponent@W4STAGE_IN_PATH@CV_ExposeMayorScript@NScript@@@@6B@ retail 012e9764 slots 2 OK notes 0
+  BINDING_BY_KIT 012e9764: HEAD binds no such name; HEAD's names of this address: ??_7?$CPersistContext_TransferableComponent@W4EStageNumber@@@@6B@
+  BOUND 012e9764 from the landed bindings; stored by the instruction at 00e758b4, 00e758ec
+  END next table 012e976c starts here, stored by the instruction at 00e75a64
+00e75840.obj ??_7CPersistContext_TransferableComponentGenericType@@6B@ retail 0122d644 slots 2 OK notes 0
+GATE2 OK

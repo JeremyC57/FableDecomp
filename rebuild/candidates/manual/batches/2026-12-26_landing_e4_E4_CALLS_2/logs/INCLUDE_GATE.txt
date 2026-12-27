@@ -1,0 +1,2 @@
+includer	0122a4d0	rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a4d0_0122a4d0.cpp	../src/compiled/01/22/staticinit_gCThreadedFileManager013bc870_01223d20.cpp	rebuild/src/compiled/01/22/staticinit_gCThreadedFileManager013bc870_01223d20.cpp	carried
+include_gate: 59 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 7 src/compiled include(s) checked in 116 file(s)

@@ -1,4 +1,4 @@
-// CSalSwVoice::CSalSwVoice() -- the implicit default constructor of CSalSwVoice: the CSalSwBaseVoice constructor (0x00C5B1A0), then the
+// CSalSwVoice::CSalSwVoice() -- the default constructor of CSalSwVoice, empty in the source: the CSalSwBaseVoice constructor (0x00C5B1A0), then the
 //   class's vftable 0x012B5CD0
 // Leaf: ??0CSalSwVoice@@QAE@XZ
 // Flags: /EHsc
@@ -10,6 +10,6 @@
 //   18-byte COMDAT of the same 7 instructions (sdkcmp2: 0 structural, 0 layout differences; relocations ??0CSalSwBaseVoice,
 //   ??_7CSalSwVoice@@6B@). No PDB set names it. Was the propagated stand-in ??0C3DAnimationUtil@@QAE@XZ (T3 nf370, released by
 //   R-NFB25-4; NFB27 run u2a).
-// An implicit member has no source of its own: VC7.1 emits it in every translation unit that constructs a class derived from
-//   CSalSwVoice; this row takes it from the translation unit of ??0CSalSw2DVoice 0x00C3F760, included below.
+// The constructor is written out, empty and inline, behind FABLE_RETAIL_CSALSWVOICE_INLINE_CTOR (kit C_CTORBODY_1; the library's own record flags it as compiler-generated); 
+//   the unit of ??0CSalSw2DVoice 0x00C3F760, included below, constructs a derived class and so emits it.
 #include "../src/compiled/00/c3/CAIStateGroupBase_CAIStateGroupBase_00c3f760.cpp"

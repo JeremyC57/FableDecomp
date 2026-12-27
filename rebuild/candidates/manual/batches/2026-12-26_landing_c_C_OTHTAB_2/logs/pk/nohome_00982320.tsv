@@ -1,0 +1,6 @@
+??0?$CDefPointer@$$CBVCVillagerInteractionsDef@@@@QAE@ABV0@@Z
+??0CEventBase@NEntityEvents@@QAE@XZ
+??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+??1CEventBase@NEntityEvents@@UAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPBVCThingAICreature@@@Z

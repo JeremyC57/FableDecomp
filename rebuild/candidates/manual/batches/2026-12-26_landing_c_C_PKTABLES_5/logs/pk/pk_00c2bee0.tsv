@@ -1,0 +1,9 @@
+# leaf ??1CEmitterDeactivateVisitor@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEmitterVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEmitterVisitor@@UAE@XZ
+EQ	EQ	00c2bf10	b,c	pickany	31	31	n	y	??_GCEmitterVisitor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEmitterDeactivateVisitor@@QAE@XZ
+EQ	EQ	00c2bef0	b,c	pickany	30	30	n	n	??_GCEmitterDeactivateVisitor@@UAEPAXI@Z
+EQ	EQ	00c2bca0	b,c	strong	65	65	n	n	?Update@CInstanceRegistry@@QAEXXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2830
+EQ	EQ	012137f5	a2	static	10	-	n	n	__ehhandler$?Update@CInstanceRegistry@@QAEXXZ

@@ -1,0 +1,11 @@
+# leaf ?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@CCreaturePointer@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?IS_THING_ALIVE@@YA_NABUCBaseIntelligentPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??0CCreatureAction_BanditKingUnstuck@@QAE@PAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_BanditKingUnstuck@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointer@@UAEPAXI@Z
+EQ	EQ	008c96d0	b,c	pickany	30	30	n	y	??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z

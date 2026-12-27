@@ -22,11 +22,11 @@ class CThing;
 class CThingCreatureBase;
 
 
-enum EAIActionRepeat { AI_ACTION_REPEAT_NONE };
-enum EAIActionReturn { AI_ACTION_RETURN_NONE };
+#include "engine/fable_ai_action_enums.h"
 
 class CAIStateGroupBase { public:
     virtual ~CAIStateGroupBase();
+protected:
     EAIActionReturn AIAction_SpeakToTarget(EAIActionRepeat repeat, CIntelligentPointer<CThingCreatureBase> speaker,
         CIntelligentPointer<const CThing> target, unsigned long speech, bool interrupt, long priority, bool wait);   // 0x00980BD0
     EAIActionReturn AIAction_SpeakAISpeechToTarget(EAIActionRepeat repeat, CIntelligentPointer<CThingCreatureBase> speaker,

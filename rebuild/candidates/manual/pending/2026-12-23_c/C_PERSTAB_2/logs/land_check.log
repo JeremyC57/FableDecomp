@@ -1,0 +1,122 @@
+[step 0] 09:20:44 +1s
+[step 0b] 09:21:00 +17s
+[step 0e] 09:21:02 +19s
+header snapshot: 9 staged sources / tests (0 new); HDR_AS_HEAD 7 rows
+[step 1] 09:21:03 +20s
+include_gate: 9 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 18 file(s)
+placeholder_gate: 9 staged files, 0 new placeholder identifiers
+[step 1e] 09:21:09 +26s
+header policy: 9 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 09:21:10 +27s
+oracle edits 0
+rows: 0; owners: 9
+[step 2] 09:21:10 +27s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 09:21:12 +29s
+strict headers: 9 rows, 7 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 9 owners, 0 the regrade refuses
+[step 3] 09:21:15 +32s
+table lines 24 to apply; 0 adds already in the table
+{'delete': 13, 'add': 11} misses 0
+multi-target before 23 after 23 new []
+self_symbols lines added 1 replaced (in-place rows) 8
+descriptive lines added/replaced 1 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 741, now 741; widened or new 0
+respelt selves 9; descriptive lines left on an old spelling 0
+names with several addresses: 23 (HEAD 23)
+[step 3d] 09:21:16 +33s
+orphan check: 21 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13818 live self addresses added)
+orphan check: 21 symbols lose their last address
+orphan check: 36844 landed candidate objects
+orphan check: preprocessor cache 39959 hits, 73 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36811 hits (3188 of them thin rows read from their unit), 33 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryIn@UCUIMiniMapMarker@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@UCUIMiniMapMarker@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@UCUIMiniMapMarker@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@UCUIMiniMapMarker@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GFSerialiseVectorBinaryOut@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$Transfer@UCUIMiniMapMarker@@@CPersistContext@@QAEXPBDAAU?$vector@UCUIMiniMapMarker@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$Transfer@UCUIRegionInfo@@@CPersistContext@@QAEXPBDAAU?$vector@UCUIRegionInfo@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CPersistContext_TransferableVector@UCUIMiniMapMarker@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CPersistContext_TransferableVector@UCUIRegionInfo@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailVector_elem28@@QAEPAUSElement28@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@UCUIMiniMapMarker@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@UCUIRegionInfo@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@UCUIMiniMapMarker@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@UCUIRegionInfo@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CRetailVector_elem28@@QAEXPAUSElement28@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@CPersistContext_TransferableVector@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@UCUIMiniMapMarker@@@@QBEXAAUCMemoryDataInputStreamReader@@PAUCUIMiniMapMarker@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXPAVCMemoryDataInputStream@@PAVCUIMiniMapMarker@CTCInventoryMap@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@UCUIMiniMapMarker@@@@QAEPAUCUIMiniMapMarker@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@UCUIRegionInfo@@@@QAEPAUCUIRegionInfo@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@UCUIMiniMapMarker@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CRetailVectorSPersistRecord1C@@QAEXIABUSPersistRecord1C@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CRetailVector_elem28@@QAEXKABUSElement28@@@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 09:22:04 +81s
+# residual binders: 0
+[step 4] 09:22:20 +97s
+regrade 9 / 9 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 09:22:46 +123s
+CALLTARGETS C_PERSTAB_2: 70 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 09:22:46 +123s
+ROWDATA C_PERSTAB_2: 9 rows read, 17 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 09:22:47 +124s
+[step 4w] 09:22:47 +124s
+datum witnesses: none
+[step 4p] 09:22:47 +124s
+einit proc anchors: none; einit thunks: none
+[step 5] 09:22:47 +124s
+00614620 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+00614700 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00614af0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 0)
+00619050 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00619220 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+006193b0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+006194a0 no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 0)
+00619710 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+006197d0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 5 NOADDR 45 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 41 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 41 lines in 22 (copies of one unit grouped)
+[step 6] 09:23:19 +156s
+vtgate2: 2 objects with a vftable, 2 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 09:23:23 +160s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 9 new selves (orphan cache census)
+strong-definition pre-check: 9 row objects, 5 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 9 new selves (0 homes define no copy, 0 anonymous-namespace), 83 candidate objects read (11 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 09:23:47 +184s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 09:23:47 +184s
+[step 7d] 09:23:48 +185s
+SELECTION_CHANGE 00619050 NODUPLICATES -> ANY NOT STATED (template) ?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXIABVCUIMiniMapMarker@CTCInventoryMap@@@Z
+SELECTION_CHANGE 00619220 NODUPLICATES -> ANY NOT STATED (template) ?resize@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXI@Z
+SELECTION_CHANGE 006193b0 NODUPLICATES -> ANY NOT STATED (template) ?Resize@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXJ@Z
+SELECTION_CHANGE summary: 9 rows measured, 6 unchanged, 3 changed, 0 not measured
+leaf equality 00614620: LEAFEQ PASS (209 bytes, 11 relocations, map 1 lines)
+leaf equality 00614700: LEAFEQ PASS (78 bytes, 2 relocations, map 1 lines)
+leaf equality 00614af0: LEAFEQ PASS (682 bytes, 13 relocations, map 1 lines)
+leaf equality 00619050: LEAFEQ PASS (105 bytes, 2 relocations, map 3 lines)
+leaf equality 00619220: LEAFEQ PASS (103 bytes, 4 relocations, map 2 lines)
+leaf equality 006193b0: LEAFEQ PASS (104 bytes, 4 relocations, map 2 lines)
+leaf equality 006194a0: LEAFEQ PASS (184 bytes, 6 relocations, map 3 lines)
+leaf equality 00619710: LEAFEQ PASS (188 bytes, 14 relocations, map 11 lines)
+leaf equality 006197d0: LEAFEQ PASS (188 bytes, 14 relocations, map 11 lines)
+[step 7b] 09:23:54 +191s
+owner link: 9 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 09:23:55 +192s
+moves 15 expected 15
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 09:24:15 +212s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 09:24:16 +213s
+[step end] 09:24:16 +213s
+steps (s): 0=16 0b=2 0e=1 1=6 1e=1 1b=0 2=2 2b=3 3=1 3d=48 3b=16 4=26 4c=0 4d=1 4b=0 4w=0 4p=0 5=32 6=4 6b=24 7=0 7c=1 7d=6 7b=1 8=20 9=1 10=0 total=213
+KIT_C_PERSTAB_2_GATES_PASS

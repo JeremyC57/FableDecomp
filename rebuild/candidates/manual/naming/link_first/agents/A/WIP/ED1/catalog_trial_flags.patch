@@ -1,0 +1,22 @@
+--- /dev/fd/63	2026-12-26 00:29:45.068287193 +0000
++++ /dev/fd/62	2026-12-26 00:29:45.068287193 +0000
+@@ -56146,8 +56146,9 @@
+         Address = '00c55660'
+         Module = 'CLandscapeBackgroundPatch'
+         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55660.cpp'
+         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55660_test.cpp'
++        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+         PassPattern = 'CLandscapeBackgroundPatch_00c55660_TEST PASS'
+     }
+     [pscustomobject]@{
+         Address = '00c565d0'
+@@ -151879,8 +151880,9 @@
+         Address = '004ad960'
+         Module = 'CRetailTree_erase004aa650'
+         Source = '00/4a/CRetailTreeerase004aa650_CRetailTreeerase004aa650_004ad960.cpp'
+         TestSource = '00/4a/CRetailTreeerase004aa650_CRetailTreeerase004aa650_004ad960_test.cpp'
++        CompilerFlags = '/O2 /Oy /W3 /Gr'
+         PassPattern = '004ad960_TEST PASS'
+     }
+     [pscustomobject]@{
+         Address = '004ae200'

@@ -1,37 +1,23 @@
-// CUnprovenTransferRecord_00C3B970::CUnprovenTransferRecord_00C3B970() -- default constructor of the 0x30-byte libpk auto-map entry: the key at +0 and every other word/half-word zeroed, the MFC-style name string at +8 starting as the shared empty string
-// Vendor naming wave V1 (one address, one name): 0x00C3BAF0 ??0CUnprovenTransferRecord_00C3B970@@QAE@XZ (was ??0CAutoMapEntry_00c3baf0@@QAE@XZ)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3BAF0, length 66 bytes (the oracle row carries 14 bytes of int3 padding).
-// Callees: none; reads g_pchNil @ 0x0139C900. The keyed twin is @ 0x00C3BAA0 (same layout, key argument stored first). Shape: `mov eax,ecx`
-// frees ecx as the zero register; six `mov word ptr` stores are the short members. The manifest label is propagated; the class is named by address.
-extern char* _afxPchNil;                    // 0x0139C900
+// SDriverRecord::SDriverRecord() -- an empty driver record: every number 0, the string empty
+// Leaf: ??0SDriverRecord@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3BAF0. Called by CRecordList<SDriverRecord>::Transfer 0x00C2FA20.
+// Identity: descriptive; this part of libpk has no PDB and no RTTI. The record is the one of libpk/CBankProcessor.h.
+// Naming (kit C_BANKREC_1): the self was ??0CUnprovenTransferRecord_00C3B970@@QAE@XZ.
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
+#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
+#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
+#define FABLE_RETAIL_PKSERIALISECPARSER_READER_PASS23
+#define FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER
+#define FABLE_RETAIL_SDRIVERRECORD_NAME
+#define FABLE_RETAIL_CEVENTRECORD_ARRAY
+#define FABLE_RETAIL_PKCAUTODELETEARRAY_ULONG
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#include "libpk/CBankProcessor.h"
 
-struct CUnprovenTransferRecord_00C3B970 {                    // 0x30 bytes
-    void*          m_pKey;                         // +0x00
-    long           m_4;                            // +0x04
-    char*          m_pchName;                      // +0x08 MFC-style string data (nil = shared empty)
-    short          m_c;                            // +0x0c
-    short          m_e;                            // +0x0e
-    long           m_10;                           // +0x10
-    long           m_14;                           // +0x14
-    short          m_18;                           // +0x18
-    short          m_1a;                           // +0x1a
-    short          m_1c;                           // +0x1c
-    short          m_1e;                           // +0x1e
-    short          m_20;                           // +0x20
-    short          m_22;                           // +0x22
-    long           m_24;                           // +0x24
-    long           m_28;                           // +0x28
-    long           m_2c;                           // +0x2c
-    CUnprovenTransferRecord_00C3B970();
-};
-
-CUnprovenTransferRecord_00C3B970::CUnprovenTransferRecord_00C3B970()
-    : m_pKey(0)
-    , m_4(0)
-    , m_pchName(_afxPchNil)
-    , m_c(0), m_e(0)
-    , m_10(0), m_14(0)
-    , m_18(0), m_1a(0), m_1c(0), m_1e(0), m_20(0), m_22(0)
-    , m_24(0), m_28(0), m_2c(0)
+SDriverRecord::SDriverRecord()
+    : m_number(0), m_sample(0), driverGroup(0), group(0), priority(0), loopCount(0), pitchSendFaders(0), gainSendFaders(0),
+      gain(0), pitch(0), flagWord(0), pitchVar(0), minDist(0), maxDist(0), frequencyDivisor(0)
 {
 }

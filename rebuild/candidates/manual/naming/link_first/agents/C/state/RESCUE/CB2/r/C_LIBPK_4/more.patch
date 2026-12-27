@@ -1,0 +1,116 @@
+diff --git a/rebuild/include/libpk/CBankProcessor.h b/rebuild/include/libpk/CBankProcessor.h
+index 49c39ec..684fc7f 100644
+--- a/rebuild/include/libpk/CBankProcessor.h
++++ b/rebuild/include/libpk/CBankProcessor.h
+@@ -14,8 +14,12 @@
+ #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
+ // Opt-in (rows 0x00C2F7D0 / 0x00C2FA20 / 0x00C2FC70; use with SSAMPLEHEADER_FORMAT and BANK_PLAY_FIELDS_PASS33 for the full records):
+ // the parser and the records' out-of-line constructor, destructor and serialiser. Descriptive; libpk has no PDB. Declarations only.
++#ifdef FABLE_RETAIL_PKSERIALISECPARSER_FULL
++#include "libpk/PKSerialiseCParser.h"   // opt-in (C_LIBPK_4): the class with all its members
++#else
+ class PKSerialiseCParser {public:void* Reader;void* Writer;bool IsReading();bool TransferSize(unsigned long*);}; // 0x00C31960, 0x00C31B50
+ #endif
++#endif
+ // Actual consumed record prefixes; no guessed full serialized tails.
+ #ifdef FABLE_RETAIL_SSAMPLEHEADER_FORMAT
+ // NF65 overlay opt-in (row 0x00C2E190 CBankProcessor::AddSample): the rest of the 0x20-byte sample record AddSample reads (+0x08 .. +0x1C:
+@@ -34,6 +38,17 @@ struct SDriverRecord {
+ #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
+  SDriverRecord();~SDriverRecord();bool Serialise(PKSerialiseCParser& parser); // 0x00C3BAF0, 0x00C3B960, 0x00C3B970
+ #endif
++#ifdef FABLE_RETAIL_SDRIVERRECORD_NAME
++ // Opt-in (C_LIBPK_4): the string at +0x08 and the half-word at +0x20 as Serialise 0x00C3B970 transfers them. Same layout.
++ unsigned long m_number,m_sample;CString m_name;
++ unsigned short driverGroup,group;
++ unsigned long priority;
++ long loopCount;
++ unsigned short pitchSendFaders,gainSendFaders,gain,pitch;
++ unsigned short flags,pitchVar;
++ float minDist,maxDist;
++ long frequencyDivisor;
++#else
+  unsigned long m_number,m_sample,unused;
+  unsigned short driverGroup,group;
+  unsigned priority;
+@@ -43,13 +58,19 @@ struct SDriverRecord {
+  unsigned short pitchVar;
+  float minDist,maxDist;
+  int frequencyDivisor;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(154, sizeof(SDriverRecord)==0x30);
+ #else
+ struct SDriverRecord {unsigned long m_number,m_sample;};
+ #endif
+ #ifdef FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#ifdef FABLE_RETAIL_CEVENTRECORD_VALUES
++#include "libpk/PKCAutoDeleteArray.h"
++struct CEventRecord {CString m_name;PKCAutoDeleteArray<unsigned long> m_values; // opt-in (C_LIBPK_4): the array under its class, same 0x0C bytes
++#else
+ struct CEventRecord {CString m_name;unsigned long* m_pValues;unsigned long m_valueCount; // 0x0C bytes: copy ctor 0x00C3B710
++#endif
+ #ifdef FABLE_RETAIL_CBANKPROCESSOR_ADDEVENT
+  CEventRecord(const CEventRecord& other);                            // 0x00C3B710
+ #endif
+@@ -84,6 +105,9 @@ struct CBankData {
+  // (descriptive; libpk has no PDB). Declaration only.
+  bool Prepare();                                                     // 0x00C2ED50
+ #endif
++#ifdef FABLE_RETAIL_CBANKDATA_TRANSFER
++ bool Transfer(PKSerialiseCParser& parser);                          // opt-in (C_LIBPK_4): 0x00C2EE80
++#endif
+ CBankRecordList<SSampleHeader>m_samples;CBankRecordList<SDriverRecord>m_drivers;CBankRecordList<CEventRecord>m_events;};
+ struct SIndexNode_00c3abd0{void*m_pValue;unsigned long m_index;};
+ // NativeC3ABF0 installs012b5578,impl4=&Tree8,constructs actual40BTreeC194F0.
+diff --git a/rebuild/include/libpk/PKCAutoDeleteArray.h b/rebuild/include/libpk/PKCAutoDeleteArray.h
+index c486152..7e8ae55 100644
+--- a/rebuild/include/libpk/PKCAutoDeleteArray.h
++++ b/rebuild/include/libpk/PKCAutoDeleteArray.h
+@@ -11,10 +11,19 @@ public:
+     ~PKCAutoDeleteArray()
+     {
+         if (Data) {
++#ifdef FABLE_RETAIL_PKCAUTODELETEARRAY_VECTOR_DELETE
++            delete[] Data;                         // opt-in (C_LIBPK_4): 0x00C3B6B0 calls operator delete[] 0x00BFEB1C
++#else
+             delete Data;                           // retail calls the scalar operator delete 0x00BFE9BC
++#endif
+             Data = 0;
+         }
+     }
++#endif
++#ifdef FABLE_RETAIL_PKCAUTODELETEARRAY_ACCESS
++    // Opt-in (C_LIBPK_4): the two members whose trace strings name this file, lines 57 and 77. Declarations only.
++    void Resize(unsigned long count);              // unsigned long: 0x00C31810
++    T& operator[](unsigned long index);            // unsigned long: 0x00C2EBC0
+ #endif
+     T* Data;                                       // +0x00
+     unsigned long Count;                           // +0x04
+diff --git a/b/rebuild/include/libpk/PKSerialiseCParser.h b/rebuild/include/libpk/PKSerialiseCParser.h
+new file mode 100644
+index 0000000..c427499
+--- /dev/null
++++ b/rebuild/include/libpk/PKSerialiseCParser.h
+@@ -0,0 +1,21 @@
++#ifndef FABLE_LIBPK_PKSERIALISECPARSER_H
++#define FABLE_LIBPK_PKSERIALISECPARSER_H
++// libpk's serialise parser. The trace strings of 0x00C319B0, 0x00C31A70 and 0x00C31B90 name .\PKSerialiseCParser.cpp, and libpk names a class after its
++// file (descriptive; libpk is in no PDB name set and has no RTTI). It holds a reader or a writer, and the other one is null. Declarations only.
++class CString;
++class PKSerialiseCParser {
++public:
++    void* Reader;                                           // +0x00
++    void* Writer;                                           // +0x04
++    bool IsReading();                                       // 0x00C31960
++    bool TransferSize(unsigned long*);                      // 0x00C31B50
++    bool Transfer(void* data, unsigned long size);          // 0x00C31B30
++    bool TransferLong(long* value);                         // 0x00C31B60
++    bool TransferShort(unsigned short* value);              // 0x00C31B70
++    bool TransferFloat(float* value);                       // 0x00C31B80
++    bool TransferString(CString& data);                     // 0x00C31B90
++    unsigned char TransferVersion(unsigned long version);   // 0x00C31D40
++    explicit PKSerialiseCParser(struct IDataStream* reader);     // 0x00C31970
++    explicit PKSerialiseCParser(struct CRequest_00c09110* writer);   // 0x00C31990 (the writer class of libpk/CSoundSystemOwner.h)
++};
++#endif

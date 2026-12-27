@@ -1,0 +1,20 @@
+orphan check: 16 symbols to census (--symbols)
+orphan check: 36440 landed candidate objects
+orphan check: preprocessor cache 39075 hits, 2 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36438 hits (2637 of them thin rows read from their unit), 2 compiled ($S/orphan_cache)
+  ??0CThingCreatureBase@@QAE@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CThingPlayerCreature@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CThingAICreature@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CThingCreatureBase@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CThingDeadCreature@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CThingPlayerCreature@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCThingAICreature@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCThingCreatureBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCThingDeadCreature@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCThingPlayerCreature@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawGetThingDisplayInformation@CThingPlayerCreature@@UBE_NPAVCThingDrawInformation@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForceAnim@CThingCreatureBase@@UAEXABVCCharString@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForceAnim@CThingCreatureBase@@UAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsIndestructible@CThingCreatureBase@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnNonKillingLevelUnload@CThingAICreature@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnSetInLimbo@CThingAICreature@@MAEX_N@Z: 0 landed objects define or reference it, 0 not cleared

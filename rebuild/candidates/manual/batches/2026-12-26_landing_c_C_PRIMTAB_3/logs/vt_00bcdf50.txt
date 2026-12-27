@@ -1,0 +1,7 @@
+00bcdf50.obj ??_7CEngineInternalPrimitiveFlareSprite@@6B@ retail 012a6ba4 slots 28 OK notes 0
+  0 OK 00bce340 ??_ECEngineInternalPrimitiveFlareSprite@@UAEPAXI@Z ??_G bytes EQ (31)
+00bcdf50.obj ??_7CEngineInternalPrimitiveSprite@@6B@ retail 012a5444 slots 28 OK notes 0
+  0 OK 00bb1850 ??_ECEngineInternalPrimitiveSprite@@UAEPAXI@Z ??_G bytes EQ (31)
+00bcdf50.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

@@ -1,0 +1,8 @@
+rc=145 LNK2005/LNK1169 lines=7
+004317d0.obj : error LNK2005: "public: static class CDefClassBase * __fastcall NUISystem::CUIMiscThingsDef::Alloc(void)" (?Alloc@CUIMiscThingsDef@NUISystem@@SIPAVCDefClassBase@@XZ) already defined in 004304e0.obj
+00432c40.obj : error LNK2005: "public: static class CDefClassBase * __fastcall NUISystem::CUIMiscThingsDef::Alloc(void)" (?Alloc@CUIMiscThingsDef@NUISystem@@SIPAVCDefClassBase@@XZ) already defined in 004304e0.obj
+004e2869.obj : error LNK2005: "void __cdecl KillDefBase(class CDefClassBase *)" (?KillDefBase@@YAXPAVCDefClassBase@@@Z) already defined in 004d8072.obj
+004e2869.obj : error LNK2005: "void __cdecl KillSubDef(class CSubDefClassBase *)" (?KillSubDef@@YAXPAVCSubDefClassBase@@@Z) already defined in 004d8072.obj
+004e2869.obj : error LNK2005: "public: __thiscall CFlammableDef::CFlammableDef(void)" (??0CFlammableDef@@QAE@XZ) already defined in 004e284b.obj
+004e2dcb.obj : error LNK2005: "public: __thiscall CTavernGameCardBaseDef::CTavernGameCardBaseDef(void)" (??0CTavernGameCardBaseDef@@QAE@XZ) already defined in 004e1195.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_DEFTAB_2F\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

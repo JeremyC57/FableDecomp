@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00401690 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ
+SELECTION_CHANGE 0059b641 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCFrontEndManager@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE summary: 25 rows measured, 23 unchanged, 2 changed, 0 not measured

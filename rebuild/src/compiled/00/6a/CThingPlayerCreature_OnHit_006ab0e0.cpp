@@ -47,11 +47,11 @@
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/ThingAlive.h"
 #include "engine/CPlayerGui.h"
-extern CInputManager* PInputManager;
+extern CInputManager* GPInputManager;
 void CThingPlayerCreature::OnHit(CHitParameters& hit_params)
 {
  CThingCreatureBase::OnHit(hit_params);
- PInputManager->GetJoystick(GetJoystickDeviceNumber()).AddRumble(2,CJoystick::CInitRumble(1.0f,0.5f,0.0f,0.4f,false),false);
+ GPInputManager->GetJoystick(GetJoystickDeviceNumber()).AddRumble(2,CJoystick::CInitRumble(1.0f,0.5f,0.0f,0.4f,false),false);
  CThing* phitting_thing=hit_params.GetPThingHitting();
  if(IS_THING_ALIVE(phitting_thing)&&(phitting_thing->GetTypeFlags()&8)) {
   CTCEntityEvents* ptc_entity_events;

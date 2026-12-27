@@ -1,0 +1,12 @@
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??DC3DVector@@QBE?AV0@M@Z
+??DC3DVector@@QBEMABV0@@Z
+??GC3DVector@@QBE?AV0@ABV0@@Z
+??XC3DVector@@QAEAAV0@M@Z
+??ZC3DVector@@QAEAAV0@ABV0@@Z
+?GetCylinderRadius@CPhysicalPrimitiveCylinder@NHitLocations@@QBEMABVCThing@@@Z
+?GetPhysicsTC@CThing@@QBEPBUCTCPhysicsBase@@XZ
+?GetTypeFlags@CThing@@QBEKXZ
+?Length@C3DVector@@QBEMXZ
+?MagSquared@C3DVector@@QBEMXZ

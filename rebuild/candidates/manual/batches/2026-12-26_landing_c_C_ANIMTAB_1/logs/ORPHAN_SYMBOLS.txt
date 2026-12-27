@@ -1,0 +1,17 @@
+??0CCreatureAction_SitDown@@QAE@PAVCThing@@PAVCAnimationEntry@@V?$CCountedPointer@UCModeSitBase@@@@@Z	008ab9d0
+??0CModeSitBase@@QAE@PAVCThing@@@Z	008d7ca0
+??1?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@QAE@XZ	005e3040
+??1CListMember_005e3040@@QAE@XZ	005e3040
+??_7CAnimFilterSit@@6B@	0127261c
+??_7CModeSitListen@@6B@	01267bbc
+??_GCIVCountedPointeeBase_Derived_005e35f0@@UAEPAXI@Z	005e35f0
+?Accepts@CAnimFilterOf3Groups@@UAEJPBVCAnimationEntry@@@Z	0073e1d0
+?Alloc_CAnimComponentCombatComboChain@@YAPAVCAnimComponentCombatComboChain@@XZ	005df6d0
+?Alloc_CAnimComponentCombatRecoil@@YAPAVCAnimComponentCombatRecoil@@XZ	005df710
+?Alloc_CAnimComponentDelayTime@@YAPAVCAnimComponentDelayTime@@XZ	005df650
+?Alloc_CAnimComponentSetCreatureMode@@YAPAVCAnimComponentSetCreatureMode@@XZ	005df840
+?Alloc_CAnimComponentTransitionInTime@@YAPAVCAnimComponentTransitionInTime@@XZ	005df610
+?Cons_val@InnerAlloc@@QAEXPAUPair@@PBU2@@Z	0044fc00
+?Cons_val@OuterAlloc@@QAEXPAUPair@@PBU2@@Z	005dbe30
+?GetRandomAnimFromNameWithFilter@CThing@@QAEPAVCAnimationEntry@@ABVCCharString@@ABVCAnimFilterBase@@@Z	00662ef0
+?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset_Methods@@QAEXAAVCMemoryDataInputStream@@@Z	005dbda0

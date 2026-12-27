@@ -1,11 +1,17 @@
 --- a/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_CEngineLocalDetailLayerDef_004799a0.cpp
 +++ b/rebuild/src/compiled/00/47/CEngineLocalDetailLayerDef_CEngineLocalDetailLayerDef_004799a0.cpp
-@@ -8,6 +8,8 @@
+@@ -8,6 +8,14 @@
  #include "engine/CEngineLocalDetailObjectDef.h"
  #include "engine/CEngineLocalDetailLayerDef.h"
  
-+// Shape: the definition modules are compiled for size; the class table brings the deleting destructor along, 28 bytes for size (0x00477460).
++// Shape: the definition modules are compiled for size. The constructor stands on a 16-byte boundary in Fable.exe, so this row compiles it for speed (same bytes, alignment 16).
 +#pragma optimize("s", on)
++namespace {   // Fidelity: scaffolding, not retail: the class table is named here first, so the deleting destructor beside it is compiled for size as its home 0x00477460. Never called, no code.
++inline void* CopyOne(const CEngineLocalDetailLayerDef& def) { return new CEngineLocalDetailLayerDef(def); }
++}
++#pragma optimize("", on)
  CEngineLocalDetailLayerDef::CEngineLocalDetailLayerDef()
  {
  }
++
++#pragma optimize("s", on)   // the setting at the end of the unit counts for the template members and the destructor

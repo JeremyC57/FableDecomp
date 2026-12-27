@@ -1,0 +1,108 @@
+SELECTION_CHANGE 00c15090 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCInstanceRegistry@@QAEPAXI@Z
+SELECTION_CHANGE 00c150b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCResourceRegistry@@QAEPAXI@Z
+SELECTION_CHANGE 00c2acd0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c2ace0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c2acf0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAE@XZ
+SELECTION_CHANGE 00c2b170 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAE@XZ
+SELECTION_CHANGE 00c2b220 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CResourceSoundList@@UAE@XZ
+SELECTION_CHANGE 00c2b380 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CResourceKeyIndex@@UAE@XZ
+SELECTION_CHANGE 00c2b4e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CResourceOwnerIndex@@UAE@XZ
+SELECTION_CHANGE 00c2b640 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCResourceSoundList@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b660 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCResourceKeyIndex@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b680 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCResourceOwnerIndex@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b810 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b850 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b890 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b8d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c2b8f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CGridCursorList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c2b940 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CGridCursorList@@UAE@XZ
+SELECTION_CHANGE 00c2b990 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CResourceSoundList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c2b9e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CResourceKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c2ba30 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CResourceOwnerIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c2ba80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCGridCursorList@@UAEPAXI@Z
+SELECTION_CHANGE 00c2bfa0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAE@XZ
+SELECTION_CHANGE 00c2c0c0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAE@XZ
+SELECTION_CHANGE 00c2c170 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEmitterKeyIndex@@UAE@XZ
+SELECTION_CHANGE 00c2c2d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterKeyIndex@@UAEPAXI@Z
+SELECTION_CHANGE 00c2c420 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c2c460 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c2c480 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEmitterSourceIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c2c4d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEmitterSourceIndex@@UAE@XZ
+SELECTION_CHANGE 00c2c520 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEmitterKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c2c570 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterSourceIndex@@UAEPAXI@Z
+SELECTION_CHANGE 00c2f970 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c2fff0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c302b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSampleHeaderList@@UAE@XZ
+SELECTION_CHANGE 00c303a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSampleHeaderList@@UAEPAXI@Z
+SELECTION_CHANGE 00c30400 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSampleHeaderList@@QAE@J@Z
+SELECTION_CHANGE 00c304f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0?$CRecordList@USSampleHeader@@@@QAE@XZ
+SELECTION_CHANGE 00c30550 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1?$CRecordList@USSampleHeader@@@@QAE@XZ
+SELECTION_CHANGE 00c30bd0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c30db0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c30dd0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CLoadMessageList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c30e20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CLoadMessageList@@UAE@XZ
+SELECTION_CHANGE 00c30e70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCLoadMessageList@@UAEPAXI@Z
+SELECTION_CHANGE 00c368b0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAE@XZ
+SELECTION_CHANGE 00c36a90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c36ab0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAllocationRegistry@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c36b00 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAllocationRegistry@@UAE@XZ
+SELECTION_CHANGE 00c36b50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAllocationRegistry@@UAEPAXI@Z
+SELECTION_CHANGE 00c37460 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRUnkeyedList@UCResourceWorld@@@@UAE@XZ
+SELECTION_CHANGE 00c37470 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CResourceWorldList@@UAE@XZ
+SELECTION_CHANGE 00c376c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCResourceWorldList@@UAEPAXI@Z
+SELECTION_CHANGE 00c37700 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRUnkeyedList@UCResourceWorld@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c37720 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CResourceWorldList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c37f20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreateEntryVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c38060 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAE@XZ
+SELECTION_CHANGE 00c38240 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c38260 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAmbientSourceList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c382b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAmbientSourceList@@UAE@XZ
+SELECTION_CHANGE 00c38300 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientSourceList@@UAEPAXI@Z
+SELECTION_CHANGE 00c3ade0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ
+SELECTION_CHANGE 00c3afd0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAXI@Z
+SELECTION_CHANGE 00c3aff0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CDriverIndexList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c3b040 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CDriverIndexList@@UAE@XZ
+SELECTION_CHANGE 00c3b090 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDriverIndexList@@UAEPAXI@Z
+SELECTION_CHANGE 00c452c0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ
+SELECTION_CHANGE 00c45640 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRUnkeyedList@UCSoundResource@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c45700 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAmbientSoundList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c45750 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAmbientSoundList@@UAE@XZ
+SELECTION_CHANGE 00c457c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientSoundList@@UAEPAXI@Z
+SELECTION_CHANGE 00c478d0 NODUPLICATES -> ANY NOT STATED (template) ??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ
+SELECTION_CHANGE 00c47cf0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_G?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEPAXI@Z
+SELECTION_CHANGE 00c47db0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAmbientChannelList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 00c47e00 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAmbientChannelList@@UAE@XZ
+SELECTION_CHANGE 00c47e70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientChannelList@@UAEPAXI@Z
+SELECTION_CHANGE 012136d0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CResourceSoundList@@UAE@XZ
+SELECTION_CHANGE 012136f0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CResourceKeyIndex@@UAE@XZ
+SELECTION_CHANGE 01213710 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CResourceOwnerIndex@@UAE@XZ
+SELECTION_CHANGE 01213730 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CGridCursorList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213750 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CGridCursorList@@UAE@XZ
+SELECTION_CHANGE 01213770 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CResourceSoundList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213790 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CResourceKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012137b0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CResourceOwnerIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213890 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CEmitterKeyIndex@@UAE@XZ
+SELECTION_CHANGE 012138b0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CEmitterSourceIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012138d0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CEmitterSourceIndex@@UAE@XZ
+SELECTION_CHANGE 012138f0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CEmitterKeyIndex@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01213dd0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CSampleHeaderList@@UAE@XZ
+SELECTION_CHANGE 01213e30 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CSampleHeaderList@@QAE@J@Z
+SELECTION_CHANGE 01213e90 NODUPLICATES -> ANY NOT STATED (template) ??0?$CRecordList@USSampleHeader@@@@QAE@XZ
+SELECTION_CHANGE 01213e98 NODUPLICATES -> ANY NOT STATED (template) ??0?$CRecordList@USSampleHeader@@@@QAE@XZ
+SELECTION_CHANGE 01213eb0 NODUPLICATES -> ANY NOT STATED (template) ??1?$CRecordList@USSampleHeader@@@@QAE@XZ
+SELECTION_CHANGE 01213eb8 NODUPLICATES -> ANY NOT STATED (template) ??1?$CRecordList@USSampleHeader@@@@QAE@XZ
+SELECTION_CHANGE 01213ff0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CLoadMessageList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01214010 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CLoadMessageList@@UAE@XZ
+SELECTION_CHANGE 012144d0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CAllocationRegistry@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012144f0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CAllocationRegistry@@UAE@XZ
+SELECTION_CHANGE 012145e0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CResourceWorldList@@UAE@XZ
+SELECTION_CHANGE 01214640 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CResourceWorldList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01214710 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CAmbientSourceList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01214730 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CAmbientSourceList@@UAE@XZ
+SELECTION_CHANGE 01214d30 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CDriverIndexList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 01214d50 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CDriverIndexList@@UAE@XZ
+SELECTION_CHANGE 012154a0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CAmbientSoundList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012154c0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CAmbientSoundList@@UAE@XZ
+SELECTION_CHANGE 01215790 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??0CAmbientChannelList@@QAE@PAUPKCTRAllocator@@@Z
+SELECTION_CHANGE 012157b0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CAmbientChannelList@@UAE@XZ
+SELECTION_CHANGE summary: 185 rows measured, 78 unchanged, 107 changed, 0 not measured

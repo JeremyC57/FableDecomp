@@ -1,0 +1,9 @@
+??$_Destroy@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@std@@YAXPAU?$pair@$$CBJPAVCOpinionDeed@@@0@@Z
+??1?$_List_base@UCWitnessesSearchingDeed@@V?$allocator@UCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@UCWitnessesSearchingDeed@@@std@@U12@V?$allocator@U?$_List_node@UCWitnessesSearchingDeed@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@UCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJPAVCOpinionDeed@@@std@@@std@@@std@@QAE@XZ
+??1?$list@UCWitnessesSearchingDeed@@V?$allocator@UCWitnessesSearchingDeed@@@std@@@std@@QAE@XZ
+?clear@?$_List_base@UCWitnessesSearchingDeed@@V?$allocator@UCWitnessesSearchingDeed@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@UCWitnessesSearchingDeed@@@std@@@std@@QAEXPAU?$_List_node@UCWitnessesSearchingDeed@@@2@I@Z

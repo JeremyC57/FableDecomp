@@ -1,0 +1,16 @@
+moves 13 expected 13
+
+MOVE	00b29720	agree_unverified	->	agree_pdb	1	??0CEngineLayerRenderer@@QAE@W4EEngineRenderLayer@@W4ERenderRenderLayerFlags@@K@Z
+MOVE	00b29760	rtti_identified	->	agree_pdb	1	??_GCEngineLayerRenderer@@UAEPAXI@Z
+MOVE	00b29780	split_fixable	->	agree_pdb	1	??1CEngineLayerRenderer@@UAE@XZ
+MOVE	00b38590	split_fixable	->	agree_pdb	1	??1CEnginePrimitiveManagerOcclusionBase@@UAE@XZ
+MOVE	00b3eb90	split_unknown	->	agree_pdb	1	??1CEngineVSConstantLayoutRepeatedMesh@@UAE@XZ
+MOVE	00b59710	split_fixable	->	agree_pdb	1	??0CEngineComponent@@QAE@XZ
+MOVE	00bc67b0	rtti_identified	->	agree_pdb	1	??_GCEnginePrimitiveGroupManager@@UAEPAXI@Z
+MOVE	00bdaf80	agree_unverified	->	agree_pdb	1	??0CShaderConstantRange@@QAE@JK@Z
+MOVE	00bdb060	rtti_identified	->	agree_pdb	1	??_GCEngineVSConstantLayoutParticles@@UAEPAXI@Z
+MOVE	00bdb220	rtti_identified	->	agree_pdb	1	??_GCEngineVSConstantLayoutRepeatedMesh@@UAEPAXI@Z
+MOVE	00bdb310	rtti_identified	->	agree_pdb	1	??_GCEngineVSConstantLayoutLightsBones@@UAEPAXI@Z
+MOVE	00bdb5a0	rtti_identified	->	agree_pdb	1	??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z
+MOVE	00bdbb70	split_fixable	->	agree_pdb	1	??0CEngineVSConstantLayoutBasic@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

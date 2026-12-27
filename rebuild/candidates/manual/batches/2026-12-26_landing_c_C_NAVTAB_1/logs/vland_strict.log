@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00497850   MATCH            PASS   InitialiseTextures
+0049cdd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004df47f   MATCH            PASS   GetPNavigatorObstacles
+
+WINS: 3
+  00497850 MATCH CAProgressDisplay::?InitialiseTextures@CAProgressDisplay@@UAEX_N0@Z
+  0049cdd0 RELOCATION_MATCH CNavigatorManagerExternalInterface::??_GCNavigatorManagerExternalInterface@@UAEPAXI@Z
+  004df47f MATCH CObstacleNavigatorExternalInterface::?GetPNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+addr       parity           behav  name
+00497860   MATCH            PASS   SetToDisplayText
+004df3d4   RELOCATION_MATCH PASS   GetTerrainHeightAt
+0049b7d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00497860 MATCH CAProgressDisplay::?SetToDisplayText@CAProgressDisplay@@UAEX_N@Z
+  004df3d4 RELOCATION_MATCH CObstacleNavigatorExternalInterface::?GetTerrainHeightAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
+  0049b7d0 RELOCATION_MATCH CProgressDisplay::??_GCProgressDisplay@@UAEPAXI@Z
+addr       parity           behav  name
+0049b460   MATCH            PASS   IsActive
+004df46e   RELOCATION_MATCH PASS   PeekNavigatorMaxSpeed
+
+WINS: 2
+  0049b460 MATCH CProgressDisplay::?IsActive@CProgressDisplay@@UBE_NXZ
+  004df46e RELOCATION_MATCH CObstacleNavigatorExternalInterface::?PeekNavigatorMaxSpeed@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@@@Z

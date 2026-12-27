@@ -1,0 +1,13 @@
+# leaf ??0CTypedContainer_00c306d0@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CRoot_00c306d0@@QAE@PAVPKCTRMorphable@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRoot_00c306d0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Initialise@CContainer_00c306d0@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??0CContainer_00c306d0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L517
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CContainer_00c306d0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainer_00c306d0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L534
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainer_00c306d0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L549
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L547
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CTypedContainer_00c306d0@@QAE@XZ

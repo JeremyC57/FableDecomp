@@ -1,0 +1,5 @@
+00900f86.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00900f86.obj ??_7CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@6B@ retail 0128c894 slots 14 OK notes 0
+  0 OK 00900f86 ??_ECAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

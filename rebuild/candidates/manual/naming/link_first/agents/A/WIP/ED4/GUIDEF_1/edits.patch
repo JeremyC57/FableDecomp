@@ -1,0 +1,828 @@
+diff --git a/rebuild/include/engine/CPlayerGui.h b/rebuild/include/engine/CPlayerGui.h
+--- a/rebuild/include/engine/CPlayerGui.h
++++ b/rebuild/include/engine/CPlayerGui.h
+@@ -240,8 +240,9 @@
+     friend class NPlayerGui::CDrawRenown;
+     friend class NPlayerGui::CDrawMorality;
+ #endif
++private:
++    static CDefPointer<const CPlayerGuiDef> PGuiDef;                     // 0x013B878C (?PGuiDef@CPlayerGui@@0V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A in Ego_r.pdb / FableWin.pdb)
+ public:
+-    static CDefPointer<const CPlayerGuiDef> PGuiDef;                     // 0x013B878C
+     ~CPlayerGui();                                                       // 0x0043A570 (virtual through the singleton base)
+ private:
+ #else
+@@ -390,7 +391,9 @@
+     // (public static __fastcall), out of line in retail at 0x00438570 (no this set up at its callers). Declaration only.
+     static const class CPlayerGuiDef& __fastcall PeekGuiDef();
+ #if defined(FABLE_RETAIL_PLAYER_GUI_DEF_CACHE) && !defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
++private:
+     static CDefPointer<const CPlayerGuiDef> PGuiDef;
++public:
+ #endif          // 0x00438570
+ #endif
+ #ifdef FABLE_RETAIL_CPLAYERGUI_UPDATEMONEY
+diff --git a/rebuild/src/compiled/01/21/staticinit_gCStatic01228b7001228b70_0121a360.cpp b/rebuild/src/compiled/01/21/staticinit_gCStatic01228b7001228b70_0121a360.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_gCStatic01228b7001228b70_0121a360.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_gCStatic01228b7001228b70_0121a360.cpp
+@@ -1,18 +1,5 @@
+-// dynamic initializer for CStatic_01228b70 g_CStatic_01228b70_01228b70 @ 0x01228B70 -- has nothing to run for the constructor, then registers its destructor with atexit
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A360, oracle length 12 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push 0x1228b70 ; call 0x4012bc ; pop ecx ; ret 
+-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01228b70
+-// living at 0x01228B70: it has nothing to run for the constructor and registers the
+-// destructor thunk @ 0x01228B70 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
+-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
+-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
+-// real identifier is not recoverable. One of 6 bodies of this shape.
+-struct CStatic_01228b70 {
+-    // trivial default constructor: nothing observable runs before the atexit registration
+-    ~CStatic_01228b70();                // 0x00000000, reached through the atexit thunk
+-};
+-
+-CStatic_01228b70 g_CStatic_01228b70_01228b70;
+\ No newline at end of file
++// `dynamic initializer for 'CPlayerGui::PGuiDef'' -- the static pointer has nothing to construct at run time; registers its exit destructor with atexit
++// Leaf: _$E1
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A360, 12 bytes: `push 0x01228B70 ; call _atexit ; pop ecx ; ret`.
++// Name: Ego_r.pdb player_gui.obj and FableWin.pdb have `dynamic initializer for 'CPlayerGui::PGuiDef''; the exit destructor 0x01228B70 releases the pointer at 0x013B878C, which every method of CPlayerGui loads.
++#include "../src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp"
+diff --git a/rebuild/src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp b/rebuild/src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp
+--- a/rebuild/src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp
++++ b/rebuild/src/compiled/01/22/CPlayerGui_DestroyPGuiDef_01228b70.cpp
+@@ -18,32 +18,30 @@
+ //   (31 bytes: `dec [ecx+4] ; jne`), the count in a non-polymorphic base at +4 with an inline RemoveReference(), and a
+ //   `vo-latile long` count probe (load/dec/store, but the static still re-loaded). Retail's unfolded register decrement
+ //   with an explicit `test` is the vo-latile signature; vo-latile cannot land, so the row is parked.
+-class CDefPointeeBase { public:                               // counted def object: vptr, reference count at +4
+-    virtual void v00();
+-    virtual void Destroy();                            // slot 1 (+4)
+-    long m_refCount;                                   // +0x04
+-};
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ 
+-class CPlayerGuiDef : public CDefPointeeBase { public: };            // the "PLAYER_GUI_PC" definition
+-
+-template <class T> class CDefPointer { public:
+-    T* Object;
+-    ~CDefPointer()
+-    {
+-        if (Object) {
+-            T* object = Object;
+-            const long& count = Object->m_refCount;
+-            --Object->m_refCount;
+-            if (count == 0)
+-                object->Destroy();
+-            Object = 0;
+-        }
+-    }
+-};
+-
+-class CPlayerGui {
+-public:
+-    static CDefPointer<CPlayerGuiDef> PGuiDef;         // 0x013B878C
+-};
+-
+-CDefPointer<CPlayerGuiDef> CPlayerGui::PGuiDef;
+\ No newline at end of file
++CDefPointer<const CPlayerGuiDef> CPlayerGui::PGuiDef;   // 0x013B878C
+diff --git a/rebuild/src/compiled/00/43/CScreenMessage_Update_00438770.cpp b/rebuild/src/compiled/00/43/CScreenMessage_Update_00438770.cpp
+--- a/rebuild/src/compiled/00/43/CScreenMessage_Update_00438770.cpp
++++ b/rebuild/src/compiled/00/43/CScreenMessage_Update_00438770.cpp
+@@ -3,50 +3,44 @@
+ // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("PLAYER_GUI_PC" @ 0x0123173C),
+ // CGameDefinitionManager::Get @ 0x0044C6B0, CDefinitionManager::GetDef<T> @ 0x0043FF30, ~CCharString @ 0x0099EAE0,
+ // CWideString::GetLength @ 0x0099B220. Global: the GUI def pointer @ 0x013B878C (lazily loaded), whose +0x90C is the
+-// number of characters revealed per frame (descriptive name).
++// number of characters revealed per frame (Ego_r.pdb CPlayerGuiDef::NumberOfCharactersScreenMessageAddsPerFrame).
+ // Shape: the lazy def load is the same inline helper as CPlayerGui::GetAbilityButton (agent153 0x00438990); the
+ // sum is stored before the length call; the clamp is `if (n < 0) n = 0; else if (n > len) n = len;`.
+ // Leaf: ?Update@CScreenMessage@NPlayerGui@@QAEXXZ
+-#include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);             // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-class CPlayerGuiDef { public:                                      // the "PLAYER_GUI_PC" definition (descriptive)
+-    unsigned char _pad000[0x90C];
+-    long          MessageCharactersPerFrame;                // +0x90C
+-};
+-
+-struct CPlayerGuiDefPointer {                               // CDefPointer<CPlayerGuiDef const>
+-    CPlayerGuiDef* Object;
+-};
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C (filled on first use)
+-
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30 (GetDef<T> instantiation)
+-};
+-
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ 
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()        // lazily load the GUI def into the global pointer
++// ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (home 0x00438570), expanded here: load the "PLAYER_GUI_PC" definition on the first use.
++FABLE_FORCEINLINE const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
+ {
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
++    if (PGuiDef.IsNull())
++        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
++    return *PGuiDef;
+ }
+ 
+-class CWideString { public:
+-    void* m_pData;
+-    long GetLength() const;                                 // 0x0099B220
+-};
+-
+-// NF502 scope route: CScreenMessage lives in NPlayerGui (the PDB spelling's scope)
+ namespace NPlayerGui { 
+ class CScreenMessage {
+ public:
+@@ -60,11 +54,10 @@
+ }
+ using NPlayerGui::CScreenMessage;
+ 
+-
+ void NPlayerGui::CScreenMessage::Update()
+ {
+     --FramesToShowFor;
+-    NumberOfCharactersShowing += GetPlayerGuiDef()->MessageCharactersPerFrame;
++    NumberOfCharactersShowing += CPlayerGui::PeekGuiDef().NumberOfCharactersScreenMessageAddsPerFrame;
+     long length = Text.GetLength();
+     if (NumberOfCharactersShowing < 0)
+         NumberOfCharactersShowing = 0;
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp b/rebuild/src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp
+--- a/rebuild/src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_RenderUpdateGuiTimers_004387f0.cpp
+@@ -3,44 +3,22 @@
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Ptr->Data, Count->Info are the header CCountedPointer's (same offsets).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004387F0, 406 bytes + padding (`ret 4`). Callees: CPlayerGui::UpdateGuiTimer @ 0x00437500,
+ // CCharString(const char*, long) @ 0x0099EBF0 / dtor @ 0x0099EAE0, CGameDefinitionManager::Get @ 0x0044C6B0, GetDef<T> @ 0x0043FF30.
+-// Data: the GUI def pointer @ 0x013B878C, "PLAYER_GUI_PC" @ 0x0123173C. The def's three fade times (+0x4e4/+0x4f0/+0x584) and the
+-// quest-info illustrator's secondary timer/flag (+0x30/+0x34) are named descriptively; EPlayerGuiMode values other than 1/2 unnamed.
++// Data: the GUI def pointer @ 0x013B878C, "PLAYER_GUI_PC" @ 0x0123173C. The def's three fade times are Ego_r.pdb members; the
++// quest-info illustrator's secondary timer/flag (+0x30/+0x34) are named descriptively, EPlayerGuiMode values other than 1/2 unnamed.
+ // Layout: retail CPlayerGui view as the landed GetAbilityButton 0x00438990 / UpdateMorality 0x00439F20 (PDB - 8 before the subtitle
+ // renderer's tail, - 0x14 after it): PDrawQuestInfo +0x1c8, GuiMode +0x294, FadeInTimer +0x298, the stat bars +0x2cc..+0x2fc.
+-// Shape: the lazily loaded def via the landed __forceinline GetPlayerGuiDef helper; the two stat-bar times are float locals; the
++// Shape: the lazily loaded def via CPlayerGui::PeekGuiDef (home 0x00438570) expanded; the two stat-bar times are float locals; the
+ // quest-info secondary fade passes the address of a local mode forced to 2.
+ #include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);             // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-class CPlayerGuiDef { public:
+-    unsigned char _pad000[0x4e4];
+-    float         StatBarOpenTime;                          // +0x4e4 (descriptive)
+-    unsigned char _pad4e8[0x4f0 - 0x4e8];
+-    float         StatBarCloseTime;                         // +0x4f0 (descriptive)
+-    unsigned char _pad4f4[0x584 - 0x4f4];
+-    float         QuestInfoFadeTime;                        // +0x584 (descriptive)
+-};
+-struct CPlayerGuiDefPointer {
+-    CPlayerGuiDef* Object;
+-};
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()
+-{
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
+-}
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ enum EPlayerGuiMode { GUI_MODE_CLOSED, GUI_MODE_1, GUI_MODE_OPENING, GUI_MODE_CLOSING };
+ namespace NPlayerGui {
+ class CStatBase { public:                                          // CStatBase (Ego_r.pdb offsets)
+@@ -58,6 +36,10 @@
+ }
+ #include "engine/CCountedPointer.h"
+ class CPlayerGui { public:                                         // retail-offset view (PDB - 8 / - 0x14)
++private:
++    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
++public:
++    static const CPlayerGuiDef& __fastcall PeekGuiDef();    // home 0x00438570
+     unsigned char _pad000[0x1c8];
+     CCountedPointer<NPlayerGui::CDrawQuestInfo> PDrawQuestInfo;   // +0x1c8 (PDB +0x1d0)
+     unsigned char _pad1d0[0x294 - 0x1d0];
+@@ -75,12 +57,20 @@
+     void RenderUpdateGuiTimers(float dt);
+ };
+ 
++// ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (home 0x00438570), expanded here: load the "PLAYER_GUI_PC" definition on the first use.
++FABLE_FORCEINLINE const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
++{
++    if (PGuiDef.IsNull())
++        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
++    return *PGuiDef;
++}
++
+ void CPlayerGui::RenderUpdateGuiTimers(float dt)
+ {
+     UpdateGuiTimer(dt, 0.5f, 0.5f, &GuiMode, &FadeInTimer);
+-    const CPlayerGuiDef* def = GetPlayerGuiDef();
+-    float openTime = def->StatBarOpenTime;
+-    float closeTime = def->StatBarCloseTime;
++    const CPlayerGuiDef& def = PeekGuiDef();
++    float openTime = def.SecondsForStatsBarsToAppear;
++    float closeTime = def.SecondsForStatsBarsToDisappear;
+     UpdateGuiTimer(dt, openTime, closeTime, &PMoney->GuiMode, &PMoney->FadeInTimer);
+     UpdateGuiTimer(dt, openTime, closeTime, &PRenown->GuiMode, &PRenown->FadeInTimer);
+     UpdateGuiTimer(dt, openTime, closeTime, &PMorality->GuiMode, &PMorality->FadeInTimer);
+@@ -89,10 +79,10 @@
+     UpdateGuiTimer(dt, openTime, closeTime, &PStatUpdates->GuiMode, &PStatUpdates->FadeInTimer);
+     UpdateGuiTimer(dt, openTime, closeTime, &PAutoPickups->GuiMode, &PAutoPickups->FadeInTimer);
+     if (PDrawQuestInfo->GuiMode != GUI_MODE_1) {
+-        UpdateGuiTimer(dt, def->QuestInfoFadeTime, def->QuestInfoFadeTime, &PDrawQuestInfo->GuiMode, &PDrawQuestInfo->FadeInTimer);
++        UpdateGuiTimer(dt, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, &PDrawQuestInfo->GuiMode, &PDrawQuestInfo->FadeInTimer);
+         if (PDrawQuestInfo->ShowingSecondary) {
+             EPlayerGuiMode mode = GUI_MODE_OPENING;
+-            UpdateGuiTimer(dt, def->QuestInfoFadeTime, def->QuestInfoFadeTime, &mode, &PDrawQuestInfo->SecondaryFadeTimer);
++            UpdateGuiTimer(dt, def.QuestInfoSecondsToScroll, def.QuestInfoSecondsToScroll, &mode, &PDrawQuestInfo->SecondaryFadeTimer);
+         }
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_GetAbilityButton_00438990.cpp b/rebuild/src/compiled/00/43/CPlayerGui_GetAbilityButton_00438990.cpp
+--- a/rebuild/src/compiled/00/43/CPlayerGui_GetAbilityButton_00438990.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_GetAbilityButton_00438990.cpp
+@@ -4,68 +4,46 @@
+ // CDefinitionManager::GetDef<T>(const CCharString&, CDefPointer<T>*) @ 0x0043FF30 (manifest instantiation label
+ // propagated), ~CCharString @ 0x0099EAE0. Global: the GUI def pointer @ 0x013B878C; string 0x0123173C "PLAYER_GUI_PC".
+ // Layout: AbilityButtons (vector<long>) is retail +0x254 (engine/CPlayerGui.h +0x25C less the 8-byte narrower subtitle
+-// renderer); the def's 0x5c-byte ability table vector sits at +0x7fc (descriptive).
++// renderer); the def's 0x5c-byte ability table vector is AbilityButtons (+0x7fc, Ego_r.pdb).
+ // Shape: a lazily loaded def (inline helper), the bound `(unsigned long)index < size()` after a signed `index >= 0`
+ // test, the size as a pointer difference divided by 0x5c (`imul 0B21642C9h`), the element as `*(begin() + n)`.
+-#include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);             // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
++#define FABLE_RETAIL_CPLAYERGUI_ABILITYBUTTONS_DRAW
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ 
+-struct SAbilityButtonEntry {                                // one 0x5c-byte entry of the GUI def's ability-button table
+-    unsigned char _body[0x5c];
+-};
+-
+-class CPlayerGuiDef { public:                                      // the "PLAYER_GUI_PC" definition (descriptive)
+-    unsigned char        _pad000[0x7fc];
+-    SAbilityButtonEntry* AbilityButtons_start;              // +0x7fc  vector<SAbilityButtonEntry>
+-    SAbilityButtonEntry* AbilityButtons_finish;             // +0x800
+-    SAbilityButtonEntry* AbilityButtons_end;                // +0x804
+-    unsigned long NumAbilityButtons() const { return AbilityButtons_finish - AbilityButtons_start; }
+-};
+-
+-struct CPlayerGuiDefPointer {                               // CDefPointer<CPlayerGuiDef const>
+-    CPlayerGuiDef* Object;
+-};
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C (filled on first use)
+-
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30 (GetDef<T> instantiation)
+-};
+-
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
+-
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()        // lazily load the GUI def into the global pointer
++// ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (home 0x00438570), expanded here: load the "PLAYER_GUI_PC" definition on the first use.
++FABLE_FORCEINLINE const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
+ {
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
++    if (PGuiDef.IsNull())
++        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
++    return *PGuiDef;
+ }
+ 
+-struct CLongVector {                                        // STLport vector<long> (12 bytes)
+-    long* _M_start;
+-    long* _M_finish;
+-    long* _M_end_of_storage;
+-    long* begin() { return _M_start; }
+-    long& operator[](unsigned long n) { return *(begin() + n); }
+-};
+-
+-class CPlayerGui { public:
+-    unsigned char _pad000[0x254];
+-    CLongVector   AbilityButtons;                           // +0x254 (PDB +0x25c)
+-    long GetAbilityButton(long index);
+-    void SetAbilityButton(long index, long button);
+-};
+-
+ long CPlayerGui::GetAbilityButton(long index)
+ {
+-    if (index >= 0 && (unsigned long)index < GetPlayerGuiDef()->NumAbilityButtons())
++    if (index >= 0 && (unsigned long)index < PeekGuiDef().AbilityButtons.size())
+         return AbilityButtons[index];
+     return 0;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_SetAbilityButton_00438a20.cpp b/rebuild/src/compiled/00/43/CPlayerGui_SetAbilityButton_00438a20.cpp
+--- a/rebuild/src/compiled/00/43/CPlayerGui_SetAbilityButton_00438a20.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_SetAbilityButton_00438a20.cpp
+@@ -4,67 +4,45 @@
+ // CDefinitionManager::GetDef<T>(const CCharString&, CDefPointer<T>*) @ 0x0043FF30 (manifest instantiation label
+ // propagated), ~CCharString @ 0x0099EAE0. Global: the GUI def pointer @ 0x013B878C; string 0x0123173C "PLAYER_GUI_PC".
+ // Layout: AbilityButtons (vector<long>) is retail +0x254 (engine/CPlayerGui.h +0x25C less the 8-byte narrower subtitle
+-// renderer); the def's 0x5c-byte ability table vector sits at +0x7fc (descriptive).
++// renderer); the def's 0x5c-byte ability table vector is AbilityButtons (+0x7fc, Ego_r.pdb).
+ // Shape: a lazily loaded def (inline helper), the bound `(unsigned long)index < size()` after a signed `index >= 0`
+ // test, the size as a pointer difference divided by 0x5c (`imul 0B21642C9h`), the element as `*(begin() + n)`.
+-#include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);             // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
++#define FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CSUBTITLERENDERER_DTOR
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGui.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ 
+-struct SAbilityButtonEntry {                                // one 0x5c-byte entry of the GUI def's ability-button table
+-    unsigned char _body[0x5c];
+-};
+-
+-class CPlayerGuiDef { public:                                      // the "PLAYER_GUI_PC" definition (descriptive)
+-    unsigned char        _pad000[0x7fc];
+-    SAbilityButtonEntry* AbilityButtons_start;              // +0x7fc  vector<SAbilityButtonEntry>
+-    SAbilityButtonEntry* AbilityButtons_finish;             // +0x800
+-    SAbilityButtonEntry* AbilityButtons_end;                // +0x804
+-    unsigned long NumAbilityButtons() const { return AbilityButtons_finish - AbilityButtons_start; }
+-};
+-
+-struct CPlayerGuiDefPointer {                               // CDefPointer<CPlayerGuiDef const>
+-    CPlayerGuiDef* Object;
+-};
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C (filled on first use)
+-
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30 (GetDef<T> instantiation)
+-};
+-
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
+-
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()        // lazily load the GUI def into the global pointer
++// ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (home 0x00438570), expanded here: load the "PLAYER_GUI_PC" definition on the first use.
++FABLE_FORCEINLINE const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
+ {
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
++    if (PGuiDef.IsNull())
++        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
++    return *PGuiDef;
+ }
+ 
+-struct CLongVector {                                        // STLport vector<long> (12 bytes)
+-    long* _M_start;
+-    long* _M_finish;
+-    long* _M_end_of_storage;
+-    long* begin() { return _M_start; }
+-    long& operator[](unsigned long n) { return *(begin() + n); }
+-};
+-
+-class CPlayerGui { public:
+-    unsigned char _pad000[0x254];
+-    CLongVector   AbilityButtons;                           // +0x254 (PDB +0x25c)
+-    long GetAbilityButton(long index);
+-    void SetAbilityButton(long index, long button);
+-};
+-
+ void CPlayerGui::SetAbilityButton(long index, long button)
+ {
+-    if (index >= 0 && (unsigned long)index < GetPlayerGuiDef()->NumAbilityButtons())
++    if (index >= 0 && (unsigned long)index < PeekGuiDef().AbilityButtons.size())
+         AbilityButtons[index] = button;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp b/rebuild/src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp
+--- a/rebuild/src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_AddScreenMessage_00438aa0.cpp
+@@ -13,22 +13,22 @@
+ // 0x00438020, malloc 0x00BFEA0E (the MSVCR71.DLL import thunk; the inlined STLport list push_back allocates its node with malloc). Global: frames per second 0x01375550.
+ // Layout: retail CPlayerGui ScreenMessages (STLport list, node pointer) at +0x328; CScreenMessage is 0x10 bytes (Text,
+ // FramesToShowFor, NumberOfCharactersShowing, LinesInText) as the landed CScreenMessage::Update 0x00438770; the GUI
+-// def's message margin +0x8e0, font name +0x8f8, display seconds +0x908 and characters per frame +0x90c (descriptive).
++// def's message margin +0x8e0, font name +0x8f8, display seconds +0x908 and characters per frame +0x90c (members of Ego_r.pdb).
+ // Shape: the message is a temporary passed straight to the inline push_back (retail keeps the ctor's eax as the source);
+ // the insert reads the old tail into a local before linking; the font counted pointer is a temporary whose dtor does not
+ // clear its words; the margin clamp is `if (area.TLX < margin) area.TLX = margin;`.
+ #include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);             // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* PStringData;
+-    CWideString();                                          // 0x0099AED0
+-    CWideString(const CWideString& other);                  // 0x0099B720
+-    ~CWideString();                                         // 0x0099B510
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ class C2DBoxF { public:
+     float TLX, TLY, BRX, BRY;
+     C2DBoxF(float tlx, float tly, float brx, float bry) : TLX(tlx), TLY(tly), BRX(brx), BRY(bry) { }
+@@ -45,32 +45,6 @@
+     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+ };
+ 
+-class CPlayerGuiDef { public:                                      // the "PLAYER_GUI_PC" definition (descriptive)
+-    unsigned char _pad000[0x8e0];
+-    float         MessageLeftMargin;                        // +0x8e0
+-    unsigned char _pad8e4[0x8f8 - 0x8e4];
+-    CCharString   MessageFont;                              // +0x8f8
+-    unsigned char _pad8fc[0x908 - 0x8fc];
+-    float         MessageDisplaySeconds;                    // +0x908
+-    long          MessageCharactersPerFrame;                // +0x90c
+-};
+-struct CPlayerGuiDefPointer { CPlayerGuiDef* Object; };
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()
+-{
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
+-}
+-
+ #include "engine/CFontManager.h"                         // CFontManager::GetFont 0x009E2C80 (FableWin.pdb / Ego_r.pdb), PFontManager 0x013B838C;
+                                                           // engine/CCountedPointer.h for the temporary (was a local CCountedPointer / CFontBankManager stand-in)
+ 
+@@ -89,8 +63,6 @@
+     NPlayerGui::CScreenMessage _M_data;
+ };
+ extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E (MSVCR71.DLL import thunk)
+-void* __cdecl operator new(unsigned int, void* where);
+-inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+ struct CScreenMessageList {                                 // STLport list<CScreenMessage>
+     SScreenMessageNode* _M_node;
+     void push_back(const NPlayerGui::CScreenMessage& value)
+@@ -107,20 +79,32 @@
+ };
+ 
+ class CPlayerGui { public:
++private:
++    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
++public:
++    static const CPlayerGuiDef& __fastcall PeekGuiDef();    // home 0x00438570
+     unsigned char      _pad000[0x328];
+     CScreenMessageList ScreenMessages;                      // +0x328
+     static void __fastcall FormatStringForArea(const C2DBoxF& area, const CFontBank& font, const CWideString& text, CWideString& out);   // 0x00437D10
+     void AddScreenMessage(const CWideString& text);
+ };
+ 
++// ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (home 0x00438570), expanded here: load the "PLAYER_GUI_PC" definition on the first use.
++FABLE_FORCEINLINE const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
++{
++    if (PGuiDef.IsNull())
++        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
++    return *PGuiDef;
++}
++
+ void CPlayerGui::AddScreenMessage(const CWideString& text)
+ {
+     C2DBoxF area = GPDisplayManager->GetVVisibleTelevisionScreenArea();
+-    float margin = GFAXToVX(GetPlayerGuiDef()->MessageLeftMargin);
++    float margin = GFAXToVX(PeekGuiDef().ScreenMessageTextPos.X);
+     if (area.TLX < margin)
+         area.TLX = margin;
+-    CFontBank* font = PFontManager->GetFont(GetPlayerGuiDef()->MessageFont).Data;
++    CFontBank* font = PFontManager->GetFont(PeekGuiDef().ScreenMessageFont).Data;
+     CWideString formatted;
+     FormatStringForArea(area, *font, text, formatted);
+-    ScreenMessages.push_back(NPlayerGui::CScreenMessage(formatted, (long)(CMainGameComponent::GetConstantFPS() * GetPlayerGuiDef()->MessageDisplaySeconds), GetPlayerGuiDef()->MessageCharactersPerFrame));
++    ScreenMessages.push_back(NPlayerGui::CScreenMessage(formatted, (long)(CMainGameComponent::GetConstantFPS() * PeekGuiDef().NumberOfSecondsScreenMessageStaysOnScreen), PeekGuiDef().NumberOfCharactersScreenMessageAddsPerFrame));
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp b/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
+--- a/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_Update_0043a080.cpp
+@@ -14,7 +14,7 @@
+ // CSubtitleRenderer, as the landed UpdateRenown 0x00439E00), DrawGui/OldDrawGui/GuiMode/FadeInTimer/ForcedClosed 0x14 below
+ // (+0x290/+0x291/+0x294/+0x298/+0x29c: three 12-byte vectors before them), ScriptScreenText +0x324, ScreenMessages +0x328
+ // and PHeroInfoScreensManager +0x32c (4-byte STLport lists, as the landed AddScreenMessage 0x00438AA0). The def's screen
+-// message line budget +0x904 is named descriptively.
++// message budget +0x904 is MaximumNumberOfScreenMessages (Ego_r.pdb); retail compares the number of lines with it.
+ // Shape: STLport list loops over the sentinel's _M_next with an inline erase (next/prev locals, implicit element dtor,
+ // free(node)); the player's character is an inline GetPItem accessor on the CPlayer intelligent pointer +0x34.
+ #include "fable_compiler.h"
+@@ -23,26 +23,15 @@
+ #define FABLE_RETAIL_CWIDESTRING
+ #include "engine/CThing.h"
+ 
+-class CPlayerGuiDef { public:
+-    unsigned char _pad000[0x904];
+-    long          MaxScreenMessageLines;                    // +0x904 (descriptive)
+-};
+-struct CPlayerGuiDefPointer { CPlayerGuiDef* Object; };
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()
+-{
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
+-}
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ class CWorld { public: static long __fastcall GetFrame(); };                              // 0x0049D870
+ 
+ class CBaseObject;
+@@ -109,6 +98,10 @@
+ #include "engine/CCountedPointer.h"
+ 
+ class CPlayerGui { public:
++private:
++    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
++public:
++    static const CPlayerGuiDef& __fastcall PeekGuiDef();    // home 0x00438570
+     void*                                                   __vftable;
+     void*                                                   World;                      // +0x04
+     CPlayerManager*                                         PlayerManager;              // +0x08
+@@ -148,6 +141,14 @@
+     void Update(bool paused);
+ };
+ 
++// ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (home 0x00438570), expanded here: load the "PLAYER_GUI_PC" definition on the first use.
++FABLE_FORCEINLINE const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
++{
++    if (PGuiDef.IsNull())
++        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
++    return *PGuiDef;
++}
++
+ void CPlayerGui::Update(bool paused)
+ {
+     if (DrawGui != OldDrawGui) {
+@@ -193,7 +194,7 @@
+         m.Update();
+         if (m.FramesToShowFor > 0) {
+             lines += m.LinesInText;
+-            if (lines >= GetPlayerGuiDef()->MaxScreenMessageLines)
++            if (lines >= PeekGuiDef().MaximumNumberOfScreenMessages)
+                 break;
+             message = message->_M_next;
+         } else {
+diff --git a/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp b/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp
+--- a/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp
++++ b/rebuild/src/compiled/00/43/CPlayerGui_InitialActivate_0043a380.cpp
+@@ -12,46 +12,15 @@
+ // Shape: the lazily loaded def through the landed inline helper; each resize's `1.0f` reference temporary is stored
+ // before the def test (right-to-left argument evaluation) and the count is the signed `/0x5c` of the def's table.
+ #include "fable_compiler.h"
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);             // 0x0099EBF0
+-    ~CCharString();                                         // 0x0099EAE0
+-};
+-
+-struct SAbilityButtonEntry {                                // one 0x5c-byte entry of the GUI def's ability-button table
+-    unsigned char _body[0x5c];
+-};
+-
+-class CPlayerGuiDef { public:                                      // the "PLAYER_GUI_PC" definition (descriptive)
+-    unsigned char        _pad000[0x7fc];
+-    SAbilityButtonEntry* AbilityButtons_start;              // +0x7fc  vector<SAbilityButtonEntry>
+-    SAbilityButtonEntry* AbilityButtons_finish;             // +0x800
+-    SAbilityButtonEntry* AbilityButtons_end;                // +0x804
+-    unsigned long NumAbilityButtons() const { return AbilityButtons_finish - AbilityButtons_start; }
+-};
+-
+-struct CPlayerGuiDefPointer {                               // CDefPointer<CPlayerGuiDef const>
+-    CPlayerGuiDef* Object;
+-};
+-extern CPlayerGuiDefPointer g_PlayerGuiDef;                 // 0x013B878C (filled on first use)
+-
+-class CDefinitionManager { public:
+-    bool GetDef(const CCharString& name, CPlayerGuiDefPointer* out);   // 0x0043FF30 (GetDef<T> instantiation)
+-};
+-
+-class CGameDefinitionManager : public CDefinitionManager { public:
+-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
+-};
+-
+-FABLE_FORCEINLINE const CPlayerGuiDef* GetPlayerGuiDef()        // lazily load the GUI def into the global pointer
+-{
+-    if (!g_PlayerGuiDef.Object) {
+-        CCharString name("PLAYER_GUI_PC", -1);
+-        CGameDefinitionManager::Get().GetDef(name, &g_PlayerGuiDef);
+-    }
+-    return g_PlayerGuiDef.Object;
+-}
+-
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGuiDef.h"
++#include "engine/CGameDefinitionManager.h"
+ struct CFloatVector {                                       // STLport vector<float> (12 bytes)
+     float* _M_start;
+     float* _M_finish;
+@@ -77,6 +46,10 @@
+ }
+ 
+ class CPlayerGui { public:                                         // retail-offset view (see Layout)
++private:
++    static CDefPointer<const CPlayerGuiDef> PGuiDef;       // 0x013B878C
++public:
++    static const CPlayerGuiDef& __fastcall PeekGuiDef();    // home 0x00438570
+     unsigned char                   _pad000[0x18];
+     CSubtitleRenderer               SubtitleRenderer;       // +0x18
+     unsigned char                   _pad019[0x1a8 - 0x19];
+@@ -101,6 +74,14 @@
+     void InitialActivate();
+ };
+ 
++// ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (home 0x00438570), expanded here: load the "PLAYER_GUI_PC" definition on the first use.
++FABLE_FORCEINLINE const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef()
++{
++    if (PGuiDef.IsNull())
++        CGameDefinitionManager::Get().GetDef("PLAYER_GUI_PC", &PGuiDef);
++    return *PGuiDef;
++}
++
+ void CPlayerGui::InitialActivate()
+ {
+     SubtitleRenderer.Clear(false);
+@@ -110,8 +91,8 @@
+     PMorality->Active = false;
+     PExperience->Active = false;
+     PCrime->Active = false;
+-    AbilityButtonsAlpha.resize(GetPlayerGuiDef()->NumAbilityButtons(), 1.0f);
+-    QuickAccessButtonsAlpha.resize(GetPlayerGuiDef()->NumAbilityButtons(), 1.0f);
++    AbilityButtonsAlpha.resize(PeekGuiDef().AbilityButtons.size(), 1.0f);
++    QuickAccessButtonsAlpha.resize(PeekGuiDef().AbilityButtons.size(), 1.0f);
+     PDrawStatUpdates->Updating = false;
+     OldDrawGui = true;
+ }
+\ No newline at end of file

@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/6c/CPersistTraitsstdpairlongCOpinionDeed_TransferOut_006c78f0.cpp
++++ b/rebuild/src/compiled/00/6c/CPersistTraitsstdpairlongCOpinionDeed_TransferOut_006c78f0.cpp
+@@ -50,14 +50,14 @@
+ 
+ template <class T1, class T2> struct CPersistTraits<std::pair<T1, T2> > {
+     std::pair<T1, T2> DefaultVal;
+-    void TransferOut(CPersistContext& context, CCharString& out, const std::pair<T1, T2>* value) const
++    void TransferOut(CPersistContext& context, CCharString& out, std::pair<T1, T2>& value)
+     {
+         CPersistTraits<T1> firstTraits;
+         CPersistTraits<T2> secondTraits;
+         out += "(";
+-        firstTraits.TransferOut(context, out, &value->first);
++        firstTraits.TransferOut(context, out, &value.first);
+         out += ",";
+-        secondTraits.TransferOut(context, out, &value->second);
++        secondTraits.TransferOut(context, out, &value.second);
+         out += ")";
+     }
+ };

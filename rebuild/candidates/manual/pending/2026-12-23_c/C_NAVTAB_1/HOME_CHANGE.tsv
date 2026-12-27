@@ -1,0 +1,3 @@
+address	from	to	rule
+00497850	NODUPLICATES	ANY	body in the class (engine/CAProgressDisplay.h): both PDBs have it in progress_debug_display.obj beside the deleting destructor of the class, behind the first user (home_change.py MAY list, A bd60cf7535)
+00497860	NODUPLICATES	ANY	body in the class (engine/CAProgressDisplay.h): both PDBs have it in progress_debug_display.obj beside the deleting destructor of the class, behind the first user (home_change.py MAY list, A bd60cf7535)

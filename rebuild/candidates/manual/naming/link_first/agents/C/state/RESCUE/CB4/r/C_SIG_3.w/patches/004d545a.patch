@@ -1,0 +1,38 @@
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrow_CTCShotDefinitionThrow_004d545a.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionThrow_CTCShotDefinitionThrow_004d545a.cpp
+@@ -1,5 +1,6 @@
+ #pragma optimize("s",on)
+-// NThingShot::CTCShotDefinitionThrow::CTCShotDefinitionThrow(CThing*) -- base CTCShotDefinitionBase(argument) then this class's vtable
++// Leaf: ??0CTCShotDefinitionThrow@NThingShot@@QAE@AAVCThing@@@Z
++// NThingShot::CTCShotDefinitionThrow::CTCShotDefinitionThrow(CThing& thing) -- base CTCShotDefinitionBase(argument) then this class's vtable
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D545A, oracle length 24 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -10,17 +11,19 @@
+ // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
+ class CThing;
+ 
+-struct CTCShotDefinitionBase {
++namespace NThingShot {
++class CTCShotDefinitionBase { public:
+     virtual void v00();
+-    CTCShotDefinitionBase(CThing* argument);            // 0x007BF460
++    CTCShotDefinitionBase(CThing& thing);            // 0x007BF460
+ };
+ 
+-struct CTCShotDefinitionThrow : CTCShotDefinitionBase {
++class CTCShotDefinitionThrow : public CTCShotDefinitionBase { public:
+     virtual void v00();
+-    CTCShotDefinitionThrow(CThing* argument);
++    CTCShotDefinitionThrow(CThing& thing);
+ };
+ 
+-CTCShotDefinitionThrow::CTCShotDefinitionThrow(CThing* argument)
+-    : CTCShotDefinitionBase(argument)
++CTCShotDefinitionThrow::CTCShotDefinitionThrow(CThing& thing)
++    : CTCShotDefinitionBase(thing)
+ {
+-}
+\ No newline at end of file
++}
++}

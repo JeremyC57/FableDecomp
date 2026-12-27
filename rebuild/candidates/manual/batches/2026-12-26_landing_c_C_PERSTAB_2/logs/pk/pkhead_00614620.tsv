@@ -1,0 +1,9 @@
+# leaf ??$GFSerialiseVectorBinaryOut@UCUIMiniMapMarker@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@UCUIMiniMapMarker@@@std@@@Z  source_a=yes  
+EQ	EQ	00613510	c	pickany	43	43	n	n	??0CUIMiniMapMarker@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	91	-	n	n	?TransferBinaryOut@?$CPersistTraits@UCUIMiniMapMarker@@@@QBEXAAUCDataOutputStreamWriter@@PBUCUIMiniMapMarker@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CUIMiniMapMarker@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0?$CPersistTraits@UCUIMiniMapMarker@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@UCUIMiniMapMarker@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@UCUIMiniMapMarker@@@std@@QAEPAUCUIMiniMapMarker@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$CPersistTraits@UCUIMiniMapMarker@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@UCUIMiniMapMarker@@@std@@QAEAAUCUIMiniMapMarker@@I@Z

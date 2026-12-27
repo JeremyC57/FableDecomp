@@ -1,0 +1,44 @@
+address	field	old	new
+00c2ebc0	name	_global::PKCAutoDeleteArray_RangeCheck_Abort	PKCAutoDeleteArray<unsigned long>::operator[]
+00c2ed90	name	CUnprovenTransferVisitor_00C2ED90::Visit	CSampleHeaderWriter::Visit
+00c2edc0	name	CUnprovenTransferVisitor_00C2EDC0::Visit	CDriverRecordWriter::Visit
+00c2edf0	name	CUnprovenTransferVisitor_00C2EDF0::Visit	CEventRecordWriter::Visit
+00c2ee20	name	CUnprovenTransferVisitor_00C2ED90::CUnprovenTransferVisitor_00C2ED90	CSampleHeaderWriter::CSampleHeaderWriter
+00c2ee40	name	CUnprovenTransferVisitor_00C2EDC0::CUnprovenTransferVisitor_00C2EDC0	CDriverRecordWriter::CDriverRecordWriter
+00c2ee60	name	CUnprovenTransferVisitor_00C2EDF0::CUnprovenTransferVisitor_00C2EDF0	CEventRecordWriter::CEventRecordWriter
+00c2ee80	name	CPKSerialisedShaderGroup_00c2ee80::Transfer	CBankData::Transfer
+00c2ef90	name	_global::ScalarDeletingDtor_00c2ef90	SSampleHeader::`scalar_deleting_destructor'
+00c2efc0	name	_global::ScalarDeletingDtor_00c2efc0	SDriverRecord::`scalar_deleting_destructor'
+00c2eff0	name	_global::ScalarDeletingDtor_00c2eff0	CEventRecord::`scalar_deleting_destructor'
+00c2f030	name	PKCAutoDelete<CUnprovenTransferRecord_00C3B850>::~PKCAutoDelete	PKCAutoDelete<SSampleHeader>::~PKCAutoDelete
+00c2f070	name	PKCAutoDelete<CUnprovenPKObject_00c2f070>::Release	PKCAutoDelete<SSampleHeader>::Release
+00c2f150	name	PKCAutoDelete<CUnprovenTransferRecord_00C3B970>::~PKCAutoDelete	PKCAutoDelete<SDriverRecord>::~PKCAutoDelete
+00c2f190	name	PKCAutoDelete<CUnprovenPKObject_00c2f190>::Release	PKCAutoDelete<SDriverRecord>::Release
+00c2f270	name	PKCAutoDelete<CUnprovenTransferRecord_00C3B7A0>::~PKCAutoDelete	PKCAutoDelete<CEventRecord>::~PKCAutoDelete
+00c2f2b0	name	PKCAutoDelete<CUnprovenPKObject_00c2f2b0>::Release	PKCAutoDelete<CEventRecord>::Release
+00c2f3b0	name	_global::SetMemberConst_00c2f3b0	CSampleHeaderWriter::~CSampleHeaderWriter
+00c2f3c0	name	CVtable_012b497c::`scalar deleting destructor'	CSampleHeaderWriter::`scalar_deleting_destructor'
+00c2f3e0	name	_global::SetMemberConst_00c2f3e0	CDriverRecordWriter::~CDriverRecordWriter
+00c2f3f0	name	CVtable_012b4984::`scalar deleting destructor'	CDriverRecordWriter::`scalar_deleting_destructor'
+00c2f410	name	_global::SetMemberConst_00c2f410	CEventRecordWriter::~CEventRecordWriter
+00c2f420	name	CVtable_012b498c::`scalar deleting destructor'	CEventRecordWriter::`scalar_deleting_destructor'
+00c2f440	name	CVtable_012b4964::ScalarDeletingDestructor	CSampleHeaderVisitor::`scalar_deleting_destructor'
+00c2f460	name	CVtable_012b496c::ScalarDeletingDestructor	CDriverRecordVisitor::`scalar_deleting_destructor'
+00c2f480	name	CVtable_012b4974::ScalarDeletingDestructor	CEventRecordVisitor::`scalar_deleting_destructor'
+00c2f7d0	name	CUnprovenRecordList_00c2f7d0::Transfer	CRecordList<SSampleHeader>::Transfer
+00c2fa20	name	CUnprovenRecordList_00c2fa20::Transfer	CRecordList<SDriverRecord>::Transfer
+00c2fc70	name	CUnprovenRecordList_00c2fc70::Transfer	CRecordList<CEventRecord>::Transfer
+00c31810	name	PKCAutoDeleteArray::PKCAutoDeleteArray::Resize	PKCAutoDeleteArray<unsigned long>::Resize
+00c31b60	name	CMainGameComponent::BeginInputLoading	PKSerialiseCParser::TransferLong
+00c31b70	name	CMainGameComponent::BeginInputLoading	PKSerialiseCParser::TransferShort
+00c31b80	name	CMainGameComponent::BeginInputLoading	PKSerialiseCParser::TransferFloat
+00c3b650	name	CFileInstaller::CActiveFile::OnReadFinished	PKCAutoDeleteArray<unsigned long>::~PKCAutoDeleteArray
+00c3b690	name	CWADFile::Close	CEventRecord::CEventRecord
+00c3b6b0	name	CUnprovenTransferRecord_00C3B7A0::~CUnprovenTransferRecord_00C3B7A0	CEventRecord::~CEventRecord
+00c3b7a0	name	CBankCriteria_00c3b7a0::Serialise	CEventRecord::Serialise
+00c3b840	name	CUnprovenTransferRecord_00C3B850::~CUnprovenTransferRecord_00C3B850	SSampleHeader::~SSampleHeader
+00c3b850	name	CBankSampleInfo_00c3b850::Serialise	SSampleHeader::Serialise
+00c3b930	name	SRecord_00c3b930::SRecord_00c3b930	SSampleHeader::SSampleHeader
+00c3b960	name	CUnprovenTransferRecord_00C3B970::~CUnprovenTransferRecord_00C3B970	SDriverRecord::~SDriverRecord
+00c3b970	name	CComplexShaderSet_LoadAllShaders	SDriverRecord::Serialise
+00c3baf0	name	CAutoMapEntry_00c3baf0::CAutoMapEntry_00c3baf0	SDriverRecord::SDriverRecord

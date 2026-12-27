@@ -1,0 +1,7 @@
+# leaf ?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CWADFile_00c347b0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CWADFile_00c347b0@@QAE@XZ
+EQ	EQ	00c34780	a	pickany	11	11	y	y	??1CChunkedFileChunk_00c347b0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CChunkedFileChunk_00c347b0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L361
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z

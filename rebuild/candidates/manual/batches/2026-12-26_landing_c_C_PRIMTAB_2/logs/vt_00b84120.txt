@@ -1,0 +1,13 @@
+00b84120.obj ??_7CEngineClothSimulation2DAnimatedMesh@@6B@ retail 012a39ec slots 10 OK notes 0
+  0 OK 00b841e0 ??_ECEngineClothSimulation2DAnimatedMesh@@UAEPAXI@Z ??_G bytes EQ (30)
+00b84120.obj ??_7CEngineClothSimulationAnimatedMesh@@6B@ retail 012a39c0 slots 10 OK notes 0
+  0 OK 00b84190 ??_ECEngineClothSimulationAnimatedMesh@@UAEPAXI@Z ??_G bytes EQ (75)
+00b84120.obj ??_7CEngineClothSimulationMeshBase@@6B@ retail 012a3924 slots 9 OK notes 0
+  0 OK 00b84120 ??_ECEngineClothSimulationMeshBase@@UAEPAXI@Z ??_G bytes EQ (75)
+00b84120.obj ??_7CEngineClothSimulationStaticMesh@@6B@ retail 012a3998 slots 9 OK notes 0
+  0 OK 00b84170 ??_ECEngineClothSimulationStaticMesh@@UAEPAXI@Z ??_G bytes EQ (30)
+00b84120.obj ??_7CEngineSimulationBase@@6B@ retail 012a38fc slots 9 OK notes 0
+  0 OK 00b829d0 ??_ECEngineSimulationBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00b84120.obj ??_7CParticleContext@@6B@ retail 012a38e0 slots 6 OK notes 0
+  0 OK 00b806a0 ??_ECParticleContext@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

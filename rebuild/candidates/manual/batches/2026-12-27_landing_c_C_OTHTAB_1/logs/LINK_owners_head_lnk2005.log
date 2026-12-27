@@ -1,0 +1,29 @@
+008115a0.obj : error LNK2005: "public: bool __thiscall CDefinitionManager::GetDef<class CThingBaseDef>(long,class CDefPointer<class CThingBaseDef const> *)const " (??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z) already defined in 00811470.obj
+008115a0.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CCreatureDef>(class CDefPointer<class CCreatureDef const> *)const " (??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z) already defined in 00811470.obj
+00839940.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CCreatureDef>(class CDefPointer<class CCreatureDef const> *)const " (??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z) already defined in 00811470.obj
+0083ad90.obj : error LNK2005: "public: __thiscall NHeroStatModifierEvent::CBase::~CBase(void)" (??1CBase@NHeroStatModifierEvent@@QAE@XZ) already defined in 00839940.obj
+008d4740.obj : error LNK2005: "private: __thiscall CGameScriptThing::CGameScriptThing(class CWorld &)" (??0CGameScriptThing@@AAE@AAVCWorld@@@Z) already defined in 008d4720.obj
+009a75a0.obj : error LNK2005: "public: __thiscall CSystemManager::CSystemManager(void)" (??0CSystemManager@@QAE@XZ) already defined in 009a7440.obj
+009fc570.obj : error LNK2005: "public: __thiscall CResource::CResource(void)" (??0CResource@@QAE@XZ) already defined in 009fbec0.obj
+009fc5f0.obj : error LNK2005: "public: __thiscall CResource::CResource(void)" (??0CResource@@QAE@XZ) already defined in 009fbec0.obj
+009fc5f0.obj : error LNK2005: "public: __thiscall CResourceList::CResourceList(void)" (??0CResourceList@@QAE@XZ) already defined in 009fc570.obj
+009fc690.obj : error LNK2005: "public: virtual __thiscall CResource::~CResource(void)" (??1CResource@@UAE@XZ) already defined in 009fc550.obj
+009fc700.obj : error LNK2005: "public: virtual __thiscall CResource::~CResource(void)" (??1CResource@@UAE@XZ) already defined in 009fc550.obj
+009fc700.obj : error LNK2005: "public: virtual __thiscall CResourceList::~CResourceList(void)" (??1CResourceList@@UAE@XZ) already defined in 009fc690.obj
+009fc750.obj : error LNK2005: "public: __thiscall CResource::CResource(void)" (??0CResource@@QAE@XZ) already defined in 009fbec0.obj
+009fc750.obj : error LNK2005: "public: __thiscall CResourceList::CResourceList(void)" (??0CResourceList@@QAE@XZ) already defined in 009fc570.obj
+009fc750.obj : error LNK2005: "public: __thiscall CResourceBank::CResourceBank(void)" (??0CResourceBank@@QAE@XZ) already defined in 009fc5f0.obj
+00a03aa0.obj : error LNK2005: "public: __thiscall CHandleBasedMemoryPool::CHandleBasedMemoryPool(void)" (??0CHandleBasedMemoryPool@@QAE@XZ) already defined in 00a02d20.obj
+00a0afe0.obj : error LNK2005: "public: __thiscall CSystemFont::CSystemFont(void)" (??0CSystemFont@@QAE@XZ) already defined in 00a0a8f0.obj
+00a0b590.obj : error LNK2005: "public: __thiscall CSystemFont::CSystemFont(void)" (??0CSystemFont@@QAE@XZ) already defined in 00a0a8f0.obj
+00a224d0.obj : error LNK2005: "public: virtual __thiscall CNavigatorAStar::~CNavigatorAStar(void)" (??1CNavigatorAStar@@UAE@XZ) already defined in 00a1cb40.obj
+00a2b630.obj : error LNK2005: "public: __thiscall CPhysicsMeshInfo::CMeshData::CMeshData(class CPhysicsMeshInfo const *)" (??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z) already defined in 00a2b610.obj
+00a2b630.obj : error LNK2005: "void __cdecl DestroyOne(class CPhysicsMeshInfo::CMeshData *)" (?DestroyOne@@YAXPAVCMeshData@CPhysicsMeshInfo@@@Z) already defined in 00a2b610.obj
+00a555a0.obj : error LNK2005: "public: __thiscall C3DAnimationStats::C3DAnimationStats(void)" (??0C3DAnimationStats@@QAE@XZ) already defined in 00a4eb00.obj
+00ab5fa0.obj : error LNK2005: "public: __thiscall CMouseDX::CMouseDX(class CInputManagerDX &,bool)" (??0CMouseDX@@QAE@AAVCInputManagerDX@@_N@Z) already defined in 00ab5d00.obj
+00b31dc0.obj : error LNK2005: "public: __thiscall CEngineSceneEnumerator::CEngineSceneEnumerator(void)" (??0CEngineSceneEnumerator@@QAE@XZ) already defined in 00b31d80.obj
+00b36c00.obj : error LNK2005: "public: __thiscall CEngineSceneEnumeratorResetVisibilityRatio::CEngineSceneEnumeratorResetVisibilityRatio(void *)" (??0CEngineSceneEnumeratorResetVisibilityRatio@@QAE@PAX@Z) already defined in 00b320a0.obj
+00b36c20.obj : error LNK2005: "private: void __thiscall CEnginePrimitiveRenderer::ResetVisibilityRatios(void)" (?ResetVisibilityRatios@CEnginePrimitiveRenderer@@AAEXXZ) already defined in 00b320a0.obj
+00a44a20.obj : error LNK2005: "public: __thiscall CASuspendableProcess::CASuspendableProcess(bool,long,long)" (??0CASuspendableProcess@@QAE@_NJJ@Z) already defined in 00a445d0.obj
+00a66ae0.obj : error LNK2005: "public: __thiscall CKeyboard::CKeyboard(class CInputManager &,bool)" (??0CKeyboard@@QAE@AAVCInputManager@@_N@Z) already defined in 00a66930.obj
+00a6c000.obj : error LNK2005: "public: virtual __thiscall CTextureManager::~CTextureManager(void)" (??1CTextureManager@@UAE@XZ) already defined in 00a6a440.obj

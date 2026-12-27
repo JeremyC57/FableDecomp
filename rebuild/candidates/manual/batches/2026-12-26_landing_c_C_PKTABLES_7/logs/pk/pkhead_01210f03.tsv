@@ -1,0 +1,3 @@
+# leaf ?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L433
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z

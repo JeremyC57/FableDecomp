@@ -1,0 +1,12 @@
+# leaf ??0CLimitedMixBuffer@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33100	b,c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L396
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CLimitedMixBuffer@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	89	-	n	n	?Create_CLimitedMixBuffer@@YAPAVCLimitedMixBuffer@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L414
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?Create_CLimitedMixBuffer@@YAPAVCLimitedMixBuffer@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCLimitedMixBuffer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	y	??1CLimitedMixBuffer@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L432
+NOADDR	NOADDR	-	-	static	10	-	n	y	__ehhandler$??1CLimitedMixBuffer@@UAE@XZ

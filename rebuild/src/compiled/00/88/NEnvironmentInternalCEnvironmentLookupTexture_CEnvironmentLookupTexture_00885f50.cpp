@@ -1,5 +1,5 @@
 // NEnvironmentInternal::CEnvironmentLookupTexture::CEnvironmentLookupTexture(CWideString filename) -- load the environment colour lookup texture: read the TGA header for the width and height, load the bitmap into an A8R8G8B8 image surface and copy its pixels into a freshly allocated 32-bit buffer
-// Leaf: ??0CEnvironmentLookupTexture
+// Leaf: ??0CEnvironmentLookupTexture@NEnvironmentInternal@@QAE@VCWideString@@@Z
 // Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
 // Flags: /GS
 // Naming (NF146, 2026-11-20, q4283): 0x009F2DD0 respelled in place in the existing local CSurface from void to the PDB bool return
@@ -21,35 +21,14 @@
 //   two CPixelFormat(8,8,8,8) temporaries sharing one slot, the size as a C2DCoordI local.
 // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
-class CWideString {
-public:
-    void* PStringData;
-    CWideString();                                  // 0x0099AED0
-    ~CWideString();                                 // 0x0099B510
-};
-class CBaseClassNonCopyable {
-public:
-    protected: CBaseClassNonCopyable(); public:                        // 0x0099A2F0
-    protected:
-    virtual ~CBaseClassNonCopyable();               // 0x0099A300
-    public:
-};
-enum FileAccessType { FILE_ACCESS_READ = 1 };
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 class CASuspendableProcess;
-class CDiskFileWin32 : public CBaseClassNonCopyable {   // vtable 0x0122D06C, 0x1c bytes
-public:
-    FileAccessType AccessType;                      // +0x04
-    long           Position;                        // +0x08
-    long           Length;                          // +0x0c
-    void*          WinFileHandle;                   // +0x10
-    bool           Opened;                          // +0x14
-    CWideString    Pathname;                        // +0x18
-    CDiskFileWin32() { Opened = false; }
-    virtual ~CDiskFileWin32() { Close(); }
-    virtual void Open(const CWideString& name, FileAccessType access, unsigned long flags);   // 0x0099A6A0
-    virtual void Read(void* buffer, long size, CASuspendableProcess* process);              // 0x0099A960
-    virtual void Close();                           // 0x0099A920
-};
 
 class CPixelFormat {
 public:
@@ -67,8 +46,7 @@ public:
     unsigned long AllocationSource;                 // +0x08
     void*         PAllocatedMemory;                 // +0x0c
     CSurface() : PD3DSurface(0), AllocationSource(0) { }
-    virtual void v00();
-    virtual ~CSurface() { Uninitialise(); }
+    virtual ~CSurface() { Uninitialise(); }   // slot 0, the only one
     void Uninitialise();                            // 0x009F2E20
     bool LoadFromBitmapFileToPreallocatedSurface(const CWideString& filename, unsigned long flags);   // 0x009F2DD0
     void CopyToMemory(void* destination, long pitch);   // 0x009F3520

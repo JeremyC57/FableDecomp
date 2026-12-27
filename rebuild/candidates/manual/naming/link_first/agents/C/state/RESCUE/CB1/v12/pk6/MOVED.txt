@@ -1,0 +1,1 @@
+25 Dec: the 23 rows of all.lst are part of C_PKTABLES_5 now (folder v12/pk5); SEmitterSourceItem stands in pkl2's CSoundEmitter.h. to_atmos.lst + inc/libpk/CAtmosVisitors.h stay here for C_ATMOS_1.

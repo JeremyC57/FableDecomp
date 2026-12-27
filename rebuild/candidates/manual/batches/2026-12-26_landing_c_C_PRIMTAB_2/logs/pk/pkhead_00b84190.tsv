@@ -1,0 +1,17 @@
+# leaf ??_GCEngineClothSimulationAnimatedMesh@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CParticleContext@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@QAEXPAV?$CCountedPointer@VCParticleSimulation@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCParticleSimulation@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineSimulationBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCParticleSimulation@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Destroy@V?$CCountedPointer@VCParticleSimulation@@@@@std@@YAXPAV?$CCountedPointer@VCParticleSimulation@@@@@Z
+EQ	EQ	00b833f0	a,a2,b,c	pickany	76	76	y	y	??$__destroy_aux@PAV?$CCountedPointer@VCParticleSimulation@@@@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@V?$CCountedPointer@VCParticleSimulation@@@@@std@@YAXPAV?$CCountedPointer@VCParticleSimulation@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAE@XZ
+EQ	EQ	00b81e60	b,c	strong	57	57	n	n	??1CEngineClothSimulationMeshBase@@UAE@XZ
+EQ	EQ	00b84120	b,c	pickany	75	75	n	y	??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z
+EQ	EQ	00b84030	b,c	strong	57	57	n	n	??1CEngineClothSimulationAnimatedMesh@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	37	-	n	n	??0CEngineClothSimulationAnimatedMesh@@QAE@PBVC3DMeshInfo@@IPAVCEngineInternalPrimitiveAnimatedMesh@@@Z

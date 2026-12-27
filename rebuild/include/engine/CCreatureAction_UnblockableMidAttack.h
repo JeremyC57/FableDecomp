@@ -41,6 +41,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_UnblockableMidAttack : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_UNBLOCKABLEMIDATTACK_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_UnblockableMidAttack();   // 0x008BFBC0
+#endif
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C01E0 ?Clone@CCreatureAction_UnblockableMidAttack@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008BF1C0 ?Initialise@CCreatureAction_UnblockableMidAttack@@UAEXXZ

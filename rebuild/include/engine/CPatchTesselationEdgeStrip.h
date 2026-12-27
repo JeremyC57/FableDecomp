@@ -15,6 +15,9 @@ class CMovableResource;
 
 class CPatchTesselationEdgeStrip : public CBaseClassNonCopyable {
 public:
+#ifdef FABLE_RETAIL_CPATCHTESSELATIONEDGESTRIP_CTOR_DECL
+    CPatchTesselationEdgeStrip();                                        // Opt-in (row 0x00BE5FA0): 0x00BFC370, out of line in retail
+#endif
 #ifdef FABLE_RETAIL_CPATCHTESSELATIONEDGESTRIP_RELOCATEDATA
     // Opt-in (row 0x00BE65A0): Ego_r.pdb + FableWin.pdb ?RelocateData@CPatchTesselationEdgeStrip@@QAE_NPAX0@Z. Declaration only.
     bool RelocateData(void* oldBase, void* newBase);                     // 0x00BFC590

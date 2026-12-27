@@ -19,8 +19,16 @@ class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONCHARGESTRIKE_CONSTRUCTORS
+#include "engine/C3DVector.h"
+#endif
 class CCreatureAction_ScorpionChargeStrike : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONCHARGESTRIKE_CONSTRUCTORS
+    // Opt-in (account C, 2026-12-25), off by default: the constructors as in Ego_r.pdb and FableWin.pdb.
+    CCreatureAction_ScorpionChargeStrike(CThingCreatureBase& owner, CThing& target);   // 0x008C4F50
+    CCreatureAction_ScorpionChargeStrike(const CCreatureAction_ScorpionChargeStrike& other);   // 0x008C5E40
+#endif
     virtual void FinishAction();                                          // slot 4 0x008C3E30 ?FinishAction@CCreatureAction_ScorpionChargeStrike@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C5E10 ?Clone@CCreatureAction_ScorpionChargeStrike@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008C3E20 ?Initialise@CCreatureAction_ScorpionChargeStrike@@UAEXXZ
@@ -31,16 +39,22 @@ public:
     virtual bool IsToRetainSafeDistance() const;                          // slot 82 0x008C5C30 ?IsToRetainSafeDistance@CCreatureAction_ScorpionChargeStrike@@UBE_NXZ
 public:
     float         ChargeDistance;                            // +0x114
+#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONCHARGESTRIKE_CONSTRUCTORS
+    C3DVector StartPos;
+#else
     float         StartPos_X;                                // +0x118 C3DVector::X
     float         StartPos_Y;                                // +0x11c C3DVector::Y
     float         StartPos_Z;                                // +0x120 C3DVector::Z
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionChargeStrike) == 0x124);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionChargeStrike, ChargeDistance) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionChargeStrike, StartPos_X) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionChargeStrike, StartPos_Y) == 0x11c);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionChargeStrike, StartPos_Z) == 0x120);
+FABLE_STATIC_ASSERT_AT(39, sizeof(CCreatureAction_ScorpionChargeStrike) == 0x124);
+FABLE_STATIC_ASSERT_AT(40, offsetof(CCreatureAction_ScorpionChargeStrike, ChargeDistance) == 0x114);
+#ifndef FABLE_RETAIL_CCREATUREACTION_SCORPIONCHARGESTRIKE_CONSTRUCTORS
+FABLE_STATIC_ASSERT_AT(41, offsetof(CCreatureAction_ScorpionChargeStrike, StartPos_X) == 0x118);
+FABLE_STATIC_ASSERT_AT(42, offsetof(CCreatureAction_ScorpionChargeStrike, StartPos_Y) == 0x11c);
+FABLE_STATIC_ASSERT_AT(43, offsetof(CCreatureAction_ScorpionChargeStrike, StartPos_Z) == 0x120);
+#endif
 #else
 #pragma pack(push, 1)
 class CCreatureAction_ScorpionChargeStrike {

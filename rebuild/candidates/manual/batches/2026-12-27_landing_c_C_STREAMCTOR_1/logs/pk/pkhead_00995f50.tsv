@@ -1,0 +1,5 @@
+# leaf ??0CMemoryDataInputStream@@QAE@ABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetChars@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0SMemoryStreamState_00995f50@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?SetSource@CMemoryDataInputStream@@QAEXPBDK@Z

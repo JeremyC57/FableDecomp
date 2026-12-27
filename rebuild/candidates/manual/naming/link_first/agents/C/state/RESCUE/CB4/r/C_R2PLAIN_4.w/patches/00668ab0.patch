@@ -1,0 +1,59 @@
+--- a/rebuild/src/compiled/00/66/CThingFindHeightZBelowAt_operator_00668ab0.cpp
++++ b/rebuild/src/compiled/00/66/CThingFindHeightZBelowAt_operator_00668ab0.cpp
+@@ -1,12 +1,13 @@
+-// CThingFindHeightZBelowAt::operator()(CThing* thing) -- intersects the From..To segment with the thing's physics mesh and raises Height to the hit Z (+0.007) when that lies above Height and below From.Z; always continues the search
+-// Leaf: ??RCThingFindHeightZBelowAt
++// `anonymous namespace'::CThingFindHeightZBelowAt::operator()(const CThing& thing) const -- intersects the From..To segment with the thing's physics mesh and raises Height to the hit Z (+0.007) when that lies above Height and below From.Z; always continues the search
++// Leaf: ??RCThingFindHeightZBelowAt@?A0x@@QBE_NABVCThing@@@Z
++// Name: Ego_r.pdb and FableWin.pdb ??RCThingFindHeightZBelowAt@?A0x...@@QBE_NABVCThing@@@Z (thing_creature_base.obj); its caller 0x0066A1E0 has this name too.
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00668AB0, length 144 bytes.
+ // Callees: CTCPhysicsBase virtual slot 93 (+0x174, the physics mesh parameters), CTCPhysicsBase::GetPhysicsMeshObject @ 0x006B0850
+ // (0x40-byte CPhysicsMeshObject by hidden pointer), CPhysicsMeshObject::GetPointIntersectionFromTo(const C3DVector&, const C3DVector&,
+ // CMeshIntersectionData*) @ 0x00A12450, ~CPhysicsMeshObject @ 0x00A127D0.
+ // Globals: float 0.007f @ 0x0125A164.
+-// Layout: PDB CThingFindHeightZBelowAt { C3DVector* From (+0); C3DVector* To (+4); float Height (+8); }; CMeshIntersectionData
++// Layout: Ego_d.pdb CThingFindHeightZBelowAt { const C3DVector& From (+0); const C3DVector& To (+4); float Height (+8); }; CMeshIntersectionData
+ // (28 bytes) { C3DVector IntersectionPosition; C3DVector Normal; float DistanceSquared; }; retail CThing PhysicsTC +0x60.
+ // Shape: the hit Z is a float local kept on the FPU across both compares (`z > Height` = `fcom ; test ah,41h ; jne`,
+ // `z < From->Z` = `fcom ; test ah,5 ; jp`); the store arm returns true from inside the mesh scope (its own dtor call);
+@@ -30,26 +31,28 @@
+     CPhysicsMeshObject GetPhysicsMeshObject() const;   // 0x006B0850
+ };
+ #include "engine/CThing.h"
+-struct CThingFindHeightZBelowAt {
+-    C3DVector* From;                            // +0x00
+-    C3DVector* To;                              // +0x04
+-    float      Height;                          // +0x08
+-    bool operator()(CThing* thing);
++namespace {
++class CThingFindHeightZBelowAt { public:
++    const C3DVector& From;                      // +0x00
++    const C3DVector& To;                        // +0x04
++    mutable float    Height;                    // +0x08
++    bool operator()(const CThing& thing) const;
+ };
++}
+ 
+-bool CThingFindHeightZBelowAt::operator()(CThing* thing)
++bool CThingFindHeightZBelowAt::operator()(const CThing& thing) const
+ {
+-    CTCPhysicsBase* physics = thing->GetPhysicsTC();
++    CTCPhysicsBase* physics = ((CThing&)thing).GetPhysicsTC();
+     if (physics && physics->GetPhysicsMeshParameters()) {
+         CPhysicsMeshObject mesh = physics->GetPhysicsMeshObject();
+         CMeshIntersectionData data;
+-        if (mesh.GetPointIntersectionFromTo(*From, *To, data)) {
++        if (mesh.GetPointIntersectionFromTo(From, To, data)) {
+             float z = data.IntersectionPosition.Z + 0.007f;
+-            if (z > Height && z < From->Z) {
++            if (z > Height && z < From.Z) {
+                 Height = z;
+                 return true;
+             }
+         }
+     }
+     return true;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,52 @@
+orphan check: 47 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13813 live self addresses added)
+orphan check: 47 symbols lose their last address
+orphan check: 35835 landed candidate objects
+orphan check: preprocessor cache 37768 hits, 517 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35825 hits (2450 of them thin rows read from their unit), 10 compiled ($S/orphan_cache)
+  ??$Transfer@W4EAssassinState@@@CPersistContext@@QAEXPBDAAW4EAssassinState@@ABW41@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$Transfer@W4EOrchardFarmTraderEscortPhase@@@CPersistContext@@QAEXPBDAAW4EOrchardFarmTraderEscortPhase@@ABW41@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$Transfer@W4EPath@@@CPersistContext@@QAEXPBDAAW4EPath@@ABW41@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$Transfer@W4ESheriffState@@@CPersistContext@@QAEXPBDAAW4ESheriffState@@ABW41@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$Transfer@W4EStageNumber@@@CPersistContext@@QAEXPBDAAW4EStageNumber@@ABW41@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CPersistContext_TransferableComponent@W4EAssassinState@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CPersistContext_TransferableComponent@W4EOrchardFarmTraderEscortPhase@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CPersistContext_TransferableComponent@W4EPath@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CPersistContext_TransferableComponent@W4ESheriffState@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CPersistContext_TransferableComponent@W4EStageNumber@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CPersistContext_TransferableComponent_TransferOut@@YIXPAUCPersistContext_TransferableComponent@@HPAVCPersistContext@@PAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@N@@QAEXPAVCMemoryDataInputStream@@PAN@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@N@@QBEXPAUCMemoryDataInputStreamReader@@PAN@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXPAVCDataInputStream@@AAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXPAVCMemoryDataInputStream@@PAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@W4EAssassinState@@@@QAEXPAVCMemoryDataInputStream@@PAW4EAssassinState@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@W4EFeatAttackType@@@@QAEXPAVCMemoryDataInputStream@@PAW4EFeatAttackType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@W4EGameflowPosition@@@@QAEXPAVCMemoryDataInputStream@@PAW4EGameflowPosition@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@W4EOrchardFarmTraderEscortPhase@@@@QAEXPAVCMemoryDataInputStream@@PAW4EOrchardFarmTraderEscortPhase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@W4EPath@@@@QAEXPAVCMemoryDataInputStream@@PAW4EPath@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@W4EPlaceInHeroSouls@@@@QAEXPAVCMemoryDataInputStream@@PAW4EPlaceInHeroSouls@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@W4ESheriffState@@@@QAEXPAVCMemoryDataInputStream@@PAW4ESheriffState@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@W4EStageNumber@@@@QAEXPAVCMemoryDataInputStream@@PAW4EStageNumber@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn_00cdcb50@@YGXPAVCMemoryDataInputStream@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn_00cdceb0@@YGXPAVCMemoryDataInputStream@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn_00e258a0@@YGXPAVCMemoryDataInputStream@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn_00e75920@@YGXPAVCMemoryDataInputStream@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn_00e75ad0@@YGXPAVCMemoryDataInputStream@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn_00eb6680@@YGXPAVCMemoryDataInputStream@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn_00eb6830@@YGXPAVCMemoryDataInputStream@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn_00f2d5b0@@YGXPAVCMemoryDataInputStream@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistContext_TransferableComponent@VC2DVector@@@@UAEXAAVCPersistContext@@AAVCStringParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistContext_TransferableComponent@VCFaction@@@@UAEXAAVCPersistContext@@AAVCStringParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@UAEXAAVCPersistContext@@AAVCStringParser@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistTraits@UCEntry@CAppearanceModifierGraphics@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAUCEntry@CAppearanceModifierGraphics@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistTraits@VCOpinionTransientOffset@@@@QAEXAAVCPersistContext@@AAVCStringParser@@PAVCOpinionTransientOffset@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableComponent@VC2DVector@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableComponent@VCFaction@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableComponent@VCOpinionTransientOffset@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableComponent@W4ENumAcceptedBoasts@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableComponent@W4EScriptingStateGroups@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistTraits@VC2DVector@@@@QAEXAAVCPersistContext@@AAVCCharString@@PAVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistTraits@VC2DVector@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistTraits@VCOpinionTransientOffset@@@@QAEXAAVCPersistContext@@AAVCCharString@@PAVCOpinionTransientOffset@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistTraits@VCOpinionTransientOffset@@@@QAEXPAVCPersistContext@@AAVCCharString@@ABVCOpinionTransientOffset@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?helper_4e8a87@EWBlock@@QAEPAUEWeaponClass@@PAU2@PAPAU2@@Z: 0 landed objects define or reference it, 0 not cleared

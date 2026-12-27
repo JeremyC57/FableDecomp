@@ -1,0 +1,3 @@
+0045654c.obj ??_7CCameraModeDef@@6B@ retail 01233b7c slots 25 OK notes 0
+  0 OK 00456779 ??_ECCameraModeDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

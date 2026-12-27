@@ -1,0 +1,7 @@
+??0CShaderBase@@IAE@XZ
+??1CShaderBase@@MAE@XZ
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+?GetAsCArray@?$CArray@K@@QBEPBKXZ
+?GetD3DDevice@CDisplayManager@@QAEPAUIDirect3DDevice9@@XZ
+?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ

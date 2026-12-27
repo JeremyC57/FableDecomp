@@ -1,0 +1,8 @@
+# leaf ?Recover@CModeStunned@NCreatureMode@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCombatAction_RecoverFromStunned@@UAE@XZ
+EQ	EQ	008ae1b0	b,c	pickany	32	32	n	n	??0CCombatAction_RecoverFromStunned@@QAE@AAVCThingCreatureBase@@_N@Z
+EQ	EQ	007f05e0	b,c	pickany	3	3	n	y	?GetAnimationTransitionInTime@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBEJXZ
+EQ	EQ	008ae280	b,c	pickany	30	30	n	y	??_GCCombatAction_RecoverFromStunned@@UAEPAXI@Z
+EQ	EQ	008ae330	b,c	pickany	77	77	n	y	?Clone@CCombatAction_RecoverFromStunned@@UBEPAVCCreatureActionBase@@XZ
+EQ	EQ	007f06b0	b,c	pickany	30	30	n	y	??_GCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEPAXI@Z

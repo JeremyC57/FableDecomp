@@ -46,6 +46,10 @@ class CCharString;
 class CThingAICreature;
 class CWorld;
 enum EScriptAIPriority;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SITROUNDCAMPFIRE_IMPLICIT_CTOR
+class CThingObject;
+#include "engine/CIntelligentPointer.h"
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -63,7 +67,11 @@ public:
     virtual void Update();                                                // slot 12 0x009392A0 ?Update@CAIStateGroup_SitRoundCampfire@@UAEXXZ
     virtual void InitStateGroup(const CWorld&, CThingAICreature&);        // slot 13 0x009395A0 ?InitStateGroup@CAIStateGroup_SitRoundCampfire@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SITROUNDCAMPFIRE_IMPLICIT_CTOR
+    CIntelligentPointer<CThingObject> PCampfire;
+#else
     unsigned char PCampfire[0x8];                            // +0x14 CIntelligentPointer<CThingObject>
+#endif
     long          SeatPosIndex;                              // +0x1c
     bool          GotSeatPos;                                // +0x20
     bool          Sitting;                                   // +0x21
@@ -74,7 +82,9 @@ public:
     // constructor 0x008FF38B ??0CAIStateGroup_SitRoundCampfire@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
     // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_SITROUNDCAMPFIRE_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FF38B), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_SitRoundCampfire();                                     // 0x008FF38B
+#endif
 #endif
 };
 #pragma pack(pop)

@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?SavedConfirmed@@YIXXZ
 // SavedConfirmed @ 0x0047db73  (69 bytes)  __fastcall, void, 0 params.
 //
 // Retail idiom:
@@ -10,14 +11,13 @@
 //   w.p = c;                            ; mov [ebp-4],esi
 //   if (w.Check()) {                    ; lea ecx,[ebp-4]; call c3 -> al
 //       ((D*)((char*)c + 0x20))->Do(0xC6);   ; push 0xC6; lea ecx,[esi+0x20]; call c4
-//       g_pGlobalGui->Notify();         ; mov ecx,ds:0x13b8790; call c5
+//       CPlayerGui singleton->ToggleLiveGui();   ; mov ecx,ds:0x13b8790; call c5
 //   }
 
 // NF47 (round 7): 0x013B86A0 is ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static, read through the inline
 //   CMainGameComponent::Get(), engine/CMainGameComponent.h), its PPlayerManager +0x1C through the inline PeekPlayerManager(); the first two callees are
 //   Ego_r/FableWin ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ 0x00449960 (engine/CPlayerManager.h) and
-//   ?GetPPlayerCharacterThing@CPlayer@@QBEPAVCThing@@XZ 0x00487B70 (engine/CPlayer.h). The later callees (Wrapper::Check 0x0040DCE0,
-//   D::Do 0x00410DE0, GlobalGui::Notify 0x00438310 on 0x013B8790) are still the row's stand-ins; was the stand-in A* g_A with its BSrc::GetB / C::GetC stand-ins.
+//   ?GetPPlayerCharacterThing@CPlayer@@QBEPAVCThing@@XZ 0x00487B70 (engine/CPlayer.h). Was the stand-in A* g_A with its BSrc::GetB / C::GetC stand-ins.
 // NF200 (2026-11-20, q4522): the stand-in Wrapper::Check (?Check@Wrapper@@QAE_NXZ, a thiscall on a one-pointer struct) is the shared
 //   IS_THING_ALIVE<CThing*> of engine/ThingAlive.h (FableWin.pdb 0x018962E0 ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z, __fastcall by
 //   const reference, out of line at 0x0040DCE0; FABLE_RETAIL_IS_THING_ALIVE_NOINLINE keeps the visible body out of line as retail calls it;
@@ -47,10 +47,7 @@
 #include "engine/CThing.h"
 #include "engine/ThingAlive.h"
 
-struct GlobalGui {
-};
-
-extern GlobalGui* g_pGlobalGui;  // ds:0x13b8790
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // 0x013B8790 = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (Ego_r.pdb, FableWin.pdb)
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
@@ -62,6 +59,6 @@ void __fastcall SavedConfirmed()
 
     if (IS_THING_ALIVE(static_cast<CThing*>(c))) {
         c->HasTC(TCI_IN_GAME_MENU);
-        reinterpret_cast<CPlayerGui*>(g_pGlobalGui)->ToggleLiveGui();
+        CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().ToggleLiveGui();
     }
 }

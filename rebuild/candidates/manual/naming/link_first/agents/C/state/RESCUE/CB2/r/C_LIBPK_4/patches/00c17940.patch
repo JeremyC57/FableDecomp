@@ -1,0 +1,115 @@
+diff --git a/rebuild/src/compiled/00/c1/global_PKSerialiseLoadCBankData_00c17940.cpp b/rebuild/src/compiled/00/c1/global_PKSerialiseLoadCBankData_00c17940.cpp
+index a6a424d..968e565 100644
+--- a/rebuild/src/compiled/00/c1/global_PKSerialiseLoadCBankData_00c17940.cpp
++++ b/rebuild/src/compiled/00/c1/global_PKSerialiseLoadCBankData_00c17940.cpp
+@@ -18,16 +18,17 @@
+ //   bodies of GetChecked / Release must be in the TU (`#pragma auto_inline(off)`): with declarations only VC7.1 assumes
+ //   GetChecked may change m_pObject, tests the owner through eax and reloads it (395v393, no esi). The CDebugBreak
+ //   temporary lands in a byte of a dead slot ([esp+7]) by itself.
+-class CString { public:
+-    char* m_pBuffer;
+-    CString(char* buffer) : m_pBuffer(buffer) { }
+-    CString& __fastcall operator<<(const char* text); // 0x00C0DEC0
+-    CString& __fastcall operator<<(long value);       // 0x00C0DF00
+-    ~CString();                                       // 0x00C0BA40
+-};
+-struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
+-extern char* _afxPchNil;                               // 0x0139C900
+-extern void (__fastcall* g_pfnAssertHook)(const char*);   // 0x0143BB2C
++#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
++#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
++#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
++#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
++#define FABLE_RETAIL_CBANKDATA_TRANSFER
++#define FABLE_RETAIL_PKSERIALISECPARSER_FULL
++#define FABLE_RETAIL_CSTRING_BUILDERS
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#include "libpk/CBankProcessor.h"
++#include "libpk/PKCAutoDelete.h"
+ 
+ struct IRemoteSource {                                     // the data source (landed CMemoryStream model)
+     virtual bool ReadSize(unsigned long* size);            // slot 0
+@@ -45,77 +46,21 @@ struct CMemoryStream : IDataStream {                       // vtable 0x012B4E08
+     virtual ~CMemoryStream();                              // 0x00C31F00
+ };
+ 
+-struct PKSerialiseCParser {                                // the libpk serialise parser (landed CBankData::Transfer model)
+-    void* m_pReader;                                       // +0x00
+-    void* m_pStream;                                       // +0x04
+-    PKSerialiseCParser(IDataStream* reader);               // 0x00C31970
+-};
+-
+-struct CBankData {                                         // 0x30 bytes: three record lists (samples / drivers / events)
+-    long _words[12];
+-    CBankData();                                           // 0x00C2EED0
+-    ~CBankData();                                          // 0x00C2EF30
+-    bool Transfer(PKSerialiseCParser& parser);             // 0x00C2EE80
+-};
+-
+-template <class T> class PKCAutoDelete {                  // libpk PKCAutoDelete.h: owns one heap object
+-public:
+-    T* m_pObject;
+-    PKCAutoDelete(T* object) : m_pObject(object) { }
+-    ~PKCAutoDelete() { if (m_pObject) { delete m_pObject; m_pObject = 0; } }   // 0x00C17910, 35 bytes: the pointer is cleared
+-    T* GetChecked();                                       // 0x00C17740
+-    T* Release();                                          // 0x00C17850
+-    T* operator->() { return GetChecked(); }
+-};
+-
+-// Same-TU bodies of 0x00C17740 / 0x00C17850 (landed separately), context only: knowing that GetChecked does not write
+-// m_pObject is what lets VC7.1 keep the object in esi for the failure-path delete, as retail.
+-#pragma auto_inline(off)
+-template <class T> T* PKCAutoDelete<T>::GetChecked()
+-{
+-    if (m_pObject == 0) {
+-        {
+-            CString s(_afxPchNil);
+-            s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 32 << ") : " << "Should have checked first..." << "\n";
+-            if (g_pfnAssertHook)
+-                g_pfnAssertHook(s.m_pBuffer);
+-        }
+-        CDebugBreak();
+-    }
+-    return m_pObject;
+-}
+-template <class T> T* PKCAutoDelete<T>::Release()
+-{
+-    if (m_pObject == 0) {
+-        {
+-            CString s(_afxPchNil);
+-            s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 42 << ") : " << "Shouls have checked first..." << "\n";
+-            if (g_pfnAssertHook)
+-                g_pfnAssertHook(s.m_pBuffer);
+-        }
+-        CDebugBreak();
+-    }
+-    T* object = m_pObject;
+-    m_pObject = 0;
+-    return object;
+-}
+-#pragma auto_inline(on)
+-
+ template <class T> T* __fastcall PKSerialiseLoad(IRemoteSource* source)
+ {
+     CMemoryStream stream(source);
+     PKCAutoDelete<T> object(new T);
+-    if (object.m_pObject == 0) {
++    if (object.IsNull()) {
+         {
+-            CString s(_afxPchNil);
+-            s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKSerialiseLoad.h" << "(" << 34 << ") : " << "EMEM" << "\n";
++            CString s;
++            s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKSerialiseLoad.h" << "(" << 34L << ") : " << "EMEM" << "\n";
+             if (g_pfnAssertHook)
+-                g_pfnAssertHook(s.m_pBuffer);
++                g_pfnAssertHook(s.m_pchData);
+         }
+         CDebugBreak();
+     }
+     PKSerialiseCParser parser(&stream);
+-    if (!object->Transfer(parser))
++    if (!object.GetChecked()->Transfer(parser))
+         return 0;
+     return object.Release();
+ }

@@ -1,0 +1,19 @@
+01213f10.obj ??_7?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@6B@ retail 012b4b00 slots 18 BAD notes 0
+  BINDING_BY_KIT 012b4b00: HEAD binds no such name; HEAD's names of this address: none
+  BOUND 012b4b00 from the landed bindings; stored by the instruction at 00c30169
+  BAD the address 012b4b00 is no landed class table: only the kit binds it
+  4 OK 00c30290 ??_E?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEPAXI@Z ??_G by name
+  END next table 012b4b48 starts here, stored by the instruction at 00c302cd
+01213f10.obj ??_7?$PKCTRList@UCEventRecord@@@@6B@ retail 012b4a18 slots 16 OK notes 0
+  BOUND 012b4a18 from the landed bindings; stored by the instruction at 00c2f6c6
+  4 OK 00c2f7b0 ??_E?$PKCTRList@UCEventRecord@@@@UAEPAXI@Z ??_G by name
+  END next table 012b4a58 starts here, stored by the instruction at 00c2f99c
+01213f10.obj ??_7CEventRecordList@@6B@ retail 012b4bd8 slots 18 OK notes 0
+  BINDING_BY_KIT 012b4bd8: HEAD binds no such name; HEAD's names of this address: ??_7CContainer_00c306d0@@6B@, ??_7CContainer_00c30730@@6B@, ??_7CVtable_012b4bd8@@6B@
+  BOUND 012b4bd8 from the landed bindings; stored by the instruction at 00c3036d, 00c304d0, 00c306fd
+  4 OK 00c303e0 ??_ECEventRecordList@@UAEPAXI@Z ??_G by name
+  END next table 012b4c20 starts here, stored by the instruction at 00c309d2
+01213f10.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD

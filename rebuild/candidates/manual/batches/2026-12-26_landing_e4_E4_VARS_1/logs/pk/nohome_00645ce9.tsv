@@ -1,0 +1,15 @@
+??$?8VCParticleEmitter@NParticleEngine@@@@YI_NABV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@H@Z
+??$?9VCParticleEmitter@NParticleEngine@@@@YI_NABV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@H@Z
+??0C2DVector@@QAE@ABV0@@Z
+??0C2DVector@@QAE@MM@Z
+??0C3DVector@@QAE@MMM@Z
+??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+??A?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEAAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@I@Z
+??D?$CCountedPointer@VCFontBank@@@@QBEAAVCFontBank@@XZ
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+??HC2DVector@@QBE?AV0@ABV0@@Z
+??YC2DVector@@QAEABV0@ABV0@@Z
+?Get@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?PeekFontBank@CPlayerGui@@QBEABVCFontBank@@XZ
+?begin@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@XZ

@@ -1,0 +1,15 @@
+# leaf ??1CEventExpressionPerformedTo@NEntityEvents@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+EQ	EQ	004d69ec	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCExpressionDef@@@@QAEXXZ
+EQ	EQ	004d99bf	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCExpressionDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEventBase@NEntityEvents@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEventBase@NEntityEvents@@UAE@XZ
+EQ	EQ	0057a502	c	pickany	29	29	n	y	??_GCEventBase@NEntityEvents@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCExpressionDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@AAEXPBVCThingCreatureBase@@@Z
+EQ	EQ	00668b60	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z
+EQ	EQ	004d6915	c	pickany	28	28	n	n	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+EQ	EQ	0084b010	b,c	pickany	89	89	n	n	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z
+EQ	EQ	0084b670	b,c	pickany	30	30	n	n	??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	41	-	n	n	?MakeOne@?A0xd9db1fd9@@YAPAXPAVCThingCreatureBase@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@@Z

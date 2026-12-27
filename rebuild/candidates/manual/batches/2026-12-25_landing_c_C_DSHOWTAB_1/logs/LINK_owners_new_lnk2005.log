@@ -1,0 +1,1 @@
+00cabf70.obj : error LNK2005: "public: __thiscall CEnumMediaTypes::CEnumMediaTypes(class CBasePin *,class CEnumMediaTypes *)" (??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z) already defined in 00cac170.obj

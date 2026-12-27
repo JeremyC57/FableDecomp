@@ -27,6 +27,19 @@ public:
     void SetIsReadyToSummon(bool ready) { ReadyToSummon = ready; }
     const CNymphDef& GetNymphDef() const { return *PDef; }
     void ClearReadyToAttackFlags();
+#ifdef FABLE_RETAIL_CTCNYMPH_FLOATAROUND
+    // Opt-in (account C, 2026-12-26, row 0x0091C3D0 CAIStateGroup_NymphFloatAround::Update): public members of both PDBs. Out of line in retail:
+    // ?CheckIfCanAttack@CTCNymph@@QAEXJ@Z and ?StartFlyingAround@CTCNymph@@QAEXJ@Z. Expanded there: ?IsFlyingAround@CTCNymph@@QBE_NXZ,
+    // ?IsReadyToAttack@CTCNymph@@QBE_NXZ, ?GetHasBeenInLimbo@CTCNymph@@QBE_NXZ and ?ClearTarget@CTCNymph@@QAEXXZ. No layout change.
+    void CheckIfCanAttack(long frame);                                   // 0x0080F210
+    void StartFlyingAround(long frames);                                 // 0x0080F5E0
+#ifndef FABLE_RETAIL_EPIC_SPELL_FRAME_PASS31
+    void StopFlyingAround(long frames);                                  // 0x0080F870
+#endif
+    bool IsFlyingAround() const { return FlyingAround; }
+    bool IsReadyToAttack() const { return ReadyToAttack; }
+    bool GetHasBeenInLimbo() const { return HasBeenInLimbo; }
+#endif
 #ifdef FABLE_RETAIL_CTCNYMPH_PICKNEWTARGETPOS
     // Opt-in (agent DEF72, 2026-12-09, row 0x0080F270): declarations only, no layout change, non-virtual. Ego_r.pdb + FableWin.pdb
     // ?PickNewTargetPos@CTCNymph@@IAEXXZ (0x0080F270) and ?GetRandomFlightHeight@CTCNymph@@IAEMXZ (0x0080F130), both protected.

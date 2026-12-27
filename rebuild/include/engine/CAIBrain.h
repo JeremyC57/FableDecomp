@@ -72,6 +72,9 @@ public:
     unsigned char       _pad_0x10[0x4];                      // +0x10
 #endif
     CMainGameComponent* Component;                           // +0x14
+#ifdef FABLE_RETAIL_CAIBRAIN_LIFETIME
+    void OnKill();                                                       // 0x0088B6F0
+#endif
 #ifdef FABLE_RETAIL_CAIBRAIN_FORCERESET
     // Opt-in (agentNF5, 2026-11-10, row 0x006D5AB0 CThingAICreature::ForceAIReset): Ego_r.pdb / FableWin.pdb ?ForceReset@CAIBrain@@QAEXXZ,
     // out of line at 0x0088BB60 (ForceAIReset tail-jumps to it with the PBrain item in ecx). Declaration only; no layout change.
@@ -176,8 +179,13 @@ public:
     bool                StateGroupUpdated;                   // +0x8e
 #endif
     bool                InitialisedCreaturePosition;         // +0x8f
+#ifdef FABLE_RETAIL_CAIBRAIN_LIFETIME   // opt-in (rows 0x0088C160, 0x0088BBE0): the two members with their types
+    CDefPointer<const CBrainDef> PBrainDef;                  // +0x90
+    std::vector<CBrainUpdateZone> UpdateZones;               // +0x94
+#else
     CDefPointeeBase*    PBrainDef_Object;                    // +0x90 CDefPointer<CBrainDef_const_>::Object
     unsigned char       UpdateZones[0xc];                    // +0x94 vector<CBrainUpdateZone,std::allocator<CBrainUpdateZone>_>
+#endif
 #ifdef FABLE_RETAIL_FLIGHT_PASS29
     const CBrainUpdateZone* PeekPCurrentUpdateZone() const { return PCurrentUpdateZone; }
 #endif
@@ -229,7 +237,9 @@ FABLE_STATIC_ASSERT_AT(132, offsetof(CAIBrain, UpdatingStateGroup) == 0x8d);
 FABLE_STATIC_ASSERT_AT(133, offsetof(CAIBrain, StateGroupUpdated) == 0x8e);
 #endif
 FABLE_STATIC_ASSERT_AT(134, offsetof(CAIBrain, InitialisedCreaturePosition) == 0x8f);
+#ifndef FABLE_RETAIL_CAIBRAIN_LIFETIME
 FABLE_STATIC_ASSERT_AT(135, offsetof(CAIBrain, PBrainDef_Object) == 0x90);
+#endif
 FABLE_STATIC_ASSERT_AT(136, offsetof(CAIBrain, UpdateZones) == 0x94);
 FABLE_STATIC_ASSERT_AT(137, offsetof(CAIBrain, PCurrentUpdateZone) == 0xa0);
 FABLE_STATIC_ASSERT_AT(138, offsetof(CAIBrain, OnKillCalled) == 0xa4);

@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp b/rebuild/src/compiled/00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp
+index c7dd29a..0e62fd0 100644
+--- a/rebuild/src/compiled/00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp
++++ b/rebuild/src/compiled/00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp
+@@ -6,22 +6,14 @@
+ // Shape: two copies of the landed SetPTarget temporary-pointer shape (0x007A7150): a null item, then the attacker.
+ // Shape: the helper names the temporary's GetPItem() CALL result (`occupier = pointer.GetPItem(); POccupier.SetPItem(occupier);`),
+ //   which keeps `add esi,14h` (this of SetPItem) after the GetPItem call as retail; the inline expression form hoists it.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ #include "fable_compiler.h"
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                                   // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();                              // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+-    CBaseObject* GetPItem() const;                                // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThingCreatureBase;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x0123E7D8 (CIntelligentPointer<CThingCreatureBase>)
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CThingCreatureBase { public:                                 // only the dead bit is read here
+     unsigned char _pad00[0x91];
+@@ -39,7 +31,7 @@ struct CProng {
+     CBaseIntelligentPointer POccupier;                      // +0x14 CIntelligentPointer<CThingCreatureBase>
+     FABLE_FORCEINLINE void SetPOccupierItem(CBaseObject* item)  // the landed SetPTarget shape: a temporary pointer set to the
+     {                                                       // item, read back into the member, destroyed
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CThingCreatureBase> pointer;
+         pointer.SetPItem(item);
+         CBaseObject* occupier = pointer.GetPItem();
+         POccupier.SetPItem(occupier);

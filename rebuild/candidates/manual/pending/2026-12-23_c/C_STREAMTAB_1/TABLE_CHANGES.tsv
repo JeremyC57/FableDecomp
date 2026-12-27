@@ -1,0 +1,28 @@
+action	symbol	target	witness	note
+delete	??0?$CRetailVector@E@@QAE@ABU0@@Z	005290e0	009c7060	respell_batch C_STREAMTAB_1: every binder of this spelling is respelt (009c7060)
+delete	??_7CACompressor_Retail@@6B@	0129b424	009c7060	respell_batch C_STREAMTAB_1: every binder of this spelling is respelt (009c7060)
+delete	??_7CCompressedMemoryDataInputStream_Retail@@6B@	0129a758	00996990	respell_batch C_STREAMTAB_1: every binder of this spelling is respelt (00996990)
+delete	??_7CCompressorZlib_Retail@@6B@	01245974	009c7060	respell_batch C_STREAMTAB_1: every binder of this spelling is respelt (009c7060)
+delete	?CompressStream@CCompressorZlib@@QAEJPAEJ@Z	00a3a7f0	009967e0	respell_batch C_STREAMTAB_1: every binder of this spelling is respelt (009967e0)
+delete	?FinishCompressStream@CCompressorZlib@@QAEJPAEJPA_N@Z	00a3a8c0	009967e0	respell_batch C_STREAMTAB_1: every binder of this spelling is respelt (009967e0)
+delete	?GetWorkspaceSize@CCompressorZlib@@SAJXZ	00a3a7d0	009967e0	respell_batch C_STREAMTAB_1: every binder of this spelling is respelt (009967e0,00996a40)
+add	??0CCompressorZlib@@QAE@XZ	0052ada0	0052ada0	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 0052ada0
+add	??0CDataStream@@IAE@XZ	00993af0	00993af0	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 00993af0
+add	??0CDataInputStream@@QAE@PBEJJ@Z	00993b50	00993b50	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 00993b50
+add	??0CDataOutputStream@@QAE@XZ	00993e00	00993e00	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 00993e00
+add	??0CCompressedMemoryDataInputStream@@QAE@XZ	00995dc0	00995dc0	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 00995dc0
+add	??1CCompressedMemoryDataInputStream@@UAE@XZ	00995df0	00995df0	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 00995df0
+add	?CompressStream@CCompressorZlib@@QAEKPAXK@Z	00a3a7f0	009967e0	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 009967e0
+add	?FinishCompressStream@CCompressorZlib@@QAEKPAXKAA_N@Z	00a3a8c0	009967e0	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 009967e0
+add	??0CCompressedMemoryDataInputStream@@QAE@PBXKJ@Z	00996990	00996990	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 00996990
+add	?OpenMemorySource@CCompressedMemoryDataInputStream@@QAEXPBXKJ@Z	00996a40	00996a40	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 00996a40
+add	??1CDataOutputStream@@UAE@XZ	00996d80	00996d80	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 00996d80
+add	??_GCDataStream@@UAEPAXI@Z	00996ea0	00996ea0	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 00996ea0
+add	??_GCDataInputStream@@UAEPAXI@Z	00996ed0	00996ed0	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 00996ed0
+add	??_GCDataOutputStream@@UAEPAXI@Z	00996f00	00996f00	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 00996f00
+add	??_GCFileDataOutputStream@@UAEPAXI@Z	00996f30	00996f30	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 00996f30
+add	??_GCFileDataInputStream@@UAEPAXI@Z	009971a0	009971a0	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 009971a0
+add	??_GCBufferedFileDataOutputStream@@UAEPAXI@Z	009971e0	009971e0	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 009971e0
+add	??_GCCompressedMemoryDataInputStream@@UAEPAXI@Z	00997240	00997240	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 00997240
+add	??_GCMemoryDataOutputStream@@UAEPAXI@Z	009973c0	009973c0	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 009973c0
+add	??_GCCompressorZlib@@UAEPAXI@Z	0052ae40	0052ae40	respell_batch C_STREAMTAB_1: the PDB spelling, bound by 0052ae40

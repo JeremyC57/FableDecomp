@@ -56,6 +56,33 @@ public:
     CShaderConstantRange GetShadowedSpotlightColour();
     CShaderConstantRange GetScreenSpaceTransformScale() const;
     CShaderConstantRange GetScreenSpaceTransformOffset() const;
+#ifdef FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT_SETTERS_INLINE
+    // Opt-in (rows 0x00BDAFF0, 0x00BDB080, 0x00BDB260, 0x00BDB400): the setters that the derived constructors expand. Bodies only.
+    void SetReserved(const CShaderConstantRange&);
+    void SetUser(const CShaderConstantRange& range) { User = range; }
+    void SetCompression(const CShaderConstantRange&);
+    void SetAmbient(const CShaderConstantRange&);
+    void SetFogColour(const CShaderConstantRange&);
+    void SetCameraPos(const CShaderConstantRange&);
+    void SetLightSize(unsigned long size) { LightSize = size; }
+    void SetLightArray(const CShaderConstantRange& range) { LightArray = range; }
+    void SetLightAttenuations(const CShaderConstantRange& range) { LightAttenuations = range; }
+    void SetLightGlobals(const CShaderConstantRange& range) { LightGlobals = range; }
+    void SetCombinedProjectionMatrix(const CShaderConstantRange&);
+    void SetWorldMatrix(const CShaderConstantRange&);
+    void SetFogTransform(const CShaderConstantRange&);
+    void SetSphereMapMatrix(const CShaderConstantRange&);
+    void SetTextureTransform(unsigned long,const CShaderConstantRange&);
+    void SetBoneMatrices(const CShaderConstantRange& range) { BoneMatrices = range; }
+    void SetShadowTextureTransform(const CShaderConstantRange&);
+    void SetShadowFadeTransform(const CShaderConstantRange&);
+    void SetShadowFadeFactors(const CShaderConstantRange&);
+    void SetShadowedSpotlightFalloffTransform(const CShaderConstantRange& range) { ShadowedSpotlightFalloffTransform = range; }
+    void SetShadowedSpotlightAttenuation(const CShaderConstantRange& range) { ShadowedSpotlightAttenuation = range; }
+    void SetShadowedSpotlightColour(const CShaderConstantRange& range) { ShadowedSpotlightColour = range; }
+    void SetScreenSpaceTransformScale(const CShaderConstantRange&);
+    void SetScreenSpaceTransformOffset(const CShaderConstantRange&);
+#else
     void SetReserved(const CShaderConstantRange&);
     void SetUser(const CShaderConstantRange&);
     void SetCompression(const CShaderConstantRange&);
@@ -80,6 +107,7 @@ public:
     void SetShadowedSpotlightColour(const CShaderConstantRange&);
     void SetScreenSpaceTransformScale(const CShaderConstantRange&);
     void SetScreenSpaceTransformOffset(const CShaderConstantRange&);
+#endif
     void SetReservedPresets(const CArray<CVertexShaderConstant>&);
     bool Validate(const CShaderConstantRange&) const;
 private:

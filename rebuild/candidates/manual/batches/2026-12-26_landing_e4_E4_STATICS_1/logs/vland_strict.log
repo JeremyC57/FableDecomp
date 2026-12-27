@@ -1,0 +1,109 @@
+addr       parity           behav  name
+008d0110   RELOCATION_MATCH PASS   IsNull
+0121a430   WARN RELOC_NAME: _$E2 -> 01228ca0 labelled '`dynamic atexit destructor for 'CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass'''
+0121a430   RELOCATION_MATCH PASS   `dynamic initializer for 'PClass''
+0121ae80   RELOCATION_MATCH PASS   `dynamic initializer for 'RegisteredComponentsByType''
+0121e0b0   WARN RELOC_NAME: _$E2 -> 01229340 labelled '`anonymous_namespace'::`anonymous_namespace'::`dynamic_atexit_destructor_for_'DEFAULT_CAMERA_MODE_DEF'''
+0121e0b0   RELOCATION_MATCH PASS   `dynamic initializer for 'DEFAULT_CAMERA_MODE_DEF''
+0121e450   WARN RELOC_NAME: _$E2 -> 012295a0 labelled 'NAnimationEvents::`dynamic atexit destructor for 'PSoundEventManager'''
+0121e450   RELOCATION_MATCH PASS   `dynamic initializer for 'PSoundEventManager''
+0121f1e0   WARN RELOC_NAME: _$E2 -> 01229d60 labelled 'CTCAIScratchpad::`dynamic atexit destructor for 'GossipFactions'''
+0121f1e0   RELOCATION_MATCH PASS   `dynamic initializer for 'GossipFactions''
+012244e0   WARN RELOC_NAME: _$E2 -> 0122ac30 labelled 'NParticleEngine::`dynamic atexit destructor for 'PEnvironmentInteraction'''
+012244e0   RELOCATION_MATCH PASS   `dynamic initializer for 'PEnvironmentInteraction''
+01228a50   MATCH            PASS   `dynamic atexit destructor for 'error''
+01228f57   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'CLOTHES_SUBTITLE''
+01229250   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'UNKNOWN_THREAT_OPINION_SOURCE''
+012295a0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'PSoundEventManager''
+0122a1c0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'SThingNullName''
+0122ac30   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'PEnvironmentInteraction''
+0122adf0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'g_DefaultAllocator''
+
+WINS: 14
+  008d0110 RELOCATION_MATCH CGameScriptThing::?IsNull@CGameScriptThing@@UBE_NXZ
+  0121a430 RELOCATION_MATCH CTBaseSingletonNoDefaultAlloc<CQuestManager>::_$E1
+  0121ae80 RELOCATION_MATCH CAnimationEntry::_$E1
+  0121e0b0 RELOCATION_MATCH _global::_$E1
+  0121e450 RELOCATION_MATCH NAnimationEvents::_$E1
+  0121f1e0 RELOCATION_MATCH CTCAIScratchpad::_$E1
+  012244e0 RELOCATION_MATCH NParticleEngine::_$E1
+  01228a50 MATCH _global::_$E2
+  01228f57 RELOCATION_MATCH _global::_$E2
+  01229250 RELOCATION_MATCH _global::_$E2
+  012295a0 RELOCATION_MATCH NAnimationEvents::_$E2
+  0122a1c0 RELOCATION_MATCH _global::_$E2
+  0122ac30 RELOCATION_MATCH NParticleEngine::_$E2
+  0122adf0 RELOCATION_MATCH _global::_$E2
+addr       parity           behav  name
+0121a040   WARN RELOC_NAME: _$E2 -> 012289b0 labelled '_global::`dynamic atexit destructor for 'GForcedStaticMapUpdateList'''
+0121a040   RELOCATION_MATCH PASS   `dynamic initializer for 'GForcedStaticMapUpdateList''
+0121a6d0   WARN RELOC_NAME: _$E2 -> 01228e50 labelled 'NUISystem::CHoverable::`dynamic atexit destructor for 'GAlreadyHovered'`'
+0121a6d0   RELOCATION_MATCH PASS   `dynamic initializer for 'GAlreadyHovered''
+0121dfb0   RELOCATION_MATCH PASS   `dynamic initializer for 'RegisteredPrimitives''
+0121e180   WARN RELOC_NAME: _$E2 -> 01229400 labelled 'CTBaseSingleton<CSkeletalMorphResourceManager>::`dynamic atexit destructor for 'PClass'''
+0121e180   RELOCATION_MATCH PASS   `dynamic initializer for 'PClass''
+0121ed80   WARN RELOC_NAME: _$E2 -> 01229a10 labelled '_global::`dynamic atexit destructor for 's_NoGroupAnimFilter_01382438'''
+0121ed80   RELOCATION_MATCH PASS   `dynamic initializer for 'BaseFilter''
+0121f740   WARN RELOC_NAME: _$E2 -> 0122a1c0 labelled '_global::`dynamic atexit destructor for 'SThingNullName'''
+0121f740   RELOCATION_MATCH PASS   `dynamic initializer for 'SThingNullName''
+012248d0   WARN RELOC_NAME: _$E2 -> 0122ad80 labelled 'CEngineClothSimulationMeshBase::`dynamic atexit destructor for 'StaticParticleSims'''
+012248d0   RELOCATION_MATCH PASS   `dynamic initializer for 'StaticParticleSims''
+01228eec   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'TITLE_NAME''
+01228f61   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'ITEMS_SUBTITLE''
+012292e0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'RegisteredActions''
+01229d00   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GossipVillages''
+0122a680   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GSystemManager''
+0122add0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'g_soundLock''
+0122ae30   WARN RELOC_NAME: ?g_OpenAL@@3VCSalOpenAL@@A -> 0143bdb0 labelled 'g_AudioContext'
+0122ae30   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'g_OpenAL''
+
+WINS: 14
+  0121a040 RELOCATION_MATCH _global::_$E1
+  0121a6d0 RELOCATION_MATCH NUISystem::CHoverable::_$E1
+  0121dfb0 RELOCATION_MATCH CPhysicalPrimitiveInit::_$E1
+  0121e180 RELOCATION_MATCH CTBaseSingleton<CSkeletalMorphResourceManager>::_$E1
+  0121ed80 RELOCATION_MATCH CTCCreatureModeManager::CModeBase::_$E1
+  0121f740 RELOCATION_MATCH _global::_$E1
+  012248d0 RELOCATION_MATCH CEngineClothSimulationMeshBase::_$E1
+  01228eec RELOCATION_MATCH _global::_$E2
+  01228f61 RELOCATION_MATCH _global::_$E2
+  012292e0 RELOCATION_MATCH CCreatureActionBase::_$E2
+  01229d00 RELOCATION_MATCH CTCAIScratchpad::_$E2
+  0122a680 RELOCATION_MATCH _global::_$E2
+  0122add0 RELOCATION_MATCH _global::_$E2
+  0122ae30 RELOCATION_MATCH _global::_$E2
+addr       parity           behav  name
+0121a110   WARN RELOC_NAME: _$E2 -> 01228a50 labelled '_global::`dynamic atexit destructor for 'error'''
+0121a110   RELOCATION_MATCH PASS   `dynamic initializer for 'error''
+0121ae40   WARN RELOC_NAME: _$E2 -> 012290c0 labelled 'CAnimationEntry::`dynamic atexit destructor for 'RegisteredComponentsByToken'''
+0121ae40   RELOCATION_MATCH PASS   `dynamic initializer for 'RegisteredComponentsByToken''
+0121e070   WARN RELOC_NAME: _$E2 -> 012292e0 labelled 'CCreatureActionBase::`dynamic atexit destructor for 'RegisteredActions'''
+0121e070   RELOCATION_MATCH PASS   `dynamic initializer for 'RegisteredActions''
+0121e440   WARN RELOC_NAME: _$E2 -> 01229560 labelled 'NAnimationEvents::`dynamic atexit destructor for 'PGameEventManager'''
+0121e440   RELOCATION_MATCH PASS   `dynamic initializer for 'PGameEventManager''
+0121f1a0   WARN RELOC_NAME: _$E2 -> 01229d00 labelled 'CTCAIScratchpad::`dynamic atexit destructor for 'GossipVillages'''
+0121f1a0   RELOCATION_MATCH PASS   `dynamic initializer for 'GossipVillages''
+01224290   WARN RELOC_NAME: _$E2 -> 0122aa00 labelled 'CTexture::`dynamic atexit destructor for 'BlankTexture'''
+01224290   RELOCATION_MATCH PASS   `dynamic initializer for 'BlankTexture''
+012289b0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GForcedStaticMapUpdateList''
+01228f4d   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'WEAPONS_SUBTITLE''
+012290c0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'RegisteredComponentsByToken''
+01229560   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'PGameEventManager''
+01229d60   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'GossipFactions''
+0122aa00   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'BlankTexture''
+0122ade0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'g_lock_0143bb14''
+
+WINS: 13
+  0121a110 RELOCATION_MATCH _global::_$E1
+  0121ae40 RELOCATION_MATCH CAnimationEntry::_$E1
+  0121e070 RELOCATION_MATCH CCreatureActionBase::_$E1
+  0121e440 RELOCATION_MATCH NAnimationEvents::_$E1
+  0121f1a0 RELOCATION_MATCH CTCAIScratchpad::_$E1
+  01224290 RELOCATION_MATCH CTexture::_$E1
+  012289b0 RELOCATION_MATCH _global::_$E2
+  01228f4d RELOCATION_MATCH _global::_$E2
+  012290c0 RELOCATION_MATCH CAnimationEntry::_$E2
+  01229560 RELOCATION_MATCH NAnimationEvents::_$E2
+  01229d60 RELOCATION_MATCH CTCAIScratchpad::_$E2
+  0122aa00 RELOCATION_MATCH CTexture::_$E2
+  0122ade0 RELOCATION_MATCH _global::_$E2

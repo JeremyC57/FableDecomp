@@ -1,18 +1,18 @@
-// Leaf: ?TransferAllFrom@CEmitterSourceIndex@@UAEXPAV?$PKCTRList@VCSoundEmitter@@@@@Z
-// Retail 0x00C2C310. Slot 16 at 012b4558 reserves the combined count and moves each item through list slots 11, 8 and 9. Slots 10 to 15 match 012b44c8. Constructor 00c2bd90 builds this source index at +4, final table 012b45e8. The emitter 00c37c90 registers here. CreateEntriesForSource 00c37c40 uses its +8 source pointer. The class key follows all five siblings 00c2c050 through 00c2c090 at 012b44c8, 012b4510 and 012b4558. The type name is descriptive.
-#include "libpk/PKCTRList.h"
-class CSoundEmitter;
+// PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
+// Leaf: ?TransferAllFrom@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAEXPAV?$PKCTRList@VCSoundEmitter@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2C310, 100 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B45E8 (CEmitterSourceIndex) and 0x012B4558, the keyed list below it. Classes: libpk/CEmitterLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_2, 2026-12-25): the self was ?TransferAllFrom@CEmitterSourceIndex@@UAEXPAV?$PKCTRList@VCSoundEmitter@@@@@Z.
+#include "libpk/CEmitterLists.h"
 
-class CEmitterSourceIndex : public PKCTRList<CSoundEmitter> {
-public:
-    virtual void TransferAllFrom(PKCTRList<CSoundEmitter>* source);
-};
-
-void CEmitterSourceIndex::TransferAllFrom(PKCTRList<CSoundEmitter>* source)
+template <class T, class V, const V& (T::*Getter)() const>
+void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
 {
     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
-    for (CSoundEmitter* item = source->GetFirst(); item; item = source->GetFirst()) {
+    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
         source->Remove(item);
         Add(item);
     }
 }
+
+template void PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>::TransferAllFrom(PKCTRList<CSoundEmitter>* source);

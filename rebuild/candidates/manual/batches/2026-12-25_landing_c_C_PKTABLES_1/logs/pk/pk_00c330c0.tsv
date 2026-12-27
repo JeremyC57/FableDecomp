@@ -1,0 +1,5 @@
+# leaf ??_GCForwardingAudioFile@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAudioFile@@UAE@XZ
+EQ	EQ	00c33000	b,c	pickany	31	31	n	n	??_GCAudioFile@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAudioFile@@QAE@XZ
+EQ	EQ	00c330a0	b,c	strong	25	25	n	n	??0CForwardingAudioFile@@QAE@PAVCForwardingFileManager@@PAVCAudioFile@@@Z

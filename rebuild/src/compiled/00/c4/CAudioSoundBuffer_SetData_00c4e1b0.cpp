@@ -8,15 +8,8 @@
 //   platform members out of line where the SDK expands them (bounded compare 93 / 59 instructions, not SDK-identical). No other SDK
 //   member has this shape (sdkcmp2 v all five CSalOpenALBuffer members). In no PDB set. Was the stand-in
 //   ?SetData@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z on a row-local CAudioSoundBuffer / SWaveData model (NFB36 run sld).
-// Callees: Create 0x00C4DC40, still landed under the stand-in self ?Create@CAudioBuffer@@QAEJPBUSAudioBufferDesc@@@Z and bound from here
-//   as ?Create@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z through the row-local binder below, so that its spelling does not change in this
-//   run (SDK ?Create@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z; the create unit); MakeStereoBuffer 0x00C4DE00 (engine/CSalOpenALBuffer.h,
-//   its landed self; was bound here as the stand-in ?KeepShadowCopy@CAudioSoundBuffer@@QAEJXZ, F-NFB28-4); on the platform object
-//   ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0, through engine/CSalOpenAL.h (B's header, reached through engine/CSalOpenALVoice.h,
-//   RN-NFB30-1), ?GetError@CSalOpenAL@@QAEHXZ 0x00C4D960, ?BufferData@CSalOpenAL@@QAEXIHPAXII@Z 0x00C4D910 and
-//   ?CheckError@CSalOpenAL@@QAEHXZ 0x00C4DBE0: header inlines that this function does not expand (three calls to their out-of-line
-//   copies, as in retail).
-// Caller: CVtable_012b4f84::SetupEventNotification 0x00C3C7A0 (binds this name, same run).
+// Callees: CSalOpenALBuffer::Create 0x00C4DC40 (its self has the SDK name since kit C_PKTABLES_1)
+// Caller: CSalBuffer::SetLocalDesc 0x00C3C7A0 (binds this name, same run).
 // Model: `this` engine/CSalOpenALBuffer.h (m_uiBuffer[0] +0x00, m_ffStatus +0x08: bit 0 created, bit 1 stereo twin made; m_pDesc
 //   +0x0C), the description engine/CodaBufferDesc.h _CBUFFERDESC (ffFormat +0x00: 1 16-bit, 2 8-bit; nChannels +0x04; nSamplesPerSec
 //   +0x08; cbSize +0x0C; pvData +0x18).
@@ -29,6 +22,8 @@
 #define FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
 #define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
 #define FABLE_RETAIL_CCODACONTEXT_PROCESS
+#define FABLE_RETAIL_CSALOPENAL_BUFFERDATA_OUTOFLINE    // 0x00C4D910
+#define FABLE_RETAIL_CSALOPENAL_CHECKERROR_OUTOFLINE    // 0x00C4DBE0
 #include "engine/CSalOpenALVoice.h"
 #include "engine/CSalOpenALBuffer.h"
 
@@ -43,17 +38,12 @@ static inline int ToALFormat(unsigned int ffFormat, unsigned int nChannels)
     return 0;
 }
 
-struct SAudioBufferDesc;
-struct CAudioBuffer {                          // binder only: the landed stand-in spelling of Create 0x00C4DC40
-    long Create(const SAudioBufferDesc* wave);             // 0x00C4DC40
-};
-
 int CSalOpenALBuffer::SetLocalDesc(const _CBUFFERDESC& desc)
 {
     if (desc.nChannels > 2)
         return -14;
     if (!(m_ffStatus & 1))
-        return reinterpret_cast<CAudioBuffer*>(this)->Create(reinterpret_cast<const SAudioBufferDesc*>(&desc));
+        return Create(desc);
     g_OpenAL.GetError();
     int format = ToALFormat(desc.ffFormat, desc.nChannels);
     g_OpenAL.BufferData(m_uiBuffer[0], format, desc.pvData, desc.cbSize, desc.nSamplesPerSec);

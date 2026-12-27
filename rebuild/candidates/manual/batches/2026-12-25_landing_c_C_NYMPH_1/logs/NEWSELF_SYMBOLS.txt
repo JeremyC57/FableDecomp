@@ -1,0 +1,7 @@
+??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@0@Z
+??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@AAVCThingCreatureBase@@PBVC3DVector@@@Z
+??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@ABV0@@Z
+??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z
+??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z
+??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z
+?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ

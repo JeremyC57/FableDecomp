@@ -47,18 +47,15 @@ public:
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
 
-namespace NTCScriptedControl {
-struct CActionBase {                               // vtable 0x01265504
-    virtual void v00();
-};
-}
-
 class CTCScriptedControl { public:                        // interface 0x1f component
-    void AddAction(NTCScriptedControl::CActionBase* action);   // 0x007137D0
+    class CActionBase { public:                    // vtable 0x01265504
+        virtual void v00();
+    };
+    void AddAction(CActionBase* action);   // 0x007137D0
 };
 
 namespace NTCScriptedControl {
-struct CActionFollowCreature : CActionBase {                   // vtable 0x0128D838, 0x28 bytes
+struct CActionFollowCreature : CTCScriptedControl::CActionBase {                   // vtable 0x0128D838, 0x28 bytes
     unsigned char _body[0x24];
     CActionFollowCreature(CThing& creature, float distance, bool run);   // 0x00905180 (Ego_r ??0CActionFollowCreature@NTCScriptedControl@@QAE@AAVCThing@@M_N@Z)
 };

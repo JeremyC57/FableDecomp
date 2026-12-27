@@ -25,7 +25,11 @@ public:
 #endif
 protected:
  const NCameraModes::CBase & GetOwner() const;
+#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR
+ NCameraModes::CBase & GetOwner() { return Owner; }
+#else
  NCameraModes::CBase & GetOwner();
+#endif
  const NCameraModes::CTools & GetCameraTools() const;
  const CGameCameraManager & GetCameraManager() const;
 private:
@@ -35,11 +39,19 @@ private:
 class CPhysicsTargetModelGoTo : public CSubComponentBase {
 public:
  CPhysicsTargetModelGoTo(const NCameraModes::CPhysicsTargetModelGoTo & p0);
+#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR
+ CPhysicsTargetModelGoTo(NCameraModes::CBase & p0, const CGameCameraManager & p1) : CSubComponentBase(p0, p1) {}   // 0x0084FCF0, expanded in the leaves
+#else
  CPhysicsTargetModelGoTo(NCameraModes::CBase & p0, const CGameCameraManager & p1);
+#endif
  static NCameraModes::ESubComponentType FABLE_FASTCALL StatGetType();
  virtual NCameraModes::ESubComponentType GetType() const;
  virtual void Reset() = 0;
+#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR
+ NCameraModes::CPhysicsState & GetPhysicsState() { return GetOwner().GetGoToPhase(); }
+#else
  NCameraModes::CPhysicsState & GetPhysicsState();
+#endif
 #ifdef FABLE_RETAIL_NCAMERAMODES_SUBCOMPONENT_INLINE
  virtual ~CPhysicsTargetModelGoTo() {}
 #else
@@ -51,11 +63,38 @@ public:
  CPhysicsLeaf(CBase&,const CGameCameraManager&);
  virtual void FrameUpdate();
  virtual void Reset();
+#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR
+ virtual ~CPhysicsLeaf() {}   // expanded in the deleting destructors 0x00850670 and 0x0085CA40
+#else
  virtual ~CPhysicsLeaf();
+#endif
 private:
  boost::scoped_ptr<CPhysicsForceModelBase> OurForce;
  boost::scoped_ptr<CPhysicsCoordModelBase> OurCoords;
 };
+#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR
+}
+namespace boost {
+// Fable.exe calls ~scoped_ptr<CPhysicsForceModelBase> (0x00850530) from the leaves' deleting destructors and expands reset (0x00850550) in their
+// constructors: the destructor is declared only, reset keeps Boost's effect (store the new pointer, then delete the old one).
+template<> scoped_ptr<NCameraModes::CPhysicsForceModelBase>::~scoped_ptr();
+template<> inline void scoped_ptr<NCameraModes::CPhysicsForceModelBase>::reset(NCameraModes::CPhysicsForceModelBase* p)
+{
+    NCameraModes::CPhysicsForceModelBase* old = ptr;
+    ptr = p;
+    checked_delete(old);
+}
+}
+namespace NCameraModes {
+// Opt-in (kit C_CAMTAB_1, 2026-12-25): the constructor's body (0x00850580, 0x0085C950). Needs the complete CBase, force model and coordinate model.
+template<class TTarget,class TForce,class TCoord>
+CPhysicsLeaf<TTarget,TForce,TCoord>::CPhysicsLeaf(CBase& owner, const CGameCameraManager& camera_manager) : TTarget(owner, camera_manager)
+{
+    CPhysicsState& state = this->GetPhysicsState();
+    OurForce.reset(new TForce(owner, camera_manager, state));
+    OurCoords.reset(new TCoord(owner, camera_manager, state));
+}
+#endif
 }
 
 #else

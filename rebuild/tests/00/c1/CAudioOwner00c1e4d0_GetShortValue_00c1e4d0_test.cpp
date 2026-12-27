@@ -1,24 +1,33 @@
+// Behaviour test for 0x00C1E4D0 CDriver::GetNumChannels: the channel count is read as an unsigned 16-bit number; the lock is held for the call. It runs the row's own code.
 #include <cstdio>
-static int g_depth = 0, g_locks = 0;
-static unsigned char g_section[1];
-struct CProfileLock {
-    void* m_pSection; long m_entryTick;
-    CProfileLock(void* section) : m_pSection(section), m_entryTick(0) { ++g_locks; ++g_depth; }
-    ~CProfileLock() { --g_depth; }
-};
-struct SAudioOwnerRecord { unsigned char _pad[0x14]; unsigned short m_shortValue; };
-struct CAudioOwner {
-    SAudioOwnerRecord* m_pOwner;
-    long GetShortValue() { CProfileLock lock(g_section); return m_pOwner->m_shortValue; }
-};
+#include <cstdlib>
+#include <cstring>
+#include "../src/compiled/00/c1/CAudioOwner00c1e4d0_GetShortValue_00c1e4d0.cpp"
+static int g_depth = 0, g_locks = 0; static int g_wrongLock = 0;
+PKCCriticalSection::PKCCriticalSection() { }  PKCCriticalSection::~PKCCriticalSection() { }
+PKCCriticalSection g_lock_0143bb14;
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) { if (section != &g_lock_0143bb14) g_wrongLock = 1; ++g_locks; ++g_depth; }
+PKCProtectionInstance::~PKCProtectionInstance() { --g_depth; }
+static long g_copy, g_compressed, g_header, g_prefix, g_padding;
+CSample::~CSample() { }  void CSample::UnknownSlot1() { }  void CSample::UnknownSlot3() { }  long CSample::GetStreamPosition() { return 0; }
+long CSample::CopyData(void* buffer) { std::memcpy(buffer, "HDRxABCDEFGHIJKL", 16); return g_copy; }
+long CSample::IsCompressed() { return g_compressed; }  long CSample::GetHeaderSize() { return g_header; }
+CDriver::CDriver(CSample* sample, const CSoundPlayParameters& parameters) : m_pSample(sample), Params(parameters) { }
+CDriver::~CDriver() { }
+CSoundPlayParameters::CSoundPlayParameters() { }
+int CDriver::CalculateNumBytesToHold16BitData() { return 0; }
+int CDriver::SyncLoad16BitData(void*, unsigned int&, unsigned int&) { return 0; }
+int CDriver::GetSampleRate() { return 0; }
+float CDriver::GetApproxDurationInSecs() { return 0; }
 int main()
 {
-    SAudioOwnerRecord r; r.m_shortValue = 0xFFFE;
-    CAudioOwner o; o.m_pOwner = &r;
-    long v = o.GetShortValue();
-    r.m_shortValue = 5;
-    long w = o.GetShortValue();
-    if (v != 65534L || w != 5 || g_locks != 2 || g_depth != 0) { std::printf("00c1e4d0_TEST FAIL\n"); return 1; }
-    std::printf("00c1e4d0_TEST PASS\n");
-    return 0;
+    CSample s; CSoundPlayParameters parameters; std::memset(&parameters, 0, sizeof parameters); CDriver concrete(&s, parameters);
+    LHA::CDriver* driver = &concrete;                 // called through the table, as the user of the interface does
+    bool ok;
+    s.m_format.m_channels = 0xFFFE;
+    ok = driver->GetNumChannels() == 65534;
+    s.m_format.m_channels = 5;
+    ok = ok && driver->GetNumChannels() == 5 && g_locks == 2 && g_depth == 0 && !g_wrongLock;
+    std::printf(ok ? "00c1e4d0_TEST PASS\n" : "00c1e4d0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

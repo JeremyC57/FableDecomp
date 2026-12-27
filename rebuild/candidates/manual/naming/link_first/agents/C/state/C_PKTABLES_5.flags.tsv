@@ -1,0 +1,11 @@
+00c2bee0	00c2bca0	??1CEmitterDeactivateVisitor@@UAE@XZ	c2bee0 ['call c2bef3', 'jmp 12137f0']	/O2 /Oy /W3 /EHsc
+00c2bef0	00c2bca0	??_GCEmitterDeactivateVisitor@@UAEPAXI@Z	calls 0xc2bee0 at 0x00c2bef3	/O2 /Oy /W3 /EHsc
+00c36730	00c36390	??1CEmitterClearCellsVisitor@@UAE@XZ	c36730 ['call c36743', 'jmp 121444c']	/O2 /Oy /W3 /EHsc
+00c36740	00c36390	??_GCEmitterClearCellsVisitor@@UAEPAXI@Z	calls 0xc36730 at 0x00c36743	/O2 /Oy /W3 /EHsc
+00c36d60	00c36e00	??0CGridBeginVisitor@@QAE@PAX@Z	c36d60 ['call c36e23']	/O2 /Oy /W3 /EHsc
+00c37360	00c36db0	??1CGridRestartVisitor@@UAE@XZ	c37360 ['call c37373', 'jmp 1214525']	/O2 /Oy /W3 /EHsc
+00c37370	00c36db0	??_GCGridRestartVisitor@@UAEPAXI@Z	calls 0xc37360 at 0x00c37373	/O2 /Oy /W3 /EHsc
+00c37390	00c36e00	??1CGridBeginVisitor@@UAE@XZ	c37390 ['call c373a3', 'jmp 1214537']	/O2 /Oy /W3 /EHsc
+00c373a0	00c36e00	??_GCGridBeginVisitor@@UAEPAXI@Z	calls 0xc37390 at 0x00c373a3	/O2 /Oy /W3 /EHsc
+00c373d0	00c36e50	??1CGridEndVisitor@@UAE@XZ	c373d0 ['call c373e3', 'jmp 1214549']	/O2 /Oy /W3 /EHsc
+00c373e0	00c36e50	??_GCGridEndVisitor@@UAEPAXI@Z	calls 0xc373d0 at 0x00c373e3	/O2 /Oy /W3 /EHsc

@@ -1,0 +1,5 @@
+00bdfb50 no-home debt copy changed: ??1CLocalDetailPrimitiveBase@@UAE@XZ
+00bfaa80 no-home debt copy changed: ??1CLocalDetailPrimitiveBase@@UAE@XZ
+00bfac70 no-home debt copy changed: ??1CLocalDetailPrimitiveBase@@UAE@XZ
+00bfbc50 no-home debt copy changed: ??1CLocalDetailPrimitiveBase@@UAE@XZ
+00bfbd80 no-home debt copy changed: ??0C3DBoundingSphere@@QAE@XZ

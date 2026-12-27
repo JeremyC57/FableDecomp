@@ -1,5 +1,5 @@
-// CSoundEventManager::Shutdown() -- under the module lock, stops every active event of the pool at +0x5c (handing it the manager), then detaches every listener the event set at +0x2c still yields (its virtual slot 11, re-queried after each detach)
-// Leaf: ?Shutdown@CSoundEventManager@@QAEXXZ
+// CSoundEventManager::StopAllEvents() -- under the module lock, stops every active event of the pool at +0x5c (handing it the manager), then detaches every listener the event set at +0x2c still yields (its virtual slot 11, re-queried after each detach)
+// Leaf: ?StopAllEvents@CSoundEventManager@@UAEXXZ
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Flags: /EHsc
 // Naming (sweep1, 2026-10-25): libpk class set CSoundEventManager (vtable 0x012B2748) / CSoundEventSet (its +0x2C
@@ -23,45 +23,28 @@
 //   ebx/ebp are pushed inside the guarded block, `lea esp,[esp]` aligns the loop; the listener loop loads the set's
 //   vtable before forming its address (`mov eax,[esi+2Ch] ; lea edi,[esi+2Ch]`).
 // Label correction: the catalog's `C3DMesh2_OnDestructorCleanup` is propagated.
+// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ?Shutdown@CSoundEventManager@@QAEXXZ. It is slot 19 of the table 0x012B2748, and the slot has this name in the
+//   class record of LHA::CEngine in both PDBs (libpk/CSoundEventManager.h). The classes come from the shared headers.
+#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG      // the element type as the pool's Get 0x00C13620 has it
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_CHECK_EXISTING_PASS23
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_ENGINE_SLOT_NAMES
+#define FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL
+#define FABLE_RETAIL_CSOUNDEVENTSET_FINDWITHFIELD
+#define FABLE_RETAIL_CSOUNDEVENTGROUP
+#define FABLE_RETAIL_CSOUNDEVENT_KEYFIELDS
+#define FABLE_RETAIL_CSOUNDEVENT_ISACTIVE
+#define FABLE_RETAIL_CSOUNDEVENT_STATE_TESTS
+#define FABLE_RETAIL_CPOOLEDRESOURCE_DEACTIVATE
+#include "engine/LHA_CEventPlayOptions.h"
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
+#include "libpk/CSoundEventManager.h"
+#include "libpk/CSoundEventGroup.h"
+#include "libpk/CPooledResource.h"
+extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
-
-struct CSoundEventManager;
-
-struct CSoundEvent {                  // 0xb4 bytes
-    long IsActive();                       // 0x00C20840
-    void Stop(CSoundEventManager* manager);   // 0x00C21620
-};
-
-struct CSoundEventPool {                   // +0x5c: PKCFrallocStatic<CSoundEvent>
-    long m_0;
-    unsigned long m_count;                 // +4 (= +0x60)
-    CSoundEvent* Get(unsigned long index);   // 0x00C13620
-};
-
-struct CListener_00c123b0 {
-    void Detach(CSoundEventManager* manager);   // 0x00C26580
-};
-
-struct CSoundEventSet {                    // +0x2c (polymorphic)
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
-    virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
-    virtual void Slot08(); virtual void Slot09(); virtual void Slot10();
-    virtual CListener_00c123b0* GetFirstListener();   // slot 11 (+0x2c)
-    unsigned char _body[0x2c];
-};
-
-struct CSoundEventManager {
-    unsigned char _pad[0x2c];              // vtable 0x012B2748 and the first members
-    CSoundEventSet m_eventSet;              // +0x2c
-    CSoundEventPool m_events;               // +0x5c
-    unsigned long GetNumEvents() { return m_events.m_count; }
-    CSoundEvent* GetEvent(unsigned long index) { return m_events.Get(index); }
-    void Shutdown();
-};
-
-void CSoundEventManager::Shutdown()
+void CSoundEventManager::StopAllEvents()
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
     for (unsigned long i = 0; i < GetNumEvents(); ++i) {
@@ -69,6 +52,6 @@ void CSoundEventManager::Shutdown()
         if (event->IsActive())
             event->Stop(this);
     }
-    for (CListener_00c123b0* listener = m_eventSet.GetFirstListener(); listener; listener = m_eventSet.GetFirstListener())
-        listener->Detach(this);
+    for (CPooledResource* resource = m_events.GetFirst(); resource; resource = m_events.GetFirst())
+        resource->Deactivate(this);
 }

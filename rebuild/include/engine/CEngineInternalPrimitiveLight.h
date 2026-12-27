@@ -24,6 +24,10 @@ class CEngineInternalPrimitiveLight : public CEngineInternalPrimitiveBase {
 public:
     virtual void Update(const CEnginePrimitive&, unsigned long);          // slot 5 0x00B453D0 ?Update@CEngineInternalPrimitiveLight@@UAEXABVCEnginePrimitive@@K@Z
     virtual unsigned long GetRenderLayerMask() const;                     // slot 28 0x00B444D0 ?GetRenderLayerMask@CEngineInternalPrimitiveLight@@UBEKXZ
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVELIGHT_CTOR
+    // Opt-in: the constructor, expanded in 0x00B44EB0. No layout change.
+    CEngineInternalPrimitiveLight() : CEngineInternalPrimitiveBase(15, 1) { }
+#endif
 public:
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVELIGHT_TYPED
     // NF151 opt-in (row 0x00B47FD0 CEngineLightingManager::AddLightPrimitive): the two Ego_r.pdb members typed (C3DVector WorldPos +0x48,
@@ -44,17 +48,17 @@ public:
     unsigned long ChannelMask;                               // +0x6c
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveLight) == 0x70);
+FABLE_STATIC_ASSERT_AT(47, sizeof(CEngineInternalPrimitiveLight) == 0x70);
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVELIGHT_TYPED
-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveLight, WorldPos) == 0x48);
-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveLight, Colour) == 0x54);
+FABLE_STATIC_ASSERT_AT(49, offsetof(CEngineInternalPrimitiveLight, WorldPos) == 0x48);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CEngineInternalPrimitiveLight, Colour) == 0x54);
 #else
-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveLight, WorldPos_X) == 0x48);
-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveLight, Colour_R) == 0x54);
+FABLE_STATIC_ASSERT_AT(52, offsetof(CEngineInternalPrimitiveLight, WorldPos_X) == 0x48);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CEngineInternalPrimitiveLight, Colour_R) == 0x54);
 #endif
-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveLight, Radius) == 0x64);
-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveLight, SpotRadius) == 0x68);
-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveLight, ChannelMask) == 0x6c);
+FABLE_STATIC_ASSERT_AT(55, offsetof(CEngineInternalPrimitiveLight, Radius) == 0x64);
+FABLE_STATIC_ASSERT_AT(56, offsetof(CEngineInternalPrimitiveLight, SpotRadius) == 0x68);
+FABLE_STATIC_ASSERT_AT(57, offsetof(CEngineInternalPrimitiveLight, ChannelMask) == 0x6c);
 #else
 #pragma pack(push, 1)
 class CEngineInternalPrimitiveLight {

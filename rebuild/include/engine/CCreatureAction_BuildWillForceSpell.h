@@ -20,13 +20,18 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_BuildWillForceSpell : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_BUILDWILLFORCESPELL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_BuildWillForceSpell(CThingCreatureBase& creature);   // 0x008BB2C0
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008BD910 ?PerformAction@CCreatureAction_BuildWillForceSpell@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008BE2F0 ?Clone@CCreatureAction_BuildWillForceSpell@@UBEPAVCCreatureActionBase@@XZ
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BuildWillForceSpell) == 0x114);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCreatureAction_BuildWillForceSpell) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BuildWillForceSpell {

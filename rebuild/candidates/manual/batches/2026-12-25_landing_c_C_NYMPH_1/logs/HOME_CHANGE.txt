@@ -1,0 +1,1 @@
+HOME_CHANGE 008caad0 NODUPLICATES -> ANY, as measured (copy constructor of CCreatureAction_NymphTeleportOutOfLimbo, compiler-generated in both PDBs (Ego_r.pdb, FableWin.pdb: COMPGEN), called by Clone 0x008CAAA0 (home_change.py MAY list))

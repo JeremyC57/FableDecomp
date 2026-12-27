@@ -5,7 +5,9 @@
 class CSalOpenALBuffer {
 public:
     CSalOpenALBuffer();
+#ifndef FABLE_RETAIL_CSALOPENALBUFFER_IMPLICIT_DTOR
     ~CSalOpenALBuffer();
+#endif                      // Retail opt-in (R1, rows 0x00C331A0 / 0x00C3C660): retail destroys the member with no call and no unwind state
     int Create(const _CBUFFERDESC&);
     void Release();
 #ifdef FABLE_RETAIL_CSALOPENALBUFFER_ISCREATED_INLINE

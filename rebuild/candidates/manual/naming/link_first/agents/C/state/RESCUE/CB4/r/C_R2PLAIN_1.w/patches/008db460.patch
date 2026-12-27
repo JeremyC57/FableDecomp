@@ -1,0 +1,64 @@
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonHover_FrameUpdate_008db460.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonHover_FrameUpdate_008db460.cpp
+@@ -54,45 +54,43 @@
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/CTCCreatureModeManager.h"
++
+ namespace NCreatureMode {
+-class CModeBase {
+-public:
+-    virtual ~CModeBase();                       // +0x00 vptr (retail slot 0)
+-    CThingCreatureBase* Owner;                  // +0x04
+-    unsigned char       _pad08[0x6c];
+-    void FrameUpdate();                         // 0x0073AC50
+-};
+-class CModeDragonHover : public CModeBase {
++class CModeDragonHover : public CTCCreatureModeManager::CModeBase {
+ public:
++    unsigned char           _pad1c[0x58];
+     CBaseIntelligentPointer PTarget;            // +0x74
+     bool                    UseHeadTurning;     // +0x7C
+     virtual void FrameUpdate();
+ };
+ void CModeDragonHover::FrameUpdate()
+ {
+-    CModeBase::FrameUpdate();
++    CTCCreatureModeManager::CModeBase::FrameUpdate();
+     if (!((CThing*)PTarget.GetPItem()) || ((CThing*)PTarget.GetPItem())->IsDead())
+         return;
+-    CThingCreatureBase* owner = Owner;
++    CThingCreatureBase* owner = static_cast<CThingCreatureBase*>(&ParentThing);
+     if (owner->HasTC(TCI_LOOK)) {
+         CTCLook* look = ((CTCLook*)&owner->GetTC(TCI_LOOK));
+         if (UseHeadTurning) {
+             look->LookAtPos(((CThing*)PTarget.GetPItem())->GetPos(), 10);
+         } else {
+             C3DVector ahead = owner->GetPhysicsTC()->GetForward() * 50.0f;
+-            C3DVector position = Owner->GetPos() + ahead;
++            C3DVector position = ParentThing.GetPos() + ahead;
+             look->LookAtPos(position, 10);
+         }
+     }
+-    if (Owner->IsPerformingAnyAction())
++    if (static_cast<CThingCreatureBase&>(ParentThing).IsPerformingAnyAction())
+         return;
+-    CThing* me = Owner;
++    CThing* me = &ParentThing;
+     CThing* target = ((CThing*)PTarget.GetPItem());
+     C3DVector delta = target->GetPos() - me->GetPos();
+     if (delta.GetLength2D() < 14.0f) {
+-        C3DVector back = Owner->GetPhysicsTC()->GetForward() * 0.04f;
+-        C3DVector destination = Owner->GetPos() - back;
+-        Owner->GetPhysicsTC()->MoveTo(destination);
++        C3DVector back = ParentThing.GetPhysicsTC()->GetForward() * 0.04f;
++        C3DVector destination = ParentThing.GetPos() - back;
++        ParentThing.GetPhysicsTC()->MoveTo(destination);
+     }
+ }
+-}
+\ No newline at end of file
++}

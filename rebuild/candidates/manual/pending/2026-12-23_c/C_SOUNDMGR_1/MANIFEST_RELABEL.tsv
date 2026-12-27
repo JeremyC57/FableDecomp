@@ -1,0 +1,22 @@
+address	module	name	manifest_name_now	manifest_module_now
+00a3f960	CBBBSoundAllocator	Malloc	vfunc_1	CBBBSoundAllocator
+00a3f970	CBBBSoundAllocator	Free	vfunc_2	CBBBSoundAllocator
+00a3f990	CBBBSoundPhysicalAllocator	Malloc	vfunc_1	CBBBSoundPhysicalAllocator
+00a3f9a0	CBBBSoundPhysicalAllocator	Free	vfunc_2	CBBBSoundPhysicalAllocator
+00a3ff60	std::_List_base<CASoundEmitter*>	~_List_base	~_List_base	std::_List_base<CSoundObjectLH *, std::allocator<CSoundObjectLH *>>
+00a40bd0	std::vector<std::pair<std::pair<CCharString,CCharString>,CSoundAtmosChannelLH*> >	~vector	~vector	std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundBankLH *>, std::allocator<std::pair<std::pair<CCharString, CCharString>, CSoundBankLH *>>>
+00aab7a0	CLHFileManager	CreateFileObject	CreateFile1	CLHFileManager
+00aab7d0	CLHFileManager	CreateFileObject	CreateFile0	CLHFileManager
+00aab9a0	CASoundEmitter	`scalar deleting destructor'	`scalar_deleting_destructor'	CASoundEmitter
+00aacf70	CASoundReceiver	`scalar deleting destructor'	`scalar_deleting_destructor'	CASoundReceiver
+00aacf90	CSoundReceiverLH	MovePos	vfunc_2	CSoundReceiverLH
+00aacfa0	CSoundReceiverLH	GetPos	vfunc_4	CSoundReceiverLH
+00aad060	CSoundReceiverLH	SetPos	vfunc_1	CSoundReceiverLH
+00aad090	CSoundReceiverLH	SetOrientation	vfunc_3	CSoundReceiverLH
+00aad0d0	CSoundReceiverLH	`scalar deleting destructor'	`scalar_deleting_destructor'	CSoundReceiverLH
+00add0e0	LHA::CFile	`scalar deleting destructor'	ScalarDeletingDestructor	CFile
+00add160	CLHFile	GetLength	GetSize	CLHFile
+00add240	CLHFile	BlockRead	Read	CLHFile
+00add330	CLHFile	DeleteMe	Close	CLHFile
+00c087c0	LHA::CInitialiseMusicOptions	SetGainSendFader	SetChannel	CSoundSystemConfig
+00c08800	LHA::CInitialiseMusicOptions	CInitialiseMusicOptions	CSoundSystemConfig	CSoundSystemConfig

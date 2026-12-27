@@ -38,6 +38,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_GoUnderground : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_GOUNDERGROUND_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_GoUnderground(CThingCreatureBase& creature);   // 0x008B8110
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008B75E0 ?PerformAction@CCreatureAction_GoUnderground@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x008B6A20 ?FinishAction@CCreatureAction_GoUnderground@@UAEXXZ
@@ -47,7 +52,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_GoUnderground) == 0x114);
+FABLE_STATIC_ASSERT_AT(50, sizeof(CCreatureAction_GoUnderground) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_GoUnderground {

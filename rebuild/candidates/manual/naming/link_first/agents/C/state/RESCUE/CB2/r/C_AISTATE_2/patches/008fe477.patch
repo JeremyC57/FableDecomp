@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/8f/global_Destval_008fe477.cpp b/rebuild/src/compiled/00/8f/global_Destval_008fe477.cpp
+index 7ca1bb4..c0616e4 100644
+--- a/rebuild/src/compiled/00/8f/global_Destval_008fe477.cpp
++++ b/rebuild/src/compiled/00/8f/global_Destval_008fe477.cpp
+@@ -1,26 +1,6 @@
+-#include "rebuild_abi.h"
+-// Leaf: @FableDestVal_008fe477@4
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-
+-// _Dest_val<std::allocator<...>,...> @ 0x008fe477
+-// Destructor forwarder: destroys the embedded member at +0x14, then
+-// tail-jumps to the base/next destructor with this in ecx. Shape:
+-//   push esi; mov esi,ecx; lea ecx,[esi+0x14]; call member_dtor;
+-//   mov ecx,esi; pop esi; jmp base_dtor.
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-struct FableDestMember_008fe477;
+-struct FableDestHost_008fe477;
+-
+-
+-extern "C" void FABLE_FASTCALL FableDestVal_008fe477(FableDestHost_008fe477* self)
+-{
+-    ((CBaseIntelligentPointer*)((FableDestMember_008fe477*)((char*)self + 0x14)))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(self))->CAIStateGroupBase::~CAIStateGroupBase();
+-}
+\ No newline at end of file
++// CAIStateGroup_VersusEnemyBase::~CAIStateGroup_VersusEnemyBase() -- compiler-generated: the item pointer at +0x14, then the base class
++// Leaf: ??1CAIStateGroup_VersusEnemyBase@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FE477, 19 bytes, thiscall, `ret`; both PDBs mark it compiler-generated. Name: FableWin.pdb.
++// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10, CAIStateGroupBase::~CAIStateGroupBase 0x008FD288 (tail jump).
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_VersusRockTroll::Alloc 0x00902E75, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupVersusRockTroll_Alloc_00902e75.cpp"

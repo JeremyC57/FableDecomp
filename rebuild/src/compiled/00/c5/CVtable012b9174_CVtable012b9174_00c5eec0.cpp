@@ -1,19 +1,17 @@
-// CVtable_012b9174::CVtable_012b9174() -- default constructor: own vtable, one pointer at +0x604 nulled
+// CSalOutputNull::CSalOutputNull() -- the class table 0x012B9174, no frames ready
+// Leaf: ??0CSalOutputNull@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5EEC0, oracle length 19 bytes.
-// Callees: none.
-//
 // Retail bytes:  mov eax,ecx ; mov dword ptr [eax],offset vftable ; mov dword ptr [eax+604h],0 ; ret
-// The vtable 0x012B9174 has no RTTI locator row (a no-RTTI module: 8 slots, 0x00C5ED80..) so the
-// class is named by its vtable; the manifest's "CBaseIntelligentPointer" label is propagated.  The
-// 0x600 bytes between the vptr and the nulled member are left to other constructors / untouched.
-struct CVtable_012b9174 {
-    virtual void v00();
-    unsigned char _body[0x600];    // +0x004 .. +0x603 untouched here
-    void*         m_pCurrent;      // +0x604
-    CVtable_012b9174();            // 0x00C5EEC0
-};
+// Name: one source, the GameCODA SDK 2.10 (CODAApi.lib, SalOutputNull.obj); CSalPlatform::CreateSw 0x00C3F9D0 builds the class with it.
+// Naming (kit C_SALTABS_1): the self was ??0CVtable_012b9174@@QAE@XZ.
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#define FABLE_RETAIL_CSALOUTPUTKS_OUTPUT_DTOR_DECL_ONLY   // the deleting destructor of the base that this object writes is then retail's form (0x00C572D0)
+#include "rebuild_abi.h"
+#include "engine/CSalOutputNull.h"
 
-CVtable_012b9174::CVtable_012b9174()
-    : m_pCurrent(0)
+CSalOutputNull::CSalOutputNull()
 {
+    m_readyCount = 0;
 }

@@ -1,0 +1,11 @@
+# leaf ?ResetThingReactions@CThingPlayerCreature@@IAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??0CThingList@@QAE@XZ
+NEQ	NEQ	004b8050	b	pickany	47	58	n	n	?clear@CThingList@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CThingFilter_None@@QAE@XZ
+NEQ	NEQ	006ae830	a,b	strong	115	115	y	y	?GetAllLeafThings@CThingSearchTools@@QAEXABVCThingFilter_None@@AAUCThingList@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+EQ	EQ	00668b60	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z
+EQ	EQ	00668b80	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z
+NEQ	NEQ	004d6915	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+NEQ	NEQ	004ab490	b	pickany	58	62	n	n	??1CThingList@@QAE@XZ

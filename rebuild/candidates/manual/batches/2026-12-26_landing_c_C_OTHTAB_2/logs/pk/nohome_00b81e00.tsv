@@ -1,0 +1,13 @@
+??0?$CArray@V?$CCountedPointer@VCEngineSimulationBase@@@@@@QAE@XZ
+??0?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@V1@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@1@PAV?$CCountedPointer@VCEngineSimulationBase@@@@@Z
+??0?$_Vector_base@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@1@@Z
+??0?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@QAE@ABV01@@Z
+??0?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@QAE@XZ
+??0?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@1@@Z
+??0CIVCountedPointeeBase@@QAE@XZ
+??1?$CArray@V?$CCountedPointer@VCEngineSimulationBase@@@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@V1@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@QAE@XZ
+??1CEnginePrimitiveSimulationInfo@@UAE@XZ
+?deallocate@?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@QAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@I@Z

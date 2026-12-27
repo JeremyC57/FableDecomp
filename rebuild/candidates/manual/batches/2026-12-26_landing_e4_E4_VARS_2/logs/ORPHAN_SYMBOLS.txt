@@ -1,0 +1,15 @@
+?CUnprovenGlobal_0129aaf4@@3QBDB	0129aaf4
+?FlyingNavigatorType@@3KA	0129cb44
+?g_CCharStringEmptyText@@3PADA	0129aaf4
+?g_EmptyCharString@@3PADA	0129aaf4
+?g_EmptyCharString@@3QBDB	0129aaf4
+?g_EmptyCharString_0129AAF4@@3PADA	0129aaf4
+?g_EmptyName@@3VCCharString@@A	013bd804
+?g_EmptyString@@3QBDB	0129aaf4
+?g_HighLoadingPriority@@3W4EThreadedFilePriority@@A	0139a728
+?g_ThreadedFileManager@@3VCThreadedFileManager@@A	013bc870
+?g_emptyString@@3PADA	0129aaf4
+?g_emptyString@@3QBDB	0129aaf4
+?g_pEngine@@3PAVCEngine@@A	013b86a0
+?g_primitiveDrawDistanceScale@@3MA	013b8774
+?g_szEmpty@@3QBDB	0129aaf4

@@ -1,0 +1,13 @@
+009810b0.obj ??_7?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@6B@ retail 0125aaec slots 1 OK notes 0
+  0 OK 00668c50 ??_E?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (30)
+009810b0.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 1
+  0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+009810b0.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 1
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+009810b0.obj ??_7CAIFilterBase@CAIStateGroupBase@@6B@ retail 0128fd20 slots 1 BAD notes 0
+  0 BAD 00916a50 ??RCAIFilterBase@CAIStateGroupBase@@UBE_NXZ want ?Get@CAIFilterBase@@QAE_NXZ
+009810b0.obj ??_7CAIFilter_NoOtherYellForHelp@@6B@ retail 01299350 slots 1 BAD notes 0
+  0 BAD 009825f0 ??RCAIFilter_NoOtherYellForHelp@@UBE_NXZ want ?Evaluate@CAIFilter_NoOtherYellForHelp@@UAE_NXZ
+009810b0.obj ??_7CCreatureAction_SendMessage@@6B@ retail 0129947c slots 70 OK notes 0
+  0 OK 00982550 ??_ECCreatureAction_SendMessage@@UAEPAXI@Z ??_G bytes EQ (73)
+GATE2 BAD

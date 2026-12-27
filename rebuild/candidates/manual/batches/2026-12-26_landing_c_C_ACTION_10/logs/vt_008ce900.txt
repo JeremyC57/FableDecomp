@@ -1,0 +1,3 @@
+008ce900.obj ??_7CCreatureAction_CastSkillMultiArrow@@6B@ retail 01284bdc slots 81 OK notes 0
+  0 OK 008cee50 ??_ECCreatureAction_CastSkillMultiArrow@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

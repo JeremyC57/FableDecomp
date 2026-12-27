@@ -1,0 +1,8 @@
+??0?$CCountedPointer@VCParticleSimulation@@@@QAE@ABV0@@Z
+??0__false_type@@QAE@XZ
+??A?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEAAV?$CCountedPointer@VCParticleSimulation@@@@K@Z
+??C?$CCountedPointer@VCParticleSimulation@@@@QBEPAVCParticleSimulation@@XZ
+??C?$CCountedPointer@VCParticleSimulationRenderData@@@@QBEPAVCParticleSimulationRenderData@@XZ
+?begin@?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@QBEPAV?$CCountedPointer@VCParticleSimulation@@@@XZ
+?push_back@?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXABV?$CCountedPointer@VCParticleSimulation@@@@@Z
+?size@?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@QBEKXZ

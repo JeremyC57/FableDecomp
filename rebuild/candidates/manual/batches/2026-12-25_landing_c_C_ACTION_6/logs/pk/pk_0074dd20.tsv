@@ -1,0 +1,7 @@
+# leaf ??0CCreatureAction_UndeadIdleUnderground@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_UndeadIdleUnderground@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+EQ	EQ	0074de30	b,c	pickany	30	30	n	y	??_GCCreatureAction_UndeadIdleUnderground@@UAEPAXI@Z
+EQ	EQ	008ec700	b,c	strong	103	103	n	n	?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ

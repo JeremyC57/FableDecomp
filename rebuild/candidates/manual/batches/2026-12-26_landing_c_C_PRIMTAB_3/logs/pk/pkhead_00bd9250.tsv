@@ -1,0 +1,15 @@
+# leaf ??1CEngineInternalPrimitiveAnimatedMesh@@UAE@XZ  source_a=yes  
+NEQ	NEQ	004c2e20	b,c	pickany	3	66	n	n	??0C3DAnimationInterpolator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRetailTree_erase00bd8a10@@QAE@XZ
+NOHOME_EQ	NOHOME_EQ	00bd9200	nohome	pickany	66	66	n	n	??1CRetailTree_erase00bd8a10@@QAE@XZ
+EQ	EQ	004c20d0	b,c	pickany	18	18	n	n	??0C3DPositionInterpolator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DPositionInterpolator@@UAE@XZ
+EQ	EQ	004c2110	b,c	pickany	18	18	n	n	??0C3DOrientationInterpolator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DOrientationInterpolator@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CCache@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CCache@@QAE@XZ
+EQ	EQ	004c20f0	c	pickany	30	30	n	n	??_GC3DPositionInterpolator@@UAEPAXI@Z
+EQ	EQ	004c2130	b,c	pickany	30	30	n	n	??_GC3DOrientationInterpolator@@UAEPAXI@Z
+NEQ	NEQ	00bd92e0	b,c	pickany	58	220	n	n	??0CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+EQ	EQ	00bd94c0	b,c	pickany	30	30	n	n	??_GCEngineInternalPrimitiveAnimatedMesh@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	81	-	n	n	?NewAnimatedMesh@@YAPAVCEngineInternalPrimitiveAnimatedMesh@@XZ

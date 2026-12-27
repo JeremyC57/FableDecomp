@@ -1,4 +1,5 @@
 // CCreatureAction_TentacleStrikeOutOf::CCreatureAction_TentacleStrikeOutOf(CThingCreatureBase&) -- base CCombatActionBase(owner, 250, zeroed CSoundPair)
+// Leaf: ??0CCreatureAction_TentacleStrikeOutOf@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CFA10, oracle length 53 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -10,27 +11,5 @@
 // rtti-vtables.tsv).
 // One of 13 bodies of this shape.
 // Naming (NF459, r454b): the constructor takes `CThingCreatureBase&`, ??0CCreatureAction_TentacleStrikeOutOf@@QAE@AAVCThingCreatureBase@@@Z as FableWin.pdb (Ego_r inlines it: a best guess, BEST_GUESS.tsv) spell it (was ??0CCreatureAction_TentacleStrikeOutOf@@QAE@PAVCThingCreatureBase@@@Z); a reference passes the same pointer, so the object is unchanged.
-
-class CThingCreatureBase;
-
-class CSoundPair { public:
-    long m_first;
-    long m_second;
-    CSoundPair() : m_first(0), m_second(0) { }
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
-};
-
-class CCreatureAction_TentacleStrikeOutOf : public CCombatActionBase { public:
-    virtual void v00();
-    CCreatureAction_TentacleStrikeOutOf(CThingCreatureBase& owner);
-};
-
-CCreatureAction_TentacleStrikeOutOf::CCreatureAction_TentacleStrikeOutOf(CThingCreatureBase& owner)
-    : CCombatActionBase(owner, 250, CSoundPair())
-{
-}
+// Unit (account C, 2026-12-25): the file of 0x008CF7D0, which expands this constructor; it is written in the class, so its object holds this copy too (no code of its own).
+#include "../src/compiled/00/8c/CCreatureActionTentacleStrikeLoop_FinishAction_008cf7d0.cpp"

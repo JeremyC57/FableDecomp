@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskHorn_IsRunnable_00940820.cpp b/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskHorn_IsRunnable_00940820.cpp
+index 1154cf0..10f6d5c 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskHorn_IsRunnable_00940820.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupVillageTaskHorn_IsRunnable_00940820.cpp
+@@ -10,17 +10,25 @@
+ // SetPItem) and the inline operator= (`SetPItem(other.GetPItem())`); the pointer's address is formed once (edi);
+ // the pointer-to-bool return is `neg ; sbb ; neg`. Same model as the landed sibling 0x0093EDF0.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CVILLAGETASKHORN
+ class CThing;
+ 
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CIntelligentPointer.h"
++#define FABLE_SIZE_DELETING_DTOR_ITEM CVillageTaskHorn
++#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
++#include "engine/CThing.h"
++#include "engine/CVillageTaskHorn.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x0128B0A8
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
++class CVillageTaskHorn;
+ 
+ class CTCVillage { public:
+     CThing* GetHornForCreature(CThing* creature);   // 0x006590D4
+@@ -48,7 +56,7 @@ class CAIStateGroupBase { public:
+ 
+ struct CAIStateGroup_VillageTaskHorn : CAIStateGroupBase {
+     CTCVillager* PVillager;                     // +0x14 the creature's villager component
+-    CIntelligentPointerThing PTaskThing;        // +0x18 CIntelligentPointer<CThing>
++    CIntelligentPointer<CVillageTaskHorn> PTaskThing;        // +0x18 CIntelligentPointer<CThing>
+     virtual bool IsRunnable();
+ };
+ 
+@@ -57,7 +65,7 @@ bool CAIStateGroup_VillageTaskHorn::IsRunnable()
+     PTaskThing = 0;
+     CTCVillage* village = ((CTCVillageMember*)PVillager)->GetPVillage();
+     if (village != 0) {
+-        PTaskThing = village->GetHornForCreature(GetCreature());
++        PTaskThing = (CVillageTaskHorn*)village->GetHornForCreature(GetCreature());
+     }
+     return ((CThing*)PTaskThing.GetPItem()) != 0;
+-}
+\ No newline at end of file
++}

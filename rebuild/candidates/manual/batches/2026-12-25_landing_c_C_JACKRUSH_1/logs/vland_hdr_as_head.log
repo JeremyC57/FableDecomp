@@ -1,0 +1,16 @@
+addr       parity           behav  name
+008c2530   RELOCATION_MATCH PASS   CCombatAction_StrikeResponseJackOfBladesIntoRush
+
+WINS: 1
+  008c2530 RELOCATION_MATCH CCombatAction_StrikeResponseJackOfBladesIntoRush::??0CCombatAction_StrikeResponseJackOfBladesIntoRush@@QAE@XZ
+addr       parity           behav  name
+008c3c10   RELOCATION_MATCH PASS   Clone
+
+WINS: 1
+  008c3c10 RELOCATION_MATCH CCombatAction_StrikeResponseJackOfBladesIntoRush::?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@EBEPAVCCreatureActionBase@@XZ
+addr       parity           behav  name
+008c3b10   WARN STANDIN_LEAF ??_GCCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEPAXI@Z (catalog CCombatAction_StrikeResponseJackOfBladesIntoRush::`scalar_deleting_destructor'; names another function)
+008c3b10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  008c3b10 RELOCATION_MATCH CCombatAction_StrikeResponseJackOfBladesIntoRush::??_GCCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEPAXI@Z

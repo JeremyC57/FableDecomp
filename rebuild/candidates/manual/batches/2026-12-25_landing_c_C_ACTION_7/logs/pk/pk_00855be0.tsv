@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_StartBlocking@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	00855dd0	c	pickany	30	30	n	y	??_GCCreatureAction_StartBlocking@@UAEPAXI@Z

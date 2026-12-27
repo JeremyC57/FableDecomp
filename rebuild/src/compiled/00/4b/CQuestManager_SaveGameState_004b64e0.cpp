@@ -19,15 +19,17 @@ class CCharStringData { public:
     long          m_length;
 };
 
-extern char g_EmptyCharString_0129AAF4[1];        // 0x0129AAF4
 
-class CCharString { public:
+class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
+public:
     CCharStringData* PStringData;
     CCharString();                                 // 0x0099E4B0
     ~CCharString();                                // 0x0099EAE0
     // null case written first (the landed CDataOutputStream::WriteNullTerminatedString 0x00995AE0 accessors)
     long GetLength() const { return PStringData == 0 ? 0 : PStringData->m_length; }
-    const char* GetPString() const { return PStringData == 0 ? g_EmptyCharString_0129AAF4 : PStringData->m_pData; }
+    const char* GetPString() const { return PStringData == 0 ? &NullChar : PStringData->m_pData; }
 };
 
 class CDataOutputStream { public:

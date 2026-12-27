@@ -1,0 +1,26 @@
+moves 23 expected 23
+
+MOVE	0066e630	split_fixable	->	agree_pdb	1	?push_back@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXABVC3DVector@@@Z
+MOVE	008b8740	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_LeapLong@@UAEPAXI@Z
+MOVE	008bdfa0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_CastWillHarvestSoulSpell@@UAEPAXI@Z
+MOVE	008c3af0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_JackGetUp@@UAEPAXI@Z
+MOVE	008c3ee0	rtti_identified	->	agree_pdb	1	?Initialise@CCreatureAction_ScorpionRecover@@UAEXXZ
+MOVE	008c5cf0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_WaspQueenDiveAttack@@UAEPAXI@Z
+MOVE	008caa00	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_NymphShot@@UAEPAXI@Z
+MOVE	008caa20	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_NymphIdleAfterShot@@UAEPAXI@Z
+MOVE	008cdff0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_ReleaseTimeSpell@@QAE@PAXAAVCThingCreatureBase@@ABVCCharString@@@Z
+MOVE	008e4da0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_DragonFireBeamOutOf@@UAEPAXI@Z
+MOVE	008e4dc0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_DragonStrafeOutOf@@UAEPAXI@Z
+MOVE	00907590	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_FodderIdle@@UAEPAXI@Z
+MOVE	0094e660	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_TrollGroundPound@@UAEPAXI@Z
+MOVE	009533e0	split_unknown	->	agree_pdb	1	??0CCreatureAction_DragonTakeOffIntoFlying@@QAE@AAVCThingCreatureBase@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+MOVE	00953980	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_DragonHoverInto@@UAEPAXI@Z
+MOVE	0096c0a0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_WhisperSommersaultForward@@UAEPAXI@Z
+MOVE	0096c0c0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_WhisperSommersaultBackward@@UAEPAXI@Z
+MOVE	0096c760	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_ThunderLightningStorm@@UAEPAXI@Z
+MOVE	009774a0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_JackDeathInto@@UAEPAXI@Z
+MOVE	009774c0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_JackFloatUp@@UAEPAXI@Z
+MOVE	009774e0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_JackFall@@UAEPAXI@Z
+MOVE	0097d150	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_VillagerAdvance@@UAEPAXI@Z
+MOVE	0097d170	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_VillagerBackOff@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

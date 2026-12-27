@@ -20,6 +20,14 @@ class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
 class CCreatureAction_ForcePushOutOf : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_FORCEPUSHOUTOF_INLINE_CTOR
+public:
+    // Opt-in (account C, 2026-12-25), off by default: the constructor with its body in the class, where 0x008DFF50 has it expanded in place (name: FableWin.pdb).
+    CCreatureAction_ForcePushOutOf(CThingCreatureBase& creature) : CCombatActionBase(creature, 150, CSoundPair()), OnlyHitEnemies(false) { }   // 0x008E4800
+    void SetOnlyHitEnemies() { OnlyHitEnemies = true; }
+#else
+private:
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008BA0B0 ?PerformAction@CCreatureAction_ForcePushOutOf@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x008B93B0 ?FinishAction@CCreatureAction_ForcePushOutOf@@UAEXXZ
@@ -28,8 +36,8 @@ public:
 public:
     bool          OnlyHitEnemies;                            // +0x114
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ForcePushOutOf) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ForcePushOutOf, OnlyHitEnemies) == 0x114);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CCreatureAction_ForcePushOutOf) == 0x118);
+FABLE_STATIC_ASSERT_AT(32, offsetof(CCreatureAction_ForcePushOutOf, OnlyHitEnemies) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_ForcePushOutOf {

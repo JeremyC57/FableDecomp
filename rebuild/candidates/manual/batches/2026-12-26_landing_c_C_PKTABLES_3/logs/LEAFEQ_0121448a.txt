@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L600 in HEAD, $L3951 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CContainerRoot_00c36590@@QAE@XZ -> ??1?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAE@XZ
+LEAFEQ_EH map line used: ??1CContainer_00c36590@@QAE@XZ -> ??1CAllocationRegistry@@UAE@XZ
+LEAFEQ_EH map line used: ??1CResourceMapOwner_00c36590@@QAE@XZ -> ??1CResourceWorld@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CContainerRoot_00c36590@@6B@ -> ??_7CTypedListBase@@6B@
+LEAFEQ_EH map line used: ??_7CContainer_00c36590@@6B@ -> ??_7CAllocationRegistry@@6B@
+LEAFEQ_EH map line used: ?Release@CResourceMapOwner_00c36590@@QAEXPAX@Z -> ?FreeAllocation@CResourceWorld@@QAEXPAX@Z
+LEAFEQ_EH map line used: __ehhandler$??1CResourceMapOwner_00c36590@@QAE@XZ -> __ehhandler$??1CResourceWorld@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 8 in new
+LEAFEQ PASS (--eh: leaf 177 bytes, 2 tied and 0 named sections, 73 bytes, 15 relocations, 7 map lines used)

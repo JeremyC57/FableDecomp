@@ -13,52 +13,21 @@
 // def pointer (+0x38), the two flags (+0x3C false, +0x3D true), the Emitters vector (+0x40), the evolution timer / ring
 // (+0x4C 0, +0x50 -1) and the three thing vectors (+0x54/+0x60/+0x6C).
 // Layout: retail vectors are 12 bytes (PDB 16), so everything after Emitters sits 4..16 bytes below the PDB offsets
-// (ExplosionEvolutionTimer +0x4C vs PDB +0x50); a local model.
-#pragma optimize("s", on)
-
-class CThing;
-
-class CTCDriverBase { public:
-    virtual void v00();
-    unsigned char _body[0x8];                  // +0x04 CTCBase
-    CTCDriverBase(CThing& parent);             // 0x00771200
-};
-
+// (ExplosionEvolutionTimer +0x4C vs PDB +0x50).
+#define FABLE_RETAIL_VT_CTCDRIVERBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_EXPLOSION_HITS_PASS29
+#define FABLE_RETAIL_VT_CTCDEXPLOSION
+#include "engine/ETCInterfaceType.h"
 #include "engine/C3DVector.h"
-
-struct CDefPointer_Retail {                    // CDefPointer<const CExplosionDef>
-    void* Object;
-    CDefPointer_Retail() : Object(0) {}
-};
-
-struct CPtrVector {                            // retail std::vector: first, last, end
-    void* m_pFirst;
-    void* m_pLast;
-    void* m_pEnd;
-    CPtrVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) {}
-};
-
-class CTCDExplosion : public CTCDriverBase { public:
-    float              DamageRadius;           // +0x0C
-    float              PhysicsRadius;          // +0x10
-    float              MaxDamage;              // +0x14
-    long               FireDamage;             // +0x18
-    long               ExplosionLifeTimer;     // +0x1C
-    C3DVector          StartPos;               // +0x20
-    C3DVector          EndPos;                 // +0x2C
-    CDefPointer_Retail PExplosionDef;          // +0x38
-    bool               CreatedEmitter;         // +0x3C
-    bool               NeedToTriggerExplosion; // +0x3D
-    CPtrVector         Emitters;               // +0x40 (PDB 16 bytes)
-    long               ExplosionEvolutionTimer; // +0x4C (PDB +0x50)
-    long               CurrentExplosionRing;   // +0x50 (PDB +0x54)
-    CPtrVector         HitThings;              // +0x54 (PDB +0x58)
-    CPtrVector         ImmuneThings;           // +0x60 (PDB +0x68)
-    CPtrVector         SpecifiedThingsToHit;   // +0x6C (PDB +0x78)
-
-    virtual void v00();
-    CTCDExplosion(CThing& parent);
-};
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+class CThingGameObject;
+#include "engine/CTCDExplosion.h"
+#pragma optimize("s", on)
 
 CTCDExplosion::CTCDExplosion(CThing& parent)
     : CTCDriverBase(parent),

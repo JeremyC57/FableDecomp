@@ -1,0 +1,37 @@
+diff --git a/rebuild/src/compiled/00/52/CThingMarker_scalardeletingdestructor_00529c30.cpp b/rebuild/src/compiled/00/52/CThingMarker_scalardeletingdestructor_00529c30.cpp
+index 296b8e8..cdeaa96 100644
+--- a/rebuild/src/compiled/00/52/CThingMarker_scalardeletingdestructor_00529c30.cpp
++++ b/rebuild/src/compiled/00/52/CThingMarker_scalardeletingdestructor_00529c30.cpp
+@@ -1,24 +1,7 @@
+-// CThingMarker::`vector deleting destructor'
+-// Retail 0x005298c0. Standard MSVC vector-deleting-destructor thunk:
+-//   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1; je L;
+-//   mov ecx,esi; call <thiscall free>; L: mov eax,esi; pop esi; ret 4
+-//
+-// Scalar destructor @0x838a00 is a direct (non-virtual) member call.
+-// Deallocator @0x4c73b0 is called thiscall (self in ecx).
+-// Both callees are declared but NOT defined in this TU so /O2 cannot
+-// inline them away -- the compiler must emit a real `call`.
+-
+-class CThingMarker
+-{ public:
+-    void Destroy();                 // @0x838a00
+-    void FreeSelf();                // @0x4c73b0
+-    void *ScalarDeletingDestructor(unsigned int flags);
+-};
+-
+-void *CThingMarker::ScalarDeletingDestructor(unsigned int flags)
+-{
+-    Destroy();
+-    if (flags & 1)
+-        FreeSelf();
+-    return this;
+-}
+\ No newline at end of file
++// CThingMarker::`scalar deleting destructor'(unsigned int) -- the implicit destructor expanded in place (it calls ~CThingGameObject 0x00838A00), then CThing's operator delete 0x004C73B0
++// Leaf: ??_GCThingMarker@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00529C30, slot 0 of CThingMarker's class table 0x01245524.
++// Name: FableWin.pdb. The class is the one of the shared header; CThingMarker::Create 0x0083D460 is the unit that constructs it, and with
++// CThing's operator delete visible the compiler writes this function there.
++#define FABLE_RETAIL_CTHING_OPERATORDELETE
++#include "../src/compiled/00/83/CThingMarker_Create_0083d460.cpp"

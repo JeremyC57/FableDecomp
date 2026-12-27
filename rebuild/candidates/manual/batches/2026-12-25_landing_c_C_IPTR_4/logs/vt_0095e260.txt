@@ -1,0 +1,4 @@
+0095e260.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+0095e260.obj ??_7CIsRunnableModuleCarryingProjectileWeapon@NCreatureAI@@6B@ retail 0128ffd4 slots 2 OK notes 0
+GATE2 OK

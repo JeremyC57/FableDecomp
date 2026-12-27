@@ -1,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/7f/CTCCreatureItemLevitationNymph_SetTarget_007f83f0.cpp b/rebuild/src/compiled/00/7f/CTCCreatureItemLevitationNymph_SetTarget_007f83f0.cpp
+index 0d1ed50..f8edeac 100644
+--- a/rebuild/src/compiled/00/7f/CTCCreatureItemLevitationNymph_SetTarget_007f83f0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCCreatureItemLevitationNymph_SetTarget_007f83f0.cpp
+@@ -21,17 +21,9 @@ class C2DVector { public:
+ #include "engine/CThing.h"
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointerConstThing() {}
+-    CIntelligentPointerConstThing(CThing* item) { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerConstThing& operator=(const CIntelligentPointerConstThing& other)
+-    {
+-        SetPItem((CBaseObject*)(((CThing*)other.GetPItem())));
+-        return *this;
+-    }
+-};
++class CThing;
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -47,14 +39,14 @@ struct CTCCreatureItemLevitationNymph {
+     C2DVector NymphHoverXYDirectionFromTarget;  // +0x18
+     float NymphHoverHeightOffset;               // +0x20
+     float NymphHoverXYMagnitude;                // +0x24
+-    CIntelligentPointerConstThing PTarget;      // +0x28
++    CIntelligentPointer<const CThing> PTarget;      // +0x28
+     void SetTarget(CThing* target, float xyMagnitude, float heightOffset);
+     void UpdateLevitationTarget();              // vtable 0x012415F4 slot 31
+ };
+ 
+ void CTCCreatureItemLevitationNymph::SetTarget(CThing* target, float xyMagnitude, float heightOffset)
+ {
+-    PTarget = CIntelligentPointerConstThing(target);
++    PTarget = CIntelligentPointer<const CThing>(target);
+     CThing* parent = ParentThing;
+     NymphHoverHeightOffset = heightOffset;
+     NymphHoverXYMagnitude = xyMagnitude;

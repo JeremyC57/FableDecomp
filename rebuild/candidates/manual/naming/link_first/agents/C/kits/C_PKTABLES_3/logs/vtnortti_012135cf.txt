@@ -1,0 +1,48 @@
+??_7?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4340
+012135cf.obj ??_7?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@6B@ retail 012b4340 slots 18 OK notes 0
+  4 OK 00c2b810 ??_E?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b4388 starts here: its address is stored by the instruction at 00c2b839
+??_7?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b43d0
+012135cf.obj ??_7?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@6B@ retail 012b43d0 slots 18 OK notes 0
+  4 OK 00c2b890 ??_E?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b4418 starts here: its address is stored by the instruction at 00c2b8b9
+??_7?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4388
+012135cf.obj ??_7?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@6B@ retail 012b4388 slots 18 OK notes 0
+  4 OK 00c2b850 ??_E?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b43d0 starts here: its address is stored by the instruction at 00c2b879
+??_7?$PKCTRList@UCGridCursor@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4210
+012135cf.obj ??_7?$PKCTRList@UCGridCursor@@@@6B@ retail 012b4210 slots 16 OK notes 0
+  4 OK 00c2b010 ??_E?$PKCTRList@UCGridCursor@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b4250 starts here: its address is stored by the instruction at 00c2b04c
+??_7?$PKCTRList@UCResourceWorld@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b41d0
+012135cf.obj ??_7?$PKCTRList@UCResourceWorld@@@@6B@ retail 012b41d0 slots 16 OK notes 0
+  4 OK 00c2af00 ??_E?$PKCTRList@UCResourceWorld@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b4210 starts here: its address is stored by the instruction at 00c2af26
+??_7?$PKCTRList@UCSoundResource@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4190
+012135cf.obj ??_7?$PKCTRList@UCSoundResource@@@@6B@ retail 012b4190 slots 16 OK notes 0
+  4 OK 00c2adf0 ??_E?$PKCTRList@UCSoundResource@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b41d0 starts here: its address is stored by the instruction at 00c2ae16
+??_7?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4418
+012135cf.obj ??_7?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@6B@ retail 012b4418 slots 18 OK notes 0
+  4 OK 00c2b8d0 ??_E?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b4460 starts here: its address is stored by the instruction at 00c2a8fc
+??_7CGridCursorList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4460
+012135cf.obj ??_7CGridCursorList@@6B@ retail 012b4460 slots 18 OK notes 0
+  4 OK 00c2ba80 ??_ECGridCursorList@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b44a8 starts here: its address is stored by the instruction at 00c2be92
+??_7CResourceKeyIndex@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b42b0
+012135cf.obj ??_7CResourceKeyIndex@@6B@ retail 012b42b0 slots 18 OK notes 0
+  4 OK 00c2b660 ??_ECResourceKeyIndex@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b42f8 starts here: its address is stored by the instruction at 00c2a961
+??_7CResourceOwnerIndex@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b42f8
+012135cf.obj ??_7CResourceOwnerIndex@@6B@ retail 012b42f8 slots 18 OK notes 0
+  4 OK 00c2b680 ??_ECResourceOwnerIndex@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b4340 starts here: its address is stored by the instruction at 00c2b6a9
+??_7CResourceSoundList@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b4268
+012135cf.obj ??_7CResourceSoundList@@6B@ retail 012b4268 slots 18 OK notes 0
+  4 OK 00c2b640 ??_ECResourceSoundList@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next table 012b42b0 starts here: its address is stored by the instruction at 00c2a940
+??_7CTypedListBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012b1ab0
+012135cf.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

@@ -16,12 +16,14 @@
 // Size +4 schar).
 extern "C" int __cdecl _stricmp(const char* a, const char* b); // 0x00BFEBA8 MSVCR71 _stricmp (import thunk)
 void __cdecl operator delete(void* p);             // 0x00BFE9BC
-extern const char g_emptyString[];                 // "" @ 0x0129AAF4
 
 class CCharStringData { public: const char* Text; };
-class CCharString { public:
+class CCharString {
+protected:
+    static const char NullChar;                        // 0x0129AAF4
+public:
     CCharStringData* PStringData;
-    const char* c_str() const { if (PStringData == 0) return g_emptyString; return PStringData->Text; }
+    const char* c_str() const { if (PStringData == 0) return &NullChar; return PStringData->Text; }
 };
 #include "engine/CArray.h"
 template <class T, int N> class CSmallVector { public:

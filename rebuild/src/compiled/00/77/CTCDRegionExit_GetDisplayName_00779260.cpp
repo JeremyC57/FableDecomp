@@ -15,9 +15,9 @@
 class CBaseObject;
 #include "engine/C3DVector.h"
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_NULLSTRING      // 0x013BD804
 #include "engine/CThing.h"
 
-extern CCharString g_EmptyName;                // 0x013BD804
 
 #pragma pack(push, 1)
 struct CBaseIntelligentPointer {
@@ -83,5 +83,5 @@ const CCharString& CTCDRegionExit::GetDisplayName() const
         long mapNumber = worldMap.GetMapNumberAtPosition(PEntranceConnectedTo->GetPos());
         return PeekWorldMap().GetRegion(PeekWorldMap().GetRegionNumberMapIsIn(mapNumber)).GetDisplayName();
     }
-    return g_EmptyName;
+    return CCharString::NullString;
 }

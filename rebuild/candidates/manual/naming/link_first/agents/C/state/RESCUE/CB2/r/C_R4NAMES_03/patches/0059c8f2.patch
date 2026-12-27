@@ -1,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_OnCreate_0059c8f2.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_OnCreate_0059c8f2.cpp
+index b4ea97f..72aa110 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_OnCreate_0059c8f2.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_OnCreate_0059c8f2.cpp
+@@ -63,9 +63,8 @@ class CPlayerGui { public:
+     NHeroInformationScreens::CManager* GetPHeroInfoScreensManager() const;   // 0x00437CD0
+ };
+ 
+-// Naming (NF481 gen): 0x005C0121 ?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ (was ?OnCreate@CTCInventoryBase_Trade@@UAEXXZ, MEMBER)
+-namespace NInventory { class CTCInventoryBase { public: virtual void OnCreate(void); }; }  // NF481: PDB declaration (bodiless, r3)
+-struct CTCInventoryBase_Trade {               // retail 0x130 bytes
++namespace NInventory {
++class CTCInventoryBase { public:               // retail 0x130 bytes
+     virtual void v00();
+     virtual void v01();
+     virtual void v02();
+@@ -73,9 +72,11 @@ struct CTCInventoryBase_Trade {               // retail 0x130 bytes
+     virtual void OnCreate();                    // slot 4
+     CThing* ParentThing;                        // +0x04
+     unsigned char _pad08[0x130 - 0x08];
++protected:
+     void SetPDef(long globalDefIndex);          // 0x005BDB4D
+ };
+-class CTCInventoryTrade : public CTCInventoryBase_Trade, public NHeroInformationScreens::CBase {
++}
++class CTCInventoryTrade : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
+ public:
+     unsigned char _pad_0x134[0x160 - 0x134];
+     long CategoryCount;                         // +0x160
+@@ -97,10 +98,10 @@ void CTCInventoryTrade::OnCreate()
+         thingDef->Destroy();
+     CCreatureDef* tradeDef = const_cast<CCreatureDef*>(def.Object);
+     SetPDef(tradeDef->InventoryDefIndex);
+-    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::OnCreate();
++    CTCInventoryBase::OnCreate();
+     CategoryCount = 0;
+     ItemSellCount = 0;
+     ItemBuyCount = 0;
+     if (--tradeDef->m_refCount == 0)
+         tradeDef->Destroy();
+-}
+\ No newline at end of file
++}

@@ -141,6 +141,14 @@ public:
  long GetBitDepth() const { return BackBufferFormat.GetColourDepth(); }
  long GetRefreshRate() const { return RefreshRate; }
 #endif
+#if defined(FABLE_RETAIL_CDISPLAYMANAGER_ISVALIDTEXTUREFORMAT) && !defined(FABLE_RETAIL_SHADOW_BUFFERS_PASS27)
+ // Opt-in (kit E4_CALLS_2, row 0x009BE8F0): ?IsValidTextureFormat@CDisplayManager@@QAE_NABVCPixelFormat@@@Z (Ego_r.pdb 0x00B23E70). Declaration only.
+ bool IsValidTextureFormat(const CPixelFormat& format);                 // 0x009BE8F0
+#endif
+#ifdef FABLE_RETAIL_CDISPLAYMANAGER_INITVIRTUALPIXELS
+ // Opt-in (kit E4_CALLS_2, rows 0x009BF160 0x009BF220): ?InitVirtualPixels@CDisplayManager@@QAEXXZ, landed 0x009BE980. Declaration only.
+ void InitVirtualPixels();                                              // 0x009BE980
+#endif
 #ifdef FABLE_RETAIL_CDISPLAYMANAGER_SETVIEWPORT
  // Nested opt-in (asm round 2b): Ego_r.pdb 0x00B23C90 / FableWin.pdb 0x0301F590 ?SetViewport@CDisplayManager@@QAEXABVC2DBoxI@@@Z.
  void SetViewport(const C2DBoxI& viewport);                             // 0x009BEF80

@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L340 in HEAD, $L1387 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CParam_012b283c@@QAE@XZ -> ??1CAtmosUpdateVisitor@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CParam_012b283c@@6B@ -> ??_7CAtmosUpdateVisitor@@6B@
+LEAFEQ_EH map line used: ?OnActivate@CActivator_00c14d80@@QAEXXZ -> ?UpdateAtmospheres@PKCDeferredBank@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$?OnActivate@CActivator_00c14d80@@QAEXXZ -> __ehhandler$?UpdateAtmospheres@PKCDeferredBank@@QAEXXZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 6 in new
+LEAFEQ PASS (--eh: leaf 65 bytes, 2 tied and 0 named sections, 54 bytes, 10 relocations, 4 map lines used)

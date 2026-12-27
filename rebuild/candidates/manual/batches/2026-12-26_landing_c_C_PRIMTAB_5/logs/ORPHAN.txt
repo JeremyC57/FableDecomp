@@ -1,0 +1,24 @@
+orphan check: 18 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13849 live self addresses added)
+orphan check: 18 symbols lose their last address
+orphan check: 22634 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: _CPSCSpline_GetComponentCost _ForwardTarget_00b202c0
+orphan check: preprocessor cache 23614 hits, 214 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 22595 hits (1194 of them thin rows read from their unit), 39 compiled ($S/orphan_cache)
+  ?CPSCAttractor_dtor@@YIXPAUCPSCAttractor@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCAttractor_scalar_deleting_destructor@@YIPAXPAUCPSCAttractor@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCLight_dtor@@YIXPAUCPSCLight@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCLight_scalar_deleting_destructor@@YIPAXPAUCPSCLight@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCSplineBase_dtor@@YIXPAUCPSCSplineBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCSplineBase_scalar_deleting_destructor@@YIPAXPAUCPSCSplineBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCSpline_dtor@@YIXPAUCPSCSpline@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CPSCSpline_scalar_deleting_destructor@@YIPAXPAUCPSCSpline@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetComponentCost@C00b202c0@@QAEXHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetGUIName@CPSCSpline@NParticleEngine@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetName_Light@global_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPointAtPos@CPSCSplineBase@NParticleEngine@@QAEXAAUCParticleUpdateParameters@@PAVC3DVector@@MM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetUpdateParam@CPSCSpline@NParticleEngine@@UAE_NPAVC3DVector@@JMJAAUCParticleUpdateParameters@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CPSCSplineBase@NParticleEngine@@QAE_NPAXKPAUCParticleUpdateParameters@2@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OffsetSplinePositions@CSplineRandomOffsetData@NParticleEngine@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CSplinePosParamData@NParticleEngine@@QAEXPAUCParticleUpdateParameters@2@PAUCCardinalSpline@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  _CPSCSpline_GetComponentCost: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00b202c0: 0 landed objects define or reference it, 0 not cleared

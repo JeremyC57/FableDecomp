@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L1377 in HEAD, $L1420 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CActionBase_00c5d790@@QAE@XZ -> ??1CSalOutput@@UAE@XZ
+LEAFEQ_EH map line used: ??1CCreatureAction_SummonerFlameSlice@@QAE@XZ -> ??1CSalOutputMM@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CActionBase_00c5d790@@6B@ -> ??_7CCodaObjectBase@@6B@
+LEAFEQ_EH map line used: ??_7CCreatureAction_SummonerFlameSlice@@6B@ -> ??_7CSalOutputMM@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CCreatureAction_SummonerFlameSlice@@QAE@XZ -> __ehhandler$??1CSalOutputMM@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 6 in new
+LEAFEQ PASS (--eh: leaf 88 bytes, 2 tied and 0 named sections, 73 bytes, 16 relocations, 5 map lines used)

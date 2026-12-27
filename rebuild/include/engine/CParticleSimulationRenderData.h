@@ -27,6 +27,11 @@ public:
     // Opt-in (C_OWNNAMES_1, row 0x00BB1DB0; off by default): declaration only, ??0CParticleSimulationRenderData@@QAE@XZ (FableWin.pdb, one PDB).
     CParticleSimulationRenderData();                                      // 0x00BB1DB0
 #endif
+#ifdef FABLE_RETAIL_CPARTICLESIMULATIONRENDERDATA_CTOR_INLINE
+public:
+    // Opt-in (row 0x00BB63A0, off by default): the default constructor 0x00BB1DB0. Compiler-generated in Ego_r.pdb, so it stands in the class; the constructor 0x00BB63A0 expands it.
+    CParticleSimulationRenderData() { }
+#endif
 public:
     virtual bool IsBusy() const;                                          // slot 1 0x00BB1DD0 ?IsBusy@CParticleSimulationRenderData@@UBE_NXZ
 public:

@@ -1,0 +1,16 @@
+??0CThingCreatureBase@@QAE@K@Z
+??0CThingPlayerCreature@@QAE@XZ
+??1CThingAICreature@@UAE@XZ
+??1CThingCreatureBase@@UAE@XZ
+??1CThingDeadCreature@@UAE@XZ
+??1CThingPlayerCreature@@UAE@XZ
+??_GCThingAICreature@@UAEPAXI@Z
+??_GCThingCreatureBase@@UAEPAXI@Z
+??_GCThingDeadCreature@@UAEPAXI@Z
+??_GCThingPlayerCreature@@UAEPAXI@Z
+?DrawGetThingDisplayInformation@CThingPlayerCreature@@UBE_NPAVCThingDrawInformation@@@Z
+?ForceAnim@CThingCreatureBase@@UAEXABVCCharString@@_N@Z
+?ForceAnim@CThingCreatureBase@@UAEXJ_N@Z
+?IsIndestructible@CThingCreatureBase@@UBE_NXZ
+?OnNonKillingLevelUnload@CThingAICreature@@UAEXXZ
+?OnSetInLimbo@CThingAICreature@@MAEX_N@Z

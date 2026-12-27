@@ -1,0 +1,7 @@
+??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV?$CIntelligentPointer@VCThing@@@@@Z
+??0CSoundPair@@QAE@XZ
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1CCreatureAction_PlayAnimation@@UAE@XZ
+?GetCreature@CAIStateGroupBehaviourBase@@QBEPAVCThingCreatureBase@@XZ
+?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z
+?IsDead@CThing@@QBE_NXZ

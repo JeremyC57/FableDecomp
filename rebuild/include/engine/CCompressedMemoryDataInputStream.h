@@ -15,6 +15,11 @@ public:
  CCompressedMemoryDataInputStream();                                    // 0x00995DC0
  virtual ~CCompressedMemoryDataInputStream();                           // 0x00995DF0
 #endif
+#ifdef FABLE_RETAIL_CCOMPRESSEDMEMORYDATAINPUTSTREAM_OPENMEMORYSOURCE
+ // Opt-in (lib_data_stream.cpp, 0x00993B50): Ego_r.pdb + FableWin.pdb, both public.
+ CCompressedMemoryDataInputStream(const void* source, unsigned long source_size, long buffer_size);   // 0x00996990
+ void OpenMemorySource(const void* source, unsigned long source_size, long buffer_size);              // 0x00996A40
+#endif
  virtual void SetPosition(unsigned long pos);
 private:
  virtual void InternalReadNextSourceChunk(const unsigned char*&,long&);

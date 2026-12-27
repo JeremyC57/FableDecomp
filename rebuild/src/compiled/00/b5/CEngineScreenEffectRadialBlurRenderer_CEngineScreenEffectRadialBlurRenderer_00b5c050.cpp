@@ -12,8 +12,7 @@
 //   TextureOnlyPixelShader +0x40, TextureDiffusePixelShader +0x48 (the rest of the 0x22c record is trivially destructible).
 // Body: `if (DynamicTexturePageHandle >= 0) FreeMemoryPage(...)` as the landed InitialiseTextures 0x00B5BF10 writes it, on the
 //   engine resource manager's scratch-texture manager (+0x3190).
-// Layout: engine/CEngineComponent.h and engine/CVertexShader.h are flattened pack(1) records (void* vptr slot, no virtual
-//   functions), so CEngineComponent and the shader classes are restated locally with their RTTI bases (NOTES.md "Header debt").
+// Layout: CEngineComponent and the shader classes are the shared ones.
 // Callees: CGPUScratchBufferTextureManager::FreeMemoryPage(long) 0x00F37030 (Ego_r ?FreeMemoryPage@CGPUScratchBufferTextureManager
 //   @@QAEXJ@Z), the shader dtors inline (virtual deleting dtor of the shader data, flag 1), ~CEngineComponent 0x00B59730.
 // Shader models as the landed 0x00BABB50 / 0x00BAD040 (RTTI: CVertexShader 0x0129B3D0 / CPixelShader 0x0129A054 : CShaderBase
@@ -23,52 +22,20 @@
 class CCharString;
 class CEngineComponentRenderParams;
 class CEngineVideoOptionsDef;
-struct CVertexShaderData {
-    virtual ~CVertexShaderData();                  // slot 0
-    void*         VertexDeclaration;               // +0x04
-    void*         VertexShader;                    // +0x08
-    const void*   FormatDecl;                      // +0x0c
-    long          ReferenceCount;                  // +0x10
-    long RemoveReference() { return --ReferenceCount; }
-};
-struct CPixelShaderData {
-    virtual ~CPixelShaderData();                   // slot 0
-    void*         PixelShader;                     // +0x04
-    long          ReferenceCount;                  // +0x08
-    long RemoveReference() { return --ReferenceCount; }
-};
-class CShaderBase { public:                        // vtable 0x0129A030
-    virtual ~CShaderBase() { }
-protected:
-    virtual CCharString GetDebugName() const;
-private:
-    virtual unsigned long CountReferences() = 0;
-public:
-
-};
-class CVertexShader : public CShaderBase { public: // vtable 0x0129B3D0
-    CVertexShader();                               // 0x00A62FB0
-    virtual ~CVertexShader() { if (Data) { CVertexShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
-private:
-    virtual unsigned long CountReferences();
-public:
-
-    CVertexShaderData* Data;                       // +0x04
-};
-class CPixelShader : public CShaderBase { public:  // vtable 0x0129A054
-    CPixelShader();                                // 0x00A5EC00
-    virtual ~CPixelShader() { if (Data) { CPixelShaderData* current = Data; if (!current->RemoveReference()) delete current; } }
-private:
-    virtual unsigned long CountReferences();
-public:
-
-    CPixelShaderData* Data;                        // +0x04
-};
+// CShaderBase, CVertexShader and CPixelShader are the shared classes; the constructor and the destructor of CShaderBase are protected in both PDBs.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+#define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_DATA
+#include "engine/CVertexShader.h"
+#define FABLE_RETAIL_CPIXELSHADER
+#define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
+#include "engine/CPixelShader.h"
 // NF44 (round 6): the 0x01436E98 global is NEngineInternal::GPResourceManager (Ego_r.pdb / FableWin.pdb
 // ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A) and its +0x3190 member the CGPUScratchBufferTextureManager
 // (engine/CEngineResourceManager.h GetGPUScratchBufferTextureManager(), engine/CGPUScratchBufferTextureManager.h, Ego_r.pdb member
 // spellings); were the address-named CEngineGlobal_01436e98 / g_pEngine_01436e98 and local scratch-manager stand-ins.
-#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE        // CPixelShader / CVertexShader: slot 1 is CShaderBase's (Ego_r)
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #define FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_FREEMEMORYPAGE
 #define FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_ENDTEXTUREUSE

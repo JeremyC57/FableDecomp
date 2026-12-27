@@ -1,0 +1,63 @@
+orphan check: 57 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13865 live self addresses added)
+orphan check: 57 symbols lose their last address
+orphan check: 36287 landed candidate objects
+orphan check: 1 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 36739 hits, 1065 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 36197 hits (1517 of them thin rows read from their unit), 90 compiled ($S/orphan_cache)
+  ??0CGroupMemberMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CSuitPartMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCCameraCollision@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCInventoryBase@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCInventoryBase@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTrapList@@QAE@ABUSTrapAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerEmitter@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCInventoryClothing@@6BCTCInventoryBase@@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCInventoryExperience@@6BCTCInventoryBase@@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTCInventoryMap@@6BCTCInventoryBase@@@: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCameraPointBuilding_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCameraPointScriptedSpline_dtor@@YIXPAVCTCCameraPointScriptedSpline@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCameraPointScriptedSpline_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointScriptedSpline@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCameraPointScripted_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointScripted@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureGroupTag_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureGroupTag_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureGroup_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureGroup_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDCameraPoint_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDExplosion_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDExplosion_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDExplosiveTrail_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDHeroSuit_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDHeroSuit_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDInternalMarker_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDNavigationSeed_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDNone_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDParticleEmitter_dtor@@YIXPAVCTCDParticleEmitter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDParticleEmitter_scalar_deleting_destructor@@YIPAXPAVCTCDParticleEmitter@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDRegionEntrance_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInventoryClothing_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInventoryItem_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInventoryQuests_dtor@@YIXPAVCTCInventoryQuests@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInventoryQuests_scalar_deleting_destructor@@YIPAXPAVCTCInventoryQuests@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCSmashableBarrier_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCSmashableWindow_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForRendering@CTCDNone@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCCreatureGroupBoastingCrowd@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCDRegionExit@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCInventoryExperience@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCSmashableBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCInventoryItem_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Persist@CTCDCameraPoint@@UAEXPAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Persist@CTCInventoryItem_Persist@@QAEXPAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCCreatureGroupBoastingCrowd@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCDRegionExit@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCInventoryExperience@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCSmashableBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CHeroStatsBlock_00578797@@QAEXAAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_CTCCameraPointDead_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CTCCameraPointFixedDolly_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CTCCameraPointFixedPoint_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CTCCameraPointGeneralCase_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CTCCameraPointShapeActivationBase_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CTCCameraPointTrack_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_0@CTCInventoryQuests@@UAE?AVCWideString@@XZ: 0 landed objects define or reference it, 0 not cleared

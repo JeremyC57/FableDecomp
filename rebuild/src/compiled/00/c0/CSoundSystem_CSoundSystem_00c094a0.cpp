@@ -25,57 +25,9 @@
 // Layout: library code with no RTTI or PDB type: descriptive model sized from the 0x84-byte allocation; vtables
 //   0x012B1E24 (group) and 0x012B1C98 (the +4 container; its base stores the data pointer first, as the out-of-line
 //   sibling container ctor 0x00C0A6D0 does).
-#include "libpk/PKCProtectionInstance.h"
-struct CSoundSystemSetup {
-    float  A0;              // +0x00
-    float  A4;              // +0x04
-    float  A8;              // +0x08
-    int    LimitB;          // +0x0c
-    int    LimitA;          // +0x10
-    int    AgentCount;      // +0x14
-    float  TimeStep;        // +0x18
-    int    RangeMin;        // +0x1c
-    int    RangeMax;        // +0x20
-    void*  WorldKey;        // +0x24
-    void*  World;           // +0x28
-};
-struct CSteeringWorldEntry;
-struct CSoundSystem;
-
-struct CTreeHeader {
-    CTreeHeader(int unique);        // 0x00C194F0
-    ~CTreeHeader();
-    char Pad[0x28];
-};
-struct CSteeringContainerBase {
-    CSteeringContainerBase(void* data) : Data(data) {}
-    virtual ~CSteeringContainerBase() {}
-    void* Data;
-};
-struct CSteeringTree : CSteeringContainerBase {
-    CSteeringTree() : CSteeringContainerBase(&Header), Header(0) {}
-    virtual ~CSteeringTree();
-    CTreeHeader Header;
-};
-#include "libpk/CItemList.h"      // CItemDispatcher, the member at +0x3c (kit NE3_ITEM_LISTS_1, 2026-12-23; was CSteeringList)
-struct CSBAgentsBase {};
-struct CSBAgents : CSBAgentsBase {
-    CSBAgents(int count);               // 0x00C1B950
-    char Pad[8];
-};
-struct CSBDefaultAgents : CSBAgentsBase {
-    CSBDefaultAgents(int n);            // 0x00C1AC40
-    char Pad[0x88];
-};
-struct CAudioParamBlock { CAudioParamBlock(CSoundSystem* g); char Pad[0x3c8]; };   // 0x00C0B200
-struct CSoundEventManager {
-    CSoundEventManager(CSoundSystem* g, float a4, float a0, float a8, float w, float h, CSteeringWorldEntry* entry);   // 0x00C11D00
-    char Pad[0x890];
-};
-struct CSteeringHelper68 { CSteeringHelper68(CSoundSystem* g); char Pad[8]; };     // 0x00C19E40
-// Binder respell (pass 34 r02): the +0x6c object is the shared libpk/PKCCustomDrivers.h class (best-guess name; was the local placeholder
-//   with a CSoundSystem* parameter); its constructor 0x00C165A0 takes the owner as `void* source`.
-#include "libpk/PKCCustomDrivers.h"
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE
+#define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+#include "libpk/CSoundSystemOwner.h"
 
 void __fastcall SetSteeringWorld(void* world);                 // 0x00C1BEB0
 void __fastcall SetSteeringOption(int option, bool on);        // 0x00C1BE20
@@ -87,31 +39,9 @@ extern PKCCriticalSection g_lock_0143bb14;                                 // 0x
 extern void (__fastcall* g_pfnAssertHook)(const char* message);   // 0x0143BB2C
 extern bool g_SteeringActive;                                  // 0x0143BAF8
 
-struct CSoundSystemBase {
-    virtual ~CSoundSystemBase() {}
-};
-struct CSoundSystem : CSoundSystemBase {
-    CSteeringTree       Tree;           // +0x04
-    CAudioParamBlock*  Params;       // +0x34
-    CSoundEventManager*    EventManager;         // +0x38
-    CItemDispatcher     List;           // +0x3c
-    CSBAgentsBase*      Agents;         // +0x5c
-    void*               P60;            // +0x60
-    void*               P64;            // +0x64
-    CSteeringHelper68*  Helper68;       // +0x68
-    PKCCustomDrivers*   CustomDrivers;  // +0x6c
-    int                 LimitA;         // +0x70
-    int                 LimitB;         // +0x74
-    int                 P78;            // +0x78
-    int                 P7C;            // +0x7c
-    int                 Capacity;       // +0x80
-    CSoundSystem(CSoundSystemSetup* record, CSteeringWorldEntry* entry);
-    virtual ~CSoundSystem();
-};
-
 CSoundSystem::CSoundSystem(CSoundSystemSetup* record, CSteeringWorldEntry* entry)
-    : Params(0), EventManager(0), Agents(0), P60(0), P64(0), Helper68(0), CustomDrivers(0),
-      LimitA(record->LimitA), LimitB(record->LimitB), P78(0), P7C(0), Capacity(0x1000)
+    : m_banks(0), Params(0), EventManager(0), Loader(0), Player(0), Atmos(0), Triggers(0), CustomDrivers(0),
+      LimitA(record->LimitA), LimitB(record->LimitB), P78(0), DebugSystem(0), Capacity(0x1000)
 {
     SetSteeringWorld(record->World);
     PKCProtectionInstance timer(&g_lock_0143bb14);
@@ -123,11 +53,11 @@ CSoundSystem::CSoundSystem(CSoundSystemSetup* record, CSteeringWorldEntry* entry
     SetSteeringTimeStep(record->TimeStep);
     SetSteeringRange(record->RangeMin, record->RangeMax);
     if (record->AgentCount)
-        Agents = new CSBAgents(record->AgentCount);
+        Loader = new CSBAgents(record->AgentCount);
     else
-        Agents = new CSBDefaultAgents(1);
+        Loader = new CSBDefaultAgents(1);
     Params = new CAudioParamBlock(this);
     EventManager = new CSoundEventManager(this, record->A4, record->A0, record->A8, 100.0f, 100.0f, entry);
-    Helper68 = new CSteeringHelper68(this);
+    Triggers = new PKCEventTriggers(this);
     CustomDrivers = new PKCCustomDrivers(this);
 }

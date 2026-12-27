@@ -1,0 +1,15 @@
+address	section	offset	head_name	new_name
+012153aa	1	0x3b	??1CRoot_00c44f80@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ
+012153b5	1	0x3b	??1CRoot_00c44f80@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ
+012153c0	1	0x3b	??1CRoot_00c44f80@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ
+012153cb	1	0x3b	??1CRoot_00c44f80@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ
+012153d9	1	0x3b	??1CRoot_00c44f80@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ
+012153e1	1	0x33	??1CRoot_00c44f80@@QAE@XZ	??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ
+01215670	1	0x17	??1CRoot_00c47340@@QAE@XZ	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ
+01215678	1	0x17	??1CRoot_00c47340@@QAE@XZ	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ
+01215683	1	0x4	??1CRoot_00c47340@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ
+0121568b	1	0x17	??1CRoot_00c47340@@QAE@XZ	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ
+012156a0	1	0x22	??1CRoot_00c473f0@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ
+012156ab	1	0x22	??1CRoot_00c473f0@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ
+012156b6	1	0x22	??1CRoot_00c473f0@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ
+012156be	1	0x1a	??1CRoot_00c473f0@@QAE@XZ	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ

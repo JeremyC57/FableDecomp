@@ -1,4 +1,4 @@
-// Behaviour test for 0x00c33070 CVtable_012b4f60::GetSize: the size of the wrapped file: forwards to the file object's GetSize (+4, slot 0)
+// Behaviour test for 0x00c33070 CForwardingAudioFile::GetSize: the size of the wrapped file: forwards to the file object's GetSize (+4, slot 0)
 // Self-contained: a recording file object stands in for the wrapped outside file.
 #include <stdio.h>
 
@@ -13,16 +13,16 @@ public:
     virtual ~CUnprovenFileObject_012b4f60() { }
 };
 
-class CVtable_012b4f60 {
+class CForwardingAudioFile {
 public:
-    explicit CVtable_012b4f60(CUnprovenFileObject_012b4f60* file) : m_pFile(file), m_pOwner(0) { }
-    virtual ~CVtable_012b4f60() { }
+    explicit CForwardingAudioFile(CUnprovenFileObject_012b4f60* file) : m_pFile(file), m_pOwner(0) { }
+    virtual ~CForwardingAudioFile() { }
     virtual bool GetSize(unsigned long* size);
     CUnprovenFileObject_012b4f60* m_pFile;
     void* m_pOwner;
 };
 
-bool CVtable_012b4f60::GetSize(unsigned long* size)
+bool CForwardingAudioFile::GetSize(unsigned long* size)
 {
     return m_pFile->GetSize(size);
 }
@@ -31,7 +31,7 @@ int main()
 {
     int ok = 1;
     CUnprovenFileObject_012b4f60 file;
-    CVtable_012b4f60 h(&file);
+    CForwardingAudioFile h(&file);
     unsigned long n = 0; file.result = true; file.size = 1234;
     if (!h.GetSize(&n) || n != 1234 || file.last != 0) ok = 0;
     file.result = false; if (h.GetSize(&n)) ok = 0;

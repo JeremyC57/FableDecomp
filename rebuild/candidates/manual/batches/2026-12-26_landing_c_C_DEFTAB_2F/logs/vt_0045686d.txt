@@ -1,0 +1,3 @@
+0045686d.obj ??_7CHeroPostcardGeneratorDef@@6B@ retail 01233cb4 slots 25 OK notes 0
+  0 OK 00456948 ??_ECHeroPostcardGeneratorDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

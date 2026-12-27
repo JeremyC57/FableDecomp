@@ -116,13 +116,16 @@ public:
     PKCTRRedblackMap(CMapNodeAllocator* allocator);   // 0x00C1AE20
 };
 
-class PKCFileManager {                          // vtable 0x012B2FB8: the abstract file-manager interface
-public:
-    virtual ~PKCFileManager() { }
-};
+// Table (kit C_PKTABLES_1, 2026-12-25): the interface 0x012B2FB8 and this class 0x012B30E4 have two slots, Open and the deleting destructor; the row had only
+//   the destructor, in slot 0. The interface comes from the shared header now.
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_PKCFILEMANAGER_INLINE_DTOR
+#include "libpk/PKCFileManager.h"
 
 class PKCDefaultFileManager : public PKCFileManager {   // vtable 0x012B30E4
 public:
+    virtual CAudioFile* Open(const unsigned short* name);   // slot 0 (0x00C1ABB0)
+    virtual ~PKCDefaultFileManager();           // slot 1 (deleting: 0x00C1B6B0)
     PKCCriticalSection m_lock;                  // +0x04
     CMapNodeAllocator  m_allocator;             // +0x1c
     PKCTRRedblackMap   m_files;                 // +0x20
@@ -133,7 +136,6 @@ public:
     void*              m_pOwner;                // +0x84
     static unsigned long __stdcall ThreadProc(void* manager);   // 0x00C1AC30
     PKCDefaultFileManager(void* owner);
-    virtual ~PKCDefaultFileManager();
 };
 
 PKCDefaultFileManager::~PKCDefaultFileManager()

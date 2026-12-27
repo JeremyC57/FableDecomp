@@ -1,0 +1,4 @@
+SAME	0x00516D90 new self (pickany) v 0x00821010 (pickany): ??$ReadVar@K@CAFile@@QAEXAAKPAVCASuspendableProcess@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00516D90 new self (pickany) v 0x00821A80 (pickany): ??$ReadVar@K@CAFile@@QAEXAAKPAVCASuspendableProcess@@@Z [comdat_cmp IDENTICAL]
+SAME	0x006B6670 new self (pickany) v 0x006B6E10 (pickany): ??$_Construct@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V12@@std@@YIXPAVCEnvironmentThemePrio [comdat_cmp IDENTICAL]
+SAME	0x006B6670 new self (pickany) v 0x00889230 (pickany): ??$_Construct@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V12@@std@@YIXPAVCEnvironmentThemePrio [comdat_cmp IDENTICAL]

@@ -1,0 +1,12 @@
+stand-in 006cc6b0 -> 006cd5a0 ?_M_insert_overflow@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavig | home self ?_M_insert_overflow@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavig
+stand-in 006cc6b0 -> 00a1cbf0 ?Create@CNavigatorAStar@@SIPAVCNavigatorBase@@PAVCNavigatorManager@@PA | home self ?Create@CNavigatorAStar@@SIPAV1@AAVCNavigatorManager@@ABVCNavigatorExt
+stand-in 006cc6b0 -> 006cd5a0 ?_M_insert_overflow@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavig | home self ?_M_insert_overflow@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavig
+stand-in 00839940 -> 0078bec0 ?IncreaseBerserkDamageToMeMultiplier@CTCBerserk@@QAEXXZ | home self ?IncreaseBerserkDamageToEnemyMultiplier@CTCBerserk_Retail@@QAEXXZ
+stand-in 00839940 -> 007332d0 ?OnHit@CTCCombat@@QAEXABVCThing@@@Z | home self ?fn_007332d0@@YIXPAUOH@@HH@Z
+stand-in 00839940 -> 0083b120 ??$find@W4EDamageAttribute@@@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$ | home self ?find@?$_Rb_tree@UCUnprovenKey_0083b120@@UCUnprovenValue_0083b120@@UCU
+stand-in 00839940 -> 006a92b0 ??0CInitRumble@CJoystick@@QAE@MMMM_N@Z | home self ??0CRecord_006a92b0@@QAE@JJJJE@Z
+stand-in 00839940 -> 0083af60 ?GetPHitMaterialDef@CHitParameters@@QBE?AV?$CDefPointer@$$CBVCMaterial | home self ?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@UCDefPointee@@@@XZ
+stand-in 008d0250 -> 008cffe0 ?InitFromThing@CGameScriptThing@@AAEXABVCThing@@@Z | home self ?InitFromThing@GameScriptThingNative@@QAEXABVCBaseObject@@@Z
+stand-in 009b02e0 -> 009b40f0 ?Erase@?$CRetailMap@UCRecompiledDefNode@@@@QAEXPAUCRecompiledDefNode@@ | home self ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@s
+stand-in 00ab5d00 -> 00a66b10 ?EmptyEventStore@CMouse@@IAEXXZ | home self ?M@C00a66b10@@QAEXXZ
+CALLTARGETS C_OTHTAB_1: 684 references, 0 BAD, 0 BAD VALUE, 11 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

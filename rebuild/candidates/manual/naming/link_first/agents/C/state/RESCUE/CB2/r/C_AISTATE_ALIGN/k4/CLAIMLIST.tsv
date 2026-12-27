@@ -1,0 +1,26 @@
+class	ctor_row	Ego_r.pdb	FableWin.pdb	Alloc_row	Alloc	slot0_row	table	header	take_ed (ctor, Alloc, slot0, header)
+CAIStateGroup_SitInPub	009001f2	compiler-generated	compiler-generated	0090259b	jumps to the constructor	0090021b	0128bf04	engine/CAIStateGroup_SitInPub.h	FREE FREE FREE FREE
+CAIStateGroup_FollowPlayer	00900412	compiler-generated	compiler-generated	00902644	jumps to the constructor	0090043a	0128c080	engine/CAIStateGroup_FollowPlayer.h	FREE FREE FREE FREE
+CAIStateGroup_BalverineJumpAtFleeingEnemy	0090054e	compiler-generated	compiler-generated	00902670	jumps to the constructor	00900576	0128c0f8	engine/CAIStateGroup_BalverineJumpAtFleeingEnemy.h	FREE FREE FREE FREE
+CAIStateGroup_JackDragon	00900647	compiler-generated	compiler-generated	0090269c	jumps to the constructor	009006c1	0128c170	engine/CAIStateGroup_JackDragon.h	FREE FREE FREE FREE
+CAIStateGroup_BriarRose	009008c1	compiler-generated	compiler-generated	009027e3	jumps to the constructor	009008e9	0128c38c	engine/CAIStateGroup_BriarRose.h	FREE FREE FREE FREE
+CAIStateGroup_BriarRoseWillUse	0090090f	compiler-generated	compiler-generated	009027f9	jumps to the constructor	00900937	0128c3c8	engine/CAIStateGroup_BriarRoseWillUse.h	FREE FREE FREE FREE
+CAIStateGroup_MinionReactToTrespassing	00900ab7	compiler-generated	compiler-generated	009028b7	jumps to the constructor	00900adb	0128c51c	engine/CAIStateGroup_MinionReactToTrespassing.h	FREE FREE FREE MENTIONED
+CAIStateGroup_CreatureRangedCombat2	00900e1e	compiler-generated	compiler-generated	00902a32	jumps to the constructor	00900e46	0128c814	engine/CAIStateGroup_CreatureRangedCombat2.h	FREE FREE FREE FREE
+CAIStateGroup_RangedCombatUsePreferredFirePoint	00900eec	compiler-generated	compiler-generated	00902a48	jumps to the constructor	00900f27	0128c854	engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h	FREE FREE FREE FREE
+CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets	00900f5e	compiler-generated	compiler-generated	00902a5e	jumps to the constructor	00900f86	0128c894	engine/CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets.h	FREE FREE FREE FREE
+CAIStateGroup_ReactToDeadLeader	00900fac	compiler-generated	compiler-generated	00902a74	jumps to the constructor	00900fd4	0128c8d0	engine/CAIStateGroup_ReactToDeadLeader.h	FREE FREE FREE FREE
+CAIStateGroup_CreatureSeekEnemyUnderground	0090107a	compiler-generated	compiler-generated	00902a8a	jumps to the constructor	0090109e	0128c90c	engine/CAIStateGroup_CreatureSeekEnemyUnderground.h	FREE FREE FREE FREE
+CAIStateGroup_BanditKingCharge	00901226	compiler-generated	compiler-generated	00902af0	jumps to the constructor	0090124e	0128ca38	engine/CAIStateGroup_BanditKingCharge.h	FREE FREE FREE FREE
+CAIStateGroup_BanditKingLunge	00901274	compiler-generated	compiler-generated	00902b06	jumps to the constructor	0090129c	0128ca74	engine/CAIStateGroup_BanditKingLunge.h	FREE FREE FREE FREE
+CAIStateGroup_BanditKingThrowWeapons	009012c2	compiler-generated	compiler-generated	00902b1c	jumps to the constructor	009012ea	0128cab0	engine/CAIStateGroup_BanditKingThrowWeapons.h	FREE FREE FREE FREE
+CAIStateGroup_IceTrollIcicleAttack	00901310	compiler-generated	compiler-generated	00902b32	jumps to the constructor	00901338	0128caec	engine/CAIStateGroup_IceTrollIcicleAttack.h	FREE FREE FREE FREE
+CAIStateGroup_IceTrollPoundGroundAttack	0090135e	compiler-generated	compiler-generated	00902b48	jumps to the constructor	00901386	0128cb28	engine/CAIStateGroup_IceTrollPoundGroundAttack.h	FREE FREE FREE FREE
+CAIStateGroup_IceTrollIcicleAssault	009013ac	compiler-generated	compiler-generated	00902b5e	jumps to the constructor	009013d4	0128cb64	engine/CAIStateGroup_IceTrollIcicleAssault.h	FREE FREE FREE FREE
+CAIStateGroup_MinionFollowThing	0090148c	compiler-generated	compiler-generated	00902bb8	jumps to the constructor	009014b4	0128cc24	engine/CAIStateGroup_MinionFollowThing.h	FREE FREE FREE FREE
+CAIStateGroup_Thunder	009018b8	compiler-generated	compiler-generated	00902c3f	jumps to the constructor	009018f3	0128ce2c	engine/CAIStateGroup_Thunder.h	EDIT FREE EDIT MENTIONED
+CAIStateGroup_ScreamerPursueTarget	00901a89	compiler-generated	compiler-generated	00902ced	jumps to the constructor	00901aad	0128cf44	engine/CAIStateGroup_ScreamerPursueTarget.h	FREE FREE FREE FREE
+CAIStateGroup_SummonerSummon	00901e85	compiler-generated	compiler-generated	00902d5b	jumps to the constructor	00901ead	0128cf80	engine/CAIStateGroup_SummonerSummon.h	FREE FREE FREE FREE
+CAIStateGroup_JackOfBladesStage2	00903095	compiler-generated	compiler-generated	00903280	jumps to the constructor	00903296	0128d3c4	engine/CAIStateGroup_JackOfBladesStage2.h	FREE FREE FREE FREE
+CAIStateGroup_ScorpionKing	00903177	compiler-generated	compiler-generated	00903424	jumps to the constructor	0090343a	0128d5b0	engine/CAIStateGroup_ScorpionKing.h	EDIT FREE EDIT FREE
+CAIStateGroup_JackOfBladesStage1	00903216	compiler-generated	compiler-generated	009034d9	jumps to the constructor	00903249	0128d6b4	engine/CAIStateGroup_JackOfBladesStage1.h	FREE FREE FREE FREE

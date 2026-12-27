@@ -665,7 +665,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19f90'
-        Module = '_global'
+        Module = 'PKCDefaultFileManager'
         Source = '00/c1/Global_GetterField84_00c19f90.cpp'
         TestSource = '00/c1/Global_GetterField84_00c19f90_test.cpp'
         PassPattern = 'GETTER_FIELD84_TEST PASS'
@@ -1221,7 +1221,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38af0'
-        Module = 'CComponent'
+        Module = 'CInstance'
         Source = '00/c3/CComponent_GetCurrentState_00c38af0.cpp'
         TestSource = '00/c3/CComponent_GetCurrentState_00c38af0_test.cpp'
         PassPattern = 'CComponent_00c38af0_TEST PASS'
@@ -4266,7 +4266,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00452b4d'
-        Module = '_global'
+        Module = 'CPersistContext'
         Source = '00/45/CScrollingComponent_ChangeState_00452b4d.cpp'
         TestSource = '00/45/CScrollingComponent_ChangeState_00452b4d_test.cpp'
         PassPattern = 'CScrollingComponent_00452b4d_TEST PASS'
@@ -4869,7 +4869,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045645d'
-        Module = '_global'
+        Module = 'CSoundMap'
         Source = '00/45/CSystemRegistry_CSystemRegistry_0045645d.cpp'
         TestSource = '00/45/CSystemRegistry_CSystemRegistry_0045645d_test.cpp'
         PassPattern = 'CSystemRegistry_0045645d_TEST PASS'
@@ -6938,6 +6938,7 @@ $catalog = @(
         Module = 'NUISystem::CFrontEndManager'
         Source = '00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce.cpp'
         TestSource = '00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = 'FSE2_00596CCE_TEST PASS'
     }
     [pscustomobject]@{
@@ -6952,6 +6953,7 @@ $catalog = @(
         Module = 'NUISystem::CFrontEndManager'
         Source = '00/59/NUISystemCFrontEndManager_RefreshAvailableProfilesForDelete_00597006.cpp'
         TestSource = '00/59/NUISystemCFrontEndManager_RefreshAvailableProfilesForDelete_00597006_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00597006_TEST PASS'
     }
     [pscustomobject]@{
@@ -6959,6 +6961,7 @@ $catalog = @(
         Module = 'NUISystem::CFrontEndManager'
         Source = '00/59/NUISystemCFrontEndManager_DoPressStart_00599d5c.cpp'
         TestSource = '00/59/NUISystemCFrontEndManager_DoPressStart_00599d5c_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00599d5c_TEST PASS'
     }
     [pscustomobject]@{
@@ -15400,7 +15403,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01229270'
-        Module = '_global'
+        Module = 'CTCBase'
         Source = '01/22/global_GlobalMethodTailThunk01229270_01229270.cpp'
         TestSource = '01/22/global_GlobalMethodTailThunk01229270_01229270_test.cpp'
         PassPattern = 'AUTO_TINY_01229270_TEST PASS'
@@ -16520,7 +16523,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122a4d0'
-        Module = '_global'
+        Module = 'CThreadedFile'
         Source = '01/22/global_GlobalMethodTailThunk0122a4d0_0122a4d0.cpp'
         TestSource = '01/22/global_GlobalMethodTailThunk0122a4d0_0122a4d0_test.cpp'
         PassPattern = 'AUTO_TINY_0122a4d0_TEST PASS'
@@ -16583,7 +16586,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122a6a0'
-        Module = '_global'
+        Module = 'NBankFileManager'
         Source = '01/22/global_GlobalMethodTailThunk0122a6a0_0122a6a0.cpp'
         TestSource = '01/22/global_GlobalMethodTailThunk0122a6a0_0122a6a0_test.cpp'
         PassPattern = 'AUTO_TINY_0122a6a0_TEST PASS'
@@ -16793,7 +16796,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01229a20'
-        Module = '_global'
+        Module = 'CTCCreatureModeManager'
         Source = '01/22/global_DisplayProgress_01229a20.cpp'
         TestSource = '01/22/global_DisplayProgress_01229a20_test.cpp'
         PassPattern = 'AUTO_TINY_01229a20_TEST PASS'
@@ -16947,28 +16950,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '012294a0'
-        Module = '_global'
+        Module = 'CTCWife'
         Source = '01/22/global_CreateCRC_012294a0.cpp'
         TestSource = '01/22/global_CreateCRC_012294a0_test.cpp'
         PassPattern = 'AUTO_TINY_012294a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '012294d0'
-        Module = '_global'
+        Module = 'CTCTrophy'
         Source = '01/22/global_CreateCRC_012294d0.cpp'
         TestSource = '01/22/global_CreateCRC_012294d0_test.cpp'
         PassPattern = 'AUTO_TINY_012294d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '012295f0'
-        Module = '_global'
+        Module = 'COpinionReactionManager'
         Source = '01/22/global_CreateCRC_012295f0.cpp'
         TestSource = '01/22/global_CreateCRC_012295f0_test.cpp'
         PassPattern = 'AUTO_TINY_012295f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '01229df0'
-        Module = '_global'
+        Module = 'CTCOracleMinigame'
         Source = '01/22/global_CreateCRC_01229df0.cpp'
         TestSource = '01/22/global_CreateCRC_01229df0_test.cpp'
         PassPattern = 'AUTO_TINY_01229df0_TEST PASS'
@@ -18610,6 +18613,7 @@ $catalog = @(
         Module = 'CVillageTaskHorn'
         Source = '00/65/CVillageTaskHorn_scalardeletingdestructor_0065edf0.cpp'
         TestSource = '00/65/CVillageTaskHorn_scalardeletingdestructor_0065edf0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS10'
         PassPattern = 'AUTO_TINY_0065edf0_TEST PASS'
     }
     [pscustomobject]@{
@@ -19135,7 +19139,7 @@ $catalog = @(
         Module = 'CAIStateGroup_WanderAroundShops'
         Source = '00/90/CAIStateGroupWanderAroundShops_ScalarDeletingDestructor_009000f2.cpp'
         TestSource = '00/90/CAIStateGroupWanderAroundShops_ScalarDeletingDestructor_009000f2_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Os'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = 'AUTO_TINY_009000f2_TEST PASS'
     }
     [pscustomobject]@{
@@ -21747,6 +21751,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventExplosion'
         Source = '00/69/NCreatureActionCActionEventExplosion_scalardeletingdestructor_00695640.cpp'
         TestSource = '00/69/NCreatureActionCActionEventExplosion_scalardeletingdestructor_00695640_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'AUTO_TINY_00695640_TEST PASS'
     }
     [pscustomobject]@{
@@ -29347,6 +29352,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventTriggerParticle'
         Source = '00/69/NCreatureActionCActionEventTriggerParticle_scalardeletingdestructor_00695450.cpp'
         TestSource = '00/69/NCreatureActionCActionEventTriggerParticle_scalardeletingdestructor_00695450_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'AUTO_TINY_00695450_TEST PASS'
     }
     [pscustomobject]@{
@@ -29354,6 +29360,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventAddObject'
         Source = '00/69/NCreatureActionCActionEventAddObject_scalardeletingdestructor_006956e0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventAddObject_scalardeletingdestructor_006956e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'AUTO_TINY_006956e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -31088,7 +31095,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e9627'
-        Module = 'CDateAndTime'
+        Module = 'CObjectAugmentationParticleSet'
         Source = '00/4e/CDateAndTime_CDateAndTime_004e9627.cpp'
         TestSource = '00/4e/CDateAndTime_CDateAndTime_004e9627_test.cpp'
         PassPattern = 'OK_0x004e9627'
@@ -32819,7 +32826,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bacdd0'
-        Module = 'std'
+        Module = 'CEnginePrimitiveManager'
         Source = '00/ba/std_Consvalpairmorphe_00bacdd0.cpp'
         TestSource = '00/ba/std_Consvalpairmorphe_00bacdd0_test.cpp'
         PassPattern = 'TESTOK_CONS_VAL_PAIR_MORPH_E'
@@ -32882,7 +32889,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23c00'
-        Module = 'PKCFrallocStatic<class_CSoundEvent>'
+        Module = 'PKCFrallocStatic<CSoundEvent>'
         Source = '00/c2/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointb_00c23c00.cpp'
         TestSource = '00/c2/CAIStateGroupHoverHornetQueen_HoverHornetQueenGetNextCirclePointb_00c23c00_test.cpp'
         PassPattern = 'TESTOK_HHQ_CIRCLE'
@@ -34409,21 +34416,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c31b60'
-        Module = 'CMainGameComponent'
+        Module = 'PKSerialiseCParser'
         Source = '00/c3/CMainGameComponent_BeginInputLoading_00c31b60.cpp'
         TestSource = '00/c3/CMainGameComponent_BeginInputLoading_00c31b60_test.cpp'
         PassPattern = '00c31b60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c31b70'
-        Module = 'CMainGameComponent'
+        Module = 'PKSerialiseCParser'
         Source = '00/c3/CMainGameComponent_BeginInputLoading_00c31b70.cpp'
         TestSource = '00/c3/CMainGameComponent_BeginInputLoading_00c31b70_test.cpp'
         PassPattern = '00c31b70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c31b80'
-        Module = 'CMainGameComponent'
+        Module = 'PKSerialiseCParser'
         Source = '00/c3/CMainGameComponent_BeginInputLoading_00c31b80.cpp'
         TestSource = '00/c3/CMainGameComponent_BeginInputLoading_00c31b80_test.cpp'
         PassPattern = '00c31b80_TEST PASS'
@@ -35287,7 +35294,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c100f0'
-        Module = 'CScriptBase'
+        Module = 'CItemDispatcher'
         Source = '00/c1/CScriptBase_Activate_00c100f0.cpp'
         TestSource = '00/c1/CScriptBase_Activate_00c100f0_test.cpp'
         PassPattern = '00c100f0_TEST PASS'
@@ -35616,7 +35623,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006d65c0'
-        Module = 'CEngineLandscapeRenderer'
+        Module = 'CTCHeroExperience'
         Source = '00/6d/CEngineLandscapeRenderer_OnRegistedZSortingPatchRelocation_006d65c0.cpp'
         TestSource = '00/6d/CEngineLandscapeRenderer_OnRegistedZSortingPatchRelocation_006d65c0_test.cpp'
         PassPattern = '006d65c0_TEST PASS'
@@ -40359,10 +40366,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c31d90'
-        Module = 'CChangingStateComponent'
+        Module = 'PKCAutoFile'
         Source = '00/c3/CChangingStateComponent_AddChildDynamically_00c31d90.cpp'
         TestSource = '00/c3/CChangingStateComponent_AddChildDynamically_00c31d90_test.cpp'
-        PassPattern = 'ADDCHILD_OK'
+        PassPattern = '00c31d90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c463e0'
@@ -40851,7 +40858,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19680'
-        Module = 'CObjectMap'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/CObjectMap_GetScope_00c19680.cpp'
         TestSource = '00/c1/CObjectMap_GetScope_00c19680_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -41392,7 +41399,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b690'
-        Module = 'CWADFile'
+        Module = 'CEventRecord'
         Source = '00/c3/CWADFile_Close_00c3b690.cpp'
         TestSource = '00/c3/CWADFile_Close_00c3b690_test.cpp'
         PassPattern = 'RB_c3b690_OK'
@@ -41659,7 +41666,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10100'
-        Module = 'CScriptBase'
+        Module = 'CItemDispatcher'
         Source = '00/c1/CScriptBase_Activate_00c10100.cpp'
         TestSource = '00/c1/CScriptBase_Activate_00c10100_test.cpp'
         PassPattern = 'RB_c10100_OK'
@@ -42030,7 +42037,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09e80'
-        Module = 'CVtable_012b1c00'
+        Module = 'PKCTRList<CStreamSoundBank>'
         Source = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09e80.cpp'
         TestSource = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09e80_test.cpp'
         PassPattern = 'OK_00c09e80'
@@ -42058,7 +42065,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c152f0'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CSoundAtmos>'
         Source = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152f0.cpp'
         TestSource = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152f0_test.cpp'
         PassPattern = 'OK_00c152f0'
@@ -42100,14 +42107,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22f60'
-        Module = 'PKCTRList<class_CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22f60.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22f60_test.cpp'
         PassPattern = 'OK_00c22f60'
     }
     [pscustomobject]@{
         Address = '00c22f80'
-        Module = 'PKCTRList<class_CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22f80.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22f80_test.cpp'
         PassPattern = 'OK_00c22f80'
@@ -42128,14 +42135,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c238a0'
-        Module = 'CVtable_012b39f8'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238a0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238a0_test.cpp'
         PassPattern = 'OK_00c238a0'
     }
     [pscustomobject]@{
         Address = '00c238c0'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238c0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238c0_test.cpp'
         PassPattern = 'OK_00c238c0'
@@ -42156,7 +42163,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ae70'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ae70.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ae70_test.cpp'
         PassPattern = 'OK_00c2ae70'
@@ -44267,14 +44274,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1b930'
-        Module = 'CTCDParticleEmitter'
+        Module = 'CForwardingFileManager'
         Source = '00/c1/CTCDParticleEmitter_EditFrameUpdate_00c1b930.cpp'
         TestSource = '00/c1/CTCDParticleEmitter_EditFrameUpdate_00c1b930_test.cpp'
         PassPattern = '00c1b930_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c21f30'
-        Module = 'CTCInventoryAbilities'
+        Module = 'CSoundEventSet'
         Source = '00/c2/CTCInventoryAbilities_AddLearnedExpression_00c21f30.cpp'
         TestSource = '00/c2/CTCInventoryAbilities_AddLearnedExpression_00c21f30_test.cpp'
         PassPattern = '00c21f30_TEST PASS'
@@ -44809,6 +44816,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventTriggerParticle'
         Source = '00/69/NCreatureActionCActionEventTriggerParticle_GetHook_00692150.cpp'
         TestSource = '00/69/NCreatureActionCActionEventTriggerParticle_GetHook_00692150_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692150_TEST PASS'
     }
     [pscustomobject]@{
@@ -44816,6 +44824,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventCameraShake'
         Source = '00/69/NCreatureActionCActionEventCameraShake_GetHook_00692190.cpp'
         TestSource = '00/69/NCreatureActionCActionEventCameraShake_GetHook_00692190_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692190_TEST PASS'
     }
     [pscustomobject]@{
@@ -44823,6 +44832,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventSound'
         Source = '00/69/NCreatureActionCActionEventSound_GetHook_006921d0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventSound_GetHook_006921d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006921d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -44844,6 +44854,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventExplosion'
         Source = '00/69/NCreatureActionCActionEventExplosion_GetHook_00692250.cpp'
         TestSource = '00/69/NCreatureActionCActionEventExplosion_GetHook_00692250_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692250_TEST PASS'
     }
     [pscustomobject]@{
@@ -44851,6 +44862,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventAddObject'
         Source = '00/69/NCreatureActionCActionEventAddObject_GetHook_006922a0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventAddObject_GetHook_006922a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006922a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -45426,6 +45438,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventShot'
         Source = '00/69/NCreatureActionCActionEventShot_GetHook_00692210.cpp'
         TestSource = '00/69/NCreatureActionCActionEventShot_GetHook_00692210_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692210_TEST PASS'
     }
     [pscustomobject]@{
@@ -47596,7 +47609,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c167c0'
-        Module = 'CActiveFile'
+        Module = 'PKCWideString'
         Source = '00/c1/CActiveFile_OnReadFinished_00c167c0.cpp'
         TestSource = '00/c1/CActiveFile_OnReadFinished_00c167c0_test.cpp'
         PassPattern = 'ONREADFINISHED_OK'
@@ -47680,14 +47693,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b650'
-        Module = 'CActiveFile'
+        Module = 'PKCAutoDeleteArray<unsigned long>'
         Source = '00/c3/CActiveFile_OnReadFinished_00c3b650.cpp'
         TestSource = '00/c3/CActiveFile_OnReadFinished_00c3b650_test.cpp'
         PassPattern = 'ONREADFINISHED_OK'
     }
     [pscustomobject]@{
         Address = '00c426c0'
-        Module = 'CCompressorZlib'
+        Module = 'StreamReader'
         Source = '00/c4/CCompressorZlib_SetStreamInput_00c426c0.cpp'
         TestSource = '00/c4/CCompressorZlib_SetStreamInput_00c426c0_test.cpp'
         PassPattern = 'SETSTREAMINPUT_OK'
@@ -48161,7 +48174,7 @@ $catalog = @(
         Module = 'CAIStateGroup_WanderAroundShops'
         Source = '00/90/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0090010e.cpp'
         TestSource = '00/90/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0090010e_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Os'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = 'DESTROY_ORDER_OK 1c 14 00'
     }
     [pscustomobject]@{
@@ -48909,7 +48922,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b32ff0'
-        Module = 'GFPredicateAnd<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript'
+        Module = 'CEnginePrimitiveRenderer'
         Source = '00/b3/GFPredicateAndNScriptCPredicateAndNScriptCPredicateAndNScriptCPredicateAndNScrip_CIsThingAlive_00b32ff0.cpp'
         TestSource = '00/b3/GFPredicateAndNScriptCPredicateAndNScriptCPredicateAndNScriptCPredicateAndNScrip_CIsThingAlive_00b32ff0_test.cpp'
         PassPattern = 'PARITY_OK_B32FF0'
@@ -49501,14 +49514,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0ead0'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CTCMapwho_OnDie_00c0ead0.cpp'
         TestSource = '00/c0/CTCMapwho_OnDie_00c0ead0_test.cpp'
         PassPattern = 'ONDIE_OK'
     }
     [pscustomobject]@{
         Address = '00c0eb20'
-        Module = 'CTCMapwho'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CTCMapwho_OnDie_00c0eb20.cpp'
         TestSource = '00/c0/CTCMapwho_OnDie_00c0eb20_test.cpp'
         PassPattern = 'ONDIE_OK'
@@ -49522,7 +49535,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c162a0'
-        Module = '_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs'
+        Module = 'SThemeRequest'
         Source = '00/c1/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c162a0.cpp'
         TestSource = '00/c1/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00c162a0_test.cpp'
         PassPattern = 'CONS_VAL_FWD_OK'
@@ -54895,7 +54908,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09f10'
-        Module = 'CVtable_012b1c00'
+        Module = 'PKCTRList<CStreamSoundBank>'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c09f10.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c09f10_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c09f10_TEST PASS'
@@ -54910,7 +54923,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a430'
-        Module = '_global'
+        Module = 'PKCTRItemAdapter<CStreamSoundBank>'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a430.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a430_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -54947,10 +54960,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0f4b0'
-        Module = 'CVtable_012b2240'
+        Module = 'CFindDriverByIndex'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0f4b0.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0f4b0_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_00c0f4b0_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '00c0f4b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0f560'
@@ -55018,10 +55032,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0ffa0'
-        Module = 'CVtable_012b25a8'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0ffa0.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0ffa0_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_00c0ffa0_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '00c0ffa0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c107e0'
@@ -55088,28 +55103,29 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c14720'
-        Module = '_global'
+        Module = 'CStreamLoadQueue'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c14720.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c14720_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c14720_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15090'
-        Module = '_global'
+        Module = 'CInstanceRegistry'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15090.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15090_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c15090_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15380'
-        Module = 'CVtable_012b2888'
+        Module = 'PKCTRList<CSoundAtmos>'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15380.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15380_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c15380_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15420'
-        Module = 'CVtable_012b2888'
+        Module = 'PKCTRItemAdapter<CSoundAtmosChannel>'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15420.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15420_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -55117,7 +55133,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c154d0'
-        Module = 'CVtable_012b2888'
+        Module = 'PKCTRItemAdapter<CSoundAtmos>'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c154d0.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c154d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -55125,28 +55141,30 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c158e0'
-        Module = 'CVtable_012b2968'
+        Module = 'PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c158e0.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c158e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c158e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c159f0'
-        Module = 'CVtable_012b29b0'
+        Module = 'CSoundAtmosList'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c159f0.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c159f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c159f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c16280'
-        Module = '_global'
+        Module = 'CInstanceManager'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c16280.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c16280_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c16280_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c16730'
-        Module = 'CVtable_012b2ab8'
+        Module = 'CDefaultAllocator'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c16730.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c16730_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c16730_TEST PASS'
@@ -55168,38 +55186,41 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19f20'
-        Module = 'CVtable_012b2f88'
+        Module = 'CTextEventTriggerVisitor'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c19f20.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c19f20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c19f20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c19f40'
-        Module = 'CVtable_012b2f90'
+        Module = 'CNumericEventTriggerVisitor'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c19f40.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c19f40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c19f40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1b6b0'
-        Module = 'CVtable_012b30e4'
+        Module = 'PKCDefaultFileManager'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1b6b0.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1b6b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c1b6b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1b970'
-        Module = 'CVtable_012b3224'
+        Module = 'CForwardingFileManager'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1b970.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1b970_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c1b970_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1dd30'
-        Module = 'CVtable_012b32a0'
+        Module = 'CStreamedSample'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1dd30.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1dd30_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_00c1dd30_TEST PASS'
+        PassPattern = '00c1dd30_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1e0f0'
@@ -55226,72 +55247,82 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1ff00'
-        Module = 'CVtable_012b34bc'
+        Module = 'CKeyedRowItem'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff00.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c1ff00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1ff70'
-        Module = 'CVtable_012b34e0'
+        Module = 'CKeyedListItem'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff70.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c1ff70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1ffe0'
-        Module = 'CVtable_012b3504'
+        Module = 'CKeyedTableItem'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ffe0.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ffe0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c1ffe0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c20050'
-        Module = 'CVtable_012b3528'
+        Module = 'CHashedRowItem'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20050.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20050_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c20050_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c20070'
-        Module = 'CVtable_012b354c'
+        Module = 'CHashedListItem'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20070.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20070_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c20070_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c20090'
-        Module = 'CVtable_012b3570'
+        Module = 'CHashedTableItem'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c20090_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c200b0'
-        Module = 'CVtable_012b3594'
+        Module = 'CNamedRowItem'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c200b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c20130'
-        Module = 'CVtable_012b35b8'
+        Module = 'CNamedListItem'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c20130_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c201b0'
-        Module = 'CVtable_012b35dc'
+        Module = 'CNamedTableItem'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c201b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c202d0'
-        Module = 'CVtable_012b3600'
+        Module = 'CNamedItem'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c202d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -55304,21 +55335,23 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c234d0'
-        Module = 'CVtable_012b3860'
+        Module = 'CIdleBufferList'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c234d0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c234d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c234d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c234f0'
-        Module = 'CVtable_012b38a8'
+        Module = 'CBusyBufferList'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c234f0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c234f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c234f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23990'
-        Module = 'CVtable_012b3a38'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23990_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c23990_TEST PASS'
@@ -55373,7 +55406,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c249c0'
-        Module = 'CVtable_012b3b58'
+        Module = 'PKCTRItemAdapter<CCodaPlayback>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c249c0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -55389,65 +55422,74 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24be0'
-        Module = 'CVtable_012b3ac8'
+        Module = 'CEventPriorityList'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24be0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24be0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c24be0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24c00'
-        Module = 'CVtable_012b3b10'
+        Module = 'CListeningEventList'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c00.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c24c00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24c20'
-        Module = 'CVtable_012b3b58'
+        Module = 'CPlaybackPriorityList'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c20.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c24c20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c25210'
-        Module = 'CVtable_012b3e80'
+        Module = 'PKCTRUnkeyedList<CStreamBuffer>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25210.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25210_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c25210_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c25640'
-        Module = 'CVtable_012b3ec8'
+        Module = 'CPooledResourceList'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25640.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25640_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c25640_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c25660'
-        Module = 'CVtable_012b3f10'
+        Module = 'CSoundControlList'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25660.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25660_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c25660_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c25680'
-        Module = 'CVtable_012b3f58'
+        Module = 'CEventSampleList'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25680.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25680_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c25680_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c26a80'
-        Module = 'CVtable_012b4010'
+        Module = 'PKCWorkerThread'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c26a80.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c26a80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c26a80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c26ee0'
-        Module = 'CVtable_012b4024'
+        Module = 'PKCStreamWorkerThread'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c26ee0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c26ee0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c26ee0_TEST PASS'
     }
     [pscustomobject]@{
@@ -55459,14 +55501,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2aa70'
-        Module = '_global'
+        Module = 'CResourceWorld'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa70.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa70_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c2aa70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2aa90'
-        Module = '_global'
+        Module = 'CGridCursor'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa90.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2aa90_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c2aa90_TEST PASS'
@@ -55504,7 +55546,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b150'
-        Module = 'CVtable_012b4210'
+        Module = 'PKCTRItemAdapter<CResourceWorld>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b150.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b150_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -55520,37 +55562,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b640'
-        Module = 'CVtable_012b4268'
+        Module = 'CResourceSoundList'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b640.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b640_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c2b640_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2b660'
-        Module = 'CVtable_012b42b0'
+        Module = 'CResourceKeyIndex'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b660.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b660_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c2b660_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2b8d0'
-        Module = 'CVtable_012b4418'
+        Module = 'PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b8d0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b8d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c2b8d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2bf40'
-        Module = 'CVtable_012b44b8'
+        Module = 'CEmitterCreateEntryVisitor'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bf40.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bf40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c2bf40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2bf70'
-        Module = 'CVtable_012b44c0'
+        Module = 'CEmitterDestroyEntryVisitor'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bf70.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bf70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c2bf70_TEST PASS'
     }
     [pscustomobject]@{
@@ -55570,35 +55617,39 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c460'
-        Module = 'CVtable_012b45a0'
+        Module = 'PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c460.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c460_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c2c460_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2c570'
-        Module = 'CVtable_012b45e8'
+        Module = 'CEmitterSourceIndex'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c570.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c570_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c2c570_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2c6e0'
-        Module = 'CVtable_012b4630'
+        Module = 'CFlagOverride'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c6e0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c6e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c2c6e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2cfc0'
-        Module = 'CVtable_012b4670'
+        Module = 'PKCTRUnkeyedList<CSoundAtmosChannel>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cfc0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cfc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c2cfc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2d080'
-        Module = 'CEventContainer'
+        Module = 'CSoundAtmosChannelList'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d080.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d080_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -55606,7 +55657,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2d0a0'
-        Module = 'CEventScript'
+        Module = 'CSoundAtmos'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -55635,14 +55686,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f3c0'
-        Module = 'CVtable_012b497c'
+        Module = 'CSampleHeaderWriter'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3c0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3c0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c2f3c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2f3f0'
-        Module = 'CVtable_012b4984'
+        Module = 'CDriverRecordWriter'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3f0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f3f0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c2f3f0_TEST PASS'
@@ -55672,30 +55723,34 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30290'
-        Module = 'CVtable_012b4b00'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30290.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30290_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c30290_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c303a0'
-        Module = 'CVtable_012b4b48'
+        Module = 'CSampleHeaderList'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303a0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c303a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c303c0'
-        Module = 'CVtable_012b4b90'
+        Module = 'CDriverRecordList'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303c0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c303c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c303e0'
-        Module = 'CVtable_012b4bd8'
+        Module = 'CEventRecordList'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303e0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c303e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c303e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -55714,42 +55769,45 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30db0'
-        Module = 'CVtable_012b4c78'
+        Module = 'PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30db0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30db0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c30db0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c30e70'
-        Module = 'CVtable_012b4cc0'
+        Module = 'CLoadMessageList'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30e70.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30e70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c30e70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c32040'
-        Module = 'CLandscapeBackgroundPatch'
+        Module = 'CMemoryStream'
         Source = '00/c3/CLandscapeBackgroundPatch_scalardeletingdestructor_00c32040.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_scalardeletingdestructor_00c32040_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c32040_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c33020'
-        Module = 'CVtable_012b4f4c'
+        Module = 'CDefaultAudioFile'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33020.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33020_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c33020_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c330c0'
-        Module = 'CVtable_012b4f60'
+        Module = 'CForwardingAudioFile'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c330c0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c330c0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c330c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c34790'
-        Module = 'CVtable_012b4fac'
+        Module = 'CPKRiffReader'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c34790.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c34790_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c34790_TEST PASS'
@@ -55771,16 +55829,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36740'
-        Module = 'CVtable_012b50dc'
+        Module = 'CEmitterClearCellsVisitor'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36740.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36740_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c36740_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c36770'
-        Module = 'CVtable_012b50e4'
+        Module = 'CEmitterAddCellVisitor'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36770.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36770_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c36770_TEST PASS'
     }
     [pscustomobject]@{
@@ -55792,16 +55852,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36a90'
-        Module = 'CVtable_012b5138'
+        Module = 'PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36a90.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36a90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c36a90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c36b50'
-        Module = 'CVtable_012b5180'
+        Module = 'CAllocationRegistry'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36b50.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36b50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c36b50_TEST PASS'
     }
     [pscustomobject]@{
@@ -55813,16 +55875,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37370'
-        Module = 'CVtable_012b51c8'
+        Module = 'CGridRestartVisitor'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37370.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37370_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c37370_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c373e0'
-        Module = 'CVtable_012b51d8'
+        Module = 'CGridEndVisitor'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373e0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c373e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -55843,16 +55907,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37700'
-        Module = 'CVtable_012b5238'
+        Module = 'PKCTRUnkeyedList<CResourceWorld>'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37700.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37700_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c37700_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c37f20'
-        Module = 'CVtable_012b528c'
+        Module = 'CCreateEntryVisitor'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37f20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c37f20_TEST PASS'
     }
     [pscustomobject]@{
@@ -55864,16 +55930,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38240'
-        Module = 'CVtable_012b52e0'
+        Module = 'PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38240.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38240_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c38240_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c38680'
-        Module = 'CVtable_012b53b0'
+        Module = 'CSoundAtmosChannel'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38680.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38680_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c38680_TEST PASS'
     }
     [pscustomobject]@{
@@ -55885,16 +55953,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3afd0'
-        Module = 'CVtable_012b5530'
+        Module = 'PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3afd0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3afd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c3afd0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3b090'
-        Module = 'CVtable_012b5578'
+        Module = 'CDriverIndexList'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3b090.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3b090_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c3b090_TEST PASS'
     }
     [pscustomobject]@{
@@ -55906,16 +55976,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b560'
-        Module = 'CVtable_012b5608'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3b560.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3b560_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c3b560_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3c810'
-        Module = 'CLandscapeBackgroundPatch'
+        Module = 'CSalBuffer'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c810.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c810_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c3c810_TEST PASS'
     }
     [pscustomobject]@{
@@ -55960,9 +56032,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f7d0'
-        Module = 'CVtable_012b5de0'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f7d0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f7d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = 'CLandscapeBackgroundPatch_00c3f7d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -55974,7 +56047,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c45080'
-        Module = 'CVtable_012b7bb4'
+        Module = 'CAmbientVolumeVisitor'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45080.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45080_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c45080_TEST PASS'
@@ -55996,49 +56069,54 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c45640'
-        Module = 'CVtable_012b7c58'
+        Module = 'PKCTRUnkeyedList<CSoundResource>'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45640.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45640_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c45640_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c457a0'
-        Module = 'CVtable_012b7ca0'
+        Module = 'CAmbientEventList'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c457a0.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c457a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c457a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c457c0'
-        Module = 'CVtable_012b7ce8'
+        Module = 'CAmbientSoundList'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c457c0.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c457c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c457c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c46ac0'
-        Module = 'CVtable_012b7d68'
+        Module = 'PKCTRList<SRegionNode>'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46ac0.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46ac0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c46ac0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c46cc0'
-        Module = 'CVtable_012b7db0'
+        Module = 'PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46cc0.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46cc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c46cc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c46d80'
-        Module = 'CVtable_012b7df8'
+        Module = 'CRegionNodeList'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46d80.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46d80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c46d80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c474b0'
-        Module = '_global'
+        Module = 'CAmbientTrigger'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474b0.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474b0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c474b0_TEST PASS'
@@ -56068,16 +56146,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c47cf0'
-        Module = 'CVtable_012b7f40'
+        Module = 'PKCTRUnkeyedList<CAmbientChannel>'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47cf0.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47cf0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c47cf0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c47e50'
-        Module = 'CVtable_012b7f88'
+        Module = 'CAmbientTriggerList'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47e50.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47e50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c47e50_TEST PASS'
     }
     [pscustomobject]@{
@@ -61705,14 +61785,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007560c0'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/75/CTCCarryable_OnKill_007560c0.cpp'
         TestSource = '00/75/CTCCarryable_OnKill_007560c0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_007560C0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007563e0'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/75/CTCCarryable_OnKill_007563e0.cpp'
         TestSource = '00/75/CTCCarryable_OnKill_007563e0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_007563E0_TEST PASS'
@@ -62132,7 +62212,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004df7ff'
-        Module = 'std::map<T_004df7ff>'
+        Module = 'std::map<EClothingSuitPart, long, std::less<EClothingSuitPart>>'
         Source = '00/4d/std_map_T_004df7ff_map_004df7ff.cpp'
         TestSource = '00/4d/std_map_T_004df7ff_map_004df7ff_test.cpp'
         PassPattern = '004df7ff_TEST PASS'
@@ -62559,7 +62639,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19ee0'
-        Module = 'CVtable_012b2f90'
+        Module = 'CNumericEventTriggerVisitor'
         Source = '00/c1/CMap_GetWorldMapNumber_00c19ee0.cpp'
         TestSource = '00/c1/CMap_GetWorldMapNumber_00c19ee0_test.cpp'
         PassPattern = 'PARITY_OK'
@@ -63520,7 +63600,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c361f0'
-        Module = 'CPersistContext_TransferableVector<CHeroMarriageInfo>'
+        Module = 'CResourceWorld'
         Source = '00/c3/CPersistContextTransferableVectorCHeroMarriageInfo_Resize_00c361f0.cpp'
         TestSource = '00/c3/CPersistContextTransferableVectorCHeroMarriageInfo_Resize_00c361f0_test.cpp'
         PassPattern = 'RESIZE_OK'
@@ -64287,7 +64367,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23be0'
-        Module = 'PKCFrallocStatic<class_CSoundEvent>'
+        Module = 'PKCFrallocStatic<CSoundEvent>'
         Source = '00/c2/CWorldMap_GetNextRegionOnRouteTo_00c23be0.cpp'
         TestSource = '00/c2/CWorldMap_GetNextRegionOnRouteTo_00c23be0_test.cpp'
         PassPattern = 'PARITY_OK'
@@ -64399,7 +64479,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045ce22'
-        Module = 'CAIStateGroup_HoverHornetQueen'
+        Module = 'CEntitySoundDef'
         Source = '00/45/CAIStateGroupHoverHornetQueen_CAIStateGroupHoverHornetQueen_0045ce22.cpp'
         TestSource = '00/45/CAIStateGroupHoverHornetQueen_CAIStateGroupHoverHornetQueen_0045ce22_test.cpp'
         PassPattern = 'HHQDTOR_OK'
@@ -64484,7 +64564,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd7ea'
-        Module = '_global'
+        Module = 'NHitLocations::CHitLocation'
         Source = '00/4d/CLandscapeBackgroundPatch_vectordeletingdestructor_004dd7ea.cpp'
         TestSource = '00/4d/CLandscapeBackgroundPatch_vectordeletingdestructor_004dd7ea_test.cpp'
         PassPattern = 'VDD_OK'
@@ -66250,7 +66330,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e750'
-        Module = '_global'
+        Module = 'CDriverGroup'
         Source = '00/c1/DrawGetEnvironment_DrawGetEnvironment_00c1e750.cpp'
         TestSource = '00/c1/DrawGetEnvironment_DrawGetEnvironment_00c1e750_test.cpp'
         PassPattern = 'OK_00c1e750'
@@ -67766,7 +67846,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122aef0'
-        Module = 'CreateCRC'
+        Module = '_global'
         Source = '01/22/CreateCRC_CreateCRC_0122aef0.cpp'
         TestSource = '01/22/CreateCRC_CreateCRC_0122aef0_test.cpp'
         PassPattern = 'AUTO_TINY_0122aef0_TEST PASS'
@@ -67823,7 +67903,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c08800'
-        Module = 'CSoundSystemConfig'
+        Module = 'LHA::CInitialiseMusicOptions'
         Source = '00/c0/CSoundSystemConfig_CSoundSystemConfig_00c08800.cpp'
         TestSource = '00/c0/CSoundSystemConfig_CSoundSystemConfig_00c08800_test.cpp'
         PassPattern = 'OK_00c08800'
@@ -67833,6 +67913,7 @@ $catalog = @(
         Module = 'CFlagOverride'
         Source = '00/c2/CFlagOverride_CFlagOverride_00c2c6b0.cpp'
         TestSource = '00/c2/CFlagOverride_CFlagOverride_00c2c6b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c2c6b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -68138,7 +68219,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c61c50'
-        Module = '_global'
+        Module = 'CPKArray'
         Source = '00/c6/Clear_Clear_00c61c50.cpp'
         TestSource = '00/c6/Clear_Clear_00c61c50_test.cpp'
         PassPattern = 'OK_00c61c50'
@@ -68355,7 +68436,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5ee50'
-        Module = 'CVtable_012b9174'
+        Module = 'CSalOutputNull'
         Source = '00/c5/Clear_Clear_00c5ee50.cpp'
         TestSource = '00/c5/Clear_Clear_00c5ee50_test.cpp'
         PassPattern = 'OK_00c5ee50'
@@ -69384,14 +69465,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38350'
-        Module = '_global'
+        Module = 'CEmitterKey'
         Source = '00/c3/E2_E2_00c38350.cpp'
         TestSource = '00/c3/E2_E2_00c38350_test.cpp'
         PassPattern = 'OK_00c38350'
     }
     [pscustomobject]@{
         Address = '00c3a7a0'
-        Module = '_global'
+        Module = 'CInterpolatedFloat'
         Source = '00/c3/E2_E2_00c3a7a0.cpp'
         TestSource = '00/c3/E2_E2_00c3a7a0_test.cpp'
         PassPattern = 'OK_00c3a7a0'
@@ -69419,14 +69500,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c62140'
-        Module = '_global'
+        Module = 'CAmbientChannel'
         Source = '00/c6/E2_E2_00c62140.cpp'
         TestSource = '00/c6/E2_E2_00c62140_test.cpp'
         PassPattern = 'OK_00c62140'
     }
     [pscustomobject]@{
         Address = '00c62340'
-        Module = '_global'
+        Module = 'CAmbientTrigger'
         Source = '00/c6/E2_E2_00c62340.cpp'
         TestSource = '00/c6/E2_E2_00c62340_test.cpp'
         PassPattern = 'OK_00c62340'
@@ -69624,7 +69705,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c426e0'
-        Module = 'CVtable_012b4f9c'
+        Module = 'StreamReader'
         Source = '00/c4/Close_Close_00c426e0.cpp'
         TestSource = '00/c4/Close_Close_00c426e0_test.cpp'
         PassPattern = 'OK_00c426e0'
@@ -75343,7 +75424,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00472033'
-        Module = '_global'
+        Module = 'std::vector<EOpinionAttitudeType>'
         Source = '00/47/CActiveFile_OnReadFinished_00472033.cpp'
         TestSource = '00/47/CActiveFile_OnReadFinished_00472033_test.cpp'
         PassPattern = 'PASS_00472033'
@@ -76794,16 +76875,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f680'
-        Module = '_global'
+        Module = 'CSalMixerLimiterMMX'
         Source = '00/c3/DestvalstdallocatorstdpairCCharStringCScriptInfostd_pairCCharStringCScriptInfo_00c3f680.cpp'
         TestSource = '00/c3/DestvalstdallocatorstdpairCCharStringCScriptInfostd_pairCCharStringCScriptInfo_00c3f680_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = 'PASS_00c3f680'
     }
     [pscustomobject]@{
         Address = '00c3f7f0'
-        Module = '_global'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c3/DestvalstdallocatorstdpairCCharStringCScriptInfostd_pairCCharStringCScriptInfo_00c3f7f0.cpp'
         TestSource = '00/c3/DestvalstdallocatorstdpairCCharStringCScriptInfostd_pairCCharStringCScriptInfo_00c3f7f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = 'PASS_00c3f7f0'
     }
     [pscustomobject]@{
@@ -79747,6 +79830,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventBase'
         Source = '00/69/NCreatureActionCActionEventBase_scalardeletingdestructor_006953c0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventBase_scalardeletingdestructor_006953c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_006953c0'
     }
     [pscustomobject]@{
@@ -79754,6 +79838,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventCameraShake'
         Source = '00/69/NCreatureActionCActionEventCameraShake_scalardeletingdestructor_006954d0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventCameraShake_scalardeletingdestructor_006954d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_006954d0'
     }
     [pscustomobject]@{
@@ -79761,6 +79846,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventSound'
         Source = '00/69/NCreatureActionCActionEventSound_scalardeletingdestructor_00695540.cpp'
         TestSource = '00/69/NCreatureActionCActionEventSound_scalardeletingdestructor_00695540_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_00695540'
     }
     [pscustomobject]@{
@@ -79768,6 +79854,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventShot'
         Source = '00/69/NCreatureActionCActionEventShot_scalardeletingdestructor_006955b0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventShot_scalardeletingdestructor_006955b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_006955b0'
     }
     [pscustomobject]@{
@@ -81845,9 +81932,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09ae0'
-        Module = 'CVtable_012b1b40'
+        Module = 'PKCBinaryDataWriterStream'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c09ae0.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c09ae0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c09ae0'
     }
     [pscustomobject]@{
@@ -81875,9 +81963,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a470'
-        Module = 'CVtable_012b1c98'
+        Module = 'CSoundSystemList'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a470.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a470_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c0a470'
     }
     [pscustomobject]@{
@@ -81898,9 +81987,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a530'
-        Module = 'CVtable_012b1de0'
+        Module = 'PKCTRUnkeyedList<CStreamSoundBank>'
         Source = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a530.cpp'
         TestSource = '00/c0/CLandscapeBackgroundPatch_vectordeletingdestructor_00c0a530_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c0a530'
     }
     [pscustomobject]@{
@@ -81989,58 +82079,64 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c14740'
-        Module = '_global'
+        Module = 'CStreamCompletionQueue'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c14740.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c14740_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c14740'
     }
     [pscustomobject]@{
         Address = '00c150b0'
-        Module = '_global'
+        Module = 'CResourceRegistry'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c150b0.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c150b0_test.cpp'
         PassPattern = 'PASS_00c150b0'
     }
     [pscustomobject]@{
         Address = '00c15110'
-        Module = 'CVtable_012b283c'
+        Module = 'CAtmosUpdateVisitor'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15110.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15110_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c15110'
     }
     [pscustomobject]@{
         Address = '00c15270'
-        Module = 'CVtable_012b2848'
+        Module = 'PKCTRList<CSoundAtmosChannel>'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15270.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15270_test.cpp'
         PassPattern = 'PASS_00c15270'
     }
     [pscustomobject]@{
         Address = '00c15660'
-        Module = 'CVtable_012b28d8'
+        Module = 'CSoundAtmosBankChannelList'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15660.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15660_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c15660'
     }
     [pscustomobject]@{
         Address = '00c158a0'
-        Module = 'CVtable_012b2920'
+        Module = 'PKCTRUnkeyedList<CSoundAtmos>'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c158a0.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c158a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c158a0'
     }
     [pscustomobject]@{
         Address = '00c15a10'
-        Module = 'CVtable_012b29f8'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15a10.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c15a10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c15a10'
     }
     [pscustomobject]@{
         Address = '00c162c0'
-        Module = 'CVtable_012b2a74'
+        Module = 'CSoundPlayer'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c162c0.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c162c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c162c0'
     }
     [pscustomobject]@{
@@ -82053,121 +82149,133 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e230'
-        Module = 'CVtable_012b33c0'
+        Module = 'CBufferedSample'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1e230.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1e230_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c1e230'
     }
     [pscustomobject]@{
         Address = '00c1ec40'
-        Module = 'CVtable_012b3404'
+        Module = 'CSample'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ec40.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ec40_test.cpp'
         PassPattern = 'PASS_00c1ec40'
     }
     [pscustomobject]@{
         Address = '00c23510'
-        Module = 'CVtable_012b38f0'
+        Module = 'CLoadingBufferList'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23510.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23510_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c23510'
     }
     [pscustomobject]@{
         Address = '00c23620'
-        Module = 'CVtable_012b3938'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23620.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23620_test.cpp'
         PassPattern = 'PASS_00c23620'
     }
     [pscustomobject]@{
         Address = '00c23730'
-        Module = 'CVtable_012b3978'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23730.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23730_test.cpp'
         PassPattern = 'PASS_00c23730'
     }
     [pscustomobject]@{
         Address = '00c23840'
-        Module = 'CVtable_012b39b8'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23840.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23840_test.cpp'
         PassPattern = 'PASS_00c23840'
     }
     [pscustomobject]@{
         Address = '00c23950'
-        Module = 'CVtable_012b39f8'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23950.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c23950_test.cpp'
         PassPattern = 'PASS_00c23950'
     }
     [pscustomobject]@{
         Address = '00c24c40'
-        Module = 'CVtable_012b3ba8'
+        Module = 'CCachedBufferList'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c40.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24c40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c24c40'
     }
     [pscustomobject]@{
         Address = '00c24da0'
-        Module = 'CVtable_012b3bf8'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24da0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24da0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c24da0'
     }
     [pscustomobject]@{
         Address = '00c24f00'
-        Module = 'CVtable_012b3c40'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24f00.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c24f00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c24f00'
     }
     [pscustomobject]@{
         Address = '00c25050'
-        Module = 'CVtable_012b3c88'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25050.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25050_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c25050'
     }
     [pscustomobject]@{
         Address = '00c25090'
-        Module = 'CVtable_012b3cd0'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25090.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25090_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c25090'
     }
     [pscustomobject]@{
         Address = '00c250d0'
-        Module = 'CVtable_012b3d18'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c250d0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c250d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c250d0'
     }
     [pscustomobject]@{
         Address = '00c25110'
-        Module = 'CVtable_012b3d60'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25110.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25110_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c25110'
     }
     [pscustomobject]@{
         Address = '00c25150'
-        Module = 'CVtable_012b3da8'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25150.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25150_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c25150'
     }
     [pscustomobject]@{
         Address = '00c25190'
-        Module = 'CVtable_012b3df0'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25190.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c25190_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c25190'
     }
     [pscustomobject]@{
         Address = '00c251d0'
-        Module = 'CVtable_012b3e38'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c251d0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c251d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c251d0'
     }
     [pscustomobject]@{
@@ -82210,86 +82318,95 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2adf0'
-        Module = 'CVtable_012b4190'
+        Module = 'PKCTRList<CSoundResource>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2adf0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2adf0_test.cpp'
         PassPattern = 'PASS_00c2adf0'
     }
     [pscustomobject]@{
         Address = '00c2af00'
-        Module = 'CVtable_012b41d0'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2af00.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2af00_test.cpp'
         PassPattern = 'PASS_00c2af00'
     }
     [pscustomobject]@{
         Address = '00c2b680'
-        Module = 'CVtable_012b42f8'
+        Module = 'CResourceOwnerIndex'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b680.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b680_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2b680'
     }
     [pscustomobject]@{
         Address = '00c2b810'
-        Module = 'CVtable_012b4340'
+        Module = 'PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b810.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b810_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2b810'
     }
     [pscustomobject]@{
         Address = '00c2b850'
-        Module = 'CVtable_012b4388'
+        Module = 'PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b850.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b850_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2b850'
     }
     [pscustomobject]@{
         Address = '00c2b890'
-        Module = 'CVtable_012b43d0'
+        Module = 'PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b890.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2b890_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2b890'
     }
     [pscustomobject]@{
         Address = '00c2ba80'
-        Module = 'CVtable_012b4460'
+        Module = 'CGridCursorList'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ba80.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ba80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2ba80'
     }
     [pscustomobject]@{
         Address = '00c2bea0'
-        Module = '_global'
+        Module = 'CSoundEmitter'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bea0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bea0_test.cpp'
         PassPattern = 'PASS_00c2bea0'
     }
     [pscustomobject]@{
         Address = '00c2bef0'
-        Module = 'CVtable_012b44b0'
+        Module = 'CEmitterDeactivateVisitor'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bef0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bef0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2bef0'
     }
     [pscustomobject]@{
         Address = '00c2c2d0'
-        Module = 'CVtable_012b4510'
+        Module = 'CEmitterKeyIndex'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c2d0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c2d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2c2d0'
     }
     [pscustomobject]@{
         Address = '00c2c420'
-        Module = 'CVtable_012b4558'
+        Module = 'PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c420.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c420_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2c420'
     }
     [pscustomobject]@{
         Address = '00c2cd50'
-        Module = 'CVtable_012b4664'
+        Module = 'CAtmosChannelUpdateVisitor'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cd50.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cd50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2cd50'
     }
     [pscustomobject]@{
@@ -82309,28 +82426,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ef90'
-        Module = '_global'
+        Module = 'SSampleHeader'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ef90.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2ef90_test.cpp'
         PassPattern = 'PASS_00c2ef90'
     }
     [pscustomobject]@{
         Address = '00c2efc0'
-        Module = '_global'
+        Module = 'SDriverRecord'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2efc0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2efc0_test.cpp'
         PassPattern = 'PASS_00c2efc0'
     }
     [pscustomobject]@{
         Address = '00c2eff0'
-        Module = '_global'
+        Module = 'CEventRecord'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2eff0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2eff0_test.cpp'
         PassPattern = 'PASS_00c2eff0'
     }
     [pscustomobject]@{
         Address = '00c2f420'
-        Module = 'CVtable_012b498c'
+        Module = 'CEventRecordWriter'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f420.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2f420_test.cpp'
         PassPattern = 'PASS_00c2f420'
@@ -82359,16 +82476,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2fff0'
-        Module = 'CVtable_012b4a70'
+        Module = 'PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2fff0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2fff0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2fff0'
     }
     [pscustomobject]@{
         Address = '00c30140'
-        Module = 'CVtable_012b4ab8'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30140.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c30140_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c30140'
     }
     [pscustomobject]@{
@@ -82397,7 +82516,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c33170'
-        Module = 'CVtable_012b4f74'
+        Module = 'CSalBufferBase'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33170.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33170_test.cpp'
         PassPattern = 'PASS_00c33170'
@@ -82440,9 +82559,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c366e0'
-        Module = 'CVtable_012b50d4'
+        Module = 'CAmbientEmitterUpdateVisitor'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366e0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c366e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c366e0'
     }
     [pscustomobject]@{
@@ -82455,16 +82575,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c373a0'
-        Module = 'CVtable_012b51d0'
+        Module = 'CGridBeginVisitor'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373a0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c373a0'
     }
     [pscustomobject]@{
         Address = '00c376c0'
-        Module = 'CVtable_012b51f0'
+        Module = 'CResourceWorldList'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c376c0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c376c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c376c0'
     }
     [pscustomobject]@{
@@ -82476,9 +82598,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37ed0'
-        Module = 'CVtable_012b5284'
+        Module = 'CAmbientSourceUpdateVisitor'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37ed0.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37ed0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c37ed0'
     }
     [pscustomobject]@{
@@ -82491,9 +82614,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38300'
-        Module = 'CVtable_012b5328'
+        Module = 'CAmbientSourceList'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38300.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c38300_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c38300'
     }
     [pscustomobject]@{
@@ -82514,14 +82638,15 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b620'
-        Module = 'CVtable_012b5650'
+        Module = 'CSampleIndexList'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3b620.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3b620_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3b620'
     }
     [pscustomobject]@{
         Address = '00c3c600'
-        Module = 'CVtable_012b5860'
+        Module = 'CCodaRefCounter'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c600.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c600_test.cpp'
         PassPattern = 'PASS_00c3c600'
@@ -82560,9 +82685,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f090'
-        Module = 'CVtable_012b5be0'
+        Module = 'CSalMixerLimiter'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f090.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f090_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3f090'
     }
     [pscustomobject]@{
@@ -82575,9 +82701,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f690'
-        Module = 'CVtable_012b5d40'
+        Module = 'CSalMixerLimiterMMX'
         Source = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f690.cpp'
         TestSource = '00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f690_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = 'PASS_00c3f690'
     }
     [pscustomobject]@{
@@ -82597,9 +82724,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c45400'
-        Module = 'CVtable_012b7c10'
+        Module = 'PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45400.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45400_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c45400'
     }
     [pscustomobject]@{
@@ -82620,7 +82748,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c474d0'
-        Module = '_global'
+        Module = 'CAmbientChannel'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474d0.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474d0_test.cpp'
         PassPattern = 'PASS_00c474d0'
@@ -82658,16 +82786,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c47ab0'
-        Module = 'CVtable_012b7ef8'
+        Module = 'PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47ab0.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47ab0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c47ab0'
     }
     [pscustomobject]@{
         Address = '00c47e70'
-        Module = 'CVtable_012b7fd0'
+        Module = 'CAmbientChannelList'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47e70.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47e70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c47e70'
     }
     [pscustomobject]@{
@@ -82710,21 +82840,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57440'
-        Module = 'CVtable_012b8e20'
+        Module = 'CSalOutputOpenALReverb'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57440.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57440_test.cpp'
         PassPattern = 'PASS_00c57440'
     }
     [pscustomobject]@{
         Address = '00c57d60'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57d60.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57d60_test.cpp'
         PassPattern = 'PASS_00c57d60'
     }
     [pscustomobject]@{
         Address = '00c59250'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_scalardeletingdestructor_00c59250.cpp'
         TestSource = '00/c5/CMixBuffer_scalardeletingdestructor_00c59250_test.cpp'
         PassPattern = '00c59250_TEST PASS'
@@ -82738,7 +82868,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5da40'
-        Module = 'CVtable_012b8fcc'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CCreatureActionSummonerFlameSlice_scalardeletingdestructor_00c5da40.cpp'
         TestSource = '00/c5/CCreatureActionSummonerFlameSlice_scalardeletingdestructor_00c5da40_test.cpp'
         PassPattern = 'PASS_00c5da40'
@@ -82752,7 +82882,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5ef40'
-        Module = 'CVtable_012b9174'
+        Module = 'CSalOutputNull'
         Source = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ef40.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ef40_test.cpp'
         PassPattern = 'PASS_00c5ef40'
@@ -82814,7 +82944,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c73f80'
-        Module = 'CVtable_012bf014'
+        Module = 'CTestToneAudioStream'
         Source = '00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c73f80.cpp'
         TestSource = '00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c73f80_test.cpp'
         PassPattern = 'PASS_00c73f80'
@@ -88142,7 +88272,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a3ff60'
-        Module = 'std::_List_base<CSoundObjectLH*>'
+        Module = 'std::_List_base<CASoundEmitter*>'
         Source = '00/a3/stdListbaseCSoundObjectLH_Listbase_00a3ff60.cpp'
         TestSource = '00/a3/stdListbaseCSoundObjectLH_Listbase_00a3ff60_test.cpp'
         PassPattern = 'PASS_00a3ff60'
@@ -91743,7 +91873,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22820'
-        Module = 'CTexture'
+        Module = 'PKCFrallocStatic<CSoundEvent>'
         Source = '00/c2/CTexture_GetNoLevels_00c22820.cpp'
         TestSource = '00/c2/CTexture_GetNoLevels_00c22820_test.cpp'
         PassPattern = 'PASS_00c22820'
@@ -92667,6 +92797,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventRemoveObject'
         Source = '00/69/NCreatureActionCActionEventRemoveObject_scalardeletingdestructor_00695760.cpp'
         TestSource = '00/69/NCreatureActionCActionEventRemoveObject_scalardeletingdestructor_00695760_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_00695760'
     }
     [pscustomobject]@{
@@ -93690,7 +93821,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09e60'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CStreamSoundBank>'
         Source = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09e60.cpp'
         TestSource = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09e60_test.cpp'
         PassPattern = 'PASS_00c09e60'
@@ -93711,49 +93842,49 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c151c0'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CSoundAtmosChannel>'
         Source = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151c0.cpp'
         TestSource = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151c0_test.cpp'
         PassPattern = 'PASS_00c151c0'
     }
     [pscustomobject]@{
         Address = '00c152d0'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CSoundAtmos>'
         Source = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152d0.cpp'
         TestSource = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c152d0_test.cpp'
         PassPattern = 'PASS_00c152d0'
     }
     [pscustomobject]@{
         Address = '00c23570'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23570.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23570_test.cpp'
         PassPattern = 'PASS_00c23570'
     }
     [pscustomobject]@{
         Address = '00c23680'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23680.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23680_test.cpp'
         PassPattern = 'PASS_00c23680'
     }
     [pscustomobject]@{
         Address = '00c23790'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23790.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23790_test.cpp'
         PassPattern = 'PASS_00c23790'
     }
     [pscustomobject]@{
         Address = '00c2ad40'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CSoundResource>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ad40.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ad40_test.cpp'
         PassPattern = 'PASS_00c2ad40'
     }
     [pscustomobject]@{
         Address = '00c2ae50'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ae50.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ae50_test.cpp'
         PassPattern = 'PASS_00c2ae50'
@@ -93788,7 +93919,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c46a10'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<SRegionNode>'
         Source = '00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46a10.cpp'
         TestSource = '00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46a10_test.cpp'
         PassPattern = 'PASS_00c46a10'
@@ -94267,7 +94398,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004df7d3'
-        Module = 'std::map<T_004df7d3>'
+        Module = 'std::map<EQuestCardPrerequisite, long, std::less<EQuestCardPrerequisite>>'
         Source = '00/4d/std_map_T_004df7d3_map_004df7d3.cpp'
         TestSource = '00/4d/std_map_T_004df7d3_map_004df7d3_test.cpp'
         PassPattern = '004df7d3_TEST PASS'
@@ -94352,14 +94483,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004eb953'
-        Module = 'std::map<T_004eb953>'
+        Module = 'std::map<long, CComboMultiplierData, std::less<long>>'
         Source = '00/4e/std_map_T_004eb953_map_004eb953.cpp'
         TestSource = '00/4e/std_map_T_004eb953_map_004eb953_test.cpp'
         PassPattern = '004eb953_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004eb971'
-        Module = 'std::map<T_004eb971>'
+        Module = 'std::map<EDamageAttribute, CHeroStatIncreaseData, std::less<EDamageAttribute>>'
         Source = '00/4e/std_map_T_004eb971_map_004eb971.cpp'
         TestSource = '00/4e/std_map_T_004eb971_map_004eb971_test.cpp'
         PassPattern = '004eb971_TEST PASS'
@@ -94590,7 +94721,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c151e0'
-        Module = 'CTCCreatureNavigation'
+        Module = 'PKCTRList<CSoundAtmosChannel>'
         Source = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151e0.cpp'
         TestSource = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c151e0_test.cpp'
         PassPattern = 'PASS_00c151e0'
@@ -106704,28 +106835,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c147f0'
-        Module = '_gapscan'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/gapscan_sub00c147f0_00c147f0.cpp'
         TestSource = '00/c1/gapscan_sub00c147f0_00c147f0_test.cpp'
         PassPattern = 'PASS_00c147f0'
     }
     [pscustomobject]@{
         Address = '00c14800'
-        Module = '_gapscan'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/gapscan_sub00c14800_00c14800.cpp'
         TestSource = '00/c1/gapscan_sub00c14800_00c14800_test.cpp'
         PassPattern = 'PASS_00c14800'
     }
     [pscustomobject]@{
         Address = '00c14810'
-        Module = '_gapscan'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/gapscan_sub00c14810_00c14810.cpp'
         TestSource = '00/c1/gapscan_sub00c14810_00c14810_test.cpp'
         PassPattern = 'PASS_00c14810'
     }
     [pscustomobject]@{
         Address = '00c14c30'
-        Module = '_gapscan'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/gapscan_sub00c14c30_00c14c30.cpp'
         TestSource = '00/c1/gapscan_sub00c14c30_00c14c30_test.cpp'
         PassPattern = 'PASS_00c14c30'
@@ -106767,14 +106898,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1d930'
-        Module = '_gapscan'
+        Module = 'CStreamedSample'
         Source = '00/c1/gapscan_sub00c1d930_00c1d930.cpp'
         TestSource = '00/c1/gapscan_sub00c1d930_00c1d930_test.cpp'
         PassPattern = 'PASS_00c1d930'
     }
     [pscustomobject]@{
         Address = '00c1d940'
-        Module = '_gapscan'
+        Module = 'CStreamedSample'
         Source = '00/c1/gapscan_sub00c1d940_00c1d940.cpp'
         TestSource = '00/c1/gapscan_sub00c1d940_00c1d940_test.cpp'
         PassPattern = 'PASS_00c1d940'
@@ -106788,7 +106919,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1d9b0'
-        Module = '_gapscan'
+        Module = 'CStreamedSample'
         Source = '00/c1/gapscan_sub00c1d9b0_00c1d9b0.cpp'
         TestSource = '00/c1/gapscan_sub00c1d9b0_00c1d9b0_test.cpp'
         PassPattern = 'PASS_00c1d9b0'
@@ -106823,28 +106954,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e1e0'
-        Module = '_gapscan'
+        Module = 'CBufferedSample'
         Source = '00/c1/gapscan_sub00c1e1e0_00c1e1e0.cpp'
         TestSource = '00/c1/gapscan_sub00c1e1e0_00c1e1e0_test.cpp'
         PassPattern = 'PASS_00c1e1e0'
     }
     [pscustomobject]@{
         Address = '00c1e1f0'
-        Module = '_gapscan'
+        Module = 'CBufferedSample'
         Source = '00/c1/gapscan_sub00c1e1f0_00c1e1f0.cpp'
         TestSource = '00/c1/gapscan_sub00c1e1f0_00c1e1f0_test.cpp'
         PassPattern = 'PASS_00c1e1f0'
     }
     [pscustomobject]@{
         Address = '00c1e200'
-        Module = '_gapscan'
+        Module = 'CBufferedSample'
         Source = '00/c1/gapscan_sub00c1e200_00c1e200.cpp'
         TestSource = '00/c1/gapscan_sub00c1e200_00c1e200_test.cpp'
         PassPattern = 'PASS_00c1e200'
     }
     [pscustomobject]@{
         Address = '00c1e220'
-        Module = '_gapscan'
+        Module = 'CBufferedSample'
         Source = '00/c1/gapscan_sub00c1e220_00c1e220.cpp'
         TestSource = '00/c1/gapscan_sub00c1e220_00c1e220_test.cpp'
         PassPattern = 'PASS_00c1e220'
@@ -107124,14 +107255,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c202a0'
-        Module = '_gapscan'
+        Module = 'CNamedItem'
         Source = '00/c2/gapscan_sub00c202a0_00c202a0.cpp'
         TestSource = '00/c2/gapscan_sub00c202a0_00c202a0_test.cpp'
         PassPattern = 'PASS_00c202a0'
     }
     [pscustomobject]@{
         Address = '00c202b0'
-        Module = '_gapscan'
+        Module = 'CNamedItem'
         Source = '00/c2/gapscan_sub00c202b0_00c202b0.cpp'
         TestSource = '00/c2/gapscan_sub00c202b0_00c202b0_test.cpp'
         PassPattern = 'PASS_00c202b0'
@@ -107152,28 +107283,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c26610'
-        Module = '_gapscan'
+        Module = 'CPooledResource'
         Source = '00/c2/gapscan_sub00c26610_00c26610.cpp'
         TestSource = '00/c2/gapscan_sub00c26610_00c26610_test.cpp'
         PassPattern = 'PASS_00c26610'
     }
     [pscustomobject]@{
         Address = '00c26670'
-        Module = '_gapscan'
+        Module = 'CPooledResource'
         Source = '00/c2/gapscan_sub00c26670_00c26670.cpp'
         TestSource = '00/c2/gapscan_sub00c26670_00c26670_test.cpp'
         PassPattern = 'PASS_00c26670'
     }
     [pscustomobject]@{
         Address = '00c266d0'
-        Module = '_gapscan'
+        Module = 'CPooledResource'
         Source = '00/c2/gapscan_sub00c266d0_00c266d0.cpp'
         TestSource = '00/c2/gapscan_sub00c266d0_00c266d0_test.cpp'
         PassPattern = 'PASS_00c266d0'
     }
     [pscustomobject]@{
         Address = '00c26740'
-        Module = '_gapscan'
+        Module = 'CPooledResource'
         Source = '00/c2/gapscan_sub00c26740_00c26740.cpp'
         TestSource = '00/c2/gapscan_sub00c26740_00c26740_test.cpp'
         PassPattern = 'PASS_00c26740'
@@ -107208,7 +107339,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c730'
-        Module = '_gapscan'
+        Module = 'CSoundAtmos'
         Source = '00/c2/gapscan_sub00c2c730_00c2c730.cpp'
         TestSource = '00/c2/gapscan_sub00c2c730_00c2c730_test.cpp'
         PassPattern = 'PASS_00c2c730'
@@ -107250,7 +107381,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c32f30'
-        Module = '_gapscan'
+        Module = 'CDefaultAudioFile'
         Source = '00/c3/gapscan_sub00c32f30_00c32f30.cpp'
         TestSource = '00/c3/gapscan_sub00c32f30_00c32f30_test.cpp'
         PassPattern = 'PASS_00c32f30'
@@ -107327,105 +107458,106 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37980'
-        Module = '_gapscan'
+        Module = 'CSoundEmitter'
         Source = '00/c3/gapscan_sub00c37980_00c37980.cpp'
         TestSource = '00/c3/gapscan_sub00c37980_00c37980_test.cpp'
         PassPattern = 'PASS_00c37980'
     }
     [pscustomobject]@{
         Address = '00c379f0'
-        Module = '_gapscan'
+        Module = 'CCreateEntryVisitor'
         Source = '00/c3/gapscan_sub00c379f0_00c379f0.cpp'
         TestSource = '00/c3/gapscan_sub00c379f0_00c379f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c379f0'
     }
     [pscustomobject]@{
         Address = '00c37a20'
-        Module = '_gapscan'
+        Module = 'CSoundEmitter'
         Source = '00/c3/gapscan_sub00c37a20_00c37a20.cpp'
         TestSource = '00/c3/gapscan_sub00c37a20_00c37a20_test.cpp'
         PassPattern = 'PASS_00c37a20'
     }
     [pscustomobject]@{
         Address = '00c37a70'
-        Module = '_gapscan'
+        Module = 'CSoundEmitter'
         Source = '00/c3/gapscan_sub00c37a70_00c37a70.cpp'
         TestSource = '00/c3/gapscan_sub00c37a70_00c37a70_test.cpp'
         PassPattern = 'PASS_00c37a70'
     }
     [pscustomobject]@{
         Address = '00c37a80'
-        Module = '_gapscan'
+        Module = 'CSoundEmitter'
         Source = '00/c3/gapscan_sub00c37a80_00c37a80.cpp'
         TestSource = '00/c3/gapscan_sub00c37a80_00c37a80_test.cpp'
         PassPattern = 'PASS_00c37a80'
     }
     [pscustomobject]@{
         Address = '00c37ab0'
-        Module = '_gapscan'
+        Module = 'CSoundEmitter'
         Source = '00/c3/gapscan_sub00c37ab0_00c37ab0.cpp'
         TestSource = '00/c3/gapscan_sub00c37ab0_00c37ab0_test.cpp'
         PassPattern = 'PASS_00c37ab0'
     }
     [pscustomobject]@{
         Address = '00c37ac0'
-        Module = '_gapscan'
+        Module = 'CSoundEmitter'
         Source = '00/c3/gapscan_sub00c37ac0_00c37ac0.cpp'
         TestSource = '00/c3/gapscan_sub00c37ac0_00c37ac0_test.cpp'
         PassPattern = 'PASS_00c37ac0'
     }
     [pscustomobject]@{
         Address = '00c38320'
-        Module = '_gapscan'
+        Module = 'CSoundEmitter'
         Source = '00/c3/gapscan_sub00c38320_00c38320.cpp'
         TestSource = '00/c3/gapscan_sub00c38320_00c38320_test.cpp'
         PassPattern = 'PASS_00c38320'
     }
     [pscustomobject]@{
         Address = '00c38400'
-        Module = '_gapscan'
+        Module = 'CSoundAtmosChannel'
         Source = '00/c3/gapscan_sub00c38400_00c38400.cpp'
         TestSource = '00/c3/gapscan_sub00c38400_00c38400_test.cpp'
         PassPattern = 'PASS_00c38400'
     }
     [pscustomobject]@{
         Address = '00c39f00'
-        Module = '_gapscan'
+        Module = 'PKCOneShotQueue<CInstanceFinalMessage>'
         Source = '00/c3/gapscan_sub00c39f00_00c39f00.cpp'
         TestSource = '00/c3/gapscan_sub00c39f00_00c39f00_test.cpp'
         PassPattern = 'PASS_00c39f00'
     }
     [pscustomobject]@{
         Address = '00c3a100'
-        Module = '_gapscan'
+        Module = 'PKCOneShotQueue<CInstanceFormatMessage>'
         Source = '00/c3/gapscan_sub00c3a100_00c3a100.cpp'
         TestSource = '00/c3/gapscan_sub00c3a100_00c3a100_test.cpp'
         PassPattern = 'PASS_00c3a100'
     }
     [pscustomobject]@{
         Address = '00c3a300'
-        Module = '_gapscan'
+        Module = 'PKCOneShotQueue<CInstanceFrameMessage>'
         Source = '00/c3/gapscan_sub00c3a300_00c3a300.cpp'
         TestSource = '00/c3/gapscan_sub00c3a300_00c3a300_test.cpp'
         PassPattern = 'PASS_00c3a300'
     }
     [pscustomobject]@{
         Address = '00c3a510'
-        Module = '_gapscan'
+        Module = 'PKCOneShotQueue<SInstanceStartMessage>'
         Source = '00/c3/gapscan_sub00c3a510_00c3a510.cpp'
         TestSource = '00/c3/gapscan_sub00c3a510_00c3a510_test.cpp'
         PassPattern = 'PASS_00c3a510'
     }
     [pscustomobject]@{
         Address = '00c3a6f0'
-        Module = '_gapscan'
+        Module = 'PKCOneShotQueue<CInstanceStopMessage>'
         Source = '00/c3/gapscan_sub00c3a6f0_00c3a6f0.cpp'
         TestSource = '00/c3/gapscan_sub00c3a6f0_00c3a6f0_test.cpp'
         PassPattern = 'PASS_00c3a6f0'
     }
     [pscustomobject]@{
         Address = '00c3c5b0'
-        Module = '_gapscan'
+        Module = 'CCodaRefCounter'
         Source = '00/c3/gapscan_sub00c3c5b0_00c3c5b0.cpp'
         TestSource = '00/c3/gapscan_sub00c3c5b0_00c3c5b0_test.cpp'
         PassPattern = 'PASS_00c3c5b0'
@@ -107440,7 +107572,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3d990'
-        Module = '_gapscan'
+        Module = 'CCoda3DSource'
         Source = '00/c3/gapscan_sub00c3d990_00c3d990.cpp'
         TestSource = '00/c3/gapscan_sub00c3d990_00c3d990_test.cpp'
         PassPattern = 'PASS_00c3d990'
@@ -107685,21 +107817,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57400'
-        Module = '_gapscan'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/gapscan_sub00c57400_00c57400.cpp'
         TestSource = '00/c5/gapscan_sub00c57400_00c57400_test.cpp'
         PassPattern = 'PASS_00c57400'
     }
     [pscustomobject]@{
         Address = '00c59240'
-        Module = '_gapscan'
+        Module = 'CSalMixer'
         Source = '00/c5/gapscan_sub00c59240_00c59240.cpp'
         TestSource = '00/c5/gapscan_sub00c59240_00c59240_test.cpp'
         PassPattern = 'PASS_00c59240'
     }
     [pscustomobject]@{
         Address = '00c5d780'
-        Module = '_gapscan'
+        Module = 'CSalOutputMM'
         Source = '00/c5/gapscan_sub00c5d780_00c5d780.cpp'
         TestSource = '00/c5/gapscan_sub00c5d780_00c5d780_test.cpp'
         PassPattern = 'PASS_00c5d780'
@@ -107713,21 +107845,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5ee10'
-        Module = '_gapscan'
+        Module = 'CSalOutputNull'
         Source = '00/c5/gapscan_sub00c5ee10_00c5ee10.cpp'
         TestSource = '00/c5/gapscan_sub00c5ee10_00c5ee10_test.cpp'
         PassPattern = 'PASS_00c5ee10'
     }
     [pscustomobject]@{
         Address = '00c5eea0'
-        Module = '_gapscan'
+        Module = 'CSalOutputNull'
         Source = '00/c5/gapscan_sub00c5eea0_00c5eea0.cpp'
         TestSource = '00/c5/gapscan_sub00c5eea0_00c5eea0_test.cpp'
         PassPattern = 'PASS_00c5eea0'
     }
     [pscustomobject]@{
         Address = '00c5eee0'
-        Module = '_gapscan'
+        Module = 'CSalOutputNull'
         Source = '00/c5/gapscan_sub00c5eee0_00c5eee0.cpp'
         TestSource = '00/c5/gapscan_sub00c5eee0_00c5eee0_test.cpp'
         PassPattern = 'PASS_00c5eee0'
@@ -107770,14 +107902,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c73ed0'
-        Module = '_gapscan'
+        Module = 'CTestToneAudioStream'
         Source = '00/c7/gapscan_sub00c73ed0_00c73ed0.cpp'
         TestSource = '00/c7/gapscan_sub00c73ed0_00c73ed0_test.cpp'
         PassPattern = 'PASS_00c73ed0'
     }
     [pscustomobject]@{
         Address = '00c73ee0'
-        Module = '_gapscan'
+        Module = 'CTestToneAudioStream'
         Source = '00/c7/gapscan_sub00c73ee0_00c73ee0.cpp'
         TestSource = '00/c7/gapscan_sub00c73ee0_00c73ee0_test.cpp'
         PassPattern = 'PASS_00c73ee0'
@@ -116087,14 +116219,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09e40'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CStreamSoundBank>'
         Source = '00/c0/gapscan_sub00c09e40_00c09e40.cpp'
         TestSource = '00/c0/gapscan_sub00c09e40_00c09e40_test.cpp'
         PassPattern = 'PASS_00c09e40'
     }
     [pscustomobject]@{
         Address = '00c09e50'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CStreamSoundBank>'
         Source = '00/c0/gapscan_sub00c09e50_00c09e50.cpp'
         TestSource = '00/c0/gapscan_sub00c09e50_00c09e50_test.cpp'
         PassPattern = 'PASS_00c09e50'
@@ -116108,14 +116240,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a220'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CStreamSoundBank>'
         Source = '00/c0/gapscan_sub00c0a220_00c0a220.cpp'
         TestSource = '00/c0/gapscan_sub00c0a220_00c0a220_test.cpp'
         PassPattern = 'PASS_00c0a220'
     }
     [pscustomobject]@{
         Address = '00c0a410'
-        Module = '_gapscan'
+        Module = 'PKCTRItemAdapter<CStreamSoundBank>'
         Source = '00/c0/gapscan_sub00c0a410_00c0a410.cpp'
         TestSource = '00/c0/gapscan_sub00c0a410_00c0a410_test.cpp'
         PassPattern = 'PASS_00c0a410'
@@ -116241,56 +116373,56 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c151a0'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundAtmosChannel>'
         Source = '00/c1/gapscan_sub00c151a0_00c151a0.cpp'
         TestSource = '00/c1/gapscan_sub00c151a0_00c151a0_test.cpp'
         PassPattern = 'PASS_00c151a0'
     }
     [pscustomobject]@{
         Address = '00c151b0'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundAtmosChannel>'
         Source = '00/c1/gapscan_sub00c151b0_00c151b0.cpp'
         TestSource = '00/c1/gapscan_sub00c151b0_00c151b0_test.cpp'
         PassPattern = 'PASS_00c151b0'
     }
     [pscustomobject]@{
         Address = '00c152b0'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundAtmos>'
         Source = '00/c1/gapscan_sub00c152b0_00c152b0.cpp'
         TestSource = '00/c1/gapscan_sub00c152b0_00c152b0_test.cpp'
         PassPattern = 'PASS_00c152b0'
     }
     [pscustomobject]@{
         Address = '00c152c0'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundAtmos>'
         Source = '00/c1/gapscan_sub00c152c0_00c152c0.cpp'
         TestSource = '00/c1/gapscan_sub00c152c0_00c152c0_test.cpp'
         PassPattern = 'PASS_00c152c0'
     }
     [pscustomobject]@{
         Address = '00c15400'
-        Module = '_gapscan'
+        Module = 'PKCTRItemAdapter<CSoundAtmosChannel>'
         Source = '00/c1/gapscan_sub00c15400_00c15400.cpp'
         TestSource = '00/c1/gapscan_sub00c15400_00c15400_test.cpp'
         PassPattern = 'PASS_00c15400'
     }
     [pscustomobject]@{
         Address = '00c154b0'
-        Module = '_gapscan'
+        Module = 'PKCTRItemAdapter<CSoundAtmos>'
         Source = '00/c1/gapscan_sub00c154b0_00c154b0.cpp'
         TestSource = '00/c1/gapscan_sub00c154b0_00c154b0_test.cpp'
         PassPattern = 'PASS_00c154b0'
     }
     [pscustomobject]@{
         Address = '00c155d0'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>'
         Source = '00/c1/gapscan_sub00c155d0_00c155d0.cpp'
         TestSource = '00/c1/gapscan_sub00c155d0_00c155d0_test.cpp'
         PassPattern = 'PASS_00c155d0'
     }
     [pscustomobject]@{
         Address = '00c15710'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CSoundAtmos>'
         Source = '00/c1/gapscan_sub00c15710_00c15710.cpp'
         TestSource = '00/c1/gapscan_sub00c15710_00c15710_test.cpp'
         PassPattern = 'PASS_00c15710'
@@ -116311,7 +116443,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e210'
-        Module = '_gapscan'
+        Module = 'CBufferedSample'
         Source = '00/c1/gapscan_sub00c1e210_00c1e210.cpp'
         TestSource = '00/c1/gapscan_sub00c1e210_00c1e210_test.cpp'
         PassPattern = 'PASS_00c1e210'
@@ -116339,91 +116471,91 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22f40'
-        Module = 'PKCTRList<class_CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/gapscan_sub00c22f40_00c22f40.cpp'
         TestSource = '00/c2/gapscan_sub00c22f40_00c22f40_test.cpp'
         PassPattern = 'PASS_00c22f40'
     }
     [pscustomobject]@{
         Address = '00c22f50'
-        Module = 'PKCTRList<class_CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/gapscan_sub00c22f50_00c22f50.cpp'
         TestSource = '00/c2/gapscan_sub00c22f50_00c22f50_test.cpp'
         PassPattern = 'PASS_00c22f50'
     }
     [pscustomobject]@{
         Address = '00c230a0'
-        Module = 'CVtable_012b3860'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/gapscan_sub00c230a0_00c230a0.cpp'
         TestSource = '00/c2/gapscan_sub00c230a0_00c230a0_test.cpp'
         PassPattern = 'PASS_00c230a0'
     }
     [pscustomobject]@{
         Address = '00c23200'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/gapscan_sub00c23200_00c23200.cpp'
         TestSource = '00/c2/gapscan_sub00c23200_00c23200_test.cpp'
         PassPattern = 'PASS_00c23200'
     }
     [pscustomobject]@{
         Address = '00c23340'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CStreamBuffer>'
         Source = '00/c2/gapscan_sub00c23340_00c23340.cpp'
         TestSource = '00/c2/gapscan_sub00c23340_00c23340_test.cpp'
         PassPattern = 'PASS_00c23340'
     }
     [pscustomobject]@{
         Address = '00c23550'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/gapscan_sub00c23550_00c23550.cpp'
         TestSource = '00/c2/gapscan_sub00c23550_00c23550_test.cpp'
         PassPattern = 'PASS_00c23550'
     }
     [pscustomobject]@{
         Address = '00c23560'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/gapscan_sub00c23560_00c23560.cpp'
         TestSource = '00/c2/gapscan_sub00c23560_00c23560_test.cpp'
         PassPattern = 'PASS_00c23560'
     }
     [pscustomobject]@{
         Address = '00c23660'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/gapscan_sub00c23660_00c23660.cpp'
         TestSource = '00/c2/gapscan_sub00c23660_00c23660_test.cpp'
         PassPattern = 'PASS_00c23660'
     }
     [pscustomobject]@{
         Address = '00c23670'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/gapscan_sub00c23670_00c23670.cpp'
         TestSource = '00/c2/gapscan_sub00c23670_00c23670_test.cpp'
         PassPattern = 'PASS_00c23670'
     }
     [pscustomobject]@{
         Address = '00c23770'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/gapscan_sub00c23770_00c23770.cpp'
         TestSource = '00/c2/gapscan_sub00c23770_00c23770_test.cpp'
         PassPattern = 'PASS_00c23770'
     }
     [pscustomobject]@{
         Address = '00c23780'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/gapscan_sub00c23780_00c23780.cpp'
         TestSource = '00/c2/gapscan_sub00c23780_00c23780_test.cpp'
         PassPattern = 'PASS_00c23780'
     }
     [pscustomobject]@{
         Address = '00c23880'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/gapscan_sub00c23880_00c23880.cpp'
         TestSource = '00/c2/gapscan_sub00c23880_00c23880_test.cpp'
         PassPattern = 'PASS_00c23880'
     }
     [pscustomobject]@{
         Address = '00c23890'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/gapscan_sub00c23890_00c23890.cpp'
         TestSource = '00/c2/gapscan_sub00c23890_00c23890_test.cpp'
         PassPattern = 'PASS_00c23890'
@@ -116451,35 +116583,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24600'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/gapscan_sub00c24600_00c24600.cpp'
         TestSource = '00/c2/gapscan_sub00c24600_00c24600_test.cpp'
         PassPattern = 'PASS_00c24600'
     }
     [pscustomobject]@{
         Address = '00c248c0'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/gapscan_sub00c248c0_00c248c0.cpp'
         TestSource = '00/c2/gapscan_sub00c248c0_00c248c0_test.cpp'
         PassPattern = 'PASS_00c248c0'
     }
     [pscustomobject]@{
         Address = '00c249a0'
-        Module = '_gapscan'
+        Module = 'PKCTRItemAdapter<CCodaPlayback>'
         Source = '00/c2/gapscan_sub00c249a0_00c249a0.cpp'
         TestSource = '00/c2/gapscan_sub00c249a0_00c249a0_test.cpp'
         PassPattern = 'PASS_00c249a0'
     }
     [pscustomobject]@{
         Address = '00c24ac0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/gapscan_sub00c24ac0_00c24ac0.cpp'
         TestSource = '00/c2/gapscan_sub00c24ac0_00c24ac0_test.cpp'
         PassPattern = 'PASS_00c24ac0'
     }
     [pscustomobject]@{
         Address = '00c24b00'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/gapscan_sub00c24b00_00c24b00.cpp'
         TestSource = '00/c2/gapscan_sub00c24b00_00c24b00_test.cpp'
         PassPattern = 'PASS_00c24b00'
@@ -116493,42 +116625,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24fd0'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/gapscan_sub00c24fd0_00c24fd0.cpp'
         TestSource = '00/c2/gapscan_sub00c24fd0_00c24fd0_test.cpp'
         PassPattern = 'PASS_00c24fd0'
     }
     [pscustomobject]@{
         Address = '00c25c60'
-        Module = '_global'
+        Module = 'CSampleRef'
         Source = '00/c2/CInputEvent_GetKey_00c25c60.cpp'
         TestSource = '00/c2/CInputEvent_GetKey_00c25c60_test.cpp'
         PassPattern = 'PASS_00c25c60'
     }
     [pscustomobject]@{
         Address = '00c2ad20'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundResource>'
         Source = '00/c2/gapscan_sub00c2ad20_00c2ad20.cpp'
         TestSource = '00/c2/gapscan_sub00c2ad20_00c2ad20_test.cpp'
         PassPattern = 'PASS_00c2ad20'
     }
     [pscustomobject]@{
         Address = '00c2ad30'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CSoundResource>'
         Source = '00/c2/gapscan_sub00c2ad30_00c2ad30.cpp'
         TestSource = '00/c2/gapscan_sub00c2ad30_00c2ad30_test.cpp'
         PassPattern = 'PASS_00c2ad30'
     }
     [pscustomobject]@{
         Address = '00c2ae30'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/gapscan_sub00c2ae30_00c2ae30.cpp'
         TestSource = '00/c2/gapscan_sub00c2ae30_00c2ae30_test.cpp'
         PassPattern = 'PASS_00c2ae30'
     }
     [pscustomobject]@{
         Address = '00c2ae40'
-        Module = '_gapscan'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/gapscan_sub00c2ae40_00c2ae40.cpp'
         TestSource = '00/c2/gapscan_sub00c2ae40_00c2ae40_test.cpp'
         PassPattern = 'PASS_00c2ae40'
@@ -116556,7 +116688,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b130'
-        Module = '_gapscan'
+        Module = 'PKCTRItemAdapter<CResourceWorld>'
         Source = '00/c2/gapscan_sub00c2b130_00c2b130.cpp'
         TestSource = '00/c2/gapscan_sub00c2b130_00c2b130_test.cpp'
         PassPattern = 'PASS_00c2b130'
@@ -116570,21 +116702,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b300'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>'
         Source = '00/c2/gapscan_sub00c2b300_00c2b300.cpp'
         TestSource = '00/c2/gapscan_sub00c2b300_00c2b300_test.cpp'
         PassPattern = 'PASS_00c2b300'
     }
     [pscustomobject]@{
         Address = '00c2b460'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>'
         Source = '00/c2/gapscan_sub00c2b460_00c2b460.cpp'
         TestSource = '00/c2/gapscan_sub00c2b460_00c2b460_test.cpp'
         PassPattern = 'PASS_00c2b460'
     }
     [pscustomobject]@{
         Address = '00c2b5c0'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>'
         Source = '00/c2/gapscan_sub00c2b5c0_00c2b5c0.cpp'
         TestSource = '00/c2/gapscan_sub00c2b5c0_00c2b5c0_test.cpp'
         PassPattern = 'PASS_00c2b5c0'
@@ -116612,14 +116744,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c3a0'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>'
         Source = '00/c2/gapscan_sub00c2c3a0_00c2c3a0.cpp'
         TestSource = '00/c2/gapscan_sub00c2c3a0_00c2c3a0_test.cpp'
         PassPattern = 'PASS_00c2c3a0'
     }
     [pscustomobject]@{
         Address = '00c2ce30'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CSoundAtmosChannel>'
         Source = '00/c2/gapscan_sub00c2ce30_00c2ce30.cpp'
         TestSource = '00/c2/gapscan_sub00c2ce30_00c2ce30_test.cpp'
         PassPattern = 'PASS_00c2ce30'
@@ -116696,28 +116828,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ff70'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>'
         Source = '00/c2/gapscan_sub00c2ff70_00c2ff70.cpp'
         TestSource = '00/c2/gapscan_sub00c2ff70_00c2ff70_test.cpp'
         PassPattern = 'PASS_00c2ff70'
     }
     [pscustomobject]@{
         Address = '00c2ffb0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>'
         Source = '00/c2/gapscan_sub00c2ffb0_00c2ffb0.cpp'
         TestSource = '00/c2/gapscan_sub00c2ffb0_00c2ffb0_test.cpp'
         PassPattern = 'PASS_00c2ffb0'
     }
     [pscustomobject]@{
         Address = '00c300c0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c3/gapscan_sub00c300c0_00c300c0.cpp'
         TestSource = '00/c3/gapscan_sub00c300c0_00c300c0_test.cpp'
         PassPattern = 'PASS_00c300c0'
     }
     [pscustomobject]@{
         Address = '00c30100'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c3/gapscan_sub00c30100_00c30100.cpp'
         TestSource = '00/c3/gapscan_sub00c30100_00c30100_test.cpp'
         PassPattern = 'PASS_00c30100'
@@ -116745,7 +116877,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30d30'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>'
         Source = '00/c3/gapscan_sub00c30d30_00c30d30.cpp'
         TestSource = '00/c3/gapscan_sub00c30d30_00c30d30_test.cpp'
         PassPattern = 'PASS_00c30d30'
@@ -116780,14 +116912,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36a10'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>'
         Source = '00/c3/gapscan_sub00c36a10_00c36a10.cpp'
         TestSource = '00/c3/gapscan_sub00c36a10_00c36a10_test.cpp'
         PassPattern = 'PASS_00c36a10'
     }
     [pscustomobject]@{
         Address = '00c37530'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CResourceWorld>'
         Source = '00/c3/gapscan_sub00c37530_00c37530.cpp'
         TestSource = '00/c3/gapscan_sub00c37530_00c37530_test.cpp'
         PassPattern = 'PASS_00c37530'
@@ -116815,7 +116947,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c381c0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>'
         Source = '00/c3/gapscan_sub00c381c0_00c381c0.cpp'
         TestSource = '00/c3/gapscan_sub00c381c0_00c381c0_test.cpp'
         PassPattern = 'PASS_00c381c0'
@@ -116885,28 +117017,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c45380'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>'
         Source = '00/c4/gapscan_sub00c45380_00c45380.cpp'
         TestSource = '00/c4/gapscan_sub00c45380_00c45380_test.cpp'
         PassPattern = 'PASS_00c45380'
     }
     [pscustomobject]@{
         Address = '00c454b0'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CSoundResource>'
         Source = '00/c4/gapscan_sub00c454b0_00c454b0.cpp'
         TestSource = '00/c4/gapscan_sub00c454b0_00c454b0_test.cpp'
         PassPattern = 'PASS_00c454b0'
     }
     [pscustomobject]@{
         Address = '00c469f0'
-        Module = '_gapscan'
+        Module = 'PKCTRList<SRegionNode>'
         Source = '00/c4/gapscan_sub00c469f0_00c469f0.cpp'
         TestSource = '00/c4/gapscan_sub00c469f0_00c469f0_test.cpp'
         PassPattern = 'PASS_00c469f0'
     }
     [pscustomobject]@{
         Address = '00c46a00'
-        Module = '_gapscan'
+        Module = 'PKCTRList<SRegionNode>'
         Source = '00/c4/gapscan_sub00c46a00_00c46a00.cpp'
         TestSource = '00/c4/gapscan_sub00c46a00_00c46a00_test.cpp'
         PassPattern = 'PASS_00c46a00'
@@ -116962,14 +117094,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c47a30'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>'
         Source = '00/c4/gapscan_sub00c47a30_00c47a30.cpp'
         TestSource = '00/c4/gapscan_sub00c47a30_00c47a30_test.cpp'
         PassPattern = 'PASS_00c47a30'
     }
     [pscustomobject]@{
         Address = '00c47b60'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CAmbientChannel>'
         Source = '00/c4/gapscan_sub00c47b60_00c47b60.cpp'
         TestSource = '00/c4/gapscan_sub00c47b60_00c47b60_test.cpp'
         PassPattern = 'PASS_00c47b60'
@@ -117389,7 +117521,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a240'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CStreamSoundBank>'
         Source = '00/c0/gapscan_sub00c0a240_00c0a240.cpp'
         TestSource = '00/c0/gapscan_sub00c0a240_00c0a240_test.cpp'
         PassPattern = 'PASS_00c0a240'
@@ -117424,7 +117556,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15730'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CSoundAtmos>'
         Source = '00/c1/gapscan_sub00c15730_00c15730.cpp'
         TestSource = '00/c1/gapscan_sub00c15730_00c15730_test.cpp'
         PassPattern = 'PASS_00c15730'
@@ -117438,112 +117570,112 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c230c0'
-        Module = 'CVtable_012b3860'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/gapscan_sub00c230c0_00c230c0.cpp'
         TestSource = '00/c2/gapscan_sub00c230c0_00c230c0_test.cpp'
         PassPattern = 'PASS_00c230c0'
     }
     [pscustomobject]@{
         Address = '00c23360'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CStreamBuffer>'
         Source = '00/c2/gapscan_sub00c23360_00c23360.cpp'
         TestSource = '00/c2/gapscan_sub00c23360_00c23360_test.cpp'
         PassPattern = 'PASS_00c23360'
     }
     [pscustomobject]@{
         Address = '00c24ae0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/gapscan_sub00c24ae0_00c24ae0.cpp'
         TestSource = '00/c2/gapscan_sub00c24ae0_00c24ae0_test.cpp'
         PassPattern = 'PASS_00c24ae0'
     }
     [pscustomobject]@{
         Address = '00c24b20'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/gapscan_sub00c24b20_00c24b20.cpp'
         TestSource = '00/c2/gapscan_sub00c24b20_00c24b20_test.cpp'
         PassPattern = 'PASS_00c24b20'
     }
     [pscustomobject]@{
         Address = '00c2b320'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>'
         Source = '00/c2/gapscan_sub00c2b320_00c2b320.cpp'
         TestSource = '00/c2/gapscan_sub00c2b320_00c2b320_test.cpp'
         PassPattern = 'PASS_00c2b320'
     }
     [pscustomobject]@{
         Address = '00c2b480'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>'
         Source = '00/c2/gapscan_sub00c2b480_00c2b480.cpp'
         TestSource = '00/c2/gapscan_sub00c2b480_00c2b480_test.cpp'
         PassPattern = 'PASS_00c2b480'
     }
     [pscustomobject]@{
         Address = '00c2ce50'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CSoundAtmosChannel>'
         Source = '00/c2/gapscan_sub00c2ce50_00c2ce50.cpp'
         TestSource = '00/c2/gapscan_sub00c2ce50_00c2ce50_test.cpp'
         PassPattern = 'PASS_00c2ce50'
     }
     [pscustomobject]@{
         Address = '00c2ff90'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>'
         Source = '00/c2/gapscan_sub00c2ff90_00c2ff90.cpp'
         TestSource = '00/c2/gapscan_sub00c2ff90_00c2ff90_test.cpp'
         PassPattern = 'PASS_00c2ff90'
     }
     [pscustomobject]@{
         Address = '00c2ffd0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>'
         Source = '00/c2/gapscan_sub00c2ffd0_00c2ffd0.cpp'
         TestSource = '00/c2/gapscan_sub00c2ffd0_00c2ffd0_test.cpp'
         PassPattern = 'PASS_00c2ffd0'
     }
     [pscustomobject]@{
         Address = '00c300e0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c3/gapscan_sub00c300e0_00c300e0.cpp'
         TestSource = '00/c3/gapscan_sub00c300e0_00c300e0_test.cpp'
         PassPattern = 'PASS_00c300e0'
     }
     [pscustomobject]@{
         Address = '00c30120'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c3/gapscan_sub00c30120_00c30120.cpp'
         TestSource = '00/c3/gapscan_sub00c30120_00c30120_test.cpp'
         PassPattern = 'PASS_00c30120'
     }
     [pscustomobject]@{
         Address = '00c36a30'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>'
         Source = '00/c3/gapscan_sub00c36a30_00c36a30.cpp'
         TestSource = '00/c3/gapscan_sub00c36a30_00c36a30_test.cpp'
         PassPattern = 'PASS_00c36a30'
     }
     [pscustomobject]@{
         Address = '00c37550'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CResourceWorld>'
         Source = '00/c3/gapscan_sub00c37550_00c37550.cpp'
         TestSource = '00/c3/gapscan_sub00c37550_00c37550_test.cpp'
         PassPattern = 'PASS_00c37550'
     }
     [pscustomobject]@{
         Address = '00c381e0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>'
         Source = '00/c3/gapscan_sub00c381e0_00c381e0.cpp'
         TestSource = '00/c3/gapscan_sub00c381e0_00c381e0_test.cpp'
         PassPattern = 'PASS_00c381e0'
     }
     [pscustomobject]@{
         Address = '00c454d0'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CSoundResource>'
         Source = '00/c4/gapscan_sub00c454d0_00c454d0.cpp'
         TestSource = '00/c4/gapscan_sub00c454d0_00c454d0_test.cpp'
         PassPattern = 'PASS_00c454d0'
     }
     [pscustomobject]@{
         Address = '00c47b80'
-        Module = '_gapscan'
+        Module = 'PKCTRUnkeyedList<CAmbientChannel>'
         Source = '00/c4/gapscan_sub00c47b80_00c47b80.cpp'
         TestSource = '00/c4/gapscan_sub00c47b80_00c47b80_test.cpp'
         PassPattern = 'PASS_00c47b80'
@@ -117823,196 +117955,196 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c230e0'
-        Module = 'CVtable_012b3860'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/gapscan_sub00c230e0_00c230e0.cpp'
         TestSource = '00/c2/gapscan_sub00c230e0_00c230e0_test.cpp'
         PassPattern = 'PASS_00c230e0'
     }
     [pscustomobject]@{
         Address = '00c23100'
-        Module = 'CVtable_012b3860'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/gapscan_sub00c23100_00c23100.cpp'
         TestSource = '00/c2/gapscan_sub00c23100_00c23100_test.cpp'
         PassPattern = 'PASS_00c23100'
     }
     [pscustomobject]@{
         Address = '00c23240'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/gapscan_sub00c23240_00c23240.cpp'
         TestSource = '00/c2/gapscan_sub00c23240_00c23240_test.cpp'
         PassPattern = 'PASS_00c23240'
     }
     [pscustomobject]@{
         Address = '00c23260'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/gapscan_sub00c23260_00c23260.cpp'
         TestSource = '00/c2/gapscan_sub00c23260_00c23260_test.cpp'
         PassPattern = 'PASS_00c23260'
     }
     [pscustomobject]@{
         Address = '00c24640'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/gapscan_sub00c24640_00c24640.cpp'
         TestSource = '00/c2/gapscan_sub00c24640_00c24640_test.cpp'
         PassPattern = 'PASS_00c24640'
     }
     [pscustomobject]@{
         Address = '00c24660'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/gapscan_sub00c24660_00c24660.cpp'
         TestSource = '00/c2/gapscan_sub00c24660_00c24660_test.cpp'
         PassPattern = 'PASS_00c24660'
     }
     [pscustomobject]@{
         Address = '00c24900'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/gapscan_sub00c24900_00c24900.cpp'
         TestSource = '00/c2/gapscan_sub00c24900_00c24900_test.cpp'
         PassPattern = 'PASS_00c24900'
     }
     [pscustomobject]@{
         Address = '00c24920'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/gapscan_sub00c24920_00c24920.cpp'
         TestSource = '00/c2/gapscan_sub00c24920_00c24920_test.cpp'
         PassPattern = 'PASS_00c24920'
     }
     [pscustomobject]@{
         Address = '00c25010'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/gapscan_sub00c25010_00c25010.cpp'
         TestSource = '00/c2/gapscan_sub00c25010_00c25010_test.cpp'
         PassPattern = 'PASS_00c25010'
     }
     [pscustomobject]@{
         Address = '00c25030'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/gapscan_sub00c25030_00c25030.cpp'
         TestSource = '00/c2/gapscan_sub00c25030_00c25030_test.cpp'
         PassPattern = 'PASS_00c25030'
     }
     [pscustomobject]@{
         Address = '00c2b340'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>'
         Source = '00/c2/gapscan_sub00c2b340_00c2b340.cpp'
         TestSource = '00/c2/gapscan_sub00c2b340_00c2b340_test.cpp'
         PassPattern = 'PASS_00c2b340'
     }
     [pscustomobject]@{
         Address = '00c2b360'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>'
         Source = '00/c2/gapscan_sub00c2b360_00c2b360.cpp'
         TestSource = '00/c2/gapscan_sub00c2b360_00c2b360_test.cpp'
         PassPattern = 'PASS_00c2b360'
     }
     [pscustomobject]@{
         Address = '00c2b4a0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>'
         Source = '00/c2/gapscan_sub00c2b4a0_00c2b4a0.cpp'
         TestSource = '00/c2/gapscan_sub00c2b4a0_00c2b4a0_test.cpp'
         PassPattern = 'PASS_00c2b4a0'
     }
     [pscustomobject]@{
         Address = '00c2b4c0'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>'
         Source = '00/c2/gapscan_sub00c2b4c0_00c2b4c0.cpp'
         TestSource = '00/c2/gapscan_sub00c2b4c0_00c2b4c0_test.cpp'
         PassPattern = 'PASS_00c2b4c0'
     }
     [pscustomobject]@{
         Address = '00c2b600'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>'
         Source = '00/c2/gapscan_sub00c2b600_00c2b600.cpp'
         TestSource = '00/c2/gapscan_sub00c2b600_00c2b600_test.cpp'
         PassPattern = 'PASS_00c2b600'
     }
     [pscustomobject]@{
         Address = '00c2b620'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>'
         Source = '00/c2/gapscan_sub00c2b620_00c2b620.cpp'
         TestSource = '00/c2/gapscan_sub00c2b620_00c2b620_test.cpp'
         PassPattern = 'PASS_00c2b620'
     }
     [pscustomobject]@{
         Address = '00c2c3e0'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>'
         Source = '00/c2/gapscan_sub00c2c3e0_00c2c3e0.cpp'
         TestSource = '00/c2/gapscan_sub00c2c3e0_00c2c3e0_test.cpp'
         PassPattern = 'PASS_00c2c3e0'
     }
     [pscustomobject]@{
         Address = '00c2c400'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>'
         Source = '00/c2/gapscan_sub00c2c400_00c2c400.cpp'
         TestSource = '00/c2/gapscan_sub00c2c400_00c2c400_test.cpp'
         PassPattern = 'PASS_00c2c400'
     }
     [pscustomobject]@{
         Address = '00c30d70'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>'
         Source = '00/c3/gapscan_sub00c30d70_00c30d70.cpp'
         TestSource = '00/c3/gapscan_sub00c30d70_00c30d70_test.cpp'
         PassPattern = 'PASS_00c30d70'
     }
     [pscustomobject]@{
         Address = '00c30d90'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>'
         Source = '00/c3/gapscan_sub00c30d90_00c30d90.cpp'
         TestSource = '00/c3/gapscan_sub00c30d90_00c30d90_test.cpp'
         PassPattern = 'PASS_00c30d90'
     }
     [pscustomobject]@{
         Address = '00c36a50'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>'
         Source = '00/c3/gapscan_sub00c36a50_00c36a50.cpp'
         TestSource = '00/c3/gapscan_sub00c36a50_00c36a50_test.cpp'
         PassPattern = 'PASS_00c36a50'
     }
     [pscustomobject]@{
         Address = '00c36a70'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>'
         Source = '00/c3/gapscan_sub00c36a70_00c36a70.cpp'
         TestSource = '00/c3/gapscan_sub00c36a70_00c36a70_test.cpp'
         PassPattern = 'PASS_00c36a70'
     }
     [pscustomobject]@{
         Address = '00c38200'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>'
         Source = '00/c3/gapscan_sub00c38200_00c38200.cpp'
         TestSource = '00/c3/gapscan_sub00c38200_00c38200_test.cpp'
         PassPattern = 'PASS_00c38200'
     }
     [pscustomobject]@{
         Address = '00c38220'
-        Module = '_gapscan'
+        Module = 'PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>'
         Source = '00/c3/gapscan_sub00c38220_00c38220.cpp'
         TestSource = '00/c3/gapscan_sub00c38220_00c38220_test.cpp'
         PassPattern = 'PASS_00c38220'
     }
     [pscustomobject]@{
         Address = '00c453c0'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>'
         Source = '00/c4/gapscan_sub00c453c0_00c453c0.cpp'
         TestSource = '00/c4/gapscan_sub00c453c0_00c453c0_test.cpp'
         PassPattern = 'PASS_00c453c0'
     }
     [pscustomobject]@{
         Address = '00c453e0'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>'
         Source = '00/c4/gapscan_sub00c453e0_00c453e0.cpp'
         TestSource = '00/c4/gapscan_sub00c453e0_00c453e0_test.cpp'
         PassPattern = 'PASS_00c453e0'
     }
     [pscustomobject]@{
         Address = '00c47a70'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>'
         Source = '00/c4/gapscan_sub00c47a70_00c47a70.cpp'
         TestSource = '00/c4/gapscan_sub00c47a70_00c47a70_test.cpp'
         PassPattern = 'PASS_00c47a70'
     }
     [pscustomobject]@{
         Address = '00c47a90'
-        Module = '_gapscan'
+        Module = 'PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>'
         Source = '00/c4/gapscan_sub00c47a90_00c47a90.cpp'
         TestSource = '00/c4/gapscan_sub00c47a90_00c47a90_test.cpp'
         PassPattern = 'PASS_00c47a90'
@@ -118775,7 +118907,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09ea0'
-        Module = 'CVtable_012b1c00'
+        Module = 'PKCTRList<CStreamSoundBank>'
         Source = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09ea0.cpp'
         TestSource = '00/c0/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c09ea0_test.cpp'
         PassPattern = 'PASS_00c09ea0'
@@ -118845,133 +118977,133 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15200'
-        Module = 'CVtable_012b2848'
+        Module = 'PKCTRList<CSoundAtmosChannel>'
         Source = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c15200.cpp'
         TestSource = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c15200_test.cpp'
         PassPattern = 'PASS_00c15200'
     }
     [pscustomobject]@{
         Address = '00c15310'
-        Module = 'CVtable_012b2888'
+        Module = 'PKCTRList<CSoundAtmos>'
         Source = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c15310.cpp'
         TestSource = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c15310_test.cpp'
         PassPattern = 'PASS_00c15310'
     }
     [pscustomobject]@{
         Address = '00c155b0'
-        Module = 'CVtable_012b28d8'
+        Module = 'PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>'
         Source = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c155b0.cpp'
         TestSource = '00/c1/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c155b0_test.cpp'
         PassPattern = 'PASS_00c155b0'
     }
     [pscustomobject]@{
         Address = '00c22fa0'
-        Module = 'PKCTRList<class_CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22fa0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c22fa0_test.cpp'
         PassPattern = 'PASS_00c22fa0'
     }
     [pscustomobject]@{
         Address = '00c23080'
-        Module = 'CVtable_012b3860'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23080.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c23080_test.cpp'
         PassPattern = 'PASS_00c23080'
     }
     [pscustomobject]@{
         Address = '00c231e0'
-        Module = 'CVtable_012b38a8'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c231e0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c231e0_test.cpp'
         PassPattern = 'PASS_00c231e0'
     }
     [pscustomobject]@{
         Address = '00c235b0'
-        Module = 'CVtable_012b3938'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c235b0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c235b0_test.cpp'
         PassPattern = 'PASS_00c235b0'
     }
     [pscustomobject]@{
         Address = '00c236c0'
-        Module = 'CVtable_012b3978'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c236c0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c236c0_test.cpp'
         PassPattern = 'PASS_00c236c0'
     }
     [pscustomobject]@{
         Address = '00c237d0'
-        Module = 'CVtable_012b39b8'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c237d0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c237d0_test.cpp'
         PassPattern = 'PASS_00c237d0'
     }
     [pscustomobject]@{
         Address = '00c238e0'
-        Module = 'CVtable_012b39f8'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238e0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c238e0_test.cpp'
         PassPattern = 'PASS_00c238e0'
     }
     [pscustomobject]@{
         Address = '00c245e0'
-        Module = 'CVtable_012b3ac8'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c245e0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c245e0_test.cpp'
         PassPattern = 'PASS_00c245e0'
     }
     [pscustomobject]@{
         Address = '00c24740'
-        Module = 'CVtable_012b3b10'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24740.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24740_test.cpp'
         PassPattern = 'PASS_00c24740'
     }
     [pscustomobject]@{
         Address = '00c248a0'
-        Module = 'CVtable_012b3b58'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c248a0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c248a0_test.cpp'
         PassPattern = 'PASS_00c248a0'
     }
     [pscustomobject]@{
         Address = '00c24aa0'
-        Module = 'CVtable_012b3ba8'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24aa0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24aa0_test.cpp'
         PassPattern = 'PASS_00c24aa0'
     }
     [pscustomobject]@{
         Address = '00c24cf0'
-        Module = 'CVtable_012b3bf8'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24cf0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24cf0_test.cpp'
         PassPattern = 'PASS_00c24cf0'
     }
     [pscustomobject]@{
         Address = '00c24e50'
-        Module = 'CVtable_012b3c40'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24e50.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24e50_test.cpp'
         PassPattern = 'PASS_00c24e50'
     }
     [pscustomobject]@{
         Address = '00c24fb0'
-        Module = 'CVtable_012b3c88'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24fb0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c24fb0_test.cpp'
         PassPattern = 'PASS_00c24fb0'
     }
     [pscustomobject]@{
         Address = '00c2ad80'
-        Module = 'CVtable_012b4190'
+        Module = 'PKCTRList<CSoundResource>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ad80.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ad80_test.cpp'
         PassPattern = 'PASS_00c2ad80'
     }
     [pscustomobject]@{
         Address = '00c2ae90'
-        Module = 'CVtable_012b41d0'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ae90.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ae90_test.cpp'
         PassPattern = 'PASS_00c2ae90'
@@ -118985,28 +119117,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b2e0'
-        Module = 'CVtable_012b4268'
+        Module = 'PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2b2e0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2b2e0_test.cpp'
         PassPattern = 'PASS_00c2b2e0'
     }
     [pscustomobject]@{
         Address = '00c2b440'
-        Module = 'CVtable_012b42b0'
+        Module = 'PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2b440.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2b440_test.cpp'
         PassPattern = 'PASS_00c2b440'
     }
     [pscustomobject]@{
         Address = '00c2b5a0'
-        Module = 'CVtable_012b42f8'
+        Module = 'PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2b5a0.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2b5a0_test.cpp'
         PassPattern = 'PASS_00c2b5a0'
     }
     [pscustomobject]@{
         Address = '00c2b730'
-        Module = 'CVtable_012b4340'
+        Module = 'PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2b730.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2b730_test.cpp'
         PassPattern = 'PASS_00c2b730'
@@ -119020,14 +119152,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c230'
-        Module = 'CVtable_012b4510'
+        Module = 'PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2c230.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2c230_test.cpp'
         PassPattern = 'PASS_00c2c230'
     }
     [pscustomobject]@{
         Address = '00c2c380'
-        Module = 'CVtable_012b4558'
+        Module = 'PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2c380.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2c380_test.cpp'
         PassPattern = 'PASS_00c2c380'
@@ -119069,21 +119201,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ff50'
-        Module = 'CVtable_012b4a70'
+        Module = 'PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>'
         Source = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ff50.cpp'
         TestSource = '00/c2/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c2ff50_test.cpp'
         PassPattern = 'PASS_00c2ff50'
     }
     [pscustomobject]@{
         Address = '00c300a0'
-        Module = 'CVtable_012b4ab8'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c300a0.cpp'
         TestSource = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c300a0_test.cpp'
         PassPattern = 'PASS_00c300a0'
     }
     [pscustomobject]@{
         Address = '00c301f0'
-        Module = 'CVtable_012b4b00'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c301f0.cpp'
         TestSource = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c301f0_test.cpp'
         PassPattern = 'PASS_00c301f0'
@@ -119097,7 +119229,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30d10'
-        Module = 'CVtable_012b4c78'
+        Module = 'PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>'
         Source = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c30d10.cpp'
         TestSource = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c30d10_test.cpp'
         PassPattern = 'PASS_00c30d10'
@@ -119111,7 +119243,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c369f0'
-        Module = 'CVtable_012b5138'
+        Module = 'PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>'
         Source = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c369f0.cpp'
         TestSource = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c369f0_test.cpp'
         PassPattern = 'PASS_00c369f0'
@@ -119125,7 +119257,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c381a0'
-        Module = 'CVtable_012b52e0'
+        Module = 'PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>'
         Source = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c381a0.cpp'
         TestSource = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c381a0_test.cpp'
         PassPattern = 'PASS_00c381a0'
@@ -119139,7 +119271,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3af20'
-        Module = 'CVtable_012b5530'
+        Module = 'PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>'
         Source = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3af20.cpp'
         TestSource = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3af20_test.cpp'
         PassPattern = 'PASS_00c3af20'
@@ -119153,7 +119285,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b4b0'
-        Module = 'CVtable_012b5608'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3b4b0.cpp'
         TestSource = '00/c3/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c3b4b0_test.cpp'
         PassPattern = 'PASS_00c3b4b0'
@@ -119167,21 +119299,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c45360'
-        Module = 'CVtable_012b7c10'
+        Module = 'PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>'
         Source = '00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c45360.cpp'
         TestSource = '00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c45360_test.cpp'
         PassPattern = 'PASS_00c45360'
     }
     [pscustomobject]@{
         Address = '00c46a50'
-        Module = 'CVtable_012b7d68'
+        Module = 'PKCTRList<SRegionNode>'
         Source = '00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46a50.cpp'
         TestSource = '00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46a50_test.cpp'
         PassPattern = 'PASS_00c46a50'
     }
     [pscustomobject]@{
         Address = '00c46c20'
-        Module = 'CVtable_012b7db0'
+        Module = 'PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>'
         Source = '00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46c20.cpp'
         TestSource = '00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46c20_test.cpp'
         PassPattern = 'PASS_00c46c20'
@@ -119202,7 +119334,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c47a10'
-        Module = 'CVtable_012b7ef8'
+        Module = 'PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>'
         Source = '00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47a10.cpp'
         TestSource = '00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47a10_test.cpp'
         PassPattern = 'PASS_00c47a10'
@@ -121436,16 +121568,17 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c098d0'
-        Module = '_global'
+        Module = 'PKCTRList<CStreamSoundBank>'
         Source = '00/c0/CBase_CBase_00c098d0.cpp'
         TestSource = '00/c0/CBase_CBase_00c098d0_test.cpp'
         PassPattern = 'PASS_00c098d0'
     }
     [pscustomobject]@{
         Address = '00c09ad0'
-        Module = '_global'
+        Module = 'PKCBinaryDataWriterStream'
         Source = '00/c0/CBase_CBase_00c09ad0.cpp'
         TestSource = '00/c0/CBase_CBase_00c09ad0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c09ad0'
     }
     [pscustomobject]@{
@@ -121466,9 +121599,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09db0'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CStreamSoundBank>'
         Source = '00/c0/CBase_CBase_00c09db0.cpp'
         TestSource = '00/c0/CBase_CBase_00c09db0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c09db0'
     }
     [pscustomobject]@{
@@ -121481,7 +121615,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a400'
-        Module = '_global'
+        Module = 'PKCTRItemAdapter<CStreamSoundBank>'
         Source = '00/c0/CBase_CBase_00c0a400.cpp'
         TestSource = '00/c0/CBase_CBase_00c0a400_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -121492,6 +121626,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c0/CBase_CBase_00c0e580.cpp'
         TestSource = '00/c0/CBase_CBase_00c0e580_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c0e580'
     }
     [pscustomobject]@{
@@ -121517,7 +121652,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0f000'
-        Module = '_global'
+        Module = 'CFindDriverByIndex'
         Source = '00/c0/CBase_CBase_00c0f000.cpp'
         TestSource = '00/c0/CBase_CBase_00c0f000_test.cpp'
         PassPattern = 'PASS_00c0f000'
@@ -121647,35 +121782,37 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15100'
-        Module = '_global'
+        Module = 'CAtmosUpdateVisitor'
         Source = '00/c1/CBase_CBase_00c15100.cpp'
         TestSource = '00/c1/CBase_CBase_00c15100_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c15100'
     }
     [pscustomobject]@{
         Address = '00c15150'
-        Module = '_global'
+        Module = 'PKCTRList<CSoundAtmosChannel>'
         Source = '00/c1/CBase_CBase_00c15150.cpp'
         TestSource = '00/c1/CBase_CBase_00c15150_test.cpp'
         PassPattern = 'PASS_00c15150'
     }
     [pscustomobject]@{
         Address = '00c15160'
-        Module = '_global'
+        Module = 'PKCTRList<CSoundAtmos>'
         Source = '00/c1/CBase_CBase_00c15160.cpp'
         TestSource = '00/c1/CBase_CBase_00c15160_test.cpp'
         PassPattern = 'PASS_00c15160'
     }
     [pscustomobject]@{
         Address = '00c15170'
-        Module = '_global'
+        Module = 'PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>'
         Source = '00/c1/CBase_CBase_00c15170.cpp'
         TestSource = '00/c1/CBase_CBase_00c15170_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c15170'
     }
     [pscustomobject]@{
         Address = '00c153f0'
-        Module = '_global'
+        Module = 'PKCTRItemAdapter<CSoundAtmosChannel>'
         Source = '00/c1/CBase_CBase_00c153f0.cpp'
         TestSource = '00/c1/CBase_CBase_00c153f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -121683,14 +121820,15 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15440'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CSoundAtmos>'
         Source = '00/c1/CBase_CBase_00c15440.cpp'
         TestSource = '00/c1/CBase_CBase_00c15440_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c15440'
     }
     [pscustomobject]@{
         Address = '00c154a0'
-        Module = '_global'
+        Module = 'PKCTRItemAdapter<CSoundAtmos>'
         Source = '00/c1/CBase_CBase_00c154a0.cpp'
         TestSource = '00/c1/CBase_CBase_00c154a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -121705,7 +121843,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c16620'
-        Module = 'LHA::CAllocator'
+        Module = 'CDefaultAllocator'
         Source = '00/c1/CBase_CBase_00c16620.cpp'
         TestSource = '00/c1/CBase_CBase_00c16620_test.cpp'
         PassPattern = 'PASS_00c16620'
@@ -121727,16 +121865,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19f00'
-        Module = '_global'
+        Module = 'CTextEventTriggerVisitor'
         Source = '00/c1/CBase_CBase_00c19f00.cpp'
         TestSource = '00/c1/CBase_CBase_00c19f00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c19f00'
     }
     [pscustomobject]@{
         Address = '00c19f10'
-        Module = '_global'
+        Module = 'CNumericEventTriggerVisitor'
         Source = '00/c1/CBase_CBase_00c19f10.cpp'
         TestSource = '00/c1/CBase_CBase_00c19f10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c19f10'
     }
     [pscustomobject]@{
@@ -121748,7 +121888,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1b990'
-        Module = '_global'
+        Module = 'CForwardingFileManager'
         Source = '00/c1/CBase_CBase_00c1b990.cpp'
         TestSource = '00/c1/CBase_CBase_00c1b990_test.cpp'
         PassPattern = 'PASS_00c1b990'
@@ -121807,37 +121947,40 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c227b0'
-        Module = '_global'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/CBase_CBase_00c227b0.cpp'
         TestSource = '00/c2/CBase_CBase_00c227b0_test.cpp'
         PassPattern = 'PASS_00c227b0'
     }
     [pscustomobject]@{
         Address = '00c227c0'
-        Module = '_global'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/CBase_CBase_00c227c0.cpp'
         TestSource = '00/c2/CBase_CBase_00c227c0_test.cpp'
         PassPattern = 'PASS_00c227c0'
     }
     [pscustomobject]@{
         Address = '00c227d0'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/CBase_CBase_00c227d0.cpp'
         TestSource = '00/c2/CBase_CBase_00c227d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c227d0'
     }
     [pscustomobject]@{
         Address = '00c227e0'
-        Module = '_global'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/CBase_CBase_00c227e0.cpp'
         TestSource = '00/c2/CBase_CBase_00c227e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c227e0'
     }
     [pscustomobject]@{
         Address = '00c227f0'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CStreamBuffer>'
         Source = '00/c2/CBase_CBase_00c227f0.cpp'
         TestSource = '00/c2/CBase_CBase_00c227f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c227f0'
     }
     [pscustomobject]@{
@@ -121866,58 +122009,63 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22e80'
-        Module = '_global'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/CBase_CBase_00c22e80.cpp'
         TestSource = '00/c2/CBase_CBase_00c22e80_test.cpp'
         PassPattern = 'PASS_00c22e80'
     }
     [pscustomobject]@{
         Address = '00c22e90'
-        Module = '_global'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/CBase_CBase_00c22e90.cpp'
         TestSource = '00/c2/CBase_CBase_00c22e90_test.cpp'
         PassPattern = 'PASS_00c22e90'
     }
     [pscustomobject]@{
         Address = '00c22ea0'
-        Module = '_global'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/CBase_CBase_00c22ea0.cpp'
         TestSource = '00/c2/CBase_CBase_00c22ea0_test.cpp'
         PassPattern = 'PASS_00c22ea0'
     }
     [pscustomobject]@{
         Address = '00c22eb0'
-        Module = '_global'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/CBase_CBase_00c22eb0.cpp'
         TestSource = '00/c2/CBase_CBase_00c22eb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c22eb0'
     }
     [pscustomobject]@{
         Address = '00c22ec0'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/CBase_CBase_00c22ec0.cpp'
         TestSource = '00/c2/CBase_CBase_00c22ec0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c22ec0'
     }
     [pscustomobject]@{
         Address = '00c22ed0'
-        Module = '_global'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/CBase_CBase_00c22ed0.cpp'
         TestSource = '00/c2/CBase_CBase_00c22ed0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c22ed0'
     }
     [pscustomobject]@{
         Address = '00c22ee0'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/CBase_CBase_00c22ee0.cpp'
         TestSource = '00/c2/CBase_CBase_00c22ee0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c22ee0'
     }
     [pscustomobject]@{
         Address = '00c24310'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/CBase_CBase_00c24310.cpp'
         TestSource = '00/c2/CBase_CBase_00c24310_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c24310'
     }
     [pscustomobject]@{
@@ -121930,9 +122078,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c243c0'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/CBase_CBase_00c243c0.cpp'
         TestSource = '00/c2/CBase_CBase_00c243c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c243c0'
     }
     [pscustomobject]@{
@@ -121945,9 +122094,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24470'
-        Module = '_global'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/CBase_CBase_00c24470.cpp'
         TestSource = '00/c2/CBase_CBase_00c24470_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c24470'
     }
     [pscustomobject]@{
@@ -121960,7 +122110,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24990'
-        Module = '_global'
+        Module = 'PKCTRItemAdapter<CCodaPlayback>'
         Source = '00/c2/CBase_CBase_00c24990.cpp'
         TestSource = '00/c2/CBase_CBase_00c24990_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -122039,14 +122189,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2aca0'
-        Module = '_global'
+        Module = 'PKCTRList<CSoundResource>'
         Source = '00/c2/CBase_CBase_00c2aca0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2aca0_test.cpp'
         PassPattern = 'PASS_00c2aca0'
     }
     [pscustomobject]@{
         Address = '00c2acb0'
-        Module = '_global'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/CBase_CBase_00c2acb0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2acb0_test.cpp'
         PassPattern = 'PASS_00c2acb0'
@@ -122060,23 +122210,26 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2acd0'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>'
         Source = '00/c2/CBase_CBase_00c2acd0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2acd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2acd0'
     }
     [pscustomobject]@{
         Address = '00c2ace0'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>'
         Source = '00/c2/CBase_CBase_00c2ace0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2ace0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2ace0'
     }
     [pscustomobject]@{
         Address = '00c2acf0'
-        Module = '_global'
+        Module = 'PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>'
         Source = '00/c2/CBase_CBase_00c2acf0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2acf0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2acf0'
     }
     [pscustomobject]@{
@@ -122089,7 +122242,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b120'
-        Module = '_global'
+        Module = 'PKCTRItemAdapter<CResourceWorld>'
         Source = '00/c2/CBase_CBase_00c2b120.cpp'
         TestSource = '00/c2/CBase_CBase_00c2b120_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -122097,9 +122250,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b170'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>'
         Source = '00/c2/CBase_CBase_00c2b170.cpp'
         TestSource = '00/c2/CBase_CBase_00c2b170_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2b170'
     }
     [pscustomobject]@{
@@ -122112,23 +122266,26 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2bee0'
-        Module = '_global'
+        Module = 'CEmitterDeactivateVisitor'
         Source = '00/c2/CBase_CBase_00c2bee0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2bee0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2bee0'
     }
     [pscustomobject]@{
         Address = '00c2bf30'
-        Module = '_global'
+        Module = 'CEmitterCreateEntryVisitor'
         Source = '00/c2/CBase_CBase_00c2bf30.cpp'
         TestSource = '00/c2/CBase_CBase_00c2bf30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2bf30'
     }
     [pscustomobject]@{
         Address = '00c2bf60'
-        Module = '_global'
+        Module = 'CEmitterDestroyEntryVisitor'
         Source = '00/c2/CBase_CBase_00c2bf60.cpp'
         TestSource = '00/c2/CBase_CBase_00c2bf60_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2bf60'
     }
     [pscustomobject]@{
@@ -122140,16 +122297,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2bfa0'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>'
         Source = '00/c2/CBase_CBase_00c2bfa0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2bfa0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2bfa0'
     }
     [pscustomobject]@{
         Address = '00c2c0c0'
-        Module = '_global'
+        Module = 'PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>'
         Source = '00/c2/CBase_CBase_00c2c0c0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2c0c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2c0c0'
     }
     [pscustomobject]@{
@@ -122162,7 +122321,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c700'
-        Module = 'CScriptRoot'
+        Module = 'LHA::CAtmos'
         Source = '00/c2/CBase_CBase_00c2c700.cpp'
         TestSource = '00/c2/CBase_CBase_00c2c700_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -122170,14 +122329,15 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2cd40'
-        Module = '_global'
+        Module = 'CAtmosChannelUpdateVisitor'
         Source = '00/c2/CBase_CBase_00c2cd40.cpp'
         TestSource = '00/c2/CBase_CBase_00c2cd40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2cd40'
     }
     [pscustomobject]@{
         Address = '00c2cd90'
-        Module = 'PKCTRList<CEvent>'
+        Module = 'PKCTRUnkeyedList<CSoundAtmosChannel>'
         Source = '00/c2/CBase_CBase_00c2cd90.cpp'
         TestSource = '00/c2/CBase_CBase_00c2cd90_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -122250,30 +122410,34 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f3b0'
-        Module = '_global'
+        Module = 'CSampleHeaderWriter'
         Source = '00/c2/CBase_CBase_00c2f3b0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2f3b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2f3b0'
     }
     [pscustomobject]@{
         Address = '00c2f3e0'
-        Module = '_global'
+        Module = 'CDriverRecordWriter'
         Source = '00/c2/CBase_CBase_00c2f3e0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2f3e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2f3e0'
     }
     [pscustomobject]@{
         Address = '00c2f410'
-        Module = '_global'
+        Module = 'CEventRecordWriter'
         Source = '00/c2/CBase_CBase_00c2f410.cpp'
         TestSource = '00/c2/CBase_CBase_00c2f410_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2f410'
     }
     [pscustomobject]@{
         Address = '00c2f970'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>'
         Source = '00/c2/CBase_CBase_00c2f970.cpp'
         TestSource = '00/c2/CBase_CBase_00c2f970_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2f970'
     }
     [pscustomobject]@{
@@ -122286,9 +122450,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2fbc0'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c2/CBase_CBase_00c2fbc0.cpp'
         TestSource = '00/c2/CBase_CBase_00c2fbc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2fbc0'
     }
     [pscustomobject]@{
@@ -122301,9 +122466,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2fe10'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c2/CBase_CBase_00c2fe10.cpp'
         TestSource = '00/c2/CBase_CBase_00c2fe10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2fe10'
     }
     [pscustomobject]@{
@@ -122331,9 +122497,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30bd0'
-        Module = '_global'
+        Module = 'PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>'
         Source = '00/c3/CBase_CBase_00c30bd0.cpp'
         TestSource = '00/c3/CBase_CBase_00c30bd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c30bd0'
     }
     [pscustomobject]@{
@@ -122353,21 +122520,22 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c31e80'
-        Module = '_global'
+        Module = 'IDataStream'
         Source = '00/c3/CBase_CBase_00c31e80.cpp'
         TestSource = '00/c3/CBase_CBase_00c31e80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c31e80'
     }
     [pscustomobject]@{
         Address = '00c33040'
-        Module = '_global'
+        Module = 'CDefaultAudioFile'
         Source = '00/c3/CBase_CBase_00c33040.cpp'
         TestSource = '00/c3/CBase_CBase_00c33040_test.cpp'
         PassPattern = 'PASS_00c33040'
     }
     [pscustomobject]@{
         Address = '00c330e0'
-        Module = '_global'
+        Module = 'CForwardingAudioFile'
         Source = '00/c3/CBase_CBase_00c330e0.cpp'
         TestSource = '00/c3/CBase_CBase_00c330e0_test.cpp'
         PassPattern = 'PASS_00c330e0'
@@ -122389,23 +122557,26 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c366d0'
-        Module = '_global'
+        Module = 'CAmbientEmitterUpdateVisitor'
         Source = '00/c3/CBase_CBase_00c366d0.cpp'
         TestSource = '00/c3/CBase_CBase_00c366d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c366d0'
     }
     [pscustomobject]@{
         Address = '00c36730'
-        Module = '_global'
+        Module = 'CEmitterClearCellsVisitor'
         Source = '00/c3/CBase_CBase_00c36730.cpp'
         TestSource = '00/c3/CBase_CBase_00c36730_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c36730'
     }
     [pscustomobject]@{
         Address = '00c36760'
-        Module = '_global'
+        Module = 'CEmitterAddCellVisitor'
         Source = '00/c3/CBase_CBase_00c36760.cpp'
         TestSource = '00/c3/CBase_CBase_00c36760_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c36760'
     }
     [pscustomobject]@{
@@ -122417,9 +122588,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c368b0'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>'
         Source = '00/c3/CBase_CBase_00c368b0.cpp'
         TestSource = '00/c3/CBase_CBase_00c368b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c368b0'
     }
     [pscustomobject]@{
@@ -122432,23 +122604,26 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37360'
-        Module = '_global'
+        Module = 'CGridRestartVisitor'
         Source = '00/c3/CBase_CBase_00c37360.cpp'
         TestSource = '00/c3/CBase_CBase_00c37360_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c37360'
     }
     [pscustomobject]@{
         Address = '00c37390'
-        Module = '_global'
+        Module = 'CGridBeginVisitor'
         Source = '00/c3/CBase_CBase_00c37390.cpp'
         TestSource = '00/c3/CBase_CBase_00c37390_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c37390'
     }
     [pscustomobject]@{
         Address = '00c373d0'
-        Module = '_global'
+        Module = 'CGridEndVisitor'
         Source = '00/c3/CBase_CBase_00c373d0.cpp'
         TestSource = '00/c3/CBase_CBase_00c373d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c373d0'
     }
     [pscustomobject]@{
@@ -122469,23 +122644,26 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37460'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CResourceWorld>'
         Source = '00/c3/CBase_CBase_00c37460.cpp'
         TestSource = '00/c3/CBase_CBase_00c37460_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c37460'
     }
     [pscustomobject]@{
         Address = '00c37ec0'
-        Module = '_global'
+        Module = 'CAmbientSourceUpdateVisitor'
         Source = '00/c3/CBase_CBase_00c37ec0.cpp'
         TestSource = '00/c3/CBase_CBase_00c37ec0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c37ec0'
     }
     [pscustomobject]@{
         Address = '00c37f10'
-        Module = '_global'
+        Module = 'CCreateEntryVisitor'
         Source = '00/c3/CBase_CBase_00c37f10.cpp'
         TestSource = '00/c3/CBase_CBase_00c37f10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c37f10'
     }
     [pscustomobject]@{
@@ -122497,9 +122675,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38060'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>'
         Source = '00/c3/CBase_CBase_00c38060.cpp'
         TestSource = '00/c3/CBase_CBase_00c38060_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c38060'
     }
     [pscustomobject]@{
@@ -122512,7 +122691,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38330'
-        Module = 'CDateAndTime'
+        Module = 'CEmitterKey'
         Source = '00/c3/CDateAndTime_CDateAndTime_00c38330.cpp'
         TestSource = '00/c3/CDateAndTime_CDateAndTime_00c38330_test.cpp'
         PassPattern = 'PASS_00c38330'
@@ -122540,9 +122719,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3ade0'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>'
         Source = '00/c3/CBase_CBase_00c3ade0.cpp'
         TestSource = '00/c3/CBase_CBase_00c3ade0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3ade0'
     }
     [pscustomobject]@{
@@ -122569,9 +122749,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b370'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/CBase_CBase_00c3b370.cpp'
         TestSource = '00/c3/CBase_CBase_00c3b370_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c3b370'
     }
     [pscustomobject]@{
@@ -122634,9 +122815,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c45070'
-        Module = '_global'
+        Module = 'CAmbientVolumeVisitor'
         Source = '00/c4/CBase_CBase_00c45070.cpp'
         TestSource = '00/c4/CBase_CBase_00c45070_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c45070'
     }
     [pscustomobject]@{
@@ -122656,9 +122838,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c45210'
-        Module = '_global'
+        Module = 'PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>'
         Source = '00/c4/CBase_CBase_00c45210.cpp'
         TestSource = '00/c4/CBase_CBase_00c45210_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c45210'
     }
     [pscustomobject]@{
@@ -122671,9 +122854,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c452c0'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CSoundResource>'
         Source = '00/c4/CBase_CBase_00c452c0.cpp'
         TestSource = '00/c4/CBase_CBase_00c452c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c452c0'
     }
     [pscustomobject]@{
@@ -122686,16 +122870,17 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c469c0'
-        Module = '_global'
+        Module = 'PKCTRList<SRegionNode>'
         Source = '00/c4/CBase_CBase_00c469c0.cpp'
         TestSource = '00/c4/CBase_CBase_00c469c0_test.cpp'
         PassPattern = 'PASS_00c469c0'
     }
     [pscustomobject]@{
         Address = '00c46ae0'
-        Module = '_global'
+        Module = 'PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>'
         Source = '00/c4/CBase_CBase_00c46ae0.cpp'
         TestSource = '00/c4/CBase_CBase_00c46ae0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c46ae0'
     }
     [pscustomobject]@{
@@ -122746,9 +122931,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c47820'
-        Module = '_global'
+        Module = 'PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>'
         Source = '00/c4/CBase_CBase_00c47820.cpp'
         TestSource = '00/c4/CBase_CBase_00c47820_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c47820'
     }
     [pscustomobject]@{
@@ -122761,9 +122947,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c478d0'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CAmbientChannel>'
         Source = '00/c4/CBase_CBase_00c478d0.cpp'
         TestSource = '00/c4/CBase_CBase_00c478d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c478d0'
     }
     [pscustomobject]@{
@@ -122805,14 +122992,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57ef0'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_CMixBuffer_00c57ef0.cpp'
         TestSource = '00/c5/CMixBuffer_CMixBuffer_00c57ef0_test.cpp'
         PassPattern = '00c57ef0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c592c0'
-        Module = 'CLimiter'
+        Module = 'CSalLimiter'
         Source = '00/c5/CLimiter_CLimiter_00c592c0.cpp'
         TestSource = '00/c5/CLimiter_CLimiter_00c592c0_test.cpp'
         PassPattern = '00c592c0_TEST PASS'
@@ -123312,42 +123499,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c39ef0'
-        Module = '_gapscan'
+        Module = 'PKCOneShotQueue<CInstanceFinalMessage>'
         Source = '00/c3/gapscan_sub00c39ef0_00c39ef0.cpp'
         TestSource = '00/c3/gapscan_sub00c39ef0_00c39ef0_test.cpp'
         PassPattern = 'PASS_00c39ef0'
     }
     [pscustomobject]@{
         Address = '00c3a0f0'
-        Module = '_gapscan'
+        Module = 'PKCOneShotQueue<CInstanceFormatMessage>'
         Source = '00/c3/gapscan_sub00c3a0f0_00c3a0f0.cpp'
         TestSource = '00/c3/gapscan_sub00c3a0f0_00c3a0f0_test.cpp'
         PassPattern = 'PASS_00c3a0f0'
     }
     [pscustomobject]@{
         Address = '00c3a2f0'
-        Module = '_gapscan'
+        Module = 'PKCOneShotQueue<CInstanceFrameMessage>'
         Source = '00/c3/gapscan_sub00c3a2f0_00c3a2f0.cpp'
         TestSource = '00/c3/gapscan_sub00c3a2f0_00c3a2f0_test.cpp'
         PassPattern = 'PASS_00c3a2f0'
     }
     [pscustomobject]@{
         Address = '00c3a500'
-        Module = '_gapscan'
+        Module = 'PKCOneShotQueue<SInstanceStartMessage>'
         Source = '00/c3/gapscan_sub00c3a500_00c3a500.cpp'
         TestSource = '00/c3/gapscan_sub00c3a500_00c3a500_test.cpp'
         PassPattern = 'PASS_00c3a500'
     }
     [pscustomobject]@{
         Address = '00c3a6e0'
-        Module = '_gapscan'
+        Module = 'PKCOneShotQueue<CInstanceStopMessage>'
         Source = '00/c3/gapscan_sub00c3a6e0_00c3a6e0.cpp'
         TestSource = '00/c3/gapscan_sub00c3a6e0_00c3a6e0_test.cpp'
         PassPattern = 'PASS_00c3a6e0'
     }
     [pscustomobject]@{
         Address = '00c5d600'
-        Module = '_gapscan'
+        Module = 'CSalOutputMM'
         Source = '00/c5/gapscan_sub00c5d600_00c5d600.cpp'
         TestSource = '00/c5/gapscan_sub00c5d600_00c5d600_test.cpp'
         PassPattern = 'PASS_00c5d600'
@@ -123782,7 +123969,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c44b50'
-        Module = '_global'
+        Module = 'CAmbientEmitter'
         Source = '00/c4/global_InputEventCheckKeyAndGetFrames_00c44b50.cpp'
         TestSource = '00/c4/global_InputEventCheckKeyAndGetFrames_00c44b50_test.cpp'
         PassPattern = 'INPUT_EVENT_CHECK_PASS'
@@ -124815,14 +125002,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004db771'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EQuestCardPrerequisite const, long>>'
         Source = '00/4d/global_Alloc24ByteStruct_004db771.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct_004db771_test.cpp'
         PassPattern = 'ALLOC22_004db771_PASS'
     }
     [pscustomobject]@{
         Address = '004db7be'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EClothingSuitPart const, long>>'
         Source = '00/4d/global_Alloc24ByteStruct2_004db7be.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct2_004db7be_test.cpp'
         PassPattern = 'ALLOC22_004db7be_PASS'
@@ -124851,14 +125038,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004db8d7'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<long const, CComboMultiplierData>>'
         Source = '00/4d/global_Alloc40ByteStruct_004db8d7.cpp'
         TestSource = '00/4d/global_Alloc40ByteStruct_004db8d7_test.cpp'
         PassPattern = 'ALLOC22_004db8d7_PASS'
     }
     [pscustomobject]@{
         Address = '004db8fb'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>'
         Source = '00/4d/global_Alloc32ByteStruct_004db8fb.cpp'
         TestSource = '00/4d/global_Alloc32ByteStruct_004db8fb_test.cpp'
         PassPattern = 'ALLOC22_004db8fb_PASS'
@@ -125313,14 +125500,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd0ee'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EQuestCardPrerequisite, std::pair<EQuestCardPrerequisite const, long>, std::_Select1st<std::pair<EQuestCardPrerequisite const, long>>, std::less<EQuestCardPrerequisite>>'
         Source = '00/4d/global_CopyBackBufferToTextureInitSurface1_004dd0ee.cpp'
         TestSource = '00/4d/global_CopyBackBufferToTextureInitSurface1_004dd0ee_test.cpp'
         PassPattern = 'LISTINIT_004dd0ee_PASS'
     }
     [pscustomobject]@{
         Address = '004dd12f'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EClothingSuitPart, std::pair<EClothingSuitPart const, long>, std::_Select1st<std::pair<EClothingSuitPart const, long>>, std::less<EClothingSuitPart>>'
         Source = '00/4d/global_CopyBackBufferToTextureInitSurface2_004dd12f.cpp'
         TestSource = '00/4d/global_CopyBackBufferToTextureInitSurface2_004dd12f_test.cpp'
         PassPattern = 'LISTINIT_004dd12f_PASS'
@@ -125348,14 +125535,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd233'
-        Module = '_global'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CComboMultiplierData>, std::_Select1st<std::pair<long const, CComboMultiplierData>>, std::less<long>>'
         Source = '00/4d/global_TextureFormatHandler04_004dd233.cpp'
         TestSource = '00/4d/global_TextureFormatHandler04_004dd233_test.cpp'
         PassPattern = 'LISTINIT_004dd233_PASS'
     }
     [pscustomobject]@{
         Address = '004dd25d'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, CHeroStatIncreaseData>, std::_Select1st<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>, std::less<EDamageAttribute>>'
         Source = '00/4d/global_TextureFormatHandler05_004dd25d.cpp'
         TestSource = '00/4d/global_TextureFormatHandler05_004dd25d_test.cpp'
         PassPattern = 'LISTINIT_004dd25d_PASS'
@@ -128305,7 +128492,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0e950'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CScriptHost_FindGroup_00c0e950.cpp'
         TestSource = '00/c0/CScriptHost_FindGroup_00c0e950_test.cpp'
         PassPattern = '00c0e950_TEST PASS'
@@ -128543,35 +128730,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0066106d'
-        Module = '_global'
+        Module = 'CTCVillage'
         Source = '00/66/global_InvokeOnSelf006603a0_0066106d.cpp'
         TestSource = '00/66/global_InvokeOnSelf006603a0_0066106d_test.cpp'
         PassPattern = '0066106d_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0066107f'
-        Module = '_global'
+        Module = 'CTCVillage'
         Source = '00/66/global_InvokeOnSelf006603dd_0066107f.cpp'
         TestSource = '00/66/global_InvokeOnSelf006603dd_0066107f_test.cpp'
         PassPattern = '0066107f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00661091'
-        Module = '_global'
+        Module = 'CTCVillage'
         Source = '00/66/global_InvokeOnSelf0066041a_00661091.cpp'
         TestSource = '00/66/global_InvokeOnSelf0066041a_00661091_test.cpp'
         PassPattern = '00661091_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006610a3'
-        Module = '_global'
+        Module = 'CTCVillage'
         Source = '00/66/global_InvokeOnSelf00660457_006610a3.cpp'
         TestSource = '00/66/global_InvokeOnSelf00660457_006610a3_test.cpp'
         PassPattern = '006610a3_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006610b5'
-        Module = '_global'
+        Module = 'CTCVillage'
         Source = '00/66/global_InvokeOnSelf00660494_006610b5.cpp'
         TestSource = '00/66/global_InvokeOnSelf00660494_006610b5_test.cpp'
         PassPattern = '006610b5_TEST PASS'
@@ -128700,6 +128887,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/69/global_GetNameCARRYTHINGREMOVE_006922e0.cpp'
         TestSource = '00/69/global_GetNameCARRYTHINGREMOVE_006922e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006922e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -134221,9 +134409,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3d970'
-        Module = 'CVtable_012b5ab0'
+        Module = 'CCoda3DSource'
         Source = '00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970.cpp'
         TestSource = '00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3d970_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3d970_TEST PASS'
     }
     [pscustomobject]@{
@@ -134236,16 +134425,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f660'
-        Module = 'C3DAnimationUtil'
+        Module = 'CSalMixerLimiterMMX'
         Source = '00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3f660.cpp'
         TestSource = '00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3f660_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '00c3f660_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3f7b0'
-        Module = 'C3DAnimationUtil'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3f7b0.cpp'
         TestSource = '00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3f7b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '00c3f7b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -134322,7 +134513,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c573e0'
-        Module = 'CVtable_012b8e20'
+        Module = 'CSalOutputOpenALReverb'
         Source = '00/c5/C3DAnimationUtil_C3DAnimationUtil_00c573e0.cpp'
         TestSource = '00/c5/C3DAnimationUtil_C3DAnimationUtil_00c573e0_test.cpp'
         PassPattern = '00c573e0_TEST PASS'
@@ -139887,7 +140078,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0f010'
-        Module = 'CVtable_012b2238'
+        Module = 'CDriverVisitor'
         Source = '00/c0/CVtable012b2238_ScalarDeletingDestructor_00c0f010.cpp'
         TestSource = '00/c0/CVtable012b2238_ScalarDeletingDestructor_00c0f010_test.cpp'
         PassPattern = '00c0f010_TEST PASS'
@@ -139901,9 +140092,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c147b0'
-        Module = 'CVtable_012b2828'
+        Module = 'LHA::CMixerConfiguration'
         Source = '00/c1/CVtable012b2828_ScalarDeletingDestructor_00c147b0.cpp'
         TestSource = '00/c1/CVtable012b2828_ScalarDeletingDestructor_00c147b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c147b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -139979,16 +140171,17 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2bf10'
-        Module = 'CVtable_012b44a8'
+        Module = 'CEmitterVisitor'
         Source = '00/c2/CVtable012b44a8_ScalarDeletingDestructor_00c2bf10.cpp'
         TestSource = '00/c2/CVtable012b44a8_ScalarDeletingDestructor_00c2bf10_test.cpp'
         PassPattern = '00c2bf10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2c710'
-        Module = 'CVtable_012b463c'
+        Module = 'LHA::CAtmos'
         Source = '00/c2/CVtable012b463c_ScalarDeletingDestructor_00c2c710.cpp'
         TestSource = '00/c2/CVtable012b463c_ScalarDeletingDestructor_00c2c710_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c2c710_TEST PASS'
     }
     [pscustomobject]@{
@@ -140000,14 +140193,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f440'
-        Module = 'CVtable_012b4964'
+        Module = 'CSampleHeaderVisitor'
         Source = '00/c2/CVtable012b4964_ScalarDeletingDestructor_00c2f440.cpp'
         TestSource = '00/c2/CVtable012b4964_ScalarDeletingDestructor_00c2f440_test.cpp'
         PassPattern = '00c2f440_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2f460'
-        Module = 'CVtable_012b496c'
+        Module = 'CDriverRecordVisitor'
         Source = '00/c2/CVtable012b496c_ScalarDeletingDestructor_00c2f460.cpp'
         TestSource = '00/c2/CVtable012b496c_ScalarDeletingDestructor_00c2f460_test.cpp'
         PassPattern = '00c2f460_TEST PASS'
@@ -140021,21 +140214,22 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c31e90'
-        Module = 'CVtable_012b4e00'
+        Module = 'IDataStream'
         Source = '00/c3/CVtable012b4e00_ScalarDeletingDestructor_00c31e90.cpp'
         TestSource = '00/c3/CVtable012b4e00_ScalarDeletingDestructor_00c31e90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c31e90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c33000'
-        Module = 'CVtable_012b4f38'
+        Module = 'CAudioFile'
         Source = '00/c3/CVtable012b4f38_ScalarDeletingDestructor_00c33000.cpp'
         TestSource = '00/c3/CVtable012b4f38_ScalarDeletingDestructor_00c33000_test.cpp'
         PassPattern = '00c33000_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c37ef0'
-        Module = 'CVtable_012b527c'
+        Module = 'CAmbientSourceVisitor'
         Source = '00/c3/CVtable012b527c_ScalarDeletingDestructor_00c37ef0.cpp'
         TestSource = '00/c3/CVtable012b527c_ScalarDeletingDestructor_00c37ef0_test.cpp'
         PassPattern = '00c37ef0_TEST PASS'
@@ -140380,7 +140574,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09860'
-        Module = 'CVtable_012b1aa0'
+        Module = 'PKSerialiseCWriter'
         Source = '00/c0/CVtable012b1aa0_ScalarDeletingDestructor_00c09860.cpp'
         TestSource = '00/c0/CVtable012b1aa0_ScalarDeletingDestructor_00c09860_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -140391,6 +140585,7 @@ $catalog = @(
         Module = 'CVtable_012b221c'
         Source = '00/c0/CVtable012b221c_ScalarDeletingDestructor_00c0e590.cpp'
         TestSource = '00/c0/CVtable012b221c_ScalarDeletingDestructor_00c0e590_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c0e590_TEST PASS'
     }
     [pscustomobject]@{
@@ -140417,14 +140612,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f480'
-        Module = 'CVtable_012b4974'
+        Module = 'CEventRecordVisitor'
         Source = '00/c2/CVtable012b4974_ScalarDeletingDestructor_00c2f480.cpp'
         TestSource = '00/c2/CVtable012b4974_ScalarDeletingDestructor_00c2f480_test.cpp'
         PassPattern = '00c2f480_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c36700'
-        Module = 'CVtable_012b50c4'
+        Module = 'CAmbientEmitterVisitor'
         Source = '00/c3/CVtable012b50c4_ScalarDeletingDestructor_00c36700.cpp'
         TestSource = '00/c3/CVtable012b50c4_ScalarDeletingDestructor_00c36700_test.cpp'
         PassPattern = '00c36700_TEST PASS'
@@ -140453,7 +140648,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c595a0'
-        Module = 'CVtable_012b8f64'
+        Module = 'CSalLimiter'
         Source = '00/c5/CVtable012b8f64_ScalarDeletingDestructor_00c595a0.cpp'
         TestSource = '00/c5/CVtable012b8f64_ScalarDeletingDestructor_00c595a0_test.cpp'
         PassPattern = '00c595a0_TEST PASS'
@@ -140740,7 +140935,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00add0e0'
-        Module = 'CFile'
+        Module = 'LHA::CFile'
         Source = '00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp'
         TestSource = '00/ad/CFile_ScalarDeletingDestructor_00add0e0_test.cpp'
         PassPattern = '00add0e0_TEST PASS'
@@ -144310,7 +144505,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121f740'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/21/staticinit_gCCharString013bafcc_0121f740.cpp'
         TestSource = '01/21/staticinit_gCCharString013bafcc_0121f740_test.cpp'
         PassPattern = '0121f740_TEST PASS'
@@ -144975,7 +145170,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121a040'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/21/staticinit_gCStatic012289b0012289b0_0121a040.cpp'
         TestSource = '01/21/staticinit_gCStatic012289b0012289b0_0121a040_test.cpp'
         PassPattern = '0121a040_TEST PASS'
@@ -145010,35 +145205,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121a430'
-        Module = '_static_init'
+        Module = 'CTBaseSingletonNoDefaultAlloc<CQuestManager>'
         Source = '01/21/staticinit_gCStatic01228ca001228ca0_0121a430.cpp'
         TestSource = '01/21/staticinit_gCStatic01228ca001228ca0_0121a430_test.cpp'
         PassPattern = '0121a430_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0121ae20'
-        Module = '_static_init'
+        Module = 'CTCInventoryItem'
         Source = '01/21/staticinit_gCStatic0122903001229030_0121ae20.cpp'
         TestSource = '01/21/staticinit_gCStatic0122903001229030_0121ae20_test.cpp'
         PassPattern = '0121ae20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0121ae30'
-        Module = '_static_init'
+        Module = 'CTCInventoryItem'
         Source = '01/21/staticinit_gCStatic0122906001229060_0121ae30.cpp'
         TestSource = '01/21/staticinit_gCStatic0122906001229060_0121ae30_test.cpp'
         PassPattern = '0121ae30_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0121ae80'
-        Module = '_static_init'
+        Module = 'CAnimationEntry'
         Source = '01/21/staticinit_gCStatic0122912001229120_0121ae80.cpp'
         TestSource = '01/21/staticinit_gCStatic0122912001229120_0121ae80_test.cpp'
         PassPattern = '0121ae80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0121dfb0'
-        Module = '_static_init'
+        Module = 'CPhysicalPrimitiveInit'
         Source = '01/21/staticinit_gCStatic0122921001229210_0121dfb0.cpp'
         TestSource = '01/21/staticinit_gCStatic0122921001229210_0121dfb0_test.cpp'
         PassPattern = '0121dfb0_TEST PASS'
@@ -145052,14 +145247,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121e0b0'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/21/staticinit_gCStatic0122934001229340_0121e0b0.cpp'
         TestSource = '01/21/staticinit_gCStatic0122934001229340_0121e0b0_test.cpp'
         PassPattern = '0121e0b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0121e180'
-        Module = '_static_init'
+        Module = 'CTBaseSingleton<CSkeletalMorphResourceManager>'
         Source = '01/21/staticinit_gCStatic0122940001229400_0121e180.cpp'
         TestSource = '01/21/staticinit_gCStatic0122940001229400_0121e180_test.cpp'
         PassPattern = '0121e180_TEST PASS'
@@ -145080,14 +145275,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121e440'
-        Module = '_static_init'
+        Module = 'NAnimationEvents'
         Source = '01/21/staticinit_gCStatic0122956001229560_0121e440.cpp'
         TestSource = '01/21/staticinit_gCStatic0122956001229560_0121e440_test.cpp'
         PassPattern = '0121e440_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0121e450'
-        Module = '_static_init'
+        Module = 'NAnimationEvents'
         Source = '01/21/staticinit_gCStatic012295a0012295a0_0121e450.cpp'
         TestSource = '01/21/staticinit_gCStatic012295a0012295a0_0121e450_test.cpp'
         PassPattern = '0121e450_TEST PASS'
@@ -145108,7 +145303,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121ed80'
-        Module = '_static_init'
+        Module = 'CTCCreatureModeManager::CModeBase'
         Source = '01/21/staticinit_gCStatic01229a100122ffcc_0121ed80.cpp'
         TestSource = '01/21/staticinit_gCStatic01229a100122ffcc_0121ed80_test.cpp'
         PassPattern = '0121ed80_TEST PASS'
@@ -145192,7 +145387,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01224290'
-        Module = '_static_init'
+        Module = 'CTexture'
         Source = '01/22/staticinit_gCStatic0122aa000122aa00_01224290.cpp'
         TestSource = '01/22/staticinit_gCStatic0122aa000122aa00_01224290_test.cpp'
         PassPattern = '01224290_TEST PASS'
@@ -145248,14 +145443,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '012244e0'
-        Module = '_static_init'
+        Module = 'NParticleEngine'
         Source = '01/22/staticinit_gCStatic0122ac300122ac30_012244e0.cpp'
         TestSource = '01/22/staticinit_gCStatic0122ac300122ac30_012244e0_test.cpp'
         PassPattern = '012244e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '012248d0'
-        Module = '_static_init'
+        Module = 'CEngineClothSimulationMeshBase'
         Source = '01/22/staticinit_gCStatic0122ad800122ad80_012248d0.cpp'
         TestSource = '01/22/staticinit_gCStatic0122ad800122ad80_012248d0_test.cpp'
         PassPattern = '012248d0_TEST PASS'
@@ -145402,7 +145597,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01223d20'
-        Module = '_static_init'
+        Module = 'CThreadedFile'
         Source = '01/22/staticinit_gCThreadedFileManager013bc870_01223d20.cpp'
         TestSource = '01/22/staticinit_gCThreadedFileManager013bc870_01223d20_test.cpp'
         PassPattern = '01223d20_TEST PASS'
@@ -148129,7 +148324,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c34710'
-        Module = 'CVtable_012b4f9c'
+        Module = 'StreamReader'
         Source = '00/c3/CVtable012b4f9c_ScalarDeletingDestructor_00c34710.cpp'
         TestSource = '00/c3/CVtable012b4f9c_ScalarDeletingDestructor_00c34710_test.cpp'
         PassPattern = '00c34710_TEST PASS'
@@ -148564,7 +148759,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c14d70'
-        Module = '_unattributed'
+        Module = 'CAtmosUpdateVisitor'
         Source = '00/c1/unattributed_sub00c14d70_00c14d70.cpp'
         TestSource = '00/c1/unattributed_sub00c14d70_00c14d70_test.cpp'
         PassPattern = '00c14d70_TEST PASS'
@@ -148592,7 +148787,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c740'
-        Module = '_unattributed'
+        Module = 'CAtmosChannelUpdateVisitor'
         Source = '00/c2/unattributed_sub00c2c740_00c2c740.cpp'
         TestSource = '00/c2/unattributed_sub00c2c740_00c2c740_test.cpp'
         PassPattern = '00c2c740_TEST PASS'
@@ -148613,14 +148808,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36c80'
-        Module = '_unattributed'
+        Module = 'CGridRestartVisitor'
         Source = '00/c3/unattributed_sub00c36c80_00c36c80.cpp'
         TestSource = '00/c3/unattributed_sub00c36c80_00c36c80_test.cpp'
         PassPattern = '00c36c80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c36ca0'
-        Module = '_unattributed'
+        Module = 'CGridEndVisitor'
         Source = '00/c3/unattributed_sub00c36ca0_00c36ca0.cpp'
         TestSource = '00/c3/unattributed_sub00c36ca0_00c36ca0_test.cpp'
         PassPattern = '00c36ca0_TEST PASS'
@@ -148781,7 +148976,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121a6d0'
-        Module = '_static_init'
+        Module = 'NUISystem::CHoverable'
         Source = '01/21/staticinit_glist013b8ad4_0121a6d0.cpp'
         TestSource = '01/21/staticinit_glist013b8ad4_0121a6d0_test.cpp'
         PassPattern = '0121a6d0_TEST PASS'
@@ -148837,7 +149032,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121ae40'
-        Module = '_static_init'
+        Module = 'CAnimationEntry'
         Source = '01/21/staticinit_gtree013b8c1c_0121ae40.cpp'
         TestSource = '01/21/staticinit_gtree013b8c1c_0121ae40_test.cpp'
         PassPattern = '0121ae40_TEST PASS'
@@ -148851,7 +149046,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121e070'
-        Module = '_static_init'
+        Module = 'CCreatureActionBase'
         Source = '01/21/staticinit_gtree013ba8c8_0121e070.cpp'
         TestSource = '01/21/staticinit_gtree013ba8c8_0121e070_test.cpp'
         PassPattern = '0121e070_TEST PASS'
@@ -148879,14 +149074,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121f1a0'
-        Module = '_static_init'
+        Module = 'CTCAIScratchpad'
         Source = '01/21/staticinit_gtree013bae50_0121f1a0.cpp'
         TestSource = '01/21/staticinit_gtree013bae50_0121f1a0_test.cpp'
         PassPattern = '0121f1a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0121f1e0'
-        Module = '_static_init'
+        Module = 'CTCAIScratchpad'
         Source = '01/21/staticinit_gtree013bae5c_0121f1e0.cpp'
         TestSource = '01/21/staticinit_gtree013bae5c_0121f1e0_test.cpp'
         PassPattern = '0121f1e0_TEST PASS'
@@ -149173,7 +149368,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121a110'
-        Module = '_static_init'
+        Module = '_global'
         Source = '01/21/staticinit_gCStatic01228a5001228a50_0121a110.cpp'
         TestSource = '01/21/staticinit_gCStatic01228a5001228a50_0121a110_test.cpp'
         PassPattern = '0121a110_TEST PASS'
@@ -154314,14 +154509,15 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c08d20'
-        Module = 'CVtable_012b1b40'
+        Module = 'PKCBinaryDataWriterStream'
         Source = '00/c0/CVtable012b1b40_CVtable012b1b40_00c08d20.cpp'
         TestSource = '00/c0/CVtable012b1b40_CVtable012b1b40_00c08d20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c08d20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1b950'
-        Module = 'CVtable_012b3224'
+        Module = 'CForwardingFileManager'
         Source = '00/c1/CVtable012b3224_CVtable012b3224_00c1b950.cpp'
         TestSource = '00/c1/CVtable012b3224_CVtable012b3224_00c1b950_test.cpp'
         PassPattern = '00c1b950_TEST PASS'
@@ -154352,16 +154548,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2bc60'
-        Module = 'CVtable_012b44b8'
+        Module = 'CEmitterCreateEntryVisitor'
         Source = '00/c2/CVtable012b44b8_CVtable012b44b8_00c2bc60.cpp'
         TestSource = '00/c2/CVtable012b44b8_CVtable012b44b8_00c2bc60_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c2bc60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2bc80'
-        Module = 'CVtable_012b44c0'
+        Module = 'CEmitterDestroyEntryVisitor'
         Source = '00/c2/CVtable012b44c0_CVtable012b44c0_00c2bc80.cpp'
         TestSource = '00/c2/CVtable012b44c0_CVtable012b44c0_00c2bc80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c2bc80_TEST PASS'
     }
     [pscustomobject]@{
@@ -154374,16 +154572,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c362d0'
-        Module = 'CVtable_012b50e4'
+        Module = 'CEmitterAddCellVisitor'
         Source = '00/c3/CVtable012b50e4_CVtable012b50e4_00c362d0.cpp'
         TestSource = '00/c3/CVtable012b50e4_CVtable012b50e4_00c362d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c362d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c36d60'
-        Module = 'CVtable_012b51d0'
+        Module = 'CGridBeginVisitor'
         Source = '00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp'
         TestSource = '00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c36d60_TEST PASS'
     }
     [pscustomobject]@{
@@ -154396,9 +154596,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37bd0'
-        Module = 'CVtable_012b528c'
+        Module = 'CCreateEntryVisitor'
         Source = '00/c3/CVtable012b528c_CVtable012b528c_00c37bd0.cpp'
         TestSource = '00/c3/CVtable012b528c_CVtable012b528c_00c37bd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c37bd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -154561,7 +154762,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01228bf0'
-        Module = '_global'
+        Module = 'CGameJoystickManager'
         Source = '01/22/global_Release013b89a0_01228bf0.cpp'
         TestSource = '01/22/global_Release013b89a0_01228bf0_test.cpp'
         PassPattern = '01228bf0_TEST PASS'
@@ -154596,14 +154797,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01229560'
-        Module = '_global'
+        Module = 'NAnimationEvents'
         Source = '01/22/global_Release013babb4_01229560.cpp'
         TestSource = '01/22/global_Release013babb4_01229560_test.cpp'
         PassPattern = '01229560_TEST PASS'
     }
     [pscustomobject]@{
         Address = '012295a0'
-        Module = '_global'
+        Module = 'NAnimationEvents'
         Source = '01/22/global_Release013babbc_012295a0.cpp'
         TestSource = '01/22/global_Release013babbc_012295a0_test.cpp'
         PassPattern = '012295a0_TEST PASS'
@@ -154659,7 +154860,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122aa00'
-        Module = '_global'
+        Module = 'CTexture'
         Source = '01/22/global_Release013cb4fc_0122aa00.cpp'
         TestSource = '01/22/global_Release013cb4fc_0122aa00_test.cpp'
         PassPattern = '0122aa00_TEST PASS'
@@ -154687,7 +154888,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122ac30'
-        Module = '_global'
+        Module = 'NParticleEngine'
         Source = '01/22/global_Release013d2e2c_0122ac30.cpp'
         TestSource = '01/22/global_Release013d2e2c_0122ac30_test.cpp'
         PassPattern = '0122ac30_TEST PASS'
@@ -157448,7 +157649,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a160'
-        Module = 'CVtable_012b1c98'
+        Module = 'CSoundSystemList'
         Source = '00/c0/CVtable012b1c98_CVtable012b1c98_00c0a160.cpp'
         TestSource = '00/c0/CVtable012b1c98_CVtable012b1c98_00c0a160_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157488,7 +157689,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c154f0'
-        Module = 'CVtable_012b28d8'
+        Module = 'CSoundAtmosBankChannelList'
         Source = '00/c1/CVtable012b28d8_CVtable012b28d8_00c154f0.cpp'
         TestSource = '00/c1/CVtable012b28d8_CVtable012b28d8_00c154f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157496,7 +157697,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15950'
-        Module = 'CVtable_012b29b0'
+        Module = 'CSoundAtmosList'
         Source = '00/c1/CVtable012b29b0_CVtable012b29b0_00c15950.cpp'
         TestSource = '00/c1/CVtable012b29b0_CVtable012b29b0_00c15950_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157504,7 +157705,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22ef0'
-        Module = 'CVtable_012b3860'
+        Module = 'CIdleBufferList'
         Source = '00/c2/CVtable012b3860_CVtable012b3860_00c22ef0.cpp'
         TestSource = '00/c2/CVtable012b3860_CVtable012b3860_00c22ef0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157512,7 +157713,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23120'
-        Module = 'CVtable_012b38a8'
+        Module = 'CBusyBufferList'
         Source = '00/c2/CVtable012b38a8_CVtable012b38a8_00c23120.cpp'
         TestSource = '00/c2/CVtable012b38a8_CVtable012b38a8_00c23120_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157520,7 +157721,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23280'
-        Module = 'CVtable_012b38f0'
+        Module = 'CLoadingBufferList'
         Source = '00/c2/CVtable012b38f0_CVtable012b38f0_00c23280.cpp'
         TestSource = '00/c2/CVtable012b38f0_CVtable012b38f0_00c23280_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157528,7 +157729,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24520'
-        Module = 'CVtable_012b3ac8'
+        Module = 'CEventPriorityList'
         Source = '00/c2/CVtable012b3ac8_CVtable012b3ac8_00c24520.cpp'
         TestSource = '00/c2/CVtable012b3ac8_CVtable012b3ac8_00c24520_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157536,7 +157737,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24680'
-        Module = 'CVtable_012b3b10'
+        Module = 'CListeningEventList'
         Source = '00/c2/CVtable012b3b10_CVtable012b3b10_00c24680.cpp'
         TestSource = '00/c2/CVtable012b3b10_CVtable012b3b10_00c24680_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157544,7 +157745,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c247e0'
-        Module = 'CVtable_012b3b58'
+        Module = 'CPlaybackPriorityList'
         Source = '00/c2/CVtable012b3b58_CVtable012b3b58_00c247e0.cpp'
         TestSource = '00/c2/CVtable012b3b58_CVtable012b3b58_00c247e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157552,7 +157753,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c249e0'
-        Module = 'CVtable_012b3ba8'
+        Module = 'CCachedBufferList'
         Source = '00/c2/CVtable012b3ba8_CVtable012b3ba8_00c249e0.cpp'
         TestSource = '00/c2/CVtable012b3ba8_CVtable012b3ba8_00c249e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157560,7 +157761,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25280'
-        Module = 'CVtable_012b3ec8'
+        Module = 'CPooledResourceList'
         Source = '00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25280.cpp'
         TestSource = '00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25280_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157568,7 +157769,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25320'
-        Module = 'CVtable_012b3f10'
+        Module = 'CSoundControlList'
         Source = '00/c2/CVtable012b3f10_CVtable012b3f10_00c25320.cpp'
         TestSource = '00/c2/CVtable012b3f10_CVtable012b3f10_00c25320_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157576,7 +157777,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c253c0'
-        Module = 'CVtable_012b3f58'
+        Module = 'CEventSampleList'
         Source = '00/c2/CVtable012b3f58_CVtable012b3f58_00c253c0.cpp'
         TestSource = '00/c2/CVtable012b3f58_CVtable012b3f58_00c253c0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157584,7 +157785,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b220'
-        Module = 'CVtable_012b4268'
+        Module = 'CResourceSoundList'
         Source = '00/c2/CVtable012b4268_CVtable012b4268_00c2b220.cpp'
         TestSource = '00/c2/CVtable012b4268_CVtable012b4268_00c2b220_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157592,7 +157793,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b380'
-        Module = 'CVtable_012b42b0'
+        Module = 'CResourceKeyIndex'
         Source = '00/c2/CVtable012b42b0_CVtable012b42b0_00c2b380.cpp'
         TestSource = '00/c2/CVtable012b42b0_CVtable012b42b0_00c2b380_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157600,7 +157801,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b4e0'
-        Module = 'CVtable_012b42f8'
+        Module = 'CResourceOwnerIndex'
         Source = '00/c2/CVtable012b42f8_CVtable012b42f8_00c2b4e0.cpp'
         TestSource = '00/c2/CVtable012b42f8_CVtable012b42f8_00c2b4e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157608,7 +157809,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b940'
-        Module = 'CVtable_012b4460'
+        Module = 'CGridCursorList'
         Source = '00/c2/CVtable012b4460_CVtable012b4460_00c2b940.cpp'
         TestSource = '00/c2/CVtable012b4460_CVtable012b4460_00c2b940_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157616,7 +157817,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c170'
-        Module = 'CVtable_012b4510'
+        Module = 'CEmitterKeyIndex'
         Source = '00/c2/CVtable012b4510_CVtable012b4510_00c2c170.cpp'
         TestSource = '00/c2/CVtable012b4510_CVtable012b4510_00c2c170_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157624,7 +157825,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c4d0'
-        Module = 'CVtable_012b45e8'
+        Module = 'CEmitterSourceIndex'
         Source = '00/c2/CVtable012b45e8_CVtable012b45e8_00c2c4d0.cpp'
         TestSource = '00/c2/CVtable012b45e8_CVtable012b45e8_00c2c4d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157632,7 +157833,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2d030'
-        Module = 'CEventContainer'
+        Module = 'CSoundAtmosChannelList'
         Source = '00/c2/CVtable012b46b8_CVtable012b46b8_00c2d030.cpp'
         TestSource = '00/c2/CVtable012b46b8_CVtable012b46b8_00c2d030_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157648,7 +157849,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c302b0'
-        Module = 'CVtable_012b4b48'
+        Module = 'CSampleHeaderList'
         Source = '00/c3/CVtable012b4b48_CVtable012b4b48_00c302b0.cpp'
         TestSource = '00/c3/CVtable012b4b48_CVtable012b4b48_00c302b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157656,7 +157857,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30300'
-        Module = 'CVtable_012b4b90'
+        Module = 'CDriverRecordList'
         Source = '00/c3/CVtable012b4b90_CVtable012b4b90_00c30300.cpp'
         TestSource = '00/c3/CVtable012b4b90_CVtable012b4b90_00c30300_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157664,7 +157865,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30350'
-        Module = 'CVtable_012b4bd8'
+        Module = 'CEventRecordList'
         Source = '00/c3/CVtable012b4bd8_CVtable012b4bd8_00c30350.cpp'
         TestSource = '00/c3/CVtable012b4bd8_CVtable012b4bd8_00c30350_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157672,7 +157873,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30e20'
-        Module = 'CVtable_012b4cc0'
+        Module = 'CLoadMessageList'
         Source = '00/c3/CVtable012b4cc0_CVtable012b4cc0_00c30e20.cpp'
         TestSource = '00/c3/CVtable012b4cc0_CVtable012b4cc0_00c30e20_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157688,7 +157889,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36b00'
-        Module = 'CVtable_012b5180'
+        Module = 'CAllocationRegistry'
         Source = '00/c3/CVtable012b5180_CVtable012b5180_00c36b00.cpp'
         TestSource = '00/c3/CVtable012b5180_CVtable012b5180_00c36b00_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157696,7 +157897,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37470'
-        Module = 'CVtable_012b51f0'
+        Module = 'CResourceWorldList'
         Source = '00/c3/CVtable012b51f0_CVtable012b51f0_00c37470.cpp'
         TestSource = '00/c3/CVtable012b51f0_CVtable012b51f0_00c37470_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157704,7 +157905,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c382b0'
-        Module = 'CVtable_012b5328'
+        Module = 'CAmbientSourceList'
         Source = '00/c3/CVtable012b5328_CVtable012b5328_00c382b0.cpp'
         TestSource = '00/c3/CVtable012b5328_CVtable012b5328_00c382b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157712,7 +157913,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b040'
-        Module = 'CVtable_012b5578'
+        Module = 'CDriverIndexList'
         Source = '00/c3/CVtable012b5578_CVtable012b5578_00c3b040.cpp'
         TestSource = '00/c3/CVtable012b5578_CVtable012b5578_00c3b040_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157720,7 +157921,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b5d0'
-        Module = 'CVtable_012b5650'
+        Module = 'CSampleIndexList'
         Source = '00/c3/CVtable012b5650_CVtable012b5650_00c3b5d0.cpp'
         TestSource = '00/c3/CVtable012b5650_CVtable012b5650_00c3b5d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157728,7 +157929,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c456b0'
-        Module = 'CVtable_012b7ca0'
+        Module = 'CAmbientEventList'
         Source = '00/c4/CVtable012b7ca0_CVtable012b7ca0_00c456b0.cpp'
         TestSource = '00/c4/CVtable012b7ca0_CVtable012b7ca0_00c456b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157736,7 +157937,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c45750'
-        Module = 'CVtable_012b7ce8'
+        Module = 'CAmbientSoundList'
         Source = '00/c4/CVtable012b7ce8_CVtable012b7ce8_00c45750.cpp'
         TestSource = '00/c4/CVtable012b7ce8_CVtable012b7ce8_00c45750_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157744,7 +157945,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c46d30'
-        Module = 'CVtable_012b7df8'
+        Module = 'CRegionNodeList'
         Source = '00/c4/CVtable012b7df8_CVtable012b7df8_00c46d30.cpp'
         TestSource = '00/c4/CVtable012b7df8_CVtable012b7df8_00c46d30_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157752,7 +157953,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c47d60'
-        Module = 'CVtable_012b7f88'
+        Module = 'CAmbientTriggerList'
         Source = '00/c4/CVtable012b7f88_CVtable012b7f88_00c47d60.cpp'
         TestSource = '00/c4/CVtable012b7f88_CVtable012b7f88_00c47d60_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157760,7 +157961,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c47e00'
-        Module = 'CVtable_012b7fd0'
+        Module = 'CAmbientChannelList'
         Source = '00/c4/CVtable012b7fd0_CVtable012b7fd0_00c47e00.cpp'
         TestSource = '00/c4/CVtable012b7fd0_CVtable012b7fd0_00c47e00_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157776,7 +157977,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a3b0'
-        Module = '_unattributed'
+        Module = 'PKCTRList<CStreamSoundBank>'
         Source = '00/c0/unattributed_Call00c0a3b0_00c0a3b0.cpp'
         TestSource = '00/c0/unattributed_Call00c0a3b0_00c0a3b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157856,7 +158057,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24940'
-        Module = '_unattributed'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/unattributed_Call00c24940_00c24940.cpp'
         TestSource = '00/c2/unattributed_Call00c24940_00c24940_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -157880,7 +158081,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b0d0'
-        Module = '_unattributed'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/unattributed_Call00c2b0d0_00c2b0d0.cpp'
         TestSource = '00/c2/unattributed_Call00c2b0d0_00c2b0d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158276,7 +158477,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a660'
-        Module = 'CVtable_012b1c98'
+        Module = 'CSoundSystemList'
         Source = '00/c0/CVtable012b1c98_CVtable012b1c98_00c0a660.cpp'
         TestSource = '00/c0/CVtable012b1c98_CVtable012b1c98_00c0a660_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158316,7 +158517,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15900'
-        Module = 'CVtable_012b29b0'
+        Module = 'CSoundAtmosList'
         Source = '00/c1/CVtable012b29b0_CVtable012b29b0_00c15900.cpp'
         TestSource = '00/c1/CVtable012b29b0_CVtable012b29b0_00c15900_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158324,7 +158525,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c159a0'
-        Module = 'CVtable_012b28d8'
+        Module = 'CSoundAtmosBankChannelList'
         Source = '00/c1/CVtable012b28d8_CVtable012b28d8_00c159a0.cpp'
         TestSource = '00/c1/CVtable012b28d8_CVtable012b28d8_00c159a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158332,7 +158533,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25230'
-        Module = 'CVtable_012b3ec8'
+        Module = 'CPooledResourceList'
         Source = '00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25230.cpp'
         TestSource = '00/c2/CVtable012b3ec8_CVtable012b3ec8_00c25230_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158340,7 +158541,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c252d0'
-        Module = 'CVtable_012b3f10'
+        Module = 'CSoundControlList'
         Source = '00/c2/CVtable012b3f10_CVtable012b3f10_00c252d0.cpp'
         TestSource = '00/c2/CVtable012b3f10_CVtable012b3f10_00c252d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158348,7 +158549,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25370'
-        Module = 'CVtable_012b3f58'
+        Module = 'CEventSampleList'
         Source = '00/c2/CVtable012b3f58_CVtable012b3f58_00c25370.cpp'
         TestSource = '00/c2/CVtable012b3f58_CVtable012b3f58_00c25370_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158356,7 +158557,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25410'
-        Module = 'CVtable_012b3ac8'
+        Module = 'CEventPriorityList'
         Source = '00/c2/CVtable012b3ac8_CVtable012b3ac8_00c25410.cpp'
         TestSource = '00/c2/CVtable012b3ac8_CVtable012b3ac8_00c25410_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158364,7 +158565,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25460'
-        Module = 'CVtable_012b3b10'
+        Module = 'CListeningEventList'
         Source = '00/c2/CVtable012b3b10_CVtable012b3b10_00c25460.cpp'
         TestSource = '00/c2/CVtable012b3b10_CVtable012b3b10_00c25460_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158372,7 +158573,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c254b0'
-        Module = 'CVtable_012b3b58'
+        Module = 'CPlaybackPriorityList'
         Source = '00/c2/CVtable012b3b58_CVtable012b3b58_00c254b0.cpp'
         TestSource = '00/c2/CVtable012b3b58_CVtable012b3b58_00c254b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158380,7 +158581,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25500'
-        Module = 'CVtable_012b3ba8'
+        Module = 'CCachedBufferList'
         Source = '00/c2/CVtable012b3ba8_CVtable012b3ba8_00c25500.cpp'
         TestSource = '00/c2/CVtable012b3ba8_CVtable012b3ba8_00c25500_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158388,7 +158589,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25550'
-        Module = 'CVtable_012b3860'
+        Module = 'CIdleBufferList'
         Source = '00/c2/CVtable012b3860_CVtable012b3860_00c25550.cpp'
         TestSource = '00/c2/CVtable012b3860_CVtable012b3860_00c25550_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158396,7 +158597,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c255a0'
-        Module = 'CVtable_012b38a8'
+        Module = 'CBusyBufferList'
         Source = '00/c2/CVtable012b38a8_CVtable012b38a8_00c255a0.cpp'
         TestSource = '00/c2/CVtable012b38a8_CVtable012b38a8_00c255a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158404,7 +158605,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c255f0'
-        Module = 'CVtable_012b38f0'
+        Module = 'CLoadingBufferList'
         Source = '00/c2/CVtable012b38f0_CVtable012b38f0_00c255f0.cpp'
         TestSource = '00/c2/CVtable012b38f0_CVtable012b38f0_00c255f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158412,7 +158613,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b8f0'
-        Module = 'CVtable_012b4460'
+        Module = 'CGridCursorList'
         Source = '00/c2/CVtable012b4460_CVtable012b4460_00c2b8f0.cpp'
         TestSource = '00/c2/CVtable012b4460_CVtable012b4460_00c2b8f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158420,7 +158621,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b990'
-        Module = 'CVtable_012b4268'
+        Module = 'CResourceSoundList'
         Source = '00/c2/CVtable012b4268_CVtable012b4268_00c2b990.cpp'
         TestSource = '00/c2/CVtable012b4268_CVtable012b4268_00c2b990_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158428,7 +158629,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b9e0'
-        Module = 'CVtable_012b42b0'
+        Module = 'CResourceKeyIndex'
         Source = '00/c2/CVtable012b42b0_CVtable012b42b0_00c2b9e0.cpp'
         TestSource = '00/c2/CVtable012b42b0_CVtable012b42b0_00c2b9e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158436,7 +158637,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ba30'
-        Module = 'CVtable_012b42f8'
+        Module = 'CResourceOwnerIndex'
         Source = '00/c2/CVtable012b42f8_CVtable012b42f8_00c2ba30.cpp'
         TestSource = '00/c2/CVtable012b42f8_CVtable012b42f8_00c2ba30_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158444,7 +158645,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c480'
-        Module = 'CVtable_012b45e8'
+        Module = 'CEmitterSourceIndex'
         Source = '00/c2/CVtable012b45e8_CVtable012b45e8_00c2c480.cpp'
         TestSource = '00/c2/CVtable012b45e8_CVtable012b45e8_00c2c480_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158452,7 +158653,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c520'
-        Module = 'CVtable_012b4510'
+        Module = 'CEmitterKeyIndex'
         Source = '00/c2/CVtable012b4510_CVtable012b4510_00c2c520.cpp'
         TestSource = '00/c2/CVtable012b4510_CVtable012b4510_00c2c520_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158460,7 +158661,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2cfe0'
-        Module = 'CVtable_012b46b8'
+        Module = 'CSoundAtmosChannelList'
         Source = '00/c2/CVtable012b46b8_CVtable012b46b8_00c2cfe0.cpp'
         TestSource = '00/c2/CVtable012b46b8_CVtable012b46b8_00c2cfe0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158476,7 +158677,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30400'
-        Module = 'CVtable_012b4b48'
+        Module = 'CSampleHeaderList'
         Source = '00/c3/CVtable012b4b48_CVtable012b4b48_00c30400.cpp'
         TestSource = '00/c3/CVtable012b4b48_CVtable012b4b48_00c30400_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158484,7 +158685,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30450'
-        Module = 'CVtable_012b4b90'
+        Module = 'CDriverRecordList'
         Source = '00/c3/CVtable012b4b90_CVtable012b4b90_00c30450.cpp'
         TestSource = '00/c3/CVtable012b4b90_CVtable012b4b90_00c30450_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158492,7 +158693,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c304a0'
-        Module = 'CVtable_012b4bd8'
+        Module = 'CEventRecordList'
         Source = '00/c3/CVtable012b4bd8_CVtable012b4bd8_00c304a0.cpp'
         TestSource = '00/c3/CVtable012b4bd8_CVtable012b4bd8_00c304a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158500,7 +158701,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30dd0'
-        Module = 'CVtable_012b4cc0'
+        Module = 'CLoadMessageList'
         Source = '00/c3/CVtable012b4cc0_CVtable012b4cc0_00c30dd0.cpp'
         TestSource = '00/c3/CVtable012b4cc0_CVtable012b4cc0_00c30dd0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158508,7 +158709,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36ab0'
-        Module = 'CVtable_012b5180'
+        Module = 'CAllocationRegistry'
         Source = '00/c3/CVtable012b5180_CVtable012b5180_00c36ab0.cpp'
         TestSource = '00/c3/CVtable012b5180_CVtable012b5180_00c36ab0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158516,7 +158717,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37720'
-        Module = 'CVtable_012b51f0'
+        Module = 'CResourceWorldList'
         Source = '00/c3/CVtable012b51f0_CVtable012b51f0_00c37720.cpp'
         TestSource = '00/c3/CVtable012b51f0_CVtable012b51f0_00c37720_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158524,7 +158725,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38260'
-        Module = 'CVtable_012b5328'
+        Module = 'CAmbientSourceList'
         Source = '00/c3/CVtable012b5328_CVtable012b5328_00c38260.cpp'
         TestSource = '00/c3/CVtable012b5328_CVtable012b5328_00c38260_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158532,7 +158733,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3aff0'
-        Module = 'CVtable_012b5578'
+        Module = 'CDriverIndexList'
         Source = '00/c3/CVtable012b5578_CVtable012b5578_00c3aff0.cpp'
         TestSource = '00/c3/CVtable012b5578_CVtable012b5578_00c3aff0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158540,7 +158741,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b580'
-        Module = 'CVtable_012b5650'
+        Module = 'CSampleIndexList'
         Source = '00/c3/CVtable012b5650_CVtable012b5650_00c3b580.cpp'
         TestSource = '00/c3/CVtable012b5650_CVtable012b5650_00c3b580_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158548,7 +158749,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c45660'
-        Module = 'CVtable_012b7ca0'
+        Module = 'CAmbientEventList'
         Source = '00/c4/CVtable012b7ca0_CVtable012b7ca0_00c45660.cpp'
         TestSource = '00/c4/CVtable012b7ca0_CVtable012b7ca0_00c45660_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158556,7 +158757,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c45700'
-        Module = 'CVtable_012b7ce8'
+        Module = 'CAmbientSoundList'
         Source = '00/c4/CVtable012b7ce8_CVtable012b7ce8_00c45700.cpp'
         TestSource = '00/c4/CVtable012b7ce8_CVtable012b7ce8_00c45700_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158564,7 +158765,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c46ce0'
-        Module = 'CVtable_012b7df8'
+        Module = 'CRegionNodeList'
         Source = '00/c4/CVtable012b7df8_CVtable012b7df8_00c46ce0.cpp'
         TestSource = '00/c4/CVtable012b7df8_CVtable012b7df8_00c46ce0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158572,7 +158773,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c47d10'
-        Module = 'CVtable_012b7f88'
+        Module = 'CAmbientTriggerList'
         Source = '00/c4/CVtable012b7f88_CVtable012b7f88_00c47d10.cpp'
         TestSource = '00/c4/CVtable012b7f88_CVtable012b7f88_00c47d10_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -158580,7 +158781,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c47db0'
-        Module = 'CVtable_012b7fd0'
+        Module = 'CAmbientChannelList'
         Source = '00/c4/CVtable012b7fd0_CVtable012b7fd0_00c47db0.cpp'
         TestSource = '00/c4/CVtable012b7fd0_CVtable012b7fd0_00c47db0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -159472,28 +159673,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c26600'
-        Module = '_unattributed'
+        Module = 'CPooledResource'
         Source = '00/c2/unattributed_SetDword00c26600_00c26600.cpp'
         TestSource = '00/c2/unattributed_SetDword00c26600_00c26600_test.cpp'
         PassPattern = '00c26600_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c26620'
-        Module = '_unattributed'
+        Module = 'CPooledResource'
         Source = '00/c2/unattributed_SetDword00c26620_00c26620.cpp'
         TestSource = '00/c2/unattributed_SetDword00c26620_00c26620_test.cpp'
         PassPattern = '00c26620_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c266a0'
-        Module = '_unattributed'
+        Module = 'CPooledResource'
         Source = '00/c2/unattributed_SetDword00c266a0_00c266a0.cpp'
         TestSource = '00/c2/unattributed_SetDword00c266a0_00c266a0_test.cpp'
         PassPattern = '00c266a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c37a10'
-        Module = '_unattributed'
+        Module = 'CSoundEmitter'
         Source = '00/c3/unattributed_SetDword00c37a10_00c37a10.cpp'
         TestSource = '00/c3/unattributed_SetDword00c37a10_00c37a10_test.cpp'
         PassPattern = '00c37a10_TEST PASS'
@@ -159675,7 +159876,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c166f0'
-        Module = 'CDefaultAllocator_00c166f0'
+        Module = 'CDefaultAllocator'
         Source = '00/c1/CDefaultAllocator00c166f0_CDefaultAllocator00c166f0_00c166f0.cpp'
         TestSource = '00/c1/CDefaultAllocator00c166f0_CDefaultAllocator00c166f0_00c166f0_test.cpp'
         PassPattern = '00c166f0_TEST PASS'
@@ -159760,7 +159961,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c14d80'
-        Module = '_unattributed'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/unattributed_OnActivate00c14d80_00c14d80.cpp'
         TestSource = '00/c1/unattributed_OnActivate00c14d80_00c14d80_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -159784,7 +159985,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2bca0'
-        Module = '_unattributed'
+        Module = 'CInstanceRegistry'
         Source = '00/c2/unattributed_OnActivate00c2bca0_00c2bca0.cpp'
         TestSource = '00/c2/unattributed_OnActivate00c2bca0_00c2bca0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -159792,7 +159993,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2cb80'
-        Module = '_unattributed'
+        Module = 'CSoundAtmos'
         Source = '00/c2/unattributed_OnActivate00c2cb80_00c2cb80.cpp'
         TestSource = '00/c2/unattributed_OnActivate00c2cb80_00c2cb80_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -159840,7 +160041,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1f720'
-        Module = 'CVtable_012b3498'
+        Module = 'CKeyedItem'
         Source = '00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp'
         TestSource = '00/c1/CVtable012b3498_CVtable012b3498_00c1f720_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -159848,7 +160049,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1f7e0'
-        Module = 'CVtable_012b34bc'
+        Module = 'CKeyedRowItem'
         Source = '00/c1/CVtable012b34bc_CVtable012b34bc_00c1f7e0.cpp'
         TestSource = '00/c1/CVtable012b34bc_CVtable012b34bc_00c1f7e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -159856,7 +160057,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1f8a0'
-        Module = 'CVtable_012b34e0'
+        Module = 'CKeyedListItem'
         Source = '00/c1/CVtable012b34e0_CVtable012b34e0_00c1f8a0.cpp'
         TestSource = '00/c1/CVtable012b34e0_CVtable012b34e0_00c1f8a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -159864,7 +160065,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1f960'
-        Module = 'CVtable_012b3504'
+        Module = 'CKeyedTableItem'
         Source = '00/c1/CVtable012b3504_CVtable012b3504_00c1f960.cpp'
         TestSource = '00/c1/CVtable012b3504_CVtable012b3504_00c1f960_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -159872,7 +160073,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1fa20'
-        Module = 'CVtable_012b3528'
+        Module = 'CHashedRowItem'
         Source = '00/c1/CVtable012b3528_CVtable012b3528_00c1fa20.cpp'
         TestSource = '00/c1/CVtable012b3528_CVtable012b3528_00c1fa20_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -159880,7 +160081,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1fb00'
-        Module = 'CVtable_012b354c'
+        Module = 'CHashedListItem'
         Source = '00/c1/CVtable012b354c_CVtable012b354c_00c1fb00.cpp'
         TestSource = '00/c1/CVtable012b354c_CVtable012b354c_00c1fb00_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -159888,7 +160089,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1fbe0'
-        Module = 'CVtable_012b3570'
+        Module = 'CHashedTableItem'
         Source = '00/c1/CVtable012b3570_CVtable012b3570_00c1fbe0.cpp'
         TestSource = '00/c1/CVtable012b3570_CVtable012b3570_00c1fbe0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -160032,7 +160233,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c39290'
-        Module = '_unattributed'
+        Module = 'CInstanceFinalMailbox'
         Source = '00/c3/unattributed_CScriptEntry00c39290_00c39290.cpp'
         TestSource = '00/c3/unattributed_CScriptEntry00c39290_00c39290_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -160040,7 +160241,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c39450'
-        Module = '_unattributed'
+        Module = 'CInstanceFormatMailbox'
         Source = '00/c3/unattributed_CScriptEntry00c39450_00c39450.cpp'
         TestSource = '00/c3/unattributed_CScriptEntry00c39450_00c39450_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -160048,7 +160249,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c39610'
-        Module = '_unattributed'
+        Module = 'CInstanceFrameMailbox'
         Source = '00/c3/unattributed_CScriptEntry00c39610_00c39610.cpp'
         TestSource = '00/c3/unattributed_CScriptEntry00c39610_00c39610_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -160056,7 +160257,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c397d0'
-        Module = '_unattributed'
+        Module = 'CInstanceStartMailbox'
         Source = '00/c3/unattributed_CScriptEntry00c397d0_00c397d0.cpp'
         TestSource = '00/c3/unattributed_CScriptEntry00c397d0_00c397d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -160064,7 +160265,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c39990'
-        Module = '_unattributed'
+        Module = 'CInstanceStopMailbox'
         Source = '00/c3/unattributed_CScriptEntry00c39990_00c39990.cpp'
         TestSource = '00/c3/unattributed_CScriptEntry00c39990_00c39990_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -160096,7 +160297,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1f550'
-        Module = '_unattributed'
+        Module = 'CHashedRowItem'
         Source = '00/c1/unattributed_CVtable012b3420Derived00c1f550_00c1f550.cpp'
         TestSource = '00/c1/unattributed_CVtable012b3420Derived00c1f550_00c1f550_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -160104,7 +160305,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1f5a0'
-        Module = '_unattributed'
+        Module = 'CHashedListItem'
         Source = '00/c1/unattributed_CVtable012b3420Derived00c1f5a0_00c1f5a0.cpp'
         TestSource = '00/c1/unattributed_CVtable012b3420Derived00c1f5a0_00c1f5a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -160112,7 +160313,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1f5f0'
-        Module = '_unattributed'
+        Module = 'CHashedTableItem'
         Source = '00/c1/unattributed_CVtable012b3420Derived00c1f5f0_00c1f5f0.cpp'
         TestSource = '00/c1/unattributed_CVtable012b3420Derived00c1f5f0_00c1f5f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -160120,7 +160321,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1ff20'
-        Module = '_unattributed'
+        Module = 'CKeyedRowItem'
         Source = '00/c1/unattributed_CVtable012b3420Derived00c1ff20_00c1ff20.cpp'
         TestSource = '00/c1/unattributed_CVtable012b3420Derived00c1ff20_00c1ff20_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -160128,7 +160329,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1ff90'
-        Module = '_unattributed'
+        Module = 'CKeyedListItem'
         Source = '00/c1/unattributed_CVtable012b3420Derived00c1ff90_00c1ff90.cpp'
         TestSource = '00/c1/unattributed_CVtable012b3420Derived00c1ff90_00c1ff90_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -160136,7 +160337,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c20000'
-        Module = '_unattributed'
+        Module = 'CKeyedTableItem'
         Source = '00/c2/unattributed_CVtable012b3420Derived00c20000_00c20000.cpp'
         TestSource = '00/c2/unattributed_CVtable012b3420Derived00c20000_00c20000_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -167105,63 +167306,63 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23220'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/unattributed_LessByKeyThenAddress00c23220_00c23220.cpp'
         TestSource = '00/c2/unattributed_LessByKeyThenAddress00c23220_00c23220_test.cpp'
         PassPattern = '00c23220_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24620'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/unattributed_LessByKeyThenAddress00c24620_00c24620.cpp'
         TestSource = '00/c2/unattributed_LessByKeyThenAddress00c24620_00c24620_test.cpp'
         PassPattern = '00c24620_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c248e0'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/unattributed_LessByKeyThenAddress00c248e0_00c248e0.cpp'
         TestSource = '00/c2/unattributed_LessByKeyThenAddress00c248e0_00c248e0_test.cpp'
         PassPattern = '00c248e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24ff0'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/unattributed_LessByKeyThenAddress00c24ff0_00c24ff0.cpp'
         TestSource = '00/c2/unattributed_LessByKeyThenAddress00c24ff0_00c24ff0_test.cpp'
         PassPattern = '00c24ff0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2b5e0'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>'
         Source = '00/c2/unattributed_LessByKeyThenAddress00c2b5e0_00c2b5e0.cpp'
         TestSource = '00/c2/unattributed_LessByKeyThenAddress00c2b5e0_00c2b5e0_test.cpp'
         PassPattern = '00c2b5e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2c3c0'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>'
         Source = '00/c2/unattributed_LessByKeyThenAddress00c2c3c0_00c2c3c0.cpp'
         TestSource = '00/c2/unattributed_LessByKeyThenAddress00c2c3c0_00c2c3c0_test.cpp'
         PassPattern = '00c2c3c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c30d50'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>'
         Source = '00/c3/unattributed_LessByKeyThenAddress00c30d50_00c30d50.cpp'
         TestSource = '00/c3/unattributed_LessByKeyThenAddress00c30d50_00c30d50_test.cpp'
         PassPattern = '00c30d50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c453a0'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>'
         Source = '00/c4/unattributed_LessByKeyThenAddress00c453a0_00c453a0.cpp'
         TestSource = '00/c4/unattributed_LessByKeyThenAddress00c453a0_00c453a0_test.cpp'
         PassPattern = '00c453a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c47a50'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>'
         Source = '00/c4/unattributed_LessByKeyThenAddress00c47a50_00c47a50.cpp'
         TestSource = '00/c4/unattributed_LessByKeyThenAddress00c47a50_00c47a50_test.cpp'
         PassPattern = '00c47a50_TEST PASS'
@@ -168508,16 +168709,17 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3c590'
-        Module = 'CVtable_012b5860'
+        Module = 'CCodaRefCounter'
         Source = '00/c3/CVtable012b5860_CVtable012b5860_00c3c590.cpp'
         TestSource = '00/c3/CVtable012b5860_CVtable012b5860_00c3c590_test.cpp'
         PassPattern = '00c3c590_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3cea0'
-        Module = 'CVtable_012b5a84'
+        Module = 'CCodaEnvironment'
         Source = '00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0.cpp'
         TestSource = '00/c3/CVtable012b5a84_CVtable012b5a84_00c3cea0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3cea0_TEST PASS'
     }
     [pscustomobject]@{
@@ -168928,7 +169130,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045d57d'
-        Module = '_unattributed'
+        Module = 'CCameraManagerSetDef'
         Source = '00/45/unattributed_operator_0045d57d.cpp'
         TestSource = '00/45/unattributed_operator_0045d57d_test.cpp'
         PassPattern = '0045d57d_TEST PASS'
@@ -168998,7 +169200,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e6cc6'
-        Module = '_unattributed'
+        Module = 'CAreaOfEffectAttackDef'
         Source = '00/4e/unattributed_operator_004e6cc6.cpp'
         TestSource = '00/4e/unattributed_operator_004e6cc6_test.cpp'
         PassPattern = '004e6cc6_TEST PASS'
@@ -170044,7 +170246,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a1b0'
-        Module = '_unattributed'
+        Module = 'PKCTRUnkeyedList<CStreamSoundBank>'
         Source = '00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0a1b0_00c0a1b0.cpp'
         TestSource = '00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0a1b0_00c0a1b0_test.cpp'
         PassPattern = '00c0a1b0_TEST PASS'
@@ -170079,133 +170281,133 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15540'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>'
         Source = '00/c1/unattributed_TransferAllFromCItemCollectionOwner00c15540_00c15540.cpp'
         TestSource = '00/c1/unattributed_TransferAllFromCItemCollectionOwner00c15540_00c15540_test.cpp'
         PassPattern = '00c15540_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c156a0'
-        Module = '_unattributed'
+        Module = 'PKCTRUnkeyedList<CSoundAtmos>'
         Source = '00/c1/unattributed_TransferAllFromCItemCollectionOwner00c156a0_00c156a0.cpp'
         TestSource = '00/c1/unattributed_TransferAllFromCItemCollectionOwner00c156a0_00c156a0_test.cpp'
         PassPattern = '00c156a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23010'
-        Module = 'CVtable_012b3860'
+        Module = 'PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c23010_00c23010.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c23010_00c23010_test.cpp'
         PassPattern = '00c23010_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23170'
-        Module = 'CVtable_012b38a8'
+        Module = 'PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c23170_00c23170.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c23170_00c23170_test.cpp'
         PassPattern = '00c23170_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c232d0'
-        Module = '_unattributed'
+        Module = 'PKCTRUnkeyedList<CStreamBuffer>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c232d0_00c232d0.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c232d0_00c232d0_test.cpp'
         PassPattern = '00c232d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24570'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24570_00c24570.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24570_00c24570_test.cpp'
         PassPattern = '00c24570_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c246d0'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c246d0_00c246d0.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c246d0_00c246d0_test.cpp'
         PassPattern = '00c246d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24830'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24830_00c24830.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24830_00c24830_test.cpp'
         PassPattern = '00c24830_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24a30'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24a30_00c24a30.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24a30_00c24a30_test.cpp'
         PassPattern = '00c24a30_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24c80'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24c80_00c24c80.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24c80_00c24c80_test.cpp'
         PassPattern = '00c24c80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24de0'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24de0_00c24de0.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24de0_00c24de0_test.cpp'
         PassPattern = '00c24de0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24f40'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24f40_00c24f40.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c24f40_00c24f40_test.cpp'
         PassPattern = '00c24f40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2b270'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2b270_00c2b270.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2b270_00c2b270_test.cpp'
         PassPattern = '00c2b270_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2b3d0'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2b3d0_00c2b3d0.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2b3d0_00c2b3d0_test.cpp'
         PassPattern = '00c2b3d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2b530'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2b530_00c2b530.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2b530_00c2b530_test.cpp'
         PassPattern = '00c2b530_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2b6c0'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2b6c0_00c2b6c0.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2b6c0_00c2b6c0_test.cpp'
         PassPattern = '00c2b6c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2c1c0'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2c1c0_00c2c1c0.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2c1c0_00c2c1c0_test.cpp'
         PassPattern = '00c2c1c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2c310'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2c310_00c2c310.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2c310_00c2c310_test.cpp'
         PassPattern = '00c2c310_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2cdc0'
-        Module = '_unattributed'
+        Module = 'PKCTRUnkeyedList<CSoundAtmosChannel>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2cdc0_00c2cdc0.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2cdc0_00c2cdc0_test.cpp'
         PassPattern = '00c2cdc0_TEST PASS'
@@ -170219,98 +170421,98 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2fee0'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>'
         Source = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2fee0_00c2fee0.cpp'
         TestSource = '00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2fee0_00c2fee0_test.cpp'
         PassPattern = '00c2fee0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c30030'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<SDriverRecord, unsigned long, &SDriverRecord::GetNumber>'
         Source = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30030_00c30030.cpp'
         TestSource = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30030_00c30030_test.cpp'
         PassPattern = '00c30030_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c30180'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30180_00c30180.cpp'
         TestSource = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30180_00c30180_test.cpp'
         PassPattern = '00c30180_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c30ca0'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>'
         Source = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30ca0_00c30ca0.cpp'
         TestSource = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c30ca0_00c30ca0_test.cpp'
         PassPattern = '00c30ca0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c36980'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>'
         Source = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c36980_00c36980.cpp'
         TestSource = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c36980_00c36980_test.cpp'
         PassPattern = '00c36980_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c374c0'
-        Module = '_unattributed'
+        Module = 'PKCTRUnkeyedList<CResourceWorld>'
         Source = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c374c0_00c374c0.cpp'
         TestSource = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c374c0_00c374c0_test.cpp'
         PassPattern = '00c374c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c38130'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>'
         Source = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c38130_00c38130.cpp'
         TestSource = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c38130_00c38130_test.cpp'
         PassPattern = '00c38130_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3aeb0'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>'
         Source = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c3aeb0_00c3aeb0.cpp'
         TestSource = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c3aeb0_00c3aeb0_test.cpp'
         PassPattern = '00c3aeb0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3b440'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c3b440_00c3b440.cpp'
         TestSource = '00/c3/unattributed_TransferAllFromCItemCollectionOwner00c3b440_00c3b440_test.cpp'
         PassPattern = '00c3b440_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c452f0'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>'
         Source = '00/c4/unattributed_TransferAllFromCItemCollectionOwner00c452f0_00c452f0.cpp'
         TestSource = '00/c4/unattributed_TransferAllFromCItemCollectionOwner00c452f0_00c452f0_test.cpp'
         PassPattern = '00c452f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c45440'
-        Module = '_unattributed'
+        Module = 'PKCTRUnkeyedList<CSoundResource>'
         Source = '00/c4/unattributed_TransferAllFromCItemCollectionOwner00c45440_00c45440.cpp'
         TestSource = '00/c4/unattributed_TransferAllFromCItemCollectionOwner00c45440_00c45440_test.cpp'
         PassPattern = '00c45440_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c46bb0'
-        Module = '_unattributed'
+        Module = 'PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>'
         Source = '00/c4/unattributed_TransferAllFromCItemCollectionOwner00c46bb0_00c46bb0.cpp'
         TestSource = '00/c4/unattributed_TransferAllFromCItemCollectionOwner00c46bb0_00c46bb0_test.cpp'
         PassPattern = '00c46bb0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c479a0'
-        Module = '_unattributed'
+        Module = 'PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>'
         Source = '00/c4/unattributed_TransferAllFromCItemCollectionOwner00c479a0_00c479a0.cpp'
         TestSource = '00/c4/unattributed_TransferAllFromCItemCollectionOwner00c479a0_00c479a0_test.cpp'
         PassPattern = '00c479a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c47af0'
-        Module = '_unattributed'
+        Module = 'PKCTRUnkeyedList<CAmbientChannel>'
         Source = '00/c4/unattributed_TransferAllFromCItemCollectionOwner00c47af0_00c47af0.cpp'
         TestSource = '00/c4/unattributed_TransferAllFromCItemCollectionOwner00c47af0_00c47af0_test.cpp'
         PassPattern = '00c47af0_TEST PASS'
@@ -173346,7 +173548,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00471832'
-        Module = '_unattributed'
+        Module = 'CAnimationSet'
         Source = '00/47/unattributed_operator_00471832.cpp'
         TestSource = '00/47/unattributed_operator_00471832_test.cpp'
         PassPattern = '00471832_TEST PASS'
@@ -173552,7 +173754,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a40bd0'
-        Module = 'std::vector<std::pair<std::pair<CCharString,CCharString>,CSoundBankLH*> >'
+        Module = 'std::vector<std::pair<std::pair<CCharString,CCharString>,CSoundAtmosChannelLH*> >'
         Source = '00/a4/stdvectorstdpairstdpairCCharStringCCharStringCSoundBankLH_vector_00a40bd0.cpp'
         TestSource = '00/a4/stdvectorstdpairstdpairCCharStringCCharStringCSoundBankLH_vector_00a40bd0_test.cpp'
         PassPattern = '00a40bd0_TEST PASS'
@@ -177543,7 +177745,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '012290c0'
-        Module = '_unattributed'
+        Module = 'CAnimationEntry'
         Source = '01/22/unattributed_BinaryTreeRefcountedNodeDeleter012290c0_012290c0.cpp'
         TestSource = '01/22/unattributed_BinaryTreeRefcountedNodeDeleter012290c0_012290c0_test.cpp'
         PassPattern = '012290c0_TEST PASS'
@@ -177557,7 +177759,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '012292e0'
-        Module = '_unattributed'
+        Module = 'CCreatureActionBase'
         Source = '01/22/unattributed_CSoundPairTreeDeleter012292e0_012292e0.cpp'
         TestSource = '01/22/unattributed_CSoundPairTreeDeleter012292e0_012292e0_test.cpp'
         PassPattern = '012292e0_TEST PASS'
@@ -177585,14 +177787,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01229d00'
-        Module = '_unattributed'
+        Module = 'CTCAIScratchpad'
         Source = '01/22/unattributed_ListRecursiveDestroyDeleter201229d00_01229d00.cpp'
         TestSource = '01/22/unattributed_ListRecursiveDestroyDeleter201229d00_01229d00_test.cpp'
         PassPattern = '01229d00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '01229d60'
-        Module = '_unattributed'
+        Module = 'CTCAIScratchpad'
         Source = '01/22/unattributed_ListRecursiveDestroyDeleter301229d60_01229d60.cpp'
         TestSource = '01/22/unattributed_ListRecursiveDestroyDeleter301229d60_01229d60_test.cpp'
         PassPattern = '01229d60_TEST PASS'
@@ -182331,7 +182533,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a250'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CStreamSoundBank>'
         Source = '00/c0/global_PKCTRListErrorHandler00c0a250_00c0a250.cpp'
         TestSource = '00/c0/global_PKCTRListErrorHandler00c0a250_00c0a250_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182339,7 +182541,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0a300'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CStreamSoundBank>'
         Source = '00/c0/global_PKCTRListErrorHandler200c0a300_00c0a300.cpp'
         TestSource = '00/c0/global_PKCTRListErrorHandler200c0a300_00c0a300_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182347,7 +182549,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15740'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CSoundAtmos>'
         Source = '00/c1/global_NScriptCreatePredicateChain00c15740_00c15740.cpp'
         TestSource = '00/c1/global_NScriptCreatePredicateChain00c15740_00c15740_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182355,7 +182557,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c157f0'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CSoundAtmos>'
         Source = '00/c1/global_NScriptBuildFilterPredicate00c157f0_00c157f0.cpp'
         TestSource = '00/c1/global_NScriptBuildFilterPredicate00c157f0_00c157f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182363,7 +182565,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23370'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CStreamBuffer>'
         Source = '00/c2/global_ScriptThrowKeyAccessError00c23370_00c23370.cpp'
         TestSource = '00/c2/global_ScriptThrowKeyAccessError00c23370_00c23370_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182371,7 +182573,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23420'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CStreamBuffer>'
         Source = '00/c2/global_ScriptThrowKeyAccessError00c23420_00c23420.cpp'
         TestSource = '00/c2/global_ScriptThrowKeyAccessError00c23420_00c23420_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182379,7 +182581,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ce60'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CSoundAtmosChannel>'
         Source = '00/c2/global_PKCTRListKeyErrorHandler00c2ce60_00c2ce60.cpp'
         TestSource = '00/c2/global_PKCTRListKeyErrorHandler00c2ce60_00c2ce60_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182387,7 +182589,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2cf10'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CSoundAtmosChannel>'
         Source = '00/c2/global_PKCTRListKeyErrorHandler00c2cf10_00c2cf10.cpp'
         TestSource = '00/c2/global_PKCTRListKeyErrorHandler00c2cf10_00c2cf10_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182395,7 +182597,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37560'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CResourceWorld>'
         Source = '00/c3/global_PKCTRListKeyErrorHandler00c37560_00c37560.cpp'
         TestSource = '00/c3/global_PKCTRListKeyErrorHandler00c37560_00c37560_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182403,7 +182605,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37610'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CResourceWorld>'
         Source = '00/c3/global_PKCTRListKeyErrorHandler00c37610_00c37610.cpp'
         TestSource = '00/c3/global_PKCTRListKeyErrorHandler00c37610_00c37610_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182411,7 +182613,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c454e0'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CSoundResource>'
         Source = '00/c4/global_ScriptOnListAccessError00c454e0_00c454e0.cpp'
         TestSource = '00/c4/global_ScriptOnListAccessError00c454e0_00c454e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182419,7 +182621,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c45590'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CSoundResource>'
         Source = '00/c4/global_ScriptOnListAccessError00c45590_00c45590.cpp'
         TestSource = '00/c4/global_ScriptOnListAccessError00c45590_00c45590_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182427,7 +182629,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c47b90'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CAmbientChannel>'
         Source = '00/c4/global_ScriptOnListAccessError00c47b90_00c47b90.cpp'
         TestSource = '00/c4/global_ScriptOnListAccessError00c47b90_00c47b90_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182435,7 +182637,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c47c40'
-        Module = '_global'
+        Module = 'PKCTRUnkeyedList<CAmbientChannel>'
         Source = '00/c4/global_ScriptOnListAccessError00c47c40_00c47c40.cpp'
         TestSource = '00/c4/global_ScriptOnListAccessError00c47c40_00c47c40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182507,7 +182709,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1fcc0'
-        Module = '_unattributed'
+        Module = 'CNamedRowItem'
         Source = '00/c1/unattributed_CIntelligentPointer00c1fcc0_00c1fcc0.cpp'
         TestSource = '00/c1/unattributed_CIntelligentPointer00c1fcc0_00c1fcc0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182515,7 +182717,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1fd60'
-        Module = '_unattributed'
+        Module = 'CNamedListItem'
         Source = '00/c1/unattributed_CIntelligentPointer00c1fd60_00c1fd60.cpp'
         TestSource = '00/c1/unattributed_CIntelligentPointer00c1fd60_00c1fd60_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182523,7 +182725,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1fe00'
-        Module = '_unattributed'
+        Module = 'CNamedTableItem'
         Source = '00/c1/unattributed_CIntelligentPointer00c1fe00_00c1fe00.cpp'
         TestSource = '00/c1/unattributed_CIntelligentPointer00c1fe00_00c1fe00_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182859,7 +183061,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c200d0'
-        Module = '_unattributed'
+        Module = 'CNamedRowItem'
         Source = '00/c2/unattributed_SPair00c200d0_00c200d0.cpp'
         TestSource = '00/c2/unattributed_SPair00c200d0_00c200d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182867,7 +183069,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c20150'
-        Module = '_unattributed'
+        Module = 'CNamedListItem'
         Source = '00/c2/unattributed_SPair00c20150_00c20150.cpp'
         TestSource = '00/c2/unattributed_SPair00c20150_00c20150_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -182875,7 +183077,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c201d0'
-        Module = '_unattributed'
+        Module = 'CNamedTableItem'
         Source = '00/c2/unattributed_SPair00c201d0_00c201d0.cpp'
         TestSource = '00/c2/unattributed_SPair00c201d0_00c201d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -183023,7 +183225,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36c90'
-        Module = '_unattributed'
+        Module = 'CGridBeginVisitor'
         Source = '00/c3/unattributed_ForwardMember00c36c90_00c36c90.cpp'
         TestSource = '00/c3/unattributed_ForwardMember00c36c90_00c36c90_test.cpp'
         PassPattern = '00c36c90_TEST PASS'
@@ -184425,7 +184627,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c304f0'
-        Module = '_unattributed'
+        Module = 'CRecordList<SSampleHeader>'
         Source = '00/c3/unattributed_CTypedContainer00c304f0_00c304f0.cpp'
         TestSource = '00/c3/unattributed_CTypedContainer00c304f0_00c304f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -184433,7 +184635,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c305e0'
-        Module = '_unattributed'
+        Module = 'CRecordList<SDriverRecord>'
         Source = '00/c3/unattributed_CTypedContainer00c305e0_00c305e0.cpp'
         TestSource = '00/c3/unattributed_CTypedContainer00c305e0_00c305e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -184441,7 +184643,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c306d0'
-        Module = '_unattributed'
+        Module = 'CRecordList<CEventRecord>'
         Source = '00/c3/unattributed_CTypedContainer00c306d0_00c306d0.cpp'
         TestSource = '00/c3/unattributed_CTypedContainer00c306d0_00c306d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -184449,7 +184651,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30550'
-        Module = '_unattributed'
+        Module = 'CRecordList<SSampleHeader>'
         Source = '00/c3/unattributed_CTypedContainer00c30550_00c30550.cpp'
         TestSource = '00/c3/unattributed_CTypedContainer00c30550_00c30550_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -184457,7 +184659,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30640'
-        Module = '_unattributed'
+        Module = 'CRecordList<SDriverRecord>'
         Source = '00/c3/unattributed_CTypedContainer00c30640_00c30640.cpp'
         TestSource = '00/c3/unattributed_CTypedContainer00c30640_00c30640_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -184465,7 +184667,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30730'
-        Module = '_unattributed'
+        Module = 'CRecordList<CEventRecord>'
         Source = '00/c3/unattributed_CTypedContainer00c30730_00c30730.cpp'
         TestSource = '00/c3/unattributed_CTypedContainer00c30730_00c30730_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185008,7 +185210,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d690'
-        Module = '_unattributed'
+        Module = 'CSalOutputMM'
         Source = '00/c5/unattributed_IsBelow00c5d690_00c5d690.cpp'
         TestSource = '00/c5/unattributed_IsBelow00c5d690_00c5d690_test.cpp'
         PassPattern = '00c5d690_TEST PASS'
@@ -185248,7 +185450,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c331a0'
-        Module = 'CScriptDefinitionManager'
+        Module = 'CSalBuffer'
         Source = '00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c331a0.cpp'
         TestSource = '00/c3/CScriptDefinitionManager_CScriptDefinitionManager_00c331a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185280,7 +185482,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c33120'
-        Module = 'CVtable_012b4f74'
+        Module = 'CSalBufferBase'
         Source = '00/c3/CVtable012b4f74_CVtable012b4f74_00c33120.cpp'
         TestSource = '00/c3/CVtable012b4f74_CVtable012b4f74_00c33120_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185312,7 +185514,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3c660'
-        Module = '_unattributed'
+        Module = 'CSalBuffer'
         Source = '00/c3/unattributed_CAIStateGroupBase00c3c660_00c3c660.cpp'
         TestSource = '00/c3/unattributed_CAIStateGroupBase00c3c660_00c3c660_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185517,7 +185719,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b31d10'
-        Module = '_unattributed'
+        Module = 'CEngineInternalPrimitiveBase'
         Source = '00/b3/unattributed_StoreToGlobal0143b8e0_00b31d10.cpp'
         TestSource = '00/b3/unattributed_StoreToGlobal0143b8e0_00b31d10_test.cpp'
         PassPattern = '00b31d10_TEST PASS'
@@ -185723,7 +185925,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3abf0'
-        Module = '_unattributed'
+        Module = 'CDriverIndexMap'
         Source = '00/c3/unattributed_CSubPrimitiveList00c3abf0_00c3abf0.cpp'
         TestSource = '00/c3/unattributed_CSubPrimitiveList00c3abf0_00c3abf0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185731,7 +185933,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b180'
-        Module = '_unattributed'
+        Module = 'CSampleIndexMap'
         Source = '00/c3/unattributed_CSubPrimitiveList00c3b180_00c3b180.cpp'
         TestSource = '00/c3/unattributed_CSubPrimitiveList00c3b180_00c3b180_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185739,7 +185941,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c577b0'
-        Module = '_unattributed'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/unattributed_CActionParamCountedPointer00c577b0_00c577b0.cpp'
         TestSource = '00/c5/unattributed_CActionParamCountedPointer00c577b0_00c577b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185747,7 +185949,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5eef0'
-        Module = '_unattributed'
+        Module = 'CSalOutputNull'
         Source = '00/c5/unattributed_CActionParamCountedPointer00c5eef0_00c5eef0.cpp'
         TestSource = '00/c5/unattributed_CActionParamCountedPointer00c5eef0_00c5eef0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -185803,7 +186005,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c308f0'
-        Module = 'CThingGraphicByPassFlagState'
+        Module = 'CLoadLog'
         Source = '00/c3/CThingGraphicByPassFlagState_CThingGraphicByPassFlagState_00c308f0.cpp'
         TestSource = '00/c3/CThingGraphicByPassFlagState_CThingGraphicByPassFlagState_00c308f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -186348,7 +186550,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009825c0'
-        Module = 'CEvent_009825c0'
+        Module = 'NEntityEvents::CEventVillagerInteraction'
         Source = '00/98/CEvent009825c0_CEvent009825c0_009825c0.cpp'
         TestSource = '00/98/CEvent009825c0_CEvent009825c0_009825c0_test.cpp'
         PassPattern = '009825c0_TEST PASS'
@@ -186441,7 +186643,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4d850'
-        Module = 'CSentinelPair_00c4d850'
+        Module = 'CSalOpenALBuffer'
         Source = '00/c4/CSentinelPair00c4d850_CSentinelPair00c4d850_00c4d850.cpp'
         TestSource = '00/c4/CSentinelPair00c4d850_CSentinelPair00c4d850_00c4d850_test.cpp'
         PassPattern = '00c4d850_TEST PASS'
@@ -186483,7 +186685,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c73ef0'
-        Module = 'CVtable_012bf014'
+        Module = 'CTestToneAudioStream'
         Source = '00/c7/CVtable012bf014_CVtable012bf014_00c73ef0.cpp'
         TestSource = '00/c7/CVtable012bf014_CVtable012bf014_00c73ef0_test.cpp'
         PassPattern = '00c73ef0_TEST PASS'
@@ -186571,7 +186773,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e180'
-        Module = '_unattributed'
+        Module = 'CBufferedSample'
         Source = '00/c1/unattributed_CUIComponent00c1e180_00c1e180.cpp'
         TestSource = '00/c1/unattributed_CUIComponent00c1e180_00c1e180_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -186595,7 +186797,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d790'
-        Module = 'CCreatureAction_SummonerFlameSlice'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CCreatureActionSummonerFlameSlice_CCreatureActionSummonerFlameSlice_00c5d790.cpp'
         TestSource = '00/c5/CCreatureActionSummonerFlameSlice_CCreatureActionSummonerFlameSlice_00c5d790_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -186612,7 +186814,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0ea70'
-        Module = 'CHobbeTorrent'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CHobbeTorrent_Init_00c0ea70.cpp'
         TestSource = '00/c0/CHobbeTorrent_Init_00c0ea70_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -186749,7 +186951,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c750'
-        Module = '_unattributed'
+        Module = 'CSoundAtmos'
         Source = '00/c2/unattributed_Register00c2c750_00c2c750.cpp'
         TestSource = '00/c2/unattributed_Register00c2c750_00c2c750_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -186757,7 +186959,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38410'
-        Module = '_unattributed'
+        Module = 'CSoundAtmosChannel'
         Source = '00/c3/unattributed_Register00c38410_00c38410.cpp'
         TestSource = '00/c3/unattributed_Register00c38410_00c38410_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -186877,7 +187079,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b6b0'
-        Module = '_unattributed'
+        Module = 'CEventRecord'
         Source = '00/c3/unattributed_CTCInventoryItem00c3b6b0_00c3b6b0.cpp'
         TestSource = '00/c3/unattributed_CTCInventoryItem00c3b6b0_00c3b6b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -186909,7 +187111,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f030'
-        Module = 'CLimitedMixBuffer'
+        Module = 'CSalMixerLimiter'
         Source = '00/c3/CLimitedMixBuffer_CLimitedMixBuffer_00c3f030.cpp'
         TestSource = '00/c3/CLimitedMixBuffer_CLimitedMixBuffer_00c3f030_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -186933,7 +187135,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c14c40'
-        Module = 'CCombatActionBase'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/CCombatActionBase_Clone_00c14c40.cpp'
         TestSource = '00/c1/CCombatActionBase_Clone_00c14c40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187061,7 +187263,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0e980'
-        Module = '_unattributed'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/unattributed_Query00c0e980_00c0e980.cpp'
         TestSource = '00/c0/unattributed_Query00c0e980_00c0e980_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187077,7 +187279,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c970'
-        Module = '_unattributed'
+        Module = 'CSoundAtmos'
         Source = '00/c2/unattributed_Query00c2c970_00c2c970.cpp'
         TestSource = '00/c2/unattributed_Query00c2c970_00c2c970_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187093,7 +187295,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3efa0'
-        Module = 'CLimitedMixBuffer'
+        Module = 'CSalMixerLimiter'
         Source = '00/c3/CLimitedMixBuffer_CLimitedMixBuffer_00c3efa0.cpp'
         TestSource = '00/c3/CLimitedMixBuffer_CLimitedMixBuffer_00c3efa0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187141,7 +187343,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c16130'
-        Module = '_unattributed'
+        Module = 'CSoundPlayer'
         Source = '00/c1/unattributed_CAInputProcess00c16130_00c16130.cpp'
         TestSource = '00/c1/unattributed_CAInputProcess00c16130_00c16130_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187317,7 +187519,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36cf0'
-        Module = '_unattributed'
+        Module = 'CGridCursor'
         Source = '00/c3/unattributed_CheckThingAlive00c36cf0_00c36cf0.cpp'
         TestSource = '00/c3/unattributed_CheckThingAlive00c36cf0_00c36cf0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187325,7 +187527,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0e870'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CScriptHost_CreateDriver_00c0e870.cpp'
         TestSource = '00/c0/CScriptHost_CreateDriver_00c0e870_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187429,7 +187631,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38470'
-        Module = '_unattributed'
+        Module = 'CSoundAtmosChannel'
         Source = '00/c3/unattributed_CConstraintRepeat00c38470_00c38470.cpp'
         TestSource = '00/c3/unattributed_CConstraintRepeat00c38470_00c38470_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187437,7 +187639,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c48290'
-        Module = '_unattributed'
+        Module = 'CASyncDecoder'
         Source = '00/c4/unattributed_CAInputProcess00c48290_00c48290.cpp'
         TestSource = '00/c4/unattributed_CAInputProcess00c48290_00c48290_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187453,7 +187655,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e500'
-        Module = '_unattributed'
+        Module = 'CDriver'
         Source = '00/c1/unattributed_GetValue00c1e500_00c1e500.cpp'
         TestSource = '00/c1/unattributed_GetValue00c1e500_00c1e500_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187477,7 +187679,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c9d0'
-        Module = '_unattributed'
+        Module = 'CSoundAtmos'
         Source = '00/c2/unattributed_Query00c2c9d0_00c2c9d0.cpp'
         TestSource = '00/c2/unattributed_Query00c2c9d0_00c2c9d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187485,7 +187687,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0e8e0'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CScriptHost_CreateGroup_00c0e8e0.cpp'
         TestSource = '00/c0/CScriptHost_CreateGroup_00c0e8e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187493,7 +187695,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c148c0'
-        Module = '_unattributed'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/unattributed_Transfer00c148c0_00c148c0.cpp'
         TestSource = '00/c1/unattributed_Transfer00c148c0_00c148c0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187501,7 +187703,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19850'
-        Module = '_unattributed'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/unattributed_GetDamageValue00c19850_00c19850.cpp'
         TestSource = '00/c1/unattributed_GetDamageValue00c19850_00c19850_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187605,7 +187807,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c088d0'
-        Module = '_unattributed'
+        Module = 'CSoundSystem'
         Source = '00/c0/unattributed_ReleaseDevice00c088d0_00c088d0.cpp'
         TestSource = '00/c0/unattributed_ReleaseDevice00c088d0_00c088d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187621,7 +187823,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e6d0'
-        Module = 'CSeaQuadElement'
+        Module = 'CDriverGroup'
         Source = '00/c1/CSeaQuadElement_CSeaQuadElement_00c1e6d0.cpp'
         TestSource = '00/c1/CSeaQuadElement_CSeaQuadElement_00c1e6d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187645,7 +187847,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38600'
-        Module = 'CGuiControlTree'
+        Module = 'CSoundAtmosChannel'
         Source = '00/c3/CGuiControlTree_SelectNextEntryByName_00c38600.cpp'
         TestSource = '00/c3/CGuiControlTree_SelectNextEntryByName_00c38600_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187661,7 +187863,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c590'
-        Module = '_unattributed'
+        Module = 'CFlagOverride'
         Source = '00/c2/unattributed_GetLeafDataFromWindow00c2c590_00c2c590.cpp'
         TestSource = '00/c2/unattributed_GetLeafDataFromWindow00c2c590_00c2c590_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187669,7 +187871,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c600'
-        Module = '_unattributed'
+        Module = 'CFlagOverride'
         Source = '00/c2/unattributed_GetLeafDataFromWindow00c2c600_00c2c600.cpp'
         TestSource = '00/c2/unattributed_GetLeafDataFromWindow00c2c600_00c2c600_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187789,7 +187991,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2d3b0'
-        Module = '_unattributed'
+        Module = 'CInstanceManager'
         Source = '00/c2/unattributed_CArtResourceSet00c2d3b0_00c2d3b0.cpp'
         TestSource = '00/c2/unattributed_CArtResourceSet00c2d3b0_00c2d3b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187805,7 +188007,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15c00'
-        Module = '_unattributed'
+        Module = 'CSoundPlayer'
         Source = '00/c1/unattributed_Update00c15c00_00c15c00.cpp'
         TestSource = '00/c1/unattributed_Update00c15c00_00c15c00_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187813,7 +188015,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0e700'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CScriptHost_CreateSample_00c0e700.cpp'
         TestSource = '00/c0/CScriptHost_CreateSample_00c0e700_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -187829,7 +188031,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19d20'
-        Module = '_unattributed'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/unattributed_Query00c19d20_00c19d20.cpp'
         TestSource = '00/c1/unattributed_Query00c19d20_00c19d20_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -188117,7 +188319,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15a70'
-        Module = '_unattributed'
+        Module = 'CSoundPlayer'
         Source = '00/c1/unattributed_ApplyScaledOwnerValue_00c15a70.cpp'
         TestSource = '00/c1/unattributed_ApplyScaledOwnerValue_00c15a70_test.cpp'
         PassPattern = '00c15a70_TEST PASS'
@@ -188908,7 +189110,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15b90'
-        Module = '_unattributed'
+        Module = 'CSoundPlayer'
         Source = '00/c1/unattributed_Update00c15b90_00c15b90.cpp'
         TestSource = '00/c1/unattributed_Update00c15b90_00c15b90_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -188924,7 +189126,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19cb0'
-        Module = '_unattributed'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/unattributed_Query00c19cb0_00c19cb0.cpp'
         TestSource = '00/c1/unattributed_Query00c19cb0_00c19cb0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -188940,7 +189142,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e110'
-        Module = '_unattributed'
+        Module = 'CBufferedSample'
         Source = '00/c1/unattributed_CUIComponent00c1e110ctor_00c1e110.cpp'
         TestSource = '00/c1/unattributed_CUIComponent00c1e110ctor_00c1e110_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -188956,7 +189158,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0e770'
-        Module = '_unattributed'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/unattributed_Create00c0e770_00c0e770.cpp'
         TestSource = '00/c0/unattributed_Create00c0e770_00c0e770_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189353,7 +189555,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0e7e0'
-        Module = '_unattributed'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/unattributed_Create00c0e7e0_00c0e7e0.cpp'
         TestSource = '00/c0/unattributed_Create00c0e7e0_00c0e7e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189361,7 +189563,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c08a00'
-        Module = '_unattributed'
+        Module = 'CSoundSystem'
         Source = '00/c0/unattributed_ProcessAll00c08a00_00c08a00.cpp'
         TestSource = '00/c0/unattributed_ProcessAll00c08a00_00c08a00_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189377,7 +189579,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e280'
-        Module = '_unattributed'
+        Module = 'CDriver'
         Source = '00/c1/unattributed_QueryDistance00c1e280_00c1e280.cpp'
         TestSource = '00/c1/unattributed_QueryDistance00c1e280_00c1e280_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189417,7 +189619,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1abb0'
-        Module = '_unattributed'
+        Module = 'PKCDefaultFileManager'
         Source = '00/c1/unattributed_CreateFromFile00c1abb0_00c1abb0.cpp'
         TestSource = '00/c1/unattributed_CreateFromFile00c1abb0_00c1abb0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189441,7 +189643,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3ac40'
-        Module = '_unattributed'
+        Module = 'CDriverIndexMap'
         Source = '00/c3/unattributed_CTypedContainer00c3ac40dtor_00c3ac40.cpp'
         TestSource = '00/c3/unattributed_CTypedContainer00c3ac40dtor_00c3ac40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189449,7 +189651,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b1d0'
-        Module = '_unattributed'
+        Module = 'CSampleIndexMap'
         Source = '00/c3/unattributed_CTypedContainer00c3b1d0dtor_00c3b1d0.cpp'
         TestSource = '00/c3/unattributed_CTypedContainer00c3b1d0dtor_00c3b1d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189457,7 +189659,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2be10'
-        Module = '_unattributed'
+        Module = 'CInstanceRegistry'
         Source = '00/c2/unattributed_CLineCountedMemoryDataOutputStream00c2be10dtor_00c2be10.cpp'
         TestSource = '00/c2/unattributed_CLineCountedMemoryDataOutputStream00c2be10dtor_00c2be10_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189926,7 +190128,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c8f0'
-        Module = '_unattributed'
+        Module = 'CSoundAtmos'
         Source = '00/c2/unattributed_HandleBlockParryEvent00c2c8f0_00c2c8f0.cpp'
         TestSource = '00/c2/unattributed_HandleBlockParryEvent00c2c8f0_00c2c8f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -189950,7 +190152,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2bd90'
-        Module = 'CVtable_012b4510'
+        Module = 'CInstanceRegistry'
         Source = '00/c2/unattributed_CTCDiceGame00c2bd90ctor_00c2bd90.cpp'
         TestSource = '00/c2/unattributed_CTCDiceGame00c2bd90ctor_00c2bd90_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -190493,6 +190695,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventExplosion'
         Source = '00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_006955f0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_006955f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006955f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -190554,7 +190757,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ca40'
-        Module = '_unattributed'
+        Module = 'CSoundAtmos'
         Source = '00/c2/unattributed_CreateParryBlockEvent00c2ca40_00c2ca40.cpp'
         TestSource = '00/c2/unattributed_CreateParryBlockEvent00c2ca40_00c2ca40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -190562,7 +190765,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37130'
-        Module = '_unattributed'
+        Module = 'CGridCursor'
         Source = '00/c3/unattributed_CResourceMap00c37130dtor_00c37130.cpp'
         TestSource = '00/c3/unattributed_CResourceMap00c37130dtor_00c37130_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -190578,7 +190781,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0aad0'
-        Module = '_unattributed'
+        Module = 'CAudioParamBlock'
         Source = '00/c0/unattributed_GetElement00c0aad0_00c0aad0.cpp'
         TestSource = '00/c0/unattributed_GetElement00c0aad0_00c0aad0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -190690,7 +190893,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30940'
-        Module = '_unattributed'
+        Module = 'CLoadLog'
         Source = '00/c3/unattributed_CTypedContainer00c30940dtor_00c30940.cpp'
         TestSource = '00/c3/unattributed_CTypedContainer00c30940dtor_00c30940_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -190983,7 +191186,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2a230'
-        Module = 'CVtable_012b4148'
+        Module = 'PKCThread'
         Source = '00/c2/CVtable012b4148_CVtable012b4148_00c2a230.cpp'
         TestSource = '00/c2/CVtable012b4148_CVtable012b4148_00c2a230_test.cpp'
         PassPattern = '00c2a230_TEST PASS'
@@ -191174,7 +191377,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0aa40'
-        Module = '_unattributed'
+        Module = 'CAudioParamBlock'
         Source = '00/c0/unattributed_SetName00c0aa40_00c0aa40.cpp'
         TestSource = '00/c0/unattributed_SetName00c0aa40_00c0aa40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -191182,7 +191385,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0ac30'
-        Module = '_unattributed'
+        Module = 'CAudioParamBlock'
         Source = '00/c0/unattributed_SetName00c0ac30_00c0ac30.cpp'
         TestSource = '00/c0/unattributed_SetName00c0ac30_00c0ac30_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -191214,7 +191417,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c473f0'
-        Module = '_unattributed'
+        Module = 'CAmbientSource'
         Source = '00/c4/unattributed_CPredicateOwner00c473f0dtor_00c473f0.cpp'
         TestSource = '00/c4/unattributed_CPredicateOwner00c473f0dtor_00c473f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -191262,7 +191465,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c08940'
-        Module = '_unattributed'
+        Module = 'CSoundSystem'
         Source = '00/c0/unattributed_Process00c08940_00c08940.cpp'
         TestSource = '00/c0/unattributed_Process00c08940_00c08940_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -191278,7 +191481,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0eb70'
-        Module = '_unattributed'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/unattributed_GetAt00c0eb70_00c0eb70.cpp'
         TestSource = '00/c0/unattributed_GetAt00c0eb70_00c0eb70_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -191286,7 +191489,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19b70'
-        Module = '_unattributed'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/unattributed_Resolve00c19b70_00c19b70.cpp'
         TestSource = '00/c1/unattributed_Resolve00c19b70_00c19b70_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -191310,7 +191513,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2cc60'
-        Module = 'CEventScript'
+        Module = 'CSoundAtmos'
         Source = '00/c2/CEventScript_CEventScript_00c2cc60.cpp'
         TestSource = '00/c2/CEventScript_CEventScript_00c2cc60_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -191334,7 +191537,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19c10'
-        Module = 'CVtable_012b2f98'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/unattributed_Resolve00c19c10_00c19c10.cpp'
         TestSource = '00/c1/unattributed_Resolve00c19c10_00c19c10_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -191342,7 +191545,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0ab60'
-        Module = '_unattributed'
+        Module = 'CAudioParamBlock'
         Source = '00/c0/unattributed_SetElement00c0ab60_00c0ab60.cpp'
         TestSource = '00/c0/unattributed_SetElement00c0ab60_00c0ab60_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -191366,7 +191569,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19ad0'
-        Module = 'CVtable_012b2f98'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/unattributed_Resolve00c19ad0_00c19ad0.cpp'
         TestSource = '00/c1/unattributed_Resolve00c19ad0_00c19ad0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -191382,7 +191585,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c47340'
-        Module = '_unattributed'
+        Module = 'CAmbientSource'
         Source = '00/c4/unattributed_CPredicateOwner00c47340ctor_00c47340.cpp'
         TestSource = '00/c4/unattributed_CPredicateOwner00c47340ctor_00c47340_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -191414,7 +191617,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c198c0'
-        Module = '_global'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/global_QueryClampedValue00c198c0_00c198c0.cpp'
         TestSource = '00/c1/global_QueryClampedValue00c198c0_00c198c0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -192231,7 +192434,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2a270'
-        Module = 'CAsyncThreadLauncher'
+        Module = 'PKCThread'
         Source = '00/c2/CAsyncThreadLauncher_StartThread_00c2a270.cpp'
         TestSource = '00/c2/CAsyncThreadLauncher_StartThread_00c2a270_test.cpp'
         PassPattern = '00c2a270_TEST PASS'
@@ -192301,7 +192504,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d6b0'
-        Module = 'CAudioWaveOut'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CAudioWaveOut_WriteWaveBuffer_00c5d6b0.cpp'
         TestSource = '00/c5/CAudioWaveOut_WriteWaveBuffer_00c5d6b0_test.cpp'
         PassPattern = '00c5d6b0_TEST PASS'
@@ -192369,7 +192572,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19d90'
-        Module = '_unattributed'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/unattributed_VisitPart00c19d90_00c19d90.cpp'
         TestSource = '00/c1/unattributed_VisitPart00c19d90_00c19d90_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -192401,7 +192604,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2cad0'
-        Module = '_unattributed'
+        Module = 'CSoundAtmos'
         Source = '00/c2/unattributed_CreateInstance00c2cad0_00c2cad0.cpp'
         TestSource = '00/c2/unattributed_CreateInstance00c2cad0_00c2cad0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -192417,7 +192620,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c36590'
-        Module = '_unattributed'
+        Module = 'CResourceWorld'
         Source = '00/c3/unattributed_CResourceMapOwner00c36590dtor_00c36590.cpp'
         TestSource = '00/c3/unattributed_CResourceMapOwner00c36590dtor_00c36590_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -192492,7 +192695,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5eec0'
-        Module = 'CVtable_012b9174'
+        Module = 'CSalOutputNull'
         Source = '00/c5/CVtable012b9174_CVtable012b9174_00c5eec0.cpp'
         TestSource = '00/c5/CVtable012b9174_CVtable012b9174_00c5eec0_test.cpp'
         PassPattern = '00c5eec0_TEST PASS'
@@ -192702,7 +192905,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb1f20'
-        Module = '_unattributed'
+        Module = 'global'
         Source = '00/cb/unattributed_FreeComRecord00cb1f20_00cb1f20.cpp'
         TestSource = '00/cb/unattributed_FreeComRecord00cb1f20_00cb1f20_test.cpp'
         PassPattern = '00cb1f20_TEST PASS'
@@ -193281,7 +193484,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0044fa6d'
-        Module = 'CDefPointeeBase_Derived_0044fa6d'
+        Module = 'CTattooDef'
         Source = '00/44/CDefPointeeBaseDerived0044fa6d_CDefPointeeBaseDerived0044fa6d_0044fa6d.cpp'
         TestSource = '00/44/CDefPointeeBaseDerived0044fa6d_CDefPointeeBaseDerived0044fa6d_0044fa6d_test.cpp'
         PassPattern = '0044fa6d_TEST PASS'
@@ -193295,7 +193498,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e27e0'
-        Module = 'CDefPointeeBase_Derived_004e27e0'
+        Module = 'CExperienceDef'
         Source = '00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0.cpp'
         TestSource = '00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0_test.cpp'
         PassPattern = '004e27e0_TEST PASS'
@@ -193429,7 +193632,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0e600'
-        Module = '_unattributed'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/unattributed_TryActivate00c0e600_00c0e600.cpp'
         TestSource = '00/c0/unattributed_TryActivate00c0e600_00c0e600_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -193477,7 +193680,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c465f0'
-        Module = '_unattributed'
+        Module = 'CRegionCollector'
         Source = '00/c4/unattributed_MarkRegion00c465f0_00c465f0.cpp'
         TestSource = '00/c4/unattributed_MarkRegion00c465f0_00c465f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -193485,7 +193688,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c26c10'
-        Module = 'CVtable_012b4010'
+        Module = 'CRequestWorker'
         Source = '00/c2/unattributed_CPredicateChain00c26c10ctor_00c26c10.cpp'
         TestSource = '00/c2/unattributed_CPredicateChain00c26c10ctor_00c26c10_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -193493,7 +193696,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c27070'
-        Module = 'CVtable_012b4024'
+        Module = 'CStreamRequestWorker'
         Source = '00/c2/unattributed_CPredicateChain00c27070ctor_00c27070.cpp'
         TestSource = '00/c2/unattributed_CPredicateChain00c27070ctor_00c27070_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -193501,7 +193704,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2a9b0'
-        Module = 'CVtable_012b1ab0'
+        Module = 'CResourceRegistry'
         Source = '00/c2/CTCDPhysicalObstruction_CTCDPhysicalObstructiondtor00c2a9b0_00c2a9b0.cpp'
         TestSource = '00/c2/CTCDPhysicalObstruction_CTCDPhysicalObstructiondtor00c2a9b0_00c2a9b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -193509,7 +193712,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2d2f0'
-        Module = '_unattributed'
+        Module = 'CInstanceManager'
         Source = '00/c2/unattributed_C3DMeshVolume00c2d2f0ctor_00c2d2f0.cpp'
         TestSource = '00/c2/unattributed_C3DMeshVolume00c2d2f0ctor_00c2d2f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -193757,7 +193960,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37da0'
-        Module = '_unattributed'
+        Module = 'CSoundEmitter'
         Source = '00/c3/unattributed_CTCActivationTrigger00c37da0dtor_00c37da0.cpp'
         TestSource = '00/c3/unattributed_CTCActivationTrigger00c37da0dtor_00c37da0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -194519,7 +194722,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2a490'
-        Module = '_unattributed'
+        Module = 'CResourceRegistry'
         Source = '00/c2/unattributed_AddProperty00c2a490_00c2a490.cpp'
         TestSource = '00/c2/unattributed_AddProperty00c2a490_00c2a490_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -194527,7 +194730,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2a8c0'
-        Module = 'CTCDPhysicalObstruction'
+        Module = 'CResourceRegistry'
         Source = '00/c2/CTCDPhysicalObstruction_CTCDPhysicalObstruction00c2a8c0ctor_00c2a8c0.cpp'
         TestSource = '00/c2/CTCDPhysicalObstruction_CTCDPhysicalObstruction00c2a8c0ctor_00c2a8c0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -194543,7 +194746,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19760'
-        Module = '_unattributed'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/unattributed_QueryDamage00c19760_00c19760.cpp'
         TestSource = '00/c1/unattributed_QueryDamage00c19760_00c19760_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -195222,7 +195425,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e84a0'
-        Module = 'CCombatWheel'
+        Module = 'CDefendingCombatantInfo::CCombatWheel'
         Source = '00/6e/CCombatWheel_IsCombatRingOuterRing_006e84a0.cpp'
         TestSource = '00/6e/CCombatWheel_IsCombatRingOuterRing_006e84a0_test.cpp'
         PassPattern = '006e84a0_TEST PASS'
@@ -195367,7 +195570,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c16050'
-        Module = 'C3DMeshObject'
+        Module = 'CSoundPlayer'
         Source = '00/c1/C3DMeshObject_C3DMeshObject00c16050ctor_00c16050.cpp'
         TestSource = '00/c1/C3DMeshObject_C3DMeshObject00c16050ctor_00c16050_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -195383,7 +195586,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c161a0'
-        Module = '_unattributed'
+        Module = 'CSoundPlayer'
         Source = '00/c1/unattributed_MeshLoadVolumeData00c161a0_00c161a0.cpp'
         TestSource = '00/c1/unattributed_MeshLoadVolumeData00c161a0_00c161a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -195709,14 +195912,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e017a'
-        Module = 'CDefPointeeBase_Derived_004e017a'
+        Module = 'CBuyableHouseDef'
         Source = '00/4e/CDefPointeeBaseDerived004e017a_CDefPointeeBaseDerived004e017a_004e017a.cpp'
         TestSource = '00/4e/CDefPointeeBaseDerived004e017a_CDefPointeeBaseDerived004e017a_004e017a_test.cpp'
         PassPattern = '004e017a_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004e11f8'
-        Module = 'CDefPointeeBase_Derived_004e11f8'
+        Module = 'CTavernGameSpotTheAdditionDef'
         Source = '00/4e/CDefPointeeBaseDerived004e11f8_CDefPointeeBaseDerived004e11f8_004e11f8.cpp'
         TestSource = '00/4e/CDefPointeeBaseDerived004e11f8_CDefPointeeBaseDerived004e11f8_004e11f8_test.cpp'
         PassPattern = '004e11f8_TEST PASS'
@@ -195943,14 +196146,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c26a30'
-        Module = 'CVtable_012b401c'
+        Module = 'CStreamLoadQueue'
         Source = '00/c2/CVtable012b401c_CVtable012b401c_00c26a30.cpp'
         TestSource = '00/c2/CVtable012b401c_CVtable012b401c_00c26a30_test.cpp'
         PassPattern = '00c26a30_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c26e90'
-        Module = 'CVtable_012b4030'
+        Module = 'CStreamCompletionQueue'
         Source = '00/c2/CVtable012b4030_CVtable012b4030_00c26e90.cpp'
         TestSource = '00/c2/CVtable012b4030_CVtable012b4030_00c26e90_test.cpp'
         PassPattern = '00c26e90_TEST PASS'
@@ -196436,7 +196639,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c364a0'
-        Module = '_unattributed'
+        Module = 'CResourceWorld'
         Source = '00/c3/unattributed_CResourceMapOwner00c364a0ctor_00c364a0.cpp'
         TestSource = '00/c3/unattributed_CResourceMapOwner00c364a0ctor_00c364a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -196468,7 +196671,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0edf0'
-        Module = 'CCombatAbilityStrafeDef'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CCombatAbilityStrafeDef_CCombatAbilityStrafeDef00c0edf0ctor_00c0edf0.cpp'
         TestSource = '00/c0/CCombatAbilityStrafeDef_CCombatAbilityStrafeDef00c0edf0ctor_00c0edf0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -196956,7 +197159,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c7e0'
-        Module = '_unattributed'
+        Module = 'CSoundAtmos'
         Source = '00/c2/unattributed_CCombatEventSourceCreateParryBlockEvent00c2c7e0_00c2c7e0.cpp'
         TestSource = '00/c2/unattributed_CCombatEventSourceCreateParryBlockEvent00c2c7e0_00c2c7e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -196964,7 +197167,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37c90'
-        Module = 'CreatureOpinion_State'
+        Module = 'CSoundEmitter'
         Source = '00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp'
         TestSource = '00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -196988,7 +197191,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0ece0'
-        Module = 'CVtable_012b221c'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CCombatAbilityStrafeDef_CCombatAbilityStrafeDef00c0ece0dtor_00c0ece0.cpp'
         TestSource = '00/c0/CCombatAbilityStrafeDef_CCombatAbilityStrafeDef00c0ece0dtor_00c0ece0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -197188,7 +197391,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c31810'
-        Module = 'PKCAutoDeleteArray'
+        Module = 'PKCAutoDeleteArray<unsigned long>'
         Source = '00/c3/PKCAutoDeleteArray_PKCAutoDeleteArrayResize00c31810_00c31810.cpp'
         TestSource = '00/c3/PKCAutoDeleteArray_PKCAutoDeleteArrayResize00c31810_00c31810_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -197212,7 +197415,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ebc0'
-        Module = 'PKCAutoDeleteArray'
+        Module = 'PKCAutoDeleteArray<unsigned long>'
         Source = '00/c2/PKCAutoDeleteArray_CAutoDeleteArrayAt00c2ebc0_00c2ebc0.cpp'
         TestSource = '00/c2/PKCAutoDeleteArray_CAutoDeleteArrayAt00c2ebc0_00c2ebc0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -197228,7 +197431,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2bb10'
-        Module = 'CTCMapwho'
+        Module = 'CInstanceRegistry'
         Source = '00/c2/CTCMapwho_CTCMapwhoCreateInstance00c2bb10_00c2bb10.cpp'
         TestSource = '00/c2/CTCMapwho_CTCMapwhoCreateInstance00c2bb10_00c2bb10_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -197260,7 +197463,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c199a0'
-        Module = 'CAnimationTable'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/CAnimationTable_CAnimationTableGetMaxDamageInAnimation00c199a0_00c199a0.cpp'
         TestSource = '00/c1/CAnimationTable_CAnimationTableGetMaxDamageInAnimation00c199a0_00c199a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -197948,7 +198151,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3ee10'
-        Module = '_unattributed'
+        Module = 'CSalPlatform'
         Source = '00/c3/unattributed_CAnimationOwnerCreateNavigationLayer00c3ee10_00c3ee10.cpp'
         TestSource = '00/c3/unattributed_CAnimationOwnerCreateNavigationLayer00c3ee10_00c3ee10_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -197964,7 +198167,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38b20'
-        Module = 'CActivationReceptor'
+        Module = 'CInstance'
         Source = '00/c3/CActivationReceptor_CActivationReceptor00c38b20dtor_00c38b20.cpp'
         TestSource = '00/c3/CActivationReceptor_CActivationReceptor00c38b20dtor_00c38b20_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -197996,7 +198199,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c239b0'
-        Module = '_unattributed'
+        Module = 'PKCFrallocStatic<CSoundEvent>'
         Source = '00/c2/unattributed_CEventSubscription00c239b0ctor_00c239b0.cpp'
         TestSource = '00/c2/unattributed_CEventSubscription00c239b0ctor_00c239b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -199426,14 +199629,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0ec60'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CQueueOwner00c0ec60_ClearAll_00c0ec60.cpp'
         TestSource = '00/c0/CQueueOwner00c0ec60_ClearAll_00c0ec60_test.cpp'
         PassPattern = '00c0ec60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1d880'
-        Module = 'NUISystem::CDisplayElement_00c1d880'
+        Module = 'CStreamedSample'
         Source = '00/c1/NUISystemCDisplayElement00c1d880_CDisplayElement00c1d880_00c1d880.cpp'
         TestSource = '00/c1/NUISystemCDisplayElement00c1d880_CDisplayElement00c1d880_00c1d880_test.cpp'
         PassPattern = '00c1d880_TEST PASS'
@@ -199961,7 +200164,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e570'
-        Module = 'CAtmosOwner_00c1e570'
+        Module = 'CDriver'
         Source = '00/c1/CAtmosOwner00c1e570_GetAtmosOwnerId_00c1e570.cpp'
         TestSource = '00/c1/CAtmosOwner00c1e570_GetAtmosOwnerId_00c1e570_test.cpp'
         PassPattern = '00c1e570_TEST PASS'
@@ -200215,7 +200418,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cab6d0'
-        Module = 'CBufferedReader_00cab6d0'
+        Module = 'CMediaSample'
         Source = '00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0.cpp'
         TestSource = '00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0_test.cpp'
         PassPattern = '00cab6d0_TEST PASS'
@@ -200265,7 +200468,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00578797'
-        Module = 'CHeroStatsBlock_00578797'
+        Module = 'CTCInventoryExperience'
         Source = '00/57/CHeroStatsBlock00578797_Transfer_00578797.cpp'
         TestSource = '00/57/CHeroStatsBlock00578797_Transfer_00578797_test.cpp'
         PassPattern = '00578797_TEST PASS'
@@ -200310,6 +200513,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventTriggerParticle'
         Source = '00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00695400.cpp'
         TestSource = '00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00695400_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00695400_TEST PASS'
     }
     [pscustomobject]@{
@@ -200317,6 +200521,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventAddObject'
         Source = '00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00695690.cpp'
         TestSource = '00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00695690_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00695690_TEST PASS'
     }
     [pscustomobject]@{
@@ -200911,7 +201116,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c34320'
-        Module = 'CEnginePrimitiveOcclusionManager'
+        Module = 'CQuadHolder'
         Source = '00/c3/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00c34320.cpp'
         TestSource = '00/c3/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00c34320_test.cpp'
         PassPattern = '00c34320_TEST PASS'
@@ -201361,7 +201566,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00baa380'
-        Module = 'CMeshBaseWithStrip_00baa380'
+        Module = 'CEngineInternalPrimitiveMorphedStaticMesh'
         Source = '00/ba/CMeshBaseWithStrip00baa380_scalardeletingdestructor_00baa380.cpp'
         TestSource = '00/ba/CMeshBaseWithStrip00baa380_scalardeletingdestructor_00baa380_test.cpp'
         PassPattern = '00baa380_TEST PASS'
@@ -202111,7 +202316,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3baf0'
-        Module = 'CAutoMapEntry_00c3baf0'
+        Module = 'SDriverRecord'
         Source = '00/c3/CAutoMapEntry00c3baf0_CAutoMapEntry00c3baf0_00c3baf0.cpp'
         TestSource = '00/c3/CAutoMapEntry00c3baf0_CAutoMapEntry00c3baf0_00c3baf0_test.cpp'
         PassPattern = '00c3baf0_TEST PASS'
@@ -202160,7 +202365,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c592d0'
-        Module = 'CLimiter'
+        Module = 'CSalLimiter'
         Source = '00/c5/CLimiter_Clear_00c592d0.cpp'
         TestSource = '00/c5/CLimiter_Clear_00c592d0_test.cpp'
         PassPattern = '00c592d0_TEST PASS'
@@ -202254,6 +202459,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventTriggerParticle'
         Source = '00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00692120.cpp'
         TestSource = '00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00692120_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692120_TEST PASS'
     }
     [pscustomobject]@{
@@ -202261,6 +202467,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventAddObject'
         Source = '00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00692270.cpp'
         TestSource = '00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00692270_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692270_TEST PASS'
     }
     [pscustomobject]@{
@@ -202384,14 +202591,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2d1e0'
-        Module = 'CFontBankStateBlock'
+        Module = 'CInstanceManager'
         Source = '00/c2/CFontBankStateBlock_CreateCRC_00c2d1e0.cpp'
         TestSource = '00/c2/CFontBankStateBlock_CreateCRC_00c2d1e0_test.cpp'
         PassPattern = '00c2d1e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c457e0'
-        Module = 'CFractal'
+        Module = 'CAmbientCube'
         Source = '00/c4/CFractal_NewFractalData_00c457e0.cpp'
         TestSource = '00/c4/CFractal_NewFractalData_00c457e0_test.cpp'
         PassPattern = '00c457e0_TEST PASS'
@@ -203106,7 +203313,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c33050'
-        Module = 'CEmitterOwner_00c33050'
+        Module = 'CForwardingAudioFile'
         Source = '00/c3/CEmitterOwner00c33050_Validate_00c33050.cpp'
         TestSource = '00/c3/CEmitterOwner00c33050_Validate_00c33050_test.cpp'
         PassPattern = '00c33050_TEST PASS'
@@ -203666,7 +203873,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004da6c8'
-        Module = 'CHitLocation_004da6c8'
+        Module = 'NHitLocations::CHitLocation'
         Source = '00/4d/CHitLocation004da6c8_CHitLocation004da6c8_004da6c8.cpp'
         TestSource = '00/4d/CHitLocation004da6c8_CHitLocation004da6c8_004da6c8_test.cpp'
         PassPattern = '004da6c8_TEST PASS'
@@ -203708,7 +203915,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00710900'
-        Module = 'CHitLocation'
+        Module = 'C3DAnimationTransitionState'
         Source = '00/71/CHitLocation_CHitLocation_00710900.cpp'
         TestSource = '00/71/CHitLocation_CHitLocation_00710900_test.cpp'
         PassPattern = '00710900_TEST PASS'
@@ -203862,7 +204069,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065be32'
-        Module = 'CGuiControlComboBox_0065be32'
+        Module = 'CTCVillage'
         Source = '00/65/CGuiControlComboBox0065be32_ReleaseMembers_0065be32.cpp'
         TestSource = '00/65/CGuiControlComboBox0065be32_ReleaseMembers_0065be32_test.cpp'
         PassPattern = '0065be32_TEST PASS'
@@ -204541,7 +204748,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c62180'
-        Module = 'CHandleOwner_00c62180'
+        Module = 'CAmbientChannel'
         Source = '00/c6/CHandleOwner00c62180_ReleaseHandle_00c62180.cpp'
         TestSource = '00/c6/CHandleOwner00c62180_ReleaseHandle_00c62180_test.cpp'
         PassPattern = '00c62180_TEST PASS'
@@ -205122,7 +205329,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cab120'
-        Module = 'CVtable_012bf6bc'
+        Module = 'CEnumMediaTypes'
         Source = '00/ca/CVtable012bf6bc_scalardeletingdestructor_00cab120.cpp'
         TestSource = '00/ca/CVtable012bf6bc_scalardeletingdestructor_00cab120_test.cpp'
         PassPattern = '00cab120_TEST PASS'
@@ -205347,7 +205554,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d750'
-        Module = 'CLockedHandler_00c5d750'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CLockedHandler00c5d750_CLockedHandler00c5d750_00c5d750.cpp'
         TestSource = '00/c5/CLockedHandler00c5d750_CLockedHandler00c5d750_00c5d750_test.cpp'
         PassPattern = '00c5d750_TEST PASS'
@@ -205585,7 +205792,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c62500'
-        Module = 'CHandleOwner_00c62500'
+        Module = 'CAmbientTrigger'
         Source = '00/c6/CHandleOwner00c62500_RemoveHandle_00c62500.cpp'
         TestSource = '00/c6/CHandleOwner00c62500_RemoveHandle_00c62500_test.cpp'
         PassPattern = '00c62500_TEST PASS'
@@ -206068,7 +206275,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c087c0'
-        Module = 'CSoundSystemConfig'
+        Module = 'LHA::CInitialiseMusicOptions'
         Source = '00/c0/CSoundSystemConfig_SetChannel_00c087c0.cpp'
         TestSource = '00/c0/CSoundSystemConfig_SetChannel_00c087c0_test.cpp'
         PassPattern = '00c087c0_TEST PASS'
@@ -206721,7 +206928,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57780'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_CVtable012b8ed4_00c57780.cpp'
         TestSource = '00/c5/CVtable012b8ed4_CVtable012b8ed4_00c57780_test.cpp'
         PassPattern = '00c57780_TEST PASS'
@@ -207873,21 +208080,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ae85b0'
-        Module = 'CParticleEmitterDatabase'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CParticleEmitterDatabase_GetEmitterTemplateHandleFromName_00ae85b0.cpp'
         TestSource = '00/ae/CParticleEmitterDatabase_GetEmitterTemplateHandleFromName_00ae85b0_test.cpp'
         PassPattern = '00ae85b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00ae8980'
-        Module = 'CParticleEmitterDatabase'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CParticleEmitterDatabase_OpenBank_00ae8980.cpp'
         TestSource = '00/ae/CParticleEmitterDatabase_OpenBank_00ae8980_test.cpp'
         PassPattern = '00ae8980_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00ae8bf0'
-        Module = 'CParticleEmitterDatabase'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CParticleEmitterDatabase_CParticleEmitterDatabase_00ae8bf0.cpp'
         TestSource = '00/ae/CParticleEmitterDatabase_CParticleEmitterDatabase_00ae8bf0_test.cpp'
         PassPattern = '00ae8bf0_TEST PASS'
@@ -209772,7 +209979,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c23ba0'
-        Module = 'CVtable_012b3a94'
+        Module = 'PKCFrallocStatic<CSoundEvent>'
         Source = '00/c2/CVtable012b3a94_CVtable012b3a94_00c23ba0.cpp'
         TestSource = '00/c2/CVtable012b3a94_CVtable012b3a94_00c23ba0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -209986,7 +210193,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19e40'
-        Module = 'CVtable_012b2f98'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/CVtable012b2f98_CVtable012b2f98_00c19e40.cpp'
         TestSource = '00/c1/CVtable012b2f98_CVtable012b2f98_00c19e40_test.cpp'
         PassPattern = '00c19e40_TEST PASS'
@@ -210001,28 +210208,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c31990'
-        Module = 'CValueHolder_00c31990'
+        Module = 'PKSerialiseCParser'
         Source = '00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990.cpp'
         TestSource = '00/c3/CValueHolder00c31990_CValueHolder00c31990_00c31990_test.cpp'
         PassPattern = '00c31990_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c32fc0'
-        Module = 'CVtable_012b4f4c'
+        Module = 'CDefaultAudioFile'
         Source = '00/c3/CVtable012b4f4c_CVtable012b4f4c_00c32fc0.cpp'
         TestSource = '00/c3/CVtable012b4f4c_CVtable012b4f4c_00c32fc0_test.cpp'
         PassPattern = '00c32fc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c330a0'
-        Module = 'CVtable_012b4f60'
+        Module = 'CForwardingAudioFile'
         Source = '00/c3/CVtable012b4f60_CVtable012b4f60_00c330a0.cpp'
         TestSource = '00/c3/CVtable012b4f60_CVtable012b4f60_00c330a0_test.cpp'
         PassPattern = '00c330a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3c720'
-        Module = 'CVtable_012b4f84'
+        Module = 'CSalBuffer'
         Source = '00/c3/CVtable012b4f84_Close_00c3c720.cpp'
         TestSource = '00/c3/CVtable012b4f84_Close_00c3c720_test.cpp'
         PassPattern = '00c3c720_TEST PASS'
@@ -210801,7 +211008,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3c3b0'
-        Module = 'CVtable_012b4f74'
+        Module = 'CSalBufferBase'
         Source = '00/c3/CVtable012b4f74_CVtable012b4f74_00c3c3b0.cpp'
         TestSource = '00/c3/CVtable012b4f74_CVtable012b4f74_00c3c3b0_test.cpp'
         PassPattern = '00c3c3b0_TEST PASS'
@@ -212560,21 +212767,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c11180'
-        Module = 'CLockedFlagOwner_00c11180'
+        Module = 'CSoundEventManager'
         Source = '00/c1/CLockedFlagOwner00c11180_SetFlagBit1_00c11180.cpp'
         TestSource = '00/c1/CLockedFlagOwner00c11180_SetFlagBit1_00c11180_test.cpp'
         PassPattern = '00c11180_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c111c0'
-        Module = 'CLockedFlagOwner_00c111c0'
+        Module = 'CSoundEventManager'
         Source = '00/c1/CLockedFlagOwner00c111c0_SetFlagBit0_00c111c0.cpp'
         TestSource = '00/c1/CLockedFlagOwner00c111c0_SetFlagBit0_00c111c0_test.cpp'
         PassPattern = '00c111c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c38ac0'
-        Module = 'CMessageReceiver_00c38ac0'
+        Module = 'CInstance'
         Source = '00/c3/CMessageReceiver00c38ac0_ReceiveMessage_00c38ac0.cpp'
         TestSource = '00/c3/CMessageReceiver00c38ac0_ReceiveMessage_00c38ac0_test.cpp'
         PassPattern = '00c38ac0_TEST PASS'
@@ -213533,14 +213740,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0aa10'
-        Module = 'CAudioObject_00c0aa10'
+        Module = 'CAudioParamBlock'
         Source = '00/c0/CAudioObject00c0aa10_GetElementCount_00c0aa10.cpp'
         TestSource = '00/c0/CAudioObject00c0aa10_GetElementCount_00c0aa10_test.cpp'
         PassPattern = '00c0aa10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0ac00'
-        Module = 'CAudioObject_00c0ac00'
+        Module = 'CAudioParamBlock'
         Source = '00/c0/CAudioObject00c0ac00_GetSecondTableCount_00c0ac00.cpp'
         TestSource = '00/c0/CAudioObject00c0ac00_GetSecondTableCount_00c0ac00_test.cpp'
         PassPattern = '00c0ac00_TEST PASS'
@@ -213561,7 +213768,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e4d0'
-        Module = 'CAudioOwner_00c1e4d0'
+        Module = 'CDriver'
         Source = '00/c1/CAudioOwner00c1e4d0_GetShortValue_00c1e4d0.cpp'
         TestSource = '00/c1/CAudioOwner00c1e4d0_GetShortValue_00c1e4d0_test.cpp'
         PassPattern = '00c1e4d0_TEST PASS'
@@ -214487,7 +214694,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3c450'
-        Module = 'CVtable_012b4f74'
+        Module = 'CSalBufferBase'
         Source = '00/c3/CVtable012b4f74_Close_00c3c450.cpp'
         TestSource = '00/c3/CVtable012b4f74_Close_00c3c450_test.cpp'
         PassPattern = '00c3c450_TEST PASS'
@@ -214756,7 +214963,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00455fa0'
-        Module = 'CPersistContext_TransferableSubComponent'
+        Module = 'CPersistContext_TransferableSubComponent<CTCNoiseDef>'
         Source = '00/45/CPersistContextTransferableSubComponent_vfunc0_00455fa0.cpp'
         TestSource = '00/45/CPersistContextTransferableSubComponent_vfunc0_00455fa0_test.cpp'
         PassPattern = '00455fa0_TEST PASS'
@@ -214848,14 +215055,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00455fa8'
-        Module = 'CPersistContext_TransferableSubComponent'
+        Module = 'CPersistContext_TransferableSubComponent<CTCNoiseDef>'
         Source = '00/45/CPersistContextTransferableSubComponent_vfunc1_00455fa8.cpp'
         TestSource = '00/45/CPersistContextTransferableSubComponent_vfunc1_00455fa8_test.cpp'
         PassPattern = '00455fa8_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00455fb4'
-        Module = 'CPersistContext_TransferableSubComponent'
+        Module = 'CPersistContext_TransferableSubComponent<CTCNoiseDef>'
         Source = '00/45/CPersistContextTransferableSubComponent_vfunc2_00455fb4.cpp'
         TestSource = '00/45/CPersistContextTransferableSubComponent_vfunc2_00455fb4_test.cpp'
         PassPattern = '00455fb4_TEST PASS'
@@ -215782,7 +215989,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c17820'
-        Module = 'CMessageEventThingFilter'
+        Module = '_global'
         Source = '00/c1/CMessageEventThingFilter_TestThing_00c17820.cpp'
         TestSource = '00/c1/CMessageEventThingFilter_TestThing_00c17820_test.cpp'
         PassPattern = '00c17820_TEST PASS'
@@ -215796,7 +216003,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2d920'
-        Module = 'CSoundFormat'
+        Module = 'CAudioFormat'
         Source = '00/c2/CSoundFormat_GetPCMBufferSize_00c2d920.cpp'
         TestSource = '00/c2/CSoundFormat_GetPCMBufferSize_00c2d920_test.cpp'
         PassPattern = '00c2d920_TEST PASS'
@@ -219131,7 +219338,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c098f0'
-        Module = 'CScopedObjectPointer'
+        Module = 'PKCAutoDelete<CStreamSoundBank>'
         Source = '00/c0/CScopedObjectPointer_CScopedObjectPointer_00c098f0.cpp'
         TestSource = '00/c0/CScopedObjectPointer_CScopedObjectPointer_00c098f0_test.cpp'
         PassPattern = '00c098f0_TEST PASS'
@@ -221240,28 +221447,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c39f10'
-        Module = 'CSlotTable_00c39f10'
+        Module = 'PKCOneShotQueue<CInstanceFormatMessage>'
         Source = '00/c3/CSlotTable00c39f10_CSlotTable00c39f10_00c39f10.cpp'
         TestSource = '00/c3/CSlotTable00c39f10_CSlotTable00c39f10_00c39f10_test.cpp'
         PassPattern = '00c39f10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3a110'
-        Module = 'CSlotTable_00c3a110'
+        Module = 'PKCOneShotQueue<CInstanceFrameMessage>'
         Source = '00/c3/CSlotTable00c3a110_CSlotTable00c3a110_00c3a110.cpp'
         TestSource = '00/c3/CSlotTable00c3a110_CSlotTable00c3a110_00c3a110_test.cpp'
         PassPattern = '00c3a110_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3a310'
-        Module = 'CSlotTable_00c3a310'
+        Module = 'PKCOneShotQueue<SInstanceStartMessage>'
         Source = '00/c3/CSlotTable00c3a310_CSlotTable00c3a310_00c3a310.cpp'
         TestSource = '00/c3/CSlotTable00c3a310_CSlotTable00c3a310_00c3a310_test.cpp'
         PassPattern = '00c3a310_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3b930'
-        Module = 'SRecord_00c3b930'
+        Module = 'SSampleHeader'
         Source = '00/c3/SRecord00c3b930_SRecord00c3b930_00c3b930.cpp'
         TestSource = '00/c3/SRecord00c3b930_SRecord00c3b930_00c3b930_test.cpp'
         PassPattern = '00c3b930_TEST PASS'
@@ -224055,7 +224262,7 @@ $catalog = @(
         Module = 'CSuspendableProcessMicrothread'
         Source = '00/a4/CSuspendableProcessMicrothread_CSuspendableProcessMicrothread_00a44740.cpp'
         TestSource = '00/a4/CSuspendableProcessMicrothread_CSuspendableProcessMicrothread_00a44740_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00a44740_TEST PASS'
     }
     [pscustomobject]@{
@@ -226693,7 +226900,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d610'
-        Module = 'CWaveOutDevice'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CWaveOutDevice_Close_00c5d610.cpp'
         TestSource = '00/c5/CWaveOutDevice_Close_00c5d610_test.cpp'
         PassPattern = '00c5d610_TEST PASS'
@@ -227836,14 +228043,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c25ce0'
-        Module = 'CInputEvent'
+        Module = 'global'
         Source = '00/c2/CInputEvent_CompareEvents_00c25ce0.cpp'
         TestSource = '00/c2/CInputEvent_CompareEvents_00c25ce0_test.cpp'
         PassPattern = '00c25ce0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c25d50'
-        Module = 'CInputEvent'
+        Module = 'global'
         Source = '00/c2/CInputEvent_LessThanComparator_00c25d50.cpp'
         TestSource = '00/c2/CInputEvent_LessThanComparator_00c25d50_test.cpp'
         PassPattern = '00c25d50_TEST PASS'
@@ -229563,14 +229770,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ae85f0'
-        Module = 'CParticleEmitterDatabase'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CParticleEmitterDatabase_CreateSymbolMap_00ae85f0.cpp'
         TestSource = '00/ae/CParticleEmitterDatabase_CreateSymbolMap_00ae85f0_test.cpp'
         PassPattern = '00ae85f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00ae89e0'
-        Module = 'CParticleEmitterDatabase'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0.cpp'
         TestSource = '00/ae/CParticleEmitterDatabase_GetEmitterTemplate_00ae89e0_test.cpp'
         PassPattern = '00ae89e0_TEST PASS'
@@ -231264,14 +231471,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3c3e0'
-        Module = 'CVtable_012b4f74'
+        Module = 'CSalBufferBase'
         Source = '00/c3/CVtable012b4f74_SetDesc_00c3c3e0.cpp'
         TestSource = '00/c3/CVtable012b4f74_SetDesc_00c3c3e0_test.cpp'
         PassPattern = '00c3c3e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3c6b0'
-        Module = 'CVtable_012b4f74'
+        Module = 'CSalBuffer'
         Source = '00/c3/CVtable012b4f74_Setup_00c3c6b0.cpp'
         TestSource = '00/c3/CVtable012b4f74_Setup_00c3c6b0_test.cpp'
         PassPattern = '00c3c6b0_TEST PASS'
@@ -237825,7 +238032,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006448a4'
-        Module = 'NPlayerGui_CDrawMorality'
+        Module = 'NPlayerGui::CDrawMorality'
         Source = '00/64/NPlayerGuiCDrawMorality_Draw_006448a4.cpp'
         TestSource = '00/64/NPlayerGuiCDrawMorality_Draw_006448a4_test.cpp'
         PassPattern = '006448a4_TEST PASS'
@@ -240471,7 +240678,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09920'
-        Module = 'PKCAutoDelete<CUnprovenPKObject_00c099f0>'
+        Module = 'PKCAutoDelete<CStreamSoundBank>'
         Source = '00/c0/PKCAutoDeleteCUnprovenPKObject00c099f0_GetChecked_00c09920.cpp'
         TestSource = '00/c0/PKCAutoDeleteCUnprovenPKObject00c099f0_GetChecked_00c09920_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -240514,7 +240721,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c466f0'
-        Module = '_unattributed'
+        Module = 'CRegionCollector'
         Source = '00/c4/unattributed_AddGridCorners_00c466f0.cpp'
         TestSource = '00/c4/unattributed_AddGridCorners_00c466f0_test.cpp'
         PassPattern = '00c466f0_TEST PASS'
@@ -244662,14 +244869,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3c4e0'
-        Module = 'CVtable_012b4f74'
+        Module = 'CSalBufferBase'
         Source = '00/c3/CVtable012b4f74_SetupEventNotification_00c3c4e0.cpp'
         TestSource = '00/c3/CVtable012b4f74_SetupEventNotification_00c3c4e0_test.cpp'
         PassPattern = '00c3c4e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3cd00'
-        Module = 'CVtable_012b4f84'
+        Module = 'global'
         Source = '00/c3/CVtable012b4f84_CreateCombatAction_00c3cd00.cpp'
         TestSource = '00/c3/CVtable012b4f84_CreateCombatAction_00c3cd00_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -254053,7 +254260,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ae8810'
-        Module = 'CParticleEmitterDatabase'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CParticleEmitterDatabase_GenerateHeaderFile_00ae8810.cpp'
         TestSource = '00/ae/CParticleEmitterDatabase_GenerateHeaderFile_00ae8810_test.cpp'
         PassPattern = '00ae8810_TEST PASS'
@@ -263220,7 +263427,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0e6e0'
-        Module = 'CMemoryArena'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CMemoryArena_GetAlignment_00c0e6e0.cpp'
         TestSource = '00/c0/CMemoryArena_GetAlignment_00c0e6e0_test.cpp'
         PassPattern = '00c0e6e0_TEST PASS'
@@ -268124,7 +268331,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d7f0'
-        Module = 'CAudioWaveOut'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CAudioWaveOut_Initialize_00c5d7f0.cpp'
         TestSource = '00/c5/CAudioWaveOut_Initialize_00c5d7f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
@@ -273594,6 +273801,7 @@ $catalog = @(
         Module = 'NUISystem::CFrontEndManager'
         Source = '00/59/NUISystemCFrontEndManager_Update_00599e3f.cpp'
         TestSource = '00/59/NUISystemCFrontEndManager_Update_00599e3f_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00599e3f_TEST PASS'
     }
     [pscustomobject]@{
@@ -276825,7 +277033,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b970'
-        Module = '_global'
+        Module = 'SDriverRecord'
         Source = '00/c3/global_CComplexShaderSetLoadAllShaders_00c3b970.cpp'
         TestSource = '00/c3/global_CComplexShaderSetLoadAllShaders_00c3b970_test.cpp'
         PassPattern = '00c3b970_TEST PASS'
@@ -277893,7 +278101,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ee80'
-        Module = 'CPKSerialisedShaderGroup_00c2ee80'
+        Module = 'CBankData'
         Source = '00/c2/CPKSerialisedShaderGroup00c2ee80_Transfer_00c2ee80.cpp'
         TestSource = '00/c2/CPKSerialisedShaderGroup00c2ee80_Transfer_00c2ee80_test.cpp'
         PassPattern = '00c2ee80_TEST PASS'
@@ -280630,7 +280838,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38570'
-        Module = 'CConstraintRepeat_00c38470'
+        Module = 'CSoundAtmosChannel'
         Source = '00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570.cpp'
         TestSource = '00/c3/CConstraintRepeat00c38470_CConstraintRepeat00c38470_00c38570_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -280641,6 +280849,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventCameraShake'
         Source = '00/69/NCreatureActionCActionEventCameraShake_Alloc_00695480.cpp'
         TestSource = '00/69/NCreatureActionCActionEventCameraShake_Alloc_00695480_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00695480_TEST PASS'
     }
     [pscustomobject]@{
@@ -280648,6 +280857,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventSound'
         Source = '00/69/NCreatureActionCActionEventSound_Alloc_006954f0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventSound_Alloc_006954f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006954f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -280655,6 +280865,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventShot'
         Source = '00/69/NCreatureActionCActionEventShot_Alloc_00695560.cpp'
         TestSource = '00/69/NCreatureActionCActionEventShot_Alloc_00695560_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00695560_TEST PASS'
     }
     [pscustomobject]@{
@@ -280662,6 +280873,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventRemoveObject'
         Source = '00/69/NCreatureActionCActionEventRemoveObject_Alloc_00695710.cpp'
         TestSource = '00/69/NCreatureActionCActionEventRemoveObject_Alloc_00695710_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00695710_TEST PASS'
     }
     [pscustomobject]@{
@@ -282520,7 +282732,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0047c250'
-        Module = '_global'
+        Module = 'std'
         Source = '00/47/global_ConstructPairULongDefClassInfo0047c250_0047c250.cpp'
         TestSource = '00/47/global_ConstructPairULongDefClassInfo0047c250_0047c250_test.cpp'
         PassPattern = '0047c250_TEST PASS'
@@ -304624,42 +304836,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0e9e0'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CScriptHost_QueueEvent_00c0e9e0.cpp'
         TestSource = '00/c0/CScriptHost_QueueEvent_00c0e9e0_test.cpp'
         PassPattern = '00c0e9e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0ea10'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CScriptHost_ClearEvents_00c0ea10.cpp'
         TestSource = '00/c0/CScriptHost_ClearEvents_00c0ea10_test.cpp'
         PassPattern = '00c0ea10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0eaf0'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CScriptHost_DeleteAllScripts_00c0eaf0.cpp'
         TestSource = '00/c0/CScriptHost_DeleteAllScripts_00c0eaf0_test.cpp'
         PassPattern = '00c0eaf0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0eb40'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CScriptHost_DeleteAllWatchers_00c0eb40.cpp'
         TestSource = '00/c0/CScriptHost_DeleteAllWatchers_00c0eb40_test.cpp'
         PassPattern = '00c0eb40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0ec10'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CScriptHost_DestroyOwner_00c0ec10.cpp'
         TestSource = '00/c0/CScriptHost_DestroyOwner_00c0ec10_test.cpp'
         PassPattern = '00c0ec10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0ec90'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CScriptHost_PurgeUnreferencedOwners_00c0ec90.cpp'
         TestSource = '00/c0/CScriptHost_PurgeUnreferencedOwners_00c0ec90_test.cpp'
         PassPattern = '00c0ec90_TEST PASS'
@@ -305497,7 +305709,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c14560'
-        Module = 'PKCWorkerQueue_00c14560'
+        Module = 'CStreamRequestWorker'
         Source = '00/c1/PKCWorkerQueue00c14560_PKCWorkerQueue00c14560_00c14560.cpp'
         TestSource = '00/c1/PKCWorkerQueue00c14560_PKCWorkerQueue00c14560_00c14560_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -305505,7 +305717,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c14630'
-        Module = 'PKCWorkerQueue_00c14630'
+        Module = 'CRequestWorker'
         Source = '00/c1/PKCWorkerQueue00c14630_PKCWorkerQueue00c14630_00c14630.cpp'
         TestSource = '00/c1/PKCWorkerQueue00c14630_PKCWorkerQueue00c14630_00c14630_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -305520,7 +305732,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c14ad0'
-        Module = 'CEntryOwner_00c14ad0'
+        Module = 'PKCDeferredBank'
         Source = '00/c1/CEntryOwner00c14ad0_ReleaseTarget_00c14ad0.cpp'
         TestSource = '00/c1/CEntryOwner00c14ad0_ReleaseTarget_00c14ad0_test.cpp'
         PassPattern = '00c14ad0_TEST PASS'
@@ -305599,7 +305811,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c196a0'
-        Module = 'CObjectMap'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/CObjectMap00c196a0_Find_00c196a0.cpp'
         TestSource = '00/c1/CObjectMap00c196a0_Find_00c196a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -305745,14 +305957,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1d820'
-        Module = 'CScriptModuleTimer'
+        Module = 'CStreamedSample'
         Source = '00/c1/CScriptModuleTimer_GetRemainingTimeSeconds_00c1d820.cpp'
         TestSource = '00/c1/CScriptModuleTimer_GetRemainingTimeSeconds_00c1d820_test.cpp'
         PassPattern = '00c1d820_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c1d8c0'
-        Module = 'CScriptModuleTimer'
+        Module = 'CStreamedSample'
         Source = '00/c1/CScriptModuleTimer_UpdateState_00c1d8c0.cpp'
         TestSource = '00/c1/CScriptModuleTimer_UpdateState_00c1d8c0_test.cpp'
         PassPattern = '00c1d8c0_TEST PASS'
@@ -306282,7 +306494,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c29ee0'
-        Module = 'CSteeringGroup'
+        Module = 'CSoundEventGroup'
         Source = '00/c2/CSteeringGroup_RemoveAgent_00c29ee0.cpp'
         TestSource = '00/c2/CSteeringGroup_RemoveAgent_00c29ee0_test.cpp'
         PassPattern = '00c29ee0_TEST PASS'
@@ -306805,7 +307017,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c372c0'
-        Module = 'CResourceMap_00c372c0'
+        Module = 'CGridCursor'
         Source = '00/c3/CResourceMap00c372c0_CResourceMap00c372c0_00c372c0.cpp'
         TestSource = '00/c3/CResourceMap00c372c0_CResourceMap00c372c0_00c372c0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -306827,7 +307039,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37990'
-        Module = 'CEntryHost_00c37990'
+        Module = 'CSoundEmitter'
         Source = '00/c3/CEntryHost00c37990_CreateEntry_00c37990.cpp'
         TestSource = '00/c3/CEntryHost00c37990_CreateEntry_00c37990_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -306842,7 +307054,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37b90'
-        Module = 'CEntryHost_00c37b90'
+        Module = 'CSoundEmitter'
         Source = '00/c3/CEntryHost00c37b90_DestroyEntry_00c37b90.cpp'
         TestSource = '00/c3/CEntryHost00c37b90_DestroyEntry_00c37b90_test.cpp'
         PassPattern = '00c37b90_TEST PASS'
@@ -306863,7 +307075,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c38a40'
-        Module = 'CStreamPlayer_00c38a40'
+        Module = 'CInstance'
         Source = '00/c3/CStreamPlayer00c38a40_ReceiveStatus_00c38a40.cpp'
         TestSource = '00/c3/CStreamPlayer00c38a40_ReceiveStatus_00c38a40_test.cpp'
         PassPattern = '00c38a40_TEST PASS'
@@ -306912,14 +307124,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b7a0'
-        Module = 'CBankCriteria_00c3b7a0'
+        Module = 'CEventRecord'
         Source = '00/c3/CBankCriteria00c3b7a0_Serialise_00c3b7a0.cpp'
         TestSource = '00/c3/CBankCriteria00c3b7a0_Serialise_00c3b7a0_test.cpp'
         PassPattern = '00c3b7a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3b850'
-        Module = 'CBankSampleInfo_00c3b850'
+        Module = 'SSampleHeader'
         Source = '00/c3/CBankSampleInfo00c3b850_Serialise_00c3b850.cpp'
         TestSource = '00/c3/CBankSampleInfo00c3b850_Serialise_00c3b850_test.cpp'
         PassPattern = '00c3b850_TEST PASS'
@@ -306933,7 +307145,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3c7a0'
-        Module = 'CVtable_012b4f84'
+        Module = 'CSalBuffer'
         Source = '00/c3/CVtable012b4f84_SetupEventNotification_00c3c7a0.cpp'
         TestSource = '00/c3/CVtable012b4f84_SetupEventNotification_00c3c7a0_test.cpp'
         PassPattern = '00c3c7a0_TEST PASS'
@@ -307031,7 +307243,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c427d0'
-        Module = 'CPKRiffReader_00c427d0'
+        Module = 'CPKRiffReader'
         Source = '00/c4/CPKRiffReader00c427d0_FindChunk_00c427d0.cpp'
         TestSource = '00/c4/CPKRiffReader00c427d0_FindChunk_00c427d0_test.cpp'
         PassPattern = '00c427d0_TEST PASS'
@@ -308239,7 +308451,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57c90'
-        Module = 'COpenALVoice'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/COpenALVoice_UnqueueBuffer_00c57c90.cpp'
         TestSource = '00/c5/COpenALVoice_UnqueueBuffer_00c57c90_test.cpp'
         PassPattern = '00c57c90_TEST PASS'
@@ -308274,21 +308486,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c591f0'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_CMixBuffer_00c591f0.cpp'
         TestSource = '00/c5/CMixBuffer_CMixBuffer_00c591f0_test.cpp'
         PassPattern = '00c591f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c592f0'
-        Module = 'CLimiter'
+        Module = 'CSalLimiter'
         Source = '00/c5/CLimiter_UpdateEnvelope_00c592f0.cpp'
         TestSource = '00/c5/CLimiter_UpdateEnvelope_00c592f0_test.cpp'
         PassPattern = '00c592f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c59570'
-        Module = 'CLimiter'
+        Module = 'CSalLimiter'
         Source = '00/c5/CLimiter_CLimiter_00c59570.cpp'
         TestSource = '00/c5/CLimiter_CLimiter_00c59570_test.cpp'
         PassPattern = '00c59570_TEST PASS'
@@ -312084,7 +312296,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2d1a0'
-        Module = 'SPKVoiceSettings'
+        Module = 'SThemeRequest'
         Source = '00/c2/SPKVoiceSettings_SPKVoiceSettings_00c2d1a0.cpp'
         TestSource = '00/c2/SPKVoiceSettings_SPKVoiceSettings_00c2d1a0_test.cpp'
         PassPattern = '00c2d1a0_TEST PASS'
@@ -321580,6 +321792,7 @@ $catalog = @(
         Module = 'NHitLocations::CPhysicalPrimitiveCylinder'
         Source = '00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetCylinderBaseAndTop_008158d0.cpp'
         TestSource = '00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetCylinderBaseAndTop_008158d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008158d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -323621,6 +323834,7 @@ $catalog = @(
         Module = 'CVillageTaskHorn'
         Source = '00/65/CVillageTaskHorn_CVillageTaskHorn_0065ee0c.cpp'
         TestSource = '00/65/CVillageTaskHorn_CVillageTaskHorn_0065ee0c_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS10'
         PassPattern = '0065ee0c_TEST PASS'
     }
     [pscustomobject]@{
@@ -326174,7 +326388,7 @@ $catalog = @(
         Module = 'CAFile'
         Source = '00/99/CAFile_GetAbsoluteFilePath_00998250.cpp'
         TestSource = '00/99/CAFile_GetAbsoluteFilePath_00998250_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Oa'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00998250_TEST PASS'
     }
     [pscustomobject]@{
@@ -334011,84 +334225,84 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24760'
-        Module = 'CUnprovenKeyedList_00c24760'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/CUnprovenKeyedList00c24760_IsEqual_00c24760.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c24760_IsEqual_00c24760_test.cpp'
         PassPattern = '00c24760_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24780'
-        Module = 'CUnprovenKeyedList_00c24760'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/CUnprovenKeyedList00c24760_IsLess_00c24780.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c24760_IsLess_00c24780_test.cpp'
         PassPattern = '00c24780_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c247a0'
-        Module = 'CUnprovenKeyedList_00c24760'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/CUnprovenKeyedList00c24760_IsKeyEqual_00c247a0.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c24760_IsKeyEqual_00c247a0_test.cpp'
         PassPattern = '00c247a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c247c0'
-        Module = 'CUnprovenKeyedList_00c24760'
+        Module = 'PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>'
         Source = '00/c2/CUnprovenKeyedList00c24760_IsKeyLess_00c247c0.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c24760_IsKeyLess_00c247c0_test.cpp'
         PassPattern = '00c247c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24d80'
-        Module = 'CUnprovenKeyedList_00c24d80'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/CUnprovenKeyedList00c24d80_IsKeyLess_00c24d80.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c24d80_IsKeyLess_00c24d80_test.cpp'
         PassPattern = '00c24d80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24ee0'
-        Module = 'CUnprovenKeyedList_00c24ee0'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/CUnprovenKeyedList00c24ee0_IsKeyLess_00c24ee0.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c24ee0_IsKeyLess_00c24ee0_test.cpp'
         PassPattern = '00c24ee0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2c250'
-        Module = 'CUnprovenKeyedList_00c2c250'
+        Module = 'PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>'
         Source = '00/c2/CUnprovenKeyedList00c2c250_IsEqual_00c2c250.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c2c250_IsEqual_00c2c250_test.cpp'
         PassPattern = '00c2c250_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2c270'
-        Module = 'CUnprovenKeyedList_00c2c250'
+        Module = 'PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>'
         Source = '00/c2/CUnprovenKeyedList00c2c250_IsLess_00c2c270.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c2c250_IsLess_00c2c270_test.cpp'
         PassPattern = '00c2c270_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2c290'
-        Module = 'CUnprovenKeyedList_00c2c250'
+        Module = 'PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>'
         Source = '00/c2/CUnprovenKeyedList00c2c250_IsKeyEqual_00c2c290.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c2c250_IsKeyEqual_00c2c290_test.cpp'
         PassPattern = '00c2c290_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2c2b0'
-        Module = 'CUnprovenKeyedList_00c2c250'
+        Module = 'PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>'
         Source = '00/c2/CUnprovenKeyedList00c2c250_IsKeyLess_00c2c2b0.cpp'
         TestSource = '00/c2/CUnprovenKeyedList00c2c250_IsKeyLess_00c2c2b0_test.cpp'
         PassPattern = '00c2c2b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3afb0'
-        Module = 'CDriverIndexList'
+        Module = 'PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>'
         Source = '00/c3/CUnprovenKeyedList00c3afb0_IsKeyLess_00c3afb0.cpp'
         TestSource = '00/c3/CUnprovenKeyedList00c3afb0_IsKeyLess_00c3afb0_test.cpp'
         PassPattern = '00c3afb0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3b540'
-        Module = 'CSampleIndexMap'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/CUnprovenKeyedList00c3b540_IsKeyLess_00c3b540.cpp'
         TestSource = '00/c3/CUnprovenKeyedList00c3b540_IsKeyLess_00c3b540_test.cpp'
         PassPattern = '00c3b540_TEST PASS'
@@ -334854,7 +335068,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d4b0'
-        Module = '_global'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c5/global_AddInt128Block00c5d4b0_00c5d4b0.cpp'
         TestSource = '00/c5/global_AddInt128Block00c5d4b0_00c5d4b0_test.cpp'
         PassPattern = '00c5d4b0_TEST PASS'
@@ -338314,7 +338528,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c099f0'
-        Module = 'PKCAutoDelete<CUnprovenPKObject_00c099f0>'
+        Module = 'PKCAutoDelete<CStreamSoundBank>'
         Source = '00/c0/PKCAutoDeleteCUnprovenPKObject00c099f0_Release_00c099f0.cpp'
         TestSource = '00/c0/PKCAutoDeleteCUnprovenPKObject00c099f0_Release_00c099f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -338416,7 +338630,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f070'
-        Module = 'PKCAutoDelete<CUnprovenPKObject_00c2f070>'
+        Module = 'PKCAutoDelete<SSampleHeader>'
         Source = '00/c2/PKCAutoDeleteCUnprovenPKObject00c2f070_Release_00c2f070.cpp'
         TestSource = '00/c2/PKCAutoDeleteCUnprovenPKObject00c2f070_Release_00c2f070_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -338424,7 +338638,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f190'
-        Module = 'PKCAutoDelete<CUnprovenPKObject_00c2f190>'
+        Module = 'PKCAutoDelete<SDriverRecord>'
         Source = '00/c2/PKCAutoDeleteCUnprovenPKObject00c2f190_Release_00c2f190.cpp'
         TestSource = '00/c2/PKCAutoDeleteCUnprovenPKObject00c2f190_Release_00c2f190_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -338432,7 +338646,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2f2b0'
-        Module = 'PKCAutoDelete<CUnprovenPKObject_00c2f2b0>'
+        Module = 'PKCAutoDelete<CEventRecord>'
         Source = '00/c2/PKCAutoDeleteCUnprovenPKObject00c2f2b0_Release_00c2f2b0.cpp'
         TestSource = '00/c2/PKCAutoDeleteCUnprovenPKObject00c2f2b0_Release_00c2f2b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -342169,42 +342383,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c24d10'
-        Module = 'CUnprovenCompare_00c24d10'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/CUnprovenCompare00c24d10_Equal_00c24d10.cpp'
         TestSource = '00/c2/CUnprovenCompare00c24d10_Equal_00c24d10_test.cpp'
         PassPattern = '00c24d10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24d40'
-        Module = 'CUnprovenCompare_00c24d10'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/CUnprovenCompare00c24d10_Less_00c24d40.cpp'
         TestSource = '00/c2/CUnprovenCompare00c24d10_Less_00c24d40_test.cpp'
         PassPattern = '00c24d40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24d60'
-        Module = 'CUnprovenCompare_00c24d10'
+        Module = 'PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>'
         Source = '00/c2/CUnprovenCompare00c24d10_EqualToValue_00c24d60.cpp'
         TestSource = '00/c2/CUnprovenCompare00c24d10_EqualToValue_00c24d60_test.cpp'
         PassPattern = '00c24d60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24e70'
-        Module = 'CUnprovenCompare_00c24e70'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/CUnprovenCompare00c24e70_Equal_00c24e70.cpp'
         TestSource = '00/c2/CUnprovenCompare00c24e70_Equal_00c24e70_test.cpp'
         PassPattern = '00c24e70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24ea0'
-        Module = 'CUnprovenCompare_00c24e70'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/CUnprovenCompare00c24e70_Less_00c24ea0.cpp'
         TestSource = '00/c2/CUnprovenCompare00c24e70_Less_00c24ea0_test.cpp'
         PassPattern = '00c24ea0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c24ec0'
-        Module = 'CUnprovenCompare_00c24e70'
+        Module = 'PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>'
         Source = '00/c2/CUnprovenCompare00c24e70_EqualToValue_00c24ec0.cpp'
         TestSource = '00/c2/CUnprovenCompare00c24e70_EqualToValue_00c24ec0_test.cpp'
         PassPattern = '00c24ec0_TEST PASS'
@@ -342260,14 +342474,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c39d30'
-        Module = 'CUnprovenBase_00c39d30'
+        Module = 'PKCOneShotQueue<CInstanceFinalMessage>'
         Source = '00/c3/CUnprovenBase00c39d30_CUnprovenBase00c39d30_00c39d30.cpp'
         TestSource = '00/c3/CUnprovenBase00c39d30_CUnprovenBase00c39d30_00c39d30_test.cpp'
         PassPattern = '00c39d30_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3a520'
-        Module = 'CUnprovenBase_00c3a520'
+        Module = 'PKCOneShotQueue<CInstanceStopMessage>'
         Source = '00/c3/CUnprovenBase00c3a520_CUnprovenBase00c3a520_00c3a520.cpp'
         TestSource = '00/c3/CUnprovenBase00c3a520_CUnprovenBase00c3a520_00c3a520_test.cpp'
         PassPattern = '00c3a520_TEST PASS'
@@ -345928,6 +346142,7 @@ $catalog = @(
         Module = 'CVillageTaskHorn'
         Source = '00/65/CVillageTaskHorn_CVillageTaskHorn_0065edba.cpp'
         TestSource = '00/65/CVillageTaskHorn_CVillageTaskHorn_0065edba_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS10'
         PassPattern = '0065edba_TEST PASS'
     }
     [pscustomobject]@{
@@ -346083,6 +346298,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventBase'
         Source = '00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006920f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -346090,6 +346306,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventCameraShake'
         Source = '00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170.cpp'
         TestSource = '00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692170_TEST PASS'
     }
     [pscustomobject]@{
@@ -346097,6 +346314,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventSound'
         Source = '00/69/NCreatureActionCActionEventSound_CActionEventSound_006921b0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventSound_CActionEventSound_006921b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006921b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -346104,6 +346322,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventShot'
         Source = '00/69/NCreatureActionCActionEventShot_CActionEventShot_006921f0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventShot_CActionEventShot_006921f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006921f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -346111,6 +346330,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventTriggerParticle'
         Source = '00/69/NCreatureActionCActionEventTriggerParticle_Alloc_006953e0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventTriggerParticle_Alloc_006953e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006953e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -346118,6 +346338,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventExplosion'
         Source = '00/69/NCreatureActionCActionEventExplosion_Alloc_006955d0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventExplosion_Alloc_006955d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006955d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -346125,6 +346346,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventAddObject'
         Source = '00/69/NCreatureActionCActionEventAddObject_Alloc_00695670.cpp'
         TestSource = '00/69/NCreatureActionCActionEventAddObject_Alloc_00695670_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00695670_TEST PASS'
     }
     [pscustomobject]@{
@@ -347384,7 +347606,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0122ad80'
-        Module = '_global'
+        Module = 'CEngineClothSimulationMeshBase'
         Source = '01/22/global_E2_0122ad80.cpp'
         TestSource = '01/22/global_E2_0122ad80_test.cpp'
         PassPattern = '0122ad80_TEST PASS'
@@ -349144,21 +349366,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0e6b0'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CScriptHost_GetQueuedEvent_00c0e6b0.cpp'
         TestSource = '00/c0/CScriptHost_GetQueuedEvent_00c0e6b0_test.cpp'
         PassPattern = '00c0e6b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0e970'
-        Module = 'CScriptHost'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CScriptHost_Post_00c0e970.cpp'
         TestSource = '00/c0/CScriptHost_Post_00c0e970_test.cpp'
         PassPattern = '00c0e970_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0efe0'
-        Module = 'CVtable_012b2240'
+        Module = 'CFindDriverByIndex'
         Source = '00/c0/CVtable012b2240_Visit_00c0efe0.cpp'
         TestSource = '00/c0/CVtable012b2240_Visit_00c0efe0_test.cpp'
         PassPattern = '00c0efe0_TEST PASS'
@@ -349181,35 +349403,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c155f0'
-        Module = 'CVtable_012b28d8'
+        Module = 'PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>'
         Source = '00/c1/CVtable012b28d8_Less_00c155f0.cpp'
         TestSource = '00/c1/CVtable012b28d8_Less_00c155f0_test.cpp'
         PassPattern = '00c155f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15620'
-        Module = 'CVtable_012b28d8'
+        Module = 'PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>'
         Source = '00/c1/CVtable012b28d8_EqualToKey_00c15620.cpp'
         TestSource = '00/c1/CVtable012b28d8_EqualToKey_00c15620_test.cpp'
         PassPattern = '00c15620_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15640'
-        Module = 'CVtable_012b28d8'
+        Module = 'PKCTRMultiKeyedList<CSoundAtmosChannel, LHA::CBank*, &CSoundAtmosChannel::GetBank>'
         Source = '00/c1/CVtable012b28d8_LessThanKey_00c15640.cpp'
         TestSource = '00/c1/CVtable012b28d8_LessThanKey_00c15640_test.cpp'
         PassPattern = '00c15640_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c16700'
-        Module = 'CDefaultAllocator_00c166f0'
+        Module = 'CDefaultAllocator'
         Source = '00/c1/CDefaultAllocator00c166f0_Allocate_00c16700.cpp'
         TestSource = '00/c1/CDefaultAllocator00c166f0_Allocate_00c16700_test.cpp'
         PassPattern = '00c16700_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c16720'
-        Module = 'CDefaultAllocator_00c166f0'
+        Module = 'CDefaultAllocator'
         Source = '00/c1/CDefaultAllocator00c166f0_Free_00c16720.cpp'
         TestSource = '00/c1/CDefaultAllocator00c166f0_Free_00c16720_test.cpp'
         PassPattern = '00c16720_TEST PASS'
@@ -349265,7 +349487,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19970'
-        Module = 'CVtable_012b2f98'
+        Module = 'PKCEventTriggers'
         Source = '00/c1/CVtable012b2f98_Hash_00c19970.cpp'
         TestSource = '00/c1/CVtable012b2f98_Hash_00c19970_test.cpp'
         PassPattern = '00c19970_TEST PASS'
@@ -349531,7 +349753,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19e90'
-        Module = 'CVtable_012b2f88'
+        Module = 'CTextEventTriggerVisitor'
         Source = '00/c1/CVtable012b2f88_Compare_00c19e90.cpp'
         TestSource = '00/c1/CVtable012b2f88_Compare_00c19e90_test.cpp'
         PassPattern = '00c19e90_TEST PASS'
@@ -349545,7 +349767,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1b8b0'
-        Module = 'CVtable_012b3224'
+        Module = 'CForwardingFileManager'
         Source = '00/c1/CVtable012b3224_Create_00c1b8b0.cpp'
         TestSource = '00/c1/CVtable012b3224_Create_00c1b8b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -349560,7 +349782,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1d950'
-        Module = 'CScriptModuleTimer'
+        Module = 'CStreamedSample'
         Source = '00/c1/CScriptModuleTimer_DispatchTimes_00c1d950.cpp'
         TestSource = '00/c1/CScriptModuleTimer_DispatchTimes_00c1d950_test.cpp'
         PassPattern = '00c1d950_TEST PASS'
@@ -349658,14 +349880,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c26a60'
-        Module = 'CVtable_012b401c'
+        Module = 'CStreamLoadQueue'
         Source = '00/c2/CVtable012b401c_PostRequest_00c26a60.cpp'
         TestSource = '00/c2/CVtable012b401c_PostRequest_00c26a60_test.cpp'
         PassPattern = '00c26a60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c26ec0'
-        Module = 'CVtable_012b4030'
+        Module = 'CStreamCompletionQueue'
         Source = '00/c2/CVtable012b4030_PostRequest_00c26ec0.cpp'
         TestSource = '00/c2/CVtable012b4030_PostRequest_00c26ec0_test.cpp'
         PassPattern = '00c26ec0_TEST PASS'
@@ -349700,28 +349922,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2b750'
-        Module = 'CVtable_012b4340'
+        Module = 'PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>'
         Source = '00/c2/CVtable012b4340_Equal_00c2b750.cpp'
         TestSource = '00/c2/CVtable012b4340_Equal_00c2b750_test.cpp'
         PassPattern = '00c2b750_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2b780'
-        Module = 'CVtable_012b4340'
+        Module = 'PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>'
         Source = '00/c2/CVtable012b4340_Less_00c2b780.cpp'
         TestSource = '00/c2/CVtable012b4340_Less_00c2b780_test.cpp'
         PassPattern = '00c2b780_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2b7b0'
-        Module = 'CVtable_012b4340'
+        Module = 'PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>'
         Source = '00/c2/CVtable012b4340_EqualToKey_00c2b7b0.cpp'
         TestSource = '00/c2/CVtable012b4340_EqualToKey_00c2b7b0_test.cpp'
         PassPattern = '00c2b7b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2b7e0'
-        Module = 'CVtable_012b4340'
+        Module = 'PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>'
         Source = '00/c2/CVtable012b4340_LessThanKey_00c2b7e0.cpp'
         TestSource = '00/c2/CVtable012b4340_LessThanKey_00c2b7e0_test.cpp'
         PassPattern = '00c2b7e0_TEST PASS'
@@ -349763,21 +349985,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c31eb0'
-        Module = 'CVtable_012b4e08'
+        Module = 'CMemoryStream'
         Source = '00/c3/CVtable012b4e08_Read_00c31eb0.cpp'
         TestSource = '00/c3/CVtable012b4e08_Read_00c31eb0_test.cpp'
         PassPattern = '00c31eb0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c32f40'
-        Module = 'CVtable_012b4f4c'
+        Module = 'CDefaultAudioFile'
         Source = '00/c3/CVtable012b4f4c_GetSize_00c32f40.cpp'
         TestSource = '00/c3/CVtable012b4f4c_GetSize_00c32f40_test.cpp'
         PassPattern = '00c32f40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c32f60'
-        Module = 'CVtable_012b4f4c'
+        Module = 'CDefaultAudioFile'
         Source = '00/c3/CVtable012b4f4c_Read_00c32f60.cpp'
         TestSource = '00/c3/CVtable012b4f4c_Read_00c32f60_test.cpp'
         PassPattern = '00c32f60_TEST PASS'
@@ -349861,14 +350083,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37a40'
-        Module = 'CSoundEmitter_00c37ad0'
+        Module = 'CSoundEmitter'
         Source = '00/c3/CSoundEmitter00c37ad0_SetPosition_00c37a40.cpp'
         TestSource = '00/c3/CSoundEmitter00c37ad0_SetPosition_00c37a40_test.cpp'
         PassPattern = '00c37a40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c38b10'
-        Module = 'CActivationReceptor_00c38b20'
+        Module = 'CInstance'
         Source = '00/c3/CActivationReceptor00c38b20_Final_00c38b10.cpp'
         TestSource = '00/c3/CActivationReceptor00c38b20_Final_00c38b10_test.cpp'
         PassPattern = '00c38b10_TEST PASS'
@@ -349897,7 +350119,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3f000'
-        Module = 'CLimitedMixBuffer'
+        Module = 'CSalMixerLimiter'
         Source = '00/c3/CLimitedMixBuffer_Reset_00c3f000.cpp'
         TestSource = '00/c3/CLimitedMixBuffer_Reset_00c3f000_test.cpp'
         PassPattern = '00c3f000_TEST PASS'
@@ -349932,7 +350154,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c412d0'
-        Module = 'CLibpkObject1D8'
+        Module = 'CCoda3DSource'
         Source = '00/c4/CLibpkObject1D8_GetEffectiveGain_00c412d0.cpp'
         TestSource = '00/c4/CLibpkObject1D8_GetEffectiveGain_00c412d0_test.cpp'
         PassPattern = '00c412d0_TEST PASS'
@@ -350072,21 +350294,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c73eb0'
-        Module = 'CVtable_012bf014'
+        Module = 'CTestToneAudioStream'
         Source = '00/c7/CVtable012bf014_GetLength_00c73eb0.cpp'
         TestSource = '00/c7/CVtable012bf014_GetLength_00c73eb0_test.cpp'
         PassPattern = '00c73eb0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c73ec0'
-        Module = 'CVtable_012bf014'
+        Module = 'CTestToneAudioStream'
         Source = '00/c7/CVtable012bf014_Seek_00c73ec0.cpp'
         TestSource = '00/c7/CVtable012bf014_Seek_00c73ec0_test.cpp'
         PassPattern = '00c73ec0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c73f10'
-        Module = 'CVtable_012bf014'
+        Module = 'CTestToneAudioStream'
         Source = '00/c7/CVtable012bf014_Read_00c73f10.cpp'
         TestSource = '00/c7/CVtable012bf014_Read_00c73f10_test.cpp'
         PassPattern = '00c73f10_TEST PASS'
@@ -350319,49 +350541,49 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57420'
-        Module = 'CVtable_012b8e20'
+        Module = 'CSalOutputOpenALReverb'
         Source = '00/c5/CVtable012b8e20_Create_00c57420.cpp'
         TestSource = '00/c5/CVtable012b8e20_Create_00c57420_test.cpp'
         PassPattern = '00c57420_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c57460'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_Initialize_00c57460.cpp'
         TestSource = '00/c5/CVtable012b8ed4_Initialize_00c57460_test.cpp'
         PassPattern = '00c57460_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c57af0'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_IsChunkReady_00c57af0.cpp'
         TestSource = '00/c5/CVtable012b8ed4_IsChunkReady_00c57af0_test.cpp'
         PassPattern = '00c57af0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c58000'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAdd32_00c58000.cpp'
         TestSource = '00/c5/CMixBuffer_MixAdd32_00c58000_test.cpp'
         PassPattern = '00c58000_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c58040'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAdd32Gain_00c58040.cpp'
         TestSource = '00/c5/CMixBuffer_MixAdd32Gain_00c58040_test.cpp'
         PassPattern = '00c58040_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c580c0'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAdd16_00c580c0.cpp'
         TestSource = '00/c5/CMixBuffer_MixAdd16_00c580c0_test.cpp'
         PassPattern = '00c580c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c591c0'
-        Module = 'CLimitedMixBuffer'
+        Module = 'CSalMixerLimiter'
         Source = '00/c5/CLimitedMixBuffer_WriteChannel_00c591c0.cpp'
         TestSource = '00/c5/CLimitedMixBuffer_WriteChannel_00c591c0_test.cpp'
         PassPattern = '00c591c0_TEST PASS'
@@ -350424,21 +350646,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d490'
-        Module = 'CVtable_012b5de0'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c5/CVtable012b5de0_MixAddFloat_00c5d490.cpp'
         TestSource = '00/c5/CVtable012b5de0_MixAddFloat_00c5d490_test.cpp'
         PassPattern = '00c5d490_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5d5f0'
-        Module = 'CAudioWaveOut'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CAudioWaveOut_Initialize_00c5d5f0.cpp'
         TestSource = '00/c5/CAudioWaveOut_Initialize_00c5d5f0_test.cpp'
         PassPattern = '00c5d5f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5d6a0'
-        Module = 'CAudioWaveOut'
+        Module = 'CSalOutputMM'
         Source = '00/c5/CAudioWaveOut_LockChunk_00c5d6a0.cpp'
         TestSource = '00/c5/CAudioWaveOut_LockChunk_00c5d6a0_test.cpp'
         PassPattern = '00c5d6a0_TEST PASS'
@@ -350515,21 +350737,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57f20'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAddFloat_00c57f20.cpp'
         TestSource = '00/c5/CMixBuffer_MixAddFloat_00c57f20_test.cpp'
         PassPattern = '00c57f20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c57f60'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAddFloatGain16_00c57f60.cpp'
         TestSource = '00/c5/CMixBuffer_MixAddFloatGain16_00c57f60_test.cpp'
         PassPattern = '00c57f60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c57fc0'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAddFloatGain_00c57fc0.cpp'
         TestSource = '00/c5/CMixBuffer_MixAddFloatGain_00c57fc0_test.cpp'
         PassPattern = '00c57fc0_TEST PASS'
@@ -352411,7 +352633,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3a330'
-        Module = 'PKCOneShotQueue<CUnprovenItem_012b54b4>'
+        Module = 'PKCOneShotQueue<SInstanceStartMessage>'
         Source = '00/c3/PKCOneShotQueueCUnprovenItem012b54b4_Pop_00c3a330.cpp'
         TestSource = '00/c3/PKCOneShotQueueCUnprovenItem012b54b4_Pop_00c3a330_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -352419,7 +352641,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3a420'
-        Module = 'PKCOneShotQueue<CUnprovenItem_012b54b4>'
+        Module = 'PKCOneShotQueue<SInstanceStartMessage>'
         Source = '00/c3/PKCOneShotQueueCUnprovenItem012b54b4_Push_00c3a420.cpp'
         TestSource = '00/c3/PKCOneShotQueueCUnprovenItem012b54b4_Push_00c3a420_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -352508,14 +352730,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57d80'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_UnlockChunk_00c57d80.cpp'
         TestSource = '00/c5/CVtable012b8ed4_UnlockChunk_00c57d80_test.cpp'
         PassPattern = '00c57d80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c58140'
-        Module = 'CMixBuffer'
+        Module = 'CSalMixer'
         Source = '00/c5/CMixBuffer_MixAdd16Ramp_00c58140.cpp'
         TestSource = '00/c5/CMixBuffer_MixAdd16Ramp_00c58140_test.cpp'
         PassPattern = '00c58140_TEST PASS'
@@ -352576,6 +352798,7 @@ $catalog = @(
         Module = 'CBaseAllocator'
         Source = '00/ca/CBaseAllocator_CBaseAllocator_00cac570.cpp'
         TestSource = '00/ca/CBaseAllocator_CBaseAllocator_00cac570_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00cac570_TEST PASS'
     }
     [pscustomobject]@{
@@ -357373,7 +357596,7 @@ $catalog = @(
         Module = 'CAIStateGroup_WanderAroundShops'
         Source = '00/90/CAIStateGroupWanderAroundShops_CAIStateGroupWanderAroundShops_009000bc.cpp'
         TestSource = '00/90/CAIStateGroupWanderAroundShops_CAIStateGroupWanderAroundShops_009000bc_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Os'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '009000bc_TEST PASS'
     }
     [pscustomobject]@{
@@ -357389,7 +357612,7 @@ $catalog = @(
         Module = 'CAIStateGroup_JackOfBladesStage1'
         Source = '00/90/CAIStateGroupJackOfBladesStage1_CAIStateGroupJackOfBladesStage1_00903216.cpp'
         TestSource = '00/90/CAIStateGroupJackOfBladesStage1_CAIStateGroupJackOfBladesStage1_00903216_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Os'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00903216_TEST PASS'
     }
     [pscustomobject]@{
@@ -358701,70 +358924,70 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2ed90'
-        Module = 'CUnprovenTransferVisitor_00C2ED90'
+        Module = 'CSampleHeaderWriter'
         Source = '00/c2/CUnprovenTransferVisitor00C2ED90_Visit_00c2ed90.cpp'
         TestSource = '00/c2/CUnprovenTransferVisitor00C2ED90_Visit_00c2ed90_test.cpp'
         PassPattern = '00c2ed90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2edc0'
-        Module = 'CUnprovenTransferVisitor_00C2EDC0'
+        Module = 'CDriverRecordWriter'
         Source = '00/c2/CUnprovenTransferVisitor00C2EDC0_Visit_00c2edc0.cpp'
         TestSource = '00/c2/CUnprovenTransferVisitor00C2EDC0_Visit_00c2edc0_test.cpp'
         PassPattern = '00c2edc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2edf0'
-        Module = 'CUnprovenTransferVisitor_00C2EDF0'
+        Module = 'CEventRecordWriter'
         Source = '00/c2/CUnprovenTransferVisitor00C2EDF0_Visit_00c2edf0.cpp'
         TestSource = '00/c2/CUnprovenTransferVisitor00C2EDF0_Visit_00c2edf0_test.cpp'
         PassPattern = '00c2edf0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2ee20'
-        Module = 'CUnprovenTransferVisitor_00C2ED90'
+        Module = 'CSampleHeaderWriter'
         Source = '00/c2/CUnprovenTransferVisitor00C2ED90_CUnprovenTransferVisitor00C2ED90_00c2ee20.cpp'
         TestSource = '00/c2/CUnprovenTransferVisitor00C2ED90_CUnprovenTransferVisitor00C2ED90_00c2ee20_test.cpp'
         PassPattern = '00c2ee20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2ee40'
-        Module = 'CUnprovenTransferVisitor_00C2EDC0'
+        Module = 'CDriverRecordWriter'
         Source = '00/c2/CUnprovenTransferVisitor00C2EDC0_CUnprovenTransferVisitor00C2EDC0_00c2ee40.cpp'
         TestSource = '00/c2/CUnprovenTransferVisitor00C2EDC0_CUnprovenTransferVisitor00C2EDC0_00c2ee40_test.cpp'
         PassPattern = '00c2ee40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2ee60'
-        Module = 'CUnprovenTransferVisitor_00C2EDF0'
+        Module = 'CEventRecordWriter'
         Source = '00/c2/CUnprovenTransferVisitor00C2EDF0_CUnprovenTransferVisitor00C2EDF0_00c2ee60.cpp'
         TestSource = '00/c2/CUnprovenTransferVisitor00C2EDF0_CUnprovenTransferVisitor00C2EDF0_00c2ee60_test.cpp'
         PassPattern = '00c2ee60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2f030'
-        Module = 'PKCAutoDelete<CUnprovenTransferRecord_00C3B850>'
+        Module = 'PKCAutoDelete<SSampleHeader>'
         Source = '00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B850_PKCAutoDelete_00c2f030.cpp'
         TestSource = '00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B850_PKCAutoDelete_00c2f030_test.cpp'
         PassPattern = '00c2f030_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2f150'
-        Module = 'PKCAutoDelete<CUnprovenTransferRecord_00C3B970>'
+        Module = 'PKCAutoDelete<SDriverRecord>'
         Source = '00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B970_PKCAutoDelete_00c2f150.cpp'
         TestSource = '00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B970_PKCAutoDelete_00c2f150_test.cpp'
         PassPattern = '00c2f150_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2f270'
-        Module = 'PKCAutoDelete<CUnprovenTransferRecord_00C3B7A0>'
+        Module = 'PKCAutoDelete<CEventRecord>'
         Source = '00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B7A0_PKCAutoDelete_00c2f270.cpp'
         TestSource = '00/c2/PKCAutoDeleteCUnprovenTransferRecord00C3B7A0_PKCAutoDelete_00c2f270_test.cpp'
         PassPattern = '00c2f270_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2f7d0'
-        Module = 'CUnprovenRecordList_00c2f7d0'
+        Module = 'CRecordList<SSampleHeader>'
         Source = '00/c2/CUnprovenRecordList00c2f7d0_Transfer_00c2f7d0.cpp'
         TestSource = '00/c2/CUnprovenRecordList00c2f7d0_Transfer_00c2f7d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -358772,7 +358995,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2fa20'
-        Module = 'CUnprovenRecordList_00c2fa20'
+        Module = 'CRecordList<SDriverRecord>'
         Source = '00/c2/CUnprovenRecordList00c2fa20_Transfer_00c2fa20.cpp'
         TestSource = '00/c2/CUnprovenRecordList00c2fa20_Transfer_00c2fa20_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -358780,7 +359003,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2fc70'
-        Module = 'CUnprovenRecordList_00c2fc70'
+        Module = 'CRecordList<CEventRecord>'
         Source = '00/c2/CUnprovenRecordList00c2fc70_Transfer_00c2fc70.cpp'
         TestSource = '00/c2/CUnprovenRecordList00c2fc70_Transfer_00c2fc70_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -358921,14 +359144,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c47170'
-        Module = 'SContext_00c62500'
+        Module = 'CAmbientSource'
         Source = '00/c4/SContext00c62500_ClearTriggers_00c47170.cpp'
         TestSource = '00/c4/SContext00c62500_ClearTriggers_00c47170_test.cpp'
         PassPattern = '00c47170_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c471c0'
-        Module = 'SContext_00c62500'
+        Module = 'CAmbientSource'
         Source = '00/c4/SContext00c62500_ClearChannels_00c471c0.cpp'
         TestSource = '00/c4/SContext00c62500_ClearChannels_00c471c0_test.cpp'
         PassPattern = '00c471c0_TEST PASS'
@@ -359938,14 +360161,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01229030'
-        Module = 'StaticDestruction'
+        Module = 'CTCInventoryItem'
         Source = '01/22/StaticDestruction_DestroysCachedThingDef_01229030.cpp'
         TestSource = '01/22/StaticDestruction_DestroysCachedThingDef_01229030_test.cpp'
         PassPattern = '01229030_TEST PASS'
     }
     [pscustomobject]@{
         Address = '01229060'
-        Module = 'StaticDestruction'
+        Module = 'CTCInventoryItem'
         Source = '01/22/StaticDestruction_DestroysCachedItemDef_01229060.cpp'
         TestSource = '01/22/StaticDestruction_DestroysCachedItemDef_01229060_test.cpp'
         PassPattern = '01229060_TEST PASS'
@@ -360386,14 +360609,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c266b0'
-        Module = 'NUnprovenLibraryResponse::CDefaultStateResponse'
+        Module = 'CPooledResource'
         Source = '00/c2/NUnprovenLibraryResponseCDefaultStateResponse_Evaluate_00c266b0.cpp'
         TestSource = '00/c2/NUnprovenLibraryResponseCDefaultStateResponse_Evaluate_00c266b0_test.cpp'
         PassPattern = '00c266b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c37a90'
-        Module = 'NUnprovenLibraryResponse::CDefaultPositionResponse'
+        Module = 'CSoundEmitter'
         Source = '00/c3/NUnprovenLibraryResponseCDefaultPositionResponse_Evaluate_00c37a90.cpp'
         TestSource = '00/c3/NUnprovenLibraryResponseCDefaultPositionResponse_Evaluate_00c37a90_test.cpp'
         PassPattern = '00c37a90_TEST PASS'
@@ -360428,28 +360651,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c30210'
-        Module = 'CUnprovenCStringComparisons'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c3/CUnprovenCStringComparisons_EqualValue_00c30210.cpp'
         TestSource = '00/c3/CUnprovenCStringComparisons_EqualValue_00c30210_test.cpp'
         PassPattern = '00c30210_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c30250'
-        Module = 'CUnprovenCStringComparisons'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c3/CUnprovenCStringComparisons_EqualKey_00c30250.cpp'
         TestSource = '00/c3/CUnprovenCStringComparisons_EqualKey_00c30250_test.cpp'
         PassPattern = '00c30250_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c30230'
-        Module = 'CUnprovenCStringComparisons'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c3/CUnprovenCStringComparisons_LessValue_00c30230.cpp'
         TestSource = '00/c3/CUnprovenCStringComparisons_LessValue_00c30230_test.cpp'
         PassPattern = '00c30230_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c30270'
-        Module = 'CUnprovenCStringComparisons'
+        Module = 'PKCTRKeyedList<CEventRecord, CString, &CEventRecord::GetName>'
         Source = '00/c3/CUnprovenCStringComparisons_LessKey_00c30270.cpp'
         TestSource = '00/c3/CUnprovenCStringComparisons_LessKey_00c30270_test.cpp'
         PassPattern = '00c30270_TEST PASS'
@@ -360471,7 +360694,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c33330'
-        Module = 'CUnprovenBackendAudioSource_00C331A0'
+        Module = 'CSalBuffer'
         Source = '00/c3/CUnprovenBackendAudioSource00C331A0_vectordeletingdestructor_00c33330.cpp'
         TestSource = '00/c3/CUnprovenBackendAudioSource00C331A0_vectordeletingdestructor_00c33330_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -360565,42 +360788,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3af40'
-        Module = 'CDriverIndexList'
+        Module = 'PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>'
         Source = '00/c3/CUnprovenComparisonAdapter00C3AF40_EqualValue_00c3af40.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3AF40_EqualValue_00c3af40_test.cpp'
         PassPattern = '00c3af40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3b4d0'
-        Module = 'CSampleIndexMap'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/CUnprovenComparisonAdapter00C3B4D0_EqualValue_00c3b4d0.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3B4D0_EqualValue_00c3b4d0_test.cpp'
         PassPattern = '00c3b4d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3af70'
-        Module = 'CDriverIndexList'
+        Module = 'PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>'
         Source = '00/c3/CUnprovenComparisonAdapter00C3AF40_LessValue_00c3af70.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3AF40_LessValue_00c3af70_test.cpp'
         PassPattern = '00c3af70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3b500'
-        Module = 'CSampleIndexMap'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/CUnprovenComparisonAdapter00C3B4D0_LessValue_00c3b500.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3B4D0_LessValue_00c3b500_test.cpp'
         PassPattern = '00c3b500_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3af90'
-        Module = 'CDriverIndexList'
+        Module = 'PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>'
         Source = '00/c3/CUnprovenComparisonAdapter00C3AF40_EqualKey_00c3af90.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3AF40_EqualKey_00c3af90_test.cpp'
         PassPattern = '00c3af90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3b520'
-        Module = 'CSampleIndexMap'
+        Module = 'PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>'
         Source = '00/c3/CUnprovenComparisonAdapter00C3B4D0_EqualKey_00c3b520.cpp'
         TestSource = '00/c3/CUnprovenComparisonAdapter00C3B4D0_EqualKey_00c3b520_test.cpp'
         PassPattern = '00c3b520_TEST PASS'
@@ -360709,14 +360932,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57f00'
-        Module = 'CUnprovenAudioBuffer_00C591F0'
+        Module = 'CSalMixer'
         Source = '00/c5/CUnprovenAudioBuffer00C591F0_Clear_00c57f00.cpp'
         TestSource = '00/c5/CUnprovenAudioBuffer00C591F0_Clear_00c57f00_test.cpp'
         PassPattern = '00c57f00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5c050'
-        Module = 'CUnprovenMMXAudioBuffer_00C3F660'
+        Module = 'CSalMixerLimiterMMX'
         Source = '00/c5/CUnprovenMMXAudioBuffer00C3F660_Clear_00c5c050.cpp'
         TestSource = '00/c5/CUnprovenMMXAudioBuffer00C3F660_Clear_00c5c050_test.cpp'
         PassPattern = '00c5c050_TEST PASS'
@@ -360737,14 +360960,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5c070'
-        Module = 'CUnprovenMMXAudioBuffer_00C3F660'
+        Module = 'CSalMixerLimiterMMX'
         Source = '00/c5/CUnprovenMMXAudioBuffer00C3F660_MixShortGain_00c5c070.cpp'
         TestSource = '00/c5/CUnprovenMMXAudioBuffer00C3F660_MixShortGain_00c5c070_test.cpp'
         PassPattern = '00c5c070_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5d510'
-        Module = 'CUnprovenSSEAudioBuffer_00C3F7B0'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c5/CUnprovenSSEAudioBuffer00C3F7B0_MixShortGain_00c5d510.cpp'
         TestSource = '00/c5/CUnprovenSSEAudioBuffer00C3F7B0_MixShortGain_00c5d510_test.cpp'
         PassPattern = '00c5d510_TEST PASS'
@@ -363492,7 +363715,7 @@ $catalog = @(
         Module = 'CVillageTaskSecuritySweep'
         Source = '00/65/CVillageTaskSecuritySweep_CVillageTaskSecuritySweep_0065dce8.cpp'
         TestSource = '00/65/CVillageTaskSecuritySweep_CVillageTaskSecuritySweep_0065dce8_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Os'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '0065dce8_TEST PASS'
     }
     [pscustomobject]@{
@@ -365415,7 +365638,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c39130'
-        Module = 'CActivationReceptor_00c38b20'
+        Module = 'CInstance'
         Source = '00/c3/CActivationReceptor00c38b20_CActivationReceptor00c38b20_00c39130.cpp'
         TestSource = '00/c3/CActivationReceptor00c38b20_CActivationReceptor00c38b20_00c39130_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -365553,7 +365776,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57b60'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_QueueChunk_00c57b60.cpp'
         TestSource = '00/c5/CVtable012b8ed4_QueueChunk_00c57b60_test.cpp'
         PassPattern = '00c57b60_TEST PASS'
@@ -365605,7 +365828,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c579c0'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_ReleaseBuffer_00c579c0.cpp'
         TestSource = '00/c5/CVtable012b8ed4_ReleaseBuffer_00c579c0_test.cpp'
         PassPattern = '00c579c0_TEST PASS'
@@ -369076,7 +369299,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c1/global_RunProcessor_00c16ce0.cpp'
         TestSource = '00/c1/global_RunProcessor_00c16ce0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '00c16ce0_TEST PASS'
     }
     [pscustomobject]@{
@@ -369084,7 +369307,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c1/global_ProcessBankEntry_00c16d90.cpp'
         TestSource = '00/c1/global_ProcessBankEntry_00c16d90_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '00c16d90_TEST PASS'
     }
     [pscustomobject]@{
@@ -369100,7 +369323,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c1/global_ReadMetadataBank_00c17400.cpp'
         TestSource = '00/c1/global_ReadMetadataBank_00c17400_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '00c17400_TEST PASS'
     }
     [pscustomobject]@{
@@ -369121,7 +369344,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37c40'
-        Module = 'CSoundEmitter_00c37c40'
+        Module = 'CSoundEmitter'
         Source = '00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp'
         TestSource = '00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -370811,7 +371034,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1e300'
-        Module = 'CVtable_012b33f0'
+        Module = 'CDriver'
         Source = '00/c1/CVtable012b33f0_Read_00c1e300.cpp'
         TestSource = '00/c1/CVtable012b33f0_Read_00c1e300_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -370963,7 +371186,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c26cd0'
-        Module = 'CMailboxQueue_00c26cd0'
+        Module = 'CRequestWorker'
         Source = '00/c2/CMailboxQueue00c26cd0_PostMessage_00c26cd0.cpp'
         TestSource = '00/c2/CMailboxQueue00c26cd0_PostMessage_00c26cd0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -370971,7 +371194,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c27130'
-        Module = 'CMailboxQueue_00c27130'
+        Module = 'CStreamRequestWorker'
         Source = '00/c2/CMailboxQueue00c27130_PostMessage_00c27130.cpp'
         TestSource = '00/c2/CMailboxQueue00c27130_PostMessage_00c27130_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -371215,7 +371438,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c593c0'
-        Module = 'CLimiter'
+        Module = 'CSalLimiter'
         Source = '00/c5/CLimiter_Process_00c593c0.cpp'
         TestSource = '00/c5/CLimiter_Process_00c593c0_test.cpp'
         PassPattern = '00c593c0_TEST PASS'
@@ -372153,7 +372376,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4dc40'
-        Module = 'CAudioBuffer'
+        Module = 'CSalOpenALBuffer'
         Source = '00/c4/CAudioBuffer_Create_00c4dc40.cpp'
         TestSource = '00/c4/CAudioBuffer_Create_00c4dc40_test.cpp'
         PassPattern = '00c4dc40_TEST PASS'
@@ -373525,6 +373748,7 @@ $catalog = @(
         Module = 'CBaseFilter'
         Source = '00/ca/CBaseFilter_QueryInterface_00ca62d0.cpp'
         TestSource = '00/ca/CBaseFilter_QueryInterface_00ca62d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00ca62d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -375880,6 +376104,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventExplosion'
         Source = '00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_00692230.cpp'
         TestSource = '00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_00692230_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00692230_TEST PASS'
     }
     [pscustomobject]@{
@@ -375887,6 +376112,7 @@ $catalog = @(
         Module = 'NCreatureAction::CActionEventRemoveObject'
         Source = '00/69/NCreatureActionCActionEventRemoveObject_CActionEventRemoveObject_006922c0.cpp'
         TestSource = '00/69/NCreatureActionCActionEventRemoveObject_CActionEventRemoveObject_006922c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006922c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -376165,14 +376391,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0e5c0'
-        Module = 'CVtable_012b25a8'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CVtable012b25a8_Unlock_00c0e5c0.cpp'
         TestSource = '00/c0/CVtable012b25a8_Unlock_00c0e5c0_test.cpp'
         PassPattern = '00c0e5c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c0e5e0'
-        Module = 'CVtable_012b25a8'
+        Module = 'CStreamSoundBank'
         Source = '00/c0/CVtable012b25a8_Lock_00c0e5e0.cpp'
         TestSource = '00/c0/CVtable012b25a8_Lock_00c0e5e0_test.cpp'
         PassPattern = '00c0e5e0_TEST PASS'
@@ -377833,7 +378059,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01211dac_01211dac.cpp'
         TestSource = '01/21/global_Unwind01211dac_01211dac_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '01211dac_TEST PASS'
     }
     [pscustomobject]@{
@@ -377841,7 +378067,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01211dc1_01211dc1.cpp'
         TestSource = '01/21/global_Unwind01211dc1_01211dc1_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '01211dc1_TEST PASS'
     }
     [pscustomobject]@{
@@ -377881,7 +378107,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01211e45_01211e45.cpp'
         TestSource = '01/21/global_Unwind01211e45_01211e45_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '01211e45_TEST PASS'
     }
     [pscustomobject]@{
@@ -381170,9 +381396,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1d8b0'
-        Module = 'CVtable_012b32a0'
+        Module = 'CStreamedSample'
         Source = '00/c1/CVtable012b32a0_CVtable012b32a0_00c1d8b0.cpp'
         TestSource = '00/c1/CVtable012b32a0_CVtable012b32a0_00c1d8b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c1d8b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -381184,16 +381411,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c34780'
-        Module = 'CVtable_012b4f9c'
+        Module = 'CPKRiffReader'
         Source = '00/c3/CVtable012b4f9c_CVtable012b4f9c_00c34780.cpp'
         TestSource = '00/c3/CVtable012b4f9c_CVtable012b4f9c_00c34780_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c34780_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3c5c0'
-        Module = 'CVtable_012b5860'
+        Module = 'CCodaRefCounter'
         Source = '00/c3/CVtable012b5860_CVtable012b5860_00c3c5c0.cpp'
         TestSource = '00/c3/CVtable012b5860_CVtable012b5860_00c3c5c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c3c5c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -381206,7 +381435,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57410'
-        Module = 'CVtable_012b8e20'
+        Module = 'CSalOutputOpenALReverb'
         Source = '00/c5/CVtable012b8e20_CVtable012b8e20_00c57410.cpp'
         TestSource = '00/c5/CVtable012b8e20_CVtable012b8e20_00c57410_test.cpp'
         PassPattern = '00c57410_TEST PASS'
@@ -385013,21 +385242,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3b840'
-        Module = 'CUnprovenTransferRecord_00C3B850'
+        Module = 'SSampleHeader'
         Source = '00/c3/CUnprovenTransferRecord00C3B850_CUnprovenTransferRecord00C3B850_00c3b840.cpp'
         TestSource = '00/c3/CUnprovenTransferRecord00C3B850_CUnprovenTransferRecord00C3B850_00c3b840_test.cpp'
         PassPattern = '00c3b840_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c3b960'
-        Module = 'CUnprovenTransferRecord_00C3B970'
+        Module = 'SDriverRecord'
         Source = '00/c3/CUnprovenTransferRecord00C3B970_CUnprovenTransferRecord00C3B970_00c3b960.cpp'
         TestSource = '00/c3/CUnprovenTransferRecord00C3B970_CUnprovenTransferRecord00C3B970_00c3b960_test.cpp'
         PassPattern = '00c3b960_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c44b40'
-        Module = 'CObject_00c44b40'
+        Module = 'CAmbientEmitter'
         Source = '00/c4/CObject00c44b40_Method00c44b40_00c44b40.cpp'
         TestSource = '00/c4/CObject00c44b40_Method00c44b40_00c44b40_test.cpp'
         PassPattern = '00c44b40_TEST PASS'
@@ -387157,7 +387386,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c08d40'
-        Module = 'CSystem'
+        Module = 'CSoundSystem'
         Source = '00/c0/CSystem_LoadBank_00c08d40.cpp'
         TestSource = '00/c0/CSystem_LoadBank_00c08d40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
@@ -387273,7 +387502,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c42850'
-        Module = 'CPKRiffReader_00c427d0'
+        Module = 'CPKRiffReader'
         Source = '00/c4/CPKRiffReader00c427d0_Open_00c42850.cpp'
         TestSource = '00/c4/CPKRiffReader00c427d0_Open_00c42850_test.cpp'
         PassPattern = '00c42850_TEST PASS'
@@ -387309,7 +387538,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4d9b0'
-        Module = 'CAudioBuffer'
+        Module = 'CSalOpenALBuffer'
         Source = '00/c4/CAudioBuffer_Destroy_00c4d9b0.cpp'
         TestSource = '00/c4/CAudioBuffer_Destroy_00c4d9b0_test.cpp'
         PassPattern = '00c4d9b0_TEST PASS'
@@ -387812,7 +388041,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57800'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_CreateAndPlay_00c57800.cpp'
         TestSource = '00/c5/CVtable012b8ed4_CreateAndPlay_00c57800_test.cpp'
         PassPattern = '00c57800_TEST PASS'
@@ -389722,14 +389951,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c37a00'
-        Module = 'CSoundEmitter_00c37ad0'
+        Module = 'CSoundEmitter'
         Source = '00/c3/CSoundEmitter00c37ad0_ReleaseA_00c37a00.cpp'
         TestSource = '00/c3/CSoundEmitter00c37ad0_ReleaseA_00c37a00_test.cpp'
         PassPattern = '00c37a00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c37a30'
-        Module = 'CSoundEmitter_00c37ad0'
+        Module = 'CSoundEmitter'
         Source = '00/c3/CSoundEmitter00c37ad0_ReleaseB_00c37a30.cpp'
         TestSource = '00/c3/CSoundEmitter00c37ad0_ReleaseB_00c37a30_test.cpp'
         PassPattern = '00c37a30_TEST PASS'
@@ -389973,35 +390202,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c09ec0'
-        Module = 'PKCTRList<CUnprovenListItem_012b1c00>'
+        Module = 'PKCTRList<CStreamSoundBank>'
         Source = '00/c0/PKCTRListCUnprovenListItem012b1c00_GetFirst_00c09ec0.cpp'
         TestSource = '00/c0/PKCTRListCUnprovenListItem012b1c00_GetFirst_00c09ec0_test.cpp'
         PassPattern = '00c09ec0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c09ed0'
-        Module = 'PKCTRList<CUnprovenListItem_012b1c00>'
+        Module = 'PKCTRList<CStreamSoundBank>'
         Source = '00/c0/PKCTRListCUnprovenListItem012b1c00_GetLast_00c09ed0.cpp'
         TestSource = '00/c0/PKCTRListCUnprovenListItem012b1c00_GetLast_00c09ed0_test.cpp'
         PassPattern = '00c09ed0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c09ee0'
-        Module = 'PKCTRList<CUnprovenListItem_012b1c00>'
+        Module = 'PKCTRList<CStreamSoundBank>'
         Source = '00/c0/PKCTRListCUnprovenListItem012b1c00_GetItemByIndex_00c09ee0.cpp'
         TestSource = '00/c0/PKCTRListCUnprovenListItem012b1c00_GetItemByIndex_00c09ee0_test.cpp'
         PassPattern = '00c09ee0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c09ef0'
-        Module = 'PKCTRList<CUnprovenListItem_012b1c00>'
+        Module = 'PKCTRList<CStreamSoundBank>'
         Source = '00/c0/PKCTRListCUnprovenListItem012b1c00_Reserve_00c09ef0.cpp'
         TestSource = '00/c0/PKCTRListCUnprovenListItem012b1c00_Reserve_00c09ef0_test.cpp'
         PassPattern = '00c09ef0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c09f00'
-        Module = 'PKCTRList<CUnprovenListItem_012b1c00>'
+        Module = 'PKCTRList<CStreamSoundBank>'
         Source = '00/c0/PKCTRListCUnprovenListItem012b1c00_GetCount_00c09f00.cpp'
         TestSource = '00/c0/PKCTRListCUnprovenListItem012b1c00_GetCount_00c09f00_test.cpp'
         PassPattern = '00c09f00_TEST PASS'
@@ -390113,70 +390342,70 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15220'
-        Module = 'PKCTRList<CUnprovenListItem_012b2848>'
+        Module = 'PKCTRList<CSoundAtmosChannel>'
         Source = '00/c1/PKCTRListCUnprovenListItem012b2848_GetFirst_00c15220.cpp'
         TestSource = '00/c1/PKCTRListCUnprovenListItem012b2848_GetFirst_00c15220_test.cpp'
         PassPattern = '00c15220_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15230'
-        Module = 'PKCTRList<CUnprovenListItem_012b2848>'
+        Module = 'PKCTRList<CSoundAtmosChannel>'
         Source = '00/c1/PKCTRListCUnprovenListItem012b2848_GetLast_00c15230.cpp'
         TestSource = '00/c1/PKCTRListCUnprovenListItem012b2848_GetLast_00c15230_test.cpp'
         PassPattern = '00c15230_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15240'
-        Module = 'PKCTRList<CUnprovenListItem_012b2848>'
+        Module = 'PKCTRList<CSoundAtmosChannel>'
         Source = '00/c1/PKCTRListCUnprovenListItem012b2848_GetItemByIndex_00c15240.cpp'
         TestSource = '00/c1/PKCTRListCUnprovenListItem012b2848_GetItemByIndex_00c15240_test.cpp'
         PassPattern = '00c15240_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15250'
-        Module = 'PKCTRList<CUnprovenListItem_012b2848>'
+        Module = 'PKCTRList<CSoundAtmosChannel>'
         Source = '00/c1/PKCTRListCUnprovenListItem012b2848_Reserve_00c15250.cpp'
         TestSource = '00/c1/PKCTRListCUnprovenListItem012b2848_Reserve_00c15250_test.cpp'
         PassPattern = '00c15250_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15260'
-        Module = 'PKCTRList<CUnprovenListItem_012b2848>'
+        Module = 'PKCTRList<CSoundAtmosChannel>'
         Source = '00/c1/PKCTRListCUnprovenListItem012b2848_GetCount_00c15260.cpp'
         TestSource = '00/c1/PKCTRListCUnprovenListItem012b2848_GetCount_00c15260_test.cpp'
         PassPattern = '00c15260_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15330'
-        Module = 'PKCTRList<CUnprovenListItem_012b2888>'
+        Module = 'PKCTRList<CSoundAtmos>'
         Source = '00/c1/PKCTRListCUnprovenListItem012b2888_GetFirst_00c15330.cpp'
         TestSource = '00/c1/PKCTRListCUnprovenListItem012b2888_GetFirst_00c15330_test.cpp'
         PassPattern = '00c15330_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15340'
-        Module = 'PKCTRList<CUnprovenListItem_012b2888>'
+        Module = 'PKCTRList<CSoundAtmos>'
         Source = '00/c1/PKCTRListCUnprovenListItem012b2888_GetLast_00c15340.cpp'
         TestSource = '00/c1/PKCTRListCUnprovenListItem012b2888_GetLast_00c15340_test.cpp'
         PassPattern = '00c15340_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15350'
-        Module = 'PKCTRList<CUnprovenListItem_012b2888>'
+        Module = 'PKCTRList<CSoundAtmos>'
         Source = '00/c1/PKCTRListCUnprovenListItem012b2888_GetItemByIndex_00c15350.cpp'
         TestSource = '00/c1/PKCTRListCUnprovenListItem012b2888_GetItemByIndex_00c15350_test.cpp'
         PassPattern = '00c15350_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15360'
-        Module = 'PKCTRList<CUnprovenListItem_012b2888>'
+        Module = 'PKCTRList<CSoundAtmos>'
         Source = '00/c1/PKCTRListCUnprovenListItem012b2888_Reserve_00c15360.cpp'
         TestSource = '00/c1/PKCTRListCUnprovenListItem012b2888_Reserve_00c15360_test.cpp'
         PassPattern = '00c15360_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c15370'
-        Module = 'PKCTRList<CUnprovenListItem_012b2888>'
+        Module = 'PKCTRList<CSoundAtmos>'
         Source = '00/c1/PKCTRListCUnprovenListItem012b2888_GetCount_00c15370.cpp'
         TestSource = '00/c1/PKCTRListCUnprovenListItem012b2888_GetCount_00c15370_test.cpp'
         PassPattern = '00c15370_TEST PASS'
@@ -390351,245 +390580,245 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c22fc0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetFirst_00c22fc0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetFirst_00c22fc0_test.cpp'
         PassPattern = '00c22fc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c22fd0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetLast_00c22fd0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetLast_00c22fd0_test.cpp'
         PassPattern = '00c22fd0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c22fe0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetItemByIndex_00c22fe0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetItemByIndex_00c22fe0_test.cpp'
         PassPattern = '00c22fe0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c22ff0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3a38_Reserve_00c22ff0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3a38_Reserve_00c22ff0_test.cpp'
         PassPattern = '00c22ff0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23000'
-        Module = 'PKCTRList<CUnprovenListItem_012b3a38>'
+        Module = 'PKCTRList<CStreamBuffer>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetCount_00c23000.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3a38_GetCount_00c23000_test.cpp'
         PassPattern = '00c23000_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c235d0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3938>'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3938_GetFirst_00c235d0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3938_GetFirst_00c235d0_test.cpp'
         PassPattern = '00c235d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c235e0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3938>'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3938_GetLast_00c235e0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3938_GetLast_00c235e0_test.cpp'
         PassPattern = '00c235e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c235f0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3938>'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3938_GetItemByIndex_00c235f0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3938_GetItemByIndex_00c235f0_test.cpp'
         PassPattern = '00c235f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23600'
-        Module = 'PKCTRList<CUnprovenListItem_012b3938>'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3938_Reserve_00c23600.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3938_Reserve_00c23600_test.cpp'
         PassPattern = '00c23600_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23610'
-        Module = 'PKCTRList<CUnprovenListItem_012b3938>'
+        Module = 'PKCTRList<CPooledResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3938_GetCount_00c23610.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3938_GetCount_00c23610_test.cpp'
         PassPattern = '00c23610_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c236e0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3978>'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3978_GetFirst_00c236e0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3978_GetFirst_00c236e0_test.cpp'
         PassPattern = '00c236e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c236f0'
-        Module = 'PKCTRList<CUnprovenListItem_012b3978>'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3978_GetLast_00c236f0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3978_GetLast_00c236f0_test.cpp'
         PassPattern = '00c236f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23700'
-        Module = 'PKCTRList<CUnprovenListItem_012b3978>'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3978_GetItemByIndex_00c23700.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3978_GetItemByIndex_00c23700_test.cpp'
         PassPattern = '00c23700_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23710'
-        Module = 'PKCTRList<CUnprovenListItem_012b3978>'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3978_Reserve_00c23710.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3978_Reserve_00c23710_test.cpp'
         PassPattern = '00c23710_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23720'
-        Module = 'PKCTRList<CUnprovenListItem_012b3978>'
+        Module = 'PKCTRList<CSoundControl>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b3978_GetCount_00c23720.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b3978_GetCount_00c23720_test.cpp'
         PassPattern = '00c23720_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c237f0'
-        Module = 'PKCTRList<CUnprovenListItem_012b39b8>'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetFirst_00c237f0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetFirst_00c237f0_test.cpp'
         PassPattern = '00c237f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23800'
-        Module = 'PKCTRList<CUnprovenListItem_012b39b8>'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetLast_00c23800.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetLast_00c23800_test.cpp'
         PassPattern = '00c23800_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23810'
-        Module = 'PKCTRList<CUnprovenListItem_012b39b8>'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetItemByIndex_00c23810.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetItemByIndex_00c23810_test.cpp'
         PassPattern = '00c23810_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23820'
-        Module = 'PKCTRList<CUnprovenListItem_012b39b8>'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39b8_Reserve_00c23820.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39b8_Reserve_00c23820_test.cpp'
         PassPattern = '00c23820_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23830'
-        Module = 'PKCTRList<CUnprovenListItem_012b39b8>'
+        Module = 'PKCTRList<CSoundEvent>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetCount_00c23830.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39b8_GetCount_00c23830_test.cpp'
         PassPattern = '00c23830_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23900'
-        Module = 'PKCTRList<CUnprovenListItem_012b39f8>'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetFirst_00c23900.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetFirst_00c23900_test.cpp'
         PassPattern = '00c23900_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23910'
-        Module = 'PKCTRList<CUnprovenListItem_012b39f8>'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetLast_00c23910.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetLast_00c23910_test.cpp'
         PassPattern = '00c23910_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23920'
-        Module = 'PKCTRList<CUnprovenListItem_012b39f8>'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetItemByIndex_00c23920.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetItemByIndex_00c23920_test.cpp'
         PassPattern = '00c23920_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23930'
-        Module = 'PKCTRList<CUnprovenListItem_012b39f8>'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39f8_Reserve_00c23930.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39f8_Reserve_00c23930_test.cpp'
         PassPattern = '00c23930_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c23940'
-        Module = 'PKCTRList<CUnprovenListItem_012b39f8>'
+        Module = 'PKCTRList<CCodaPlayback>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetCount_00c23940.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b39f8_GetCount_00c23940_test.cpp'
         PassPattern = '00c23940_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2ada0'
-        Module = 'PKCTRList<CUnprovenListItem_012b4190>'
+        Module = 'PKCTRList<CSoundResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b4190_GetFirst_00c2ada0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b4190_GetFirst_00c2ada0_test.cpp'
         PassPattern = '00c2ada0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2adb0'
-        Module = 'PKCTRList<CUnprovenListItem_012b4190>'
+        Module = 'PKCTRList<CSoundResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b4190_GetLast_00c2adb0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b4190_GetLast_00c2adb0_test.cpp'
         PassPattern = '00c2adb0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2adc0'
-        Module = 'PKCTRList<CUnprovenListItem_012b4190>'
+        Module = 'PKCTRList<CSoundResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b4190_GetItemByIndex_00c2adc0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b4190_GetItemByIndex_00c2adc0_test.cpp'
         PassPattern = '00c2adc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2add0'
-        Module = 'PKCTRList<CUnprovenListItem_012b4190>'
+        Module = 'PKCTRList<CSoundResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b4190_Reserve_00c2add0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b4190_Reserve_00c2add0_test.cpp'
         PassPattern = '00c2add0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2ade0'
-        Module = 'PKCTRList<CUnprovenListItem_012b4190>'
+        Module = 'PKCTRList<CSoundResource>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b4190_GetCount_00c2ade0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b4190_GetCount_00c2ade0_test.cpp'
         PassPattern = '00c2ade0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2aeb0'
-        Module = 'PKCTRList<CUnprovenListItem_012b41d0>'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b41d0_GetFirst_00c2aeb0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b41d0_GetFirst_00c2aeb0_test.cpp'
         PassPattern = '00c2aeb0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2aec0'
-        Module = 'PKCTRList<CUnprovenListItem_012b41d0>'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b41d0_GetLast_00c2aec0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b41d0_GetLast_00c2aec0_test.cpp'
         PassPattern = '00c2aec0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2aed0'
-        Module = 'PKCTRList<CUnprovenListItem_012b41d0>'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b41d0_GetItemByIndex_00c2aed0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b41d0_GetItemByIndex_00c2aed0_test.cpp'
         PassPattern = '00c2aed0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2aee0'
-        Module = 'PKCTRList<CUnprovenListItem_012b41d0>'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b41d0_Reserve_00c2aee0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b41d0_Reserve_00c2aee0_test.cpp'
         PassPattern = '00c2aee0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2aef0'
-        Module = 'PKCTRList<CUnprovenListItem_012b41d0>'
+        Module = 'PKCTRList<CResourceWorld>'
         Source = '00/c2/PKCTRListCUnprovenListItem012b41d0_GetCount_00c2aef0.cpp'
         TestSource = '00/c2/PKCTRListCUnprovenListItem012b41d0_GetCount_00c2aef0_test.cpp'
         PassPattern = '00c2aef0_TEST PASS'
@@ -390841,21 +391070,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c33070'
-        Module = 'CVtable_012b4f60'
+        Module = 'CForwardingAudioFile'
         Source = '00/c3/CVtable012b4f60_GetSize_00c33070.cpp'
         TestSource = '00/c3/CVtable012b4f60_GetSize_00c33070_test.cpp'
         PassPattern = '00c33070_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c33080'
-        Module = 'CVtable_012b4f60'
+        Module = 'CForwardingAudioFile'
         Source = '00/c3/CVtable012b4f60_Read_00c33080.cpp'
         TestSource = '00/c3/CVtable012b4f60_Read_00c33080_test.cpp'
         PassPattern = '00c33080_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c33090'
-        Module = 'CVtable_012b4f60'
+        Module = 'CForwardingAudioFile'
         Source = '00/c3/CVtable012b4f60_GetUnitSize_00c33090.cpp'
         TestSource = '00/c3/CVtable012b4f60_GetUnitSize_00c33090_test.cpp'
         PassPattern = '00c33090_TEST PASS'
@@ -394081,7 +394310,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c088b0'
-        Module = 'CVtable_012b1b40'
+        Module = 'PKCBinaryDataWriterStream'
         Source = '00/c0/CVtable012b1b40_Invoke_00c088b0.cpp'
         TestSource = '00/c0/CVtable012b1b40_Invoke_00c088b0_test.cpp'
         PassPattern = '00c088b0_TEST PASS'
@@ -394103,7 +394332,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3c4b0'
-        Module = 'CVtable_012b4f74'
+        Module = 'CSalBufferBase'
         Source = '00/c3/CVtable012b4f74_SetDesc_00c3c4b0.cpp'
         TestSource = '00/c3/CVtable012b4f74_SetDesc_00c3c4b0_test.cpp'
         PassPattern = '00c3c4b0_TEST PASS'
@@ -394124,14 +394353,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c57490'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_Close_00c57490.cpp'
         TestSource = '00/c5/CVtable012b8ed4_Close_00c57490_test.cpp'
         PassPattern = '00c57490_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c5c090'
-        Module = 'CVtable_012b5d40'
+        Module = 'CSalMixerLimiterMMX'
         Source = '00/c5/CVtable012b5d40_MixAdd16Ramp_00c5c090.cpp'
         TestSource = '00/c5/CVtable012b5d40_MixAdd16Ramp_00c5c090_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
@@ -394139,7 +394368,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d530'
-        Module = 'CVtable_012b5de0'
+        Module = 'CSalMixerLimiterSSE2'
         Source = '00/c5/CVtable012b5de0_MixAdd16Ramp_00c5d530.cpp'
         TestSource = '00/c5/CVtable012b5de0_MixAdd16Ramp_00c5d530_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
@@ -399077,16 +399306,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c14700'
-        Module = 'CVtable_012b401c'
+        Module = 'CStreamLoadQueue'
         Source = '00/c1/CVtable012b401c_CVtable012b401c_00c14700.cpp'
         TestSource = '00/c1/CVtable012b401c_CVtable012b401c_00c14700_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c14700_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c14710'
-        Module = 'CVtable_012b4030'
+        Module = 'CStreamCompletionQueue'
         Source = '00/c1/CVtable012b4030_CVtable012b4030_00c14710.cpp'
         TestSource = '00/c1/CVtable012b4030_CVtable012b4030_00c14710_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c14710_TEST PASS'
     }
     [pscustomobject]@{
@@ -400010,7 +400241,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c1/global_ReadDeferredBank_00c16f00.cpp'
         TestSource = '00/c1/global_ReadDeferredBank_00c16f00_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '01211de8_TEST PASS'
     }
     [pscustomobject]@{
@@ -400130,7 +400361,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01211dfe_01211dfe.cpp'
         TestSource = '01/21/global_Unwind01211dfe_01211dfe_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '01211dfe_TEST PASS'
     }
     [pscustomobject]@{
@@ -400250,7 +400481,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01211de8_01211de8.cpp'
         TestSource = '01/21/global_Unwind01211de8_01211de8_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '01211de8_TEST PASS'
     }
     [pscustomobject]@{
@@ -400258,7 +400489,7 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01211df3_01211df3.cpp'
         TestSource = '01/21/global_Unwind01211df3_01211df3_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /GS'
         PassPattern = '01211df3_TEST PASS'
     }
     [pscustomobject]@{
@@ -413502,7 +413733,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2cbd0'
-        Module = 'CEventScript'
+        Module = 'CSoundAtmos'
         Source = '00/c2/CEventScript_CEventScript_00c2cbd0.cpp'
         TestSource = '00/c2/CEventScript_CEventScript_00c2cbd0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -416407,7 +416638,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5d720'
-        Module = '_global'
+        Module = 'CSalOutputMM'
         Source = '00/c5/global_WaveOutProc_00c5d720.cpp'
         TestSource = '00/c5/global_WaveOutProc_00c5d720_test.cpp'
         PassPattern = '00c5d720_TEST PASS'
@@ -417120,14 +417351,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3c4d0'
-        Module = 'CVtable_012b4f74'
+        Module = 'CSalBufferBase'
         Source = '00/c3/CVtable012b4f74_ReportNoResources_00c3c4d0.cpp'
         TestSource = '00/c3/CVtable012b4f74_ReportNoResources_00c3c4d0_test.cpp'
         PassPattern = '00c3c4d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c574a0'
-        Module = 'CVtable_012b8ed4'
+        Module = 'CSalOutputOpenAL'
         Source = '00/c5/CVtable012b8ed4_LockChunk_00c574a0.cpp'
         TestSource = '00/c5/CVtable012b8ed4_LockChunk_00c574a0_test.cpp'
         PassPattern = '00c574a0_TEST PASS'
@@ -417148,7 +417379,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c088c0'
-        Module = 'CParam_012b1b70'
+        Module = 'CPurgeOwnersVisitor'
         Source = '00/c0/CParam012b1b70_Visit_00c088c0.cpp'
         TestSource = '00/c0/CParam012b1b70_Visit_00c088c0_test.cpp'
         PassPattern = '00c088c0_TEST PASS'
@@ -417428,7 +417659,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c15290'
-        Module = 'PKCTRList<CEventScript>'
+        Module = 'PKCTRList<CSoundAtmos>'
         Source = '00/c1/PKCTRListCEventScript_PKCTRList_00c15290.cpp'
         TestSource = '00/c1/PKCTRListCEventScript_PKCTRList_00c15290_test.cpp'
         PassPattern = '00c15290_TEST PASS'

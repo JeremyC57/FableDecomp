@@ -1,0 +1,5 @@
+symbol	reason
+?GetAlignedDuration@CSequenceClient00c1e9f0@@QAEJXZ	respell_batch: the text census greps `CSequenceClient00c1e9f0::GetAlignedDuration`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C1E9F0
+?Read@CVtable_012b33f0@@UAEJPAXPAJ1@Z	respell_batch: the text census greps `CVtable_012b33f0::Read`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C1E300
+?OnRecord@CWaveDataReader@@UAEXPAXPBUSWaveDataRecord@@@Z	respell_batch: the text census greps `CWaveDataReader::OnRecord`, which also matches 3 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C31230
+?Read@CVtable_012b33f0@@UAEJPAXPAJ1@Z	respell_batch: the text census greps `CVtable_012b33f0::Read`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x01212612

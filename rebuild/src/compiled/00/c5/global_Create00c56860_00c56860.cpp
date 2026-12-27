@@ -12,8 +12,8 @@
 //   the retail fork is built with C++ EH). The class it creates is CSalOpenAL3DVoice by a second, independent line: its vftable 0x012B8CC8
 //   differs from ??_7CSalOpenALVoice@@6B@ (0x012BEE40) only in slot 0 and in the SDK class's one override, Is3D (slot 5 -> 0x00C564E0, byte-identical to the SDK COMDAT).
 //   No PDB set names it. Was the stand-in ?Create_00c56860@@YAPAUCDerived_00c56860@@XZ (NFB28 run oal23).
-// The class has no declared constructor or destructor (engine/CSalOpenAL3DVoice.h): this translation unit therefore also emits, as
-//   COMDATs, the implicit constructor ??0CSalOpenAL3DVoice (0x00C564C0, inlined here and kept out of line as the SDK object keeps it), the
+// The class has an empty inline constructor and no declared destructor (engine/CSalOpenAL3DVoice.h): this translation unit therefore also emits, as
+//   COMDATs, the constructor ??0CSalOpenAL3DVoice (0x00C564C0, inlined here and kept out of line as the SDK object keeps it), the
 //   scalar deleting destructor ??_GCSalOpenAL3DVoice (0x00C568C0), the implicit destructor ??1CSalOpenAL3DVoice (0x00C568E0; out of line
 //   because of /EHsc), the inline ?Is3D@CSalOpenAL3DVoice (0x00C564E0) and the unwind funclet 0x01216270. Those rows are thin rows of this file.
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
@@ -34,6 +34,7 @@
 #define FABLE_RETAIL_CSALOPENALVOICE_SLOT_OVERRIDES
 #define FABLE_RETAIL_CSALOPENAL_CREATE_VOICE
 #define FABLE_RETAIL_CSALOPENAL3DVOICE_IS3D
+#define FABLE_RETAIL_CSALOPENAL3DVOICE_INLINE_CTOR
 #include "engine/CSalOpenAL3DVoice.h"
 
 CSalVoice* CSalOpenAL::Create3DVoice()

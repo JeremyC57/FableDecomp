@@ -41,8 +41,8 @@ class CCountedPointer { public:
 };
 
 class CBankFileAsyncEntry;
-class CBankFileAsyncData;
-void __fastcall DiscardAsyncData(CCountedPointer<CBankFileAsyncData>* data);   // 0x009D68A0
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
+#include "engine/CBankFileAsyncData.h"   // DiscardAsyncData 0x009D68A0
 
 class CLandscapeBackgroundTreeNode {
 public:
@@ -93,7 +93,7 @@ void CEngineLandscapeMap::Clear()
     MapFileEntry.Reset();
     IsDynamic = false;
     if (LoadingPatches.Object)
-        DiscardAsyncData(&LoadingPatches);
+        CBankFileAsyncData::DiscardAsyncData(LoadingPatches);
     if (PatchTreeBaseLoading) {
         FileBlockManager->ReleaseRequest(MapFileHeader.Words[3]);
         PatchTreeBaseLoading = false;

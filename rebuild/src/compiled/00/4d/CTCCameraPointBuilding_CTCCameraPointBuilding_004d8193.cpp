@@ -10,21 +10,10 @@
 // Shape: /Os pass-through base argument; `xor al,al` and the three byte stores are plain init-list
 // initialisers, scheduled BEFORE the derived vtable store.
 #pragma optimize("s", on)
-class CThing;
-
-struct CTCCameraPointDefinitionBase {
-    virtual void v00();
-    unsigned char _body[0x40 - 4];                          // CTCBase (+0x04..+0x0b) and the camera-point fields
-    CTCCameraPointDefinitionBase(CThing& parent);     // 0x0075C180 ??0CTCCameraPointDefinitionBase@@QAE@AAVCThing@@@Z
-};
-
-struct CTCCameraPointBuilding : CTCCameraPointDefinitionBase {
-    bool InMyBuilding;                                      // +0x40
-    bool ExitPoint;                                         // +0x41
-    bool StartPoint;                                        // +0x42
-    virtual void v00();                                     // own vtable 0x0123ECBC
-    CTCCameraPointBuilding(CThing& parent);
-};
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_VT_CTCCAMERAPOINT
+#define FABLE_RETAIL_VT_CTCCAMERAPOINTBUILDING
+#include "engine/CTCCameraPointBuilding.h"
 
 CTCCameraPointBuilding::CTCCameraPointBuilding(CThing& parent)
     : CTCCameraPointDefinitionBase(parent)

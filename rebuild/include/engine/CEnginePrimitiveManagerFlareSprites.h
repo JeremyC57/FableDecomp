@@ -24,6 +24,10 @@ class CVertexBufferWin32;
 #endif
 class CEnginePrimitiveManagerFlareSprites : public CEnginePrimitiveManagerSprites {
 public:
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERFLARESPRITES_TYPED_MEMBERS_CTOR
+    // Opt-in (row 0x00BCE070): Ego_r.pdb / FableWin.pdb ??0CEnginePrimitiveManagerFlareSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z. Declaration only.
+    CEnginePrimitiveManagerFlareSprites(CArray<CEngineScene*>& scenes);
+#endif
     virtual ~CEnginePrimitiveManagerFlareSprites();                                                                          // slot 0 0x00BCE630
     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);                                     // slot 1 0x00BCDF50
     virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;                                                         // slot 2 0x00BCE030

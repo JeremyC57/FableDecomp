@@ -1,4 +1,4 @@
-// Leaf: ??_GCShaderBase@@UAEPAXI@Z
+// Leaf: ??_GCShaderBase@@MAEPAXI@Z
 // CShaderBase::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00987D10, oracle length 31 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -10,17 +10,17 @@
 // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
 // inline destructor is re-emitted in every translation unit that needs it, which is why 72
 // byte-identical copies exist; this file is the copy at this address.
-class CShaderBase { public:
-    virtual ~CShaderBase() { }
-};
+#define FABLE_RETAIL_CSHADERBASE_PROTECTED
+#include "engine/CShaderBase.h"
 
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+// Scaffolding, not retail: CShaderBase is abstract, so the unit destroys it through a derived class of its own. The implicit ??_G of that
+// class names the base's class table, and with it VC7.1 writes the base's deleting destructor.
 namespace {
-void* MakeOne()
+class __declspec(novtable) CAnyShader : public CShaderBase {
+    virtual unsigned long CountReferences() { return 0; }
+};
+void* MakeOne()   // Fidelity: scaffolding, not retail; makes the compiler write the function
 {
-    return new CShaderBase;
+    return new CAnyShader;
 }
 }

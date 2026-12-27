@@ -1,40 +1,20 @@
 // CActivateQuestDef::CActivateQuestDef() -- default constructor: the CSubDefClassBase base, the vtable, then the CDefString member's default
 // Leaf: ??0CActivateQuestDef@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004D5056, 22 bytes, thiscall, plain `ret` (size-optimised module).
-// Identity (proven): stores vtable 0x0123C7F4 (RTTI .?AVCActivateQuestDef@@); Ego_r.pdb CActivateQuestDef: ScriptName (CDefString) at +0x28.
-// Callees: CSubDefClassBase::CSubDefClassBase() 0x0044C0C0.
-// Shape (family M032, representative 0x0044C253): `optimize("s", on)` -- the base constructor out of line, the vtable store,
-//   then the member's inline default constructor as a size-form store (`or dword ptr [esi + 0x28], 0xffffffff`).
-// CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
-//   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
-class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D5056, 22 bytes.
+// Name: FableWin.pdb 0x01BB116B (one PDB). It stores the class table 0x0123C7F4 (RTTI name CActivateQuestDef).
+// Class: engine/CActivateQuestDef.h with the members and the virtual functions of the PDB class record, on the switches of Alloc 0x004D8A32, so the table this unit writes has all 25 slots of Fable.exe.
+// Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CACTIVATEQUESTDEF
+#define FABLE_RETAIL_CACTIVATEQUESTDEF_RTTI_DECLS
+#define FABLE_RETAIL_CACTIVATEQUESTDEF_ALLOC
+#define FABLE_RETAIL_CACTIVATEQUESTDEF_CTOR_DECL
+#include "fable_string.h"
+#include "engine/CActivateQuestDef.h"
 #pragma optimize("s", on)
-class CDefinitionManager;
-class CResource {                                         // vptr + CResource members (Ego_r.pdb, 0x1c bytes)
-public:
-    virtual ~CResource();
-    unsigned char _body[0x18];
-};
-#pragma pack(push, 1)
-class __declspec(novtable) CDefClassBase : public CResource {
-public:
-    CDefinitionManager* PDefManager;                      // +0x1c
-    unsigned long GlobalIndex;                            // +0x20
-    unsigned char Setup : 1;                              // +0x24
-    unsigned char Template : 1;
-    unsigned char DefaultValsApplied : 1;
-};
-#pragma pack(pop)
-class CSubDefClassBase : public CDefClassBase {
-public:
-    CSubDefClassBase();                                   // 0x0044C0C0
-};
-class CActivateQuestDef : public CSubDefClassBase {
-public:
-    CActivateQuestDef();
-    CDefString ScriptName;                                // +0x28
-    bool LoadResources;                                   // +0x2c
-};
+
 CActivateQuestDef::CActivateQuestDef()
 {
 }

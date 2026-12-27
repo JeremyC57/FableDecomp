@@ -1,0 +1,3 @@
+008fdb55.obj ??_7CAIStateGroup_CleanHouse@@6B@ retail 01289a9c slots 15 OK notes 0
+  0 OK 008fff18 ??_ECAIStateGroup_CleanHouse@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

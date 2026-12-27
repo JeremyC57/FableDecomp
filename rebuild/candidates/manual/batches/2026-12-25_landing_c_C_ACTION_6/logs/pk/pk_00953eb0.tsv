@@ -1,0 +1,3 @@
+# leaf ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_DragonFireBlastForward@@QAE@ABV0@@Z
+EQ	EQ	00953a00	c	pickany	30	30	n	y	??_GCCreatureAction_DragonFireBlastForward@@UAEPAXI@Z

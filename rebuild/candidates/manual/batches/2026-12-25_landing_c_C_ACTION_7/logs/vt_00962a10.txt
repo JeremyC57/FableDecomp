@@ -1,0 +1,3 @@
+00962a10.obj ??_7CCreatureAction_IceTrollIcicleAssaultInto@@6B@ retail 0129620c slots 81 OK notes 0
+  0 OK 00962a10 ??_ECCreatureAction_IceTrollIcicleAssaultInto@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

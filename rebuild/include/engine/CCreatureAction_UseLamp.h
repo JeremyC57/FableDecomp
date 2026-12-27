@@ -17,6 +17,11 @@
 class CThing;
 class CThingCreatureBase;
 class CCreatureAction_UseLamp : public CCreatureActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_USELAMP_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_UseLamp(const CCreatureAction_UseLamp& other);   // 0x0084C070
+#endif
 public:
     CCreatureAction_UseLamp(CThingCreatureBase& creature, CThing& object);
     virtual void PerformAction();                                        // 0x00847FB0

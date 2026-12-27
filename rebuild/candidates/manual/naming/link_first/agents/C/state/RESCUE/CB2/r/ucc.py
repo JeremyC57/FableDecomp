@@ -4,7 +4,7 @@ Every function that OBJDIR/ROW.obj defines besides its own leaf, against Fable.e
 Homes: reloc_bindings.tsv; self_symbols.tsv; every slot of a class table of the object whose address is bound (read from Fable.exe). A use is a
 relocation of any other code or data section, the weak ??_E of a ??_G copy included. Prints USED copies that differ (exit 1 when there is one);
 --all also the unused ones, and used ??_G copies without a home."""
-import sys
+import sys,re
 from neqx import *
 def main():
     av=[a for a in sys.argv[1:] if a!='--all']; al=len(av)<len(sys.argv)-1; D=av[0]; R=[]; bad=0
@@ -22,6 +22,9 @@ def main():
         for h,n in KN:
             for z in t.values(): z.discard(h)
         for h,n in KN: t[n]={h}
+    mk=lambda n: re.sub(r'\?A0x[0-9a-f]{8}','?A0x',n); M={}   # unnamed namespace: looked up without the digits, as uc_count.py does
+    for n,A in t.items():
+        if '?A0x' in n: M.setdefault(mk(n),set()).update(A)
     for a in R:
         o=D+'/%s.obj'%a
         if not os.path.exists(o): print(a,'NOOBJ'); bad=1; continue
@@ -35,14 +38,15 @@ def main():
         for nm,v,s,c in Y:
             if s<=0 or c!=2 or not S[s][0].startswith('.text') or nm[:1]=='.' : continue
             h=sorted(set(t.get(nm,[]))|H.get(nm,set())); U=use(nm,s)
-            if a in h or own.get(a)==nm: continue
+            if not h and '?A0x' in nm: h=sorted(M.get(mk(nm),()))
+            if a in h or own.get(a)==nm or mk(own.get(a) or '')==mk(nm): continue
             if not h:
                 if nm[:4]=='??_G' and U and al: print(a,'NOHOME',len(S[s][1])-v,'bytes USED by',U[0][:70],nm[:140])
                 continue
             b=bytearray(S[s][1][v:]); res=[]
             for hh in h:
                 e0=rd(int(hh,16),len(b))
-                if e0 is None or len(e0)<len(b): res.append('NO SUCH ADDRESS'); continue
+                if e0 is None or len(e0)<len(b): res.append('DIFF NO SUCH ADDRESS'); continue
                 e=bytearray(e0); bb=bytearray(b); w=''
                 for k,sn,ty in S[s][2]:
                     k-=v
@@ -55,5 +59,5 @@ def main():
             if 'EQ' in res: print('EQUAL',a,nm[:60],'USED' if U else 'unused'); continue
             if U: bad=1
             if U or al: print(a,','.join(h),len(b),'bytes','USED by '+', '.join(x[:60] for x in U[:3]) if U else 'unused',res[0][:150],nm[:140],sep='\t')
-    sys.exit(bad)
+    print('READ ALL',len(R)); sys.exit(bad)   # copychk.sh looks for this line
 main()

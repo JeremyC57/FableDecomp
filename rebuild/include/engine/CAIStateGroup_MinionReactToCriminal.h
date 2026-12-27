@@ -23,7 +23,16 @@ class CAIStateGroup_MinionReactToCriminal : public CAIStateGroupBase {
 public:
 #ifdef FABLE_RETAIL_MINION_CRIMINAL_NATIVE_CTOR_PASS31
     // Both PDBs name the original public default constructor.
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIMINAL_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FEC9C), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
     CAIStateGroup_MinionReactToCriminal();
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIMINAL_OVERRIDES   // opt-in (account C, 2026-12-26): the own virtual functions of the class table that the branch leaves out, names and letters of the PDBs
+public:
+    virtual void OnActivate();                                                   // slot 2  0x00930DC0
+    virtual void OnReplace();                                                    // slot 10 0x00930E20
+    virtual bool IsRunnable();                                                   // slot 11 0x00931010
+public:
+#endif
 #endif
 #ifdef FABLE_RETAIL_MINION_CRIMINAL_UPDATE_PASS24
     virtual void Update();

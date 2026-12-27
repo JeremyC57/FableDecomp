@@ -1,0 +1,8 @@
+# leaf ??0CPredicateChain_00c26c10@@QAE@PAX@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0CChainNode_00c26c10@@QAE@PAXPAVPKCSemaphore@@PAUCPredicateChain_00c26c10@@PAV?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L444
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L445
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L446
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L447
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CPredicateChain_00c26c10@@QAE@PAX@Z

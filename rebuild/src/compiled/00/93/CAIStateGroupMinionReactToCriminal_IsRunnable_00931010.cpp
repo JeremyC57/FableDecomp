@@ -20,6 +20,8 @@
 // Layout: Ego_r.pdb CAIStateGroup_MinionReactToCriminal (PHero +0x14, PHome +0x1c, FrameLastLeftStategroup +0x24);
 // CThingAICreature HomeBuilding +0x168 / WorkBuilding +0x170 as in the landed 0x00831F80; CTCShop StockState +0x0c,
 // StallLike +0x50 (12-byte retail containers). The engine header flattens the base, so the model is local.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
 class CTCBase;
 
@@ -27,8 +29,10 @@ enum ETCInterfaceType { };                                   // CTCBase interfac
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CThing { public:
-    unsigned char _pad0[0x20];
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
     unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
     CInterfaceMap m_interfaces;                 // +0x44
     unsigned char _pad9[0x3d];
@@ -48,17 +52,10 @@ class CThing { public:
 class CThingPlayerCreature : public CThing { };
 class CThingBuilding;
 
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
 // The (T*) constructor on the incomplete CThingBuilding (engine/CThingBuilding.h is not included here): the header's body static_casts
 // to CBaseObject, so the row supplies the same body (base ctor, vptr 0x01244344, SetPItem) for this instantiation.
 template<> inline CIntelligentPointer<CThingBuilding>::CIntelligentPointer(CThingBuilding* pointer) { SetPItem((CBaseObject*)pointer); }
-struct CIntelligentPointerPlayer : CBaseIntelligentPointer {    // CIntelligentPointer<CThingPlayerCreature>, vtable 0x01231C4C
-    virtual void v00();
-    CIntelligentPointerPlayer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointerPlayer& operator=(const CIntelligentPointerPlayer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
-};
 
 class CThingAICreature : public CThing { public:
     unsigned char _pad94[0x168 - 0x94];
@@ -112,7 +109,7 @@ class CAIStateGroupBase { public:
 };
 
 struct CAIStateGroup_MinionReactToCriminal : CAIStateGroupBase {
-    CIntelligentPointerPlayer PHero;            // +0x14
+    CIntelligentPointer<CThingPlayerCreature> PHero;            // +0x14
     CIntelligentPointer<CThingBuilding> PHome;  // +0x1c (vtable 0x01244344; ctor 0x0050F380 inline once, out of line once)
     long FrameLastLeftStategroup;               // +0x24
     private: bool IsValid() const; public:                       // 0x00930EE0

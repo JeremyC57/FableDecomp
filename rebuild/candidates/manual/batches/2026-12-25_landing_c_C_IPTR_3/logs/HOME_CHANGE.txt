@@ -1,0 +1,1 @@
+HOME_CHANGE 006f83c0 NODUPLICATES -> ANY, as measured (copy constructor of CCombatAction_GenericStrikeResponseBase, compiler-generated in both PDBs (attribute 0x103 in Ego_r.pdb and FableWin.pdb), object creature_action_register.obj in both (home_change.py MAY list))

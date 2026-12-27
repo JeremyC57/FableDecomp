@@ -1,0 +1,22 @@
+# leaf ??1CAmbientEmitter@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+EQ	EQ	00c09890	b,c	pickany	31	31	n	y	??_GCTypedListBase@@UAEPAXI@Z
+EQ	EQ	00c2aca0	b,c	pickany	7	7	n	n	??1?$PKCTRList@UCSoundResource@@@@UAE@XZ
+EQ	EQ	00c450f0	b,c	pickany	7	7	n	n	??1?$PKCTRList@VCAmbientEvent@@@@UAE@XZ
+EQ	EQ	00c452c0	b,c	pickany	7	7	n	n	??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ
+EQ	EQ	00c45210	b,c	pickany	7	7	n	n	??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ
+EQ	EQ	00c45750	a2,b,c	pickany	73	73	n	y	??1CAmbientSoundList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L4111
+EQ	EQ	012154c8	a2	static	10	-	n	y	__ehhandler$??1CAmbientSoundList@@UAE@XZ
+EQ	EQ	00c457c0	b,c	pickany	30	30	n	y	??_GCAmbientSoundList@@UAEPAXI@Z
+EQ	EQ	00c456b0	a,a2,b,c	pickany	73	73	y	y	??1CAmbientEventList@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L4143
+EQ	EQ	01215488	a2	static	10	-	n	y	__ehhandler$??1CAmbientEventList@@UAE@XZ
+EQ	EQ	00c457a0	b,c	pickany	30	30	n	y	??_GCAmbientEventList@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L4171
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L4172
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L4173
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L4174
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L4176
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L4203
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CAmbientEmitter@@QAE@XZ

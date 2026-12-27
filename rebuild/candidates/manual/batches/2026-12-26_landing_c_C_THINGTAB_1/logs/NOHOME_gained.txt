@@ -1,0 +1,15 @@
+005299a0	??0CThingBuilding@@QAE@XZ	listed: unbooked, unreached
+005299a0,00529ab0,00529ad0,00529c20,00529c30,00529ca0,0052ac10,0052ac90,0052ad50	??0CThingGameObject@@QAE@K@Z	listed: unbooked, unreached
+005299a0,00529ab0,00529ad0,00529c20,00529c30,00529ca0	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+005299a0,0052ac10	?StatGetType@CThingBuilding@@SIJXZ	listed: unbooked, unreached
+00529ab0,00529ad0,0052ac90	??0?$CDefPointer@$$CBVCThingHolySiteDef@@@@QAE@W4ENullDef@@@Z	listed: unbooked, unreached
+00529ab0,00529ad0	??0CThingHolySite@@QAE@XZ	listed: unbooked, unreached
+00529ab0,00529ad0,0052ac90	?Release@CIVCountedPointeeBase@@QBEJXZ	listed: unbooked, unreached
+00529c20,00529c30	??0CThingMarker@@QAE@XZ	listed: unbooked, unreached
+00529c20,00529c30	?StatGetType@CThingMarker@@SIJXZ	listed: unbooked, unreached
+00529ca0	??0CThingPhysicalSwitch@@QAE@XZ	listed: unbooked, unreached
+0082d1d0	??0?$CDefPointer@$$CBVCPlayerDef@@@@QAE@ABV0@@Z	listed: unbooked, unreached
+0082d1d0	??C?$CDefPointer@$$CBVCPlayerDef@@@@QBEPBVCPlayerDef@@XZ	listed: unbooked, unreached
+0082d1d0	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+0082d1d0	?Get@?$CDefPointer@$$CBVCPlayerDef@@@@QBEPBVCPlayerDef@@XZ	listed: unbooked, unreached
+00838a00	?GetPCurrentThingManager@CThing@@SIPAVCThingManager@@XZ	listed: unbooked, unreached

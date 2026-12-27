@@ -1,0 +1,13 @@
+??0?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAE@XZ
+??0CEngineInternalPrimitiveMeshBase@@QAE@JK@Z
+??0CEngineInternalPrimitiveOcclusionBase@@QAE@JK@Z
+??0CEngineInternalPrimitiveStaticMesh@@IAE@W4EEnginePrimitiveType@@K@Z
+??0CMatrix3x4@@QAE@XZ
+??1?$CIVCountedPointer@VCEngineMeshEffect@@@@QAE@XZ
+??1?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAE@XZ
+??1?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAE@XZ
+??1CEngineInternalPrimitiveStaticMesh@@UAE@XZ
+?Release@?$CIVCountedPointer@VCEngineMeshEffect@@@@QAEXXZ
+?Release@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXXZ
+?Release@?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

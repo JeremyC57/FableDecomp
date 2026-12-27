@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/8f/global_Destval_008fe094.cpp b/rebuild/src/compiled/00/8f/global_Destval_008fe094.cpp
+index 39de37e..35eede8 100644
+--- a/rebuild/src/compiled/00/8f/global_Destval_008fe094.cpp
++++ b/rebuild/src/compiled/00/8f/global_Destval_008fe094.cpp
+@@ -1,26 +1,6 @@
+-#include "rebuild_abi.h"
+-// Leaf: @FableDestVal_008fe094@4
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-
+-// _Dest_val<std::allocator<...>,...> @ 0x008fe094
+-// Destructor forwarder: destroys the embedded member at +0x1b, then
+-// tail-jumps to the base/next destructor with this in ecx. Shape:
+-//   push esi; mov esi,ecx; lea ecx,[esi+0x1b]; call member_dtor;
+-//   mov ecx,esi; pop esi; jmp base_dtor.
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CAIStateGroupBase {
+-public:
+-    virtual ~CAIStateGroupBase();   // 0x008FD288
+-};
+-struct FableDestMember_008fe094;
+-struct FableDestHost_008fe094;
+-
+-
+-extern "C" void FABLE_FASTCALL FableDestVal_008fe094(FableDestHost_008fe094* self)
+-{
+-    ((CBaseIntelligentPointer*)((FableDestMember_008fe094*)((char*)self + 0x1b)))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CAIStateGroupBase*)(self))->CAIStateGroupBase::~CAIStateGroupBase();
+-}
+\ No newline at end of file
++// CAIStateGroup_MinionReactToCrime::~CAIStateGroup_MinionReactToCrime() -- compiler-generated: the class's own members from the last to the first, then the base class
++// Leaf: ??1CAIStateGroup_MinionReactToCrime@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008FE094, 19 bytes, thiscall, `ret`; both PDBs mark it compiler-generated. Name: Ego_r.pdb, FableWin.pdb.
++// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10, CAIStateGroupBase::~CAIStateGroupBase 0x008FD288. Caller: the deleting destructor 0x00900B65.
++// Unit (account C, 2026-12-26): the file of CAIStateGroup_MinionReactToCrimeFromSleep::Alloc 0x009028E3, whose object writes this function (no code of its own).
++#include "../src/compiled/00/90/CAIStateGroupMinionReactToCrimeFromSleep_Alloc_009028e3.cpp"

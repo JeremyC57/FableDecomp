@@ -1,0 +1,7 @@
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	807be91ad7f2b8d3cfc4936b1f5396b11fa88654	807be91ad7f2b8d3cfc4936b1f5396b11fa88654	same
+relocs	1	1	same
+  reloc	+a	type 6	?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A
+IDENTICAL

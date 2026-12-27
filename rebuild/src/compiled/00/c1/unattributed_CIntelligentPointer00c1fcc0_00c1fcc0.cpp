@@ -1,5 +1,8 @@
-// CIntelligentPointer_00c1fcc0::CIntelligentPointer_00c1fcc0(void*, void*) -- EH-framed constructor: empty destructible base (EH state 0), item pointer at +4, 16-byte member at +8 built out of line (@ 0x00C34AA0), own vtable, then the member at +0x18 built from the first argument (@ 0x00C0DAB0, state 1)
-// Vendor naming V2 (plan phase 1, one address, one name): 0x00C34AA0 ??0CMember_00c34aa0@@QAE@XZ (was ??0CMember8@@QAE@XZ)
+// CNamedRowItem::CNamedRowItem(const CString& name, unsigned long hash) -- EH-framed constructor: empty destructible base (EH state 0), item pointer at +4, 16-byte member at +8 built out of line (@ 0x00C34AA0), own vtable, then the member at +0x18 built from the first argument (@ 0x00C0DAB0, state 1)
+// Leaf: ??0CNamedRowItem@@QAE@ABVCString@@K@Z
+// Flags: /O2 /Oy /W3 /EHsc
+// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??0CIntelligentPointer_00c1fcc0@@QAE@PAX0@Z.
+// Vendor naming V2 (plan phase 1, one address, one name): 0x00C34AA0 ??0CSingleRowTable@@QAE@XZ (was ??0CMember8@@QAE@XZ)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1FCC0, oracle length 105 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -15,36 +18,17 @@
 // 0x00C0DAB0). `this` is kept in the frame for the unwind funclets. Built under /EHsc (the
 // `__ehhandler` is not compared; the funclets land through the funclet pass). The manifest
 // label names the class; the member types are opaque. One of 4 bodies of this shape.
-struct CMember_00c34aa0 {                          // member at +8, default-constructed out of line
-    unsigned char _body[0x10];
-    CMember_00c34aa0();                            // 0x00C34AA0
-    ~CMember_00c34aa0();
-};
+#define FABLE_RETAIL_CITEM_ITEM_CLASSES
+#define FABLE_RETAIL_CITEM_ITEM_CTORS          // the constructors of the nine item classes: declared, defined in their rows
+#include "libpk/CItem.h"
 
-struct CMemberN {                          // member at +0x18, constructed from the first argument
-    unsigned char _body[4];
-    CMemberN(void* source);                // 0x00C0DAB0
-    ~CMemberN();
-};
+// The hashed item's constructor (0x00C1FA20) stands here too: VC7.1 expands it in the named item's, as Fable.exe has it.
+CHashedRowItem::CHashedRowItem(unsigned long hash)
+    : m_hash(hash)
+{
+}
 
-struct __declspec(novtable) CDestructible { // polymorphic root at +0 (no vtable store of its own) with an out-of-line
-    virtual void v00();                    // destructor: EH state 0 while the first member is built; its funclet
-    ~CDestructible();                      // destroys it on `this` (+0), which is why the root owns the vptr
-};
-
-struct CPointerBase_00c1fcc0 : CDestructible {     // vtable 0x012B3528
-    void* m_pItem;                         // +4
-    CMember_00c34aa0 m_member8;                    // +8
-    CPointerBase_00c1fcc0(void* item) : m_pItem(item), m_member8() { }
-    ~CPointerBase_00c1fcc0();                   // out of line: the unwind funclet for state 1 destroys the whole base through it
-};
-
-struct CIntelligentPointer_00c1fcc0 : CPointerBase_00c1fcc0 {             // vtable 0x012B3594
-    CMemberN m_memberN;                    // +0x18
-    CIntelligentPointer_00c1fcc0(void* source, void* item);
-};
-
-CIntelligentPointer_00c1fcc0::CIntelligentPointer_00c1fcc0(void* source, void* item)
-    : CPointerBase_00c1fcc0(item), m_memberN(source)
+CNamedRowItem::CNamedRowItem(const CString& name, unsigned long hash)
+    : CHashedRowItem(hash), m_name(name)
 {
 }

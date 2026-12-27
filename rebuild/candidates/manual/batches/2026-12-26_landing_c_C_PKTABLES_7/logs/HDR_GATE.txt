@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/c2/SPKVoiceSettings_SPKVoiceSettings_00c2d1a0_test.cpp: new local class SThemeRequest (no shared header)
+NOTE	rebuild/src/compiled/00/c4/unattributed_CAInputProcess00c48290_00c48290.cpp: new local class CASyncDecoder (no shared header)

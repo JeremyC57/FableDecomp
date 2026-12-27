@@ -1,0 +1,40 @@
+addr       parity           behav  name
+0052ada0   RELOCATION_MATCH PASS   CCompressorZlib
+00994430   RELOCATION_MATCH PASS   ~CFileDataOutputStream
+00994b40   MATCH            PASS   GetLength
+00996a40   RELOCATION_MATCH PASS   OpenMemorySource
+009971a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  0052ada0 RELOCATION_MATCH CCompressorZlib::??0CCompressorZlib@@QAE@XZ
+  00994430 RELOCATION_MATCH CFileDataOutputStream::??1CFileDataOutputStream@@UAE@XZ
+  00994b40 MATCH CMemoryDataOutputStream::?GetLength@CMemoryDataOutputStream@@QBEKXZ
+  00996a40 RELOCATION_MATCH CCompressedMemoryDataInputStream::?OpenMemorySource@CCompressedMemoryDataInputStream@@QAEXPBXKJ@Z
+  009971a0 RELOCATION_MATCH CFileDataInputStream::??_GCFileDataInputStream@@UAEPAXI@Z
+addr       parity           behav  name
+00993eb0   MATCH            PASS   WriteSLONG
+00994700   RELOCATION_MATCH PASS   CFileDataInputStream
+009967e0   RELOCATION_MATCH PASS   WriteZlibCompressed
+00996d80   WARN STANDIN_LEAF ??1CDataOutputStream@@UAE@XZ (catalog CNamedDataStream::~CNamedDataStream; names another function)
+00996d80   RELOCATION_MATCH PASS   ~CNamedDataStream
+00a3acc0   RELOCATION_MATCH PASS   ~CCompressorZlib
+
+WINS: 5
+  00993eb0 MATCH CDataOutputStream::?WriteSLONG@CDataOutputStream@@QAEXJ@Z
+  00994700 RELOCATION_MATCH CFileDataInputStream::??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z
+  009967e0 RELOCATION_MATCH CDataOutputStream::?WriteZlibCompressed@CDataOutputStream@@QAEXPBXJJ@Z
+  00996d80 RELOCATION_MATCH CNamedDataStream::??1CDataOutputStream@@UAE@XZ
+  00a3acc0 RELOCATION_MATCH CCompressorZlib::??1CCompressorZlib@@UAE@XZ
+addr       parity           behav  name
+00994400   RELOCATION_MATCH PASS   CFileDataOutputStream
+00994780   RELOCATION_MATCH PASS   ~CFileDataInputStream
+00996990   RELOCATION_MATCH PASS   CCompressedMemoryDataInputStream
+00996f30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0052ae40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  00994400 RELOCATION_MATCH CFileDataOutputStream::??0CFileDataOutputStream@@QAE@AAVCAFile@@@Z
+  00994780 RELOCATION_MATCH _global::??1CFileDataInputStream@@UAE@XZ
+  00996990 RELOCATION_MATCH CCompressedMemoryDataInputStream::??0CCompressedMemoryDataInputStream@@QAE@PBXKJ@Z
+  00996f30 RELOCATION_MATCH CFileDataOutputStream::??_GCFileDataOutputStream@@UAEPAXI@Z
+  0052ae40 RELOCATION_MATCH CCompressorZlib::??_GCCompressorZlib@@UAEPAXI@Z

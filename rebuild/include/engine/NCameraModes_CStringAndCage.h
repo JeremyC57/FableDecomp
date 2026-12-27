@@ -1,3 +1,29 @@
+#ifdef FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+#ifndef FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGE_H
+#define FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGE_H
+// Opt-in (kit C_CAMTAB_1, 2026-12-25; rows that hold a camera-mode class table): every virtual function in the order of the Ego_r.pdb /
+// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
+#include "engine/NCameraModes_CStringAndCageBase.h"
+namespace NCameraModes {
+class CStringAndCage : public CStringAndCageBase {
+public:
+    CStringAndCage(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, float string_length, float cage_radius,
+        float height_offset, bool auto_go_behind, float auto_go_behind_time, float default_fov);   // 0x0069DE30
+    virtual EMode GetModeType() const;                           // slot 2, 0x0069DEA0
+    virtual float GetDefaultFOV() const;                         // slot 18, 0x0069DEB0
+protected:
+    virtual void SetUpPhysics();                                 // slot 26, 0x00873250
+    virtual void SetSACPosition(const C3DVector& pos);           // slot 30, 0x00871E40
+    virtual bool IsAutoGoBehind() const;                         // slot 28, 0x0069DEC0
+    virtual float GetAutoGoBehindTime() const;                   // slot 29, 0x0069DED0
+private:
+    bool AutoGoBehind;                                           // +0xc8
+    float AutoGoBehindTime;                                      // +0xcc
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NCameraModes::CStringAndCage) == 0xd0);
+#endif
+#else
 #ifndef FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGE_H
 #define FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGE_H
 #include "engine/NCameraModes_CStringAndCageBase.h"
@@ -36,5 +62,6 @@ private:
  float AutoGoBehindTime;
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NCameraModes::CStringAndCage)==208);
+FABLE_STATIC_ASSERT_AT(39, sizeof(NCameraModes::CStringAndCage)==208);
 #endif
+#endif // FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL

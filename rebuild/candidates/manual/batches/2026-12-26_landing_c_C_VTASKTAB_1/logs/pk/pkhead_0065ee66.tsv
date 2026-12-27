@@ -1,0 +1,6 @@
+# leaf ??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointerConstThing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerConstThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAE@XZ
+EQ_AMBIG	NEQ	0048a4f0	t	pickany	28	30	n	y	??_GCIntelligentPointerConstThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	004d6915	t	pickany	28	28	n	y	??_GCIntelligentPointerConstThing@@UAEPAXI@Z
