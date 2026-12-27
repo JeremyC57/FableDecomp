@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+delete	??0CPSCBase@@QAE@XZ	0042d9e0	00f344c0	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00f344c0)
+delete	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	004abe90	00d167c0	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00d167c0,00d16bb0,00d16dc0,00e38f80,00f08a30,00f08c30)
+delete	??1CScriptThingRuntime@@UAE@XZ	004aa840	00d167c0	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00d167c0,00d16bb0,00d16dc0,00e38f80,00f08a30,00f08c30)
+delete	??9CCharStringCmp@@QBE_NPBD@Z	0099e960	00f08c30	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00f08c30)
+delete	??_7CScriptThingRuntime@@6B@	01238c8c	00d167c0	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00d167c0,00d16bb0,00d16dc0,00e38f80,00f08a30,00f08c30)
+delete	??_7CSpawnedFuncAmbush@@6B@	012f7ebc	00f08a30	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00f08a30,00f08c30)
+delete	??_7CSpawnedFuncBounty@@6B@	012ca5e0	00d16dc0	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00d16dc0)
+delete	??_7CSpawnedFuncPhase3@@6B@	012ca5e0	00d167c0	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00d167c0,00d16bb0)
+delete	??_7CSpawnedFuncPhase3@@6B@	012e37bc	00e38f80	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00e38f80)
+delete	??_7CVtable_012fb778@@6B@	012fb778	00f344c0	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00f344c0)
+delete	?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	00cb7e50	00f08a30	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00f08a30,00f08c30)
+delete	?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncBounty@@ABVCCharString@@@Z	00cb7e50	00d16dc0	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00d16dc0)
+delete	?Add@CQ_BountyHuntScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	00cb7e50	00d167c0	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00d167c0,00d16bb0)
+delete	?Add@CV_AssassinAttacksScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	00cb7e50	00e38f80	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00e38f80)
+delete	?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00d16920	00d167c0	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00d167c0)
+delete	?WatchForHostage2Killed@CQ_BountyHuntScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00d16d00	00d16bb0	respell_batch C_SCRIPTSPAWN_1: every binder of this spelling is respelt (00d16bb0)
+add	?WatchForHostage1Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d16920	00d167c0	respell_batch C_SCRIPTSPAWN_1: the PDB spelling, bound by 00d167c0
+add	?WatchForHostage2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d16d00	00d16bb0	respell_batch C_SCRIPTSPAWN_1: the PDB spelling, bound by 00d16bb0
+add	??_7?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@6B@	012e37bc	00e38f80	respell_batch C_SCRIPTSPAWN_1: the PDB spelling, bound by 00e38f80
+delete	??_7CSpawnedFuncPhase3@@6B@	012e15d0	00e1f3e0	C_SCRIPTSPAWN_1: dead line; the row 0x00E1F3E0 binds the real name ??_7?$CSpawnedFunc1@VCQR_EscortTraderScript@NScript@@VCScriptThing@@@@6B@ since 2026-12-19, and no landed object outside this kit uses the stand-in (census)
