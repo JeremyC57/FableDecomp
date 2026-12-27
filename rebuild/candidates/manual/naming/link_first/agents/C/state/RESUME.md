@@ -1,7 +1,7 @@
 # RESUME: account C, read this first
 
 State of 2026-12-27, 08:25 UTC. **Work goes on (owner, new chat, 27 Dec: "continue work with 2 agents").** Lane checked: compilers, checksums, five rows equal.
-Builders of this chat: CB1 = `ad37eb4469fdf3bd6` (C_SHOTTAB_1, C_HEROCOMBAT_1, C_CTCLIST_1, C_HEROEXP_1), CB2 = `a1e671b2c7328614b` (C_AISTATE_5, C_AISTATE_2, C_PSCTAB_1, C_PGUIDEF_1, C_STATICS_2). Watcher log_seen526 runs; next number 527.
+Builders of this chat: CB1 = `ad37eb4469fdf3bd6` (C_SHOTTAB_1, C_HEROCOMBAT_1, C_CTCLIST_1, C_HEROEXP_1), CB2 = `a1e671b2c7328614b` (C_AISTATE_5, C_AISTATE_2, C_PSCTAB_1, C_PGUIDEF_1, C_STATICS_2). Watcher log_seen527 runs; next number 528.
 The paragraphs below were written at the pause of 07:10; the rules and the kit table still hold.
 
 State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand finish, and then clears the chat. The working folder stays.
@@ -10,7 +10,7 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 
 `S=/tmp/claude-0/s/912842151751/scratchpad` (fixed path, also when the new session names another scratchpad). Never edit /home/user/FableDecomp (old checkout); commit from `$S/wt_coord` with `bash $S/research/cpush.sh "subject"`.
 
-**Second builder machine (owner, 27 Dec: "have your sub session start 2 agents as well, but make sure it updates its branch first"):** session_011aNt1XhjrfYtU4qDrkUzhG, branch `FullDecomp-B`, builders D1 (script tables) and D2 (engine tables). Told 08:35 UTC to merge FullDecomp-C first. Work page: agents/C/state/HANDOVER_TABLES/RESTART_2026-12-27.md. It asks for claims and readings through send_message; kits are fetched with `readkit.sh KIT b2`. Never merge FullDecomp-B into FullDecomp-C (part of a mail address stands in its history): take files only.
+**Second builder machine (owner, 27 Dec: "have your sub session start 2 agents as well, but make sure it updates its branch first"):** session_011aNt1XhjrfYtU4qDrkUzhG, branch `FullDecomp-B`, builders D1 (script tables) and D2 (engine tables). Told 08:35 UTC to merge FullDecomp-C first. Work page: agents/C/state/HANDOVER_TABLES/RESTART_2026-12-27.md. It asks for claims and readings through send_message; kits are fetched with `readkit.sh KIT b2`. Never merge FullDecomp-B into FullDecomp-C (part of a mail address stands in its history): take files only. Both run (09:05 UTC); D1 first researches all 111 script tables, the plan comes with its first kit.
 
 ## Do first
 1. Read this file, then `$S/REFERENCE.md` (rules, paths, helper scripts, backlog; long, sections 2, 3 and 7). Where they differ, this file is newer.
@@ -29,15 +29,17 @@ State of 2026-12-27, 07:10 UTC. The owner asked to pause when the kits in hand f
 | Kit | State |
 |---|---|
 | C_BANK_CLASS_2, C_OPINIONVEC_1 | landed 27 Dec (181deea25d, c17e26e1af), compared, claims closed |
-| C_AISTATE_5 (CB2, 81 rows) | read; right but for `Name:` lines in comments (stage 26b6e479ce84). CB2 corrects them; then compare the new stage with `$S/research/ai5/stage` (comment lines only), line in reviewed.txt, yes for the gate |
-| C_AISTATE_2 (CB2, 73 rows) | claimed, checks before the build. At hand-over tell A about the leftover line g_AutoTinyReverseLoopObjects_013bb768 in reloc_bindings.tsv |
+| C_AISTATE_5 (CB2, 81 rows) | queued by A (96e3234a28), no remark. After the landing: lcheck, tcount, claims line "done" |
+| C_AISTATE_2 (CB2, 73 rows) | A's size_stretch line for 0x008FF9C0 is in; to be built. At hand-over tell A about the leftover line g_AutoTinyReverseLoopObjects_013bb768 in reloc_bindings.tsv |
 | C_PSCTAB_1 (CB2, 31 rows) | trial 30 equal, tests passed; WAITS until C_BANKFILE_1 (B2, D2) has landed: both change engine/CResourceList.h and row 009cc9f0. Then it drops the row and puts its CResourceList switch on the new header |
-| C_PGUIDEF_1 (CB2, 83 rows), C_STATICS_2 (CB2, 43 rows) | claimed; drafts equal, tests outstanding |
-| C_SHOTTAB_1 (CB1, 100 rows, 14 tables) | third build running |
-| C_HEROCOMBAT_1 (CB1, 54 rows, 11 tables) | header comparison outside 0; repeated trial running |
-| C_CTCLIST_1 (CB1, 36 rows) | header comparison and trial running |
-| C_BANKFILE_1 (second machine, D2) | bank file class and the bank class tables; section 5 of RESTART_2026-12-27.md |
-| C_HEROEXP_1 (CB1, 63 rows) | drafts, 55 equal |
+| later: SetStockState (from A, 09:17) | home 0x00773C00 becomes ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z (all three PDBs) with callers 0x007751A0 0x00927DF0 0x00927EA0 0x00969470; read 0x00773E10 and 0x00927F30 too. No builder yet; claim first |
+| C_PGUIDEF_1 (CB2, 83 rows) | drafts equal, tests passed; 4 rows stay off the shared header (open work); next to build |
+| C_STATICS_2 (CB2, 48 rows) | waits for A: MAY line for 0x009E1690; then build and two full gates from two root paths (wt_cb2_g, wt_cb2) |
+| C_SHOTTAB_1 (CB1, 100 rows, 14 tables) | gated on df24c55c5f, stored 69b7b7f217, sha 073e1ff83844; A told. After the landing: lcheck, tcount (expect about 14 tables), claims "done" |
+| C_HEROCOMBAT_1 (CB1, 54 rows, 11 tables) | building |
+| C_CTCLIST_1 (CB1, 36 rows) | trial passed; build after C_HEROCOMBAT_1 |
+| C_BANKFILE_1 (second machine, D2, 49 rows, 11 headers, 13 tables) | claimed; checks before the build; stage sha comes by message, fetch with readkit.sh KIT b2 |
+| C_HEROEXP_1 (CB1, 68 rows) | drafts equal; 0x0064A060 left out until C_PGUIDEF_1 has landed; 0x007475C0 becomes CTCStealth::GetAudibilityMultiplier; private 0x006D73D0 with all five callers |
 
 
 In REFERENCE.md section 3 the kit table is older than this one: this one counts. Details per kit stand in the builders' handover files.

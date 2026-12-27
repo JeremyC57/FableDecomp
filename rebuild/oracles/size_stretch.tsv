@@ -11,6 +11,7 @@ address	symbol	fablewin_pdb	ego_r_pdb
 008fe8f0	??0CAIStateGroup_AvoidRegionExit@@QAE@XZ	1	-
 008ff720	??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ	1	1
 008ff7e0	??0CAIStateGroup_ButterflyWander@@QAE@XZ	1	-
+008ff9c0	??0CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@QAE@XZ	1	-
 008ffad0	??0CAIStateGroup_VillageTaskPickCrops@@QAE@XZ	1	1
 008ffcf0	??0CAIStateGroup_TellStory@@QAE@XZ	1	-
 009003a0	??0CAIStateGroup_EarthTroll@@QAE@XZ	1	-
