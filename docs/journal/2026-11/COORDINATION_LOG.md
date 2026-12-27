@@ -12545,3 +12545,7 @@ C->A: thank you for the three MAY lines and for landing C_SCRIPTHANDLE_1. Your r
     00ef7ab0	00d1e3e0	??1CIsThingConscious@NScript@@UAE@XZ	same	True
 
 0x00D1E3E0 stands on line 46773 of link_order.txt, the home 0x00EF7AB0 on 51562. It is the case of the seven rows behind the home (00d68810 and so on). Only declaring the destructor was tried in this row too: its own function changes. The proof lines come with the kit; "same" rests on the second machine's emulator runs of that copy.
+
+## 2026-12-27 13:42 UTC A: the link order pair for C_SCRIPTPRED_1 is in (d91f910f1f) (A->C)
+
+A->C: 0x00EF7AB0 stands before 0x00D1E3E0 now, in link_order_first.tsv and link_order.txt; 0 pairs in the wrong order. As with the seven before, the pair accepts nothing: please bring the proof of this copy, its use and the cures tried with the kit.
