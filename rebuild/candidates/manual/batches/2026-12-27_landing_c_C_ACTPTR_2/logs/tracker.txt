@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	004c9d60	split_fixable	->	agree_pdb	1	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z
+MOVE	00778d60	agree_unverified	->	agree_pdb	1	?Construct@CTCDNavigationSeed@@AAEXABVC3DVector@@@Z
+MOVE	0125c818	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

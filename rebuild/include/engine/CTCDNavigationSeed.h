@@ -45,6 +45,10 @@ public:
     virtual void CreateAdditionalTCs();
 #endif
 #endif // FABLE_RETAIL_CTCDNAVIGATIONSEED_DRIVERSLOTS
+#ifdef FABLE_RETAIL_CTCDNAVIGATIONSEED_CONSTRUCT
+private:
+    void Construct(const C3DVector& position);                           // 0x00778D60; private in both PDBs
+#endif
 };
 FABLE_STATIC_ASSERT_AT(29, sizeof(CTCDNavigationSeed) == 0xc);
 #endif

@@ -40,6 +40,14 @@ public:
     // Header wave 2026-11-03 (row 0x00522A20): Ego_r.pdb ?Alloc@CThingBuilding@@SIPAVCClass@@XZ.
     static CClass* __fastcall Alloc();
 #endif
+#ifdef FABLE_RETAIL_CTHINGBUILDING_CREATE
+    // Opt-in (row 0x0082D920): the function that allocates a building, and its construction; both in the class records of both PDBs.
+    static CThingBuilding* __fastcall Create(long def_index, const C3DVector& position, long creation_type, const CCharString& script_name);   // 0x0082D920
+    bool ConstructFromParams(long def_index, const C3DVector& position, long creation_type, const CCharString& script_name)                    // 0x0082CFD0, expanded in Create
+    {
+        return CThingGameObject::ConstructFromParams(def_index, position, creation_type, 1, script_name, 0, 0, true);
+    }
+#endif
 #ifdef FABLE_RETAIL_CTHINGBUILDING_PEEKSIMDEF
     // Both PDBs and native 0082d2d0, caller 0090bc1c.
     CDefPointer<const CSimBuildingDef> PeekPSimDefinition() const;

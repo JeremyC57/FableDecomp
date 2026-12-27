@@ -1,0 +1,16 @@
+??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCStealth@@@@YIPBVCTCStealth@@PBVCTCBase@@PBV0@@Z
+??$PeekTC@$$CBVCTCStealth@@@CThing@@QBE_NPAPBVCTCStealth@@@Z
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+?GetParentThing@CActionBase@CTCScriptedControl@@IAEAAVCThing@@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?GetPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ
+?IsSneaking@CTCStealth@@QBE_NXZ
+?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ
+?StatGetInterfaceType@CTCStealth@@SI?AW4ETCInterfaceType@@XZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z

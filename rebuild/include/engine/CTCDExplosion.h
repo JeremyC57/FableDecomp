@@ -80,6 +80,10 @@ private:
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_EXPLOSION; }
     CDefPointer<const CExplosionDef> GetPExplosionDef() const { return PExplosionDef; }
+#ifdef FABLE_RETAIL_CTCDEXPLOSION_CONSTRUCT
+private:
+    void Construct(const C3DVector& position);                           // 0x0080C250; private in both PDBs
+#endif
 #ifdef FABLE_RETAIL_CTCDEXPLOSION_VSLOTS
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.

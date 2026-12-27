@@ -1,60 +1,41 @@
-// Test for 0x0080C250 CTCDExplosion::Construct(const C3DVector&): links the source object; the owner thing's physics
-// component (+0x60) receives one ConstructFromParams call with a CTCParamsPhysicsBase holding the position and the
-// default right-handed set (up (0,0,1), forward (0,1,0)); the params' base constructor and destructor each run once.
+// Behaviour test for 0x0080C250: CTCDExplosion::Construct(const C3DVector& position) -- the physics component of the thing gets physics parameters of the position and the default axes (up is Z,
+// It links the row's own object. Expected from the code of Fable.exe: the position and the default axes go to ConstructFromParams of the physics component, slot 3.
+// The callees are stand-ins that note their turn.
 #include <stdio.h>
-class C3DVector {
-public:
-    float X, Y, Z;
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
-    C3DVector(const C3DVector& o) : X(o.X), Y(o.Y), Z(o.Z) {}
-};
-class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
-static int g_ctor, g_dtor, g_calls;
-class CBaseClassNonCopyable { protected: virtual ~CBaseClassNonCopyable(); CBaseClassNonCopyable(); };   // NF181: ctor protected (IAE), as the row
-CBaseClassNonCopyable::CBaseClassNonCopyable() { ++g_ctor; }
-CBaseClassNonCopyable::~CBaseClassNonCopyable() { ++g_dtor; }
-class CTCParamsBase : public CBaseClassNonCopyable { public: };
-class CTCParamsPhysicsBase : public CTCParamsBase { public:
-    C3DVector Position;
-    CRightHandedSet Rhs;
-    virtual void v00();
-};
-void CTCParamsPhysicsBase::v00() { }
-static float g_seen[9];
-class CTCPhysicsBase { public:
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual void ConstructFromParams(CTCParamsBase* params);
-};
-void CTCPhysicsBase::v00() { } void CTCPhysicsBase::v01() { } void CTCPhysicsBase::v02() { }
-void CTCPhysicsBase::ConstructFromParams(CTCParamsBase* params)
+#include <string.h>
+static int g_fails; static char g_log[256];
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __fastcall Function(void* component, void* edx, const float* position);
+#pragma comment(linker, "/alternatename:@Function@12=?Construct@CTCDExplosion@@AAEXABVC3DVector@@@Z")
+// The parameters live on the stack of the function: a base class that notes who comes and goes.
+static void* g_params;
+extern "C" void* __fastcall BaseCreated(void* object) { Log("base+"); g_params = object; return object; }
+#pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=@BaseCreated@4")
+extern "C" void __fastcall BaseDestroyed(void* object) { Log("base-"); CHECK(object == g_params); g_params = 0; }
+#pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=@BaseDestroyed@4")
+extern "C" void* ParamsTable[];                                         // the class table of CTCParamsPhysicsBase in the row's object
+#pragma comment(linker, "/alternatename:_ParamsTable=??_7CTCParamsPhysicsBase@@6B@")
+// The physics component of the thing: slot 3 of its class table is ConstructFromParams.
+static void* g_physics[4]; static float g_seen[9];
+static void __fastcall Wrong(void*) { CHECK(false); }
+static void __fastcall ConstructFromParams(void* physics, void*, void* params)
 {
-    CTCParamsPhysicsBase* p = (CTCParamsPhysicsBase*)params;
-    ++g_calls;
-    g_seen[0] = p->Position.X; g_seen[1] = p->Position.Y; g_seen[2] = p->Position.Z;
-    g_seen[3] = p->Rhs.Up.X; g_seen[4] = p->Rhs.Up.Y; g_seen[5] = p->Rhs.Up.Z;
-    g_seen[6] = p->Rhs.Forward.X; g_seen[7] = p->Rhs.Forward.Y; g_seen[8] = p->Rhs.Forward.Z;
+    Log("physics"); CHECK(physics == g_physics && params == g_params && *(void**)params == (void*)ParamsTable); memcpy(g_seen, (char*)params + 4, sizeof g_seen);
 }
-class CThing { public: unsigned char _pad00[0x60]; CTCPhysicsBase* PhysicsTC; };
-class CTCDExplosion {
-    friend int main();
-public:
-    virtual void v00();
-    CThing* Owner;
-private:
-    void Construct(const C3DVector& position);
-};
-void CTCDExplosion::v00() { }
+static void* g_physicsTable[] = { (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)ConstructFromParams, (void*)Wrong };
+static float g_position[3] = { 1.5f, -2.25f, 300.0f };
+static void CheckParams()                                              // the position, then the default axes: up is Z, forward is Y
+{
+    static const float want[9] = { 1.5f, -2.25f, 300.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f };
+    for (int i = 0; i < 9; ++i) CHECK(g_seen[i] == want[i]); memset(g_seen, 0xAB, sizeof g_seen);
+}
 int main()
 {
-    CTCPhysicsBase ph; CThing t; t.PhysicsTC = &ph;
-    CTCDExplosion d; d.Owner = &t;
-    C3DVector pos(1.0f, 2.0f, 3.0f);
-    d.Construct(pos);
-    bool ok = g_calls == 1 && g_ctor == 1 && g_dtor == 1
-           && g_seen[0] == 1.0f && g_seen[1] == 2.0f && g_seen[2] == 3.0f
-           && g_seen[3] == 0.0f && g_seen[4] == 0.0f && g_seen[5] == 1.0f
-           && g_seen[6] == 0.0f && g_seen[7] == 1.0f && g_seen[8] == 0.0f;
-    if (!ok) { puts("0080c250_TEST FAIL"); return 1; }
-    puts("0080c250_TEST PASS");
-    return 0;
+    static char thing[0x80], component[0x10]; g_physics[0] = g_physicsTable; At<void*>(component, 4) = thing; At<void*>(thing, 0x60) = g_physics;
+    Function(component, 0, g_position); EXPECT("base+ physics base- "); CheckParams();
+    printf(g_fails ? "0080c250_TEST FAIL\n" : "0080c250_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

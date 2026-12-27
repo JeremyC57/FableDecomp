@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/71/NTCScriptedControlCActionFollowCreature_OnActivate_00715710_test.cpp: new local class Entry (no shared header)
+NOTE	rebuild/tests/00/71/NTCScriptedControlCActionFollowCreature_OnCleanup_007158f0_test.cpp: new local class Entry (no shared header)
+NOTE	rebuild/tests/00/77/CTCDExperienceOrb_Construct_00779d20_test.cpp: new local class Definition (no shared header)

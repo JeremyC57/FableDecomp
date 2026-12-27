@@ -21032,7 +21032,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00778d00	`scalar_deleting_destructor'	CTCFamilyMember	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\77\CLandscapeBackgroundPatch_vectordeletingdestructor_00778d00.cpp
 00778d20	~CTCFamilyMember	CTCFamilyMember	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 00778d50	CreateAdditionalTCs	CTCDNavigationSeed	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00778d60	Construct	CTCDCameraPoint	__thiscall	void	2	CTCDCameraPoint *,C3DVector *	1	yes	accepted									
+00778d60	Construct	CTCDNavigationSeed	__thiscall	void	2	CTCDCameraPoint *,C3DVector *	1	yes	accepted									
 00778e60	CreateAdditionalTCs	CTCDRegionEntrance	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00778e70	Construct	CTCDRegionEntrance	__thiscall	void	2	CTCDCameraPoint *,C3DVector *	1	yes	accepted									
 00778ef0	OnSerialise	CTCDRegionEntrance	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

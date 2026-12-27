@@ -1,0 +1,2 @@
+??_7CPhysicsSnapshot@@6B@	0125c818
+?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	004c9d60
