@@ -3804,7 +3804,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00450828'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<EOpinionDeedType>'
         Source = '00/45/LTextTreeWalkThrough_BuildTreeArray_00450828.cpp'
         TestSource = '00/45/LTextTreeWalkThrough_BuildTreeArray_00450828_test.cpp'
         PassPattern = 'LTextTreeWalkThrough_00450828_TEST PASS'

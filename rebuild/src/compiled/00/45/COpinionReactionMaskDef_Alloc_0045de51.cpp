@@ -1,19 +1,21 @@
-// COpinionReactionMaskDef::Alloc() -- the def factory: new COpinionReactionMaskDef (operator new 0x00BFEA1A, 0x48 bytes), then a tail jump to the out-of-line default constructor 0x00456CE1 when the block is not null
+// COpinionReactionMaskDef::Alloc() -- the factory of the definition: new COpinionReactionMaskDef, 0x48 bytes
 // Leaf: ?Alloc@COpinionReactionMaskDef@@SIPAVCDefClassBase@@XZ
-// Retail: Fable.exe @ 0x0045DE51, 22 bytes, static __fastcall, plain `ret`. Identity: Ego_r.pdb + FableWin.pdb ?Alloc@COpinionReactionMaskDef@@SIPAVCDefClassBase@@XZ;
-//   push 0x48 = sizeof(COpinionReactionMaskDef) (retail push; the header asserts no size). Shape: `return new COpinionReactionMaskDef;` -- the new-expression's null test, the ctor reached by `jmp` with the object in ecx (/Os: `pop ecx`).
-// Callees: operator new 0x00BFEA1A; COpinionReactionMaskDef::COpinionReactionMaskDef() 0x00456CE1 (??0COpinionReactionMaskDef@@QAE@XZ, Ego_r.pdb + FableWin.pdb; landed row). Default ctor in the PDB type records: compiler-generated (FableWin.pdb), compiler-generated (Ego_r.pdb).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045DE51, 22 bytes, compiled for size, plain `ret`; CGameDefinitionManager::InitAndCompile takes its address at 0x0044D7D0.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: operator new 0x00BFEA1A; the constructor that the compiler makes, 0x00456CE1, by the `jmp` at 0x0045DE5F.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_OPINION_REACTION_MASK_PASS29
 #define FABLE_RETAIL_COPINIONREACTIONMASKDEF_ALLOC
 #define FABLE_RETAIL_COPINIONREACTIONMASKDEF_DEF_OVERRIDES
+#define FABLE_RETAIL_STLP_MAP
 #include "fable_string.h"
+#include "engine/CParentDefClassBase.h"
+#include "engine/EOpinionReactionType.h"
+#include "stlport/fable_map.h"
+#pragma optimize("s", on)
 #include "engine/COpinionReactionMaskDef.h"
-#pragma optimize("s",on)
-// (the size pragma follows the includes: stlport/fable_map.h ends its own size blocks with `#pragma optimize("", on)`, which
-//  returns to the command-line /O2, so a pragma above the includes would not reach Alloc)
 
 CDefClassBase* FABLE_FASTCALL COpinionReactionMaskDef::Alloc()
 {

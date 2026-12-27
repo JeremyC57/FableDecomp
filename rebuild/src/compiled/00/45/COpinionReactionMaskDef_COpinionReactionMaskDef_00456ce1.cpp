@@ -1,29 +1,6 @@
-// COpinionReactionMaskDef::COpinionReactionMaskDef() -- the def constructor: the out-of-line CParentDefClassBase() 0x00430370, the COpinionReactionMaskDef vtable, then the members' constructors
+// COpinionReactionMaskDef::COpinionReactionMaskDef() -- the constructor that the compiler makes: the base 0x00430370, the class table 0x01233D84, the empty map
 // Leaf: ??0COpinionReactionMaskDef@@QAE@XZ
-#pragma optimize("s",on)
-// Retail: Fable.exe @ 0x00456CE1. Identity: the vtable it stores, 0x01233D84, is RTTI .?AVCOpinionReactionMaskDef@@ : CParentDefClassBase
-//   (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??0COpinionReactionMaskDef@@QAE@XZ.
-// Callees: CParentDefClassBase::CParentDefClassBase 0x00430370 (Ego_r.pdb / FableWin.pdb ??0CParentDefClassBase@@QAE@XZ), the shared
-//   engine/CParentDefClassBase.h retail model.
-// Layout: Ego_r.pdb COpinionReactionMaskDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
-//   are smaller than the Ego_r Dinkumware ones). No engine header models COpinionReactionMaskDef, so it is declared here.
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-#define FABLE_RETAIL_STLP_MAP
-#include "stlport/fable_map.h"
-class CPersistContext;
-enum EOpinionReactionType { };                                   // enumerators not needed here (no engine header)
-
-class COpinionReactionMaskDef : public CParentDefClassBase {
-public:
-    static CDefClassBase* FABLE_FASTCALL Alloc();
-    COpinionReactionMaskDef();                                   // 0x00456CE1
-    virtual void Transfer(CPersistContext&);
-    virtual void Copy(const CDefClassBase*);
-    virtual unsigned long GetSizeofClass();
-    std::map<EOpinionReactionType, bool> ReactionEnabled;
-};
-
-COpinionReactionMaskDef::COpinionReactionMaskDef()
-{
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00456CE1, 26 bytes, compiled for size, plain `ret`; its one reference is the `jmp` at 0x0045DE5F in COpinionReactionMaskDef::Alloc 0x0045DE51.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. The class records of Ego_r.pdb and FableWin.pdb mark it as the compiler's own; the line table of FableWin.pdb has no line for it.
+// Thin row: the file of Alloc uses the constructor, so its object holds it.
+#include "../src/compiled/00/45/COpinionReactionMaskDef_Alloc_0045de51.cpp"

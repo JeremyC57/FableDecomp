@@ -1,0 +1,4 @@
+00451957.obj : error LNK2005: "public: __thiscall COpinionReactionMaskDef::COpinionReactionMaskDef(void)" (??0COpinionReactionMaskDef@@QAE@XZ) already defined in 00451135.obj
+00453447.obj : error LNK2005: "public: __thiscall COpinionReactionMaskDef::COpinionReactionMaskDef(void)" (??0COpinionReactionMaskDef@@QAE@XZ) already defined in 00451135.obj
+00456ce1.obj : error LNK2005: "public: __thiscall COpinionReactionMaskDef::COpinionReactionMaskDef(void)" (??0COpinionReactionMaskDef@@QAE@XZ) already defined in 00451135.obj
+00456cff.obj : error LNK2005: "public: __thiscall COpinionReactionMaskDef::COpinionReactionMaskDef(void)" (??0COpinionReactionMaskDef@@QAE@XZ) already defined in 00451135.obj

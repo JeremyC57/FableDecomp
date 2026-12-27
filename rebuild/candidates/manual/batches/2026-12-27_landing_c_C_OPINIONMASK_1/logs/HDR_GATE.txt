@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/45/stdmapEOpinionReactionTypeboolstdlessEOpinionReactionTypestdallocatorstdpairEOpi_map_00453447_test.cpp: new local class Node (no shared header)
+NOTE	rebuild/tests/00/45/COpinionReactionMaskDef_COpinionReactionMaskDef_00456ce1_test.cpp: new local class Node (no shared header)
+NOTE	rebuild/tests/00/45/COpinionReactionMaskDef_Alloc_0045de51_test.cpp: new local class Node (no shared header)

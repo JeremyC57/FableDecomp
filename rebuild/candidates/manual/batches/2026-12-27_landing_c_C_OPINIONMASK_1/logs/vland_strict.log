@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00450828   RELOCATION_MATCH PASS   _M_erase
+00453447   RELOCATION_MATCH PASS   map
+00456ce1   RELOCATION_MATCH PASS   COpinionReactionMaskDef
+
+WINS: 3
+  00450828 RELOCATION_MATCH std::_Rb_tree<EOpinionDeedType>::?_M_erase@?$_Rb_tree@W4EOpinionDeedType@@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@U?$less@W4EOpinionDeedType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@Z
+  00453447 RELOCATION_MATCH std::map<EOpinionReactionType,bool,std::less<EOpinionReactionType>,std::allocator<std::pair<EOpinionReactionType const,bool>>>::??0?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@XZ
+  00456ce1 RELOCATION_MATCH COpinionReactionMaskDef::??0COpinionReactionMaskDef@@QAE@XZ
+addr       parity           behav  name
+00451135   RELOCATION_MATCH PASS   _Rb_tree_base
+00456cff   WARN STANDIN_LEAF ??_GCOpinionReactionMaskDef@@UAEPAXI@Z (catalog COpinionReactionMaskDef::`scalar_deleting_destructor'; names another function)
+00456cff   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  00451135 RELOCATION_MATCH std::_Rb_tree_base<pair<const EOpinionReactionType, bool>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z
+  00456cff RELOCATION_MATCH COpinionReactionMaskDef::??_GCOpinionReactionMaskDef@@UAEPAXI@Z
+addr       parity           behav  name
+00451957   RELOCATION_MATCH PASS   _Rb_tree
+0045de51   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  00451957 RELOCATION_MATCH std::_Rb_tree<EOpinionReactionType>::??0?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionReactionType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z
+  0045de51 RELOCATION_MATCH COpinionReactionMaskDef::?Alloc@COpinionReactionMaskDef@@SIPAVCDefClassBase@@XZ

@@ -128,7 +128,6 @@ _EraseTreeNode	0042a34e	0042adb6
 ??_7CSummonerDef@@6B@	01232aec	0044c683
 ??_7CExplosiveTrailDef@@6B@	01232b54	0044c699
 ??_7CThingMultiArrowShotDef@@6B@	01232bbc	0044f607
-?BuildTreeArray@CTree@@QAEXPAUNode@@@Z	00450828	00450828
 ?LTextTree_BuildTreeArray@@YIXPAULTextTree@@UNodePtr@@@Z	0045087c	0045087c
 ?BuildTreeArray@CFoo@@QAEXPAUNode@@@Z	00450930	00450930
 ??$Transfer@W4ENoiseType@@@CPersistContext@@QAEXAAW4ENoiseType@@@Z	004521b2	00452184
