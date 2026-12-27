@@ -22,6 +22,8 @@ c "NOOBJ in used copies" "$(grep -c NOOBJ $L/$N.usedcopies.log)" 0
 NW=$(python3 $L/t/newrows.py $K) || { bad=1; echo "   ^^^ newrows.py stopped"; }; for a in $NW; do echo "   NEW ROW, no HEAD side: $a"; done
 c "not measured, by row" "$(sed -n 's/^SELECTION_CHANGE \([0-9a-f]\{8\}\) not measured.*/\1/p' $L/$N.step56.log | sort -u | tr '\n' ' ')" "$(echo $NW | tr ' ' '\n' | grep . | sort -u | tr '\n' ' ')"
 c "SELECTION not measured" "$(sed -n 's/.*changed, \([0-9]*\) not measured.*/\1/p' $L/$N.step56.log | tail -n1)" $(echo $NW | wc -w)
+# gate step 7d as it is on FullDecomp (main, 2026-12-27 20:38): the tool of wt_coord, not the build tree's; strong -> pick-any without a HOME_CHANGE.tsv line stops
+python3 $S/wt_coord/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/home_change.py --report $K $X/selection_in.tsv > $X/SELECTION_NOW.txt 2>&1; c "selection report (7d) exit" "$?" 0
 c "LEFT.tsv lines" "$(bash $L/t/leftck.sh $N | grep -c .)" 0     # k/KIT/LEFT_OK.txt: whole lines of LEFT.tsv that the README names as open work and main agreed to
 [ -s $L/k/$N/LEFT_OK.txt ] && echo "   LEFT lines named in the README: $(cut -c1-120 $L/k/$N/LEFT_OK.txt)"
 c "scratch paths" "$(grep -rl '/tmp/claude' $K | wc -l)" 0

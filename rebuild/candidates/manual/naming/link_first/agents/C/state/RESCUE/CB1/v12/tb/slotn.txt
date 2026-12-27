@@ -1,0 +1,138 @@
+01238c6c CThingPointer  own slots 1, homes to look at 1
+       0 004a9710 ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z 
+01264a8c CGameCameraBase  own slots 4, homes to look at 0
+01231574 CDisplayEngine  own slots 3, homes to look at 1
+       2 004354a0 ?UninitEngine@CDisplayEngine_Methods@@QAEXXZ 
+01231cc4 CPlayer  own slots 1, homes to look at 0
+01236804 CTCInGameMenu  own slots 6, homes to look at 1
+       0 004861c3 ?CTCInGameMenu_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+0123f234 CTCActionUseReadable  own slots 6, homes to look at 1
+       0 004dc021 ?CTCActionUseReadable_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+0123f784 CTCActionUseBed  own slots 6, homes to look at 1
+       0 004dac1a ?CTCActionUseBed_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+0125589c CTCQuestCompletionUI  own slots 9, homes to look at 1
+       0 005e9800 ?CTCQuestCompletionUI_scalar_deleting_destructor@@YIPAXPAVCTCQuestCompletionUI@@HI@Z 
+0125be98 CInputProcessGameBase  own slots 3, homes to look at 1
+       0 00687df0 ?CInputProcessGameBase_scalar_deleting_destructor@@YIPAXPAUCInputProcessGameBase@@HI@Z 
+0126009c CGameScriptInterfaceBase  own slots 1, homes to look at 0
+01260f0c CGameScriptInterface  own slots 918, homes to look at 22
+     100 0089f9e0 ?CreateEffect@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@ABVC3DVector@@0M_N2@Z 
+     101 0089f910 ?CreateEffect@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@ABU2@00_N2@Z 
+     103 0089fbb0 ?CreateExperienceOrb@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVC3DVector@@J@Z 
+     113 0089e4c0 ?CGameScriptInterface_AddScreenTitleMessage@@YIXPAXK0M_N@Z 
+     136 008985a0 ?IsReportedOrUnreportedCrimeKnown@CGameScriptInterface@@QBE_NABVCScriptThing@@@Z 
+     198 00890250 ?CGameScriptInterface_IsEntityWieldingRangedWeapon@@YG_NPAX@Z 
+     296 00896a30 ?SetQuestCardObjective@CGameScriptInterfaceMethods@@QBEXABVCCharString@@000@Z 
+     312 00896e60 ?SetPreferredQuickAccessItem@CGameScriptInterface_Methods@@QBEXABUCharString896e60@@JH@Z 
+     343 00891c80 ?CGameScriptInterface_UpdateMiniGameInfoBar@@YGXH@Z 
+     365 00890710 ?AddPersonToConversation@CGameScriptInterface@@QBEXJABVCScriptThing@@@Z 
+     370 0089b110 ?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z 
+     452 008a03f0 ?ClearThingBestEnemyTarget@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@@Z 
+     459 0089dff0 ?CGameScriptInterface_EntitySetAlwaysBlockAttacksFromThing@@YIXPAX0PAUCEntityWrap@@1E@Z 
+     501 0089d970 ?EntityResetForceToLookAt@CGameScriptInterface@@QBEXABVCScriptThing@@@Z 
+01264b7c CReactionFrequencyTraits_PeriodicFrequency  own slots 5, homes to look at 0
+0123117c CStartupDefinitionManager  own slots 2, homes to look at 1
+       2 0043368b ?InitAndCompile@CStartupDefinitionManager_Methods@@QAEXXZ 
+0123c6d4 CInterestingToVillagersDef  own slots 4, homes to look at 3
+       0 004d89ca ?CInterestingToVillagersDef_scalar_deleting_destructor@@YIPAXPAVCInterestingToVillagersDef@@HI@Z 
+      18 004de916 ?Transfer@CInterestingToVillagersDef_Methods@@QAEXPAVCPersistContext@@@Z 
+      20 004d4fe6 ?CInterestingToVillagersDef_GetSizeofClass@@YIHXZ 
+0123db94 CCarriedReadableDef  own slots 4, homes to look at 2
+       0 004d92c6 ?CCarriedReadableDef_scalar_deleting_destructor@@YIPAXPAVCCarriedReadableDef@@HI@Z 
+      19 004e157c ?CCarriedReadableDef_Copy@@YIXPAVCCarriedReadableDef@@PAXPBVCDefClassBase@@@Z 
+012409b4 CTCPlot  own slots 3, homes to look at 1
+       0 004db461 ?CTCPlot_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+0124167c CTCCreatureItemLevitationHero  own slots 6, homes to look at 1
+       0 004e09e4 ?CTCCreatureItemLevitationHero_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+0124185c CBossDef  own slots 4, homes to look at 1
+       0 004e0d62 ?CBossDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+01241eac CTCSingleUserActionPoints  own slots 5, homes to look at 1
+       0 004e037c ?CTCSingleUserActionPoints_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+01241f24 CTCNamedUserActionPoints  own slots 5, homes to look at 1
+       0 004e241c ?CTCNamedUserActionPoints_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z 
+01241f9c CShopDef  own slots 4, homes to look at 2
+       0 004e26d5 ?CShopDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+      20 004e0701 ?CShopDef_GetSizeofClass@@YIHXZ 
+01242264 CTCGatherPointBuilding  own slots 4, homes to look at 1
+       0 004e290e ?CTCGatherPointBuilding_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+012422e4 CTCGatherPointRadialArea  own slots 4, homes to look at 2
+       0 004e2947 ?CTCGatherPointRadialArea_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+      28 007ffd60 ?vfunc_28@CTCGatherPointRadialArea@@QAEJABVC3DVector@@@Z 
+0124265c CMultiStaticMeshDef  own slots 4, homes to look at 1
+       0 004e3210 ?CMultiStaticMeshDef_scalar_deleting_destructor@@YIPAXPAVCMultiStaticMeshDef@@HE@Z 
+012427a4 CSoundAtmospheresDef  own slots 4, homes to look at 1
+       0 004e32f9 ?CSoundAtmospheresDef_scalar_deleting_destructor@@YIPAXPAVCSoundAtmospheresDef@@HE@Z 
+01242bcc CHeroMorphDef  own slots 4, homes to look at 1
+       0 004e422f ?CHeroMorphDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+012431f4 CTCSearchableContainer  own slots 4, homes to look at 1
+       0 004e48da ?CTCSearchableContainer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+01243974 CObjectAugmentationsDef  own slots 4, homes to look at 2
+       0 004ecae1 ?CObjectAugmentationsDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+      20 004ebbec ?CObjectAugmentationsDef_GetSizeofClass@@YIHXZ 
+012439dc CCardPositionsDef@N004ebdf1  own slots 4, homes to look at 4
+       0 004ebe96 ?CCardPositionsDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z 
+      18 004ebf22 ?Transfer@CCardPositionsDef@@UAEXAAVCPersistContext@@@Z 
+      19 004ebebc ?Copy@CCardPositionsDef@@UAEXPBVCDefClassBase@@@Z 
+      20 004ebe16 ?GetSizeofClass@CCardPositionsDef@@UAEKXZ 
+01246044 CUIInterface  own slots 1, homes to look at 0
+012554fc CTCWeapon  own slots 7, homes to look at 1
+       0 005dae20 ?CTCWeapon_scalar_deleting_destructor@@YIPAXPAVCTCWeapon@@HI@Z 
+0125c7e0 CView3DBase@NDisplayView  own slots 2, homes to look at 0
+0125c7f8 CView3DThirdPerson@NDisplayView  own slots 1, homes to look at 0
+0125c818 CTCParamsPhysicsBase  own slots 1, homes to look at 0
+0125d110 CInputProcessControlSpirit  own slots 3, homes to look at 1
+       0 006a91d0 ?CInputProcessControlSpirit_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z 
+0125d4e4 CIDrawEnvironment  own slots 1, homes to look at 0
+0125d53c CEnvironment  own slots 6, homes to look at 1
+       0 006b7360 ?CEnvironment_scalar_deleting_destructor@@YIPAXPAVCEnvironment@@HI@Z 
+01264d3c CTCDayOrNightOnlySupport  own slots 4, homes to look at 1
+       0 00702bf0 ?ScalarDeletingDestructor@CTCDayOrNightOnlySupport@@QAEPAXI@Z 
+01265520 CScriptConversation@NTCScriptedControl  own slots 1, homes to look at 1
+       0 00718840 ?CScriptConversation_scalar_deleting_destructor@@YIPAXPAVCScriptConversation@@HI@Z 
+0126580c CActionTalkedTo  own slots 3, homes to look at 3
+       0 007190c0 ?CActionTalkedTo_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z 
+       1 00713240 ?Update@CActionTalkedTo@@QAEXXZ 
+       4 00718d90 ?GetActionName@CActionTalkedTo@NTCScriptedControl@@UBE?AVCCharString@@XZ 
+012659a8 CActionTalkBase@NTCScriptedControl  own slots 5, homes to look at 1
+       0 0071a530 ?CActionTalkBase_scalar_deleting_destructor@@YIPAXPAUCActionTalkBase@@HI@Z 
+012659fc CActionOverheadTalkToThing@NTCScriptedControl  own slots 4, homes to look at 2
+       0 0071a5a0 ?CActionOverheadTalkToThing_scalar_deleting_destructor@@YIPAXPAUCActionOverheadTalkToThing@@HI@Z 
+       4 0071a500 ?GetTypeAsString@CActionOverheadTalkToThing_Methods@@QAE?AVCCharString@@XZ 
+01265abc CTCEmoteIcon  own slots 8, homes to look at 1
+       0 0071b100 ?CTCEmoteIcon_scalar_deleting_destructor@@YIPAXPAVCTCEmoteIcon@@HI@Z 
+01230ba0 CDefPointeeBase  own slots 1, homes to look at 0
+01230bcc CDefClassBase  own slots 14, homes to look at 0
+0123981c C3DPositionInterpolator  own slots 1, homes to look at 0
+0125c1f4 CAIGameCameraBase  own slots 23, homes to look at 0
+0122f598 CEnginePrimitiveHandle  own slots 1, homes to look at 0
+0122e0fc CMemoryFile  own slots 13, homes to look at 0
+0125b6d0 CReactionMatch  own slots 1, homes to look at 0
+01231784 CInputTypeBase  own slots 1, homes to look at 0
+0124c4b4 CTCPhotojournalCapture  own slots 7, homes to look at 1
+      26 0055d4d0 ?GlobalUpdate@CTCPhotojournalCapture@@QAEXJ@Z 
+0125a0ec CTCRegionDisplay  own slots 5, homes to look at 0
+0125fc54 CTCTrophy  own slots 9, homes to look at 0
+0122ed30 CNetworkServer  own slots 1, homes to look at 0
+01238050 CInputProcessJumpingAndRolling  own slots 4, homes to look at 0
+0123e0c4 CTCVolumeContainmentTrackerDef  own slots 4, homes to look at 0
+0123e584 CFireheartMinigameDef  own slots 4, homes to look at 1
+       0 004d9845 ?CFireheartMinigameDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+0124007c CTCVillageMember  own slots 8, homes to look at 1
+       0 004dc63d ?CTCVillageMember_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+0124176c CTCParticleAttacher  own slots 5, homes to look at 1
+       0 004e0bda ?CTCParticleAttacher_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+01242ad4 CTCNymph  own slots 6, homes to look at 1
+       0 004e339f ?CTCNymph_ScalarDeletingDestructor@@YIPAXPAXHI@Z 
+01244284 CIDrawWorldMap  own slots 1, homes to look at 0
+01245c44 CThingManager  own slots 3, homes to look at 0
+0125ad94 CCombatAction_GenericResponseToDecapitation  own slots 4, homes to look at 0
+0125b6e8 CReactionMatch_SecondaryAxisMRShifted  own slots 5, homes to look at 0
+0125b700 CReactionMatch_SecondaryAxisCentredMRShifted  own slots 5, homes to look at 0
+0125be8c CMessageEvent  own slots 1, homes to look at 0
+0125bf6c CCombatAction_GenericBreakOffDrain  own slots 4, homes to look at 0
+01260f00 CScriptGameResourceObjectMovie  own slots 1, homes to look at 0
+01261d74 CCombatSequenceGeneric  own slots 13, homes to look at 1
+       0 006f1750 ?CCombatSequenceGeneric_scalar_deleting_destructor@@YIPAXPAUCCombatSequenceGeneric@@HI@Z 
+01264b64 CReactionFrequencyTraits_LinearTime  own slots 5, homes to look at 0
+01264b94 CReactionFrequencyTraits_ControlledCount  own slots 5, homes to look at 0
+homes 73

@@ -1,0 +1,2970 @@
+diff --git a/rebuild/src/compiled/00/40/CStringParser_CStringParser_00404720.cpp b/rebuild/src/compiled/00/40/CStringParser_CStringParser_00404720.cpp
+index cc01312..5f30a84 100644
+--- a/rebuild/src/compiled/00/40/CStringParser_CStringParser_00404720.cpp
++++ b/rebuild/src/compiled/00/40/CStringParser_CStringParser_00404720.cpp
+@@ -17,65 +17,21 @@
+ // malloc(16) into a LOCAL that is linked to itself and stored once); the vtable (0x0122D874) is stored after the polymorphic CBase constructor;
+ // the characters come from the ARGUMENT (kept in ebx) through the null-case-first inline accessor, so the ""
+ // literal is the fall-through arm; TempCharString's address lives in edi across the two calls on it.
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30   // the comment list's destructor 0x004046B0 is only declared
++#include "engine/CStringParser.h"
+ 
+-namespace N_0099a2d0 { class CBase {
+-public:
+-    CBase();                                       // 0x0099A2D0
+-    virtual ~CBase();
+-}; } using N_0099a2d0::CBase;
+-
+-class CCharStringData { public:                           // shared representation block of a CCharString
+-    char*         PData;                           // characters
+-    unsigned long Length;                          // character count
+-};
+-extern char g_emptyLiteral_0129aaf4[];             // "" sentinel returned for an empty string
+-
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;                  // null means empty
+-    CCharString();                                 // 0x0099E4B0
+-    CCharString const& operator=(CCharString const&a0);   // 0x0099EFB0: share the other string's block
+-    char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->PData; }
+-};
+-
+-struct SCommentNode {                              // list node: links first, the CStringParserCommentBoundaries payload after
+-    SCommentNode* Next;
+-    SCommentNode* Prev;
+-    long          Start;
+-    long          End;
+-};
+-
+-struct CCommentList {                              // STLport list<CStringParserCommentBoundaries>: one word, the head node
+-    SCommentNode* Node;
+-    CCommentList() : Node(0)
+-    {
+-        SCommentNode* node = (SCommentNode*)malloc(sizeof(SCommentNode));
+-        node->Next = node;
+-        node->Prev = node;
+-        Node = node;
+-    }
+-};
+-
+-typedef void (__fastcall* StringParserErrorCallback)(const CCharString&);
+-
+-class CStringParser : public CBase {               // vtable 0x0122D874
+-public:
+-    char*                     String;              // +0x04 characters being parsed (set by Init)
+-    unsigned long             BaseLineOffset;      // +0x08 line number of the first character (set by Init)
+-    CCharString               Filename;            // +0x0c for error messages
+-    CCharString               TempCharString;      // +0x10 our reference to the text when given a CCharString
+-    CCommentList              Comments;            // +0x14 comment boundaries found so far
+-    StringParserErrorCallback ErrorCallback;       // +0x18
+-    long                      CursorPos[3];        // +0x1c InQuotes, StringPos, Line
+-
+-    CStringParser(const CCharString& text, StringParserErrorCallback errorCallback, const CCharString& filename, long baseLineOffset);
+-    void Init(const char* text, StringParserErrorCallback errorCallback, const CCharString& filename, long baseLineOffset);   // 0x009B9530
+-};
+-
+-CStringParser::CStringParser(const CCharString& text, StringParserErrorCallback errorCallback, const CCharString& filename, long baseLineOffset)
+-    : CBase(), Filename(), TempCharString(), Comments()
++CStringParser::CStringParser(const CCharString& text, void (__fastcall* errorCallback)(const CCharString&), const CCharString& filename, long baseLineOffset)
+ {
+     TempCharString = text;
+-    Init(text.GetString(), errorCallback, filename, baseLineOffset);
++    Init(text.GetAsCharArray(), errorCallback, filename, baseLineOffset);
++}
++
++// A helper that Fable.exe does not have, as in the landed file of 0x004047D0: with the destructor used once in this file the deleting destructor beside the
++// class table gets its 0x004047D0 form, with the destructor expanded; without it the file writes one that calls the destructor.
++namespace {
++template<class T> void destroy(T* p) { p->T::~T(); }
++template void destroy<CStringParser>(CStringParser*);
+ }
+diff --git a/rebuild/src/compiled/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70.cpp b/rebuild/src/compiled/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70.cpp
+index 31fa355..eb57fa6 100644
+--- a/rebuild/src/compiled/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70.cpp
++++ b/rebuild/src/compiled/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70.cpp
+@@ -1,48 +1,29 @@
+-// 005dcf70 NErase005dcf70::Manager::RemoveMatching (catalog CParticleMorphs_FindAndSortByName does not fit: body erases CRC+CDefString-matching entries)
+-// Flags: /O2 /Oy /W3
+-// Leaf: ?RemoveMatching@Manager@NErase005dcf70@@QAEXABUCCharString@2@@Z
+-#include "fable_compiler.h"
+-#include <string.h>
+-void* __cdecl operator new[](unsigned int);
+-void __cdecl operator delete[](void*);
+-#include "engine/CCRC.h"   // NF93 (q11327): CCRC::Calc 0x004014A0 (Ego_r.pdb / FableWin.pdb ?Calc@CCRC@@SIKKPBXK@Z), was the local NErase005dcf70::Hash
+-namespace NErase005dcf70 {
+-#pragma pack(push,1)
+-struct CCharStringData {char* text;int size;unsigned capacity;unsigned char flags;int refs;};
+-#pragma pack(pop)
+-extern const char Empty[];extern int StringCount;
+-struct CCharString {
+- CCharStringData* data;
+- __declspec(noinline) CCharString():data(0){++StringCount;}
+- __declspec(noinline) CCharString(const char* text,int length=-1):data(0){++StringCount;if(text&&*text)data=Allocate(text,length);}
+- __declspec(noinline) CCharString(const CCharString& x):data(0){++StringCount;if(this!=&x&&x.data){data=x.data;++data->refs;}}
+- CCharStringData* Allocate(const char*,int);
+- __declspec(noinline) void Clear(){if(data){if(--data->refs<=0){CCharStringData* p=data;if(p->text){operator delete[](p->text);p->text=0;}p->size=0;p->capacity&=0x80000000;delete p;}data=0;}}
+- __declspec(noinline) ~CCharString(){Clear();--StringCount;}
+- const char* Text()const{return !data?Empty:data->text;}
+- int Size()const{return !data?0:data->size;}
+-};
+-struct Buffer {char pad[8];char *first,*last,*end;char* Start(){return last!=first?first:reinterpret_cast<char*>(&first);}};
+-struct CDefStringTable {
+- char pad[12];Buffer buffer;
+- __declspec(noinline) CCharString GetString(int index){if(index==-1)return CCharString();return CCharString(buffer.Start()+index+4);}
+- const char* Text(int index){return index==-1?"":buffer.Start()+index+4;}
+-};extern CDefStringTable g_DefStringTable;
+-struct CDefString {
+- int index;
+- __declspec(noinline) bool operator==(const CCharString& x)const{return strcmp(g_DefStringTable.Text(index),x.Text())==0;}
+- FABLE_FORCEINLINE CCharString GetString()const{CCharString result=g_DefStringTable.GetString(index);return result;}
+-};
+-struct Resource {virtual void v0()=0;virtual void Delete()=0;int refs;};
+-struct Entry {
+- unsigned crc;int a,b;CDefString name;Resource* resource;
+- FABLE_FORCEINLINE Entry& operator=(const Entry& x){crc=x.crc;a=x.a;b=x.b;name=x.name;if(resource!=x.resource){if(resource){if(!--resource->refs)resource->Delete();resource=0;}resource=x.resource;if(resource)++resource->refs;}return *this;}
+- FABLE_FORCEINLINE void Destroy(){Resource* r=resource;if(r){if(!--r->refs)r->Delete();resource=0;}}
+-};
+-struct random_access_iterator_tag {random_access_iterator_tag(){}};
+-template<class T> __declspec(noinline) Entry* __fastcall __copy(Entry* first,Entry* last,Entry* dest,const T&,int){int count=last-first;for(;count>0;--count,++first,++dest)*dest=*first;return dest;}
+-// Layout: target5dcfc0 key+28; Entry stride20, crc+0, interned index+12, resource+16.
+-// 4b7993 passes index to9d49f0;5e18f1 copies it raw. CCharString CCharStringData refs+13 is packed17.
+-struct Manager {Entry *first,*last,*end;char gap[16];CDefString key;FABLE_FORCEINLINE Entry* Begin()const{return first;}void RemoveMatching(const CCharString&);};
+-void Manager::RemoveMatching(const CCharString& name){unsigned crc=CCRC::Calc(0,name.Text(),name.Size());for(Entry* p=Begin();p!=last;){bool found=p->crc==crc&&p->name==key.GetString();if(found){Entry* next=p+1;Entry* dest=p;p=next;if(next!=last)__copy(next,last,dest,random_access_iterator_tag(),0);Entry* tail=--last;tail->Destroy();}else ++p;}}
+-}
+\ No newline at end of file
++// CAnimationSet::Remove(const CCharString& name) -- take out the animations of the default group that have the name's checksum
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005DCF70, 273 bytes, `ret 4`. Nothing in Fable.exe calls it or points to it.
++// Name: ?Remove@CAnimationSet@@QAEXABVCCharString@@@Z stands in all three PDBs.
++// Callees: CCRC::Calc 0x004014A0 (inlined up to the call), CDefStringTable::GetString 0x009D49B0, CCharString copy ctor 0x0099EC30 and
++//   dtor 0x0099EAE0, CDefString::operator== 0x004B7980, the copy of the entries 0x005E18B0.
++// Shape: the walk moves on before the erase, so the entry behind an erased one is not looked at, and when the last entry is erased the
++//   walk passes the end (0x005DD02B..0x005DD06E). That is Fable.exe's own code.
++// Leaf: ?Remove@CAnimationSet@@QAEXABVCCharString@@@Z
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_FORCEINLINE_GETSTRING
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN_FORCEINLINE
++#define FABLE_RETAIL_CDEFSTRING_EQ_CHARSTRING
++#define FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN
++#define FABLE_RETAIL_CANIMATIONSET_ANIMS
++#define FABLE_RETAIL_CANIMATIONSET_REMOVE
++#include "fable_string.h"
++#include "engine/CCRC.h"
++#include "engine/CAnimationEntry.h"
++#include "engine/CAnimationSet.h"
++
++void CAnimationSet::Remove(const CCharString& name)
++{
++    unsigned long key = CCRC::Calc(0, name.GetAsCharArray(), name.GetLength());
++    for (TAnimMap::iterator it = Anims.begin(); it != Anims.end(); ) { if (it->first == key && it->second.GroupName == GetDefaultGroupName()) { TAnimMap::iterator position = it; ++it; Anims.erase(position); } else ++it; }
++}
+diff --git a/rebuild/src/compiled/00/70/COpinionSet_TransferBinaryIn_007020d0.cpp b/rebuild/src/compiled/00/70/COpinionSet_TransferBinaryIn_007020d0.cpp
+index 23ac3f3..053e6ca 100644
+--- a/rebuild/src/compiled/00/70/COpinionSet_TransferBinaryIn_007020d0.cpp
++++ b/rebuild/src/compiled/00/70/COpinionSet_TransferBinaryIn_007020d0.cpp
+@@ -1,92 +1,26 @@
+ // COpinionSet::TransferBinaryIn(CMemoryDataInputStream&) -- read the opinion count, size OpinionValues (zero fill) and read the floats in one block
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007020D0, length 238 bytes (`ret 4`).
+-// Catalog label "C3DMeshFileXTriangleStripChunk::ReadFromFile" is a propagated byte twin: the only caller is the
+-// landed CReactionMatch_Sphere::TransferBinaryIn (0x007019A2 calls this for its Centre COpinionSet at +0x08).
+-// Callees: CMemoryDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0, CArray<float>::resize(n, const float&)
+-// @ 0x00442770 (catalog "vector<unsigned int>::resize").
+-// Shape: an inlined 4-byte ReadULong() for the count (local in the dead argument slot), `resize(count, 0.0f)`
+-// with the zero homed in the `push ecx` frame word, then the inlined block Read of the landed 0x00AA48D0
+-// (non-positive size skipped, `size <= remaining` polarity, inline rep movsd/movsb copy) into GetData(),
+-// which hands back the array's own address when it is empty.
+-// Layout: retail CArray<T> is three pointers (begin/end/capacity); OpinionValues at +0.
++// The only caller is the landed CReactionMatch_Sphere::TransferBinaryIn (0x007019A2 calls this for its Centre COpinionSet at +0x08).
++// Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0, std::vector<float>::resize(n, const float&) 0x00442770.
+ // Leaf: TransferBinaryIn@COpinionSet
+-#include "fable_compiler.h"
+-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+-#pragma intrinsic(memcpy)
++#define FABLE_RETAIL_CDATASTREAM
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#include "fable_string.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CArray.h"
+ 
+-class CChunkedFileLoader;
+-// CMemoryDataInputStream (retail CMemoryDataInputStream layout, as in the landed 0x00701990 / 0x007AD7F0):
+-// +4 read position, +0xC current chunk read pointer, +0x14 bytes left in the chunk.
+-class CDataInputStream { friend class CMemoryDataInputStream;
+-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
+-};
+-class CMemoryDataInputStream { public:
+-    virtual void v0(); virtual void v1();
+-    virtual unsigned long GetPosition();               // slot 2 (+0x08)
+-    unsigned long m_position;              // +4
+-    long StreamSize;
+-    const unsigned char* m_pData;          // +0xC
+-    long SourceChunkStreamPos;
+-    long m_remaining;                      // +0x14
+-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
+-    FABLE_FORCEINLINE void Read(void* buffer, long size)
+-    {
+-        __int64 newPosition = (__int64)(m_position + size);
+-        if (!IsValidPosition(newPosition))
+-            return;
+-        if (m_remaining >= size) {
+-            memcpy(buffer, m_pData, size);
+-            m_pData += size;
+-            m_remaining -= size;
+-            m_position += size;
+-        }
+-        else
+-            ((CDataInputStream*)this)->ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    FABLE_FORCEINLINE void ReadBlock(void* buffer, long size)
+-    {
+-        if (size <= 0)
+-            return;
+-        __int64 newPosition = (__int64)(m_position + size);
+-        if (newPosition < 0 || newPosition > 0x7fffffff)
+-            return;
+-        if (size <= m_remaining) {
+-            memcpy(buffer, m_pData, size);
+-            m_pData += size;
+-            m_remaining -= size;
+-            m_position += size;
+-        }
+-        else
+-            ((CDataInputStream*)this)->ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+-    }
+-    // The typed readers return by value: their locals live in dead argument slots, and an unused result
+-    // (a skipped version word) loses its fast-path copy entirely.
+-    FABLE_FORCEINLINE unsigned long ReadULong() { unsigned long value; Read(&value, sizeof(value)); return value; }
+-    FABLE_FORCEINLINE long ReadLong() { long value; Read(&value, sizeof(value)); return value; }
+-    FABLE_FORCEINLINE float ReadFloat() { float value; Read(&value, sizeof(value)); return value; }
+-    FABLE_FORCEINLINE bool ReadBool() { unsigned char value; Read(&value, sizeof(value)); return value != 0; }
+-};
+-
+-template<class T> class CArray { public:                       // retail CArray<T>: begin/end/capacity
+-    T* m_begin; T* m_end; T* m_capacity;
+-    unsigned long size() const { return (unsigned long)(m_end - m_begin); }
+-    void resize(unsigned long n, const T& value);       // 0x00442770
+-};
+-template<class T> inline T* GetData(CArray<T>& a)
+-{
+-    if (a.size() > 0)
+-        return a.m_begin;
+-    return reinterpret_cast<T*>(&a);
+-}
+-
+-class COpinionSet { public:
+-    CArray<float> OpinionValues;           // +0x00
++class COpinionSet {                     // the class of all three PDBs; no shared header exists yet
++public:
+     void TransferBinaryIn(CMemoryDataInputStream& stream);
++protected:
++    CArray<float> OpinionValues;        // +0x00
+ };
+ 
+ void COpinionSet::TransferBinaryIn(CMemoryDataInputStream& stream)
+ {
+-    unsigned long count = stream.ReadULong();
+-    OpinionValues.resize(count, 0.0f);
+-    stream.ReadBlock(GetData(OpinionValues), OpinionValues.size() * sizeof(float));
+-}
+\ No newline at end of file
++    unsigned long count = stream.ReadULONG();
++    OpinionValues.resize(count);
++    stream.Read(OpinionValues.GetAsCArray(), OpinionValues.size() * sizeof(float));
++}
+diff --git a/rebuild/src/compiled/00/88/CBlendedEnvironmentTheme_BlendTextureSets_00887830.cpp b/rebuild/src/compiled/00/88/CBlendedEnvironmentTheme_BlendTextureSets_00887830.cpp
+index b13390a..4ece9cd 100644
+--- a/rebuild/src/compiled/00/88/CBlendedEnvironmentTheme_BlendTextureSets_00887830.cpp
++++ b/rebuild/src/compiled/00/88/CBlendedEnvironmentTheme_BlendTextureSets_00887830.cpp
+@@ -7,29 +7,8 @@
+ // Layout: Ego_r.pdb CIDrawEnvironmentTextureSet {CArray<long> Textures, CArray<float> Blends}; retail CArrays are 12-byte
+ //   STLport vectors (Blends at +0xC, not the PDB's +0x10).
+ // Shape: the loop is VC7.1's 4x unroll of the plain per-index body; 1 - blend is hoisted.
+-template <class T> class CArray { public:             // retail STLport vector, 12 bytes
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    long size() const { return _M_finish - _M_start; }
+-    T& operator[](long n) { return _M_start[n]; }
+-    const T& operator[](long n) const { return _M_start[n]; }
+-    void resize(unsigned long n, const T& value);   // 0x004428F0 (long) / 0x00442770 (float)
+-};
+-struct CIDrawEnvironmentTextureSet {
+-    CArray<long>  Textures;                    // +0x00
+-    CArray<float> Blends;                      // +0x0c
+-};
+-// NF479 (Codex pass 29 name fixes): the class is NEnvironmentInternal::CBlendedEnvironmentTheme and both members are const (Ego_r / FableWin
+-//   ?BlendTextureSets@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXABUCIDrawEnvironmentTextureSet@@0AAU3@M@Z and
+-//   ?CompactTextureSet@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXAAUCIDrawEnvironmentTextureSet@@J@Z, the spelling 0x008873C0 binds).
+-namespace NEnvironmentInternal {
+-struct CBlendedEnvironmentTheme {
+-    void CompactTextureSet(CIDrawEnvironmentTextureSet& set, long count) const;   // 0x00886E80
+-    void BlendTextureSets(const CIDrawEnvironmentTextureSet& from, const CIDrawEnvironmentTextureSet& to,
+-                          CIDrawEnvironmentTextureSet& result, float blend) const;
+-};
+-}
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#include "engine/CBlendedEnvironmentTheme.h"
+ 
+ void NEnvironmentInternal::CBlendedEnvironmentTheme::BlendTextureSets(const CIDrawEnvironmentTextureSet& from, const CIDrawEnvironmentTextureSet& to,
+                                                 CIDrawEnvironmentTextureSet& result, float blend) const
+diff --git a/rebuild/src/compiled/00/9e/CConsole_SetHelpBarString_009eb2c0.cpp b/rebuild/src/compiled/00/9e/CConsole_SetHelpBarString_009eb2c0.cpp
+index 9a2ec4a..5017cea 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_SetHelpBarString_009eb2c0.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_SetHelpBarString_009eb2c0.cpp
+@@ -1,117 +1,41 @@
+-// CConsole::SetHelpBarString() -- parse the front command line: when it starts with the name of a registered input that is either alone or followed by the "(" symbol, show that input's help in the help bar, otherwise clear the bar
++// CConsole::SetHelpBarString() -- parse the front command line: when it starts with the name of a registered input that is either alone or not followed by a symbol other than "(", show that input's help in the help bar, otherwise clear the bar
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x009EB2C0, 368 bytes.
++// Name: ?SetHelpBarString@CConsole@@AAEXXZ, private in the PDBs.
+ // Callees: CCharString copy ctor 0x0099EC30, CCharString(const char*, long) 0x0099EBF0, default ctor 0x0099E4B0,
+ //          dtor 0x0099EAE0, operator=(const CCharString&) 0x0099EFB0, operator=(const char*) 0x0099EFE0;
+ //          CStringParser(const CCharString&, callback, const CCharString&, long) 0x00404720 and its inlined dtor
+ //          (~_List_base 0x004046B0, two ~CCharString, CBaseClass::~CBaseClass 0x0099A2E0); CStringParser::ReadNextItem
+-//          0x009BA080; CParsedItem accessors 0x009B9880 / 0x009B9870 (both `lea eax,[ecx+8]`, labelled
+-//          CModeBlock::GetAnimFilter); CConsole::FindInput(const CCharString&) 0x009EB220 (labelled
+-//          StringMap_FindLowerBoundAndToLower); the input's virtual slot 4 (+0x10, GetHelp, CCharString by value).
+-//          Globals: the "(" string OPEN_BRACKET (was g_CCharString_013caa48) (0x013CAA48), the "" literal 0x0122D70E.
+-//
+-// Shape: GetData's "" (0x0129AAF4) is an extern array so the "" literal (0x0122D70E) does not pool with it. The parser reads a by-value copy of the front entry; the item is a 12-byte {type, value, text} local.
+-// The "(" test is an inline CCharString::operator==(char) (null data is false, else the strcmp intrinsic
+-// against a {c, 0} buffer homed in a dead temporary slot, `__forceinline`). The help is assigned under nested ifs
+-// with an early return and one trailing `HelpBarString = ""` for every failure: if/else arms that each assign ""
+-// are cross-jumped too, but with `lea ecx` scheduled above the literal push.
+-// Fix (sweep 3): CCharString and CParsedItem are classes (the PDB keys) and the two accessors are const, so they bind
+-// the PDB symbols ?GetString@CParsedItem@@QBEABVCCharString@@XZ 0x009B9880 / ?GetSymbol@...@@QBE... 0x009B9870 (retail body
+-// order = the PDB member run GetSymbol, GetString, GetInteger, GetFloat). CBaseClass's destructor is virtual, so the
+-// inlined parser teardown binds ??1CBaseClass@@UAE@XZ 0x0099A2E0 (was the non-virtual QAE spelling). Same bytes.
+-// Layout: the retail CConsole offsets of the landed rows (0x009EA660): FrontCommandLine +0x1c, HelpBarString
+-// +0x3c; CStringParser as the landed 0x00CB7CB0 (0x28 bytes).
+-#include "fable_compiler.h"
+-extern "C" int __cdecl strcmp(const char* a, const char* b);
+-#pragma intrinsic(strcmp)
+-
+-extern const char g_emptyText_0129aaf4[];  // 0x0129AAF4 ("", CCharString's empty text)
+-class CCharStringData { public:
+-    const char*   PData;                    // +0
+-    unsigned long StringLength;             // +4
+-};
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    CCharString();                          // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    CCharString(const CCharString& other);  // 0x0099EC30
+-    ~CCharString();                         // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);     // 0x0099EFE0
+-    const char* GetData() const
+-    {
+-        if (PStringData == 0)
+-            return g_emptyText_0129aaf4;
+-        return PStringData->PData;
+-    }
+-    FABLE_FORCEINLINE bool operator==(char c) const
+-    {
+-        if (PStringData == 0)
+-            return false;
+-        char text[2] = { c, 0 };
+-        return strcmp(PStringData->PData, text) == 0;
+-    }
+-};
+-namespace { extern CCharString OPEN_BRACKET; }  // 0x013CAA48 ("(")
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CStringParserCommentBoundaries;
+-// NF245 (2026-11-22, the 0x004046B0 family; nf243 ruling 2 (a)): the row-local std::allocator / std::list stand-ins replaced by the
+-//   shared STLport list (declaration-only _List_base ctor / dtor): the comment list's destructor call
+-//   binds ??1?$_List_base@VCStringParserCommentBoundaries@@..@std@@QAE@XZ (0x004046B0; list's own ~list is the 5-byte jmp 0x00404710).
++//          0x009BA080; CParsedItem::GetString 0x009B9880 and GetSymbol 0x009B9870; CConsole::GetRegisteredConsoleInput 0x009EB220;
++//          the input's virtual slot 4 (+0x10, GetHelp, CCharString by value).
++//          Globals: the "(" string OPEN_BRACKET (0x013CAA48), the "" literal 0x0122D70E, CCharString::NullChar 0x0129AAF4.
++// Shape: the help is assigned under nested ifs with an early return and one trailing `HelpBarString = ""` for every failure: if/else arms
++//   that each assign "" are cross-jumped too, but with `lea ecx` scheduled above the literal push.
++// Leaf: ?SetHelpBarString@CConsole@@AAEXXZ
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-class CStringParser : public CBaseClass { public:         // retail 0x28 bytes
+-    char*                    String;        // +0x04
+-    unsigned long            BaseLineOffset;    // +0x08
+-    CCharString              Filename;      // +0x0c
+-    CCharString              TempCharString;    // +0x10
+-    std::list<CStringParserCommentBoundaries> Comments;      // +0x14
+-    void (*ErrorCallback)(CCharString*);    // +0x18
+-    long                     CursorPos[3];  // +0x1c CCursorPos
+-    CStringParser(const CCharString& text, void (__fastcall* errorCallback)(const CCharString&), const CCharString& filename,
+-                  long baseLineOffset);     // 0x00404720
+-    bool ReadNextItem(class CParsedItem& item);     // 0x009BA080
+-};
+-class CParsedItem {                         // 12 bytes (Ego_r.pdb)
+-public:
+-    long        Type;                       // +0x00 (1 = symbol, 2 = identifier, 3 = number)
+-    long        Value;                      // +0x04
+-    CCharString Text;                       // +0x08
+-    const CCharString& GetString() const;   // 0x009B9880
+-    const CCharString& GetSymbol() const;   // 0x009B9870
+-};
+-class CConsoleInputBase { public:
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void v02();
+-    virtual void v03();
+-    virtual CCharString GetHelp() const;    // slot 4 (+0x10)
+-};
+-struct CBaseClassLine : CBaseClass {        // CConsoleCommandLine, vtable 0x0129C400 (16 bytes)
+-    CCharString CurrentEntry;               // +0x04
+-    bool        UserEntry;                  // +0x08
+-    long        CursorPosition;             // +0x0c
+-    virtual void v00();
+-    CCharString GetEntry() const { return CurrentEntry; }
+-};
+-struct CConsole_Retail {
+-    virtual void v00();
+-    unsigned char  _maps[0x18];             // +0x04 KeyBindingMap, +0x10 StringBindingMap
+-    CBaseClassLine FrontCommandLine;        // +0x1c
+-    CBaseClassLine BackCommandLine;         // +0x2c
+-    CCharString    HelpBarString;           // +0x3c
+-    CConsoleInputBase* FindInput(const CCharString& name);    // 0x009EB220
+-    void SetHelpBarString();
+-};
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CPARSEDITEM_SYMBOL
++#define FABLE_RETAIL_CPARSEDITEM_ISSTRING
++#define FABLE_RETAIL_CCHARSTRING_CHAR_EQ
++#define FABLE_RETAIL_CCONSOLECOMMANDLINE_GETSTRING
++#define FABLE_RETAIL_CGENERICVAR_PASS27
++#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
++#define FABLE_RETAIL_CCONSOLECOMMAND_CTORS
++#define FABLE_RETAIL_CCONSOLEINPUTBASE_FRIEND_CCONSOLE
++#define FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS
++#include "fable_string.h"
++#include "engine/CStringParser.h"
++#include "engine/CConsole.h"
++namespace { extern CCharString OPEN_BRACKET; }  // 0x013CAA48 ("(")
+ 
+-void CConsole_Retail::SetHelpBarString()
++void CConsole::SetHelpBarString()
+ {
+-    CStringParser parser(FrontCommandLine.GetEntry(), 0, CCharString(""), 0);
++    CStringParser parser(FrontCommandLine.GetString(), 0, CCharString(""), 0);
+     CParsedItem item;
+-    if (parser.ReadNextItem(item) && item.Type == 2) {
+-        CConsoleInputBase* input = FindInput(item.GetString());
+-        if (!(parser.ReadNextItem(item) && item.Type == 1) || item.GetSymbol() == OPEN_BRACKET.GetData()[0]) {
++    if (parser.ReadNextItem(item) && item.IsString()) {
++        CConsoleInputBase* input = GetRegisteredConsoleInput(item.GetString());
++        if (!(parser.ReadNextItem(item) && item.IsSymbol()) || item.GetSymbol() == OPEN_BRACKET.GetAsCharArray()[0]) {
+             if (input) {
+                 HelpBarString = input->GetHelp();
+                 return;
+@@ -119,4 +43,4 @@ void CConsole_Retail::SetHelpBarString()
+         }
+     }
+     HelpBarString = "";
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp b/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
+index 45f334a..3bfc731 100644
+--- a/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590.cpp
+@@ -1,24 +1,23 @@
+-// 009eb590 CConsole::ConsoleConsoleListContainingString
++// 009eb590 CConsole::ConsoleConsoleListContainingString(console, params) -- write the name of every registered input that holds the first parameter to the user
++// Name: ?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+ // Flags: /O2 /Oy /W3
+ // Leaf: ConsoleConsoleListContainingString
+-#include "fable_compiler.h"
+-#include <string.h>
+-namespace X_009eb590{
+-#pragma pack(push,1)
+-// Layout: CCharStringData retail17 bytes: text0,length4,capacity8,owned12,refs13.
+-struct CCharStringData{char*Text;unsigned long Length,Capacity;bool Owned;long References;};
+-#pragma pack(pop)
+-extern const char EmptyString[];
+-struct CCharString{CCharStringData*PStringData;CCharString();CCharString(const CCharString&);~CCharString();CCharString GetAsLowerCase()const;FABLE_FORCEINLINE operator const char*()const{if(!PStringData)return EmptyString;return PStringData->Text;}FABLE_FORCEINLINE bool Contains(const CCharString&r)const{return strstr((const char*)*this,(const char*)r)!=0;}};
+-// Layout: PDB CGenericVar28, ValString+8; CConsoleInputBase8 Name+4.
+-struct CGenericVar{unsigned Prefix,Type;CCharString ValString;long ValSLONG;unsigned long ValULONG;bool ValBool;float ValFloat;};
+-namespace std{template<class T>struct vector{T*Start,*Finish,*Storage;};}
+-struct CConsoleInputBase{unsigned Prefix;CCharString Name;};
+-struct Node{unsigned Colour;Node*Parent,*Left,*Right;CCharString Key;CConsoleInputBase*Input;void*Info;};
+-struct Iterator{Node*P;FABLE_FORCEINLINE Iterator&operator++(){Node*x=P;if(x->Right){x=x->Right;while(x->Left)x=x->Left;}else{Node*y=x->Parent;while(x==y->Right){x=y;y=y->Parent;}if(x->Right!=y)x=y;}P=x;return *this;}};
+-// Layout: CConsole retail RegisteredConsoleInputs header at+40; PDB donor+48 differs by two preceding map sizes. No active CConsole header exists.
+-struct CConsole{unsigned char Prefix[0x40];Node*Header;void SendMessageToUser(const CCharString&);static void __fastcall ConsoleConsoleListContainingString(CConsole&,const std::vector<CGenericVar>&);};
+-void __fastcall CConsole::ConsoleConsoleListContainingString(CConsole&console,const std::vector<CGenericVar>&args){
+- Iterator it;it.P=console.Header->Left;for(;it.P!=console.Header;++it){bool found;{CCharString text(args.Start[0].ValString);CConsoleInputBase*input=it.P->Input;found=input->Name.GetAsLowerCase().Contains(text.GetAsLowerCase());}if(found)console.SendMessageToUser(it.P->Input->Name);}
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_CONTAINS
++#define FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE
++#define FABLE_RETAIL_CGENERICVAR_GETSTRING
++#define FABLE_RETAIL_CGENERICVAR_PASS27
++#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
++#define FABLE_RETAIL_CCONSOLECOMMAND_CTORS
++#define FABLE_RETAIL_CCONSOLEINPUTBASE_FRIEND_CCONSOLE
++#define FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS
++#include "fable_string.h"
++#include "engine/CConsole.h"
++
++void FABLE_FASTCALL CConsole::ConsoleConsoleListContainingString(CConsole& console, const std::vector<CGenericVar>& params)
++{
++    for (TInputsMap::iterator it = console.RegisteredConsoleInputs.begin(); it != console.RegisteredConsoleInputs.end(); ++it) {
++        if (it->second->GetName().GetAsLowerCase().Contains(params[0].GetString().GetAsLowerCase()))
++            console.SendMessageToUser(it->second->GetName());
++    }
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a6/CGenericVarRef_ReadFromParserAsBool_00a63db0.cpp b/rebuild/src/compiled/00/a6/CGenericVarRef_ReadFromParserAsBool_00a63db0.cpp
+index a689d9b..e5e9278 100644
+--- a/rebuild/src/compiled/00/a6/CGenericVarRef_ReadFromParserAsBool_00a63db0.cpp
++++ b/rebuild/src/compiled/00/a6/CGenericVarRef_ReadFromParserAsBool_00a63db0.cpp
+@@ -1,29 +1,38 @@
+-// CGenericVarRef::ReadFromParserAsBool
++// CGenericVarRef::ReadFromParserAsBool(CStringParser& parser) -- the words TRUE and FALSE, in any letters, set the bool this points to
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A63DB0. Callees: CStringParser::ReadNextItem 0x009BA080, CParsedItem::GetString 0x009B9880.
+ // Leaf: ?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z
+-#include "fable_compiler.h"
+-#include "fable_string.h"
+-#define CStringParser CStringParserDonor
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CPARSEDITEM_ISSTRING
++#define FABLE_RETAIL_CGENERICVAR_PASS27
+ #include "engine/CStringParser.h"
+-#undef CStringParser
+-// Native parser is0x28 vs donor0x30 due to the native list. Only the true thiscall member is used.
+-class CParsedItem;
+-class CStringParser { public:CStringParser();void*VTable;unsigned char NativeState[0x24];bool ReadNextItem(CParsedItem&);}; // ctor PDB00492230, ReadNextItem009BA080/PDB00B0EB60
+-class CParsedItem {public:CParsedItem(){} long Type;long Value;CCharString String;const CCharString& GetString()const;}; // real ctor PDB01911740 constructs only String; GetString009B9880/PDB00B0E410
+-// Fix (sweep 3): the callee 0x009B9880 is CParsedItem::GetString, not GetSymbol (0x009B9870): retail's run 0x009B9870..0x009B98A0
+-// follows the PDB member order GetSymbol, GetString, GetInteger, GetFloat, and this reads a type-2 item (InitAsString's type).
+-extern char EmptyString[]; //0129AAF4
+-FABLE_FORCEINLINE CCharString::operator const char*()const{return !storage_?EmptyString:storage_->text;}
+-extern "C" int __cdecl _stricmp(const char*,const char*); // MSVCR71.dll IAT014400EC via00BFEBA8
+-FABLE_FORCEINLINE bool operator==(const CCharString&a,const CCharString&b){return _stricmp(a,b)==0;}
+-class CGenericVar { public:CGenericVar();long Padding;long Type;CCharString ValString;long ValSLONG;unsigned long ValULONG;bool ValBool;float ValFloat;bool ReadFromParserAsBool(CStringParser&);}; // actual ctor PDB030A8B30; bool+14h
+-struct CGenericVarRef {CGenericVarRef(bool&);long Type;union{bool*ValBool;void*Value;};private:bool ReadFromParserAsBool(CStringParser&);bool ReadFromParserAsSLONG(CStringParser&);bool ReadFromParserAsFloat(CStringParser&);bool ReadFromParserAsString(CStringParser&);public:bool ReadFromParser(CStringParser&);}; // actual bool-ref ctor PDB018A3D80
++#include "engine/CGenericVar.h"
+ 
+-bool CGenericVarRef::ReadFromParserAsBool(CStringParser& parser){
+- CParsedItem item;
+- if(parser.ReadNextItem(item)&&item.Type==2){
+- bool same;{CCharString text("TRUE",-1);same=item.GetString()==text;}
+- if(same){*ValBool=true;return true;}
+- {CCharString text("FALSE",-1);same=item.GetString()==text;}
+- if(same){*ValBool=false;return true;}
+- }return false;
+-}
+\ No newline at end of file
++class CGenericVarRef {                  // the class of all three PDBs; no shared header exists yet
++    bool ReadFromParserAsBool(CStringParser& parser);
++    EGenericVarType Type;               // +0x00
++    union {                             // +0x04
++        CCharString* PString;
++        long* PSLONG;
++        bool* PBool;
++        float* PFloat;
++    };
++};
++
++bool CGenericVarRef::ReadFromParserAsBool(CStringParser& parser)
++{
++    CParsedItem item;
++    if (parser.ReadNextItem(item) && item.IsString()) {
++        if (item.GetString().EqualsCaseInsensitive("TRUE")) {
++            *PBool = true;
++            return true;
++        }
++        if (item.GetString().EqualsCaseInsensitive("FALSE")) {
++            *PBool = false;
++            return true;
++        }
++    }
++    return false;
++}
+diff --git a/rebuild/src/compiled/00/a6/CGenericVar_ReadFromParserAsBool_00a64230.cpp b/rebuild/src/compiled/00/a6/CGenericVar_ReadFromParserAsBool_00a64230.cpp
+index 3ea9afa..b8f81f0 100644
+--- a/rebuild/src/compiled/00/a6/CGenericVar_ReadFromParserAsBool_00a64230.cpp
++++ b/rebuild/src/compiled/00/a6/CGenericVar_ReadFromParserAsBool_00a64230.cpp
+@@ -1,27 +1,29 @@
+-// CGenericVar::ReadFromParserAsBool
++// CGenericVar::ReadFromParserAsBool(CStringParser& parser) -- the words TRUE and FALSE, in any letters, set ValBool
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A64230. Callees: CStringParser::ReadNextItem 0x009BA080, CParsedItem::GetString 0x009B9880.
++// Name: protected (IAE) in the PDBs.
+ // Leaf: ReadFromParserAsBool
+-#include "fable_compiler.h"
+-#include "fable_string.h"
+-#define CStringParser CStringParserDonor
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CPARSEDITEM_ISSTRING
++#define FABLE_RETAIL_CGENERICVAR_PASS27
++#define FABLE_RETAIL_CGENERICVAR_READFROMPARSERAS
+ #include "engine/CStringParser.h"
+-#undef CStringParser
+-// Native parser is0x28 vs donor0x30 due to the native list. Only the true thiscall member is used.
+-class CParsedItem;
+-class CStringParser { public:CStringParser();void*VTable;unsigned char NativeState[0x24];bool ReadNextItem(CParsedItem&);}; // ctor PDB00492230, ReadNextItem009BA080/PDB00B0EB60
+-class CParsedItem { public:CParsedItem(){} long Type;long Value;CCharString String;const CCharString& GetString()const;}; // real ctor PDB01911740 constructs only String; GetString 0x009B9880 (GetSymbol is 0x009B9870)
+-extern char EmptyString[]; //0129AAF4
+-FABLE_FORCEINLINE CCharString::operator const char*()const{return !storage_?EmptyString:storage_->text;}
+-extern "C" int __cdecl _stricmp(const char*,const char*); // MSVCR71.dll IAT014400EC via00BFEBA8
+-FABLE_FORCEINLINE bool operator==(const CCharString&a,const CCharString&b){return _stricmp(a,b)==0;}
+-class CGenericVar { public:CGenericVar();long Padding;long Type;CCharString ValString;long ValSLONG;unsigned long ValULONG;bool ValBool;float ValFloat;bool ReadFromParserAsBool(CStringParser&);}; // actual ctor PDB030A8B30; bool+14h
+-struct CGenericVarRef {CGenericVarRef(bool&);long Type;union{bool*ValBool;void*Value;};bool ReadFromParserAsBool(CStringParser&);bool ReadFromParserAsSLONG(CStringParser&);bool ReadFromParserAsFloat(CStringParser&);bool ReadFromParserAsString(CStringParser&);bool ReadFromParser(CStringParser&);}; // actual bool-ref ctor PDB018A3D80
++#include "engine/CGenericVar.h"
+ 
+-bool CGenericVar::ReadFromParserAsBool(CStringParser& parser){
+- CParsedItem item;
+- if(parser.ReadNextItem(item)&&item.Type==2){
+- bool same;{CCharString text("TRUE",-1);same=item.GetString()==text;}
+- if(same){ValBool=true;return true;}
+- {CCharString text("FALSE",-1);same=item.GetString()==text;}
+- if(same){ValBool=false;return true;}
+- }return false;
+-}
+\ No newline at end of file
++bool CGenericVar::ReadFromParserAsBool(CStringParser& parser)
++{
++    CParsedItem item;
++    if (parser.ReadNextItem(item) && item.IsString()) {
++        if (item.GetString().EqualsCaseInsensitive("TRUE")) {
++            ValBool = true;
++            return true;
++        }
++        if (item.GetString().EqualsCaseInsensitive("FALSE")) {
++            ValBool = false;
++            return true;
++        }
++    }
++    return false;
++}
+diff --git a/rebuild/src/compiled/00/a6/CGenericVar_ReadFromParser_00a64360.cpp b/rebuild/src/compiled/00/a6/CGenericVar_ReadFromParser_00a64360.cpp
+index 848321d..77d7da9 100644
+--- a/rebuild/src/compiled/00/a6/CGenericVar_ReadFromParser_00a64360.cpp
++++ b/rebuild/src/compiled/00/a6/CGenericVar_ReadFromParser_00a64360.cpp
+@@ -1,51 +1,39 @@
+ // CGenericVar::ReadFromParser(CStringParser& parser) -- read the variable's value from the parser according to its type (1 long, 2 unsigned long, 3 float, 4 bool, 5 quoted string); false for an unknown type
+ // Leaf: ?ReadFromParser@CGenericVar@@QAE_NAAVCStringParser@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A64360, 80 bytes incl. the 5-entry jump table, `ret 4`.
+-// Callees (all tail jumps but the string arm): CGenericVar::ReadFromParserAsSLONG 0x00A640D0, ReadFromParserAsULONG
+-//   0x00A64130 (landed as "CGenericVar_00a64130::ReadFromParserAsSLONG": the same read into the word at +0x10, ValULONG),
++// Callees (all tail jumps but the string arm): ReadFromParserAsSLONG 0x00A640D0, ReadFromParserAsULONG 0x00A64130,
+ //   ReadFromParserAsFloat 0x00A641A0, ReadFromParserAsBool 0x00A64230, and for the string arm the inlined
+ //   ReadFromParserAsString = CStringParser::ReadNextItemAsQuotedString(&ValString) 0x009BA1D0.
+-// Shape: the landed CGenericVarRef::ReadFromParser 0x00A63FC0 switch (cases written 3,5,4,1 then 2, so the arms are laid out
+-//   float, string, bool, long, ulong); `dec eax ; cmp eax,4 ; ja` + table, the default `xor al,al`.
+-// Layout: CGenericVar (Ego_r.pdb): Padding +0, Type +4, ValString +8, ValSLONG +0xC, ValULONG +0x10, ValBool +0x14,
+-//   ValFloat +0x18 (as modelled in the landed ReadFromParserAsBool 0x00A64230); no generated header exists.
+-class CCharString { public:
+-    void* m_pData;
+-};
+-class CStringParser { public:
+-    bool ReadNextItemAsQuotedString(CCharString& text);   // 0x009BA1D0
+-};
++// Shape: the arms are laid out float, string, bool, long, ulong, as in the landed CGenericVarRef::ReadFromParser 0x00A63FC0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CSTRINGPARSER_READQUOTED
++#define FABLE_RETAIL_CPARSEDITEM
++#define FABLE_RETAIL_CGENERICVAR_PASS27
++#define FABLE_RETAIL_CGENERICVAR_READFROMPARSERAS
++#include "engine/CStringParser.h"
++#include "engine/CGenericVar.h"
+ 
+-class CGenericVar { public:
+-    long          Padding;                         // +0x00
+-    long          Type;                            // +0x04
+-    CCharString   ValString;                       // +0x08
+-    long          ValSLONG;                        // +0x0C
+-    unsigned long ValULONG;                        // +0x10
+-    bool          ValBool;                         // +0x14
+-    float         ValFloat;                        // +0x18
+-    protected: bool ReadFromParserAsSLONG(CStringParser& parser); public:    // 0x00A640D0   // naming step 3: ?ReadFromParserAsSLONG@CGenericVar@@IAE_NAAVCStringParser@@@Z (PDB access/const)
+-    protected: bool ReadFromParserAsULONG(CStringParser& parser); public:    // 0x00A64130   // naming step 3: ?ReadFromParserAsULONG@CGenericVar@@IAE_NAAVCStringParser@@@Z (PDB access/const)
+-    protected: bool ReadFromParserAsFloat(CStringParser& parser); public:    // 0x00A641A0   // naming step 3: ?ReadFromParserAsFloat@CGenericVar@@IAE_NAAVCStringParser@@@Z (PDB access/const)
+-    bool ReadFromParserAsBool(CStringParser& parser);     // 0x00A64230
+-    bool ReadFromParserAsString(CStringParser& parser) { return parser.ReadNextItemAsQuotedString(ValString); }
+-    bool ReadFromParser(CStringParser& parser);
+-};
++// lib_generic_var.cpp 152-154 in FableWin.pdb: an ordinary function there; Fable.exe has it expanded in ReadFromParser and holds no copy of its own.
++inline bool CGenericVar::ReadFromParserAsString(CStringParser& parser)
++{
++    return parser.ReadNextItemAsQuotedString(ValString);
++}
+ 
+ bool CGenericVar::ReadFromParser(CStringParser& parser)
+ {
+     switch (Type) {
+-    case 3:
++    case GENERIC_VAR_FLOAT:
+         return ReadFromParserAsFloat(parser);
+-    case 5:
++    case GENERIC_VAR_STRING:
+         return ReadFromParserAsString(parser);
+-    case 4:
++    case GENERIC_VAR_BOOL:
+         return ReadFromParserAsBool(parser);
+-    case 1:
++    case GENERIC_VAR_SLONG:
+         return ReadFromParserAsSLONG(parser);
+-    case 2:
++    case GENERIC_VAR_ULONG:
+         return ReadFromParserAsULONG(parser);
+     default:
+         return false;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
+index 7b38875..bf33a14 100644
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660.cpp
+@@ -1,111 +1,27 @@
+ // CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive&, unsigned long) -- copy the weapon-trail primitive state and rebuild the two vertex tracks and creation-time array
+-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Native identity: RTTI vtable 0x012A6B24 slot 5 points here; retail class construction/destruction at 00BCD600/00BCDE40 confirms a 0x48 CEngineInternalPrimitiveBase prefix, 12-byte vector headers at +0x5c/+0x68, and the 0x7c native extent. The generated internal-trail donor layout incorrectly expands CArray fields to 16 bytes; this view follows retail accesses and the destructor.
+-// Input view: the function's CEnginePrimitive reference has a weapon-trail extension. Its one-word list head and following members match retail reads (+0x0c..+0x2c); CWeaponTrailEntry Top/Bottom/CreationTime and list-node value offset +8 match Ego_r.pdb. No weapon-trail input header exists.
+-// The base header's __vftable member is the real stored engine vptr. This update entry is modeled as a nonvirtual body method so no incomplete/synthetic vtable is emitted.
+-// Callees: vector<CNativeVector12<C3DVector>>::resize (12-byte element helper, retail 00BCDE70), vector<C3DVector>::resize (0075C040), vector<float>::resize (00B442770), CEngineInternalPrimitiveBase::SetFadeDistanceWithGamePrimitiveDefaults (00B8FD40).
+-
+-// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CEngineInternalPrimitiveBase (its engine header under the landed define
+-// block: the opt-in defines below, copied from the landed includer 00/b3/CEngineInternalPrimitiveBase_SetPosition_00b3aa50.cpp), replacing this row's stand-in `CEngineInternalPrimitiveBase`; CEngineInternalPrimitiveWeaponTrail stays the row's local
+-// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BCD660, slot 5 of the RTTI vtable 0x012A6B24.
++// Callees: std::vector<CArray<C3DVector> >::resize 0x00BCDE70, std::vector<C3DVector>::resize 0x0075C040, std::vector<float>::resize 0x00442770,
++//   CEngineInternalPrimitiveBase::SetFadeDistanceWithGamePrimitiveDefaults 0x00B8FD40.
++// Shape: the /Gr object with STLport's bodies in sight. The temporaries of the resize calls have no destructor call left (0x00BCD6CF..0x00BCD707),
++//   because the compiler sees that resize keeps no reference. The helpers it writes beside Update are the functions 0x00BCD850..0x00BCDE70, 0x0066E370,
++//   0x0075BB00 and 0x00441020 byte for byte.
++// Flags: /O2 /Oy /W3 /Gr
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEDEFAULTS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+-#include "engine/CEngineInternalPrimitiveBase.h"
+-
+-#include "engine/C3DVector.h"
+-
+-struct CWeaponTrailEntry {
+-    C3DVector Top;
+-    C3DVector Bottom;
+-    float CreationTime;
+-};
+-
+-struct CWeaponTrailListNode {
+-    CWeaponTrailListNode* Next;
+-    CWeaponTrailListNode* Previous;
+-    CWeaponTrailEntry Entry;
+-};
+-
+-struct CWeaponTrailListHead {
+-    CWeaponTrailListNode* Head;
+-};
+-
+-class CEnginePrimitive { public:
+-    unsigned long Type;
+-    unsigned long InterpolationSet;
+-    unsigned long ThemeChannelDesc;
+-};
+-
+-struct CEnginePrimitiveWeaponTrailUpdateView : CEnginePrimitive {
+-    CWeaponTrailListHead Trail;
+-    unsigned long GraphicIndex;
+-    unsigned long GraphicFrame;
+-    unsigned long TrailType;
+-    float SkipPoints;
+-    float FadeDistance;
+-    unsigned char Alpha;
+-    unsigned char _pad_0x25[3];
+-    float CurrentTime;
+-    float FallOffTime;
+-};
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#include "engine/CEngineInternalPrimitiveWeaponTrail.h"
+ 
+-template <class T>
+-struct CNativeVector12 {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-
+-    CNativeVector12() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    void resize(unsigned long newSize, const T& initialValue = T());
+-    T& operator[](unsigned long index) { return _M_start[index]; }
+-};
+-
+-class CEngineInternalPrimitiveWeaponTrail : public CEngineInternalPrimitiveBase { public:
+-    unsigned long TrailType;
+-    unsigned long GraphicIndex;
+-    unsigned long GraphicFrame;
+-    unsigned char Alpha;
+-    float SkipPoints;
+-    CNativeVector12<CNativeVector12<C3DVector> > Trail;
+-    CNativeVector12<float> TrailElementCreationTime;
+-    float CurrentTime;
+-    float FallOffTime;
+-
+-    void SetFadeDistanceWithGamePrimitiveDefaults(float distance);
+-    void Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags);
+-};
+-
+-#ifdef _MSC_VER
+-FABLE_STATIC_ASSERT(sizeof(CWeaponTrailEntry) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CWeaponTrailListNode, Entry) == 0x08);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, Trail) == 0x0c);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, GraphicIndex) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, GraphicFrame) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, TrailType) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, SkipPoints) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, FadeDistance) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, Alpha) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, CurrentTime) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, FallOffTime) == 0x2c);
+-FABLE_STATIC_ASSERT(sizeof(CNativeVector12<C3DVector>) == 0x0c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, TrailType) == 0x48);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, GraphicIndex) == 0x4c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, GraphicFrame) == 0x50);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, Alpha) == 0x54);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, SkipPoints) == 0x58);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, Trail) == 0x5c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, TrailElementCreationTime) == 0x68);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, CurrentTime) == 0x74);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, FallOffTime) == 0x78);
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveWeaponTrail) == 0x7c);
+-#endif
+-
+-void CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags)
++void CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive& primitive, unsigned long flags)
+ {
+-    const CEnginePrimitiveWeaponTrailUpdateView& source =
+-        (const CEnginePrimitiveWeaponTrailUpdateView&)primitive;
+-    EnginePrimitiveFlags = primitiveFlags;
++    const CEnginePrimitiveWeaponTrail& source = (const CEnginePrimitiveWeaponTrail&)primitive;
++    EnginePrimitiveFlags = flags;
+     TrailType = source.TrailType;
+     GraphicIndex = source.GraphicIndex;
+     GraphicFrame = source.GraphicFrame;
+@@ -114,27 +30,18 @@ void CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive& primiti
+     CurrentTime = source.CurrentTime;
+     FallOffTime = source.FallOffTime;
+ 
+-    unsigned long count = 0;
+-    const CWeaponTrailListNode* node;
+-    for (node = source.Trail.Head->Next;
+-         node != source.Trail.Head;
+-         node = node->Next)
+-        ++count;
+-
+-    CNativeVector12<C3DVector> emptyTrack;
+-    Trail.resize(2, emptyTrack);
++    unsigned long count = source.Trail.size();
++    Trail.resize(2);
+     Trail[0].resize(count);
+     Trail[1].resize(count);
+-    TrailElementCreationTime.resize(count, 0.0f);
++    TrailElementCreationTime.resize(count);
+ 
+     unsigned long index = 0;
+-    for (node = source.Trail.Head->Next;
+-         node != source.Trail.Head;
+-         node = node->Next, ++index) {
+-        Trail[0][index] = node->Entry.Top;
+-        Trail[1][index] = node->Entry.Bottom;
+-        TrailElementCreationTime[index] = node->Entry.CreationTime;
++    for (std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>::const_iterator it = source.Trail.begin(); it != source.Trail.end(); ++it, ++index) {
++        Trail[0][index] = it->Top;
++        Trail[1][index] = it->Bottom;
++        TrailElementCreationTime[index] = it->CreationTime;
+     }
+ 
+-    SetFadeDistanceWithGamePrimitiveDefaults(source.FadeDistance);
+-}
+\ No newline at end of file
++    SetFadeDistanceWithGamePrimitiveDefaults(source.FadeStart);
++}
+diff --git a/rebuild/tests/00/40/CStringParser_CStringParser_00404720_test.cpp b/rebuild/tests/00/40/CStringParser_CStringParser_00404720_test.cpp
+index 74f8930..b23f33a 100644
+--- a/rebuild/tests/00/40/CStringParser_CStringParser_00404720_test.cpp
++++ b/rebuild/tests/00/40/CStringParser_CStringParser_00404720_test.cpp
+@@ -1,41 +1,64 @@
++// Behaviour test for 0x00404720, CStringParser::CStringParser(text, callback, filename, line offset). It links the row's object.
++// The base and the two strings are built first, the comment list gets its own empty node, the text is kept in TempCharString and only then handed to Init.
+ #include <cstdio>
+ #include <cstdlib>
+-// Behaviour test for CStringParser::CStringParser(const CCharString&, callback, const CCharString&, long) (0x00404720).
+-class CCharStringData { public: char* PData; unsigned long Length; };
+-char g_emptyLiteral_0129aaf4[] = "";
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString() : PStringData(0) {}
+-    CCharString& operator=(const CCharString& o) { PStringData = o.PStringData; return *this; }
+-    char* GetString() const { return PStringData == 0 ? g_emptyLiteral_0129aaf4 : PStringData->PData; }
+-};
+-struct SCommentNode { SCommentNode* Next; SCommentNode* Prev; long Start; long End; };
+-struct CCommentList {
+-    SCommentNode* Node;
+-    CCommentList() : Node(0) { SCommentNode* n = (SCommentNode*)std::malloc(sizeof(SCommentNode)); n->Next = n; n->Prev = n; Node = n; }
+-};
+-typedef void (*StringParserErrorCallback)(CCharString*);
+-static const char* g_initText = 0; static long g_initOffset = -1; static StringParserErrorCallback g_initCb = 0; static const CCharString* g_initFile = 0;
+-static void OnError(CCharString*) {}
+-class CStringParser { public:
+-    virtual ~CStringParser() {}
+-    char* String; unsigned long BaseLineOffset; CCharString Filename; CCharString TempCharString; CCommentList Comments;
+-    StringParserErrorCallback ErrorCallback; long CursorPos[3];
+-    void Init(char* text, StringParserErrorCallback cb, const CCharString& filename, long baseLineOffset)
+-    { g_initText = text; g_initCb = cb; g_initFile = &filename; g_initOffset = baseLineOffset; }
+-    CStringParser(const CCharString& text, StringParserErrorCallback cb, const CCharString& filename, long baseLineOffset)
+-        : Filename(), TempCharString(), Comments()
+-    { TempCharString = text; Init(text.GetString(), cb, filename, baseLineOffset); }
+-};
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Construct@24=??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z")
++#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@BaseConstructor@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=@StringConstructor@4")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=@AssignString@12")
++#pragma comment(linker, "/alternatename:?Init@CStringParser@@QAEXPBDP6IXABVCCharString@@@Z1J@Z=@Init@24")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_nullChar")
++#pragma comment(linker, "/alternatename:??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unexpected")
++#pragma comment(linker, "/alternatename:??_GCStringParser@@UAEPAXI@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??3@YAXPAX@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Node { Node* Next; Node* Previous; const char* Range[2]; };
++struct Parser { void* Table; const char* String; unsigned long BaseLineOffset; Data* Filename; Data* TempCharString; Node* Comments; void* ErrorCallback; long Cursor[3]; };
++extern "C" Parser* __fastcall Construct(Parser* parser, int, Data** text, void* callback, Data** filename, long offset);
++
++static Parser* g_parser;
++static Data** g_text;
++static Data** g_filename;
++static int g_step, g_bad, g_base;
++extern "C" const char g_nullChar = 0;
++static void Callback() { }
++extern "C" void* __fastcall BaseConstructor(Parser* parser) { if (parser != g_parser || g_step++ != 0) g_bad = 1; parser->Table = &g_base; return parser; }
++extern "C" void* __fastcall StringConstructor(Data** string)
++{
++    if (string != (g_step == 1 ? &g_parser->Filename : &g_parser->TempCharString) || g_step < 1 || g_step > 2) g_bad = 1;
++    ++g_step; *string = 0; return string;
++}
++extern "C" void* __fastcall AssignString(Data** to, int, Data** from) { if (to != &g_parser->TempCharString || from != g_text || g_step++ != 3) g_bad = 1; *to = *from; return to; }
++extern "C" void __fastcall Init(Parser* parser, int, const char* chars, void* callback, Data** filename, long offset)
++{
++    if (parser != g_parser || g_step++ != 4 || parser->TempCharString != *g_text) g_bad = 1;
++    if (chars != (*g_text ? (*g_text)->Chars : &g_nullChar) || callback != (void*)&Callback || filename != g_filename || offset != 7) g_bad = 1;
++    parser->String = chars;
++}
++
++static bool Run(Data* text)
++{
++    Parser p[3]; Data name = { "file", 4 }; Data* filename = &name;
++    std::memset(p, 0xAB, sizeof p);
++    g_parser = &p[1]; g_text = &text; g_filename = &filename; g_step = 0;
++    if (Construct(&p[1], 0, &text, (void*)&Callback, &filename, 7) != &p[1] || g_step != 5 || g_bad) return false;
++    if (p[1].Table == &g_base || p[1].Table == (void*)0xABABABAB || p[1].Filename != 0) return false;                      // its own class table, not the base's
++    if (!p[1].Comments || p[1].Comments->Next != p[1].Comments || p[1].Comments->Previous != p[1].Comments) return false;     // an empty list
++    std::free(p[1].Comments);
++    for (int i = 0; i < (int)sizeof p[0]; ++i) if (((unsigned char*)&p[0])[i] != 0xAB || ((unsigned char*)&p[2])[i] != 0xAB) return false;
++    return true;
++}
++
+ int main()
+ {
+-    char chars[] = "hello"; CCharStringData data = { chars, 5 };
+-    CCharString text; text.PStringData = &data; CCharString file;
+-    CStringParser p(text, OnError, file, 7);
+-    int ok = p.TempCharString.PStringData == &data && g_initText == chars && g_initCb == OnError && g_initFile == &file && g_initOffset == 7
+-          && p.Comments.Node != 0 && p.Comments.Node->Next == p.Comments.Node && p.Comments.Node->Prev == p.Comments.Node && p.Filename.PStringData == 0;
+-    CCharString empty; CStringParser q(empty, OnError, file, 0);
+-    if (g_initText != g_emptyLiteral_0129aaf4) ok = 0;
+-    // the row's PassPattern is STRINGPARSER_CTOR_OK (naming wave 17: the test printed only the generic line)
+-    std::printf(ok ? "STRINGPARSER_CTOR_OK\n00404720_TEST PASS\n" : "00404720_TEST FAIL\n"); return ok ? 0 : 1;
++    Data text = { "some text", 9 }, empty = { "", 0 };
++    if (!Run(&text) || !Run(&empty) || !Run(0)) { std::printf("00404720_TEST FAIL\n"); return 1; }
++    std::printf("STRINGPARSER_CTOR_OK\n00404720_TEST PASS\n");
++    return 0;
+ }
+diff --git a/rebuild/tests/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70_test.cpp b/rebuild/tests/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70_test.cpp
+index 6bb68cf..c828ab4 100644
+--- a/rebuild/tests/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70_test.cpp
++++ b/rebuild/tests/00/5d/global_CParticleMorphsFindAndSortByName_005dcf70_test.cpp
+@@ -1,81 +1,82 @@
+-// 005dcf70 NErase005dcf70::Manager::RemoveMatching (catalog CParticleMorphs_FindAndSortByName does not fit: body erases CRC+CDefString-matching entries)
+-// Flags: /O2 /Oy /W3
+-// Leaf: ?RemoveMatching@Manager@NErase005dcf70@@QAEXABUCCharString@2@@Z
+-#include "fable_compiler.h"
+-#include <string.h>
+-void* __cdecl operator new[](unsigned int);
+-void __cdecl operator delete[](void*);
+-namespace NErase005dcf70 {
+-#pragma pack(push,1)
+-struct CCharStringData {char* text;int size;unsigned capacity;unsigned char flags;int refs;};
+-#pragma pack(pop)
+-extern const char Empty[];extern int StringCount;
+-struct CCharString {
+- CCharStringData* data;
+- __declspec(noinline) CCharString():data(0){++StringCount;}
+- __declspec(noinline) CCharString(const char* text,int length=-1):data(0){++StringCount;if(text&&*text)data=Allocate(text,length);}
+- __declspec(noinline) CCharString(const CCharString& x):data(0){++StringCount;if(this!=&x&&x.data){data=x.data;++data->refs;}}
+- CCharStringData* Allocate(const char*,int);
+- __declspec(noinline) void Clear(){if(data){if(--data->refs<=0){CCharStringData* p=data;if(p->text){operator delete[](p->text);p->text=0;}p->size=0;p->capacity&=0x80000000;delete p;}data=0;}}
+- __declspec(noinline) ~CCharString(){Clear();--StringCount;}
+- const char* Text()const{return !data?Empty:data->text;}
+- int Size()const{return !data?0:data->size;}
+-};
+-struct Buffer {char pad[8];char *first,*last,*end;char* Start(){return last!=first?first:reinterpret_cast<char*>(&first);}};
+-struct CDefStringTable {
+- char pad[12];Buffer buffer;
+- __declspec(noinline) CCharString GetString(int index){if(index==-1)return CCharString();return CCharString(buffer.Start()+index+4);}
+- const char* Text(int index){return index==-1?"":buffer.Start()+index+4;}
+-};extern CDefStringTable g_DefStringTable;
+-struct CDefString {
+- int index;
+- __declspec(noinline) bool operator==(const CCharString& x)const{return strcmp(g_DefStringTable.Text(index),x.Text())==0;}
+- FABLE_FORCEINLINE CCharString GetString()const{CCharString result=g_DefStringTable.GetString(index);return result;}
+-};
+-unsigned __fastcall Hash(unsigned,const char*,int);
+-struct Resource {virtual void v0()=0;virtual void Delete()=0;int refs;};
+-struct Entry {
+- unsigned crc;int a,b;CDefString name;Resource* resource;
+- FABLE_FORCEINLINE Entry& operator=(const Entry& x){crc=x.crc;a=x.a;b=x.b;name=x.name;if(resource!=x.resource){if(resource){if(!--resource->refs)resource->Delete();resource=0;}resource=x.resource;if(resource)++resource->refs;}return *this;}
+- FABLE_FORCEINLINE void Destroy(){Resource* r=resource;if(r){if(!--r->refs)r->Delete();resource=0;}}
+-};
+-struct random_access_iterator_tag {random_access_iterator_tag(){}};
+-template<class T> __declspec(noinline) Entry* __fastcall __copy(Entry* first,Entry* last,Entry* dest,const T&,int){int count=last-first;for(;count>0;--count,++first,++dest)*dest=*first;return dest;}
+-// Layout: target5dcfc0 key+28; Entry stride20, crc+0, interned index+12, resource+16.
+-// 4b7993 passes index to9d49f0;5e18f1 copies it raw. CCharString CCharStringData refs+13 is packed17.
+-struct Manager {Entry *first,*last,*end;char gap[16];CDefString key;FABLE_FORCEINLINE Entry* Begin()const{return first;}void RemoveMatching(const CCharString&);};
+-void Manager::RemoveMatching(const CCharString& name){unsigned crc=Hash(0,name.Text(),name.Size());for(Entry* p=Begin();p!=last;){bool found=p->crc==crc&&p->name==key.GetString();if(found){Entry* next=p+1;Entry* dest=p;p=next;if(next!=last)__copy(next,last,dest,random_access_iterator_tag(),0);Entry* tail=--last;tail->Destroy();}else ++p;}}
++// Behaviour test for 0x005DCF70, CAnimationSet::Remove(name). It links the row's object.
++// It takes out the entries that have the name's checksum and the set's default group. Each entry taken out gives back its components once. As in Fable.exe the
++// entry directly behind one that was taken out moves into its place and is not looked at; so when the very last entry is taken out, the walk passes the end of the
++// list (0x005DD02B..0x005DD06E). That is Fable.exe's own code, which nothing calls; the test never takes out the last entry.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@Remove@12=?Remove@CAnimationSet@@QAEXABVCCharString@@@Z")
++#pragma comment(linker, "/alternatename:?Calc@CCRC@@SIKKPBXK@Z=@Checksum@12")
++#pragma comment(linker, "/alternatename:?GDefStringTable@@3VCDefStringTable@@A=_g_table")
++#pragma comment(linker, "/alternatename:?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z=@TableString@16")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@CopyString@12")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:??8CDefString@@QBE_NABVCCharString@@@Z=@SameString@12")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_nullChar")
++#pragma comment(linker, "/alternatename:??3@YAXPAX@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; unsigned long Length; };
++struct Components { void** Table; long Count; int Deleted; };
++struct Entry { unsigned long Key; long BankIndex, AnimName, GroupName; Components* Parts; };
++struct Set { Entry *First, *Last, *End; long Compare; long Flags, Transition, Delay, DefaultGroup; };
++extern "C" void __fastcall Remove(Set* set, int, Data** name);
++
++static int g_live, g_bad;
++static Data g_group = { "group", 5 };
++extern "C" int g_table = 0;
++extern "C" const char g_nullChar = 0;
++extern "C" unsigned long __fastcall Checksum(unsigned long start, const char* text, unsigned long length)
++{
++    if (start != 0) g_bad = 1;
++    if (length == 0) return text == &g_nullChar ? 77 : 78;
++    return text[0] * 256 + length;
+ }
++extern "C" Data** __fastcall TableString(int* table, int, Data** result, long position) { if (table != &g_table || position != 4) g_bad = 1; ++g_live; *result = &g_group; return result; }
++extern "C" Data** __fastcall CopyString(Data** to, int, Data** from) { if (*from != &g_group) g_bad = 1; ++g_live; *to = *from; return to; }
++extern "C" void __fastcall StringDestructor(Data** string) { if (*string != &g_group) g_bad = 1; --g_live; *string = 0; }
++extern "C" bool __fastcall SameString(long* position, int, Data** text) { if (*text != &g_group) g_bad = 1; return *position == 4; }
++static void __fastcall NotCalled(Components*) { g_bad = 1; }
++static void __fastcall Delete(Components* parts) { if (parts->Count != 0) g_bad = 1; ++parts->Deleted; }
++static void* g_parts[] = { (void*)&NotCalled, (void*)&Delete };
+ 
+-#include <assert.h>
+-#include <stdio.h>
+-#include <stddef.h>
+-namespace NErase005dcf70 {
+-const char Empty[]="";int StringCount=0;CDefStringTable g_DefStringTable;
+-CCharStringData* CCharString::Allocate(const char* s,int n){if(n==-1)n=(int)strlen(s);CCharStringData* d=new CCharStringData;d->size=n;d->capacity=n+1;d->flags=1;d->refs=1;d->text=static_cast<char*>(operator new[](n+1));memcpy(d->text,s,n);d->text[n]=0;return d;}
+-unsigned __fastcall Hash(unsigned seed,const char* s,int n){unsigned value=seed;for(int i=0;i<n;++i){value^=(unsigned char)s[i];for(int b=0;b<8;++b)value=(value>>1)^((value&1)?0xedb88320u:0);}return value;}
+-static int live[8],deaths[8];
+-struct Tracked:Resource {int id;Tracked(int n):id(n){refs=0;++live[n];}virtual void v0(){}virtual void Delete(){assert(refs==0);--live[id];++deaths[id];delete this;}};
+-static void Bind(Entry& e,unsigned c,int index,int id,Resource* r){e.crc=c;e.a=id;e.b=id+100;e.name.index=index;e.resource=r;if(r)++r->refs;}
+-static void Cleanup(Entry* first,Entry* last){for(;first!=last;++first)first->Destroy();}
++static const unsigned long KEY = 'w' * 256 + 4;
++// kinds: x = to be taken out, k = same name in another group, g = other name in the default group, - = neither; the string `left` gives the kinds that must stay
++static bool Run(const char* kinds, const char* left, bool shared, Data* name, unsigned long key)
++{
++    int n = (int)std::strlen(kinds), m = (int)std::strlen(left);
++    Entry entries[8]; Components parts[8]; Set set;
++    std::memset(entries, 0xCD, sizeof entries); std::memset(&set, 0xCD, sizeof set);
++    for (int i = 0; i < n; ++i) {
++        parts[i].Table = g_parts; parts[i].Count = shared ? 2 : 1; parts[i].Deleted = 0;
++        Entry e = { kinds[i] == 'x' || kinds[i] == 'k' ? key : key + 1 + i, 100 + i, 200 + i, kinds[i] == 'x' || kinds[i] == 'g' ? 4 : 5, i == 6 ? 0 : &parts[i] };
++        entries[i] = e;
++    }
++    set.First = entries; set.Last = entries + n; set.End = entries + 8; set.DefaultGroup = 4; g_live = 0;
++    Remove(&set, 0, &name);
++    if (g_bad || g_live != 0 || set.First != entries || set.Last != entries + m || set.End != entries + 8) return false;
++    int at = 0;
++    for (int i = 0; i < n; ++i) {
++        bool stays = at < m && entries[at].BankIndex == 100 + i;
++        if (stays) {
++            if (kinds[i] != left[at] || entries[at].AnimName != 200 + i || entries[at].Parts != (i == 6 ? 0 : &parts[i])) return false;
++            ++at;
++        }
++        if (i == 6) continue;
++        if (parts[i].Count != (shared ? 2 : 1) - (stays ? 0 : 1) || parts[i].Deleted != (stays || shared ? 0 : 1)) return false;
++    }
++    return at == m;
+ }
+-int main(){using namespace NErase005dcf70;
+-assert(sizeof(CCharStringData)==17&&offsetof(CCharStringData,refs)==13&&sizeof(Entry)==20&&sizeof(CDefString)==4);
+-char names[32];memset(names,0,sizeof(names));memcpy(names+4,"foo",4);memcpy(names+12,"bar",4);memcpy(names+20,"baz",4);memset(&g_DefStringTable,0,sizeof(g_DefStringTable));g_DefStringTable.buffer.first=names;g_DefStringTable.buffer.last=g_DefStringTable.buffer.end=names+sizeof(names);
+-{CCharString input("foo");assert(StringCount==1&&input.data->refs==1);unsigned hash=Hash(0,input.Text(),input.Size());assert(hash!=0);Manager manager;memset(&manager,0,sizeof(manager));manager.key.index=0;manager.RemoveMatching(input);assert(StringCount==1);
+-Entry entries[5];memset(entries,0,sizeof(entries));Tracked* a=new Tracked(0);Tracked* shared=new Tracked(1);Tracked* c=new Tracked(2);Tracked* e=new Tracked(3);
+-Bind(entries[0],hash,0,10,a);Bind(entries[1],hash,0,11,shared);Bind(entries[2],hash,8,12,c);Bind(entries[3],hash,0,13,shared);Bind(entries[4],hash+1,16,14,e);
+-manager.first=entries;manager.last=manager.end=entries+5;assert(shared->refs==2);manager.RemoveMatching(input);
+-assert(manager.last==entries+3&&manager.end==entries+5);assert(entries[0].a==11&&entries[1].a==12&&entries[2].a==14);assert(entries[0].b==111&&entries[1].name.index==8);assert(entries[3].resource==0&&entries[4].resource==0);assert(deaths[0]==1&&shared->refs==1&&c->refs==1&&e->refs==1);assert(StringCount==1&&input.data->refs==1);
+-// Retail advances past the shifted replacement, so the adjacent matching entry remains.
+-assert(entries[0].name.index==0&&entries[0].crc==hash);
+-Cleanup(manager.first,manager.last);assert(deaths[1]==1&&deaths[2]==1&&deaths[3]==1);
+-// CRC mismatch, equal CRC but unequal interned name, and null resources.
+-memset(entries,0,sizeof(entries));Bind(entries[0],hash+1,0,20,0);Bind(entries[1],hash,8,21,0);Bind(entries[2],hash,16,22,0);manager.first=entries;manager.last=manager.end=entries+3;manager.RemoveMatching(input);assert(manager.last==entries+3&&entries[1].a==21&&StringCount==1);
+-// Empty key and empty CCharString use the -1 interned-name sentinel.
+-{CCharString empty;assert(empty.data==0);manager.key.index=-1;Bind(entries[0],0,-1,30,0);Bind(entries[1],1,8,31,0);manager.last=manager.end=entries+2;manager.RemoveMatching(empty);assert(manager.last==entries+1&&entries[0].a==31);assert(StringCount==2);}
+-// Direct overlapping copy exercises self assignment and equal shared pointers.
+-Tracked* pair=new Tracked(4);memset(entries,0,sizeof(entries));Bind(entries[0],hash,0,40,pair);Bind(entries[1],hash,8,41,pair);Entry* finish=__copy(entries,entries+2,entries,random_access_iterator_tag(),0);assert(finish==entries+2&&pair->refs==2);finish=__copy(entries+1,entries+2,entries,random_access_iterator_tag(),0);assert(finish==entries+1&&entries[0].a==41&&pair->refs==2);Cleanup(entries,entries+2);assert(deaths[4]==1);
+-{CCharString copied(input);assert(input.data->refs==2&&StringCount==2);}assert(input.data->refs==1&&StringCount==1);
++
++int main()
++{
++    static const struct { const char* Before; const char* After; } cases[] = {
++        { "", "" }, { "x-", "-" }, { "-kg", "-kg" }, { "x-kg", "-kg" }, { "k", "k" }, { "-xk", "-k" }, { "-x-x-g", "---g" }, { "xx", "x" }, { "-xxxk", "-xk" }, { "-----k-", "-----k-" }, { "-x----g", "-----g" } };
++    Data walk = { "walk", 4 }, empty = { "", 0 };
++    for (int i = 0; i < 11; ++i) for (int shared = 0; shared < 2; ++shared)
++        if (!Run(cases[i].Before, cases[i].After, shared != 0, &walk, KEY)) { std::printf("005dcf70_TEST FAIL case %d\n", i); return 1; }
++    if (!Run("-x-", "--", false, 0, 77) || !Run("-x-", "--", false, &empty, 78)) { std::printf("005dcf70_TEST FAIL empty name\n"); return 1; }
++    std::printf("005dcf70_TEST PASS\n");
++    return 0;
+ }
+-assert(StringCount==0);for(int i=0;i<8;++i)assert(live[i]==0);puts("005dcf70_TEST PASS");return 0;}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/70/COpinionSet_TransferBinaryIn_007020d0_test.cpp b/rebuild/tests/00/70/COpinionSet_TransferBinaryIn_007020d0_test.cpp
+index 6a03bb6..ba276f6 100644
+--- a/rebuild/tests/00/70/COpinionSet_TransferBinaryIn_007020d0_test.cpp
++++ b/rebuild/tests/00/70/COpinionSet_TransferBinaryIn_007020d0_test.cpp
+@@ -1,26 +1,69 @@
++// Behaviour test for 0x007020D0, COpinionSet::TransferBinaryIn(stream). It links the row's object.
++// A count and that many floats are read; what the current source chunk does not hold goes to ReadWithSrcChunkOverflow.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-// Behaviour model of the inlined retail stream Read: position range check, chunk fast path, overflow reader.
+-struct Stream {
+-    unsigned int pos; const unsigned char* data; int remaining; int overflowCalls; unsigned int start;
+-    Stream(const unsigned char* d, int n) : pos(0), data(d), remaining(n), overflowCalls(0), start(0) {}
+-    unsigned int GetPosition() { return pos; }
+-    void Overflow(void* buf, int size) { ++overflowCalls; std::memset(buf, 0, size); pos += size; }
+-    void Read(void* buf, int size) {
+-        if (size <= 0) return;
+-        if (remaining >= size) { std::memcpy(buf, data, size); data += size; remaining -= size; pos += size; }
+-        else Overflow(buf, size);
+-    }
+-    unsigned int ReadULong() { unsigned int v = 0; Read(&v, 4); return v; }
+-    float ReadFloat() { float v = 0; Read(&v, 4); return v; }
+-    bool ReadBool() { unsigned char v = 0; Read(&v, 1); return v != 0; }
+-};
+-static void put(unsigned char* b, int at, unsigned int v) { std::memcpy(b + at, &v, 4); }
+ 
+-int main() {
+-    unsigned char b[12]; put(b, 0, 2); float f1 = 0.5f, f2 = -1.0f; std::memcpy(b + 4, &f1, 4); std::memcpy(b + 8, &f2, 4);
+-    Stream s(b, 12); unsigned int count = s.ReadULong(); float v[4] = {9, 9, 9, 9};
+-    for (unsigned int i = 0; i < count; ++i) v[i] = 0.0f;
+-    s.Read(v, (int)(count * sizeof(float)));
+-    if (count != 2 || v[0] != 0.5f || v[1] != -1.0f || v[2] != 9) { std::printf("007020d0_TEST FAIL\n"); return 1; }
+-    std::printf("007020d0_TEST PASS\n"); return 0; }
+\ No newline at end of file
++#pragma comment(linker, "/alternatename:@TransferIn@12=?TransferBinaryIn@COpinionSet@@QAEXAAVCMemoryDataInputStream@@@Z")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=@Resize@16")
++#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=@ReadOverflow@16")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Stream { void* Table; unsigned long Position; long Size; const unsigned char* Current; unsigned long ChunkPosition; long Left; const unsigned char* Source; };
++struct Set { float *First, *Last, *End; };
++extern "C" void __fastcall TransferIn(Set* set, int, Stream* stream);
++
++static Set* g_set;
++static Stream* g_stream;
++static float g_values[8];
++static unsigned char* g_to[2];
++static long g_bytes[2];
++static int g_resized, g_overflows, g_bad;
++static unsigned long g_count;
++extern "C" void __fastcall Resize(Set* set, int, unsigned long count, const float* value)
++{
++    if (set != g_set || *value != 0.0f) g_bad = 1;
++    ++g_resized; g_count = count;
++    if (count == 0) { set->First = set->Last = set->End = 0; return; }
++    set->First = g_values; set->Last = g_values + count; set->End = g_values + 8;
++}
++extern "C" void __fastcall ReadOverflow(Stream* stream, int, unsigned char* to, long bytes)
++{
++    if (stream != g_stream || g_overflows > 1) { g_bad = 1; return; }
++    g_to[g_overflows] = to; g_bytes[g_overflows++] = bytes;
++    if (g_resized == 0) *(unsigned long*)to = 3;
++}
++
++int main()
++{
++    struct { unsigned long Count; float Values[4]; } source = { 3, { 0.5f, -1.0f, 2.25f, 9.0f } };
++    Set set; Stream s;
++    g_set = &set; g_stream = &s;
++    // all in the chunk
++    for (int i = 0; i < 8; ++i) g_values[i] = 7.0f;
++    std::memset(&s, 0xCD, sizeof s); s.Position = 100; s.Current = (unsigned char*)&source; s.Left = 20;
++    set.First = set.Last = set.End = 0;
++    TransferIn(&set, 0, &s);
++    bool ok = !g_bad && g_resized == 1 && g_count == 3 && g_overflows == 0 && s.Position == 116 && s.Left == 4 && s.Current == (unsigned char*)&source.Values[3]
++           && g_values[0] == 0.5f && g_values[1] == -1.0f && g_values[2] == 2.25f && g_values[3] == 7.0f && s.ChunkPosition == 0xCDCDCDCD && s.Size == (long)0xCDCDCDCD;
++    if (!ok) { std::printf("007020d0_TEST FAIL in the chunk\n"); return 1; }
++    // exactly the count and the floats
++    s.Position = 0; s.Current = (unsigned char*)&source; s.Left = 16; g_resized = 0;
++    TransferIn(&set, 0, &s);
++    if (g_bad || g_overflows != 0 || s.Left != 0 || s.Position != 16) { std::printf("007020d0_TEST FAIL exact\n"); return 1; }
++    // the floats run over the chunk
++    for (int i = 0; i < 8; ++i) g_values[i] = 7.0f;
++    s.Position = 0; s.Current = (unsigned char*)&source; s.Left = 15; g_resized = 0;
++    TransferIn(&set, 0, &s);
++    if (g_bad || g_overflows != 1 || g_to[0] != (unsigned char*)g_values || g_bytes[0] != 12 || s.Left != 11 || s.Position != 4 || g_values[0] != 7.0f) { std::printf("007020d0_TEST FAIL floats over the chunk\n"); return 1; }
++    // the count too
++    s.Position = 0; s.Current = (unsigned char*)&source; s.Left = 3; g_resized = g_overflows = 0;
++    TransferIn(&set, 0, &s);
++    if (g_bad || g_overflows != 2 || g_bytes[0] != 4 || g_bytes[1] != 12 || g_count != 3 || s.Position != 0 || s.Left != 3) { std::printf("007020d0_TEST FAIL count over the chunk\n"); return 1; }
++    // no floats: nothing more is read
++    source.Count = 0; s.Position = 0; s.Current = (unsigned char*)&source; s.Left = 20; g_resized = g_overflows = 0;
++    TransferIn(&set, 0, &s);
++    if (g_bad || g_resized != 1 || g_count != 0 || g_overflows != 0 || s.Position != 4 || s.Left != 16) { std::printf("007020d0_TEST FAIL empty\n"); return 1; }
++    std::printf("007020d0_TEST PASS\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/88/CBlendedEnvironmentTheme_BlendTextureSets_00887830_test.cpp b/rebuild/tests/00/88/CBlendedEnvironmentTheme_BlendTextureSets_00887830_test.cpp
+index da19510..6f87314 100644
+--- a/rebuild/tests/00/88/CBlendedEnvironmentTheme_BlendTextureSets_00887830_test.cpp
++++ b/rebuild/tests/00/88/CBlendedEnvironmentTheme_BlendTextureSets_00887830_test.cpp
+@@ -1,34 +1,56 @@
++// Behaviour test for 0x00887830, CBlendedEnvironmentTheme::BlendTextureSets(from, to, result, blend). It links the row's object.
++// The result holds from's textures and then to's; from's weights are scaled by 1 - blend and to's by blend, then the result is compacted to from's count.
+ #include <cstdio>
+-#include <vector>
+-// Behaviour model of CBlendedEnvironmentTheme::BlendTextureSets: result = from's textures then to's, blends scaled by
+-// (1 - t) and t; CompactTextureSet receives the original count.
+-struct Set { std::vector<long> Textures; std::vector<float> Blends; };
+-static long g_compactCount = -1;
+-struct Theme {
+-    void CompactTextureSet(Set&, long count) { g_compactCount = count; }
+-    void BlendTextureSets(const Set& from, const Set& to, Set& result, float blend)
+-    {
+-        long count = (long)from.Textures.size();
+-        result.Textures.resize(count * 2, 0);
+-        result.Blends.resize(count * 2, 0.0f);
+-        for (long i = 0; i < count; ++i) {
+-            result.Textures[count + i] = to.Textures[i];
+-            result.Textures[i] = from.Textures[i];
+-            result.Blends[count + i] = to.Blends[i] * blend;
+-            result.Blends[i] = from.Blends[i] * (1.0f - blend);
+-        }
+-        CompactTextureSet(result, count);
+-    }
+-};
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@BlendSets@24=?BlendTextureSets@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXABUCIDrawEnvironmentTextureSet@@0AAU3@M@Z")
++#pragma comment(linker, "/alternatename:?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z=@ResizeLongs@16")
++#pragma comment(linker, "/alternatename:?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z=@ResizeFloats@16")
++#pragma comment(linker, "/alternatename:?CompactTextureSet@CBlendedEnvironmentTheme@NEnvironmentInternal@@QBEXAAUCIDrawEnvironmentTextureSet@@J@Z=@Compact@16")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Set { long *First, *Last, *End; float *FirstBlend, *LastBlend, *EndBlend; };
++extern "C" void __fastcall BlendSets(void* theme, int, const Set* from, const Set* to, Set* result, float blend);
++
++static Set* g_result;
++static void* g_theme;
++static long g_textures[24], g_compacted;
++static float g_blends[24];
++static int g_steps, g_bad;
++extern "C" void __fastcall ResizeLongs(long** array, int, unsigned long count, const long* value)
++{
++    if (array != &g_result->First || *value != 0 || g_steps++ != 0 || count > 22) g_bad = 1;
++    for (unsigned long i = 0; i < count; ++i) g_textures[i] = 0;
++    array[0] = g_textures; array[1] = array[2] = g_textures + count;
++}
++extern "C" void __fastcall ResizeFloats(float** array, int, unsigned long count, const float* value)
++{
++    if (array != &g_result->FirstBlend || *value != 0.0f || g_steps++ != 1 || count > 22) g_bad = 1;
++    for (unsigned long i = 0; i < count; ++i) g_blends[i] = 0.0f;
++    array[0] = g_blends; array[1] = array[2] = g_blends + count;
++}
++extern "C" void __fastcall Compact(void* theme, int, Set* set, long count) { if (theme != g_theme || set != g_result || g_steps++ != 2) g_bad = 1; g_compacted = count; }
++
++static bool Run(int n)
++{
++    long a[12], b[12]; float x[12], y[12]; Set from, to, result; int theme;
++    for (int i = 0; i < 12; ++i) { a[i] = 10 + i; b[i] = 30 + i; x[i] = 1.0f + i; y[i] = 0.5f * i; }
++    from.First = a; from.Last = from.End = a + n; from.FirstBlend = x; from.LastBlend = from.EndBlend = x + n;
++    to.First = b; to.Last = to.End = b + n; to.FirstBlend = y; to.LastBlend = to.EndBlend = y + n;
++    std::memset(&result, 0, sizeof result);
++    for (int i = 0; i < 24; ++i) { g_textures[i] = -5; g_blends[i] = -5.0f; }
++    g_theme = &theme; g_result = &result; g_steps = 0; g_compacted = -1;
++    BlendSets(&theme, 0, &from, &to, &result, 0.25f);
++    if (g_bad || g_steps != 3 || g_compacted != n) return false;
++    for (int i = 0; i < n; ++i)
++        if (g_textures[i] != 10 + i || g_textures[n + i] != 30 + i || g_blends[i] != 0.75f * (1.0f + i) || g_blends[n + i] != 0.125f * i) return false;
++    return g_textures[2 * n] == -5 && g_blends[2 * n] == -5.0f;
++}
++
+ int main()
+ {
+-    Set a, b, r; Theme th;
+-    for (int i = 0; i < 5; ++i) { a.Textures.push_back(10 + i); a.Blends.push_back(1.0f); b.Textures.push_back(20 + i); b.Blends.push_back(0.5f); }
+-    th.BlendTextureSets(a, b, r, 0.25f);
+-    bool ok = r.Textures.size() == 10 && r.Blends.size() == 10 && g_compactCount == 5;
+-    for (int i = 0; ok && i < 5; ++i)
+-        ok = r.Textures[i] == 10 + i && r.Textures[5 + i] == 20 + i && r.Blends[i] == 0.75f && r.Blends[5 + i] == 0.125f;
+-    if (!ok) { std::printf("00887830_TEST FAIL\n"); return 1; }
++    for (int n = 0; n < 11; ++n) if (!Run(n)) { std::printf("00887830_TEST FAIL count %d\n", n); return 1; }      // the compiler does four at a time
+     std::printf("00887830_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/9e/CConsole_SetHelpBarString_009eb2c0_test.cpp b/rebuild/tests/00/9e/CConsole_SetHelpBarString_009eb2c0_test.cpp
+index 48dcd21..9159557 100644
+--- a/rebuild/tests/00/9e/CConsole_SetHelpBarString_009eb2c0_test.cpp
++++ b/rebuild/tests/00/9e/CConsole_SetHelpBarString_009eb2c0_test.cpp
+@@ -1,81 +1,90 @@
+-// Behaviour test for CConsole::SetHelpBarString (0x009EB2C0): an identifier naming a registered input, alone or
+-// followed by "(", shows that input's help; anything else clears the help bar.
++// Behaviour test for 0x009EB2C0, CConsole::SetHelpBarString(). It compiles the row's own source, because OPEN_BRACKET stands in an unnamed namespace.
++// The first word of the command line names a registered input. Alone, in front of "(" or in front of anything that is no symbol its help goes to the help bar; in every other case the bar is emptied.
++#include "../src/compiled/00/9e/CConsole_SetHelpBarString_009eb2c0.cpp"
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#include <cctype>
+ 
+-class CCharString { public:
+-    char Buf[64];
+-    CCharString(const char* s = "") { std::strcpy(Buf, s); }
+-    const char* GetData() const { return Buf; }
+-    bool operator==(char c) const { char text[2] = { c, 0 }; return std::strcmp(Buf, text) == 0; }
+-};
+-static CCharString g_OpenBracket("(");
+-class CParsedItem { public: long Type; CCharString Text; const CCharString& GetString() { return Text; } const CCharString& GetSymbol() { return Text; } };
+-class CStringParser { public:                       // a tiny tokeniser: identifiers (2) and single-character symbols (1)
+-    char storage[64];
+-    const char* p;
+-    CStringParser(const CCharString& text) { std::strcpy(storage, text.Buf); p = storage; }
+-    bool ReadNextItem(CParsedItem& item)
+-    {
+-        while (*p == ' ') ++p;
+-        if (!*p) return false;
+-        int n = 0;
+-        if (std::isalpha((unsigned char)*p)) { while (std::isalnum((unsigned char)*p)) item.Text.Buf[n++] = *p++; item.Type = 2; }
+-        else { item.Text.Buf[n++] = *p++; item.Type = 1; }
+-        item.Text.Buf[n] = 0;
+-        return true;
+-    }
+-};
+-class CConsoleInputBase { public: const char* Name; const char* Help; CCharString GetHelp() const { return CCharString(Help); } };
+-class CConsoleCommandLine { public: CCharString CurrentEntry; CCharString GetEntry() const { return CurrentEntry; } };
+-class CConsole { public:
+-    CConsoleCommandLine FrontCommandLine;
+-    CCharString HelpBarString;
+-    CConsoleInputBase* Inputs; int Count;
+-    CConsoleInputBase* FindInput(const CCharString& name)
+-    {
+-        for (int i = 0; i < Count; ++i) if (std::strcmp(Inputs[i].Name, name.Buf) == 0) return &Inputs[i];
+-        return 0;
+-    }
+-    void SetHelpBarString();
+-};
++#pragma comment(linker, "/alternatename:@SetHelpBar@4=?SetHelpBarString@CConsole@@AAEXXZ")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=@EmptyString@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@CopyString@12")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=@AssignString@12")
++#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@PBD@Z=@AssignChars@12")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_nullChar")
++#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@BaseDestructor@4")
++#pragma comment(linker, "/alternatename:??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ=@ListDestructor@4")
++#pragma comment(linker, "/alternatename:??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z=@MakeParser@24")
++#pragma comment(linker, "/alternatename:?ReadNextItem@CStringParser@@QAE_NAAVCParsedItem@@@Z=@ReadNextItem@12")
++#pragma comment(linker, "/alternatename:?GetString@CParsedItem@@QBEABVCCharString@@XZ=@ItemString@4")
++#pragma comment(linker, "/alternatename:?GetSymbol@CParsedItem@@QBEABVCCharString@@XZ=@ItemString@4")
++#pragma comment(linker, "/alternatename:?GetRegisteredConsoleInput@CConsole@@AAEPAVCConsoleInputBase@@ABVCCharString@@@Z=@FindInput@12")
+ 
+-void CConsole::SetHelpBarString()
++namespace { CCharString OPEN_BRACKET("("); }
++
++struct Data { const char* Chars; long Length; };
++struct Item { long Type; long Value; Data* String; };
++struct Parser { void* Table; const char* String; unsigned long BaseLineOffset; Data* Filename; Data* TempCharString; void* Comments; void* ErrorCallback; long Cursor[3]; };
++struct Input { void** Table; };
++struct Console { unsigned char Before[0x20]; Data* CommandLine; unsigned char Between[0x18]; Data* HelpBar; unsigned char After[0x5C]; };
++extern "C" void __fastcall SetHelpBar(Console* console);
++
++static Console g_console;
++static Data g_pool[64], g_help = { "the help", 8 };
++static int g_used, g_live, g_parsers, g_bad, g_reads, g_finds, g_helps;
++struct Word { long Type; const char* Text; };
++static const Word* g_words;
++static bool g_known;
++static void __fastcall NotCalled(Input*) { g_bad = 1; }
++static Data** __fastcall GetHelp(Input*, int, Data** result) { ++g_live; ++g_helps; *result = &g_help; return result; }
++static void* g_table[] = { (void*)&NotCalled, (void*)&NotCalled, (void*)&NotCalled, (void*)&NotCalled, (void*)&GetHelp, (void*)&NotCalled, (void*)&NotCalled };
++static Input g_input = { g_table };
++static Data* Make(const char* text) { Data* d = &g_pool[g_used++ & 63]; d->Chars = text; d->Length = (long)std::strlen(text); return *text ? d : 0; }
++
++extern "C" const char g_nullChar = 0;
++extern "C" void* __fastcall EmptyString(Data** string) { ++g_live; *string = 0; return string; }
++extern "C" void* __fastcall MakeString(Data** string, int, const char* chars, long length) { if (length != -1) g_bad = 1; ++g_live; *string = Make(chars); return string; }
++extern "C" void* __fastcall CopyString(Data** to, int, Data** from) { ++g_live; *to = *from; return to; }
++extern "C" void __fastcall StringDestructor(Data**) { --g_live; }
++extern "C" void* __fastcall AssignString(Data** to, int, Data** from) { if (to != &g_console.HelpBar) g_bad = 1; *to = *from; return to; }
++extern "C" void* __fastcall AssignChars(Data** to, int, const char* chars) { if (to != &g_console.HelpBar) g_bad = 1; *to = Make(chars); return to; }
++extern "C" void __fastcall BaseDestructor(void*) { --g_parsers; }
++extern "C" void __fastcall ListDestructor(void*) { }
++extern "C" void* __fastcall MakeParser(Parser* parser, int, Data** text, void* callback, Data** filename, long offset)
+ {
+-    CStringParser parser(FrontCommandLine.GetEntry());
+-    CParsedItem item;
+-    if (parser.ReadNextItem(item) && item.Type == 2) {
+-        CConsoleInputBase* input = FindInput(item.GetString());
+-        if (!(parser.ReadNextItem(item) && item.Type == 1) || item.GetSymbol() == g_OpenBracket.GetData()[0]) {
+-            if (input) {
+-                HelpBarString = input->GetHelp();
+-                return;
+-            }
+-        }
+-    }
+-    HelpBarString = "";
++    if (*text != g_console.CommandLine || callback != 0 || *filename != 0 || offset != 0) g_bad = 1;
++    ++g_parsers; g_live += 2; std::memset(parser, 0, sizeof *parser);                                                // Filename and TempCharString
++    return parser;
+ }
++extern "C" bool __fastcall ReadNextItem(Parser*, int, Item* item)
++{
++    const Word& w = g_words[g_reads++];
++    if (!w.Text) return false;
++    item->Type = w.Type; item->String = Make(w.Text);
++    return true;
++}
++extern "C" Data** __fastcall ItemString(Item* item) { return &item->String; }
++extern "C" void* __fastcall FindInput(Console* console, int, Data** name) { if (console != &g_console || !*name || std::strcmp((*name)->Chars, "AddGold")) g_bad = 1; ++g_finds; return g_known ? &g_input : 0; }
+ 
+-static const char* Run(CConsole& c, const char* line)
++static bool Run(const Word* words, bool known, int reads, bool help)
+ {
+-    c.FrontCommandLine.CurrentEntry = CCharString(line);
+-    c.HelpBarString = CCharString("stale");
+-    c.SetHelpBarString();
+-    return c.HelpBarString.Buf;
++    static Data line = { "a line", 6 }, old = { "old help", 8 };
++    std::memset(&g_console, 0xAB, sizeof g_console); g_console.CommandLine = &line; g_console.HelpBar = &old;
++    g_words = words; g_known = known; g_reads = g_finds = g_helps = g_live = g_parsers = 0;
++    SetHelpBar(&g_console);
++    if (g_bad || g_live != 0 || g_parsers != 0 || g_reads != reads || g_finds != reads - 1 || g_helps != (help ? 1 : 0) || g_console.HelpBar != (help ? &g_help : 0) || g_console.CommandLine != &line) return false;
++    std::memset(&g_console.CommandLine, 0xAB, 4); std::memset(&g_console.HelpBar, 0xAB, 4);
++    for (int i = 0; i < (int)sizeof g_console; ++i) if (((unsigned char*)&g_console)[i] != 0xAB) return false;
++    return true;
+ }
+ 
+ int main()
+ {
+-    CConsoleInputBase inputs[2] = { { "spawn", "spawn(name)" }, { "god", "god mode" } };
+-    CConsole c; c.Inputs = inputs; c.Count = 2;
+-    bool ok = std::strcmp(Run(c, "spawn"), "spawn(name)") == 0
+-        && std::strcmp(Run(c, "spawn(troll"), "spawn(name)") == 0
+-        && std::strcmp(Run(c, "god ="), "") == 0
+-        && std::strcmp(Run(c, "nothing"), "") == 0
+-        && std::strcmp(Run(c, "(god"), "") == 0
+-        && std::strcmp(Run(c, "god other"), "god mode") == 0;
+-    if (!ok) { std::printf("009eb2c0_TEST FAIL\n"); return 1; }
+-    std::printf("009eb2c0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    static const Word none[] = { { 0, 0 } }, number[] = { { 3, "12" } }, symbol[] = { { 1, "(" } }, alone[] = { { 2, "AddGold" }, { 0, 0 } }, bracket[] = { { 2, "AddGold" }, { 1, "(" } },
++                      comma[] = { { 2, "AddGold" }, { 1, "," } }, word[] = { { 2, "AddGold" }, { 2, "me" } }, value[] = { { 2, "AddGold" }, { 3, "12" } };
++    bool ok = Run(none, true, 1, false) && Run(number, true, 1, false) && Run(symbol, true, 1, false) && Run(alone, true, 2, true) && Run(bracket, true, 2, true) && Run(comma, true, 2, false)
++           && Run(word, true, 2, true) && Run(value, true, 2, true) && Run(alone, false, 2, false) && Run(bracket, false, 2, false) && Run(comma, false, 2, false);
++    std::printf(ok ? "009eb2c0_TEST PASS\n" : "009eb2c0_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590_test.cpp b/rebuild/tests/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590_test.cpp
+index d2151a7..8290d10 100644
+--- a/rebuild/tests/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590_test.cpp
++++ b/rebuild/tests/00/9e/CConsole_ConsoleConsoleListContainingString_009eb590_test.cpp
+@@ -1,37 +1,69 @@
+-// 009eb590 CConsole::ConsoleConsoleListContainingString
+-// Flags: /O2 /Oy /W3
+-// Leaf: ConsoleConsoleListContainingString
+-#include "fable_compiler.h"
+-#include <string.h>
+-namespace X_009eb590{
+-#pragma pack(push,1)
+-// Layout: CCharStringData retail17 bytes: text0,length4,capacity8,owned12,refs13.
+-struct CCharStringData{char*Text;unsigned long Length,Capacity;bool Owned;long References;};
+-#pragma pack(pop)
+-extern const char EmptyString[];
+-struct CCharString{CCharStringData*PStringData;CCharString();CCharString(const CCharString&);~CCharString();CCharString GetAsLowerCase()const;FABLE_FORCEINLINE operator const char*()const{if(!PStringData)return EmptyString;return PStringData->Text;}FABLE_FORCEINLINE bool Contains(const CCharString&r)const{return strstr((const char*)*this,(const char*)r)!=0;}};
+-// Layout: PDB CGenericVar28, ValString+8; CConsoleInputBase8 Name+4.
+-struct CGenericVar{unsigned Prefix,Type;CCharString ValString;long ValSLONG;unsigned long ValULONG;bool ValBool;float ValFloat;};
+-namespace std{template<class T>struct vector{T*Start,*Finish,*Storage;};}
+-struct CConsoleInputBase{unsigned Prefix;CCharString Name;};
+-struct Node{unsigned Colour;Node*Parent,*Left,*Right;CCharString Key;CConsoleInputBase*Input;void*Info;};
+-struct Iterator{Node*P;FABLE_FORCEINLINE Iterator&operator++(){Node*x=P;if(x->Right){x=x->Right;while(x->Left)x=x->Left;}else{Node*y=x->Parent;while(x==y->Right){x=y;y=y->Parent;}if(x->Right!=y)x=y;}P=x;return *this;}};
+-// Layout: CConsole retail RegisteredConsoleInputs header at+40; PDB donor+48 differs by two preceding map sizes. No active CConsole header exists.
+-struct CConsole{unsigned char Prefix[0x40];Node*Header;void SendMessageToUser(const CCharString&);static void __fastcall ConsoleConsoleListContainingString(CConsole&,const std::vector<CGenericVar>&);};
+-void __fastcall CConsole::ConsoleConsoleListContainingString(CConsole&console,const std::vector<CGenericVar>&args){
+- Iterator it;it.P=console.Header->Left;for(;it.P!=console.Header;++it){bool found;{CCharString text(args.Start[0].ValString);CConsoleInputBase*input=it.P->Input;found=input->Name.GetAsLowerCase().Contains(text.GetAsLowerCase());}if(found)console.SendMessageToUser(it.P->Input->Name);}
++// Behaviour test for 0x009EB590, CConsole::ConsoleConsoleListContainingString(console, params). It links the row's object.
++// Every registered input whose name holds the first parameter, small and capital letters alike, is written to the user, in the order of the map.
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++#pragma comment(linker, "/alternatename:@ListContaining@8=?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@CopyString@12")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?GetAsLowerCase@CCharString@@QBE?AV1@XZ=@LowerCase@12")
++#pragma comment(linker, "/alternatename:?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z=@SendToUser@12")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_nullChar")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Input { void* Table; Data* Name; };
++struct Node { long Colour; Node *Parent, *Left, *Right; Data* Key; Input* Object; void* Count; };
++struct Var { void* Table; long Type; Data* String; long Rest[4]; };
++struct Vars { Var *First, *Last, *End; };
++struct Console { unsigned char Before[0x40]; Node* Header; unsigned long Size; };
++extern "C" void __fastcall ListContaining(Console* console, const Vars* params);
++
++static Console g_console;
++static int g_live, g_bad, g_sent, g_lowered;
++static Data** g_messages[8];
++static Data g_lower[16];
++static char g_text[16][16];
++extern "C" const char g_nullChar = 0;
++extern "C" Data** __fastcall CopyString(Data** to, int, Data** from) { ++g_live; *to = *from; return to; }
++extern "C" void __fastcall StringDestructor(Data**) { --g_live; }
++extern "C" Data** __fastcall LowerCase(Data** string, int, Data** result)
++{
++    ++g_live; *result = 0;
++    if (!*string) return result;
++    int n = g_lowered++ & 15, i = 0;
++    for (const char* p = (*string)->Chars; *p; ++p) g_text[n][i++] = *p >= 'A' && *p <= 'Z' ? *p + 32 : *p;
++    g_text[n][i] = 0; g_lower[n].Chars = g_text[n]; g_lower[n].Length = i; *result = &g_lower[n];
++    return result;
+ }
++extern "C" void __fastcall SendToUser(Console* console, int, Data** message) { if (console != &g_console || g_sent > 7 || g_live != 0) { g_bad = 1; return; } g_messages[g_sent++] = message; }
++
++static bool Run(int n, const char* text, const char* wanted)
++{
++    // a balanced tree over the first n names; wanted holds the numbers of the names that must come, in order
++    static const char* names[7] = { "AddGold", "god", "HeroGold", "ListAll", "NoClip", "Quit", 0 };
++    static const int parent[7] = { 1, 3, 1, -1, 5, 3, 5 };
++    Data data[7]; Input inputs[7]; Node nodes[7], header; Data what = { text, (long)(text ? std::strlen(text) : 0) }; Var vars[2]; Vars params = { vars, vars + 2, vars + 2 };
++    std::memset(&header, 0, sizeof header); std::memset(nodes, 0, sizeof nodes); std::memset(vars, 0, sizeof vars);
++    vars[0].String = text ? &what : 0; Data other = { "zzz", 3 }; vars[1].String = &other;
++    header.Left = header.Right = &header;
++    for (int i = 0; i < n; ++i) { data[i].Chars = names[i]; data[i].Length = 1; inputs[i].Table = 0; inputs[i].Name = names[i] ? &data[i] : 0; nodes[i].Object = &inputs[i]; }
++    if (n == 7) {
++        for (int i = 0; i < 7; ++i) { Node* p = parent[i] < 0 ? &header : &nodes[parent[i]]; nodes[i].Parent = p; if (p == &header) continue; if (i < parent[i]) p->Left = &nodes[i]; else p->Right = &nodes[i]; }
++        header.Parent = &nodes[3]; header.Left = &nodes[0]; header.Right = &nodes[6];
++    } else if (n == 1) { nodes[0].Parent = &header; header.Parent = header.Left = header.Right = &nodes[0]; }
++    g_console.Header = &header; g_console.Size = n; g_sent = 0;
++    ListContaining(&g_console, &params);
++    if (g_bad || g_live != 0 || g_sent != (int)std::strlen(wanted)) return false;
++    for (int i = 0; i < g_sent; ++i) if (g_messages[i] != &inputs[wanted[i] - '0'].Name) return false;
++    return true;
+ }
+ 
+-#include <stdio.h>
+-#include <assert.h>
+-#include <stdlib.h>
+-#include <ctype.h>
+-namespace X_009eb590{
+-const char EmptyString[]="";static unsigned live,foundCount;static char foundNames[8][32];
+-CCharString::CCharString():PStringData(0){}CCharString::CCharString(const CCharString&r):PStringData(r.PStringData){if(PStringData)++PStringData->References;}CCharString::~CCharString(){if(PStringData&&!--PStringData->References){if(PStringData->Owned)free(PStringData->Text);delete PStringData;--live;}}
+-static void Set(CCharString&s,const char*text){if(s.PStringData&&!--s.PStringData->References){free(s.PStringData->Text);delete s.PStringData;--live;}s.PStringData=new CCharStringData;unsigned n=strlen(text);s.PStringData->Text=(char*)malloc(n+1);memcpy(s.PStringData->Text,text,n+1);s.PStringData->Length=n;s.PStringData->Capacity=n+1;s.PStringData->Owned=true;s.PStringData->References=1;++live;}
+-CCharString CCharString::GetAsLowerCase()const{CCharString out;Set(out,(const char*)*this);for(char*p=out.PStringData->Text;*p;++p)*p=(char)tolower((unsigned char)*p);return out;}
+-void CConsole::SendMessageToUser(const CCharString&s){assert(foundCount<8);strcpy(foundNames[foundCount++],(const char*)s);}
++int main()
++{
++    bool ok = Run(0, "a", "") && Run(1, "GOLD", "0") && Run(1, "x", "") && Run(7, "gold", "02") && Run(7, "GO", "012") && Run(7, "l", "0234") && Run(7, "quit", "5") && Run(7, "zzz", "")
++           && Run(7, "", "0123456") && Run(7, 0, "0123456");
++    std::printf(ok ? "009eb590_TEST PASS\n" : "009eb590_TEST FAIL\n");
++    return ok ? 0 : 1;
+ }
+-int main(){using namespace X_009eb590;{CConsole c;memset(&c,0,sizeof(c));Node header,nodes[3];CConsoleInputBase input[3];memset(&header,0,sizeof(header));for(int i=0;i<3;++i){nodes[i].Parent=nodes[i].Left=nodes[i].Right=0;nodes[i].Input=&input[i];}Set(input[0].Name,"AlphaBeta");Set(input[1].Name,"BETA");Set(input[2].Name,"gamma");header.Parent=&nodes[1];header.Left=&nodes[0];header.Right=&nodes[2];nodes[1].Parent=&header;nodes[1].Left=&nodes[0];nodes[1].Right=&nodes[2];nodes[0].Parent=nodes[2].Parent=&nodes[1];c.Header=&header;CGenericVar arg;std::vector<CGenericVar>args;args.Start=&arg;args.Finish=args.Storage=&arg+1;Set(arg.ValString,"bEtA");unsigned before=live;foundCount=0;CConsole::ConsoleConsoleListContainingString(c,args);assert(foundCount==2&&strcmp(foundNames[0],"AlphaBeta")==0&&strcmp(foundNames[1],"BETA")==0&&live==before);Set(arg.ValString,"nomatch");foundCount=0;CConsole::ConsoleConsoleListContainingString(c,args);assert(foundCount==0);Set(arg.ValString,"");foundCount=0;CConsole::ConsoleConsoleListContainingString(c,args);assert(foundCount==3);header.Left=&header;foundCount=0;CConsole::ConsoleConsoleListContainingString(c,args);assert(foundCount==0);}assert(live==0);puts("009eb590_TEST PASS");return 0;}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/a6/CGenericVarRef_ReadFromParserAsBool_00a63db0_test.cpp b/rebuild/tests/00/a6/CGenericVarRef_ReadFromParserAsBool_00a63db0_test.cpp
+index 6545170..ceb4b01 100644
+--- a/rebuild/tests/00/a6/CGenericVarRef_ReadFromParserAsBool_00a63db0_test.cpp
++++ b/rebuild/tests/00/a6/CGenericVarRef_ReadFromParserAsBool_00a63db0_test.cpp
+@@ -1,248 +1,67 @@
+-#include "fable_compiler.h"
+-#include <stdio.h>
+-#include <string.h>
+-#include <stdlib.h>
+-#include <new>
++// Behaviour test for 0x00A63DB0, CGenericVarRef::ReadFromParserAsBool(parser). It links the row's object.
++// The word true or false, in any letters, sets the bool and gives true; anything else leaves it alone and gives false.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#define __fastcall
+-#define __cdecl
+-#define __stdcall
+-#define __declspec(x)
+-#define __int64 long long
+-#endif
+ 
+-// CGenericVarRef::ReadFromParserAsBool
+-// Leaf: ReadFromParserAsBool
+-#pragma once
+-
+-#include <stddef.h>
+-
+-#pragma once
+-
+-// ABI primitives for reconstructed FableTLC modules. Keep this header valid
+-// under VC7.1; modern-only language/library features belong outside Tier 0.
+-#if defined(_MSC_VER)
+-#  define FABLE_CDECL __cdecl
+-#  define FABLE_STDCALL __stdcall
+-#  define FABLE_FASTCALL __fastcall
+-#  define FABLE_THISCALL __fastcall
+-#else
+-#  define FABLE_CDECL
+-#  define FABLE_STDCALL
+-#  define FABLE_FASTCALL
+-#  define FABLE_THISCALL
+-#endif
+-
+-typedef signed char fable_i8;
+-typedef unsigned char fable_u8;
+-typedef signed short fable_i16;
+-typedef unsigned short fable_u16;
+-typedef signed int fable_i32;
+-typedef unsigned int fable_u32;
+-
+-typedef char fable_require_i8[sizeof(fable_i8) == 1 ? 1 : -1];
+-typedef char fable_require_i16[sizeof(fable_i16) == 2 ? 1 : -1];
+-typedef char fable_require_i32[sizeof(fable_i32) == 4 ? 1 : -1];
+-#ifdef _MSC_VER
+-typedef char fable_require_ptr32[sizeof(void*) == 4 ? 1 : -1];
+-#endif
+-
+-#define FABLE_JOIN_INNER(a, b) a##b
+-#define FABLE_JOIN(a, b) FABLE_JOIN_INNER(a, b)
+-#ifndef _MSC_VER
+-#define FABLE_STATIC_ASSERT(expression)
+-#else
+-#define FABLE_STATIC_ASSERT(expression) \
+-    typedef char FABLE_JOIN(fable_abi_assert_, __LINE__)[(expression) ? 1 : -1]
+-#endif
+-
+-
+-class CWideStringData
+-{ public:
+-    wchar_t* text;
+-    fable_u32 unknown04;
+-    fable_u32 unknown08;
+-    fable_i32 owners;
+-};
+-
+-#pragma pack(push, 1)
+-class CCharStringData
+-{ public:
+-    char* text;
+-    fable_u32 unknown04;
+-    fable_u32 unknown08;
+-    fable_u8 flags0C;
+-    fable_i32 owners;
+-};
+-#pragma pack(pop)
+-
+-class CCharString;
+-
+-class CWideString
++#pragma comment(linker, "/alternatename:@ReadBool@12=?ReadFromParserAsBool@CGenericVarRef@@AAE_NAAVCStringParser@@@Z")
++#pragma comment(linker, "/alternatename:?ReadNextItem@CStringParser@@QAE_NAAVCParsedItem@@@Z=@ReadNextItem@12")
++#pragma comment(linker, "/alternatename:?GetString@CParsedItem@@QBEABVCCharString@@XZ=@ItemString@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=@EmptyString@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_nullChar")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Item { long Type; long Value; Data* String; };
++struct Var { long Type; bool* PBool; };
++extern "C" bool __fastcall ReadBool(Var* var, int, void* parser);
++
++static int g_live, g_bad, g_parser, g_reads;
++static long g_type;
++static bool g_read;
++static Data g_word, g_made[2];
++extern "C" const char g_nullChar = 0;
++extern "C" bool __fastcall ReadNextItem(void* parser, int, Item* item)
+ {
+-public:
+-    CWideString();
+-    CWideString(const CWideString& other);
+-    explicit CWideString(const wchar_t* text);
+-    ~CWideString();
+-    operator const wchar_t*() const;
+-    long GetLength() const;
+-    const CWideString& operator=(const CWideString& other);
+-    const CWideString& operator=(const wchar_t* text);
+-    const CWideString& operator+=(const CWideString& other);
+-    const CWideString& operator+=(const wchar_t* text);
+-    bool operator!=(const wchar_t* other) const;
+-
+-    static CWideString FABLE_FASTCALL CreateFromCharString(
+-        const CCharString& text);
+-
+-private:
+-    explicit CWideString(const CCharString& text);
+-    void UnassignString();
+-    CWideStringData* AllocStringData(
+-        const wchar_t* text,
+-        long length);
+-
+-    CWideStringData* storage_;
+-};
+-
+-CWideString FABLE_FASTCALL operator+(
+-    const CWideString& left,
+-    const CWideString& right);
+-CWideString FABLE_FASTCALL operator+(
+-    const CWideString& left,
+-    const wchar_t* right);
+-CWideString FABLE_FASTCALL operator+(
+-    const wchar_t* left,
+-    const CWideString& right);
+-
+-class CCharString
++    if (parser != &g_parser || item->String != 0) g_bad = 1;
++    ++g_reads; item->Type = g_type; item->String = g_word.Chars ? &g_word : 0;
++    return g_read;
++}
++extern "C" Data** __fastcall ItemString(Item* item) { return &item->String; }
++extern "C" void* __fastcall EmptyString(Data** string) { ++g_live; *string = 0; return string; }
++extern "C" void* __fastcall MakeString(Data** string, int, const char* chars, long length)
+ {
+-public:
+-    CCharString();
+-    CCharString(const char* text, long length);
+-    ~CCharString();
+-    operator const char*() const;
+-    const CCharString& operator=(const CCharString& other);
+-    const CCharString& operator=(const char* text);
+-    CWideString ToWideString() const;
+-
+-private:
+-    void UnassignString();
+-    CCharStringData* AllocStringData(
+-        const char* text,
+-        long length);
+-
+-    CCharStringData* storage_;
+-};
+-
+-CCharString FABLE_FASTCALL operator+(
+-    const CCharString& left,
+-    const char* right);
+-
+-// Retail folds equivalent narrow/wide string lifetime helpers. These counters
+-// remain separate because their addresses and object families are distinct.
+-extern fable_i32 g_CWideStringInstanceCount_013BCA20;
+-extern fable_i32 g_CCharStringInstanceCount_013BD800;
+-extern wchar_t g_FableEmptyWideString_0129A8E0[1];
+-
+-FABLE_STATIC_ASSERT(sizeof(CWideStringData) == 0x10);
+-FABLE_STATIC_ASSERT(sizeof(CCharStringData) == 0x11);
+-FABLE_STATIC_ASSERT(sizeof(CWideString) == 0x04);
+-FABLE_STATIC_ASSERT(sizeof(CCharString) == 0x04);
+-
+-#define CStringParser CStringParserDonor
+-#ifndef FABLE_ENGINE_CSTRINGPARSER_H
+-#define FABLE_ENGINE_CSTRINGPARSER_H
+-// GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+-// Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CStringParser = 0x30.
+-// Retail evidence: 0 trusted landed function(s); reconciliation clean.
+-// Members are original Lionhead names; `_pad_*` are unnamed bytes; opaque
+-// `unsigned char X[N]` members carry their real (composite/template) type in a comment.
+-#include <stddef.h>
+-
+-
+-class CCharStringData;
+-struct _func___cdecl_void_CCharString_ptr;
+-
+-#pragma pack(push, 1)
+-class CStringParser { public:
+-    void*                               __vftable;           // +0x00 vptr, or first dword of a flattened base subobject
+-    void*                               String;              // +0x04 char *
+-    unsigned long                       BaseLineOffset;      // +0x08
+-    CCharStringData*                    Filename_PStringData; // +0x0c CCharString::PStringData
+-    CCharStringData*                    TempCharString_PStringData; // +0x10 CCharString::PStringData
+-    unsigned char                       Comments[0xc];       // +0x14 list<CStringParserCommentBoundaries,std::allocator<CStringParserCommentBoundaries>_>
+-    _func___cdecl_void_CCharString_ptr* ErrorCallback;       // +0x20
+-    unsigned char                       CursorPos[0xc];      // +0x24 CCursorPos
+-};
+-#pragma pack(pop)
+-
+-FABLE_STATIC_ASSERT(sizeof(CStringParser) == 0x30);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, String) == 0x4);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, BaseLineOffset) == 0x8);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, Filename_PStringData) == 0xc);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, TempCharString_PStringData) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, Comments) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, ErrorCallback) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, CursorPos) == 0x24);
+-
+-#endif // FABLE_ENGINE_CSTRINGPARSER_H
+-
+-#undef CStringParser
+-// Native parser is0x28 vs donor0x30 due to the native list. Only the true thiscall member is used.
+-class CParsedItem;
+-class CStringParser { public:CStringParser();void*VTable;unsigned char NativeState[0x24];bool ReadNextItem(CParsedItem&);}; // ctor PDB00492230, ReadNextItem009BA080/PDB00B0EB60
+-class CParsedItem { public:CParsedItem(){} long Type;long Value;CCharString String;const CCharString& GetSymbol()const;}; // real ctor PDB01911740 constructs only String; GetSymbol009B9880/PDB00B0E400
+-extern char EmptyString[]; //0129AAF4
+-FABLE_FORCEINLINE CCharString::operator const char*()const{return !storage_?EmptyString:storage_->text;}
+-extern "C" int __cdecl _stricmp(const char*,const char*); // MSVCR71.dll IAT014400EC via00BFEBA8
+-FABLE_FORCEINLINE bool operator==(const CCharString&a,const CCharString&b){return _stricmp(a,b)==0;}
+-class CGenericVar { public:CGenericVar();long Padding;long Type;CCharString ValString;long ValSLONG;unsigned long ValULONG;bool ValBool;float ValFloat;bool ReadFromParserAsBool(CStringParser&);}; // actual ctor PDB030A8B30; bool+14h
+-struct CGenericVarRef {CGenericVarRef(bool&);long Type;union{bool*ValBool;void*Value;};bool ReadFromParserAsBool(CStringParser&);bool ReadFromParserAsSLONG(CStringParser&);bool ReadFromParserAsFloat(CStringParser&);bool ReadFromParserAsString(CStringParser&);bool ReadFromParser(CStringParser&);}; // actual bool-ref ctor PDB018A3D80
+-
+-bool CGenericVarRef::ReadFromParserAsBool(CStringParser& parser){
+- CParsedItem item;
+- if(parser.ReadNextItem(item)&&item.Type==2){
+- bool same;{CCharString text("TRUE",-1);same=item.GetSymbol()==text;}
+- if(same){*ValBool=true;return true;}
+- {CCharString text("FALSE",-1);same=item.GetSymbol()==text;}
+- if(same){*ValBool=false;return true;}
+- }return false;
++    if (length != -1 || g_live < 1 || g_live > 2) g_bad = 1;
++    Data* d = &g_made[g_live++ & 1]; d->Chars = chars; *string = d; return string;
+ }
++extern "C" void __fastcall StringDestructor(Data**) { --g_live; }
+ 
++static bool Run(const char* word, long type, bool read, bool before, bool result, bool after)
++{
++    Var v[3];
++    std::memset(v, 0xAB, sizeof v);
++    bool value[3]; std::memset(value, 0xAB, sizeof value); value[1] = before; v[1].PBool = &value[1];
++    g_word.Chars = word; g_type = type; g_read = read; g_live = g_reads = 0;
++    bool got = ReadBool(&v[1], 0, &g_parser);
++    if (g_bad || g_live != 0 || g_reads != 1 || got != result || value[1] != after) return false;
++    if (v[1].PBool != &value[1] || *(unsigned char*)&value[0] != 0xAB || *(unsigned char*)&value[2] != 0xAB) return false;
++    std::memset(&v[1].PBool, 0xAB, sizeof v[1].PBool);
++    for (int i = 0; i < (int)sizeof v; ++i) if (((unsigned char*)v)[i] != 0xAB) return false;
++    return true;
++}
+ 
+-#include <stdio.h>
+-#include <string.h>
+-#ifndef _MSC_VER
+-#include <strings.h>
+-extern "C" int _stricmp(const char*a,const char*b){return strcasecmp(a,b);}
+-#endif
+-char EmptyString[]={0};
+-static CCharStringData Pool[128];static int PoolN,Live,Destroyed,Constructed,Reads,Symbols,Comparisons;
+-static bool ReadResult;static long ReadType;static const char*ReadText;
+-CCharString::CCharString():storage_(0){++Live;++Constructed;}
+-CCharString::CCharString(const char*t,long n):storage_(&Pool[PoolN++]){storage_->text=const_cast<char*>(t);storage_->owners=1;++Live;++Constructed;if(n!=-1)ReadResult=false;}
+-CCharString::~CCharString(){--Live;++Destroyed;}
+-const CCharString& CCharString::operator=(const char*t){if(t){storage_=&Pool[PoolN++];storage_->text=const_cast<char*>(t);storage_->owners=1;}else storage_=0;return *this;}
+-CStringParser::CStringParser():VTable(0){}
+-bool CStringParser::ReadNextItem(CParsedItem&i){++Reads;i.Type=ReadType;i.String=ReadText;return ReadResult;}
+-const CCharString& CParsedItem::GetSymbol()const{++Symbols;return String;}
+-CGenericVar::CGenericVar():Padding(0),Type(4),ValSLONG(0),ValULONG(0),ValBool(false),ValFloat(0){}
+-CGenericVarRef::CGenericVarRef(bool&b):Type(4),ValBool(&b){}
+-#ifdef _MSC_VER
+-FABLE_STATIC_ASSERT(sizeof(CParsedItem)==12);
+-FABLE_STATIC_ASSERT(sizeof(CStringParser)==0x28);
+-FABLE_STATIC_ASSERT(sizeof(CGenericVar)==28);
+-FABLE_STATIC_ASSERT(offsetof(CGenericVar,ValBool)==20);
+-FABLE_STATIC_ASSERT(sizeof(CGenericVarRef)==8);
+-#endif
+-#define CHECK(x) do{if(!(x)){printf("GENERIC TEST FAIL %d\n",__LINE__);return 1;}}while(0)
+-int main(){CStringParser parser; bool result;CGenericVarRef object(result);const char*texts[]={"TRUE","tRuE","FALSE","fAlSe","invalid",0};
+-for(int i=0;i<6;++i){ReadResult=true;ReadType=2;ReadText=texts[i];result=true;int before=Live;Destroyed=Constructed=Reads=Symbols=0;bool r=object.ReadFromParserAsBool(parser);CHECK(r==(i<4));CHECK(result==(i<2||i>=4));CHECK(Live==before&&Reads==1);CHECK(Constructed==Destroyed);CHECK(Symbols==(i<2?1:2));CHECK(Destroyed==(i<2?2:3));}
+-for(int i=0;i<2;++i){ReadResult=i!=0;ReadType=i==0?2:3;ReadText="FALSE";result=true;int before=Live;Destroyed=Constructed=Reads=Symbols=0;CHECK(!object.ReadFromParserAsBool(parser));CHECK(result&&Live==before&&Reads==1&&Symbols==0&&Destroyed==1&&Constructed==1);}
+-printf("00a63db0_TEST PASS\n");return 0;}
+\ No newline at end of file
++int main()
++{
++    bool ok = true;
++    for (int before = 0; before < 2; ++before) {
++        bool b = before != 0;
++        ok = ok && Run("TRUE", 2, true, b, true, true) && Run("true", 2, true, b, true, true) && Run("True", 2, true, b, true, true);
++        ok = ok && Run("FALSE", 2, true, b, true, false) && Run("false", 2, true, b, true, false);
++        ok = ok && Run("truer", 2, true, b, false, b) && Run("1", 2, true, b, false, b) && Run("", 2, true, b, false, b) && Run(0, 2, true, b, false, b);
++        ok = ok && Run("TRUE", 1, true, b, false, b) && Run("FALSE", 3, true, b, false, b) && Run("TRUE", 0, true, b, false, b) && Run("TRUE", 2, false, b, false, b);
++    }
++    std::printf(ok ? "00a63db0_TEST PASS\n" : "00a63db0_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/a6/CGenericVar_ReadFromParserAsBool_00a64230_test.cpp b/rebuild/tests/00/a6/CGenericVar_ReadFromParserAsBool_00a64230_test.cpp
+index 342ddfa..c012d59 100644
+--- a/rebuild/tests/00/a6/CGenericVar_ReadFromParserAsBool_00a64230_test.cpp
++++ b/rebuild/tests/00/a6/CGenericVar_ReadFromParserAsBool_00a64230_test.cpp
+@@ -1,248 +1,66 @@
+-#include "fable_compiler.h"
+-#include <stdio.h>
+-#include <string.h>
+-#include <stdlib.h>
+-#include <new>
++// Behaviour test for 0x00A64230, CGenericVar::ReadFromParserAsBool(parser). It links the row's object.
++// The word true or false, in any letters, sets the bool and gives true; anything else leaves it alone and gives false.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#define __fastcall
+-#define __cdecl
+-#define __stdcall
+-#define __declspec(x)
+-#define __int64 long long
+-#endif
+ 
+-// CGenericVar::ReadFromParserAsBool
+-// Leaf: ReadFromParserAsBool
+-#pragma once
+-
+-#include <stddef.h>
+-
+-#pragma once
+-
+-// ABI primitives for reconstructed FableTLC modules. Keep this header valid
+-// under VC7.1; modern-only language/library features belong outside Tier 0.
+-#if defined(_MSC_VER)
+-#  define FABLE_CDECL __cdecl
+-#  define FABLE_STDCALL __stdcall
+-#  define FABLE_FASTCALL __fastcall
+-#  define FABLE_THISCALL __fastcall
+-#else
+-#  define FABLE_CDECL
+-#  define FABLE_STDCALL
+-#  define FABLE_FASTCALL
+-#  define FABLE_THISCALL
+-#endif
+-
+-typedef signed char fable_i8;
+-typedef unsigned char fable_u8;
+-typedef signed short fable_i16;
+-typedef unsigned short fable_u16;
+-typedef signed int fable_i32;
+-typedef unsigned int fable_u32;
+-
+-typedef char fable_require_i8[sizeof(fable_i8) == 1 ? 1 : -1];
+-typedef char fable_require_i16[sizeof(fable_i16) == 2 ? 1 : -1];
+-typedef char fable_require_i32[sizeof(fable_i32) == 4 ? 1 : -1];
+-#ifdef _MSC_VER
+-typedef char fable_require_ptr32[sizeof(void*) == 4 ? 1 : -1];
+-#endif
+-
+-#define FABLE_JOIN_INNER(a, b) a##b
+-#define FABLE_JOIN(a, b) FABLE_JOIN_INNER(a, b)
+-#ifndef _MSC_VER
+-#define FABLE_STATIC_ASSERT(expression)
+-#else
+-#define FABLE_STATIC_ASSERT(expression) \
+-    typedef char FABLE_JOIN(fable_abi_assert_, __LINE__)[(expression) ? 1 : -1]
+-#endif
+-
+-
+-class CWideStringData
+-{ public:
+-    wchar_t* text;
+-    fable_u32 unknown04;
+-    fable_u32 unknown08;
+-    fable_i32 owners;
+-};
+-
+-#pragma pack(push, 1)
+-class CCharStringData
+-{ public:
+-    char* text;
+-    fable_u32 unknown04;
+-    fable_u32 unknown08;
+-    fable_u8 flags0C;
+-    fable_i32 owners;
+-};
+-#pragma pack(pop)
+-
+-class CCharString;
+-
+-class CWideString
++#pragma comment(linker, "/alternatename:@ReadBool@12=?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z")
++#pragma comment(linker, "/alternatename:?ReadNextItem@CStringParser@@QAE_NAAVCParsedItem@@@Z=@ReadNextItem@12")
++#pragma comment(linker, "/alternatename:?GetString@CParsedItem@@QBEABVCCharString@@XZ=@ItemString@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@XZ=@EmptyString@4")
++#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
++#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringDestructor@4")
++#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_g_nullChar")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Data { const char* Chars; long Length; };
++struct Item { long Type; long Value; Data* String; };
++struct Var { void* Table; long Type; Data* String; long Signed; unsigned long Unsigned; bool Bool; float Float; };
++extern "C" bool __fastcall ReadBool(Var* var, int, void* parser);
++
++static int g_live, g_bad, g_parser, g_reads;
++static long g_type;
++static bool g_read;
++static Data g_word, g_made[2];
++extern "C" const char g_nullChar = 0;
++extern "C" bool __fastcall ReadNextItem(void* parser, int, Item* item)
+ {
+-public:
+-    CWideString();
+-    CWideString(const CWideString& other);
+-    explicit CWideString(const wchar_t* text);
+-    ~CWideString();
+-    operator const wchar_t*() const;
+-    long GetLength() const;
+-    const CWideString& operator=(const CWideString& other);
+-    const CWideString& operator=(const wchar_t* text);
+-    const CWideString& operator+=(const CWideString& other);
+-    const CWideString& operator+=(const wchar_t* text);
+-    bool operator!=(const wchar_t* other) const;
+-
+-    static CWideString FABLE_FASTCALL CreateFromCharString(
+-        const CCharString& text);
+-
+-private:
+-    explicit CWideString(const CCharString& text);
+-    void UnassignString();
+-    CWideStringData* AllocStringData(
+-        const wchar_t* text,
+-        long length);
+-
+-    CWideStringData* storage_;
+-};
+-
+-CWideString FABLE_FASTCALL operator+(
+-    const CWideString& left,
+-    const CWideString& right);
+-CWideString FABLE_FASTCALL operator+(
+-    const CWideString& left,
+-    const wchar_t* right);
+-CWideString FABLE_FASTCALL operator+(
+-    const wchar_t* left,
+-    const CWideString& right);
+-
+-class CCharString
++    if (parser != &g_parser || item->String != 0) g_bad = 1;
++    ++g_reads; item->Type = g_type; item->String = g_word.Chars ? &g_word : 0;
++    return g_read;
++}
++extern "C" Data** __fastcall ItemString(Item* item) { return &item->String; }
++extern "C" void* __fastcall EmptyString(Data** string) { ++g_live; *string = 0; return string; }
++extern "C" void* __fastcall MakeString(Data** string, int, const char* chars, long length)
+ {
+-public:
+-    CCharString();
+-    CCharString(const char* text, long length);
+-    ~CCharString();
+-    operator const char*() const;
+-    const CCharString& operator=(const CCharString& other);
+-    const CCharString& operator=(const char* text);
+-    CWideString ToWideString() const;
+-
+-private:
+-    void UnassignString();
+-    CCharStringData* AllocStringData(
+-        const char* text,
+-        long length);
+-
+-    CCharStringData* storage_;
+-};
+-
+-CCharString FABLE_FASTCALL operator+(
+-    const CCharString& left,
+-    const char* right);
+-
+-// Retail folds equivalent narrow/wide string lifetime helpers. These counters
+-// remain separate because their addresses and object families are distinct.
+-extern fable_i32 g_CWideStringInstanceCount_013BCA20;
+-extern fable_i32 g_CCharStringInstanceCount_013BD800;
+-extern wchar_t g_FableEmptyWideString_0129A8E0[1];
+-
+-FABLE_STATIC_ASSERT(sizeof(CWideStringData) == 0x10);
+-FABLE_STATIC_ASSERT(sizeof(CCharStringData) == 0x11);
+-FABLE_STATIC_ASSERT(sizeof(CWideString) == 0x04);
+-FABLE_STATIC_ASSERT(sizeof(CCharString) == 0x04);
+-
+-#define CStringParser CStringParserDonor
+-#ifndef FABLE_ENGINE_CSTRINGPARSER_H
+-#define FABLE_ENGINE_CSTRINGPARSER_H
+-// GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+-// Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CStringParser = 0x30.
+-// Retail evidence: 0 trusted landed function(s); reconciliation clean.
+-// Members are original Lionhead names; `_pad_*` are unnamed bytes; opaque
+-// `unsigned char X[N]` members carry their real (composite/template) type in a comment.
+-#include <stddef.h>
+-
+-
+-class CCharStringData;
+-struct _func___cdecl_void_CCharString_ptr;
+-
+-#pragma pack(push, 1)
+-class CStringParser { public:
+-    void*                               __vftable;           // +0x00 vptr, or first dword of a flattened base subobject
+-    void*                               String;              // +0x04 char *
+-    unsigned long                       BaseLineOffset;      // +0x08
+-    CCharStringData*                    Filename_PStringData; // +0x0c CCharString::PStringData
+-    CCharStringData*                    TempCharString_PStringData; // +0x10 CCharString::PStringData
+-    unsigned char                       Comments[0xc];       // +0x14 list<CStringParserCommentBoundaries,std::allocator<CStringParserCommentBoundaries>_>
+-    _func___cdecl_void_CCharString_ptr* ErrorCallback;       // +0x20
+-    unsigned char                       CursorPos[0xc];      // +0x24 CCursorPos
+-};
+-#pragma pack(pop)
+-
+-FABLE_STATIC_ASSERT(sizeof(CStringParser) == 0x30);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, String) == 0x4);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, BaseLineOffset) == 0x8);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, Filename_PStringData) == 0xc);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, TempCharString_PStringData) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, Comments) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, ErrorCallback) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CStringParser, CursorPos) == 0x24);
+-
+-#endif // FABLE_ENGINE_CSTRINGPARSER_H
+-
+-#undef CStringParser
+-// Native parser is0x28 vs donor0x30 due to the native list. Only the true thiscall member is used.
+-class CParsedItem;
+-class CStringParser { public:CStringParser();void*VTable;unsigned char NativeState[0x24];bool ReadNextItem(CParsedItem&);}; // ctor PDB00492230, ReadNextItem009BA080/PDB00B0EB60
+-class CParsedItem { public:CParsedItem(){} long Type;long Value;CCharString String;const CCharString& GetString()const;}; // real ctor PDB01911740 constructs only String; GetString 0x009B9880 (GetSymbol is 0x009B9870)
+-extern char EmptyString[]; //0129AAF4
+-FABLE_FORCEINLINE CCharString::operator const char*()const{return !storage_?EmptyString:storage_->text;}
+-extern "C" int __cdecl _stricmp(const char*,const char*); // MSVCR71.dll IAT014400EC via00BFEBA8
+-FABLE_FORCEINLINE bool operator==(const CCharString&a,const CCharString&b){return _stricmp(a,b)==0;}
+-class CGenericVar { public:CGenericVar();long Padding;long Type;CCharString ValString;long ValSLONG;unsigned long ValULONG;bool ValBool;float ValFloat;bool ReadFromParserAsBool(CStringParser&);}; // actual ctor PDB030A8B30; bool+14h
+-struct CGenericVarRef {CGenericVarRef(bool&);long Type;union{bool*ValBool;void*Value;};bool ReadFromParserAsBool(CStringParser&);bool ReadFromParserAsSLONG(CStringParser&);bool ReadFromParserAsFloat(CStringParser&);bool ReadFromParserAsString(CStringParser&);bool ReadFromParser(CStringParser&);}; // actual bool-ref ctor PDB018A3D80
+-
+-bool CGenericVar::ReadFromParserAsBool(CStringParser& parser){
+- CParsedItem item;
+- if(parser.ReadNextItem(item)&&item.Type==2){
+- bool same;{CCharString text("TRUE",-1);same=item.GetString()==text;}
+- if(same){ValBool=true;return true;}
+- {CCharString text("FALSE",-1);same=item.GetString()==text;}
+- if(same){ValBool=false;return true;}
+- }return false;
++    if (length != -1 || g_live < 1 || g_live > 2) g_bad = 1;
++    Data* d = &g_made[g_live++ & 1]; d->Chars = chars; *string = d; return string;
+ }
++extern "C" void __fastcall StringDestructor(Data**) { --g_live; }
+ 
++static bool Run(const char* word, long type, bool read, bool before, bool result, bool after)
++{
++    Var v[3];
++    std::memset(v, 0xAB, sizeof v);
++    v[1].Bool = before;
++    g_word.Chars = word; g_type = type; g_read = read; g_live = g_reads = 0;
++    bool got = ReadBool(&v[1], 0, &g_parser);
++    if (g_bad || g_live != 0 || g_reads != 1 || got != result || v[1].Bool != after) return false;
++    std::memset(&v[1].Bool, 0xAB, sizeof v[1].Bool);
++    for (int i = 0; i < (int)sizeof v; ++i) if (((unsigned char*)v)[i] != 0xAB) return false;
++    return true;
++}
+ 
+-#include <stdio.h>
+-#include <string.h>
+-#ifndef _MSC_VER
+-#include <strings.h>
+-extern "C" int _stricmp(const char*a,const char*b){return strcasecmp(a,b);}
+-#endif
+-char EmptyString[]={0};
+-static CCharStringData Pool[128];static int PoolN,Live,Destroyed,Constructed,Reads,Symbols,Comparisons;
+-static bool ReadResult;static long ReadType;static const char*ReadText;
+-CCharString::CCharString():storage_(0){++Live;++Constructed;}
+-CCharString::CCharString(const char*t,long n):storage_(&Pool[PoolN++]){storage_->text=const_cast<char*>(t);storage_->owners=1;++Live;++Constructed;if(n!=-1)ReadResult=false;}
+-CCharString::~CCharString(){--Live;++Destroyed;}
+-const CCharString& CCharString::operator=(const char*t){if(t){storage_=&Pool[PoolN++];storage_->text=const_cast<char*>(t);storage_->owners=1;}else storage_=0;return *this;}
+-CStringParser::CStringParser():VTable(0){}
+-bool CStringParser::ReadNextItem(CParsedItem&i){++Reads;i.Type=ReadType;i.String=ReadText;return ReadResult;}
+-const CCharString& CParsedItem::GetString()const{++Symbols;return String;}
+-CGenericVar::CGenericVar():Padding(0),Type(4),ValSLONG(0),ValULONG(0),ValBool(false),ValFloat(0){}
+-CGenericVarRef::CGenericVarRef(bool&b):Type(4),ValBool(&b){}
+-#ifdef _MSC_VER
+-FABLE_STATIC_ASSERT(sizeof(CParsedItem)==12);
+-FABLE_STATIC_ASSERT(sizeof(CStringParser)==0x28);
+-FABLE_STATIC_ASSERT(sizeof(CGenericVar)==28);
+-FABLE_STATIC_ASSERT(offsetof(CGenericVar,ValBool)==20);
+-FABLE_STATIC_ASSERT(sizeof(CGenericVarRef)==8);
+-#endif
+-#define CHECK(x) do{if(!(x)){printf("GENERIC TEST FAIL %d\n",__LINE__);return 1;}}while(0)
+-int main(){CStringParser parser; CGenericVar object;const char*texts[]={"TRUE","tRuE","FALSE","fAlSe","invalid",0};
+-for(int i=0;i<6;++i){ReadResult=true;ReadType=2;ReadText=texts[i];object.ValBool=true;int before=Live;Destroyed=Constructed=Reads=Symbols=0;bool r=object.ReadFromParserAsBool(parser);CHECK(r==(i<4));CHECK(object.ValBool==(i<2||i>=4));CHECK(Live==before&&Reads==1);CHECK(Constructed==Destroyed);CHECK(Symbols==(i<2?1:2));CHECK(Destroyed==(i<2?2:3));}
+-for(int i=0;i<2;++i){ReadResult=i!=0;ReadType=i==0?2:3;ReadText="FALSE";object.ValBool=true;int before=Live;Destroyed=Constructed=Reads=Symbols=0;CHECK(!object.ReadFromParserAsBool(parser));CHECK(object.ValBool&&Live==before&&Reads==1&&Symbols==0&&Destroyed==1&&Constructed==1);}
+-printf("00a64230_TEST PASS\n");return 0;}
+\ No newline at end of file
++int main()
++{
++    bool ok = true;
++    for (int before = 0; before < 2; ++before) {
++        bool b = before != 0;
++        ok = ok && Run("TRUE", 2, true, b, true, true) && Run("true", 2, true, b, true, true) && Run("True", 2, true, b, true, true);
++        ok = ok && Run("FALSE", 2, true, b, true, false) && Run("false", 2, true, b, true, false);
++        ok = ok && Run("truer", 2, true, b, false, b) && Run("1", 2, true, b, false, b) && Run("", 2, true, b, false, b) && Run(0, 2, true, b, false, b);
++        ok = ok && Run("TRUE", 1, true, b, false, b) && Run("FALSE", 3, true, b, false, b) && Run("TRUE", 0, true, b, false, b) && Run("TRUE", 2, false, b, false, b);
++    }
++    std::printf(ok ? "00a64230_TEST PASS\n" : "00a64230_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/a6/CGenericVar_ReadFromParser_00a64360_test.cpp b/rebuild/tests/00/a6/CGenericVar_ReadFromParser_00a64360_test.cpp
+index abbb252..ed03140 100644
+--- a/rebuild/tests/00/a6/CGenericVar_ReadFromParser_00a64360_test.cpp
++++ b/rebuild/tests/00/a6/CGenericVar_ReadFromParser_00a64360_test.cpp
+@@ -1,46 +1,39 @@
+-// Behaviour test for 00a64360 CGenericVar::ReadFromParser: dispatch on the variable's type (1 SLONG, 2 ULONG, 3 float,
+-// 4 bool, 5 quoted string) to the matching reader and return its result; any other type reads nothing and fails.
++// Behaviour test for 0x00A64360, CGenericVar::ReadFromParser(parser). It links the row's object.
++// The type of the variable picks the reader: 1 SLONG, 2 ULONG, 3 float, 4 bool, 5 string; any other type reads nothing and gives false.
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+-class CCharString { public: const char* text; };
+-class CStringParser { public:
+-    char calls[16];
+-    bool ok;
+-    bool ReadNextItemAsQuotedString(CCharString& text) { std::strcat(calls, "S"); text.text = "quoted"; return ok; }
+-};
+-class CGenericVar { public:
+-    long Type;
+-    CCharString ValString;
+-    bool ReadFromParserAsSLONG(CStringParser& p) { std::strcat(p.calls, "L"); return p.ok; }
+-    bool ReadFromParserAsULONG(CStringParser& p) { std::strcat(p.calls, "U"); return p.ok; }
+-    bool ReadFromParserAsFloat(CStringParser& p) { std::strcat(p.calls, "F"); return p.ok; }
+-    bool ReadFromParserAsBool(CStringParser& p) { std::strcat(p.calls, "B"); return p.ok; }
+-    bool ReadFromParserAsString(CStringParser& p) { return p.ReadNextItemAsQuotedString(ValString); }
+-    bool ReadFromParser(CStringParser& parser)
+-    {
+-        switch (Type) {
+-        case 3: return ReadFromParserAsFloat(parser);
+-        case 5: return ReadFromParserAsString(parser);
+-        case 4: return ReadFromParserAsBool(parser);
+-        case 1: return ReadFromParserAsSLONG(parser);
+-        case 2: return ReadFromParserAsULONG(parser);
+-        default: return false;
+-        }
+-    }
+-};
++
++#pragma comment(linker, "/alternatename:@ReadFromParser@12=?ReadFromParser@CGenericVar@@QAE_NAAVCStringParser@@@Z")
++#pragma comment(linker, "/alternatename:?ReadFromParserAsSLONG@CGenericVar@@IAE_NAAVCStringParser@@@Z=@ReadSigned@12")
++#pragma comment(linker, "/alternatename:?ReadFromParserAsULONG@CGenericVar@@IAE_NAAVCStringParser@@@Z=@ReadUnsigned@12")
++#pragma comment(linker, "/alternatename:?ReadFromParserAsFloat@CGenericVar@@IAE_NAAVCStringParser@@@Z=@ReadFloat@12")
++#pragma comment(linker, "/alternatename:?ReadFromParserAsBool@CGenericVar@@IAE_NAAVCStringParser@@@Z=@ReadBool@12")
++#pragma comment(linker, "/alternatename:?ReadNextItemAsQuotedString@CStringParser@@QAE_NAAVCCharString@@@Z=@ReadQuoted@12")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Var { void* Table; long Type; void* String; long Signed; unsigned long Unsigned; bool Bool; float Float; };
++extern "C" bool __fastcall ReadFromParser(Var* var, int, void* parser);
++
++static Var g_var;
++static int g_parser, g_reader, g_calls, g_bad;
++static bool g_result;
++static bool Note(int reader, void* var, void* parser) { if (var != &g_var || parser != &g_parser) g_bad = 1; g_reader = reader; ++g_calls; return g_result; }
++extern "C" bool __fastcall ReadSigned(void* var, int, void* parser) { return Note(1, var, parser); }
++extern "C" bool __fastcall ReadUnsigned(void* var, int, void* parser) { return Note(2, var, parser); }
++extern "C" bool __fastcall ReadFloat(void* var, int, void* parser) { return Note(3, var, parser); }
++extern "C" bool __fastcall ReadBool(void* var, int, void* parser) { return Note(4, var, parser); }
++extern "C" bool __fastcall ReadQuoted(void* parser, int, void** string) { if (string != &g_var.String) g_bad = 1; return Note(5, &g_var, parser); }
++
+ int main()
+ {
+-    static const char* want[7] = { "", "L", "U", "F", "B", "S", "" };
+-    for (long t = 0; t < 7; ++t) {
+-        for (int k = 0; k < 2; ++k) {
+-            CStringParser p; p.calls[0] = 0; p.ok = (k == 1);
+-            CGenericVar v; v.Type = t; v.ValString.text = "";
+-            bool r = v.ReadFromParser(p);
+-            bool expectResult = (t >= 1 && t <= 5) && p.ok;
+-            if (std::strcmp(p.calls, want[t]) != 0 || r != expectResult) { std::printf("00a64360_TEST FAIL\n"); return 1; }
+-            if (t == 5 && std::strcmp(v.ValString.text, "quoted") != 0) { std::printf("00a64360_TEST FAIL\n"); return 1; }
+-        }
++    static const long types[] = { 0, 1, 2, 3, 4, 5, 6, -1, 0x7FFFFFFF };
++    for (int i = 0; i < 9; ++i) for (int r = 0; r < 2; ++r) {
++        bool known = types[i] >= 1 && types[i] <= 5;
++        std::memset(&g_var, 0xAB, sizeof g_var); g_var.Type = types[i]; g_result = r != 0; g_reader = g_calls = 0;
++        bool got = ReadFromParser(&g_var, 0, &g_parser);
++        if (g_bad || got != (known && g_result) || g_calls != (known ? 1 : 0) || g_reader != (known ? types[i] : 0) || g_var.Type != types[i]) { std::printf("00a64360_TEST FAIL type %ld\n", types[i]); return 1; }
+     }
+     std::printf("00a64360_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp b/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp
+index 6875d12..b930eeb 100644
+--- a/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp
++++ b/rebuild/tests/00/bc/CEngineInternalPrimitiveWeaponTrail_Update_00bcd660_test.cpp
+@@ -1,415 +1,62 @@
+-#include <stdio.h>
+-#include <string.h>
+-#include <stdlib.h>
+-#include <new>
+-#include <cstdio>
+-#include <cstring>
+-#ifndef _MSC_VER
+-#define __forceinline inline
+-#define __fastcall
+-#define __cdecl
+-#define __declspec(x)
+-#define __int64 long long
+-#endif
+-// CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive&, unsigned long) -- copy the weapon-trail primitive state and rebuild the two vertex tracks and creation-time array
+-// Native identity: RTTI vtable 0x012A6B24 slot 5 points here; retail class construction/destruction at 00BCD600/00BCDE40 confirms a 0x48 CEngineInternalPrimitiveBase prefix, 12-byte vector headers at +0x5c/+0x68, and the 0x7c native extent. The generated internal-trail donor layout incorrectly expands CArray fields to 16 bytes; this view follows retail accesses and the destructor.
+-// Input view: the function's CEnginePrimitive reference has a weapon-trail extension. Its one-word list head and following members match retail reads (+0x0c..+0x2c); CWeaponTrailEntry Top/Bottom/CreationTime and list-node value offset +8 match Ego_r.pdb. No weapon-trail input header exists.
+-// The base header's __vftable member is the real stored engine vptr. This update entry is modeled as a nonvirtual body method so no incomplete/synthetic vtable is emitted.
+-// Callees: vector<CNativeVector12<C3DVector>>::resize (12-byte element helper, retail 00BCDE70), vector<C3DVector>::resize (0075C040), vector<float>::resize (00B442770), CEngineInternalPrimitiveBase::SetFadeDistanceWithGamePrimitiveDefaults (00B8FD40).
+-
+-#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEBASE_H
+-#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEBASE_H
+-// GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+-// Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CEngineInternalPrimitiveBase = 0x48.
+-// Retail evidence: 1 trusted landed function(s); reconciliation 2 conflict(s) in 1 file(s) vs 0 agreeing; PINNED by 3 retyped file(s) despite conflicts.
+-// Members are original Lionhead names; `_pad_*` are unnamed bytes; opaque
+-// `unsigned char X[N]` members carry their real (composite/template) type in a comment.
+-#include <stddef.h>
+-#pragma once
+-
+-// ABI primitives for reconstructed FableTLC modules. Keep this header valid
+-// under VC7.1; modern-only language/library features belong outside Tier 0.
+-#if defined(_MSC_VER)
+-#  define FABLE_CDECL __cdecl
+-#  define FABLE_STDCALL __stdcall
+-#  define FABLE_FASTCALL __fastcall
+-#  define FABLE_THISCALL __fastcall
+-#else
+-#  define FABLE_CDECL
+-#  define FABLE_STDCALL
+-#  define FABLE_FASTCALL
+-#  define FABLE_THISCALL
+-#endif
+-
+-typedef signed char fable_i8;
+-typedef unsigned char fable_u8;
+-typedef signed short fable_i16;
+-typedef unsigned short fable_u16;
+-typedef signed int fable_i32;
+-typedef unsigned int fable_u32;
+-
+-typedef char fable_require_i8[sizeof(fable_i8) == 1 ? 1 : -1];
+-typedef char fable_require_i16[sizeof(fable_i16) == 2 ? 1 : -1];
+-typedef char fable_require_i32[sizeof(fable_i32) == 4 ? 1 : -1];
+-#ifdef _MSC_VER
+-typedef char fable_require_ptr32[sizeof(void*) == 4 ? 1 : -1];
+-#endif
+-
+-#define FABLE_JOIN_INNER(a, b) a##b
+-#define FABLE_JOIN(a, b) FABLE_JOIN_INNER(a, b)
+-#ifndef _MSC_VER
+-#define FABLE_STATIC_ASSERT(expression)
+-#else
+-#define FABLE_STATIC_ASSERT(expression) \
+-    typedef char FABLE_JOIN(fable_abi_assert_, __LINE__)[(expression) ? 1 : -1]
+-#endif
+-
+-
+-class CEngineSceneGridCell;
+-
+-#pragma pack(push, 1)
+-class CEngineInternalPrimitiveBase { public:
+-    void*                         __vftable;                 // +0x00 vptr, or first dword of a flattened base subobject
+-    unsigned char                 _pad_0x04[0x4];            // +0x04
+-    unsigned char                 _pad_0x08[0x4];            // +0x08
+-    unsigned long                 EnginePrimitiveFlags;      // +0x0c
+-    float                         AlphaMipBias;              // +0x10
+-    float                         FadeDistance_FadeBeginDistance; // +0x14 CEngineFadeDistance::FadeBeginDistance
+-    float                         FadeDistance_MaxDrawDistance; // +0x18 CEngineFadeDistance::MaxDrawDistance
+-    unsigned long                 OcclusionLayerBitMask;     // +0x1c
+-    CEngineSceneGridCell*         GridCell;                  // +0x20
+-    signed char                   GridPos_Level;             // +0x24 CEngineSceneGridPos::Level
+-    unsigned char                 GridPos_X;                 // +0x25 CEngineSceneGridPos::X
+-    unsigned char                 GridPos_Y;                 // +0x26 CEngineSceneGridPos::Y
+-    unsigned char                 Alpha;                     // +0x27
+-    unsigned char                 AlphaRef;                  // +0x28
+-    unsigned char                 PreloadStat;               // +0x29
+-    unsigned char                 _pad_0x2a[0x2];            // +0x2a
+-    unsigned char                 InterpolationSet[0x4];     // +0x2c EEngineInterpolationSet
+-    unsigned long                 RenderLayerMask;           // +0x30
+-    unsigned char                 PostRenderEnable[0x2];     // +0x34 bitfield group: uchar:1
+-    unsigned short                LastFrameRendered;         // +0x36
+-    CEngineInternalPrimitiveBase* NextPrimitive;             // +0x38
+-    void*                         RefPrimitive;              // +0x3c CEngineInternalPrimitiveBase * *
+-    CEngineInternalPrimitiveBase* NextLayerMask;             // +0x40
+-    void*                         RefLayerMask;              // +0x44 CEngineInternalPrimitiveBase * *
+-};
+-#pragma pack(pop)
+-
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveBase) == 0x48);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, EnginePrimitiveFlags) == 0xc);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, AlphaMipBias) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, FadeDistance_FadeBeginDistance) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, FadeDistance_MaxDrawDistance) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, OcclusionLayerBitMask) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, GridCell) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, GridPos_Level) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, GridPos_X) == 0x25);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, GridPos_Y) == 0x26);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, Alpha) == 0x27);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, AlphaRef) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, PreloadStat) == 0x29);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, InterpolationSet) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, RenderLayerMask) == 0x30);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, PostRenderEnable) == 0x34);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, LastFrameRendered) == 0x36);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, NextPrimitive) == 0x38);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, RefPrimitive) == 0x3c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, NextLayerMask) == 0x40);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveBase, RefLayerMask) == 0x44);
+-
+-#endif // FABLE_ENGINE_CENGINEINTERNALPRIMITIVEBASE_H
+-
+-
+-class C3DVector { public:
+-    float X;
+-    float Y;
+-    float Z;
+-    C3DVector() { }
+-};
+-
+-struct CWeaponTrailEntry {
+-    C3DVector Top;
+-    C3DVector Bottom;
+-    float CreationTime;
+-};
+-
+-struct CWeaponTrailListNode {
+-    CWeaponTrailListNode* Next;
+-    CWeaponTrailListNode* Previous;
+-    CWeaponTrailEntry Entry;
+-};
+-
+-struct CWeaponTrailListHead {
+-    CWeaponTrailListNode* Head;
+-};
+-
+-class CEnginePrimitive { public:
+-    unsigned long Type;
+-    unsigned long InterpolationSet;
+-    unsigned long ThemeChannelDesc;
+-};
+-
+-struct CEnginePrimitiveWeaponTrailUpdateView : CEnginePrimitive {
+-    CWeaponTrailListHead Trail;
+-    unsigned long GraphicIndex;
+-    unsigned long GraphicFrame;
+-    unsigned long TrailType;
+-    float SkipPoints;
+-    float FadeDistance;
+-    unsigned char Alpha;
+-    unsigned char _pad_0x25[3];
+-    float CurrentTime;
+-    float FallOffTime;
+-};
+-
+-template <class T>
+-struct CNativeVector12 {
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-
+-    CNativeVector12() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    void resize(unsigned long newSize, const T& initialValue = T());
+-    T& operator[](unsigned long index) { return _M_start[index]; }
+-};
+-
+-class CEngineInternalPrimitiveWeaponTrail : public CEngineInternalPrimitiveBase { public:
+-    unsigned long TrailType;
+-    unsigned long GraphicIndex;
+-    unsigned long GraphicFrame;
+-    unsigned char Alpha;
+-    float SkipPoints;
+-    CNativeVector12<CNativeVector12<C3DVector> > Trail;
+-    CNativeVector12<float> TrailElementCreationTime;
+-    float CurrentTime;
+-    float FallOffTime;
+-
+-    void SetFadeDistanceWithGamePrimitiveDefaults(float distance);
+-    void Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags);
+-};
+-
+-#ifdef _MSC_VER
+-FABLE_STATIC_ASSERT(sizeof(CWeaponTrailEntry) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CWeaponTrailListNode, Entry) == 0x08);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, Trail) == 0x0c);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, GraphicIndex) == 0x10);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, GraphicFrame) == 0x14);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, TrailType) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, SkipPoints) == 0x1c);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, FadeDistance) == 0x20);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, Alpha) == 0x24);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, CurrentTime) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CEnginePrimitiveWeaponTrailUpdateView, FallOffTime) == 0x2c);
+-FABLE_STATIC_ASSERT(sizeof(CNativeVector12<C3DVector>) == 0x0c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, TrailType) == 0x48);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, GraphicIndex) == 0x4c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, GraphicFrame) == 0x50);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, Alpha) == 0x54);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, SkipPoints) == 0x58);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, Trail) == 0x5c);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, TrailElementCreationTime) == 0x68);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, CurrentTime) == 0x74);
+-FABLE_STATIC_ASSERT(offsetof(CEngineInternalPrimitiveWeaponTrail, FallOffTime) == 0x78);
+-FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveWeaponTrail) == 0x7c);
+-#endif
+-
+-void CEngineInternalPrimitiveWeaponTrail::Update(const CEnginePrimitive& primitive, unsigned long primitiveFlags)
+-{
+-    const CEnginePrimitiveWeaponTrailUpdateView& source =
+-        (const CEnginePrimitiveWeaponTrailUpdateView&)primitive;
+-    EnginePrimitiveFlags = primitiveFlags;
+-    TrailType = source.TrailType;
+-    GraphicIndex = source.GraphicIndex;
+-    GraphicFrame = source.GraphicFrame;
+-    Alpha = source.Alpha;
+-    SkipPoints = source.SkipPoints;
+-    CurrentTime = source.CurrentTime;
+-    FallOffTime = source.FallOffTime;
+-
+-    unsigned long count = 0;
+-    const CWeaponTrailListNode* node;
+-    for (node = source.Trail.Head->Next;
+-         node != source.Trail.Head;
+-         node = node->Next)
+-        ++count;
+-
+-    CNativeVector12<C3DVector> emptyTrack;
+-    Trail.resize(2, emptyTrack);
+-    Trail[0].resize(count);
+-    Trail[1].resize(count);
+-    TrailElementCreationTime.resize(count, 0.0f);
+-
+-    unsigned long index = 0;
+-    for (node = source.Trail.Head->Next;
+-         node != source.Trail.Head;
+-         node = node->Next, ++index) {
+-        Trail[0][index] = node->Entry.Top;
+-        Trail[1][index] = node->Entry.Bottom;
+-        TrailElementCreationTime[index] = node->Entry.CreationTime;
+-    }
+-
+-    SetFadeDistanceWithGamePrimitiveDefaults(source.FadeDistance);
+-}
+-
+-
++// Behaviour test for 0x00BCD660, CEngineInternalPrimitiveWeaponTrail::Update(primitive, flags). It links the row's object.
++// The values of the primitive are taken over, and its list of trail entries is laid out in two rows of points and one of times, whatever was there before.
+ #include <cstdio>
+ #include <cstdlib>
++#include <cstring>
+ 
+-// Fixture implementations for the retail vector resize callees; the production
+-// body above remains verbatim and is the implementation under test.
+-template <class T>
+-void CNativeVector12<T>::resize(unsigned long newSize, const T& initialValue)
+-{
+-    unsigned long oldSize = _M_start ? (unsigned long)(_M_finish - _M_start) : 0;
+-    unsigned long oldCapacity = _M_start ? (unsigned long)(_M_end_of_storage - _M_start) : 0;
+-    if (newSize <= oldSize) {
+-        _M_finish = _M_start ? _M_start + newSize : 0;
+-        return;
++#pragma comment(linker, "/alternatename:@UpdateTrail@16=?Update@CEngineInternalPrimitiveWeaponTrail@@UAEXABVCEnginePrimitive@@K@Z")
++#pragma comment(linker, "/alternatename:?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z=@SetFade@12")
++#pragma comment(linker, "/alternatename:??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z=_Unexpected")
++#pragma comment(linker, "/alternatename:??3@YAXPAX@Z=_Unexpected")
++
++extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
++struct Point { float X, Y, Z; };
++struct Node { Node *Next, *Previous; Point Top, Bottom; float Time; };
++struct Primitive { long Head[3]; Node* Trail; unsigned long GraphicIndex, GraphicFrame, TrailType; float SkipPoints, FadeStart; unsigned char Alpha; float CurrentTime, FallOffTime; };
++struct Points { Point *First, *Last, *End; };
++struct Internal {
++    long Before[3]; unsigned long Flags; long Base[14];
++    unsigned long TrailType, GraphicIndex, GraphicFrame; unsigned char Alpha; float SkipPoints;
++    struct { Points *First, *Last, *End; } Trail; struct { float *First, *Last, *End; } Times;
++    float CurrentTime, FallOffTime;
++};
++extern "C" void __fastcall UpdateTrail(Internal* internal, int, const Primitive* primitive, unsigned long flags);
++
++static Internal* g_internal;
++static int g_fades, g_bad;
++extern "C" void __fastcall SetFade(Internal* internal, int, float distance) { if (internal != g_internal || distance != 12.5f) g_bad = 1; ++g_fades; }
++
++static bool Run(Internal* in, int n, unsigned long flags)
++{
++    Node nodes[7], end; Primitive p;
++    std::memset(&p, 0xCD, sizeof p); std::memset(&end, 0xCD, sizeof end);
++    p.Trail = &end; p.GraphicIndex = 11; p.GraphicFrame = 12 + n; p.TrailType = 2; p.SkipPoints = 0.5f; p.FadeStart = 12.5f; p.Alpha = 200; p.CurrentTime = 3.5f; p.FallOffTime = 4.5f;
++    Node* last = &end;
++    for (int i = 0; i < n; ++i) {
++        Point top = { 1.0f + i, 2.0f + i, 3.0f + i }, bottom = { -1.0f - i, -2.0f - i, -3.0f - i };
++        nodes[i].Top = top; nodes[i].Bottom = bottom; nodes[i].Time = 10.0f * i; nodes[i].Previous = last; last->Next = &nodes[i]; last = &nodes[i];
+     }
+-    if (newSize <= oldCapacity) {
+-        for (unsigned long i = oldSize; i < newSize; ++i)
+-            _M_start[i] = initialValue;
+-        _M_finish = _M_start + newSize;
+-        return;
++    last->Next = &end; end.Previous = last;
++    g_internal = in; g_fades = 0;
++    UpdateTrail(in, 0, &p, flags);
++    if (g_bad || g_fades != 1 || in->Flags != flags || in->TrailType != 2 || in->GraphicIndex != 11 || in->GraphicFrame != 12u + n || in->Alpha != 200 || in->SkipPoints != 0.5f || in->CurrentTime != 3.5f || in->FallOffTime != 4.5f) return false;
++    if (in->Trail.Last - in->Trail.First != 2 || in->Times.Last - in->Times.First != n) return false;
++    for (int row = 0; row < 2; ++row) {
++        if (in->Trail.First[row].Last - in->Trail.First[row].First != n) return false;
++        for (int i = 0; i < n; ++i) if (std::memcmp(&in->Trail.First[row].First[i], row ? &nodes[i].Bottom : &nodes[i].Top, sizeof(Point))) return false;
+     }
+-    T* replacement = new T[newSize];
+-    for (unsigned long i = 0; i < oldSize; ++i)
+-        replacement[i] = _M_start[i];
+-    for (unsigned long i = oldSize; i < newSize; ++i)
+-        replacement[i] = initialValue;
+-    delete[] _M_start;
+-    _M_start = replacement;
+-    _M_finish = replacement + newSize;
+-    _M_end_of_storage = replacement + newSize;
+-}
+-
+-static unsigned long g_fadeCalls;
+-static float g_lastFadeDistance;
+-
+-void CEngineInternalPrimitiveWeaponTrail::SetFadeDistanceWithGamePrimitiveDefaults(float distance)
+-{
+-    ++g_fadeCalls;
+-    g_lastFadeDistance = distance;
+-    FadeDistance_FadeBeginDistance = distance;
+-    FadeDistance_MaxDrawDistance = distance + 1.0f;
+-}
+-
+-static unsigned long arraySize(const CNativeVector12<float>& values)
+-{
+-    return values._M_start ? (unsigned long)(values._M_finish - values._M_start) : 0;
+-}
+-
+-static void releaseVector(CNativeVector12<C3DVector>& values)
+-{
+-    delete[] values._M_start;
+-    values._M_start = 0;
+-    values._M_finish = 0;
+-    values._M_end_of_storage = 0;
+-}
+-
+-static void releaseTrail(CNativeVector12<CNativeVector12<C3DVector> >& values)
+-{
+-    if (values._M_start != 0) {
+-        for (unsigned long i = 0; i < (unsigned long)(values._M_finish - values._M_start); ++i)
+-            releaseVector(values._M_start[i]);
+-    }
+-    delete[] values._M_start;
+-    values._M_start = 0;
+-    values._M_finish = 0;
+-    values._M_end_of_storage = 0;
+-}
+-
+-static bool sameVector(const C3DVector& actual, float x, float y, float z)
+-{
+-    return actual.X == x && actual.Y == y && actual.Z == z;
++    for (int i = 0; i < n; ++i) if (in->Times.First[i] != 10.0f * i) return false;
++    for (int i = 0; i < 18; ++i) if (i != 3 && ((unsigned long*)in)[i] != 0xABABABAB) return false;                   // the rest of the base is not touched
++    return true;
+ }
+ 
+ int main()
+ {
+-    CWeaponTrailListNode head;
+-    CWeaponTrailListNode entries[3];
+-    head.Next = &entries[0];
+-    head.Previous = &entries[2];
+-    for (unsigned long i = 0; i < 3; ++i) {
+-        entries[i].Next = (i == 2) ? &head : &entries[i + 1];
+-        entries[i].Previous = (i == 0) ? &head : &entries[i - 1];
+-    }
+-    entries[0].Entry.Top.X = 1.0f; entries[0].Entry.Top.Y = 2.0f; entries[0].Entry.Top.Z = 3.0f;
+-    entries[0].Entry.Bottom.X = 4.0f; entries[0].Entry.Bottom.Y = 5.0f; entries[0].Entry.Bottom.Z = 6.0f;
+-    entries[0].Entry.CreationTime = 10.5f;
+-    entries[1].Entry.Top.X = 7.0f; entries[1].Entry.Top.Y = 8.0f; entries[1].Entry.Top.Z = 9.0f;
+-    entries[1].Entry.Bottom.X = 10.0f; entries[1].Entry.Bottom.Y = 11.0f; entries[1].Entry.Bottom.Z = 12.0f;
+-    entries[1].Entry.CreationTime = 20.5f;
+-    entries[2].Entry.Top.X = 13.0f; entries[2].Entry.Top.Y = 14.0f; entries[2].Entry.Top.Z = 15.0f;
+-    entries[2].Entry.Bottom.X = 16.0f; entries[2].Entry.Bottom.Y = 17.0f; entries[2].Entry.Bottom.Z = 18.0f;
+-    entries[2].Entry.CreationTime = 30.5f;
+-
+-    CEnginePrimitiveWeaponTrailUpdateView input;
+-    input.Type = 0x13;
+-    input.InterpolationSet = 2;
+-    input.ThemeChannelDesc = 0;
+-    input.Trail.Head = &head;
+-    input.GraphicIndex = 0x1234;
+-    input.GraphicFrame = 0x5678;
+-    input.TrailType = 3;
+-    input.SkipPoints = 1.25f;
+-    input.FadeDistance = 42.5f;
+-    input.Alpha = 0xA7;
+-    input.CurrentTime = 55.5f;
+-    input.FallOffTime = 66.5f;
+-
+-    CEngineInternalPrimitiveWeaponTrail output;
+-    output.__vftable = 0;
+-    g_fadeCalls = 0;
+-    g_lastFadeDistance = -1.0f;
+-    output.Update(input, 0x87654321UL);
+-
+-    bool ok = output.EnginePrimitiveFlags == 0x87654321UL &&
+-              output.TrailType == input.TrailType &&
+-              output.GraphicIndex == input.GraphicIndex &&
+-              output.GraphicFrame == input.GraphicFrame &&
+-              output.Alpha == input.Alpha &&
+-              output.SkipPoints == input.SkipPoints &&
+-              output.CurrentTime == input.CurrentTime &&
+-              output.FallOffTime == input.FallOffTime &&
+-              output.Trail._M_start &&
+-              (unsigned long)(output.Trail._M_finish - output.Trail._M_start) == 2 &&
+-              output.Trail[0]._M_start && output.Trail[1]._M_start &&
+-              (unsigned long)(output.Trail[0]._M_finish - output.Trail[0]._M_start) == 3 &&
+-              (unsigned long)(output.Trail[1]._M_finish - output.Trail[1]._M_start) == 3 &&
+-              sameVector(output.Trail[0][0], 1.0f, 2.0f, 3.0f) &&
+-              sameVector(output.Trail[1][0], 4.0f, 5.0f, 6.0f) &&
+-              sameVector(output.Trail[0][1], 7.0f, 8.0f, 9.0f) &&
+-              sameVector(output.Trail[1][1], 10.0f, 11.0f, 12.0f) &&
+-              sameVector(output.Trail[0][2], 13.0f, 14.0f, 15.0f) &&
+-              sameVector(output.Trail[1][2], 16.0f, 17.0f, 18.0f) &&
+-              arraySize(output.TrailElementCreationTime) == 3 &&
+-              output.TrailElementCreationTime[0] == 10.5f &&
+-              output.TrailElementCreationTime[1] == 20.5f &&
+-              output.TrailElementCreationTime[2] == 30.5f &&
+-              g_fadeCalls == 1 && g_lastFadeDistance == 42.5f &&
+-              output.FadeDistance_FadeBeginDistance == 42.5f &&
+-              output.FadeDistance_MaxDrawDistance == 43.5f;
+-
+-    head.Next = &head;
+-    head.Previous = &head;
+-    input.FadeDistance = 12.0f;
+-    output.Update(input, 9);
+-    ok = ok && output.EnginePrimitiveFlags == 9 &&
+-         (unsigned long)(output.Trail._M_finish - output.Trail._M_start) == 2 &&
+-         (unsigned long)(output.Trail[0]._M_finish - output.Trail[0]._M_start) == 0 &&
+-         (unsigned long)(output.Trail[1]._M_finish - output.Trail[1]._M_start) == 0 &&
+-         arraySize(output.TrailElementCreationTime) == 0 &&
+-         g_fadeCalls == 2 && g_lastFadeDistance == 12.0f;
+-
+-    releaseTrail(output.Trail);
+-    delete[] output.TrailElementCreationTime._M_start;
+-    if (!ok) {
+-        std::printf("00bcd660_TEST FAIL\n");
+-        return 1;
+-    }
++    static const int counts[] = { 3, 7, 7, 1, 0, 5, 0 };                                                                // growing, the same, shrinking, none
++    Internal in;
++    std::memset(&in, 0xAB, sizeof in); std::memset(&in.Trail, 0, sizeof in.Trail); std::memset(&in.Times, 0, sizeof in.Times);
++    for (int i = 0; i < 7; ++i) if (!Run(&in, counts[i], 100 + i)) { std::printf("00bcd660_TEST FAIL step %d\n", i); return 1; }
++    std::free(in.Trail.First[0].First); std::free(in.Trail.First[1].First); std::free(in.Trail.First); std::free(in.Times.First);
+     std::printf("00bcd660_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/include/engine/CAnimationSet.h b/rebuild/include/engine/CAnimationSet.h
+index e3f8e50..818c199 100644
+--- a/rebuild/include/engine/CAnimationSet.h
++++ b/rebuild/include/engine/CAnimationSet.h
+@@ -40,6 +40,14 @@ public:
+     // Opt-in (row 0x0047367A): Ego_r.pdb / FableWin.pdb ?TransferBinaryOut@CAnimationSet@@QBEXAAVCDataOutputStream@@@Z. Declaration only.
+     void TransferBinaryOut(class CDataOutputStream&) const;  // 0x005DC070
+ #endif
++#ifdef FABLE_RETAIL_CANIMATIONSET_REMOVE
++    // Opt-in (row 0x005DCF70): all three PDBs ?Remove@CAnimationSet@@QAEXABVCCharString@@@Z. Declaration only.
++    void Remove(const CCharString& name);                    // 0x005DCF70
++    // All three PDBs ?GetDefaultGroupName@CAnimationSet@@QBE?AVCCharString@@XZ, inline in retail. The form with the local `name` is a reading of the
++    // code and not from a PDB: 0x005DCFD9 gets the string of DefaultGroup, 0x005DCFE7 makes a second CCharString from it, 0x005DCFF0 destroys the first.
++    // Needs FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN for the CDefString member.
++    CCharString GetDefaultGroupName() const { CCharString name = DefaultGroup.GetString(); return name; }
++#endif
+ #ifdef FABLE_RETAIL_CANIMATIONSET_ANIMEXISTS
+     bool AnimExists(const CCharString&,const CAnimFilterBase&)const;
+ #endif
+diff --git a/rebuild/include/engine/CConsole.h b/rebuild/include/engine/CConsole.h
+index bd81f39..88f7a53 100644
+--- a/rebuild/include/engine/CConsole.h
++++ b/rebuild/include/engine/CConsole.h
+@@ -14,6 +14,13 @@
+ #include "stlport/fable_containers.h"
+ #include "engine/CGenericVar.h"
+ #endif
++#ifdef FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS
++// (opt-in below: RegisteredConsoleInputs as the map of all three PDBs; engine/CConsoleCommandBase.h with FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29 and
++// FABLE_RETAIL_CCONSOLECOMMAND_CTORS has CConsoleInputBase)
++#include "stlport/fable_map.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CConsoleCommandBase.h"
++#endif
+ class CFontBank;
+ 
+ // FableWin complete TPI record 0xBCAD. Retail 009ECD80 gives the STLport
+@@ -54,7 +61,19 @@ private:
+     CConsoleCommandLine FrontCommandLine;       // +0x1C
+     CConsoleCommandLine BackCommandLine;        // +0x2C
+     CCharString HelpBarString;                  // +0x3C
++#ifdef FABLE_RETAIL_CCONSOLE_REGISTEREDINPUTS
++    // Opt-in (rows 0x009EB2C0, 0x009EB590): the PDBs' type of the member, same offset, and the members of CConsole that go with it. Declarations only.
++    typedef std::map<CCharString, CCountedPointer<CConsoleInputBase> > TInputsMap;
++    TInputsMap RegisteredConsoleInputs;         // +0x40
++    void SetHelpBarString();                                                                          // 0x009EB2C0
++    CConsoleInputBase* GetRegisteredConsoleInput(const CCharString& name);                            // 0x009EB220
++public:
++    void SendMessageToUser(const CCharString& message);                                               // 0x009EB260
++    static void FABLE_FASTCALL ConsoleConsoleListContainingString(CConsole&, const std::vector<CGenericVar>&);   // 0x009EB590
++private:
++#else
+     unsigned char RegisteredConsoleInputs[0xC]; // +0x40 TInputsMap
++#endif
+     unsigned char CommandLineHistory[4];        // +0x4C STLport list
+     void* VisibleHistoryStart;       // +0x50 STLport list iterator
+     void* VisibleHistoryFinish;      // +0x54 STLport list iterator
+diff --git a/rebuild/include/engine/CConsoleCommandBase.h b/rebuild/include/engine/CConsoleCommandBase.h
+index 6eccdba..5ead89f 100644
+--- a/rebuild/include/engine/CConsoleCommandBase.h
++++ b/rebuild/include/engine/CConsoleCommandBase.h
+@@ -65,6 +65,11 @@ public:
+ protected:
+ #endif
+ private:
++#ifdef FABLE_RETAIL_CCONSOLEINPUTBASE_FRIEND_CCONSOLE
++    // Opt-in (rows 0x009EB2C0, 0x009EB590). A PDB does not record friends. In both PDBs GetHelp and GetName are protected and CConsole does not derive
++    // from this class, yet CConsole::SetHelpBarString calls GetHelp (slot 4, 0x009EB3D8) and the list command 0x009EB590 reads Name.
++    friend class CConsole;
++#endif
+     CCharString Name;
+ };
+ class CConsoleCommandBase : public CConsoleInputBase {
+diff --git a/rebuild/include/engine/CConsoleCommandLine.h b/rebuild/include/engine/CConsoleCommandLine.h
+index 01f75d3..eb0ab28 100644
+--- a/rebuild/include/engine/CConsoleCommandLine.h
++++ b/rebuild/include/engine/CConsoleCommandLine.h
+@@ -29,6 +29,13 @@ private:
+     void SetString(const CCharString& string) { CurrentEntry = string; CursorPosition = string.GetLength(); }
+     void Reset() { CurrentEntry = ""; UserEntry = false; CursorPosition = 0; }
+ #endif
++#ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_GETSTRING
++    // Opt-in (row 0x009EB2C0 CConsole::SetHelpBarString): all three PDBs ?GetString@CConsoleCommandLine@@ABE?AVCCharString@@XZ (private; CConsole is the
++    // caller, so a friend). lib_console2.cpp 383-385 in FableWin.pdb: an ordinary function there; Fable.exe has it expanded in
++    // SetHelpBarString (0x009EB2C8..0x009EB2D0) and holds no copy of its own. No layout change.
++    friend class CConsole;
++    CCharString GetString() const { return CurrentEntry; }
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(16, sizeof(CConsoleCommandLine)==0x10);
+ #ifdef FABLE_RETAIL_CCONSOLECOMMANDLINE_CTOR_BODIES
+diff --git a/b/rebuild/include/engine/CEngineInternalPrimitiveWeaponTrail.h b/rebuild/include/engine/CEngineInternalPrimitiveWeaponTrail.h
+new file mode 100644
+index 0000000..1a13541
+--- /dev/null
++++ b/rebuild/include/engine/CEngineInternalPrimitiveWeaponTrail.h
+@@ -0,0 +1,25 @@
++#ifndef FABLE_ENGINE_CENGINEINTERNALPRIMITIVEWEAPONTRAIL_H
++#define FABLE_ENGINE_CENGINEINTERNALPRIMITIVEWEAPONTRAIL_H
++// Ego_r.pdb and FableWin.pdb class record of CEngineInternalPrimitiveWeaponTrail, all members public in both. The offsets are retail's: the two arrays
++// take 12 bytes each there (16 in Ego_r.pdb). Class table 0x012A6B24. The destructor is compiler-generated in both records, so it is not declared
++// (0x00BCDE40, deleting form 0x00BCDE20). FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED and what it needs come from the row.
++#include "engine/CEngineInternalPrimitiveBase.h"
++#include "engine/CArray.h"
++#include "engine/C3DVector.h"
++#include "engine/CEnginePrimitiveWeaponTrail.h"
++class CEngineInternalPrimitiveWeaponTrail : public CEngineInternalPrimitiveBase {
++public:
++    CEngineInternalPrimitiveWeaponTrail();
++    virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);    // 0x00BCD660
++    CEnginePrimitiveWeaponTrail::EWeaponTrailType TrailType;    // +0x48
++    unsigned long GraphicIndex;                                 // +0x4C
++    unsigned long GraphicFrame;                                 // +0x50
++    unsigned char Alpha;                                        // +0x54
++    float SkipPoints;                                           // +0x58
++    CArray<CArray<C3DVector> > Trail;                           // +0x5C
++    CArray<float> TrailElementCreationTime;                     // +0x68
++    float CurrentTime;                                          // +0x74
++    float FallOffTime;                                          // +0x78
++};
++FABLE_STATIC_ASSERT(sizeof(CEngineInternalPrimitiveWeaponTrail) == 0x7C);
++#endif
+diff --git a/rebuild/include/engine/CGenericVar.h b/rebuild/include/engine/CGenericVar.h
+index 744a83b..ba8b925 100644
+--- a/rebuild/include/engine/CGenericVar.h
++++ b/rebuild/include/engine/CGenericVar.h
+@@ -23,6 +23,9 @@ public:
+     bool ReadFromParser(class CStringParser&);
+ #else
+     virtual ~CGenericVar();
++#endif
++#if defined(FABLE_RETAIL_CGENERICVAR_READFROMPARSERAS) && !defined(FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29)
++    bool ReadFromParser(class CStringParser& parser);                      // 0x00A64360, all three PDBs (public)
+ #endif
+     float GetFloat() const { return ValFloat; }
+ #ifdef FABLE_RETAIL_CGENERICVAR_GETULONG
+@@ -51,6 +54,15 @@ public:
+     bool GetBool() const { return ValBool; }
+ #endif
+ protected:
++#ifdef FABLE_RETAIL_CGENERICVAR_READFROMPARSERAS
++    // Opt-in (rows 0x00A64230, 0x00A64360): the five protected readers, one per type, as all three PDBs have them. ReadFromParserAsString is
++    // inline in 0x00A64360 and has no address of its own; it needs FABLE_RETAIL_CSTRINGPARSER_READQUOTED. The others are declarations only.
++    bool ReadFromParserAsFloat(class CStringParser& parser);               // 0x00A641A0
++    bool ReadFromParserAsBool(class CStringParser& parser);                // 0x00A64230
++    bool ReadFromParserAsSLONG(class CStringParser& parser);               // 0x00A640D0
++    bool ReadFromParserAsULONG(class CStringParser& parser);               // 0x00A64130
++    bool ReadFromParserAsString(class CStringParser& parser);
++#endif
+     EGenericVarType Type;
+     CCharString ValString;
+     long ValSLONG;

@@ -2491,10 +2491,10 @@ index abc5b316b1..4caf8519d0 100644
 -} // namespace NDisplayView
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp b/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp
-index 6ae4c311a9..7613f781bb 100644
+index 6ae4c311a9..f58918b66a 100644
 --- a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp
 +++ b/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp
-@@ -1,47 +1,12 @@
+@@ -1,47 +1,19 @@
 -// NDisplayView::CView3DThirdPerson::CView3DThirdPerson() -- inlined CView3DBase constructor (its vtable, cleared target/flags, the display engine's camera manager at +4), then this class's vtable
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x0069E940, length 64 bytes.
 -// Callees: CViewBase::GetDisplayEngine @ 0x00640030 (a `__fastcall` member that reads the global engine
@@ -2505,7 +2505,16 @@ index 6ae4c311a9..7613f781bb 100644
 -// then the body `m_pCameraManager = GetDisplayEngine()->m_2c` -- and the derived class adds only its vtable.
 -// No engine header for the NDisplayView classes; the layout is modelled from the stores.
 -namespace NDisplayView {
--
++// NDisplayView::CView3DThirdPerson::CView3DThirdPerson() -- the base constructor stands expanded: no camera movement yet, the 3D engine of the display engine
++// Leaf: ??0CView3DThirdPerson@NDisplayView@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E940, 50 bytes. Class tables: 0x0125C7E0 (CView3DBase), then 0x0125C7F8 (CView3DThirdPerson).
++// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++// Callee: NDisplayView::CViewBase::GetDisplayEngine 0x00640030.
++#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR
++#define FABLE_RETAIL_CDISPLAYENGINE_GET3DENGINE
++#include "engine/NDisplayView_CView3DThirdPerson.h"
++#include "engine/CDisplayEngine.h"
+ 
 -struct CDisplayEngine {
 -    unsigned char _pad00[0x2c];
 -    void*         m_pCameraManager;           // +0x2c
@@ -2538,21 +2547,17 @@ index 6ae4c311a9..7613f781bb 100644
 -
 -CView3DThirdPerson::CView3DThirdPerson()
 -    : CView3DBase()
-+// NDisplayView::CView3DThirdPerson::CView3DThirdPerson() -- the base constructor stands expanded: no camera movement yet, the 3D engine of the display engine
-+// Leaf: ??0CView3DThirdPerson@NDisplayView@@QAE@XZ
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x0069E940, 50 bytes. Class tables: 0x0125C7E0 (CView3DBase), then 0x0125C7F8 (CView3DThirdPerson).
-+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
-+// Callee: NDisplayView::CViewBase::GetDisplayEngine 0x00640030.
-+#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR
-+#define FABLE_RETAIL_CDISPLAYENGINE_GET3DENGINE
-+#include "engine/NDisplayView_CView3DThirdPerson.h"
-+
-+NDisplayView::CView3DThirdPerson::CView3DThirdPerson()
++// The base constructor, written in the same file (display_view_3d.cpp, lines 25 to 27 by FableWin.pdb); Fable.exe has no copy of its own, so it is inline here.
++inline NDisplayView::CView3DBase::CView3DBase()
  {
++    PEngine = &GetDisplayEngine().Get3DEngine();
  }
--
+ 
 -}
 \ No newline at end of file
++NDisplayView::CView3DThirdPerson::CView3DThirdPerson()
++{
++}
 diff --git a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0.cpp b/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0.cpp
 index f8a5aca20d..2c1ee8e377 100644
 --- a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0.cpp
@@ -3187,16 +3192,3 @@ index 859ee1f5cc..6f7c1e88af 100644
 -
 -class CBaseClassNonCopyable {
 -protected:
--    virtual ~CBaseClassNonCopyable();                                       // 0x0099A300
--};
--
--class CThing;
--#define FABLE_RETAIL_CINTELLIGENTPOINTER
--#include "engine/CIntelligentPointer.h"
--
--namespace std {
--struct __false_type { __false_type() { } };
--template <class _Tp> class allocator {
--public:
--    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
--};

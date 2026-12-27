@@ -7,6 +7,7 @@
 004d559d	CTCInGameMenu	Alloc	Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; the factory of the component for the registry; the compiled name of the row is ?Alloc@CTCInGameMenu@@SIPAVCTCBase@@AAVCThing@@@Z
 005da6a0	CTCWeapon	CTCWeapon	Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; the component of a thing: not loaded, never aimed, nothing killed, not wielded; the compiled name of the row is ??0CTCWeapon@@AAE@AAVCThing@@@Z
 005dae20	CTCWeapon	`scalar_deleting_destructor'	Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; slot 0 of the class table 0x012554FC; the compiled name of the row is ??_GCTCWeapon@@UAEPAXI@Z
+005dae40	=flags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3 /EHsc
 005e9800	CTCQuestCompletionUI	`scalar_deleting_destructor'	Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; slot 0 of the class table 0x0125589C; the compiled name of the row is ??_GCTCQuestCompletionUI@@UAEPAXI@Z
 0069e870	NDisplayView::CView3DBase	UpdateCameraMovementInfo	Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; the current camera becomes the last one; from the third update on the movement is known; the compiled name of the row is ?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@IAEXABVCCamera@@@Z
 006a91d0	CInputProcessControlSpirit	`scalar_deleting_destructor'	Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb; slot 0 of the class table 0x0125D110; the compiled name of the row is ??_GCInputProcessControlSpirit@@UAEPAXI@Z
