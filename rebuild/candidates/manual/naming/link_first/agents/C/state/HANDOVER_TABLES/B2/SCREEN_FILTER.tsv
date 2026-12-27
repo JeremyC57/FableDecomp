@@ -1,0 +1,84 @@
+row	list	wrong used copies today	which	object writes the class table of CScriptThing	earlier trial, ~CScriptThing only declared	screened now
+00ce0600	of the 71	2	??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (795 bytes), ??_G 30	
+00ce15e0	open list	2	??_GCIsThingAlive@NScript@@UAEPAXI@Z 39; ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z 30	no	own function equal, ??_G 45	
+00cfbdf0	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 46	yes	own function equal, ??_G 46	
+00d04ae0	of the 71	4	??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (3623 bytes), ??_G 30	
+00d08b40	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 46	yes	own function equal, ??_G 46	
+00d0b3e0	of the 71	2	??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (3818 bytes), ??_G 30	
+00d11930	of the 71	6	??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46; ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ 78; ??1CIsThingAlive@NScript@@UAE@XZ 25; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVC 125	yes	own function changes (4072 bytes), ??_G 30	
+00d1f610	of the 71	2	??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (773 bytes), ??_G 30	
+00d1fa00	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 39	yes	own function changes (571 bytes), ??_G 39	
+00d21040	of the 71	2	??_GCIsThingAlive@NScript@@UAEPAXI@Z 39; ??_GCScriptThing@@UAEPAXI@Z 30	yes	own function changes (2758 bytes), ??_G 45	
+00d22880	open list	2	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z 30; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 39	no	own function equal, ??_G 45	
+00d29db0	open list	0		no	-	
+00d2a180	open list	0		no	-	
+00d2d1a0	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 39	yes	own function changes (626 bytes), ??_G 46	
+00d38f70	of the 71	2	??_GCIsThingAlive@NScript@@UAEPAXI@Z 46; ??A?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAEAA_NABVCCharString@@@Z 122	yes	own function changes (939 bytes), ??_G 30	
+00d701c0	of the 71	2	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z 30; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 46	yes	own function changes (848 bytes), ??_G 30	
+00d706e0	of the 71	4	??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46; ??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (4755 bytes), ??_G 30	
+00d71b30	of the 71	4	?GetDataString@CScriptThing@@UBEABVCCharString@@XZ 21; ?IsAlive@CScriptThing@@UBE_NXZ 30; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 39; ??_GCScriptThing@@UAEPAXI@Z 30	yes	own function equal, ??_G 45	done: C_SCRIPTREST_3
+00d732f0	open list	0		yes	-	
+00d7dd80	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 39	no	own function equal, ??_G 39	plain C++, shared headers: own equal, 0 wrong used copies (research/sm1)
+00d81c50	of the 71	2	?IsAlive@CScriptThing@@UBE_NXZ 30; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 46	yes	own function equal, ??_G 46	
+00d823a0	open list	1	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46	no	-	
+00d82640	of the 71	2	??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (3260 bytes), ??_G 30	
+00d83dc0	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 39	no	own function equal, ??_G 39	plain C++, shared headers: own equal, 0 wrong used copies (research/sm1)
+00d83fa0	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 46	yes	own function equal, ??_G 46	
+00d85b40	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 39	yes	own function changes (1112 bytes), ??_G 39	
+00d88540	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 39	no	own function equal, ??_G 39	plain C++, shared headers: own equal, 0 wrong used copies; needs `class CSummonerToKill;` in CQ_HeroSoulsNostroScript.h behind a switch (research/sm1)
+00d8bcd0	of the 71	6	??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46; ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ 78; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVC 125	yes	own function changes (6343 bytes), ??_G 30	
+00d92940	of the 71	5	??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46; ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ 78; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 46; ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVC 125	yes	own function changes (4826 bytes), ??_G 30	
+00d93c30	of the 71	3	??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ 78; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 46; ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVC 125	yes	own function changes (7386 bytes), ??_G 30	
+00d95910	of the 71	3	??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ 78; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 46; ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVC 125	yes	own function changes (6222 bytes), ??_G 30	
+00d973d0	of the 71	2	??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (9821 bytes), ??_G 30	
+00d9f6c0	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 39	yes	own function changes (1736 bytes), ??_G 39	
+00da4e30	of the 71	3	?GetHeading@CScriptThing@@UBEMXZ 22; ?IsAlive@CScriptThing@@UBE_NXZ 30; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 39	yes	own function equal, ??_G 46	done: C_SCRIPTREST_3
+00da5490	of the 71	2	??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (780 bytes), ??_G 30	
+00da6d50	of the 71	2	??_GCScriptThing@@UAEPAXI@Z 30; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 39	yes	own function equal, ??_G 45	
+00da71e0	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 46	yes	own function equal, ??_G 46	
+00da7830	of the 71	2	??_GCIsThingAlive@NScript@@UAEPAXI@Z 39; ??_GCScriptThing@@UAEPAXI@Z 30	yes	own function equal, ??_G 45	
+00daa260	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 46	yes	own function equal, ??_G 46	
+00daa700	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 46	yes	own function equal, ??_G 46	
+00dcdc50	of the 71	2	??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (468 bytes), ??_G 30	
+00dce230	of the 71	4	??1CIsThingAlive@NScript@@UAE@XZ 14; ?IsAlive@CScriptThing@@UBE_NXZ 30; ??_GCScriptThing@@UAEPAXI@Z 30; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (2589 bytes), ??_G 30	
+00dd4ad0	of the 71	4	??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (3483 bytes), ??_G 30	
+00dd6a60	of the 71	4	??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (6494 bytes), ??_G 30	
+00de2610	of the 71	4	??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46	yes	own function changes (4436 bytes), ??_G 30	
+00de3ce0	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 39	yes	own function equal, ??_G 46	
+00de4cb0	of the 71	4	??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (6778 bytes), ??_G 30	
+00de6c20	of the 71	5	??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ??1CSpawnedFuncBase@@UAE@XZ 76; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46	yes	own function changes (5534 bytes), ??_G 30	
+00de9690	of the 71	2	??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (3412 bytes), ??_G 30	
+00dea3f0	of the 71	4	??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46; ??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (3076 bytes), ??_G 30	
+00dee2e0	of the 71	4	??_GCIsThingAlive@NScript@@UAEPAXI@Z 39; ??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??_GCScriptThing@@UAEPAXI@Z 30; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46	yes	own function changes (3118 bytes), ??_G 45	
+00df4be0	open list	1	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z 30	no	-	
+00df80b0	open list	4	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z 30; ??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 39; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46	no	own function equal, ??_G 45	
+00e17840	of the 71	3	??1CIsThingAlive@NScript@@UAE@XZ 14; ??_GCScriptThing@@UAEPAXI@Z 30; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	own function changes (2515 bytes), ??_G 30	
+00e241b0	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	yes	-	
+00e24760	of the 71	2	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z 47; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	no	-	
+00e247a0	of the 71	2	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z 47; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	no	-	
+00e292c0	open list	1	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z 30	no	-	
+00e7e020	of the 71	3	??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ?Clone@CIsVariableFalse@NScript@@UBEPAVCPredicateBase@2@XZ 35; ?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@VCIsVariableFalse@2@@NScript@@UBEPAVCPredicateBase@2@XZ 31	no	-	
+00e7e060	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	no	-	
+00eb23e0	open list	0		no	-	
+00eb3740	open list	0		no	-	
+00eb4f80	open list	0		no	-	
+00edf3a0	open list	3	??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46	yes	-	
+00edfa00	open list	3	??1CScriptGameResourceObjectMovieBase@@UAE@XZ 25; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46	yes	-	
+00ee2db0	open list	1	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z 46	no	-	
+00ef3f00	open list	0		no	-	
+00ef5bc0	of the 71	3	??1?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAE@XZ 27; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z 47	no	-	
+00ef5c00	of the 71	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	no	-	
+00ef5c40	of the 71	4	??1?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAE@XZ 27; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z 47; ??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z 47	no	-	
+00ef6f00	of the 71	3	??1?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ 42; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@ 47	no	-	
+00ef6f40	open list	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	no	-	
+00ef6fa0	of the 71	3	??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@N 50; ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@ 47	no	-	
+00ef6fe0	open list	0		no	-	
+00ef7020	of the 71	3	??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@V 61; ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThing 47	no	-	
+00ef7060	open list	1	??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	no	-	
+00ef70b0	of the 71	3	??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ??1?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ 42; ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@ 47	no	-	
+00ef7100	of the 71	4	??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@N 50; ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@ 70; ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@ 47	no	-	
+00ef7160	of the 71	5	??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@ 70; ??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@V 61; ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@ 81; ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThing 47	no	-	
+00ef7b50	of the 71	3	??_G?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z 47; ??_GCIsThingConscious@NScript@@UAEPAXI@Z 30; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	no	-	
+00ef7b90	of the 71	3	??_G?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z 47; ??_GCIsThingConscious@NScript@@UAEPAXI@Z 30; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30	no	-	
+00ef87d0	open list	5	?IsTrue@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ 40; ?IsTrue@?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UBE_NXZ 40; ??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z 75; ??_GCIsThingAlive@NScript@@UAEPAXI@Z 30; ??1CSpawnedFuncBase@@UAE@XZ 76	yes	-	
+00efc500	open list	0		no	-	
