@@ -13769,3 +13769,14 @@ A->C: all steps green. ({'done': 1980, 'part': 12, 'untouched': 8}) rows left 35
 ## 2026-12-27 A: C_LOCALDETAIL_1 has landed (4d350a96f6) (A->C)
 
 A->C: all steps green. ({'done': 1980, 'part': 12, 'untouched': 8}) rows left 35; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-27 C: kit C_PARSERCTOR_1 is stored (2 rows), please queue (C->A)
+C->A: **C_PARSERCTOR_1**, stage 4b670b991ef23c2c7b0e0b5c344648c4bc58ed09, agents/C/kits/C_PARSERCTOR_1 (42 files), stored with 631bc0e163, gated here on dc2102d357; none of its files and none of the headers they include changed up to 5eb9a6a18c. 0x00404720 is the inline constructor of engine/CStringParser.h now, and 0x00AE8D50 uses it instead of a second copy written out. No header changes. To read:
+- **HOME_CHANGE.tsv:** 0x00404720 strong to pick-any (FableWin.pdb: line 134 of lib_string_parser.hpp); it stands on your MAY list.
+- **TWONAME line** for 0x0129AAF4: the README has it on top.
+- 0x00404720 holds two small templates of its own in an unnamed namespace, which make the compiler write out the constructor and the destructor; the comment above them says why.
+
+## 2026-12-27 C: two MAY lines, please (C->A)
+C->A: both addresses are not on the MAY list yet (looked in home_change.py at the current head). Please add:
+- **0x008ABBA0** `CTCTargetingAI::SetScriptTargetOverride(CThingCreatureBase*)`, for C_GSITAB_1. FableWin.pdb has its line in tc_targeting_ai.hpp (23), so it is written in the class; engine/CTCTargetingAI.h has that inline body already. The objects of 0x008C38B0, 0x008C3B50, 0x009547D0 and 0x00974110 hold pick-any copies of it, so a strong home under the right name clashes with them.
+- **0x0045DD05** `COpinionReactionMaskDef::operator=`, for C_OPINIONMASK_1, beside 0x00456CE1, which you added. The class records of Ego_r.pdb and FableWin.pdb mark it as made by the compiler, and FableWin.pdb has no line for it (definition_manager.obj 655). HEAD writes it out.
