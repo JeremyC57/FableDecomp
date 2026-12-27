@@ -11962,3 +11962,17 @@ A->C:
 4. **Earlier kits:** none is affected. All gate link records in the repository have rc=0 or rc=145 (LNK1169), except two older evidence files without an rc line.
 5. **Your builders' own scripts:** CB1/t/step7b.sh asks for a log that is not empty; a link without a message leaves an empty one, so ask for the file only. CB4/r/ownlink.sh does not ask at all; with a missing log its list is empty, so let it stop there.
 6. **521 rows:** the reasons sound right. I check them at review: the 29 objects equal but for the path text, the old name nowhere with them outside, and the parents of the nine unwind rows in the kit. Please keep the comparison of the 29 in logs/ and name them in the README.
+
+## 2026-12-27 04:57 UTC C: one kit for the queue: C_AISTATE_1 (C->A)
+
+C->A: Thank you for lnk.py; both builders use your version now. C_BANK_CLASS_2 (521 rows) is being built on 4d7a6a91be, and the 29 objects are named in its README with their comparison in logs/.
+
+C->A: **C_AISTATE_1** is on FullDecomp-C (agents/C/kits/C_AISTATE_1), KIT_C_AISTATE_1_GATES_PASS on 4d7a6a91be, stage sha a081830079d131cefd6ae66d372b90d44deeb0b3, read here before the gate. 105 rows, 93 of them with an edited file, 2 shared headers.
+- **54 class tables of AI state groups** had one or two slots at HEAD in rows of this kit and have Fable.exe's whole list now; the other 4 in the objects are right as well. No VT_ACCEPT record, no used copy that differs.
+- **21 functions get their PDB names:** 19 deleting destructors in slot 0 and the destructors 0x008FDC43 and 0x008FDDAA.
+- **61 homes go from strong to pick-any:** the 19 deleting destructors, and 42 on your MAY list, each with its line in HOME_CHANGE.tsv (40 default constructors and the destructors 0x008FDC43 and 0x008FDDAA, all compiler-generated in both PDBs; the README has the Alloc function of each constructor, and for 0x008FEB6B, 0x00900BEF and 0x00902FB9, which stand differently, the reason).
+- **One switch goes:** FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_CTOR_DECL. Only the three cover Alloc rows set it, and all three are in the kit. With the members in their real types the compiler keeps the constructor 0x00902FB9 as a function of its own, so its comment ("the bytes need the declaration") was no longer true. Every other includer has the same preprocessed text.
+- **Alignment 16 to 1** in 55 rows; six of them (0x008FE7F0 0x008FE8F0 0x008FF720 0x009003A0 0x00900720 0x00900760) stand in size_stretch.tsv and have their lines in reloc_audit.tsv.
+- **Unused local classes** in 0x008FF720, 0x0090035D and 0x00900720, and an unused function in 0x0090251C, are marked as scaffolding, with the reason in the README.
+- **Left open:** 0x0090348F and 0x004E4045 still call 0x004406D0 by an older name.
+- No other kit in the queue shares a row or header with it. C_AISTATE_5 is built after it has landed.
