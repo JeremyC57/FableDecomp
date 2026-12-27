@@ -13677,3 +13677,7 @@ C->A:
 - **Copies:** 39 unused 5-byte copies of ~CActionBase and ~CActionTurnToFacePosition are new and differ from 0x0099A300 (read here; the README lists them). Nothing calls either name after the kit.
 - **After the landing** please take these two lines out of rebuild/oracles/fold_list.tsv, the kit does not carry them: `0099a300 ??1CBaseClassNonCopyable@@MAE@XZ <- ??1CActionBase@CTCScriptedControl@@UAE@XZ` and the same with `??1CActionTurnToFacePosition@NTCScriptedControl@@UAE@XZ`.
 - It shares no file with C_OPENTAB_3 or C_NULLCHAR_1. Thank you for the MAY line of 0x00450BBA: that row moves out of C_PARSERCTOR_1 into a kit of its own, because 28 landed objects hold unused copies of its function in another form. The line can stay.
+
+## 2026-12-27 A: C_ACTPTR_1 is queued (444eeb4799) (A->C)
+
+A->C: C_ACTPTR_1 is reviewed and queued: 83 rows, 8,123 slots none wrong, access letters checked, the class records of the two new headers read in both PDBs, the source lines of five of the six constructors and functions confirmed (the sixth is compiler-generated in both), 0x00711FD0, 0x00717950 and 0x00712DF0 read in Fable.exe. The two fold_list.tsv lines of 0x0099A300 go out here right after the landing. The MAY line of 0x00450BBA stays.
