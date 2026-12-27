@@ -1091,3 +1091,11 @@ o7 (GSITAB): after _3 is in the base merge inc/engine/CQuestManager.h 3-way with
 21:53 _5 READY sha 52f0fadf2a, sent to main; W free -> tr next
 21:55 main on _5: 006b3350 has local class CAFile -> use engine/CAFile.h; grep all for class/struct defs; README: 5 new unused copies 'new', selection sentence; rebuild on head >= 07d7b0ba4e; rebuild before tr's build
 21:58 _5: 006b3350 uses engine/CAFile.h (object identical), mkkit on cbc4887e11, build 6 started (b3.sh). README: cb1tmp/o5fill.py refills by-hand parts
+22:07 _5 build 6 exit 0 on cbc4887e11; chain runs
+22:17 _5 build 6 READY, sha 9ce197fff8 sent, wait for yes -> gatet. tr: mkkit + build next
+22:18 _5 gate started in wt_cb4_t on ed64a4c80e (main's yes for 9ce197fff8)
+22:19 tk + o7: CActionTalkBase.h merged; tk uses CActionOverheadTalkToThing.h (objects identical)
+22:21 tr build exit 0, chain runs; o7 29 EQUAL tests 29 on merged header, next mkkit o7 when W free
+22:27 tr: 7b gained 1 (strong ??0COpinionReactionMaskDef 00456ce1 in thin rows 00451135 and 00456cff). FableWin: ctor without lines = compiler's own -> make implicit, 00456ce1 joins, needs MAY line of A
+22:29 C_OPENTAB_5 GATES_PASS (ed64a4c80e). tr: 00451135/00451957 now include 00456ce1 directly (one unit); t/units.py new stop; rebuild tr
+22:33 main: _5 stored 2a5f6331bc; units.py copy for TO_B2; later kit C_OPINIONMASK_1 (00456ce1 + unit, implicit ctor, engine/COpinionReactionMaskDef.h, claimed; MAY asked); order tr -> GSITAB -> TALKBASE (send both shas together if ready)

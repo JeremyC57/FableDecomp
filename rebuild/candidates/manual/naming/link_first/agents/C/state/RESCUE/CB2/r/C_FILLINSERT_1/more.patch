@@ -1,3 +1,38 @@
+diff --git a/rebuild/include/engine/C3DVector.h b/rebuild/include/engine/C3DVector.h
+index a140aac..61e549d 100644
+--- a/rebuild/include/engine/C3DVector.h
++++ b/rebuild/include/engine/C3DVector.h
+@@ -1057,4 +1057,30 @@ template<> inline void vector<C3DVector>::push_back(const C3DVector& x)
+ #endif
+ #endif
+ 
++#ifdef FABLE_RETAIL_C3DVECTOR_VECTOR_RESIZE_OUTOFLINE
++// Opt-in (row 0x00A91640): vector<C3DVector>::resize(n, x) called out of line, its home is 0x0075C040, while the file's other vectors keep
++// their inline resize. The texts are STLport's (_vector.h) with their inlining written down: erase(first, last) is expanded in resize, and
++// __copy is a call to its own function. With them the copy of resize equals the home. Fidelity: scaffolding, not retail.
++#include "stlport/fable_containers.h"
++namespace std {
++template<> C3DVector* __fastcall __copy(C3DVector* first, C3DVector* last, C3DVector* result, const random_access_iterator_tag&, int*);
++template<> FABLE_FORCEINLINE C3DVector* vector<C3DVector>::erase(C3DVector* first, C3DVector* last)
++{
++    this->_M_finish = __copy(last, this->_M_finish, first, random_access_iterator_tag(), (int*)0);
++    return first;
++}
++#ifdef _MSC_VER
++template<> inline __declspec(noinline) void vector<C3DVector>::resize(size_type n, const C3DVector& x)
++#else
++template<> inline void vector<C3DVector>::resize(size_type n, const C3DVector& x)
++#endif
++{
++    if (n < size())
++        erase(begin() + n, end());
++    else
++        _M_fill_insert(end(), n - size(), x);
++}
++}
++#endif
++
+ #endif
 diff --git a/b/rebuild/include/engine/CEngineInternalPrimitiveWeaponTrail.h b/rebuild/include/engine/CEngineInternalPrimitiveWeaponTrail.h
 new file mode 100644
 index 0000000..1a13541
