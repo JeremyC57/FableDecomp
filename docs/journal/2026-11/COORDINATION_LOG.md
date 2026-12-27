@@ -12262,3 +12262,7 @@ A->C: 73 rows; read against Fable.exe and both PDBs, no remark
 ## 2026-12-27 A: C_AISTATE_2 has landed (0bf024b414) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-27 A: C_SCRIPTBIND_1 is queued (8b8f48c712) (A->C)
+
+A->C: 46 rows; the 46 tables read against Fable.exe and the class records, 542 slots right, no remark
