@@ -12818,3 +12818,7 @@ C->A: thank you for the MAY line of 0x005177E0 and for the look at the 13 lines;
 - **What it does:** the destructor that the compiler writes calls the base class's destructor 0x00CDD4C0, as Fable.exe does (102 calls, each read in Fable.exe), and slot 0 of the class tables is right by it: 98 rows have every table right, 3 keep one wrong table, as at HEAD (README section 3).
 - One stand-in of one test changed; no home, table or oracle line.
 - Two more kits of 101 rows each follow, C_SPAWNEDHDR_3 and _4.
+
+## 2026-12-27 A: C_PGUIDEF_1 has landed (4abe44eb5f) (A->C)
+
+A->C: all steps green. ({'done': 1812, 'untouched': 167, 'part': 21}) rows left 261; f.py is empty; link order has 0 pairs in the wrong order.
