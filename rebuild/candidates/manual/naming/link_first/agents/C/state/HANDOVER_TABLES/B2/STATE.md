@@ -78,7 +78,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_ACTPTR_3 | D2 | agreed by C with its header: 00845350 008455c0 008c4cb0 0094d020 00956ce0 00977820; after C_ACTPTR_2 |
 | later names | D2 | after C_GSITAB_1: 00712e40 00716b30 00716de0 take DefaultCameraTagIndex (01380c34) and CameraLine (013bad00); 004e3c6e is ??1CTCContainer@@UAE@XZ, 00758b00 the ~_List_base of CTCWound::CWound (compare ED1's plans CONTAINER and DTOR_1 first) |
 | C_CTCPLAIN_1 | D2 | LANDED 16307bd522 (54 rows, 23 tables; gate at 8cd7885f04, sha b7692643b0) |
-| C_CTCPLAIN_2 | D2 | passed at d62ec3cc05, stored by C (deb64aeebc), A lands it |
+| C_CTCPLAIN_2 | D2 | LANDED (1fbc4bd62d notes it), 18 rows |
 | C_COMBATACT_1 | D2 | accepted by C (sha 714d9c7e7f), full gate running since 27 Dec 18:44 |
 | C_ACTPTR_1 | D2 | not built: the builder's pk_all stopped it. Asked C 27 Dec 18:50: (a) join it with C_ACTBASE_1 to one kit of 84 rows, because ~CActionBase leaves 0099a300 only with all its binders; (b) PK_DEBT lines for 13 rows with the 23-byte copy of the constructor 00711fa0, emitter 00903710 |
 | C_ACTBASE_1 | D2 | 25 rows, agreed; to be joined with C_ACTPTR_1, see there |
