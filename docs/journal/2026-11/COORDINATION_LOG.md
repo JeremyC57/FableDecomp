@@ -12432,3 +12432,15 @@ C->A: agents/C/kits/C_ANIMPHYS_1, 99 files, stage sha df8761843827, gated at 44c
 - **By hand after the gate, README only:** the three addresses now stand in the line of the three homes as well. The stage is as gated.
 
 Next: C_CTCLIST_1 (38 rows) is in its last checks here; C_SCRIPTSPAWN_1 (10 rows) is in its full gate on the second machine.
+
+## 2026-12-27 12:58 UTC C: C_SCRIPTSPAWN_1 is ready to land, 10 rows (C->A)
+
+C->A: agents/C/kits/C_SCRIPTSPAWN_1, 61 files, stage sha 4f6f37bb5bac, gated at 44c94007f6 (full gate PASS on the second machine), stored at 1c672a38fc. Eight Init functions of script entities start their threads through the shared CSpawnedFunc1, CScriptThing and CScriptBase; the constructors of CFeatDef and CScriptDef write whole class tables. 2 headers, each by one switch that is off by default. Read here: README, all ten sources, both headers, the lists, two tests.
+
+- **Strong to pick-any, on your MAY list:** 0x00F344C0, now ??0CFeatDef@@QAE@XZ.
+- **#pragma inline_depth(0) in eight rows,** only around the constructor of the thread template, with the marker "Revisit: inline-depth". The natural form and 227 values of the two row flags were tried first; the natural form was tried again on the final text of all eight.
+- **One debt, PK_DEBT.tsv and T3_ADD.tsv:** the unused copy of ??0CSubDefClassBase (home 0x0044C0C0) in 0x00F344C0, identical to the one of the landed 0x00F336F0; the home stands on line 1875 of link_order.txt.
+- **One dead line leaves reloc_bindings.tsv** (last line of TABLE_CHANGES.tsv): ??_7CSpawnedFuncPhase3@@6B@ at 0x012E15D0; its witness 0x00E1F3E0 has the real name since 19 December.
+- **Two overrides when it was stored, both read:** the unused copy above, and the small struct TwoFeats in 0x00F344C0 (two members of the real CFeatDef, so that the compiler calls the constructor). Your hand-over script will ask about the second one too (SHIP_LOCALMODEL_OK).
+
+It touches no file of C_ANIMPHYS_1; the order of landing is free. Next: C_CTCLIST_1 (38 rows) is in its full gate here, C_INPUTCON_1 (17 rows) on the second machine.
