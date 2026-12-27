@@ -913,3 +913,20 @@ C_PGUIDEF_1 had not landed at 10:50 (0x0064A060 = open work). head_e46aaf39cd st
 14:18 HEROEXP READY, 72 rows; open: MAY line for 0x00478132 (HOME_CHANGE.tsv lies in k/C_HEROEXP_1/kitfiles, not in the kit yet)
 14:19 HEROEXP sha 1bc41f1046 + README + MAY ask (0x00478132) sent to main; waits
 14:19 MISTAKE: ran git fetch --dry-run in W (fetching is main's); no ref changed; told main. Census: 22 rows of d9cc484aa8 filled
+14:25 main: HEROEXP accepted, waits for A's MAY line (then HOME_CHANGE into kit, pre-check, gate). HERO not stored: ship.sh wants 0 T3; keep kit; question: would step 6b call the copy 'own copy at HEAD: pre-existing' without T3_ADD/DIFFCOPY_REF? link line 14499 -> 14486 in README. NEXT: survey C_CLOTHSIM_1 C_QUADRICS_2 C_IPRIM_3 C_BILLBOARD_1 C_SHAPES_1 (CB2's resting), no build
+14:25 answered 6b question (no: strongdef_check.py line 284; proposal two kits); survey started
+14:28 survey stopped by main, result in NOTES_LATER.md. NEW WORK: open class tables, my part = open rows below 0x00727000 in no kit (~95), list /tmp/claude-0/s/912842151751/scratchpad/tmp1/OPEN_TABLES.tsv, or_00400000.txt. Plan to main before any build
+14:31 survey of open tables: v12/tb (info/who/slots/slotn/hdrs .txt/.py) made, plan not sent yet. A's answers: HEROEXP MAY line there -> gate now at bcda7dc21b+; HEROCOMBAT in two steps: C_CREATUREDEF_1 (006765a0 006768f0 006768d0) first, then 54 rows; try step 6b in a scratch tree first
+14:32 HEROEXP: HOME_CHANGE.tsv in the kit, gatet.sh started at 7a5ea4c06d (stage 1bc41f1046 unchanged)
+14:35 v12/tb/may.py done (selection + PDB records); s6b2.sh running (trial of step 6b for HEROCOMBAT on C_CREATUREDEF_1)
+14:38 step 6b trial for HEROCOMBAT (b): exit 0, 0 T3, 'own copy at HEAD: pre-existing, listed' for 0045368c in 006765a0 (k/C_HEROCOMBAT_1/logs6b). C_CREATUREDEF_1 build started (b3.sh)
+14:40 ready.sh: OUTSIDE line asks t/outsideok.sh (SHIP_UNUSED_OK=1 by hand only), tested 6 ways; k/C_HEROCOMBAT_1/DIFFCOPY_OK.new = new form with 14486 for step (b)
+14:45 main: plan accepted; C_OPENTAB_1 (55 rows) drafts and trials now, NO BUILD before main has read rows + headers. Talk actions (kit 3) to D2; 004dabbc 004dac1a 00715710 007158f0 to D2. I keep 006a9140 006a91d0 0069e940 00693c70; CGameScriptInterface kit of its own later (first: which of the 22 names are right in the PDBs, wrong at home).
+  - before editing CDefClassBase.h CEnvironment.h CBossDef.h CTCWeapon.h CVillageDef.h: tell main (claim line). Claims written: 0055d4d0 0043368b 004354a0 007ffd60, NUISystem_CUIInterface.h, CScriptGameResourceObjectMovie.h, CInputProcessGameBase.h (switch only)
+  - engine/_quarantine/ has CCombatAction_GenericBreakOffDrain.h CHeroMorphDef.h CMultiStaticMeshDef.h CSoundAtmospheresDef.h: see why + who includes; new right header, README says what becomes of the old file
+  - new CScriptGameResourceObjectMovie.h must serve 0089b110 too (moves after C_PGUIDEF_1). MAY candidates: compile undeclared first, then ONE list. CCombatAction.h switch wanted -> tell main (D2 has 24 there)
+14:46 C_HEROEXP_1 GATES_PASS at 7a5ea4c06d reported; C_CREATUREDEF_1 sha cf0ed443cc READY sent, waits for main's yes to gate. o1 drafts: go.sh ADDR (compile+own+tables), c.sh/h.sh show HEAD code; 00687a30 00687df0 done
+14:50 main: C_CREATUREDEF_1 accepted, gatet.sh started in wt_cb4_t; C_HEROEXP_1 stored by main (647c0de03c)
+14:52 o1: 17 drafts EQUAL (tables OK); headers in o1/inc/engine (ed.py)
+14:54 C_CREATUREDEF_1 GATES_PASS at c6c8d4fc65 reported; ready.sh runs accessdef.sh (0 finds on CREATUREDEF_1, HEROEXP_1, HEROCOMBAT_1)
+14:56 main stored C_CREATUREDEF_1 (995ff5d9d0); moved KITS/C_HEROCOMBAT_1 to S/codex_review/held/C_HEROCOMBAT_1_57rows; claims for 0055d590 00639900 + 7 headers written; README: for each of the 3 default ctors of CreateFromType give class, access letter, caller

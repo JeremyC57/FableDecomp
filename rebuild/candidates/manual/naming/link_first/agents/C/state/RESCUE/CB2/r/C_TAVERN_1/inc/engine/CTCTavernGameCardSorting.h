@@ -3,6 +3,7 @@
 // CTCTavernGameCardSorting (account C, 2026-12-27, row 0x007D5AD0, whose object writes the class table 0x0126F5B4, 62 slots): the card game against the clock, on the
 // engine header of its base. Members and names: Ego_r.pdb, FableWin.pdb; retail offsets +0x318 / +0x31C (constructor 0x007D5AD0). The overrides stand at the slots of the
 // table; no new slot. The includer sets the CTCTAVERNGAMECARDBASE switches of engine/CTCTavernGameCardBase.h that its table needs. Declarations only.
+// engine/card_sorting_types.h is the older view of this class, on a CTCTavernGameCardBase of its own; a file includes one of the two, never both.
 #include "rebuild_abi.h"
 #include "engine/CTCTavernGameCardBase.h"
 class CTCTavernGameCardSorting : public CTCTavernGameCardBase {

@@ -7,6 +7,8 @@
 //   CWideString(const wchar_t*) 0x0099B6B0 (L"" 0x0122D70C), CSubtitleRenderer::SetText 0x00492F69, ~CWideString 0x0099B510 (x4), the virtual LeaveGame (slot 30).
 // Data: CTCAIScratchpad::QuitTavernGame 0x013BAE1C, CPlayerGui's PClass 0x013B8790, CMainGameComponent::PMainGameComponent 0x013B86A0.
 // Shape: the quit test runs before the prompt and again inside the expanded SetState(ETGS_WAIT_FOR_OK); VC7.1 merges the two equal exits into the first block.
-// TU: Option S thin row of 0x005EB9E0 FrameUpdate, whose file holds SetState, SetStateAfterOK, FrameUpdate and EnterGame in address order as retail's does. Its local
+// TU: Option S thin row of 0x005EB9E0 FrameUpdate, whose file holds SetState, SetStateAfterOK, SetStateAfterInstructions, FrameUpdate and EnterGame in address order as retail's does. Its local
 //   classes are gone. Included below with no code of its own.
+// Pick-any: ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ (home 0x00485033), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
+// Pick-any: ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ (home 0x0048550C), a speed-mode copy of the unit that nothing calls; the landed 0x005EB9E0 emits the same one.
 #include "../src/compiled/00/5e/CTCTavernGame_FrameUpdate_005eb9e0.cpp"

@@ -661,3 +661,20 @@ READ-ONLY FILES AFTER THE RESTART (12:0x, asked by main):
 14:18:13 main YES 00ae8a80 + CParticleEmitterDatabase.h claimed. README: reason for const = 0x00AE8A80 calls 0x00AE9580 at 0x00AE8B23, 0x00AE89E0 calls 0x00AE9520 at 0x00AE8A4B; name in all three PDBs incl. Ego_d; new self name everywhere, 'named apart' comment out; checks: tests, copies, nine readers of the header, moves; build after PGUIDEF
 14:18:58 go.sh: new step twoname (TWO address without EXPECTED_ADD line stops); NOTES_LATER has the four tavern stand-ins
 14:21:44 TAVERN: 007d5ad0 on new engine/CTCTavernGameCardSorting.h (engine CardBase): EQUAL, table OK (tell main: new header). PSCTAB: tools/chain.sh running (chain.out ends CHAIN_DONE); I stopped two all.sh of mine that ran at once
+14:25:02 main YES: new header CTCTavernGameCardSorting.h claimed; README open work: card_sorting_types.h second view with 31 users -> own kit; comment line in new header naming the older view; nobody includes both. Main waits for PGUIDEF build report
+14:26:00 PSCTAB chain clean (33 rows), queued after PGUIDEF; prekit.ok=2 (only the two NO PAIR lines 00af1b30, 00af1ce0: nearest-row effect, README). TAVERN chain.sh running
+14:31:34 TAVERN sd7: 005eb180 + thin 01229150 (outside the ten) also define SetState strong; trial: SetStateAfterInstructions 536 in the unit, all 5 EQ -> both would join as thin rows: ask main (list + figures)
+14:31:58 asked main: 005eb180 + 01229150 join C_TAVERN_1 (drafts draft/005eb180.cpp, draft/01229150.cpp; unit in e/ has 5 functions)
+14:32:32 main YES: 12 rows, one unit. README: name the four HEAD objects with strong SetState; _$E2 = which static, atexit call address; check _$E neighbours + other thin rows by number; then queue behind PSCTAB. CB1 may build 3 rows between
+14:34:40 TAVERN 12 rows chain clean (tests 12/12, clashes 0, access 0, outside 0). Trial: scope number of no_text_entry (?4?? per PDBs, object has ?5??)
+14:35:01 scope trial NEQ (531/536), reverted; README open point; TAVERN chain again (final texts), then queue
+14:35:54 PGUIDEF PRE6 STOP tracker: 01228b30, 0121a350 standin->agree_std (close with datum 013b8790; right). Asked main: 2 EXPECTED_ADD lines + pre6only. Repair: LEFT OUT 0, RESIDUAL_OK 3, 12 del 13 add
+14:36:22 main YES: PGUIDEF 2 EXPECTED_ADD lines; README sentence names both rows + reason (close with datum; 01228B30 registered by atexit at 0121A350); pre6only, sha. go.sh: stop for _$E rows that close with their datum. Tell main: would older respell_batch (oldpre) have dropped a delete in PGUIDEF?
+14:39:56 go.sh: step eclose (tools/eclose.py) in place, finds exactly 01228b30+0121a350 for PGUIDEF; C_TAVERN_1 chain clean 12 rows, queued after PSCTAB; PGUIDEF pre6only runs
+14:41:15 oldland: extra/OLDLAND/dead_lines.tsv 13 dead (rewitnessed 11, silent 2), 6 stay (4 defined, 2 _$E2)
+14:48:01 PGUIDEF: tracker ok, step 5 stop HasTC copy in 0064ae80 (= HEAD's copy of 00651b04, unused). Asked main: PK_DEBT line; then README sentence + pre6only
+14:48:22 copychk.sh: a copy that differed at HEAD but has other bytes now is NEWDIFF too (0064ae80)
+14:51:01 PGUIDEF: PK_DEBT + T3_ADD line for 0064ae80 (main's yes), README items, pre6only at d9cc484aa8 waits for W.lock; TAVERN unit: IS_THING_ALIVE from engine/ThingAlive.h (retail bytes, draft/unit6.cpp), PKD 8 lines, chain again
+14:53:44 C_TAVERN_1 chain clean (NEW 8 = PKD), queued; PSCTAB built 33+1 rows, pre6 runs
+14:54:05 access_def.py in chain.sh and shaseq.sh; TAVERN 12/12, 0 names
+14:56:57 PSCTAB PRE6 OK 14:56:48, shaseq 34

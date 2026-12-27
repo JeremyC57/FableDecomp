@@ -40,6 +40,7 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
@@ -69,6 +70,9 @@
 #define FABLE_RETAIL_CPLAYERGUI_CLOSE
 #define FABLE_RETAIL_CPLAYERGUI_LF5_FORWARDS
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_CUTSCENEFONT
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
+#define FABLE_RETAIL_NGAMETEXT_GROUPENTRY
 #include "engine/CTavernGameDef.h"
 #include "engine/CDefinitionManager.h"
 // GetSubDef<CTavernGameDef> 0x005ED4A0 (landed, same body): engine/CDefClassBase_GetSubDef.h defines the member template at this point, so
@@ -95,11 +99,9 @@
 #define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCAIScratchpad.h"
-
-template <class T> inline bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    return thing.Get() && !thing->IsDead();
-}
+#include "engine/NGameText_CDataBank.h"
+#define FABLE_RETAIL_IS_THING_ALIVE
+#include "engine/ThingAlive.h"
 
 void CTCTavernGame::SetState(ETavernGameStates state)
 {
@@ -133,6 +135,31 @@ void CTCTavernGame::SetStateAfterOK(CWideString text, CWideString ok_text, ETave
     NoState = ETGS_NONE;
     AltState = ETGS_NONE;
     SetState(ETGS_WAIT_FOR_OK);
+}
+
+void CTCTavernGame::SetStateAfterInstructions(unsigned long instructions, CWideString okText, ETavernGameStates state)
+{
+    if (CTCAIScratchpad::QuitTavernGame) {
+        CTCAIScratchpad::QuitTavernGame = false;
+        LeaveGame();
+        return;
+    }
+    {
+        CCharString sound("TAVERN_GAME_OBJECT_SELECTION_CHANGE");
+        PlaySoundW(sound);
+    }
+    static CWideString no_text_entry(L"Missing text entry");
+    const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();
+    CIVCountedPointer<const NGameText::CGroupEntry> group = bank.GetPGroupEntry(instructions, true);
+    if (!group.IsNull()) {
+        const CArray<long>& entries = group->Entries;
+        for (const long* it = entries.begin(); it != entries.end(); ++it) {
+            CIVCountedPointer<const NGameText::CTextEntry> entry = bank.GetPTextEntry(*it, true);
+            CPlayerGui::Get().GetSubtitleRenderer().SetText(CMainGameComponent::Get()->PeekCutSceneMainFont(), entry->GetText(), L"",
+                                                            okText, L"", 10, 0.0f, false, true);
+        }
+    }
+    SetState(state);
 }
 
 void CTCTavernGame::FrameUpdate()
