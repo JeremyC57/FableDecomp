@@ -11443,7 +11443,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00ae91d0	00ae9450	?DeleteData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@SIXPAX@Z	differs	True
 00ae91d0	00af1860	?DeleteData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@SIXPAX@Z	differs	True
 00aea440	00aea6f0	?_M_insert_overflow@?$vector@U?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@2@ABU32@ABU__false_type@2@I_N@Z	same	True
-00af1c70	00af2010	??$fill@PAVCParticleEmitterInfo@NParticleEngine@@V12@@std@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABV12@@Z	same	True
+00af1c70	00af16e0	??$fill@PAVCParticleEmitterInfo@NParticleEngine@@V12@@std@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABV12@@Z	same	True
 00af1d90	00af1e90	??$__destroy_aux@PAVCParticleEmitterInfo@NParticleEngine@@@std@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@0@@Z	same	True
 00af3080	00b075d0	?GetUpdateParam@?$CParticleUpdateParameters@KK@NParticleEngine@@QBE_NAAVC3DVector@@ABKM_NK@Z	same	True
 00af3080	00b08530	?GetUpdateParam@?$CParticleUpdateParameters@KK@NParticleEngine@@QBE_NAAVC3DVector@@ABKM_NK@Z	same	True
@@ -11462,7 +11462,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00af7910	00b1f200	?erase@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEPAV?$CArray@J@@PAV3@0@Z	not decided	True
 00af8700	00af8a40	??0?$CDynamicObjectHeap@$0BI@$0DFF@@@QAE@_N@Z	differs	False
 00af8700	012244f0	??0?$CDynamicObjectHeap@$0BI@$0DFF@@@QAE@_N@Z	same	False
-00af87c0	00af8a70	??0?$CDynamicObjectHeap@$0JM@$0IDE@@@QAE@_N@Z	not decided	False
 00af8b40	00af8ca0	??0?$CDynamicObjectHeap@$0HE@$0CBB@@@QAE@_N@Z	differs	False
 00af8b40	01224590	??0?$CDynamicObjectHeap@$0HE@$0CBB@@@QAE@_N@Z	same	False
 00afe6f0	00afe9b0	?_M_insert_overflow@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXPAV?$CArray@J@@ABV3@ABU__false_type@2@I_N@Z	not decided	True
