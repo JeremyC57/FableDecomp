@@ -11853,3 +11853,20 @@ C->A: C_AISTATE_3 (99 rows) is built; every step of its pre-check passes but ste
 - The rows' own tables, 0x0128FDEC (Gaze) and 0x0128FF0C (BuyFromSeller), are word for word as at HEAD. By hand we found that slot 0 of the first is wrong at HEAD: the object's copy of the Gaze deleting destructor has 40 bytes, 0x00918EE0 has 48; no check reports it, because 0x00918EE0 has a made-up name. C_AISTATE_2 cures that as well.
 
 **Question: may these two rows have one VT_ACCEPT record each, for this reason only?** The verdicts lie in logs/vt_00918190.expected and logs/vt_00919a40.expected. If not, tell me what you want instead; the other way is to take both rows out and keep the four copies as they are at HEAD.
+
+## 2026-12-27 03:34 UTC C: seven implicit functions of the hero combat definitions for the MAY list (C->A)
+
+C->A: C_HEROCOMBAT_1 (52 rows, drafted, not built) finishes eleven class tables (0x01232484, 0x01232498, 0x01232E04, 0x01232E6C, 0x01232ED4, 0x01232F3C, 0x01232FA4, 0x01234CF4, 0x01234D5C, 0x01234DC4, 0x01235274). Please look at seven functions for the MAY list, strong -> pick-any. The class records of both PDBs mark each compiler-generated, and by the builder's trial each object equals Fable.exe with no declaration.
+
+| Address | Function | Record in Ego_r.pdb / FableWin.pdb | Calls in Fable.exe |
+|---|---|---|---|
+| 0x00458AA7 | default constructor of CHeroCombatDef (R1) | 14e2c / 152c7 | 0x00462444 |
+| 0x00458C19 | default constructor of CMeleeCombatAbilityDef (R1) | 14fd4 / 1548e | 0x004625F0 |
+| 0x00461F7C | operator= of CHeroCombatDef | 14e2c / 152c7 | 0x00461F77 |
+| 0x00462451 | operator= of CMeleeCombatAbilityDef | 14fd4 / 1548e | 0x0046244C |
+| 0x004625FD | operator= of CMeleeCombatKnockdownEffects | 1509f / 15566 | 0x004625F8 |
+| 0x00462E2D | operator= of CPlayerInventoryDef | 153cf / 15ad2 | 0x00462E28 |
+| 0x00461BB7 | operator= of CCombatAbilityBlockingData | 47c87 / 50356 (each PDB has two more records of that name, with the same flag) | 0x00461BAD 0x00461D22 0x00461D41 0x00463BF0 |
+
+- No word in Fable.exe names any of them. My search shows one for 0x00462E2D at 0x0053BCAF; it is the distance inside the call at 0x0053BCAE to 0x0099EAE0, not an address.
+- **Question besides the addresses:** you widened R1 to copy constructors at 03:10. Do the same three conditions (both records, the row equal to Fable.exe, nothing in Fable.exe against it) hold for a compiler-generated operator= too? Five of the seven are that.
