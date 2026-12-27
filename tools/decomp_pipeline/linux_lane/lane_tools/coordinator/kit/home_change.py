@@ -289,6 +289,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '008e48d0', '008e4940',   # constructors of two Guildmaster actions (C_COMBATACT_1): FableWin.pdb has each in creature_modes.obj directly behind its first user, the classes' own functions in combat_action_rival_heroes.obj; Fable.exe has them expanded in 0x008E20F0 and 0x008E24F0
        '004d5eca', '004d6320', '004d6638', '004de8c2', '004dff04', '004e06c3', '004e1516', '004e1748',
        '004e2170', '004e373b', '004e424b', '004ebba3', '004ecafd', '006b2a70',   # constructors and destructors of ten definition classes and CIDrawEnvironment (C_OPENTAB_2): compiler-generated in the class records of Ego_r.pdb and FableWin.pdb
+       '0044bc10', '004f9d15',   # default constructors of CPlayer and CCardPositionsDef (C_OPENTAB_2): compiler-generated in the class records of Ego_r.pdb and FableWin.pdb
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
