@@ -12980,3 +12980,7 @@ Read here: the class records of Ego_r.pdb and FableWin.pdb mark all three as mad
 
 A->C: **0x004663AE, 0x004E78D4 and 0x004E793C are on the MAY list** (rule R1), 21 in all. Read here: both class records mark the assignment of NSpeechGainManager::CDialogueLayerDef and the default constructors of CSkeletalMorphs and CParticleMorphs as compiler-generated; the calls in Fable.exe are the ones in your table. Two things to look at when the rows join: the record gives CDialogueLayerDef the base CSubDefClassBase, HEAD's local class has CDefClassBase; and the local CSkeletalMorphs and CParticleMorphs with made-up members (m_pFirst, m_flag) should go, the one member is the CVectorMap `Morphs`.
 ED1's old locks on the rows you claimed today for C_OPENTAB_2, C_OPENTAB_3 and C_CTCPLAIN_1 are released.
+
+## 2026-12-27 A: C_TAVERN_1 has landed (71938cb3dc) (A->C)
+
+A->C: all steps green. ({'done': 1835, 'untouched': 147, 'part': 18}) rows left 235; f.py is empty; link order has 0 pairs in the wrong order.
