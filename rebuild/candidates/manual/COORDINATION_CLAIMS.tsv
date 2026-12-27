@@ -5895,3 +5895,4 @@ date	account	item	kind	status	note
 2026-12-27	C	004e0080,004e2763,004e3ee1,0075fc40,00512870,004e1b46,rebuild/include/engine/CTCThingOwner.h,rebuild/include/engine/CTCParticleAttachmentTracker.h,rebuild/include/engine/CTCCarrying.h	naming	claimed	C_CTCLIST_1 (builder CB1): component lists and owners write whole class tables; 004e1b46 has no row yet; one switch with declarations in each header, off by default
 2026-12-27	C	004db72d	naming	claimed	C_CTCLIST_1: list base constructor of the row 004e1b46; taken from ED1 (ended, its drafts are hints only)
 2026-12-27	C	004e7578	naming	claimed	C_CTCLIST_1: only the wrong call name of 0x004E34EC; taken from ED4 (ended, its drafts are hints only)
+2026-12-27	C	004e1023,004e37a3,00802420,004d7a76,rebuild/include/engine/CTCTargetingSpirit.h,rebuild/include/engine/CTCTargetingPlayer.h	naming	claimed	C_CTCLIST_1: class tables 012419A4 and 0124280C whole; headers add-only opt-ins, off by default
