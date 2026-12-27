@@ -37,5 +37,3 @@ symbol	row	use	verdict
 ?Alloc@CAIStateGroup_WhisperPotionCombat@@SIPAVCAIStateGroupBase@@XZ	0122a20a	references	ORPHAN
 ?Alloc@CAIStateGroup_WhisperRetreat@@SIPAVCAIStateGroupBase@@XZ	0121f86f	references	ORPHAN
 ?Alloc@CAIStateGroup_WhisperRetreat@@SIPAVCAIStateGroupBase@@XZ	0122a20a	references	ORPHAN
-?Alloc@CAIStateGroup_WorkInWarehouse@@SIPAVCAIStateGroupBase@@XZ	0121f86f	references	ORPHAN
-?Alloc@CAIStateGroup_WorkInWarehouse@@SIPAVCAIStateGroupBase@@XZ	0122a20a	references	ORPHAN

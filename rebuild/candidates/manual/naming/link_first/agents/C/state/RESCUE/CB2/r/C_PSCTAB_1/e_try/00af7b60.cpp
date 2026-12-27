@@ -1,0 +1,24 @@
+// 00af7b60 NParticleEngine::CParticle::~CParticle
+// Leaf: ??1CParticle@NParticleEngine@@UAE@XZ
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#define FABLE_RETAIL_CQUATERNION_MULASSIGN
+#define FABLE_RETAIL_CPARTICLE_CTOR
+#include "stlport/fable_containers.h"
+#include "engine/CParticle.h"
+
+namespace NParticleEngine {
+
+CParticle::~CParticle()
+{
+}
+
+} // namespace NParticleEngine

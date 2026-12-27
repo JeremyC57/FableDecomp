@@ -1,0 +1,85 @@
+0x004DA3E7 0x004DD4B1 0x004DFB5E: homes with stand-in names, bound by real STLport names in 004db68f 004df9a0 004e1bbb (C_CTCTAB_2, A 25 Dec). 0x006AFD30: IsPhysicsMeshTypeMesh@CTCPhysicsBase, landed as IsInterruptable.
+0x005BE119: landed as ?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ; both PDBs @CTCInventoryBase@NInventory@@UAE_NXZ; slot 48 of the tables of CTCInventoryClothing, Experience, Map, Quests names it so (C_CTCTAB_6). Into the first CTC kit built here.
+B2 ended 25.12.: remaining CTC/SCRIPT tables in HANDOVER_TABLES/B2 (REMAINING.tsv, closing/D1+D2 OPEN.md): shot definitions 14 tables (start with NThingShot::CTCShotDefinitionBase header; RENAMES.tsv), C_CTCLIST_1, SCRIPT order 3 (98 tables, cure as C_SCRIPTSLOTS_1), 004e2763 004e3ee1 0075fc40 need A (compiler-made dtors strong->pick-any), 004db72d 004e4082 0057988c names only, 005be119.
+ACCESS letters at HEAD (access.py, 25.12.): ??1/??_GCTextureRenderer UAE in 00a3b970 00a3bdc0 (CB1: PDBs QAE); ??1CBaseObject QAE in the test objects of 00cac300 012170c0 012170c8 (PDBs MAE); ??1/??_GCShaderBase U for M in 28 shader rows (A). After the tables: run access.py over the whole census.
+C_APPRENTICE_1 (name kit, after the tables): homes 0092a0c0 GetDummy, 00929f70 IsDummyTypeLegal, 0092a220 MoveToAppropriateDummy of CAIStateGroup_ApprenticeHero (protected, IAE) with caller 0092a8a0, in one kit (A 25.12.)
+Used differing copies in landed rows, unchanged by C_ACTION_5 (compiled before/after, equal): 008548b0 vector<pair<ulong,C3DVector>> _M_* (home 0076ada0); 00854dd0 _Rb_tree<EDamageAttribute> clear/dtor (00450903) and ??0CHitParameters (00789238): 00854dd0 is in resting C_SHAPES_1, look there first; not tried yet otherwise.
+In C_MAPCTOR_1/_2: 00486055 0059b32a; in the R2_PLAIN kits: 005bac2e (Allocate_24Bytes = _Rb_tree_base<pair<const EClothingSuitPart,bool>> ctor), 00461bb7 (??4CCombatAbilityBlockingData@@QAEAAV0@ABV0@@Z, with its callers)
+Comment only: engine/CScriptThing.h:133 IsEqualTo says 'FableWin.pdb only', but Ego_r.pdb has it too (?IsEqualTo@CScriptThing@@MBE_NABV1@@Z); correct it with the next kit that edits this header
+
+- For A, not urgent (agreed 2026-12-25 16:52 UTC): patch with a test for respell_batch.py: a warning "unwind row of a kit row: add it with --model" for each row that definer_units finds.
+later look: /Oa of CAFile rows 00997bb0 00998010 00998a30 (00998250 lost it in C_LISTBASE_1); whole catalogue has 66 rows with /Oa
+CNamedSet and CItemDispatcher are two landed names of one libpk object (ctor 0x00C0A6D0; GetScope 0x00C19680 returns CNamedSet*, 0x00C19D90 casts): unify after C_PKTABLES_1/_2
+libpk, from CB2's draft C_LIBPK_4 (lanes/CB2/r/C_LIBPK_4, extra/C_LIBPK_4), left over after C_BANKREC_1: 00c31660 (?OnRecord@CSampleTableReader_012b4d40, binds ?CreateEntry@CAutoMapOwner_00c31710 for 00c31710), 00c31970 (??0PKSerialiseCParser@@QAE@PAUIDataStream@@@Z: name right at its caller 00c17940; only a descriptive line is missing) (CB1, 25 Dec)
+2026-12-25 A (review of C_PKLISTS_1): R1_HEADERS_1 unifies CSoundSample and CSample (libpk/CSampleRef.h: CSample is the right one). With it six names change: 0x00C24F40 0x00C24FB0 0x00C24FD0 0x00C24FF0 0x00C25010 0x00C25030 (key type CSoundSample* of CEventSampleList), their descriptive_names lines, and the four callers 0x00C20880 0x00C20950 0x00C20B00 0x00C21780 of CSampleRef::GetSample 0x00C25C60.
+2026-12-25 0x008CF610, 0x008CF7D0 (C_ACTION_11): the helpers GetTargeted/GetTentacle are not needed; the lookup written straight into FinishAction is EQUAL too (CB2). Take them out with the next kit that touches these rows.
+2026-12-25 A (review of C_ACTION_9): Ego_r has the last member of CCreatureAction_AlertAllNearbyToThing as a reference (const CThing& Thing); the header has a pointer. Same bytes; cure with the next kit that touches it (constructor 0x00842370 initialises it with &thing).
+2026-12-26 00:51 from A (log 00:47): these rows still write a made-up name for the variables 0x013B8790 (CPlayerGui's PClass) or 0x01436EAC (GPSurfaceCompositionManager) after A's kit E4_VARS_1; take the PDB name when the row is edited: 004175e5 00891ad0 00b26360 (R2_PLAIN) 0089b110 (SIG) 00636e90 (landed in C_CAMTAB_1) 00891fa0 (R3_HDR_3).
+2026-12-26 00:51 00892810 is A's now (E4_VARS_1): leave it out of R2's and R4's PLAN_REST.tsv.
+2026-12-26 01:24 E4_VARS_1 has landed (974c7c2a27): the six rows can take both PDB names now.
+2026-12-26 01:40 from A: 0x00516180 is landed as CAFile::ReadVar<int>; FableWin's world_map.obj has only <long>, <unsigned long>, <unsigned char>; decide by the type of the variable that 0x004FE630 reads, when that row is edited.
+0x008DF3A0: comment says ScorpionTailPlunge has no shared header; use engine/CCreatureAction_ScorpionTailPlunge.h after C_ACTION_10. 0x00C2A320 local CResourceEntry -> CResourceWorld.
+main: 00bd8a10, 00bd8d00 are FREE; later kit gives the tree function its PDB name
+C_SUBDEF_1 (CB2, after the tables): 008ccd70 00905550 008cc8e0 take the real GetSubDef<CBalverineBattleDef> (home 008cd0d0)
+0x0046A12B ??1CAnimationSet@@QAE@XZ (jmp 0x00461F3B, 5 bytes) is no landed row; five objects of C_DEFTAB_3G hold the copy: land it as a thin row of 0x0046A130 with a later kit (new row, ask A)
+engine/CPSCLight.h: comment of slot 0 gives 0x00B1AEB0; the slot holds 0x00B1AE90 (correct with the next edit of that header)
+- (A, 26 Dec, E4_VARS_2) PDB names of variables, to be used when a kit touches one of these rows anyway: 0x013D2880 GEnableSIMD (00a9d750 00aa0fa0 00aa2110; switch in CMatrix4x4AlignedSSE.h); 0x013B86A0 CMainGameComponent::PMainGameComponent (00542140 0095f9a0); 0x013BC870 CThreadedFile::Manager (0098f0e0 0098f370, tables 0x0122A4D0 0x01223D20); 0x013B8A04 CTCGraphicAppearance::PMeshBank (004be170 004be2c0); 0x0129CB44 NAVIGATOR_TYPE_FLYER (004a6e30, with 004a9260); 0x0129AAF4 CCharString::NullChar (00404720 009eb2c0 005dcf70 009eb590 00995f50).
+descriptive_names.tsv has no line for 0x00C120A0 StopEventsWithField18 (poor name, field +0x18) and 0x00C17940 PKSerialiseLoad<CBankData>: add with the name kits
+- ED4 (A) took 26 Dec: rows of /tmp/claude-0/s/912842151751/scratchpad/research/ed4q.txt incl. engine/CEngineInternalPrimitiveBase.h switch; leave them out of name kits
+R4_NAMES_05 loses 01229030, R4_NAMES_06 loses 01229060, patches/0121ae20 and 0121ae30: both given to ED4 on 26 Dec (kit of the CTCInventoryItem statics); compare on the head after that kit has landed. B_BANKTREES_1 loses 00999f50 0099a1f0 009d84a0 009d84e0.
+From A, 26 Dec: ten rows read 0x01436E68 by another name than NEngineInternal::GPSimulationManager; 0x013D2834 is AgentLists, 0x006CDD50 and 0x006CE670 bind it with list types of their own; sound lock 0x0143BB14 has three spellings over five users, one descriptive name.
+R4_NAMES kits lose 01228b70 00438770 (given to ED4, CPlayerGui::PGuiDef group). After E4_STATICS_1 has landed: claim 00699bf0 and 008cff60 again (wrong tables 0x0125C1F4, 0x0125C754, 0x012852CC).
+R4_NAMES kits lose 00439070 0043b570 (ED4). A's list of all double names: rebuild/candidates/manual/naming/link_first/agents/A/WIP/ED4/DOUBLE_NAMES (4,720 rows; ours 2,650, 1,399 with a PDB name): starting list for the names kits; when ED4 is done with its 929, release our PDB-named rows without a patch.
+E4_CALLS_2 (in A's gate 26 Dec 05:08) has 00904030 0094b740 009bf160 009bf220 00ae8810 00bafa00 00bd5c90 00bd71b0 00bf18b0 00f1a990 0122ae00 of CB3's drafts (nv/nn/union.rows): compare these with the head before any name kit is built.
+E4_CALLS_2 landed 47dccfef47: table of rows that still use another name for 19 of its addresses: batches/2026-12-26_landing_e4_E4_CALLS_2/AGENT_README.md lines 106-131 (C rows marked); 0x00995F50 (0129AAF4 NullChar) belongs to a table kit of ours, take the name along there.
+C_ATEXIT_2 (kits/, Dec 24, never gated): E4_STATICS_1 (d454e79feb) landed several of its thin rows in the opposite unit form; compare anew before any use, probably superseded. Only 00590f0b (find name), 005ac10e and the unit definitions may be left. Do not ship as is.
+After the tables: the 113 rows (A 2026-12-26) with old names for the CIntelligentPointer tables 0x01237F1C, 0x01238C6C, 0x0123E7D8 and for SetPItem 0x00A01B90; the six unused copies named in C_OTHTAB_2's README (homes 005812AE 00C25970 00485033 0048550C 005CC447 005BA0CC).
+
+## local CGameScriptThingManager at HEAD 2026-12-26 (after C_OTHTAB_1 brings engine/CGameScriptThingManager.h): move to the shared header
+rebuild/src/compiled/00/8c/CGameScriptThing_CreateNullThing_008cff40.cpp
+rebuild/src/compiled/00/8d/CGameScriptThing_MsgWhoKilledMe_008d0610.cpp
+rebuild/src/compiled/00/4b/CQuestManager_CQuestManager_004b4590.cpp
+rebuild/src/compiled/00/4b/CGameScriptThingManager_CGameScriptThingManager_004bb600.cpp
+rebuild/src/compiled/00/4b/CTCMapwho_OnDie_004bb990.cpp
+rebuild/src/compiled/00/4b/stdListbase_clear_004ba810.cpp
+rebuild/src/compiled/00/4b/CGameScriptThingManager_scalardeletingdestructor_004bb7f0.cpp
+rebuild/src/compiled/00/4b/CQuestManager_Update_004b4490.cpp
+rebuild/src/compiled/00/70/CGameScriptThingManager_CreateScriptThing_00704860.cpp
+rebuild/src/compiled/00/70/CGameScriptThingManager_HasScriptThing_00704790.cpp
+rebuild/src/compiled/00/70/CGameScriptThingManager_CGameScriptThingManager_00704a80.cpp
+rebuild/src/compiled/00/70/CGameScriptThingManager_GetNullScriptThing_00704730.cpp
+rebuild/src/compiled/00/70/CGameScriptThingManager_FrameUpdate_007047d0.cpp
+rebuild/src/compiled/00/4c/CThing_HasScriptThing_004c7e70.cpp
+rebuild/src/compiled/00/4c/CThing_IsUnderScriptSupervision_004c7e90.cpp
+rebuild/src/compiled/00/4c/CThing_GetScriptThing_004c7e50.cpp
+C_TABFN_4 (CB3) loses 005db1d0 005db200 005db260 005db2c0 005db320 005db350 005db400 005db430 005db460 005dbda0 005dbe30 005df610 005df650 005df6d0 005df710 005df840: taken by C_ANIMTAB_1 (CB2); CB4's O_ANIMCOMP drafts (12) and 012944D4 drafts (4) also used there
+C_SHADERTAB_1 left: 009be980 CDisplayManager::InitVirtualPixels private in the PDB, public at HEAD (row, engine/CDisplayManager.h, 009c0e50); 00bdfd80 ~CLocalDetailPrimitiveMesh back to the compiler's form
+00569b30 calls 004b85d0 by a made-up CQuestActivityRecord name (CB2, C_PERSTAB_1, 26 Dec): name kit
+For the next log entry to A: 39 unwind rows at HEAD have no line in self_symbols.tsv, only the parent's name in their own // Leaf: line (0121154e in C_PKTABLES_4; 01211de8 01211df3 01211dfe 01211e82 in C_BANK_CLASS_1): does A want table lines? Count is CB1's, check it first.
+libpk/CStreamBuffer.h: remove the second CStreamCompletionHandler without a switch (about 300 includers, text only), after the tables
+libpk/CBankProcessor.h: move the users of CBankData to the form over CRecordList<T> (libpk/CBankRecordLists.h) and take the old form out, after the tables
+libpk/CStreamQueues.h defines the two workers twice (members / plain bytes behind a switch): one text is enough, after the tables (A 2026-12-26)
+kit C_SNDCALL_1 (after the tables): 00c31660 calls 00c2ebc0 and 00c31810 as CAutoDeleteArray_00c3b7a0, and its own class has a name with an address; with 00c31970 (A 2026-12-26 asks that it does not get lost)
+engine/CShaderBase.h: FABLE_RETAIL_CSHADERBASE_PROTECTED becomes the plain text, the public branch goes; with 0x00B37410 (stand-in name, slot 0 of 0x012A1300) (A 2026-12-26)
+callers of 0x006F0810 (vector<C3DVector> copy ctor) under another name: 00762e10 00953bc0 00b12ef0 00b21630 00bd8b30 (A 2026-12-26)
+0x013D2834 CNavigatorExternalInterface::AgentLists is protected in all three PDBs (@@1V); header engine/CNavigatorExternalInterface.h and rows 006cc1e0 006cd890 006cdd50 006ce670 00a47d10 00a47d80 01224320 have it public: access-letter kit (C_NAVTAB_1 section 3)
+0x00458B9D's class CHeroCombatDef: default ctor, copy ctor, operator= also compiler-generated in both PDBs, still declared in engine/CHeroCombatDef.h
+E4_STATICS_2: take the access letter of 0x013D2834 AgentLists (@@1V) there in one step: 01224320 0122aaa0 are in it; add header engine/CNavigatorExternalInterface.h and rows 006cc1e0 006cd890 006cdd50 006ce670 00a47d10 00a47d80 (A, 26 Dec, after C_NAVTAB_1)
+CHeroAbilityStat... wrappers (C_TABREST_1): 0x00453687 = ~CHeroAbilityStatWeight (jmp 0x004517A4), 0x0045368C = CHeroAbilityStatWeight() (row 0045368c, made-up CStringOwner_0045368c), 0x00453698 = CHeroAbilityStatPackage() (row 00453698, made-up CStringOwner_00453698), 0x004536A4 = ~CHeroAbilityStatPackage (jmp 0x00451763); same order as FableWin.pdb definition_manager.obj #31 #40 #41 #43; 0x00453268 and 0x00453286 are the ~map jumps beside the map constructors 0x0045324F and 0x0045326D (row names map_T_...)
+C_SNDNAMES_2 (claimed 26 Dec): 00c1efc0 00c14dd0; CAmbientZone -> CResourceWorld: 00c36340 00c36390 00c36430 00c36480 00c36c80 01214437 01214449 and the ~11 files that name CAmbientZone
+engine/CCreatureDef.h line 87: comment says GetSizeofClass 'FableWin.pdb name set only: one PDB'; it stands in both PDBs (next kit that edits the header)
+HEADER KIT "hero stat classes" (A, 26 Dec, keep together): new rows 0x00453687 (~CHeroAbilityStatWeight) and 0x004536A4 (~CHeroAbilityStatPackage); names of 0045368c 00453698; wrong bindings in 00458aa7 and 00458c19; the three compiler-generated declarations in engine/CHeroCombatDef.h (00458aa7, 00461f7c); separately 00cd3ef0 = CScriptDefinitionManager::Get; table 0x01246020 (CObserver) in 0052d9e0 with 0052e2f0 00532d90 005954ad
+Callers for a names kit (C_PKLISTS_3): 00c37990 00c37da0 00c37e80 00c621b0
+00c39af0 + 01214a10: home still CV_StatueMasterScript_00c39af0::Query; its only caller 00c38d60 (C_PKTABLES_7) binds CInstanceStopMailbox::GetCount -> rename home in a names kit
+0x00C39130 stands on the shared header in C_PKTABLES_7 already (log entry named it wrongly as open)
+missing rows kit: 00535890 ~CObserver, thin on 00532d90 (C_OBSERVER_1 README)
+missing rows kit: 00c15180 00c158c0 00c15680 00c2cda0, constructors of four list base classes (A, 26 Dec 17:58)
+00c2bb10: comment line 'The classes are named by address.' is out of date (CB1, 26 Dec)
+0x0091C080 home still ?Cleanup@CAIStateGroupWithBuilding_0091c080: PDB name ?ClearReadyToAttackFlags@CTCNymph@@QAEXXZ (caller 0x0091C995; expanded in 0x0091C3D0)
+0x00A3AB90 home ?SetStreamInput@CCompressorZlib@@QAEXPAXK@Z against the PDB's PBX; 0x009964E0 home on CDataInputStreamReader (CopyTo); 0x0086B210 calls 0x00993EB0 as CDataOutputStreamWriter::WriteLong
+local classes with a fitting shared header: 009378F0 CTCDiscovery, 0095E900 CTCCreatureNavigation (switch _NEARBYDIRECTED); 00969CB0 CModeSleepBed (header needs a declare-only constructor switch); CThingFilter_IsRelatedTo shared header for 006A8880 0096F260 0096F180; homes 007923C0 GetDef<CMessageEventDef>, 007841C0 CurrentStateIsOffPodiumType spelling
+- 0x01221B40 (GET_UP_FROM_FLOOR_ANIM_NAME initializer) belongs in the file of 0x009392A0 beside 01221B20/B60/B80 (A, 27 Dec 00:14; both PDBs one source file)
+2026-12-27 0x00445B90 is CGamePlayerInterface::IsToggleSpells (Ego_r, FableWin), landed as CTCShotDefinitionBase_CanBeHitByMeleeStrike; caller 0x006881D0 (445B90 stands under ED1 of A)
+C_OTHTAB_1 open: 0x00A1CBF0 CNavigatorAStar::Create with caller 006cc6b0; callers of 00486189 (8 rows), 004C7E50 (0089F910 0089F9E0 0089FBB0), 00A01B90 (15 rows), 00B93290 (00B321B0), 0123E7D8 (37 rows); 15 files with local CGameScriptThingManager
+C_SHOTTAB_1 open: local shot class models in 004ee23f 007c89f0 007c0e80 00838ec0; CTCMultiArrow in 007bdcfc
+comment fix: engine/CNavigatorManager.h line 29 (HEAD) 0x00715670 -> 0x00A15670; unused differing copies of ??_GCAIStateGroupBase in 009126c0 00913490 00918190 00919a40

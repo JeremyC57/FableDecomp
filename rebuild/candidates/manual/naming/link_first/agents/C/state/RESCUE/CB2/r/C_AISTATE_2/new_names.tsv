@@ -1,12 +1,17 @@
+008fd8d7	??1CAIStateGroup_MeleeCombatNearbyBase@@UAE@XZ
 008fe477	??1CAIStateGroup_VersusEnemyBase@@UAE@XZ
+008fe5dd	??1CAIStateGroup_EatAtTable@@UAE@XZ
 008fe616	??0CAIStateGroup_ServeFood@@QAE@XZ
 008fe65c	??0CAIStateGroup_ServeFoodAtTavern@@QAE@XZ
 008ff1f8	??0CAIStateGroup_UsesSeat@@IAE@XZ
 008ff22b	??_GCAIStateGroup_UsesSeat@@UAEPAXI@Z
 008ff247	??0CAIStateGroup_MinionSitOnSeatBase@@QAE@XZ
 008ff94e	??0CAIStateGroup_MeleeCombatNearbyBase@@QAE@XZ
+008ff972	??_GCAIStateGroup_MeleeCombatNearbyBase@@UAEPAXI@Z
 008ff98e	??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ
+008ff9a4	??_GCAIStateGroup_MeleeCombatNearby2@@UAEPAXI@Z
 008ff9c0	??0CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@QAE@XZ
+008ff9d6	??_GCAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@UAEPAXI@Z
 008ffad0	??0CAIStateGroup_VillageTaskPickCrops@@QAE@XZ
 008ffaf4	??_GCAIStateGroup_VillageTaskPickCrops@@UAEPAXI@Z
 009009ea	??0CAIStateGroup_MinionBehaviourCrowdBase@@QAE@XZ
@@ -27,9 +32,12 @@
 00901619	??_GCAIStateGroup_RecoverStealableItem@@UAEPAXI@Z
 00901635	??1CAIStateGroup_RecoverStealableItem@@UAE@XZ
 009019aa	??0CAIStateGroup_EatAtTable@@QAE@XZ
+009019ce	??_GCAIStateGroup_EatAtTable@@UAEPAXI@Z
 009019ea	??0CAIStateGroup_EatAtTavern@@QAE@XZ
+009019fc	??_GCAIStateGroup_EatAtTavern@@UAEPAXI@Z
 00901a18	??0CAIStateGroup_ServeFoodAtHome@@QAE@XZ
 0090233c	??0CAIStateGroup_MeleeCombatNearby@@QAE@XZ
+00902352	??_GCAIStateGroup_MeleeCombatNearby@@UAEPAXI@Z
 009023f8	?Alloc@CAIStateGroup_VillageTaskPickCrops@@SIPAVCAIStateGroupBase@@XZ
 00902873	??0CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAE@XZ
 00902885	??_GCAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEPAXI@Z
@@ -38,6 +46,7 @@
 00902b86	??_GCAIStateGroup_VersusRockTroll@@UAEPAXI@Z
 00902ba2	?Alloc@CAIStateGroup_VersusScorpionKing@@SIPAVCAIStateGroupBase@@XZ
 00902c55	??0CAIStateGroup_EatAtHome@@QAE@XZ
+00902c67	??_GCAIStateGroup_EatAtHome@@UAEPAXI@Z
 00902e3b	?Alloc@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@SIPAVCAIStateGroupBase@@XZ
 00903079	??_GCAIStateGroup_JackOfBladesBase@@UAEPAXI@Z
 009030b9	??0CAIStateGroup_JackOfBladesStage3@@QAE@XZ
@@ -52,4 +61,7 @@
 00927be0	??1CAIStateGroup_GazeAtWork@@UAE@XZ
 00927c00	??0CAIStateGroup_ShopkeeperWatchPlayer@@QAE@XZ
 00927da0	??_GCAIStateGroup_ShopkeeperWatchPlayer@@UAEPAXI@Z
+0095ede0	?GetDebugText@CAIStateGroup_OpinionReactionRoot@@UBEPBVCCharString@@XZ
 009621f0	?Update@CAIStateGroup_IceTrollIcicleAttack@@MAEXXZ
+009643d0	?IsStillValid@CAIStateGroup_StealStealableItem@@UBE_NXZ
+00965520	?IsStillValid@CAIStateGroup_RecoverStealableItem@@UBE_NXZ

@@ -1,0 +1,306 @@
+## 004b8920 obj_old
+GATE2 OK
+## 004b8920 obj
+GATE2 OK
+## 004d7a76 obj_old
+004d7a76.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 OK
+## 004d7a76 obj
+004d7a76.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+004d7a76.obj ??_7CTCTargetingPlayer@@6B@ retail 0124280c slots 40 OK notes 0
+  0 OK 004e37a3 ??_ECTCTargetingPlayer@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004db72d obj_old
+GATE2 OK
+## 004db72d obj
+GATE2 OK
+## 004dbb6d obj_old
+GATE2 OK
+## 004dbb6d obj
+GATE2 OK
+## 004dd487 obj_old
+GATE2 OK
+## 004dd487 obj
+GATE2 OK
+## 004dda37 obj_old
+004dda37.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 1
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+004dda37.obj ??_7CTCTargetingAI@@6B@ retail 012411fc slots 1 BAD notes 0
+  0 BAD 004e0064 ?v00@CTCTargetingAI@@UAEXXZ want ?CTCTargetingAI_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 39, 1 emitted (our table is short)
+GATE2 BAD
+## 004dda37 obj
+004dda37.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+004dda37.obj ??_7CTCTargetingAI@@6B@ retail 012411fc slots 40 OK notes 0
+  0 OK 004e0064 ??_ECTCTargetingAI@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004ddaed obj_old
+004ddaed.obj ??_7CTCThingOwner@@6B@ retail 012412a4 slots 28 BAD notes 1
+  0 BAD 004e0122 ??_ECTCThingOwner@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  13 BAD 0071b1a0 ?OnDie@CTCBase@@UAEXXZ want ?OnDie@CTCThingOwner@@UAEXXZ
+  14 BAD 0071b200 ?OnKill@CTCBase@@UAEXXZ want ?OnKill@CTCThingOwner@@UAEXXZ
+  15 BAD 0071b380 ?OnLevelUnload@CTCBase@@UAEXXZ want ?OnLevelUnload@CTCThingOwner@@UAEXXZ
+  16 BAD 0071b2a0 ?OnSetInLimbo@CTCBase@@UAEX_N@Z want ?OnSetInLimbo@CTCThingOwner@@UAEX_N@Z
+  21 BAD 004ddb18 __purecall want ?GetInterfaceType@CTCThingOwner@@UBE?AW4ETCInterfaceType@@XZ
+  22 BAD 004ddb1c __purecall want ?GetClassTypeName@CTCThingOwner@@UBE?AVCCharString@@XZ
+GATE2 BAD
+## 004ddaed obj
+004ddaed.obj ??_7CTCThingOwner@@6B@ retail 012412a4 slots 28 OK notes 0
+  0 OK 004e0122 ??_ECTCThingOwner@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 004debd4 obj_old
+004debd4.obj ??_7CTCTargetingSpirit@@6B@ retail 012419a4 slots 1 BAD notes 1
+  0 BAD 004e1023 ??_ECTCTargetingSpirit@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 32, 1 emitted (our table is short)
+GATE2 BAD
+## 004debd4 obj
+004debd4.obj ??_7CTCTargetingSpirit@@6B@ retail 012419a4 slots 40 OK notes 0
+  0 OK 004e1023 ??_ECTCTargetingSpirit@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 004ded6f obj_old
+004ded6f.obj ??_7CTCParticleAttachmentTracker@@6B@ retail 01241ab4 slots 28 BAD notes 1
+  0 BAD 004e1261 ??_ECTCParticleAttachmentTracker@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  16 BAD 0071a850 ?OnSetInLimbo@CTCBase@@UAEX_N@Z want ?OnSetInLimbo@CTCParticleAttachmentTracker@@UAEX_N@Z
+  21 BAD 004ded96 __purecall want ?GetInterfaceType@CTCParticleAttachmentTracker@@UBE?AW4ETCInterfaceType@@XZ
+  22 BAD 004ded9c __purecall want ?GetClassTypeName@CTCParticleAttachmentTracker@@UBE?AVCCharString@@XZ
+GATE2 BAD
+## 004ded6f obj
+004ded6f.obj ??_7CTCParticleAttachmentTracker@@6B@ retail 01241ab4 slots 28 OK notes 0
+  0 OK 004e1261 ??_ECTCParticleAttachmentTracker@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 004defa7 obj_old
+004defa7.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+004defa7.obj ??_7CTCKraken@@6B@ retail 01241b94 slots 28 OK notes 0
+  0 OK 004e141b ??_ECTCKraken@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004defa7 obj
+004defa7.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+004defa7.obj ??_7CTCKraken@@6B@ retail 01241b94 slots 28 OK notes 0
+  0 OK 004e141b ??_ECTCKraken@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004df2d4 obj_old
+004df2d4.obj ??_7CTCAISummon@@6B@ retail 01241c8c slots 28 OK notes 0
+  0 OK 004e183a ??_ECTCAISummon@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004df2d4 obj
+004df2d4.obj ??_7CTCAISummon@@6B@ retail 01241c8c slots 28 OK notes 0
+  0 OK 004e183a ??_ECTCAISummon@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e0064 obj_old
+GATE2 OK
+## 004e0064 obj
+004e0064.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+004e0064.obj ??_7CTCTargetingAI@@6B@ retail 012411fc slots 40 OK notes 0
+  0 OK 004e0064 ??_ECTCTargetingAI@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e0080 obj_old
+GATE2 OK
+## 004e0080 obj
+004e0080.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+004e0080.obj ??_7CTCTargetingAI@@6B@ retail 012411fc slots 40 OK notes 0
+  0 OK 004e0064 ??_ECTCTargetingAI@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e0122 obj_old
+GATE2 OK
+## 004e0122 obj
+004e0122.obj ??_7CTCThingOwner@@6B@ retail 012412a4 slots 28 OK notes 0
+  0 OK 004e0122 ??_ECTCThingOwner@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 004e1023 obj_old
+GATE2 OK
+## 004e1023 obj
+004e1023.obj ??_7CTCTargetingSpirit@@6B@ retail 012419a4 slots 40 OK notes 0
+  0 OK 004e1023 ??_ECTCTargetingSpirit@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 004e1261 obj_old
+GATE2 OK
+## 004e1261 obj
+004e1261.obj ??_7CTCParticleAttachmentTracker@@6B@ retail 01241ab4 slots 28 OK notes 0
+  0 OK 004e1261 ??_ECTCParticleAttachmentTracker@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
+## 004e141b obj_old
+004e141b.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+004e141b.obj ??_7CTCKraken@@6B@ retail 01241b94 slots 28 OK notes 0
+  0 OK 004e141b ??_ECTCKraken@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e141b obj
+004e141b.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+004e141b.obj ??_7CTCKraken@@6B@ retail 01241b94 slots 28 OK notes 0
+  0 OK 004e141b ??_ECTCKraken@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e1437 obj_old
+GATE2 OK
+## 004e1437 obj
+004e1437.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+004e1437.obj ??_7CTCKraken@@6B@ retail 01241b94 slots 28 OK notes 0
+  0 OK 004e141b ??_ECTCKraken@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e183a obj_old
+004e183a.obj ??_7CTCAISummon@@6B@ retail 01241c8c slots 28 OK notes 0
+  0 OK 004e183a ??_ECTCAISummon@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e183a obj
+004e183a.obj ??_7CTCAISummon@@6B@ retail 01241c8c slots 28 OK notes 0
+  0 OK 004e183a ??_ECTCAISummon@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e1856 obj_old
+GATE2 OK
+## 004e1856 obj
+004e1856.obj ??_7CTCAISummon@@6B@ retail 01241c8c slots 28 OK notes 0
+  0 OK 004e183a ??_ECTCAISummon@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e2250 obj_old
+004e2250.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 BAD notes 0
+  0 BAD 004a9710 ?v00@?$CIntelligentPointer@VCThing@@@@UAEXXZ want ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+004e2250.obj ??_7CTCTargetingPlayer@@6B@ retail 0124280c slots 1 BAD notes 0
+  0 BAD 004e37a3 ?v00@CTCTargetingPlayer@@UAEXXZ want ?CTCTargetingPlayer_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 39, 1 emitted (our table is short)
+GATE2 BAD
+## 004e2250 obj
+004e2250.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+004e2250.obj ??_7CTCTargetingPlayer@@6B@ retail 0124280c slots 40 OK notes 0
+  0 OK 004e37a3 ??_ECTCTargetingPlayer@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e2763 obj_old
+GATE2 OK
+## 004e2763 obj
+004e2763.obj ??_7CTCDHeroSuit@@6B@ retail 01242004 slots 30 OK notes 0
+  0 OK 004e2747 ??_ECTCDHeroSuit@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e3401 obj_old
+004e3401.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+004e3401.obj ??_7CTCDExplosiveTrail@@6B@ retail 01242b4c slots 30 OK notes 0
+  0 OK 004e4029 ??_ECTCDExplosiveTrail@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e3401 obj
+004e3401.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+004e3401.obj ??_7CTCDExplosiveTrail@@6B@ retail 01242b4c slots 30 OK notes 0
+  0 OK 004e4029 ??_ECTCDExplosiveTrail@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e37a3 obj_old
+GATE2 OK
+## 004e37a3 obj
+004e37a3.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+004e37a3.obj ??_7CTCTargetingPlayer@@6B@ retail 0124280c slots 40 OK notes 0
+  0 OK 004e37a3 ??_ECTCTargetingPlayer@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 004e3ee1 obj_old
+GATE2 OK
+## 004e3ee1 obj
+004e3ee1.obj ??_7CTCDExplosion@@6B@ retail 01242a54 slots 30 OK notes 5
+  0 OK 004e3ec5 ??_ECTCDExplosion@@UAEPAXI@Z ??_G bytes EQ (28)
+  8 OK 004e3165 ?HasFrameUpdate@CTCDExplosion@@UBE_NXZ NOTE unbound slot, PDB FableWin
+  21 OK 004e3144 ?GetInterfaceType@CTCDExplosion@@UBE?AW4ETCInterfaceType@@XZ NOTE unbound slot, PDB Ego_r+FableWin
+  24 OK 004d3f28 ?IsDriver@CTCDriverBase@@UBE_NXZ NOTE unbound slot, PDB FableWin
+  28 OK 004e3158 ?IsDriverType@CTCDExplosion@@UBE_NJ@Z NOTE unbound slot, PDB Ego_r+FableWin
+  29 OK 004d3f2b ?CreateAdditionalTCs@CTCDriverBase@@UAEXXZ NOTE unbound slot, PDB FableWin
+GATE2 OK
+## 004e4082 obj_old
+GATE2 OK
+## 004e4082 obj
+GATE2 OK
+## 004e748a obj_old
+004e748a.obj ??_7CTCCarrying@@6B@ retail 012433f4 slots 28 OK notes 3
+  0 OK 004e74dc ??_ECTCCarrying@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCCarrying_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  8 OK 004e74d9 ?HasFrameUpdate@CTCCarrying@@UBE_NXZ NOTE unbound slot, PDB FableWin
+  9 OK 006a0fe0 ?FrameUpdate@CTCCarrying@@UAEXXZ NOTE unbound slot, PDB Ego_r+FableWin
+  21 OK 004e74c5 ?GetInterfaceType@CTCCarrying@@UBE?AW4ETCInterfaceType@@XZ NOTE unbound slot, PDB Ego_r+FableWin
+GATE2 OK
+## 004e748a obj
+004e748a.obj ??_7CTCCarrying@@6B@ retail 012433f4 slots 28 OK notes 3
+  0 OK 004e74dc ??_ECTCCarrying@@UAEPAXI@Z ??_G bytes EQ (28)
+  8 OK 004e74d9 ?HasFrameUpdate@CTCCarrying@@UBE_NXZ NOTE unbound slot, PDB FableWin
+  9 OK 006a0fe0 ?FrameUpdate@CTCCarrying@@UAEXXZ NOTE unbound slot, PDB Ego_r+FableWin
+  21 OK 004e74c5 ?GetInterfaceType@CTCCarrying@@UBE?AW4ETCInterfaceType@@XZ NOTE unbound slot, PDB Ego_r+FableWin
+GATE2 OK
+## 004e74dc obj_old
+GATE2 OK
+## 004e74dc obj
+004e74dc.obj ??_7CTCCarrying@@6B@ retail 012433f4 slots 28 OK notes 3
+  0 OK 004e74dc ??_ECTCCarrying@@UAEPAXI@Z ??_G bytes EQ (28)
+  8 OK 004e74d9 ?HasFrameUpdate@CTCCarrying@@UBE_NXZ NOTE unbound slot, PDB FableWin
+  9 OK 006a0fe0 ?FrameUpdate@CTCCarrying@@UAEXXZ NOTE unbound slot, PDB Ego_r+FableWin
+  21 OK 004e74c5 ?GetInterfaceType@CTCCarrying@@UBE?AW4ETCInterfaceType@@XZ NOTE unbound slot, PDB Ego_r+FableWin
+GATE2 OK
+## 004e74f8 obj_old
+GATE2 OK
+## 004e74f8 obj
+004e74f8.obj ??_7CTCCarrying@@6B@ retail 012433f4 slots 28 OK notes 3
+  0 OK 004e74dc ??_ECTCCarrying@@UAEPAXI@Z ??_G bytes EQ (28)
+  8 OK 004e74d9 ?HasFrameUpdate@CTCCarrying@@UBE_NXZ NOTE unbound slot, PDB FableWin
+  9 OK 006a0fe0 ?FrameUpdate@CTCCarrying@@UAEXXZ NOTE unbound slot, PDB Ego_r+FableWin
+  21 OK 004e74c5 ?GetInterfaceType@CTCCarrying@@UBE?AW4ETCInterfaceType@@XZ NOTE unbound slot, PDB Ego_r+FableWin
+GATE2 OK
+## 004e7578 obj_old
+GATE2 OK
+## 004e7578 obj
+GATE2 OK
+## 00512870 obj_old
+GATE2 OK
+## 00512870 obj
+GATE2 OK
+## 0057988c obj_old
+GATE2 OK
+## 0057988c obj
+GATE2 OK
+## 0065b400 obj_old
+0065b400.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+  0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z ??_G bytes EQ (28)
+0065b400.obj ??_7CTCVillage@@6B@ retail 0125a9ac slots 28 OK notes 4
+  0 OK 0066126b ??_ECTCVillage@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCVillage_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  6 OK 0065ce88 ?OnInitialActivate@CTCVillage@@UAEXXZ NOTE unbound slot, PDB Ego_r+FableWin
+  8 OK 00661245 ?HasFrameUpdate@CTCVillage@@UBE_NXZ NOTE unbound slot, PDB FableWin
+  21 OK 0066122a ?GetInterfaceType@CTCVillage@@UBE?AW4ETCInterfaceType@@XZ NOTE unbound slot, PDB Ego_r+FableWin
+  23 OK 00661248 ?IsComponentSerialisable@CTCVillage@@UBE_NXZ NOTE unbound slot, PDB FableWin
+GATE2 OK
+## 0065b400 obj
+0065b400.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+  0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z ??_G bytes EQ (28)
+0065b400.obj ??_7CTCVillage@@6B@ retail 0125a9ac slots 28 OK notes 4
+  0 OK 0066126b ??_ECTCVillage@@UAEPAXI@Z ??_G bytes EQ (28); HOME_NAME ?CTCVillage_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+  6 OK 0065ce88 ?OnInitialActivate@CTCVillage@@UAEXXZ NOTE unbound slot, PDB Ego_r+FableWin
+  8 OK 00661245 ?HasFrameUpdate@CTCVillage@@UBE_NXZ NOTE unbound slot, PDB FableWin
+  21 OK 0066122a ?GetInterfaceType@CTCVillage@@UBE?AW4ETCInterfaceType@@XZ NOTE unbound slot, PDB Ego_r+FableWin
+  23 OK 00661248 ?IsComponentSerialisable@CTCVillage@@UBE_NXZ NOTE unbound slot, PDB FableWin
+GATE2 OK
+## 0075fc40 obj_old
+GATE2 OK
+## 0075fc40 obj
+0075fc40.obj ??_7CTCCameraPointScriptedSpline@@6B@ retail 0126a0bc slots 36 OK notes 10
+  0 OK 0075fc20 ??_ECTCCameraPointScriptedSpline@@UAEPAXI@Z ??_G bytes EQ (30)
+  8 OK 0075fc00 ?HasFrameUpdate@CTCCameraPointScriptedSpline@@UBE_NXZ NOTE unbound slot, PDB FableWin
+  9 OK 0075c5f0 ?FrameUpdate@CTCCameraPointDefinitionBase@@UAEXXZ NOTE unbound slot, PDB Ego_r+FableWin
+  21 OK 004d3a1b ?GetInterfaceType@CTCCameraPointDefinitionBase@@UBE?AW4ETCInterfaceType@@XZ NOTE unbound slot, PDB Ego_r+FableWin
+  23 OK 004d3a26 ?IsComponentSerialisable@CTCCameraPointDefinitionBase@@UBE_NXZ NOTE unbound slot, PDB FableWin
+  30 OK 004d3a22 ?IsHeroTheSubject@CTCCameraPointDefinitionBase@@UBE_NXZ NOTE unbound slot, PDB Ego_r+FableWin
+  31 OK 004d3a29 ?SetLeafDataInWindow@CTCCameraPointDefinitionBase@@UBEXAAVCGuiVarTransferStruct@@@Z NOTE unbound slot, PDB FableWin
+  32 OK 004d3a2c ?GetLeafDataFromWindow@CTCCameraPointDefinitionBase@@UAEXABVCGuiVarTransferStruct@@@Z NOTE unbound slot, PDB FableWin
+  33 OK 0075e4c0 ?OnSerialseLeaf@CTCCameraPointScriptedSpline@@UAEXAAVCPersistContext@@@Z NOTE unbound slot, PDB Ego_r+FableWin
+  34 OK 004d3a32 ?UpdateActiveCameraPosition@CTCCameraPointDefinitionBase@@MAEXXZ NOTE unbound slot, PDB FableWin
+  35 OK 0075c1e0 ?GetActiveCameraPosition@CTCCameraPointDefinitionBase@@MBE?AVC3DVector@@XZ NOTE unbound slot, PDB Ego_r+FableWin
+GATE2 OK
+## 00802420 obj_old
+GATE2 OK
+## 00802420 obj
+GATE2 OK
+## 008039a0 obj_old
+GATE2 OK
+## 008039a0 obj
+GATE2 OK

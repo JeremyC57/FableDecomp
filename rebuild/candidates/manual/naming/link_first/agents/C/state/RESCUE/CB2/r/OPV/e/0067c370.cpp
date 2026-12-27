@@ -32,7 +32,11 @@ public:
 #include "engine/CVectorMap.h"
 enum EOpinionAttitudeType { };                   // global enum (Ego_r W4EOpinionAttitudeType@@); its values do not reach the bytes
 #include "stlport/fable_containers.h"
-template<> FABLE_FORCEINLINE std::vector<EOpinionAttitudeType, std::allocator<EOpinionAttitudeType> >::~vector() { std::_Destroy(this->_M_start, this->_M_finish); }
+#pragma optimize("s", on)
+#pragma inline_depth(0)
+template<> inline std::vector<EOpinionAttitudeType, std::allocator<EOpinionAttitudeType> >::~vector() { }
+#pragma inline_depth()
+#pragma optimize("", on)
 
 #pragma pack(push, 1)                                    // as engine/CParentDefClassBase.h (retail 0x39 bytes)
 class CParentDefClassBase : public CDefClassBase {       // vtable 0x01230CBC

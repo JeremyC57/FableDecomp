@@ -1,3 +1,91 @@
++#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
++#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_ALLOC_DECLS
++#define FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_OVERRIDES
++#include "engine/CAIStateGroup_HoverHornetQueen.h"
++
++EAIStateGroupType CAIStateGroup_HoverHornetQueen::GetStateGroupType() const { return (EAIStateGroupType)1; }
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupWhisperPotionCombat_CAIStateGroupWhisperPotionCombat_009031ba.cpp b/rebuild/src/compiled/00/90/CAIStateGroupWhisperPotionCombat_CAIStateGroupWhisperPotionCombat_009031ba.cpp
+index 0b15a05..15be695 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupWhisperPotionCombat_CAIStateGroupWhisperPotionCombat_009031ba.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupWhisperPotionCombat_CAIStateGroupWhisperPotionCombat_009031ba.cpp
+@@ -9,57 +9,8 @@
+ // History: generated in a chunk batch over CBase_008ff720 with an invented `SZeroed` member; re-authored on the PDB members in naming
+ //   wave 32 (family aisg).
+ // NF471 (T3 nf303 0x008FD288, the r469a declaration-only form): retail's ~CAIStateGroup_EnemyCreatureBase is the implicit one, kept once at 0x008FD769
+-//   (both PDBs flag it compiler-generated; owner 0x008FF744 on engine/CAIStateGroup_EnemyCreatureBase.h). This local model's implicit copy was not retail's (the
+-//   19-byte ~CAIStateGroupBase shape: the model gives PTargetThing no destructor), so the destructor is declared here and the object
+-//   references 0x008FD769's ??1CAIStateGroup_EnemyCreatureBase@@UAE@XZ; the row's own bytes are unchanged.
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
+-
+-class CBaseObjectPointer;
+-#pragma pack(push, 1)
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-#pragma pack(pop)
+-class CThing;
+-
+-namespace std {                                         // STLport 4.6 _vector.h (the default ctor zeroes the three pointers)
+-template <class _Tp> class allocator {
+-public:
+-    allocator() { }
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+-public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+-    ~vector();
+-};
+-}
+-
+-class CAIStateGroup_EnemyCreatureBase : public CAIStateGroupBase {   // RTTI CAIStateGroup_EnemyCreatureBase : CAIStateGroupBase
+-public:
+-    virtual ~CAIStateGroup_EnemyCreatureBase();         // ??1CAIStateGroup_EnemyCreatureBase@@UAE@XZ 0x008FD769 (implicit in retail; declared here only)
+-    CAIStateGroup_EnemyCreatureBase();                  // 0x008FF720 ??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ (Ego_r.pdb / FableWin.pdb)
+-    unsigned char _unmodeled14[0x1c - 0x14];            // Ego_r.pdb: PTargetThing +0x14
+-};
+-
+-class CAIStateGroup_WhisperPotionCombat : public CAIStateGroup_EnemyCreatureBase {   // vtable 0x0128D5EC
+-public:
+-    std::vector<CIntelligentPointer<CThing> > TrapThings;   // +0x1C
+-    CAIStateGroup_WhisperPotionCombat();
+-};
+-
+-CAIStateGroup_WhisperPotionCombat::CAIStateGroup_WhisperPotionCombat()
+-{
+-}
++//   (both PDBs flag it compiler-generated; owner 0x008FF744 on engine/CAIStateGroup_EnemyCreatureBase.h).
++//   The local model of this row, which declared the destructor for that reason, is gone (account C, 2026-12-27).
++// Class (account C, 2026-12-26): the default constructor is compiler-generated in Ego_r.pdb and FableWin.pdb. The object of
++//   CAIStateGroup_WhisperPotionCombat::Alloc 0x00903479 writes it, together with the class table, so this row includes that file and has no code of its own.
++#include "../src/compiled/00/90/CAIStateGroupWhisperPotionCombat_Alloc_00903479.cpp"
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupGuildmaster_Alloc_009032fc.cpp b/rebuild/src/compiled/00/90/CAIStateGroupGuildmaster_Alloc_009032fc.cpp
+index aff7aea..a343051 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupGuildmaster_Alloc_009032fc.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupGuildmaster_Alloc_009032fc.cpp
+@@ -1,5 +1,6 @@
+ // CAIStateGroup_Guildmaster::Alloc() -- the AI state-group factory: new CAIStateGroup_Guildmaster (operator new 0x00BFEA1A, 0x3c bytes), then a tail jump to the out-of-line default constructor 0x009030CB when the block is not null
+ // Leaf: ?Alloc@CAIStateGroup_Guildmaster@@SIPAVCAIStateGroupBase@@XZ
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE   // ~vector<CIntelligentPointer<CThing> > is a call of its home 0x004406D0
+ #pragma optimize("s",on)
+ // Retail: Fable.exe @ 0x009032FC, 22 bytes. Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_Guildmaster@@SIPAVCAIStateGroupBase@@XZ; push 0x3c = sizeof(CAIStateGroup_Guildmaster) (Ego_r.pdb, header assert);
+ //   ctor ??0CAIStateGroup_Guildmaster@@QAE@XZ (Ego_r.pdb + FableWin.pdb), the landed row 0x009030CB.
+@@ -9,6 +10,12 @@
  #define FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_VIRTUAL_MODEL
  #define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
  #define FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_ALLOC_DECLS
@@ -959,7 +1047,7 @@ index 9d8ed33..32e6c86 100644
      public: virtual void Update();
  #endif
 diff --git a/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h b/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h
-index 7e11fc1..eea7fe0 100644
+index 7e11fc1..aacb4d3 100644
 --- a/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h
 +++ b/rebuild/include/engine/CAIStateGroup_MinionGuardFollowPlayer.h
 @@ -5,6 +5,9 @@
@@ -972,11 +1060,18 @@ index 7e11fc1..eea7fe0 100644
      virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority script_priority,
                              const CCharString& name);                    // slot 1  0x0090C160
      virtual bool IsStillValid() const;                                   // slot 5  0x0090C190
+@@ -16,5 +19,5 @@ protected:
+     float StartTime;                                                     // +0x14
+     unsigned long FrameToNextCheckIsRunnable;                            // +0x18
+ };
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionGuardFollowPlayer) == 0x1c);
++FABLE_STATIC_ASSERT_AT(19, sizeof(CAIStateGroup_MinionGuardFollowPlayer) == 0x1c);
+ #endif
 diff --git a/rebuild/include/engine/CAIStateGroup_MinionMotherProtectFamily.h b/rebuild/include/engine/CAIStateGroup_MinionMotherProtectFamily.h
-index 2dd95e0..5e9752d 100644
+index 2dd95e0..847dd30 100644
 --- a/rebuild/include/engine/CAIStateGroup_MinionMotherProtectFamily.h
 +++ b/rebuild/include/engine/CAIStateGroup_MinionMotherProtectFamily.h
-@@ -7,6 +7,10 @@ class CThingCreatureBase;
+@@ -7,9 +7,13 @@ class CThingCreatureBase;
  // Ego_r class layout, 28 bytes. IsRunnable overrides inherited slot 11.
  class CAIStateGroup_MinionMotherProtectFamily : public CAIStateGroupBase {
  public:
@@ -987,6 +1082,10 @@ index 2dd95e0..5e9752d 100644
      virtual bool IsRunnable();
  private:
      CIntelligentPointer<const CThingCreatureBase> PEnemy;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionMotherProtectFamily) == 0x1c);
++FABLE_STATIC_ASSERT_AT(14, sizeof(CAIStateGroup_MinionMotherProtectFamily) == 0x1c);
+ #endif
 diff --git a/rebuild/include/engine/CAIStateGroup_NonVillageGuardPatrol.h b/rebuild/include/engine/CAIStateGroup_NonVillageGuardPatrol.h
 index 0352cfd..f9d9814 100644
 --- a/rebuild/include/engine/CAIStateGroup_NonVillageGuardPatrol.h
@@ -1107,10 +1206,10 @@ index efce7f7..56b551e 100644
  #endif
  };
 diff --git a/rebuild/include/engine/CAIStateGroup_TellStory.h b/rebuild/include/engine/CAIStateGroup_TellStory.h
-index 9baddc0..92caae5 100644
+index 9baddc0..2181f42 100644
 --- a/rebuild/include/engine/CAIStateGroup_TellStory.h
 +++ b/rebuild/include/engine/CAIStateGroup_TellStory.h
-@@ -10,6 +10,10 @@
+@@ -10,10 +10,14 @@
  #endif
  #include "engine/CAIStateGroup_WorkAtSchool.h"
  class CAIStateGroup_TellStory : public CAIStateGroup_WorkAtSchool {
@@ -1121,6 +1220,11 @@ index 9baddc0..92caae5 100644
  protected:
      virtual bool IsRunnable();
      virtual void Update();
+     void StandAndAct(float duration);
+ };
+-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_TellStory) == 0x14);
++FABLE_STATIC_ASSERT_AT(18, sizeof(CAIStateGroup_TellStory) == 0x14);
+ #endif
 diff --git a/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h b/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h
 index c7839f8..794385d 100644
 --- a/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h
@@ -1198,47 +1302,3 @@ index d362310..0fa5ca0 100644
  };
  #pragma pack(pop)
  FABLE_STATIC_ASSERT_AT(80, sizeof(CAIStateGroup_WhisperRetreat) == 0x30);
-diff --git a/rebuild/include/engine/CAIStateGroup_WorkInWarehouse.h b/rebuild/include/engine/CAIStateGroup_WorkInWarehouse.h
-index 7195673..ea3e362 100644
---- a/rebuild/include/engine/CAIStateGroup_WorkInWarehouse.h
-+++ b/rebuild/include/engine/CAIStateGroup_WorkInWarehouse.h
-@@ -23,7 +23,9 @@ public:
-     // constructor 0x008FFD3A ??0CAIStateGroup_WorkInWarehouse@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
-     // ?Alloc@CAIStateGroup_WorkInWarehouse@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
- public:
-+#ifndef FABLE_RETAIL_CAISTATEGROUP_WORKINWAREHOUSE_IMPLICIT_CTOR   // opt-in (account C, 2026-12-26; row 0x008FFD3A), rule R1: both PDBs mark this constructor compiler-generated and the class has an Alloc factory; the macro drops the declaration
-     CAIStateGroup_WorkInWarehouse();                                      // 0x008FFD3A
-+#endif
-     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
- #endif
- };
-diff --git a/b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
-new file mode 100644
-index 0000000..ef88941
---- /dev/null
-+++ b/rebuild/include/engine/CIntelligentPointer_SpeedDeletingDtor.h
-@@ -0,0 +1,24 @@
-+// CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>: the deleting destructor in speed mode (account C, 2026-12-26).
-+// Fidelity: scaffolding, not retail. The counterpart of engine/CIntelligentPointer_SizeDeletingDtor.h, for a file whose own functions are
-+// size-mode code. Fable.exe holds this compiler-written function as speed-mode code (0x004A9710 for CThing, 0x0048A4F0 for const CThing);
-+// VC7.1 gives it the mode that stands when the declaration after the specialized default constructor is read.
-+// Use: #define FABLE_SPEED_DELETING_DTOR_ITEM CThing, then include this file after engine/CIntelligentPointer.h and behind the
-+// optimize("s",on) line of the file (the restore uses optimize("s",on)). No include guard: one inclusion for each item type.
-+#ifndef FABLE_SPEED_DELETING_DTOR_ITEM
-+#error define FABLE_SPEED_DELETING_DTOR_ITEM first
-+#endif
-+#ifndef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED   // for a const item, whose class the including file has declared
-+class FABLE_SPEED_DELETING_DTOR_ITEM;
-+#endif
-+#ifdef _MSC_VER
-+#pragma optimize("",on)
-+#endif
-+template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::~CIntelligentPointer() {}
-+template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer();
-+template<> inline CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>::CIntelligentPointer() {}
-+FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<FABLE_SPEED_DELETING_DTOR_ITEM>) == 8);
-+#ifdef _MSC_VER
-+#pragma optimize("s",on)
-+#endif
-+#undef FABLE_SPEED_DELETING_DTOR_ITEM
-+#undef FABLE_SPEED_DELETING_DTOR_ITEM_DECLARED

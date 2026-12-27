@@ -11,7 +11,11 @@
 #include "stlport/fable_containers.h"
 #include "stlport/fable_containers.h"
 enum EOpinionAttitudeType;
-template<> FABLE_FORCEINLINE std::vector<EOpinionAttitudeType, std::allocator<EOpinionAttitudeType> >::~vector() { std::_Destroy(this->_M_start, this->_M_finish); }
+#pragma optimize("s", on)
+#pragma inline_depth(0)
+template<> inline std::vector<EOpinionAttitudeType, std::allocator<EOpinionAttitudeType> >::~vector() { }
+#pragma inline_depth()
+#pragma optimize("", on)
 #include "engine/COpinionDeedReactionDef.h"
 #pragma optimize("s",on)
 // (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)

@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/912842151751/scratchpad; ls $S/orphan_cache | cut -c1-8 | sort -u > $S/research/have.txt; echo "$(date +%T) CB1 check: $(comm -23 <(sort -u $S/research/left_cb1.txt) $S/research/have.txt | wc -l) of $(wc -l < $S/research/left_cb1.txt) left; store $(wc -l < $S/research/have.txt) rows"

@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp b/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp
-index 134c1fd..6f7393a 100644
+index 134c1fd..278ff83 100644
 --- a/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp
 +++ b/rebuild/src/compiled/00/90/CAIStateGroupVersusEnemyBase_CAIStateGroupVersusEnemyBase_009013fa.cpp
-@@ -1,38 +1,30 @@
+@@ -1,38 +1,27 @@
 -// CAIStateGroup_VersusEnemyBase::CAIStateGroup_VersusEnemyBase() -- base CAIStateGroupBase(), own vtable, then the PTargetThing member (+0x14)
 +// CAIStateGroup_VersusEnemyBase::CAIStateGroup_VersusEnemyBase() -- the base class, the class table, then the tracked pointer PTargetThing (+0x14)
  // Leaf: ??0CAIStateGroup_VersusEnemyBase@@QAE@XZ
@@ -18,7 +18,7 @@ index 134c1fd..6f7393a 100644
 -//   PDB classes in naming wave 32 (family aisg).
 +// Identity: stores the class table 0x0128CBA4 (RTTI .?AVCAIStateGroup_VersusEnemyBase@@, 15 slots); Ego_r.pdb and FableWin.pdb.
 +// Callees: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10; the class table of the pointer is 0x0123E7D8 (CThingCreatureBase).
-+// Class (account C, 2026-12-26): on engine/CAIStateGroup_VersusEnemyBase.h; both PDBs mark the constructor compiler-generated, its body stands in the class.
++// Class (account C, 2026-12-26): on engine/CAIStateGroup_VersusEnemyBase.h; both PDBs mark the constructor compiler-generated, so the class declares none.
 +// The deleting destructor of CIntelligentPointer<CThingCreatureBase> is size-mode code in Fable.exe (0x004D6915), like this file.
  #define FABLE_RETAIL_CAISTATEGROUPBASE
 -#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
@@ -31,7 +31,6 @@ index 134c1fd..6f7393a 100644
 +#define FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE_RTTI_DECLS
 +#define FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE_ONACTIVATE
 +#define FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE_ONREPLACE
-+#define FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE_CTOR_INLINE
 +#define FABLE_RETAIL_VERSUS_ENEMY_ACTIONS_PASS29
 +#define FABLE_RETAIL_C3DVECTOR
 +#pragma optimize("s", on)
@@ -54,10 +53,10 @@ index 134c1fd..6f7393a 100644
  
  namespace {
 -// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+-#pragma inline_depth(0)
+-void* ReferenceConstructor() { return new CAIStateGroup_VersusEnemyBase(); }
+-#pragma inline_depth()
 +// Fidelity: scaffolding, not retail; unused: a class over the abstract base, so that the compiler writes the constructor of the base out of line
 +class __declspec(novtable) CAIStateGroup_VersusEnemyBaseScaffold : public CAIStateGroup_VersusEnemyBase { public: CAIStateGroup_VersusEnemyBaseScaffold(); };
- #pragma inline_depth(0)
--void* ReferenceConstructor() { return new CAIStateGroup_VersusEnemyBase(); }
 +CAIStateGroup_VersusEnemyBaseScaffold::CAIStateGroup_VersusEnemyBaseScaffold() { }
- #pragma inline_depth()
  }

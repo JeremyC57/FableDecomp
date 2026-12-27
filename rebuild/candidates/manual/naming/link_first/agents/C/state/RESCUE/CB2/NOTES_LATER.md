@@ -104,3 +104,5 @@ Sign: the copy and the home run the same steps, but one ends calls with `pop ecx
 - (27 Dec, C_PSCTAB_1) callers with old names after landing: 0x00AE89E0, 0x00AE8A80 (GetEmitterInfo -> GetParticleEmitterInfo 0x00AF1280; GetEmitterTemplate 0x00AF1480 in 0x00AE8A80), local emitter classes; ask who holds them (00ae89e0 was B).
 Missing rows: 0x00AF1D70 (wrapper of __copy), 0x00AF1E50 (vector<CParticleEmitterInfo>::erase range), 0x00AF1FD0 : call 0x00AF1CE0, no row yet (found 2026-12-27)
 05:58 _3 new sha 1feba66f50 sent. LATER: MinionReactToCriminal.h _OVERRIDES #endif; _2: add rows 00918230 009182b0 009182d0 00927c00 to GAZE_CTOR_DECL comment
+missing rows kit: 0x00A5C6B0 (40 bytes, CMemoryBlock(unsigned char*, unsigned long)) and 0x00A5C700 (30, Free); byte-equal in object 00a5c570
+- 2026-12-27 main: the owner allowed taking the 99 VTG_EXTRA lines out of keep/C_AISTATE_3_old/kit/logs/vt_00918190.expected and vt_00919a40.expected; main did it (findings unchanged). a_ok.py stays withdrawn. Nothing to do for you: C_AISTATE_3 has landed without these files.

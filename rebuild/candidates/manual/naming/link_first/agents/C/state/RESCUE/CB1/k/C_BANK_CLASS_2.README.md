@@ -1,6 +1,6 @@
 # C_BANK_CLASS_2: the old name of the sound bank goes, and libpk/CScriptHost.h with it
 
-Account C link-first kit, 521 rows: 65 edited, 283 joining rows with code, 173 joining unwind rows. It follows C_BANK_CLASS_1 directly and finishes it. No name, no byte, no class table and no compiler flag changes.
+Account C link-first kit, 521 rows: 66 edited, 283 joining rows with code, 172 joining unwind rows. It follows C_BANK_CLASS_1 directly and finishes it. No name, no byte, no class table and no compiler flag changes.
 
 ## Why
 
@@ -18,7 +18,7 @@ C_BANK_CLASS_1 gave the bank of the audio library its one class, `CStreamSoundBa
 
 - One comment in libpk/CDriverGroup.h gave a wrong address for the bank's constructor, 0x00C0EBC0, which is no function. It is 0x00C0EDF0.
 - The edited rows change in their comments, in the include (libpk/CStreamSoundBank.h or libpk/CLoadLog.h for libpk/CScriptHost.h), in the switch and in the static assertions on the bank's members. Their code is the same.
-- The notes in descriptive_names.tsv that still had the old name have new text (DESCRIPTIVE.tsv, @@NOTES@@ lines). The symbols and the basis in these lines stay.
+- The notes in descriptive_names.tsv that still had the old name have new text (DESCRIPTIVE.tsv, 22 lines). The symbols and the basis in these lines stay.
 - Two tests change, because they used the old class: those of 0x00C097F0 and 0x01213C1A. They check the same as before.
 - **Older wrong comments, corrected here** (account A's yes of 2026-12-27; they were wrong before C_BANK_CLASS_1 and no code changes with them):
   - 0x00C1E260: the first line named `CAIStateGroupBase::PeekThingSearchTools`; the row is `CDriver::~CDriver`.
@@ -34,21 +34,23 @@ C_BANK_CLASS_1 gave the bank of the audio library its one class, `CStreamSoundBa
   - These five and 0x01213C05 now say which object the code destroys, read in Fable.exe.
   - 0x012117A5, 0x012117AD, 0x01213BF0 and 0x01213C05 had no line with the parent's symbol (`// Leaf:`); they have one now.
 
-**What is left of the old name.** @@OLDNAMES@@ Files are not renamed for a name.
+- 0x012117C2, 0x012117A5 and 0x012117AD had no line with the compiler flags. The kit builder adds it (`// Flags: /O2 /Oy /W3 /EHsc`), so that the file names the flags its unit is compiled with. In 0x012117C2 it is the only change.
+
+**What is left of the old name.** Nothing in the texts under rebuild/src, rebuild/include, rebuild/tests and rebuild/oracles, the 29 rows below included: 121393 files were read, the tables as they are after the landing. The word stands only as part of a file name, in 11 include lines and in the paths of 12 rows in the catalog (logs/control/oldname.txt). Files are not renamed for a name.
 
 ## The rows
 
 **Headers counted before the build.** Row files with an include line for them, before and after the kit: libpk/CBankProcessor.h 45 and 45, libpk/CLoadLog.h 2 and 4, libpk/CScriptHost.h 15 and 0. Every landed row that reads one of the changed headers, directly or through another file, was preprocessed with the headers before and after; a row whose text differs is in the kit.
 
-**Edited, 65** (the nine unwind rows with new comments among them):
+**Edited, 66** (the nine unwind rows with new comments and 0x012117C2 among them):
 
 0x00C097F0 0x00C0A1B0 0x00C0E600 0x00C0E6B0 0x00C0E700 0x00C0E870 0x00C0E970 0x00C0E9E0 0x00C0EA10 0x00C0EAD0
 0x00C0EB40 0x00C0EC90 0x00C0EEF0 0x00C0F110 0x00C0F120 0x00C0F130 0x00C0F140 0x00C0F150 0x00C0F6E0 0x00C0F8E0
 0x00C0FAE0 0x00C12E50 0x00C16CE0 0x00C16D90 0x00C16E10 0x00C16F00 0x00C17400 0x00C174A0 0x00C17640 0x00C1D7F0
 0x00C1D810 0x00C1D9A0 0x00C1E080 0x00C1E090 0x00C1E0C0 0x00C1E0D0 0x00C1E0E0 0x00C1E260 0x00C1EA20 0x00C1EA50
 0x00C1EA80 0x00C1EB10 0x00C1EB30 0x00C1EBF0 0x00C2E0C0 0x00C2E140 0x00C2E4D0 0x00C2E610 0x00C2E7A0 0x00C2EB00
-0x00C308A0 0x00C30BE0 0x00C3AB50 0x00C3B0E0 0x012111C0 0x01211200 0x01211240 0x012117A5 0x012117AD 0x01212148
-0x01213BF0 0x01213C05 0x01213C1A 0x01213F90 0x01213FD0
+0x00C308A0 0x00C30BE0 0x00C3AB50 0x00C3B0E0 0x012111C0 0x01211200 0x01211240 0x012117A5 0x012117AD 0x012117C2
+0x01212148 0x01213BF0 0x01213C05 0x01213C1A 0x01213F90 0x01213FD0
 
 **Joining rows with code, 283.** The text of an included header changes for the row or for its test; the row's own code does not:
 
@@ -82,7 +84,7 @@ C_BANK_CLASS_1 gave the bank of the audio library its one class, `CStreamSoundBa
 0x00C3B710 0x00C3B7A0 0x00C3B840 0x00C3B850 0x00C3B930 0x00C3B960 0x00C3B970 0x00C3BAF0 0x00C3BB50 0x00C3BCB0
 0x00C44EB0 0x00C61CA0 0x00C62400
 
-**Joining unwind rows, 173.** They include the file of their parent:
+**Joining unwind rows, 172.** They include the file of their parent:
 
 0x01210A00 0x01210A12 0x01210A24 0x01210A5A 0x01210A62 0x01210A77 0x01210A7F 0x01210A94 0x01210A9F 0x01210AAD
 0x01210AB8 0x01210AC3 0x01210ACE 0x01210AF0 0x01210B1C 0x01210B24 0x01210B36 0x01210B5A 0x01210B6C 0x01210B7E
@@ -92,20 +94,22 @@ C_BANK_CLASS_1 gave the bank of the audio library its one class, `CStreamSoundBa
 0x01211099 0x012110A4 0x012110AF 0x012110BA 0x012110C5 0x012110D0 0x012110DB 0x012110E3 0x012110EB 0x012110F3
 0x01211105 0x0121110D 0x01211118 0x01211123 0x0121112B 0x01211136 0x0121113E 0x01211149 0x01211151 0x0121115C
 0x01211164 0x012111A0 0x012111E0 0x01211220 0x01211260 0x01211280 0x012112A0 0x012112C0 0x012112E0 0x012116A1
-0x01211781 0x01211793 0x012117C2 0x012117D4 0x012117E6 0x012117F8 0x01211C06 0x01211C18 0x01211C72 0x01211C7A
-0x01211CC0 0x01211CD2 0x01211CE4 0x01211DAC 0x01211DC1 0x01211DD3 0x01211DE8 0x01211DF3 0x01211DFE 0x01211E13
-0x01211E25 0x01211E30 0x01211E45 0x01211E57 0x01211E62 0x01211E6D 0x01211E82 0x01212100 0x0121215A 0x01212460
-0x012125D0 0x012125E2 0x01212600 0x01212612 0x01212624 0x01212640 0x0121264B 0x01212660 0x0121266B 0x01212915
-0x0121291D 0x01212928 0x01213320 0x01213952 0x0121395A 0x012139B7 0x01213C2C 0x01213C3E 0x01213C46 0x01213C80
-0x01213CA0 0x01213CC0 0x01213CE0 0x01213CEB 0x01213CF3 0x01213D30 0x01213D3B 0x01213D43 0x01213D80 0x01213D8B
-0x01213D93 0x01213DD0 0x01213DF0 0x01213E10 0x01213E30 0x01213E50 0x01213E70 0x01213E90 0x01213E98 0x01213EB0
-0x01213EB8 0x01213ED0 0x01213ED8 0x01213EF0 0x01213EF8 0x01213F10 0x01213F18 0x01213F30 0x01213F38 0x01214030
-0x01214049 0x0121406C 0x01214077 0x01214E30 0x01214E42 0x01214E4A 0x01214E60 0x01214E75 0x01215369 0x01215374
-0x0121537F 0x01215387 0x01215392
+0x01211781 0x01211793 0x012117D4 0x012117E6 0x012117F8 0x01211C06 0x01211C18 0x01211C72 0x01211C7A 0x01211CC0
+0x01211CD2 0x01211CE4 0x01211DAC 0x01211DC1 0x01211DD3 0x01211DE8 0x01211DF3 0x01211DFE 0x01211E13 0x01211E25
+0x01211E30 0x01211E45 0x01211E57 0x01211E62 0x01211E6D 0x01211E82 0x01212100 0x0121215A 0x01212460 0x012125D0
+0x012125E2 0x01212600 0x01212612 0x01212624 0x01212640 0x0121264B 0x01212660 0x0121266B 0x01212915 0x0121291D
+0x01212928 0x01213320 0x01213952 0x0121395A 0x012139B7 0x01213C2C 0x01213C3E 0x01213C46 0x01213C80 0x01213CA0
+0x01213CC0 0x01213CE0 0x01213CEB 0x01213CF3 0x01213D30 0x01213D3B 0x01213D43 0x01213D80 0x01213D8B 0x01213D93
+0x01213DD0 0x01213DF0 0x01213E10 0x01213E30 0x01213E50 0x01213E70 0x01213E90 0x01213E98 0x01213EB0 0x01213EB8
+0x01213ED0 0x01213ED8 0x01213EF0 0x01213EF8 0x01213F10 0x01213F18 0x01213F30 0x01213F38 0x01214030 0x01214049
+0x0121406C 0x01214077 0x01214E30 0x01214E42 0x01214E4A 0x01214E60 0x01214E75 0x01215369 0x01215374 0x0121537F
+0x01215387 0x01215392
+
+**Two unwind rows stay out:** 0x01210D00 and 0x01210D20. Their parents 0x00C0A250 and 0x00C0A300 join only because the text of their tests changes; the text that the two unwind rows read is the same before and after. The checks of the kit compile both again.
 
 ## The objects are the same
 
-550 rows were compiled: the 521 of the kit and the 29 below, each at one path from the tree before the kit, with C_BANK_CLASS_1 as landed, and from the tree with the kit. Compared were the bytes of every section, the relocations and the symbol names. @@OBJS@@ The log is logs/control/objects.txt, one line per row, with the programs beside it.
+550 rows were compiled: the 521 of the kit and the 29 below, each at one path from the tree before the kit, with C_BANK_CLASS_1 as landed, and from the tree with the kit. Compared were the bytes of every section, the relocations and the symbol names. 550 objects: 315 are equal, 235 are equal when two marks of the compiler are left out, 0 are different. The two marks are the number that the compiler makes for an unnamed namespace (`?A0x...`) and the symbol numbers in `.sxdata` (their handlers were compared by name). The log is logs/control/objects.txt, one line per row, with the programs beside it.
 
 **29 rows that are compared but not in the kit.** They are `CSoundEvent` and its neighbours:
 
@@ -117,27 +121,29 @@ They include the file of 0x00C213C0, which does not change. They stood in the fi
 
 ## Proof
 
-- **Bytes.** @@BYTES@@
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
-- **Step 7b (owner link).** @@STEP7B@@
-- **Tests.** @@TESTS@@
-- **Rows that include the headers (--headers).** @@INCL@@
-- **Local models.** @@LOCALS@@
+- **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
+- **Tables.** 189 objects of the kit hold class tables. Every slot and every length agrees with Fable.exe (vtgate2.py, vtown.py), and slot 0 of each table was read apart (slot0.py).
+- **Copies that the rows use.** usedcopies.py: 0 used copies and 0 unused copies differ from their home.
+- **Copies outside the kit (step 6b).** 0 clashes, 0 copies that differ.
+- **Selection change (step 7d).** No home changes its selection.
+- **Step 7b (owner link).** No unresolved name and no double definition is gained.
+- **Tests.** 521 rows have a test and pass it with the text of the kit (kit_tests.log).
+- **Rows that include the headers (--headers).** 954 landed rows outside the kit include one of the 7 changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
+- **Local models.** local_models.py: 63 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
 
-**Names closed.** @@MOVES@@
+**Names closed.** No row changes its status in the tracker. EXPECTED_MOVES.tsv has two lines with the same status before and after (agree_std): 0x012117A5 and 0x012117AD had no name at HEAD and get their first one with the `// Leaf:` line, the symbol of the parent 0x00C12E50.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIGS@@
+**Signature check** (pdb_sig_check.py): 0 names have another signature in a PDB.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: all 521 rows proved.
 
 **Not checked.** The game was not run.
+
+**Gate.** The full gate passed on FullDecomp-C 539c061581; stage sha eb53d2ab147955e969f3ae3e6894bde80d63ff88.
 
 ## Landing
 
 - Queue subject: land: the old name of the sound bank goes, 521 rows
-- Body: 521 rows, 65 of them edited. The sound bank is CStreamSoundBank everywhere; the header with its old name is removed. No name, byte or class table changes; the objects were compared before and after.
+- Body: 521 rows, 66 of them edited. The sound bank is CStreamSoundBank everywhere; the header with its old name is removed. No name, byte or class table changes; the objects were compared before and after.

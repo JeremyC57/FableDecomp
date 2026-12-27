@@ -39,7 +39,7 @@ def comp(x):
         subprocess.run(['nice','-n','10','python3','-I',LTr+'/c32x/fx/cc.py','rebuild/src/compiled/'+kv['Source'],o]+fl,capture_output=True,env=E)
     return o if os.path.exists(o) else None
 def coff(p):
-    d=open(p,'rb').read(); _,nsec,_,symp,nsym,opt,_=struct.unpack_from('<HHIIIHH',d,0); strt=symp+nsym*18; nm={}; own={}; sel={}; i=0
+    d=open(p,'rb').read(); _,nsec,_,symp,nsym,opt,_=struct.unpack_from('<HHIIIHH',d,0); strt=symp+nsym*18; nm={}; own={}; sel={}; weak=[]; i=0
     ch=[struct.unpack_from('<8sIIIIIIHHI',d,20+opt+k*40) for k in range(nsec)]
     while i<nsym:
         o=symp+i*18; r=d[o:o+8]; v,sec,typ,cls,na=struct.unpack_from('<IhHBB',d,o+8)
@@ -48,13 +48,15 @@ def coff(p):
         nm[i]=n
         if cls==3 and na and sec>0 and v==0 and n.startswith('.'): sel[sec]=d[o+18+14]
         if cls==2 and sec>0: own[n]=sec
+        if cls==105 and na: weak.append((n,struct.unpack_from('<I',d,o+18)[0]))
         i+=1+na
     kind={n:('pickany' if ch[s-1][9]&0x1000 and sel.get(s,2)!=1 else 'strong') for n,s in own.items()}
-    def used(w):
+    def used(w):   # 2026-12-27: class tables (.rdata) and weak aliases (??_E -> ??_G) count as use too; only debug sections do not (0x00AF7B60 was read as unused)
+        W={w}|{x for x,i in weak if nm.get(i)==w}
         for k in range(nsec):
-            if k+1==own.get(w) or not ch[k][9]&0x20: continue
+            if k+1==own.get(w) or ch[k][0].startswith(b'.debug'): continue
             for j in range(ch[k][7]):
-                if nm.get(struct.unpack_from('<IIH',d,ch[k][5]+10*j)[1])==w: return next((n for n,s in own.items() if s==k+1),'?')
+                if nm.get(struct.unpack_from('<IIH',d,ch[k][5]+10*j)[1]) in W: return next((n for n,s in own.items() if s==k+1),'?')
         return None
     return kind,used
 todo={}

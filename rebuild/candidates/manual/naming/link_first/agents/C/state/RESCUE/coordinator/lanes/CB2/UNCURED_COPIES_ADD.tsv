@@ -1,0 +1,2 @@
+row	symbol	home	bytes_copy	bytes_home	difference	used	tried
+00993b50	??_GCMemoryDataInputStream@@UAEPAXI@Z	00485420	36	30	the copy expands ~CDataStream 0x00993B10, whose body stands in the same file; the home calls it	yes: table 0x0123675C of the object, slot 0	the three constructors in a file of their own (the copy is equal, but pick-any copies stand beside five strong homes of 0x00993B50, and the copies of 0x00996EA0 and 0x00996ED0 differ); inline_depth(2) at the end of the file (eight other functions change, the copy does not). Kit C_STREAMTAB_1

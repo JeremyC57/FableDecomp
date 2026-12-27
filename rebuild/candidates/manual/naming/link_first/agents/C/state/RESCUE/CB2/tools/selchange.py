@@ -41,6 +41,7 @@ _f=[x for x in (S+'lanes/CB2/extra/'+K+'/HOME_CHANGE.tsv',) if os.path.exists(x)
 _need={c[0] for c in ch if c[3]=='OTHER' and c[1]=='strong'}
 _nm={m[:8] for m in miss}; _x=sorted(_hc-{c[0] for c in ch}-_nm)
 print('HOMECHANGE',K,'without a line',sorted(_need-_hc),'line without a change',_x,'line of a row not measured yet',sorted(_hc&_nm),'-> OK' if not _need-_hc and not _x else '-> STOP')
+_t=S+'lanes/CB2/extra/'+K+'/TO_STRONG.tsv'; _ts={l[:8] for l in open(_t) if l[:2]=='00'} if os.path.exists(_t) else set(); _st={c[0] for c in ch if c[2]=='strong'}; print('TOSTRONG',K,'without a line',sorted(_st-_ts),'line without a change',sorted(_ts-_st),'-> OK' if _st==_ts else '-> STOP')
 print('SAME',*same,sep=';')
 print('measured',nm,'changed',len(ch),'not measured',miss)
 g={}
@@ -52,7 +53,8 @@ def part(v):
         if c: o.append('%d %s'%(c,w if c>1 else {'deleting destructor':k,'template member':'member of a class template'}[k]))
         if c and k=='template member': o[-1]+=' ('+', '.join('0x'+x[0].upper() for x in v if x[3]==k)+')'
     x=['0x'+c[0].upper() for c in v if c[3]=='OTHER']
-    if x: o.append('%s with the reason in HOME_CHANGE.tsv (%s)'%(len(x),', '.join(x)))
+    if x and v[0][2]=='strong': o.append('%s with the reason in TO_STRONG.tsv (%s)'%(len(x),', '.join(x)))
+    elif x: o.append('%s with the reason in HOME_CHANGE.tsv (%s)'%(len(x),', '.join(x)))
     return ', '.join(o)
 s='- **Selection change (step 7d).** '+(' '.join('%d homes, %s, go from %s to %s: %s.'%(len(v),', '.join('0x'+c[0].upper() for c in v),k[0],k[1],part(v)) for k,v in g.items()) if ch else 'No home changes.')
 open(R+'selchange.txt','w').write(s+'\n'); print(s)

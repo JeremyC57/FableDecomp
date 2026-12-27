@@ -1,0 +1,6 @@
+0126a94c	CTCShop	slot 0 home 007783d0 keeps a made-up name: as a thin row of 007744a0 it brings a second strong GetDef<CThingBaseDef> (home 0042af3c). Needs one form of the GetDef copies.
+005be119	slot 48 of four inventory tables
+0x012361dc	COpinionDeedReactionDef	C_OPINIONVEC_1 (CB2), last in the order: rows 00471f60 00479574 0047200d are EQUAL; the new name of 00472033 meets 13 unused copies; two forms to be measured on all 13 rows, then the list goes to A by the owner rule on unused copies
+00b6ca10 00b6c980 00b6ccf0	CEngineLandscapeRenderer / CLandscapePatchTesselator slot homes need names; tables written wrong in 00b67920 00b69000 (CB2, C_SHADERBASE_1, 26 Dec)
+0x01246020 CObserver: kit of its own 0052d9e0 0052e2f0 00532d90 005954ad (three copies)
+2026-12-27	owner: kits by family again, tables mixed in where related; see lanes/FAMILY_KITS.md

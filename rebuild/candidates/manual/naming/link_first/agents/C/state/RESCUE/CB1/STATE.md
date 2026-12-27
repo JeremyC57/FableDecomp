@@ -799,3 +799,12 @@ after pretrial: python3 t/vtgoneunw.py KIT write (VT_GONE lines of the unwind ro
 - 04:48 BC2 build started again on 4d7a6a91be (A's lnk.py)
 - 04:55 CTC: all tests written/PASS, desc.py, newrow.py, after_finish.sh ready; mkkit when W is free
 - 05:50 BC2 built (521), tests 0 not PASS, 550 objects again 0 different; tracker stop on 012117a5 012117ad (first spelling), proposal for land_check.sh line 703 sent to main; running the rest of the chain by hand
+- 05:58 SHOTTAB patch was emptied when I stopped its build at 04:36 (drive2w.sh line 5); restored from main's copy, checked against 100 drafts, 14 headers, 12 tests; drive2w.sh now writes to a new file first
+- 06:02 BC2 READY, PRECHECK_PASS on ccb627adc7, sha eb53d2ab147955e969f3ae3e6894bde80d63ff88 sent to main; wait for yes; then 550 comparison on the gate tree + gate
+- 06:04 C_SHOTTAB_1 build started on dd0038f8f9 (b3.sh); patch copy pm/C_SHOTTAB_1.patch.keep
+- 06:10 BC2 accepted by main; README lists corrected (66/283/172); gate started on 539c061581 in wt_cb4_t (pm/gate_C_BANK_CLASS_2.out); SHOTTAB build stopped again, restart after the gate
+- 06:20 CTC: tests of 004e2763 004e74f8 004e3401 rewritten (real code / right names), mkkit again; next README + hdrpre + pretrial
+- 06:44 hero hdrpre full: 33661 rows, 0 outside; CTC hdrpre 296, 0 outside; README of CTC written; CTC pretrial started
+- 07:05 CTC trial: 1 clash -> 004d7a76 must be pick-any (inlined at 008043ab, 008044fb in 00804020); MAY line asked from main; make it thin on 004e2250
+- 06:58 BC2 GATES_PASS on 539c061581; now 550-object comparison on the gate tree
+- 07:05 ORDER: finish BC2, no new build/pre-check/gate, write HANDOVER_SUMMARY.md anew, then stop

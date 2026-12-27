@@ -1,4 +1,4 @@
-# emu_valid.py --exe Fable.exe --repo . ROW.obj 00472033 --mem vec:4 --mut --name '??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ' on the HEAD objects of the 13 rows
+# emu_valid.py --exe Fable.exe --repo . ROW.obj 00472033 --mem vec:4 --mut --name '??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ' on the objects that step 6b compiled with the kit's files (13 rows)
 == 0047955b.obj
 00472033  14/19  same  60 runs  blocks home 4/4 copy 3/3    ??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
    mistakes found 2 of 2

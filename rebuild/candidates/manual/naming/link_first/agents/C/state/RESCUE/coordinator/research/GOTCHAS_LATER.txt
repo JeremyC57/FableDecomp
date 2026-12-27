@@ -1,0 +1,3 @@
+4b compares preprocessed TEXT: a FABLE_STATIC_ASSERT added to a landed header outside a switch stops the kit even when no object changes; behind the kit's own switch or leave out (C_ACTION_10, 26 Dec)
+const float in an override (C_PRIMTAB_5 README): a line for GOTCHAS, asked by A 26 Dec
+egor_obj_functions.tsv: folded functions carry another function's decorated name in the last column; search the plain name in column 6 too.

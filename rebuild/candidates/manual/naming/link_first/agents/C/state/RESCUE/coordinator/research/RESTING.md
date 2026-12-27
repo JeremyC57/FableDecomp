@@ -1,0 +1,24 @@
+# Kits prepared before the pause of 24 Dec 04:50, resting since (found again 15:3x by main)
+Details: lanes/CB2/RESUME.md (nine kits + texts), lanes/CB3/STATE.md (C_RESLOT_3), CB1 STATE (C_ATEXIT_2, in CB1's plan).
+| Kit | Rows | State | Who |
+|---|---|---|---|
+| C_BASECLASS_1 | 17 | built, LAND_PRE passed 04:44 | CB2 1st |
+| C_TABLES_A | 31 | built (30), cure in ta.patch | CB2 2nd |
+| C_RES_2 | 15 | ready to build | CB2 |
+| C_SIMPLEPOOL_1 | 13 | ready to build | CB2 |
+| C_CWADFILE_1 | 20 | texts ready | CB2 |
+| C_CLOTHSIM_1 | 14 | prepared | CB2 |
+| C_SHAPES_1 | 23 | prepared; PK_DEBT copies 0x0096C2E0: main reads | CB2 |
+| C_QUADRICS_2 | 20 | prepared | CB2 |
+| C_IPRIM_3 | 27 | prepared, before PRIMHOMES | CB2 |
+| C_BILLBOARD_1 | 8 | prepared | CB2 |
+| C_PRIMHOMES_1 | 28 | after RES_2, IPRIM_3 | CB2 |
+| table kit OTHER | 40 | half done | CB2 |
+| C_RESLOT_3 | 5 | ready since 10:05; engine/CScriptThing.h landed | CB3 |
+
+## Given by A 2026-12-24 16:48 UTC (ED1's plans, agents/A/WIP/ED1/<name>); claim line when a builder starts one, take each as a whole, read what landed on its rows since
+- CCPY_1 (48, claimed): copy constructors, edit.py merges RS2 class text with RS3 pointer text; 00784b30 00842ec0 008e8bb0 0090151a are ordinary constructors. 00693c70 goes into C_ACTTAB_2.
+- PTR_1 (65), PTR_2 (19), SETPTR_1 (21), OWN_1 (77), OWN_2 (56), DTOR_2 (23, waits for C_MAPCTOR_1/2, shares 006e7630 with C_SIG_*), TABDTOR_2 (10, waits for C_GROUP_1), DEL_2 (22)
+- CALLS_4 (36), CALLS_5 (38): CB4, with ALLOC_ARG.tsv
+- DEL_1, DEL_3, THIN_3: CB3. Deleting destructors SDD_NAMES.tsv: CB1
+order: C_DEL1_2 (CB3) after C_SIG_2 (CB4): 00880800

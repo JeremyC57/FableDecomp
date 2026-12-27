@@ -1,5 +1,6 @@
 008fd38f	??0CAIStateGroup_MinionGuardFollowPlayer@@QAE@XZ
 008fe094	??1CAIStateGroup_MinionReactToCrime@@UAE@XZ
+008fe105	??_GCAIStateGroup_HoverMovementBase@@MAEPAXI@Z
 008fe394	??1CAIStateGroup_DeedReactionRoot@@UAE@XZ
 008fe862	??0CAIStateGroup_ApprenticeHero@@QAE@XZ
 008fe880	??1CAIStateGroup_ApprenticeHero@@UAE@XZ
@@ -14,12 +15,11 @@
 008ffc12	??_GCAIStateGroup_KidPlayHopscotch@@UAEPAXI@Z
 008ffcf0	??0CAIStateGroup_TellStory@@QAE@XZ
 008ffd02	??_GCAIStateGroup_TellStory@@UAEPAXI@Z
-008ffd3a	??0CAIStateGroup_WorkInWarehouse@@QAE@XZ
-008ffd5e	??_GCAIStateGroup_WorkInWarehouse@@UAEPAXI@Z
 00900129	??0CAIStateGroup_StayNearFoodHall@@QAE@XZ
 0090014d	??_GCAIStateGroup_StayNearFoodHall@@UAEPAXI@Z
 00900b41	??0CAIStateGroup_MinionReactToCrime@@QAE@XZ
 00900b65	??_GCAIStateGroup_MinionReactToCrime@@UAEPAXI@Z
+00900b81	??0CAIStateGroup_MinionReactToCrimeFromSleep@@QAE@XZ
 00900b93	??_GCAIStateGroup_MinionReactToCrimeFromSleep@@UAEPAXI@Z
 00901178	??0CAIStateGroup_DeedReactionRoot@@QAE@XZ
 0090119c	??_GCAIStateGroup_DeedReactionRoot@@UAEPAXI@Z
@@ -43,7 +43,6 @@
 00902302	?Alloc@CAIStateGroup_NonVillageGuardPatrol@@SIPAVCAIStateGroupBase@@XZ
 0090243a	?Alloc@CAIStateGroup_KidPlayHopscotch@@SIPAVCAIStateGroupBase@@XZ
 0090248a	?Alloc@CAIStateGroup_TellStory@@SIPAVCAIStateGroupBase@@XZ
-009024ae	?Alloc@CAIStateGroup_WorkInWarehouse@@SIPAVCAIStateGroupBase@@XZ
 0090256c	?Alloc@CAIStateGroup_StayNearFoodHall@@SIPAVCAIStateGroupBase@@XZ
 009028e3	?Alloc@CAIStateGroup_MinionReactToCrimeFromSleep@@SIPAVCAIStateGroupBase@@XZ
 00902907	??0CAIStateGroup_HoverWanderAroundThing@@QAE@XZ

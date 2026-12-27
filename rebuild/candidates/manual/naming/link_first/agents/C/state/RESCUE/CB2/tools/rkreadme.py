@@ -48,7 +48,7 @@ o=[]; w=o.append
 w(f"# {K}: {hand['title'].strip()}\n"); w(hand['intro'].strip()+'\n')
 _h=[x[6:] for x in open(R+'more.patch',errors='replace').read().split('\n') if x.startswith('+++ b/rebuild/include/')] if os.path.exists(R+'more.patch') else []; _n=open(R+'more.patch',errors='replace').read().count('\nnew file mode')+(open(R+'more.patch',errors='replace').read()[:400].count('\nnew file mode')*0) if _h else 0
 HE='No shared header is edited.' if not _h else f'Shared headers: {len(_h)-_n} edited, {_n} new; see below.'
-w(f"## 1. What changes\n"); w(f"{len(rows)} rows. {len(ren)} functions take another name; the others keep theirs and only call by better names. {HE}\n")
+w(f"## 1. What changes\n"); w(f"{len(open(S+'/codex_review/kits/'+K+'/rows.txt').read().split()) if os.path.exists(S+'/codex_review/kits/'+K+'/rows.txt') else len(rows)} rows. {len(ren)} functions take another name; the others keep theirs and only call by better names. {HE}\n")
 w(f"**Own names.** The names are shortened (no `class`, no allocator); the exact spellings are in logs/{K}.tsv.\n"); w('| Row | At HEAD | Kit | Source |\n|---|---|---|---|')
 for a,n in sorted(ren.items()):
     s=src(n) or sx.get(a) or ('descriptive: '+desc[a][3] if a in desc else 'SOURCE?'); w(f"| {ax(a)} | {('`'+sh(slf.get(a,'?'),90)+'`')} | `{sh(n)}` | {s} |")

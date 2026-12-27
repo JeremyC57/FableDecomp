@@ -67,3 +67,19 @@ ITEMS+=['''**Eight written constructors.** Both PDBs mark these constructors as 
 '''**A new header, engine/CAIStateGroup_ShopkeeperWatchPlayer.h.** The base (CAIStateGroup_GazeAtWork), the one override (IsRunnable, slot 11, 0x00927C80), the written constructor and `Alloc` come from the PDBs, the slots from Fable.exe. The implicit destructor is not declared. No row of the kit keeps a local copy of the class.''']
 
 
+
+ITEMS+=['''**Seven more deleting destructors and two destructors under their right names.** They were hand-written functions with made-up names; now each is a thin row of an `Alloc` file whose object writes it. All names stand in both PDBs.
+
+| Row | Class | Slot 0 of | Calls |
+|---|---|---|---|
+| 0x008FF972 | `CAIStateGroup_MeleeCombatNearbyBase` | 0x0128B954 | 0x008FD8D7 |
+| 0x008FF9A4 | `CAIStateGroup_MeleeCombatNearby2` | 0x0128B99C | 0x008FD8D7 |
+| 0x008FF9D6 | `CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose` | 0x0128B9E4 | 0x008FD8D7 |
+| 0x00902352 | `CAIStateGroup_MeleeCombatNearby` | 0x0128D05C | 0x008FD8D7 |
+| 0x009019CE | `CAIStateGroup_EatAtTable` | 0x0128CE6C | 0x008FE5DD |
+| 0x009019FC | `CAIStateGroup_EatAtTavern` | 0x0128CEB4 | 0x008FE5DD |
+| 0x00902C67 | `CAIStateGroup_EatAtHome` | 0x0128D25C | 0x008FE5DD |
+
+0x008FD8D7 is ~CAIStateGroup_MeleeCombatNearbyBase and 0x008FE5DD is ~CAIStateGroup_EatAtTable. Nothing else in Fable.exe calls them. Both PDBs mark both as compiler-generated, so the classes declare none and the homes change from strong to pick-any (HOME_CHANGE.tsv). The derived classes add no member, so their deleting destructors call the destructor of the base.''',
+'''**Three virtual functions under their right names.** Tables of this kit point to them, and their rows had stand-in names: 0x0095EDE0 is OpinionReactionRoot::GetDebugText (slot 6 of 0x0128C984), 0x009643D0 is StealStealableItem::IsStillValid (slot 5 of 0x0128CC60) and 0x00965520 is RecoverStealableItem::IsStillValid (slot 5 of 0x0128CC9C). The names and the `const` stand in both PDBs. IsStillValid is const and writes `NeedsCleanup`, so the member is `mutable` in the two headers. `CEventHitBySpecialAbility::IsAbilityAggressive`, public and const in both PDBs, comes into engine/NEntityEvents_CEventHitBy.h behind a switch. GetDebugText reads the array `Behaviours` at its own address 0x013BB748.''']
+TESTS='The test of 0x00927BE0 is new: the old one used the stand-in `_Dest_val`, which is gone, and did not link. The other tests are unchanged. Every row\'s test was run with the new text and passes.'

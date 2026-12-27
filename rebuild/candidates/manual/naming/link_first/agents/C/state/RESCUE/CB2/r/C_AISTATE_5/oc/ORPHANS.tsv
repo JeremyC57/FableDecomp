@@ -1,10 +1,6 @@
 symbol	row	use	verdict
 ??0CAIStateGroup_DeedReactionRoot@@QAE@XZ	00902ab6	references	ORPHAN
-??0CAIStateGroup_MinionReactToCrime@@QAE@XZ	00900b81	references	ORPHAN
 ??0CAIStateGroup_MinionReactToCrime@@QAE@XZ	009028cd	references	ORPHAN
-??1CAIStateGroup_MinionReactToCrime@@UAE@XZ	00900b81	defines	ORPHAN
-??_GCAIStateGroup_ApprenticeHero@@UAEPAXI@Z	008fd288	defines	ORPHAN
-??_GCAIStateGroup_MinionReactToCrimeFromSleep@@UAEPAXI@Z	00900b81	defines	ORPHAN
 ?Alloc@CAIStateGroup_CarryCrateAndFollow@@SIPAVCAIStateGroupBase@@XZ	0121f86f	references	ORPHAN
 ?Alloc@CAIStateGroup_CarryCrateAndFollow@@SIPAVCAIStateGroupBase@@XZ	0122a20a	references	ORPHAN
 ?Alloc@CAIStateGroup_DeedReactionRootFromSleep@@SIPAVCAIStateGroupBase@@XZ	0121f86f	references	ORPHAN
@@ -39,5 +35,3 @@ symbol	row	use	verdict
 ?Alloc@CAIStateGroup_WhisperPotionCombat@@SIPAVCAIStateGroupBase@@XZ	0122a20a	references	ORPHAN
 ?Alloc@CAIStateGroup_WhisperRetreat@@SIPAVCAIStateGroupBase@@XZ	0121f86f	references	ORPHAN
 ?Alloc@CAIStateGroup_WhisperRetreat@@SIPAVCAIStateGroupBase@@XZ	0122a20a	references	ORPHAN
-?Alloc@CAIStateGroup_WorkInWarehouse@@SIPAVCAIStateGroupBase@@XZ	0121f86f	references	ORPHAN
-?Alloc@CAIStateGroup_WorkInWarehouse@@SIPAVCAIStateGroupBase@@XZ	0122a20a	references	ORPHAN
